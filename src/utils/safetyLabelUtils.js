@@ -1,7 +1,11 @@
 import { strings } from 'Constants/strings';
-import { CITIES, COUNTRY_CODES } from 'Constants/constants';
+import { COUNTRY_CODES } from 'Constants/constants';
 
-export const getSafetyBannerDescription = ({ cityCode, countryCode, type }) => {
+export const getSafetyBannerDescription = ({
+	cityCode: _c,
+	countryCode,
+	type,
+}) => {
 	switch (true) {
 		case countryCode === COUNTRY_CODES.FR.ISO2:
 			return strings.SAFE_EXPERIENCE.EU_DESCRIPTION;
@@ -13,8 +17,7 @@ export const getSafetyBannerDescription = ({ cityCode, countryCode, type }) => {
 			return strings.SAFE_EXPERIENCE.AU_DESCRIPTION;
 		case countryCode === COUNTRY_CODES.NL.ISO2:
 			return strings.SAFE_EXPERIENCE.NL_DESCRIPTION;
-		case countryCode === COUNTRY_CODES.DE.ISO2 &&
-			cityCode === CITIES.BERLIN:
+		case countryCode === COUNTRY_CODES.DE.ISO2:
 			return strings.SAFE_EXPERIENCE.BERLIN_DESCRIPTION;
 		case countryCode === COUNTRY_CODES.AT.ISO2:
 			return strings.SAFE_EXPERIENCE.AT_DESCRIPTION;
