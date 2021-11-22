@@ -302,12 +302,12 @@ export const getSanitizedPaxQuery = people => {
 			};
 		}
 		return fromEntries(
-			Object.entries(
-				selectionMap.toJS(),
-			).map(([paxType, paxSelection]) => [
-				`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}`,
-				paxSelection,
-			]),
+			Object.entries(selectionMap.toJS()).map(
+				([paxType, paxSelection]) => [
+					`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}`,
+					paxSelection,
+				],
+			),
 		);
 	}
 	return {};
@@ -322,12 +322,14 @@ export const getSanitizedTourPaxQuery = (people, tourId) => {
 			};
 		}
 		return fromEntries(
-			Object.entries(
-				selectionMap.toJS(),
-			).map(([paxType, paxSelection]) => [
-				`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}.${tourId}`,
-				paxSelection,
-			]),
+			Object.entries(selectionMap.toJS()).map(
+				([paxType, paxSelection]) => [
+					`${
+						QUERY_PARAM.PAX_PREFIX
+					}${paxType.toLowerCase()}.${tourId}`,
+					paxSelection,
+				],
+			),
 		);
 	}
 	return {};
@@ -454,6 +456,8 @@ export const changePageQuery = (
 	refreshPage = true,
 	isNonBookingFlow = true,
 ) => {
+	if (typeof window === 'undefined') return;
+
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
