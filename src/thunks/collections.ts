@@ -4,11 +4,11 @@ import { Action } from 'redux';
 
 /* Actions */
 import {
-	requestCollectionById,
-	receiveCollectionById,
-	requestCollectionByCityCode,
 	receiveCollectionByCityCode,
+	receiveCollectionById,
 	receiveCollectionCardById,
+	requestCollectionByCityCode,
+	requestCollectionById,
 } from 'Actions/collections';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProductList, receiveProducts } from 'Actions/product';
@@ -89,12 +89,17 @@ export const fetchCollectionsInfoById = ({
 			dispatch(receiveCollectionById(Number(id), collection, url));
 		})
 		.catch(err => {
-			dispatch(receiveCollectionById(Number(id), {
-					apiError: {
-						statusCode: err.status
-					}
-				}
-			 , url));
+			dispatch(
+				receiveCollectionById(
+					Number(id),
+					{
+						apiError: {
+							statusCode: err.status,
+						},
+					},
+					url,
+				),
+			);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			error(err);
 			notify.showNetworkError(err);
@@ -109,6 +114,8 @@ export const fetchCollectionsInfoByCityCode = ({
 }): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
 	const cityCodeParam =
 		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
+	const currentCurrencyCode = getCurrentCurrency(getState());
+	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const limitParam = `&limit=${limit}`;
 	const childCollectionParam = includeChildCollection
@@ -116,7 +123,7 @@ export const fetchCollectionsInfoByCityCode = ({
 		: '';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/collection/top/list?${cityCodeParam}${langParam}${limitParam}${childCollectionParam}`;
+	})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${childCollectionParam}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestCollectionByCityCode(cityCode));
 
