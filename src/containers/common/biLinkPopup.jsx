@@ -4,7 +4,7 @@ import TimerPopupDesktop from 'Components/desktop/timerPopup';
 import TimerPopupMobile from 'Components/mobile/timerPopup';
 import PlatformUtils from 'Utils/platformUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { getUser, getUserGeoLocation } from 'Utils/stateUtils';
+import { getUserGeoLocation } from 'Utils/stateUtils';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 
 const BiLinkPopup = ({
@@ -13,7 +13,6 @@ const BiLinkPopup = ({
 	showTimerPopUp,
 	setShowTimerPopUp,
 	userGeoLocation,
-	user,
 }) => {
 	const { href } = location;
 	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
@@ -43,7 +42,6 @@ const BiLinkPopup = ({
 			location={location}
 			city={city}
 			bannerInfo={bannerInfoFromBiLink}
-			user={user}
 		/>
 	);
 	const mobileTimerPopup = showTimerBanner && bannerInfoFromBiLink && (
@@ -54,7 +52,6 @@ const BiLinkPopup = ({
 			showTimerPopUp={showTimerPopUp}
 			setShowTimerPopUp={setShowTimerPopUp}
 			bannerInfo={bannerInfoFromBiLink}
-			user={user}
 		/>
 	);
 	return PlatformUtils.isDesktop() ? desktopTimerPopup : mobileTimerPopup;
@@ -63,7 +60,6 @@ const BiLinkPopup = ({
 const mapStateToProps = state => ({
 	city: state.get('city'),
 	userGeoLocation: getUserGeoLocation(state),
-	user: getUser(state),
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -43,6 +43,7 @@ export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
 	storeValue.actionSecondary === bannerInfo.actionSecondary &&
 	storeValue.formHint === bannerInfo.formHint &&
 	storeValue.background === bannerInfo.background &&
+	storeValue.actionPrimary === bannerInfo.actionPrimary &&
 	storeValue.isBannerSticky === bannerInfo.isBannerSticky &&
 	storeValue.enableGeoLocationDiscount ===
 		bannerInfo.enableGeoLocationDiscount;
@@ -176,6 +177,13 @@ export const defaultBiLinkConfigObj = [
 		keyProp: 'background:color',
 		valueProp: '',
 		description: 'Background Color Hexcode(include # as well). eg #8000ff',
+		enabled: false,
+		type: 'input',
+	},
+	{
+		keyProp: 'actionPrimary:text',
+		valueProp: '',
+		description: 'The primary CTA Text',
 		enabled: false,
 		type: 'input',
 	},

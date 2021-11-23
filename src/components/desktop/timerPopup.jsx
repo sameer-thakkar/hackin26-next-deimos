@@ -247,7 +247,6 @@ class TimerPopup extends React.PureComponent {
 		const {
 			actionPrimary,
 			type,
-			c: code,
 			tnc,
 			actionSecondary,
 			formHint,
@@ -261,10 +260,6 @@ class TimerPopup extends React.PureComponent {
 		}
 		if (!actionText) {
 			switch (type) {
-				case BANNER_TYPES.INFORMATION: {
-					actionText = 'Close Modal';
-					break;
-				}
 				default:
 					actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
 					break;
@@ -482,12 +477,6 @@ class TimerPopup extends React.PureComponent {
 				}
 				break;
 			}
-			case BANNER_TYPES.INFORMATION: {
-				fallBackDescriptionBasedOnType =
-					"The description/sub heading of the banner which will have the information about the total credits and fresh credits deposited to the user's account.";
-				bannerTittle = 'This is the title';
-				break;
-			}
 			default: {
 				if (code) {
 					fallBackDescriptionBasedOnType = `${strings.formatString(
@@ -558,6 +547,9 @@ class TimerPopup extends React.PureComponent {
 
 	handlePrimaryBannerActionClick = (type, action) => {
 		switch (type) {
+			case BANNER_TYPES.INFORMATION:
+				this.onModalClose();
+				break;
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				const { c: code } = this.props.bannerInfo;
