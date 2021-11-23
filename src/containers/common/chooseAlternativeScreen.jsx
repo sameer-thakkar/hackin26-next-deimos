@@ -236,7 +236,11 @@ const ChooseAlternativePage = ({
 		}
 
 		if (date === originalDate && time === originalTime) {
-			notify.show(strings.CHOOSE_ALTERNATIVE.INVALID_SLOT, 'error', 4000);
+			notify.show(
+				strings.CHOOSE_ALTERNATIVE.INVALID_SLOT,
+				'success',
+				4000,
+			);
 			return;
 		}
 
