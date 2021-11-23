@@ -23,7 +23,11 @@ import {
 import { fetchUserWishlists } from './wishlist';
 import { ProfileType } from 'Models/user';
 import { getFirstName } from 'Utils/stringUtils';
-import { identifyUser, sendUserVariablesToDataLayer } from 'Utils/analytics';
+import {
+	identifyUser,
+	sendUserVariablesToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { strings } from 'Constants/strings';
 
@@ -72,6 +76,11 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 	dispatch(requestUserDetails(currencyCode));
 	const url = `${getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+	const trackFailure = err =>
+		trackEvent({
+			eventName: 'Customer Details API Failed',
+			...(err?.message && { 'Error Message': err.message }),
+		});
 
 	return fetch(url, options)
 		.then(response => response.json())
@@ -96,6 +105,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(handleLoginFailure());
 			error(err);
+			trackFailure(err);
 			notify.showNetworkError(err);
 		});
 };
