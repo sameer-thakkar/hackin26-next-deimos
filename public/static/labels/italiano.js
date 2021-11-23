@@ -1879,4 +1879,12 @@ export const IT = {
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Puoi confermare la prenotazione entro {0} minuti.',
+
+	// Choose Alternative Slots
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'Looks like this link is invalid.\n' +
+			'Please reply back to the original email with slots that work for you.',
+		INVALID_SLOT: 'Please select a valid slot',
+	},
 };

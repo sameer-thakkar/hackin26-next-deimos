@@ -1923,4 +1923,12 @@ export const DE = {
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Wir reservieren Ihre Tickets für {0} Minuten.',
+
+	// Choose Alternative Slots
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'Looks like this link is invalid.\n' +
+			'Please reply back to the original email with slots that work for you.',
+		INVALID_SLOT: 'Please select a valid slot',
+	},
 };

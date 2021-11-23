@@ -1006,4 +1006,14 @@ export const ZH_HANS = {
 		MODIFY_RESERVATION: 'Modify Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		"We're holding your tickets for the next {0}",
+
+	// Choose Alternative Slots
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'Looks like this link is invalid.\n' +
+			'Please reply back to the original email with slots that work for you.',
+		INVALID_SLOT: 'Please select a valid slot',
+	},
 };

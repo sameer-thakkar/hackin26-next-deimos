@@ -48,8 +48,11 @@ import TimeListWrapper from 'Containers/common/tourTimeList';
 import PlatformUtils from 'Utils/platformUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import fonts from 'Static/typography/fonts';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import {
+	bookingFlowPush,
+	getFirstAvailableTimeInTourDate,
+} from 'Utils/bookingFlowUtils';
+import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 
 const PageWrapper = styled.div`
@@ -170,6 +173,32 @@ const ChooseAlternativePage = ({
 		}
 	}, [bookingId, piid, token]);
 
+	const redirectToConfirmationPage = React.useCallback(
+		() =>
+			bookingFlowPush({
+				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+				key: piid,
+			}),
+		[piid],
+	);
+
+	React.useEffect(() => {
+		if (isPageReady && bookingId && booking) {
+			const {
+				itineraryDetails: { bookings },
+			} = booking;
+			const { status } = bookings.find(
+				({ id }) => Number(id) === Number(bookingId),
+			);
+			if (
+				status === ORDER_STATUS_TYPES.COMPLETED ||
+				status === ORDER_STATUS_TYPES.CANCELLED
+			) {
+				redirectToConfirmationPage();
+			}
+		}
+	}, [booking, bookingId, isPageReady, redirectToConfirmationPage]);
+
 	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
 
 	if (!isPageReady || !bookingId || !token) return <PageLoader />;
@@ -177,6 +206,11 @@ const ChooseAlternativePage = ({
 	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
 	const { comboSelections, itineraryDetails } = booking;
 	const { bookings } = itineraryDetails;
+	const {
+		inventoryLocalDate: originalDate,
+		inventoryLocalTime: originalTime,
+		tourId,
+	} = bookings.find(({ id }) => Number(id) === Number(bookingId));
 	const isCombo = bookings?.length > 1;
 
 	const findTourEntry = () =>
@@ -185,18 +219,11 @@ const ChooseAlternativePage = ({
 				Number(selections.bookingId) === Number(bookingId),
 		);
 
-	const redirectToConfirmationPage = () =>
-		bookingFlowPush({
-			stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-			key: piid,
-		});
-
 	const handleClick = () => {
 		if (slotConfirmed) return;
 
-		toggleConfirmationState(true);
-
 		let date, time;
+
 		if (isCombo) {
 			const [_tourId, tourSelections] = findTourEntry();
 			const { selectedTourDate, selectedTourTime } = tourSelections;
@@ -207,6 +234,15 @@ const ChooseAlternativePage = ({
 			date = selectedDate;
 			time = selectedTime;
 		}
+
+		if (date === originalDate && time === originalTime) {
+			notify.show(strings.CHOOSE_ALTERNATIVE.INVALID_SLOT, 'error', 4000);
+			return;
+		}
+
+		time = getFirstAvailableTimeInTourDate(pricing, tourId, date, time);
+
+		toggleConfirmationState(true);
 		confirmAlternateSlot({
 			bookingId,
 			token,
