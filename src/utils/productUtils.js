@@ -9,16 +9,15 @@ import {
 	PROFILE_TYPE,
 	SAFETY_DETAILS_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	SORT_ORDER,
+	SORT_TYPE,
 	SUFFIX_PRODUCT_NAME,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
-	SORT_ORDER,
-	SORT_TYPE,
-	COOKIE,
 } from 'Constants/constants';
 /* Constants */
 import { EN } from 'Static/labels/english';
-import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
+import { formatPrice, getFirstOccurringDate } from './gen';
 import {
 	format,
 	formatDurationToHoursMinutes,

@@ -92,17 +92,16 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
-const BiLinkBanner = dynamic(
-	() => import('Containers/common/biLinkBanner'),
-	{ ssr: false },
-);
-const BiLinkPopup = dynamic(
-	() => import('Containers/common/biLinkPopup'),
-	{ ssr: false },
-);
+const BiLinkBanner = dynamic(() => import('Containers/common/biLinkBanner'), {
+	ssr: false,
+});
+const BiLinkPopup = dynamic(() => import('Containers/common/biLinkPopup'), {
+	ssr: false,
+});
 const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
 const SafetyDetailsModal = dynamic(
 	() => import('Containers/common/safetyDetailsModal'),
@@ -162,7 +161,7 @@ const HeadoutSessionIdSetterComponent = () => {
 			title='empty'
 			className='hidden'
 			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider.html`}
-		></iframe>
+		/>
 	);
 };
 
@@ -199,6 +198,7 @@ class AppElements extends App {
 		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });
 	}
+
 	componentMountedRouteStartHandler = () => {
 		Router.events.off(
 			'routeChangeStart',
@@ -218,6 +218,7 @@ class AppElements extends App {
 		);
 		this.setState({ pageLoaded: true });
 	};
+
 	loadCriticalCSS(c) {
 		if (this.props.isCriticalEnabled && this.props.isCritical) {
 			window.addEventListener('load', () => {
@@ -231,6 +232,7 @@ class AppElements extends App {
 			});
 		}
 	}
+
 	componentDidMount() {
 		this.loadCriticalCSS(this.props);
 		const { store, lang } = this.props;
@@ -307,6 +309,7 @@ class AppElements extends App {
 				validatorFn: validateMessage,
 			}).then(onMessageRecieved, onMessageTimeout);
 	}
+
 	componentUpdatedRouteStopHandler = () => {
 		Router.events.off(
 			'routeChangeComplete',
@@ -332,6 +335,7 @@ class AppElements extends App {
 			searchBarDropdownStatus: SEARCH_LOCATION.NONE,
 		});
 	};
+
 	componentDidUpdate() {
 		const { lang } = this.props;
 		const cookies = Cookies.get();
@@ -491,6 +495,10 @@ class AppElements extends App {
 			'/confirmation',
 			location,
 		);
+		const isChooseAlternativePage = doesCurrentRouteIncludeString(
+			'/choose-alternative',
+			location,
+		);
 		const isPostCovid19Page =
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(
@@ -518,6 +526,7 @@ class AppElements extends App {
 				isBookingFlowPage({ currentPage, location }) ||
 				isBookingPage ||
 				isConfirmationPage ||
+				isChooseAlternativePage ||
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||

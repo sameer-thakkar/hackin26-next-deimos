@@ -6,11 +6,7 @@ import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 /* Utils */
 import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import {
-	getInventoryType,
-	getSchedule,
-	isSingleTourProduct,
-} from 'Utils/bookingFlowUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
@@ -336,8 +332,12 @@ class TimeSelectorElement extends React.PureComponent {
 			.groupBy(inv => inv.get('startTime'));
 
 	getTimeSlotHTMLVerticalMode() {
-		const { currency, priceProfileMap, inventoryStructure, tours } =
-			this.props.pricing;
+		const {
+			currency,
+			priceProfileMap,
+			inventoryStructure,
+			tours,
+		} = this.props.pricing;
 		const { selectedTime } = this.props.booking;
 		const timeListItems = this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);

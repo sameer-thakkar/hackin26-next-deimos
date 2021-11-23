@@ -36,11 +36,16 @@ import { getPricing, getProduct } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
 import { write } from 'Utils/localStoreUtils';
 import { changeCity } from 'Actions/city';
+import { getPatchRequest } from 'Utils/fetchUtils';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-const hydrateNonComboApplicationState = ({ json, lang, piid, callback }) => (
-	dispatch,
-	getState,
-) => {
+const hydrateNonComboApplicationState = ({
+	json,
+	lang,
+	piid,
+	callback,
+	bookingId,
+}) => (dispatch, getState) => {
 	const {
 		bookings,
 		pricePayableClientCurrencyCode: clientCurrencyCode,
@@ -65,6 +70,13 @@ const hydrateNonComboApplicationState = ({ json, lang, piid, callback }) => (
 		secureId: piid,
 		totalCashback: cashbackProduct,
 	};
+	let selectedVariantId;
+	if (bookingId) {
+		const selectedBooking = bookings.find(
+			({ id }) => Number(id) === Number(bookingId),
+		);
+		selectedVariantId = selectedBooking?.variantId;
+	}
 	let selectionMap = new Map({});
 	let groupSize = 0;
 	const groupData = guestNumbers.find(item => item.type === 'GROUP');
@@ -126,7 +138,12 @@ const hydrateNonComboApplicationState = ({ json, lang, piid, callback }) => (
 	return Promise.all([
 		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
 		dispatch(
-			fetchPricing({ productId: id, lang, inventoryDateLimit: false }),
+			fetchPricing({
+				productId: id,
+				lang,
+				inventoryDateLimit: false,
+				variantId: selectedVariantId,
+			}),
 		),
 		dispatch(fetchCities()),
 	])
@@ -141,16 +158,24 @@ const hydrateNonComboApplicationState = ({ json, lang, piid, callback }) => (
 			);
 			dispatch(changePage(PAGE_TYPE.BOOKING));
 			dispatch(setBookingLang({ id, lang }));
-			dispatch(setBookingDate({ id, date }));
-			dispatch(setBookingTime({ id, time }));
-			dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
-			dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
+			dispatch(setBookingDate({ id, date }, false));
+			dispatch(setBookingTime({ id, time }, false));
 			dispatch(
-				setBookingPeople({
-					id,
-					pricing: getPricing(getState(), id),
-					people,
-				}),
+				setBookingVariantId(
+					{ id, variantId: Number(variantId) },
+					false,
+				),
+			);
+			dispatch(setBookingTourId({ id, tourId: Number(tourId) }, false));
+			dispatch(
+				setBookingPeople(
+					{
+						id,
+						pricing: getPricing(getState(), id),
+						people,
+					},
+					false,
+				),
 			);
 			dispatch(setUserFieldValues({ id, userFieldValues }));
 			dispatch(setBookingSeatMap({ id, seatMapInfo }));
@@ -165,10 +190,13 @@ const hydrateNonComboApplicationState = ({ json, lang, piid, callback }) => (
 		});
 };
 
-const hydrateComboApplicationState = ({ json, lang, piid, callback }) => (
-	dispatch,
-	getState,
-) => {
+const hydrateComboApplicationState = ({
+	json,
+	lang,
+	piid,
+	callback,
+	bookingId,
+}) => (dispatch, getState) => {
 	const {
 		bookings,
 		pricePayableClientCurrencyCode: clientCurrencyCode,
@@ -176,6 +204,13 @@ const hydrateComboApplicationState = ({ json, lang, piid, callback }) => (
 		coupon,
 	} = json;
 	const { tourGroupId: id, variantId } = bookings[0];
+	let selectedVariantId;
+	if (bookingId) {
+		const selectedBooking = bookings.find(
+			({ id }) => Number(id) === Number(bookingId),
+		);
+		selectedVariantId = selectedBooking?.variantId;
+	}
 	const couponCode = coupon ? coupon.code : null;
 	write('appliedCouponCode', couponCode);
 	const itineraryDetails = {
@@ -190,7 +225,12 @@ const hydrateComboApplicationState = ({ json, lang, piid, callback }) => (
 	return Promise.all([
 		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
 		dispatch(
-			fetchPricing({ productId: id, lang, inventoryDateLimit: false }),
+			fetchPricing({
+				productId: id,
+				lang,
+				inventoryDateLimit: false,
+				variantId: selectedVariantId,
+			}),
 		),
 		dispatch(fetchCities()),
 	])
@@ -261,8 +301,8 @@ const hydrateComboApplicationState = ({ json, lang, piid, callback }) => (
 					gifteeEmailAddress,
 				};
 
-				dispatch(setTourDate({ id, date, tourId }));
-				dispatch(setTourTime({ id, time, tourId }));
+				dispatch(setTourDate({ id, date, tourId }, false));
+				dispatch(setTourTime({ id, time, tourId }, false));
 				dispatch(
 					setTourSlot({
 						id,
@@ -272,12 +312,15 @@ const hydrateComboApplicationState = ({ json, lang, piid, callback }) => (
 					}),
 				);
 				dispatch(
-					setTourPeople({
-						id,
-						tourId,
-						pricing,
-						people,
-					}),
+					setTourPeople(
+						{
+							id,
+							tourId,
+							pricing,
+							people,
+						},
+						false,
+					),
 				);
 				dispatch(
 					setTourUserFieldValues({ id, tourId, userFieldValues }),
@@ -309,8 +352,14 @@ const handleDataFetchError = err => dispatch => {
  * @param lang - Client Language
  * @param piid - Public Itinerary Id
  * @param callback - On Success Callback
+ * @param bookingId - Calls pricing API with the variantId filter corresponding to the bookingId passed (Optional)
  */
-export const fetchItineraryDetails = (lang, piid, callback) => dispatch => {
+export const fetchItineraryDetails = (
+	lang,
+	piid,
+	callback,
+	bookingId,
+) => dispatch => {
 	dispatch(incrementAPICount());
 	return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
 		.then(response => response.json())
@@ -321,8 +370,45 @@ export const fetchItineraryDetails = (lang, piid, callback) => dispatch => {
 				? hydrateComboApplicationState
 				: hydrateNonComboApplicationState;
 			return dispatch(
-				hydrateApplicationState({ json, lang, piid, callback }),
+				hydrateApplicationState({
+					json,
+					lang,
+					piid,
+					callback,
+					bookingId,
+				}),
 			);
 		})
 		.catch(err => dispatch(handleDataFetchError(err)));
+};
+
+export const confirmAlternateSlot = ({
+	bookingId,
+	token,
+	piid,
+	date,
+	time,
+	successCallback,
+	failureCallback,
+}) => () => {
+	const requestData = getPatchRequest({
+		piid,
+		inventoryDate: date,
+		inventoryTime: time,
+	});
+
+	return fetch(
+		`${getApiBaseUrl()}/api/v5/booking/${bookingId}?token=${token}`,
+		requestData,
+	)
+		.then(() => {
+			if (successCallback) successCallback();
+		})
+		.catch(err => {
+			if (err) {
+				error(err);
+				notify.showNetworkError(err);
+			}
+			if (failureCallback) failureCallback();
+		});
 };

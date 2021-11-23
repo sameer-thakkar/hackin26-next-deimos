@@ -357,11 +357,16 @@ class HeaderElements extends React.Component {
 		}
 	}
 
+	hideOnBookingFlow = (currentPage, location) =>
+		currentPage === PAGE_TYPE.BOOKING &&
+		!doesCurrentRouteIncludeString('confirmation', location) &&
+		!doesCurrentRouteIncludeString('choose-alternative', location);
+
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 		return (
-			(currentPage === PAGE_TYPE.BOOKING &&
-				!doesCurrentRouteIncludeString('confirmation', location)) ||
+			this.hideOnBookingFlow(currentPage, location) ||
+			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString('save', location) ||

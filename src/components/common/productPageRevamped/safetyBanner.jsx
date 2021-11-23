@@ -174,12 +174,14 @@ const SafeBanner = ({
 	countryCode,
 	cityCode,
 }) => {
-	const { TEXT: description, CTA_URL: safetyCtaURL } =
-		getSafetyBannerDescription({
-			countryCode,
-			type,
-			cityCode,
-		});
+	const {
+		TEXT: description,
+		CTA_URL: safetyCtaURL,
+	} = getSafetyBannerDescription({
+		countryCode,
+		type,
+		cityCode,
+	});
 	const heading = getSafetyBannerHeading(countryCode);
 
 	return (

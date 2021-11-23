@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';

@@ -308,6 +308,7 @@ class TimeList extends React.Component {
 		onTimeChange: PropTypes.func,
 		product: PropTypes.object,
 		isDigitalExperienceCity: PropTypes.bool,
+		disableScroll: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -343,6 +344,7 @@ class TimeList extends React.Component {
 		const {
 			booking: { selectedDate, selectedTourId },
 			pricing,
+			disableScroll,
 		} = this.props;
 		const { inventoryStructure, tours } = pricing;
 
@@ -350,7 +352,7 @@ class TimeList extends React.Component {
 		if (!isSingleTour && !selectedTourId) {
 			return;
 		}
-		this.scrollToCenter();
+		if (!disableScroll) this.scrollToCenter();
 		const firstTour = tours?.first();
 		const tourId = isSingleTour
 			? String(firstTour.get('id'))
@@ -381,7 +383,7 @@ class TimeList extends React.Component {
 	};
 
 	componentWillUpdate(nextProps) {
-		const { booking: thisBooking } = this.props;
+		const { booking: thisBooking, disableScroll } = this.props;
 		const { booking: prevBooking } = nextProps;
 		const {
 			selectedDate: thisSelectedDate,
@@ -395,7 +397,7 @@ class TimeList extends React.Component {
 			thisSelectedDate !== prevSelectedDate ||
 			thisSelectedTourId !== prevSelectedTourId;
 		if (shouldUpdate) {
-			this.scrollToCenter();
+			if (!disableScroll) this.scrollToCenter();
 			this.computeTimeInventoryMap(nextProps);
 			this.selectFirstAvailableTimeSlot();
 		}

@@ -46,7 +46,7 @@ class Modal extends React.Component {
 			onRequestClose,
 			children,
 			preserveContent,
-			dimensionsStyle
+			dimensionsStyle,
 		} = this.props;
 		return preserveContent || open ? (
 			<div

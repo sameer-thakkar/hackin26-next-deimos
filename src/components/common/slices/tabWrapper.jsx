@@ -129,7 +129,7 @@ const TabWrapper = props => {
 	} = props;
 	const isAmp = useAmp();
 	const defaultTab = slices.findIndex(
-		slice => slice.primary.is_default == 'Yes',
+		slice => slice.primary.is_default === 'Yes',
 	);
 	let modifiedSlices = slices.map((slice, index) => {
 		return { ...slice, index };

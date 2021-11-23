@@ -183,7 +183,7 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{(() => {
 						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
-							if (this.props.deviceType == DEVICE_TYPE.MOBILE)
+							if (this.props.deviceType === DEVICE_TYPE.MOBILE)
 								return (
 									<link
 										rel='stylesheet'

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import TourSchedule from './tourSchedule';
@@ -21,7 +21,6 @@ import {
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
-import { VARIANTS } from 'Constants/experiments';
 import PlatformUtils from 'Utils/platformUtils';
 import useWindowSize from 'Hooks/useWindowSize';
 

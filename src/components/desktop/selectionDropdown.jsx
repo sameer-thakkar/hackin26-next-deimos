@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ChevronDownSvg } from 'Assets/svg/product';
 import { TickSvg } from 'Assets/svg/checkout';
 import { strings } from 'Constants/strings';

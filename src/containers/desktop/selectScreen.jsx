@@ -58,15 +58,19 @@ const Section = styled.div`
 	display: grid;
 	grid-row-gap: 3.2rem;
 	max-width: 79.3rem;
+
 	&.hidden-element {
 		display: none;
 	}
+
 	&:empty {
 		display: none;
 	}
+
 	@media (min-width: 1024px) and (max-width: 1280px) {
 		max-width: 99.125rem;
 	}
+
 	@media (min-width: 1280px) and (max-width: 1400px) {
 		max-width: 88.11rem;
 	}
@@ -98,17 +102,21 @@ const Pill = styled.div`
 	column-gap: 0.4rem;
 	background: ${colors.JOY_MUSTARD_LIGHT};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+
 	&.nudge {
 		animation: nudge alternate 50ms 3.5;
 	}
+
 	svg {
 		height: 1.2rem;
 		width: 1.2rem;
 	}
+
 	@keyframes nudge {
 		from {
 			transform: translateX(-5%);
 		}
+
 		to {
 			transform: translateX(5%);
 		}
@@ -126,28 +134,35 @@ const InfoBanner = styled.div`
 	padding: 1.2rem;
 	padding-right: 1.4rem;
 	border-radius: 0.4rem;
+
 	svg {
 		height: 2rem;
 		width: 2rem;
+
 		path {
 			stroke: ${colors.JOY_MUSTARD_3};
 		}
 	}
+
 	svg.close-icon {
 		cursor: pointer;
 		height: 1.6rem;
 		width: 1.6rem;
+
 		path {
 			stroke: ${colors.GREY_DS.G2};
 		}
 	}
+
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+
 		b {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 		}
 	}
 `;
+
 const SelectScreen = ({
 	id,
 	product,

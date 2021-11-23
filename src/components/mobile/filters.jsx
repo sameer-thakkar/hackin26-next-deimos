@@ -114,13 +114,16 @@ const FiltersSection = props => {
 		onApply,
 		lang,
 	} = props;
-	if (!metaData) return null;
-	const query = getQueryObject({
-		search: pageSortingParams,
-	});
+
 	const [filters, setFilters] = React.useState(
 		getFilters(location) || new Map(),
 	);
+
+	if (!metaData) return null;
+
+	const query = getQueryObject({
+		search: pageSortingParams,
+	});
 	const onTimeFiltersChanged = filterTimesSet => {
 		if (filterTimesSet.size === 0) {
 			const newFilters = filters.delete('filter-times[]');

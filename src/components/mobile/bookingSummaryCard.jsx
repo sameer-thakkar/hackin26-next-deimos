@@ -98,7 +98,6 @@ import {
 } from 'Utils/dateUtils';
 import {
 	CalendarIconMin,
-	CheckIconSvg,
 	GreenCheck,
 	RatingStarMin,
 	SavedMoneySvg,

@@ -29,7 +29,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { floorPrice, formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Actions */
@@ -41,7 +41,6 @@ import {
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { VARIANTS } from 'Constants/experiments';
 import { BOOKING_FLOW_STAGE, TOUR_FLOW_TYPE } from 'Constants/constants';
 
 /* Assets */
@@ -220,6 +219,7 @@ class HorizontalDateList extends React.PureComponent {
 		onClose: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
 		cookies: PropTypes.object,
+		hidePrice: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -354,7 +354,7 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	getDateBlocks = () => {
-		const { selectedDate, pricing } = this.props;
+		const { selectedDate, pricing, hidePrice } = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay.toArray();
 		const { inventoryMap, priceProfileMap, currency } = pricing;
@@ -403,6 +403,7 @@ class HorizontalDateList extends React.PureComponent {
 					onClick={() => this.onDateBlockClick(dateStr)}
 					isHighlighted={selectedDate === dateStr}
 					price={priceAsString}
+					hidePrice={hidePrice}
 				/>,
 			);
 		});
@@ -524,7 +525,8 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	render() {
-		const { pricing, id, isCalendarOpen, onClose } = this.props;
+		const { pricing, id, isCalendarOpen, onClose, hidePrice } = this.props;
+
 		if (!pricing) return null;
 
 		return (
@@ -551,6 +553,7 @@ class HorizontalDateList extends React.PureComponent {
 							'more-dates-button-wrapper',
 							'more-dates-button-text',
 						]}
+						hidePrice={hidePrice}
 					/>
 				</Conditional>
 			</DateListWrapper>

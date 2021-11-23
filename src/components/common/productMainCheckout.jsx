@@ -403,27 +403,6 @@ export class ProductMainCheckout extends React.Component {
 		};
 	};
 
-	getCheckoutSurveyModal() {
-		return (
-			<SurveyModal
-				onClose={() => this.onSkipCheckoutSurvey()}
-				onSubmit={() => this.onSubmitCheckoutSurvey()}
-				isOpen={this.state.exitSurveyVisible}
-				choiceList={[
-					'I found a better deal.',
-					'I was just looking around.',
-					"I didn't get enough information about the experience",
-					'The booking process is too long and confusing',
-					"Your site didn't seem trustworthy/legitimate ",
-					"It's something else ...",
-				]}
-				title='Oh Snap!'
-				subtitle='Did we screw up? Please tell us where. '
-				surveyName={SURVEY.CHECKOUT_EXIT}
-			/>
-		);
-	}
-
 	getBreakupInfo() {
 		const { booking } = this.props;
 		if (!booking) return;

@@ -1,4 +1,4 @@
-const UNKNOWN = 'Unknown error occurred. Try again in some time.';
+export const UNKNOWN = 'An unknown error occurred';
 const REQUEST_TIMED_OUT = 'Request took too long. Try again in some time.';
 
 const makeError = (response, message, code = null) => {

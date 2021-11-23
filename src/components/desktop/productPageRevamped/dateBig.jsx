@@ -8,6 +8,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { formatPrice } from 'Utils/gen';
 import TYPE_LABELS from 'Static/typography/labels';
+import Conditional from 'Components/common/conditional';
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.4rem;
@@ -101,6 +102,7 @@ class DateBig extends React.Component {
 		isSeatMap: PropTypes.bool,
 		fullDate: PropTypes.string,
 		selectedDate: PropTypes.string,
+		hidePrice: PropTypes.bool,
 	};
 
 	onClick = () => {
@@ -147,6 +149,7 @@ class DateBig extends React.Component {
 			isSeatMap,
 			selectedDate,
 			fullDate,
+			hidePrice,
 		} = this.props;
 		const selected = fullDate === selectedDate;
 		return isEmpty ? (
@@ -162,7 +165,7 @@ class DateBig extends React.Component {
 				<div className='date-label'>
 					<LSpan>{dateAsString}</LSpan>
 				</div>
-				{this.getPriceDiv()}
+				<Conditional if={!hidePrice}>{this.getPriceDiv()}</Conditional>
 			</DateBigWrapper>
 		);
 	}

@@ -8,6 +8,15 @@ import Router, { withRouter } from 'next/router';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+/* Constants */
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { getSandboxID } from 'Utils/stateUtils';
+import withCookies from 'HOC/withCookies';
+
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
@@ -119,15 +128,6 @@ const SelectPaxScreenMobile = dynamic(
 		loading: PageLoader,
 	},
 );
-
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
-/* Constants */
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
-import { getSandboxID } from 'Utils/stateUtils';
-import withCookies from 'HOC/withCookies';
 
 const BookingFlowRouteScreen = props => {
 	const {

@@ -46,6 +46,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
+
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
 		product: PropTypes.object,
@@ -135,8 +136,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			checkoutStarted,
 			paymentMethod,
 		} = this.state;
-		const { booking: prevBooking, paymentCard: prevPaymentCard } =
-			prevProps;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+		} = prevProps;
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -161,8 +164,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					value: getRetailPriceInUSD(breakup),
 				});
 
-				const headoutDiscountPercentage =
-					getHeadoutDiscountPercentage(booking);
+				const headoutDiscountPercentage = getHeadoutDiscountPercentage(
+					booking,
+				);
 
 				sendVariableToDataLayer({
 					name: 'headoutDiscountPercentage',

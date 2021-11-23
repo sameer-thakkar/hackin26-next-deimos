@@ -18,7 +18,7 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { floorPrice, formatPrice } from 'Utils/gen';
+import { floorPrice } from 'Utils/gen';
 import DateBig, {
 	DateBigWrapper,
 } from 'Components/desktop/productPageRevamped/dateBig';
@@ -325,6 +325,7 @@ const BookingCalendarPopup = ({
 	trackDateSelected,
 	onTourChange,
 	onVariantChange,
+	hidePrice,
 	isSvgCalendar = false,
 }) => {
 	const selfRef = React.useRef(null);
@@ -460,6 +461,7 @@ const BookingCalendarPopup = ({
 					fullDate={fullDateAsString}
 					selectedDate={selectedDateAsString}
 					isMinPriceDate={isMinPriceDate}
+					hidePrice={hidePrice}
 				/>
 			);
 		},

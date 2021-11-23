@@ -45,7 +45,6 @@ import PageLoader from 'Components/common/pageLoader';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
-import UserStories from './userStories';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -723,7 +722,6 @@ class ProductPageElements extends ProductPageBase {
 								images={vendorSanitaryImages}
 							/>
 						</Conditional>
-						<UserStories productId={id} mode='PRODUCT_PAGE' />
 						{highlights ? (
 							<ReadMoreBox height={1000}>
 								<HtmlSection

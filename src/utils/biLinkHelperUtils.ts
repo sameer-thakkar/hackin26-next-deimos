@@ -168,16 +168,14 @@ export const defaultBiLinkConfigObj = [
 	{
 		keyProp: 'background:url',
 		valueProp: '',
-		description:
-			'Background Image Url',
+		description: 'Background Image Url',
 		enabled: false,
 		type: 'input',
 	},
 	{
 		keyProp: 'background:color',
 		valueProp: '',
-		description:
-			'Background Color Hexcode(include # as well). eg #8000ff',
+		description: 'Background Color Hexcode(include # as well). eg #8000ff',
 		enabled: false,
 		type: 'input',
 	},
@@ -245,35 +243,41 @@ export const getMinifiedBiLinkObject = biLinkObj => {
 	let modifiedBiLink = {};
 	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
 		const keyPropArray = keyProp.split(':');
-		if (enabled){
-			const result = keyPropArray.reverse().reduce((res, key) => ({[key]: res}), valueProp);
+		if (enabled) {
+			const result = keyPropArray
+				.reverse()
+				.reduce((res, key) => ({ [key]: res }), valueProp);
 			modifiedBiLink = {
 				...modifiedBiLink,
-				...result
-			}
+				...result,
+			};
 		}
 	});
 	return modifiedBiLink;
 };
 
 const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {
-	let valueIfExists
-	for(let i = 0 ; i< keyPropArray.length; i++){
-		if(minifiedBiLink && !minifiedBiLink.hasOwnProperty(keyPropArray[i])){
+	let valueIfExists;
+	for (let i = 0; i < keyPropArray.length; i++) {
+		// eslint-disable-next-line no-prototype-builtins
+		if (minifiedBiLink && !minifiedBiLink.hasOwnProperty(keyPropArray[i])) {
 			return { isKeyExists: false, valueIfExists: '' };
 		}
 		valueIfExists = minifiedBiLink[keyPropArray[i]];
 		minifiedBiLink = minifiedBiLink[keyPropArray[i]];
 	}
-	return { isKeyExists: true, valueIfExists:valueIfExists };
-}
+	return { isKeyExists: true, valueIfExists: valueIfExists };
+};
 
 export const getExpandedBiLinkObject = minifiedBiLink => {
 	let expandedBiLinkObject = [...defaultBiLinkConfigObj];
 	expandedBiLinkObject.forEach(configObject => {
 		const { keyProp } = configObject;
 		const keyPropArray = keyProp.split(':');
-		let { isKeyExists, valueIfExists } = checkIfPropertyExists(keyPropArray, minifiedBiLink);
+		let { isKeyExists, valueIfExists } = checkIfPropertyExists(
+			keyPropArray,
+			minifiedBiLink,
+		);
 		if (isKeyExists) {
 			configObject.enabled = true;
 			configObject.valueProp = valueIfExists;

@@ -28,12 +28,12 @@ import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
+	getCategoryIdsByCityCode,
 	getCitiesMap,
 	getDiscoverableCityCodes,
 	getHost,
-	getCategoryIdsByCityCode,
-	isDigitalExperienceCity,
 	getNearByCityCodes,
+	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';

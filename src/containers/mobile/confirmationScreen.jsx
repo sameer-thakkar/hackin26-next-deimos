@@ -99,10 +99,10 @@ import {
 } from 'Utils/dateUtils';
 
 import {
-	PinIconSvg,
-	RightArrowIconSvg,
 	CalendarSvgNew,
 	PaxSvgNew,
+	PinIconSvg,
+	RightArrowIconSvg,
 } from 'Assets/svg/product';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 import { productStore, similarProductStore } from 'Reducers/product';

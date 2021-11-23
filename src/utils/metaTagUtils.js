@@ -9,14 +9,9 @@ import {
 	getApiString,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
-import { getProduct } from './stateUtils';
-import { getCollectionUrlAsPath } from './collectionsUtils';
 
 /* Components */
 import embedStructuredData from 'Components/common/embedStructuredData';
-
-/* Thunks */
-import { fetchProduct } from 'Thunks/product';
 
 export const getHrefLangTags = path => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -37,7 +32,7 @@ export const getHrefLangTags = path => {
 };
 
 export const getPaginatedPageAmpUrl = ({ search, href }) =>
-	search == '' ? `${href}?amp=1` : '';
+	search === '' ? `${href}?amp=1` : '';
 
 export const getSchemaMetaData = pathname => {
 	const org = {

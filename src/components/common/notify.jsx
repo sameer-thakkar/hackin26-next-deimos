@@ -6,6 +6,7 @@ import LSpan from './localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { WarningSvg, CloseIcon } from 'Assets/svg/checkout';
+import { UNKNOWN } from 'Utils/resolveResponse';
 
 const defaultTimeout = 8000; // ms
 // const animationDuration = 300; // ms
@@ -24,6 +25,10 @@ const ToastNotification = styled.div`
 		margin-left: 2rem;
 		cursor: pointer;
 		pointer-events: all;
+	}
+
+	span {
+		white-space: pre-wrap;
 	}
 `;
 
@@ -93,7 +98,8 @@ const showNetworkError = err => {
 	if (isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
 	sendAnalyticsEvent(err);
-	if (err.status) show(err.message, 'error');
+	if (err.status && err.message) show(err.message, 'error');
+	if (!err.message) show(UNKNOWN, 'error');
 };
 
 const showConfirmation = (msg, timeout) => {

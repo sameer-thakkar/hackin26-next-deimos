@@ -10,7 +10,6 @@ import {
 	getBooking,
 	getCitiesMap,
 	getCurrentCityTimeZone,
-	getCurrentCountryCode,
 	getDomainLogoConfig,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,

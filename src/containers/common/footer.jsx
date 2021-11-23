@@ -1,9 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import styled from 'styled-components';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
+import { getFontDetailsByLabel, tokens } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -26,19 +28,16 @@ import {
 	getHost,
 	getUserLandingUrl,
 } from 'Utils/stateUtils';
-import Logo from './logo';
+import Logo from 'Containers/common/logo';
 import SocialMedia from 'Components/common/socialMedia';
 import {
-	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import styled from 'styled-components';
 import TYPE_LABELS from 'Static/typography/labels';
-import { tokens, getFontDetailsByLabel } from '@headout/aer';
 
 const breakpoint = 700;
 

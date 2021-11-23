@@ -98,7 +98,7 @@ const CategoryContainer = styled.div`
 
 const CategoryNamesSection = ({ category, selectedCategoryId }) => {
 	const { name, as, isCategory, id } = category;
-	const isSelectedCategory = selectedCategoryId == id;
+	const isSelectedCategory = selectedCategoryId === id;
 	const categoryClassName = classNames({
 		'category-filters-link': true,
 		selected: isSelectedCategory,
@@ -141,10 +141,6 @@ const FiltersSection = props => {
 		pageType,
 		lang,
 	} = props;
-	if (!metaData) return <FilterSection style={{ width: '28.2em' }} />;
-	const query = getQueryObject({
-		search: pageSortingParams,
-	});
 	let highlightedCategoryId;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
@@ -157,10 +153,16 @@ const FiltersSection = props => {
 			highlightedCategoryId = ALL_COLLECTIONS;
 			break;
 	}
+
 	const [selectedCategoryId] = React.useState(highlightedCategoryId);
 	const [filters, setFilters] = React.useState(
 		getFilters(location) || new Map(),
 	);
+
+	const query = getQueryObject({
+		search: pageSortingParams,
+	});
+
 	React.useEffect(() => {
 		const newQuery = getStringifiedQueryFromObject(
 			Object.assign({}, filters.toJS()),
@@ -176,7 +178,9 @@ const FiltersSection = props => {
 			left: 0,
 			behavior: 'smooth',
 		});
-	}, [filters]);
+	}, [categoryId, cityCode, filters, onFetchProductList]);
+
+	if (!metaData) return <FilterSection style={{ width: '28.2em' }} />;
 
 	const onTimeFiltersChanged = filterTimesSet => {
 		if (filterTimesSet.size === 0) {

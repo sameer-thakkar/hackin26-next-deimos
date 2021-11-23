@@ -27,10 +27,10 @@ import {
 	getAvailableProductIds,
 	getCategoryIdsByCityCode,
 	getCitiesMap,
+	getCurrentCountryCode,
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
-	getCurrentCountryCode,
 } from 'Utils/stateUtils';
 import {
 	getExitIntentConfiguration,
@@ -67,10 +67,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 
 /* Styled Components */
 const SpaceBlock = styled.div`

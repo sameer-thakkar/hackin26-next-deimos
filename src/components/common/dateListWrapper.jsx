@@ -1,7 +1,5 @@
 /* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 
 /* Components/Containers */
@@ -9,15 +7,15 @@ import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
 
 /* Utilities */
-import { getPricing } from 'Utils/stateUtils';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 
-const DateListWrapperElem = ({
+const DateListWrapper = ({
 	id,
-	isComparisonTable,
 	lang,
-	comparisonTableProductInfo,
 	pricing,
+	isComparisonTable,
+	comparisonTableProductInfo,
+	hidePrice,
 }) => {
 	const [isCalendarOpen, toggleCalendar] = React.useState(false);
 	const { inventoryStructure } = pricing;
@@ -47,16 +45,11 @@ const DateListWrapperElem = ({
 					isComparisonTable={isComparisonTable}
 					lang={lang}
 					comparisonTableProductInfo={comparisonTableProductInfo}
+					hidePrice={hidePrice}
 				/>
 			)}
 		</div>
 	);
 };
-
-const mapStateToProps = (state, ownProps) => ({
-	pricing: getPricing(state, ownProps.id),
-});
-
-const DateListWrapper = connect(mapStateToProps)(DateListWrapperElem);
 
 export default DateListWrapper;

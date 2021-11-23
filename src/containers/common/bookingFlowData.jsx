@@ -42,8 +42,8 @@ import {
 	checkVariantIdValidity,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
-	hasValidPax,
 	getUpdatedPaxDetails,
+	hasValidPax,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';

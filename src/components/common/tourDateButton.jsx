@@ -11,9 +11,11 @@ import LSpan from './localizedTags/localizedSpan';
 
 const TourDateButtonContainer = styled.div`
 	background: none;
+
 	& > div {
 		margin-top: 0;
 	}
+
 	.month-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
@@ -34,9 +36,23 @@ const TourDateButton = ({
 	onClick,
 	price,
 	isSoldOut,
+	hidePrice,
 }) => {
 	const handleClick = () => {
 		if (isAvailable && onClick) onClick(id);
+	};
+
+	const getPriceFallbackString = () => {
+		switch (true) {
+			case hidePrice:
+				return null;
+			case isSoldOut:
+				return strings.CMN_SOLD_OUT?.toLocaleLowerCase();
+			case !isAvailable:
+				return '-';
+			default:
+				return null;
+		}
 	};
 
 	return (
@@ -50,14 +66,8 @@ const TourDateButton = ({
 				isSelected={isHighlighted}
 				isAvailable={isAvailable}
 				formattedDate={date.format('MMM D')}
-				price={price}
-				priceFallbackString={
-					isSoldOut
-						? strings.CMN_SOLD_OUT?.toLocaleLowerCase()
-						: !isAvailable
-						? '-'
-						: null
-				}
+				price={!hidePrice ? price : null}
+				priceFallbackString={getPriceFallbackString()}
 			/>
 		</TourDateButtonContainer>
 	);

@@ -5,9 +5,8 @@ import { connect } from 'react-redux';
 import {
 	Container,
 	ContainerItem,
-	Link,
-	TextBlock as Text,
 	getFontDetailsByLabel,
+	Link,
 } from '@headout/aer';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
@@ -77,8 +76,13 @@ const CheckoutHeader = styled.div`
 
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
-		const { currentCityCode, landingUrl, host, currentCity, lang } =
-			this.props;
+		const {
+			currentCityCode,
+			landingUrl,
+			host,
+			currentCity,
+			lang,
+		} = this.props;
 		if (landingUrl) {
 			return landingUrl;
 		}

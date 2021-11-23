@@ -32,7 +32,10 @@ import {
 } from 'Utils/dateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
-import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
+import {
+	filterSeatMapBySlot,
+	getSeatmapBookingDetails,
+} from 'Utils/seatmapUtils';
 import AMBooking from 'Models/AMBooking/booking';
 import AMBookingDetails from 'Models/AMBooking/bookingDetails';
 import AMPeopleProfile from 'Models/AMBooking/peopleProfile';
@@ -56,7 +59,6 @@ import PaymentDetails from 'Models/AMBooking/paymentDetails';
 import VariantBookingRequest from 'Models/AMBooking/variantBookingRequest';
 import BookingRequestDetails from 'Models/AMBooking/bookingRequestDetails';
 import CardDetails from 'Models/AMBooking/cardDetails';
-import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 
