@@ -223,7 +223,6 @@ const ChooseAlternativePage = ({
 		if (slotConfirmed) return;
 
 		let date, time;
-
 		if (isCombo) {
 			const [_tourId, tourSelections] = findTourEntry();
 			const { selectedTourDate, selectedTourTime } = tourSelections;
@@ -236,15 +235,19 @@ const ChooseAlternativePage = ({
 		}
 
 		if (date === originalDate && time === originalTime) {
-			notify.show(
-				strings.CHOOSE_ALTERNATIVE.INVALID_SLOT,
-				'success',
-				4000,
-			);
+			notify.show(strings.CHOOSE_ALTERNATIVE.INVALID_SLOT, 'error', 4000);
 			return;
 		}
 
 		time = getFirstAvailableTimeInTourDate(pricing, tourId, date, time);
+		const successCallback = () => {
+			notify.show(
+				strings.CHOOSE_ALTERNATIVE.SLOT_CHANGED,
+				'success',
+				4000,
+			);
+			redirectToConfirmationPage();
+		};
 
 		toggleConfirmationState(true);
 		confirmAlternateSlot({
@@ -253,7 +256,7 @@ const ChooseAlternativePage = ({
 			piid,
 			date,
 			time,
-			successCallback: redirectToConfirmationPage,
+			successCallback,
 			failureCallback: () => toggleConfirmationState(false),
 		});
 	};
