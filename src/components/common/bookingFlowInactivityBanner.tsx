@@ -45,6 +45,8 @@ const BookingFlowInactivityBanner = ({
 	}, [sandboxId, isCombo]);
 
 	useEffect(() => {
+		if (variant === VARIANTS.HIDE_INACTIVITY_BANNER) return;
+
 		const timerStartedAt = window.localStorage.getItem(timerKey);
 		const isTargetPage = ['select', 'checkout'].some(page =>
 			pageType.includes(page),
