@@ -37,17 +37,21 @@ const BookingFlowInactivityBanner = ({
 
 	const variant = React.useMemo(() => {
 		if (!sandboxId || isCombo) return VARIANTS.HIDE_INACTIVITY_BANNER;
+		if (pageType !== BOOKING_FLOW_STAGE.CHECKOUT) return;
 
 		return getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.TIME_URGENCY_EXPERIMENT,
 			sandboxId,
 		);
-	}, [sandboxId, isCombo]);
+	}, [sandboxId, isCombo, pageType]);
 
 	useEffect(() => {
-		if (variant === VARIANTS.HIDE_INACTIVITY_BANNER) return;
-
 		const timerStartedAt = window.localStorage.getItem(timerKey);
+		if (
+			!timerStartedAt &&
+			(!variant || variant === VARIANTS.HIDE_INACTIVITY_BANNER)
+		)
+			return;
 		const isTargetPage = ['select', 'checkout'].some(page =>
 			pageType.includes(page),
 		);
@@ -99,7 +103,7 @@ const BookingFlowInactivityBanner = ({
 		return () => {
 			clearInterval(intervalId);
 		};
-	}, [lastAction]);
+	}, [lastAction, variant]);
 
 	React.useEffect(() => {
 		if (showBanner) {

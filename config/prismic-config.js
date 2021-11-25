@@ -1,6 +1,6 @@
 import Prismic from 'prismic-javascript';
 
-export const apiEndpoint = 'https://mystique.prismic.io/api/v2';
+export const apiEndpoint = 'https://mystique.cdn.prismic.io/api/v2';
 export const accessToken = '';
 
 // -- Client method to query Prismic
