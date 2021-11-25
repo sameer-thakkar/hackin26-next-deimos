@@ -244,7 +244,7 @@ const ChooseAlternativePage = ({
 			notify.show(
 				strings.CHOOSE_ALTERNATIVE.SLOT_CHANGED,
 				'success',
-				4000,
+				8000,
 			);
 			redirectToConfirmationPage();
 		};
