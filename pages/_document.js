@@ -2,7 +2,11 @@ import React from 'react';
 import * as Sentry from '@sentry/nextjs';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
-import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
+import {
+	APP_DEEP_LINKS,
+	DEVICE_TYPE,
+	NEWRELIC_RUM_CONFIG,
+} from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getFBAppId,
@@ -12,7 +16,10 @@ import {
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
-import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
+import {
+	initializeNoScriptGTM,
+	newRelicPerformanceMonitoring,
+} from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
 import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
@@ -30,6 +37,7 @@ import {
 	isCriticalEnabledPath,
 } from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console
 	console.log({ unhandledRejection });
@@ -181,6 +189,11 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
+					{isProductionEnvironment()
+						? newRelicPerformanceMonitoring(
+								NEWRELIC_RUM_CONFIG.PRODUCTION,
+						  )
+						: null}
 					{(() => {
 						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
 							if (this.props.deviceType === DEVICE_TYPE.MOBILE)
