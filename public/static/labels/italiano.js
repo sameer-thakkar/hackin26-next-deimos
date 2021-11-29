@@ -415,10 +415,8 @@ export const IT = {
 	CP_RECEIVE_CASHBACK: 'Riceverai un Cashback di {0}',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: 'Questa esperienza include una ricompensa in Cashback',
-		line2:
-			'Il tuo Cashback verrà automaticamente accreditato sul tuo conto Headout e potrà essere utilizzato per qualsiasi prenotazione futura con Headout.',
-		line3:
-			'Ricorda che dovrai effettuare un accesso sul tuo account per riscattare il tuo Cashback.',
+		line2: 'Il tuo Cashback verrà automaticamente accreditato sul tuo conto Headout e potrà essere utilizzato per qualsiasi prenotazione futura con Headout.',
+		line3: 'Ricorda che dovrai effettuare un accesso sul tuo account per riscattare il tuo Cashback.',
 	},
 	CP_BILLABLE: {
 		CURRENCY:
@@ -734,8 +732,7 @@ export const IT = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Condividi Headout invitando i tuoi amici!',
-			TEXT:
-				'Dai Crediti Headout per il valore di 10 dollari a un conoscente e ti verranno accreditati 10 dollari nel tuo Wallet quando il tuo amico prenoterà con noi.',
+			TEXT: 'Dai Crediti Headout per il valore di 10 dollari a un conoscente e ti verranno accreditati 10 dollari nel tuo Wallet quando il tuo amico prenoterà con noi.',
 			INVITE_FRIENDS: 'Invita i tuoi amici',
 		},
 		HELP_SECTION: {
@@ -747,8 +744,7 @@ export const IT = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Crediti Totali',
-				NOTE:
-					'Hai zero crediti nel tuo Wallet. Acquistando esperienze con Headout otterrai crediti che verranno aggiunti direttamente al tuo Wallet.',
+				NOTE: 'Hai zero crediti nel tuo Wallet. Acquistando esperienze con Headout otterrai crediti che verranno aggiunti direttamente al tuo Wallet.',
 			},
 			INFO: {
 				TITLE: 'Come funzionano i Crediti Headout?',
@@ -838,10 +834,8 @@ export const IT = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'I biglietti per questa data sono quasi esauriti',
 		content: {
-			line1:
-				"A causa dell'elevata richiesta per questo evento, si prega di contattare il nostro contact center dedicato utilizzando le opzioni riportate di seguito",
-			line2:
-				'Il nostro team sarà in grado di confermare quali biglietti sono ancora disponibili e di prenotarli per te',
+			line1: "A causa dell'elevata richiesta per questo evento, si prega di contattare il nostro contact center dedicato utilizzando le opzioni riportate di seguito",
+			line2: 'Il nostro team sarà in grado di confermare quali biglietti sono ancora disponibili e di prenotarli per te',
 			line3: "Non c'è tempo di attesa se chiami direttamente",
 		},
 	},
@@ -1045,8 +1039,7 @@ export const IT = {
 			HEADING: "Verifica l'addebito supplementare",
 			FAIL_HEADING:
 				"Ci spiace, il dato dell'importo addebitato che è stato immesso non è corretto!",
-			TEXT:
-				"Inserisci l'importo esatto che è stato addebitato sulla tua carta.",
+			TEXT: "Inserisci l'importo esatto che è stato addebitato sulla tua carta.",
 			NOTE_TEXT:
 				"Per procedere con la verifica, ti preghiamo di indicare il costo addizionale che è stato addebitato sulla tua carta e non l'ammontare originale che hai pagato per l'esperienza.",
 			FAIL_TEXT:
@@ -1247,12 +1240,9 @@ export const IT = {
 		HEADING:
 			'Aggiornamenti sulle Chiusure delle Attrazioni Principali in Tutto il Mondo',
 		CONTENT: {
-			TOP:
-				'La pandemia di COVID-19 ha portato alla chiusura temporanea di molte attrazioni. Per questo motivo, Headout propone ai visitatori una lista aggiornata che riporta lo stato di chiusura e apertura al pubblico dei punti di interesse culturale più importanti del mondo.',
-			MIDDLE:
-				'La maggior parte di questi punti di interesse è CHIUSA al momento, ma Headout e i viaggiatori di tutto il mondo sono in trepidante attesa per il via libera alla loro nuova apertura al pubblico. Quando i governi decideranno di riaprire le attrazioni, Headout sarà a tua disposizione per prenotare le migliori esperienze in ogni località del globo.',
-			END:
-				'In attesa di buone notizie, ti invitiamo a prenderti cura della tua salute e della tua sicurezza.',
+			TOP: 'La pandemia di COVID-19 ha portato alla chiusura temporanea di molte attrazioni. Per questo motivo, Headout propone ai visitatori una lista aggiornata che riporta lo stato di chiusura e apertura al pubblico dei punti di interesse culturale più importanti del mondo.',
+			MIDDLE: 'La maggior parte di questi punti di interesse è CHIUSA al momento, ma Headout e i viaggiatori di tutto il mondo sono in trepidante attesa per il via libera alla loro nuova apertura al pubblico. Quando i governi decideranno di riaprire le attrazioni, Headout sarà a tua disposizione per prenotare le migliori esperienze in ogni località del globo.',
+			END: 'In attesa di buone notizie, ti invitiamo a prenderti cura della tua salute e della tua sicurezza.',
 		},
 		OPEN_IN_NEW_TAB: 'Apri in una nuova scheda',
 		LIVE: 'Aggiornamenti di Stato in Tempo Reale',
@@ -1260,8 +1250,7 @@ export const IT = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Stare sempre a casa ti annoia?',
-		DESC:
-			'Beh, smetti pure di sbuffare: abbiamo trovato la soluzione che ti permetterà di esplorare il mondo senza doverti alzare dal divano.',
+		DESC: 'Beh, smetti pure di sbuffare: abbiamo trovato la soluzione che ti permetterà di esplorare il mondo senza doverti alzare dal divano.',
 		CTA: 'PARTIAMO!',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1363,30 +1352,25 @@ export const IT = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'Cosa è Headout?',
-				ANSWER:
-					"Fare esperienze nel mondo in cui viviamo è un'esigenza fondamentale di ogni società che vuole raggiungere uno stato di felicità collettiva. Headout è una piattaforma che propone al pubblico un catalogo online di esperienze che permettono di divertirsi e di imparare nuove cose su ogni angolo del mondo.",
+				ANSWER: "Fare esperienze nel mondo in cui viviamo è un'esigenza fondamentale di ogni società che vuole raggiungere uno stato di felicità collettiva. Headout è una piattaforma che propone al pubblico un catalogo online di esperienze che permettono di divertirsi e di imparare nuove cose su ogni angolo del mondo.",
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'Come si riscattano e si utilizzano i Crediti?',
-				ANSWER:
-					"Al momento dell'acquisto dei crediti, riceverai un'e-mail con le istruzioni su come riscattarli. I Crediti verranno aggiunti immediatamente al tuo account e potranno essere utilizzati per acquistare esperienze per qualsiasi destinazione e in qualsiasi momento. Non viene applicata nessuna condizione.",
+				ANSWER: "Al momento dell'acquisto dei crediti, riceverai un'e-mail con le istruzioni su come riscattarli. I Crediti verranno aggiunti immediatamente al tuo account e potranno essere utilizzati per acquistare esperienze per qualsiasi destinazione e in qualsiasi momento. Non viene applicata nessuna condizione.",
 			},
 			SEND_AS_GIFT: {
 				QUESTION:
 					'Se decido di inviare i Crediti a qualcuno come regalo, come verranno consegnati?',
-				ANSWER:
-					"Se si seleziona l'opzione regalo, è possibile aggiungere il nome e l'indirizzo e-mail della persona a cui si desidera spedire i Crediti. Questa persona riceverà un'e-mail da Headout con i dettagli del regalo e le istruzioni su come utilizzarlo. Riceverai un'e-mail di conferma dell'acquisto e della consegna del regalo.",
+				ANSWER: "Se si seleziona l'opzione regalo, è possibile aggiungere il nome e l'indirizzo e-mail della persona a cui si desidera spedire i Crediti. Questa persona riceverà un'e-mail da Headout con i dettagli del regalo e le istruzioni su come utilizzarlo. Riceverai un'e-mail di conferma dell'acquisto e della consegna del regalo.",
 			},
 			EXPIRY: {
 				QUESTION:
 					"C'è un termine di tempo oltre il quale questi Crediti perdono validità?",
-				ANSWER:
-					'I Crediti non perdono mai la loro validità! Puoi riscattarli e utilizzarli quando preferisci',
+				ANSWER: 'I Crediti non perdono mai la loro validità! Puoi riscattarli e utilizzarli quando preferisci',
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: "Quali sono i termini e le condizioni d'uso?",
-				ANSWER:
-					"Non ci sono condizioni di utilizzo. L'unica cosa di cui tener conto è la seguente: ti sarà possibile riscattare i crediti solo a partire da 4 settimane dopo il loro acquisto.",
+				ANSWER: "Non ci sono condizioni di utilizzo. L'unica cosa di cui tener conto è la seguente: ti sarà possibile riscattare i crediti solo a partire da 4 settimane dopo il loro acquisto.",
 			},
 			CHAT: {
 				QUESTION: 'Dove posso trovare altre risposte alle mie domande?',
@@ -1437,38 +1421,30 @@ export const IT = {
 		IT_PREFIX: 'Avviso : ',
 		DESCRIPTION_CTA: 'Per saperne di più.',
 		IT_DESCRIPTION: {
-			TEXT:
-				'Dal 6 agosto 2021, tutti i visitatori dagli 11 anni in su dovranno presentare un Green Pass o un certificato EU COVID.',
+			TEXT: 'Dal 6 agosto 2021, tutti i visitatori dagli 11 anni in su dovranno presentare un Green Pass o un certificato EU COVID.',
 		},
 		EU_DESCRIPTION: {
-			TEXT:
-				'Dal 21 luglio 2021 tutti i visitatori dai 12 anni in su devono presentare un certificato EU COVID.',
+			TEXT: 'Dal 21 luglio 2021 tutti i visitatori dai 12 anni in su devono presentare un certificato EU COVID.',
 		},
 		AU_DESCRIPTION: {
-			TEXT:
-				"I visitatori dai 16 anni in su devono mostrare una prova di avvenuta vaccinazione COVID-19 o un'esenzione medica.",
+			TEXT: "I visitatori dai 16 anni in su devono mostrare una prova di avvenuta vaccinazione COVID-19 o un'esenzione medica.",
 		},
 		SG_DESCRIPTION: {
-			TEXT:
-				'Dal 13 ottobre 2021 solo i visitatori completamente vaccinati potranno entrare in gruppi di 2. Dovrai mostrare la prova dello stato di avvenuta vaccinazione, un risultato negativo recente del test antigenico COVID-19, e/o qualsiasi documentazione per lo stato di avvenuta guarigione prima di entrare.',
+			TEXT: "Dal 22 novembre 2021, solo le persone completamente vaccinate possono entrare in gruppi di 5. I bambini di età pari o inferiore ai 12 anni non sono soggetti ad alcun obbligo di vaccinazione, ma saranno contati nel gruppo di 5. L'operatore richiederà di mostrare prima di entrare la prova dello stato di vaccinazione, un risultato negativo recente del test COVID-19 e/o qualsiasi documentazione che certifica l'avvenuta guarigione.",
 		},
 		NL_DESCRIPTION: {
-			TEXT:
-				"I visitatori dai 13 anni in su devono presentarsi con un certificato COVID (copia digitale o stampata) che dimostri l'avvenuta vaccinazione oppure un risultato negativo del test antigenico o un documento che certifichi l'avvenuta guarigione da COVID-19. Indossare una maschera facciale è obbligatorio.",
+			TEXT: "I visitatori dai 13 anni in su devono presentarsi con un certificato COVID (copia digitale o stampata) che dimostri l'avvenuta vaccinazione oppure un risultato negativo del test antigenico o un documento che certifichi l'avvenuta guarigione da COVID-19. Indossare una maschera facciale è obbligatorio.",
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT:
-				"Si applica il regolamento 2G: potranno accedere solo gli ospiti completamente vaccinati o guariti e dotati di certificato comprovante lo stato di guarigione o avvenuta vaccinazione. Gli ospiti sotto i 18 anni o coloro che non possono essere vaccinati per motivi medici devono presentare all'ingresso un risultato negativo del test per COVID. Coloro che non possono essere vaccinati per ragioni mediche devono dimostrare all'ingresso la loro impossibilità di essere vaccinati per mezzo di un certificato medico.",
+			TEXT: "Si applica il regolamento 2G: potranno accedere solo gli ospiti completamente vaccinati o guariti e dotati di certificato comprovante lo stato di guarigione o avvenuta vaccinazione. Gli ospiti sotto i 18 anni o coloro che non possono essere vaccinati per motivi medici devono presentare all'ingresso un risultato negativo del test per COVID. Coloro che non possono essere vaccinati per ragioni mediche devono dimostrare all'ingresso la loro impossibilità di essere vaccinati per mezzo di un certificato medico.",
 		},
 		AT_DESCRIPTION: {
-			TEXT:
-				"Si applicano i regolamenti 2G: l'accesso agli alloggi, alle istituzioni culturali, ai ristoranti/bar e altri ritrovi pubblici è possibile solo se si esibisce la prova di completata vaccinazione o di guarigione da infezione pregressa. Mostrare un test Covid-19 dall'esito negativo non è più sufficiente.",
+			TEXT: "Si applicano i regolamenti 2G: l'accesso agli alloggi, alle istituzioni culturali, ai ristoranti/bar e altri ritrovi pubblici è possibile solo se si esibisce la prova di completata vaccinazione o di guarigione da infezione pregressa. Mostrare un test Covid-19 dall'esito negativo non è più sufficiente.",
 		},
 		GENERAL_DESCRIPTION: {
 			START: "Headout ha inaugurato l'iniziativa ",
 			MID: 'Esperienze Sicure',
-			END:
-				". Ogni esperienza contrassegnata da questo stemma è stata certificata per seguire i migliori standard di sicurezza in accordo con le linee guida dell'OMS.",
+			END: ". Ogni esperienza contrassegnata da questo stemma è stata certificata per seguire i migliori standard di sicurezza in accordo con le linee guida dell'OMS.",
 		},
 		CTA_TEXT: 'Sicurezza Verificata',
 		EXPERIENCE_DESCRIPTION:
@@ -1636,8 +1612,7 @@ export const IT = {
 		HEADOUT_DESCRIPTION: {
 			TITLE: 'Headout è prima di tutto',
 			PITCH_1: {
-				TEXT:
-					'Una piattaforma {0} utilizzata da oltre {1} persone ogni mese',
+				TEXT: 'Una piattaforma {0} utilizzata da oltre {1} persone ogni mese',
 				SPECIAL_TEXT_0: 'affidabile',
 				SPECIAL_TEXT_1: '100mila',
 			},

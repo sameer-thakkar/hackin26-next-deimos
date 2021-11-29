@@ -449,10 +449,8 @@ export const ES = {
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Recibirás {0} en créditos',
 	CP_CASHBACK_DESCRIPTION: {
-		line1:
-			'Al reservar esta experiencia, se te abonarán créditos a tu cuenta Headout con valor de',
-		line2:
-			'Los créditos serán agregados automáticamente a tu cuenta Headout y podrán ser utilizados para cualquier reserva futura con nosotros.',
+		line1: 'Al reservar esta experiencia, se te abonarán créditos a tu cuenta Headout con valor de',
+		line2: 'Los créditos serán agregados automáticamente a tu cuenta Headout y podrán ser utilizados para cualquier reserva futura con nosotros.',
 		line3: 'Debes iniciar sesión para hacer válida esta oferta.',
 	},
 	CP_BILLABLE: {
@@ -767,8 +765,7 @@ export const ES = {
 		},
 		INVITE_SECTION: {
 			TITLE: '¡Comparte e invita a tus amigos!',
-			TEXT:
-				'Al invitar a un amigo le regalas $10 de descuento en Headout y tú obtienes $10 de descuento cuando reserves con nosotros.',
+			TEXT: 'Al invitar a un amigo le regalas $10 de descuento en Headout y tú obtienes $10 de descuento cuando reserves con nosotros.',
 			INVITE_FRIENDS: 'Invitar amigos',
 		},
 		HELP_SECTION: {
@@ -780,8 +777,7 @@ export const ES = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de Créditos Headout',
-				NOTE:
-					'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
+				NOTE: 'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
 			},
 			INFO: {
 				TITLE: '¿Cómo funcionan los Créditos Headout?',
@@ -848,10 +844,8 @@ export const ES = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Las entradas para esta fecha están a punto de agotarse.',
 		content: {
-			line1:
-				'Debido a la alta demanda del evento, te ofrecemos ponerte en contacto con nuestro centro de reservas exclusivo utilizando las siguientes opciones',
-			line2:
-				'Nuestro equipo podrá confirmarte qué entradas se encuentran disponibles todavía y reservarlas para ti',
+			line1: 'Debido a la alta demanda del evento, te ofrecemos ponerte en contacto con nuestro centro de reservas exclusivo utilizando las siguientes opciones',
+			line2: 'Nuestro equipo podrá confirmarte qué entradas se encuentran disponibles todavía y reservarlas para ti',
 			line3: 'No hay tiempo de espera si nos contactas por teléfono',
 		},
 	},
@@ -1061,8 +1055,7 @@ export const ES = {
 			HEADING: 'Verifica el cargo adicional',
 			FAIL_HEADING:
 				'Ups, ¡el monto de verificación introducedo es incorrecto!',
-			TEXT:
-				'Por favor, introduce el monto exacto que se ha cargado en tu tarjeta.',
+			TEXT: 'Por favor, introduce el monto exacto que se ha cargado en tu tarjeta.',
 			NOTE_TEXT:
 				'Tienes que proporcionar el cargo adicional que se ha realizado en tu tarjeta para la verificación y no el pago original que has realizado para la experiencia',
 			FAIL_TEXT:
@@ -1261,10 +1254,8 @@ export const ES = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Actualización: atracciones más populares alrededor del mundo',
 		CONTENT: {
-			TOP:
-				'En medio de la pandemia de COVID-19, hemos creado una lista de todos los destinos más populares alrededor del mundo y su situación actual.',
-			MIDDLE:
-				'La mayoría de estas atracciones están actualmente CERRADAS, pero esperamos con ansias el día en que vuelvan a ABRIR sus puertas. Y cuando esto suceda, ¡Headout estará aquí para ayudarte a descubrir cada rincón mágico en el mundo!',
+			TOP: 'En medio de la pandemia de COVID-19, hemos creado una lista de todos los destinos más populares alrededor del mundo y su situación actual.',
+			MIDDLE: 'La mayoría de estas atracciones están actualmente CERRADAS, pero esperamos con ansias el día en que vuelvan a ABRIR sus puertas. Y cuando esto suceda, ¡Headout estará aquí para ayudarte a descubrir cada rincón mágico en el mundo!',
 			END: 'Por ahora, quédate en casa.',
 		},
 		OPEN_IN_NEW_TAB: 'Abrir en una nueva pestaña',
@@ -1273,8 +1264,7 @@ export const ES = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: '¿Aburrido en casa? ¡Te tenemos la solución!',
-		DESC:
-			'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
+		DESC: 'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
 		CTA: '¡VÁMONOS!',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1377,29 +1367,24 @@ export const ES = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: '¿Qué es Headout?',
-				ANSWER:
-					'Experimentar y conocer el mundo en el que vivimos es escencial para nuestra felicidad. Headout es una plataforma que ofrece experiencias en línea alrededor del mundo y nuestra misión es conectar experiencias de alta calidad, con personas de todo el mundo que buscan una aventura y una inspiración para ser felices.',
+				ANSWER: 'Experimentar y conocer el mundo en el que vivimos es escencial para nuestra felicidad. Headout es una plataforma que ofrece experiencias en línea alrededor del mundo y nuestra misión es conectar experiencias de alta calidad, con personas de todo el mundo que buscan una aventura y una inspiración para ser felices.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: '¿Cómo canjear o utilizar los Créditos Headout?',
-				ANSWER:
-					'Cuando compres tus Créditos, recibirás un correo electrónico con instrucciones específicas para canjearlos. Los Créditos se añadirán a tu cuenta inmediatamente y podrán ser utilizados para comprar cualquier experiencia en cualquier lugar y en cualquier momento. No se aplican condiciones.',
+				ANSWER: 'Cuando compres tus Créditos, recibirás un correo electrónico con instrucciones específicas para canjearlos. Los Créditos se añadirán a tu cuenta inmediatamente y podrán ser utilizados para comprar cualquier experiencia en cualquier lugar y en cualquier momento. No se aplican condiciones.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION:
 					'Si quiero enviar Créditos a alguien como regalo, ¿cómo se envían?',
-				ANSWER:
-					'Si seleccionas la opción de regalo, puedes agregar el nombre y el correo electrónico de la persona a la que quieres regalarlo. Ellos recibirán un correo electrónico de Headout con los detalles del regalo y las instrucciones específicas para usarlo. Tú recibirás un correo electrónico confirmando la compra y la entrega del regalo.',
+				ANSWER: 'Si seleccionas la opción de regalo, puedes agregar el nombre y el correo electrónico de la persona a la que quieres regalarlo. Ellos recibirán un correo electrónico de Headout con los detalles del regalo y las instrucciones específicas para usarlo. Tú recibirás un correo electrónico confirmando la compra y la entrega del regalo.',
 			},
 			EXPIRY: {
 				QUESTION: '¿Qué vigencia tienen los Créditos?',
-				ANSWER:
-					'¡Los Créditos Headout tienen una vigencia ilimitada! Los puedes redimir y usar en cualquier momento.',
+				ANSWER: '¡Los Créditos Headout tienen una vigencia ilimitada! Los puedes redimir y usar en cualquier momento.',
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: '¿Cuáles son los términos y condiciones?',
-				ANSWER:
-					'No hay ninguna condición. Lo único que debes tener en cuenta es que sólo puedes canjear tus créditos a partir de 4 semanas después de tu compra.',
+				ANSWER: 'No hay ninguna condición. Lo único que debes tener en cuenta es que sólo puedes canjear tus créditos a partir de 4 semanas después de tu compra.',
 			},
 			CHAT: {
 				QUESTION:
@@ -1498,26 +1483,22 @@ export const ES = {
 			PARAGRAPH: {
 				WORKING: {
 					QUESTION: '¿Qué significa la opción "Reserva Flexible"?',
-					ANSWER:
-						'En Headout te brindamos la posibilidad de reservar tus experiencias, atracciones y entradas para tus espectáculos favoritos sin tener que preocuparte por fijar una fecha y una hora. Ahora puedes comprar los productos elegibles en Headout.com y decidir si quieres visitar o disfrutar de la experiencia en cualquier fecha futura hasta el 31 de diciembre de 2021, según te resulte más conveniente. Además, todos los productos incluidos en esta opción tienen descuentos especiales. Una vez que estés listo para viajar y disfrutar de los productos que hayas comprado, puedes "usar" tu reserva eligiendo una fecha y hora específica a través de Headout.com.',
+					ANSWER: 'En Headout te brindamos la posibilidad de reservar tus experiencias, atracciones y entradas para tus espectáculos favoritos sin tener que preocuparte por fijar una fecha y una hora. Ahora puedes comprar los productos elegibles en Headout.com y decidir si quieres visitar o disfrutar de la experiencia en cualquier fecha futura hasta el 31 de diciembre de 2021, según te resulte más conveniente. Además, todos los productos incluidos en esta opción tienen descuentos especiales. Una vez que estés listo para viajar y disfrutar de los productos que hayas comprado, puedes "usar" tu reserva eligiendo una fecha y hora específica a través de Headout.com.',
 				},
 				DATE_TIME: {
 					QUESTION:
 						'¿Cómo puedo comprar o usar la opción de "Reserva Flexible" en Headout.com? ¿Qué productos son elegibles para una "Reserva Flexible"? ',
-					ANSWER:
-						'Para aquellos productos elegibles en Headout.com, puedes seleccionar la opción de "Reserva Flexible" directamente en el sitio web. No tienes que seleccionar la fecha y hora de la visita de inmediato, puedes elegir cualquier fecha y hora según tu conveniencia.',
+					ANSWER: 'Para aquellos productos elegibles en Headout.com, puedes seleccionar la opción de "Reserva Flexible" directamente en el sitio web. No tienes que seleccionar la fecha y hora de la visita de inmediato, puedes elegir cualquier fecha y hora según tu conveniencia.',
 				},
 				USAGE: {
 					QUESTION:
 						'¿Cuándo puedo usar la reserva que compré mediante la opción "Reserva Flexible"?',
-					ANSWER:
-						'Puedes usar tu reserva para cualquier fecha y hora después de 30 días contados a partir de la fecha de compra o después de la fecha de apertura del lugar, lo que suceda más tarde.',
+					ANSWER: 'Puedes usar tu reserva para cualquier fecha y hora después de 30 días contados a partir de la fecha de compra o después de la fecha de apertura del lugar, lo que suceda más tarde.',
 				},
 				CANCEL: {
 					QUESTION:
 						'¿Cuál es la política de cancelación de estas Reservas Flexibles?',
-					ANSWER:
-						'Las reservas realizadas mediante la opción "Reserva Flexible" no pueden ser modificadas ni canceladas.',
+					ANSWER: 'Las reservas realizadas mediante la opción "Reserva Flexible" no pueden ser modificadas ni canceladas.',
 				},
 			},
 			BULLETS_POINT: {
@@ -1548,8 +1529,7 @@ export const ES = {
 		},
 		LEARN_MORE: 'Conoce más',
 		CONFIRMATION_PAGE: {
-			BANNER:
-				'Te enviaremos por correo electrónico un link para seleccionar la fecha y hora que elijas dentro de los próximos 30 días o después de que el lugar abra al público.',
+			BANNER: 'Te enviaremos por correo electrónico un link para seleccionar la fecha y hora que elijas dentro de los próximos 30 días o después de que el lugar abra al público.',
 			NEXT_STEPS: 'Los siguientes pasos',
 			PITCH: {
 				LINK: {
@@ -1574,38 +1554,30 @@ export const ES = {
 		IT_PREFIX: 'Importante : ',
 		DESCRIPTION_CTA: 'Más información.',
 		IT_DESCRIPTION: {
-			TEXT:
-				'A partir del 6 de agosto de 2021, todos los visitantes mayores de 11 años deben presentar un pase verde o un certificado COVID de la UE.',
+			TEXT: 'A partir del 6 de agosto de 2021, todos los visitantes mayores de 11 años deben presentar un pase verde o un certificado COVID de la UE.',
 		},
 		EU_DESCRIPTION: {
-			TEXT:
-				'A partir del 21 de julio de 2021, todos los visitantes mayores de 12 años deben presentar un certificado COVID de la UE.',
+			TEXT: 'A partir del 21 de julio de 2021, todos los visitantes mayores de 12 años deben presentar un certificado COVID de la UE.',
 		},
 		AU_DESCRIPTION: {
-			TEXT:
-				'Los visitantes mayores de 16 años deben presentar una prueba de vacunación contra el COVID-19 o una exención médica.',
+			TEXT: 'Los visitantes mayores de 16 años deben presentar una prueba de vacunación contra el COVID-19 o una exención médica.',
 		},
 		SG_DESCRIPTION: {
-			TEXT:
-				'A partir del 13 de octubre de 2021, solo podrán entrar visitantes totalmente vacunados en grupos de 2. Tendrás que mostrar una prueba de vacunación, un resultado negativo reciente de la prueba COVID-19 y/o certificado de recuperación antes de la entrada.',
+			TEXT: 'A partir del 22 de noviembre de 2021, solo podrán entrar personas totalmente vacunadas en grupos de 5. Los niños de 12 años o menos no están sujetos a ningún estado de vacunación, pero se contarán en el grupo de 5. Antes de entrar, el operador te pedirá que presentes una prueba del estado de vacunación, un resultado negativo reciente de la prueba COVID-19 y/o cualquier documentación de recuperación.',
 		},
 		NL_DESCRIPTION: {
-			TEXT:
-				'Los visitantes mayores de 13 años deben presentar un certificado COVID (digital o impreso) que demuestre que han sido vacunados, o bien una prueba con un resultado negativo o prueba de recuperación reciente de COVID-19. Es obligatorio llevar una mascarilla facial.',
+			TEXT: 'Los visitantes mayores de 13 años deben presentar un certificado COVID (digital o impreso) que demuestre que han sido vacunados, o bien una prueba con un resultado negativo o prueba de recuperación reciente de COVID-19. Es obligatorio llevar una mascarilla facial.',
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT:
-				'Se aplican las normas "2G": solo se permitirá el acceso a los visitantes totalmente vacunados y a los visitantes con prueba de recuperación de la enfermedad. Las personas menores de 18 años o las que no puedan vacunarse por razones médicas deberán presentar a la entrada un resultado negativo de la prueba COVID. En el caso de las personas que no puedan vacunarse por motivos médicos, deberán también presentar a la entrada un certificado médico que demuestre su imposibilidad de vacunarse.',
+			TEXT: 'Se aplican las normas "2G": solo se permitirá el acceso a los visitantes totalmente vacunados y a los visitantes con prueba de recuperación de la enfermedad. Las personas menores de 18 años o las que no puedan vacunarse por razones médicas deberán presentar a la entrada un resultado negativo de la prueba COVID. En el caso de las personas que no puedan vacunarse por motivos médicos, deberán también presentar a la entrada un certificado médico que demuestre su imposibilidad de vacunarse.',
 		},
 		AT_DESCRIPTION: {
-			TEXT:
-				'Se aplican las normas ""2G"": el acceso al alojamiento, a las instituciones culturales y a los restaurantes/bares, entre otros, solo es posible con una prueba de vacunación completa o prueba de recuperación de la enfermedad. Una prueba COVID-19 negativa ya no es suficiente.',
+			TEXT: 'Se aplican las normas ""2G"": el acceso al alojamiento, a las instituciones culturales y a los restaurantes/bares, entre otros, solo es posible con una prueba de vacunación completa o prueba de recuperación de la enfermedad. Una prueba COVID-19 negativa ya no es suficiente.',
 		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout ha lanzado la campaña ',
 			MID: 'Experiencias Seguras',
-			END:
-				'. Nos hemos dado a la tarea de verificar que las experiencias con esta insignia siguen los estándares de seguridad más estrictos, según las directrices de la OMS.',
+			END: '. Nos hemos dado a la tarea de verificar que las experiencias con esta insignia siguen los estándares de seguridad más estrictos, según las directrices de la OMS.',
 		},
 		CTA_TEXT: 'Estándares de seguridad',
 		EXPERIENCE_DESCRIPTION:
@@ -1769,8 +1741,7 @@ export const ES = {
 		HEADOUT_DESCRIPTION: {
 			TITLE: 'Headout es:',
 			PITCH_1: {
-				TEXT:
-					'Una plataforma {0} utilizada por más de {1} personas al mes',
+				TEXT: 'Una plataforma {0} utilizada por más de {1} personas al mes',
 				SPECIAL_TEXT_0: 'segura y confiable',
 				SPECIAL_TEXT_1: '100 mil',
 			},
@@ -1779,8 +1750,7 @@ export const ES = {
 				SPECIAL_TEXT_0: 'divertirte',
 			},
 			PITCH_3: {
-				TEXT:
-					'El sitio donde los planes se hacen realidad, incluso en el {0}',
+				TEXT: 'El sitio donde los planes se hacen realidad, incluso en el {0}',
 				SPECIAL_TEXT_0: 'último minuto',
 			},
 			PITCH_4: {

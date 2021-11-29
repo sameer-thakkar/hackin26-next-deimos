@@ -430,8 +430,7 @@ export const PT = {
 	CP_RECEIVE_CASHBACK: 'Você vai receber {0} em cashback',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: 'Esta experiência vem com uma oferta de recompensa em cashback',
-		line2:
-			'O valor em cashback será automaticamente adicionado a sua conta Headout e poderá ser utilizado em sua próxima reserva com a Headout.',
+		line2: 'O valor em cashback será automaticamente adicionado a sua conta Headout e poderá ser utilizado em sua próxima reserva com a Headout.',
 		line3: 'Você deve estar logado para ter acesso a esta oferta.',
 	},
 	CP_BILLABLE: {
@@ -735,8 +734,7 @@ export const PT = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Compartilhe e convide seus amigos!',
-			TEXT:
-				'Ofereça $10 a amigos na Headout e receba $10 quando eles reservarem com a gente.',
+			TEXT: 'Ofereça $10 a amigos na Headout e receba $10 quando eles reservarem com a gente.',
 			INVITE_FRIENDS: 'Convide Amigos',
 		},
 		HELP_SECTION: {
@@ -748,8 +746,7 @@ export const PT = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de Créditos',
-				NOTE:
-					'Você não tem créditos ainda. Reserve experiências com a Headout e receba créditos. Simples assim.',
+				NOTE: 'Você não tem créditos ainda. Reserve experiências com a Headout e receba créditos. Simples assim.',
 			},
 			INFO: {
 				TITLE: 'Como funcionam os Créditos da Headout?',
@@ -815,10 +812,8 @@ export const PT = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Os ingressos para esta data estão quase esgotados',
 		content: {
-			line1:
-				'Devido à alta demanda para esta experiência, por favor, entre em contato com nosso atendimento utilizando as opções abaixo',
-			line2:
-				'Nossa dedicada equipe vai verificar quais ingressos ainda estão disponíveis e finalizar sua reserva',
+			line1: 'Devido à alta demanda para esta experiência, por favor, entre em contato com nosso atendimento utilizando as opções abaixo',
+			line2: 'Nossa dedicada equipe vai verificar quais ingressos ainda estão disponíveis e finalizar sua reserva',
 			line3: 'Não há tempo de espera nas ligações',
 		},
 	},
@@ -1020,8 +1015,7 @@ export const PT = {
 			HEADING: 'Verificar a cobrança adicional',
 			FAIL_HEADING:
 				'Lamentamos, mas o valor da cobrança adicional digitado não está correto!',
-			TEXT:
-				'Por favor, insira o valor exato que foi cobrado em seu cartão.',
+			TEXT: 'Por favor, insira o valor exato que foi cobrado em seu cartão.',
 			NOTE_TEXT:
 				'Você deve fornecer a cobrança adicional feita no seu cartão para a verificação e não o pagamento original que você fez pela experiência.',
 			FAIL_TEXT:
@@ -1218,10 +1212,8 @@ export const PT = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Status ao vivo: maiores atrações pelo mundo',
 		CONTENT: {
-			TOP:
-				'No meio da pandemia da COVID-19, estamos mantendo uma lista de todas as principais atrações culturais importantes do mundo e seu status atual.',
-			MIDDLE:
-				'A maioria destes marcos estão FECHADOS agora, porém mal podemos esperar o momento de mudança de seu status para ABERTO. Quando isso acontecer, pode apostar que a Headout estará pronta para ajudá-lo a viver as melhores experiências.',
+			TOP: 'No meio da pandemia da COVID-19, estamos mantendo uma lista de todas as principais atrações culturais importantes do mundo e seu status atual.',
+			MIDDLE: 'A maioria destes marcos estão FECHADOS agora, porém mal podemos esperar o momento de mudança de seu status para ABERTO. Quando isso acontecer, pode apostar que a Headout estará pronta para ajudá-lo a viver as melhores experiências.',
 			END: 'Até lá, cuide-se e mantenha-se saudável.',
 		},
 		OPEN_IN_NEW_TAB: 'Abrir em uma nova aba',
@@ -1230,8 +1222,7 @@ export const PT = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Entediado dentro de casa?',
-		DESC:
-			'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
+		DESC: 'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
 		CTA: 'VAMOS LÁ!',
 	},
 	FAQ: 'Perguntas frequentes',
@@ -1294,18 +1285,15 @@ export const PT = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'O que é a Headout?',
-				ANSWER:
-					'Aventurar-se no mundo em que vivemos é fundamental para a felicidade coletiva. Headout é uma plataforma de experiências online e nossa missão é desbloquear a felicidade do mundo, conectando experiências de alta qualidade com as pessoas e dando-lhes a oportunidade de se divertirem e se inspirarem.',
+				ANSWER: 'Aventurar-se no mundo em que vivemos é fundamental para a felicidade coletiva. Headout é uma plataforma de experiências online e nossa missão é desbloquear a felicidade do mundo, conectando experiências de alta qualidade com as pessoas e dando-lhes a oportunidade de se divertirem e se inspirarem.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'Como posso trocar ou usar os créditos?',
-				ANSWER:
-					'Ao adquirir os créditos, você receberá um e-mail com instruções de como trocá-los. Os créditos serão adicionados a sua conta imediatamente e podem ser usados na compra de qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
+				ANSWER: 'Ao adquirir os créditos, você receberá um e-mail com instruções de como trocá-los. Os créditos serão adicionados a sua conta imediatamente e podem ser usados na compra de qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION: 'Se quiser presentear alguém, como funciona o envio?',
-				ANSWER:
-					'Se selecionar a opção presente, você pode adicionar o nome e o e-mail da pessoa a quem quer presentear. A pessoa receberá, então, um e-mail da Headout com os detalhes do presente e instruções sobre como usar os créditos. E você receberá um e-mail confirmando a compra e a entrega do presente.',
+				ANSWER: 'Se selecionar a opção presente, você pode adicionar o nome e o e-mail da pessoa a quem quer presentear. A pessoa receberá, então, um e-mail da Headout com os detalhes do presente e instruções sobre como usar os créditos. E você receberá um e-mail confirmando a compra e a entrega do presente.',
 			},
 			EXPIRY: {
 				QUESTION: 'Os créditos têm data de validade?',
@@ -1313,8 +1301,7 @@ export const PT = {
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'Quais são os termos e condições?',
-				ANSWER:
-					'Não há termos e condições. A única coisa que deve considerar é que a troca dos créditos só pode ser feita após 4 semanas depois de adquirí-los.',
+				ANSWER: 'Não há termos e condições. A única coisa que deve considerar é que a troca dos créditos só pode ser feita após 4 semanas depois de adquirí-los.',
 			},
 			CHAT: {
 				QUESTION: 'Onde consigo mais informações?',
@@ -1411,25 +1398,21 @@ export const PT = {
 			PARAGRAPH: {
 				WORKING: {
 					QUESTION: 'O que é a opção "Reservar pra depois"?',
-					ANSWER:
-						'Headout agora permite a você o conforto de reservar suas experiências favoritas, atrações, ingressos de entretenimento sem se comprometer com a data e hora. Você pode adquirir os produtos elegíveis no site Headout.com e optar por fazer a visita ou realizar a experiência em qualquer data futura até 31 de dezembro de 2021, conforme sua conveniência. Todos os produtos sob esta opção estão com descontos especiais. Quando estiver pronto para viajar e experimentar os produtos adquiridos, você pode usar a reserva escolhendo uma data e horário específicos para a mesma através do site Headout.com.',
+					ANSWER: 'Headout agora permite a você o conforto de reservar suas experiências favoritas, atrações, ingressos de entretenimento sem se comprometer com a data e hora. Você pode adquirir os produtos elegíveis no site Headout.com e optar por fazer a visita ou realizar a experiência em qualquer data futura até 31 de dezembro de 2021, conforme sua conveniência. Todos os produtos sob esta opção estão com descontos especiais. Quando estiver pronto para viajar e experimentar os produtos adquiridos, você pode usar a reserva escolhendo uma data e horário específicos para a mesma através do site Headout.com.',
 				},
 				DATE_TIME: {
 					QUESTION:
 						'Como posso adquirir ou usar a opção "Reservar pra depois" no site Headout.com? Quais produtos estão elegíveis para essa opção? ',
-					ANSWER:
-						'Para produtos elegíveis no Headout.com, você pode escolher a opção de "Reservar para depois". Não é necessário selecionar a data e hora da visita imediatamente, você pode escolher qualquer hora e data de acordo com sua conveniência em uma data futura.',
+					ANSWER: 'Para produtos elegíveis no Headout.com, você pode escolher a opção de "Reservar para depois". Não é necessário selecionar a data e hora da visita imediatamente, você pode escolher qualquer hora e data de acordo com sua conveniência em uma data futura.',
 				},
 				USAGE: {
 					QUESTION: 'Quando posso usar a reserva adquirida?',
-					ANSWER:
-						'Você pode usar a reserva escolhendo a data e hora da sua visita a qualquer momento após 30 dias da data de compra, considerando também a data de reabertura do local.',
+					ANSWER: 'Você pode usar a reserva escolhendo a data e hora da sua visita a qualquer momento após 30 dias da data de compra, considerando também a data de reabertura do local.',
 				},
 				CANCEL: {
 					QUESTION:
 						'Qual é a política de cancelamento para essas reservas?',
-					ANSWER:
-						'Não é possível alterar ou cancelar as reservas feitas com essa opção.',
+					ANSWER: 'Não é possível alterar ou cancelar as reservas feitas com essa opção.',
 				},
 			},
 			BULLETS_POINT: {
@@ -1460,8 +1443,7 @@ export const PT = {
 		},
 		LEARN_MORE: 'Saiba mais',
 		CONFIRMATION_PAGE: {
-			BANNER:
-				'Enviaremos um link para o seu e-mail para selecionar uma data e hora nos próximos 30 dias ou após a abertura do local para os visitantes.',
+			BANNER: 'Enviaremos um link para o seu e-mail para selecionar uma data e hora nos próximos 30 dias ou após a abertura do local para os visitantes.',
 			NEXT_STEPS: 'Próximos passos',
 			PITCH: {
 				LINK: {
@@ -1534,38 +1516,30 @@ export const PT = {
 		IT_PREFIX: 'Atenção: ',
 		DESCRIPTION_CTA: 'Saiba mais.',
 		IT_DESCRIPTION: {
-			TEXT:
-				'A partir de 6 de agosto de 2021, todos os visitantes com 11 anos ou mais devem apresentar um Passe Verde ou um Certificado de COVID da UE.',
+			TEXT: 'A partir de 6 de agosto de 2021, todos os visitantes com 11 anos ou mais devem apresentar um Passe Verde ou um Certificado de COVID da UE.',
 		},
 		EU_DESCRIPTION: {
-			TEXT:
-				'A partir de 21 de julho de 2021, todos os visitantes a partir de 12 anos de idade devem apresentar um Certificado de COVID da UE.',
+			TEXT: 'A partir de 21 de julho de 2021, todos os visitantes a partir de 12 anos de idade devem apresentar um Certificado de COVID da UE.',
 		},
 		AU_DESCRIPTION: {
-			TEXT:
-				'Visitantes com idade igual ou superior a 16 anos devem apresentar prova de vacinação da COVID-19 ou isenção médica.',
+			TEXT: 'Visitantes com idade igual ou superior a 16 anos devem apresentar prova de vacinação da COVID-19 ou isenção médica.',
 		},
 		SG_DESCRIPTION: {
-			TEXT:
-				'A partir de 13 de outubro de 2021, somente visitantes totalmente vacinados poderão entrar em grupos de 2. Você terá que apresentar prova do status de vacinação, um resultado recente negativo de teste COVID-19 e/ou qualquer documentação de recuperação antes da entrada.',
+			TEXT: 'Seit dem 22. November 2021 können nur vollständig geimpfte Personen in Gruppen von 5 Personen eintreten. Für Kinder unter 12 Jahren ist kein Impfstatus erforderlich, sie werden jedoch in der 5er-Gruppe mitgezählt. Der Veranstalter verlangt vor dem Einlass einen Impf- oder Genesungsnachweis oder ein aktuelles negatives COVID-19-Testergebnis.',
 		},
 		NL_DESCRIPTION: {
-			TEXT:
-				'Visitantes com 13 anos ou mais devem ter (cópia digital ou impressa de) um Certificado COVID que confirme a vacinação, resultado negativo do teste, ou documento que comprove a recuperação da COVID-19. O uso de uma máscara facial é obrigatório.',
+			TEXT: 'Visitantes com 13 anos ou mais devem ter (cópia digital ou impressa de) um Certificado COVID que confirme a vacinação, resultado negativo do teste, ou documento que comprove a recuperação da COVID-19. O uso de uma máscara facial é obrigatório.',
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT:
-				'As normas 2G se aplicam: somente visitantes totalmente vacinados e recuperados com prova do mesmo terão acesso. Visitantes menores de 18 anos ou aqueles que não podem ser vacinados por razões médicas devem apresentar um resultado negativo de teste COVID na entrada. Aqueles que não podem ser vacinados por razões médicas também devem comprovar sua impossibilidade de serem vacinados por meio de um certificado médico na entrada.',
+			TEXT: 'As normas 2G se aplicam: somente visitantes totalmente vacinados e recuperados com prova do mesmo terão acesso. Visitantes menores de 18 anos ou aqueles que não podem ser vacinados por razões médicas devem apresentar um resultado negativo de teste COVID na entrada. Aqueles que não podem ser vacinados por razões médicas também devem comprovar sua impossibilidade de serem vacinados por meio de um certificado médico na entrada.',
 		},
 		AT_DESCRIPTION: {
-			TEXT:
-				'As normas 2G se aplicam: o acesso a acomodações, instituições culturais e restaurantes/bares, entre outros, só é possível com prova de vacinação total ou de infecção nos últimos 6 meses. Um teste Covid-19 negativo não é mais suficiente.',
+			TEXT: 'As normas 2G se aplicam: o acesso a acomodações, instituições culturais e restaurantes/bares, entre outros, só é possível com prova de vacinação total ou de infecção nos últimos 6 meses. Um teste Covid-19 negativo não é mais suficiente.',
 		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout apresenta ',
 			MID: 'Experiências Seguras',
-			END:
-				'. Qualquer experiência com este selo foi verificada e segue as melhores medidas de segurança de acordo com as diretrizes da OMS.',
+			END: '. Qualquer experiência com este selo foi verificada e segue as melhores medidas de segurança de acordo com as diretrizes da OMS.',
 		},
 		CTA_TEXT: 'Segurança verificada',
 		EXPERIENCE_DESCRIPTION:
@@ -1728,8 +1702,7 @@ export const PT = {
 				SPECIAL_TEXT_0: 'se divertir',
 			},
 			PITCH_3: {
-				TEXT:
-					'O lugar onde planos viram realidade, mesmo aqueles de {0}',
+				TEXT: 'O lugar onde planos viram realidade, mesmo aqueles de {0}',
 				SPECIAL_TEXT_0: 'última hora',
 			},
 			PITCH_4: {
