@@ -189,7 +189,7 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					{isProductionEnvironment()
+					{isProductionEnvironment() && !isAmp
 						? newRelicPerformanceMonitoring(
 								NEWRELIC_RUM_CONFIG.PRODUCTION,
 						  )
