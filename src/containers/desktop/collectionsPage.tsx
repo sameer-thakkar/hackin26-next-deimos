@@ -15,6 +15,8 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ComparisonTable from 'Containers/desktop/comparisonTable';
 import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import withCookies from 'HOC/withCookies';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
@@ -39,7 +41,11 @@ import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
+import {
+	COLLECTION_PAGE_SECTIONS,
+	COOKIE,
+	UserProfileTypes,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -108,10 +114,13 @@ const CollectionsPage = ({
 	onFetchCollectionsInfoById,
 	productListInfo,
 	helmetFunctions,
+	onMountDispatch,
+	cookies,
+	isFetching,
 }) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		paginationParams,
-	);
+	const [pageSortingParams, setPageSortingParams] =
+		React.useState(paginationParams);
+	const isAmp = useAmp();
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -125,24 +134,31 @@ const CollectionsPage = ({
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
+	const jsCookies = cookies?.toJS();
+	const isDistributionPartner =
+		jsCookies?.[COOKIE.USER_PROFILE_TYPE] ===
+		UserProfileTypes.DISTRIBUTION_PARTNER;
 	React.useEffect(() => {
+		const query = location?.query;
 		dispatch(changeCity({ cityCode }));
+
+		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
 	const SectionContainerClass = classNames({
 		'section-spacer': totalItems || isLoading,
 	});
+
+	if (isDistributionPartner && isFetching) {
+		return <PageLoader />;
+	}
+
 	return (
 		<>
 			<Head>
-				{!useAmp() && (
+				{!isAmp && (
 					<link
 						rel='amphtml'
 						href={getPaginatedPageAmpUrl(location)}
@@ -249,4 +265,7 @@ const CollectionsPage = ({
 	);
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(CollectionsPage);
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(withCookies(CollectionsPage));

@@ -957,6 +957,7 @@ export const EN = {
 		LEGAL: 'Legal',
 		FAQ_SHORT: 'FAQs',
 		MY_ACCOUNT: 'My Account',
+		PRICE_MARKUP: 'Price Markup',
 	},
 	// CVR Boosters
 	CVRB: {

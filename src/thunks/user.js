@@ -10,7 +10,7 @@ import {
 	requestUserDetails,
 } from 'Actions/user';
 import { COOKIE, CUSTOM_HEADER, LOGIN_TYPE, TIME } from 'Constants/constants';
-import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
 import { notify } from 'Components/common/notify';
@@ -22,14 +22,12 @@ import {
 } from 'Utils/fetchUtils';
 import { fetchUserWishlists } from './wishlist';
 import { ProfileType } from 'Models/user';
-import { getFirstName } from 'Utils/stringUtils';
 import {
 	identifyUser,
 	sendUserVariablesToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { strings } from 'Constants/strings';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
 	if (userProfileType === ProfileType.DISTRIBUTION_PARTNER) {
@@ -63,84 +61,84 @@ const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
 	});
 };
 
-export const fetchUserDetails = ({ req, onSuccess }) => (
-	dispatch,
-	getState,
-) => {
-	const allCookies = Cookies.get();
-	const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
-	if (!isSignedInCookie) return Promise.resolve();
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
-	dispatch(requestUserDetails(currencyCode));
-	const url = `${getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
-	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
-	const trackFailure = err =>
-		trackEvent({
-			eventName: 'Customer Details API Failed',
-			...(err?.message && { 'Error Message': err.message }),
-		});
-
-	return fetch(url, options)
-		.then(response => response.json())
-		.then(json => {
-			setUserProfileTypeCookie({
-				userProfileType: json.userProfileType,
+export const fetchUserDetails =
+	({ req, onSuccess }) =>
+	(dispatch, getState) => {
+		const allCookies = Cookies.get();
+		const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
+		if (!isSignedInCookie) return Promise.resolve();
+		const state = getState();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = currencyCode
+			? `?base-currency=${currencyCode}`
+			: '';
+		dispatch(requestUserDetails(currencyCode));
+		const url = `/api/v2/account/get/customer-details${currencyParam}`;
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const trackFailure = err =>
+			trackEvent({
+				eventName: 'Customer Details API Failed',
+				...(err?.message && { 'Error Message': err.message }),
 			});
-			if (json.customerId) {
-				dispatch(receiveUserDetails({ json }));
-			}
-			identifyUser({ email: json.email, attributes: json });
-			sendUserVariablesToDataLayer(json);
-			if (onSuccess) onSuccess();
-			return json;
-		})
-		.then(json => {
-			if (json.customerId) {
-				dispatch(fetchUserWishlists(json.customerId));
-			}
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			dispatch(handleLoginFailure());
-			error(err);
-			trackFailure(err);
-			notify.showNetworkError(err);
-		});
-};
 
-export const authenticateAffiliate = ({ creds }) => dispatch => {
-	dispatch(requestAffiliateDetails());
-	dispatch(incrementAPICount());
-
-	return fetch(
-		`${getApiBaseUrl()}/api/v2/account/auth/email`,
-		getPostRequest(creds),
-	)
-		.then(response => response.json())
-		.then(json => {
-			if (json.customerId) {
-				dispatch(decrementAPICount());
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
 				setUserProfileTypeCookie({
 					userProfileType: json.userProfileType,
 				});
-				setIsSignedInCookie({ isSignedIn: true });
-				dispatch(receiveUserDetails({ json }));
-				window.location = json.landingUrl || '/';
-			} else {
+				if (json.customerId) {
+					dispatch(receiveUserDetails({ json }));
+				}
+				identifyUser({ email: json.email, attributes: json });
+				sendUserVariablesToDataLayer(json);
+				if (onSuccess) onSuccess();
+				return json;
+			})
+			.then(json => {
+				if (json.customerId) {
+					dispatch(fetchUserWishlists(json.customerId));
+				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				dispatch(handleLoginFailure());
+				error(err);
+				trackFailure(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const authenticateAffiliate =
+	({ creds }) =>
+	dispatch => {
+		dispatch(requestAffiliateDetails());
+		dispatch(incrementAPICount());
+
+		return fetch(`/api/v2/account/auth/email`, getPostRequest(creds))
+			.then(response => response.json())
+			.then(json => {
+				if (json.customerId) {
+					dispatch(decrementAPICount());
+					setUserProfileTypeCookie({
+						userProfileType: json.userProfileType,
+					});
+					setIsSignedInCookie({ isSignedIn: true });
+					dispatch(receiveUserDetails({ json }));
+					window.location = json.landingUrl || '/';
+				} else {
+					dispatch(decrementAPICount());
+					const errorMsg =
+						'Login Failed. Password/Username might be incorrect';
+					throw new Error(errorMsg);
+				}
+			})
+			.catch(err => {
+				error(err);
 				dispatch(decrementAPICount());
-				const errorMsg =
-					'Login Failed. Password/Username might be incorrect';
-				throw new Error(errorMsg);
-			}
-		})
-		.catch(err => {
-			error(err);
-			dispatch(decrementAPICount());
-			notify.showNetworkError(err);
-		});
-};
+				notify.showNetworkError(err);
+			});
+	};
 
 const loginFlow = (
 	loginType,
@@ -150,7 +148,7 @@ const loginFlow = (
 	successCallback,
 	failureCallback,
 ) => {
-	const url = `${getApiBaseUrl()}/api/v2/account/auth/${loginType}-access-token`;
+	const url = `/api/v2/account/auth/${loginType}-access-token`;
 	fetch(url, request)
 		.then(response => {
 			if (response.headers.get('X-H-AT') !== null) {
@@ -193,54 +191,50 @@ const loginFlow = (
 		});
 };
 
-export const submitFbLoginToken = (
-	{ token, cookies },
-	successCallback,
-	failureCallback,
-) => (dispatch, getState) => {
-	const request = getPostRequest({
-		token,
-		app: 'desktop',
-		nuc: true,
-	});
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	dispatch(requestUserDetails(currencyCode));
+export const submitFbLoginToken =
+	({ token, cookies }, successCallback, failureCallback) =>
+	(dispatch, getState) => {
+		const request = getPostRequest({
+			token,
+			app: 'desktop',
+			nuc: true,
+		});
+		const state = getState();
+		const currencyCode = getCurrentCurrency(state);
+		dispatch(requestUserDetails(currencyCode));
 
-	return loginFlow(
-		LOGIN_TYPE.FACEBOOK,
-		dispatch,
-		cookies,
-		request,
-		successCallback,
-		failureCallback,
-	);
-};
+		return loginFlow(
+			LOGIN_TYPE.FACEBOOK,
+			dispatch,
+			cookies,
+			request,
+			successCallback,
+			failureCallback,
+		);
+	};
 
-export const submitGoogleAuthToken = (
-	{ token, cookies },
-	successCallback,
-	failureCallback,
-) => (dispatch, getState) => {
-	const request = getPostRequest({
-		token,
-	});
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	dispatch(requestUserDetails(currencyCode));
-	return loginFlow(
-		LOGIN_TYPE.GOOGLE,
-		dispatch,
-		cookies,
-		request,
-		successCallback,
-		failureCallback,
-	);
-};
+export const submitGoogleAuthToken =
+	({ token, cookies }, successCallback, failureCallback) =>
+	(dispatch, getState) => {
+		const request = getPostRequest({
+			token,
+		});
+		const state = getState();
+		const currencyCode = getCurrentCurrency(state);
+		dispatch(requestUserDetails(currencyCode));
+		return loginFlow(
+			LOGIN_TYPE.GOOGLE,
+			dispatch,
+			cookies,
+			request,
+			successCallback,
+			failureCallback,
+		);
+	};
 
 export const updateAffiliateDetails = body => dispatch => {
 	dispatch(incrementAPICount());
-	const url = `${getApiBaseUrl()}/api/v2/account/updateProfile`;
+	const url = `/api/v2/account/updateProfile`;
 	return fetch(url, getPostRequest(body))
 		.then(response => response.json())
 		.then(json => {
@@ -258,7 +252,7 @@ export const updateAffiliateDetails = body => dispatch => {
 export const resetAffiliatePassword = body => dispatch => {
 	dispatch(requestAffiliateResetPassword());
 	dispatch(incrementAPICount());
-	const url = `${getApiBaseUrl()}/api/v2/account/reset`;
+	const url = `/api/v2/account/reset`;
 	return fetch(url, getPutRequest(body))
 		.then(response => response.json())
 		.then(json => {
@@ -274,7 +268,7 @@ export const resetAffiliatePassword = body => dispatch => {
 };
 
 export const signOut = () => (dispatch, getState) => {
-	const url = `${getApiBaseUrl()}/api/v2/account/logout`;
+	const url = `/api/v2/account/logout`;
 	return fetch(url, getDeleteRequest())
 		.then(response => response.json())
 		.then(json => {
@@ -310,30 +304,22 @@ export const signOut = () => (dispatch, getState) => {
 		});
 };
 
-export const requestEmailLoginLink = ({
-	email,
-	redirectUrl,
-	language,
-	host,
-	onSuccess,
-	onFailure,
-}) => () => {
-	const postOptions = getPostRequest({ email, redirectUrl, language });
-	const { headers } = postOptions;
-	const customHeaders = new Headers(headers);
-	customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
-	const requestOptions = {
-		...postOptions,
-		headers: customHeaders,
+export const requestEmailLoginLink =
+	({ email, redirectUrl, language, host, onSuccess, onFailure }) =>
+	() => {
+		const postOptions = getPostRequest({ email, redirectUrl, language });
+		const { headers } = postOptions;
+		const customHeaders = new Headers(headers);
+		customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
+		const requestOptions = {
+			...postOptions,
+			headers: customHeaders,
+		};
+		return fetch(`/api/v3/account/email/send-login-link`, requestOptions)
+			.then(() => onSuccess())
+			.catch(err => {
+				onFailure();
+				notify.showNetworkError(err);
+				error(err);
+			});
 	};
-	return fetch(
-		`${getApiBaseUrl()}/api/v3/account/email/send-login-link`,
-		requestOptions,
-	)
-		.then(() => onSuccess())
-		.catch(err => {
-			onFailure();
-			notify.showNetworkError(err);
-			error(err);
-		});
-};

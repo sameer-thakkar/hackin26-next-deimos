@@ -9,6 +9,7 @@ import { getLargerFacebookImage } from 'Utils/imageUtils';
 import {
 	getCurrenciesMap,
 	getCurrentCityCode,
+	getHost,
 	getProductIdListFromState,
 	getResetPassword,
 	getUser,
@@ -45,6 +46,7 @@ import CreditsSection from 'Components/common/creditsSection';
 import Conditional from 'Components/common/conditional';
 import { formatPrice } from 'Utils/gen';
 import PageLoader from 'Components/common/pageLoader';
+import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -348,7 +350,9 @@ class ProfilePageElements extends React.Component {
 			location: {
 				query: { lang },
 			},
+			host,
 		} = this.props;
+		if (getWhitelistedCategoryIds({ host })) return null;
 		return (
 			<div className='profile-right-section'>
 				<div className='section-title'>
@@ -448,6 +452,7 @@ const mapStateToProps = state => {
 	const currenciesMap = getCurrenciesMap(state) || new Map();
 	return {
 		user: getUser(state),
+		host: getHost(state),
 		resetPassword: getResetPassword(state),
 		currentCityCode,
 		currenciesMap,

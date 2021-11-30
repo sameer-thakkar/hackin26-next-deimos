@@ -48,6 +48,7 @@ import {
 	fetchCollectionsInfoByCityCode,
 } from 'Thunks/collections';
 import { collectionsStore } from 'Reducers/collections';
+import { fetchingStatus } from 'Reducers/fetch';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
@@ -149,6 +150,7 @@ const reducers = {
 	bookings,
 	collectionsStore,
 	categoriesStore,
+	fetchingStatus,
 };
 
 CollectionsPage.getInitialProps = async ({

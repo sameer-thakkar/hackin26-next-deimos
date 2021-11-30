@@ -4,7 +4,11 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	PROFILE_PAGE_TAB,
+	UserProfileTypes,
+} from 'Constants/constants';
 import { formatPrice } from 'Utils/gen';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -308,11 +312,21 @@ class HeaderUserBox extends React.Component {
 				query: { lang },
 			},
 		} = this.props;
-		const { name, email, walletCredits, walletCurrency } = user;
+		const {
+			name,
+			email,
+			walletCredits,
+			walletCurrency,
+			userProfileType,
+			affiliateDetails,
+		} = user;
+		const { markUpEnabled } = affiliateDetails ?? {};
 		const formattedWalletAmount = formatPrice(
 			walletCredits,
 			walletCurrency,
 		);
+
+		const langURLPrefix = lang ? `/${lang}` : '';
 
 		return (
 			<HeaderUserBoxWrapper className='header-user-box-wrapper'>
@@ -343,13 +357,34 @@ class HeaderUserBox extends React.Component {
 								</div>
 							</div>
 							<div className='account-items'>
+								<Conditional
+									if={
+										markUpEnabled &&
+										userProfileType ===
+											UserProfileTypes.DISTRIBUTION_PARTNER
+									}
+								>
+									<Link
+										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.PRICE_MARKUP}`}
+										prefetch={false}
+									>
+										<a
+											className='item-link account-item'
+											rel='nofollow'
+										>
+											<div className='label'>
+												<LSpan>
+													{
+														strings.UPP_TABS
+															.PRICE_MARKUP
+													}
+												</LSpan>
+											</div>
+										</a>
+									</Link>
+								</Conditional>
 								<Link
-									href={`${lang ? '/[lang]' : ''}/profile/${
-										PROFILE_PAGE_TAB.BOOKING
-									}`}
-									as={`${lang ? `/${lang}` : ''}/profile/${
-										PROFILE_PAGE_TAB.BOOKING
-									}`}
+									href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
 									prefetch={false}
 								>
 									<a
@@ -363,31 +398,48 @@ class HeaderUserBox extends React.Component {
 										</div>
 									</a>
 								</Link>
-								<div className='account-item wallet-wrapper'>
-									<LinkWrapper
-										href={`${
-											lang ? '/[lang]' : ''
-										}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
-										url={`${
-											lang ? `/${lang}` : ''
-										}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
-										noLinkCondition={!showWishlist}
-										className={'item-link'}
-									>
-										<a className='item-link' rel='nofollow'>
-											<div className='label'>
-												<LSpan>
-													{strings.UPP_TABS.CREDITS}
-												</LSpan>
-											</div>
-											<div className='wallet-amount'>
-												<span>
-													{formattedWalletAmount}
-												</span>
-											</div>
-										</a>
-									</LinkWrapper>
-								</div>
+								<Conditional
+									if={
+										userProfileType !==
+										UserProfileTypes.DISTRIBUTION_PARTNER
+									}
+								>
+									<div className='account-item wallet-wrapper'>
+										<LinkWrapper
+											href={`${
+												lang ? '/[lang]' : ''
+											}/profile/${
+												PROFILE_PAGE_TAB.CREDITS
+											}`}
+											url={`${
+												lang ? `/${lang}` : ''
+											}/profile/${
+												PROFILE_PAGE_TAB.CREDITS
+											}`}
+											noLinkCondition={!showWishlist}
+											className={'item-link'}
+										>
+											<a
+												className='item-link'
+												rel='nofollow'
+											>
+												<div className='label'>
+													<LSpan>
+														{
+															strings.UPP_TABS
+																.CREDITS
+														}
+													</LSpan>
+												</div>
+												<div className='wallet-amount'>
+													<span>
+														{formattedWalletAmount}
+													</span>
+												</div>
+											</a>
+										</LinkWrapper>
+									</div>
+								</Conditional>
 								<Conditional if={showWishlist}>
 									<Link
 										href={`${

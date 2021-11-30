@@ -123,7 +123,8 @@ export const extractH2AsAccordionFromRichText = slice => {
 		const remainingText = block.text.reduce((acc, textLine) => {
 			const isBeforeSlicesContent = slices.length === 0;
 			const isH2 = textLine.type === 'heading2';
-			if (isBeforeSlicesContent && !isH2) {
+			const hasContent = textLine?.text?.length > 0;
+			if (isBeforeSlicesContent && !isH2 && hasContent) {
 				return [...acc, textLine];
 			}
 			if (isH2) {

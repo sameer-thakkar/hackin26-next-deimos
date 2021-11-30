@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { Dropdown, Input } from '@headout/aer';
 
@@ -8,6 +9,10 @@ import LSpan from './localizedTags/localizedSpan';
 import { CURRENCY_CODES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+const MarkupWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 1.6rem;
+`;
 class AffiliatesPreferences extends React.Component {
 	static propTypes = {
 		user: PropTypes.object,
@@ -21,7 +26,7 @@ class AffiliatesPreferences extends React.Component {
 		markUpEnabled: false,
 		markupType: 'ABSOLUTE',
 		markupCurrencyCode: 'USD',
-		isApplying: false,
+		isApplying: null,
 	};
 
 	componentDidMount() {
@@ -46,6 +51,8 @@ class AffiliatesPreferences extends React.Component {
 		if (!(user && prevProps.user !== user)) {
 			return;
 		}
+
+		if (this.state.isApplying === null) return;
 
 		const {
 			affiliateDetails: {
@@ -116,20 +123,16 @@ class AffiliatesPreferences extends React.Component {
 	};
 
 	render() {
-		const {
-			markUpEnabled,
-			markupValue,
-			markupType,
-			markupCurrencyCode,
-		} = this.state;
+		const { markUpEnabled, markupValue, markupType, markupCurrencyCode } =
+			this.state;
 		return markUpEnabled === true ? (
 			<div className='price-markup-content'>
-				<div className='title-content'>
+				<div className='title-content mb-2'>
 					<LSpan>
 						{strings.PROFILE_PAGE.MARKUP_SECTION.UPDATE_DESC}
 					</LSpan>
 				</div>
-				<div className='markup-type-wrapper'>
+				<MarkupWrapper className='markup-type-wrapper'>
 					<div className='markup-type-title'>
 						<LSpan>
 							{strings.PROFILE_PAGE.MARKUP_SECTION.TITLE}:
@@ -162,7 +165,7 @@ class AffiliatesPreferences extends React.Component {
 							}
 						</LSpan>
 					</div>
-				</div>
+				</MarkupWrapper>
 
 				<div className='markup-details'>
 					{this.state.markupType === 'PERCENTAGE' ? (
@@ -231,7 +234,7 @@ class AffiliatesPreferences extends React.Component {
 					) : null}
 				</div>
 				<Button
-					className='apply-button'
+					primary
 					onClick={this.updateMarkupDetails}
 					disabled={this.state.isApplying}
 				>

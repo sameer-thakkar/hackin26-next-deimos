@@ -10,6 +10,7 @@ import {
 	getProductListByCityCode,
 	getCurrenciesMap,
 	getCityIdByCityCode,
+	getFetchingStatus,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -37,6 +38,7 @@ import {
 	FILTER_VIEW_PAGE_TYPE,
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	COLLECTION_PAGE_SECTIONS,
+	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -54,10 +56,35 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	collectionsInfo: getCollectionById(state, ownProps.id).toJS(),
 	citiesMap: getCitiesMap(state),
 	productListInfo: getProductListByCityCode(state, ownProps.cityCode),
+	isFetching: getFetchingStatus(state),
 });
 
-export const mapDispatchToProps = {
-	onFetchCollectionsInfoById: fetchCollectionsInfoById,
+export const mapDispatchToProps = dispatch => {
+	return {
+		onFetchCollectionsInfoById({ id, lang, params }) {
+			dispatch(
+				fetchCollectionsInfoById({
+					id,
+					lang,
+					params,
+				}),
+			);
+		},
+
+		onMountDispatch({ id, lang, isDistributionPartner }) {
+			// Prices Markup works based on h-at, so we need to refresh API call on Client Side.
+			// to show markedup prices for Distribution Partner.
+			if (isDistributionPartner)
+				dispatch(
+					fetchCollectionsInfoById({
+						id,
+						params: null,
+						lang,
+						limit: NEXT_NEW_PRODUCTS_PAGINATION,
+					}),
+				);
+		},
+	};
 };
 
 export const thingsToDoProps = (state: object, ownProps: OwnPropsType) => ({
@@ -126,12 +153,8 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const {
-				name,
-				subCategories,
-				urlSlugs,
-				displayName,
-			} = categoryInfoById;
+			const { name, subCategories, urlSlugs, displayName } =
+				categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
@@ -283,25 +306,29 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 			.map(collectionId => getCollectionCardById(state, collectionId))
 	);
 };
-export const getQueryParamsFromPath=(queryString)=>{
-	let query={};
-	queryString.split("?")[1]?.split("&").map((param)=>query[param.split("=")[0]]=param.split("=")[1]);
+export const getQueryParamsFromPath = queryString => {
+	let query = {};
+	queryString
+		.split('?')[1]
+		?.split('&')
+		.map(param => (query[param.split('=')[0]] = param.split('=')[1]));
 	return query;
-}
-export const isOldQueryParameter=(query)=>{
-	let returnValue=false;
-	Object.keys(query).every((key)=>{
-		if(!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)){
-			returnValue=true;
+};
+export const isOldQueryParameter = query => {
+	let returnValue = false;
+	Object.keys(query).every(key => {
+		if (!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)) {
+			returnValue = true;
 			return false;
-		}
-		else
-			return true;
-	})
+		} else return true;
+	});
 	return returnValue;
-}
+};
 
-export const isNoIndex = ({ isCityDiscoverable, overrideNoIndexForOldQueryParams = false }) => {
+export const isNoIndex = ({
+	isCityDiscoverable,
+	overrideNoIndexForOldQueryParams = false,
+}) => {
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
 };
 
@@ -321,20 +348,36 @@ export const getPaginationParams = ({ query, id, type }) => {
 	});
 };
 
-export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false,queryParamsString }) => {
+export const getLangAlternateTags = ({
+	urlSlugs,
+	lang,
+	isAmp = false,
+	queryParamsString,
+}) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
-				isAmp ? '?amp=1'+(queryParamsString?'&'+queryParamsString:'') : (queryParamsString?'?'+queryParamsString:'')
+				isAmp
+					? '?amp=1' +
+					  (queryParamsString ? '&' + queryParamsString : '')
+					: queryParamsString
+					? '?' + queryParamsString
+					: ''
 			}`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1'+(queryParamsString?'&'+queryParamsString:'') : (queryParamsString?'?'+queryParamsString:'')}`,
+		href: `${getBaseUrl()}${urlSlugs.get('EN')}${
+			isAmp
+				? '?amp=1' + (queryParamsString ? '&' + queryParamsString : '')
+				: queryParamsString
+				? '?' + queryParamsString
+				: ''
+		}`,
 	});
 	return tags;
 };
