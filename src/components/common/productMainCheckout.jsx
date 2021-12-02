@@ -293,10 +293,8 @@ export class ProductMainCheckout extends React.Component {
 			selectionMap = new Map(),
 			groupSize = 0,
 		} = booking;
-		const {
-			totalCashback,
-			pricePayableClientCurrencyAmount,
-		} = bookingResponse;
+		const { totalCashback, pricePayableClientCurrencyAmount } =
+			bookingResponse;
 
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
@@ -590,7 +588,7 @@ export class ProductMainCheckout extends React.Component {
 			eventName: 'Payment Option Selected',
 			'Tour Group ID': id,
 			'Flow Type': getAnalyticsFlowType(pricing),
-			'Payment Option Selected ': selectedPaymentMethod,
+			'Payment Option Selected': selectedPaymentMethod,
 			Rank: index + 1,
 		});
 	};
