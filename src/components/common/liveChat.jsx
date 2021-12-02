@@ -3,6 +3,7 @@ import React from 'react';
 import { loadChat } from 'Utils/chatUtils';
 import { LIVE_CHAT_DELAY } from 'Constants/constants';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
 const LiveChat = ({ isBot, location }) => {
 	React.useEffect(() => {
@@ -16,7 +17,7 @@ const LiveChat = ({ isBot, location }) => {
 				: setTimeout(() => {
 						loadChat({
 							isDelayed: false,
-							hideChatBubble: true,
+							hideChatBubble: PlatformUtils.isDesktop() !== true,
 						});
 				  }, LIVE_CHAT_DELAY);
 		}
