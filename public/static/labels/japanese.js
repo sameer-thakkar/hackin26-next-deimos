@@ -1121,6 +1121,7 @@ export const JA = {
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
 		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED: 'Your slot has been changed successfully',
+		SLOT_CHANGED:
+			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 };

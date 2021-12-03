@@ -546,6 +546,9 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	handlePrimaryBannerActionClick = (type, action) => {
+		trackEvent({
+			eventName: 'Bi-link Popup Primary Button Clicked',
+		});
 		switch (type) {
 			case BANNER_TYPES.INFORMATION:
 				this.onModalClose();

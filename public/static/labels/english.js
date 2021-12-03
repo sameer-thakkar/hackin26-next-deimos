@@ -432,7 +432,8 @@ export const EN = {
 	CP_RECEIVE_CASHBACK: "You'll receive {0} cashback",
 	CP_CASHBACK_DESCRIPTION: {
 		line1: 'This experience comes with a cashback reward offer worth',
-		line2: 'Your cashback will automagically be credited to your Headout account and can be used toward any future booking with Headout.',
+		line2:
+			'Your cashback will automagically be credited to your Headout account and can be used toward any future booking with Headout.',
 		line3: 'You must be logged in to redeem this offer.',
 	},
 	CP_BILLABLE: {
@@ -726,7 +727,8 @@ export const EN = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Share and invite your friends!',
-			TEXT: 'Give a friend $10 on Headout, and get $10 when they book with us.',
+			TEXT:
+				'Give a friend $10 on Headout, and get $10 when they book with us.',
 			INVITE_FRIENDS: 'Invite Friends',
 		},
 		HELP_SECTION: {
@@ -738,7 +740,8 @@ export const EN = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
-				NOTE: 'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
+				NOTE:
+					'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
 			},
 			INFO: {
 				TITLE: 'How do Headout Credits work?',
@@ -804,8 +807,10 @@ export const EN = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Tickets for this date are nearly sold out',
 		content: {
-			line1: 'Due to high demand for this event please contact our dedicated contact center using the options below',
-			line2: 'Our friendly team will be able to confirm what tickets are still available and book this for you',
+			line1:
+				'Due to high demand for this event please contact our dedicated contact center using the options below',
+			line2:
+				'Our friendly team will be able to confirm what tickets are still available and book this for you',
 			line3: 'There is no wait time if you call',
 		},
 	},
@@ -1007,7 +1012,8 @@ export const EN = {
 			HEADING: 'Verify the Additional Charge',
 			FAIL_HEADING:
 				'Sorry, the verification charge amount that was entered was not correct!',
-			TEXT: 'Please enter the exact verification amount that was charged on your card.',
+			TEXT:
+				'Please enter the exact verification amount that was charged on your card.',
 			NOTE_TEXT:
 				'You have to provide the additional charge that was made on your card for the verification and not the original payment you made for the experience.',
 			FAIL_TEXT:
@@ -1202,8 +1208,10 @@ export const EN = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Live Status: Major Attractions Around the World',
 		CONTENT: {
-			TOP: 'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
-			MIDDLE: 'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
+			TOP:
+				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
+			MIDDLE:
+				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
@@ -1212,7 +1220,8 @@ export const EN = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: "Bored inside? Don't be.",
-		DESC: 'We have found a way to head out from home and see the world from your couch.',
+		DESC:
+			'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1313,15 +1322,18 @@ export const EN = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'What is Headout?',
-				ANSWER: 'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
+				ANSWER:
+					'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'How do you redeem or use the credits?',
-				ANSWER: 'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
+				ANSWER:
+					'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION: 'If I send it as a gift, how is it delivered?',
-				ANSWER: 'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
+				ANSWER:
+					'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
 			},
 			EXPIRY: {
 				QUESTION: 'Do these credits expire?',
@@ -1329,7 +1341,8 @@ export const EN = {
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'What are the terms and conditions?',
-				ANSWER: 'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
+				ANSWER:
+					'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
 			},
 			CHAT: {
 				QUESTION: 'Where can I get more answers?',
@@ -1380,42 +1393,50 @@ export const EN = {
 		IT_PREFIX: 'Note: ',
 		DESCRIPTION_CTA: 'Know more.',
 		IT_DESCRIPTION: {
-			TEXT: 'From 6 August 2021, all visitors aged 11 and above must present a Green Pass or EU COVID Certificate. ',
+			TEXT:
+				'From 6 August 2021, all visitors aged 11 and above must present a Green Pass or EU COVID Certificate. ',
 			CTA_URL: 'https://www.dgc.gov.it/web/per-cosa-serve.html#viaggi',
 		},
 		EU_DESCRIPTION: {
-			TEXT: 'From 21 July 2021, all visitors aged 12 and above must present an EU COVID Certificate. ',
+			TEXT:
+				'From 21 July 2021, all visitors aged 12 and above must present an EU COVID Certificate. ',
 			CTA_URL:
 				'https://www.diplomatie.gouv.fr/en/coming-to-france/coronavirus-advice-for-foreign-nationals-in-france/coronavirus-statements/article/applying-for-a-covid-certificate-if-you-were-vaccinated-abroad-procedure-for',
 		},
 		AU_DESCRIPTION: {
-			TEXT: 'Visitors aged 16 and above must show proof of COVID-19 vaccination or medical exemption. ',
+			TEXT:
+				'Visitors aged 16 and above must show proof of COVID-19 vaccination or medical exemption. ',
 			CTA_URL:
 				'https://www.smartraveller.gov.au/COVID-19/COVID-19-vaccinations',
 		},
 		SG_DESCRIPTION: {
-			TEXT: 'From 22 Nov 2021, only fully vaccinated people can enter in groups of 5. Children aged 12 years and below are not subjected to any vaccination status, but will be counted in the group of 5. The operator will require you to show proof of vaccination status, a recent negative COVID-19 test result, and/or any recovery documentation before entry.',
+			TEXT:
+				'From 22 Nov 2021, only fully vaccinated people can enter in groups of 5. Children aged 12 years and below are not subjected to any vaccination status, but will be counted in the group of 5. The operator will require you to show proof of vaccination status, a recent negative COVID-19 test result, and/or any recovery documentation before entry.',
 			CTA_URL: 'https://safetravel.ica.gov.sg/health/vtsg',
 		},
 		NL_DESCRIPTION: {
-			TEXT: 'Visitors aged 13 and above must have (digital or printed copy of) a COVID Certificate that shows that you have been vaccinated, received a negative test result, or have recently recovered from COVID-19. Wearing a face mask is mandatory. ',
+			TEXT:
+				'Visitors aged 13 and above must have (digital or printed copy of) a COVID Certificate that shows that you have been vaccinated, received a negative test result, or have recently recovered from COVID-19. Wearing a face mask is mandatory. ',
 			CTA_URL:
 				'https://www.government.nl/topics/coronavirus-covid-19/covid-certificate',
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT: '2G regulations apply: only fully-vaccinated and recovered guests with proof of the same will be granted access. Guests under 18 or those who cannot be vaccinated for medical reasons must present a negative COVID test result at the entrance. Those who cannot be vaccinated for medical reasons should also prove their inability to be vaccinated by means of a medical certificate at the entrance.',
+			TEXT:
+				'2G regulations apply: only fully-vaccinated and recovered guests with proof of the same will be granted access. Guests under 18 or those who cannot be vaccinated for medical reasons must present a negative COVID test result at the entrance. Those who cannot be vaccinated for medical reasons should also prove their inability to be vaccinated by means of a medical certificate at the entrance.',
 			CTA_URL:
 				'https://www.berlin.de/en/news/coronavirus/7081102-6098215-berlin-introduces-extensive-2G-rule.en.html',
 		},
 		AT_DESCRIPTION: {
-			TEXT: '2G regulations apply: access to accommodation, cultural institutions, and restaurants/bars, among others is only possible with proof of full vaccination or past infection. A negative Covid-19 test is no longer sufficient.',
+			TEXT:
+				'2G regulations apply: access to accommodation, cultural institutions, and restaurants/bars, among others is only possible with proof of full vaccination or past infection. A negative Covid-19 test is no longer sufficient.',
 			CTA_URL:
 				'https://www.austria.info/en/service-and-facts/coronavirus-information/entry-regulations',
 		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout has launched ',
 			MID: 'Safe Experiences',
-			END: '. Any experience with this badge has been verified to follow the best safety standards as per WHO guidelines.',
+			END:
+				'. Any experience with this badge has been verified to follow the best safety standards as per WHO guidelines.',
 		},
 		CTA_TEXT: 'Safety Details',
 		EXPERIENCE_DESCRIPTION:
@@ -1810,6 +1831,7 @@ export const EN = {
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
 		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED: 'Your slot has been changed successfully',
+		SLOT_CHANGED:
+			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 };

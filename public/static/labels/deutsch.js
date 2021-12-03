@@ -429,7 +429,8 @@ export const DE = {
 	CP_RECEIVE_CASHBACK: 'Sie erhalten {0} Cashback',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: 'Dieses Erlebnis beinhaltet Cashback im Wert von',
-		line2: 'Ihr Cashback wird automatisch Ihrem Headout-Konto gutgeschrieben und kann für zukünftige Buchungen mit Headout verwendet werden.',
+		line2:
+			'Ihr Cashback wird automatisch Ihrem Headout-Konto gutgeschrieben und kann für zukünftige Buchungen mit Headout verwendet werden.',
 		line3: 'Sie müssen angemeldet sein, um dieses Angebot einzulösen.',
 	},
 	CP_BILLABLE: {
@@ -539,7 +540,8 @@ export const DE = {
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
-		title: 'Schade! Dieses Zeitfenster/dieser Preis ist nicht mehr verfügbar.',
+		title:
+			'Schade! Dieses Zeitfenster/dieser Preis ist nicht mehr verfügbar.',
 		description:
 			'Dieses Erlebnis scheint sehr beliebt zu sein. Versuchen Sie erneut, das Erlebnis zu buchen.',
 		ctxtext: 'ERNEUT VERSUCHEN',
@@ -738,7 +740,8 @@ export const DE = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Credits teilen und Freunde einladen',
-			TEXT: 'Schenken Sie einem Freund 10 $ auf Headout und Sie erhalten 10 $, wenn Ihre Freunde ein Erlebnis mit uns buchen.',
+			TEXT:
+				'Schenken Sie einem Freund 10 $ auf Headout und Sie erhalten 10 $, wenn Ihre Freunde ein Erlebnis mit uns buchen.',
 			INVITE_FRIENDS: 'Freunde einladen',
 		},
 		HELP_SECTION: {
@@ -750,7 +753,8 @@ export const DE = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Credits insgesamt',
-				NOTE: 'Sie haben keine Credits. Buchen Sie Erlebnisse mit Headout, um Credits zu erhalten – ganz einfach.',
+				NOTE:
+					'Sie haben keine Credits. Buchen Sie Erlebnisse mit Headout, um Credits zu erhalten – ganz einfach.',
 			},
 			INFO: {
 				TITLE: 'Wie funktionieren Credits von Headout?',
@@ -816,8 +820,10 @@ export const DE = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Tickets für dieses Datum sind fast ausverkauft',
 		content: {
-			line1: 'Aufgrund der großen Nachfrage, wenden Sie sich bitte an unseren Kunden-Support über die untenstehenden Optionen:',
-			line2: 'Unser freundliches Team kann Ihnen sagen, welche Tickets noch verfügbar sind und diese für Sie buchen.',
+			line1:
+				'Aufgrund der großen Nachfrage, wenden Sie sich bitte an unseren Kunden-Support über die untenstehenden Optionen:',
+			line2:
+				'Unser freundliches Team kann Ihnen sagen, welche Tickets noch verfügbar sind und diese für Sie buchen.',
 			line3: 'Es gibt keine Wartezeit bei Anrufen',
 		},
 	},
@@ -1017,7 +1023,8 @@ export const DE = {
 			HEADING: 'Überprüfung des abgehobenen Betrags',
 			FAIL_HEADING:
 				'Der eingegebene Überprüfungsbetrag ist leider nicht korrekt!',
-			TEXT: 'Geben Sie bitte den genauen Betrag ein, der von Ihrem Konto abgebucht wurde.',
+			TEXT:
+				'Geben Sie bitte den genauen Betrag ein, der von Ihrem Konto abgebucht wurde.',
 			NOTE_TEXT:
 				'Für die Überprüfung müssen Sie den zusätzlich abgehobenen Betrag eingeben und nicht den Preis Ihres gebuchten Erlebnisses.',
 			FAIL_TEXT:
@@ -1214,8 +1221,10 @@ export const DE = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Live-Status: die größten Attraktionen auf der ganzen Welt',
 		CONTENT: {
-			TOP: 'Während der COVID-19-Pandemie führen wir eine Liste mit den aktuellen Status aller großen kulturellen Brennpunkte der Welt.',
-			MIDDLE: 'Der Großteil dieser Wahrzeichen ist derzeit GESCHLOSSEN. Wir können es allerdings kaum erwarten, dass die Status geändert und die Attraktionen wieder GEÖFFNET werden. Und wenn das geschieht, können Sie sich darauf verlassen, dass Sie mit Headout das beste Erlebnis erhalten werden.',
+			TOP:
+				'Während der COVID-19-Pandemie führen wir eine Liste mit den aktuellen Status aller großen kulturellen Brennpunkte der Welt.',
+			MIDDLE:
+				'Der Großteil dieser Wahrzeichen ist derzeit GESCHLOSSEN. Wir können es allerdings kaum erwarten, dass die Status geändert und die Attraktionen wieder GEÖFFNET werden. Und wenn das geschieht, können Sie sich darauf verlassen, dass Sie mit Headout das beste Erlebnis erhalten werden.',
 			END: 'Bis dahin, bleiben Sie gesund.',
 		},
 		OPEN_IN_NEW_TAB: 'In neuem Tab öffnen',
@@ -1224,7 +1233,8 @@ export const DE = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Langeweile zu Hause?',
-		DESC: 'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
+		DESC:
+			'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
 		CTA: 'LOS GEHTS',
 	},
 
@@ -1288,24 +1298,29 @@ export const DE = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'Was ist Headout?',
-				ANSWER: 'Unsere Welt zu erleben, ist ein grundlegender Bestandteil für unser gemeinsames Glück. Headout ist eine Online-Plattform für Erlebnisse mit dem Ziel, diese glücklichere Welt zu ermöglichen. Um überall für Unterhaltung und Freude zu sorgen, bieten wir hochwertige Erlebnisse für Menschen auf der ganzen Welt an.',
+				ANSWER:
+					'Unsere Welt zu erleben, ist ein grundlegender Bestandteil für unser gemeinsames Glück. Headout ist eine Online-Plattform für Erlebnisse mit dem Ziel, diese glücklichere Welt zu ermöglichen. Um überall für Unterhaltung und Freude zu sorgen, bieten wir hochwertige Erlebnisse für Menschen auf der ganzen Welt an.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'Wie können Credits eingelöst oder genutzt werden?',
-				ANSWER: 'Nach dem Kauf der Credits erhalten Sie eine E-Mail mit weiteren Informationen zur Einlösung. Ihre Credits werden Ihrem Konto sofort gutgeschrieben und können jederzeit sowie überall für den Kauf von beliebigen Erlebnissen verwendet werden. Ganz einfach und ohne Bedingungen.',
+				ANSWER:
+					'Nach dem Kauf der Credits erhalten Sie eine E-Mail mit weiteren Informationen zur Einlösung. Ihre Credits werden Ihrem Konto sofort gutgeschrieben und können jederzeit sowie überall für den Kauf von beliebigen Erlebnissen verwendet werden. Ganz einfach und ohne Bedingungen.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION: 'Wie werden verschenkte Credits zugestellt?',
-				ANSWER: 'Wenn Sie die Geschenkoption wählen, können Sie den Namen und die E-Mail-Adresse der Person angeben, der Sie mit den Credits eine Freude machen möchten. Der Beschenkte erhält dann eine E-Mail von Headout mit weiteren Informationen zum Geschenk und zur Verwendung. Sie erhalten ebenfalls eine E-Mail als Kaufs- und Zustellungsbestätigung Ihres Geschenks.',
+				ANSWER:
+					'Wenn Sie die Geschenkoption wählen, können Sie den Namen und die E-Mail-Adresse der Person angeben, der Sie mit den Credits eine Freude machen möchten. Der Beschenkte erhält dann eine E-Mail von Headout mit weiteren Informationen zum Geschenk und zur Verwendung. Sie erhalten ebenfalls eine E-Mail als Kaufs- und Zustellungsbestätigung Ihres Geschenks.',
 			},
 			EXPIRY: {
 				QUESTION:
 					'Haben diese Credits eine begrenzte Gültigkeitsdauer?',
-				ANSWER: 'Nein, die Credits können zu einem beliebigen Zeitpunkt eingelöst und verwendet werden.',
+				ANSWER:
+					'Nein, die Credits können zu einem beliebigen Zeitpunkt eingelöst und verwendet werden.',
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'Wie lauten die Nutzungsbedingungen?',
-				ANSWER: 'Es gibt keine. Das einzige, was Sie beachten müssen, ist, dass die Credits erst 4 Wochen nach dem Kauf eingelöst werden können.',
+				ANSWER:
+					'Es gibt keine. Das einzige, was Sie beachten müssen, ist, dass die Credits erst 4 Wochen nach dem Kauf eingelöst werden können.',
 			},
 			CHAT: {
 				QUESTION: 'Wo finde ich noch mehr Infos dazu?',
@@ -1403,22 +1418,26 @@ export const DE = {
 				WORKING: {
 					QUESTION:
 						'Wie funktioniert die Option Für später reservieren?',
-					ANSWER: 'Mit Headout können Sie jetzt bequem Tickets für Erlebnisse, Attraktionen und Events buchen, ohne sich auf ein Datum und eine Uhrzeit festlegen zu müssen. Sie können die entsprechenden Produkte jetzt auf Headout.com kaufen und das Erlebnis zu einem beliebigen Zeitpunkt bis zum 31. Dezember 2021 buchen. Alle Produkte dieser Option werden zu einem Sonderrabatt angeboten. Sobald Sie reisebereit sind und die gebuchten Produkte einlösen möchten, können Sie die Buchung ausführen, indem Sie die gewünschte Erlebniszeit auf Headout.com auswählen.',
+					ANSWER:
+						'Mit Headout können Sie jetzt bequem Tickets für Erlebnisse, Attraktionen und Events buchen, ohne sich auf ein Datum und eine Uhrzeit festlegen zu müssen. Sie können die entsprechenden Produkte jetzt auf Headout.com kaufen und das Erlebnis zu einem beliebigen Zeitpunkt bis zum 31. Dezember 2021 buchen. Alle Produkte dieser Option werden zu einem Sonderrabatt angeboten. Sobald Sie reisebereit sind und die gebuchten Produkte einlösen möchten, können Sie die Buchung ausführen, indem Sie die gewünschte Erlebniszeit auf Headout.com auswählen.',
 				},
 				DATE_TIME: {
 					QUESTION:
 						'Wie kann ich die Option Für später reservieren auf Headout.com kaufen bzw. nutzen? Welche Produkte stehen zur Auswahl? ',
-					ANSWER: 'Welche Produkte auf Headout.com zur Auswahl stehen, können Sie auf der Website unter der Option Für später reservieren einsehen. Sie müssen das Datum und die Uhrzeit Ihres Besuchs nicht sofort festlegen, sondern können sich später für eine Erlebniszeit entscheiden. ',
+					ANSWER:
+						'Welche Produkte auf Headout.com zur Auswahl stehen, können Sie auf der Website unter der Option Für später reservieren einsehen. Sie müssen das Datum und die Uhrzeit Ihres Besuchs nicht sofort festlegen, sondern können sich später für eine Erlebniszeit entscheiden. ',
 				},
 				USAGE: {
 					QUESTION:
 						'Wann kann ich Buchungen der Option Für später reservieren ausführen bzw. nutzen?',
-					ANSWER: 'Wählen Sie nach dem Öffnungsdatum des Veranstaltungsortes bzw. 30 Tage nach dem Kaufdatum (je nachdem, welches Ereignis später eintritt) das gewünschte Datum und die Uhrzeit Ihres Besuchs aus, um die Buchung auszuführen.',
+					ANSWER:
+						'Wählen Sie nach dem Öffnungsdatum des Veranstaltungsortes bzw. 30 Tage nach dem Kaufdatum (je nachdem, welches Ereignis später eintritt) das gewünschte Datum und die Uhrzeit Ihres Besuchs aus, um die Buchung auszuführen.',
 				},
 				CANCEL: {
 					QUESTION:
 						'Welche Stornierungsbedingungen gelten für diese Buchungen?',
-					ANSWER: 'Buchungen, die unter der Option Für später reservieren vorgenommen werden, können weder geändert noch storniert werden.',
+					ANSWER:
+						'Buchungen, die unter der Option Für später reservieren vorgenommen werden, können weder geändert noch storniert werden.',
 				},
 			},
 			BULLETS_POINT: {
@@ -1455,7 +1474,8 @@ export const DE = {
 		},
 		LEARN_MORE: 'Weitere Infos',
 		CONFIRMATION_PAGE: {
-			BANNER: 'Sie erhalten in den nächsten 30 Tagen bzw., wenn der Veranstaltungsort für Besucher geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
+			BANNER:
+				'Sie erhalten in den nächsten 30 Tagen bzw., wenn der Veranstaltungsort für Besucher geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
 			NEXT_STEPS: 'Die nächsten Schritte',
 			PITCH: {
 				LINK: {
@@ -1482,30 +1502,38 @@ export const DE = {
 		IT_PREFIX: 'Hinweis: ',
 		DESCRIPTION_CTA: 'Weitere Infos.',
 		IT_DESCRIPTION: {
-			TEXT: 'Ab dem 6. August müssen alle Besucher über 11 Jahren einen Grünen Pass oder ein COVID-Zertifikat der EU vorlegen',
+			TEXT:
+				'Ab dem 6. August müssen alle Besucher über 11 Jahren einen Grünen Pass oder ein COVID-Zertifikat der EU vorlegen',
 		},
 		EU_DESCRIPTION: {
-			TEXT: 'Ab dem 21. Juli müssen alle Besucher ab 12 Jahren ein COVID-Zertifikat der EU vorlegen.',
+			TEXT:
+				'Ab dem 21. Juli müssen alle Besucher ab 12 Jahren ein COVID-Zertifikat der EU vorlegen.',
 		},
 		AU_DESCRIPTION: {
-			TEXT: 'Besucher ab 16 Jahren müssen eine COVID-19-Impfung oder eine medizinische Ausnahmegenehmigung vorweisen.',
+			TEXT:
+				'Besucher ab 16 Jahren müssen eine COVID-19-Impfung oder eine medizinische Ausnahmegenehmigung vorweisen.',
 		},
 		SG_DESCRIPTION: {
-			TEXT: 'Seit dem 22. November 2021 können nur vollständig geimpfte Personen in Gruppen von 5 Personen eintreten. Für Kinder unter 12 Jahren ist kein Impfstatus erforderlich, sie werden jedoch in der 5er-Gruppe mitgezählt. Der Veranstalter verlangt vor dem Einlass einen Impf- oder Genesungsnachweis oder ein aktuelles negatives COVID-19-Testergebnis.',
+			TEXT:
+				'Seit dem 22. November 2021 können nur vollständig geimpfte Personen in Gruppen von 5 Personen eintreten. Für Kinder unter 12 Jahren ist kein Impfstatus erforderlich, sie werden jedoch in der 5er-Gruppe mitgezählt. Der Veranstalter verlangt vor dem Einlass einen Impf- oder Genesungsnachweis oder ein aktuelles negatives COVID-19-Testergebnis.',
 		},
 		NL_DESCRIPTION: {
-			TEXT: 'Besucher ab 13 Jahren müssen ein COVID-Zertifikat (in digitaler oder gedruckter Form) vorlegen, aus der hervorgeht, dass sie geimpft wurden, ein negatives Testergebnis erhalten haben oder genesen sind. Zudem gilt die Maskenpflicht.',
+			TEXT:
+				'Besucher ab 13 Jahren müssen ein COVID-Zertifikat (in digitaler oder gedruckter Form) vorlegen, aus der hervorgeht, dass sie geimpft wurden, ein negatives Testergebnis erhalten haben oder genesen sind. Zudem gilt die Maskenpflicht.',
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT: 'Es gilt die 2G-Regel: Nur vollständig geimpfte und genesene Besucher mit entsprechendem Nachweis haben Zutritt. Personen unter 18 Jahren oder solche, die aus medizinischen Gründen nicht geimpft werden können, müssen am Eingang ein negatives COVID-Testergebnis sowie einen medizinischen Nachweis über die Impfunfähigkeit vorlegen.',
+			TEXT:
+				'Es gilt die 2G-Regel: Nur vollständig geimpfte und genesene Besucher mit entsprechendem Nachweis haben Zutritt. Personen unter 18 Jahren oder solche, die aus medizinischen Gründen nicht geimpft werden können, müssen am Eingang ein negatives COVID-Testergebnis sowie einen medizinischen Nachweis über die Impfunfähigkeit vorlegen.',
 		},
 		AT_DESCRIPTION: {
-			TEXT: 'Es gilt die 2G-Regel: Der Zugang zu Unterkünften, Kultureinrichtungen, Restaurants, Bars usw. ist nur mit einem Impf- oder Genesungsnachweis möglich. Ein negativer Covid-19-Test ist nicht mehr ausreichend.',
+			TEXT:
+				'Es gilt die 2G-Regel: Der Zugang zu Unterkünften, Kultureinrichtungen, Restaurants, Bars usw. ist nur mit einem Impf- oder Genesungsnachweis möglich. Ein negativer Covid-19-Test ist nicht mehr ausreichend.',
 		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout hat ',
 			MID: 'Sichere Erlebnisse',
-			END: ' eingeführt. Erlebnisse mit diesem Abzeichen entsprechen nachweislich den besten Sicherheitsstandards gemäß den WHO-Richtlinien.',
+			END:
+				' eingeführt. Erlebnisse mit diesem Abzeichen entsprechen nachweislich den besten Sicherheitsstandards gemäß den WHO-Richtlinien.',
 		},
 		CTA_TEXT: 'Weitere Sicherheitsangaben',
 		EXPERIENCE_DESCRIPTION:
@@ -1619,7 +1647,8 @@ export const DE = {
 	CBB_BOOK_NOW: 'Jetzt buchen',
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
-			TITLE: 'Lassen Sie sich von weiteren tollen Headout-Erlebnissen inspirieren',
+			TITLE:
+				'Lassen Sie sich von weiteren tollen Headout-Erlebnissen inspirieren',
 			TITLE_MOBILE: 'Inspirationen',
 		},
 		CITY_CARDS_SECTION: {
@@ -1901,6 +1930,7 @@ export const DE = {
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
 		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED: 'Your slot has been changed successfully',
+		SLOT_CHANGED:
+			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 };

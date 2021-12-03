@@ -6,6 +6,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { getUserGeoLocation } from 'Utils/stateUtils';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
+import { trackEvent } from 'Utils/analytics';
 
 const BiLinkPopup = ({
 	location,
