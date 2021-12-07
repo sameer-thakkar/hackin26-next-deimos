@@ -9,6 +9,7 @@ import {
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
+import { fetchSafetyBannerCopy } from 'Thunks/prismic';
 import { fetchProduct } from 'Thunks/product';
 import { fetchPricing } from 'Thunks/pricing';
 import { changePage } from 'Actions/page';
@@ -28,6 +29,7 @@ import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 import { sendVariableToDataLayer } from 'Utils/analytics';
+import { getSafetyData } from 'Utils/prismicUtils';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -85,14 +87,8 @@ class ProductPageElements extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const {
-			id,
-			lang,
-			product,
-			currentCity,
-			onMountDispatch,
-			onUrlChange,
-		} = this.props;
+		const { id, lang, product, currentCity, onMountDispatch, onUrlChange } =
+			this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, lang);
 			onUrlChange({ id });
@@ -151,6 +147,7 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
+		safetyBannerDataFetched: getSafetyData({ state })?.isFetched,
 	};
 };
 
@@ -163,6 +160,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchProduct({ id, lang }));
 		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
+		dispatch(fetchSafetyBannerCopy());
 	},
 	onStageChange({ id, stage }) {
 		dispatch(setBookingStage({ id, stage }));

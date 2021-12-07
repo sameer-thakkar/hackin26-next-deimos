@@ -52,6 +52,7 @@ import { pricingStore } from 'Reducers/pricing';
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { reviewStore } from 'Reducers/review';
 import { bookings } from 'Reducers/booking';
+import { prismicStore } from 'Reducers/prismic';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 
 /* Constants */
@@ -286,6 +287,7 @@ const reducers = {
 	discountedFutures,
 	reviewStore,
 	bookings,
+	prismicStore,
 };
 
 const ProductPage = withReducers(

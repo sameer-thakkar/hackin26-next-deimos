@@ -20,6 +20,9 @@ import {
 	getSafetyBannerHeading,
 } from 'Utils/safetyLabelUtils';
 import { getCurrentCityCode, getCurrentCountryCode } from 'Utils/stateUtils';
+import { getRegionalSafetyDescription } from 'Utils/prismicUtils';
+import RichContent, { Hyperlink, Paragraph } from '../slices/richContent';
+import { RichText } from 'prismic-reactjs';
 
 const StyledSafeBanner = styled.div`
 	background-color: ${colors.GREY_DS.G8};
@@ -77,8 +80,11 @@ const StyledSafeBanner = styled.div`
 `;
 
 const Heading = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	color: ${colors.GREY['44']};
+	&,
+	${Paragraph} {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+		color: ${colors.GREY['44']};
+	}
 	margin-top: -0.4rem;
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
@@ -97,8 +103,7 @@ const Heading = styled.div`
 `;
 
 const Description = styled.div`
-	max-width: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '70%' : '65%'};
+	max-width: ${({ maxWidth }) => (maxWidth ? `${maxWidth}%` : 'initial')};
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? `
@@ -106,6 +111,23 @@ const Description = styled.div`
     		grid-column: span 2;
 		`
 			: ''};
+	${Paragraph} {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		a,
+		${Hyperlink} {
+			text-decoration: underline;
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			:visited {
+				color: ${colors.GREY_DS.G2};
+			}
+			:hover {
+				color: ${colors.GREY_DS.G2};
+			}
+		}
+	}
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-row: 2;
@@ -173,16 +195,41 @@ const SafeBanner = ({
 	onOpenSafetyDetailsModal,
 	countryCode,
 	cityCode,
+	prismicBannerCopy,
 }) => {
-	const {
-		TEXT: description,
-		CTA_URL: safetyCtaURL,
-	} = getSafetyBannerDescription({
-		countryCode,
-		type,
-		cityCode,
-	});
+	const { TEXT: description, CTA_URL: safetyCtaURL } =
+		getSafetyBannerDescription({
+			countryCode,
+			type,
+			cityCode,
+		});
+
 	const heading = getSafetyBannerHeading(countryCode);
+
+	const finalHeading = RichText.asText(prismicBannerCopy?.heading)?.length ? (
+		<RichContent render={prismicBannerCopy?.heading} />
+	) : (
+		heading
+	);
+
+	const externalCtaEl = safetyCtaURL ? (
+		<ExternalLink
+			onClick={e => {
+				e.stopPropagation();
+			}}
+			href={safetyCtaURL}
+			target='_blank'
+		>
+			{' '}
+			{strings.SAFE_EXPERIENCE.DESCRIPTION_CTA}
+		</ExternalLink>
+	) : null;
+	const prismicDescriptionText = RichText.asText(
+		prismicBannerCopy?.description,
+	);
+	const prismicDescription = prismicDescriptionText?.length ? (
+		<RichContent render={prismicBannerCopy?.description} />
+	) : null;
 
 	return (
 		<StyledSafeBanner
@@ -192,36 +239,39 @@ const SafeBanner = ({
 		>
 			<GreenShieldSvg className='shield-icon' />
 			<Heading bannerType={type} isMobile={isMobile}>
-				{heading}
+				{finalHeading}
 			</Heading>
-			<Conditional if={description}>
-				<Description bannerType={type} isMobile={isMobile}>
-					{type === SAFETY_BANNERS_TYPE.CITY_PAGE ? (
-						getDescriptionText(description)
-					) : (
-						<DescriptionText
-							isMobile={isMobile}
-							className='description-text'
-						>
-							{description}{' '}
-							{safetyCtaURL ? (
-								<ExternalLink
-									onClick={e => {
-										e.stopPropagation();
-									}}
-									href={safetyCtaURL}
-									target='_blank'
-								>
-									{strings.SAFE_EXPERIENCE.DESCRIPTION_CTA}
-								</ExternalLink>
-							) : null}
-						</DescriptionText>
-					)}
-					<Conditional if={!safetyCtaURL}>
-						<KnowMore bannerType={type} isMobile={isMobile}>
-							{strings.SAFE_EXPERIENCE.CTA_TEXT}
-						</KnowMore>
+			<Conditional if={description || prismicBannerCopy?.description}>
+				<Description
+					bannerType={type}
+					isMobile={isMobile}
+					maxWidth={
+						prismicDescriptionText?.length > 200
+							? 85
+							: type === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+							? 70
+							: 65
+					}
+				>
+					<Conditional if={!prismicBannerCopy?.description}>
+						{type === SAFETY_BANNERS_TYPE.CITY_PAGE ? (
+							getDescriptionText(description)
+						) : (
+							<DescriptionText
+								isMobile={isMobile}
+								className='description-text'
+							>
+								{description}
+							</DescriptionText>
+						)}
+						{externalCtaEl}
+						<Conditional if={!safetyCtaURL}>
+							<KnowMore bannerType={type} isMobile={isMobile}>
+								{strings.SAFE_EXPERIENCE.CTA_TEXT}
+							</KnowMore>
+						</Conditional>
 					</Conditional>
+					{prismicDescription}
 				</Description>
 			</Conditional>
 		</StyledSafeBanner>
@@ -236,10 +286,20 @@ SafeBanner.propTypes = {
 	openSafetyDetailsModal: PropTypes.func,
 };
 
-const mapStateToProps = state => ({
-	countryCode: getCurrentCountryCode(state),
-	cityCode: getCurrentCityCode(state),
-});
+const mapStateToProps = state => {
+	const countryCode = getCurrentCountryCode(state);
+	const cityCode = getCurrentCityCode(state);
+
+	return {
+		countryCode,
+		cityCode,
+		prismicBannerCopy: getRegionalSafetyDescription({
+			state,
+			cityCode,
+			countryCode,
+		}),
+	};
+};
 
 const mapDispatchToProps = {
 	onOpenSafetyDetailsModal: openSafetyDetailsModal,

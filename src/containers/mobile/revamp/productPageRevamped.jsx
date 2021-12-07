@@ -288,12 +288,8 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const {
-			router,
-			product,
-			location,
-			onOpenSafetyDetailsModal,
-		} = this.props;
+		const { router, product, location, onOpenSafetyDetailsModal } =
+			this.props;
 		const {
 			query: { safeModalActive },
 		} = router;
@@ -435,12 +431,8 @@ class ProductPageElements extends ProductPageBase {
 			return;
 		}
 		const { id, reviewsDetails } = product;
-		const {
-			reviewsCount,
-			ratingsCount,
-			averageRating,
-			ratingsSplit,
-		} = reviewsDetails;
+		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
+			reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(id, reviews);
 		const header = (
 			<SimpleHeader
@@ -605,6 +597,7 @@ class ProductPageElements extends ProductPageBase {
 			amp,
 			selectVariantId,
 			variantId,
+			safetyBannerDataFetched,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -637,19 +630,17 @@ class ProductPageElements extends ProductPageBase {
 			vendorSanitaryImages,
 			topReviews,
 		} = product;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
-		const {
-			reviewsCount,
-			ratingsCount,
-			averageRating,
-			ratingsSplit,
-		} = reviewsDetails;
+		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
+			reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		return (
 			<ProductPageWrapper key='content-page'>
+				<Conditional if={!safetyBannerDataFetched}>
+					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
+				</Conditional>
 				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.size > 0 ? (
 					<BannerContainer>

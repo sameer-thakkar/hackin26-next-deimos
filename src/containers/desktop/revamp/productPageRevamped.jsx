@@ -59,10 +59,6 @@ import {
 	getVariantFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
@@ -158,12 +154,8 @@ const VariantListHeading = styled.h2`
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
 		super.componentDidMount();
-		const {
-			location,
-			product,
-			router,
-			onOpenSafetyDetailsModal,
-		} = this.props;
+		const { location, product, router, onOpenSafetyDetailsModal } =
+			this.props;
 		if (product) {
 			this.preCalculate();
 		}
@@ -358,7 +350,7 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			selectVariantId,
 			variantId,
-			countryCode,
+			safetyBannerDataFetched,
 		} = this.props;
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -384,9 +376,8 @@ class ProductPageElements extends ProductPageBase {
 			allTags,
 			imageUploads = new List(),
 		} = product;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
@@ -426,14 +417,13 @@ class ProductPageElements extends ProductPageBase {
 				.concat(linkUrl(primaryCategory))
 				.concat(linkUrl(primarySubCategory));
 		}
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
+				<Conditional if={!safetyBannerDataFetched}>
+					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
+				</Conditional>
 				<ProductPageWrapper>
 					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 					<ProductWrapperTop>

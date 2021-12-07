@@ -107,6 +107,8 @@ export const Strong = styled.strong`
 	font-weight: 500;
 `;
 
+export const Hyperlink = styled.a``;
+
 const StyledRichContent = styled.div`
 	color: ${colors.GREY[44]};
 	font-size: 10px;
@@ -163,6 +165,15 @@ const StyledParagraph = ({ children, spans, text }) => (
 const StyledH2 = ({ children }) => <H2>{children}</H2>;
 const StyledH3 = ({ children }) => <H3>{children}</H3>;
 const StyledStrong = ({ children }) => <Strong>{children}</Strong>;
+const StyledHyperlink = ({ children, data }) => (
+	<Hyperlink
+		href={data?.url}
+		target={data?.target}
+		onClick={e => e.stopPropagation()}
+	>
+		{children}
+	</Hyperlink>
+);
 
 const RichContent = ({ render, noMargin = false }) => {
 	return (
@@ -174,6 +185,7 @@ const RichContent = ({ render, noMargin = false }) => {
 					heading2: StyledH2,
 					heading3: StyledH3,
 					strong: StyledStrong,
+					hyperlink: StyledHyperlink,
 				}}
 			/>
 		</StyledRichContent>

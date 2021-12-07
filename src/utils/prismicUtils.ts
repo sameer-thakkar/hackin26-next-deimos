@@ -1,3 +1,5 @@
+import { PRISMIC_CUSTOM_TYPES } from 'Constants/constants';
+
 class Stack extends Array {
 	peek() {
 		return this[this.length - 1];
@@ -86,7 +88,7 @@ const autoClose = (slices, allowImmediateNesting) => {
 		[continued ex:] tab_wrapper would be a new slice object with @slices property which includes
 		an array of slices that were placed between tab_wrapper___start & tab_wrapper___end */
 export const groupSlices = (slices, allowImmediateNesting = false) => {
-	const groups = { slices: [] };
+	const groups: { slices: Array<any>; parent?: any } = { slices: [] };
 	let ref = groups;
 	const autoClosedSlices = autoClose(slices, allowImmediateNesting);
 	autoClosedSlices.forEach(slice => {
@@ -134,7 +136,7 @@ export const extractH2AsAccordionFromRichText = slice => {
 						heading: [textLine],
 					},
 					items: new Array(blockCount)
-						.fill()
+						.fill(null)
 						.map(() => ({ text: new Array() })),
 				});
 			} else {
@@ -171,4 +173,26 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 		},
 		items: slice.items,
 	};
+};
+
+export const getSafetyData = ({ state }) => {
+	return state.get('prismicStore')[PRISMIC_CUSTOM_TYPES.SAFETY_BANNER];
+};
+
+export const getRegionalSafetyDescription = ({
+	state,
+	cityCode,
+	countryCode,
+}) => {
+	const options = getSafetyData({ state })?.safetyBannerOptions;
+	if (!options) return null;
+
+	return options.find(opt => {
+		const [_countryDisplayName, optCountryCode] =
+			opt.country?.split?.('-') || [];
+		const isOptCurrentCity = opt.city?.cityCode === cityCode;
+		const isOptCurrentCountry = optCountryCode === countryCode;
+
+		return isOptCurrentCity || isOptCurrentCountry;
+	});
 };
