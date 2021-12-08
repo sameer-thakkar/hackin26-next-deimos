@@ -290,6 +290,9 @@ CollectionsPage.getInitialProps = async ({
 						lfcSuffixOverride,
 					};
 				}
+			})
+			.catch(() => {
+				return {};
 			})) || {};
 	return {
 		id,

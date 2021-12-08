@@ -193,6 +193,9 @@ export const getRegionalSafetyDescription = ({
 		const isOptCurrentCity = opt.city?.cityCode === cityCode;
 		const isOptCurrentCountry = optCountryCode === countryCode;
 
-		return isOptCurrentCity || isOptCurrentCountry;
+		return (
+			(isOptCurrentCity && isOptCurrentCountry) ||
+			(!opt.city && isOptCurrentCountry)
+		);
 	});
 };

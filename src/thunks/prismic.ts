@@ -9,14 +9,20 @@ export const fetchSafetyBannerCopy = () => (dispatch, getState) => {
 
 	return PrismicClient()
 		.getSingle(PRISMIC_CUSTOM_TYPES.SAFETY_BANNER, {
-			lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
+			lang: PRISMIC_LANG_MAP[lang] || PRISMIC_LANG_MAP.en,
 		})
 		.then(document => {
-			if (document?.data)
-				dispatch(
-					setSafetyBannerCopy({
-						safetyBannerOptions: document?.data?.options || [],
-					}),
-				);
+			dispatch(
+				setSafetyBannerCopy({
+					safetyBannerOptions: document?.data?.options || [],
+				}),
+			);
+		})
+		.catch(() => {
+			dispatch(
+				setSafetyBannerCopy({
+					safetyBannerOptions: [],
+				}),
+			);
 		});
 };
