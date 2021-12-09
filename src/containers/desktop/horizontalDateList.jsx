@@ -50,7 +50,6 @@ import { CalendarSvg } from 'Assets/svg/calendar';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { VARIANTS } from 'Constants/experiments';
 
 const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
@@ -97,9 +96,8 @@ class HorizontalDateList extends React.PureComponent {
 	constructor(props) {
 		super(props);
 		const { selectedDate, pricing, onClickMoreDates } = this.props;
-		const toStartDate = this.computeToStartDateFromSelectedDate(
-			selectedDate,
-		);
+		const toStartDate =
+			this.computeToStartDateFromSelectedDate(selectedDate);
 		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
@@ -469,7 +467,6 @@ class HorizontalDateList extends React.PureComponent {
 			'Flow Type': isMultiTour
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
-			'Select Screen Variant': VARIANTS.LEGACY_SELECT_SCREEN,
 		});
 	};
 
