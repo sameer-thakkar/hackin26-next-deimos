@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import Link from 'next/link';
 import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
@@ -12,7 +11,6 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List),
 		showMoreText: PropTypes.string,
 		showMoreLink: PropTypes.string,
 		className: PropTypes.string,
@@ -85,7 +83,7 @@ class ProductCardGrid extends React.PureComponent {
 				/>
 			));
 
-		if (productCardComps.size === 0) {
+		if (productCardComps.length === 0) {
 			productCardComps = [0, 1].map(i => (
 				<DummyProductCard key={i} position={i} />
 			));
@@ -133,7 +131,7 @@ class ProductCardGrid extends React.PureComponent {
 				>
 					{amp ? productCardAmp : productCardComps}
 				</div>
-				{productCardComps.size > 1 && showViewAllLink
+				{productCardComps.length > 1 && showViewAllLink
 					? viewAllLink
 					: null}
 			</div>

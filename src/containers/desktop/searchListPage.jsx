@@ -147,8 +147,8 @@ class SearchListPageElements extends React.Component {
 				: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
 		}</span>`;
 		return (
-			<div className='search-page-wrapper'>
-				{filteredCollectionHits.size > 0 ? (
+		    <div className='search-page-wrapper'>
+				{filteredCollectionHits.length > 0 ? (
 					<div className='products-search-results'>
 						<DangerousHTML
 							className={'search-count-display'}
@@ -158,12 +158,12 @@ class SearchListPageElements extends React.Component {
 							)}`}
 						/>
 						<SearchCategoryCardList
-							collections={filteredCollectionHits.toArray()}
+							collections={filteredCollectionHits}
 							lang={lang}
 						/>
 					</div>
 				) : null}
-				{filteredProductHits.size > 0 ? (
+				{filteredProductHits.length > 0 ? (
 					<div className='products-search-results'>
 						<DangerousHTML
 							className={'search-count-display'}
@@ -177,7 +177,7 @@ class SearchListPageElements extends React.Component {
 							showCityName={cityCode === ''}
 							showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
 							showShowMore={
-								productHits.size <
+								productHits.length <
 									totalResults - totalUnavailableResults &&
 								nextPageUrl
 							}

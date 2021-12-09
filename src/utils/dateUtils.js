@@ -82,8 +82,8 @@ export const getHumanReadableTime = formattedTime => {
 };
 
 export const getHumanReadableDateTime = inventory => {
-	const humanReadableDate = getHumanReadableDate(inventory.get('startDate'));
-	const humanReadableTime = getHumanReadableTime(inventory.get('startTime'));
+	const humanReadableDate = getHumanReadableDate(inventory?.startDate);
+	const humanReadableTime = getHumanReadableTime(inventory?.startTime);
 
 	return `${humanReadableDate} at ${humanReadableTime}`;
 };

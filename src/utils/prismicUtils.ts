@@ -51,7 +51,7 @@ const autoClose = (slices, allowImmediateNesting) => {
 				/* if a immediate parent wrapper slice is closed (manually/self-closed), pop from tracker. */
 				sliceTracker.pop();
 			else {
-				/* if a grand-parent wrapper slice is closed (manually/self-closed), 
+				/* if a grand-parent wrapper slice is closed (manually/self-closed),
 				loop through all open wrapper slices and close them before adding the self-closed slice. */
 				while (
 					!isStackEmpty(sliceTracker) &&
@@ -66,7 +66,7 @@ const autoClose = (slices, allowImmediateNesting) => {
 			}
 		}
 
-		/* All Slices coming from Prismic are pushed in the exact same order after, 
+		/* All Slices coming from Prismic are pushed in the exact same order after,
 		after closing (if any) subsequent (grand)parents. */
 		allSlices.push(slice);
 		/* when a wrapper slice is encountered, add it to the tracker stack.
@@ -78,9 +78,9 @@ const autoClose = (slices, allowImmediateNesting) => {
 	return allSlices;
 };
 
-/* Group Slice logic was introduced to circumvent limitation of Prismic for 
+/* Group Slice logic was introduced to circumvent limitation of Prismic for
 	 not being able to have nested slices, we introduced named slices that act as a wrapper.
-	 [ex:] tab_wrapper___start & tab_wrapper___end, any slice between these would be treated as 
+	 [ex:] tab_wrapper___start & tab_wrapper___end, any slice between these would be treated as
 			 nested slices of tab_wrapper.
 	 instead of having to deal with this wrapper logic at component level, this groupSlice method
 	 transforms the prismic slice array into ideal slice object that a developer would expect
@@ -176,7 +176,7 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 };
 
 export const getSafetyData = ({ state }) => {
-	return state.get('prismicStore')[PRISMIC_CUSTOM_TYPES.SAFETY_BANNER];
+	return state?.['prismicStore']?.[PRISMIC_CUSTOM_TYPES.SAFETY_BANNER];
 };
 
 export const getRegionalSafetyDescription = ({

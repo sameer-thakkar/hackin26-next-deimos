@@ -1,11 +1,8 @@
-import { fromJS, List } from 'immutable';
 import { getCurrentCurrency } from 'Utils/stateUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import ProductSearchResult from 'Models/productSearchResult';
-import CollectionSearchResult from 'Models/collectionSearchResult';
 import { notify } from 'Components/common/notify';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -69,17 +66,13 @@ export const fetchSearchResults = ({
 						currenciesMap[x.cityCode] = x.country.currency.code;
 					});
 				}
-				results = new List(
-					json.pageData.items.map(x => {
-						x.currencyCode = currency || currenciesMap[x.cityCode]; // eslint-disable-line no-param-reassign
-						return new ProductSearchResult(fromJS(x));
-					}),
-				);
+				results = json.pageData.items.map(x => {
+					x.currencyCode = currency || currenciesMap[x.cityCode]; // eslint-disable-line no-param-reassign
+					return x;
+				});
 			} else {
-				results = new List(
-					json.pageData.items.map(
-						x => new CollectionSearchResult(fromJS(x)),
-					),
+				results = json.pageData.items.map(
+					x => x,
 				);
 			}
 			dispatch(

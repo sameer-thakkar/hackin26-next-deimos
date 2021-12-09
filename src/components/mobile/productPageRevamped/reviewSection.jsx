@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { OrderedMap } from 'immutable';
 import styled from 'styled-components';
 import { getReviewsPageUrl } from 'Utils/productUtils';
 import Conditional from 'Components/common/conditional';
@@ -78,7 +77,7 @@ class ReviewSection extends React.PureComponent {
 	getShowAllReviewsCount = () =>
 		this.props.collapsed
 			? this.props.reviewsCount
-			: this.props.userReviews.size;
+			: this.props.userReviews.length;
 
 	render() {
 		const {
@@ -96,20 +95,24 @@ class ReviewSection extends React.PureComponent {
 		});
 		const userReviews = this.getProcessedReviews(this.state.showCount);
 		const reviewSectionComps = userReviews.map((userReview, index) => (
-			<ReviewElement {...userReview.toJS()} key={index} />
+			<ReviewElement {...userReview} key={index} />
 		));
 		const ratingBarComps = [];
-
-		new OrderedMap()
-			.set('5', 0)
-			.set('4', 0)
-			.set('3', 0)
-			.set('2', 0)
-			.set('1', 0)
-			.merge(this.props.ratingsSplit)
-			.forEach((countStr, ratingStr) => {
+		const ratingData = {
+			...{
+				'5': 0,
+				'4': 0,
+				'3': 0,
+				'2': 0,
+				'1': 0,
+			},
+			...this.props.ratingsSplit,
+		};
+		Object.keys(ratingData)
+			.reverse()
+			.forEach(ratingStr => {
 				const rating = Number(ratingStr);
-				const count = Number(countStr);
+				const count = Number(ratingData[ratingStr]);
 
 				if (rating === 0) {
 					return;

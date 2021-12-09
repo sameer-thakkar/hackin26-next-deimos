@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Map, Set } from 'immutable';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -86,7 +85,7 @@ const FilterApplyWrapper = styled.div`
 		justify-content: center;
 		align-items: center;
 		background: ${({ filters }) =>
-			filters.size ? colors.GREY_DS.G7 : colors.GREY_DS.G5};
+			filters.length ? colors.GREY_DS.G7 : colors.GREY_DS.G5};
 		border-radius: 0.8rem;
 		text-align: center;
 		height: 4.4rem;
@@ -97,7 +96,7 @@ const FilterApplyWrapper = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 			margin-top: -0.2rem;
 			color: ${({ filters }) =>
-				filters.size ? colors.GREY_DS.G2 : colors.WHITE};
+				filters.length ? colors.GREY_DS.G2 : colors.WHITE};
 		}
 	}
 `;
@@ -110,83 +109,93 @@ const FiltersSection = props => {
 		onFetchProductList,
 		cityCode,
 		setPageSortingParams,
-		pageSortingParams,
 		onApply,
 		lang,
 	} = props;
-
-	const [filters, setFilters] = React.useState(
-		getFilters(location) || new Map(),
-	);
-
 	if (!metaData) return null;
-
-	const query = getQueryObject({
-		search: pageSortingParams,
-	});
+	const [filters, setFilters] = React.useState(
+		getFilters(location) || {},
+	);
 	const onTimeFiltersChanged = filterTimesSet => {
-		if (filterTimesSet.size === 0) {
-			const newFilters = filters.delete('filter-times[]');
+		if (filterTimesSet.length === 0) {
+			const newFilters = {...filters};
+			delete newFilters['filter-times[]'];
 			onFiltersChanged(newFilters);
 			return;
 		}
-		const filterTimes = `${filterTimesSet.toArray().join(',')}`;
-		const newFilters = filters.set('filter-times[]', filterTimes);
+		const filterTimes = `${filterTimesSet.join(',')}`;
+		const newFilters = {
+		    ...filters,
+		    'filter-times[]': filterTimes
+		};
 		onFiltersChanged(newFilters);
 	};
 
 	const onDateFiltersChanged = filterDatesSet => {
-		if (filterDatesSet.size === 0) {
-			const newFilters = filters.delete('filter-dates[]');
+		if (filterDatesSet.length === 0) {
+			const newFilters = {...filters};
+			delete newFilters['filter-dates[]'];
 			onFiltersChanged(newFilters);
 			return;
 		}
-		const filterDates = `${filterDatesSet.toArray().join(',')}`;
-		const newFilters = filters.set('filter-dates[]', filterDates);
+		const filterDates = `${filterDatesSet.join(',')}`;
+		const newFilters = {
+		    ...filters,
+		    'filter-dates[]': filterDates
+		};
 		onFiltersChanged(newFilters);
 	};
 
 	const onPriceFiltersChanged = filterRange => {
 		const { minPrice, maxPrice } = metaData;
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
-			const newFilters = filters
-				.delete('filter-price-low')
-				.delete('filter-price-high');
+			const newFilters = { ...filters};
+			delete newFilters['filter-price-high'];
+			delete newFilters['filter-price-low'];
 			onFiltersChanged(newFilters);
 			return;
 		}
 		let newFilters = filters;
 		if (filterRange.min)
-			newFilters = newFilters.set('filter-price-low', filterRange.min);
-		else newFilters = newFilters.delete('filter-price-low');
+			newFilters = {
+			    ...newFilters,
+			    'filter-price-low': filterRange.min
+			};
+		else delete newFilters['filter-price-low'];
 
 		if (filterRange.max)
-			newFilters = newFilters.set('filter-price-high', filterRange.max);
-		else newFilters = newFilters.delete('filter-price-high');
+			newFilters = {
+			    ...newFilters,
+			    'filter-price-high': filterRange.max
+			};
+		else delete newFilters['filter-price-high'];
 		onFiltersChanged(newFilters);
 	};
 
 	const onSortFiltersChanged = (sortType, sortOrder) => {
 		let newFilters = filters;
 		if (!sortType || !sortOrder) {
-			newFilters = newFilters.delete('sort-type').delete('sort-order');
+			delete newFilters['sort-order'];
+			delete newFilters['sort-type'];
 		}
-		newFilters = newFilters
-			.set('sort-type', sortType)
-			.set('sort-order', sortOrder);
-		if (!sortOrder) newFilters = newFilters.delete('sort-order');
-		if (!sortType) newFilters = newFilters.delete('sort-type');
+		newFilters = {
+		    ...newFilters,
+		    'sort-type': sortType,
+			'sort-order': sortOrder
+		};
+		if(!sortOrder) 		delete newFilters['sort-order'];
+		if(!sortType) delete newFilters['sort-type'];
 		onFiltersChanged(newFilters);
 	};
 
 	const onFiltersResetClick = () => {
-		if (filters.size !== 0) {
+		if (filters.length !== 0) {
 			let newFilters = filters;
 			FILTER_AND_SORT_KEYS.forEach(filterKey => {
-				newFilters = newFilters.delete(filterKey);
+				delete newFilters[filterKey];
 			});
 			onFiltersChanged(newFilters);
-			const newQueryObj = Object.assign({}, newFilters.toJS());
+			const newQueryObj = Object.assign({}, newFilters);
 			const newQuery = getStringifiedQueryFromObject(newQueryObj);
 			setPageSortingParams(newQuery);
 			replacePageQuery(newQueryObj, false);
@@ -195,19 +204,19 @@ const FiltersSection = props => {
 	};
 
 	const getFilterTimesAsSet = () =>
-		new Set(getArrayFromString(filters.get('filter-times[]')));
+		getArrayFromString(filters?.['filter-times[]']);
 
 	const getFilterDatesAsSet = () =>
-		new Set(getArrayFromString(filters.get('filter-dates[]')));
+		getArrayFromString(filters?.['filter-dates[]']);
 
 	const getStartDate = () => {
 		if (!metaData) return new Date();
-		const { fromDate } = metaData.get('unFilteredMetaData');
+		const { fromDate } = metaData?.unFilteredMetaData;
 		return localDateToJsDate(fromDate);
 	};
 
 	const applyFilter = () => {
-		const newQueryObj = Object.assign({}, filters.toJS());
+		const newQueryObj = Object.assign({}, filters);
 		const newQuery = getStringifiedQueryFromObject(newQueryObj);
 		setPageSortingParams(newQuery);
 		sendAnalyticsEvent(filters);
@@ -230,14 +239,14 @@ const FiltersSection = props => {
 		const { isSortedFilter } = structuredFilters;
 		trackEvent({
 			eventName: isSortedFilter ? 'Category Sorted' : 'Category Filtered',
-			...structuredFilters.toJS(),
+			...structuredFilters,
 		});
 	};
 
 	const { unFilteredMetaData, currency } = metaData;
 	const { minPrice, maxPrice } = unFilteredMetaData;
-	const startPrice = Number(filters.get('filter-price-low'));
-	const endPrice = Number(filters.get('filter-price-high'));
+	const startPrice = Number(filters?.['filter-price-low']);
+	const endPrice = Number(filters?.['filter-price-high']);
 	return (
 		<FilterWrapper className='filters-container'>
 			<div className='filters-wrapper'>
@@ -315,12 +324,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const { lang } = query;
 	const params = query;
-	const metaData = state.getIn([
-		'productList',
-		cityCode,
-		pageSortingParams,
-		'metaData',
-	]);
+	const metaData = state?.productList?.[cityCode]?.[pageSortingParams]?.metaData;
 	return {
 		metaData,
 		location,

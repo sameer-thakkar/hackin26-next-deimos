@@ -1,4 +1,4 @@
-import { fromJS, List, Map } from 'immutable';
+import groupBy from 'lodash.groupby';
 import {
 	CLUBBED_SAFETY_TAGS,
 	DEFAULT_SAFETY_TYPES,
@@ -85,7 +85,7 @@ export const getURLSlugForEntity = ({
 	})
 		? getApiString(paramLang)
 		: 'EN';
-	const productUrl = product.getIn(['urlSlugs', apiLang]);
+	const productUrl = product?.urlSlugs?.[apiLang];
 	const ampQueryParam = isAmp ? '?amp=1' : '';
 	return `${relative ? '' : getBaseUrl()}${productUrl}${ampQueryParam}`;
 };
@@ -97,8 +97,8 @@ export const getAlternateURL = ({
 	isAmp = false,
 }) => {
 	if (!product) return null;
-	const productUrl = product.get('url');
-	const canonicalUrl = product.get('canonicalUrl');
+	const productUrl = product?.url;
+	const canonicalUrl = product?.canonicalUrl;
 	const langPrefix =
 		paramLang && paramLang.toUpperCase() !== 'EN'
 			? `/${paramLang.toLowerCase()}`
@@ -125,8 +125,7 @@ export const isProductSupportedInCurrentLanguage = ({
 	paramLang = 'en',
 	supportedLanguages,
 }) => {
-	if (supportedLanguages.contains(getApiString(paramLang))) return true;
-	return false;
+	return !!supportedLanguages.includes(getApiString(paramLang));
 };
 
 export const getProductCardClickAmpUrl = productCard => {
@@ -136,12 +135,12 @@ export const getProductCardClickAmpUrl = productCard => {
 
 export const isBroadwayProduct = productCard => {
 	const { allTags } = productCard;
-	return allTags.filter(x => x.includes('BROAD')).size > 0;
+	return allTags.filter(x => x.includes('BROAD')).length > 0;
 };
 
 export const isSafetyDetailsExists = (tags, isImmutable = true) => {
 	return isImmutable
-		? tags?.filter(x => x.includes('SAFETY')).size > 0
+		? tags?.filter(x => x.includes('SAFETY')).length > 0
 		: tags?.filter(x => x.includes('SAFETY')).length > 0;
 };
 
@@ -152,7 +151,7 @@ export const ifProductIncludesSafetyDetails = products => {
 };
 
 export const getFilteredSafetyTags = allTags => {
-	const tags = [...allTags.toJS()];
+	const tags = [...allTags];
 	if (!isSafetyDetailsExists(tags, false)) {
 		return DEFAULT_SAFETY_TYPES;
 	}
@@ -223,12 +222,9 @@ export const getTourRelatedExpiryDate = ({ product, booking }) => {
 		if (!selectedTourId) return discountedFuturesExpiryDate;
 		return format(
 			localDateToJsDate(
-				tours
-					.filter(
-						tour =>
-							Number(tour.get('id')) === Number(selectedTourId),
-					)
-					.getIn([0, 'discountedFutureExpiry']),
+				tours.filter(
+					tour => Number(tour?.id) === Number(selectedTourId),
+				)?.[0]?.discountedFutureExpiry,
 			),
 			'mmmm d, yyyy',
 		);
@@ -248,10 +244,7 @@ export const getProductCardClickUrl = ({
 	}
 
 	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
-	const entitySlug = productCard.getIn([
-		'urlSlugs',
-		getApiString(currentLang),
-	]);
+	const entitySlug = productCard?.urlSlugs?.[getApiString(currentLang)];
 
 	return `${withBase ? getBaseUrl() : ''}${entitySlug}`;
 };
@@ -259,9 +252,10 @@ export const getProductCardClickUrl = ({
 export const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
 	if (!product) return null;
 	const langPrefix = paramLang && paramLang !== 'en' ? `/${paramLang}` : '';
-	return `${withBase ? getBaseUrl() : ''}${langPrefix}${product
-		.get('url')
-		.replace(/\/tour\//, '/reviews/')}`;
+	return `${withBase ? getBaseUrl() : ''}${langPrefix}${product?.url.replace(
+		/\/tour\//,
+		'/reviews/',
+	)}`;
 };
 
 export const getSiteMapMetaData = ({
@@ -284,15 +278,15 @@ export const getSiteMapMetaData = ({
 	} = product;
 	const imageUrls = [];
 	for (const imgObject of image) {
-		const imageUrl = imgObject.get('url');
+		const imageUrl = imgObject?.url;
 		imageUrls.push(
 			`${
 				imageUrl.indexOf('https:') < 0 ? 'https:' : ''
 			}${imageUrl}?auto=compress&w=768&h=480&fit=min`,
 		);
 	}
-	const imageUrl = image.size
-		? `https:${image.getIn(['0', 'url'])}?auto=compress&w=768&h=480&fit=min`
+	const imageUrl = image.length
+		? `https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min`
 		: '';
 	let metaData = null;
 	if (listingPrice) {
@@ -346,82 +340,68 @@ export const getSiteMapMetaData = ({
 				'@type': 'ListItem',
 				position: 1,
 				item: {
-					'@id': `${getBaseUrl()}${currentCity.getIn([
-						'urlSlugs',
-						getApiString(lang),
-					])}`,
-					name: city.get('displayName'),
-					image: city.get('imageUrl'),
+					'@id': `${getBaseUrl()}${
+						currentCity?.urlSlugs?.[getApiString(lang)]
+					}`,
+					name: city?.displayName,
+					image: city?.imageUrl,
 				},
 			},
 		].concat(
-			collectionsFromRoot
-				.map((category, index) => {
-					return {
-						'@type': 'ListItem',
-						position: index + 2, // start from 2 here since cityName is at pos. 1
-						item: {
-							'@id': `${getBaseUrl()}${category.getIn([
-								'urlSlugs',
-								getApiString(lang),
-							])}`,
-							name: category.get('displayName'),
-							image: `https:${category.get('cardImageUrl')}`,
-						},
-					};
-				})
-				.toJS(),
+			collectionsFromRoot.map((category, index) => {
+				return {
+					'@type': 'ListItem',
+					position: index + 2, // start from 2 here since cityName is at pos. 1
+					item: {
+						'@id': `${getBaseUrl()}${
+							category?.urlSlugs?.[getApiString(lang)]
+						}`,
+						name: category?.displayName,
+						image: `https:${category?.cardImageUrl}`,
+					},
+				};
+			}),
 		),
 	};
+	``;
 
 	const eventData =
-		slots.get('slots') && slots.get('slots').size
-			? slots
-					.get('slots')
-					.take(10)
-					.map(inv => ({
-						'@context': 'https://schema.org',
-						'@type': 'Event',
+		slots?.slots && slots?.slots?.length
+			? slots?.slots.slice(0, 10).map(inv => ({
+					'@context': 'https://schema.org',
+					'@type': 'Event',
+					name,
+					startDate: `${inv?.startDate}T${inv?.startTime}`,
+					location: getLocationSchema(product),
+					image: imageUrl,
+					endDate: `${inv?.startDate}T${inv?.endTime}`,
+					description: `Book ${name} tickets for ${getHumanReadableDateTime(
+						inv,
+					)}`,
+					performer: {
+						'@type': 'PerformingGroup',
 						name,
-						startDate: `${inv.get('startDate')}T${inv.get(
-							'startTime',
-						)}`,
-						location: getLocationSchema(product),
-						image: imageUrl,
-						endDate: `${inv.get('startDate')}T${inv.get(
-							'endTime',
-						)}`,
-						description: `Book ${name} tickets for ${getHumanReadableDateTime(
-							inv,
-						)}`,
-						performer: {
-							'@type': 'PerformingGroup',
-							name,
-						},
-						offers: {
-							'@type': 'Offer',
-							url: `${getBaseUrl()}/e-/${sku}?date=${inv.get(
-								'startDate',
-							)}&time=${inv.get('startTime')}`,
-							price: listingPrice
-								? listingPrice.get('finalPrice')
-								: null,
-							priceCurrency: listingPrice
-								? listingPrice.get('currencyCode')
-								: null,
-							availability: listingPrice
-								? 'http://schema.org/InStock'
-								: 'http://schema.org/OutOfStock',
-							itemCondition: 'http://schema.org/NewCondition',
-							validFrom: '2017-01-20T16:20-08:00',
-						},
-					}))
-					.toJS()
+					},
+					offers: {
+						'@type': 'Offer',
+						url: `${getBaseUrl()}/e-/${sku}?date=${
+							inv?.startDate
+						}&time=${inv?.startTime}`,
+						price: listingPrice ? listingPrice?.finalPrice : null,
+						priceCurrency: listingPrice
+							? listingPrice?.currencyCode
+							: null,
+						availability: listingPrice
+							? 'http://schema.org/InStock'
+							: 'http://schema.org/OutOfStock',
+						itemCondition: 'http://schema.org/NewCondition',
+						validFrom: '2017-01-20T16:20-08:00',
+					},
+			  }))
 			: [];
 
 	return [metaData, breadcrumbData, ...eventData].filter(data => data);
 };
-
 export const getLocationSchema = product => {
 	const { startLocation } = product;
 	const {
@@ -454,8 +434,8 @@ export const getOffersSchema = ({ product, lang = 'en' }) => {
 
 	return {
 		'@type': 'Offer',
-		price: listingPrice.get('finalPrice'),
-		priceCurrency: listingPrice.get('currencyCode'),
+		price: listingPrice?.finalPrice,
+		priceCurrency: listingPrice?.currencyCode,
 		availability: 'http://schema.org/InStock',
 		itemCondition: 'http://schema.org/NewCondition',
 		url: getURLSlugForEntity({ product, paramLang: lang }),
@@ -468,29 +448,25 @@ export const getProductPageTitle = product => {
 	if (metaTitle) {
 		return metaTitle;
 	}
-	const titles = List.of(
-		`${name} ${city.get('displayName')} | ${strings.TICKETS}, ${
-			strings.TOURS
-		} & ${strings.DEALS} | Headout`,
-		`${name} ${city.get('displayName')} | ${strings.TICKETS} & ${
-			strings.TOURS
-		} | Headout`,
-		`${name} ${city.get('displayName')} ${strings.TICKETS} | Headout`,
-		`${name} ${city.get('displayName')} | Headout`,
+	const titles = [
+		`${name} ${city?.displayName} | ${strings.TICKETS}, ${strings.TOURS} & ${strings.DEALS} | Headout`,
+		`${name} ${city?.displayName} | ${strings.TICKETS} & ${strings.TOURS} | Headout`,
+		`${name} ${city?.displayName} ${strings.TICKETS} | Headout`,
+		`${name} ${city?.displayName} | Headout`,
 		`${name} | Headout`,
-	);
-	return titles.find(x => x.length < 70) || titles.last();
+	];
+	return titles.find(x => x.length < 70) || titles[titles.length - 1];
 };
 
 export const getProductMetaDescription = product => {
 	if (!product) return null;
 	const { name, city } = product;
 	return (
-		product.get('metaDescription') ||
+		product?.metaDescription ||
 		strings.formatString(
 			strings.PRODUCT_META_DESCRIPTION,
 			name,
-			city.get('displayName'),
+			city?.displayName,
 		)
 	);
 };
@@ -525,25 +501,16 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 		`<meta property="product:availability" content="${
 			listingPrice ? 'instock' : 'out of stock'
 		}" />`,
-		`<meta property="product:category" content="${product.getIn([
-			'primaryCollection',
-			'displayName',
-		])}" />`,
+		`<meta property="product:category" content="${product?.primaryCollection?.displayName}" />`,
 		'<meta property="product:condition" content="new" />',
 		`<meta property="og:price:amount" content="${
-			listingPrice ? listingPrice.get('finalPrice') : ''
+			listingPrice ? listingPrice?.finalPrice : ''
 		}" />`,
-		`<meta property="og:price:currency" content="${product.getIn([
-			'currency',
-			'code',
-		])}" />`,
+		`<meta property="og:price:currency" content="${product?.currency?.code}" />`,
 		`<meta property="product:price:amount" content="${
-			listingPrice ? listingPrice.get('finalPrice') : ''
+			listingPrice ? listingPrice?.finalPrice : ''
 		}" />`,
-		`<meta property="product:price:currency" content="${product.getIn([
-			'currency',
-			'code',
-		])}" />`,
+		`<meta property="product:price:currency" content="${product?.currency?.code}" />`,
 		`<meta name="keywords" content="${displayTags.join(
 			', ',
 		)} ${getCityDisplayName(
@@ -564,7 +531,6 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 				},
 			)}" />`,
 		);
-
 		tags = tags.concat(
 			supportedLanguages
 				.filter(
@@ -582,35 +548,22 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 							paramLang: lang,
 							isAmp,
 						})}" />`,
-				)
-				.toArray(),
+				),
 		);
 	}
 	const { imageUploads: image } = product;
-	if (image.size > 0) {
+	if (image.length > 0) {
 		tags = tags.concat([
-			`<meta property="twitter:image" content="https:${image.getIn([
-				'0',
-				'url',
-			])}?auto=compress&w=768&h=480&fit=min" />`,
-			`<meta property="og:image:url" content="https:${image.getIn([
-				'0',
-				'url',
-			])}?auto=compress&w=768&h=480&fit=min" />`,
-			`<meta property="og:image:secure_url" content="https:${image.getIn([
-				'0',
-				'url',
-			])}?auto=compress&w=768&h=480&fit=min" />`,
+			`<meta property="twitter:image" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
+			`<meta property="og:image:url" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
+			`<meta property="og:image:secure_url" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
 			`<meta property="og:image:type" content="${getURLSlugForEntity({
 				product,
 				isAmp,
 			})}" />`,
 			'<meta property="og:image:width" content="768" />',
 			'<meta property="og:image:height" content="480" />',
-			`<meta property="og:image:alt" content="${image.getIn([
-				'0',
-				'alt',
-			])}" />`,
+			`<meta property="og:image:alt" content="${image?.[0]?.alt}" />`,
 		]);
 	}
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
@@ -619,32 +572,32 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 export const isOneTimeEvent = product => {
 	// @NOTE wrap product with Map as some function calls not passing immutable object, just plain JS object
 	return product
-		? new Map(product).get('allTags').indexOf(TOUR_TYPE.ONE_TIME) !== -1
+		? product?.allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1
 		: false;
 };
 
 export const getProductListingPriceValue = product => {
 	const { listingPrice } = product;
-	return listingPrice.get('finalPrice');
+	return listingPrice?.finalPrice;
 };
 
 export const getPrimaryCollectionId = product =>
-	product?.get('primaryCollection')?.get('id') || null;
+	product?.primaryCollection ? product?.primaryCollection?.id : null;
 
 export const getPrimaryCollectionName = product =>
-	product?.get('primaryCollection')?.get('displayName') || null;
+	product?.primaryCollection ? product?.primaryCollection?.displayName : null;
 
 export const getPrimaryCategoryId = product =>
-	product?.get('primaryCategory')?.get('id') || null;
+	product?.primaryCategory?.id || null;
 
 export const getPrimaryCategoryName = product =>
-	product?.get('primaryCategory')?.get('name') || null;
+	product?.primaryCategory?.name || null;
 
 export const getPrimarySubCategoryId = product =>
-	product?.get('primarySubCategory')?.get('id') || null;
+	product?.primarySubCategory?.id || null;
 
 export const getPrimarySubCategoryName = product =>
-	product?.get('primarySubCategory')?.get('name') || null;
+	product?.primarySubCategory?.name || null;
 
 export const getReviewsSchema = ({ topReviews, name }) => {
 	if (!topReviews) return null;
@@ -676,13 +629,16 @@ export const getIndividualReviewSchema = (reviewDetails, name) => {
 };
 
 export const getGroupedSelectedSeats = seatsInfo => {
-	let groupedSelectedSeats = new Map({});
+	let groupedSelectedSeats = {};
 	seatsInfo.forEach(seat => {
-		let seatDetails = new Map({});
-		seatDetails = seatDetails.set('count', 1).set('price', seat.price);
-		groupedSelectedSeats = groupedSelectedSeats.set(seat.id, seatDetails);
+		let seatDetails = {};
+		seatDetails = { ...seatDetails, count: 1, price: seat.price };
+		groupedSelectedSeats = {
+			...groupedSelectedSeats,
+			[seat.id]: seatDetails,
+		};
 	});
-	return groupedSelectedSeats.toJS();
+	return groupedSelectedSeats;
 };
 
 export const getPaxDetails = ({ booking, pricing }) => {
@@ -691,7 +647,7 @@ export const getPaxDetails = ({ booking, pricing }) => {
 	if (!priceProfile || isComboVariant(pricing, selectedVariantId)) {
 		return null;
 	}
-	const profileType = priceProfile.get('type');
+	const profileType = priceProfile?.type;
 	let paxDetails;
 	if (profileType === PROFILE_TYPE.PER_PERSON && !isSeatmap(pricing)) {
 		paxDetails = getPaxPriceDetails(selectionMap, priceProfile);
@@ -708,9 +664,9 @@ export const getPaxDetails = ({ booking, pricing }) => {
 export const getStructuredFilters = filters => {
 	const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
 	const { ASC } = SORT_ORDER;
-	if (filters.get('sort-type')) {
-		const sortOrder = filters.get('sort-order');
-		const sortType = filters.get('sort-type');
+	if (filters?.['sort-type']) {
+		const sortOrder = filters?.['sort-order'];
+		const sortType = filters?.['sort-type'];
 		let sortLabel;
 		switch (sortType) {
 			case POPULARITY:
@@ -727,48 +683,65 @@ export const getStructuredFilters = filters => {
 				sortLabel = EN['CP_OUR_RECOMMENDATION'];
 				break;
 		}
-		return fromJS({
+		return {
 			isSortedFilter: true,
 			sortType: sortLabel,
-		});
+		};
 	} else {
-		let structuredFilter = new Map({});
-		let priceFilter = new Map({});
-		let timeFilter = new Map({});
-		let dateFilter = new Map({});
+		let structuredFilter = {};
+		let priceFilter = {};
+		let timeFilter = {};
+		let dateFilter = {};
 
 		// structuring the price filter
-		if (filters.get('filter-price-high')) {
-			priceFilter = priceFilter
-				.set('selected', true)
-				.set('minPrice', filters.get('filter-price-low'))
-				.set('maxPrice', filters.get('filter-price-high'));
+		if (filters?.['filter-price-high']) {
+			priceFilter = {
+				...priceFilter,
+				selected: true,
+				minPrice: filters?.['filter-price-low'],
+				maxPrice: filters?.['filter-price-high'],
+			};
 		} else {
-			priceFilter = priceFilter.set('selected', false);
+			priceFilter = {
+				...priceFilter,
+				selected: false,
+			};
 		}
 
 		// structuring the date filter
-		if (filters.get('filter-dates[]')) {
-			dateFilter = dateFilter
-				.set('selected', true)
-				.set('datesSelected', filters.get('filter-dates[]'));
+		if (filters?.['filter-dates[]']) {
+			dateFilter = {
+				...dateFilter,
+				selected: true,
+				datesSelected: filters?.['filter-dates[]'],
+			};
 		} else {
-			dateFilter = dateFilter.set('selected', false);
+			dateFilter = {
+				...dateFilter,
+				selected: false,
+			};
 		}
 
 		// structuring the time filter
-		if (filters.get('filter-times[]')) {
-			timeFilter = timeFilter
-				.set('selected', true)
-				.set('timeSelected', filters.get('filter-times[]'));
+		if (filters?.['filter-times[]']) {
+			timeFilter = {
+				...timeFilter,
+				selected: true,
+				timeSelected: filters?.['filter-times[]'],
+			};
 		} else {
-			timeFilter = timeFilter.set('selected', false);
+			timeFilter = {
+				...timeFilter,
+				selected: false,
+			};
 		}
 
-		structuredFilter = structuredFilter
-			.set('priceFilter', priceFilter)
-			.set('timeFilter', timeFilter)
-			.set('dateFilter', dateFilter);
+		structuredFilter = {
+			...structuredFilter,
+			priceFilter: priceFilter,
+			timeFilter,
+			dateFilter,
+		};
 		return structuredFilter;
 	}
 };
@@ -781,29 +754,21 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 		priceProfileMap,
 		currency,
 	} = pricing;
-	const allKeys = tourMap.keySeq().toArray();
+	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate && selectedTime) {
-		const datedInventory = inventoryMap.get(selectedDate);
+		const datedInventory = inventoryMap?.[selectedDate];
 		if (selectedTime === FLEXIBLE_START_TIME) {
 			const flexiTours = getFlexiTours(tourMap);
-			const tourIdsWithFlexibleTime = flexiTours.keySeq().toArray();
-			datedInventory
-				.filter(
-					x =>
-						tourIdsWithFlexibleTime.indexOf(
-							String(x.getIn([0, 'tourId'])),
-						) !== -1,
-				)
-				.forEach(inv => {
-					const tourId = String(inv.getIn([0, 'tourId']));
-					const inventoryType = tourMap.getIn([
-						tourId,
-						0,
-						'inventoryType',
-					]);
+			const tourIdsWithFlexibleTime = Object.keys(flexiTours);
+			Object.keys(datedInventory)
+				.filter(x => tourIdsWithFlexibleTime.indexOf(String(x)) !== -1)
+				.forEach(tourKey => {
+					const tourId = String(tourKey);
+					const inv = datedInventory?.[tourId];
+					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
 					const { price, originalPrice } = getPriceTag(
-						inv.get(0),
+						inv?.[0],
 						priceProfileMap,
 						currency,
 						inventoryType,
@@ -816,20 +781,15 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 					});
 				});
 		} else {
-			const filteredInventoryByTime = inventoryMapByDateTime.hasIn([
-				selectedDate,
-				selectedTime,
-			])
-				? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
-				: new List();
+			const filteredInventoryByTime = inventoryMapByDateTime?.[
+				selectedDate
+			]?.[selectedTime]
+				? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
+				: [];
 			if (filteredInventoryByTime) {
 				filteredInventoryByTime.forEach(inv => {
-					const tourId = String(inv.get('tourId'));
-					const inventoryType = tourMap.getIn([
-						tourId,
-						0,
-						'inventoryType',
-					]);
+					const tourId = String(inv?.tourId);
+					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
 					const { price, originalPrice } = getPriceTag(
 						inv,
 						priceProfileMap,
@@ -857,33 +817,24 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 			});
 		});
 	}
-	return fromJS(toursList)
-		.groupBy(x => x.get('id'))
-		.toJS();
+	return groupBy(toursList, 'id');
 };
 
 export const getStructuredTourListMobile = (selectedDate, pricing) => {
 	const { inventoryMap, tourMap, priceProfileMap, currency } = pricing;
-	const allKeys = tourMap.keySeq().toArray();
+	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate) {
-		const datedInventory = inventoryMap.get(selectedDate);
-		const availableKeys = datedInventory.keySeq().toArray();
-		datedInventory
-			.filter(
-				x =>
-					availableKeys.indexOf(String(x.getIn([0, 'tourId']))) !==
-					-1,
-			)
-			.forEach(inv => {
-				const tourId = String(inv.getIn([0, 'tourId']));
-				const inventoryType = tourMap.getIn([
-					tourId,
-					0,
-					'inventoryType',
-				]);
+		const datedInventory = inventoryMap?.[selectedDate];
+		const availableKeys = Object.keys(datedInventory);
+		Object.keys(datedInventory)
+			.filter(x => availableKeys.indexOf(String(x)) !== -1)
+			.forEach(tourKey => {
+				const tourId = String(tourKey);
+				const inv = datedInventory?.[tourId];
+				const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
 				const { price, originalPrice } = getPriceTag(
-					inv.get(0),
+					inv?.[0],
 					priceProfileMap,
 					currency,
 				);
@@ -907,16 +858,14 @@ export const getStructuredTourListMobile = (selectedDate, pricing) => {
 			});
 		});
 	}
-	return fromJS(toursList)
-		.groupBy(x => x.get('id'))
-		.toJS();
+	return groupBy(toursList, 'id');
 };
 
 export const getExtraCharges = breakup => {
 	if (!breakup) return null;
 	let extraCharges = 0;
 	getExtraChargesList(breakup).forEach(item => {
-		extraCharges += item.get('value');
+		extraCharges += item?.value;
 	});
 	return extraCharges;
 };
@@ -930,12 +879,12 @@ export const getProductPropertiesForConversionEvent = product => {
 		productName: name,
 		tourGroupID: id,
 		tourGroupName: name,
-		currency: product.getIn(['currency', 'code']),
+		currency: product?.currency?.code,
 		cityCode: getTourCityCode(product),
-		categoryId: product.getIn(['primaryCollection', 'id']),
-		category: product.getIn(['primaryCollection', 'displayName']),
-		list: product.getIn(['primaryCollection', 'displayName']),
-		list_name: product.getIn(['primaryCollection', 'displayName']),
+		categoryId: product?.primaryCollection?.id,
+		category: product?.primaryCollection?.displayName,
+		list: product?.primaryCollection?.displayName,
+		list_name: product?.primaryCollection?.displayName,
 		brand: getCityDisplayName(product),
 	};
 	if (listingPrice) {
@@ -950,22 +899,19 @@ export const getProductPropertiesForConversionEvent = product => {
 	return properties;
 };
 
-export const getPrimaryImageUrl = product =>
-	product?.getIn(['imageUploads', 0, 'url']);
+export const getPrimaryImageUrl = product => product?.imageUploads?.[0]?.url;
 
-export const getTourCountryCode = product =>
-	product.getIn(['city', 'country', 'code']);
+export const getTourCountryCode = product => product?.city?.country?.code;
 
-export const getTourCityCode = product => product?.getIn(['city', 'code']);
+export const getTourCityCode = product => product?.city?.code;
 
-export const getCityDisplayName = product =>
-	product.getIn(['city', 'displayName']);
+export const getCityDisplayName = product => product?.city?.displayName;
 
 export const isDigitalExperienceProduct = product =>
-	product && product.getIn(['city', 'code']) === DIGITAL_EXPERIENCE_CITY_CODE;
+	product && product?.city?.code === DIGITAL_EXPERIENCE_CITY_CODE;
 
 export const isDigitalExperienceProductCard = productCard =>
-	productCard.getIn(['cityCode']) === DIGITAL_EXPERIENCE_CITY_CODE;
+	productCard?.cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
 
 export const getCashbackString = product => {
 	// show max cashbackValue available
@@ -996,10 +942,8 @@ export const getCashbackString = product => {
 	return null;
 };
 
-export const getDescriptorByType = ({
-	descriptorType,
-	descriptors = new List(),
-}) => descriptors.find(desc => desc.get('code') === descriptorType);
+export const getDescriptorByType = ({ descriptorType, descriptors = [] }) =>
+	descriptors.find(desc => desc?.code === descriptorType);
 
 export const getDescriptorObject = descriptor => {
 	const DESCRIPTOR_MAP = getDescriptorsMap();
@@ -1038,8 +982,7 @@ export const getDescriptorList = (product, cookies) => {
 		? { icon: 'wallet', label: cashbackText }
 		: null;
 	const descriptorList = descriptors
-		.map(descriptor => getDescriptorObject(descriptor.get('code')))
-		.toJS()
+		.map(descriptor => getDescriptorObject(descriptor?.code))
 		.concat([flexiDateDescriptor, cashbackDescriptor]);
 	if (
 		descriptorList.filter(x => x).length > 0 &&
@@ -1049,7 +992,7 @@ export const getDescriptorList = (product, cookies) => {
 		descriptorList.push(DurationDescriptor);
 	}
 
-	return new List(descriptorList);
+	return descriptorList;
 };
 
 export const getProductCashback = product => {
@@ -1111,20 +1054,18 @@ export const getSavingsString = (savings, cashback, saveStringOverride) => {
 };
 
 export const getAvailableVariants = product =>
-	product?.get('variants')?.filter(variant => !!variant.get('listingPrice'));
+	product?.variants?.filter(variant => !!variant?.listingPrice);
 
 export const isMultiVariantProduct = product =>
-	getAvailableVariants(product)?.size > 1;
+	getAvailableVariants(product)?.length > 1;
 
 export const hasComboVariants = product =>
-	getAvailableVariants(product)?.some(
-		variant => variant.get('tours')?.size > 1,
-	);
+	getAvailableVariants(product)?.some(variant => variant?.tours?.length > 1);
 
 export const hasComboVariantsInPricing = pricing =>
-	getAvailableVariants(pricing)
-		.get('variants')
-		?.some(variant => variant.get('tours')?.size > 1);
+	getAvailableVariants(pricing)?.variants?.some(
+		variant => variant?.tours?.length > 1,
+	);
 
 export const isMultiVariantComboProduct = product =>
 	isMultiVariantProduct(product) && hasComboVariants(product);
@@ -1136,8 +1077,8 @@ export const getSuffixNameFromTag = (allTags = []) => {
 		tag.includes(SUFFIX_PRODUCT_NAME),
 	);
 	let suffixProductTag;
-	if (suffixProductTagObj && suffixProductTagObj.size > 0) {
-		suffixProductTag = suffixProductTagObj.get('0').match(/^SFX-(.*)$/)[1];
+	if (suffixProductTagObj && suffixProductTagObj.length > 0) {
+		suffixProductTag = suffixProductTagObj?.[0].match(/^SFX-(.*)$/)[1];
 	}
 
 	return suffixProductTag

@@ -50,10 +50,7 @@ class BookButtonCardElements extends React.Component {
 	trackDateSelected = ({ id, date }) => {
 		const { pricing, citiesMap, product } = this.props;
 		const flowType = getAnalyticsFlowType(pricing);
-		const timeZone = citiesMap.getIn([
-			getTourCityCode(product),
-			'timeZone',
-		]);
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		trackEvent({
 			eventName: 'Experience Date Selected',
 			'Tour Group ID': Number(id),
@@ -97,8 +94,8 @@ class BookButtonCardElements extends React.Component {
 	getBookingCalendarHTML = () => (
 		<DualMonthCalendar
 			shouldScrollIntoView
+			id={String(this.props.product?.id)}
 			trackDateSelected={this.trackDateSelected}
-			id={String(this.props.product.get('id'))}
 			onClose={() => this.setState({ isCalendarOpen: false })}
 			isGetTicketsClicked={this.state.isGetTicketsClicked}
 			useGetTicketsClicked={true}

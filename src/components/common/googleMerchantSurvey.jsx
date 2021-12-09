@@ -19,13 +19,13 @@ class GoogleMerchantSurvey extends React.PureComponent {
 		const { booking, product } = this.props;
 		const { city, id } = product;
 		const { userFields, bookingResponse } = booking;
-		this.countryCode = city.get('country').get('code');
+		this.countryCode = city?.country?.code;
 		this.email = getUserEmailFromUserFields({ userFields });
 		this.name = getNameFromUserFields({ userFields });
-		this.orderRef = bookingResponse.get('id');
+		this.orderRef = bookingResponse?.id;
 		this.productId = id.toString();
 		this.feedbackDate = nextDateFormatted(
-			bookingResponse.get('inventoryLocalDate'),
+			bookingResponse?.inventoryLocalDate,
 			'YYYY-MM-DD',
 		);
 	}

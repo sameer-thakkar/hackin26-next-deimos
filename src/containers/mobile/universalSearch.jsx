@@ -520,22 +520,16 @@ class UniversalSearchElements extends Component {
 							if (
 								isRecentSearches &&
 								citiesMap &&
-								citiesMap.size > 0
+								Object.keys(citiesMap).length > 0
 							) {
-								recentSearchDisplayName = citiesMap.getIn([
-									cityCode,
-									'displayName',
-								]);
-								recentSearchCountryName = citiesMap.getIn([
-									cityCode,
-									'country',
-									'displayName',
-								]);
-								recentSearchCityAs = citiesMap.getIn([
-									cityCode,
-									'urlSlugs',
-									lang ? lang.toUpperCase() : 'EN',
-								]);
+								recentSearchDisplayName =
+									citiesMap?.[cityCode]?.displayName;
+								recentSearchCountryName =
+									citiesMap?.[cityCode]?.country?.displayName;
+								recentSearchCityAs =
+									citiesMap?.[cityCode]?.urlSlugs?.[
+										lang ? lang.toUpperCase() : 'EN'
+									];
 								if (searchType === 'city') {
 									recentSearchCityAndCountryName = recentSearchCountryName;
 								} else {
@@ -596,11 +590,10 @@ class UniversalSearchElements extends Component {
 									break;
 							}
 							if (isNearBy) {
-								pageLinkAs = citiesMap.getIn([
-									cityCode,
-									'urlSlugs',
-									lang ? lang.toUpperCase() : 'EN',
-								]);
+								pageLinkAs = citiesMap?.[cityCode]?.urlSlugs
+									?.lang
+									? lang.toUpperCase()
+									: 'EN';
 								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 									displayName || recentSearchDisplayName,
 								)}&lang=${lang ? lang : 'en'}`;
@@ -611,10 +604,9 @@ class UniversalSearchElements extends Component {
 									lang ? lang : 'en'
 								}`;
 								pageLinkAs =
-									urlSlugs &&
-									urlSlugs.getIn([
-										lang ? lang.toUpperCase() : 'EN',
-									]);
+									urlSlugs && urlSlugs?.lang
+										? lang.toUpperCase()
+										: 'EN';
 							}
 							return (
 								<Link
@@ -682,12 +674,12 @@ class UniversalSearchElements extends Component {
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
-			cityDisplayName = currentCity.get('displayName');
+			cityDisplayName = currentCity?.displayName;
 		}
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
 			closeByCityCodes &&
-			closeByCityCodes.size > 0 &&
+			closeByCityCodes.length > 0 &&
 			!universalInputValue &&
 			!(recentCitySearches && recentCitySearches.length > 0);
 		const showRecentSearches =

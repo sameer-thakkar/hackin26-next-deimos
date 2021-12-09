@@ -39,7 +39,7 @@ class SlotSelection extends React.PureComponent {
 	};
 
 	onScrollIndicatorClicked = () => {
-		const seatMap = this.props.pricing.get('seatingChartUpload');
+		const seatMap = this.props.pricing?.seatingChartUpload;
 		const context = seatMap
 			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: null;
@@ -72,7 +72,7 @@ class SlotSelection extends React.PureComponent {
 			if (list.indexOf(cur) === -1) list.push(cur);
 			return list;
 		}, []);
-		return uniqueScheduleInfos.length === 1 ? scheduleInfoList.get(0) : '';
+		return uniqueScheduleInfos.length === 1 ? scheduleInfoList?.[0] : '';
 	};
 
 	getTourSlotsListProps = showScheduleInfo => {
@@ -119,7 +119,7 @@ class SlotSelection extends React.PureComponent {
 	};
 
 	getHiddenTours = () => {
-		const seatMap = this.props.pricing.get('seatingChartUpload');
+		const seatMap = this.props.pricing?.seatingChartUpload;
 		const context = seatMap
 			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: window;

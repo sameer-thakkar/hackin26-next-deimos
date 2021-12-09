@@ -257,8 +257,8 @@ export default class SvgTourSlotComponent extends React.Component {
 		let remaining;
 		let availability;
 		if (inventory) {
-			remaining = inventory.get('remaining');
-			availability = inventory.get('availability');
+			remaining = inventory?.remaining;
+			availability = inventory?.availability;
 		}
 
 		return (

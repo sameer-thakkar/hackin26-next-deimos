@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Map } from 'immutable';
 import { getWebPathString } from 'Utils/urlUtils';
 import CircularCategory from './circularCategory';
 import { getCategoryUrl } from 'Utils/categoryUtils';
@@ -13,46 +12,42 @@ const CircularCategoryList = ({
 	paramLang,
 	showMoreLink,
 }) => {
-	const categoryIds = inputCategoryIds.filter(id => categoryMap.has(id));
-	const showMore = categoryIds.size > limit;
+	const categoryIds = inputCategoryIds.filter(id => categoryMap?.[id]);
+	const showMore = categoryIds.length > limit;
 	const cardsList = categoryIds
 		.slice(0, showMore ? limit - 1 : limit)
-		.map(id => categoryMap.get(id));
+		.map(id => categoryMap?.[id]);
 	const categoryCards = cardsList
 		.map((category, index) => (
 			<CircularCategory
-				title={category.get('displayName')}
-				imageURL={category.get('cardImageUrl')}
+				title={category?.displayName}
+				imageURL={category?.cardImageUrl}
 				key={index}
 				clickUrl={getCategoryUrl({
 					category,
 					paramLang,
 					withBase: false,
 				})}
-				hrefPage={`/[lang]/category/[id]/?id=${category.get(
-					'id',
-				)}&lang=${paramLang}`}
+				hrefPage={`/[lang]/category/[id]/?id=${category?.id}&lang=${paramLang}`}
 				renderImageInServer={index < (imagesInView || 0)}
 			/>
 		))
-		.toArray();
+		;
 	let showMoreCard = null;
 	if (showMore) {
-		const category = categoryMap.get(categoryIds.get(limit - 1));
-		const remainingCategoriesCount = categoryIds.size - limit + 1;
+		const category = categoryMap?.[categoryIds?.limit - 1];
+		const remainingCategoriesCount = categoryIds.length - limit + 1;
 		showMoreCard = (
 			<CircularCategory
-				title={category.get('displayName')}
-				imageURL={category.get('cardImageUrl')}
+				title={category?.displayName}
+				imageURL={category?.cardImageUrl}
 				clickUrl={
 					showMoreLink ||
 					`${
 						paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
-					}/categories/${getWebPathString(category.get('cityCode'))}`
+					}/categories/${getWebPathString(category?.cityCode)}`
 				}
-				hrefPage={`/[lang]/category/[id]/?id=${category.get(
-					'id',
-				)}&lang=${paramLang}`}
+				hrefPage={`/[lang]/category/[id]/?id=${category?.id}&lang=${paramLang}`}
 				moreText={`+${remainingCategoriesCount} more`}
 			/>
 		);
@@ -71,7 +66,6 @@ CircularCategoryList.defaultProps = {
 };
 
 CircularCategoryList.propTypes = {
-	categoryMap: PropTypes.instanceOf(Map),
 	categoryIds: PropTypes.object,
 	showCityName: PropTypes.bool,
 	limit: PropTypes.number,

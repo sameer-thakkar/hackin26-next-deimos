@@ -18,11 +18,6 @@ import { getCurrentCity } from 'Utils/stateUtils';
 
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
-import { searchResults } from 'Reducers/search';
-import { productStore } from 'Reducers/product';
-import { injectReducers, withReducers } from 'Store/injectReducers';
-import { collectionsStore } from 'Reducers/collections';
-import { categoriesStore } from 'Reducers/categories';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 
 const SearchListPageElements = props => {
@@ -42,14 +37,13 @@ SearchListPageElements.getInitialProps = async ({
 }) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
-	injectReducers(store, reducers);
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	await store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 	const isNoIndex = () => true;
 	const currentCity = getCurrentCity(store.getState());
 	let currentCityCode = GLOBAL_CITY_CODE;
 	if (currentCity) {
-		currentCityCode = currentCity.get('cityCode');
+		currentCityCode = currentCity?.cityCode;
 	}
 	await store.dispatch(
 		fetchCollectionsInfoByCityCode({
@@ -68,11 +62,4 @@ SearchListPageElements.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	searchResults,
-	productStore,
-	collectionsStore,
-	categoriesStore,
-};
-
-export default withReducers(SearchListPageElements, reducers);
+export default SearchListPageElements;

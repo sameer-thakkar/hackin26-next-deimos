@@ -121,7 +121,7 @@ class DateSelectorElement extends React.PureComponent {
 		const { sortedInventoryDates } = pricing;
 		onDateChange({
 			id,
-			date: sortedInventoryDates.get(0),
+			date: sortedInventoryDates?.[0],
 		});
 	};
 

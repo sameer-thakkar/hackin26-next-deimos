@@ -22,15 +22,14 @@ const ProductOverview = ({
 	} = product;
 	const { lang } = params;
 	const apiLang = getApiString(lang);
-	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
+	const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const linkTexts = [displayName].concat(
-		collectionsFromRoot.map(category => category.get('displayName')).toJS(),
+		collectionsFromRoot.map(category => category?.displayName),
 	);
 
 	const linkUrls = [cityFeedLink].concat(
 		collectionsFromRoot
-			.map(category => category.getIn(['urlSlugs', apiLang]))
-			.toJS(),
+			.map(category => category?.urlSlugs?.[apiLang]),
 	);
 
 	const className = disableTranslate ? 'notranslate' : '';

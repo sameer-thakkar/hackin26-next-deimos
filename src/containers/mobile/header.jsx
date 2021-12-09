@@ -449,14 +449,13 @@ class HeaderElements extends React.Component {
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
-			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
+			citiesMap?.[currentCityCode]?.country?.currency?.code ||
 			'USD';
 		const currencyLocalSymbol =
-			currenciesMap.getIn([currency, 'localSymbol']) || '$';
+			currenciesMap?.[currency]?.localSymbol || '$';
 		const languageText =
 			languageMap
-				.find(({ code }) => code === languageCode)
-				?.get('code')
+				.find(({ code }) => code === languageCode)?.code
 				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		return (
 			<MobileHeader
@@ -519,12 +518,12 @@ const mapStateToProps = (state, ownProps) => {
 		currentCityCode: getCurrentCityCode(state),
 		currentPage: getCurrentPage(state),
 		lang,
-		gtm: state.get('gtm'),
+		gtm: state?.gtm,
 		currencyCode: getCurrentCurrency(state),
 		currenciesMap: getCurrenciesMap(state),
 		host: getHost(state),
 		location,
-		showSearch: getDomainConfig(state, ['showSearch']),
+		showSearch: getDomainConfig(state)?.['showSearch'],
 	};
 };
 

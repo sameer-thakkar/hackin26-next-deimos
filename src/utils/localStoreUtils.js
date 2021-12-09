@@ -1,5 +1,4 @@
 import * as storejs from 'store';
-import { fromJS, Map } from 'immutable';
 import { STORE_ENTITY_TYPE } from 'Constants/constants';
 import * as Sentry from '@sentry/nextjs';
 
@@ -46,7 +45,7 @@ export const getAllBookingsFromStore = () => {
 		for (const bookingId of bookings) {
 			bookingsMap[bookingId] = bookings[bookingId];
 		}
-		return fromJS(bookingsMap);
+		return bookingsMap;
 	}
-	return new Map({});
+	return {};
 };

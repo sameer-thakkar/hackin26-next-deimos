@@ -11,28 +11,6 @@ import {
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { confirmAlternateSlot, fetchItineraryDetails } from 'Thunks/itinerary';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { productList } from 'Reducers/productList';
-import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { paymentCard } from 'Reducers/paymentCard';
-import { fetchingStatus } from 'Reducers/fetch';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { ticketStore } from 'Reducers/ticket';
-import { pricingStore } from 'Reducers/pricing';
-import { slotsStore } from 'Reducers/slots';
-import { applePayStore } from 'Reducers/applePay';
-import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ugcUploads } from 'Reducers/ugcUploads';
-import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { withReducers } from 'Store/injectReducers';
 import PageLoader from 'Components/common/pageLoader';
 import DesktopTimeList from 'Containers/desktop/timeList';
 import MobileTimeList from 'Containers/mobile/timeList';
@@ -214,7 +192,7 @@ const ChooseAlternativePage = ({
 	const isCombo = bookings?.length > 1;
 
 	const findTourEntry = () =>
-		Object.entries(comboSelections.toJS())?.find(
+		Object.entries(comboSelections)?.find(
 			([_tourId, selections]) =>
 				Number(selections.bookingId) === Number(bookingId),
 		);
@@ -263,8 +241,7 @@ const ChooseAlternativePage = ({
 
 	const renderComboPage = () => {
 		const [tourId] = findTourEntry();
-		const isSingleDate =
-			sortedInventoryDatesByTour.toJS()?.[tourId]?.length === 1;
+		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 		const isSingleTime = doesTourHaveSingleTimeSlot(
 			inventoryMapByTourDate,
 			tourId,
@@ -287,8 +264,7 @@ const ChooseAlternativePage = ({
 	const renderNonComboPage = () => {
 		const { selectedTourId: tourId } = booking;
 		const { validity } = product;
-		const isSingleDate =
-			sortedInventoryDatesByTour.toJS()?.[tourId]?.length === 1;
+		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 		const isSingleTime = doesTourHaveSingleTimeSlot(
 			inventoryMapByTourDate,
 			tourId,
@@ -364,37 +340,8 @@ export const mapDispatchToProps = {
 	fetchItineraryDetails,
 	confirmAlternateSlot,
 };
-
-const reducers = {
-	productStore,
-	productList,
-	bookings,
-	paymentCard,
-	seatSVGs,
-	fetchingStatus,
-	similarProductStore,
-	orderList,
-	orderDetails,
-	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
-	ticketStore,
-	pricingStore,
-	slotsStore,
-	applePayStore,
-	checkoutExtraInformation,
-	thunkErrorStore,
-	ugcUploads,
-	userGeoLocation,
-	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
-};
-
-const ChooseAlternativeScreen = withReducers(
-	withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(ChooseAlternativePage),
-	),
-	reducers,
+const ChooseAlternativeScreen = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(ChooseAlternativePage),
 );
 
 export default ChooseAlternativeScreen;

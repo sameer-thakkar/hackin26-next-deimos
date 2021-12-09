@@ -1,6 +1,5 @@
 import 'isomorphic-fetch';
 import cookies from 'nookies';
-import { Map } from 'immutable';
 import { COOKIE, TIME } from 'Constants/constants';
 import { getQueryObjectFromUrl } from './urlUtils';
 import { log } from './logUtils';
@@ -14,7 +13,7 @@ import { log } from './logUtils';
  */
 const initCookies = async (req, res, context) => {
 	try {
-		const allCookies = cookies.get(context);
+		const allCookies = cookies?.[context];
 		// set display traffic cookie if it came from display traffic
 		if (
 			!allCookies[COOKIE.IS_DISPLAY_TRAFFIC] &&
@@ -46,7 +45,7 @@ const initCookies = async (req, res, context) => {
 			}
 		}
 		// sanitize cookies
-		new Map(allCookies).forEach((value, key) => {
+		allCookies.forEach((value, key) => {
 			if ([...value].some(char => char.charCodeAt(0) > 127)) {
 				cookies.destroy(context, key);
 			}

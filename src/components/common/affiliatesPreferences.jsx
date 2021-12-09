@@ -91,7 +91,7 @@ class AffiliatesPreferences extends React.Component {
 	getCurrencyList = () => {
 		const { currenciesMap } = this.props;
 		const currencyList = CURRENCY_CODES.map(currencyCode => {
-			const currency = currenciesMap.get(currencyCode);
+			const currency = currenciesMap?.[currencyCode];
 			if (!currency) return null;
 			const { code } = currency;
 			return { value: code, label: code };
@@ -123,8 +123,12 @@ class AffiliatesPreferences extends React.Component {
 	};
 
 	render() {
-		const { markUpEnabled, markupValue, markupType, markupCurrencyCode } =
-			this.state;
+		const {
+			markUpEnabled,
+			markupValue,
+			markupType,
+			markupCurrencyCode,
+		} = this.state;
 		return markUpEnabled === true ? (
 			<div className='price-markup-content'>
 				<div className='title-content mb-2'>

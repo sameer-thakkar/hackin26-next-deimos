@@ -31,9 +31,9 @@ export default class TourSlotsComponent extends React.Component {
 
 	getTimeSlotList = (timeSlots, filteredTime, showTour) => {
 		const filteredTimeSlots = timeSlots
-			.map(timeSlot => timeSlot.get('time'))
+			.map(timeSlot => timeSlot?.time)
 			.filter(time => !filteredTime || filteredTime === time);
-		if (filteredTimeSlots.size > 0 || !showTour) {
+		if (filteredTimeSlots.length > 0 || !showTour) {
 			return timeSlots.map((timeSlot, index) =>
 				this.getTimeSlot(timeSlot, index, filteredTime, showTour),
 			);
@@ -65,10 +65,10 @@ export default class TourSlotsComponent extends React.Component {
 			isSoldOut ? 'sold-out' : ''
 		}`;
 		return (
-			<div
+		    <div
 				className={wrapperClassName}
 				key={index}
-				onClick={() => onSlotChange({ time, tourId: tour.get('id') })}
+				onClick={() => onSlotChange({ time, tourId: tour?.id })}
 			>
 				{showTour ? <div className='dummy-tour-wrapper' /> : null}
 				{isFixedStart ? (
@@ -114,10 +114,10 @@ export default class TourSlotsComponent extends React.Component {
 		const { filteredTime, timeSlots } = this.props;
 		if (filteredTime) {
 			return timeSlots.filter(
-				timeSlot => timeSlot.get('time') === filteredTime,
-			).size;
+				timeSlot => timeSlot?.time === filteredTime,
+			).length;
 		}
-		return timeSlots.size;
+		return timeSlots.length;
 	};
 
 	render() {
@@ -133,7 +133,7 @@ export default class TourSlotsComponent extends React.Component {
 		const { name, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
 		return (
-			<div
+		    <div
 				ref={node => (this.wrapper = node)}
 				className={`tour-slots-wrapper ${
 					isHighlighted ? 'highlighted' : ''

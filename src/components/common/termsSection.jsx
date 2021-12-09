@@ -87,8 +87,8 @@ TermsSection.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	termsOfUsageLink: getDomainConfig(state, ['termsOfUsage', 'link']),
-	privacyPolicyLink: getDomainConfig(state, ['privacyPolicy', 'link']),
+	termsOfUsageLink: getDomainConfig(state)?.termsOfUsage?.link,
+	privacyPolicyLink: getDomainConfig(state)?.privacyPolicy?.link,
 });
 
 export default connect(mapStateToProps, null)(TermsSection);

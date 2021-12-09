@@ -70,7 +70,7 @@ class OrderStatusSection extends React.Component {
 
 	getOrderStatusSection = () => {
 		const { orderStatusText, bookingId, ticketMap, isCombo } = this.props;
-		const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
+		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		let statusText;
 		let statusSectionClass;
 		let processSectionClass;

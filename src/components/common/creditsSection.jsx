@@ -3,7 +3,6 @@ import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { formatPrice } from 'Utils/gen';
@@ -58,7 +57,7 @@ class CreditsSectionElements extends React.Component {
 
 	handleUserFlow = () => {
 		const { cookies, user, isFetchingUserInfo } = this.props;
-		const isUserSignedIn = cookies.get(COOKIE.IS_SIGNED_IN);
+		const isUserSignedIn = cookies?.[COOKIE]?.['IS_SIGNED_IN'];
 		if (!isUserSignedIn) {
 			Router.replace('/');
 		} else if (!user && !isFetchingUserInfo) {
@@ -227,9 +226,7 @@ CreditsSectionElements.propTypes = {
 	params: PropTypes.object,
 	cookies: PropTypes.object,
 	location: PropTypes.object,
-	bestSellerProductIds: PropTypes.instanceOf(List),
 	citiesMap: PropTypes.object,
-	cityCodes: PropTypes.instanceOf(List),
 	onFetchUser: PropTypes.func,
 	fetchProducts: PropTypes.func,
 };

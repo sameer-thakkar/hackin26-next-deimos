@@ -2,7 +2,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import { List } from 'immutable';
 /* Components */
 import HorizontalCards from './horizontalCards';
 import Conditional from '../common/conditional';
@@ -90,7 +89,6 @@ const HorizontalCityCardList = ({
 );
 
 HorizontalCityCardList.propTypes = {
-	cityCodes: PropTypes.instanceOf(List),
 	citiesMap: PropTypes.object,
 	paramLang: PropTypes.string,
 	showMoreLink: PropTypes.string,

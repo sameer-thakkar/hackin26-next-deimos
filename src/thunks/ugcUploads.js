@@ -1,5 +1,4 @@
-import { List, Map } from 'immutable';
-import UGCUpload from 'Models/UGCUpload';
+import groupBy from 'lodash.groupby';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -25,16 +24,14 @@ export const fetchUGCUploadsByCategory = ({ categoryId, params }) => (
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
-			let userIdToUploadsMap = new Map();
+			let userIdToUploadsMap = {};
 			Object.keys(json).forEach(userId => {
 				const uploadsList = json[userId];
-				const immutableUploadsList = new List(
-					uploadsList.map(x => new UGCUpload(x)),
-				);
-				userIdToUploadsMap = userIdToUploadsMap.set(
-					userId,
-					immutableUploadsList,
-				);
+				const immutableUploadsList = uploadsList.map(x => x);
+				userIdToUploadsMap = {
+					...userIdToUploadsMap,
+					[userId]: immutableUploadsList,
+				};
 			});
 			dispatch(setUGCUploadsByCategory(categoryId, userIdToUploadsMap));
 		})
@@ -60,10 +57,9 @@ export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
-			const allUploads = new List(json.items);
-			const userIdToUploadsMap = allUploads
-				.map(x => new UGCUpload(x))
-				.groupBy(x => x.get('uploaderId'));
+			const allUploads = json.items;
+			const userIdToUploadsMap = groupBy(allUploads
+				.map(x => x) , 'uploaderId' )
 			// TODO: Order this shit
 			dispatch(setUGCUploadsByTourGroup(tourGroupId, userIdToUploadsMap));
 		})

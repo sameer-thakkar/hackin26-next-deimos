@@ -1,7 +1,6 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
-export const paymentGatewayStore = (state = new Map({}), action) => {
+export const paymentGatewayStore = (state = {}, action) => {
 	switch (action.type) {
 		case ActionTypes.SET_PAYMENT_GATEWAY_DETAILS: {
 			const { paymentGatewayInfo, cardBin = 'default' } = action.payload;
@@ -10,26 +9,37 @@ export const paymentGatewayStore = (state = new Map({}), action) => {
 				paymentGateway,
 				...otherInfo
 			} = paymentGatewayInfo;
-			let paymentGatewayDetails = new Map(otherInfo);
+			let paymentGatewayDetails = otherInfo;
 			if (cardBin === 'default') {
-				paymentGatewayDetails = paymentGatewayDetails.set(
-					'cardCheckRequired',
-					cardCheckRequired,
-				);
+				paymentGatewayDetails = {
+					...paymentGatewayDetails,
+					cardCheckRequired: cardCheckRequired,
+				};
 			}
-			return state.merge(
-				paymentGatewayDetails.setIn(
-					['paymentGateway', String(cardBin)],
-					paymentGateway,
-				),
-			);
+			return {
+				...state,
+				paymentGatewayDetails: {
+					...paymentGatewayDetails,
+
+					paymentGateway: {
+						...paymentGatewayDetails['paymentGateway'],
+						[String(cardBin)]: paymentGateway,
+					},
+				},
+			};
 		}
 		case ActionTypes.SET_CUSTOM_PAYMENT_FIELD_VALUE: {
 			const { paymentMethod, customFieldId, value } = action.payload;
-			return state.setIn(
-				['customPaymentFieldValues', paymentMethod, customFieldId],
-				value,
-			);
+			return {
+				...state,
+				customPaymentFieldValues: {
+					...state?.['customPaymentFieldValues'],
+					[paymentMethod]: {
+						...state?.['customPaymentFieldValues']?.[paymentMethod],
+						[customFieldId]: value,
+					},
+				},
+			};
 		}
 		default:
 			return state;

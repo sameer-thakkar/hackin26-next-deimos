@@ -9,6 +9,7 @@ import Conditional from 'Components/common/conditional';
 import SafeFlag from 'Components/common/safeFlag';
 import SafetyMediaCarousel from 'Containers/common/safetyMediaCarousel';
 import { getFontDetailsByLabel } from '@headout/aer';
+
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
@@ -17,6 +18,7 @@ import {
 	SAFETY_BANNERS_TYPE,
 	SAFETY_DETAILS_IMAGES,
 } from 'Constants/constants';
+
 /* Utilities */
 import {
 	getCurrentCountryCode,
@@ -29,16 +31,14 @@ import {
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getFilteredSafetyTags } from 'Utils/productUtils';
+
 /* Actions */
 import { closeSafetyDetailsModal } from 'Actions/safetyDetails';
+
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
 import { LightCancelIconSvg } from 'Assets/svg/feedPage';
-import { withReducers } from 'Store/injectReducers';
-import { safetyDetails } from 'Reducers/safetyDetails';
-import { bookings } from 'Reducers/booking';
 
 const SafetyDetailsModalContainer = styled.div`
 	position: relative;
@@ -265,7 +265,7 @@ class SafetyDetailsModal extends Component {
 		let ifMediaImages;
 		if (isExperiencePageBanner) {
 			const { allTags, media } = product;
-			if (media) ifMediaImages = media.get('safetyImages').size > 0;
+			if (media) ifMediaImages = media?.safetyImages.length > 0;
 			tags = getFilteredSafetyTags(allTags);
 		}
 
@@ -393,16 +393,8 @@ const mapDispatchToProps = {
 	closeSafetyDetailsModal,
 };
 
-const reducers = {
-	safetyDetails,
-	bookings,
-};
-
 const SafetyDetailsModalElem = withRouter(
-	withReducers(
-		connect(mapStateToProps, mapDispatchToProps)(SafetyDetailsModal),
-		reducers,
-	),
+	connect(mapStateToProps, mapDispatchToProps)(SafetyDetailsModal),
 );
 
 export default SafetyDetailsModalElem;

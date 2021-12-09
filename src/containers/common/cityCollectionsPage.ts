@@ -19,12 +19,7 @@ import {
 
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode } = ownProps;
-	const cityDisplayName = state.getIn([
-		'city',
-		'citiesMap',
-		cityCode,
-		'displayName',
-	]);
+	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
 	return {
 		collectionIds: getCollectionCardIdsByCityCode(state, cityCode),
 		cityCode,
@@ -33,10 +28,9 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const getCityDisplayName = ({ store }) => {
-	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
+	const currentCityCode = store.getState()?.city?.currentCityCode;
 	return store
-		.getState()
-		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
+		.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
 const getTitle = ({ store, lang }) => getLocalizedMetaTags(lang, 'COLLECTIONS.TITLE')(
@@ -45,10 +39,7 @@ const getTitle = ({ store, lang }) => getLocalizedMetaTags(lang, 'COLLECTIONS.TI
 	);
 
 const getCanonicalUrl = ({  lang = 'en', store }) => {
-	const urlSlug = getCurrentCity(store.getState()).getIn([
-		'urlSlugs',
-		getApiString(lang),
-	]);
+	const urlSlug = getCurrentCity(store.getState())?.urlSlugs?.[getApiString(lang)];
 	return `${getBaseUrl()}${urlSlug}`;
 };
 

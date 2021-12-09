@@ -11,7 +11,7 @@ class BookingSummarySeatmapElements extends React.Component {
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
 	};
-	getProductName = () => this.props.product.get('name');
+	getProductName = () => this.props.product?.name;
 	getSlotDesc = () =>
 		getSlotDescription(
 			this.props.booking,

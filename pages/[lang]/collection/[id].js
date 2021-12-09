@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { fromJS } from 'immutable';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -34,21 +33,12 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { changePage } from 'Actions/page';
-import { injectReducers, withReducers } from 'Store/injectReducers';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { reviewStore } from 'Reducers/review';
-import { pricingStore } from 'Reducers/pricing';
-import { bookings } from 'Reducers/booking';
 import { changeCity } from 'Actions/city';
-import { categoriesStore } from 'Reducers/categories';
 import {
 	fetchCollectionsInfoById,
 	fetchCollectionsInfoByCityCode,
 } from 'Thunks/collections';
 import { collectionsStore } from 'Reducers/collections';
-import { fetchingStatus } from 'Reducers/fetch';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
@@ -140,19 +130,6 @@ const CollectionsPage = props => {
 
 CollectionsPage.displayName = 'CollectionPage';
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-	reviewStore,
-	pricingStore,
-	bookings,
-	collectionsStore,
-	categoriesStore,
-	fetchingStatus,
-};
-
 CollectionsPage.getInitialProps = async ({
 	store,
 	query,
@@ -192,7 +169,6 @@ CollectionsPage.getInitialProps = async ({
 	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const isAmp = isAmpUrl(query);
-	injectReducers(store, reducers);
 	const paginationParams = getPaginationParams({
 		query,
 		id,
@@ -207,9 +183,7 @@ CollectionsPage.getInitialProps = async ({
 			limit: NEXT_NEW_PRODUCTS_PAGINATION,
 		}),
 	);
-	const collectionInfo = store.getState().toJS()['collectionsStore']['byId'][
-		id
-	];
+	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
 	if (collectionInfo && collectionInfo.apiError) {
 		const {
 			apiError: { statusCode },
@@ -227,17 +201,15 @@ CollectionsPage.getInitialProps = async ({
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if (redirectedTourId) {
-		const tourUrlSlug = getProductCard(
-			store.getState(),
-			redirectedTourId,
-		)?.getIn(['urlSlugs', getApiString(lang) || 'EN']);
+		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
+			?.urlSlugs?.[getApiString(lang) || 'EN'];
 		return redirectTo(res, tourUrlSlug, 301);
 	}
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(res, `${correctUrlSlug}`, 301);
 	}
-	const urlSlugs = fromJS(urlSlugsMutable);
+	const urlSlugs = urlSlugsMutable;
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	await Promise.all([
@@ -338,4 +310,4 @@ CollectionsPage.getInitialProps = async ({
 
 export const config = { amp: 'hybrid' };
 
-export default withReducers(CollectionsPage, reducers);
+export default CollectionsPage;

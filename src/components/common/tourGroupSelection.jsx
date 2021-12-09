@@ -118,8 +118,7 @@ const TourGroupSelection = ({
 }) => {
 	const getOriginalPriceValue = size =>
 		originalProfileGroups
-			.find(originalGroup => originalGroup.get('people') === size)
-			?.get('price');
+			.find(originalGroup => originalGroup?.people === size)?.price;
 
 	const selectionOptions = finalProfileGroups
 		.map(group => {
@@ -136,7 +135,7 @@ const TourGroupSelection = ({
 				originalPrice,
 			};
 		})
-		.filter(group => group.size >= minNumber && group.size <= maxNumber);
+		.filter(group => group.length >= minNumber && group.length <= maxNumber);
 
 	const getGroupOptions = () => {
 		return selectionOptions.map(({ size, price, originalPrice }) => {

@@ -1,21 +1,25 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
-const initialState = new Map({
+const initialState = {
 	isSafetyDetailsModalOpen: false,
 	bannerType: null,
-});
+};
 
 export const safetyDetails = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.OPEN_SAFETY_DETAILS_MODAL: {
 			const { bannerType } = action;
-			return state
-				.set('isSafetyDetailsModalOpen', true)
-				.set('bannerType', bannerType);
+			return {
+			    ...state,
+			    'isSafetyDetailsModalOpen': true,
+				bannerType
+			};
 		}
 		case ActionTypes.CLOSE_SAFETY_DETAILS_MODAL: {
-			return state.set('isSafetyDetailsModalOpen', false);
+			return {
+			    ...state,
+			    'isSafetyDetailsModalOpen': false
+			};
 		}
 		default:
 			return state;

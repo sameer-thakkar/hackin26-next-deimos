@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
 
@@ -25,7 +24,7 @@ export const getCategoryUrl = ({
 	const { id: categoryId } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 	if (!category || !categoryId) return null;
 	const currentLang = paramLang ? getApiString(paramLang) : 'EN';
-	const entitySlug = category.getIn(['urlSlugs', currentLang]);
+	const entitySlug = category?.urlSlugs?.[currentLang];
 	const ampQueryParam = isAmp ? '?amp=1' : '';
 	return `${withBase ? getBaseUrl() : ''}${entitySlug}${ampQueryParam}`;
 };
@@ -56,7 +55,7 @@ export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 				})}`,
 			};
 		})
-		.toArray();
+		;
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
@@ -120,7 +119,7 @@ export const showCategories = ({ host }) =>
 
 export const getDetailedCollectionData = (collectionIds, collectionsMap) => {
 	if (!collectionsMap) return;
-	return collectionIds.slice(0, 5).map(id => collectionsMap.get(String(id)));
+	return collectionIds.slice(0, 5).map(id => collectionsMap?.[String(id)]);
 };
 
 export const getProductListDetails = (
@@ -128,23 +127,15 @@ export const getProductListDetails = (
 	pageSortingParams,
 ) => {
 	const productIds =
-		productListByCityCode.getIn([pageSortingParams, 'productIdList']) ||
-		new List();
+		productListByCityCode?.[pageSortingParams]?.productIdList ||
+		[];
 	let nextPageUrl;
 	let prevPageUrl;
 	let nextPageOffset;
 	let prevPageOffset;
 	let totalItems;
-	const productListInfo = productListByCityCode.getIn([
-		pageSortingParams,
-		'lastUpdatedPageInfo',
-	]);
-	const totalExperiencesWithoutFilters = productListByCityCode.getIn([
-		pageSortingParams,
-		'metaData',
-		'unFilteredMetaData',
-		'totalCount',
-	]);
+	const productListInfo = productListByCityCode?.[pageSortingParams]?.lastUpdatedPageInfo;
+	const totalExperiencesWithoutFilters = productListByCityCode?.[pageSortingParams]?.metaData?.unFilteredMetaData?.totalCount;
 	if (productListInfo) {
 		const {
 			nextUrl,
@@ -159,10 +150,7 @@ export const getProductListDetails = (
 		prevPageOffset = prevOffset;
 		totalItems = total;
 	}
-	const isFetching = productListByCityCode.getIn([
-		pageSortingParams,
-		'isFetching',
-	]);
+	const isFetching = productListByCityCode?.[pageSortingParams]?.isFetching;
 	const isLoading = isFetching === undefined ? true : isFetching;
 	return {
 		isLoading,

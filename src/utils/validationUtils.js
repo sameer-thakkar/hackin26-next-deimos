@@ -34,8 +34,8 @@ export const checkCardDetail = (
 };
 
 export const getCustomerCount = ({ selectionMap, groupSize }) =>
-	selectionMap?.size
-		? selectionMap?.valueSeq().reduce((people, total) => total + people)
+	selectionMap && Object.keys(selectionMap).length !== 0
+		? Object.values(selectionMap).reduce((people, total) => total + people)
 		: groupSize;
 
 export const getTotalPassengersFromBooking = booking => {
@@ -278,21 +278,23 @@ export const isParsedAmountValid = (parsedAmount, scale) => {
 };
 
 export const getInvalidCustomFields = userFields =>
-	userFields.map((userField, guestIndex) =>
-		userField.filter(
-			field =>
-				(field.get('name') === FIELD_NAME.CUSTOM ||
-					(field.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
-						guestIndex > 0)) &&
-				field.get('required') &&
-				field.get('value')?.length === 0,
-		),
+	userFields.map(
+		(userField, guestIndex) =>
+			userField.filter(
+				field =>
+					(field?.name === FIELD_NAME.CUSTOM ||
+						(field?.level === FIELD_LEVEL.ALL_CUSTOMER &&
+							guestIndex > 0)) &&
+					field?.required &&
+					field?.value?.length === 0,
+			)?.length > 0,
 	);
 
 export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 	const initPaxCount = tourGroupSize ? tourGroupSize : 0;
-	const totalPax = tourSelectionMap
-		.valueSeq()
-		.reduce((acc, val) => acc + val, initPaxCount);
+	const totalPax = Object.values(tourSelectionMap).reduce(
+		(acc, val) => acc + val,
+		initPaxCount,
+	);
 	return totalPax > 0;
 };

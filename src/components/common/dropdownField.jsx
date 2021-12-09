@@ -57,7 +57,10 @@ class DropdownField extends React.Component {
 	getDesiredOptions = options =>
 		options.map(
 			option =>
-				option.get('label') || option.set('label', option.get('value')),
+				option?.label || {
+				    ...option,
+				    'label': option?.value
+				},
 		);
 
 	render() {
@@ -79,9 +82,9 @@ class DropdownField extends React.Component {
 					{label || value}
 				</option>
 			))
-			.toArray();
+			;
 		const desiredOptions = this.getDesiredOptions(options)
-			? this.getDesiredOptions(options).toJS()
+			? this.getDesiredOptions(options)
 			: null;
 		return (
 			<div onClick={onClick} className='dropdown-field-animated-wrapper'>

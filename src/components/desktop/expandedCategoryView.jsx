@@ -33,7 +33,7 @@ const ExpandedCategoryViewElements = props => {
 	if (!categoryInfo && !categoryProductMap) return null;
 	const { productIds } = categoryProductMap;
 	const { displayName, id, urlSlugs } = categoryInfo;
-	if (productIds === null || productIds.size === 0) {
+	if (productIds === null || productIds.length === 0) {
 		return null;
 	}
 	const categoryUrlAsPath = getCategoryUrlAsPath({
@@ -53,7 +53,7 @@ const ExpandedCategoryViewElements = props => {
 					cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
 				}`}
 			>
-				<Conditional if={productIds.size > 4}>
+				<Conditional if={productIds.length > 4}>
 					<ViewAllLink
 						to={categoryUrlAsPath}
 						href={categoryUrlHref}

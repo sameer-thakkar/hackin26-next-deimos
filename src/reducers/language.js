@@ -1,27 +1,33 @@
-import { List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
-import Language from 'Models/language';
 
 export const languageReducer = (
-	state = new Map({
+	state = {
 		code: 'en',
 		isFetching: false,
-	}),
+	},
 	action,
 ) => {
 	switch (action.type) {
 		case ActionTypes.CHANGE_LANGUAGE: {
-			return state.set('code', action.code);
+			return {
+			    ...state,
+			    'code': action.code
+			};
 		}
 		case ActionTypes.REQUEST_LANGUAGES: {
-			return state.set('isFetching', true);
+			return {
+			    ...state,
+			    'isFetching': true
+			};
 		}
 		case ActionTypes.RECEIVE_LANGUAGES: {
 			const { list } = action;
-			const languages = new List(
-				list?.map(item => new Language(item)) || [],
-			);
-			return state.set('isFetching', false).set('languages', languages);
+			const languages = list?.map(item => (item)) || [];
+			return {
+			    ...state,
+			    'isFetching': false,
+				languages
+			};
 		}
 		default:
 			return state;

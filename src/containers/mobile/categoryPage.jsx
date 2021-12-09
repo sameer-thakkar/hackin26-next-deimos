@@ -349,7 +349,7 @@ class CategoryPageElements extends React.Component {
 			totalItems,
 			totalExperiencesWithoutFilters,
 		} = getProductListDetails(productListInfo, pageSortingParams);
-		const doesCategoryHaveProducts = !isLoading && productIds.size > 0;
+		const doesCategoryHaveProducts = !isLoading && productIds.length > 0;
 		const categoriesGridByCityCode =
 			cityCode &&
 			cityCode !== GLOBAL_CITY_CODE &&

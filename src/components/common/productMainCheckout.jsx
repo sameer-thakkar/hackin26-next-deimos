@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { fromJS, List, Map } from 'immutable';
 import Router from 'next/router';
 import styled from 'styled-components';
 import { formatPrice } from 'Utils/gen';
@@ -43,7 +42,6 @@ import {
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
-import BookingRequest from 'Models/bookingRequest';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
@@ -212,7 +210,7 @@ export class ProductMainCheckout extends React.Component {
 	onGroupSizeChange = groupSize => {
 		const { onPeopleChange, booking } = this.props;
 		onPeopleChange({
-			selectionMap: booking.get('selectionMap'),
+			selectionMap: booking?.selectionMap,
 			groupSize,
 		});
 	};
@@ -290,11 +288,13 @@ export class ProductMainCheckout extends React.Component {
 			selectedTime,
 			selectedTourId,
 			bookingResponse,
-			selectionMap = new Map(),
+			selectionMap = {},
 			groupSize = 0,
 		} = booking;
-		const { totalCashback, pricePayableClientCurrencyAmount } =
-			bookingResponse;
+		const {
+			totalCashback,
+			pricePayableClientCurrencyAmount,
+		} = bookingResponse;
 
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
@@ -305,7 +305,6 @@ export class ProductMainCheckout extends React.Component {
 				billableCurrency,
 			);
 		}
-
 		const promoCodeDiscount = getDiscount(breakup) || 0;
 		const address = getAddressAsString(product);
 		const slotDesc = getSlotDescription(booking, pricing, product);
@@ -331,16 +330,10 @@ export class ProductMainCheckout extends React.Component {
 		} = priceProfile;
 		const inventory = getSelectedInventory(pricing, booking);
 		const { originalPriceProfileId } = inventory;
-		const originalProfilePersons = pricing.getIn([
-			'priceProfileMap',
-			String(originalPriceProfileId),
-			'persons',
-		]);
-		const originalProfileGroups = pricing.getIn([
-			'priceProfileMap',
-			String(originalPriceProfileId),
-			'groups',
-		]);
+		const originalProfilePersons =
+			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+		const originalProfileGroups =
+			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 		const { maxPax: maxNumber, minPax: minNumber } = getMinMaxPax(
 			inventory,
 			pricing,
@@ -350,8 +343,8 @@ export class ProductMainCheckout extends React.Component {
 		);
 		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
 		const cashbackAmountAsString = formatPrice(cashbackAmount, currency);
-		const extraChargesList = getExtraChargesList(breakup) || new List();
-		if (availableSeatsMap && availableSeatsMap.has(selectedDate)) {
+		const extraChargesList = getExtraChargesList(breakup) || [];
+		if (availableSeatsMap && availableSeatsMap?.[selectedDate]) {
 			this.comment = getSeatDetails({
 				availableSeatsMap,
 				nPeople: getTotalPassengersFromBooking(booking),
@@ -433,15 +426,13 @@ export class ProductMainCheckout extends React.Component {
 					</div>
 					<div className='payable-value'>{priceAsString}</div>
 				</TotalPayableBlock>
-				<Conditional
-					if={billableCurrency.get('code') !== currency.get('code')}
-				>
+				<Conditional if={billableCurrency?.code !== currency?.code}>
 					<BreakupItemTooltip
 						text={
 							billableCurrency
 								? strings.formatString(
 										strings.CP_BILLABLE.CURRENCY,
-										billableCurrency.get('code'),
+										billableCurrency?.code,
 								  )
 								: null
 						}
@@ -450,10 +441,8 @@ export class ProductMainCheckout extends React.Component {
 								{billableCurrency
 									? strings.formatString(
 											strings.CP_BILLABLE.DESCRIPTION,
-											<b>{currency.get('code')}</b>,
-											<b>
-												{billableCurrency.get('code')}
-											</b>,
+											<b>{currency?.code}</b>,
+											<b>{billableCurrency?.code}</b>,
 									  )
 									: null}
 							</LP>
@@ -465,8 +454,7 @@ export class ProductMainCheckout extends React.Component {
 		);
 	};
 
-	getBookButtonLockStatus = () =>
-		this.props.booking.get('isBookButtonLocked');
+	getBookButtonLockStatus = () => this.props.booking?.isBookButtonLocked;
 
 	getPaymentSection = () => {
 		const {
@@ -547,10 +535,7 @@ export class ProductMainCheckout extends React.Component {
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(getBreakupObject(booking));
-		const timeZone = citiesMap.getIn([
-			getTourCityCode(product),
-			'timeZone',
-		]);
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		trackEvent({
 			eventName: 'Checkout Started',
 			'Tour Group ID': id,
@@ -609,23 +594,21 @@ export class ProductMainCheckout extends React.Component {
 		const { paymentMethod } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
-			customPaymentFieldValues?.get(paymentMethod) || null;
-		const bookingRequest = new BookingRequest(
-			fromJS({
-				id,
-				product,
-				pricing,
-				booking,
-				paymentCard,
-				customerEmail: getCustomerEmail(user, booking),
-				comment: this.comment,
-				paymentGateway,
-				paymentGatewayType,
-				paymentGatewayKey,
-				paymentMethod,
-				externalPaymentSourceInfo,
-			}),
-		);
+			customPaymentFieldValues?.[paymentMethod] || null;
+		const bookingRequest = {
+			id,
+			product,
+			pricing,
+			booking,
+			paymentCard,
+			customerEmail: getCustomerEmail(user, booking),
+			comment: this.comment,
+			paymentGateway,
+			paymentGatewayType,
+			paymentGatewayKey,
+			paymentMethod,
+			externalPaymentSourceInfo,
+		};
 		return makeSeatmapBooking(bookingRequest, callback);
 	};
 
@@ -650,23 +633,21 @@ export class ProductMainCheckout extends React.Component {
 		const { paymentMethod } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
-			customPaymentFieldValues?.get(paymentMethod) || null;
-		const bookingRequest = new BookingRequest(
-			fromJS({
-				id,
-				product,
-				pricing,
-				booking,
-				paymentCard,
-				customerEmail: getCustomerEmail(user, booking),
-				comment: this.comment,
-				paymentGateway,
-				paymentGatewayType,
-				paymentGatewayKey,
-				paymentMethod,
-				externalPaymentSourceInfo,
-			}),
-		);
+			customPaymentFieldValues?.[paymentMethod] || null;
+		const bookingRequest = {
+			id,
+			product,
+			pricing,
+			booking,
+			paymentCard,
+			customerEmail: getCustomerEmail(user, booking),
+			comment: this.comment,
+			paymentGateway,
+			paymentGatewayType,
+			paymentGatewayKey,
+			paymentMethod,
+			externalPaymentSourceInfo,
+		};
 		return makeBooking(bookingRequest, callback);
 	};
 }

@@ -7,17 +7,17 @@ import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 
 const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
 	const collectionCards = collections.map((collection, index) => {
-		if (collection.get('isHidden')) {
+		if (collection?.isHidden) {
 			return null;
 		}
 
-		const categoryUrl = `/${lang}/-c-${collection.get('id')}/`;
+		const categoryUrl = `/${lang}/-c-${collection?.id}/`;
 		return (
-			<CollectionCard
-				title={collection.get('displayName')}
-				imageURL={collection.get('imageUrl')}
+		    <CollectionCard
+				title={collection?.displayName}
+				imageURL={collection?.imageUrl}
 				key={index}
-				cityName={collection.get('cityName')}
+				cityName={collection?.cityName}
 				clickUrl={categoryUrl}
 				clickTarget={categoryClickTarget}
 				clickEvent={() => {
@@ -25,7 +25,7 @@ const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
 						eventName: 'Search Results Clicked',
 						'Result Type': SEARCH_ENTITY_TYPE.COLLECTION,
 						Placement: 'Results Page',
-						Id: collection.get('id'),
+						Id: collection?.id,
 					});
 				}}
 			/>

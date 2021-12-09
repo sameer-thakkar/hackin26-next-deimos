@@ -1,4 +1,3 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
 interface requestCategoriesAction {
@@ -18,9 +17,9 @@ export type CategoriesActionTypes =
 	| receiveCategoriesAction;
 
 export type CategoriesStoreType = {
-	byCityCode: Map<any, any>;
-	status: Map<any, any>;
-	categories: Map<any, any>;
-	subCategories: Map<any, any>;
-	categoriesMap: Map<any, any>;
+	byCityCode: any;
+	status: any;
+	categories: any;
+	subCategories: any;
+	categoriesMap: any;
 };

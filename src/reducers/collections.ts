@@ -1,65 +1,68 @@
-// @ts-nocheck
-import { fromJS } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { CollectionByIdStoreType } from 'ReduxTypes/collections';
 
-const initialState: CollectionByIdStoreType = fromJS({
-	byId: fromJS({}),
-	byCardIds: fromJS({}),
-	byCityCode: fromJS({}),
-	status: fromJS({}),
-});
+const initialState: CollectionByIdStoreType = {
+	byId: {},
+	byCardIds: {},
+	byCityCode: {},
+	status: {},
+};
 
 export const collectionsStore = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_ID: {
 			const { collectionId } = action;
-			return state.mergeIn(
-				['status'],
-				fromJS({
+			return {
+				...state,
+				status: {
+					...state.status,
 					[collectionId]: true,
-				}),
-			);
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_ID: {
 			const { data, collectionId } = action;
-			return state.mergeIn(
-				['byId'],
-				fromJS({
+			return {
+				...state,
+				byId: {
+					...state.byId,
 					[collectionId]: {
 						...data,
 					},
-				}),
-			);
+				},
+			};
 		}
 		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CITY_CODE: {
 			const { cityCode } = action;
-			return state.mergeIn(
-				['status'],
-				fromJS({
+			return {
+				...state,
+				status: {
+					...state.status,
 					[cityCode]: true,
-				}),
-			);
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CITY_CODE: {
 			const { data, cityCode } = action;
-			return state.mergeDeepIn(
-				['byCityCode'],
-				fromJS({
+			return {
+				...state,
+				byCityCode: {
+					...state.byCityCode,
 					[cityCode]: data,
-				}),
-			);
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID: {
 			const { data, collectionId } = action;
-			return state.mergeIn(
-				['byCardIds'],
-				fromJS({
+			return {
+				...state,
+				byCardIds: {
+					...state.byCardIds,
 					[collectionId]: {
 						...data,
 					},
-				}),
-			);
+				},
+			};
 		}
 		default:
 			return state;

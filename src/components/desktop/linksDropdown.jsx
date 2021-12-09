@@ -24,14 +24,12 @@ class LinksDropdown extends React.PureComponent {
 		const { categoriesList, paramLang } = this.props;
 		const { currentHoveredItemId } = this.state;
 		const listItems = categoriesList.map((item, index) => {
-			const id = item.get('id');
+			const id = item?.id;
 			const isCurrentlyHovered = id === currentHoveredItemId;
 			return (
-				<Link
+			    <Link
 					key={index}
-					href={`/[lang]/category/[id]/?id=${item.get(
-						'id',
-					)}&lang=${paramLang}`}
+					href={`/[lang]/category/[id]/?id=${item?.id}&lang=${paramLang}`}
 					as={getCategoryUrl({
 						category: item,
 						paramLang,
@@ -47,7 +45,7 @@ class LinksDropdown extends React.PureComponent {
 					>
 						<span className={'header-element-text'}>
 							{truncateWithEllipsis({
-								text: item.get('displayName'),
+								text: item?.displayName,
 								limit: 25,
 							})}
 						</span>
@@ -59,7 +57,7 @@ class LinksDropdown extends React.PureComponent {
 	};
 	render = () => {
 		const { to, onClick, categoriesList } = this.props;
-		if (categoriesList && categoriesList.size > 0) {
+		if (categoriesList && categoriesList.length > 0) {
 			const list = this.getList();
 			return (
 				<div className='content-wrapper'>

@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import { Map } from 'immutable';
 import {
 	setBookingTime,
 	setBookingTourId,
@@ -103,7 +102,7 @@ class selectPaxScreen extends React.PureComponent {
 		selectedTourId: PropTypes.number,
 		selectedVariantId: PropTypes.number,
 		selectedTime: PropTypes.string,
-		selectionMap: PropTypes.instanceOf(Map),
+		selectionMap: PropTypes.any,
 		groupSize: PropTypes.number,
 		isDiscountedFutureProduct: PropTypes.bool,
 		isSingleTourDiscountedFuture: PropTypes.bool,
@@ -221,7 +220,6 @@ class selectPaxScreen extends React.PureComponent {
 		if (getCustomerCount({ selectionMap, groupSize }) < 1) {
 			paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
 		}
-
 		return (
 			<PaxSelectionWrapper>
 				<SlideUpPopup
@@ -282,7 +280,7 @@ const mapStateToProps = (state, ownProps) => {
 	const selectionMap = getSelectionMap(state, id);
 	const groupSize = getGroupSize(state, id);
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile.get('type');
+	const profileType = priceProfile?.type;
 	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
 	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
 		state,

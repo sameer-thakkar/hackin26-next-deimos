@@ -1,14 +1,13 @@
-import { fromJS, List, Set } from 'immutable';
 import {
 	BANNER_NON_CITY_KEY,
 	CARD_BIN_LENGTH,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	GLOBAL_CITY_CODE,
+	UserProfileTypes,
 } from 'Constants/constants';
-import { ProfileType } from 'Models/user';
 
 export const getHost = state => {
-	const host = state.getIn(['deviceStore', 'host']);
+	const host = state?.deviceStore?.host;
 	if (host.includes('localhost')) {
 		return 'www.localhost.com';
 	}
@@ -22,158 +21,139 @@ export const getHost = state => {
 };
 
 export const isBot = state => {
-	return !!state.getIn(['deviceStore', 'isBot']) === true;
+	return !!state?.deviceStore?.isBot === true;
 };
 
 export const getCurrentCityCode = state => {
-	return state.getIn(['city', 'currentCityCode']);
+	return state?.city?.currentCityCode;
 };
 
 export const getCurrentCurrency = state => {
 	return (
-		state.getIn(['currencies', 'currentCurrencyCode']) ||
-		state.getIn(['currencies', 'locationCurrencyCode'])
+		state?.currencies?.currentCurrencyCode ||
+		state?.currencies?.locationCurrencyCode
 	);
 };
 
 export const getGeolocationCurrency = state => {
-	return state.getIn(['currencies', 'geolocationCurrency']);
+	return state?.currencies?.geolocationCurrency;
 };
 
 export const getCurrenciesMap = state => {
-	return state.getIn(['currencies', 'currenciesMap']);
+	return state?.currencies?.currenciesMap;
 };
 
 export const getCurrentLanguageCode = state => {
-	return state.getIn(['languageStore', 'code']) || 'en';
+	return state?.languageStore?.code || 'en';
 };
 
-export const getTicketMap = state => state.get('ticketStore');
+export const getTicketMap = state => state?.ticketStore;
 
 export const getLanguages = state => {
-	return state.getIn(['languageStore', 'languages']);
+	return state?.languageStore?.languages;
 };
 
 export const getCurrentCity = state => {
-	return state.getIn(['city', 'citiesMap', getCurrentCityCode(state)]);
+	return state?.city?.citiesMap?.[getCurrentCityCode(state)];
 };
 
 export const getCitiesMap = state => {
-	return state.getIn(['city', 'citiesMap']);
+	return state?.city?.citiesMap;
 };
 
 export const getDiscoverableCityCodes = state => {
-	return state.getIn(['city', 'discoverableCityCodes']);
+	return state?.city?.discoverableCityCodes;
 };
 
 export const getCityCodes = state => {
-	return state.getIn(['city', 'cityCodes']);
+	return state?.city?.cityCodes;
 };
 
 export const getCity = (state, cityCode) => {
-	return state.getIn(['city', 'citiesMap', cityCode]);
+	return state?.city?.citiesMap?.[cityCode];
 };
 
 export const getCurrentCountryCode = state => {
-	return state.getIn([
-		'city',
-		'citiesMap',
-		getCurrentCityCode(state),
-		'country',
-		'code',
-	]);
+	return state?.city?.citiesMap?.[getCurrentCityCode(state)]?.country?.code;
 };
 
 export const getProduct = (state, id) => {
-	return state.getIn(['productStore', 'byId', String(id)]);
+	return state?.productStore?.byId?.[String(id)];
 };
 
 export const getProductCard = (state, id) => {
-	return state.getIn(['productStore', 'byCardId', String(id)]);
+	return state?.productStore?.byCardId?.[String(id)];
 };
 
 export const getProductTags = (state, id, booking) => {
-	if (!booking) return fromJS([]);
-	const toursInfo = state.getIn([
-		'productStore',
-		'byId',
-		String(id),
-		'tours',
-	]);
-	if (!toursInfo || toursInfo.size === 0) return fromJS([]);
+	if (!booking) return [];
+	const toursInfo = state?.productStore?.byId?.[String(id)]?.tours;
+	if (!toursInfo || toursInfo.length === 0) return [];
 	const { selectedTourId: tourId } = booking;
-	const filteredTourInfo = toursInfo
-		.filter(tour => {
-			const { id } = tour;
-			return id === tourId;
-		})
-		?.get(0)
-		?.get('tags');
-	if (filteredTourInfo && filteredTourInfo.size !== 0) {
+	const filteredTourInfo = toursInfo.filter(tour => {
+		const { id } = tour;
+		return id === tourId;
+	})?.[0]?.tags;
+	if (filteredTourInfo && filteredTourInfo.length !== 0) {
 		return filteredTourInfo;
 	}
-	return fromJS([]);
+	return [];
 };
 
 export const getSlots = (state, productId) => {
-	return (
-		state.getIn(['slotsStore', 'byProductId', String(productId)]) ||
-		new List()
-	);
+	return state?.slotsStore?.byProductId?.[String(productId)] || [];
 };
 
 export const getPricing = (state, productId) => {
-	return state.getIn(['pricingStore', 'byProductId', String(productId)]);
+	return state?.pricingStore?.byProductId?.[String(productId)];
 };
 
 export const getInventoryMap = (state, productId) => {
-	return getPricing(state, productId).get('inventoryMap');
+	return getPricing(state, productId)?.inventoryMap;
 };
 
 export const getInventoryMapByTourDate = (state, productId) => {
-	return getPricing(state, productId).get('inventoryMapByTourDate');
+	return getPricing(state, productId)?.inventoryMapByTourDate;
 };
 
 export const getInventory = (state, productId) => {
-	return getPricing(state, productId).getIn(['inventoryList', '0']);
+	return getPricing(state, productId)?.inventoryList?.[0];
 };
 
 export const getInventoryStructure = (state, productId) => {
-	return getPricing(state, productId).get('inventoryStructure');
+	return getPricing(state, productId)?.inventoryStructure;
 };
 
 export const getBooking = (state, id) => {
-	return state.getIn(['bookings', String(id)]);
+	return state?.bookings?.[String(id)];
 };
 
 export const getItineraryProductId = (state, piid) => {
-	const booking =
-		state
-			.get('bookings')
-			.find(
-				bookingStore =>
-					bookingStore.getIn(['bookingResponse', 'secureId']) ===
-					piid,
-			) || state.get('bookings').first();
-	return booking ? booking.get('id') : null;
+	const bookingObj = state?.bookings;
+	const tourGroupIDs = Object.keys(bookingObj);
+	let tourGroupId = tourGroupIDs?.[0];
+	if (tourGroupIDs.length > 1) {
+		tourGroupIDs.forEach(tourGroupID => {
+			const bookingInfo = bookingObj[tourGroupID];
+			if (bookingInfo?.bookingResponse?.secureId === piid) {
+				tourGroupId = tourGroupID;
+			}
+		});
+	}
+	return tourGroupId;
 };
 
 export const getBanners = (state, params, temp) => {
 	const cityKey = getCurrentCityCode(state) || BANNER_NON_CITY_KEY;
-	const bannersList = state.getIn([
-		'banners',
-		cityKey,
-		params,
-		'bannersList',
-	]);
-	if (bannersList && bannersList.size > 0) {
+	const bannersList = state?.banners?.[cityKey]?.[params]?.bannersList;
+	if (bannersList && bannersList.length > 0) {
 		return bannersList;
 	}
-	const isFetching = state.getIn(['banners', cityKey, params, 'isFetching']);
+	const isFetching = state?.banners?.[cityKey]?.[params]?.isFetching;
 	if (isFetching) {
-		return new List();
+		return [];
 	}
-	return temp || new List();
+	return temp || [];
 };
 
 /**
@@ -181,7 +161,7 @@ export const getBanners = (state, params, temp) => {
  * @returns {Boolean} true if fetching, false o.w
  */
 export const getFetchingStatus = state => {
-	return state.getIn(['fetchingStatus', 'isFetching']);
+	return state?.fetchingStatus?.isFetching;
 };
 
 /**
@@ -189,7 +169,7 @@ export const getFetchingStatus = state => {
  * @returns {string} PAGE_TYPE constant. will be undefined/null until the first page is mounted
  */
 export const getCurrentPage = state => {
-	return state.getIn(['page', 'currentPage']);
+	return state?.page?.currentPage;
 };
 
 /**
@@ -197,109 +177,90 @@ export const getCurrentPage = state => {
  * @returns {string} PAGE_TYPE constant. will be undefined/null until the second page is mounted
  */
 export const getPrevPage = state => {
-	return state.getIn(['page', 'prevPage']);
+	return state?.page?.prevPage;
 };
 
 export const getUser = state => {
-	return state.getIn(['user', 'user']);
+	return state?.user?.user;
 };
 
 export const getResetPassword = state => {
-	return state.getIn(['user', 'resetAffiliatePassword']);
+	return state?.user?.resetAffiliatePassword;
 };
 
 export const isLoginModalOpen = state => {
-	return (
-		state.hasIn(['user', 'isLoginModalOpen']) &&
-		state.getIn(['user', 'isLoginModalOpen'])
-	);
+	return state?.user?.isLoginModalOpen && state?.user?.isLoginModalOpen;
 };
 
 export const getUserLandingUrl = state => {
-	return state.getIn(['user', 'user', 'landingUrl']);
+	return state?.user?.user?.landingUrl;
 };
 
 export const getUserProfileType = state => {
-	if (state.hasIn(['user', 'profileType'])) {
-		return state.getIn(['user', 'profileType']);
+	if (state?.user?.profileType) {
+		return state?.user?.profileType;
 	}
-	return ProfileType.ANONYMOUS;
+	return UserProfileTypes.ANONYMOUS;
 };
 
 export const getUserFetchStatus = state => {
-	return state.getIn(['user', 'isFetchingUser']);
+	return state?.user?.isFetchingUser;
 };
 
 export const getPromoObject = (state, id) => {
-	return state.getIn(['bookings', String(id), 'promoObject']);
+	return state?.bookings?.[String(id)]?.promoObject;
 };
 
 export const getBreakup = (state, id) => {
-	if (state.hasIn(['bookings', String(id)])) {
-		const variantId = state.getIn([
-			'bookings',
-			String(id),
-			'selectedVariantId',
-		]);
-		return state.getIn([
-			'bookings',
-			String(id),
-			'breakup',
-			String(variantId),
-		]);
+	if (state?.bookings?.[String(id)]) {
+		const variantId = state?.bookings?.[String(id)]?.selectedVariantId;
+		return state?.bookings?.[String(id)]?.breakup?.[String(variantId)];
 	}
 	return undefined;
 };
 
 export const getBreakupFetchingStatus = (state, id) => {
-	return state.getIn(['bookings', String(id), 'fetchingBreakup']);
+	return state?.bookings?.[String(id)]?.fetchingBreakup;
 };
 
-export const getOrderList = state => state.get('orderList');
+export const getOrderList = state => state?.orderList;
 
 // this gets order status for confirmation page, which has partial data for logged out user too.
 export const getOrderStatusConfirmationStatus = state =>
-	state.getIn(['orderStatusConfirmation', 'data']);
+	state?.orderStatusConfirmation?.data;
 
 export const getIsFetchingOrderStatusConfirmation = state =>
-	state.getIn(['orderStatusConfirmation', 'isFetching']);
+	state?.orderStatusConfirmation?.isFetching;
 
 export const getOrderDetails = (state, itineraryId) =>
-	state.get('orderDetails')?.get(String(itineraryId));
+	state?.orderDetails?.[String(itineraryId)];
 
-export const getErrorInfo = state =>
-	state.getIn(['serverStatus', 'pageStatus', 'info']);
+export const getErrorInfo = state => state?.serverStatus?.pageStatus?.info;
 
-export const getAPIServerError = state =>
-	state.getIn(['serverStatus', 'APIStatus']);
+export const getAPIServerError = state => state?.serverStatus?.APIStatus;
 
 export const getAllCollectionIds = state => {
 	const currentCity = getCurrentCity(state);
 	let currentCityCode = GLOBAL_CITY_CODE;
 	if (currentCity) {
-		currentCityCode = currentCity.get('cityCode');
+		currentCityCode = currentCity?.cityCode;
 	}
 	return getCollectionCardIdsByCityCode(state, currentCityCode);
 };
 
 export const getCollectionsMap = state => {
-	return state.getIn(['collectionsStore', 'byCardIds']);
+	return state?.collectionsStore?.byCardIds;
 };
 
 // sortType could be 'Trending' or 'Popularity'
 export const getProductIdListFromState = (state, sortType) => {
-	let trendingProductIdsFromAllCities = new List();
-	const trendingProductIdsFromAllCitiesDeFlattened = state
-		.get('productList')
-		.filter(value =>
-			value.hasIn([`sort-type=${sortType}`, 'productIdList']),
-		)
-		.valueSeq()
-		.map(x =>
-			x.getIn([`sort-type=${sortType}`, 'productIdList']).slice(0, 2),
-		)
+	let trendingProductIdsFromAllCities = [];
+	const trendingProductIdsFromAllCitiesDeFlattened = Object.values(
+		state?.productList,
+	)
+		.filter(value => value?.[`sort-type=${sortType}`]?.productIdList)
+		.map(x => x?.[`sort-type=${sortType}`]?.productIdList.slice(0, 2))
 		.slice(0, 3);
-
 	trendingProductIdsFromAllCitiesDeFlattened &&
 		trendingProductIdsFromAllCitiesDeFlattened.forEach(ids => {
 			trendingProductIdsFromAllCities = trendingProductIdsFromAllCities.concat(
@@ -310,61 +271,57 @@ export const getProductIdListFromState = (state, sortType) => {
 };
 
 export const getProductIdListFromTag = (state, tag) => {
-	return state.getIn([
-		'productList',
-		GLOBAL_CITY_CODE,
-		`sort-type=${tag}`,
-		'productIdList',
-	]);
+	return state?.productList?.[GLOBAL_CITY_CODE]?.[`sort-type=${tag}`]
+		?.productIdList;
 };
 
 export const getSelectedDate = (state, id) => {
-	return state.getIn(['bookings', String(id), 'selectedDate']);
+	return state?.bookings?.[String(id)]?.selectedDate;
 };
 
 export const getSelectedTime = (state, id) => {
-	return state.getIn(['bookings', String(id), 'selectedTime']);
+	return state?.bookings?.[String(id)]?.selectedTime;
 };
 
 export const getSelectedTourId = (state, id) => {
-	return state.getIn(['bookings', String(id), 'selectedTourId']);
+	return state?.bookings?.[String(id)]?.selectedTourId;
 };
 
 export const getSelectedVariantId = (state, id) => {
-	return state.getIn(['bookings', String(id), 'selectedVariantId']);
+	return state?.bookings?.[String(id)]?.selectedVariantId;
 };
 
 export const getSelectionMap = (state, id) => {
-	return state.getIn(['bookings', String(id), 'selectionMap']);
+	return state?.bookings?.[String(id)]?.selectionMap;
 };
 
 export const getGroupSize = (state, id) => {
-	return state.getIn(['bookings', String(id), 'groupSize']);
+	return state?.bookings?.[String(id)]?.groupSize;
 };
 
 export const getTourOrdering = (state, id) => {
-	return state.getIn(['bookings', String(id), 'tourOrdering']);
+	return state?.bookings?.[String(id)]?.tourOrdering;
 };
 
 export const getComboSelections = (state, id) =>
-	getBooking(state, id)?.get('comboSelections');
+	getBooking(state, id)?.comboSelections;
 
 export const getSelectedTourDate = (state, id, tourId) =>
-	getComboSelections(state, id)?.get(String(tourId))?.get('selectedTourDate');
+	getComboSelections(state, id)?.[String(tourId)]?.selectedTourDate;
 
 export const getSelectedTourTime = (state, id, tourId) =>
-	getComboSelections(state, id)?.get(String(tourId))?.get('selectedTourTime');
+	getComboSelections(state, id)?.[String(tourId)]?.selectedTourTime;
 
 export const getTourSelectionMap = (state, id, tourId) =>
-	getComboSelections(state, id)?.get(String(tourId))?.get('tourSelectionMap');
+	getComboSelections(state, id)?.[String(tourId)]?.tourSelectionMap;
 
 export const getTourGroupSize = (state, id, tourId) =>
-	getComboSelections(state, id)?.get(String(tourId))?.get('tourGroupSize');
+	getComboSelections(state, id)?.[String(tourId)]?.tourGroupSize;
 
 export const shouldFetch = (state, url, cacheTimeInSeconds) => {
-	const fetches = state.get('fetchStore');
-	if (!fetches.has(url)) return true;
-	const lastFetched = fetches.get(url);
+	const fetches = state?.fetchStore;
+	if (!fetches?.[url]) return true;
+	const lastFetched = fetches?.[url];
 	const now = new Date().getTime();
 	return now > lastFetched + cacheTimeInSeconds * 1000;
 };
@@ -381,32 +338,30 @@ export const getPaymentGateway = (
 		String(cardBin).length === CARD_BIN_LENGTH &&
 		hasAssociatedPaymentGateway
 	) {
-		return state.getIn([
-			'paymentGatewayDetails',
-			'paymentGateway',
-			String(cardBin),
-		]);
+		return state?.paymentGatewayDetails?.paymentGatewayDetails
+			?.paymentGateway?.[String(cardBin)];
 	}
-	return state.getIn(['paymentGatewayDetails', 'paymentGateway', 'default']);
+	return state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentGateway
+		?.default;
 };
 
 export const getCardCheckFlag = state =>
-	state.getIn(['paymentGatewayDetails', 'cardCheckRequired']);
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.cardCheckRequired;
 
 export const getPaymentGatewayKey = state =>
-	state.getIn(['paymentGatewayDetails', 'publicKey']);
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.publicKey;
 
 export const getPaymentGatewayType = state =>
-	state.getIn(['paymentGatewayDetails', 'paymentGatewayType']);
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentGatewayType;
 
 export const getPaymentMethodsInfo = state =>
-	state.getIn(['paymentGatewayDetails', 'paymentMethodsInfo']);
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentMethodsInfo;
 
 export const getCustomPaymentFieldValues = state =>
-	state.getIn(['paymentGatewayDetails', 'customPaymentFieldValues']);
+	state?.paymentGatewayDetails?.customPaymentFieldValues;
 
 export const getWishlistStore = state => {
-	return state.get('wishlistStore');
+	return state?.wishlistStore;
 };
 
 export const getWishlistCount = state => {
@@ -414,29 +369,21 @@ export const getWishlistCount = state => {
 	const wishlistStore = getWishlistStore(state);
 	if (user) {
 		// count number of unique products in wishlist
-		const userId = user.get('customerId').toString();
-		const userWishlistIds =
-			wishlistStore.getIn(['byUserId', userId, 'ids']) || new List([]);
-		const wishlistedProductIds = userWishlistIds.reduce((acc, wId) => {
-			const productIds = wishlistStore.getIn([
-				'byId',
-				wId,
-				'tourGroupIds',
-			]);
+		const userId = user?.customerId.toString();
+		const userWishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
+		let wishlistedProductIds = userWishlistIds.reduce((acc, wId) => {
+			const productIds =
+				wishlistStore?.byId?.wishlistsById?.[wId]?.tourGroupIds || [];
 			return acc.concat(productIds);
-		}, new Set());
-		return wishlistedProductIds.size;
+		}, []);
+		wishlistedProductIds = [...new Set(wishlistedProductIds)];
+		return wishlistedProductIds.length;
 	}
 	return 0;
 };
 
 export const getSearchResults = (state, query, cityCode) => {
-	return state.getIn([
-		'searchResults',
-		query,
-		cityCode || 'WORLD',
-		'results',
-	]);
+	return state?.searchResults?.[query]?.[cityCode || 'WORLD']?.results;
 };
 
 export const getFetchingStatusFromSearchResults = (
@@ -445,34 +392,25 @@ export const getFetchingStatusFromSearchResults = (
 	isProduct,
 	cityCode,
 ) => {
-	return state.getIn([
-		'searchResults',
-		query,
-		cityCode || 'WORLD',
-		'results',
-		isProduct ? 'products' : 'collections',
-		'isFetching',
-	]);
+	return state?.searchResults?.[query]?.[cityCode || 'WORLD']?.results?.[
+		isProduct ? 'products' : 'collections'
+	]?.isFetching;
 };
 
 export const getUserGeoLocation = state => {
-	return state.get('userGeoLocation');
+	return state?.userGeoLocation;
 };
 
 export const hasAssociatedPaymentGateway = (state, cardBin) => {
-	return state.hasIn([
-		'paymentGatewayDetails',
-		'paymentGateway',
-		String(cardBin),
-	]);
+	return state?.paymentGatewayDetails?.paymentGateway?.[String(cardBin)];
 };
 
 export const getSelectedSeatsValidationDetails = state => {
-	return state.get('selectedSeatsValidationDetails');
+	return state?.selectedSeatsValidationDetails;
 };
 
 export const getOriginalPricingObject = (state, productId) => {
-	return state.getIn(['pricingStore', 'byProductIdCopy', String(productId)]);
+	return state?.pricingStore?.byProductIdCopy?.[String(productId)];
 };
 
 export const isDigitalExperienceCity = state => {
@@ -480,74 +418,69 @@ export const isDigitalExperienceCity = state => {
 };
 
 export const getCurrentCityTimeZone = state => {
-	const currentCity = state.getIn(['city', 'currentCityCode']);
-	return state.getIn(['city', 'citiesMap', currentCity, 'timeZone']);
+	const currentCity = state?.city?.currentCityCode;
+	return state?.city?.citiesMap?.[currentCity]?.timeZone;
 };
 
 export const getDiscountedFutureModalStatus = state => {
-	return state.getIn(['discountedFutures', 'isDiscountedFuturesModalOpen']);
+	return state?.discountedFutures?.isDiscountedFuturesModalOpen;
 };
 
 export const isDiscountedFutureProductType = state => {
-	return state.getIn([
-		'discountedFutures',
-		'isProductTypeAsDiscountedFuture',
-	]);
+	return state?.discountedFutures?.isProductTypeAsDiscountedFuture;
 };
 
 export const isSingleTourDiscountedFuture = state => {
-	return state.getIn(['discountedFutures', 'isDiscountedFuturesSingleTour']);
+	return state?.discountedFutures?.isDiscountedFuturesSingleTour;
 };
 
 export const getCreditsDiscountedSlabs = state => {
-	return state.getIn(['creditsDiscountedSlabs', 'slabs']);
+	return state?.creditsDiscountedSlabs?.slabs;
 };
 
 export const getCreditsDiscountedDenominations = state => {
-	return state.getIn(['creditsDiscountedSlabs', 'denominations']);
+	return state?.creditsDiscountedSlabs?.denominations;
 };
 
 export const getSupportedCurrencyForPurchaseCredit = state => {
-	return state.getIn(['creditsDiscountedSlabs', 'supportedCurrencyCodes']);
+	return state?.creditsDiscountedSlabs?.supportedCurrencyCodes;
 };
 
 export const getCreditsPurchaseRedirectionStatus = state => {
-	return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
+	return state?.creditsDiscountedSlabs?.redirecting;
 };
 
 export const showDiscountedFuturesCTA = state => {
-	return state.getIn(['discountedFutures', 'showCTA']);
+	return state?.discountedFutures?.showCTA;
 };
 
 export const getSafetyDetailsModalStatus = state => {
-	return state.getIn(['safetyDetails', 'isSafetyDetailsModalOpen']);
+	return state?.safetyDetails?.isSafetyDetailsModalOpen;
 };
 
 export const getSafetyDetailsModalType = state => {
-	return state.getIn(['safetyDetails', 'bannerType']);
+	return state?.safetyDetails?.bannerType;
 };
 
-export const getConfigs = state => state.get('domainConfig');
+export const getConfigs = state => state?.domainConfig;
 
-export const getDomainLogoConfig = state => getConfigs(state).getIn(['logo']);
+export const getDomainLogoConfig = state => getConfigs(state)?.logo;
 
 export const showGoogleLoginButton = state =>
-	getConfigs(state).getIn(['login', 'showGoogleLoginButton']);
+	getConfigs(state)?.login?.showGoogleLoginButton;
 
-export const getDomainConfig = (state, key) => getConfigs(state).getIn(key);
+export const getDomainConfig = state => getConfigs(state);
 
 export const getAvailableProductIds = (state, productIds) => {
-	return productIds.filter(id =>
-		getProductCard(state, id).get('listingPrice'),
-	);
+	return productIds.filter(id => getProductCard(state, id)?.listingPrice);
 };
 
 export const getCloseByCityCodes = state => {
-	return state.getIn(['city', 'closeByCityCodes']);
+	return state?.city?.closeByCityCodes;
 };
 
 export const getNearByCityCodes = state => {
-	return state.getIn(['city', 'nearByCityCodes']);
+	return state?.city?.nearByCityCodes;
 };
 
 /**
@@ -559,19 +492,19 @@ export const getNearByCityCodes = state => {
  * 3. hsid value.
  */
 export const getSandboxID = state => {
-	return state.getIn(['user', 'hsid'], '');
+	return state?.user?.hsid || '';
 };
 
 export const getCollectionById = (state, id) => {
-	return state.getIn(['collectionsStore', 'byId', id]);
+	return state?.collectionsStore?.byId?.[id];
 };
 
 export const getCollectionCardIdsByCityCode = (state, cityCode) => {
-	return state.getIn(['collectionsStore', 'byCityCode', cityCode]);
+	return state?.collectionsStore?.byCityCode?.[cityCode];
 };
 
 export const getCollectionCardById = (state, id) => {
-	return state.getIn(['collectionsStore', 'byCardIds', String(id)]);
+	return state?.collectionsStore?.byCardIds?.[String(id)];
 };
 
 export const getCategoriesInfoById = (
@@ -579,7 +512,7 @@ export const getCategoriesInfoById = (
 	id,
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
-	return state.getIn(['categoriesStore', 'categories', cityCode, String(id)]);
+	return state?.categoriesStore?.categories?.[cityCode]?.[String(id)];
 };
 
 export const getSubCategoriesInfoById = (
@@ -587,50 +520,41 @@ export const getSubCategoriesInfoById = (
 	id,
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
-	return state.getIn([
-		'categoriesStore',
-		'subCategories',
-		cityCode,
-		String(id),
-	]);
+	return state?.categoriesStore?.subCategories?.[cityCode]?.[String(id)];
 };
 
 export const getCategoriesInfoByCityCode = (
 	state,
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
-	return state.getIn(['categoriesStore', 'byCityCode', cityCode]);
+	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
 
 export const getProductListByCityCode = (
 	state,
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
-	return state.getIn(['productList', cityCode]);
+	return state?.productList?.[cityCode];
 };
 
 export const getCategoryIdsByCityCode = (state, cityCode) => {
-	return state.getIn(['categoriesStore', 'byCityCode', cityCode]);
+	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
 
 export const getCategoryInfo = (state, categoryId) => {
-	return state.getIn(['categoriesStore', 'categories', `${categoryId}`]);
+	return state?.categoriesStore?.categories?.[`${categoryId}`];
 };
 
 export const getSubCategoryInfo = (state, subCategoryId) => {
-	return state.getIn([
-		'categoriesStore',
-		'subCategories',
-		`${subCategoryId}`,
-	]);
+	return state?.categoriesStore?.subCategories?.[`${subCategoryId}`];
 };
 
 export const getCategoryProductMap = (state, categoryId) => {
-	return state.getIn(['categoriesStore', 'categoriesMap', `${categoryId}`]);
+	return state?.categoriesStore?.categoriesMap?.[`${categoryId}`];
 };
 
 export const getCityCodeFromCityId = ({ state, cityId }) => {
-	const cityCodes = state.getIn(['city', 'cityCodes']);
+	const cityCodes = state?.city?.cityCodes;
 	return cityCodes.find(cityCode => {
 		const { id } = getCity(state, cityCode);
 		return Number(id) === Number(cityId);
@@ -638,5 +562,5 @@ export const getCityCodeFromCityId = ({ state, cityId }) => {
 };
 
 export const getCityIdByCityCode = (state, cityCode) => {
-	return state.getIn(['city', 'citiesMap', cityCode, 'id']);
+	return state?.city?.citiesMap?.[cityCode]?.id;
 };

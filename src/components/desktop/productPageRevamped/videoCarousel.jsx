@@ -144,11 +144,11 @@ const VideoCarousel = ({ videoId, images, className, width, height }) => {
 		<Image
 			key={i}
 			className='core-carousel-image'
-			url={image.get('url')}
+			url={image?.url}
 			width={width}
 			height={height}
-			alt={image.get('alt')}
-			title={image.get('title')}
+			alt={image?.alt}
+			title={image?.title}
 			render={loadedIndexes.includes(i) || activeIndex >= i}
 		/>
 	));

@@ -32,11 +32,6 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { fetchProductListByCategoryId } from 'Thunks/productList';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { reviewStore } from 'Reducers/review';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
@@ -89,7 +84,6 @@ CategoryPage.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId } = query;
 	const isAmp = isAmpUrl(query);
-	injectReducers(store, reducers);
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -136,9 +130,13 @@ CategoryPage.getInitialProps = async ({
 		return renderError(res, 404);
 	}
 	const { metaTitle, metaDescription, urlSlugs } = categoryInfo;
-	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
-	if (correctUrlSlug !== currentUrlPath) {
-		return redirectTo(res, `${correctUrlSlug}`, 301);
+	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
+	if(correctUrlSlug !== currentUrlPath){
+		return redirectTo(
+			res,
+			`${correctUrlSlug}`,
+			301,
+		);
 	}
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
@@ -180,7 +178,7 @@ CategoryPage.getInitialProps = async ({
 			scripts: await getListPageScriptMeta({
 				store,
 				params: query,
-				listPageInfo: categoryInfo.toJS(),
+				listPageInfo: categoryInfo,
 			}),
 		},
 	};
@@ -188,14 +186,6 @@ CategoryPage.getInitialProps = async ({
 
 CategoryPage.displayName = 'CategoryPage';
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-	reviewStore,
-};
-
 export const config = { amp: 'hybrid' };
 
-export default withReducers(CategoryPage, reducers);
+export default CategoryPage;

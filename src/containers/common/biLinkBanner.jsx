@@ -90,7 +90,7 @@ const BiLinkBanner = ({
 };
 
 const mapStateToProps = state => ({
-	city: state.get('city'),
+	city: state?.city,
 	userGeoLocation: getUserGeoLocation(state),
 });
 

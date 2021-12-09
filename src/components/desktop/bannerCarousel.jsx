@@ -1,10 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Slider from 'react-slick';
-import Banner from 'Models/banner';
 import BannerComp from './banner';
 import StaticBanner from 'Components/common/staticBanner';
 import Conditional from 'Components/common/conditional';
@@ -140,13 +138,13 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 		);
 	}
 
-	if (banners.size === 1) {
+	if (banners.length === 1) {
 		return (
 			<FeedPageBanner id='to-get-li-width' className='feed-page-banner'>
 				<BannerComp
 					isActive={true}
 					pageType={currentPage}
-					banner={banners.first()}
+					banner={banners?.[0]}
 					renderImage={true}
 					singleBannerStyles={singleBannerStyles}
 				/>
@@ -159,7 +157,7 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 			id='to-get-li-width'
 			className='feed-page-banner'
 			dotsPosition={dotsPosition}
-			noOfSlides={banners.size}
+			noOfSlides={banners.length}
 		>
 			<Slider ref={slider} {...sliderSettings}>
 				{banners.map((banner, i) => (
@@ -189,10 +187,8 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 	);
 };
 
-const placeHolderBanners = new List(
-	BANNER_IMAGE_URLS.map(
-		url => new Banner({ imageUrl: url, redirectUrl: '', imageHtml: '' }),
-	),
+const placeHolderBanners = BANNER_IMAGE_URLS.map(
+	url => ({ imageUrl: url, redirectUrl: '', imageHtml: '' }),
 );
 
 const getBanners = (state, params) =>

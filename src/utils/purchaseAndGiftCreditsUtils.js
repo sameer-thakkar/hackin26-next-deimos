@@ -11,18 +11,17 @@ export const getSlabsAndDenominationInformation = ({
 	creditsDiscountedDenominations,
 	selectedCurrency,
 }) => {
-	const denominationsForCurrency = creditsDiscountedDenominations
-		.get(selectedCurrency)
-		.map(denomination => denomination.get('amount'));
-	const slabsObject = creditsDiscountedSlabs.get(selectedCurrency);
+	const denominationsForCurrency = creditsDiscountedDenominations?.[selectedCurrency]
+		.map(denomination => denomination?.amount);
+	const slabsObject = creditsDiscountedSlabs?.[selectedCurrency];
 	const slabsAndDiscountRelation = slabsObject.map((slabs, key) => {
 		return {
-			denomination: denominationsForCurrency.get(key),
+			denomination: denominationsForCurrency?.[key],
 			discountTextColor: SLAB_TEXT_DISCOUNT_COLORS[key],
 			discountContainerColor: SLAB_DISCOUNT_CONTAINER_COLORS[key],
 			slabType: SLAB_TAB.FIXED,
 			booster: key === 2,
-			...slabs.toJS(),
+			...slabs,
 		};
 	});
 	return slabsAndDiscountRelation.push({
@@ -97,8 +96,8 @@ export const getCurrenciesOptionsForDropdown = supportedCurrencyCodes => {
 export const getCurrentCurrencyValue = (options, selectedCurrency) => {
 	let selectedIndex = -1;
 	let optionsObj = options;
-	if (options.size) {
-		optionsObj = options.toJS();
+	if (options.length) {
+		optionsObj = options;
 	}
 	for (let i = 0; i < optionsObj.length; i++) {
 		if (optionsObj[i].value === selectedCurrency) {

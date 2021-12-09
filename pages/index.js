@@ -35,10 +35,6 @@ import { isServer } from 'Utils/envUtils';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
@@ -75,7 +71,7 @@ HomePage.getInitialProps = async ({
 	const isBot = isBotfromStateUtils(state);
 	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
-	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	if (redirectUrl) {
 		return redirectTo(res, redirectUrl);
@@ -144,11 +140,4 @@ HomePage.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-};
-
-export default withReducers(HomePage, reducers);
+export default HomePage;

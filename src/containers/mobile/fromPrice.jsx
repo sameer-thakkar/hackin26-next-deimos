@@ -25,12 +25,12 @@ const FromPriceItem = ({
 	if (!selectedDate && !isDiscountedFutureProductType)
 		return <span>Select a date.</span>;
 	if (isDiscountedFutureProductType) {
-		bookingDate = inventory.get('startDate');
+		bookingDate = inventory?.startDate;
 	}
-	const timeSlots = pricing.getIn(['inventoryMap', bookingDate, tourId]);
+	const timeSlots = pricing?.inventoryMap?.[bookingDate]?.[tourId];
 	const { priceProfileMap, currency } = pricing;
 	let showFrom = false;
-	if (timeSlots.size > 1) {
+	if (timeSlots.length > 1) {
 		showFrom = true;
 	}
 	const {

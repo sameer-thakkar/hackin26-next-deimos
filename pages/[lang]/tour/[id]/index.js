@@ -4,7 +4,6 @@ import React from 'react';
 import { strings } from 'Constants/strings';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
-import { fromJS } from 'immutable';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
@@ -47,13 +46,6 @@ import { fetchSlots } from 'Thunks/slots';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { pricingStore } from 'Reducers/pricing';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { reviewStore } from 'Reducers/review';
-import { bookings } from 'Reducers/booking';
-import { prismicStore } from 'Reducers/prismic';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 
 /* Constants */
 import {
@@ -66,14 +58,14 @@ import {
 import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
-const ProductPageDesktopRevamped = dynamic(
-	() => import('Containers/desktop/revamp/productPageRevamped'),
+const ProductPageDesktop = dynamic(
+	() => import('Containers/desktop/productPage'),
 	{
 		loading: () => <PageLoader />,
 	},
 );
-const ProductPageMobileRevamped = dynamic(
-	() => import('Containers/mobile/revamp/productPageRevamped'),
+const ProductPageMobile = dynamic(
+	() => import('Containers/mobile/productPage'),
 	{
 		loading: () => <PageLoader />,
 	},
@@ -87,14 +79,12 @@ class ProductPageElements extends ProductPageBase {
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
 			id,
-			pageAsPath: urlSlugs.get(lang ? lang.toUpperCase() : 'EN'),
+			pageAsPath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 			displayName: name,
-			cityCode: city.get('code'),
+			cityCode: city?.code,
 			searchType: 'product',
 			imageUrl:
-				imageUploads &&
-				imageUploads.get(0) &&
-				imageUploads.getIn([0, 'url']),
+				imageUploads && imageUploads?.[0] && imageUploads?.[0]?.url,
 		};
 		saveEntitiesToLocalStorage({
 			key: RECENTLY_VIEWED_ENTITIES,
@@ -112,9 +102,9 @@ class ProductPageElements extends ProductPageBase {
 
 		const isDesktop = PlatformUtils.isDesktop();
 		return isDesktop ? (
-			<ProductPageDesktopRevamped {...this.props} />
+			<ProductPageDesktop {...this.props} />
 		) : (
-			<ProductPageMobileRevamped {...this.props} />
+			<ProductPageMobile {...this.props} />
 		);
 	}
 }
@@ -151,8 +141,6 @@ ProductPageElements.getInitialProps = async ctx => {
 		return renderError(res, 404);
 	}
 	const apiLang = getApiString(lang);
-
-	injectReducers(store, reducers);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -204,9 +192,9 @@ ProductPageElements.getInitialProps = async ctx => {
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =
-		typeof urlSlugs.get(apiLang) !== 'undefined'
-			? urlSlugs.get(apiLang)
-			: urlSlugs.get('EN');
+		typeof urlSlugs?.[apiLang] !== 'undefined'
+			? urlSlugs?.[apiLang]
+			: urlSlugs?.EN;
 	if (currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
@@ -238,11 +226,11 @@ ProductPageElements.getInitialProps = async ctx => {
 			paramLang: params.lang,
 		});
 	const state = store.getState();
-	const currentCityCode = state.getIn(['city', 'currentCityCode']);
+	const currentCityCode = state?.city?.currentCityCode;
 	const getMetaScript = ({ params }) => {
 		const product = getProduct(state, params.id);
 		const slots = getSlots(state, params.id);
-		const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
+		const currentCity = state?.city?.citiesMap?.[currentCityCode];
 		if (!product || !currentCity) {
 			return null;
 		}
@@ -263,7 +251,7 @@ ProductPageElements.getInitialProps = async ctx => {
 		query,
 		product: getProduct(store.getState(), id),
 		location,
-		cookies: fromJS(allCookies),
+		cookies: allCookies,
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),
 			canonicalUrl: canonicalUrl
@@ -280,21 +268,6 @@ ProductPageElements.getInitialProps = async ctx => {
 	};
 };
 
-const reducers = {
-	productStore,
-	similarProductStore,
-	pricingStore,
-	discountedFutures,
-	reviewStore,
-	bookings,
-	prismicStore,
-};
-
-const ProductPage = withReducers(
-	connectProductPage(ProductPageElements),
-	reducers,
-);
-
+const ProductPage = connectProductPage(ProductPageElements);
 export const config = { amp: 'hybrid' };
-
 export default ProductPage;

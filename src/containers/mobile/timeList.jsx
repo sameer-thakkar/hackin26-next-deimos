@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
 import {
 	getBooking,
@@ -90,26 +89,19 @@ class VerticalTimeList extends React.Component {
 		});
 	};
 
-	getSelectedTourId = () => this.props.booking.get('selectedTourId');
+	getSelectedTourId = () => this.props.booking?.selectedTourId;
 
-	getSelectedDate = () => this.props.booking.get('selectedDate');
+	getSelectedDate = () => this.props.booking?.selectedDate;
 
 	getTimeSlots = () => {
 		// TODO: They have to be sorted in such a way that available slots always precede unavailable slots
 		const { pricing } = this.props;
 		const tourId = this.getSelectedTourId();
 		const selectedDate = this.getSelectedDate();
-		if (
-			tourId &&
-			pricing.hasIn(['inventoryMap', selectedDate, String(tourId)])
-		) {
-			return pricing.getIn([
-				'inventoryMap',
-				selectedDate,
-				String(tourId),
-			]);
+		if (tourId && pricing?.inventoryMap?.[selectedDate]?.[String(tourId)]) {
+			return pricing?.inventoryMap?.[selectedDate]?.[String(tourId)];
 		}
-		return new List();
+		return [];
 	};
 
 	getTimeSlotHTML() {
@@ -137,7 +129,7 @@ class VerticalTimeList extends React.Component {
 					timeSlot={slotTimeKey}
 					isActive={isActive}
 					priceTag={priceTag}
-					singleTimeSlotMode={timeSlots?.size === 1}
+					singleTimeSlotMode={timeSlots?.length === 1}
 					isSingleTour={isSingleTour}
 					onDropDownItemSelect={
 						isActive ? null : this.onTimeSlotClick
@@ -156,15 +148,15 @@ class VerticalTimeList extends React.Component {
 	selectFirstAvailableTimeSlot(selectedTime) {
 		const selectedTimeSlot = this.getTimeSlots().find(
 			inv =>
-				inv.get('availability') !== 'CLOSED' &&
-				inv.get('startTime') === selectedTime,
+				inv?.availability !== 'CLOSED' &&
+				inv?.startTime === selectedTime,
 		);
 		if (selectedTimeSlot) return; // valid selectedTime -> retain selection
 		const timeSlot = this.getTimeSlots().find(
-			inv => inv.get('availability') !== 'CLOSED',
+			inv => inv?.availability !== 'CLOSED',
 		);
 		if (timeSlot) {
-			this.onTimeSlotClick(timeSlot.get('startTime'));
+			this.onTimeSlotClick(timeSlot?.startTime);
 		}
 	}
 
@@ -232,7 +224,7 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const pricing = getPricing(state, id);
 	const { selectedTourId } = booking;
-	const tour = pricing.getIn(['tourMap', `${selectedTourId}`, 0]);
+	const tour = pricing?.tourMap?.[`${selectedTourId}`]?.[0];
 	return {
 		pricing,
 		booking,

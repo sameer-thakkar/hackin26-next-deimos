@@ -19,7 +19,6 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import { fetchPricing } from 'Thunks/pricing';
 import SingleDateBlock from '../common/singleDate';
 import TimeList from './timeList';
 import PageLoader from 'Components/common/pageLoader';
@@ -101,13 +100,13 @@ class SelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, onMountDispatch, pricing, product, router } = this.props;
-		onMountDispatch(id);
+		const { pricing, product, router } = this.props;
+
 		const { listingPrice } = product;
 		if (!listingPrice) return;
 
 		const { tours } = pricing;
-		const toursCount = tours?.size;
+		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
@@ -169,10 +168,10 @@ class SelectScreen extends React.Component {
 		const { id, pricing, setBookingTour, setBookingVariant } = this.props;
 		const { inventoryList, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
-		if (inventoryList.size > 0) {
-			const { tourId } = inventoryList.first();
-			const tour = tourMap.getIn([String(tourId), 0]);
-			const variantId = tour?.get('variantId');
+		if (inventoryList.length > 0) {
+			const { tourId } = inventoryList?.[0];
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
 			setBookingVariant({ id, variantId });
 			setBookingTour(id, tourId);
 		}
@@ -364,16 +363,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
-	onMountDispatch(id) {
-		dispatch(
-			fetchPricing({
-				productId: id,
-				useSeatmapPrices: false,
-				lang: ownProps.router.query.lang,
-			}),
-		);
-	},
+const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));

@@ -70,11 +70,11 @@ export default class PaymentCardComponent extends React.Component {
 		}
 		const formattedExpiryText = formatExpiryText(newValue);
 		const { month, year } = getMonthAndYear(formattedExpiryText);
-		if (month !== this.props.paymentCard.get('month')) {
+		if (month !== this.props.paymentCard?.month) {
 			this.props.onMonthChange(month);
 		}
 
-		if (year !== this.props.paymentCard.get('year')) {
+		if (year !== this.props.paymentCard?.year) {
 			this.props.onYearChange(year);
 		}
 	};
@@ -90,7 +90,7 @@ export default class PaymentCardComponent extends React.Component {
 	};
 
 	getCardNumberText = () =>
-		formatCardNumber(this.props.paymentCard.get('cardNumber'));
+		formatCardNumber(this.props.paymentCard?.cardNumber);
 
 	getExpiryText = () => {
 		const {

@@ -94,7 +94,6 @@ const TourSelectionBarElements = ({
 			scrollToCenter();
 		}
 	}, [isSingleTime, selectedTourId, scrollToCenter]);
-
 	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
 	const momentDate = moment(selectedDate);
 	const momentTime = moment(selectedTime, 'HH:mm:ss');
@@ -142,16 +141,10 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;
-	const tourName = tourMap
-		.get(String(selectedTourId))
-		?.first()
-		?.get('variantName');
-	const isSelectionValid = pricing.getIn([
-		'inventoryMapByTourDate',
-		selectedTourId,
-		selectedDate,
-	])?.size;
-
+	const tourName = tourMap?.[String(selectedTourId)]?.[0]?.variantName;
+	const isSelectionValid =
+		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
+			?.length;
 	return {
 		tourName,
 		tourGroupName,

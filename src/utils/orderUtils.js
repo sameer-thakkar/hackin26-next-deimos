@@ -1,26 +1,20 @@
-import { List } from 'immutable';
+import groupBy from 'lodash.groupby';
 import { RESERVATION_TYPE } from 'Constants/constants';
 
 export const getSortedOrderList = (orderList, activeTab) => {
-	if (!orderList) return new List();
+	if (!orderList) return [];
 
-	const list =
-		new List(
-			orderList
-				?.get('items')
-				?.groupBy(x => x.get('id'))
-				?.map(x => x?.first())
-				?.valueSeq()
-				?.filter(item => {
-					const elapsed = item.get('elapsed');
-					return activeTab === RESERVATION_TYPE.UPCOMING
-						? !elapsed
-						: elapsed;
-				}),
-		) || new List();
+	const list = groupBy(orderList?.items, 'id')
+			?.map(x => x?.[0])
+			?.filter(item => {
+				const elapsed = item?.elapsed;
+				return activeTab === RESERVATION_TYPE.UPCOMING
+					? !elapsed
+					: elapsed;
+			}) || [];
 
 	const sortedList =
-		list.size > 0 ? list.sortBy(item => item.get('time')) : new List();
+		list.length > 0 ? list.sortBy(item => item?.time) : [];
 
 	return sortedList?.reverse();
 };

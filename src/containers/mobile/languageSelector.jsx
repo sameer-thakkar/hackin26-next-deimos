@@ -6,7 +6,6 @@ import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
-import { fromJS, Map } from 'immutable';
 
 /* Components */
 import SelectorModal from 'Components/mobile/selectorModal';
@@ -62,16 +61,11 @@ class LanguageSelectorElements extends React.Component {
 	};
 
 	getSelectionList = paramLang =>
-		this.props.languageMap.map(language =>
-			fromJS({
-				selectionText: language.get('displayName'),
-				selectionCode: language.get('code'),
-				selectionLink: this.getLanguageUrl(
-					paramLang,
-					language.get('code'),
-				),
-			}),
-		);
+		this.props.languageMap.map(language => ({
+			selectionText: language?.displayName,
+			selectionCode: language?.code,
+			selectionLink: this.getLanguageUrl(paramLang, language?.code),
+		}));
 
 	getLanguageHref = languageCode => {
 		const {
@@ -92,7 +86,7 @@ class LanguageSelectorElements extends React.Component {
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend.
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap.get(getApiString(code));
+			return urlSlugsLanguageMap?.[getApiString(code)];
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
@@ -114,9 +108,9 @@ class LanguageSelectorElements extends React.Component {
 			onLanguageChange,
 		} = this.props;
 		if (paramLang !== languageCode) {
-			const languageName = languageMap
-				?.find(({ code }) => code === languageCode)
-				?.get('displayName');
+			const languageName = languageMap?.find(
+				({ code }) => code === languageCode,
+			)?.displayName;
 			// download the new language file
 			// set the strings
 			const localizedStrings = await getLocalizationLabels({
@@ -178,13 +172,12 @@ class LanguageSelectorElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const languageMap =
-		state.getIn(['languageStore', 'languages']) || new Map();
+	const languageMap = state?.languageStore?.languages || {};
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const params = location.query;
 	const pageData = getPageDataFromLocation(state, location);
-	const urlSlugsLanguageMap = pageData && pageData.get('urlSlugs');
+	const urlSlugsLanguageMap = pageData && pageData?.urlSlugs;
 	return {
 		urlSlugsLanguageMap,
 		languageMap,

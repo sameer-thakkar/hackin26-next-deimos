@@ -1,5 +1,3 @@
-import { fromJS, List } from 'immutable';
-import Banner from 'Models/banner';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -24,9 +22,9 @@ export const fetchBanners = ({ cityCode, params }) =>
 				dispatch(decrementAPICount());
 				const banners = [];
 				json.forEach(x => {
-					banners.push(new Banner(fromJS(x)));
+					banners.push(x);
 				});
-				const bannersList = new List(banners);
+				const bannersList = banners;
 				dispatch(
 					receiveBanners({ cityCode, params, bannersList, url }),
 				);

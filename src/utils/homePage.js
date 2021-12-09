@@ -69,11 +69,6 @@ export const mapStateToProps = (state, ownProps) => ({
 	currentCityCode: getCurrentCityCode(state),
 	user: getUser(state),
 	host: getHost(state),
-	trendingProductIds: getProductIdListFromState(state, SORT_TYPE.TRENDING),
-	bestSellerProductIds: getProductIdListFromState(
-		state,
-		SORT_TYPE.POPULARITY,
-	),
 	headoutPicksProductIds: getProductIdListFromTag(
 		state,
 		GLOBAL_HEADOUT_PICKS_TAG,

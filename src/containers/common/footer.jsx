@@ -4,7 +4,6 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import { getFontDetailsByLabel, tokens } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -260,7 +259,7 @@ const FooterElements = props => {
 	const { lang } = query;
 
 	const getShowMoreText = () => {
-		const citiesCount = props.cityCodes.size - 7;
+		const citiesCount = props.cityCodes.length - 7;
 		return strings.formatString(strings.PLUS_MORE, citiesCount);
 	};
 
@@ -355,20 +354,15 @@ const FooterElements = props => {
 										?.toUpperCase()
 										?.replace(/-/g, '_')
 								: 'EN';
-							const url = citiesMap
-								.get(item)
-								.get('urlSlugs')
-								.get(currentLang);
+							const url = citiesMap?.[item]?.urlSlugs?.[currentLang];
 
-							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap
-								.get(item)
-								.get('cityCode')
+							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[item]?.cityCode
 								.toLowerCase()}&lang=${currentLang}`;
 
 							return (
-								<Link href={pagesHref} as={url} key={index}>
+							    <Link href={pagesHref} as={url} key={index}>
 									<a>
-										{citiesMap.get(item).get('displayName')}
+										{citiesMap?.[item]?.displayName}
 									</a>
 								</Link>
 							);
@@ -467,7 +461,6 @@ FooterElements.propTypes = {
 	currentPage: PropTypes.string,
 	landingUrl: PropTypes.string,
 	currentCityCode: PropTypes.string,
-	cityCodes: PropTypes.instanceOf(List),
 	languageCode: PropTypes.string,
 	logo: PropTypes.object,
 	showFooter: PropTypes.bool,
@@ -475,7 +468,7 @@ FooterElements.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	city: state.get('city'),
+	city: state?.city,
 	host: getHost(state),
 	landingUrl: getUserLandingUrl(state),
 	cityCodes: getDiscoverableCityCodes(state),
@@ -483,8 +476,8 @@ const mapStateToProps = state => ({
 	currentCityCode: getCurrentCityCode(state),
 	languageCode: getCurrentLanguageCode(state),
 	logo: getDomainLogoConfig(state),
-	showCitiesList: getDomainConfig(state, ['showCitiesList']),
-	showFooter: getDomainConfig(state, ['showFooter']),
+	showCitiesList: getDomainConfig(state)?.['showCitiesList'],
+	showFooter: getDomainConfig(state)?.['showFooter'],
 });
 
 const Footer = connect(mapStateToProps, null)(FooterElements);

@@ -1,4 +1,3 @@
-import { fromJS } from 'immutable';
 import { CUSTOM_DIMENSIONS_KEYS, UserProfileTypes } from 'Constants/constants';
 import {
 	identifyUser,
@@ -8,34 +7,45 @@ import {
 import { formatPrice } from 'Utils/gen';
 import { ActionTypes } from 'Actions/actions';
 
-const initialStateReducer = fromJS({
+const initialStateReducer = {
 	attributes: {},
 	resetAffiliatePassword: {},
+};
+
+const onRequestUser = (state, action) => ({
+	...state,
+	isFetchingUser: true,
+	baseCurrencyCode: action.currencyCode,
 });
 
-const onRequestUser = (state, action) =>
-	state
-		.set('isFetchingUser', true)
-		.set('baseCurrencyCode', action.currencyCode);
-
-const setSandboxID = (state, { hsid }) => state.set('hsid', hsid);
+const setSandboxID = (state, { hsid }) => ({
+	...state,
+	hsid: hsid,
+});
 
 const updateUserAttributes = (state, action) => {
-	const mergedAttributes = state
-		.get('attributes')
-		.merge(fromJS(action.attributes));
-	identifyUser({ attributes: mergedAttributes.toJS() });
-	return state.set('attributes', mergedAttributes);
+	const mergedAttributes = {
+		...state?.attributes,
+		...action.attributes,
+	};
+	identifyUser({ attributes: mergedAttributes });
+	return {
+		...state,
+		attributes: mergedAttributes,
+	};
 };
 
 const changeUserProfileType = (state, action) => {
 	const { userProfileType } = action;
-	return state.set('profileType', userProfileType);
+	return {
+		...state,
+		profileType: userProfileType,
+	};
 };
 
 const onReceiveUser = (state, action) => {
 	const { user, lastUpdatedAt } = action;
-	const userProfile = user.get('userProfileType');
+	const userProfile = user?.userProfileType;
 	if (userProfile !== UserProfileTypes.ANONYMOUS) {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
@@ -44,26 +54,34 @@ const onReceiveUser = (state, action) => {
 	}
 	if (user) {
 		const userWalletPrice = formatPrice(
-			user.get('walletCredits'),
-			user.get('walletCurrency'),
+			user?.walletCredits,
+			user?.walletCurrency,
 		);
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.USER_WALLET_CREDITS,
 			value: userWalletPrice,
 		});
 	}
-	return state
-		.set('user', user)
-		.set('profileType', user.get('userProfileType'))
-		.set('lastUpdatedAt', lastUpdatedAt)
-		.set('isFetchingUser', false);
+	return {
+		...state,
+		user: user,
+		profileType: user?.userProfileType,
+		lastUpdatedAt,
+		isFetchingUser: false,
+	};
 };
 
-const onLoginFailure = state => state.set('isFetchingUser', false);
+const onLoginFailure = state => ({
+	...state,
+	isFetchingUser: false,
+});
 
 const onReceiveAffiliateResetPassword = (state, action) => {
 	const { resetAffiliatePassword } = action;
-	return state.set('resetAffiliatePassword', resetAffiliatePassword);
+	return {
+		...state,
+		resetAffiliatePassword: resetAffiliatePassword,
+	};
 };
 
 const onDeleteUser = () => {
@@ -75,9 +93,15 @@ const onDeleteUser = () => {
 	return initialStateReducer;
 };
 
-const openLoginModal = state => state.set('isLoginModalOpen', true);
+const openLoginModal = state => ({
+	...state,
+	isLoginModalOpen: true,
+});
 
-const closeLoginModal = state => state.set('isLoginModalOpen', false);
+const closeLoginModal = state => ({
+	...state,
+	isLoginModalOpen: false,
+});
 
 export const userStore = (state = initialStateReducer, action) => {
 	switch (action.type) {

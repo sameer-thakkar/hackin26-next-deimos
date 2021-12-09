@@ -9,7 +9,13 @@ import {
 	requestAffiliateResetPassword,
 	requestUserDetails,
 } from 'Actions/user';
-import { COOKIE, CUSTOM_HEADER, LOGIN_TYPE, TIME } from 'Constants/constants';
+import {
+	COOKIE,
+	CUSTOM_HEADER,
+	LOGIN_TYPE,
+	TIME,
+	UserProfileTypes,
+} from 'Constants/constants';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
@@ -21,7 +27,6 @@ import {
 	getPutRequest,
 } from 'Utils/fetchUtils';
 import { fetchUserWishlists } from './wishlist';
-import { ProfileType } from 'Models/user';
 import {
 	identifyUser,
 	sendUserVariablesToDataLayer,
@@ -30,11 +35,11 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
-	if (userProfileType === ProfileType.DISTRIBUTION_PARTNER) {
+	if (userProfileType === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		Cookies.set(
 			context,
 			COOKIE.USER_PROFILE_TYPE,
-			ProfileType.DISTRIBUTION_PARTNER,
+			UserProfileTypes.DISTRIBUTION_PARTNER,
 			{
 				httpOnly: false,
 				maxAge: 1 * TIME.SECONDS_IN_YEARS,
@@ -43,12 +48,17 @@ const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
 			},
 		);
 	} else {
-		Cookies.set(context, COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
-			httpOnly: false,
-			maxAge: 1 * TIME.SECONDS_IN_YEARS,
-			path: '/',
-			secure: true,
-		});
+		Cookies.set(
+			context,
+			COOKIE.USER_PROFILE_TYPE,
+			UserProfileTypes.CUSTOMER,
+			{
+				httpOnly: false,
+				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				path: '/',
+				secure: true,
+			},
+		);
 	}
 };
 
@@ -61,84 +71,81 @@ const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
 	});
 };
 
-export const fetchUserDetails =
-	({ req, onSuccess }) =>
-	(dispatch, getState) => {
-		const allCookies = Cookies.get();
-		const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
-		if (!isSignedInCookie) return Promise.resolve();
-		const state = getState();
-		const currencyCode = getCurrentCurrency(state);
-		const currencyParam = currencyCode
-			? `?base-currency=${currencyCode}`
-			: '';
-		dispatch(requestUserDetails(currencyCode));
-		const url = `/api/v2/account/get/customer-details${currencyParam}`;
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
-		const trackFailure = err =>
-			trackEvent({
-				eventName: 'Customer Details API Failed',
-				...(err?.message && { 'Error Message': err.message }),
-			});
+export const fetchUserDetails = ({ req, onSuccess }) => (
+	dispatch,
+	getState,
+) => {
+	const allCookies = Cookies.get();
+	const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
+	if (!isSignedInCookie) return Promise.resolve();
+	const state = getState();
+	const currencyCode = getCurrentCurrency(state);
+	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
+	dispatch(requestUserDetails(currencyCode));
+	const url = `/api/v2/account/get/customer-details${currencyParam}`;
+	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+	const trackFailure = err =>
+		trackEvent({
+			eventName: 'Customer Details API Failed',
+			...(err?.message && { 'Error Message': err.message }),
+		});
 
-		return fetch(url, options)
-			.then(response => response.json())
-			.then(json => {
+	return fetch(url, options)
+		.then(response => response.json())
+		.then(json => {
+			setUserProfileTypeCookie({
+				userProfileType: json.userProfileType,
+			});
+			if (json.customerId) {
+				dispatch(receiveUserDetails({ json }));
+			}
+			identifyUser({ email: json.email, attributes: json });
+			sendUserVariablesToDataLayer(json);
+			if (onSuccess) onSuccess();
+			return json;
+		})
+		.then(json => {
+			if (json.customerId) {
+				dispatch(fetchUserWishlists(json.customerId));
+			}
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			dispatch(handleLoginFailure());
+			error(err);
+			trackFailure(err);
+			notify.showNetworkError(err);
+		});
+};
+
+export const authenticateAffiliate = ({ creds }) => dispatch => {
+	dispatch(requestAffiliateDetails());
+	dispatch(incrementAPICount());
+
+	return fetch(`/api/v2/account/auth/email`, getPostRequest(creds))
+		.then(response => response.json())
+		.then(json => {
+			if (json.customerId) {
+				dispatch(decrementAPICount());
 				setUserProfileTypeCookie({
 					userProfileType: json.userProfileType,
 				});
-				if (json.customerId) {
-					dispatch(receiveUserDetails({ json }));
-				}
-				identifyUser({ email: json.email, attributes: json });
-				sendUserVariablesToDataLayer(json);
-				if (onSuccess) onSuccess();
-				return json;
-			})
-			.then(json => {
-				if (json.customerId) {
-					dispatch(fetchUserWishlists(json.customerId));
-				}
-			})
-			.catch(err => {
-				dispatch(setAPIServerAPIStatus(url, err.status));
-				dispatch(handleLoginFailure());
-				error(err);
-				trackFailure(err);
-				notify.showNetworkError(err);
-			});
-	};
-
-export const authenticateAffiliate =
-	({ creds }) =>
-	dispatch => {
-		dispatch(requestAffiliateDetails());
-		dispatch(incrementAPICount());
-
-		return fetch(`/api/v2/account/auth/email`, getPostRequest(creds))
-			.then(response => response.json())
-			.then(json => {
-				if (json.customerId) {
-					dispatch(decrementAPICount());
-					setUserProfileTypeCookie({
-						userProfileType: json.userProfileType,
-					});
-					setIsSignedInCookie({ isSignedIn: true });
-					dispatch(receiveUserDetails({ json }));
-					window.location = json.landingUrl || '/';
-				} else {
-					dispatch(decrementAPICount());
-					const errorMsg =
-						'Login Failed. Password/Username might be incorrect';
-					throw new Error(errorMsg);
-				}
-			})
-			.catch(err => {
-				error(err);
+				setIsSignedInCookie({ isSignedIn: true });
+				dispatch(receiveUserDetails({ json }));
+				window.location = json.landingUrl || '/';
+			} else {
 				dispatch(decrementAPICount());
-				notify.showNetworkError(err);
-			});
-	};
+				const errorMsg =
+					'Login Failed. Password/Username might be incorrect';
+				throw new Error(errorMsg);
+			}
+		})
+		.catch(err => {
+			error(err);
+			dispatch(decrementAPICount());
+			notify.showNetworkError(err);
+		});
+};
 
 const loginFlow = (
 	loginType,
@@ -151,7 +158,7 @@ const loginFlow = (
 	const url = `/api/v2/account/auth/${loginType}-access-token`;
 	fetch(url, request)
 		.then(response => {
-			if (response.headers.get('X-H-AT') !== null) {
+			if (response.headers?.['X-H-AT'] !== null) {
 				return response.json();
 			}
 			let {
@@ -191,46 +198,50 @@ const loginFlow = (
 		});
 };
 
-export const submitFbLoginToken =
-	({ token, cookies }, successCallback, failureCallback) =>
-	(dispatch, getState) => {
-		const request = getPostRequest({
-			token,
-			app: 'desktop',
-			nuc: true,
-		});
-		const state = getState();
-		const currencyCode = getCurrentCurrency(state);
-		dispatch(requestUserDetails(currencyCode));
+export const submitFbLoginToken = (
+	{ token, cookies },
+	successCallback,
+	failureCallback,
+) => (dispatch, getState) => {
+	const request = getPostRequest({
+		token,
+		app: 'desktop',
+		nuc: true,
+	});
+	const state = getState();
+	const currencyCode = getCurrentCurrency(state);
+	dispatch(requestUserDetails(currencyCode));
 
-		return loginFlow(
-			LOGIN_TYPE.FACEBOOK,
-			dispatch,
-			cookies,
-			request,
-			successCallback,
-			failureCallback,
-		);
-	};
+	return loginFlow(
+		LOGIN_TYPE.FACEBOOK,
+		dispatch,
+		cookies,
+		request,
+		successCallback,
+		failureCallback,
+	);
+};
 
-export const submitGoogleAuthToken =
-	({ token, cookies }, successCallback, failureCallback) =>
-	(dispatch, getState) => {
-		const request = getPostRequest({
-			token,
-		});
-		const state = getState();
-		const currencyCode = getCurrentCurrency(state);
-		dispatch(requestUserDetails(currencyCode));
-		return loginFlow(
-			LOGIN_TYPE.GOOGLE,
-			dispatch,
-			cookies,
-			request,
-			successCallback,
-			failureCallback,
-		);
-	};
+export const submitGoogleAuthToken = (
+	{ token, cookies },
+	successCallback,
+	failureCallback,
+) => (dispatch, getState) => {
+	const request = getPostRequest({
+		token,
+	});
+	const state = getState();
+	const currencyCode = getCurrentCurrency(state);
+	dispatch(requestUserDetails(currencyCode));
+	return loginFlow(
+		LOGIN_TYPE.GOOGLE,
+		dispatch,
+		cookies,
+		request,
+		successCallback,
+		failureCallback,
+	);
+};
 
 export const updateAffiliateDetails = body => dispatch => {
 	dispatch(incrementAPICount());
@@ -292,7 +303,7 @@ export const signOut = () => (dispatch, getState) => {
 		.then(() => {
 			if (
 				getUserProfileType(getState()) ===
-				ProfileType.DISTRIBUTION_PARTNER
+				UserProfileTypes.DISTRIBUTION_PARTNER
 			) {
 				window.location = getBaseUrl();
 			}
@@ -304,22 +315,27 @@ export const signOut = () => (dispatch, getState) => {
 		});
 };
 
-export const requestEmailLoginLink =
-	({ email, redirectUrl, language, host, onSuccess, onFailure }) =>
-	() => {
-		const postOptions = getPostRequest({ email, redirectUrl, language });
-		const { headers } = postOptions;
-		const customHeaders = new Headers(headers);
-		customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
-		const requestOptions = {
-			...postOptions,
-			headers: customHeaders,
-		};
-		return fetch(`/api/v3/account/email/send-login-link`, requestOptions)
-			.then(() => onSuccess())
-			.catch(err => {
-				onFailure();
-				notify.showNetworkError(err);
-				error(err);
-			});
+export const requestEmailLoginLink = ({
+	email,
+	redirectUrl,
+	language,
+	host,
+	onSuccess,
+	onFailure,
+}) => () => {
+	const postOptions = getPostRequest({ email, redirectUrl, language });
+	const { headers } = postOptions;
+	const customHeaders = new Headers(headers);
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
+	const requestOptions = {
+		...postOptions,
+		headers: customHeaders,
 	};
+	return fetch(`/api/v3/account/email/send-login-link`, requestOptions)
+		.then(() => onSuccess())
+		.catch(err => {
+			onFailure();
+			notify.showNetworkError(err);
+			error(err);
+		});
+};

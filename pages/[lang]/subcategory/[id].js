@@ -33,11 +33,6 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { reviewStore } from 'Reducers/review';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { changeCity } from 'Actions/city';
 
@@ -91,7 +86,6 @@ SubCategoryPage.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId } = query;
 	const isAmp = isAmpUrl(query);
-	injectReducers(store, reducers);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -147,9 +141,13 @@ SubCategoryPage.getInitialProps = async ({
 		categoryId,
 		urlSlugs,
 	} = subCategoryInfo;
-	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
-	if (correctUrlSlug !== currentUrlPath) {
-		return redirectTo(res, `${correctUrlSlug}`, 301);
+	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
+	if(correctUrlSlug !== currentUrlPath){
+		return redirectTo(
+			res,
+			`${correctUrlSlug}`,
+			301,
+		);
 	}
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
@@ -192,7 +190,7 @@ SubCategoryPage.getInitialProps = async ({
 			scripts: await getListPageScriptMeta({
 				store,
 				params: query,
-				listPageInfo: subCategoryInfo.toJS(),
+				listPageInfo: subCategoryInfo,
 			}),
 		},
 	};
@@ -200,14 +198,6 @@ SubCategoryPage.getInitialProps = async ({
 
 SubCategoryPage.displayName = 'SubCategoryPage';
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-	reviewStore,
-};
-
 export const config = { amp: 'hybrid' };
 
-export default withReducers(SubCategoryPage, reducers);
+export default SubCategoryPage;

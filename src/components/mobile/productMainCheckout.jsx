@@ -239,7 +239,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				customFields?.length > 0 &&
 				customFields.some(
 					({ id }) =>
-						!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+						!customPaymentFieldValues?.[paymentMethod]?.[id],
 				)
 			);
 		}
@@ -263,10 +263,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
 				...(paymentMethod === PAYMENT_METHOD.CARD && {
-					'Card Name': identifyCardProvider(
-						paymentCard.get('cardNumber'),
-					),
-					'Name On Card': paymentCard.get('cardHolderName'),
+					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
+					'Name On Card': paymentCard?.cardHolderName,
 				}),
 			});
 		},
@@ -294,7 +292,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	};
 
-	getBookingStatus = booking => booking.getIn(['bookingResponse', 'status']);
+	getBookingStatus = booking => booking?.bookingResponse?.status;
 
 	onMakeBooking = () => {
 		const {

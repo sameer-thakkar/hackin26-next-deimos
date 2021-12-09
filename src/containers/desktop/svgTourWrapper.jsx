@@ -218,14 +218,12 @@ class SvgTourWrapperElement extends React.Component {
 		const { booking, pricing } = this.props;
 		const { selectedDate, selectedTime } = booking;
 		const { inventoryMapByDateTime } = pricing;
-		const inventoryListForParticularDateTime = inventoryMapByDateTime.getIn(
-			[selectedDate, selectedTime],
-		);
+		const inventoryListForParticularDateTime = inventoryMapByDateTime?.[selectedDate]?.[selectedTime];
 		const index = inventoryListForParticularDateTime.findIndex(
-			item => item.get('tourId') === Number(tourId),
+			item => item?.tourId === Number(tourId),
 		);
 		return index > -1
-			? inventoryListForParticularDateTime.get(index)
+			? inventoryListForParticularDateTime?.[index]
 			: null;
 	}
 
@@ -259,7 +257,7 @@ class SvgTourWrapperElement extends React.Component {
 		const { highlightedTourId, hoveredItemData } = this.state;
 		const { selectedDate, selectedTime } = booking;
 		const { tours } = pricing;
-		const tourIds = tours.map(tour => tour.get('id')).toArray();
+		const tourIds = tours.map(tour => tour?.id);
 		let highlightedTour = null;
 		if (highlightedTourId) {
 			highlightedTour = getTour(pricing, highlightedTourId);
@@ -302,7 +300,7 @@ class SvgTourWrapperElement extends React.Component {
 							<div className='tour-name'>
 								<Conditional if={highlightedTour}>
 									<span>
-										{highlightedTour?.get('variantName')}
+										{highlightedTour?.variantName}
 									</span>
 								</Conditional>
 							</div>
@@ -329,9 +327,9 @@ const mapStateToProps = (state, ownProps) => ({
 	currentCity: getCurrentCity(state),
 	selectedDate: getSelectedDate(state, ownProps.router.query.id),
 	selectedTime: getSelectedTime(state, ownProps.router.query.id),
-	seatSVG: state.getIn(['seatSVGs', String(ownProps.router.query.id), 'svg']),
-	seatMap: state.hasIn(['seatMap', ownProps.router.query.id])
-		? state.getIn(['seatMap', ownProps.router.query.id])
+	seatSVG: state?.seatSVGs?.[String(ownProps.router.query.id)]?.svg,
+	seatMap: state?.seatMap?.ownProps.router.query.id
+		? state?.seatMap?.ownProps.router.query.id
 		: null,
 	host: getHost(state),
 });

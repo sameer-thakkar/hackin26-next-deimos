@@ -73,7 +73,7 @@ const CashbackSection = ({
 };
 
 const mapStateToProps = state => ({
-	showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
+	showCashbackInfo: getDomainConfig(state)?.['showCashbackInfo'],
 });
 
 CashbackSection.propTypes = {

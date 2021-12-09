@@ -123,13 +123,13 @@ class Carousel extends React.PureComponent {
 	}
 
 	onPreviousClick = () => {
-		const length = this.props.children.size || this.props.children.length;
+		const length = this.props.children.length || this.props.children.length;
 		const prevIndex = (this.state.activeIndex - 1) % length;
 		this.changeActiveIndex(prevIndex < 0 ? prevIndex + 5 : prevIndex);
 	};
 
 	onNextClick = () => {
-		const length = this.props.children.size || this.props.children.length;
+		const length = this.props.children.length || this.props.children.length;
 		this.changeActiveIndex((this.state.activeIndex + 1) % length);
 	};
 
@@ -137,7 +137,7 @@ class Carousel extends React.PureComponent {
 		window.clearInterval(this.slideshowInterval);
 		this.slideshowInterval = window.setInterval(() => {
 			const length =
-				this.props.children.size || this.props.children.length;
+				this.props.children.length || this.props.children.length;
 			this.changeActiveIndex((this.state.activeIndex + 1) % length);
 		}, this.props.defaultTransitionDuration);
 	};
@@ -159,7 +159,7 @@ class Carousel extends React.PureComponent {
 						</SlideWrapper>
 					);
 				})}
-				{children.size > 1 ? (
+				{children.length > 1 ? (
 					<Indicator isSafetyDetailsCarousel={safetyDetailsCarousel}>
 						{children.map((c, i) => {
 							const relIndex = i - this.state.activeIndex;
@@ -177,7 +177,7 @@ class Carousel extends React.PureComponent {
 						})}
 					</Indicator>
 				) : null}
-				{children.size > 1 && !isMobile ? (
+				{children.length > 1 && !isMobile ? (
 					<ArrowButton
 						isModalCarousel={safetyDetailsCarousel}
 						onClick={this.onPreviousClick}
@@ -186,7 +186,7 @@ class Carousel extends React.PureComponent {
 						<LeftArrowSvg />
 					</ArrowButton>
 				) : null}
-				{children.size > 1 && !isMobile ? (
+				{children.length > 1 && !isMobile ? (
 					<ArrowButton
 						isModalCarousel={safetyDetailsCarousel}
 						onClick={this.onNextClick}

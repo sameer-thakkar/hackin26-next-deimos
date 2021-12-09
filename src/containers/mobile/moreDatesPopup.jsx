@@ -114,7 +114,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	render() {
 		const { pricing, onClose } = this.props;
 		const { addClass } = this.state;
-		const { currencyName, localSymbol } = pricing.get('currency');
+		const { currencyName, localSymbol } = pricing?.currency;
 		return (
 			<div
 				className={`booking-calendar-container ${

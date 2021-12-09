@@ -2,7 +2,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
 
@@ -47,8 +46,6 @@ class HomePage extends React.Component {
 		citiesMap: PropTypes.object,
 		bannerImages: PropTypes.array,
 		bannerImageClickUrls: PropTypes.array,
-		trendingProductIds: PropTypes.instanceOf(List),
-		bestSellerProductIds: PropTypes.instanceOf(List),
 		onMountDispatch: PropTypes.func,
 		onUpdateDispatch: PropTypes.func,
 		inTransition: PropTypes.bool,

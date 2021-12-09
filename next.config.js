@@ -177,6 +177,7 @@ const moduleExports = withBundleAnalyzer(
 						},
 						generateInDevMode: false, // Generate service worker in dev mode
 						workboxOpts: workboxOpts,
+						dontAutoRegisterSw: true,
 						webpack(config, options) {
 							if (!options.isServer) {
 								config.node = {

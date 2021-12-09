@@ -1,11 +1,9 @@
-import { fromJS } from 'immutable';
 import { BOOKING_FLOW_STAGE, MICROAUTH_SOURCE } from 'Constants/constants';
 import {
 	bookingFlowReplace,
 	isFirstVisitToSecureLink,
 	resetBookingFlow,
 } from './bookingFlowUtils';
-import MicroauthRequest from 'Models/microauth/microauthRequest';
 import {
 	getBooking,
 	getItineraryProductId,
@@ -67,11 +65,10 @@ export const initiateVerification = (
 	microauthDetails,
 ) => {
 	const { id: microauthTransactionId } = microauthDetails;
-	const microauthRequest = new MicroauthRequest(
-		fromJS({
+	const microauthRequest =
+		{
 			verificationAmount: amount,
-		}),
-	);
+		};
 	verifyAmount({ id, microauthTransactionId, microauthRequest, callback });
 };
 

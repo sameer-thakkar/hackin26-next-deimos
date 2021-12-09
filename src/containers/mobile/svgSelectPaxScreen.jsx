@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { Map } from 'immutable';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { fetchBreakup } from 'Thunks/breakup';
@@ -97,7 +96,6 @@ class SvgSelectPaxScreen extends React.Component {
 		inventoryStructure: PropTypes.string.isRequired,
 		inventoryList: PropTypes.object.isRequired,
 		setBookingTour: PropTypes.func.isRequired,
-		selectionMap: PropTypes.instanceOf(Map),
 		groupSize: PropTypes.number,
 	};
 
@@ -255,7 +253,7 @@ const mapStateToProps = (state, ownProps) => {
 		instantCheckout,
 	} = booking;
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile.get('type');
+	const profileType = priceProfile?.type;
 	const host = getHost(state);
 	return {
 		id,

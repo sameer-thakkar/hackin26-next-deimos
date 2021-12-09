@@ -32,7 +32,6 @@ const TourItemWrapper = styled.div`
 	grid-template-rows: 1fr var(--tour-card-height, auto);
 	grid-row-gap: 1.6rem;
 	align-content: start;
-
 	&.default-auto-height {
 		grid-template-rows: 1fr auto;
 	}
@@ -66,24 +65,20 @@ const Button = styled.button`
 	grid-auto-flow: column;
 	justify-content: center;
 	align-items: center;
-
 	&:hover {
 		background-color: ${colors.PURPS_LEVEL_10};
 		color: ${colors.PURPS};
 	}
-
 	&:disabled {
 		background-color: ${colors.GREY_DS.G7};
 		color: ${colors.GREY_DS.G4a};
 		border-color: ${colors.GREY_DS.G7};
 	}
-
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		text-transform: capitalize;
 		border: none;
 	}
-
 	.tick-svg {
 		width: 1.6rem;
 		height: 1.6rem;
@@ -92,7 +87,6 @@ const Button = styled.button`
 			stroke: ${colors.PURPS};
 		}
 	}
-
 	@media (max-width: 768px) {
 		svg.tick-svg {
 			display: none;

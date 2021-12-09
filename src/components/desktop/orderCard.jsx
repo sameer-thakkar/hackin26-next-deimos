@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import AnimateHeight from 'react-animate-height';
 import { connect } from 'react-redux';
-import { fromJS, List } from 'immutable';
 import { Image } from '@headout/aer';
 import {
 	format,
@@ -118,7 +117,7 @@ const OrderCardSection = ({
 		elapsed,
 		orderStatus,
 	} = orderCard;
-	const { uiOrderId } = orderDetailsList?.first() || {};
+	const { uiOrderId } = orderDetailsList?.[0] || {};
 	const isDigitalExperience = cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
 	const { date: startDate, time: startTime } = isDigitalExperience
 		? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
@@ -134,12 +133,11 @@ const OrderCardSection = ({
 			width: 480,
 			compression: 30,
 		});
-	const isComboBooking = orderDetailsList?.size > 1;
+	const isComboBooking = orderDetailsList?.length > 1;
 
 	const getBookingSplitUp = splitUpInfo =>
-		splitUpInfo
-			?.entrySeq()
-			.map(e => `${e[1]} ${e[0]}`)
+		Object.entries(splitUpInfo)
+			?.map(e => `${e[1]} ${e[0]}`)
 			.join(', ');
 
 	const getSplitUpInfo = ({ groupBooking, groupSize, bookingSplitUp }) =>
@@ -185,7 +183,7 @@ const OrderCardSection = ({
 		`Hey I'd like to ${action} my reservation. (Id: ${itineraryId})`;
 
 	const getCityName = cityCode =>
-		citiesMap?.get(cityCode)?.get('displayName')?.toUpperCase() || '';
+		citiesMap?.[cityCode]?.displayName?.toUpperCase() || '';
 
 	const getTourReservations = () => {
 		if (!isComboBooking || isOpen) return null;
@@ -324,9 +322,7 @@ const OrderCardSection = ({
 					</div>
 					<AnimateHeight duration={300} height={isOpen ? 'auto' : 0}>
 						<OrderDetails
-							orderDetails={fromJS(
-								orderDetailsList?.get(tourIndex || 0),
-							)}
+							orderDetails={orderDetailsList?.[tourIndex || 0]}
 							isDigitalExperience={isDigitalExperience}
 							isComboBooking={isComboBooking}
 						/>
@@ -346,7 +342,6 @@ OrderCardSection.propTypes = {
 	onClickClose: PropTypes.func,
 	citiesMap: PropTypes.object,
 	product: PropTypes.object,
-	orderDetailsList: PropTypes.instanceOf(List),
 	getProduct: PropTypes.func.isRequired,
 	getOrderDetails: PropTypes.func.isRequired,
 };

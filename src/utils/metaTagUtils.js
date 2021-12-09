@@ -77,7 +77,7 @@ export const getListPageScriptMeta = async ({
 	lang = 'en',
 	listPageInfo,
 }) => {
-	let state = store.getState().toJS();
+	let state = store.getState();
 	const cities = state.productList;
 	const apiLang = getApiString(lang);
 	let itemList = {
@@ -101,8 +101,8 @@ export const getListPageScriptMeta = async ({
 			});
 		});
 	});
-	const city = state.city;
-	const currentCityCode = city.currentCityCode;
+	const city = state?.city;
+	const currentCityCode = city?.currentCityCode;
 	const breadcrumbData = {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',

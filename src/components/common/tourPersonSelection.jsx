@@ -356,24 +356,27 @@ class TourPersonSelection extends React.Component {
 
 	getTotalSelections = () =>
 		this.props.selectionMap
-			.valueSeq()
+			
 			.reduce((people, total) => total + people);
 
 	getOriginalPriceMap = () => {
-		let priceMap = new Map();
+		let priceMap = {};
 		this.props.originalProfilePersons.map(profileType => {
 			const { type, price } = profileType;
-			return (priceMap = priceMap.set(type.toUpperCase(), price));
+			return priceMap = {
+			    ...priceMap,
+			    [type.toUpperCase()]: price
+			};
 		});
 		return priceMap;
 	};
 
 	handleSelectionChange = (personType, val, changeQuery) => {
 		const { onPersonSelectionChange, selectionMap } = this.props;
-		const updatedSelectionMap = selectionMap.set(
-			personType.toUpperCase(),
-			val,
-		);
+		const updatedSelectionMap = {
+		    ...selectionMap,
+		    [personType.toUpperCase()]: val
+		};
 		onPersonSelectionChange(updatedSelectionMap, changeQuery);
 	};
 
@@ -397,7 +400,7 @@ class TourPersonSelection extends React.Component {
 			cookies,
 		);
 
-		let minNumber = finalProfilePersons.size > 1 ? 0 : minPax;
+		let minNumber = finalProfilePersons.length > 1 ? 0 : minPax;
 
 		if (isBroadwayShowfromBookingUtils(bookingId)) {
 			minNumber = 2;
@@ -411,7 +414,7 @@ class TourPersonSelection extends React.Component {
 			ageTo,
 			description,
 		} = profile;
-		let selectionCount = selectionMap.get(type) || minNumber;
+		let selectionCount = selectionMap?.[type] || minNumber;
 
 		if (selectionCount === 1 && isBroadwayShow) {
 			selectionCount = 2;

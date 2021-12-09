@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Map, Set } from 'immutable';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
@@ -147,7 +146,7 @@ const FiltersSection = props => {
 			highlightedCategoryId = categoryId;
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
-			highlightedCategoryId = subCategoryInfo?.get('categoryId');
+			highlightedCategoryId = subCategoryInfo?.categoryId;
 			break;
 		default:
 			highlightedCategoryId = ALL_COLLECTIONS;
@@ -156,7 +155,7 @@ const FiltersSection = props => {
 
 	const [selectedCategoryId] = React.useState(highlightedCategoryId);
 	const [filters, setFilters] = React.useState(
-		getFilters(location) || new Map(),
+		getFilters(location) || {},
 	);
 
 	const query = getQueryObject({
@@ -165,8 +164,9 @@ const FiltersSection = props => {
 
 	React.useEffect(() => {
 		const newQuery = getStringifiedQueryFromObject(
-			Object.assign({}, filters.toJS()),
+			Object.assign({}, filters),
 		);
+
 		onFetchProductList({
 			cityCode,
 			queryParams: newQuery,
@@ -183,47 +183,62 @@ const FiltersSection = props => {
 	if (!metaData) return <FilterSection style={{ width: '28.2em' }} />;
 
 	const onTimeFiltersChanged = filterTimesSet => {
-		if (filterTimesSet.size === 0) {
-			const newFilters = filters.delete('filter-times[]');
+		if (filterTimesSet.length === 0) {
+			const newFilters = {...filters};
+			delete(newFilters['filter-times[]']);
 			onFiltersChanged(newFilters);
 			return;
 		}
-		const filterTimes = `${filterTimesSet.toArray().join(',')}`;
-		const newFilters = filters.set('filter-times[]', filterTimes);
+		const filterTimes = `${filterTimesSet.join(',')}`;
+		const newFilters = {
+		    ...filters,
+		    'filter-times[]': filterTimes
+		};
 		onFiltersChanged(newFilters);
 	};
 
 	const onDateFiltersChanged = filterDatesSet => {
-		if (filterDatesSet.size === 0) {
-			const newFilters = filters.delete('filter-dates[]');
+		if (filterDatesSet.length === 0) {
+			const newFilters = {...filters};
+			delete(newFilters['filter-dates[]']);
 			onFiltersChanged(newFilters);
 			return;
 		}
-		const filterDates = `${filterDatesSet.toArray().join(',')}`;
-		const newFilters = filters.set('filter-dates[]', filterDates);
+		const filterDates = `${filterDatesSet.join(',')}`;
+		const newFilters = {
+		    ...filters,
+		    'filter-dates[]': filterDates
+		};
 		onFiltersChanged(newFilters);
 	};
 
 	const onPriceFiltersChanged = filterRange => {
-		const { minPrice, maxPrice } = metaData.get('unFilteredMetaData');
+		const { minPrice, maxPrice } = metaData?.unFilteredMetaData;
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
-			const newFilters = filters
-				.delete('filter-price-low')
-				.delete('filter-price-high');
+			const newFilters = { ...filters};
+			delete newFilters['filter-price-low'];
+			delete newFilters['filter-price-high'];
+
 			onFiltersChanged(newFilters);
 			return;
 		}
 		let newFilters = filters;
 		if (filterRange.min) {
-			newFilters = newFilters.set('filter-price-low', filterRange.min);
+			newFilters = {
+			    ...newFilters,
+			    'filter-price-low': filterRange.min
+			};
 		} else {
-			newFilters = newFilters.delete('filter-price-low');
+			delete newFilters['filter-price-low'];
 		}
 
 		if (filterRange.max) {
-			newFilters = newFilters.set('filter-price-high', filterRange.max);
+			newFilters = {
+			    ...newFilters,
+			    'filter-price-high': filterRange.max
+			};
 		} else {
-			newFilters = newFilters.delete('filter-price-high');
+			delete newFilters['filter-price-high'];
 		}
 		onFiltersChanged(newFilters);
 	};
@@ -231,7 +246,7 @@ const FiltersSection = props => {
 	const onFiltersChanged = filters => {
 		setFilters(filters);
 		sendAnalyticsEvent(filters);
-		const newQuery = Object.assign({}, filters.toJS());
+		const newQuery = Object.assign({}, filters);
 		setPageSortingParams(getStringifiedQueryFromObject(newQuery));
 		replacePageQuery(newQuery, false);
 	};
@@ -239,20 +254,20 @@ const FiltersSection = props => {
 	const onFiltersResetClick = () => {
 		let newFilters = filters;
 		FILTER_KEYS.forEach(filterKey => {
-			newFilters = newFilters.delete(filterKey);
-		});
+			delete newFilters[filterKey];
+		})
 		onFiltersChanged(newFilters);
 	};
 
 	const getFilterTimesAsSet = () =>
-		new Set(getArrayFromString(filters.get('filter-times[]')));
+		getArrayFromString(filters?.['filter-times[]']);
 
 	const getFilterDatesAsSet = () =>
-		new Set(getArrayFromString(filters.get('filter-dates[]')));
+		getArrayFromString(filters?.['filter-dates[]']);
 
 	const getStartDate = () => {
 		if (!metaData) return new Date();
-		const { fromDate } = metaData.get('unFilteredMetaData');
+		const { fromDate } = metaData?.unFilteredMetaData;
 		return localDateToJsDate(fromDate);
 	};
 
@@ -261,14 +276,14 @@ const FiltersSection = props => {
 		// Analytics Desktop Events # Category Filtered
 		trackEvent({
 			eventName: 'Category Filtered',
-			...structuredFilters.toJS(),
+			...structuredFilters,
 		});
 	};
 
 	const { currency, unFilteredMetaData } = metaData;
 	const { minPrice, maxPrice } = unFilteredMetaData;
-	const startPrice = Number(filters.get('filter-price-low'));
-	const endPrice = Number(filters.get('filter-price-high'));
+	const startPrice = Number(filters?.['filter-price-low']);
+	const endPrice = Number(filters?.['filter-price-high']);
 	return (
 		<FilterSection style={{ width: '28.2em' }}>
 			<Sticky>
@@ -277,7 +292,7 @@ const FiltersSection = props => {
 						<LH2 className='text'>
 							{strings.CPF_TITLE.toUpperCase()}
 						</LH2>
-						<Conditional if={filters.size !== 0}>
+						<Conditional if={Object.keys(filters)?.length !== 0}>
 							<LSpan
 								onClick={onFiltersResetClick}
 								className={'reset text'}
@@ -369,12 +384,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const params = query;
 	const { lang, id: categoryId } = query;
-	const metaData = state.getIn([
-		'productList',
-		cityCode,
-		pageSortingParams,
-		'metaData',
-	]);
+	const metaData = state?.productList?.[cityCode]?.[pageSortingParams]?.metaData;
 	const host = getHost(state);
 	const categoriesAndSubCategoriesInfo = getCategoriesAndSubCategoriesInfo(
 		state,

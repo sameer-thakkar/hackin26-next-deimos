@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import ProductCardComponent from 'Components/common/productCardComponent';
-import { fromJS } from 'immutable';
 
 const SearchProductCard = ({
 	listingPrice,
@@ -15,8 +14,8 @@ const SearchProductCard = ({
 	cityName,
 }) => {
 	return (
-		<ProductCardComponent
-			searchCardData={fromJS({
+	    <ProductCardComponent
+			searchCardData={{
 				cityName,
 				className,
 				productURL: clickUrl,
@@ -27,7 +26,7 @@ const SearchProductCard = ({
 				allTags: [],
 				clickEvent,
 				neighbourhood,
-			})}
+			}}
 		/>
 	);
 };

@@ -1,4 +1,3 @@
-import { fromJS, List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import {
 	BOOKING_STATUS,
@@ -7,33 +6,28 @@ import {
 	MICROAUTH_STATUS,
 	THUNK_ERROR_CODES,
 } from 'Constants/constants';
-import Booking from 'Models/booking';
-import BookingResponse from 'Models/bookingResponse';
-import BreakupObject from 'Models/breakup';
-import PromoObject from 'Models/promoObject';
 import {
 	getBookingId,
 	getCustomerCount,
 	getTourSelectionState,
 	getUserFieldIndex,
 	getUserFieldsArray,
+	initialBookingState,
 } from 'Utils/bookingUtils';
-import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStoreUtils';
 import {
 	getInventoriesForTuple,
 	getPeopleSelectionsFromProduct,
 } from 'Utils/pricingUtils';
-import MicroauthResponse from 'Models/microauth/microauthResponse';
-import MicroauthDetails from 'Models/microauth/microauthDetails';
 import { error } from 'Utils/logUtils';
+import { customMergeDeep } from 'Utils/gen';
 
 export const bookings = (state = getAllBookingsFromStore(), action) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
 			const { id, pricing } = action;
 			let { time, tourId } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const {
 					selectedDate,
@@ -52,7 +46,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						selectionMap,
 						groupSize,
 					} = getPeopleSelectionsFromProduct(
-						inventories.first(),
+						inventories?.[0],
 						pricing,
 					);
 					const userFields = getUserFieldsArray({
@@ -62,28 +56,30 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						selectionMap,
 						groupSize,
 					});
-					booking = booking.merge(
-						new Map({
-							selectedTime: time,
-							selectedTourId: tourId,
-							selectionMap,
-							groupSize,
-							promoObject: new PromoObject(fromJS({})),
-							userFields,
-						}),
-					);
+					booking = {
+						...booking,
+						selectedTime: time,
+						selectedTourId: tourId,
+						selectionMap,
+						groupSize,
+						promoObject: {},
+						userFields,
+					};
 				} else {
 					error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_USER_FIELDS: {
 			const { id, pricing } = action;
 			let { time, tourId } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const {
 					selectedDate,
@@ -106,116 +102,168 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						selectionMap,
 						groupSize,
 					});
-					booking = booking.merge(
-						new Map({
-							selectedTime: time,
-							selectedTourId: tourId,
-							selectionMap,
-							groupSize,
-							promoObject: new PromoObject(fromJS({})),
-							userFields,
-						}),
-					);
+					booking = {
+						...booking,
+						selectedTime: time,
+						selectedTourId: tourId,
+						selectionMap,
+						groupSize,
+						promoObject: {},
+						userFields,
+					};
 				} else {
 					error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_SEATMAP: {
 			const { id, seatMapInfo } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('seatMapInfo', seatMapInfo);
+				booking = {
+					...booking,
+					seatMapInfo: seatMapInfo,
+				};
 			} else {
 				throw new Error('Booking object not set-');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_DATE: {
 			const { id, date } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('selectedDate', date);
+				booking = {
+					...booking,
+					selectedDate: date,
+				};
 				if (!date) {
-					booking = booking.set('selectedTime', null);
-					booking = booking.set('selectedTourId', null);
+					booking = {
+						...booking,
+						selectedTime: null,
+					};
+					booking = {
+						...booking,
+						selectedTourId: null,
+					};
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_TIME: {
 			const { id } = action;
 			const { time } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('selectedTime', time);
+				booking = {
+					...booking,
+					selectedTime: time,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_TOUR_ID: {
 			const { id, tourId } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('selectedTourId', tourId);
+				booking = {
+					...booking,
+					selectedTourId: tourId,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_VARIANT_ID: {
 			const { id, variantId } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('selectedVariantId', variantId);
+				booking = {
+					...booking,
+					selectedVariantId: variantId,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_DATE: {
 			const { id, date, tourId } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				if (!booking.get('comboSelections')) {
-					booking = booking.set('comboSelections', new Map({}));
+				if (!booking?.comboSelections) {
+					booking = {
+						...booking,
+						comboSelections: {},
+					};
 				}
-				const comboSelection = new Map({
-					[tourId]: new Map({
+				const comboSelection = {
+					[tourId]: {
 						selectedTourDate: date,
-					}),
+					},
+				};
+				booking = customMergeDeep(booking, {
+					comboSelections: comboSelection,
 				});
-				booking = booking.mergeDeepIn(
-					['comboSelections'],
-					comboSelection,
-				);
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_TIME: {
 			const { id, time, tourId } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.setIn(
-					['comboSelections', tourId, 'selectedTourTime'],
-					time,
-				);
+				booking = {
+					...booking,
+					comboSelections: {
+						...booking['comboSelections'],
+						[tourId]: {
+							...booking['comboSelections'][tourId],
+							selectedTourTime: time,
+						},
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_SLOT: {
 			const { id, tourId, pricing } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const tourSelections = getTourSelectionState(booking, tourId);
 				if (tourSelections) {
@@ -233,7 +281,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 							selectionMap,
 							groupSize,
 						} = getPeopleSelectionsFromProduct(
-							inventories.first(),
+							inventories?.[0],
 							pricing,
 						);
 						const userFields = getUserFieldsArray({
@@ -243,20 +291,18 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 							selectionMap,
 							groupSize,
 						});
-						const comboSelection = new Map({
-							[tourId]: new Map({
+						const comboSelection = {
+							[tourId]: {
 								tourUserFields: userFields,
-							}),
+							},
+						};
+						booking = customMergeDeep(booking, {
+							comboSelections: comboSelection,
 						});
-						booking = booking.mergeDeepIn(
-							['comboSelections'],
-							comboSelection,
-						);
-						booking = booking.merge(
-							new Map({
-								promoObject: new PromoObject(fromJS({})),
-							}),
-						);
+						booking = {
+							...booking,
+							promoObject: {},
+						};
 					} else {
 						error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
 					}
@@ -264,17 +310,20 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_PEOPLE: {
 			const { id, tourId, pricing } = action.payload;
 			let { selectionMap, groupSize } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const tourSelections = getTourSelectionState(booking, tourId);
 				if (tourSelections) {
 					const { tourUserFields: oldUserFields } = tourSelections;
-					selectionMap = selectionMap || new Map({});
+					selectionMap = selectionMap || {};
 					groupSize = groupSize || 0;
 					const userFields = getUserFieldsArray({
 						pricing,
@@ -283,140 +332,210 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						selectionMap,
 						groupSize,
 					});
-					if (!booking.get('comboSelections')) {
-						booking = booking.set('comboSelections', new Map({}));
+					if (!booking?.comboSelections) {
+						booking = {
+							...booking,
+							comboSelections: {},
+						};
 					}
-					const comboSelection = new Map({
-						[tourId]: new Map({
+					const comboSelection = {
+						[tourId]: {
 							tourSelectionMap: selectionMap,
 							tourGroupSize: groupSize,
-						}),
+						},
+					};
+					booking = customMergeDeep(booking, {
+						comboSelections: comboSelection,
 					});
-					booking = booking.mergeDeepIn(
-						['comboSelections'],
-						comboSelection,
-					);
-					booking = booking.setIn(
-						['comboSelections', tourId, 'tourUserFields'],
-						userFields,
-					);
+					booking = {
+						...booking,
+
+						comboSelections: {
+							...booking['comboSelections'],
+
+							[tourId]: {
+								...booking['comboSelections'][tourId],
+								tourUserFields: userFields,
+							},
+						},
+					};
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_ORDERING: {
 			const { id } = action;
 			const { tourOrdering } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('tourOrdering', new List(tourOrdering));
+				booking = {
+					...booking,
+					tourOrdering: tourOrdering,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_AUTO_APPLIED_COUPON: {
 			const { id } = action;
 			const { couponCode } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('autoAppliedCoupon', couponCode);
+				booking = {
+					...booking,
+					autoAppliedCoupon: couponCode,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_LANG: {
 			const { id, lang = 'en' } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('language', lang);
+				booking = {
+					...booking,
+					language: lang,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_ITINERARY_COMMENT: {
 			const { id, comment } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('itineraryComment', comment);
+				booking = {
+					...booking,
+					itineraryComment: comment,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.MAKING_BOOKING: {
 			const { id } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.setIn(
-					['bookingResponse', 'status'],
-					BOOKING_STATUS.PENDING,
-				);
+				booking = {
+					...booking,
+
+					bookingResponse: {
+						...booking['bookingResponse'],
+						status: BOOKING_STATUS.PENDING,
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.MADE_BOOKING: {
 			const { id, status } = action; // const {id, json, status} = action;
 			// TODO: parse json and update
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.setIn(['bookingResponse', 'status'], status); // Do failed based on parsing
+				booking = {
+					...booking,
+
+					bookingResponse: {
+						...booking['bookingResponse'],
+						status: status,
+					},
+				}; // Do failed based on parsing
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_USER_DETAILS: {
 			const { id, userDetails } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('userFields', userDetails);
+				booking = {
+					...booking,
+					userFields: userDetails,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_USER_DETAILS: {
 			const { id, tourId, userDetails } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				const comboSelections = new Map({
-					[tourId]: new Map({
+				const comboSelections = {
+					[tourId]: {
 						tourUserFields: userDetails,
-					}),
-				});
-				booking = booking.mergeDeepIn(
-					['comboSelections'],
-					comboSelections,
-				);
-				booking = booking.set('userFields', userDetails);
+					},
+				};
+				booking = customMergeDeep(booking, { comboSelections });
+				booking = {
+					...booking,
+					userFields: userDetails,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_COUNTRY_DIAL_CODE: {
 			const { id, code } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('countryDialCode', code);
+				booking = {
+					...booking,
+					countryDialCode: code,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_USER_FIELD_VALUES: {
 			const { id, userFieldValues } = action;
 			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const { userFields } = booking;
+
 				const nameIndex = getUserFieldIndex(
 					userFields,
 					FIELD_NAME.NAME,
@@ -429,26 +548,26 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					userFields,
 					FIELD_NAME.PHONE,
 				);
-				let updatedUserFields = userFields
-					.setIn([0, nameIndex, 'value'], name)
-					.setIn([0, emailIndex, 'value'], email)
-					.setIn([0, phoneIndex, 'value'], phone);
-				if (gifteeEmailAddress) {
-					updatedUserFields = updatedUserFields.setIn(
-						[0, 3, 'value'],
-						gifteeEmailAddress,
-					);
-				}
-				booking = booking.set('userFields', updatedUserFields);
+				let updatedUserFields = [...userFields];
+				updatedUserFields[0][nameIndex].value = name;
+				updatedUserFields[0][emailIndex].value = email;
+				updatedUserFields[0][phoneIndex].value = phone;
+				booking = {
+					...booking,
+					userFields: updatedUserFields,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_TOUR_USER_FIELD_VALUES: {
 			const { id, tourId, userFieldValues } = action;
 			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const { tourUserFields: userFields } = getTourSelectionState(
 					booking,
@@ -466,133 +585,183 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					userFields,
 					FIELD_NAME.PHONE,
 				);
-				let updatedUserFields = userFields
-					.setIn([0, nameIndex, 'value'], name)
-					.setIn([0, emailIndex, 'value'], email)
-					.setIn([0, phoneIndex, 'value'], phone);
+				let updatedUserFields = [...userFields];
+				updatedUserFields[0][nameIndex].value = name;
+				updatedUserFields[0][emailIndex].value = email;
+				updatedUserFields[0][phoneIndex].value = phone;
 				if (gifteeEmailAddress) {
-					updatedUserFields = updatedUserFields.setIn(
-						[0, 3, 'value'],
-						gifteeEmailAddress,
-					);
+					updatedUserFields = {
+						...updatedUserFields,
+
+						[0]: {
+							...updatedUserFields[0],
+
+							[3]: {
+								...updatedUserFields[0][3],
+								value: gifteeEmailAddress,
+							},
+						},
+					};
 				}
-				const comboSelections = new Map({
-					[tourId]: new Map({
+				const comboSelections = {
+					[tourId]: {
 						tourUserFields: updatedUserFields,
-					}),
-				});
-				booking = booking.mergeDeepIn(
-					['comboSelections'],
-					comboSelections,
-				);
-				booking = booking.set('userFields', updatedUserFields);
+					},
+				};
+				booking = customMergeDeep(booking, { comboSelections });
+				booking = {
+					...booking,
+					userFields: updatedUserFields,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.FETCHING_BREAKUP: {
 			const { id, promoCode } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				const promoObject = new PromoObject(
-					fromJS({
-						isApplied: false,
-						promoCode,
-						appliedPromoCode: promoCode,
-					}),
-				);
-				booking = booking.set('promoObject', promoObject);
-				booking = booking.set('fetchingBreakup', true);
+				const promoObject = {
+					isApplied: false,
+					promoCode,
+					appliedPromoCode: promoCode,
+				};
+				booking = {
+					...booking,
+					promoObject: promoObject,
+				};
+				booking = {
+					...booking,
+					fetchingBreakup: true,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.FETCHED_BREAKUP: {
 			const { id, couponCode, breakup, selectedVariantId } = action;
 			const { usingCoupon } = breakup;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const { breakup: previousBreakup } = booking;
-				const promoObject = new PromoObject(
-					fromJS({
-						promoCode: couponCode,
-						appliedPromoCode: couponCode,
-						isApplied: usingCoupon,
-						shallApplyPromoCode: false,
-					}),
-				);
+				const promoObject = {
+					promoCode: couponCode,
+					appliedPromoCode: couponCode,
+					isApplied: usingCoupon,
+					shallApplyPromoCode: false,
+				};
 
-				const breakupObject = new BreakupObject(fromJS(breakup));
-				const finalBreakupObject = fromJS({
-					...(previousBreakup && { ...previousBreakup.toJS() }),
-					[String(selectedVariantId)]: breakupObject.toJS(),
-				});
-				booking = booking.set('promoObject', promoObject);
-				booking = booking.set('breakup', finalBreakupObject);
-				booking = booking.set('fetchingBreakup', false);
+				const breakupObject = breakup;
+				const finalBreakupObject = {
+					...(previousBreakup && { ...previousBreakup }),
+					[String(selectedVariantId)]: breakupObject,
+				};
+				booking = {
+					...booking,
+					promoObject: promoObject,
+				};
+				booking = {
+					...booking,
+					breakup: finalBreakupObject,
+				};
+				booking = {
+					...booking,
+					fetchingBreakup: false,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_PROMO_CODE: {
 			const { id, promoCode } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.setIn(
-					['promoObject', 'promoCode'],
-					promoCode,
-				);
+				booking = {
+					...booking,
+
+					promoObject: {
+						...booking['promoObject'],
+						promoCode: promoCode,
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.APPLY_PROMO_CODE: {
 			const { id } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.setIn(
-					['promoObject', 'shallApplyPromoCode'],
-					true,
-				);
+				booking = {
+					...booking,
+
+					promoObject: {
+						...booking['promoObject'],
+						shallApplyPromoCode: true,
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_STAGE: {
 			const { id, stage } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('stage', stage);
+				booking = {
+					...booking,
+					stage: stage,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
 
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.RESET_BOOKING: {
 			const { id } = action;
-			const booking = new Booking(
-				fromJS({
-					id: Number(id),
-				}),
-			);
-			return state.set(String(id), booking);
+			const booking = {
+				...initialBookingState,
+				id: Number(id),
+			};
+			return {
+				...state,
+				[String(id)]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_PEOPLE: {
 			const { id, pricing } = action;
 			let { selectionMap, groupSize } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const {
 					selectedTourId: tourId,
 					userFields: oldUserFields,
 				} = booking;
-				selectionMap = selectionMap || new Map({});
+				selectionMap = selectionMap || {};
 				groupSize = groupSize || 0;
 				const userFields = getUserFieldsArray({
 					pricing,
@@ -601,15 +770,19 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					selectionMap,
 					groupSize,
 				});
-				booking = booking.merge({
+				booking = {
+					...booking,
 					selectionMap,
 					groupSize,
 					userFields,
-				});
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_RESPONSE_DATA: {
 			const { id, bookingResponse } = action;
@@ -622,58 +795,70 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				bookingResponse.bookings[0].inventoryLocalTime;
 			bookingResponse.freeTourInfo =
 				bookingResponse.bookings[0].freeTourInfo;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set(
-					'bookingResponse',
-					new BookingResponse(fromJS(bookingResponse)),
-				);
+				booking = {
+					...booking,
+					bookingResponse: bookingResponse,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOKING_ID: {
 			const { id, bookingResponse } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				const isCombo = bookingResponse?.bookings?.length > 1;
 				if (isCombo) {
 					bookingResponse.bookings.forEach(bookingInfo => {
 						const { tourId } = bookingInfo;
 						const bookingId = getBookingId(bookingResponse, tourId);
-						const comboSelections = new Map({
-							[tourId]: new Map({
+						const comboSelections = {
+							[tourId]: {
 								bookingId,
-							}),
-						});
-						booking = booking.mergeDeepIn(
-							['comboSelections'],
-							comboSelections,
-						);
+							},
+						};
+						booking = customMergeDeep(booking, { comboSelections });
 					});
 				} else {
 					const bookingId = getBookingId(bookingResponse);
-					booking = booking.set('bookingId', bookingId);
+					booking = {
+						...booking,
+						bookingId: bookingId,
+					};
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_BOOK_BUTTON_LOCK: {
 			const { id, status } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('isBookButtonLocked', status);
+				booking = {
+					...booking,
+					isBookButtonLocked: status,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_MICROAUTH_DETAILS: {
 			const { id, microauthDetails } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
 				if (microauthDetails) {
 					const {
@@ -685,149 +870,196 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						maxAttempts,
 						remainingAttempts = maxAttempts,
 					} = microauthDetails;
-					const microauthDetailsMap = new MicroauthDetails(
-						fromJS({
-							currencySymbol,
-							id: microauthId || microauthTransactionId,
-							scale,
-							status,
-							remainingAttempts,
-							maxAttempts,
-						}),
-					);
-					booking = booking.setIn(
-						['microauth', 'microauthDetails'],
-						microauthDetailsMap,
-					);
+					const microauthDetailsMap = {
+						currencySymbol,
+						id: microauthId || microauthTransactionId,
+						scale,
+						status,
+						remainingAttempts,
+						maxAttempts,
+					};
+					booking = {
+						...booking,
+
+						microauth: {
+							...booking['microauth'],
+							microauthDetails: microauthDetailsMap,
+						},
+					};
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_MICROAUTH_RESPONSE_DATA: {
 			const { id, success, msg } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 
 			if (booking) {
-				const verificationStatus = new MicroauthResponse(
-					fromJS({
-						success,
-						msg,
-					}),
-				);
-				booking = booking.setIn(
-					['microauth', 'microauthVerificationStatus'],
-					verificationStatus,
-				);
+				const verificationStatus = {
+					success,
+					msg,
+				};
+				booking = {
+					...booking,
+
+					microauth: {
+						...booking['microauth'],
+						microauthVerificationStatus: verificationStatus,
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
 
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.HANDLE_MICROAUTH_ATTEMPT_FAILURE: {
 			const { id, status } = action.payload;
-			let booking = state.get(id);
+			let booking = state?.[id];
 
 			if (booking) {
-				const remainingAttempts = booking.getIn([
-					'microauth',
-					'microauthDetails',
-					'remainingAttempts',
-				]);
+				const remainingAttempts =
+					booking?.microauth?.microauthDetails?.remainingAttempts;
 				if (remainingAttempts > 0) {
-					booking = booking.setIn(
-						['microauth', 'microauthDetails', 'remainingAttempts'],
-						remainingAttempts - 1,
-					);
+					booking = {
+						...booking,
+
+						microauth: {
+							...booking['microauth'],
+
+							microauthDetails: {
+								...booking['microauth']['microauthDetails'],
+								remainingAttempts: remainingAttempts - 1,
+							},
+						},
+					};
 				} else {
-					booking = booking.setIn(
-						['microauth', 'microauthDetails', 'status'],
-						status,
-					);
+					booking = {
+						...booking,
+
+						microauth: {
+							...booking['microauth'],
+
+							microauthDetails: {
+								...booking['microauth']['microauthDetails'],
+								status: status,
+							},
+						},
+					};
 				}
 			} else {
 				throw new Error('Booking object not set');
 			}
 
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.CHANGE_MICROAUTH_STATUS: {
 			const { id, status } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 
 			if (booking) {
-				booking = booking.setIn(
-					['microauth', 'microauthDetails', 'status'],
-					status,
-				);
+				booking = {
+					...booking,
+
+					microauth: {
+						...booking['microauth'],
+
+						microauthDetails: {
+							...booking['microauth']['microauthDetails'],
+							status: status,
+						},
+					},
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
 
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_ITINERARY_DETAILS: {
 			const { id, itineraryDetails } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('itineraryDetails', itineraryDetails);
+				booking = {
+					...booking,
+					itineraryDetails: itineraryDetails,
+				};
 			} else {
 				throw new Error('Booking object not set');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		case ActionTypes.SET_INSTANT_CHECKOUT_TYPE: {
 			const { id } = action;
-			let booking = state.get(id);
+			let booking = state?.[id];
 			if (booking) {
-				booking = booking.set('instantCheckout', true);
+				booking = {
+					...booking,
+					instantCheckout: true,
+				};
 			} else {
 				throw new Error('Booking object not set-');
 			}
-			return state.set(id, booking);
+			return {
+				...state,
+				[id]: booking,
+			};
 		}
 		default:
 			return state;
 	}
 };
 
-export const checkoutExtraInformation = (
-	state = new Map({ flag: false }),
-	action,
-) => {
+export const checkoutExtraInformation = (state = { flag: false }, action) => {
 	switch (action.type) {
 		case ActionTypes.SET_EXTRA_INFORMATION_FLAG: {
 			const { flag } = action;
-			return state.merge(new Map({ flag }));
+			return {
+				...state,
+				flag,
+			};
 		}
 		default:
 			return state;
 	}
 };
 
-export const seatSVGs = (state = new Map({}), action) => {
+export const seatSVGs = (state = {}, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_SEATING_SVG: {
 			const { id } = action;
-			return customMergeDeep(
-				state,
-				state.merge(new Map({}).set(id, new Map({ isFetching: true }))),
-			);
+			return {
+				...state,
+				[id]: { isFetching: true },
+			};
 		}
 		case ActionTypes.RECEIVE_SEATING_SVG: {
 			const { id, svg, dataSource } = action;
-			return state.merge(
-				new Map({}).set(
-					id,
-					new Map({
-						svg,
-						dataSource,
-						isFetching: !(dataSource === DATA_SOURCE_TYPE.API),
-					}),
-				),
-			);
+			return {
+				...state,
+				[id]: {
+					svg,
+					dataSource,
+					isFetching: !(dataSource === DATA_SOURCE_TYPE.API),
+				},
+			};
 		}
 		default:
 			return state;

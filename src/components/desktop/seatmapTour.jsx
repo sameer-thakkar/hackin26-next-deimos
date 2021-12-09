@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import { fromJS } from 'immutable';
 import SeatmapTourBase from '../common/seatmapTour';
 import SeatmapTimeSelection from './seatmapTimeSelection';
 import { notify } from '../common/notify';
@@ -178,7 +177,7 @@ class SeatmapTour extends SeatmapTourBase {
 			currentSelectedSeats.length > 0
 		) {
 			this.props.onSeatMapChange({
-				seatMapInfo: fromJS(currentSelectedSeats),
+				seatMapInfo: currentSelectedSeats,
 			});
 		}
 	};

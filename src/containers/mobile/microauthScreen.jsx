@@ -46,28 +46,6 @@ import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 import { getMobileHeaderHeight } from 'Utils/gen';
 import { AlertIconSvg } from 'Assets/svg/alert';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { productList } from 'Reducers/productList';
-import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { paymentCard } from 'Reducers/paymentCard';
-import { fetchingStatus } from 'Reducers/fetch';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { ticketStore } from 'Reducers/ticket';
-import { pricingStore } from 'Reducers/pricing';
-import { slotsStore } from 'Reducers/slots';
-import { applePayStore } from 'Reducers/applePay';
-import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ugcUploads } from 'Reducers/ugcUploads';
-import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { withReducers } from 'Store/injectReducers';
 
 class MicroauthPage extends React.Component {
 	static propTypes = {
@@ -488,36 +466,8 @@ class MicroauthPage extends React.Component {
 	}
 }
 
-const reducers = {
-	productStore,
-	productList,
-	bookings,
-	paymentCard,
-	seatSVGs,
-	fetchingStatus,
-	similarProductStore,
-	orderList,
-	orderDetails,
-	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
-	ticketStore,
-	pricingStore,
-	slotsStore,
-	applePayStore,
-	checkoutExtraInformation,
-	thunkErrorStore,
-	ugcUploads,
-	userGeoLocation,
-	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
-};
-
 const MicroauthScreen = withRouter(
-	withReducers(
 		connect(mapStateToProps, mapDispatchToProps)(MicroauthPage),
-		reducers,
-	),
 );
 
 export default MicroauthScreen;

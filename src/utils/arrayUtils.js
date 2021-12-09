@@ -9,7 +9,7 @@ export const getMaxSubarrayIncreasingByN = (N, items) => {
 	let maxCount = 1;
 	let count = 1;
 	items.slice(1).forEach((item, index) => {
-		if (item - items.get(index) === N) {
+		if (item - items?.[index] === N) {
 			count++;
 		} else {
 			count = 1;

@@ -91,7 +91,7 @@ const Button = styled.div`
 const SelectedVariantBar = ({ selectedVariantId, product, onClick }) => {
 	const { variants, currency } = product;
 	const variantDetails = variants.find(
-		variant => variant.get('id') === selectedVariantId,
+		variant => variant?.id === selectedVariantId,
 	);
 	if (!variantDetails) return null;
 	const { name, listingPrice } = variantDetails;

@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -18,7 +17,7 @@ export const fetchLanguages = () => (dispatch, getState) => {
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
-			dispatch(receiveLanguages({ list: new List(json), url }));
+			dispatch(receiveLanguages({ list: json, url }));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

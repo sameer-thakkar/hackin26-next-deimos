@@ -10,7 +10,6 @@ import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
-import { fromJS } from 'immutable';
 import Error from './_error';
 
 /* Redux Store/Thunks */
@@ -26,7 +25,6 @@ import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { ProfileType } from 'Models/user';
 
 /* Utilities */
 import {
@@ -129,6 +127,7 @@ import {
 	SEARCH_LOCATION,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TIME,
+	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -148,7 +147,7 @@ const NonAmpAnalytics = ({ host }) => {
 
 const HSID_VAR = 'h-sid';
 const HeadoutSessionIdSetterComponent = () => {
-	const validHsidFromCookie = Cookies.get(HSID_VAR);
+	const validHsidFromCookie = Cookies?.[HSID_VAR];
 	if (validHsidFromCookie) {
 		return null;
 	}
@@ -200,10 +199,6 @@ class AppElements extends App {
 	}
 
 	componentMountedRouteStartHandler = () => {
-		Router.events.off(
-			'routeChangeStart',
-			this.componentMountedRouteStartHandler,
-		);
 		window.scrollTo({
 			top: 0,
 			left: 0,
@@ -211,11 +206,8 @@ class AppElements extends App {
 		});
 		this.setState({ pageLoaded: false });
 	};
+
 	componentMountedRouteStopHandler = () => {
-		Router.events.off(
-			'routeChangeComplete',
-			this.componentMountedRouteStopHandler,
-		);
 		this.setState({ pageLoaded: true });
 	};
 
@@ -310,58 +302,33 @@ class AppElements extends App {
 			}).then(onMessageRecieved, onMessageTimeout);
 	}
 
-	componentUpdatedRouteStopHandler = () => {
-		Router.events.off(
-			'routeChangeComplete',
-			this.componentUpdatedRouteStopHandler,
-		);
-		this.setState({
-			pageLoaded: true,
-			searchBarDropdownStatus: SEARCH_LOCATION.NONE,
-		});
-	};
-	componentUpdatedRouterStartHandler = () => {
-		Router.events.off(
-			'routeChangeStart',
-			this.componentUpdatedRouterStartHandler,
-		);
-		window.scrollTo({
-			top: 0,
-			left: 0,
-			behavior: 'smooth',
-		});
-		this.setState({
-			pageLoaded: false,
-			searchBarDropdownStatus: SEARCH_LOCATION.NONE,
-		});
-	};
-
 	componentDidUpdate() {
 		const { lang } = this.props;
 		const cookies = Cookies.get();
-		Router.events.on(
-			'routeChangeStart',
-			this.componentUpdatedRouterStartHandler,
-		);
 		initGlobalLocale({
 			lang,
 			cookies,
 		});
-		Router.events.on(
-			'routeChangeComplete',
-			this.componentUpdatedRouteStopHandler,
-		);
 		this.setCustomDimension();
+	}
+
+	componentWillUnmount() {
+		Router.events.off(
+			'routeChangeStart',
+			this.componentMountedRouteStartHandler,
+		);
+		Router.events.off(
+			'routeChangeComplete',
+			this.componentMountedRouteStopHandler,
+		);
 	}
 
 	getCustomProperties = preLoadedState => {
 		if (preLoadedState) {
 			return {
-				city: preLoadedState.get('city'),
-				backendExperimentMap: preLoadedState.get(
-					'experimentVariantMap',
-				),
-				currentPage: preLoadedState.get('page').get('currentPage'),
+				city: preLoadedState?.city,
+				backendExperimentMap: preLoadedState?.experimentVariantMap,
+				currentPage: preLoadedState?.page?.currentPage,
 				currencyCode: getCurrentCurrency(preLoadedState),
 				user: getUser(preLoadedState),
 			};
@@ -369,9 +336,9 @@ class AppElements extends App {
 		const { store } = this.props;
 		const state = store.getState();
 		return {
-			city: state.get('city'),
-			backendExperimentMap: state.get('experimentVariantMap'),
-			currentPage: state.get('page').get('currentPage'),
+			city: state?.city,
+			backendExperimentMap: state?.experimentVariantMap,
+			currentPage: state?.page?.currentPage,
 			currencyCode: getCurrentCurrency(state),
 			user: getUser(state),
 		};
@@ -558,7 +525,7 @@ class AppElements extends App {
 					searchIndexes={ALGOLIA_SEARCH_INDEXES}
 					lang={lang}
 				>
-					<Conditional if={!isSignedIn(fromJS(cookies))}>
+					<Conditional if={!isSignedIn(cookies)}>
 						<GoogleOneTapSignin />
 					</Conditional>
 					<Conditional
@@ -643,7 +610,7 @@ class AppElements extends App {
 						</Conditional>
 						<Footer />
 					</Conditional>
-					<SmartLook cookies={fromJS(cookies)} />
+					<SmartLook cookies={cookies} />
 					<ServiceWorker key='service-worker' />
 					<Conditional if={!isBiLinkGeneratorPage}>
 						<BiLinkBanner
@@ -711,7 +678,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		}
 	} else if (paramLang) {
 		if (ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
-			await store.dispatch(
+			store.dispatch(
 				changeLanguage({
 					code: paramLang,
 					context: ctx,
@@ -722,7 +689,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
 			cookieLang !== 'en'
 		) {
-			await store.dispatch(
+			store.dispatch(
 				changeLanguage({
 					code: cookieLang,
 					context: ctx,
@@ -743,7 +710,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
 		cookieLang !== 'en'
 	) {
-		await store.dispatch(
+		store.dispatch(
 			changeLanguage({
 				code: cookieLang,
 				context: ctx,
@@ -785,7 +752,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			currencyCode = currencyFromUrl;
 		}
 		if (CURRENCY_CODES.includes(currencyCode)) {
-			await store.dispatch(
+			store.dispatch(
 				changeCurrency({
 					currencyCode,
 					context: ctx,
@@ -793,7 +760,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			);
 		}
 
-		if (cookies[COOKIE.CURRENT_CITY_CODE]) {
+		if (
+			cookies[COOKIE.CURRENT_CITY_CODE] &&
+			cookies?.[COOKIE.CURRENT_CITY_CODE] !== 'null'
+		) {
 			store.dispatch(
 				changeCity({
 					cityCode: cookies[COOKIE.CURRENT_CITY_CODE],
@@ -802,13 +772,14 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			);
 		}
 
-		await store.dispatch(
+		store.dispatch(
 			changeUserProfileType({
 				userProfileType:
-					cookies[COOKIE.USER_PROFILE_TYPE] || ProfileType.ANONYMOUS,
+					cookies[COOKIE.USER_PROFILE_TYPE] ||
+					UserProfileTypes.ANONYMOUS,
 			}),
 		);
-		await store.dispatch(
+		store.dispatch(
 			setUserAgent({
 				userAgent,
 				host,
@@ -872,9 +843,4 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	};
 };
 
-const AppWithRedux = withRedux(configureStore, {
-	serializeState: state => state.toJS(),
-	deserializeState: state => fromJS(state),
-})(AppElements);
-
-export default AppWithRedux;
+export default withRedux(configureStore)(AppElements);

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 
 import ProductCard from './productCardComponent';
 import DummyProductCard from './dummyProductCard';
@@ -15,7 +14,7 @@ class ProductCardList extends React.Component {
 			className,
 			showCityName,
 		} = this.props;
-		const cardClassName = productIds.size
+		const cardClassName = productIds.length
 			? 'product-card-v2'
 			: 'dummy-product-card';
 		let productCardComponents = productIds
@@ -34,8 +33,7 @@ class ProductCardList extends React.Component {
 						renderImageInServer={renderImage}
 					/>
 				);
-			})
-			.toArray();
+			});
 		if (!productCardComponents.length) {
 			productCardComponents = [1, 2, 3, 4].map(i => (
 				<DummyProductCard key={i} position={i} />
@@ -57,7 +55,6 @@ class ProductCardList extends React.Component {
 }
 
 ProductCardList.propTypes = {
-	productIds: PropTypes.instanceOf(List),
 	className: PropTypes.string,
 	showCityName: PropTypes.bool,
 	listNameInAnalytics: PropTypes.string,
@@ -67,7 +64,7 @@ ProductCardList.propTypes = {
 };
 
 ProductCardList.defaultProps = {
-	productIds: new List(),
+	productIds: [],
 	renderImagesInServer: false,
 	elementsToShow: 4,
 	elementsToSlide: 4,

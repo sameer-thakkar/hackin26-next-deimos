@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import { formatPrice } from 'Utils/gen';
 
 class PriceRangePicker extends React.PureComponent {
@@ -10,14 +9,14 @@ class PriceRangePicker extends React.PureComponent {
 
 	getPriceRanges = () => {
 		const rangeOf = (min, max) => ({ min, max });
-		return new List([
+		return [
 			rangeOf(),
 			rangeOf(0, 50),
 			rangeOf(50, 100),
 			rangeOf(100, 500),
 			rangeOf(500, 1000),
 			rangeOf(1000),
-		])
+		]
 			.filter(range => !range.min || range.min <= this.props.max)
 			.filter(range => !range.max || range.max > this.props.min)
 			.map(range =>
@@ -32,7 +31,7 @@ class PriceRangePicker extends React.PureComponent {
 
 	getPriceRangeComps = () => {
 		const priceRanges = this.getPriceRanges();
-		if (priceRanges.size > 2) {
+		if (priceRanges.length > 2) {
 			// All range will always be there
 			return priceRanges.map(this.mapPriceRangeToComp);
 		}

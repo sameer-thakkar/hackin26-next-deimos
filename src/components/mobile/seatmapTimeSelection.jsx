@@ -1,5 +1,4 @@
 import React from 'react';
-import { fromJS } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 import PageLoader from '../common/pageLoader';
@@ -36,7 +35,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				iframeWindow.initPlugin({
 					date,
 					time,
-					currencyCode: currency ? currency.get('code') : null,
+					currencyCode: currency ? currency?.code : null,
 					deviceType: 'MOBILE',
 				});
 			}
@@ -71,7 +70,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		},
 
 		onSeatSelectionSubmitted: seatsSelected => {
-			this.props.onSeatMapChange({ seatMapInfo: fromJS(seatsSelected) });
+			this.props.onSeatMapChange({ seatMapInfo: seatsSelected });
 		},
 
 		initializingSeatmapStarted: () => {},
@@ -85,7 +84,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				iframeWindow.setInventorySlot({
 					date,
 					time: filteredTime,
-					currencyCode: currency ? currency.get('code') : null,
+					currencyCode: currency ? currency?.code : null,
 				});
 			}
 		},
@@ -138,8 +137,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				{ time: filteredTime, date },
 				pricing,
 			);
-			const tour = tourMap.getIn([String(tourId), 0]);
-			const variantId = tour?.get('variantId');
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
 			onSlotChange({
 				time: filteredTime,
 				tourId,
@@ -244,7 +243,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 			if (!isFetching && isSelectedSeatsValid) {
 				onSeatMapChange({
-					seatMapInfo: fromJS(currentSelectedSeats),
+					seatMapInfo: currentSelectedSeats,
 				});
 			}
 		}
@@ -358,7 +357,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				);
 			} else {
 				onSeatMapChange({
-					seatMapInfo: fromJS(currentSelectedSeats),
+					seatMapInfo: currentSelectedSeats,
 				});
 			}
 		}
@@ -402,10 +401,10 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			nextButtonClicked,
 			isUndoMode,
 		} = this.state;
-		const allTimeSlots = getDistinctTimes(pricing.get('inventoryList'), {
+		const allTimeSlots = getDistinctTimes(pricing?.inventoryList, {
 			date,
 		});
-		const showFilters = allTimeSlots.size > 1;
+		const showFilters = allTimeSlots.length > 1;
 		return (
 			<div
 				className={`tour-time-selection-wrapper${

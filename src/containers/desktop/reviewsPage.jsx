@@ -2,33 +2,90 @@ import React from 'react';
 import Link from 'next/link';
 import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
-import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
-import ReviewSection from 'Components/desktop/reviewSection';
+import styled from 'styled-components';
+
+import ReviewsPageBase, {
+	connectReviewsPage,
+} from 'Containers/common/reviewsPage';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import { getURLSlugForEntity } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import HeadoutPitch from 'Components/common/headoutPitch';
-import BookButtonCard from './bookButtonCard';
-import HelmetUtilities from 'Utils/helmetUtils';
 import Conditional from 'Components/common/conditional';
-import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
-import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
-import SideBarAlert from 'Components/desktop/sideBarAlert';
-import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
+
+import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
+
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { getURLSlugForEntity } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
-import Sticky from 'Components/common/sticky';
+import HelmetUtilities from 'Utils/helmetUtils';
+import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
+import fonts from 'Static/typography/fonts';
+import { LeftArrowSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
+import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
+import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
+import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
+
+const ReviewsPageWrapper = styled.div`
+	width: 120rem;
+	margin: 3.2rem auto;
+	font-family: ${fonts.HALYARD.TEXT};
+`;
+
+const ReviewsWrapperTop = styled.div`
+	display: flex;
+	justify-content: space-between;
+`;
+
+const ReviewsWrapper = styled.div`
+	margin-right: 3.6rem;
+	flex-grow: 1;
+`;
+
+const ProductNav = styled.div`
+	display: flex;
+	align-items: flex-start;
+	padding-bottom: 1.2rem;
+	margin-bottom: 1.6rem;
+	border-bottom: 1px solid ${colors.GREY.E2};
+
+	a {
+		margin-right: 1.1rem;
+		margin-top: 0.4rem;
+		padding: 1rem;
+		border-radius: 100%;
+		border: 1px solid ${colors.GREY.C4};
+
+		svg {
+			height: 2rem;
+			width: 2rem;
+		}
+	}
+
+	h1 {
+		font-family: ${fonts.HALYARD.DISPLAY};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		font-size: 3rem;
+		letter-spacing: 0.04rem;
+	}
+`;
+
+const StickyWrapper = styled.div`
+	position: sticky;
+	top: 15rem;
+	width: 28.3rem;
+`;
+
+const BookingCardColumn = styled.div`
+	width: 28.3rem;
+`;
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = getReviewsWithImageUrls(
-		this.props.product.get('id'),
+		this.props.product?.id,
 		this.props.reviews,
 	);
-
-	componentName = 'reviews-page';
 
 	render() {
 		const {
@@ -36,12 +93,12 @@ class ReviewsPageElements extends ReviewsPageBase {
 			reviews,
 			params,
 			host,
-			onOpenDiscountedFuturesModal,
 			helmetFunctions,
 			cookies,
-			booking,
+			user,
 		} = this.props;
-		if (!product || !reviews || !booking) {
+
+		if (!product || !reviews) {
 			return <PageLoader />;
 		}
 
@@ -57,10 +114,9 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const isDiscountedFuturesAvailable = Boolean(
 			discountedFuturesListingPrice,
 		);
-		const { lang } = params;
 		const productLink = getURLSlugForEntity({
 			product,
-			paramLang: lang,
+			paramLang: params.lang,
 			relative: true,
 		});
 		const redirectScrollToVariantSection = productLink =>
@@ -70,103 +126,82 @@ class ReviewsPageElements extends ReviewsPageBase {
 			);
 
 		return (
-			<div>
+			<>
 				<HelmetUtilities {...helmetFunctions} />
-				<div className='reviews-page-wrapper'>
-					<div className='reviews-wrapper-top'>
-						<div className='reviews-wrapper'>
-							<div className='product-nav'>
-								<LSpan>
-									<h1>{`${strings.RP_REVIEWS_FOR}${name}`}</h1>
-								</LSpan>
+				<ReviewsPageWrapper>
+					<ReviewsWrapperTop>
+						<ReviewsWrapper>
+							<ProductNav>
 								<Link
 									className='product-link'
 									href={productLink}
 								>
-									<a className='product-link'>
-										<span>{strings.BROWSE_PRODUCT}</span>
+									<a>
+										<LeftArrowSvg />
 									</a>
 								</Link>
-							</div>
-							<div className='product-wrapper'>
-								{this.userReviews.size > 0 ? (
-									<ReviewSection
-										params={params}
-										userReviews={this.userReviews}
-										showCount={20}
+								<LSpan>
+									<h1>{name}</h1>
+								</LSpan>
+							</ProductNav>
+
+							{this.userReviews.length > 0 ? (
+								<ReviewSection
+									params={params}
+									userReviews={this.userReviews}
+									showCount={20}
+									product={product}
+								/>
+							) : null}
+						</ReviewsWrapper>
+						<BookingCardColumn>
+							<StickyWrapper>
+								<Conditional if={listingPrice}>
+									<BookButtonCard
+										cookies={cookies}
 										product={product}
-									/>
-								) : null}
-							</div>
-						</div>
-						<div style={{ width: '33em', marginLeft: '1px' }}>
-							<Sticky>
-								<div className='product-wrapper-right'>
-									<Conditional if={listingPrice}>
-										<BookButtonCard
-											cookies={cookies}
-											product={product}
-											host={host}
-											scrollToVariantSection={() =>
-												redirectScrollToVariantSection(
-													productLink,
-												)
-											}
-										/>
-									</Conditional>
-									<Conditional
-										if={
-											discountedFuturesListingPrice &&
-											!listingPrice
+										host={host}
+										scrollToVariantSection={() =>
+											redirectScrollToVariantSection(
+												productLink,
+											)
 										}
-									>
-										<FuturesBookingCard
-											product={product}
-											onOpenDiscountedFuturesModal={
-												onOpenDiscountedFuturesModal
-											}
-											handleDiscountedFuturesCTA={
-												handleDiscountedFuturesCTA
-											}
-											booking={booking}
-										/>
-									</Conditional>
-									{isInventoryAvailable ||
-									isDiscountedFuturesAvailable ? (
-										''
-									) : (
-										<SideBarAlert
-											tourId={id}
-											imageSvgSymbol='emailBox'
-											alertHeader={
-												strings.INVENTORY_ALERT
-													.ALERT_HEADER
-											}
-											alertContent={
-												strings.INVENTORY_ALERT
-													.ALERT_CONTENT
-											}
-											buttonText={
-												strings.INVENTORY_ALERT
-													.BUTTON_TEXT
-											}
-											buttonColor={colors.PINK}
-											sendAlertData={sendAlertData}
-											alertType={
-												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-											}
-											currentCityCode={code}
-										/>
-									)}
-									{/*<SupportCard currentCity={this.props.currentCity} />*/}
-									<HeadoutPitch />
-								</div>
-							</Sticky>
-						</div>
-					</div>
-				</div>
+									/>
+								</Conditional>
+
+								{isInventoryAvailable ||
+								isDiscountedFuturesAvailable ? (
+									''
+								) : (
+									<SideBarAlert
+										tourId={id}
+										imageSvgSymbol='emailBox'
+										alertHeader={
+											strings.INVENTORY_ALERT.ALERT_HEADER
+										}
+										alertContent={
+											strings.INVENTORY_ALERT
+												.ALERT_CONTENT
+										}
+										buttonText={
+											strings.INVENTORY_ALERT.BUTTON_TEXT
+										}
+										buttonColor={colors.PINK}
+										sendAlertData={sendAlertData}
+										alertType={
+											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+										}
+										currentCityCode={code}
+										user={user}
+									/>
+								)}
+								<HeadoutPitch />
+							</StickyWrapper>
+						</BookingCardColumn>
+					</ReviewsWrapperTop>
+				</ReviewsPageWrapper>
 				<WishlistModal />
-			</div>
+			</>
 		);
 	}
 }

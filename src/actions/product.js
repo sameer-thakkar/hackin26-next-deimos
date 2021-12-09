@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
@@ -76,7 +75,7 @@ export const receiveSimilarProducts = ({ id, items }) => {
 	return {
 		id: String(id),
 		productCards: items,
-		productIdList: new List(productIdList),
+		productIdList: productIdList,
 		type: ActionTypes.RECEIVE_SIMILAR_PRODUCTS,
 	};
 };

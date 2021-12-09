@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
 import Modal from '../common/modal';
 import {
@@ -57,10 +56,10 @@ class WishlistModalElements extends React.Component {
 			return;
 		}
 
-		const { isAdding, isRemoving } = wishlistStore.get('status');
-		if (wishlistIds.size === 1 && !isAdding && !isRemoving) {
-			const wishlistId = wishlistIds.get(0);
-			const wishlist = wishlists.get(wishlistId);
+		const { isAdding, isRemoving } = wishlistStore?.status;
+		if (wishlistIds.length === 1 && !isAdding && !isRemoving) {
+			const wishlistId = wishlistIds?.[0];
+			const wishlist = wishlists?.[wishlistId];
 			this.onHandleWishlist(wishlistId, wishlist);
 			onClose();
 		}
@@ -95,7 +94,7 @@ class WishlistModalElements extends React.Component {
 		let srcImageUrl = imageUrl;
 		// it could be from the product map where the model is different
 		if (!imageUrl) {
-			srcImageUrl = productCard.getIn(['imageUploads', 0, 'url']);
+			srcImageUrl = productCard?.imageUploads?.[0]?.url;
 		}
 		const computedImageSrc = getImgixImageUrlFixed({
 			url: srcImageUrl,
@@ -164,31 +163,33 @@ WishlistModalElements.propTypes = {
 
 const mapStateToProps = state => {
 	const { wishlistStore, productStore } = state;
-	const productCards = productStore.get('byCardId');
-	const open = wishlistStore?.getIn(['forModal', 'open']);
+	const productCards = productStore?.byCardId;
+	const open = wishlistStore?.forModal?.open;
 	let userId;
 	let productCard;
-	let wishlists = new Map({});
-	let wishlistIds = new List([]);
+	let wishlists = {};
+	let wishlistIds = [];
 	let isAnyWishlisted = false;
 	const user = getUser(state);
 	if (user) {
-		userId = user.get('customerId').toString();
-		wishlistIds =
-			wishlistStore.getIn(['byUserId', userId, 'ids']) || new List([]);
+		userId = user?.customerId.toString();
+		wishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
 		wishlists = wishlistIds.reduce((acc, wId) => {
-			const w = wishlistStore.getIn(['byId', wId]);
-			return acc.set(wId, w);
-		}, new Map({}));
+			const w = wishlistStore?.byId?.[wId];
+			return {
+				...acc,
+				[wId]: w,
+			};
+		}, {});
 	}
-	const { targetProductId, pendingProductId } = wishlistStore.get('forModal');
+	const { targetProductId, pendingProductId } = wishlistStore?.forModal;
 	if (targetProductId) {
 		productCard =
-			productCards.get(targetProductId.toString()) ||
-			productStore.getIn(['byId', targetProductId.toString()]);
+			productCards?.[targetProductId.toString()] ||
+			productStore?.byId?.[targetProductId.toString()];
 		const productIds = wishlistIds.reduce(
-			(acc, wId) => acc.concat(wishlists.getIn([wId, 'tourGroupIds'])),
-			new List([]),
+			(acc, wId) => acc.concat(wishlists?.[wId]?.tourGroupIds),
+			[],
 		);
 		isAnyWishlisted = productIds.indexOf(targetProductId.toString()) !== -1;
 	}

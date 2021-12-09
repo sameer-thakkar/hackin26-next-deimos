@@ -35,7 +35,7 @@ class SearchCardGridElements extends React.Component {
 			} = productSearchResult;
 			const cityName =
 				cityCode !== ''
-					? this.props.citiesMap.getIn([cityCode, 'displayName'])
+					? this.props.citiesMap?.[cityCode]?.displayName
 					: '';
 			if (isHidden || !listingPrice) {
 				return null;
@@ -89,7 +89,7 @@ class SearchCardGridElements extends React.Component {
 }
 
 const mapStateToProps = state => {
-	const citiesMap = state.getIn(['city', 'citiesMap']);
+	const citiesMap = state?.city?.citiesMap;
 
 	return {
 		citiesMap,

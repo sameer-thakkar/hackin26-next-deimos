@@ -66,12 +66,12 @@ export default class TourSlotsComponent extends React.Component {
 
 	getTimeSlotList = (timeSlots, filteredTime, showTour) => {
 		const filteredTimeSlots = timeSlots.filter(
-			slot => slot.get('time') === filteredTime,
+			slot => slot?.time === filteredTime,
 		);
 		if (!this.isFixedStart()) {
-			return this.getTimeSlotPriceTag(timeSlots.first());
-		} else if (filteredTimeSlots.size > 0 || !showTour) {
-			return this.getTimeSlotPriceTag(filteredTimeSlots.first());
+			return this.getTimeSlotPriceTag(timeSlots?.[0]);
+		} else if (filteredTimeSlots.length > 0 || !showTour) {
+			return this.getTimeSlotPriceTag(filteredTimeSlots?.[0]);
 		}
 		return null;
 	};
@@ -98,7 +98,7 @@ export default class TourSlotsComponent extends React.Component {
 		let remaining = 0;
 		if (filteredTime) {
 			timeSlots.forEach(timeSlot => {
-				if (timeSlot.get('time') === filteredTime) {
+				if (timeSlot?.time === filteredTime) {
 					remaining = timeSlot.availability.seatsLeft;
 				}
 			});
@@ -132,7 +132,7 @@ export default class TourSlotsComponent extends React.Component {
 		const isAvailable = this.isAvailableAtFilteredTime();
 		const shouldLineClamp = tourInfo ? tourInfo.length > 100 : false;
 		return (
-			<div
+		    <div
 				className={`tour-slots-wrapper ${
 					isAvailable && isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}

@@ -18,13 +18,13 @@ const CityCardCircle = props => (
 						className='city-image'
 						style={{
 							backgroundImage: `url(${getImgixCompressedImageUrl(
-								props.city.get('imageURL'),
+								props.city?.imageURL,
 							)})`,
 						}}
 					/>
 					<div className='city-content-wrapper'>
 						<div className='city-title'>
-							<span>{props.city.get('displayName')}</span>
+							<span>{props.city?.displayName}</span>
 						</div>
 					</div>
 				</div>

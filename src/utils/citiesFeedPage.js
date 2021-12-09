@@ -6,10 +6,9 @@ import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const getCityDisplayName = ({ store }) => {
-	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
+	const currentCityCode = store.getState()?.city?.currentCityCode;
 	return store
-		.getState()
-		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
+		.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
 const getTitle = ({ store, lang }) =>
@@ -25,11 +24,10 @@ const getMetaDescription = ({ store, lang }) =>
 	)(getCityDisplayName({ store }));
 
 const getCanonicalUrl = ({ store, lang }) => {
-	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
+	const currentCityCode = store.getState()?.city?.currentCityCode;
 	const apiLang = getApiString(lang);
 	return store
-		.getState()
-		.getIn(['city', 'citiesMap', currentCityCode, 'urlSlugs', apiLang]);
+		.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[apiLang];
 };
 
 const getMetaTags = ({ store }) => {

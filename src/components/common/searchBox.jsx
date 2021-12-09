@@ -220,7 +220,7 @@ const mapStateToProps = (state, ownProps) => {
 	const query = ownProps.query;
 	const lang = ownProps.router.query.lang;
 	const cityCode = getApiString(
-		state.getIn(['city', 'currentCityCode']) || '',
+		state?.city?.currentCityCode || '',
 	);
 	return {
 		lang,

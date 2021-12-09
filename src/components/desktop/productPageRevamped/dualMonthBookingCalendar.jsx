@@ -2,9 +2,9 @@ import React from 'react';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
-import { OrderedMap } from 'immutable';
 import moment from 'moment';
 import styled from 'styled-components';
+import groupBy from 'lodash.groupby';
 import DateBig from './dateBig';
 import DatePickerBigBase from 'Components/common/productPageRevamped/datePickerBig';
 import Loader from 'Components/common/pageLoader';
@@ -22,7 +22,7 @@ import {
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice, flatten } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
@@ -235,7 +235,7 @@ const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 class BookingCalendarPopup extends DatePickerBigBase {
 	componentDidMount() {
-		const { inventoryMap, shouldScrollIntoView } = this.props;
+		const { inventoryMap } = this.props;
 
 		if (inventoryMap) {
 			this.computeMonthDateMap();
@@ -253,10 +253,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	computeMonthDateMap() {
 		const { setSingleCalendarMonth } = this.props;
 		this.computeMinInventoryMap();
-		this.monthDateMap = new OrderedMap(
-			this.getDateLists().map(item => [item.name, item.dates]),
-		);
-		if (this.monthDateMap.size === 1 && setSingleCalendarMonth) {
+		this.monthDateMap = this.getDateLists().map(item => [item.name, item.dates]);
+		if (this.monthDateMap.length === 1 && setSingleCalendarMonth) {
 			setSingleCalendarMonth(true);
 		}
 		if (this.props.selectedDate) {
@@ -264,32 +262,31 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				this.props.selectedDate,
 			);
 			let currMonthIndex = this.monthDateMap
-				.keySeq()
-				.findIndex(x => x === currentVisibleMonth);
+				.findIndex(x => x[0] === currentVisibleMonth);
 			let nextVisibleMonthIndex =
-				currMonthIndex >= this.monthDateMap.size - 1
+				currMonthIndex >= this.monthDateMap.length - 1
 					? null
 					: currMonthIndex + 1;
 			//If users selects last month, show nextMonth as currentMonth
-			if (nextVisibleMonthIndex === null && this.monthDateMap.size > 1) {
+			if (nextVisibleMonthIndex === null && this.monthDateMap.length > 1) {
 				currMonthIndex -= 1;
-				nextVisibleMonthIndex = this.monthDateMap.size - 1;
+				nextVisibleMonthIndex = this.monthDateMap.length - 1;
 			}
 			this.setState({
 				currVisibleMonth:
 					currMonthIndex || currMonthIndex === 0
-						? this.monthDateMap.keySeq().toArray()[currMonthIndex]
+						? this.monthDateMap?.[currMonthIndex]?.[0]
 						: null,
 				nextVisibleMonth: nextVisibleMonthIndex
-					? this.monthDateMap.keySeq().toArray()[
+					? this.monthDateMap?.[
 							nextVisibleMonthIndex
-					  ]
+					  ]?.[0]
 					: null,
 			});
 		} else {
 			this.setState({
-				currVisibleMonth: this.monthDateMap.keySeq().first(),
-				nextVisibleMonth: this.monthDateMap.keySeq().toArray()[1],
+				currVisibleMonth: this.monthDateMap?.[0]?.[0],
+				nextVisibleMonth: this.monthDateMap?.[1]?.[0],
 			});
 		}
 	}
@@ -299,12 +296,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	}
 
 	getFirstAvailableTimeKey = timeInventoryMap =>
-		timeInventoryMap
-			.valueSeq()
-			.flatten(true)
-			.groupBy(inv => inv.get('startTime'))
-			.keySeq()
-			.get(0);
+		Object.keys(groupBy(flatten(timeInventoryMap), 'startTime'))?.[0]
 
 	onDateSelected = dateString => {
 		const {
@@ -320,7 +312,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			isComparisonTable,
 		} = this.props;
 		const { id } = booking;
-		const timeInventoryMap = pricing.getIn(['inventoryMap', dateString]);
+		const timeInventoryMap = pricing?.inventoryMap?.[dateString];
 		const changeQuery = currentPage === PAGE_TYPE.BOOKING;
 		onDateSelected(
 			{ id, date: dateString, isComparisonTable },
@@ -343,7 +335,10 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			routeToBookingFlow(
 				id,
 				pricing,
-				booking.set('selectedDate', dateString),
+				{
+				    ...booking,
+				    'selectedDate': dateString
+				},
 				{
 					lang: router.query.lang,
 				},
@@ -408,7 +403,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let displayCurrency;
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			displayCurrency = { ...currency.toJS(), precision: 1 };
+			displayCurrency = { ...currency, precision: 1 };
 			displayPrice = price;
 		}
 
@@ -435,11 +430,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		);
 	};
 
-	getMonthDiv(month) {
+	getMonthDiv(monthName) {
+		const month = this.monthDateMap.find(monthMap => monthMap[0] === monthName);
 		return (
-			<div className='month-list' key={month}>
+		    <div className='month-list' key={month[0]}>
 				<div className='month-wrapper'>
-					<DateList>{this.monthDateMap.get(month)}</DateList>
+					<DateList>{month[1]}</DateList>
 				</div>
 			</div>
 		);
@@ -447,18 +443,18 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	onMonthChange = direction => {
 		const { nextVisibleMonth, currVisibleMonth } = this.state;
-		const availMonths = this.monthDateMap.keySeq();
+		const availMonths = this.monthDateMap.map(month => month[0]);
 		const currIndex = availMonths.findIndex(x => x === currVisibleMonth);
 		const nextIndex = nextVisibleMonth
 			? availMonths.findIndex(x => x === nextVisibleMonth)
 			: null;
-		if (currIndex < 0 || currIndex >= availMonths.size) {
+		if (currIndex < 0 || currIndex >= availMonths.length) {
 			return;
 		}
 		this.setState({
-			currVisibleMonth: availMonths.get(currIndex + direction),
+			currVisibleMonth: availMonths?.[currIndex + direction],
 			nextVisibleMonth: nextIndex
-				? availMonths.get(nextIndex + direction)
+				? availMonths?.[nextIndex + direction]
 				: null,
 		});
 	};
@@ -466,8 +462,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	getMonthHead = isSecondMonth => {
 		const { nextVisibleMonth, currVisibleMonth } = this.state;
 		const currMonthIndex = this.monthDateMap
-			.keySeq()
-			.findIndex(x => x === currVisibleMonth);
+			.findIndex(x => x[0] === currVisibleMonth);
 		const leftButton = !isSecondMonth ? (
 			<div
 				className='scroll-left'
@@ -493,7 +488,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				{nextVisibleMonth && isSecondMonth ? (
 					<span className='monthName second'>{nextVisibleMonth}</span>
 				) : null}
-				{currMonthIndex >= this.monthDateMap.size - 2
+				{currMonthIndex >= this.monthDateMap.length - 2
 					? null
 					: rightButton}
 			</MonthTitle>
@@ -548,7 +543,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		const bookingCalendarClass = classNames({
 			'booking-calendar-container-dual-month': true,
 			'comparison-table': isComparisonTable,
-			'single-month': this.monthDateMap.size === 1,
+			'single-month': this.monthDateMap.length === 1,
 		});
 		let validity;
 		if (isComparisonTable) {
@@ -595,7 +590,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 							</CalendarBody>
 						</CalendarWrapperDualMonth>
 					</CalendarContainer>
-					{this.getValidityStrip()}
+					{this.getValidityStrip(validity)}
 				</Calendar>
 			</CalendarContainerDualMonth>
 		);

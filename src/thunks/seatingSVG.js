@@ -29,10 +29,13 @@ export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 		dispatch(incrementAPICount());
 	}
 
-	const url = svgUrl.replace(
-		'//s3.amazonaws.com/tourlandish/',
-		'//cdn-s3.headout.com/',
+	let url = svgUrl.replace(
+		's3.amazonaws.com/tourlandish/',
+		'cdn-s3.headout.com/',
 	);
+	if (url.startsWith('//')) {
+		url = `https:${url}`;
+	}
 	// NOTE: need to send request in this mode to allow s3 cors request
 	return fetch(url, { credentials: 'same-origin' })
 		.then(response => response.text())

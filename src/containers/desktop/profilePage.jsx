@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { getLargerFacebookImage } from 'Utils/imageUtils';
@@ -56,7 +55,6 @@ class ProfilePageElements extends React.Component {
 		onResetAffiliatePassword: PropTypes.func,
 		location: PropTypes.object,
 		currentCityCode: PropTypes.string,
-		recommendedProductIds: PropTypes.instanceOf(List),
 		onUpdateAffiliateDetails: PropTypes.func,
 		currenciesMap: PropTypes.object,
 		cookies: PropTypes.object,
@@ -67,7 +65,7 @@ class ProfilePageElements extends React.Component {
 	componentDidMount() {
 		const { onMountDispatch, currentCityCode, cookies } = this.props;
 		onMountDispatch({ cityCode: currentCityCode, cookies });
-		if (cookies.get(COOKIE.IS_SIGNED_IN)) {
+		if (cookies?.[COOKIE]?.['IS_SIGNED_IN']) {
 			trackPageView({
 				pageType: PAGE_TYPE.ACCOUNT,
 			});
@@ -217,7 +215,7 @@ class ProfilePageElements extends React.Component {
 								</div>
 							</Link>
 							{userProfileType === 'DISTRIBUTION_PARTNER' &&
-							affiliateDetails.get('markUpEnabled') === true ? (
+							affiliateDetails?.markUpEnabled === true ? (
 								<div
 									className={
 										activeTab ===
@@ -378,7 +376,7 @@ class ProfilePageElements extends React.Component {
 					</div>
 				</div>
 				<VerticalProductCards
-					productIds={this.props.recommendedProductIds.take(5)}
+					productIds={this.props.recommendedProductIds?.slice(0, 5)}
 					showCityName={true}
 				/>
 			</div>
@@ -437,19 +435,16 @@ class ProfilePageElements extends React.Component {
 
 const mapStateToProps = state => {
 	const currentCityCode = getCurrentCityCode(state);
-	let recommendedProductIds = new List();
+	let recommendedProductIds = [];
 	if (currentCityCode) {
 		recommendedProductIds =
-			state.getIn([
-				'productList',
-				currentCityCode,
-				`sort-type=${SORT_TYPE.RECOMMENDED}`,
-				'productIdList',
-			]) || new List();
+			state?.productList?.[currentCityCode]?.[
+				`sort-type=${SORT_TYPE.RECOMMENDED}`
+			]?.productIdList || [];
 	} else {
 		recommendedProductIds = getProductIdListFromState(state, 'RECOMMENDED');
 	}
-	const currenciesMap = getCurrenciesMap(state) || new Map();
+	const currenciesMap = getCurrenciesMap(state) || {};
 	return {
 		user: getUser(state),
 		host: getHost(state),

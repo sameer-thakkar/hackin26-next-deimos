@@ -2,8 +2,7 @@
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import { useDispatch } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
 import Head from 'next/head';
@@ -24,13 +23,13 @@ import CategoryLongForm from 'Components/common/categoryLongForm';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Utilities */
-import { mapStateToProps, mapDispatchToProps } from 'Utils/collectionsUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/collectionsUtils';
 import {
+	getCity,
 	getCityUrlAsPath,
 	getCityUrlHref,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
-	getCity,
 } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -118,8 +117,9 @@ const CollectionsPage = ({
 	cookies,
 	isFetching,
 }) => {
-	const [pageSortingParams, setPageSortingParams] =
-		React.useState(paginationParams);
+	const [pageSortingParams, setPageSortingParams] = React.useState(
+		paginationParams,
+	);
 	const isAmp = useAmp();
 	const {
 		id,
@@ -134,11 +134,15 @@ const CollectionsPage = ({
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
-	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
-	const jsCookies = cookies?.toJS();
+	const {
+		isLoading,
+		nextPageUrl,
+		productIds,
+		nextOffset,
+		totalItems,
+	} = getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
-		jsCookies?.[COOKIE.USER_PROFILE_TYPE] ===
+		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
 	React.useEffect(() => {
 		const query = location?.query;
@@ -208,7 +212,7 @@ const CollectionsPage = ({
 						picksInfoIds.length <= 3
 					}
 				>
-					<Conditional if={productIds.size >= 1 || isLoading}>
+					<Conditional if={productIds.length >= 1 || isLoading}>
 						<StyledDivider />
 					</Conditional>
 					<SectionContainer className={'headout-picks'}>

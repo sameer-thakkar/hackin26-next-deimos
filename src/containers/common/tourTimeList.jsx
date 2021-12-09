@@ -420,7 +420,7 @@ class TourTimeList extends React.Component {
 			eventName: 'Experience Time Selected',
 			'Experience Time': time,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.size,
+			'No of Tours': tourIds?.length,
 			'Tour Group Id': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
@@ -472,9 +472,7 @@ class TourTimeList extends React.Component {
 		} = pricing;
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const tour = getTour(pricing, tourId);
-		const invSlots = inventoryMapByTourDate
-			?.get(tourId)
-			?.get(selectedTourDate);
+		const invSlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
 		return invSlots
 			?.map(slot => {
 				const { startTime } = slot;
@@ -493,7 +491,7 @@ class TourTimeList extends React.Component {
 						timeSlot={startTime}
 						isActive={isActive}
 						priceTag={getPriceTag(slot, priceProfileMap, currency)}
-						singleTimeSlotMode={invSlots?.size === 1}
+						singleTimeSlotMode={invSlots?.length === 1}
 						isSingleTour={isSingleTour}
 						onDropDownItemSelect={
 							isActive ? null : this.onDropDownItemSelect
@@ -504,7 +502,7 @@ class TourTimeList extends React.Component {
 					/>
 				);
 			})
-			.toArray()
+			
 			.sort((a, b) => timeComparator(a, b));
 	};
 
@@ -573,11 +571,7 @@ class TourTimeList extends React.Component {
 			tourId,
 			selectedTourDate,
 		} = this.props;
-		return inventoryMapByTourDate
-			?.get(tourId)
-			?.get(selectedTourDate)
-			?.get(0)
-			?.get('startTime');
+		return inventoryMapByTourDate?.[tourId]?.[selectedTourDate]?.[0]?.startTime;
 	};
 
 	selectFirstAvailableTimeSlot = () => {

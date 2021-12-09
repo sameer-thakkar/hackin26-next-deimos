@@ -79,7 +79,7 @@ HeadoutPitch.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showHeadoutPitch: getDomainConfig(state, ['showHeadoutPitch']),
+	showHeadoutPitch: getDomainConfig(state)?.['showHeadoutPitch'],
 });
 
 export default withRouter(connect(mapStateToProps, null)(HeadoutPitch));

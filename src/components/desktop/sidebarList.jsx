@@ -36,8 +36,8 @@ class SidebarListElements extends React.PureComponent {
 	];
 
 	getSidebarSuggestedCollections = () =>
-		this.props.categories.toArray().map(category => ({
-			displayText: category.get('displayName'),
+		this.props.categories.map(category => ({
+			displayText: category?.displayName,
 			clickUrl: `${getCategoryUrl({ category })}`,
 		}));
 
@@ -78,7 +78,7 @@ const mapStateToProps = (state, ownProps) => {
 	const categoriesMap = getCategoriesMap(state);
 	const categoryIds = getCategoryIds(state, cityCode);
 	const categories = categoryIds
-		.map(id => categoriesMap.get(String(id)))
+		.map(id => categoriesMap?.[String(id)])
 		.filter(x => x !== null);
 	return {
 		currentPageUrl,

@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import cookie from 'nookies';
-import { fromJS } from 'immutable';
 /* Components/Containers */
 import ProfilePageMobile from 'Containers/mobile/profilePage';
 /* Constants */
@@ -33,7 +32,7 @@ ProfilePageElements.getInitialProps = async ctx => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	await store.dispatch(fetchUserDetails({ req, cookies: fromJS(cookies) }));
+	await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	const getTitle = () => 'Headout: Profile Page';
 	/* eslint-disable max-len */
 	const getMetaDescription = () =>

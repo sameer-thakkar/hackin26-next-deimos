@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -28,9 +27,6 @@ const CategoriesDropdownInformation = dynamic(
 import { changeCity } from 'Actions/city';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
-import { withReducers } from 'Store/injectReducers';
-import { userStore } from 'Reducers/user';
-import { wishlistStore } from 'Reducers/wishlist';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -544,11 +540,13 @@ class HeaderElements extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight =
-				getHeightForContainerInPixels(additionalPopUpNode);
+			let additionalPopUpHeight = getHeightForContainerInPixels(
+				additionalPopUpNode,
+			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight =
-					getHeightForContainerInPixels(additionalPopUpNode);
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
+					additionalPopUpNode,
+				);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -634,38 +632,34 @@ class HeaderElements extends React.Component {
 		const { topCollectionsInfoByCityCode, paramLang: lang } = this.props;
 		return (
 			topCollectionsInfoByCityCode &&
-			topCollectionsInfoByCityCode
-				.map(collectionCardInfo => {
-					const { id, displayName, urlSlugs } = collectionCardInfo;
-					const collectionUrlAsPath = getCollectionUrlAsPath({
-						urlSlugs,
-						lang,
-						isAmp: false,
-					});
-					const collectionUrlHref = getCollectionUrlHref({
-						id,
-						lang,
-					});
-					return (
-						<Link
-							href={collectionUrlHref}
-							as={collectionUrlAsPath}
-							passHref
-							key={id}
-						>
-							<a className={'header-element-wrapper'}>
-								<div className='header-element'>
-									<StyledSpan
-										className={'header-element-text'}
-									>
-										{displayName}
-									</StyledSpan>
-								</div>
-							</a>
-						</Link>
-					);
-				})
-				.toArray()
+			topCollectionsInfoByCityCode.map(collectionCardInfo => {
+				const { id, displayName, urlSlugs } = collectionCardInfo;
+				const collectionUrlAsPath = getCollectionUrlAsPath({
+					urlSlugs,
+					lang,
+					isAmp: false,
+				});
+				const collectionUrlHref = getCollectionUrlHref({
+					id,
+					lang,
+				});
+				return (
+					<Link
+						href={collectionUrlHref}
+						as={collectionUrlAsPath}
+						passHref
+						key={id}
+					>
+						<a className={'header-element-wrapper'}>
+							<div className='header-element'>
+								<StyledSpan className={'header-element-text'}>
+									{displayName}
+								</StyledSpan>
+							</div>
+						</a>
+					</Link>
+				);
+			})
 		);
 	};
 
@@ -722,11 +716,11 @@ class HeaderElements extends React.Component {
 		);
 
 		const topThreeCollections = this.getTopCollectionsLink();
-		return new List([
+		return [
 			headoutPicks,
 			bestSellers,
 			topThreeCollections && [...topThreeCollections],
-		]);
+		];
 	};
 
 	cityChange = ({ cityCode: nextCityCode }) => {
@@ -830,14 +824,13 @@ class HeaderElements extends React.Component {
 		} = this.props;
 		const currency =
 			currencyCode ||
-			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
+			citiesMap?.[currentCityCode]?.country?.currency?.code ||
 			'USD';
 		const currencyLocalSymbol =
-			currenciesMap.getIn([currency, 'localSymbol']) || '$';
+			currenciesMap?.[currency]?.localSymbol || '$';
 		const languageText =
-			languageMap
-				.find(({ code }) => code === languageCode)
-				?.get('displayName') || strings.LANGUAGE;
+			languageMap.find(({ code }) => code === languageCode)
+				?.displayName || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 
@@ -1057,7 +1050,7 @@ const mapStateToProps = (state, ownProps) => {
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),
 		currentCityPhoneNumber: getCurrentCity(state)
-			? getCurrentCity(state).get('phoneNumber')
+			? getCurrentCity(state)?.phoneNumber
 			: HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
 		languageMap: getLanguages(state),
@@ -1074,10 +1067,10 @@ const mapStateToProps = (state, ownProps) => {
 			currentCityCode,
 		),
 		isBot: isBot(state),
-		showDownloadHeadoutApp: getDomainConfig(state, [
-			'showDownloadHeadoutApp',
-		]),
-		showSearch: getDomainConfig(state, ['showSearch']),
+		showDownloadHeadoutApp: getDomainConfig(state)?.[
+			'showDownloadHeadoutApp'
+		],
+		showSearch: getDomainConfig(state)?.['showSearch'],
 	};
 };
 
@@ -1087,14 +1080,6 @@ const mapDispatchToProps = {
 	onFetchCollectionsInfoByCityCode: fetchCollectionsInfoByCityCode,
 };
 
-const reducers = {
-	user: userStore,
-	wishlistStore,
-};
-
-const Header = withReducers(
-	connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
-	reducers,
-);
+const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);
 
 export default Header;

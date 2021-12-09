@@ -109,7 +109,7 @@ WhyHeadoutStrip.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showWhyHeadoutBlock: getDomainConfig(state, ['showWhyHeadoutBlock']),
+	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
 export default connect(mapStateToProps, null)(WhyHeadoutStrip);

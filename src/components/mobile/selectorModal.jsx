@@ -85,7 +85,7 @@ class SelectorModal extends React.Component {
 		let filteredList = selectionList;
 		if (query) {
 			filteredList = filterPredicate({ query, list: selectionList });
-			if (!filteredList.length && !filteredList.size) {
+			if (!filteredList.length && !filteredList.length) {
 				return (
 					<LP>
 						{strings.formatString(
@@ -160,7 +160,7 @@ class SelectorModal extends React.Component {
 		const { query } = this.state;
 		const searchable =
 			selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS ||
-			selectionList.size >= SEARCHABLE_MODAL_MIN_ITEMS;
+			selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
 				<HeadingContainer searchable={searchable}>

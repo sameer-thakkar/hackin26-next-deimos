@@ -3,7 +3,6 @@ import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -136,11 +135,8 @@ const TourWrapper = ({
 		if (parentOnTourItemClick) parentOnTourItemClick();
 		const { inventoryStructure } = pricing;
 		const isSingleTimeSlot =
-			pricing.getIn([
-				'inventoryMapByTourDate',
-				Number(tourId),
-				selectedDate,
-			])?.size === 1;
+			pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[selectedDate]
+				?.length === 1;
 		if (
 			!(
 				isSingleDateProduct(inventoryStructure) ||
@@ -170,13 +166,13 @@ const TourWrapper = ({
 
 	const getNextDatesAvailable = id => {
 		const { sortedInventoryDates, inventoryMap } = pricing;
-		let nextDatesAvailable = new List();
+		let nextDatesAvailable = [];
 		sortedInventoryDates.forEach(date => {
-			if (date >= selectedDate && inventoryMap.hasIn([date, id])) {
-				const isAvailable = inventoryMap.getIn([date, id]).size > 0;
-				nextDatesAvailable = isAvailable
-					? nextDatesAvailable.push(date)
-					: nextDatesAvailable;
+			if (date >= selectedDate && inventoryMap?.[date]?.[id]) {
+				const isAvailable = inventoryMap?.[date]?.[id].length > 0;
+				if (isAvailable) {
+					nextDatesAvailable.push(date);
+				}
 			}
 		});
 		return nextDatesAvailable;
@@ -188,14 +184,10 @@ const TourWrapper = ({
 		let nextAvailableTime = '';
 		let isNextAvailableTime = false;
 		nextDatesAvailable.some(date => {
-			const availableTimeSlots = inventoryMap.getIn([date, id]).size;
+			const availableTimeSlots = inventoryMap?.[date]?.[id].length;
 			[...Array(availableTimeSlots)].some((_, i) => {
-				const availableTime = inventoryMap.getIn([
-					date,
-					id,
-					i,
-					'startTime',
-				]);
+				const availableTime =
+					inventoryMap?.[date]?.[id]?.[i]?.startTime;
 				nextAvailableTime = availableTime;
 				if (
 					compareTime(availableTime, selectedTime, selectedDate) ||
@@ -223,12 +215,12 @@ const TourWrapper = ({
 
 	const getNextAvailableInventory = (nextAvailableDate, id) => {
 		const { inventoryMap } = pricing;
-		return inventoryMap.getIn([nextAvailableDate, id, 0]);
+		return inventoryMap?.[nextAvailableDate]?.[id]?.[0];
 	};
 
 	const getNextAvailableInfo = id => {
 		const nextDatesAvailable = getNextDatesAvailable(id);
-		if (nextDatesAvailable.size > 0) {
+		if (nextDatesAvailable.length > 0) {
 			const nextAvailableInfo = getNextAvailableTime(
 				nextDatesAvailable,
 				id,
@@ -263,22 +255,26 @@ const TourWrapper = ({
 		const availableTours = [];
 		let unavailableTours = [];
 		if (selectedDate) {
-			const inventoryByDate = inventoryMap.get(selectedDate);
-			inventoryByDate.forEach(inv => {
-				const tourId = String(inv.getIn([0, 'tourId']));
-				const tour = tourMap.getIn([String(tourId), 0]);
-				const variantId = tour?.get('variantId');
+			const inventoryByDate = inventoryMap?.[selectedDate];
+			Object.keys(inventoryByDate).forEach(tourIdStr => {
+				const tourId = String(tourIdStr);
+				const inv = inventoryByDate[tourId];
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
 				const priceOf = inventory => {
 					if (!inventory) return Number.MAX_SAFE_INTEGER;
 					return getListingPriceFromPriceProfile(
-						inventory.get('finalPriceProfile'),
+						inventory?.finalPriceProfile,
 					);
 				};
-				const minPriceInv = inv.minBy(i => priceOf(i));
+				let minPriceInv = inv.reduce((current, prev) => {
+					return priceOf(current) < priceOf(prev) ? current : prev;
+				}, {});
+
 				const hasOtherPrices = inv.some(
 					thisInv => priceOf(thisInv) !== priceOf(minPriceInv),
 				);
-				const firstSlot = inv.first();
+				const firstSlot = inv?.[0];
 
 				availableTours.push({
 					id: tourId,
@@ -296,12 +292,11 @@ const TourWrapper = ({
 			const unavailableTourKeys = allKeys
 				.filter(x => !availableTourKeys.includes(x))
 				.sort((a, b) => Number(a.id) - Number(b.id));
-
 			unavailableTours = unavailableTourKeys
 				.map(id => {
 					const tourId = String(id);
-					const tour = tourMap.getIn([String(tourId), 0]);
-					const variantId = tour?.get('variantId');
+					const tour = tourMap?.[String(tourId)]?.[0];
+					const variantId = tour?.variantId;
 					const nextInfo = getNextAvailableInfo(id);
 					return {
 						id: tourId,
@@ -365,7 +360,7 @@ const TourWrapper = ({
 		const { currency, priceProfileMap, inventoryStructure } = pricing;
 
 		let sortedTourList;
-		if (tourOrdering?.size > 0) {
+		if (tourOrdering?.length > 0) {
 			// Sort according to previous values
 			sortedTourList = tourList.sort(tourSortBySavedOrder);
 		} else {
@@ -440,8 +435,8 @@ const TourWrapper = ({
 			);
 			// if same price then sort according to start time
 			if (priceOfA === priceOfB) {
-				const aStartTime = a.scheduleInventory.get('startTime');
-				const bStartTime = b.scheduleInventory.get('startTime');
+				const aStartTime = a.scheduleInventory?.startTime;
+				const bStartTime = b.scheduleInventory?.startTime;
 				if (aStartTime < bStartTime) {
 					return -1;
 				}

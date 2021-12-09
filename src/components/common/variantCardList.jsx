@@ -54,10 +54,10 @@ const VariantCardList = ({ variants, selectVariant, selectedVariantId }) => {
 		(desktopContentAreaWidth - (elementsToShow - 1) * variantCardMargin) /
 		elementsToShow;
 	const availableVariants = variants.filter(
-		variant => !!variant?.get('listingPrice'),
+		variant => !!variant?.listingPrice,
 	);
 	const [cardsToTheRight, setCardsToTheRight] = React.useState(
-		availableVariants.size - elementsToShow,
+		availableVariants.length - elementsToShow,
 	);
 	const variantCards = availableVariants.map(variant => {
 		const { id, name, listingPrice, variantInfo } = variant;
@@ -79,7 +79,7 @@ const VariantCardList = ({ variants, selectVariant, selectedVariantId }) => {
 	const sliderContent = (
 		<VariantCardSlider
 			sliderPos={
-				(availableVariants.size - elementsToShow - cardsToTheRight) *
+				(availableVariants.length - elementsToShow - cardsToTheRight) *
 				(desktopVariantCardWidth + variantCardMargin)
 			}
 		>
@@ -89,7 +89,7 @@ const VariantCardList = ({ variants, selectVariant, selectedVariantId }) => {
 	const sliderContainer = PlatformUtils.isDesktop() ? (
 		<ArrowButtonList
 			hidePrev={
-				cardsToTheRight === availableVariants.size - elementsToShow
+				cardsToTheRight === availableVariants.length - elementsToShow
 			}
 			hideNext={cardsToTheRight < 1}
 			onPrev={() => {

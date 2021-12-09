@@ -1,21 +1,21 @@
 import Router from 'next/router';
 import queryParser from 'query-string';
 import { isServer } from './envUtils';
-import { ProfileType } from 'Models/user';
-import { Map } from 'immutable';
 import { setCookie } from 'nookies';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
-import { fromEntries } from './gen';
+import { customMergeDeep, fromEntries } from './gen';
 import { formatToInventoryTime } from './dateUtils';
 import {
 	COOKIE,
+	FILTER_AND_SORT_KEYS,
 	FILTER_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
 	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
+	UserProfileTypes,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
 import { getUserProfileType } from './stateUtils';
@@ -48,8 +48,8 @@ export const getApiBaseUrl = () => {
 	return process.env.NEXT_PUBLIC_API_BASE_URL;
 };
 
-export const getApiCDNBaseUrl = ({ state = new Map() }) => {
-	if (getUserProfileType(state) === ProfileType.DISTRIBUTION_PARTNER) {
+export const getApiCDNBaseUrl = ({ state = {} }) => {
+	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
@@ -87,10 +87,11 @@ export const getPathnameFromUrl = url => {
 };
 
 export const getMergedQueryParams = (location, queryParamsMap) => {
-	const queryObject = new Map(getQueryObject(location)).mergeDeep(
+	const queryObject = customMergeDeep(
+		getQueryObject(location),
 		queryParamsMap,
 	);
-	return getStringifiedQueryFromObject(queryObject.toJS());
+	return getStringifiedQueryFromObject(queryObject);
 };
 
 export const getBookingLandingStageUrl = url => {
@@ -302,12 +303,10 @@ export const getSanitizedPaxQuery = people => {
 			};
 		}
 		return fromEntries(
-			Object.entries(selectionMap.toJS()).map(
-				([paxType, paxSelection]) => [
-					`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}`,
-					paxSelection,
-				],
-			),
+			Object.entries(selectionMap).map(([paxType, paxSelection]) => [
+				`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}`,
+				paxSelection,
+			]),
 		);
 	}
 	return {};
@@ -322,14 +321,10 @@ export const getSanitizedTourPaxQuery = (people, tourId) => {
 			};
 		}
 		return fromEntries(
-			Object.entries(selectionMap.toJS()).map(
-				([paxType, paxSelection]) => [
-					`${
-						QUERY_PARAM.PAX_PREFIX
-					}${paxType.toLowerCase()}.${tourId}`,
-					paxSelection,
-				],
-			),
+			Object.entries(selectionMap).map(([paxType, paxSelection]) => [
+				`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}.${tourId}`,
+				paxSelection,
+			]),
 		);
 	}
 	return {};
@@ -339,10 +334,13 @@ export const getFilters = location => {
 	const queryObject = getQueryObjectFromUrl(
 		decodeURIComponent(location.search),
 	);
-	let filters = new Map({});
-	FILTER_KEYS.forEach(key => {
+	let filters = {};
+	FILTER_AND_SORT_KEYS.forEach(key => {
 		if (Object.prototype.hasOwnProperty.call(queryObject, key)) {
-			filters = filters.set(key, queryObject[key]);
+			filters = {
+				...filters,
+				[key]: queryObject[key],
+			};
 		}
 	});
 	return filters;
@@ -602,7 +600,7 @@ export const constructCityURL = ({
 	const apiLang = getApiString(lang);
 
 	if (currentCityCode) {
-		return citiesMap.getIn([currentCityCode, 'urlSlugs', apiLang]);
+		return citiesMap?.[currentCityCode]?.urlSlugs?.[apiLang];
 	}
 	return '/';
 };

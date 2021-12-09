@@ -47,9 +47,7 @@ class SeatmapSelectScreen extends React.Component {
 
 	constructor(props) {
 		super(props);
-		const { id, preMountDispatch } = this.props;
 		this.setDefaultTour();
-		preMountDispatch(id);
 	}
 
 	state = {
@@ -59,8 +57,7 @@ class SeatmapSelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, onMountDispatch, pricing } = this.props;
-		onMountDispatch(id);
+		const { id, pricing } = this.props;
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
@@ -102,13 +99,13 @@ class SeatmapSelectScreen extends React.Component {
 			setBookingVariant,
 		} = this.props;
 		// For page to function, need to set tourId if single tour product
-		if (inventoryList.size > 0) {
-			const firstDate = sortedInventoryDates.first();
+		if (inventoryList.length > 0) {
+			const firstDate = sortedInventoryDates?.[0];
 			const { tourId } = inventoryList
-				.filter(inv => inv.get('startDate') === firstDate)
-				.first();
-			const tour = tourMap.getIn([String(tourId), 0]);
-			const variantId = tour?.get('variantId');
+				.filter(inv => inv?.startDate === firstDate)
+				?.[0];
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
 			setBookingTour(id, tourId);
 			setBookingVariant({ id, variantId });
 		}
@@ -232,24 +229,6 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
-	preMountDispatch(id) {
-		dispatch(
-			fetchPricing({
-				productId: id,
-				useSeatmapPrices: true,
-				lang: ownProps.router.query.lang,
-			}),
-		);
-	},
-	onMountDispatch(id) {
-		dispatch(
-			fetchPricing({
-				productId: id,
-				useSeatmapPrices: true,
-				lang: ownProps.router.query.lang,
-			}),
-		);
-	},
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));

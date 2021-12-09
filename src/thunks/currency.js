@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import { decrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -20,7 +19,7 @@ export const fetchCurrencies = () => (dispatch, getState) => {
 		.then(response => response.json())
 		.then(json => {
 			dispatch(
-				receiveCurrencies({ currenciesList: new List(json), url }),
+				receiveCurrencies({ currenciesList: json, url }),
 			);
 		})
 		.catch(err => {

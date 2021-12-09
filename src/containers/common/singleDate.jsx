@@ -54,9 +54,10 @@ const SingleTourDateSection = ({
 }) => {
 	const { inventoryMap } = pricing;
 	const dateMap = inventoryMap;
-	const date = dateMap?.size === 1 ? dateMap.keySeq().toArray()[0] : null;
-	const isSingleTime = !!date && dateMap.get(date)?.size === 1;
-	const time = isSingleTime && dateMap.get(date)?.first()?.get('startTime');
+	const date = dateMap?.length === 1 ? Object.keys(dateMap)[0] : null;
+	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
+	const time =
+		isSingleTime && Object.values(dateMap?.[date])?.[0]?.['startTime'];
 
 	React.useEffect(() => {
 		if (date) changeDate({ id, date }, false);

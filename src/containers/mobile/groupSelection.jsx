@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { Map } from 'immutable';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
@@ -96,7 +96,7 @@ class GroupSelectionElements extends React.Component {
 			booking: { selectionMap },
 		} = this.props;
 		this.setState({ selectedIndex: i });
-		const { people } = finalProfileGroups.get(i);
+		const { people } = finalProfileGroups?.[i];
 		this.sendAnalyticsEvent(people);
 		onPeopleChange({
 			id,
@@ -110,8 +110,8 @@ class GroupSelectionElements extends React.Component {
 		const { minPax, maxPax } = getMinMaxPax(inventory, pricing, cookies);
 		return finalProfileGroups.filter(
 			group =>
-				group?.get('people') >= minPax &&
-				group?.get('people') <= maxPax,
+				group?.people >= minPax &&
+				group?.people <= maxPax,
 		);
 	};
 
@@ -138,7 +138,7 @@ class GroupSelectionElements extends React.Component {
 
 	selectDefaultGroupSize = () => {
 		const validProfileGroups = this.getValidProfileGroups();
-		if (validProfileGroups.size) {
+		if (validProfileGroups.length) {
 			this.onGroupSelection(0);
 		}
 	};
@@ -150,17 +150,16 @@ class GroupSelectionElements extends React.Component {
 
 		return (
 			<MobileGroupSelection className='mobile-group-selection'>
+
 				{validProfileGroups.map((profile, i) => {
 					const { people, price } = profile;
-					const { price: originalPrice } = originalProfileGroups.get(
-						i,
-					);
+					const { price: originalPrice } = originalProfileGroups?.[i];
 					const formattedPrice = formatPrice(price, currency);
 
 					return (
 						<div
 							className={`group-selection-item ${
-								i === validProfileGroups.size - 1
+								i === validProfileGroups.length - 1
 									? 'last-item'
 									: ''
 							}`}
@@ -201,26 +200,22 @@ const mapStateToProps = (state, ownProps) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
-	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityCode = state?.city?.currentCityCode;
 	const product = getProduct(state, String(id));
 	const booking = getBooking(state, String(id));
 	const pricing = getPricing(state, String(id));
 	const inventory = getSelectedInventory(pricing, booking);
-	const selectionMap = booking.get('selectionMap') || new Map();
-	const groupSize = booking.get('groupSize') || 0;
-	const originalPriceProfileId = inventory.get('originalPriceProfileId');
+	const selectionMap = booking?.selectionMap || {};
+	const groupSize = booking?.groupSize || 0;
+	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
-	const finalProfileGroups = priceProfile.get('groups');
-	const originalProfileGroups = pricing.getIn([
-		'priceProfileMap',
-		String(originalPriceProfileId),
-		'groups',
-	]);
+	const finalProfileGroups = priceProfile?.groups;
+	const originalProfileGroups = pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 
 	return {
 		id,
 		location,
-		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
+		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		product,
 		pricing,
@@ -230,7 +225,7 @@ const mapStateToProps = (state, ownProps) => {
 		finalProfileGroups,
 		originalProfileGroups,
 		groupSize,
-		currency: product.get('currency'),
+		currency: product?.currency,
 	};
 };
 

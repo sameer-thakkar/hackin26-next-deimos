@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import CircularCategory from './circularCategory';
 import {
 	getCity,
@@ -57,7 +56,6 @@ const CircularCityList = ({
 );
 
 CircularCityList.propTypes = {
-	cityCodes: PropTypes.instanceOf(List),
 	citiesMap: PropTypes.object,
 	paramLang: PropTypes.string,
 	showMoreLink: PropTypes.string,

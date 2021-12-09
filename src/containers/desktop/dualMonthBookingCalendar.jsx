@@ -1,7 +1,6 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { List, OrderedMap } from 'immutable';
 import moment from 'moment';
 import { getFontDetailsByLabel } from '@headout/aer';
 import {
@@ -18,7 +17,7 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
+import { flatten, floorPrice } from 'Utils/gen';
 import DateBig, {
 	DateBigWrapper,
 } from 'Components/desktop/productPageRevamped/dateBig';
@@ -169,8 +168,8 @@ const StyledDualMonthCalendar = styled.div`
 	box-shadow: 0 2px 6px 0 rgb(0 0 0 / 6%);
 	top: 10em;
 	min-height: 30em;
-	cursor: default;
 	padding: 0;
+	cursor: default;
 
 	${({ isSvgCalendar }) =>
 		isSvgCalendar
@@ -333,7 +332,6 @@ const BookingCalendarPopup = ({
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
 	const [monthDateMap, setMonthDateMap] = React.useState(null);
 	const [monthProgress, setMonthProgress] = React.useState({});
-
 	const handleClickOutside = () => onClose();
 
 	useCaptureClickOutside(selfRef, handleClickOutside);
@@ -352,17 +350,19 @@ const BookingCalendarPopup = ({
 		const priceOf = inventory => {
 			if (!inventory) return Number.MAX_SAFE_INTEGER;
 			return getListingPriceFromPriceProfile(
-				inventory.get('finalPriceProfile'),
+				inventory?.finalPriceProfile,
 			);
 		};
 		const { inventoryMap } = pricing;
-		let minInventoryMap = new Map();
-		inventoryMap.forEach((tourInvMap, dateKey) => {
-			const allInv = new List(tourInvMap.valueSeq().flatten(true));
-			const minPriceInv = allInv.minBy(inv => priceOf(inv));
-			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
-
-			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
+		let minInventoryMap = {};
+		Object.keys(inventoryMap).forEach(dateKey => {
+			const flattenInventoryByDate = flatten(inventoryMap[dateKey]);
+			minInventoryMap = {
+				...minInventoryMap,
+				[dateKey]: flattenInventoryByDate.reduce((current, prev) => {
+					return priceOf(current) < priceOf(prev) ? current : prev;
+				}, {}),
+			};
 		});
 		setMinInventoryMap(minInventoryMap);
 	}, [pricing, tourId]);
@@ -385,13 +385,10 @@ const BookingCalendarPopup = ({
 	};
 
 	const getDistinctMonths = dates =>
-		dates
-			.map(x => formatInMonthTitleFormat(x))
-			.toOrderedSet()
-			.toList();
+		dates.map(x => formatInMonthTitleFormat(x));
 
 	const getAllDates = React.useCallback(() => {
-		let allDates = new List([]);
+		let allDates = [];
 		const { fromDate: fromDateAsString, toDate: toDateAsString } = pricing;
 		// get All Dates from month
 		const firstDayOfMonthInventory = getDesiredFullMonthDate(
@@ -406,7 +403,7 @@ const BookingCalendarPopup = ({
 		const toDate = localDateToJsDate(lastDayOfMonthInventory);
 		let curDate = addDay(fromDate, 0);
 		while (curDate.getTime() <= toDate.getTime()) {
-			allDates = allDates.push(curDate);
+			allDates.push(curDate);
 			curDate = addDay(curDate, 1);
 		}
 		return allDates;
@@ -482,20 +479,16 @@ const BookingCalendarPopup = ({
 			const monthDates = allDates.filter(
 				x => formatInMonthTitleFormat(x) === month,
 			);
-			const dummyEmptyObjects = new List(
-				getEmptyDates(monthDates.first()),
-			);
-			const dummyDateObjects = new List().concat(dummyEmptyObjects);
+			const dummyEmptyObjects = getEmptyDates(monthDates?.[0]);
+			const dummyDateObjects = [].concat(dummyEmptyObjects);
 			if (!minInventoryMap)
 				return dummyDateObjects.concat(
-					new List(
-						getDummyDates(monthDates.size, dummyEmptyObjects.size),
-					),
+					getDummyDates(monthDates.length, dummyEmptyObjects.length),
 				);
 			let sliceCount = 0;
 			monthDates.forEach(date => {
 				const dateString = format(date, 'yyyy-mm-dd');
-				const minInventory = minInventoryMap.get(dateString);
+				const minInventory = minInventoryMap?.[dateString];
 				if (minInventory) {
 					sliceCount -= date.getDay();
 					return false;
@@ -505,27 +498,25 @@ const BookingCalendarPopup = ({
 			});
 			sliceCount = sliceCount < 0 ? 0 : sliceCount;
 			const monthDatesToShow =
-				sliceCount === monthDates.size
+				sliceCount === monthDates.length
 					? monthDates.slice(sliceCount)
 					: monthDates;
-			const emptyObjects = monthDatesToShow.first()
-				? new List(getEmptyDates(monthDatesToShow.first()))
-				: new List();
-			const dateObjects = new List().concat(emptyObjects);
-			return monthDatesToShow.size === 0
-				? new List()
+			const emptyObjects = monthDatesToShow?.[0]
+				? getEmptyDates(monthDatesToShow?.[0])
+				: [];
+			const dateObjects = [].concat(emptyObjects);
+			return monthDatesToShow.length === 0
+				? []
 				: dateObjects.concat(
 						monthDatesToShow.map((date, index) => {
 							const dateString = format(date, 'yyyy-mm-dd');
-							const minInventory = minInventoryMap.get(
-								dateString,
-							);
+							const minInventory = minInventoryMap?.[dateString];
 							const priceTag = getPriceTag(
 								minInventory,
 								priceProfileMap,
 								currency,
 							);
-							const key = index + emptyObjects.size;
+							const key = index + emptyObjects.length;
 							return getDateComp(
 								date,
 								priceTag,
@@ -535,15 +526,14 @@ const BookingCalendarPopup = ({
 						}),
 				  );
 		};
-
 		const allDates = getAllDates();
-		const months = getDistinctMonths(allDates);
+		const months = [...new Set(getDistinctMonths(allDates))];
 		return months
 			.map(month => {
 				const dates = getMonthDateList(month, allDates);
 				return { name: month, dates };
 			})
-			.filter(x => x.dates.size > 0);
+			.filter(x => x.dates.length > 0);
 	}, [getAllDates, getDateComp, minInventoryMap, pricing]);
 
 	const getDaysDiv = () => {
@@ -563,81 +553,77 @@ const BookingCalendarPopup = ({
 	const getMonthDiv = month => {
 		if (!monthDateMap) return null;
 		return (
-			<div className='month-list' key={month}>
+			<div className='month-list' key={month[0]}>
 				<div className='month-wrapper'>
-					<div className='date-list'>{monthDateMap.get(month)}</div>
+					<div className='date-list'>{month[1]}</div>
 				</div>
 			</div>
 		);
 	};
-
 	React.useEffect(() => {
-		setMonthDateMap(
-			new OrderedMap(getDateLists().map(item => [item.name, item.dates])),
-		);
+		setMonthDateMap(getDateLists().map(item => [item.name, item.dates]));
 	}, [getDateLists, minInventoryMap]);
 
 	React.useEffect(() => {
 		if (!monthDateMap) return;
 		if (selectedDate) {
 			const currentVisibleMonth = formatInMonthTitleFormat(selectedDate);
-			let currMonthIndex = monthDateMap
-				.keySeq()
-				.findIndex(x => x === currentVisibleMonth);
+			let currMonthIndex = monthDateMap.findIndex(
+				x => x[0] === currentVisibleMonth,
+			);
 			let nextVisibleMonthIndex =
-				currMonthIndex >= monthDateMap.size - 1
+				currMonthIndex >= monthDateMap.length - 1
 					? null
 					: currMonthIndex + 1;
 			//If users selects last month, show nextMonth as currentMonth
-			if (nextVisibleMonthIndex === null && monthDateMap.size > 1) {
+			if (nextVisibleMonthIndex === null && monthDateMap.length > 1) {
 				currMonthIndex -= 1;
-				nextVisibleMonthIndex = monthDateMap.size - 1;
+				nextVisibleMonthIndex = monthDateMap.length - 1;
 			}
 			setMonthProgress({
 				currVisibleMonth:
 					currMonthIndex || currMonthIndex === 0
-						? monthDateMap.keySeq().toArray()[currMonthIndex]
+						? monthDateMap?.[currMonthIndex]?.[0]
 						: null,
 				nextVisibleMonth: nextVisibleMonthIndex
-					? monthDateMap.keySeq().toArray()[nextVisibleMonthIndex]
+					? monthDateMap?.[nextVisibleMonthIndex]?.[0]
 					: null,
 			});
 		} else {
 			setMonthProgress({
-				currVisibleMonth: monthDateMap.keySeq().first(),
-				nextVisibleMonth: monthDateMap.keySeq().toArray()[1],
+				currVisibleMonth: monthDateMap?.[0]?.[0],
+				nextVisibleMonth: monthDateMap?.[1]?.[0],
 			});
 		}
 	}, [monthDateMap, selectedDate]);
-
 	const MonthHeader = React.useCallback(
 		({ month, isDesktop }) => {
 			const onMonthChange = direction => {
 				const { nextVisibleMonth, currVisibleMonth } = monthProgress;
-				const availMonths = monthDateMap.keySeq();
+				const availMonths = monthDateMap.map(month => month[0]);
 				const currIndex = availMonths.findIndex(
 					x => x === currVisibleMonth,
 				);
 				const nextIndex = nextVisibleMonth
 					? availMonths.findIndex(x => x === nextVisibleMonth)
 					: null;
-				if (currIndex < 0 || currIndex >= availMonths.size) {
+				if (currIndex < 0 || currIndex >= availMonths.length) {
 					return;
 				}
 
 				setMonthProgress({
-					currVisibleMonth: availMonths.get(currIndex + direction),
+					currVisibleMonth: availMonths?.[currIndex + direction],
 					nextVisibleMonth: nextIndex
-						? availMonths.get(nextIndex + direction)
+						? availMonths?.[nextIndex + direction]
 						: null,
 				});
 			};
-
 			const { nextVisibleMonth, currVisibleMonth } = monthProgress;
 			if (!monthDateMap) return null;
-			const currMonthIndex = monthDateMap
-				.keySeq()
-				.findIndex(x => x === currVisibleMonth);
+			const currMonthIndex = monthDateMap.findIndex(
+				x => x[0] === currVisibleMonth,
+			);
+
 			const isSecondMonth = month === nextVisibleMonth;
 			const leftButton =
 				!isSecondMonth && isDesktop ? (
@@ -666,7 +652,7 @@ const BookingCalendarPopup = ({
 					{nextVisibleMonth && isSecondMonth ? (
 						<span className='monthName second'>{month}</span>
 					) : null}
-					{currMonthIndex >= monthDateMap.size - 2
+					{currMonthIndex >= monthDateMap.length - 2
 						? null
 						: rightButton}
 				</div>
@@ -681,7 +667,7 @@ const BookingCalendarPopup = ({
 		return (
 			<CalendarWrapper>
 				<TopBar>
-					<MonthHeader month={month} isDesktop={isDesktop} />
+					<MonthHeader month={month[0]} isDesktop={isDesktop} />
 				</TopBar>
 				<div className='date-picker-big-dual-month'>
 					{isDesktop ? getDaysDiv() : null}
@@ -690,21 +676,16 @@ const BookingCalendarPopup = ({
 			</CalendarWrapper>
 		);
 	};
-
-	const monthsToShow = monthDateMap
-		.keySeq()
-		.toJS()
-		.filter(
-			monthName =>
-				monthName === monthProgress.currVisibleMonth ||
-				monthName === monthProgress.nextVisibleMonth ||
-				!isDesktop,
-		);
+	const monthsToShow = monthDateMap.filter(
+		monthName =>
+			monthName[0] === monthProgress.currVisibleMonth ||
+			monthName[0] === monthProgress.nextVisibleMonth ||
+			!isDesktop,
+	);
 	const { currency: { currencyName, symbol } = {} } = product;
-
 	return (
 		<StyledDualMonthCalendar
-			isSingleMonth={monthDateMap?.size === 1}
+			isSingleMonth={monthDateMap?.length === 1}
 			ref={selfRef}
 			isSvgCalendar={isSvgCalendar}
 		>

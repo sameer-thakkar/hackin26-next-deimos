@@ -3,15 +3,14 @@ import React from 'react';
 import Cookies from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { fromJS, Map } from 'immutable';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 
 /* Components */
 import { notify } from 'Components/common/notify';
 import SelectorModal from 'Components/mobile/selectorModal';
-import SelectionListItem from 'Models/selectionListItem';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
@@ -73,17 +72,17 @@ class CurrencySelectorElements extends React.Component {
 		}
 		currencyCodesList.unshift(geolocationCurrency);
 		return currencyCodesList.map(currencyCode => {
-			const currency = currenciesMap.get(currencyCode);
-			if (!currency) return new SelectionListItem();
+			const currency = currenciesMap?.[currencyCode];
+			if (!currency) return { };
 			const { code, currencyName, localSymbol } = currency;
 			const symbolString =
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
-			return fromJS({
+			return {
 				selectionText: `${currencyName} (${symbolString})`,
 				selectionCode: code,
-			});
+			};
 		});
 	};
 
@@ -144,7 +143,7 @@ class CurrencySelectorElements extends React.Component {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	currenciesMap: getCurrenciesMap(state) || new Map(),
+	currenciesMap: getCurrenciesMap(state) || {},
 	currencyCode: getCurrentCurrency(state),
 	geolocationCurrency: getGeolocationCurrency(state),
 });

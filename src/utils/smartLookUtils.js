@@ -4,5 +4,5 @@ export const getSmartLookUrl = () => {
 	if (isServer()) {
 		return null;
 	}
-	return window && window.smartlook && window.smartlook.playUrl;
+	return window && window.smartlook && window?.smartlook?.playUrl;
 };

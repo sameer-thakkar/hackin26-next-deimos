@@ -33,15 +33,13 @@ const TourPeopleSection = ({
 }) => {
 	const { inventoryMapByTourDate, priceProfileMap } = pricing;
 	const { currency } = product;
-	const inventorySlots = inventoryMapByTourDate
-		?.get(tourId)
-		?.get(selectedTourDate);
+	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
 	let inventory;
 	if (selectedTourTime === FLEXIBLE_START_TIME) {
-		inventory = inventorySlots?.get(0);
+		inventory = inventorySlots?.[0];
 	} else {
 		inventory = inventorySlots?.find(
-			inv => inv.get('startTime') === selectedTourTime,
+			inv => inv?.startTime === selectedTourTime,
 		);
 	}
 
@@ -85,9 +83,9 @@ const TourPeopleSection = ({
 		trackEvent({
 			eventName: 'Experience Pax Updated',
 			profileType,
-			selectionMap: selectionMap.toJS(),
+			selectionMap: selectionMap,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.size,
+			'No of Tours': tourIds?.length,
 			'Tour Group Id': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
@@ -95,10 +93,7 @@ const TourPeopleSection = ({
 	};
 
 	if (profileType === PROFILE_TYPE.PER_PERSON) {
-		const originalProfilePersons = priceProfileMap.getIn([
-			String(originalPriceProfileId),
-			'persons',
-		]);
+		const originalProfilePersons = priceProfileMap?.[String(originalPriceProfileId)]?.persons;
 		const onPersonSelectionChange = (selectionMap, changeQuery) => {
 			const { tourIds } = pricing;
 			if (changeQuery)
@@ -134,10 +129,7 @@ const TourPeopleSection = ({
 			/>
 		);
 	}
-	const originalProfileGroups = priceProfileMap.getIn([
-		String(originalPriceProfileId),
-		'groups',
-	]);
+	const originalProfileGroups = priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 	const onGroupSelectionChange = (groupSize, changeQuery) =>
 		changeTourPeople(
 			{

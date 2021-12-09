@@ -98,7 +98,7 @@ const TourSelectionSummary = ({
 	const { tourIds, tourMap } = pricing;
 
 	const tourSteps = tourIds.map((tourId, index) => {
-		const tour = tourMap?.getIn([String(tourId), 0]);
+		const tour = tourMap?.[String(tourId)]?.[0];
 
 		const getTourSelections = () => {
 			let tourSelectionText = '';

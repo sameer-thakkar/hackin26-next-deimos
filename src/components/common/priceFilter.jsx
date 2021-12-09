@@ -114,7 +114,7 @@ class PriceFilter extends React.Component {
 		const { start, end } = this.state;
 		const value = { min: start, max: end };
 		const { currency, min, max } = this.props;
-		const currencySymbol = currency.get('localSymbol');
+		const currencySymbol = currency?.localSymbol;
 		return (
 			<div className='price-filter'>
 				<InputRange

@@ -24,26 +24,25 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	const { lang = 'en' } = params;
 
 	const apiLang = getApiString(lang);
-	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
+	const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const linkUrl = category =>
-		`${getBaseUrl()}${category.getIn(['urlSlugs', apiLang])}`;
+		`${getBaseUrl()}${category?.urlSlugs?.[apiLang]}`;
 	let linkTexts;
 	let linkUrls;
-	if (collectionsFromRoot.size > 0) {
+	if (collectionsFromRoot.length > 0) {
 		linkTexts = [displayName].concat(
 			collectionsFromRoot
-				.map(collection => collection.get('displayName'))
-				.toJS(),
+				.map(collection => collection?.displayName),
 		);
 		linkUrls = [cityFeedLink].concat(
-			collectionsFromRoot.map(collection => linkUrl(collection)).toJS(),
+			collectionsFromRoot.map(collection => linkUrl(collection)),
 		);
 	} else {
 		const { primaryCategory, primarySubCategory } = product;
 
 		linkTexts = [displayName]
-			.concat(primaryCategory.get('displayName'))
-			.concat(primarySubCategory.get('displayName'));
+			.concat(primaryCategory?.displayName)
+			.concat(primarySubCategory?.displayName);
 		linkUrls = [cityFeedLink]
 			.concat(linkUrl(primaryCategory))
 			.concat(linkUrl(primarySubCategory));

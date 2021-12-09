@@ -1,15 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import groupBy from 'lodash.groupby';
 import styled from 'styled-components';
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+
 /* Utils */
 import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
+import { flatten } from 'Utils/gen';
+
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
+
 /* Components */
 import TimeListItem from 'Components/common/timeListItem';
 import TourTimeButton from 'Components/desktop/TourTimeButton';
@@ -283,7 +288,7 @@ class TimeSelectorElement extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		if (this.props.booking.get('selectedDate')) {
+		if (this.props.booking?.selectedDate) {
 			this.computeTimeInventoryMap(this.props);
 			this.selectFirstAvailableTimeSlot();
 		}
@@ -293,8 +298,7 @@ class TimeSelectorElement extends React.PureComponent {
 
 	componentWillUpdate(nextProps) {
 		if (
-			this.props.booking.get('selectedDate') !==
-			nextProps.booking.get('selectedDate')
+			this.props.booking?.selectedDate !== nextProps.booking?.selectedDate
 		) {
 			this.computeTimeInventoryMap(nextProps);
 			this.selectFirstAvailableTimeSlot();
@@ -326,10 +330,7 @@ class TimeSelectorElement extends React.PureComponent {
 	};
 
 	getTimeItemsToDisplay = () =>
-		this.timeInventoryMap
-			.valueSeq()
-			.flatten(true)
-			.groupBy(inv => inv.get('startTime'));
+		groupBy(flatten(this.timeInventoryMap), 'startTime');
 
 	getTimeSlotHTMLVerticalMode() {
 		const {
@@ -341,16 +342,17 @@ class TimeSelectorElement extends React.PureComponent {
 		const { selectedTime } = this.props.booking;
 		const timeListItems = this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);
-		const list = timeListItems
-			.map((invList, timeSlot) => {
+		return Object.keys(timeListItems)
+			.map(timeSlot => {
+				const invList = timeListItems[timeSlot];
 				const isActive = timeSlot === selectedTime;
 				const priceTag = getMinPriceTag(
 					invList,
 					priceProfileMap,
 					currency,
 				);
-				const inventory = hasSingleTour ? invList.get(0) : null; // Since single tour
-				const tourObject = hasSingleTour ? tours.get(0) : null; // Since single tour
+				const inventory = hasSingleTour ? invList?.[0] : null; // Since single tour
+				const tourObject = hasSingleTour ? tours?.[0] : null; // Since single tour
 				return this.getVerticalTimeListItem({
 					inventory,
 					timeSlot,
@@ -358,15 +360,14 @@ class TimeSelectorElement extends React.PureComponent {
 					priceTag,
 					singleTimeSlotMode: this.timeSlotsItemsLength === 1,
 					hasSingleTour,
-					isFlexi: false,
+					isFlexi: false, // isFlexi
 					tourObject,
 					duration: null, // need tour selected to show duration (DVT flow only)
 					inventoryType: null, // need tour selected (DVT flow only)
 				});
 			})
-			.toArray()
-			.sort((a, b) => timeComparator(a, b)); // keep this .toArray in react also
-		return list;
+
+			.sort((a, b) => timeComparator(a, b));
 	}
 
 	getTimeListDropDown() {
@@ -402,8 +403,8 @@ class TimeSelectorElement extends React.PureComponent {
 	getTimeHorizontalList() {
 		const { selectedTime } = this.props.booking;
 		const timeItemsList = this.getTimeItemsToDisplay();
-		const list = timeItemsList
-			.map((invList, timeSlot) => {
+		const list = Object.keys(timeItemsList)
+			.map(timeSlot => {
 				const slotTimeKey = timeSlot;
 				const isActive = slotTimeKey === selectedTime;
 				return this.getHorizontalTimeBlock(
@@ -412,7 +413,7 @@ class TimeSelectorElement extends React.PureComponent {
 					slotTimeKey,
 				);
 			})
-			.toArray()
+
 			.sort((a, b) => timeComparator(a, b));
 		return <div className='horizontal-time-list'>{list}</div>;
 	}
@@ -456,23 +457,19 @@ class TimeSelectorElement extends React.PureComponent {
 	);
 
 	getFirstAvailableTimeKey = () =>
-		this.timeInventoryMap
-			.valueSeq()
-			.flatten(true)
-			.groupBy(inv => inv.get('startTime'))
-			.keySeq()
-			.get(0);
+		Object.keys(groupBy(flatten(this.timeInventoryMap), 'startTime'))?.[0];
 
 	computeTimeInventoryMap(nextProps) {
 		const { booking, pricing } = nextProps;
-		const selectedDate = booking.get('selectedDate');
-		const timeSlotsInvMap = pricing
-			.getIn(['inventoryMap', selectedDate])
-			.valueSeq()
-			.flatten(true)
-			.groupBy(inv => inv.get('startTime'));
-		this.timeInventoryMap = pricing.getIn(['inventoryMap', selectedDate]);
-		this.timeSlotsItemsLength = timeSlotsInvMap ? timeSlotsInvMap.size : 0;
+		const selectedDate = booking?.selectedDate;
+		const timeSlotsInvMap = groupBy(
+			flatten(pricing?.inventoryMap?.[selectedDate]),
+			'startTime',
+		);
+		this.timeInventoryMap = pricing?.inventoryMap?.[selectedDate];
+		this.timeSlotsItemsLength = timeSlotsInvMap
+			? Object.keys(timeSlotsInvMap).length
+			: 0;
 	}
 	selectFirstAvailableTimeSlot() {
 		const firstAvailTimeKey = this.getFirstAvailableTimeKey();
@@ -481,7 +478,7 @@ class TimeSelectorElement extends React.PureComponent {
 		}
 	}
 	render() {
-		if (!this.props.booking.get('selectedDate')) {
+		if (!this.props.booking?.selectedDate) {
 			return null;
 		}
 		return (

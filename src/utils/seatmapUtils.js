@@ -1,14 +1,10 @@
-import { fromJS, List, Map } from 'immutable';
+import groupBy from 'lodash.groupby';
 import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
 import {
 	getAvailableInventory,
 	getClientCurrency,
 	getTour,
 } from './pricingUtils';
-import AMBookingDetails from 'Models/AMBooking/bookingDetails';
-import AMBookable from 'Models/AMBooking/bookable';
-import AMPeopleProfile from 'Models/AMBooking/peopleProfile';
-import AMPersonProfile from 'Models/AMBooking/personProfile';
 import { getAMGroupProfile } from './bookingUtils';
 import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
 import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
@@ -21,34 +17,27 @@ export const getAMPeopleProfile = ({ groupSize, seatMapInfo }) => {
 	const type =
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
-	const personProfiles = new List([
-		new AMPersonProfile(
-			fromJS({
-				type: 'ADULT',
-				people: seatMapInfo.size,
-				prices: seatMapInfo ? seatMapInfo.map(x => x.price) : null,
-			}),
-		),
-	]);
-	return new AMPeopleProfile(
-		fromJS({
-			type,
-			personProfiles,
-			groupProfile,
-		}),
-	);
+	const personProfiles = [
+		{
+			type: 'ADULT',
+			people: seatMapInfo.length,
+			prices: seatMapInfo ? seatMapInfo.map(x => x.price) : null,
+		},
+	];
+	return {
+		type,
+		personProfiles,
+		groupProfile,
+	};
 };
 
 export const getBookables = seatMapInfo => {
 	if (seatMapInfo) {
-		return seatMapInfo.map(
-			seatInfo =>
-				new AMBookable({
-					bookableId: seatInfo.id,
-					count: 1,
-					unitPrice: seatInfo.price,
-				}),
-		);
+		return seatMapInfo.map(seatInfo => ({
+			bookableId: seatInfo.id,
+			count: 1,
+			unitPrice: seatInfo.price,
+		}));
 	}
 	return null;
 };
@@ -70,12 +59,12 @@ export const getSeatmapBookingDetails = ({
 		itineraryComment,
 	} = booking;
 	const appliedPromoCode =
-		applyingPromo && promoObject && promoObject.get('isApplied')
-			? promoObject.get('appliedPromoCode')
+		applyingPromo && promoObject && promoObject?.isApplied
+			? promoObject?.appliedPromoCode
 			: null;
 	const couponCode =
 		applyingPromo && promoObject
-			? promoObject.get('promoCode')
+			? promoObject?.promoCode
 			: appliedPromoCode;
 	const peopleProfile = getAMPeopleProfile({
 		groupSize,
@@ -86,22 +75,19 @@ export const getSeatmapBookingDetails = ({
 		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
 		pricing,
 	);
-	const calipsoPriceProfileHid = inventory.getIn([
-		'finalPriceProfile',
-		'hid',
-	]);
-	const filteredTour = pricing
-		.get('tours')
-		.filter(tour => tour.get('id') === selectedTourId);
-	const tourHid = filteredTour.getIn([0, 'hid']);
+	const calipsoPriceProfileHid = inventory?.finalPriceProfile?.hid;
+	const filteredTour = pricing?.tours.filter(
+		tour => tour?.id === selectedTourId,
+	);
+	const tourHid = filteredTour?.[0]?.hid;
 	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const bookables = getBookables(seatMapInfo);
-	const clientLanguage = booking.get('language');
+	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
-	const billableValue = booking.getIn(['breakup', 'billablePrice', 'value']);
+	const billableValue = booking?.breakup?.billablePrice?.value;
 
-	return new AMBookingDetails({
+	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: selectedTime,
@@ -119,7 +105,7 @@ export const getSeatmapBookingDetails = ({
 		clientTimezone,
 		billableValue,
 		itineraryComment,
-	});
+	};
 };
 
 export const getNetPricePayable = ({
@@ -148,21 +134,23 @@ export const getNetPricePayable = ({
  */
 export const getPricesWithSelections = booking => {
 	const { seatMapInfo } = booking;
-	let pricesWithSelections = new List();
-
-	seatMapInfo
-		.groupBy(x => new Map({ price: x.price, seatSection: x.seatSection }))
-		.forEach((seatInfos, map) => {
-			pricesWithSelections = pricesWithSelections.push({
-				number: seatInfos.size,
-				type: `${map.get('seatSection')} ${
-					seatInfos.size > 1 ? 'seats' : 'seat'
+	let pricesWithSelections = [];
+	const groupedSelectionSeats = groupBy(seatMapInfo, 'seatSection');
+	Object.keys(groupedSelectionSeats).forEach(selection => {
+		const selectionMapInfo = groupedSelectionSeats[selection];
+		const groupedPriceSelection = groupBy(selectionMapInfo, 'price');
+		Object.values(groupedPriceSelection).forEach(section => {
+			pricesWithSelections.push({
+				number: section.length,
+				type: `${section?.[0]?.seatSection} ${
+					section.length > 1 ? 'seats' : 'seat'
 				}`,
-				price: map.get('price'),
-				originalPrice: map.get('price'),
+				price: section?.[0]?.price,
+				originalPrice: section?.[0]?.price,
 			});
 		});
-	return pricesWithSelections.toArray();
+	});
+	return pricesWithSelections;
 };
 
 export const getSlotDescription = (booking, pricing) => {
@@ -170,14 +158,14 @@ export const getSlotDescription = (booking, pricing) => {
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
 	const date = format(dateTime, 'd mmm, dddd');
 	const time = format(dateTime, 'h:MM tt');
-	const tourId = booking.get('selectedTourId');
+	const tourId = booking?.selectedTourId;
 
 	// Handle case of embedded seatmaps - no tour is selected.
 	if (!tourId) {
 		return time ? `${date}, ${time}` : `${date}`;
 	}
 	const tour = getTour(pricing, tourId);
-	const inventoryType = tour.get('inventoryType');
+	const inventoryType = tour?.inventoryType;
 	const isFixedStart =
 		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
@@ -188,17 +176,17 @@ export const getSlotDescription = (booking, pricing) => {
 export const getTicketDescription = booking => {
 	const { seatMapInfo } = booking;
 	let seatsList = '';
-	seatMapInfo
-		.groupBy(x => x.seatSection)
-		.forEach((seatInfos, seatSection) => {
-			seatsList = seatsList.concat(
-				capitalizeFirstLetter(seatSection),
-				seatInfos
-					.map(x => ''.concat(' ', x.seatRow, x.seatNumber))
-					.join(','),
-				'   ',
-			);
-		});
+	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
+	Object.keys(groupedSeatSelections).forEach(seatSection => {
+		const seatInfos = groupedSeatSelections[seatSection];
+		seatsList = seatsList.concat(
+			capitalizeFirstLetter(seatSection),
+			seatInfos
+				.map(x => ''.concat(' ', x.seatRow, x.seatNumber))
+				.join(','),
+			'   ',
+		);
+	});
 
 	return `${seatsList}`;
 };
@@ -209,7 +197,7 @@ export const getTicketDescription = booking => {
  */
 export const getPeopleDescription = booking => {
 	const { seatMapInfo } = booking;
-	const numPeople = seatMapInfo.size;
+	const numPeople = seatMapInfo.length;
 	return `${numPeople} ${numPeople > 1 ? 'Adults' : 'Adult'}`;
 };
 
@@ -219,32 +207,29 @@ export const filterSeatMapBySlot = ({
 	time,
 	tourId,
 }) => {
-	if (availableSeatsMap && availableSeatsMap.has(date)) {
-		const seatMapData = availableSeatsMap.getIn([date, 'data']);
+	if (availableSeatsMap && availableSeatsMap?.[date]) {
+		const seatMapData = availableSeatsMap?.[date]?.data;
 		return seatMapData.filter(item => {
-			const hasAvailableSeats = item.get('availableSeats')
-				? item.get('availableSeats').size
+			const hasAvailableSeats = item?.availableSeats
+				? item?.availableSeats.length
 				: false;
 			if (time) {
 				return (
 					hasAvailableSeats &&
-					item.get('tourId') === tourId &&
-					item.get('startTime') === time
+					item?.tourId === tourId &&
+					item?.startTime === time
 				);
 			}
-			return hasAvailableSeats && item.get('tourId') === tourId;
+			return hasAvailableSeats && item?.tourId === tourId;
 		});
 	}
-	return new List();
+	return [];
 };
 
 export const getAvailableTourId = ({ time, date }, pricing) => {
-	return pricing
-		.get('inventoryList')
-		.filter(x => x.get('startDate') === date)
-		.filter(x => x.get('startTime') === time)
-		.first()
-		.get('tourId');
+	return pricing?.inventoryList
+		.filter(x => x?.startDate === date)
+		.filter(x => x?.startTime === time)?.[0]?.tourId;
 };
 
 export const getSeatDetails = ({
@@ -259,17 +244,17 @@ export const getSeatDetails = ({
 		date,
 		time,
 		tourId,
-	}).first();
+	})?.[0];
 	if (!filteredSeats) {
 		return '';
 	}
-	const availableSeats = filteredSeats.get('availableSeats');
-	const groupedRows = availableSeats.groupBy(x => x.get('rowName'));
+	const availableSeats = filteredSeats?.availableSeats;
+	const groupedRows = groupBy(availableSeats, 'rowName');
 	let index = 0;
 	const validRow = groupedRows.find(items => {
 		const { beginIndex, maxCount } = getMaxSubarrayIncreasingByN(
 			1,
-			items.map(item => item.get('rowNumber')),
+			items.map(item => item?.rowNumber),
 		);
 		if (maxCount >= nPeople) {
 			index = beginIndex;
@@ -280,12 +265,12 @@ export const getSeatDetails = ({
 	if (validRow) {
 		return validRow
 			.slice(index, index + nPeople)
-			.map(item => item.get('code'))
+			.map(item => item?.code)
 			.join();
 	}
 	return availableSeats
-		.slice(0, Math.min(nPeople, availableSeats.size))
-		.map(item => item.get('code'))
+		.slice(0, Math.min(nPeople, availableSeats.length))
+		.map(item => item?.code)
 		.join();
 };
 
@@ -298,11 +283,14 @@ export const getStructuredSelectedSeats = seatsInfo => {
 };
 
 export const getGroupedSelectedSeats = seatsInfo => {
-	let groupedSelectedSeats = new Map({});
+	let groupedSelectedSeats = {};
 	seatsInfo.forEach(seat => {
-		groupedSelectedSeats = groupedSelectedSeats.set(seat, 1);
+		groupedSelectedSeats = {
+			...groupedSelectedSeats,
+			[seat]: 1,
+		};
 	});
-	return groupedSelectedSeats.toJS();
+	return groupedSelectedSeats;
 };
 
 export const getSeatSelectionInfo = seatsSelected => {
@@ -342,9 +330,9 @@ export const getSeatSelectionValidationData = validationData => {
 };
 
 export const getOrderedSeatSelection = (seats, validationData) => {
-	if (!validationData || (validationData && validationData.size === 0))
+	if (!validationData || (validationData && validationData.length === 0))
 		return seats;
-	const invalidSeats = Object.keys(validationData.toJS());
+	const invalidSeats = Object.keys(validationData);
 	seats.sort((x, y) => {
 		if (invalidSeats.includes(x.id) && invalidSeats.includes(y.id)) {
 			return 0;

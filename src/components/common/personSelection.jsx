@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Map } from 'immutable';
 import 'Utils/gen';
 
 export default class PersonSelection extends React.Component {
@@ -16,13 +15,14 @@ export default class PersonSelection extends React.Component {
 	};
 
 	getTotalSelections() {
-		return this.props.selectionMap
-			.valueSeq()
-			.reduce((people, total) => total + people);
+		const { selectionMap } = this.props;
+		return Object.values(selectionMap).reduce(
+			(people, total) => total + people,
+		);
 	}
 
 	getMinNumber() {
-		if (this.props.finalProfilePersons.size > 1) {
+		if (this.props.finalProfilePersons.length > 1) {
 			return 0;
 		}
 		return 1;
@@ -33,20 +33,23 @@ export default class PersonSelection extends React.Component {
 	}
 
 	getOriginalPriceMap() {
-		let priceMap = new Map();
+		let priceMap = {};
 		this.props.originalProfilePersons.map(profileType => {
 			const { type, price } = profileType;
-			return (priceMap = priceMap.set(type.toUpperCase(), price));
+			return (priceMap = {
+				...priceMap,
+				[type.toUpperCase()]: price,
+			});
 		});
 		return priceMap;
 	}
 
 	handleSelectionChange = (personType, val) => {
 		const { onPersonSelectionChange, selectionMap } = this.props;
-		const updatedSelectionMap = selectionMap.set(
-			personType.toUpperCase(),
-			val,
-		);
+		const updatedSelectionMap = {
+			...selectionMap,
+			[personType.toUpperCase()]: val,
+		};
 		onPersonSelectionChange(updatedSelectionMap);
 	};
 }

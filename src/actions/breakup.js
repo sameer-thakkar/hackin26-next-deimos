@@ -1,4 +1,3 @@
-import { fromJS } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
 export const fetchingBreakup = ({ id, promoCode }) => ({
@@ -14,7 +13,7 @@ export const fetchedBreakup = ({
 }) => ({
 	id: String(id),
 	couponCode,
-	breakup: fromJS(json),
+	breakup: json,
 	selectedVariantId,
 	type: ActionTypes.FETCHED_BREAKUP,
 });

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { BOOKING_STATUS } from 'Constants/constants';
 
 export default Component =>
-	class WithRedirectChecker extends React.Component {
+	(class WithRedirectChecker extends React.Component {
 		static propTypes = {
 			booking: PropTypes.object,
 			router: PropTypes.object,
@@ -50,4 +50,4 @@ export default Component =>
 		render() {
 			return <Component {...this.props} />;
 		}
-	};
+	});

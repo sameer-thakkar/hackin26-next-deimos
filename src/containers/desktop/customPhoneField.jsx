@@ -59,7 +59,7 @@ class CustomPhoneField extends React.Component {
 	componentDidMount() {
 		const { userGeoLocation, requestUserGeoLocation, field } = this.props;
 		const { value } = this.state;
-		const phoneNumber = field ? field.get('value') : '';
+		const phoneNumber = field ? field?.value : '';
 		if (value || phoneNumber) {
 			this.handlePhoneFieldClick();
 			this.onFocus();
@@ -67,7 +67,7 @@ class CustomPhoneField extends React.Component {
 				value: phoneNumber,
 			});
 		}
-		if (!(userGeoLocation && userGeoLocation.get('userCountryCode'))) {
+		if (!(userGeoLocation && userGeoLocation?.userCountryCode)) {
 			requestUserGeoLocation();
 		} else {
 			this.setState({
@@ -79,8 +79,8 @@ class CustomPhoneField extends React.Component {
 	componentWillReceiveProps(nextProps) {
 		const { field: oldField } = this.props;
 		const { field: newField } = nextProps;
-		if (oldField.get('value') !== newField.get('value')) {
-			this.setState({ value: newField.get('value') });
+		if (oldField?.value !== newField?.value) {
+			this.setState({ value: newField?.value });
 		}
 	}
 
@@ -109,10 +109,18 @@ class CustomPhoneField extends React.Component {
 				showTelephoneInputComponent: true,
 				currentDialCode: `+${countryDialCode}`,
 			});
-			const newUserField = userFields.setIn(
-				[0, 2, 'countryDialCode'],
-				`+${countryDialCode}`,
-			);
+			const newUserField = {
+				...userFields,
+
+				[0]: {
+					...userFields[0],
+
+					[2]: {
+						...userFields[0][2],
+						countryDialCode: `+${countryDialCode}`,
+					},
+				},
+			};
 			onUserDetailsChange(id, newUserField);
 			setUserAttributes({
 				phoneCountryName: selectedCountry.name,

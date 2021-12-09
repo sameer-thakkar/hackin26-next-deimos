@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { fromJS } from 'immutable';
 import { connect } from 'react-redux';
 
 /* Utilities */
@@ -22,7 +21,7 @@ class SmartLook extends React.Component {
 			userTraits.email &&
 			userTraits.userId
 		) {
-			window.smartlook.identify(userTraits.userId, {
+			window?.smartlook?.identify(userTraits.userId, {
 				displayName: userTraits.name,
 				email: userTraits.email,
 				userTraits,
@@ -58,18 +57,17 @@ class SmartLook extends React.Component {
 			return;
 		}
 		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
+		if (isBot || cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC) {
 			return;
 		}
-		const updatedHsid = hsid || cookies.get(COOKIE.SANDBOX_ID);
+		const updatedHsid = hsid || cookies?.[COOKIE]?.SANDBOX_ID;
 		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
 		if (updatedHsid) {
 			this.abTestingVariant =
 				this.abTestingVariant ||
-				getABTestingVariant(
-					experimentName,
-					fromJS({ [COOKIE.SANDBOX_ID]: updatedHsid }),
-				);
+				getABTestingVariant(experimentName, {
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				});
 			// Only proceed if A/B variant allows
 			if (this.abTestingVariant === 'LOAD') {
 				this.initialize();

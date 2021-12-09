@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { setBookingPeople } from 'Actions/booking';
 import {
@@ -389,7 +388,10 @@ class PersonSelectionElements extends React.Component {
 			pricing,
 			groupSize,
 		} = this.props;
-		const updatedSelectionMap = selectionMap.set(type.toUpperCase(), value);
+		const updatedSelectionMap = {
+		    ...selectionMap,
+		    [type.toUpperCase()]: value
+		};
 		this.sendAnalyticsEvent(updatedSelectionMap);
 		onPeopleChange({
 			id,
@@ -402,7 +404,7 @@ class PersonSelectionElements extends React.Component {
 		const { finalProfilePersons, selectionMap } = this.props;
 		return finalProfilePersons.reduce((sum, profile) => {
 			const { type, price } = profile;
-			return sum + selectionMap.get(type) * price;
+			return sum + selectionMap?.[type] * price;
 		}, 0.0);
 	};
 
@@ -420,7 +422,7 @@ class PersonSelectionElements extends React.Component {
 			date: selectedDate,
 			time: selectedTime,
 			tourId: selectedTourId,
-			paxSelected: selectionMap.toJS(),
+			paxSelected: selectionMap,
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: tourFlowType,
@@ -443,7 +445,7 @@ class PersonSelectionElements extends React.Component {
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 
 		const { maxPax: maxNumber } = getMinMaxPax(inventory, pricing, cookies);
-		let minNumber = finalProfilePersons.size > 1 ? 0 : 1;
+		let minNumber = finalProfilePersons.length > 1 ? 0 : 1;
 
 		if (isBroadwayShowfromBookingUtils(bookingId)) {
 			minNumber = 2;
@@ -457,8 +459,8 @@ class PersonSelectionElements extends React.Component {
 			ageTo,
 			description,
 		} = profile;
-		const { price: originalPrice } = originalProfilePersons.get(i);
-		let selectionCount = selectionMap.get(type) || minNumber;
+		const { price: originalPrice } = originalProfilePersons?.[i];
+		let selectionCount = selectionMap?.[type] || minNumber;
 
 		if (selectionCount === 1 && isBroadwayShow) {
 			selectionCount = 2;
@@ -532,38 +534,34 @@ const mapStateToProps = (state, ownProps) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
-	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityCode = state?.city?.currentCityCode;
 	const product = getProduct(state, String(id));
 	const booking = getBooking(state, String(id));
 	const pricing = getPricing(state, String(id));
 	const breakup = getBreakup(state, String(id));
 	const inventory = getSelectedInventory(pricing, booking);
-	const selectionMap = booking.get('selectionMap') || new Map();
-	const groupSize = booking.get('groupSize') || 0;
-	const originalPriceProfileId = inventory.get('originalPriceProfileId');
+	const selectionMap = booking?.selectionMap || {};
+	const groupSize = booking?.groupSize || 0;
+	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
-	const finalProfilePersons = priceProfile?.get('persons');
-	const originalProfilePersons = pricing.getIn([
-		'priceProfileMap',
-		String(originalPriceProfileId),
-		'persons',
-	]);
+	const finalProfilePersons = priceProfile?.persons;
+	const originalProfilePersons = pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
 
 	return {
 		id,
 		location,
-		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
+		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		product,
 		inventory,
 		breakup,
-		pricing: state.getIn(['pricingStore', 'byProductId', String(id)]),
+		pricing: state?.pricingStore?.byProductId?.[String(id)],
 		booking: getBooking(state, String(id)),
 		selectionMap,
 		finalProfilePersons,
 		originalProfilePersons,
 		groupSize,
-		currency: product.get('currency'),
+		currency: product?.currency,
 	};
 };
 

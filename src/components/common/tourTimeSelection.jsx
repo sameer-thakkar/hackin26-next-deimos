@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
 class TourTimeSelection extends React.Component {
@@ -19,7 +18,7 @@ class TourTimeSelection extends React.Component {
 	state = {
 		highlightedTourId: 0,
 		clickedTourId: 0,
-		seatmapData: new List(),
+		seatmapData: [],
 	};
 
 	componentWillReceiveProps(nextProps) {
@@ -27,7 +26,7 @@ class TourTimeSelection extends React.Component {
 			this.setState({
 				highlightedTourId: 0,
 				clickedTourId: 0,
-				seatmapData: new List(),
+				seatmapData: [],
 			});
 		}
 	}

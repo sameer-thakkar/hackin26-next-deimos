@@ -8,11 +8,11 @@ import { strings } from 'Constants/strings';
 const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 	const { tourGroupIds } = wishlist;
 	const label =
-		tourGroupIds.size === 1
+		tourGroupIds.length === 1
 			? strings.LISTING_SINGULAR
 			: strings.LISTING_PLURAL;
 	return (
-		<Link prefetch={false} as={linkTo} href={linkHref}>
+	    <Link prefetch={false} as={linkTo} href={linkHref}>
 			<a>
 				<div className='wishlist-card-container'>
 					<div className='content-container'>
@@ -29,7 +29,7 @@ const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 						<div className='text-container'>
 							{wishlist ? (
 								<p className='block core-text text-title'>
-									{wishlist.get('title')}
+									{wishlist?.title}
 								</p>
 							) : (
 								<LineLoader
@@ -41,7 +41,7 @@ const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 								<p className='block core-text text-listing'>
 									{strings.formatString(
 										label,
-										wishlist.get('tourGroupIds').size,
+										wishlist?.tourGroupIds.length,
 									)}
 								</p>
 							) : (

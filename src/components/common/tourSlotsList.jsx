@@ -40,7 +40,7 @@ class TourSlotsList extends React.PureComponent {
 		} = props;
 		const { inventoryList, tours } = pricing;
 		const toursWithSlotsProps = tours.map(tour => {
-			const tourId = tour.get('id');
+			const tourId = tour?.id;
 			const times = getDistinctTimes(inventoryList, {
 				date,
 				tourId,
@@ -58,10 +58,10 @@ class TourSlotsList extends React.PureComponent {
 					return priceTag;
 				});
 			let scheduleInfo = '';
-			if (times.size > 0) {
+			if (times.length > 0) {
 				const selectedTourId = tourId;
 				const selectedDate = date;
-				const selectedTime = times.get(0); // for schedule info to get the end time
+				const selectedTime = times?.[0]; // for schedule info to get the end time
 				scheduleInfo = getScheduleInfo(
 					{ selectedDate, selectedTime, selectedTourId },
 					pricing,
@@ -73,7 +73,7 @@ class TourSlotsList extends React.PureComponent {
 				scheduleInfo,
 				filteredTime,
 				timeSlots,
-				showTour: tours.size > 1,
+				showTour: tours.length > 1,
 				onSlotChange,
 				showScheduleInfo,
 				isHighlighted: tourId === highlightedTourId,
@@ -83,7 +83,7 @@ class TourSlotsList extends React.PureComponent {
 		return toursWithSlotsProps.sort((a, b) => {
 			const getMinPriceForTourSlots = tourSlots =>
 				tourSlots.timeSlots
-					.map(timeSlot => timeSlot.get('priceTag').get('price'))
+					.map(timeSlot => timeSlot?.priceTag?.price)
 					.reduce(
 						(minPrice, curPrice) =>
 							minPrice > curPrice ? curPrice : minPrice,
@@ -92,16 +92,16 @@ class TourSlotsList extends React.PureComponent {
 
 			if (
 				a.timeSlots
-					.map(timeSlot => timeSlot.get('time'))
+					.map(timeSlot => timeSlot?.time)
 					.filter(time => !filteredTime || filteredTime === time)
-					.size === 0
+					.length === 0
 			) {
 				return 1;
 			} else if (
 				b.timeSlots
-					.map(timeSlot => timeSlot.get('time'))
+					.map(timeSlot => timeSlot?.time)
 					.filter(time => !filteredTime || filteredTime === time)
-					.size === 0
+					.length === 0
 			) {
 				return -1;
 			}

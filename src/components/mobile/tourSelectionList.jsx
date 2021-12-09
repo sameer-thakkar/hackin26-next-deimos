@@ -94,16 +94,16 @@ class TourSelectionList extends React.Component {
 				nextAvailable,
 				nextAvailableJsDate,
 			}) => {
-				const tour = tourMap.getIn([String(tourId), 0]);
-				const variantId = tour?.get('variantId');
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
 				let inventory =
 					isAvailable && !isDiscountedFutureProduct
-						? inventoryMap.getIn([selectedDate, tourId, 0])
+						? inventoryMap?.[selectedDate]?.[tourId]?.[0]
 						: {};
 				if (isDiscountedFutureProduct) {
 					inventoryMap.forEach(inv => {
-						if (inv.has(tourId)) {
-							inventory = inv.getIn([tourId, 0]);
+						if (inv?.[tourId]) {
+							inventory = inv?.[tourId]?.[0];
 							return false;
 						}
 						return true;

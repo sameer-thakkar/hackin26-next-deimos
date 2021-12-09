@@ -34,7 +34,7 @@ const DescriptorsWrapper = styled.div`
 const ProductPageDescriptors = ({ product, cookies }) => {
 	const descriptors = getDescriptorList(product, cookies).filter(x => x);
 
-	const descriptorsLength = descriptors.size;
+	const descriptorsLength = descriptors.length;
 	return (
 		<DescriptorsWrapper useGridLayout={descriptorsLength > 3}>
 			{descriptors.map(item => (

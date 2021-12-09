@@ -156,7 +156,7 @@ class TimerBanner extends React.Component {
 			return null;
 		}
 		return (
-			<div
+		    <div
 				className={`timer-banner ${
 					getNodeFromClassName('booking-flow-header')
 						? 'booking-flow-banner'
@@ -191,7 +191,7 @@ class TimerBanner extends React.Component {
 			return null;
 		}
 		return (
-			<div
+		    <div
 				className={`timer-banner with-gradient ${
 					getNodeFromClassName('booking-flow-header')
 						? 'booking-flow-banner'

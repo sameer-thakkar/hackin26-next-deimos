@@ -19,7 +19,6 @@ const TourDetailsWrapper = styled.div`
 	padding-bottom: 6.8rem;
 	margin-bottom: 4.4rem;
 	scroll-margin-top: 8rem;
-
 	&:last-child {
 		border-bottom: none;
 		margin-bottom: 0;
@@ -63,7 +62,6 @@ const TitleText = styled.div`
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${colors.GREY['44']};
-
 		@media (max-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 		}
@@ -78,8 +76,8 @@ const TourDetailsSelection = ({ id, tourId, pricing, index }) => {
 		inventoryMapByTourDate,
 		tourMap,
 	} = pricing;
-	const tour = tourMap?.getIn([String(tourId), 0]);
-	const isSingleDate = sortedInventoryDatesByTour.get(tourId)?.length === 1;
+	const tour = tourMap?.[String(tourId)]?.[0];
+	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,

@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Map } from 'immutable';
 import Cookies from 'nookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -61,7 +60,7 @@ class CurrencySelectorElements extends React.PureComponent {
 		}
 		currencyCodesList.unshift(geolocationCurrency);
 		return currencyCodesList.map((currencyCode, key) => {
-			const currency = currenciesMap.get(currencyCode);
+			const currency = currenciesMap?.[currencyCode];
 			if (!currency) return null;
 			const { code, currencyName, localSymbol } = currency;
 			const symbolString =
@@ -101,7 +100,7 @@ class CurrencySelectorElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, _ownProps) => {
-	const currenciesMap = getCurrenciesMap(state) || new Map();
+	const currenciesMap = getCurrenciesMap(state) || {};
 	return {
 		currenciesMap,
 		currencyCode: getCurrentCurrency(state),

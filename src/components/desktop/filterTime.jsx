@@ -96,8 +96,8 @@ class FilterTime extends React.Component {
 		const { pricing, date } = nextProps;
 		const { inventoryList } = pricing;
 		const allTimes = getDistinctTimes(inventoryList, { date });
-		if (allTimes.size >= 1) {
-			this.onFilterTimeClick(allTimes.first());
+		if (allTimes.length >= 1) {
+			this.onFilterTimeClick(allTimes?.[0]);
 		}
 	};
 
@@ -105,8 +105,8 @@ class FilterTime extends React.Component {
 		const { pricing, date } = nextProps;
 		const { inventoryList } = pricing;
 		const allTimes = getDistinctTimes(inventoryList, { date });
-		if (allTimes.size === 1) {
-			this.onFilterTimeClick(allTimes.first());
+		if (allTimes.length === 1) {
+			this.onFilterTimeClick(allTimes?.[0]);
 		}
 	};
 
@@ -131,7 +131,7 @@ class FilterTime extends React.Component {
 			<div className='filter-time-wrapper'>
 				<div className='filter-time-list-wrapper'>
 					<HorizontalScroll {...settings}>
-						{this.getFilterTimes(allTimes).toArray()}
+						{this.getFilterTimes(allTimes)}
 					</HorizontalScroll>
 				</div>
 			</div>

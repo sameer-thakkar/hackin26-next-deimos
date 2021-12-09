@@ -10,14 +10,14 @@ export default class TourSlotsList extends TourSlotsListBase {
 			const { id } = tour;
 			const isHidden = clickedTourId && id !== clickedTourId;
 			return (
-				<div
+			    <div
 					className={`tour-slots-outer-wrapper ${
 						isHidden ? 'hidden' : ''
 					}`}
 					key={index}
 					onMouseLeave={() => this.props.onTourHover(0)}
 					onMouseEnter={time =>
-						this.props.onTourHover(tour.get('id'), time)
+						this.props.onTourHover(tour?.id, time)
 					}
 				>
 					<TourSlotsComponent {...tourSlotsProps} />

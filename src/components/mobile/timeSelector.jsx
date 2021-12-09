@@ -76,7 +76,7 @@ class TimeSelector extends React.Component {
 			}
 		} else {
 			const selectedTime =
-				timeSlots.size >= 1 ? timeSlots.first() : filteredTime;
+				timeSlots.length >= 1 ? timeSlots?.[0] : filteredTime;
 			this.onTimeSlotChange(selectedTime);
 		}
 		if (filteredTime && this.timeBubbles[filteredTime]) {

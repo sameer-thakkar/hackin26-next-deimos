@@ -35,10 +35,13 @@ class DateFilter extends React.Component {
 	onDateClick = date => {
 		const dateString = format(date, 'yyyy-mm-dd');
 		const { filterDates, onChange } = this.props;
-		const newFilterDates = filterDates.has(dateString)
-			? filterDates.delete(dateString)
-			: filterDates.add(dateString);
-		onChange(newFilterDates);
+		if(filterDates.indexOf(dateString) !== -1)
+			 filterDates.splice(filterDates.indexOf(dateString), 1)
+		else{
+			filterDates.push(dateString);
+		}
+
+		onChange(filterDates);
 	};
 
 	onPrevMonthClick = () => {

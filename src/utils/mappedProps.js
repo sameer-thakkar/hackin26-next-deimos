@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import {
 	applyPromoCode,
 	resetBookingStore,
@@ -72,8 +71,6 @@ import { fetchPricing } from 'Thunks/pricing';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { checkApplePayAvailability } from 'Thunks/applePay';
-import { fetchCities } from 'Thunks/city';
-import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
@@ -94,22 +91,13 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	preMountDispatch(id) {
 		dispatch(resetBookingStore({ id }));
 	},
-	onBookingFlowMount(id) {
-		dispatch(fetchCities());
-		dispatch(resetBookingStore({ id }));
-		dispatch(changePage(PAGE_TYPE.BOOKING));
-		dispatch(setBookingLang({ id, lang: ownProps.router.query.lang }));
-		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
-		dispatch(fetchUserGeoLocation());
-		dispatch(fetchPricing({ productId: id }));
-	},
 	onMountDispatch(id, stage, currentCity) {
 		dispatch(changePage(PAGE_TYPE.BOOKING));
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchPricing({ productId: id }));
 		dispatch(
 			fetchProductList({
-				cityCode: currentCity.get('cityCode'),
+				cityCode: currentCity?.cityCode,
 				params: `sort-type=${SORT_TYPE.TRENDING}`,
 			}),
 		);
@@ -253,26 +241,21 @@ export const mapStateToProps = (state, ownProps) => {
 	);
 	const params = ownProps.router.query;
 	const booking = getBooking(state, id);
-	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityCode = state?.city?.currentCityCode;
 	const currentCityPhoneNumber = getCurrentCity(state)
-		? getCurrentCity(state).get('phoneNumber')
+		? getCurrentCity(state)?.phoneNumber
 		: HEADOUT_SUPPORT_LINE;
-	const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
+	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	const product = getProduct(state, id);
 	const citiesMap = getCitiesMap(state);
 	const pricing = getPricing(state, id);
-	const seatMap = state.hasIn(['seatMap', Number(id)])
-		? state.getIn(['seatMap', Number(id)])
+	const seatMap = state?.seatMap?.[Number(id)]
+		? state?.seatMap?.[Number(id)]
 		: null;
 	const trendingProductIds =
-		state.getIn([
-			'productList',
-			currentCityCode,
-			`sort-type=${SORT_TYPE.TRENDING}`,
-			'productIdList',
-		]) || new List();
-	const isApplePayAvailable = state.getIn(['applePayStore', 'isAvailable']);
-	const paymentCard = state.get('paymentCard');
+		state?.productList?.[currentCityCode]?.[`sort-type=${SORT_TYPE.TRENDING}`]?.productIdList || [];
+	const isApplePayAvailable = state?.applePayStore?.isAvailable;
+	const paymentCard = state?.paymentCard;
 	const isCardCheckRequired = getCardCheckFlag(state);
 	const hasAssociatedPaymentGateway = hasAssociatedPaymentGatewayfromStateUtils(
 		state,
@@ -288,19 +271,12 @@ export const mapStateToProps = (state, ownProps) => {
 	const paymentGatewayKey = getPaymentGatewayKey(state);
 	const paymentMethodsInfo = getPaymentMethodsInfo(state);
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
-	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
+	const seatSVG = state?.seatSVGs?.[String(id)]?.svg;
 	const user = getUser(state);
-	const currencies = state.get('currencies');
+	const currencies = state?.currencies;
 	const currencyCode =
 		getCurrentCurrency(state) ||
-		state.getIn([
-			'city',
-			'citiesMap',
-			currentCityCode,
-			'country',
-			'currency',
-			'code',
-		]);
+		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
 	const ticketMap = getTicketMap(state);
 	const isFetchingOrderStatusConfirmation = getIsFetchingOrderStatusConfirmation(
 		state,
@@ -313,7 +289,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const selectedSeatsValidationDetails = getSelectedSeatsValidationDetails(
 		state,
 	);
-	const productTags = getProductTags(state, id, booking).toJS();
+	const productTags = getProductTags(state, id, booking);
 	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
 		productTags,
 	);

@@ -25,7 +25,7 @@ class ProductPageDescriptors extends React.Component {
 					isMobile={true}
 				/>
 			));
-		if (descriptorList.size <= 0) {
+		if (descriptorList.length <= 0) {
 			return null;
 		}
 		const { collapsed } = this.state;
@@ -40,7 +40,7 @@ class ProductPageDescriptors extends React.Component {
 					this.descriptorList = self;
 				}}
 			>
-				{!collapsed || descriptorList.size <= 3
+				{!collapsed || descriptorList.length <= 3
 					? descriptorList
 					: descriptorList
 							.slice(0, 2)
@@ -50,7 +50,7 @@ class ProductPageDescriptors extends React.Component {
 									isMobile={true}
 									label={strings.formatString(
 										strings.PLUS_MORE,
-										descriptorList.size - 2,
+										descriptorList.length - 2,
 									)}
 									onClick={this.onMoreClick}
 									key='descriptor-more'

@@ -42,12 +42,6 @@ import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { injectReducers, withReducers } from 'Store/injectReducers';
-import { collectionsStore } from 'Reducers/collections';
-import { categoriesStore } from 'Reducers/categories';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 import {
 	fetchCategoriesByCityCode,
@@ -104,8 +98,6 @@ CityPage.getInitialProps = async ({
 	pathname,
 	localizedStrings,
 }) => {
-	injectReducers(store, reducers);
-
 	/* PrePush Server Functions */
 	const host = getHost(store.getState());
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
@@ -115,7 +107,7 @@ CityPage.getInitialProps = async ({
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
 
-	if (!citiesMap.get(cityCode)) {
+	if (!citiesMap?.[cityCode]) {
 		return renderError(res, 404);
 	}
 
@@ -124,9 +116,9 @@ CityPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
-	const correctLangUrl = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
-	const cityLatitude = citiesMap.getIn([cityCode, 'latitude']);
-	const cityLongitude = citiesMap.getIn([cityCode, 'longitude']);
+	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+	const cityLatitude = citiesMap?.[cityCode]?.latitude;
+	const cityLongitude = citiesMap?.[cityCode]?.longitude;
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
@@ -198,13 +190,4 @@ CityPage.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-	collectionsStore,
-	categoriesStore,
-};
-
-export default withReducers(CityPage, reducers);
+export default CityPage;

@@ -110,9 +110,7 @@ const BottomBarElements = ({
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
-		const hasSingleTour = isSingleTourProduct(
-			pricing.get('inventoryStructure'),
-		);
+		const hasSingleTour = isSingleTourProduct(pricing?.inventoryStructure);
 		if (isFlexStart) {
 			return null;
 		}
@@ -125,8 +123,7 @@ const BottomBarElements = ({
 			: localDateTime.format(`MMM D, LT [${timeZone}]`);
 	};
 
-	const getTourFromTourId = tourId =>
-		pricing.getIn(['tourMap', String(tourId), 0]);
+	const getTourFromTourId = tourId => pricing?.tourMap?.[String(tourId)]?.[0];
 
 	/**
 	 * Title displays:
@@ -139,14 +136,14 @@ const BottomBarElements = ({
 			return null;
 		}
 		if (
-			isSingleTourProduct(pricing.get('inventoryStructure')) &&
+			isSingleTourProduct(pricing?.inventoryStructure) &&
 			!isDiscountedFutureProduct
 		) {
 			return selectedDate && !instantCheckout
 				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
 		}
-		return getTourFromTourId(selectedTourId)?.get('variantName');
+		return getTourFromTourId(selectedTourId)?.variantName;
 	};
 
 	return (

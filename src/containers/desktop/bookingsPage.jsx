@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { fromJS } from 'immutable';
 import Router, { withRouter } from 'next/router';
 import { getCitiesMap, getOrderList } from 'Utils/stateUtils';
 import { PROFILE_PAGE_TAB, RESERVATION_TYPE } from 'Constants/constants';
@@ -25,7 +24,7 @@ const BookingsPageElements = ({
 
 	const activeTab =
 		RESERVATION_TYPE[router.query?.tab] || RESERVATION_TYPE.UPCOMING;
-	const totalOrders = orderList?.get('total') || 0;
+	const totalOrders = orderList?.total || 0;
 
 	const onClickOpenCard = itineraryId => {
 		const {
@@ -90,10 +89,10 @@ const BookingsPageElements = ({
 
 		const items = getSortedOrderList(orderList, activeTab);
 
-		return items?.size > 0
+		return items?.length > 0
 			? items.map(item => {
-					const itineraryId = item?.get('id');
-					const id = item?.get('productId');
+					const itineraryId = item?.id;
+					const id = item?.productId;
 
 					if (!itineraryId) return null;
 

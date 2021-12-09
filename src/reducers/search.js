@@ -1,7 +1,6 @@
-import { List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
-export const searchResults = (state = new Map({}), action) => {
+export const searchResults = (state = {}, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_SEARCH_RESULTS: {
 			const {
@@ -13,43 +12,66 @@ export const searchResults = (state = new Map({}), action) => {
 			} = action;
 			const type = !productOnly ? 'collections' : 'products';
 			if (nextPageUrl) {
-				return state
-					.mergeIn([query, cityCode], new Map({}))
-					.setIn(
-						[
-							query,
-							!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-							'results',
-							type,
-							'isFetching',
-						],
-						true,
-					);
+				return {
+					...state,
+					[query]: {
+						...state[query],
+						[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
+							...state[query][
+								!isWorldWideSearch && cityCode
+									? cityCode
+									: 'WORLD'
+							],
+							results: {
+								...state?.[query][
+									!isWorldWideSearch && cityCode
+										? cityCode
+										: 'WORLD'
+								]?.['results'],
+								[type]: {
+									...state?.[query]?.[
+										!isWorldWideSearch && cityCode
+											? cityCode
+											: 'WORLD'
+									]?.['results']?.[type],
+									isFetching: true,
+								},
+							},
+						},
+					},
+				};
 			}
-			const results = new Map({
-				products: new Map({ hits: new List() }),
-				collections: new Map({ hits: new List() }),
-			});
-			return state
-				.mergeDeepIn(
-					[
-						query,
-						!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-					],
-					new Map({
-						results,
-					}),
-				)
-				.setIn(
-					[
-						query,
-						!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-						'results',
-						type,
-						'isFetching',
-					],
-					true,
-				);
+			const results = {
+				products: { hits: [] },
+				collections: { hits: [] },
+			};
+			return {
+				...state,
+				[query]: {
+					...state[query],
+					[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
+						...state?.[query]?.[
+							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+						],
+						results: {
+							...state?.[query]?.[
+								!isWorldWideSearch && cityCode
+									? cityCode
+									: 'WORLD'
+							]?.['results'],
+							...results,
+							[type]: {
+								...state?.[query]?.[
+									!isWorldWideSearch && cityCode
+										? cityCode
+										: 'WORLD'
+								]?.['results']?.[type],
+								isFetching: true,
+							},
+						},
+					},
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_SEARCH_RESULTS: {
 			const {
@@ -64,52 +86,71 @@ export const searchResults = (state = new Map({}), action) => {
 				isWorldWideSearch,
 			} = action;
 			const fResults = (showMore
-				? state.getIn([
-						query,
-						!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-						'results',
-						productOnly ? 'products' : 'collections',
-						'hits',
-				  ]) || new List()
-				: new List()
-			).push(...results);
+				? state?.[query]?.[
+						!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+				  ]?.results?.[productOnly ? 'products' : 'collections']
+						?.hits || []
+				: []
+			).concat(results);
 			const finalNumHits =
 				(showMore
-					? state.getIn([
-							query,
-							!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-							'results',
-							productOnly ? 'products' : 'collections',
-							'nHits',
-					  ]) || 0
+					? state?.[query]?.[
+							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+					  ]?.results?.[productOnly ? 'products' : 'collections']
+							?.nHits || 0
 					: 0) + nHits;
-			const mockContainer = new Map({
+			const mockContainer = {
 				nHits: finalNumHits,
 				tHits,
 				nextPageUrl,
 				isFetching: false,
-			});
-			const resultsMap = mockContainer.set('hits', fResults);
+			};
+			const resultsMap = {
+				...mockContainer,
+				hits: fResults,
+			};
 			if (!productOnly) {
-				return state.setIn(
-					[
-						query,
-						!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-						'results',
-						'collections',
-					],
-					resultsMap,
-				);
+				return {
+					...state,
+					[query]: {
+						...state?.[query],
+						[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
+							...state?.[query]?.[
+								!isWorldWideSearch && cityCode
+									? cityCode
+									: 'WORLD'
+							],
+							results: {
+								...state?.[query]?.[
+									!isWorldWideSearch && cityCode
+										? cityCode
+										: 'WORLD'
+								]?.['results'],
+								collections: resultsMap,
+							},
+						},
+					},
+				};
 			}
-			return state.setIn(
-				[
-					query,
-					!isWorldWideSearch && cityCode ? cityCode : 'WORLD',
-					'results',
-					'products',
-				],
-				resultsMap,
-			);
+			return {
+				...state,
+				[query]: {
+					...state?.[query],
+					[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
+						...state?.[query]?.[
+							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+						],
+						results: {
+							...state?.[query]?.[
+								!isWorldWideSearch && cityCode
+									? cityCode
+									: 'WORLD'
+							]?.['results'],
+							products: resultsMap,
+						},
+					},
+				},
+			};
 		}
 		default:
 			return state;

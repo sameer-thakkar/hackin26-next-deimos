@@ -65,7 +65,7 @@ CitiesPage.getInitialProps = async ({
 
 	const discoverableCityCodes = getDiscoverableCityCodes(state);
 	const numberOfLiveCities =
-		discoverableCityCodes && discoverableCityCodes.size;
+		discoverableCityCodes && discoverableCityCodes.length;
 	return {
 		location,
 		lang,

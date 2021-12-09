@@ -1,5 +1,4 @@
 import Router from 'next/router';
-import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
@@ -141,7 +140,7 @@ export const toFixedWithPrecision = (num, precision) => {
 
 /* @deprecated */
 export const clone = obj => {
-	return fromJS(obj).toJS();
+	return obj;
 };
 
 export const sanitizeStore = () => {
@@ -154,15 +153,24 @@ export const sanitizeStore = () => {
 	write(`${STORE_ENTITY_TYPE.STORE_VERSION}`, STORE_JS_VERSION);
 };
 
-export const customMergeDeep = (a, b) => {
-	// both a and b are typed-immutable records and merge list is not supported in typed-immutable, hence doing this.
-	// https://github.com/typed-immutable/typed-immutable/issues/35#issuecomment-245569946
-	// TODO: We should try typescript for type safety.
-	const rawA = a.toJS();
-	const rawB = b.toJS();
-	const iA = fromJS(rawA);
-	const iB = fromJS(rawB);
-	return iA.mergeDeep(iB);
+export const isObject = item => {
+	return item && typeof item === 'object' && !Array.isArray(item);
+};
+
+export const customMergeDeep = (target, source) => {
+	let output = Object.assign({}, target);
+	if (isObject(target) && isObject(source)) {
+		Object.keys(source).forEach(key => {
+			if (isObject(source[key])) {
+				if (!(key in target))
+					Object.assign(output, { [key]: source[key] });
+				else output[key] = customMergeDeep(target[key], source[key]);
+			} else {
+				Object.assign(output, { [key]: source[key] });
+			}
+		});
+	}
+	return output;
 };
 
 export const getSanitizedCityName = cityName => {
@@ -207,15 +215,9 @@ export const hashCode = input => {
  * Combines dest with source with unique constraint
  * @param oldItems array or immutable list that contains the starting items(primitives)
  * @param newItems new array/List of items to be pushed
- * @returns {Immutable.List}
+ * @returns {Array}
  */
-export const combineUnique = (oldItems, newItems) => {
-	let combined = new List(oldItems);
-	for (const item of newItems) {
-		if (combined.indexOf(item) === -1) combined = combined.push(item);
-	}
-	return combined;
-};
+export const combineUnique = (oldItems = [], newItems) => [...oldItems, ...newItems];
 
 /**
  * @param start integer
@@ -258,11 +260,11 @@ export const getFirstOccurringDate = datesArray => {
 };
 
 export const ifIntersectionBetweenArraysExists = (a, b) => {
-	return [...new Set(a)].filter(x => new Set(b).has(x)).length > 0;
+	return [...new Set(a)].filter(x => new Set(b)?.[x]).length > 0;
 };
 
 export const removeSubArrayFromArray = (a, b) => {
-	return Array.from(new Set([...new Set(a)].filter(x => !new Set(b).has(x))));
+	return Array.from(new Set([...new Set(a)].filter(x => !new Set(b)?.[x])));
 };
 
 export const makeTwoDigit = number => `0${number}`.slice(-2);
@@ -291,7 +293,7 @@ export const getLeftForContainerInPixels = node =>
 		? node.getBoundingClientRect().left
 		: 0;
 
-export const takeOutKeys = obj => obj.keySeq().sort().toArray();
+export const takeOutKeys = obj => Object.keys(obj)?.sort();
 
 export const fromEntries = iterable =>
 	[...iterable].reduce(
@@ -369,6 +371,15 @@ export const checkIfClassNameExistsInList = (list = [], className) => {
 
 export const sortObjectAlphabetically = objIds =>
 	objIds.sort((a, b) => a.localeCompare(b));
+
+export const flatten = (obj) => {
+	let flattenArray =[];
+	for(const item in obj){
+		flattenArray.push(...obj[item]);
+	}
+	return flattenArray;
+}
+
 
 export function debounce(func, wait, immediate) {
 	let timeout;

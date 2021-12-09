@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import Link from 'next/link';
 import styled, { css } from 'styled-components';
 import ProductCardComp from 'Components/common/productCardComponent';
@@ -67,7 +66,6 @@ const GridWrapper = styled.div`
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List),
 		showMoreText: PropTypes.string,
 		showMoreLink: PropTypes.string,
 		className: PropTypes.string,
@@ -134,7 +132,7 @@ class ProductCardGrid extends React.PureComponent {
 				/>
 			));
 
-		if (productCardComps.size === 0) {
+		if (productCardComps.length === 0) {
 			productCardComps = [0, 1].map(i => (
 				<DummyProductCard key={i} position={i} />
 			));
@@ -174,7 +172,7 @@ class ProductCardGrid extends React.PureComponent {
 				>
 					{amp ? productCardAmp : productCardComps}
 				</GridWrapper>
-				{productCardComps.size > 1 ? viewAllLink : null}
+				{productCardComps.length > 1 ? viewAllLink : null}
 			</ListWrapper>
 		);
 	}

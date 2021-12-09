@@ -90,7 +90,7 @@ class BookingFlowHeaderElement extends React.Component {
 			return `//${host.replace('book.', 'www.')}`;
 		}
 		if (currentCityCode) {
-			return currentCity.getIn(['urlSlugs', getApiString(lang)]);
+			return currentCity?.urlSlugs?.[getApiString(lang)];
 		}
 		return '/';
 	};
@@ -153,8 +153,8 @@ class BookingFlowHeaderElement extends React.Component {
 								<ContainerItem>
 									<Link
 										prefetch={false}
-										href='/help'
-										target='_blank'
+										href={'/help'}
+										as={'/help'}
 										passHref
 									>
 										<a
@@ -164,6 +164,7 @@ class BookingFlowHeaderElement extends React.Component {
 														'Help Navbar Button Clicked',
 												})
 											}
+											target='_blank'
 										>
 											<HeaderElementSection>
 												<HelpIcon className='h-2.5 w-2 inline' />
@@ -225,10 +226,10 @@ const mapStateToProps = (state, ownProps) => {
 		currentCity: getCurrentCity(state),
 		lang,
 		currentCityPhoneNumber: getCurrentCity(state)
-			? getCurrentCity(state).get('phoneNumber')
+			? getCurrentCity(state)?.phoneNumber
 			: '+1 347-897-0100',
-		loginConfig: getDomainConfig(state, ['login']),
-		showHelpLink: getDomainConfig(state, ['showHelpLink']),
+		loginConfig: getDomainConfig(state)?.['login'],
+		showHelpLink: getDomainConfig(state)?.['showHelpLink'],
 	};
 };
 

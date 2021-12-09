@@ -1,5 +1,5 @@
 import Router from 'next/router';
-import { List, Map } from 'immutable';
+import groupBy from 'lodash.groupby';
 import { renderError } from 'Server/errors';
 import { getProduct } from 'Utils/stateUtils';
 import {
@@ -42,7 +42,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getMinMaxPax,
 } from 'Utils/pricingUtils';
-import { fromEntries, takeOutKeys } from 'Utils/gen';
+import { fromEntries, takeOutKeys, flatten } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -367,20 +367,20 @@ export const getMetaDescription = ({ store, params }) => {
 export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 	const { inventoryMap } = pricing;
-	const inventoryList = inventoryMap.get(selectedDate).get(tourId);
+	const inventoryList = inventoryMap?.[selectedDate]?.[tourId];
 	const inventory = getInventoryWithMinPrice(inventoryList);
-	return getListingPriceFromPriceProfile(inventory.get('finalPriceProfile'));
+	return getListingPriceFromPriceProfile(inventory?.finalPriceProfile);
 };
 
 export const getNextDatesAvailable = (id, pricing, selectedDate) => {
 	const { sortedInventoryDates, inventoryMap } = pricing;
-	let nextDatesAvailable = new List();
+	let nextDatesAvailable = [];
 	sortedInventoryDates.forEach(date => {
-		if (date > selectedDate && inventoryMap.hasIn([date, id])) {
-			const isAvailable = inventoryMap.getIn([date, id]).size > 0;
-			nextDatesAvailable = isAvailable
-				? nextDatesAvailable.push(date)
-				: nextDatesAvailable;
+		if (date > selectedDate && inventoryMap?.[date]?.[id]) {
+			const isAvailable = inventoryMap?.[date]?.[id].length > 0;
+			if (isAvailable) {
+				nextDatesAvailable.push(date);
+			}
 		}
 	});
 	return nextDatesAvailable;
@@ -392,13 +392,12 @@ export const getFirstAvailableTimeAcrossTours = (
 	selectedTime,
 ) => {
 	if (selectedTime === FLEXIBLE_START_TIME) {
-		return pricing
-			.getIn(['inventoryMapByDateTime', selectedDate])
-			.valueSeq()
-			.flatten(true)
-			.groupBy(inv => inv.get('startTime'))
-			.keySeq()
-			.get(0);
+		return Object.keys(
+			groupBy(
+				flatten(pricing?.inventoryMapByDateTime?.[selectedDate]),
+				'startTime',
+			),
+		)[0];
 	}
 	return selectedTime;
 };
@@ -411,21 +410,10 @@ export const getFirstAvailableTimeInTour = (
 ) => {
 	if (
 		selectedTime === FLEXIBLE_START_TIME &&
-		pricing.hasIn([
-			'inventoryMap',
-			selectedDate,
-			selectedTourId,
-			0,
-			'startTime',
-		])
+		pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]?.startTime
 	) {
-		return pricing.getIn([
-			'inventoryMap',
-			selectedDate,
-			selectedTourId,
-			0,
-			'startTime',
-		]);
+		return pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]
+			?.startTime;
 	}
 	return selectedTime;
 };
@@ -437,17 +425,18 @@ export const getFirstAvailableTimeInTourDate = (
 	selectedTime,
 ) =>
 	selectedTime === FLEXIBLE_START_TIME
-		? pricing
-				.getIn(['inventoryMapByTourDate', tourId])
-				?.get(selectedDate)
-				?.groupBy(inv => inv.get('startTime'))
-				.keySeq()
-				.get(0)
+		? Object.keys(
+				groupBy(
+					pricing?.inventoryMapByTourDate?.[tourId]?.[selectedDate],
+					'startTime',
+				),
+		  )?.[0]
 		: selectedTime;
 
 export const getDiscountedFuturesTours = tourMap =>
-	tourMap.filter(item => {
-		const tags = item?.get('0')?.get('tags');
+	Object.keys(tourMap).filter(tourId => {
+		const item = tourMap[tourId];
+		const tags = item?.[0]?.tags;
 		return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
 	});
 
@@ -457,7 +446,7 @@ export const getTourList = (pricing, selectedDate) => {
 	let availableKeys;
 	let unavailableKeys;
 	if (selectedDate) {
-		const datedInventory = inventoryMap.get(selectedDate);
+		const datedInventory = inventoryMap?.[selectedDate];
 		availableKeys = datedInventory ? takeOutKeys(datedInventory) : allKeys;
 		unavailableKeys = allKeys.filter(x => availableKeys.indexOf(x) === -1);
 	} else {
@@ -487,8 +476,8 @@ export const getTourList = (pricing, selectedDate) => {
 		);
 		let nextAvailable = '';
 		let nextAvailableJsDate;
-		if (nextDatesAvailable.size > 0) {
-			nextAvailable = nextDatesAvailable.first();
+		if (nextDatesAvailable.length > 0) {
+			nextAvailable = nextDatesAvailable?.[0];
 			nextAvailableJsDate = nextAvailable;
 			const dateTime = localDateToJsDate(nextAvailable);
 			nextAvailable = formatUsingMoment(dateTime, 'ddd, D MMM');
@@ -526,12 +515,12 @@ export const getSchedule = (tour, inventory) => {
 };
 
 export const isFlexiProduct = pricing => {
-	const tours = pricing.get('tours');
+	const tours = pricing?.tours;
 	return tours?.some(
 		tour =>
-			tour.get('inventoryType') ===
+			tour?.inventoryType ===
 				INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
-			tour.get('inventoryType') ===
+			tour?.inventoryType ===
 				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION,
 	);
 };
@@ -551,10 +540,10 @@ export const isFlexiProductByInventoryType = inventoryType =>
 	inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 	inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION;
 
-export const getInventoryType = tour => tour.get('inventoryType');
+export const getInventoryType = tour => tour?.inventoryType;
 
 export const isFlexiStart = tour => {
-	const inventoryType = tour.get('inventoryType');
+	const inventoryType = tour?.inventoryType;
 	return inventoryType.startsWith(INVENTORY_START_TYPE.FLEXIBLE_START);
 };
 
@@ -582,12 +571,13 @@ export const isFlexiTourInfo = tourMap => {
 	let isFlexiHetero = false;
 	let numberOfFlexiItems = 0;
 	let numberOfNonFlexiItems = 0;
-	tourMap.forEach(tour => {
-		const tags = tour.getIn([0, 'tags']);
+	Object.keys(tourMap).forEach(tourId => {
+		const tour = tourMap[tourId];
+		const tags = tour?.[0]?.tags;
 		const isDiscountedFutureProduct = tags?.includes(
 			PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
 		);
-		const inventoryType = tour.getIn([0, 'inventoryType']);
+		const inventoryType = tour?.[0]?.inventoryType;
 		if (
 			(inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION &&
 				!isDiscountedFutureProduct) ||
@@ -611,19 +601,22 @@ export const isFlexiTourInfo = tourMap => {
 	};
 };
 
-export const getFlexiTours = tourMap =>
-	tourMap.filter(item => {
-		const inventoryType = item.getIn([0, 'inventoryType']);
-		return (
+export const getFlexiTours = tourMap => {
+	let flexiTours = {};
+	for (const tourId in tourMap) {
+		const item = tourMap[tourId];
+		const inventoryType = item?.[0]?.inventoryType;
+		if (
 			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
-		);
-	});
+		)
+			flexiTours[tourId] = item;
+	}
+	return flexiTours;
+};
 
 export const isFlexiTour = (tourMap, tourId) => {
-	const inventoryType = tourMap
-		?.get(String(tourId))
-		?.getIn([0, 'inventoryType']);
+	const inventoryType = tourMap?.[String(tourId)]?.[0]?.inventoryType;
 	return (
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
@@ -924,31 +917,27 @@ export const hasValidSourcePiid = piid => !!piid;
 export const hasValidCouponCode = couponCode => !!couponCode;
 
 export const hasValidVariant = (pricing, variantId) =>
-	pricing?.get('variantIds')?.includes(Number(variantId));
+	pricing?.variantIds?.includes(Number(variantId));
 
 export const checkVariantIdValidity = (product, variantId) =>
-	product
-		?.get('variants')
-		?.some(variant => variant.get('id') === Number(variantId)) || null;
+	product?.variants?.some(variant => variant?.id === Number(variantId)) ||
+	null;
 
 export const hasValidDate = (pricing, dateFromUrl) => {
 	const availableDates = getAvailableDates(pricing);
-	return availableDates?.has(dateFromUrl);
+	return availableDates.includes(dateFromUrl);
 };
 
 export const hasValidTourDate = (pricing, dateFromUrl, tourId) => {
 	const { inventoryMapByTourDate } = pricing;
-	const availableDates = inventoryMapByTourDate
-		.get(Number(tourId))
-		?.keySeq()
-		?.toArray();
+	const availableDates = Object.keys(inventoryMapByTourDate?.[tourId]);
 	return availableDates?.includes(dateFromUrl);
 };
 
 export const hasValidTime = (pricing, dateFromUrl, timeFromUrl) => {
-	const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
+	const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
 	return (
-		inventoryMapByDateTime.hasIn([dateFromUrl, timeFromUrl]) ||
+		inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl] ||
 		(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
 	);
 };
@@ -956,10 +945,9 @@ export const hasValidTime = (pricing, dateFromUrl, timeFromUrl) => {
 export const hasValidTourTime = (pricing, dateFromUrl, timeFromUrl, tourId) => {
 	const { inventoryMapByTourDate } = pricing;
 	return (
-		inventoryMapByTourDate
-			.get(Number(tourId))
-			?.get(dateFromUrl)
-			?.some(inv => inv.get('startTime') === timeFromUrl) ||
+		inventoryMapByTourDate?.[Number(tourId)]?.[dateFromUrl]?.some(
+			inv => inv?.startTime === timeFromUrl,
+		) ||
 		(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
 	);
 };
@@ -971,17 +959,17 @@ export const hasValidTourUnderTime = (
 	tourFromUrl,
 ) => {
 	const tourId = Number(tourFromUrl);
-	const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
+	const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
 	if (
 		hasValidTime(pricing, dateFromUrl, timeFromUrl) &&
-		inventoryMapByDateTime.hasIn([dateFromUrl, timeFromUrl])
+		inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl]
 	) {
-		return inventoryMapByDateTime
-			.getIn([dateFromUrl, timeFromUrl])
-			.some(tours => {
+		return inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl].some(
+			tours => {
 				const { tourId: invTourId } = tours;
 				return tourId === invTourId;
-			});
+			},
+		);
 	}
 	return false;
 };
@@ -1002,11 +990,11 @@ export const hasValidTimeUnderTour = (
 	timeFromUrl,
 ) => {
 	if (hasValidTour(pricing, dateFromUrl, tourFromUrl)) {
-		const inventoryMap = pricing.get('inventoryMap');
-		if (inventoryMap.hasIn([dateFromUrl, tourFromUrl])) {
+		const inventoryMap = pricing?.inventoryMap;
+		if (inventoryMap?.[dateFromUrl]?.[tourFromUrl]) {
 			return (
-				inventoryMap.getIn([dateFromUrl, tourFromUrl]).some(tour => {
-					const startTime = tour.get('startTime');
+				inventoryMap?.[dateFromUrl]?.[tourFromUrl].some(tour => {
+					const startTime = tour?.startTime;
 					return startTime === timeFromUrl;
 				}) ||
 				(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
@@ -1018,7 +1006,8 @@ export const hasValidTimeUnderTour = (
 
 export const hasValidPax = people =>
 	people &&
-	((people.selectionMap && people.selectionMap.size) || people.groupSize);
+	((people.selectionMap && Object.keys(people.selectionMap).length) ||
+		people.groupSize);
 
 export const getValidPax = (
 	pricing,
@@ -1035,14 +1024,14 @@ export const getValidPax = (
 		hasValidTourUnderTime(pricing, dateFromUrl, timeFromUrl, tourFromUrl) &&
 		hasValidTimeUnderTour(pricing, dateFromUrl, tourFromUrl, timeFromUrl)
 	) {
-		const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
+		const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
 		const tourId = Number(tourFromUrl);
-		const inventorySlot = inventoryMapByDateTime
-			.getIn([dateFromUrl, timeFromUrl])
-			.find(tours => {
-				const { tourId: invTourId } = tours;
-				return tourId === invTourId;
-			});
+		const inventorySlot = inventoryMapByDateTime?.[dateFromUrl]?.[
+			timeFromUrl
+		].find(tours => {
+			const { tourId: invTourId } = tours;
+			return tourId === invTourId;
+		});
 		if (inventorySlot) {
 			const {
 				finalPriceProfile: { type: profileType, groups, persons },
@@ -1053,7 +1042,7 @@ export const getValidPax = (
 				cookies,
 			);
 			if (profileType === PROFILE_TYPE.PER_PERSON) {
-				const personTypes = persons.map(person => person.get('type'));
+				const personTypes = persons.map(person => person?.type);
 				const selections = fromEntries(
 					Object.entries(paxFromUrl)
 						.map(([paxType, paxSelections]) => [
@@ -1073,11 +1062,11 @@ export const getValidPax = (
 				) {
 					return {
 						groupSize: 0,
-						selectionMap: new Map(selections),
+						selectionMap: selections,
 					};
 				}
 			} else if (profileType === PROFILE_TYPE.PER_GROUP) {
-				const groupSizes = groups.map(group => group.get('people'));
+				const groupSizes = groups.map(group => group?.people);
 				const groupSizeSelection = Number(paxFromUrl.groupSize);
 				if (
 					groupSizeSelection &&
@@ -1087,7 +1076,7 @@ export const getValidPax = (
 				) {
 					return {
 						groupSize: groupSizeSelection,
-						selectionMap: new Map(),
+						selectionMap: {},
 					};
 				}
 			}
@@ -1111,10 +1100,10 @@ export const getValidTourPax = (
 	) {
 		return null;
 	}
-	const inventoryMapByTourDate = pricing.get('inventoryMapByTourDate');
-	const inventorySlot = inventoryMapByTourDate
-		?.getIn([tourId, dateFromUrl])
-		?.find(inv => inv.get('startTime') === timeFromUrl);
+	const inventoryMapByTourDate = pricing?.inventoryMapByTourDate;
+	const inventorySlot = inventoryMapByTourDate?.[tourId]?.[dateFromUrl]?.find(
+		inv => inv?.startTime === timeFromUrl,
+	);
 
 	if (!inventorySlot) return null;
 	const {
@@ -1122,7 +1111,7 @@ export const getValidTourPax = (
 	} = inventorySlot;
 	const { maxPax, minPax } = getMinMaxPax(inventorySlot, pricing);
 	if (profileType === PROFILE_TYPE.PER_PERSON) {
-		const personTypes = persons.map(person => person.get('type'));
+		const personTypes = persons.map(person => person?.type);
 		const selections = fromEntries(
 			Object.entries(paxFromUrl)
 				.map(([paxType, paxSelections]) => [
@@ -1142,11 +1131,11 @@ export const getValidTourPax = (
 		) {
 			return {
 				groupSize: 0,
-				selectionMap: new Map(selections),
+				selectionMap: selections,
 			};
 		}
 	} else if (profileType === PROFILE_TYPE.PER_GROUP) {
-		const groupSizes = groups.map(group => group.get('people'));
+		const groupSizes = groups.map(group => group?.people);
 		const groupSizeSelection = Number(paxFromUrl.groupSize);
 		if (
 			groupSizeSelection &&
@@ -1156,7 +1145,7 @@ export const getValidTourPax = (
 		) {
 			return {
 				groupSize: groupSizeSelection,
-				selectionMap: new Map(),
+				selectionMap: {},
 			};
 		}
 	}
@@ -1165,16 +1154,14 @@ export const getValidTourPax = (
 
 export const hasValidPricingInLimitedInventoryData = pricing => {
 	const availableDatesinStore = getAvailableDates(pricing);
-	return availableDatesinStore?.size > 0;
+	return availableDatesinStore?.length > 0;
 };
 
 export const getBookButtonText = () => strings.CPCB_CONFIRM_N_PAY;
 
 export const isMultiTourVariant = (pricing, variantId) =>
-	pricing
-		?.get('variants')
-		?.find(variant => variant.get('id') === Number(variantId))
-		?.get('tours')?.size > 1;
+	pricing?.variants?.find(variant => variant?.id === Number(variantId))?.tours
+		?.length > 1;
 
 export const isComboVariant = (pricing, variantId) =>
 	isMultiTourVariant(pricing, variantId);
@@ -1202,15 +1189,12 @@ export const getFirstSlotForSelectedTour = ({
 	selectedDate,
 	tourId,
 }) => {
-	return pricing.getIn(
-		['inventoryMapByTourDate', tourId, selectedDate, 0],
-		{},
-	);
+	return pricing?.inventoryMapByTourDate?.[tourId]?.[selectedDate]?.[0] || {};
 };
 
 export const getUpdatedPaxDetails = (selectionMap, prevSelectionMap) => {
-	const jsSelectionMap = selectionMap.toJS();
-	const jsPrevSelectionMap = prevSelectionMap?.toJS?.();
+	const jsSelectionMap = selectionMap;
+	const jsPrevSelectionMap = prevSelectionMap;
 	if (!jsPrevSelectionMap) return {}; // on mount
 	const [updatedPaxType, updatePaxCount] =
 		Object.entries(jsSelectionMap).find(([paxType, updatePaxCount]) => {

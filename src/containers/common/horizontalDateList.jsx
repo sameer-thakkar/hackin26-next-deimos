@@ -4,7 +4,6 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { List, Map } from 'immutable';
 import moment from 'moment';
 import withCookies from 'HOC/withCookies';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -29,7 +28,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { formatPrice } from 'Utils/gen';
+import { flatten, formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Actions */
@@ -233,9 +232,9 @@ class HorizontalDateList extends React.PureComponent {
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = pricing;
-		const firstDateToDisplay = this.datesToDisplay.get(0);
+		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
-		if (inventoryMap.get(firstDateToDisplay) && !selectedDate) {
+		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
 			this.onDateBlockClick(firstDateToDisplay);
 		}
 	}
@@ -255,9 +254,9 @@ class HorizontalDateList extends React.PureComponent {
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = pricing;
-		const firstDateToDisplay = this.datesToDisplay.get(0);
+		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
-		if (inventoryMap.get(firstDateToDisplay) && !selectedDate) {
+		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
 			this.onDateBlockClick(firstDateToDisplay);
 		}
 	}
@@ -275,7 +274,7 @@ class HorizontalDateList extends React.PureComponent {
 			this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 			this.dateScroll.scrollLeft = 0;
 		} else if (!nextProps.isCalendarOpen && this.props.isCalendarOpen) {
-			const datesToDisplay = this.datesToDisplay.toArray();
+			const datesToDisplay = this.datesToDisplay;
 			const index = datesToDisplay.indexOf(currSelectedDate);
 			const width = this.dateScroll.scrollWidth;
 			this.dateScroll.scrollLeft =
@@ -293,7 +292,7 @@ class HorizontalDateList extends React.PureComponent {
 			onVariantChange,
 		} = this.props;
 		const { inventoryMap, inventoryStructure } = pricing;
-		const invList = inventoryMap.get(key);
+		const invList = inventoryMap?.[key];
 		if (!invList) {
 			return;
 		}
@@ -311,7 +310,7 @@ class HorizontalDateList extends React.PureComponent {
 			eventName: 'Experience Date Selected',
 			'Experience Date': date,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.size,
+			'No of Tours': tourIds?.length,
 			'Tour Group Id': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
@@ -324,7 +323,7 @@ class HorizontalDateList extends React.PureComponent {
 			citiesMap,
 			comparisonTableProductInfo: { cityCode },
 		} = this.props;
-		const timeZone = citiesMap.getIn([cityCode, 'timeZone']);
+		const timeZone = citiesMap?.[cityCode]?.timeZone;
 		trackEvent({
 			eventName: 'Experience Date Selected',
 			'Tour Group ID': Number(id),
@@ -356,32 +355,36 @@ class HorizontalDateList extends React.PureComponent {
 	getDateBlocks = () => {
 		const { selectedDate, pricing, hidePrice } = this.props;
 		const dateBlocks = [];
-		const datesToDisplay = this.datesToDisplay.toArray();
+		const datesToDisplay = this.datesToDisplay;
 		const { inventoryMap, priceProfileMap, currency } = pricing;
 		const priceOf = inventory => {
 			if (!inventory) return Number.MAX_SAFE_INTEGER;
 			return getListingPriceFromPriceProfile(
-				inventory.get('finalPriceProfile'),
+				inventory?.finalPriceProfile,
 			);
 		};
-		let minInventoryMap = new Map();
-		inventoryMap.forEach((tourInvMap, dateKey) => {
-			const allInv = new List(tourInvMap.valueSeq().flatten(true));
-			const minPriceInv = allInv.minBy(inv => priceOf(inv));
-			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
+		let minInventoryMap = {};
+		Object.keys(inventoryMap).forEach(dateKey => {
+			const flattenInventoryByDate = flatten(inventoryMap[dateKey]);
+			minInventoryMap = {
+				...minInventoryMap,
+				[dateKey]: flattenInventoryByDate.reduce((current, prev) => {
+					return priceOf(current) < priceOf(prev) ? current : prev;
+				}, {}),
+			};
 		});
 
 		datesToDisplay.forEach((dateStr, i) => {
-			const invList = inventoryMap.get(dateStr);
+			const invList = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
 				datesToDisplay[i],
 			);
 			const isSoldOut = invList
-				? this.isDateSoldOutMap.get(dateStr)
+				? this.isDateSoldOutMap?.[dateStr]
 				: false;
 
-			const minInventory = minInventoryMap.get(dateStr);
+			const minInventory = minInventoryMap?.[dateStr];
 			const priceTag = getPriceTag(
 				minInventory,
 				priceProfileMap,
@@ -438,12 +441,10 @@ class HorizontalDateList extends React.PureComponent {
 			firstDateInView = moment(toStartDate);
 		} else {
 			const { sortedInventoryDates, inventoryMap } = pricing;
-			const firstAvailDate = sortedInventoryDates.find(
-				date =>
-					inventoryMap
-						.get(date)
-						.find(inv => inv.get('availability') !== 'CLOSED') !==
-					'undefined',
+			const firstAvailDate = sortedInventoryDates.find(date =>
+				Object.values(inventoryMap?.[date]).find(
+					inv => inv?.availability !== 'CLOSED',
+				),
 			);
 			// If no date available, let firstAvail Date be today.
 			firstDateInView = firstAvailDate
@@ -460,7 +461,7 @@ class HorizontalDateList extends React.PureComponent {
 			firstDateInView.clone().add(i, 'days').format('YYYY-MM-DD'),
 		);
 
-		return new List(datesToDisplay);
+		return datesToDisplay;
 	};
 
 	/* Show more dates button if any available date not in list*/
@@ -470,25 +471,21 @@ class HorizontalDateList extends React.PureComponent {
 			return false;
 		}
 		const availableDatesInDisplay = this.datesToDisplay.filter(
-			date => !!inventoryMap.get(date),
+			date => !!inventoryMap?.[date],
 		);
-		return availableDatesInDisplay.size < sortedInventoryDates.size;
+		return availableDatesInDisplay.length < sortedInventoryDates.length;
 	};
 
 	computeIsDateSoldOutMap() {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return new Map(
-			inventoryMap
-				.keySeq()
-				.map(date => [
-					date,
-					!inventoryMap
-						.get(date)
-						.some(inv => inv.get('availability') !== 'CLOSED'),
-				]),
-		);
+		return Object.keys(inventoryMap).map(date => [
+			date,
+			!Object.values(inventoryMap?.[date]).some(
+				inv => inv?.availability !== 'CLOSED',
+			),
+		]);
 	}
 
 	getFirstDateToShow(selectedDate) {
@@ -565,7 +562,7 @@ const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	pricing: getPricing(state, ownProps.id),
 	citiesMap: getCitiesMap(state),
-	selectedDate: getBooking(state, ownProps.id).get('selectedDate'),
+	selectedDate: getBooking(state, ownProps.id)?.selectedDate,
 });
 
 const mapDispatchToProps = {

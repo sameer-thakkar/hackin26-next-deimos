@@ -4,7 +4,6 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import classNames from 'classnames';
 import Link from 'next/link';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -285,7 +284,6 @@ const ImagePlaceholderBlock = styled.div`
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
-		cityCodes: PropTypes.instanceOf(List),
 		currentCityCode: PropTypes.string,
 		currentPage: PropTypes.string,
 		onCitySelected: PropTypes.func,
@@ -460,6 +458,7 @@ class UniversalSelectorElements extends React.Component {
 	};
 
 	handleResultsClick = searchType => {
+		const { handleSearchBarDropdown } = this.props;
 		let entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
 		switch (searchType) {
 			case 'city':
@@ -481,6 +480,7 @@ class UniversalSelectorElements extends React.Component {
 			Placement: 'Suggestions',
 			Query: this.state.universalInputValue,
 		});
+		handleSearchBarDropdown(SEARCH_LOCATION.NONE);
 	};
 
 	handleKeyBoardKeys = event => {
@@ -527,7 +527,7 @@ class UniversalSelectorElements extends React.Component {
 			const { lang, currentCity } = this.props;
 			let cityDisplayName = '';
 			if (currentCity) {
-				cityDisplayName = currentCity.get('displayName');
+				cityDisplayName = currentCity?.displayName;
 			}
 			const { universalInputValue } = this.state;
 			const searchPageUrl = `${
@@ -656,22 +656,16 @@ class UniversalSelectorElements extends React.Component {
 							if (
 								isRecentSearches &&
 								citiesMap &&
-								citiesMap.size > 0
+								Object.keys(citiesMap).length > 0
 							) {
-								recentSearchDisplayName = citiesMap.getIn([
-									cityCode,
-									'displayName',
-								]);
-								recentSearchCountryName = citiesMap.getIn([
-									cityCode,
-									'country',
-									'displayName',
-								]);
-								recentSearchCityAs = citiesMap.getIn([
-									cityCode,
-									'urlSlugs',
-									lang ? lang.toUpperCase() : 'EN',
-								]);
+								recentSearchDisplayName =
+									citiesMap?.[cityCode]?.displayName;
+								recentSearchCountryName =
+									citiesMap?.[cityCode]?.country?.displayName;
+								recentSearchCityAs =
+									citiesMap?.[cityCode]?.urlSlugs?.[
+										lang ? lang.toUpperCase() : 'EN'
+									];
 								if (searchType === 'city') {
 									recentSearchCityAndCountryName = recentSearchCountryName;
 								} else {
@@ -733,11 +727,10 @@ class UniversalSelectorElements extends React.Component {
 									break;
 							}
 							if (isNearBy) {
-								pageLinkAs = citiesMap.getIn([
-									cityCode,
-									'urlSlugs',
-									lang ? lang.toUpperCase() : 'EN',
-								]);
+								pageLinkAs = citiesMap?.[cityCode]?.urlSlugs
+									?.lang
+									? lang.toUpperCase()
+									: 'EN';
 								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 									displayName || recentSearchDisplayName,
 								)}&lang=${lang ? lang : 'en'}`;
@@ -799,7 +792,7 @@ class UniversalSelectorElements extends React.Component {
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
-			cityDisplayName = currentCity.get('displayName');
+			cityDisplayName = currentCity?.displayName;
 		}
 		const {
 			universalInputValue,
@@ -818,7 +811,7 @@ class UniversalSelectorElements extends React.Component {
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
 			closeByCityCodes &&
-			closeByCityCodes.size > 0 &&
+			closeByCityCodes.length > 0 &&
 			!universalInputValue &&
 			!(recentCitySearches && recentCitySearches.length > 0);
 		const showRecentSearches =

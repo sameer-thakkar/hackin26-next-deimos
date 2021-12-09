@@ -1,4 +1,4 @@
-import { fromJS, List, Map } from 'immutable';
+import groupBy from 'lodash.groupby';
 import { localDateTimetoJSDate } from './dateUtils';
 import { isAffiliate as isAffiliateFromConciergeUtils } from './conciergeUtils';
 import {
@@ -6,16 +6,13 @@ import {
 	INVENTORY_TYPE,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import PriceTag from 'Models/priceTag';
 import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
 import { formatPrice } from './gen';
 
 export const getAvailableDates = pricing => {
-	const inventoryList = pricing?.get('inventoryList');
-	return inventoryList
-		?.map(inventory => inventory.get('startDate'))
-		.toOrderedSet();
+	const inventoryList = pricing?.inventoryList;
+	return inventoryList?.map(inventory => inventory?.startDate);
 };
 
 export const getDistinctTimes = (inventories, timingDetails) => {
@@ -26,25 +23,23 @@ export const getDistinctTimes = (inventories, timingDetails) => {
 		}
 		return distinctTimes;
 	};
-	return new List(
-		inventories
-			.filter(inv => (date ? inv.get('startDate') === date : true))
-			.filter(inv => (tourId ? inv.get('tourId') === tourId : true))
-			.map(inv => inv.get('startTime'))
-			.sort(
-				(a, b) =>
-					localDateTimetoJSDate('2001-01-01', a) -
-					localDateTimetoJSDate('2001-01-01', b),
-			)
-			.reduce(pushIfDistinct, []),
-	);
+	return inventories
+		.filter(inv => (date ? inv?.startDate === date : true))
+		.filter(inv => (tourId ? inv?.tourId === tourId : true))
+		.map(inv => inv?.startTime)
+		.sort(
+			(a, b) =>
+				localDateTimetoJSDate('2001-01-01', a) -
+				localDateTimetoJSDate('2001-01-01', b),
+		)
+		.reduce(pushIfDistinct, []);
 };
 
 export const getTour = (pricing, tourId) =>
-	pricing.get('tours').find(tour => tour.get('id') === tourId);
+	pricing?.tours.find(tour => tour?.id === tourId);
 
 export const isTourFixedStart = (pricing, tourId) => {
-	const inventoryType = getTour(pricing, tourId)?.get('inventoryType');
+	const inventoryType = getTour(pricing, tourId)?.inventoryType;
 	return (
 		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
@@ -52,23 +47,21 @@ export const isTourFixedStart = (pricing, tourId) => {
 };
 
 export const filterInventoriesByDate = (inventories, date) => {
-	return inventories.filter(x => x.get('startDate') === date);
+	return inventories.filter(x => x?.startDate === date);
 };
 
 export const filterInventoriesByTime = (pricing, inventories, time) => {
 	return inventories.filter(
-		x =>
-			!isTourFixedStart(pricing, x.get('tourId')) ||
-			x.get('startTime') === time,
+		x => !isTourFixedStart(pricing, x?.tourId) || x?.startTime === time,
 	);
 };
 
 export const filterInventoriesByTourId = (inventories, tourId) => {
-	return inventories.filter(x => x.get('tourId') === tourId);
+	return inventories.filter(x => x?.tourId === tourId);
 };
 
 export const getInventoriesForTuple = ({ date, time, tourId }, pricing) => {
-	let inventories = pricing.get('inventoryList');
+	let inventories = pricing?.inventoryList;
 	inventories =
 		tourId !== null
 			? filterInventoriesByTourId(inventories, tourId)
@@ -81,33 +74,35 @@ export const getInventoriesForTuple = ({ date, time, tourId }, pricing) => {
 		time !== null
 			? filterInventoriesByTime(pricing, inventories, time)
 			: inventories;
-	if (inventories.size === 0) {
+	if (inventories.length === 0) {
 		return null;
 	}
 	return inventories;
 };
 
 export const getInventoryWithMinPrice = inventories => {
-	return inventories.minBy(x =>
-		getListingPriceFromPriceProfile(x.get('finalPriceProfile')),
-	);
+	return inventories.reduce((current, prev) => {
+		return getListingPriceFromPriceProfile(current?.finalPriceProfile) <
+			getListingPriceFromPriceProfile(prev?.finalPriceProfile)
+			? current
+			: prev;
+	}, {});
 };
 
 export const getAvailableInventory = (tourDetails, pricing) => {
 	const { date, time, tourId } = tourDetails;
-	const filteredInventories = pricing
-		.get('inventoryList')
-		.filter(inv => !tourId || inv.get('tourId') === tourId)
-		.filter(inv => !date || inv.get('startDate') === date)
+	const filteredInventories = pricing?.inventoryList
+		.filter(inv => !tourId || inv?.tourId === tourId)
+		.filter(inv => !date || inv?.startDate === date)
 		.filter(inv => {
 			return (
 				!time ||
-				!isTourFixedStart(pricing, inv.get('tourId')) ||
-				inv.get('startTime') === time
+				!isTourFixedStart(pricing, inv?.tourId) ||
+				inv?.startTime === time
 			);
 		});
-	if (filteredInventories.size > 0) {
-		return filteredInventories.first();
+	if (filteredInventories.length > 0) {
+		return filteredInventories?.[0];
 	}
 	return null;
 };
@@ -126,8 +121,8 @@ export const getMinMaxPax = (inventory, pricing, cookies) => {
 	}
 
 	// NOTE: 10 is the default max-pax in suppliers
-	if (tour?.get('maxPax') && tour?.get('maxPax') < 20) {
-		maxPax = Math.min(maxPax, tour.get('maxPax'));
+	if (tour?.maxPax && tour?.maxPax < 20) {
+		maxPax = Math.min(maxPax, tour?.maxPax);
 	}
 
 	return { minPax, maxPax };
@@ -136,63 +131,62 @@ export const getMinMaxPax = (inventory, pricing, cookies) => {
 export const getMinPax = (inventory, pricing) => {
 	const { tourId } = inventory;
 	const tour = getTour(pricing, tourId);
-	return tour?.get('minPax') || 1;
+	return tour?.minPax || 1;
 };
 
 export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
-	const priceProfileFromInventory = inventory.get('finalPriceProfile');
-	let selectionMap = new Map({});
+	const priceProfileFromInventory = inventory?.finalPriceProfile;
+	let selectionMap = {};
 	let groupSize = 0;
-	for (const person of priceProfileFromInventory.get('persons')) {
-		selectionMap = selectionMap.set(person.get('type').toUpperCase(), 0);
+	for (const person of priceProfileFromInventory?.persons) {
+		selectionMap = {
+			...selectionMap,
+			[person?.type.toUpperCase()]: 0,
+		};
 	}
 
 	const minPax = getMinPax(inventory, pricing);
-	if (priceProfileFromInventory.get('type') === PROFILE_TYPE.PER_PERSON) {
-		const firstKey = selectionMap.keySeq().first();
-		selectionMap = selectionMap.set(firstKey, minPax);
-	} else if (
-		priceProfileFromInventory.get('type') === PROFILE_TYPE.PER_GROUP
-	) {
-		groupSize =
-			priceProfileFromInventory?.get('groups')?.get(0)?.get('people') ||
-			minPax;
+	if (priceProfileFromInventory?.type === PROFILE_TYPE.PER_PERSON) {
+		const firstKey = Object.keys(selectionMap)?.[0];
+		selectionMap = {
+			...selectionMap,
+			[firstKey]: minPax,
+		};
+	} else if (priceProfileFromInventory?.type === PROFILE_TYPE.PER_GROUP) {
+		groupSize = priceProfileFromInventory?.groups?.[0]?.people || minPax;
 	}
 
 	return { selectionMap, groupSize };
 };
 
 export const getListingPriceFromPriceProfile = priceProfile => {
-	if (priceProfile.get('type') === PROFILE_TYPE.PER_PERSON) {
-		return priceProfile.get('persons').first().get('price');
+	if (priceProfile?.type === PROFILE_TYPE.PER_PERSON) {
+		return priceProfile?.persons?.[0]?.price;
 	}
-	return priceProfile.get('groups').first().get('price');
+	return priceProfile?.groups?.[0]?.price;
 };
 
 export const getListingPriceFromInventory = inventory => {
 	if (!inventory) return null;
-	return getListingPriceFromPriceProfile(inventory.get('finalPriceProfile'));
+	return getListingPriceFromPriceProfile(inventory?.finalPriceProfile);
 };
 
 export const getPriceTag = (inventory, priceProfileMap, currency) => {
 	if (!inventory) return null;
-	const priceProfile = inventory.get('finalPriceProfile');
-	const originalPriceProfile = priceProfileMap.get(
-		String(inventory.get('originalPriceProfileId')),
-	);
+	const priceProfile = inventory?.finalPriceProfile;
+	const originalPriceProfile =
+		priceProfileMap?.[String(inventory?.originalPriceProfileId)];
 	const price = getListingPriceFromPriceProfile(priceProfile);
 	const originalPrice = getListingPriceFromPriceProfile(originalPriceProfile);
 	const discount = originalPrice > price ? originalPrice - price : 0;
 	const discountInPercent = discount ? (discount / originalPrice) * 100 : 0;
-	return new PriceTag(
-		fromJS({
-			price,
-			originalPrice,
-			discount,
-			discountInPercent,
-			currency,
-		}),
-	);
+	return {
+		price,
+		originalPrice,
+		discount,
+		discountInPercent,
+		currency,
+	};
 };
 
 export const getListingPrice = (
@@ -222,7 +216,7 @@ export const getListingPrice = (
 };
 
 export const getMinPriceTag = (inventories, priceProfileMap, currency) => {
-	if (!inventories || inventories.size === 0) return null;
+	if (!inventories || inventories.length === 0) return null;
 
 	const minPriceInventory = getInventoryWithMinPrice(inventories);
 	return getPriceTag(minPriceInventory, priceProfileMap, currency);
@@ -249,7 +243,7 @@ export const getStructuredTimeList = (timeSlots, pricing, isSeatMap) => {
 					? EN.VPVI_TICKET_LEFT
 					: strings.formatString(EN.VPVI_TICKETS_LEFT, remaining);
 		}
-		const timeSlot = inventory.get('startTime');
+		const timeSlot = inventory?.startTime;
 		structuredTimeSlots.push({
 			timeSlot,
 			availability: true,
@@ -258,31 +252,28 @@ export const getStructuredTimeList = (timeSlots, pricing, isSeatMap) => {
 			boosters: isSeatMap ? boostersTextSeatmap : boostersText,
 		});
 	});
-	return fromJS(structuredTimeSlots)
-		.groupBy(x => x.get('timeSlot'))
-		.toJS();
+	return groupBy(structuredTimeSlots, 'timeSlot');
 };
 
 export const getPaxPriceDetails = (selectionMap, finalPriceProfile) => {
 	const paxPriceDetails = [];
-	Object.keys(selectionMap.toJS()).forEach(pax => {
+	Object.keys(selectionMap).forEach(pax => {
 		let pricePerPax = null;
-		finalPriceProfile.get('persons').forEach(paxDetails => {
-			if (paxDetails.get('type') === pax) {
-				pricePerPax = paxDetails.get('price');
+		finalPriceProfile?.persons.forEach(paxDetails => {
+			if (paxDetails?.type === pax) {
+				pricePerPax = paxDetails?.price;
 			}
 		});
 		paxPriceDetails.push({
 			type: pax,
 			price: pricePerPax,
-			count: selectionMap.get(pax),
+			count: selectionMap?.[pax],
 		});
 	});
 	return paxPriceDetails;
 };
 
 export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
-	invMap?.get(tourId)?.every(invList => invList.size === 1);
+	Object.values(invMap?.[tourId])?.every(invList => invList.length === 1);
 
-export const getClientCurrency = pricing =>
-	pricing?.getIn(['currency', 'code']);
+export const getClientCurrency = pricing => pricing?.currency?.code;

@@ -116,7 +116,7 @@ class PromoCode extends React.Component {
 			autoAppliedCoupon &&
 			!autoApplyAttempted &&
 			breakup &&
-			breakup !== prevProps.booking.get('breakup')
+			breakup !== prevProps.booking?.breakup
 		) {
 			this.setState(
 				{
@@ -132,7 +132,7 @@ class PromoCode extends React.Component {
 
 	onPromoCodeApply = () => {
 		const { booking, onPromoCodeApply } = this.props;
-		onPromoCodeApply({ id: booking.get('id'), booking });
+		onPromoCodeApply({ id: booking?.id, booking });
 	};
 
 	getPromoMessageArea() {
@@ -142,7 +142,7 @@ class PromoCode extends React.Component {
 		const couponError = getCouponError(breakup);
 		const discount = getDiscount(breakup);
 		const couponCashback = getCouponCashbackAmount(breakup);
-		const currency = product.get('currency');
+		const currency = product?.currency;
 		const discountAsString = formatPrice(discount, currency);
 		const couponCashbackAsString = formatPrice(couponCashback, currency);
 		const appliedPromoCode = getAppliedPromoCode(booking);
@@ -196,7 +196,7 @@ class PromoCode extends React.Component {
 					tailwind='mt-1 w-full block'
 					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 				>
-					{couponError.getIn(['error', 'message'])}
+					{couponError?.error?.message}
 				</Text>
 			);
 		}
@@ -210,7 +210,7 @@ class PromoCode extends React.Component {
 			onPromoCodeInputChange,
 		} = this.props;
 		onPromoCodeInputChange('');
-		onPromoCodeApply({ id: booking.get('id'), booking });
+		onPromoCodeApply({ id: booking?.id, booking });
 	};
 
 	sendAnalyticsEvent = () => {
@@ -222,8 +222,8 @@ class PromoCode extends React.Component {
 		const promoCode = getPromoCode(booking);
 		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage =
-			couponError && couponError.getIn(['error', 'message']);
-		const errorCode = couponError && couponError.getIn(['error', 'code']);
+			couponError && couponError?.error?.message;
+		const errorCode = couponError && couponError?.error?.code;
 		if (isApplied) {
 			trackEvent({
 				eventName: 'Coupon Applied',
@@ -254,10 +254,10 @@ class PromoCode extends React.Component {
 		if (!error) {
 			return false;
 		}
-		if (!error.get('error') && !error.getIn(['error', 'code'])) {
+		if (!error?.error && !error?.error?.code) {
 			return false;
 		}
-		return error.getIn(['error', 'code']) === 'CAL-0408';
+		return error?.error?.code === 'CAL-0408';
 	};
 
 	showPromoInputBox = () => {
@@ -354,7 +354,7 @@ class PromoCode extends React.Component {
 				tailwind='mt-1 w-full'
 				style={{ minHeight: 16 }}
 			>
-				{couponError.getIn(['error', 'message'])}
+				{couponError?.error?.message}
 			</Text>
 		);
 
@@ -377,7 +377,7 @@ class PromoCode extends React.Component {
 			discount || this.state.showPromoInput || promoCode;
 		const couponError = getCouponError(breakup);
 		const isLoginRequired = couponError
-			? couponError.getIn(['error', 'message']).indexOf('Sign in') > -1
+			? couponError?.error?.message.indexOf('Sign in') > -1
 			: false;
 
 		return (

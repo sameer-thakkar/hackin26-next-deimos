@@ -31,7 +31,6 @@ import {
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
-import { List } from 'immutable';
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
@@ -70,29 +69,6 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { getLocalTimezone } from 'Utils/dateUtils';
-
-import { withReducers } from 'Store/injectReducers';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { productList } from 'Reducers/productList';
-import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { paymentCard } from 'Reducers/paymentCard';
-import { fetchingStatus } from 'Reducers/fetch';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { ticketStore } from 'Reducers/ticket';
-import { pricingStore } from 'Reducers/pricing';
-import { slotsStore } from 'Reducers/slots';
-import { applePayStore } from 'Reducers/applePay';
-import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ugcUploads } from 'Reducers/ugcUploads';
-import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { read, write } from 'Utils/localStoreUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -182,7 +158,6 @@ class ConfirmationPage extends React.Component {
 		fetchProductList: PropTypes.func,
 		setBookingStage: PropTypes.func,
 		fetchItineraryDetails: PropTypes.func,
-		trendingProductIds: PropTypes.instanceOf(List),
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
@@ -248,7 +223,6 @@ class ConfirmationPage extends React.Component {
 			currentCityCode,
 		} = this.props;
 		const { storeHasData, fetchedTickets } = this.state;
-
 		if (!booking) return;
 
 		const {
@@ -261,7 +235,7 @@ class ConfirmationPage extends React.Component {
 		);
 		if (
 			orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
-			!ticketMap?.size &&
+			!ticketMap?.length &&
 			!fetchedTickets &&
 			!isCityExcludedFromViewingTickets(currentCityCode)
 		) {
@@ -522,7 +496,7 @@ class ConfirmationPage extends React.Component {
 								params={params}
 								ticketMap={ticketMap}
 							/>
-							{freeTourInfo?.get('id') ? (
+							{freeTourInfo?.id ? (
 								<FreeTourSection
 									freeTourInfo={freeTourInfo}
 									currentCity={currentCity}
@@ -662,38 +636,8 @@ class ConfirmationPage extends React.Component {
 	}
 }
 
-const reducers = {
-	productStore,
-	productList,
-	bookings,
-	paymentCard,
-	seatSVGs,
-	fetchingStatus,
-	similarProductStore,
-	orderList,
-	orderDetails,
-	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
-	ticketStore,
-	pricingStore,
-	slotsStore,
-	applePayStore,
-	checkoutExtraInformation,
-	thunkErrorStore,
-	ugcUploads,
-	userGeoLocation,
-	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
-};
-
-const ConfirmationScreen = withReducers(
-	withCookies(
-		withRouter(
-			connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage),
-		),
-	),
-	reducers,
+const ConfirmationScreen = withCookies(
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
 );
 
 export default ConfirmationScreen;

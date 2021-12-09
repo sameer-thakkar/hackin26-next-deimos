@@ -42,7 +42,7 @@ ConciergeCommentElements.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	const booking = getBooking(state, id);
-	const itineraryComment = booking.get('itineraryComment');
+	const itineraryComment = booking?.itineraryComment;
 	return { comment: itineraryComment };
 };
 

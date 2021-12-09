@@ -23,14 +23,14 @@ class CustomTextField extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		const { field } = this.props;
-		this.state = { value: field.get('value') };
+		this.state = { value: field?.value };
 	}
 
 	componentWillReceiveProps(nextProps) {
 		const { field: oldField } = this.props;
 		const { field: newField } = nextProps;
-		if (oldField.get('value') !== newField.get('value')) {
-			this.setState({ value: newField.get('value') });
+		if (oldField?.value !== newField?.value) {
+			this.setState({ value: newField?.value });
 		}
 	}
 
@@ -73,11 +73,11 @@ class CustomTextField extends React.Component {
 			type,
 		} = this.props;
 		return (
-			<div className={disableTranslate ? 'notranslate' : ''}>
+		    <div className={disableTranslate ? 'notranslate' : ''}>
 				<InputFieldValidated
 					className={className}
 					label={label}
-					name={field.get('name')}
+					name={field?.name}
 					value={this.state.value}
 					onChange={this.onChange}
 					onBlur={this.onChangeComplete}

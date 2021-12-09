@@ -3,13 +3,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { List } from 'immutable';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
-import Banner from 'Models/banner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
@@ -98,15 +96,13 @@ class HomePage extends React.Component {
 	}
 
 	getBanners = () =>
-		new List(
-			BANNER_IMAGE_URLS_MOBILE.map(
-				url =>
-					new Banner({
-						imageUrl: url,
-						redirectUrl: '',
-						imageHtml: '',
-					}),
-			),
+		BANNER_IMAGE_URLS_MOBILE.map(
+			url =>
+				({
+					imageUrl: url,
+					redirectUrl: '',
+					imageHtml: '',
+				}),
 		);
 
 	render() {

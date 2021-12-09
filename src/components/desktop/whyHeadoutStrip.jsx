@@ -146,7 +146,7 @@ WhyHeadoutStrip.propTypes = {
 
 const mapStateToProps = state => ({
 	host: getHost(state),
-	showWhyHeadoutBlock: getDomainConfig(state, ['showWhyHeadoutBlock']),
+	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
 export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));

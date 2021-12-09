@@ -104,7 +104,7 @@ class TourDetails extends React.Component {
 			inventoryStructure,
 			isSeatmapFlow,
 		} = this.props;
-		if (tour.size > 0 && inventory.size > 0) {
+		if (tour.length > 0 && inventory.length > 0) {
 			const { startTime, endTime, duration } = getSchedule(
 				tour,
 				inventory,

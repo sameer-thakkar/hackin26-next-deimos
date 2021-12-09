@@ -31,7 +31,7 @@ ApplePayElements.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	isApplePayAvailable: state.getIn(['applePayStore', 'isAvailable']),
+	isApplePayAvailable: state?.applePayStore?.isAvailable,
 });
 
 const ApplePay = connect(mapStateToProps)(ApplePayElements);

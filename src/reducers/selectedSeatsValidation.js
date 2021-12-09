@@ -1,13 +1,12 @@
 import { ActionTypes } from 'Actions/actions';
-import { fromJS, Map } from 'immutable';
 import { getSeatSelectionValidationData } from 'Utils/seatmapUtils';
 
-const initialState = new Map({
+const initialState = {
 	isFetching: null,
 	invalidBookableFromSelectedSeats: null,
 	isSelectedSeatsValid: null,
 	modifiedInvalidBookableFromSelectedSeats: null,
-});
+};
 
 export const selectedSeatsValidationDetails = (
 	state = initialState,
@@ -15,9 +14,11 @@ export const selectedSeatsValidationDetails = (
 ) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_VALIDATED_SEAT_SELECTION: {
-			return state
-				.set('isFetching', true)
-				.set('invalidBookableFromSelectedSeats', null);
+			return {
+			    ...state,
+			    'isFetching': true,
+				invalidBookableFromSelectedSeats: null
+			}
 		}
 		case ActionTypes.RECEIVE_VALIDATED_SEAT_SELECTION: {
 			const { validationData } = action;
@@ -25,33 +26,27 @@ export const selectedSeatsValidationDetails = (
 				seatsSelectionValidationInfo,
 				isSelectedSeatsValid,
 			} = getSeatSelectionValidationData(validationData);
-			return state
-				.set('isFetching', false)
-				.set(
-					'invalidBookableFromSelectedSeats',
-					fromJS(seatsSelectionValidationInfo),
-				)
-				.set(
-					'modifiedInvalidBookableFromSelectedSeats',
-					fromJS(seatsSelectionValidationInfo),
-				)
-				.set('isSelectedSeatsValid', isSelectedSeatsValid);
+			return {
+			    ...state,
+			    'isFetching': false,
+				invalidBookableFromSelectedSeats:seatsSelectionValidationInfo,
+				modifiedInvalidBookableFromSelectedSeats: seatsSelectionValidationInfo,
+				isSelectedSeatsValid: isSelectedSeatsValid
+			}
 		}
 		case ActionTypes.DELETE_INVALID_SELECTED_SEATS: {
 			const { bookableId } = action;
-			let modifiedInvalidBookableFromSelectedSeats = state.get(
-				'modifiedInvalidBookableFromSelectedSeats',
-			);
+			let modifiedInvalidBookableFromSelectedSeats = state?.modifiedInvalidBookableFromSelectedSeats;
 			if (!modifiedInvalidBookableFromSelectedSeats) {
 				return state;
 			}
 			modifiedInvalidBookableFromSelectedSeats = modifiedInvalidBookableFromSelectedSeats.delete(
 				bookableId,
 			);
-			return state.set(
-				'modifiedInvalidBookableFromSelectedSeats',
-				modifiedInvalidBookableFromSelectedSeats,
-			);
+			return {
+			    ...state,
+			    'modifiedInvalidBookableFromSelectedSeats': modifiedInvalidBookableFromSelectedSeats
+			};
 		}
 		default:
 			return state;

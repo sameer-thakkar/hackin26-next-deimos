@@ -447,9 +447,7 @@ class HeaderUserBox extends React.Component {
 										}/wishlists/user/[userId]`}
 										as={`${
 											lang ? `/${lang}` : ''
-										}/wishlists/user/${user.get(
-											'customerId',
-										)}`}
+										}/wishlists/user/${user?.customerId}`}
 									>
 										<a
 											className='item-link account-item'
@@ -485,8 +483,8 @@ class HeaderUserBox extends React.Component {
 
 const mapStateToProps = state => ({
 	host: getHost(state),
-	loginConfig: getDomainConfig(state, ['login']),
-	showWishlist: getDomainConfig(state, ['showWishlist']),
+	loginConfig: getDomainConfig(state)?.['login'],
+	showWishlist: getDomainConfig(state)?.['showWishlist'],
 });
 
 export default withRouter(

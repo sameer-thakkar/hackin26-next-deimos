@@ -161,10 +161,7 @@ class BookingFlowData extends React.Component {
 		} = prevBooking;
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
-			const timeZone = citiesMap.getIn([
-				getTourCityCode(product),
-				'timeZone',
-			]);
+			const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 			trackEvent({
 				eventName: 'Experience Date Selected',
 				'Tour Group ID': Number(id),
@@ -323,20 +320,12 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const paymentGatewayType = getPaymentGatewayType(state);
 	const paymentGatewayKey = getPaymentGatewayKey(state);
-	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityCode = state?.city?.currentCityCode;
 	const citiesMap = getCitiesMap(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const currencyCode =
 		getCurrentCurrency(state) ||
-		state.getIn([
-			'city',
-			'citiesMap',
-			currentCityCode,
-			'country',
-			'currency',
-			'code',
-		]);
-
+		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
 	return {
 		id,
 		lang,

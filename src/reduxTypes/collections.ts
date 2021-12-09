@@ -1,4 +1,3 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
 interface requestCollectionByIdAction {
@@ -42,8 +41,8 @@ interface receiveCollectionCardByIdAction {
 export type CollectionCardByIdActionTypes = receiveCollectionCardByIdAction;
 
 export type CollectionByIdStoreType = {
-	byId: Map<any, any>;
-	byCityCode: Map<any, any>;
-	byCardIds: Map<any, any>;
-	status: Map<any, any>;
+	byId: any;
+	byCityCode: any;
+	byCardIds: any;
+	status: any;
 };

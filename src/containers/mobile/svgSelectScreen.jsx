@@ -20,11 +20,6 @@ function propsGetterWrapper(WrappedComponent) {
 			onSlotChange: PropTypes.func,
 		};
 
-		componentDidMount() {
-			const { id, onFetchPricing } = this.props;
-			onFetchPricing(id);
-		}
-
 		onDateChange = date => {
 			const {
 				product: { id },

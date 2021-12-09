@@ -485,12 +485,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const { user: nextUser, booking: nextBooking } = nextProps;
 		const { user, booking } = this.props;
 		const hasCustomerCountChanged =
-			booking.get('selectionMap') !== nextBooking.get('selectionMap') ||
-			booking.get('groupSize') !== nextBooking.get('groupSize');
-		const shallApplyPromoCode = nextBooking.getIn([
-			'promoObject',
-			'shallApplyPromoCode',
-		]);
+			booking?.selectionMap !== nextBooking?.selectionMap ||
+			booking?.groupSize !== nextBooking?.groupSize;
+		const shallApplyPromoCode =
+			nextBooking?.promoObject?.shallApplyPromoCode;
 		if (
 			user !== nextUser ||
 			hasCustomerCountChanged ||
@@ -659,19 +657,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			originalPriceProfileId,
 			currency,
 		} = this.props;
-		const finalProfilePersons = priceProfile?.get('persons');
-		const originalProfilePersons = pricing.getIn([
-			'priceProfileMap',
-			String(originalPriceProfileId),
-			'persons',
-		]);
+		const finalProfilePersons = priceProfile?.persons;
+		const originalProfilePersons =
+			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
 		return paxSelections.map(({ type, number }, index) => {
-			const originalPrice = originalProfilePersons
-				.find(profile => profile.get('type') === type)
-				.get('price');
-			const finalPrice = finalProfilePersons
-				.find(profile => profile.get('type') === type)
-				.get('price');
+			const originalPrice = originalProfilePersons.find(
+				profile => profile?.type === type,
+			)?.price;
+			const finalPrice = finalProfilePersons.find(
+				profile => profile?.type === type,
+			)?.price;
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
 					<BreakupLabel className='block bolder item-name'>
@@ -694,10 +689,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 	getPaxBreakup = () => {
 		const { profileType, breakup, currency } = this.props;
 		const { selectionText } = this.getBreakupInfo();
-		const bookingPriceBreakup = getBookingPriceBreakupList(
-			breakup,
-		)?.first();
-		const finalPrice = bookingPriceBreakup?.get('finalPrice');
+		const bookingPriceBreakup = getBookingPriceBreakupList(breakup)?.[0];
+		const finalPrice = bookingPriceBreakup?.finalPrice;
 
 		switch (profileType) {
 			case PROFILE_TYPE.PER_PERSON:
@@ -844,42 +837,33 @@ class BookingSummaryCardElements extends React.PureComponent {
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.get('finalPriceProfile');
+		const priceProfile = inventory?.finalPriceProfile;
 		if (!priceProfile) return null;
 		const { type, persons } = priceProfile;
 		if (type === PROFILE_TYPE.PER_PERSON) {
-			return tourSelectionMap
-				.entrySeq()
-				.toArray()
-				.map(([paxType, paxNum]) => {
-					const { displayName } =
-						persons.find(
-							person => person.get('type') === paxType,
-						) || {};
-					const name =
-						(Number(paxNum) > 1
-							? strings.CP_PERSON_TYPES[paxType]?.plural
-							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-						displayName;
-					const price = priceBreakupByPaxType
-						?.get(paxType)
-						?.get('listingPrice');
-					if (!price || !name) return null;
-					const paxSelectionText = `${paxNum} ${name}`;
-					const priceText = formatPrice(price, currency);
-					return (
-						<Conditional key={paxType} if={Number(paxNum) > 0}>
-							<PaxDetails>
-								<PaxSelection>{paxSelectionText}</PaxSelection>
-								<PaxPrice>{priceText}</PaxPrice>
-							</PaxDetails>
-						</Conditional>
-					);
-				});
+			return Object.entries(tourSelectionMap).map(([paxType, paxNum]) => {
+				const { displayName } =
+					persons.find(person => person?.type === paxType) || {};
+				const name =
+					(Number(paxNum) > 1
+						? strings.CP_PERSON_TYPES[paxType]?.plural
+						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+					displayName;
+				const price = priceBreakupByPaxType?.[paxType]?.listingPrice;
+				if (!price || !name) return null;
+				const paxSelectionText = `${paxNum} ${name}`;
+				const priceText = formatPrice(price, currency);
+				return (
+					<Conditional key={paxType} if={Number(paxNum) > 0}>
+						<PaxDetails>
+							<PaxSelection>{paxSelectionText}</PaxSelection>
+							<PaxPrice>{priceText}</PaxPrice>
+						</PaxDetails>
+					</Conditional>
+				);
+			});
 		}
-		const groupPrice = priceBreakupByPaxType
-			?.get('GROUP')
-			.get('listingPrice');
+		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
 		return (
 			<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
 				<PaxDetails>
@@ -1030,9 +1014,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 									? `- ${couponDiscountAsString}`
 									: `${
 											billableCurrency
-												? billableCurrency.get(
-														'localSymbol',
-												  )
+												? billableCurrency?.localSymbol
 												: ''
 									  }0`}
 							</BreakupValue>
@@ -1046,18 +1028,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 						<div className='payable-value'>{priceAsString}</div>
 					</TotalPayableWrapper>
 
-					<Conditional
-						if={
-							billableCurrency.get('code') !==
-							currency.get('code')
-						}
-					>
+					<Conditional if={billableCurrency?.code !== currency?.code}>
 						<BreakupItemTooltip
 							text={
 								billableCurrency
 									? strings.formatString(
 											strings.CP_BILLABLE.CURRENCY,
-											billableCurrency.get('code'),
+											billableCurrency?.code,
 									  )
 									: null
 							}
@@ -1066,12 +1043,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 									{billableCurrency
 										? strings.formatString(
 												strings.CP_BILLABLE.DESCRIPTION,
-												<b>{currency.get('code')}</b>,
-												<b>
-													{billableCurrency.get(
-														'code',
-													)}
-												</b>,
+												<b>{currency?.code}</b>,
+												<b>{billableCurrency?.code}</b>,
 										  )
 										: null}
 								</LP>
@@ -1233,20 +1206,18 @@ class BookingSummaryCardElements extends React.PureComponent {
 			selectedTourId,
 			instantCheckout,
 		} = booking;
-		const getTourInformation = inventoryMapByDateTime.hasIn([
-			selectedDate,
-			selectedTime,
-		])
-			? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
+		const getTourInformation = inventoryMapByDateTime?.[selectedDate]?.[
+			selectedTime
+		]
+			? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
 			: undefined;
 		const tourInformation =
-			getTourInformation?.find(
-				item => item.get('tourId') === selectedTourId,
-			) || {};
+			getTourInformation?.find(item => item?.tourId === selectedTourId) ||
+			{};
 		const { availability, remaining } = tourInformation;
 		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
-				? cancellationPolicy.get(`${selectedTourId}`)
+			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
+				? cancellationPolicy?.[`${selectedTourId}`]
 				: null;
 		const cancellationPolicyString = getCancellationPolicy({
 			selectedDate,
@@ -1259,7 +1230,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const hasCVRBooster =
 			reviewCount > 20 ||
 			cancellationPolicyString ||
-			!(extraChargesList && extraChargesList.size > 0) ||
+			!(extraChargesList && extraChargesList.length > 0) ||
 			(availability === 'LIMITED' && remaining < 10 && remaining > 0);
 
 		return (
@@ -1280,7 +1251,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 						<div className='image-container'>
 							<Image
 								src={getImgixUrl({
-									url: productImage?.get('url'),
+									url: productImage?.url,
 									width: 100,
 									quality: 25,
 								})}
@@ -1329,7 +1300,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 								</LSpan>
 							</Booster>
 						</Conditional>
-						{!(extraChargesList && extraChargesList.size > 0) ? (
+						{!(extraChargesList && extraChargesList.length > 0) ? (
 							<Booster className='no-additional-fee'>
 								<SavedMoneySvg className='saved-money' />{' '}
 								<LSpan className='block'>
@@ -1376,13 +1347,13 @@ const mapStateToProps = (state, ownProps) => {
 	const user = getUser(state);
 	const inventory = getSelectedInventory(pricing, booking);
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile && priceProfile.get('type');
+	const profileType = priceProfile && priceProfile?.type;
 	const paxSelections = getPeopleSelections(booking);
-	const originalPriceProfileId = inventory.get('originalPriceProfileId');
-	const currency = product.get('currency');
+	const originalPriceProfileId = inventory?.originalPriceProfileId;
+	const currency = product?.currency;
 	const host = getHost(state);
-	const productTags = getProductTags(state, id, booking).toJS();
-	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
+	const productTags = getProductTags(state, id, booking);
+	const showCashbackInfo = getDomainConfig(state)?.['showCashbackInfo'];
 	const flowType = getFlowType(pricing);
 	return {
 		id,

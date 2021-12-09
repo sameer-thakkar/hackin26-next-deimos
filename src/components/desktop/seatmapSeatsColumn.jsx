@@ -146,7 +146,7 @@ class SeatmapSeatsColumn extends React.Component {
 					netPrice,
 				} = seat;
 				return (
-					<SeatmapSeatDetails
+				    <SeatmapSeatDetails
 						id={id}
 						seat={seatNumber}
 						section={seatSection}
@@ -160,8 +160,8 @@ class SeatmapSeatsColumn extends React.Component {
 						priceWithCurrency={priceWithCurrency}
 						seatInvalidityDetails={
 							invalidBookableFromSelectedSeats &&
-							invalidBookableFromSelectedSeats.get(id)
-								? invalidBookableFromSelectedSeats.get(id)
+							invalidBookableFromSelectedSeats?.[id]
+								? invalidBookableFromSelectedSeats?.[id]
 								: null
 						}
 						onCloseClick={identity => onRemoveFunc(identity)}

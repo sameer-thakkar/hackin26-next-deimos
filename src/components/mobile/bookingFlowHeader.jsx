@@ -76,7 +76,7 @@ const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 					<Link
 						passHref
 						prefetch={false}
-						href={urlSlugs?.get(getApiString(lang))}
+						href={urlSlugs?.[getApiString(lang)]}
 					>
 						<a>
 							<HeaderTitle>{getTitle()}</HeaderTitle>
@@ -114,7 +114,7 @@ BookingFlowHeader.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showHelpLink: getDomainConfig(state, ['showHelpLink']),
+	showHelpLink: getDomainConfig(state)?.['showHelpLink'],
 });
 
 export default withRouter(connect(mapStateToProps, null)(BookingFlowHeader));

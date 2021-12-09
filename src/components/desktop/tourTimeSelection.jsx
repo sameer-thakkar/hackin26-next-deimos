@@ -39,14 +39,14 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		} = this.props;
 		const { highlightedTourId, clickedTourId, seatmapData } = this.state;
 		const { tours } = pricing;
-		const tourIds = tours.map(tour => tour.get('id')).toArray();
+		const tourIds = tours.map(tour => tour?.id);
 		let highlightedTour = null;
 		if (highlightedTourId) {
 			highlightedTour = getTour(pricing, highlightedTourId);
 		}
 
 		return (
-			<div className='tour-time-selection-wrapper'>
+		    <div className='tour-time-selection-wrapper'>
 				<div className='tour-seat-times-wrapper'>
 					{seatSVG ? (
 						<div className='seat-map-wrapper'>
@@ -63,7 +63,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 							<div className='tour-name'>
 								<Conditional if={highlightedTour}>
 									<span>
-										{highlightedTour?.get('variantName')}
+										{highlightedTour?.variantName}
 									</span>
 								</Conditional>
 							</div>

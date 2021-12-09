@@ -103,10 +103,10 @@ const BannerCarouselSection = ({
 	}, [curIndex]);
 
 	React.useEffect(() => {
-		if (banners.size > 1) {
+		if (banners.length > 1) {
 			swiper();
 		}
-	}, [banners.size, swiper]);
+	}, [banners.length, swiper]);
 
 	const getBannerComponents = () => {
 		const style = { transform: `translateX(${-1 * curIndex * 100}%)` };
@@ -123,7 +123,7 @@ const BannerCarouselSection = ({
 	};
 
 	const createPagination = () => {
-		const size = banners.size;
+		const size = banners.length;
 		if (size <= 1) {
 			return '';
 		}
@@ -145,7 +145,7 @@ const BannerCarouselSection = ({
 		return banners.map((banner, i) => (
 			<Image
 				key={i}
-				url={banner.get('imageUrl')}
+				url={banner?.imageUrl}
 				width={400}
 				height={250}
 				role='presentation'

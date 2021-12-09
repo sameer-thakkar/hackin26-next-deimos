@@ -1,5 +1,4 @@
 import React from 'react';
-import { OrderedMap } from 'immutable';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -70,8 +69,8 @@ const ReviewSection = ({
 
 	const onShowMoreClick = () => {
 		const count =
-			showCount + paginationStep > userReviews.size
-				? userReviews.size
+			showCount + paginationStep > userReviews.length
+				? userReviews.length
 				: showCount + paginationStep;
 		setShowCount(count);
 	};
@@ -87,16 +86,21 @@ const ReviewSection = ({
 
 	const ratingBarComps = [];
 
-	new OrderedMap()
-		.set('5', 0)
-		.set('4', 0)
-		.set('3', 0)
-		.set('2', 0)
-		.set('1', 0)
-		.merge(ratingsSplit)
-		.forEach((countStr, ratingStr) => {
+	const ratingData = {
+		...{
+			'5': 0,
+			'4': 0,
+			'3': 0,
+			'2': 0,
+			'1': 0,
+		},
+		...ratingsSplit,
+	};
+	Object.keys(ratingData)
+		.reverse()
+		.forEach(ratingStr => {
 			const rating = Number(ratingStr);
-			const count = Number(countStr);
+			const count = Number(ratingData[ratingStr]);
 
 			if (rating === 0) {
 				return;
@@ -113,11 +117,9 @@ const ReviewSection = ({
 
 	const reviewSectionComps = getProcessedReviews(
 		showCount,
-	).map((userReview, index) => (
-		<ReviewElement {...userReview.toJS()} key={index} />
-	));
+	).map((userReview, index) => <ReviewElement {...userReview} key={index} />);
 
-	const totalReviews = totalReviewsCount || userReviews.size;
+	const totalReviews = totalReviewsCount || userReviews.length;
 
 	const reviewsPageUrl = getReviewsPageUrl({
 		product,

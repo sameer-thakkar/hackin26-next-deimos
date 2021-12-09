@@ -169,13 +169,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { query, search } = location;
 	const params = search.toString().substring(1); // first character is '?';
 	const cityCode = getApiString(query.city);
-	const currency = state.getIn([
-		'productList',
-		cityCode,
-		params,
-		'metaData',
-		'currency',
-	]);
+	const currency = state?.productList?.[cityCode]?.[params]?.metaData?.currency;
 	return {
 		location,
 		currency,

@@ -35,12 +35,9 @@ import { getDiscoverableCityCodes } from 'Utils/stateUtils';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
-import { collectionsStore } from 'Reducers/collections';
-import { categoriesStore } from 'Reducers/categories';
 
-const CityCollectionsPageElements = props => {
+const CityCollectionsPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CityCollectionsPageDesktop {...props} />
 	) : (
@@ -48,7 +45,7 @@ const CityCollectionsPageElements = props => {
 	);
 };
 
-CityCollectionsPageElements.getInitialProps = async ({
+CityCollectionsPage.getInitialProps = async ({
 	store,
 	query,
 	req,
@@ -61,7 +58,6 @@ CityCollectionsPageElements.getInitialProps = async ({
 	const currentCityCode = getSanitizedCityName(city);
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
-	injectReducers(store, reducers);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -96,10 +92,4 @@ CityCollectionsPageElements.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	collectionsStore,
-	categoriesStore,
-};
-
-const CityCollectionsPage = withReducers(CityCollectionsPageElements, reducers);
 export default CityCollectionsPage;

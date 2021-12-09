@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import { connect } from 'react-redux';
 import Conditional from 'Components/common/conditional';
 import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
@@ -86,22 +85,18 @@ const mapStateToProps = (state, ownProps) => {
 	const { productId } = ownProps;
 	const product = getProduct(state, productId);
 	const productCard = getProductCard(state, productId);
-	const productName = product ? product.get('name') : productCard.get('name');
+	const productName = product ? product?.name : productCard?.name;
 	const user = getUser(state);
 	const { wishlistStore } = state;
 	let isWishlisted = false;
 	if (user) {
-		const userId = user.get('customerId').toString();
+		const userId = user?.customerId.toString();
 		const userWishlistIds =
-			wishlistStore.getIn(['byUserId', userId, 'ids']) || new List([]);
+			wishlistStore?.byUserId?.[userId]?.ids || [];
 		const wishlistedProductIds = userWishlistIds.reduce((acc, wId) => {
-			const productIds = wishlistStore.getIn([
-				'byId',
-				wId,
-				'tourGroupIds',
-			]);
+			const productIds = wishlistStore?.byId?.[wId]?.tourGroupIds;
 			return acc.concat(productIds);
-		}, new List([]));
+		}, []);
 		isWishlisted = wishlistedProductIds.contains(String(productId));
 	}
 	return {

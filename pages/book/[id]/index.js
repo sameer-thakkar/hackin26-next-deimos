@@ -1,6 +1,5 @@
 import React from 'react';
 import { strings } from 'Constants/strings';
-import { fromJS } from 'immutable';
 import cookie from 'nookies';
 import { useDispatch } from 'react-redux';
 import BookingFlowData from 'Containers/common/bookingFlowData';
@@ -34,28 +33,6 @@ import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchPricing } from 'Thunks/pricing';
 import { renderError } from 'Server/errors';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { fetchingStatus } from 'Reducers/fetch';
-import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { paymentCard } from 'Reducers/paymentCard';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { ticketStore } from 'Reducers/ticket';
-import { pricingStore } from 'Reducers/pricing';
-import { slotsStore } from 'Reducers/slots';
-import { applePayStore } from 'Reducers/applePay';
-import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ugcUploads } from 'Reducers/ugcUploads';
-import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import {
 	getBooking,
 	getPricing,
@@ -194,14 +171,12 @@ const BookingFlow = props => {
 BookingFlow.getInitialProps = async ctx => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
-	const cookies = req ? fromJS(cookie.get(ctx)) : fromJS(cookie.get());
+	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isServer = !!req;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
-
-	injectReducers(store, reducers);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -235,10 +210,7 @@ BookingFlow.getInitialProps = async ctx => {
 		]).then(() => {
 			store.dispatch(
 				changeCity({
-					cityCode: getProduct(store.getState(), id)?.getIn([
-						'city',
-						'code',
-					]),
+					cityCode: getProduct(store.getState(), id)?.city?.code,
 				}),
 			);
 		});
@@ -365,7 +337,7 @@ BookingFlow.getInitialProps = async ctx => {
 	let variantId = variantFromUrl;
 	// Auto-select Variant in case of single variant product
 	if (!isMultiVariant && hasComboVariants(product)) {
-		variantId = getAvailableVariants(product)?.first()?.get('id');
+		variantId = getAvailableVariants(product)?.[0]?.id;
 		onVariantChange({ id, variantId });
 	}
 	const isCombo = isComboVariant(pricing, variantId);
@@ -445,7 +417,7 @@ BookingFlow.getInitialProps = async ctx => {
 			};
 			onVariantChange({ id, variantId });
 		}
-		const tourCount = tourIds.size;
+		const tourCount = tourIds.length;
 		let stage = BOOKING_FLOW_STAGE.SELECT;
 		let comboStep = 1;
 		let comboSubstep = COMBO_SUBSTEP.DATE_TIME;
@@ -891,29 +863,4 @@ BookingFlow.getInitialProps = async ctx => {
 	};
 };
 
-const reducers = {
-	productStore,
-	productList,
-	bookings,
-	paymentCard,
-	seatSVGs,
-	fetchingStatus,
-	similarProductStore,
-	orderList,
-	orderDetails,
-	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
-	ticketStore,
-	pricingStore,
-	slotsStore,
-	applePayStore,
-	checkoutExtraInformation,
-	thunkErrorStore,
-	ugcUploads,
-	userGeoLocation,
-	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
-};
-
-export default withReducers(BookingFlow, reducers);
+export default BookingFlow;

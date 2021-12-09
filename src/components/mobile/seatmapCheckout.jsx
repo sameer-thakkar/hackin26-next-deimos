@@ -164,7 +164,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 				customFields?.length > 0 &&
 				customFields.some(
 					({ id }) =>
-						!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+						!customPaymentFieldValues?.[paymentMethod]?.[id],
 				)
 			);
 		}
@@ -200,7 +200,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		}
 	};
 
-	getBookingStatus = booking => booking.getIn(['bookingResponse', 'status']);
+	getBookingStatus = booking => booking?.bookingResponse?.status;
 
 	onMakeBooking = paymentMethod => {
 		const {
@@ -287,8 +287,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const bookingStatus = this.getBookingStatus(booking);
 		const { cancellationPolicy } = product;
 		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
-				? cancellationPolicy.get(`${selectedTourId}`)
+			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
+				? cancellationPolicy?.[`${selectedTourId}`]
 				: null;
 		return (
 			<div

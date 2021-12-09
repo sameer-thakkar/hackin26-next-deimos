@@ -1,7 +1,6 @@
 import React from 'react';
 import moment from 'moment';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import HorizontalScroll from './horizontalScroll';
 import { addDay, format, localDateToJsDate } from 'Utils/dateUtils';
 import { getInventoriesForTuple } from 'Utils/pricingUtils';
@@ -21,7 +20,7 @@ class DatePickerSmall extends React.PureComponent {
 	};
 
 	getAllDates() {
-		let allDates = new List([]);
+		let allDates = [];
 		const {
 			fromDate: fromDateAsString,
 			toDate: toDateAsString,
@@ -30,7 +29,7 @@ class DatePickerSmall extends React.PureComponent {
 		const toDate = localDateToJsDate(toDateAsString);
 		let curDate = addDay(fromDate, 0);
 		while (curDate.getTime() < toDate.getTime()) {
-			allDates = allDates.push(curDate);
+			allDates.push(curDate);
 			curDate = addDay(curDate, 1);
 		}
 		return allDates;
@@ -77,7 +76,7 @@ class DatePickerSmall extends React.PureComponent {
 		));
 
 	getInitialScrollIndex = dateObjects => {
-		const size = dateObjects.size;
+		const size = dateObjects.length;
 		const selectedIndex = dateObjects
 			.map(dateObject => dateObject.isSelected)
 			.map((isSelected, index) => (isSelected ? index : 0))
@@ -113,7 +112,7 @@ class DatePickerSmall extends React.PureComponent {
 				className={`horizontal-scroll-wrapper date-picker-small ${this.props.className}`}
 			>
 				<HorizontalScroll {...settings}>
-					{dateDivs.toArray()}
+					{dateDivs}
 				</HorizontalScroll>
 			</div>
 		);

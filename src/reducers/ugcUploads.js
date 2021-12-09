@@ -1,24 +1,27 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
-export const ugcUploads = (
-	state = new Map({ byCategoryId: new Map() }),
-	action,
-) => {
+export const ugcUploads = (state = { byCategoryId: {} }, action) => {
 	switch (action.type) {
 		case ActionTypes.SET_UGC_UPLOADS_BY_CATEGORY: {
 			const { categoryId, userIdToUploadsMap } = action;
-			return state.setIn(
-				['byCategoryId', categoryId],
-				userIdToUploadsMap,
-			);
+			return {
+				...state,
+
+				byCategoryId: {
+					...state['byCategoryId'],
+					[categoryId]: userIdToUploadsMap,
+				},
+			};
 		}
 		case ActionTypes.SET_UGC_UPLOADS_BY_TOUR_GROUP: {
 			const { tourGroupId, userIdToUploadsMap } = action;
-			return state.setIn(
-				['byTourGroupId', tourGroupId],
-				userIdToUploadsMap,
-			);
+			return {
+				...state,
+				byTourGroupId: {
+					...state['byTourGroupId'],
+					[tourGroupId]: userIdToUploadsMap,
+				},
+			};
 		}
 		default:
 			return state;

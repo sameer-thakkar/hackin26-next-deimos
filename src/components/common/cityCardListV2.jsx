@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
@@ -27,8 +26,6 @@ const AllCardsContainer = styled.div`
 
 class CityCardListElements extends Component {
 	static propTypes = {
-		citiesMap: PropTypes.instanceOf(Map),
-		cityCodes: PropTypes.instanceOf(List),
 		paramLang: PropTypes.string,
 		currentCityCode: PropTypes.string,
 		requestCities: PropTypes.func,
@@ -37,7 +34,7 @@ class CityCardListElements extends Component {
 
 	componentDidMount() {
 		const { cityCodes, requestCities } = this.props;
-		if (!cityCodes || cityCodes.size === 0) requestCities();
+		if (!cityCodes || cityCodes.length === 0) requestCities();
 	}
 
 	getCityCardList() {
@@ -56,14 +53,14 @@ class CityCardListElements extends Component {
 			: showAlphabetically
 			? sortObjectAlphabetically(cityCodes)
 			: cityCodes;
-		const isCardsArrowsRequired = cityCodesToShow.size > 6;
+		const isCardsArrowsRequired = cityCodesToShow.length > 6;
 		const filteredCityCodes = isHomePage
 			? cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT)
 			: isNearByCitiesSection
 			? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
 			: cityCodesToShow;
 		const cityCards = filteredCityCodes
-			.map(cityCode => citiesMap.get(cityCode))
+			.map(cityCode => citiesMap?.[cityCode])
 			.map((city, index) => (
 				<CityCard
 					city={city}
@@ -81,8 +78,7 @@ class CityCardListElements extends Component {
 					renderImageInServer={true}
 					className={showAllCards ? 'margin-to-right' : ''}
 				/>
-			))
-			.toArray();
+			));
 		const settings = {
 			className: 'cities-card-list',
 			elementsToSlide: 5,

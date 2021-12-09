@@ -6,7 +6,7 @@ import { withRouter } from 'next/router';
 import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from './contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import BestPriceGuaranteed from './bestPriceGuaranteed';
+import BestPriceGuaranteed from 'Components/desktop/productPageRevamped/bestPriceGuaranteed';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import {
 	getBooking,
@@ -116,10 +116,7 @@ class BookButtonCardElements extends React.Component {
 			const { selectedDate: prevDate } = prevBooking;
 			if (pricing && date && date !== prevDate) {
 				const flowType = getAnalyticsFlowType(pricing);
-				const timeZone = citiesMap.getIn([
-					getTourCityCode(product),
-					'timeZone',
-				]);
+				const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 				trackEvent({
 					eventName: 'Experience Date Selected',
 					'Tour Group ID': Number(id),
@@ -165,7 +162,7 @@ class BookButtonCardElements extends React.Component {
 	getBookingCalendarHTML = () => (
 		<DualMonthCalendar
 			shouldScrollIntoView
-			id={String(this.props.product.get('id'))}
+			id={String(this.props.product?.id)}
 			onClose={() => this.setState({ isCalendarOpen: false })}
 			isGetTicketsClicked={this.state.isGetTicketsClicked}
 			useGetTicketsClicked={true}

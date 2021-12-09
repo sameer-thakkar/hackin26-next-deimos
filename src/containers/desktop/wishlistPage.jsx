@@ -46,14 +46,13 @@ class WishlistPageElements extends React.Component {
 	renderProductCards() {
 		const { wishlistStore, productCardStore } = this.props;
 		const { wishlistId } = this.props.params;
-		const wishlist = wishlistStore.getIn(['byId', wishlistId]);
-		const { isFetching } = wishlistStore.getIn(['status']);
+		const wishlist = wishlistStore?.byId?.[wishlistId];
+		const { isFetching } = wishlistStore?.status;
 
-		const renderProductIds = wishlist
-			.get('tourGroupIds')
-			.filter(id => productCardStore.has(id));
+		const renderProductIds = wishlist?.tourGroupIds
+			.filter(id => productCardStore?.[id]);
 
-		if (renderProductIds.size === 0) {
+		if (renderProductIds.length === 0) {
 			return isFetching === true
 				? this.renderLoading()
 				: this.renderEmpty();
@@ -81,11 +80,11 @@ class WishlistPageElements extends React.Component {
 	render() {
 		const { wishlistStore } = this.props;
 		const { wishlistId } = this.props.params;
-		const wishlist = wishlistStore.getIn(['byId', wishlistId]);
+		const wishlist = wishlistStore?.byId?.[wishlistId];
 
 		return (
-			<div className='core-column-container core-content-container-pad wishlist-wrapper'>
-				<SectionHeader title={wishlist.get('title')} />
+		    <div className='core-column-container core-content-container-pad wishlist-wrapper'>
+				<SectionHeader title={wishlist?.title} />
 				{this.renderProductCards()}
 				<div className='cta-container'>
 					<Link prefetch={false} href='/'>
@@ -116,10 +115,10 @@ WishlistPageElements.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	wishlistStore: state.get('wishlistStore'),
-	productCardStore: state.getIn(['productStore', 'byCardId']),
+	wishlistStore: state?.wishlistStore,
+	productCardStore: state?.productStore?.byCardId,
 	userStore: getUser(state),
-	cityStore: state.get('city'),
+	cityStore: state?.city,
 });
 
 const mapDispatchToProps = dispatch => ({

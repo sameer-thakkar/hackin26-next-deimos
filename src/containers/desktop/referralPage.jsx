@@ -16,7 +16,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 class ReferralElements extends ReferralPageBase {
 	getCitiesAsArray() {
 		const { citiesMap } = this.props;
-		return citiesMap.toArray();
+		return citiesMap;
 	}
 
 	getProductList = () => {

@@ -105,7 +105,7 @@ const CollectionCard = ({
 	let collectionStartingPrice;
 	if (startingPrice) {
 		const { listingPrice, currency } = startingPrice;
-		const currencyObj = currenciesMap.get(currency);
+		const currencyObj = currenciesMap?.[currency];
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}
 	const subHeading =

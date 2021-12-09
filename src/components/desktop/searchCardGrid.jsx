@@ -61,7 +61,7 @@ class SearchCardGridElements extends React.PureComponent {
 					/>
 				);
 			})
-			.toArray();
+			;
 	};
 
 	showMoreClickCallback = () => {

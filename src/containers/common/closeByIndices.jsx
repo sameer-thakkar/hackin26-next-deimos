@@ -16,7 +16,7 @@ class CloseByIndices extends Component {
 		} = this.props;
 		if (
 			citySearchIndex !== prevProps.citySearchIndex &&
-			!(closeByCityCodes && closeByCityCodes.size > 0) &&
+			!(closeByCityCodes && closeByCityCodes.length > 0) &&
 			fetchNearbyCities
 		) {
 			citySearchIndex

@@ -96,15 +96,15 @@ class SearchListPageElements extends React.Component {
 		} = searchResults;
 		const filteredProductHits = filterSearchResults(productHits);
 		const totalUnavailableResults = getTotalUnavailableResults(productHits);
-		const cityDisplayName = citiesMap.getIn([cityCode, 'displayName']);
+		const cityDisplayName = citiesMap?.[cityCode]?.displayName;
 		const productsSearchResultHeading = `<span>${
 			isCityBasedSearch
 				? `Experiences in <b>${cityDisplayName}</b>`
 				: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
 		}</span>`;
 		return (
-			<div className='search-page-wrapper'>
-				{filteredProductHits.size > 0 ? (
+		    <div className='search-page-wrapper'>
+				{filteredProductHits.length > 0 ? (
 					<div className='products-search-results'>
 						<DangerousHTML
 							className={'search-count-display'}
@@ -118,7 +118,7 @@ class SearchListPageElements extends React.Component {
 							showCityName={cityCode === ''}
 							showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
 							showShowMore={
-								productHits.size <
+								productHits.length <
 								totalResults - totalUnavailableResults
 							}
 							showMoreClickCallback={() => {

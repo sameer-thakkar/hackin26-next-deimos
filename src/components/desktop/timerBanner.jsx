@@ -399,7 +399,7 @@ class TimerBanner extends React.Component {
 				  )}. ${strings.CPPC_HURRY_LIMITED_TIME}`
 				: '');
 		return (
-			<BannerWrapper
+		    <BannerWrapper
 				className='timer-banner'
 				position={onClose || BANNER_POSITION.BOTTOM}
 			>

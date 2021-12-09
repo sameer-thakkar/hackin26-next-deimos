@@ -192,7 +192,7 @@ class CategoryPageElements extends Component {
 			nextOffset,
 			totalItems,
 		} = getProductListDetails(productListInfo, pageSortingParams);
-		const productsNotFound = !isLoading && productIds.size === 0;
+		const productsNotFound = !isLoading && productIds.length === 0;
 		const {
 			breadcrumbsName,
 			breadcrumbsUrlHref,

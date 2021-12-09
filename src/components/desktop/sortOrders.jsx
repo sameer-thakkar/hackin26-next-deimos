@@ -15,10 +15,8 @@ import {
 } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 
-/* Redux Store */
-import { SORT_MODE } from 'Models/sort';
-
 /* Constants */
+import { SORT_MODE } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
 import { SORT_FILTER_KEYS } from 'Constants/constants';
 
@@ -39,58 +37,51 @@ const SortOrdersElements = props => {
 	});
 	const [filters, setFilters] = React.useState(getFilters(location));
 	const [isSortDropdownOpen, setIsSortDropdownOpen] = React.useState(false);
-	const sortType = filters.get('sort-type') || null;
-	const sortOrder = filters.get('sort-order') || null;
-	const mode = SORT_MODE.valueSeq()
-		.toList()
-		.filter(mode => {
-			if (mode.getIn(['type', 'urlParamValue']) === sortType) {
-				if (sortOrder) {
-					return mode.get('order')
-						? mode.getIn(['order', 'urlParamValue']) === sortOrder
-						: false;
-				}
-				return (
-					mode.get('order') === sortOrder ||
-					mode.get('order') === mode.getIn(['type', 'defaultOrder'])
-				);
+	const sortType = filters?.['sort-type'] || null;
+	const sortOrder = filters?.['sort-order'] || null;
+	const initialModeValue = Object.keys(SORT_MODE).filter(modeValue => {
+		const modeObj = SORT_MODE[modeValue];
+		if (modeObj?.type?.urlParamValue === sortType) {
+			if (sortOrder) {
+				return modeObj?.order
+					? modeObj?.order?.urlParamValue === sortOrder
+					: false;
 			}
-			return false;
-		})
-		.first();
-
+			return (
+				modeObj?.order === sortOrder ||
+				modeObj?.order === modeObj?.type?.defaultOrder
+			);
+		}
+		return false;
+	})[0];
+	const [mode, setModeValue] = React.useState(SORT_MODE[initialModeValue]);
 	const onModeClicked = newMode => {
-		trackClick(newMode.get('label'));
+		trackClick(newMode?.label);
 		changeMode(newMode);
 	};
-
 	const changeMode = newMode => {
 		if (mode !== newMode) {
-			let newFilters = filters;
-			if (
-				newMode.get('type') &&
-				newMode.getIn(['type', 'urlParamValue'])
-			) {
-				newFilters = newFilters.set(
-					'sort-type',
-					newMode.getIn(['type', 'urlParamValue']),
-				);
+			const { key, type, order } = newMode;
+			let newFilters = { ...filters };
+			if (type && type?.urlParamValue) {
+				newFilters = {
+					...newFilters,
+					'sort-type': type?.urlParamValue,
+				};
 			} else {
-				newFilters = newFilters.delete('sort-type');
+				delete newFilters['sort-type'];
 			}
-			if (
-				newMode.get('order') &&
-				newMode.getIn(['order', 'urlParamValue'])
-			) {
-				newFilters = newFilters.set(
-					'sort-order',
-					newMode.getIn(['order', 'urlParamValue']),
-				);
+			if (order) {
+				newFilters = {
+					...newFilters,
+					'sort-order': order,
+				};
 			} else {
-				newFilters = newFilters.delete('sort-order');
+				delete newFilters['sort-order'];
 			}
+			setModeValue(SORT_MODE[key]);
 			setFilters(newFilters);
-			const newQuery = Object.assign({}, newFilters.toJS());
+			const newQuery = Object.assign({}, newFilters);
 			replacePageQuery(newQuery, false);
 		}
 	};
@@ -101,7 +92,7 @@ const SortOrdersElements = props => {
 			SORT_FILTER_KEYS,
 		);
 		const newQuery = getStringifiedQueryFromObject(
-			Object.assign({}, queryWithoutSortFilters, filters.toJS()),
+			Object.assign({}, queryWithoutSortFilters, filters),
 		);
 		setPageSortingParams(newQuery);
 		onFetchProductList({
@@ -121,12 +112,13 @@ const SortOrdersElements = props => {
 		trackEvent({
 			eventName: 'Category Sorted',
 			sortType: EN[sortLabel],
-			productList: productIds.toJS(),
+			productList: productIds,
 		});
 	};
-	const sortModesItemList = SORT_MODE.valueSeq()
-		.toList()
-		.map(sortMode => sortMode);
+
+	const sortModesItemList = Object.keys(SORT_MODE).map(
+		sortMode => SORT_MODE[sortMode],
+	);
 	return (
 		<SortOrdersContainer className='sort-orders'>
 			<SortingDropdown

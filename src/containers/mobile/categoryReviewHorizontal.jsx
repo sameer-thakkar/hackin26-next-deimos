@@ -32,10 +32,10 @@ class CategoryReviewSectionElems extends React.PureComponent {
 		return `https://cdn-s3-open.headout.com/reviews/${n}.jpg`;
 	}
 	getCategoryId = () =>
-		this.props.category.get('ID') || this.props.category.get('id');
+		this.props.category?.ID || this.props.category?.id;
 	getCategoryName = () =>
-		this.props.category.get('NAME') ||
-		this.props.category.get('displayName');
+		this.props.category?.NAME ||
+		this.props.category?.displayName;
 	getReviews = (userClassName = '') => {
 		if (!this.props.reviews) {
 			return null;
@@ -62,7 +62,7 @@ class CategoryReviewSectionElems extends React.PureComponent {
 	};
 
 	render() {
-		if (!this.props.reviews || !this.props.reviews.size) {
+		if (!this.props.reviews || !this.props.reviews.length) {
 			return null;
 		}
 		return (
@@ -95,9 +95,9 @@ class CategoryReviewSectionElems extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const categoryId =
-		ownProps.category.get('ID') || ownProps.category.get('id');
+		ownProps.category?.ID || ownProps.category?.id;
 	return {
-		reviews: state.getIn(['reviewStore', 'byCategoryId', categoryId]),
+		reviews: state?.reviewStore?.byCategoryId?.[categoryId],
 	};
 };
 

@@ -69,7 +69,7 @@ const renderVerticalCityCard = ({
 }) =>
 	cityCodes &&
 	cityCodes.map(code => {
-		const cityDetails = citiesMap && citiesMap.get(code);
+		const cityDetails = citiesMap && citiesMap?.[code];
 		if (!cityDetails) return null;
 		const {
 			cityCode,
@@ -110,7 +110,7 @@ const CityCardVerticalList = ({
 	params,
 	onCitySelected,
 }) => (
-	<Conditional if={cityCodes && cityCodes.size > 0}>
+	<Conditional if={cityCodes && cityCodes.length > 0}>
 		<CardListWrapper>
 			<Conditional if={heading}>
 				<SectionHeading>{heading}</SectionHeading>

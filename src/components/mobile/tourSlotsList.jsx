@@ -188,15 +188,15 @@ export default class TourSlotsList extends TourSlotsListBase {
 	isTourAvailableAtFilteredTime(tourDetails) {
 		const { filteredTime, timeSlots } = tourDetails;
 		if (filteredTime) {
-			// return timeSlots.filter(timeSlot => !this.isFixedStart() || timeSlot.get('time') === filteredTime).size;
+			// return timeSlots.filter(timeSlot => !this.isFixedStart() || timeSlot.get('time') === filteredTime).length;
 			// Not showing flexi if start time not selected
 			return (
 				timeSlots.filter(
-					timeSlot => timeSlot.get('time') === filteredTime,
-				).size > 0
+					timeSlot => timeSlot?.time === filteredTime,
+				).length > 0
 			);
 		}
-		return timeSlots.size > 0;
+		return timeSlots.length > 0;
 	}
 
 	getTourSlotsComponents() {
@@ -226,7 +226,7 @@ export default class TourSlotsList extends TourSlotsListBase {
 					isAvailable={isAvailable}
 					{...tourSlotsProps}
 					onTourHighlight={time => {
-						onTourHover(tour.get('id'), time);
+						onTourHover(tour?.id, time);
 						this.scrollToSlot(index);
 					}}
 				/>

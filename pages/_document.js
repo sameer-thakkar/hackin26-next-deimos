@@ -22,7 +22,7 @@ import {
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
-import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
+import { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
@@ -64,7 +64,7 @@ class MyDocument extends Document {
 				});
 			const deviceType = PlatformUtils.cdnDetectDevice(req);
 			const host = getHost(store.getState());
-			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
+			const favicon = getConfigs(store.getState())?.faviconUrl;
 			const initialProps = await Document.getInitialProps(ctx);
 
 			const isAmp = isAmpUrl(query);
@@ -212,7 +212,11 @@ class MyDocument extends Document {
 								);
 						}
 					})()}
-					<DocumentHead host={host} deviceType={deviceType} />
+					<link
+						rel='preload'
+						href='https://use.typekit.net/uet6lwb.css'
+						as='style'
+					/>
 					<link
 						rel='preconnect dns-prefetch'
 						href='//cdn-imgix.headout.com'
@@ -229,7 +233,6 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//api.headout.com'
 					/>
-					<link rel='preconnect' href='https://use.typekit.net' />
 					<link
 						rel='apple-touch-icon'
 						type='image/png'

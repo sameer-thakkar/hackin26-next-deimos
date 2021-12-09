@@ -1,5 +1,3 @@
-/* Node Dependencies */
-import { List } from 'immutable';
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -26,7 +24,6 @@ const SortTypeText = styled.span`
 
 class SortOrders extends React.Component {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List),
 		filterPage: PropTypes.bool,
 	};
 
@@ -50,9 +47,9 @@ class SortOrders extends React.Component {
 		this.changeFiltersTo(PRICE, DESC);
 	};
 
-	getSortType = () => this.props.filters.get('sort-type');
+	getSortType = () => this.props.filters?.['sort-type'];
 
-	getSortOrder = () => this.props.filters.get('sort-order');
+	getSortOrder = () => this.props.filters?.['sort-order'];
 
 	changeFiltersTo = (sortType, sortOrder) => {
 		this.props.onChange(sortType, sortOrder);

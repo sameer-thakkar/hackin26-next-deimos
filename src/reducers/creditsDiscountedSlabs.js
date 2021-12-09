@@ -1,23 +1,26 @@
-import { fromJS, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
+import groupBy from 'lodash.groupby';
 
-const initialState = new Map({
+const initialState = {
 	slabs: null,
 	denominations: null,
 	isFetching: null,
 	supportedCurrencyCodes: null,
 	redirecting: false,
-});
+};
 
 export const getGroupedCreditsDiscount = json =>
-	fromJS(json).groupBy(x => x.get('currencyCode'));
+	groupBy(json , 'currencyCode');
 
-const getSupportedCurrencyCode = json => Object.keys(json.toJS());
+const getSupportedCurrencyCode = json => Object.keys(json);
 
 export const creditsDiscountedSlabs = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_CREDITS_SLAB: {
-			return state.set('isFetching', true);
+			return {
+			    ...state,
+			    'isFetching': true
+			};
 		}
 		case ActionTypes.RECEIVE_CREDITS_SLAB: {
 			const { creditsDiscountedJson } = action;
@@ -31,17 +34,25 @@ export const creditsDiscountedSlabs = (state = initialState, action) => {
 			const supportedCurrencyCodes = getSupportedCurrencyCode(
 				groupedCreditsDiscountSlabs,
 			);
-			return state
-				.set('isFetching', false)
-				.set('slabs', groupedCreditsDiscountSlabs)
-				.set('denominations', groupedCreditsDiscountDenomination)
-				.set('supportedCurrencyCodes', supportedCurrencyCodes);
+			return {
+			    ...state,
+			    'isFetching': false,
+				slabs: groupedCreditsDiscountSlabs,
+				denominations: groupedCreditsDiscountDenomination,
+				supportedCurrencyCodes:supportedCurrencyCodes,
+			}
 		}
 		case ActionTypes.REQUEST_CREDITS_REDIRECTION: {
-			return state.set('redirecting', true);
+			return {
+			    ...state,
+			    'redirecting': true
+			};
 		}
 		case ActionTypes.RECEIVE_CREDITS_REDIRECTION: {
-			return state.set('redirecting', false);
+			return {
+			    ...state,
+			    'redirecting': false
+			};
 		}
 		default:
 			return state;

@@ -112,12 +112,12 @@ class NonExperienceSummaryCard extends React.Component {
 						booking,
 						priceProfile,
 				  );
-		const profileType = priceProfile?.get('type');
+		const profileType = priceProfile?.type;
 		const imageUrl =
 			product &&
-			product.get('imageUploads') &&
-			product.get('imageUploads').get(0)
-				? product.get('imageUploads').get(0).get('url')
+			product?.imageUploads &&
+			product?.imageUploads?.[0]
+				? product?.imageUploads?.[0]?.url
 				: null;
 
 		return {
@@ -392,7 +392,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		selectedTime,
 		host,
-		loginConfig: getDomainConfig(state, ['login']),
+		loginConfig: getDomainConfig(state)?.['login'],
 	};
 };
 

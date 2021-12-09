@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	receiveAddProductsToWishlist,
@@ -167,11 +166,11 @@ export const requestWishlist = (productId, isWishlisted) => (
 	const { wishlistStore } = state;
 	const user = getUser(state);
 	if (user) {
-		const userId = user.get('customerId').toString();
+		const userId = user?.customerId.toString();
 		const userWishlistIds =
-			wishlistStore.getIn(['byUserId', userId, 'ids']) || new List([]);
-		if (userWishlistIds.size === 1) {
-			const wishlistId = userWishlistIds.get(0);
+			wishlistStore?.byUserId?.[userId]?.ids || [];
+		if (userWishlistIds.length === 1) {
+			const wishlistId = userWishlistIds?.[0];
 			if (isWishlisted) {
 				dispatch(
 					removeProductsFromWishlist(wishlistId, [productId]),

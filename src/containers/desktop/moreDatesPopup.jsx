@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { OrderedMap } from 'immutable';
 import moment from 'moment';
 /* Utils */
 import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
@@ -64,9 +63,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	computeMonthDateMap() {
 		this.computeMinInventoryMap();
-		this.monthDateMap = new OrderedMap(
-			this.getDateLists().map(item => [item.name, item.dates]),
-		);
+		this.monthDateMap = this.getDateLists().map(item => [item.name, item.dates]);
 		if (this.props.selectedDate) {
 			this.setState({
 				currVisibleMonth: formatInMonthTitleFormat(
@@ -75,7 +72,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			});
 		} else {
 			this.setState({
-				currVisibleMonth: this.monthDateMap.keySeq().first(),
+				currVisibleMonth: Object.keys(this.monthDateMap)?.[0],
 			});
 		}
 	}
@@ -103,7 +100,10 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			routeToBookingFlow(
 				id,
 				pricing,
-				booking.set('selectedDate', dateString),
+				{
+				    ...booking,
+				    'selectedDate': dateString
+				},
 				{
 					lang: router.query.lang,
 				},
@@ -153,32 +153,31 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getMonthDiv(month) {
 		return (
-			<div className='month-list' key={month}>
+		    <div className='month-list' key={month}>
 				<div className='month-wrapper'>
 					<div className='date-list'>
-						{this.monthDateMap.get(month)}
+						{this.monthDateMap?.[month]}
 					</div>
 				</div>
 			</div>
 		);
 	}
 	onMonthChange = direction => {
-		const availMonths = this.monthDateMap.keySeq();
+		const availMonths = Object.keys(this.monthDateMap);
 		const currIndex = availMonths.findIndex(
 			x => x === this.state.currVisibleMonth,
 		);
-		if (currIndex < 0 || currIndex >= availMonths.size) {
+		if (currIndex < 0 || currIndex >= availMonths.length) {
 			return;
 		}
 		this.setState({
-			currVisibleMonth: availMonths.get(currIndex + direction),
+			currVisibleMonth: availMonths?.currIndex + direction,
 		});
 	};
 
 	getMonthHead = () => {
 		// TODO: Adjust arrows here
-		const currMonthIndex = this.monthDateMap
-			.keySeq()
+		const currMonthIndex = Object.keys(this.monthDateMap)
 			.findIndex(x => x === this.state.currVisibleMonth);
 		const monthName = this.state.currVisibleMonth;
 		const leftButton = (
@@ -201,7 +200,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			<div className='month-title'>
 				<Conditional if={currMonthIndex > 0}>{leftButton}</Conditional>
 				<span>{monthName}</span>
-				{currMonthIndex >= this.monthDateMap.size - 1
+				{currMonthIndex >= this.monthDateMap.length - 1
 					? null
 					: rightButton}
 			</div>
@@ -242,9 +241,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		if (!this.monthDateMap) {
 			return this.getCalendarLoaderView();
 		}
-		const { currencyName, localSymbol } = this.props.pricing.get(
-			'currency',
-		);
+		const { currencyName, localSymbol } = this.props.pricing?.currency;
 		return (
 			<div
 				className='booking-calendar-container'
@@ -278,7 +275,7 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const pricing = getPricing(state, id);
 	const selectedDate = getSelectedDate(state, id);
-	const inventoryMap = pricing ? pricing.get('inventoryMap') : null;
+	const inventoryMap = pricing ? pricing?.inventoryMap : null;
 	return {
 		pricing,
 		booking,

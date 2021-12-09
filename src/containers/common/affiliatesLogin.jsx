@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Map } from 'immutable';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import Logo from './logo';
@@ -15,7 +14,6 @@ class AffiliatesLogin extends React.PureComponent {
 		authenticateAffiliate: PropTypes.func,
 		cookies: PropTypes.object,
 		currentCityCode: PropTypes.string,
-		citiesMap: PropTypes.instanceOf(Map),
 		paramLang: PropTypes.string,
 	};
 

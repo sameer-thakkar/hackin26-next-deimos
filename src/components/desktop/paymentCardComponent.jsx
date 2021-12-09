@@ -53,14 +53,14 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	validateCardHolderName = () => {
 		const { cardHolderName } = this.props.paymentCard;
 
-		if (cardHolderName.length < 1 && !this.props.forceValidate) {
+		if (cardHolderName?.length < 1 && !this.props.forceValidate) {
 			this.cardHolderError = null;
 			this.forceUpdate();
 			return;
 		}
 
 		this.cardHolderError =
-			cardHolderName.length < 1
+			cardHolderName?.length < 1
 				? strings.CPUD_ENTER_CREDIT_CARD_EROR
 				: null;
 		if (!this.props.forceValidate) {
@@ -71,7 +71,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	validateCardNo = () => {
 		const { cardNumber } = this.props.paymentCard;
 
-		if (cardNumber.length < 1 && !this.props.forceValidate) {
+		if (cardNumber?.length < 1 && !this.props.forceValidate) {
 			this.cardError = null;
 			this.forceUpdate();
 			return;
@@ -87,12 +87,12 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 
 	validateCardCVV = () => {
 		const { cvv } = this.props.paymentCard;
-		if (cvv.length < 1 && !this.props.forceValidate) {
+		if (cvv?.length < 1 && !this.props.forceValidate) {
 			this.cardCVVError = null;
 			this.forceUpdate();
 			return;
 		}
-		this.cardCVVError = cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+		this.cardCVVError = cvv?.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -104,8 +104,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		const currentYear = d.getFullYear();
 		const customCurrentYear = Number(currentYear.toString().substr(-2));
 		const customMonth = d.getMonth();
-
-		if (month.length < 1 && year.length < 1 && !this.props.forceValidate) {
+		if (month?.length < 1 && year?.length < 1 && !this.props.forceValidate) {
 			this.cardExpiryError = null;
 			this.forceUpdate();
 			return;

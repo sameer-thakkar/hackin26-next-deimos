@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { changePage } from 'Actions/page';
@@ -79,41 +78,34 @@ class UserWishlistPageElements extends React.Component {
 			productCardStore,
 			params: { userId },
 		} = this.props;
-		const { isFetching } = wishlistStore.get('status');
+		const { isFetching } = wishlistStore?.status;
 
-		const { ids: userWishlistIds } = wishlistStore.hasIn([
-			'byUserId',
-			userId,
-		])
-			? wishlistStore.getIn(['byUserId', userId])
-			: { ids: new List([]) };
+		const { ids: userWishlistIds } = wishlistStore?.byUserId?.[userId]
+			? wishlistStore?.byUserId?.[userId]
+			: { ids: [] };
 
 		const userWishlists = userWishlistIds.map(wId =>
-			wishlistStore.getIn(['byId', wId]),
+			wishlistStore?.byId?.[wId],
 		);
-		if (userWishlists.size === 0) {
+		if (userWishlists.length === 0) {
 			return isFetching === true
 				? this.renderLoading()
 				: this.renderNoWishlists();
 		}
 
 		return (
-			<div className='wishlist-grid'>
+		    <div className='wishlist-grid'>
 				{userWishlists.map((w, i) => {
 					// get first product image
 					const defaultImageUrl =
 						'https://cdn-imgix.headout.com/assets/images/wishlist/Placeholder.png';
-					const { imageUrl } = productCardStore.hasIn([
-						w.getIn(['tourGroupIds', 0]),
-					])
-						? productCardStore.getIn([w.getIn(['tourGroupIds', 0])])
+					const { imageUrl } = productCardStore?.w?.tourGroupIds?.[0]
+						? productCardStore?.[w?.tourGroupIds?.[0]]
 						: { imageUrl: defaultImageUrl };
 					return (
-						<div key={i} className='wishlist-grid-item'>
+					    <div key={i} className='wishlist-grid-item'>
 							<WishlistCard
-								linkTo={`/wishlists/${userId}/${userWishlistIds.get(
-									i,
-								)}`}
+								linkTo={`/wishlists/${userId}/${userWishlistIds?.[i]}`}
 								linkHref={'/wishlists/[userId]/[wishlistId]'}
 								wishlist={w}
 								imageUrl={imageUrl}
@@ -127,7 +119,7 @@ class UserWishlistPageElements extends React.Component {
 
 	render() {
 		const { userStore, wishlistStore } = this.props;
-		const { isCreating } = wishlistStore.get('status');
+		const { isCreating } = wishlistStore?.status;
 
 		return (
 			<div className='core-column-container core-content-container-pad wishlist-wrapper'>
@@ -179,8 +171,8 @@ UserWishlistPageElements.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	wishlistStore: state.get('wishlistStore'),
-	productCardStore: state.getIn(['productStore', 'byCardId']),
+	wishlistStore: state?.wishlistStore,
+	productCardStore: state?.productStore?.byCardId,
 	userStore: getUser(state),
 });
 

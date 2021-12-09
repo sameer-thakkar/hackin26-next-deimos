@@ -2,7 +2,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
-import { List } from 'immutable';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -194,9 +193,7 @@ class CitiesPageElements extends Component {
 										({ cityCode }) => cityCode,
 									);
 									this.setState({
-										cityCodeSearchResults: new List(
-											topFiveCitySearchCodeResults,
-										),
+										cityCodeSearchResults: topFiveCitySearchCodeResults,
 										isFetchingResults: false,
 									});
 								});
@@ -244,9 +241,9 @@ class CitiesPageElements extends Component {
 		const searchBoxWrapperClass = classNames({
 			'partial-width': isCitySearchInputFocused,
 		});
-		const recentCitySearches = new List(getRecentCitiesFromLocalStore(5));
+		const recentCitySearches = getRecentCitiesFromLocalStore(5);
 		const doesCitySearchResultExists = !!(
-			cityCodeSearchResults && cityCodeSearchResults.size > 0
+			cityCodeSearchResults && cityCodeSearchResults.length > 0
 		);
 		const gridStructure = [
 			{

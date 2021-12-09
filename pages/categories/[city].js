@@ -23,19 +23,16 @@ import { getSanitizedCityName } from 'Utils/gen';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
-import { collectionsStore } from 'Reducers/collections';
-import { categoriesStore } from 'Reducers/categories';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
-const CategoriesPageElements = props => {
+const CategoriesPage = props => {
 	return PlatformUtils.isDesktop() ? null : (
 		<CategoriesPageMobile {...props} />
 	);
 };
 
-CategoriesPageElements.getInitialProps = async ({
+CategoriesPage.getInitialProps = async ({
 	store,
 	query,
 	req,
@@ -44,8 +41,6 @@ CategoriesPageElements.getInitialProps = async ({
 	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = city && getSanitizedCityName(city);
-
-	injectReducers(store, reducers);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -89,10 +84,4 @@ CategoriesPageElements.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	collectionsStore,
-	categoriesStore,
-};
-
-const CategoriesPage = withReducers(CategoriesPageElements, reducers);
 export default CategoriesPage;

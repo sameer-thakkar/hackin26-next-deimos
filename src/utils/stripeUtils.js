@@ -127,13 +127,8 @@ const getStripeToken = (
 
 const fetchApplePayToken = ({ product, booking }) => {
 	const countryCode = getTourCountryCode(product);
-	const currencyCode = booking.getIn([
-		'breakup',
-		'billablePrice',
-		'currency',
-		'code',
-	]);
-	const price = String(booking.getIn(['breakup', 'billablePrice', 'value']));
+	const currencyCode = booking?.breakup?.billablePrice?.currency?.code;
+	const price = String(booking?.breakup?.billablePrice?.value);
 	return new Promise((resolve, reject) => {
 		const paymentRequest = {
 			countryCode,

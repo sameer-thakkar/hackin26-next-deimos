@@ -369,18 +369,19 @@ const VoucherConfirmation = ({
 		pricePayableClientCurrencyCode,
 	} = bookingResponse;
 	const isCombo =
-		isComboVariant(pricing, selectedVariantId) || comboSelections?.size > 1;
+		isComboVariant(pricing, selectedVariantId) ||
+		comboSelections?.length > 1;
 	let userFields;
 	if (isCombo) {
 		userFields = getCommonTourUserFields(booking);
 	} else {
-		userFields = booking.get('userFields');
+		userFields = booking?.userFields;
 	}
 	const isSeatmapProduct = isSeatmap(pricing);
-	const nameIndex = userFields
-		.get(0)
-		.findIndex(field => field.get('name') === FIELD_NAME.NAME);
-	const name = userFields.getIn([0, nameIndex, 'value']);
+	const nameIndex = userFields?.[0].findIndex(
+		field => field?.name === FIELD_NAME.NAME,
+	);
+	const name = userFields?.[0]?.[nameIndex]?.value;
 	const userName = getFirstName(name);
 	const slotDesc = isSeatmapProduct
 		? getSlotDescriptionfromSeatmapUtils(booking, pricing)
@@ -398,7 +399,7 @@ const VoucherConfirmation = ({
 	const { code } = getPricePayable(breakup)
 		? currency
 		: { code: pricePayableClientCurrencyCode };
-	const imageUrl = getImgixImageUrl(productImages.toJS()[0]?.url);
+	const imageUrl = getImgixImageUrl(productImages[0].url);
 
 	const getTourSlotDetails = selectionState => {
 		let editSectionText = '';
@@ -424,10 +425,8 @@ const VoucherConfirmation = ({
 			return strings.formatString(strings.PPD_GROUP_SIZE, tourGroupSize);
 		}
 
-		return tourSelectionMap
-			?.entrySeq()
-			.toArray()
-			.filter(([_paxType, paxNum]) => Number(paxNum) > 0)
+		return Object.entries(tourSelectionMap)
+			?.filter(([_paxType, paxNum]) => Number(paxNum) > 0)
 			.map(([paxType, paxNum]) => {
 				const name =
 					(Number(paxNum) > 1
@@ -443,10 +442,10 @@ const VoucherConfirmation = ({
 		if (!isCombo) return null;
 
 		const variant = variants.find(
-			variant => variant.get('id') === selectedVariantId,
+			variant => variant?.id === selectedVariantId,
 		);
 
-		return variant?.get('tours').map(tour => {
+		return variant?.tours.map(tour => {
 			const { id } = tour;
 			const selectionState = getTourSelectionState(booking, id);
 
@@ -457,7 +456,7 @@ const VoucherConfirmation = ({
 				tourSelectionMap,
 				tourGroupSize,
 			} = selectionState;
-			const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
+			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 
 			return (
 				<TourSegment key={id}>

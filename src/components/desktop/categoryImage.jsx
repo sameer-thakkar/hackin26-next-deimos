@@ -5,19 +5,19 @@ import Image from '../common/image';
 const CategoryImage = props => {
 	const { categories, currentHoveredItemId } = props;
 	const hoveredItem = categories.find(
-		item => item.get('id').toString() === currentHoveredItemId,
+		item => item?.id.toString() === currentHoveredItemId,
 	);
 	let currentImageUrl;
 	let displayName;
 	if (!hoveredItem) {
 		currentImageUrl =
-			categories.first().get('cardImageUrl') ||
-			categories.first().get('imageUrl'); // Support for older categories
-		displayName = categories.first().get('displayName');
+			categories?.[0]?.cardImageUrl ||
+			categories?.[0]?.imageUrl; // Support for older categories
+		displayName = categories?.[0]?.displayName;
 	} else {
 		currentImageUrl =
-			hoveredItem.get('cardImageUrl') || hoveredItem.get('imageUrl');
-		displayName = hoveredItem.get('displayName');
+			hoveredItem?.cardImageUrl || hoveredItem?.imageUrl;
+		displayName = hoveredItem?.displayName;
 	}
 	return (
 		<div className='right-image'>

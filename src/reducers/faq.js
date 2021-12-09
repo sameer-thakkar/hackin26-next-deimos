@@ -1,13 +1,10 @@
-import { List, Map } from 'immutable';
 import { faqActions } from 'Actions/faq';
-import Faq from 'Models/faq';
-import { FaqStore } from 'Models/store/faq';
 
-const initialState = new FaqStore({
-	general: new List(),
+const initialState = {
+	general: [],
 	byCategoryId: {},
 	status: {},
-});
+};
 
 export const faqStore = (state = initialState, action) => {
 	switch (action.type) {
@@ -18,17 +15,19 @@ export const faqStore = (state = initialState, action) => {
 			const { generalFaqs, categoryFaqs } = action;
 			const byCategoryId = categoryFaqs.reduce((acc, w) => {
 				const { categoryId, faqs } = w;
-				return acc.set(
-					categoryId.toString(),
-					faqs.map(x => new Faq(x)),
-				);
-			}, new Map({}));
-			return state
-				.setIn(
-					['general'],
-					generalFaqs.map(x => new Faq(x)),
-				)
-				.mergeIn(['byCategoryId'], byCategoryId);
+				return {
+					...acc,
+					[categoryId.toString()]: faqs.map(x => x),
+				};
+			}, {});
+			return {
+				...state,
+				general: generalFaqs.map(x => x),
+				byCategoryId: {
+					...state.byCategoryId,
+					byCategoryId,
+				},
+			};
 		}
 		default:
 			return state;

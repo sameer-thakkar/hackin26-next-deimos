@@ -16,7 +16,7 @@ class BookingSummaryElements extends React.Component {
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
 	};
-	getProductName = () => this.props.product.get('name');
+	getProductName = () => this.props.product?.name;
 	getTicketDesc = () =>
 		getTicketDescription(this.props.booking, this.props.pricing);
 	getDateTime = () => {

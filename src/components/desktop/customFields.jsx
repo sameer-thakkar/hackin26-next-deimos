@@ -84,8 +84,8 @@ class CustomFields extends React.Component {
 			userFields = getCommonTourUserFields(booking);
 			prevUserFields = getCommonTourUserFields(prevBooking);
 		} else {
-			userFields = booking.get('userFields');
-			prevUserFields = prevBooking.get('userFields');
+			userFields = booking?.userFields;
+			prevUserFields = prevBooking?.userFields;
 		}
 		const email = getUserEmailFromUserFields({ userFields });
 		const prevEmail = getUserEmailFromUserFields({
@@ -110,42 +110,30 @@ class CustomFields extends React.Component {
 		if (userFields) {
 			let userFieldsName;
 			let userFieldsEmail;
-			const nameIndex = userFields
-				.get(0)
-				.findIndex(item => item.get('name') === FIELD_NAME.NAME);
-			const nameInStore = userFields.getIn([0, nameIndex, 'value']);
-			const isStoreNameEdited = userFields.getIn([
-				0,
-				nameIndex,
-				'edited',
-			]);
-			const emailIndex = userFields
-				.get(0)
-				.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
-			const emailInStore = userFields.getIn([0, emailIndex, 'value']);
-			const isMailInStoreEdited = userFields.getIn([
-				0,
-				emailIndex,
-				'edited',
-			]);
+			const nameIndex = userFields?.[0].findIndex(
+				item => item?.name === FIELD_NAME.NAME,
+			);
+			const nameInStore = userFields?.[0]?.[nameIndex]?.value;
+			const isStoreNameEdited = userFields?.[0]?.[nameIndex]?.edited;
+			const emailIndex = userFields?.[0].findIndex(
+				item => item?.name === FIELD_NAME.EMAIL,
+			);
+			const emailInStore = userFields?.[0]?.[emailIndex]?.value;
+			const isMailInStoreEdited = userFields?.[0]?.[emailIndex]?.edited;
 			if (
 				nameInStore === '' ||
 				(nameInStore === undefined && !isStoreNameEdited)
 			) {
-				userFieldsName = userFields.setIn(
-					[0, nameIndex, 'value'],
-					name,
-				);
+				userFieldsName = [...userFields];
+				userFieldsName[0][nameIndex].value = name;
 				onSetUserDetails(id, userFieldsName);
 			}
 			if (
 				emailInStore === '' ||
 				(emailInStore === undefined && !isMailInStoreEdited)
 			) {
-				userFieldsEmail = userFields.setIn(
-					[0, emailIndex, 'value'],
-					email,
-				);
+				userFieldsEmail = [...userFields];
+				userFieldsEmail[0][emailIndex].value = email;
 				onSetUserDetails(id, userFieldsEmail);
 			}
 		}
@@ -159,34 +147,30 @@ class CustomFields extends React.Component {
 			product: { id },
 			user: { name, email },
 		} = this.props;
-		const userFieldsList = tourIds.map(tourId =>
-			getTourSelectionState(booking, tourId)?.get('tourUserFields'),
+		const userFieldsList = tourIds.map(
+			tourId => getTourSelectionState(booking, tourId)?.tourUserFields,
 		);
 		userFieldsList.forEach((userFields, i) => {
-			const tourId = tourIds.get(i);
+			const tourId = tourIds?.[i];
 			if (userFields) {
 				let userFieldsName;
 				let userFieldsEmail;
-				const nameIndex = userFields
-					.get(0)
-					.findIndex(item => item.get('name') === FIELD_NAME.NAME);
-				const nameInStore = userFields.getIn([0, nameIndex, 'value']);
-				const emailIndex = userFields
-					.get(0)
-					.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
-				const emailInStore = userFields.getIn([0, emailIndex, 'value']);
+				const nameIndex = userFields?.[0].findIndex(
+					item => item?.name === FIELD_NAME.NAME,
+				);
+				const nameInStore = userFields?.[0]?.[nameIndex]?.value;
+				const emailIndex = userFields?.[0].findIndex(
+					item => item?.name === FIELD_NAME.EMAIL,
+				);
+				const emailInStore = userFields?.[0]?.[emailIndex]?.value;
 				if (nameInStore === '' || nameInStore === undefined) {
-					userFieldsName = userFields.setIn(
-						[0, nameIndex, 'value'],
-						name,
-					);
+					userFieldsName = [...userFields];
+					userFieldsName[0][nameIndex].value = name;
 					onSetTourUserDetails(id, tourId, userFieldsName);
 				}
 				if (emailInStore === '' || emailInStore === undefined) {
-					userFieldsEmail = userFields.setIn(
-						[0, emailIndex, 'value'],
-						email,
-					);
+					userFieldsEmail = [...userFields];
+					userFieldsEmail[0][emailIndex].value = email;
 					onSetTourUserDetails(id, tourId, userFieldsEmail);
 				}
 			}
@@ -197,7 +181,7 @@ class CustomFields extends React.Component {
 
 	isCombo = isComboVariant(
 		this.props.pricing,
-		this.props.booking.get('selectedVariantId'),
+		this.props.booking?.selectedVariantId,
 	);
 
 	handleBlurForNonComboFlow = ({
@@ -212,22 +196,20 @@ class CustomFields extends React.Component {
 			onSetUserDetails,
 		} = this.props;
 		const { showSameEmailValueError } = this.state;
-		const newUserFields = this.isPhoneField(customerIndex, index)
-			? userFields
-					.setIn(
-						[customerIndex, index, 'value'],
-						`+${value.replace(/\D+/g, '')}`,
-					)
-					.setIn([customerIndex, index, 'unFormattedValue'], value)
-					.setIn(
-						[customerIndex, index, 'countryDialCode'],
-						countryCode,
-					)
-			: userFields
-					.setIn([customerIndex, index, 'value'], value)
-					.setIn([customerIndex, index, 'edited'], true);
-		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
-		const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+		let newUserFields = [...userFields];
+		if (this.isPhoneField(customerIndex, index)) {
+			newUserFields[customerIndex][index].value = `+${value.replace(
+				/\D+/g,
+				'',
+			)}`;
+			newUserFields[customerIndex][index].unFormattedValue = value;
+			newUserFields[customerIndex][index].countryDialCode = countryCode;
+		} else {
+			newUserFields[customerIndex][index].value = value;
+			newUserFields[customerIndex][index].edited = true;
+		}
+		const emailUserFieldValue = userFields?.[0]?.[2]?.value;
+		const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
 
 		if (
 			emailUserFieldValue &&
@@ -269,31 +251,28 @@ class CustomFields extends React.Component {
 			onSetTourUserDetails,
 		} = this.props;
 		const { id } = booking;
-		const userFieldsList = tourIds.map(tourId =>
-			getTourSelectionState(booking, tourId)?.get('tourUserFields'),
+		const userFieldsList = tourIds.map(
+			tourId => getTourSelectionState(booking, tourId)?.tourUserFields,
 		);
 		const { showSameEmailValueError } = this.state;
 		userFieldsList.forEach((userFields, i) => {
-			const tourId = tourIds.get(i);
-			const newUserFields = this.isPhoneField(customerIndex, index)
-				? userFields
-						.setIn(
-							[customerIndex, index, 'value'],
-							`+${value.replace(/\D+/g, '')}`,
-						)
-						.setIn(
-							[customerIndex, index, 'unFormattedValue'],
-							value,
-						)
-						.setIn(
-							[customerIndex, index, 'countryDialCode'],
-							countryCode,
-						)
-				: userFields
-						.setIn([customerIndex, index, 'value'], value)
-						.setIn([customerIndex, index, 'edited'], true);
-			const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
-			const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+			const tourId = tourIds?.[i];
+			const newUserFields = [...userFields];
+			if (this.isPhoneField(customerIndex, index)) {
+				newUserFields[customerIndex][index].value = `+${value.replace(
+					/\D+/g,
+					'',
+				)}`;
+				newUserFields[customerIndex][index].unFormattedValue = value;
+				newUserFields[customerIndex][
+					index
+				].countryDialCode = countryCode;
+			} else {
+				newUserFields[customerIndex][index].value = value;
+				newUserFields[customerIndex][index].edited = true;
+			}
+			const emailUserFieldValue = userFields?.[0]?.[2]?.value;
+			const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
 			if (
 				emailUserFieldValue &&
 				emailUserFieldValue === gifteeEmailUserFieldValue &&
@@ -341,13 +320,9 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking.get('userFields');
+			userFields = booking?.userFields;
 		}
-		const fieldName = userFields.getIn([
-			customerIndex,
-			userFieldIndex,
-			'name',
-		]);
+		const fieldName = userFields?.[customerIndex]?.[userFieldIndex]?.name;
 		return fieldName === FIELD_NAME.EMAIL;
 	};
 
@@ -357,13 +332,9 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking.get('userFields');
+			userFields = booking?.userFields;
 		}
-		const fieldName = userFields.getIn([
-			customerIndex,
-			userFieldIndex,
-			'name',
-		]);
+		const fieldName = userFields?.[customerIndex]?.[userFieldIndex]?.name;
 		return fieldName === FIELD_NAME.PHONE;
 	};
 
@@ -380,7 +351,7 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking.get('userFields');
+			userFields = booking?.userFields;
 		}
 		const { id } = booking;
 		const {
@@ -442,7 +413,7 @@ class CustomFields extends React.Component {
 					value,
 					countryDialCode,
 					unFormattedValue,
-				} = userFields.get('0').get('1');
+				} = userFields?.[0]?.[1];
 				const isValid = validateFunction({
 					value: unFormattedValue,
 					countryDialCode,
@@ -453,16 +424,9 @@ class CustomFields extends React.Component {
 					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
 			}
-			const emailUserFieldValue = userFields.getIn([
-				customerIndex,
-				2,
-				'value',
-			]);
-			const gifteeEmailUserFieldValue = userFields.getIn([
-				customerIndex,
-				3,
-				'value',
-			]);
+			const emailUserFieldValue = userFields?.[customerIndex]?.[2]?.value;
+			const gifteeEmailUserFieldValue =
+				userFields?.[customerIndex]?.[3]?.value;
 			const { showSameEmailValueError } = this.state;
 			if (
 				emailUserFieldValue &&
@@ -492,10 +456,8 @@ class CustomFields extends React.Component {
 			}
 			const { phoneNumber, countryDialCode } = inputValue;
 			if (phoneNumber && countryDialCode) {
-				const newUserField = userFields.setIn(
-					[0, 1, 'countryDialCode'],
-					countryDialCode,
-				);
+				const newUserField = [...userFields];
+				newUserField[0][1].countryDialCode = countryDialCode;
 				onSetUserDetails(id, newUserField);
 
 				this.handleBlur({
@@ -582,16 +544,14 @@ class CustomFields extends React.Component {
 				</ContainerItem>
 			);
 		} else if (dataType === 'ENUM') {
-			const values = field.get('tourUserCustomFieldEnumValues');
+			const values = field?.tourUserCustomFieldEnumValues;
 			let selectedIndex = null;
 
-			const formattedValues = values
-				.map(valueObject => {
-					const rawValue = valueObject.toJS();
-					rawValue.label = rawValue.value;
-					return rawValue;
-				})
-				.toJS();
+			const formattedValues = values.map(valueObject => {
+				const rawValue = valueObject;
+				rawValue.label = rawValue.value;
+				return rawValue;
+			});
 
 			for (let i = 0; i < formattedValues.length; i++) {
 				if (formattedValues[i].value === value) {
@@ -823,26 +783,22 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking.get('userFields');
+			userFields = booking?.userFields;
 		}
-		const requiresMultipleGuestDetails = userFields.size > 1;
+		const requiresMultipleGuestDetails = userFields.length > 1;
 		userFields = isGiftCreditProduct
 			? getGiftCreditsUserField(userFields)
 			: userFields;
 		const giftCardUserDetailsIndex = isGiftCreditProduct
 			? getGiftCreditsUserFieldIndexes(userFields)
 			: null;
-		const primaryCustomerFormData = userFields
-			.get(0)
-			.map((field, index) =>
-				this.getFieldHTML(
-					field,
-					isGiftCreditProduct
-						? giftCardUserDetailsIndex[index]
-						: index,
-					0,
-				),
-			);
+		const primaryCustomerFormData = userFields?.[0].map((field, index) =>
+			this.getFieldHTML(
+				field,
+				isGiftCreditProduct ? giftCardUserDetailsIndex[index] : index,
+				0,
+			),
+		);
 		return (
 			<>
 				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
@@ -867,7 +823,7 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			return (
 				<CustomTourFieldsContainer>
-					{tourIds.toJS().map(tourId => (
+					{tourIds.map(tourId => (
 						<CustomTourFields
 							tourId={tourId}
 							key={tourId}
@@ -879,7 +835,7 @@ class CustomFields extends React.Component {
 				</CustomTourFieldsContainer>
 			);
 		}
-		const userFields = booking.get('userFields');
+		const userFields = booking?.userFields;
 		const allCustomerForm = userFields
 			.slice(1)
 			.map((customer, customerIndex) => (
@@ -912,7 +868,7 @@ class CustomFields extends React.Component {
 				</Container>
 			));
 
-		if (userFields.size > 1 && userFields.get(1).size > 0) {
+		if (userFields.length > 1 && userFields?.[1].length > 0) {
 			return allCustomerForm;
 		}
 		return null;
@@ -939,7 +895,7 @@ class CustomFields extends React.Component {
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
 		} else {
-			userFields = booking.get('userFields');
+			userFields = booking?.userFields;
 		}
 		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
 		const remainingCustomerFieldsForm = this.getRemainingCustomerFieldsForm();
@@ -967,7 +923,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
-	const booking = state.getIn(['bookings', String(id)]);
+	const booking = state?.bookings?.[String(id)];
 	const user = getUser(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const currentCountryCode = getCurrentCountryCode(state);

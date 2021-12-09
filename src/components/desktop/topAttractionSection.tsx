@@ -75,7 +75,7 @@ const TopAttractionSection = ({
 					newDesignSystem
 				>
 					<Conditional
-						if={!isGlobalHomePage && collectionIds.size > 6}
+						if={!isGlobalHomePage && collectionIds.length > 6}
 					>
 						<ViewAllLink
 							href={getAllAttractionsHref({ lang })}

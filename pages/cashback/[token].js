@@ -1,23 +1,21 @@
 /* Node Dependencies */
 import React from 'react';
 import cookie from 'nookies';
-import { fromJS } from 'immutable';
+
 /* Components/Containers */
 import ReferralPageDesktop from 'Containers/desktop/referralPage';
 import ReferralPageMobile from 'Containers/mobile/referralPage';
 import { serverFunctions } from 'Containers/common/referralPage';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
+
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
 import { fetchReferralInformation } from 'Thunks/referral';
-import { injectReducers } from 'Store/injectReducers';
-import { referralStore } from 'Reducers/referral';
-import { productStore } from 'Reducers/product';
-import { productList } from 'Reducers/productList';
 
 const ReferralElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -29,7 +27,6 @@ const ReferralElements = props => {
 
 ReferralElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath } = ctx;
-	injectReducers(store, reducers);
 	const { token, lang = 'en' } = query;
 	const location = {
 		query,
@@ -42,7 +39,7 @@ ReferralElements.getInitialProps = async ctx => {
 	const { isNoIndex, getTitle, getCanonicalUrl } = serverFunctions;
 	await store.dispatch(fetchReferralInformation({ req, token }));
 	await store.dispatch(fetchCities());
-	await store.dispatch(fetchUserDetails({ req, cookies: fromJS(cookies) }));
+	await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	await store.dispatch(
 		fetchProductList({
 			cityCode: 'DUBAI',
@@ -80,10 +77,5 @@ ReferralElements.getInitialProps = async ctx => {
 	};
 };
 
-const reducers = {
-	referralStore,
-	productStore,
-	productList,
-};
 
 export default ReferralElements;

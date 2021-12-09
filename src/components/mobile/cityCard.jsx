@@ -30,20 +30,20 @@ class CityCard extends React.Component {
 					<div className='city-card'>
 						<LazyImage
 							className='city-image'
-							url={this.props.city.get('imageURL')}
+							url={this.props.city?.imageURL}
 							width={60}
 							height={60}
-							alt={this.props.city.get('displayName')}
+							alt={this.props.city?.displayName}
 							render={false}
 						/>
 						<div className='city-content-wrapper'>
 							<div className='city-title'>
 								<span>
-									{this.props.city.get('displayName')}
+									{this.props.city?.displayName}
 								</span>
 							</div>
 							<div className='city-tag-line'>
-								<span>{this.props.city.get('tagLine')}</span>
+								<span>{this.props.city?.tagLine}</span>
 							</div>
 						</div>
 					</div>

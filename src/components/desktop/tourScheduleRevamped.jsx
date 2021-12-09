@@ -30,7 +30,7 @@ const Booster = styled.div`
 `;
 
 const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
-	if (tour.size <= 0 || !inventory || inventory.size <= 0) return null;
+	if (tour.length <= 0 || !inventory || inventory.length <= 0) return null;
 	const { startTime, endTime, duration } = getSchedule(tour, inventory);
 	const inventoryType = getInventoryType(tour);
 	const showStartTimeInfo =

@@ -19,7 +19,7 @@ class DateList extends React.Component {
 		const dateToDay = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 		return this.props.dateList.map((date, index) => {
 			const dateKey = formatDateToYYYYMMDD(date);
-			const clickableDiv = this.props.clickable.has(date);
+			const clickableDiv = this.props.clickable?.[date];
 			return (
 				<div
 					key={index}

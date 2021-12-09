@@ -352,7 +352,7 @@ class ProfilePageElements extends React.Component {
 	getUserFirstName = name => name.split(' ')[0];
 
 	getLoginSection(user, cookies) {
-		const isSignedInCookie = cookies.get(COOKIE.IS_SIGNED_IN);
+		const isSignedInCookie = cookies?.[COOKIE]?.['IS_SIGNED_IN'];
 		if (user) {
 			return this.getLoggedInContent();
 		}
@@ -454,7 +454,7 @@ class ProfilePageElements extends React.Component {
 		const { currentCity, params } = this.props;
 		const { lang } = params;
 		const cityName = currentCity
-			? currentCity.get('displayName')
+			? currentCity?.displayName
 			: strings.SEARCH_BAR.SELECT;
 		return (
 			<div className='profile-page-item city'>
@@ -682,7 +682,7 @@ class ProfilePageElements extends React.Component {
 	getChangeLanguage = () => {
 		const { languages, languageCode } = this.props;
 		return (
-			<div
+		    <div
 				className='profile-page-item'
 				onClick={this.changeLanguageOnClick}
 			>
@@ -693,8 +693,7 @@ class ProfilePageElements extends React.Component {
 					<div className='right-side'>
 						<span>
 							{languages
-								.find(({ code }) => code === languageCode)
-								?.get('displayName')}
+								.find(({ code }) => code === languageCode)?.displayName}
 						</span>
 						<RightNoTailArrow className='down-arrow' />
 					</div>
@@ -808,8 +807,8 @@ const mapStateToProps = state => ({
 	citiesMap: getCitiesMap(state),
 	currentCity: getCurrentCity(state),
 	user: getUser(state),
-	languages: state.getIn(['languageStore', 'languages']) || new Map(),
-	currenciesMap: getCurrenciesMap(state) || new Map(),
+	languages: state?.languageStore?.languages || {},
+	currenciesMap: getCurrenciesMap(state) || {},
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -16,10 +16,10 @@ const OrderDetails = ({
 	isComboBooking,
 	isDigitalExperience,
 }) => {
-	const orderStatusText = orderDetails?.get('orderStatus');
-	const hasElapsed = orderDetails?.get('elapsed');
+	const orderStatusText = orderDetails?.orderStatus;
+	const hasElapsed = orderDetails?.elapsed;
 	const isCancelled =
-		orderDetails?.get('orderStatus') === ORDER_STATUS_TYPES.CANCELLED;
+		orderDetails?.orderStatus === ORDER_STATUS_TYPES.CANCELLED;
 
 	const getAddressText = startPoint => {
 		if (!startPoint) return null;
@@ -66,29 +66,28 @@ const OrderDetails = ({
 		let last4;
 		let method;
 		if (orderDetails) {
-			card = orderDetails.get('card');
+			card = orderDetails?.card;
 			if (card) {
-				funding = card.get('funding').toLowerCase();
+				funding = card?.funding.toLowerCase();
 				funding = funding[0].toUpperCase().concat(funding.slice(1));
-				last4 = card.get('last4').split('').join(' ');
+				last4 = card?.last4.split('').join(' ');
 				last4 = last4 ? last4.replace(/^.{4}/g, '* * ') : null;
-				cardImageId = `card-${card
-					.get('brand')
+				cardImageId = `card-${card?.brand
 					.replace(/\s/g, '')
 					.toLowerCase()}`;
-				method = card.get('method');
+				method = card?.method;
 			}
 		}
 
 		return (
-			<div className='order-details-section'>
+		    <div className='order-details-section'>
 				<div className='one-item'>
 					<div className='item-heading'>
 						<LSpan>{strings.BOOKING_ID}&nbsp;</LSpan>
 					</div>
 					<div className='item-info'>
 						{orderDetails ? (
-							<span>{`#${orderDetails.get('id')}`}</span>
+							<span>{`#${orderDetails?.id}`}</span>
 						) : (
 							<LineLoader
 								style={{ width: '30%', height: '1.4em' }}
@@ -104,7 +103,7 @@ const OrderDetails = ({
 						{orderDetails ? (
 							<span>
 								{format(
-									new Date(orderDetails.get('time')),
+									new Date(orderDetails?.time),
 									'yyyy-mm-dd',
 								)}
 							</span>
@@ -117,14 +116,14 @@ const OrderDetails = ({
 				</div>
 				<div className='one-item'>
 					<div className='item-heading'>
-						{orderDetails?.get('orderStatus') ===
+						{orderDetails?.orderStatus ===
 						ORDER_STATUS_TYPES.COMPLETED
 							? strings.ORDER_DETAILS_HEADERS.SENT
 							: strings.ORDER_DETAILS_HEADERS.WILL_BE_SENT}
 					</div>
 					<div className='item-info'>
 						{orderDetails ? (
-							<span>{orderDetails.get('emailId')}</span>
+							<span>{orderDetails?.emailId}</span>
 						) : (
 							<LineLoader
 								style={{ width: '70%', height: '1.4em' }}
@@ -138,7 +137,7 @@ const OrderDetails = ({
 					</div>
 					<div className='item-info'>
 						{orderDetails ? (
-							<span>{orderDetails.get('phoneNumber')}</span>
+							<span>{orderDetails?.phoneNumber}</span>
 						) : (
 							<LineLoader
 								style={{ width: '45%', height: '1.4em' }}
@@ -188,12 +187,9 @@ const OrderDetails = ({
 						{orderDetails ? (
 							<span>
 								{isDigitalExperience
-									? orderDetails.getIn(
-											['startPoint', 'addressLine1'],
-											'',
-									  )
+									? orderDetails?.startPoint?.addressLine1 || ''
 									: getAddressText(
-											orderDetails.get('startPoint'),
+											orderDetails?.startPoint,
 									  )}
 							</span>
 						) : (
@@ -278,7 +274,7 @@ const OrderDetails = ({
 	};
 
 	const getOrderDetailsForZopim = action => {
-		const itineraryId = orderDetails?.get('id') || null;
+		const itineraryId = orderDetails?.id || null;
 		return `Hey I'd like to ${action} my reservation. (Id: ${itineraryId})`;
 	};
 

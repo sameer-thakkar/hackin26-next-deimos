@@ -56,7 +56,7 @@ const TourInfo = styled.div`
 
 const FlexiTourTimeDetails = ({ pricing, date, tourId }) => {
 	const { inventoryMapByTourDate } = pricing;
-	const inventory = inventoryMapByTourDate?.get(tourId)?.get(date)?.get(0);
+	const inventory = inventoryMapByTourDate?.[tourId]?.[date]?.[0];
 	const tour = getTour(pricing, tourId);
 
 	if (!inventory || !tour) return null;

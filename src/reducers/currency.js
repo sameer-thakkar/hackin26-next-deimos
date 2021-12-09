@@ -1,40 +1,52 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
-import Currency from 'Models/currency';
 
 export const currencies = (
-	state = new Map({
+	state = {
 		currentCurrencyCode: null,
 		locationCurrencyCode: null,
 		isFetching: false,
 		geolocationCurrency: null,
-	}),
+	},
 	action,
 ) => {
 	switch (action.type) {
 		case ActionTypes.CHANGE_CURRENCY: {
-			return state.set('currentCurrencyCode', action.currency);
+			return {
+			    ...state,
+			    'currentCurrencyCode': action.currency
+			};
 		}
 		case ActionTypes.CHANGE_LOCATION_CURRENCY: {
-			return state.set('locationCurrencyCode', action.currency);
+			return {
+			    ...state,
+			    'locationCurrencyCode': action.currency
+			};
 		}
 		case ActionTypes.REQUEST_CURRENCIES: {
-			return state.set('isFetching', true);
+			return {
+			    ...state,
+			    'isFetching': true
+			};
 		}
 		case ActionTypes.SET_GEOLOCATION_CURRENCY: {
-			return state.set('geolocationCurrency', action.currency);
+			return {
+			    ...state,
+			    'geolocationCurrency': action.currency
+			};
 		}
 		case ActionTypes.RECEIVE_CURRENCIES: {
 			const { currenciesList, dataSource } = action;
 			const currenciesMap =
 				currenciesList?.reduce(
-					(result, item) => result.set(item.code, new Currency(item)),
-					Map(),
-				) || new Map({});
-			return state
-				.set('isFetching', !(dataSource === DATA_SOURCE_TYPE.API))
-				.set('currenciesMap', currenciesMap);
+					(result, item) => ({...result, [item.code]: item}),
+					{},
+				) || {};
+			return {
+			    ...state,
+			    'isFetching': !(dataSource === DATA_SOURCE_TYPE.API),
+				currenciesMap: currenciesMap
+			};
 		}
 		default:
 			return state;

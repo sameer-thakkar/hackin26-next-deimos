@@ -46,7 +46,7 @@ function propsGetterWrapper(WrappedComponent) {
 		};
 
 		getBookingStatus = booking =>
-			booking.getIn(['bookingResponse', 'status']);
+			booking?.bookingResponse?.status;
 
 		disableRouteChangeConfirmation = () => {
 			if (!PlatformUtils.isSafari(navigator?.userAgent)) {

@@ -5,7 +5,7 @@ import { EXPERIMENTS } from 'Constants/experiments';
 import { trackEvent } from '../analytics';
 
 export const resolveBucket = (experiment, cookies) => {
-	const sandboxId = cookies.get(COOKIE.SANDBOX_ID);
+	const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
 	if (!sandboxId) {
 		error('null sandbox id', cookies, experiment.experimentName);
 	}

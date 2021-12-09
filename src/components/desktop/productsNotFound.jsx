@@ -31,7 +31,7 @@ class ProductsNotFoundElements extends React.Component {
 				query: { lang },
 			},
 		} = this.props;
-		if (filters.size > 0) {
+		if (filters.length > 0) {
 			return (
 				<p>
 					<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withFilter}</LSpan>{' '}

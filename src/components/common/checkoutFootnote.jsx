@@ -95,11 +95,9 @@ CheckoutFootnote.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showUserSubscriptionCheckbox: getDomainConfig(state, [
-		'userSubscriptionBox',
-		'show',
-	]),
-	showTermsSection: getDomainConfig(state, ['termsOfUsage', 'show']),
+	showUserSubscriptionCheckbox: getDomainConfig(state)?.userSubscriptionBox?.show,
+	showTermsSection: getDomainConfig(state)?.termsOfUsage?.show,
+	domainLabel: getDomainConfig(state)?.domainLabel,
 });
 
 export default connect(mapStateToProps, null)(CheckoutFootnote);

@@ -50,7 +50,7 @@ export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
 
 export const getBannerInfo = (location, city) => {
 	const bannerInfoRaw = location.query.bi;
-	const currentCity = city.get('currentCityCode');
+	const currentCity = city?.currentCityCode;
 	let bannerInfo;
 	if (bannerInfoRaw) {
 		try {

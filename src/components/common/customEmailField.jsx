@@ -39,8 +39,8 @@ class CustomEmailField extends React.Component {
 		super(props, context);
 		const { field } = this.props;
 		this.state = {
-			emailValue: field.get('value'),
-			emailConfirmValue: field.get('value'),
+			emailValue: field?.value,
+			emailConfirmValue: field?.value,
 		};
 	}
 
@@ -51,11 +51,11 @@ class CustomEmailField extends React.Component {
 		if (
 			emailValue === '' &&
 			emailConfirmValue === '' &&
-			oldField.get('value') !== newField.get('value')
+			oldField?.value !== newField?.value
 		) {
 			this.setState({
-				emailValue: newField.get('value'),
-				emailConfirmValue: newField.get('value'),
+				emailValue: newField?.value,
+				emailConfirmValue: newField?.value,
 			});
 		}
 	}
@@ -103,11 +103,11 @@ class CustomEmailField extends React.Component {
 			prompt,
 		} = this.props;
 		return (
-			<div>
+		    <div>
 				<InputFieldValidated
 					className={className}
 					label={label}
-					name={field.get('name')}
+					name={field?.name}
 					value={this.state.emailValue}
 					onChange={value => this.onChange(value, 'email')}
 					onBlur={value => this.onChangeComplete(value, 'email')}

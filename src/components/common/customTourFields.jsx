@@ -88,9 +88,19 @@ const CustomTourFields = ({
 
 	const handleBlur = ({ index, guestIndex, value }) => {
 		const { id } = booking;
-		const newUserFields = userFields
-			.setIn([guestIndex, index, 'value'], value)
-			.setIn([guestIndex, index, 'edited'], true);
+		const newUserFields = {
+			...userFields,
+
+			[guestIndex]: {
+				...userFields[guestIndex],
+
+				[index]: {
+					...userFields[guestIndex][index],
+					value: value,
+					edited: true,
+				},
+			},
+		};
 		setUserDetails(id, tourId, newUserFields);
 	};
 
@@ -125,16 +135,14 @@ const CustomTourFields = ({
 		const showErrorMessage = checkErrorMessage(value);
 
 		if (dataType === 'ENUM') {
-			const values = field.get('tourUserCustomFieldEnumValues');
+			const values = field?.tourUserCustomFieldEnumValues;
 			let selectedIndex = null;
 
-			const formattedValues = values
-				.map(valueObject => {
-					const rawValue = valueObject.toJS();
-					rawValue.label = rawValue.value;
-					return rawValue;
-				})
-				.toJS();
+			const formattedValues = values.map(valueObject => {
+				const rawValue = valueObject;
+				rawValue.label = rawValue.value;
+				return rawValue;
+			});
 
 			for (let i = 0; i < formattedValues.length; i++) {
 				if (formattedValues[i].value === value) {
@@ -205,10 +213,10 @@ const CustomTourFields = ({
 	};
 
 	const getPrimaryGuestFields = () => {
-		const requiresMultipleGuestDetails = userFields.size > 1;
-		const primaryGuestFields = userFields
-			?.get(0)
-			?.map((field, index) => getField(field, index, 0));
+		const requiresMultipleGuestDetails = userFields.length > 1;
+		const primaryGuestFields = userFields?.[0]?.map((field, index) =>
+			getField(field, index, 0),
+		);
 		const hasPrimaryGuestFields = primaryGuestFields?.some(
 			field => !!field,
 		);
@@ -228,7 +236,8 @@ const CustomTourFields = ({
 	};
 
 	const getRemainingGuestFields = () => {
-		if (userFields?.size <= 1 || userFields?.get(1)?.size <= 0) return null;
+		if (userFields?.length <= 1 || userFields?.[1]?.length <= 0)
+			return null;
 		const selectionState = getTourSelectionState(booking, tourId);
 
 		if (!selectionState) return null;

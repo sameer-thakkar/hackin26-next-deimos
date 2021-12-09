@@ -181,7 +181,7 @@ const CategoriesPage = (props: Props) => {
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode, lang } = ownProps;
 	const cityDisplayName = cityCode
-		? state.getIn(['city', 'citiesMap', cityCode, 'displayName'])
+		? state?.city?.citiesMap?.[cityCode]?.displayName
 		: '';
 	const categoriesAndSubCategoriesInfoByCityCode = getCategoriesAndSubCategoriesInfo(
 		state,

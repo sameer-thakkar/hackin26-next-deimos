@@ -34,8 +34,8 @@ class CustomFullnameField extends React.Component {
 	componentWillReceiveProps(nextProps) {
 		const { field: oldField } = this.props;
 		const { field: newField } = nextProps;
-		if (oldField.get('value') !== newField.get('value')) {
-			const nameParts = getFirstLastName(newField.get('value'));
+		if (oldField?.value !== newField?.value) {
+			const nameParts = getFirstLastName(newField?.value);
 			this.setState({
 				firstNameValue: nameParts.firstName,
 				lastNameValue: nameParts.lastName,

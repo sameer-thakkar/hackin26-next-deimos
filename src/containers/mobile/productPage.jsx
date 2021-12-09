@@ -1,25 +1,19 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import ProductPageBase, {
 	connectProductPage,
-	handleDiscountedFuturesCTA,
-} from '../common/productPage';
-import LazyGMap, { GMap } from 'Components/common/lazyGMap';
-import ProductOverview from 'Components/mobile/productOverview';
+} from 'Containers/common/productPage';
+import { GMap } from 'Components/common/lazyGMap';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import HtmlSection from 'Components/common/htmlSection';
-import ReviewSection from 'Components/mobile/reviewSection';
+import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
+import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
-	getExperienceLinkHref,
-	getExperiencePageUrl,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
-	getTourRelatedExpiryDate,
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
@@ -30,23 +24,19 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
-	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
+	QUERY_PARAM,
 } from 'Constants/constants';
-import Banner from 'Models/banner';
-import BannerCarousel from 'Components/mobile/bannerCarousel';
-import ContentOverlay from 'Components/mobile/contentOverlay';
-import CustomHeader from 'Components/mobile/customHeader';
-import SimpleHeader from 'Components/mobile/simpleHeader';
-import ContentBookButton from 'Components/mobile/contentBookButton';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
+import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';
+import ContentBookButton from 'Components/mobile/productPageRevamped/contentBookButton';
+import ProductCardGrid from 'Components/mobile/productPageRevamped/productCardGrid';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
-import ReadMoreBox from 'Components/common/readMoreBox';
-import Summary from 'Components/common/summary';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import Summary from 'Components/common/productPageRevamped/summary';
+import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
+import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -55,31 +45,214 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { updateUserAttributes } from 'Actions/user';
-import Alert from 'Components/mobile/alert';
+import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import FloatingRibbon from 'Components/common/productCardRibbon';
-import FuturesBookingCard from 'Components/mobile/futuresBookingCard';
-import Modal from 'Components/common/modal';
-import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import ProductPriceSection from 'Components/mobile/productPriceSection';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+
+import {
+	getAnalyticsFlowType,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
 import withAmp from 'HOC/withAmp';
-import SafeBanner from 'Components/common/safeBanner';
-import SafeFlag from 'Components/common/safeFlag';
-import { getDateAfterXDays } from 'Utils/dateUtils';
+import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
-import {
-	LocationSvg,
-	MapsIconSvg,
-	RightArrowThinSvg,
-} from 'Assets/svg/product';
+
+import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
+import BannerCarousel from 'Components/mobile/productPageRevamped/bannerCarousel';
+import ProductOverview from 'Components/mobile/productPageRevamped/productOverview';
+import fonts from 'Static/typography/fonts';
+import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
+import MapSection from 'Components/common/productPageRevamped/mapSection';
+import colors from 'Static/typography/colors';
 import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const ProductPageWrapper = styled.div`
+	position: relative;
+	width: 100%;
+	margin: auto;
+	overflow-x: hidden;
+	background: white;
+
+	font-family: ${fonts.HALYARD.TEXT};
+	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+
+	#short-summary-section {
+		padding-bottom: 2.4rem;
+		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+`;
+
+const BannerContainer = styled.div`
+	position: relative;
+`;
+
+const PhotosBannerContainer = styled.div`
+	position: relative;
+	width: 100%;
+	margin-top: -5em;
+`;
+
+const PhotosOverlayWrapper = styled.div`
+	height: 100%;
+	display: flex;
+	align-items: center;
+	background: #000;
+`;
+
+const ProductWrapper = styled.div`
+	border-radius: 1.6rem 1.6rem 0 0;
+	padding: 2.4rem;
+	position: relative;
+	bottom: 1.6rem;
+	background-color: white;
+`;
+
+const ContentOverlay = styled.div`
+	position: fixed;
+	height: 100%;
+	width: 100%;
+	top: 0px;
+	z-index: 200;
+	background: white;
+`;
+
+const ContentOverlayWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+
+	.black-header {
+		color: #fff;
+		background: #000;
+		box-shadow: none;
+
+		svg {
+			fill: white;
+		}
+	}
+`;
+
+const OverlayBodyContainer = styled.div`
+	flex: 1;
+	overflow: hidden;
+	overflow-y: scroll;
+	padding-top: 5em;
+`;
+
+const OverlayFooterContainer = styled.div`
+	box-shadow: 0 -2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
+`;
+
+const ReviewOverlayWrapper = styled.div`
+	padding: 0 2.4rem 2.4rem;
+	z-index: 101;
+	background-color: white;
+`;
+
+const SimilarProductsContainer = styled.div`
+	margin-top: 4rem;
+	margin-bottom: 2.4rem;
+`;
+
+const FeedSectionHeader = styled.div`
+	font-family: ${fonts.HALYARD.DISPLAY};
+	font-size: 2.4rem;
+	font-weight: 500;
+	letter-spacing: 0.08rem;
+	margin-bottom: 1.4rem;
+`;
+
+const BookNowCTA = styled.div`
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	padding: 1.6rem 2.4rem 2rem;
+	z-index: 97;
+	background-color: ${colors.WHITE};
+	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
+`;
+
+const MapOverlayWrapper = styled.div`
+	height: calc(100vh - 5em);
+	width: 100%;
+	position: absolute;
+`;
+
+const MapSectionWrapper = styled.div`
+	position: absolute;
+	bottom: 2.4rem;
+	padding: 2.4rem;
+	width: 100%;
+`;
+
+const MapDetailsContent = styled.div`
+	width: 100%;
+	height: 100%;
+	padding: 2em;
+	background-color: #ffffff;
+	position: relative;
+	z-index: 10;
+	margin-bottom: -2em;
+	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
+	display: flex;
+	flex-direction: column;
+	border-radius: 0.4em;
+
+	p {
+		margin: 0;
+	}
+
+	.details-content-address {
+		p {
+			font-size: 1.4em;
+			text-align: left;
+		}
+	}
+
+	svg {
+		width: 1.5em;
+	}
+`;
+
+const DetailsContentMarker = styled.div`
+	margin: 0.4em 1em 0;
+	display: flex;
+	align-items: flex-start;
+
+	svg {
+		margin-top: 0.6rem;
+		margin-right: 0.8rem;
+		width: 1.5rem;
+		min-width: 1.5em;
+		height: 1.5em;
+	}
+`;
+
+const ViewInMapsWrapper = styled.div`
+	color: ${colors.BEACH};
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	font-weight: 400;
+`;
+
+const MapsIconSvgWrapper = styled.div`
+	display: inline-block;
+	height: 1.4em;
+	width: 1.4em;
+	margin-right: 1em;
+
+	svg {
+		fill: ${colors.BEACH};
+		height: 100%;
+		width: 100%;
+	}
+`;
 
 const VariantListHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
@@ -110,17 +283,25 @@ class ProductPageElements extends ProductPageBase {
 		overlayHeaderClass: '',
 		showPushNotification: false,
 		openNextStepModal: false,
+		nextStepCTAClicked: false,
 	};
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { router, location, onOpenSafetyDetailsModal } = this.props;
+		const {
+			router,
+			location,
+			onOpenSafetyDetailsModal,
+			product,
+		} = this.props;
 		const {
 			query: { safeModalActive },
 		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			this.scrollToVariantSection();
-			removePageQuery('variantId');
+			if (isMultiVariantComboProduct(product)) {
+				this.scrollToVariantSection();
+			}
+			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
@@ -164,15 +345,12 @@ class ProductPageElements extends ProductPageBase {
 	getBanners = () => {
 		const { product } = this.props;
 		const { imageUploads } = product;
-		return imageUploads.map(
-			image =>
-				new Banner({
-					imageUrl: image.get('url'),
-					redirectUrl: '',
-					imageHtml: '',
-					alt: image.get('alt'),
-				}),
-		);
+		return imageUploads.map(image => ({
+			imageUrl: image?.url,
+			redirectUrl: '',
+			imageHtml: '',
+			alt: image?.alt,
+		}));
 	};
 
 	setOverlay = (header, body, footer, headerClass = '') => {
@@ -194,10 +372,10 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
-		const header = <SimpleHeader text='Location' />;
+		const header = <SimpleHeader text={strings.PP_HEADING_WHERE} />;
 		const address = getAddressAsString(product);
 		const body = (
-			<div className='map-overlay-wrapper'>
+			<MapOverlayWrapper>
 				<GMap
 					lat={latitude}
 					lng={longitude}
@@ -216,44 +394,33 @@ class ProductPageElements extends ProductPageBase {
 						gestureHandling: 'greedy', // Allow single finger scroll
 					}}
 				/>
-				<div className='map-section-wrapper'>
-					<div
-						className='details-content'
-						onClick={this.showMapOverlay}
-					>
-						<div className='details-content-marker'>
+				<MapSectionWrapper>
+					<MapDetailsContent onClick={this.showMapOverlay}>
+						<DetailsContentMarker>
 							<LocationSvg />
-						</div>
-						<DangerousHTML
-							className='details-content-address'
-							html={`<p>${address}</p>`}
-						/>
-						<div
-							className='view-in-maps-wrapper'
+							<DangerousHTML
+								className='details-content-address'
+								html={`<p>${address}</p>`}
+							/>
+						</DetailsContentMarker>
+
+						<ViewInMapsWrapper
 							onClick={() => {
 								window.open(
 									`https://www.google.com/maps/place/${latitude}+${longitude}/@${latitude},${longitude},12z`,
 								);
 							}}
 						>
-							<div className='maps-icon-svg'>
+							<MapsIconSvgWrapper>
 								<MapsIconSvg />
-							</div>
-							<span>View in Google Maps</span>
-						</div>
-					</div>
-				</div>
-			</div>
+							</MapsIconSvgWrapper>
+							<span>{strings.PP_LABEL_VIEW_GMAP}</span>
+						</ViewInMapsWrapper>
+					</MapDetailsContent>
+				</MapSectionWrapper>
+			</MapOverlayWrapper>
 		);
 		this.setOverlay(header, body, null);
-	};
-
-	trackVariantSelection = ({ id, variantId }) => {
-		trackEvent({
-			eventName: 'Experience Variant Selected',
-			'Tour Group ID': id,
-			'Variant ID': variantId,
-		});
 	};
 
 	showReviewsOverlay = () => {
@@ -281,7 +448,7 @@ class ProductPageElements extends ProductPageBase {
 			/>
 		);
 		const body = (
-			<div className='review-overlay-wrapper'>
+			<ReviewOverlayWrapper>
 				<ReviewSection
 					userReviews={userReviews}
 					averageRating={averageRating}
@@ -290,22 +457,23 @@ class ProductPageElements extends ProductPageBase {
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
 				/>
-			</div>
+			</ReviewOverlayWrapper>
 		);
 		this.setOverlay(header, body, null);
 	};
 
 	showPhotosOverlay = () => {
 		const body = (
-			<div className='photos-overlay-wrapper'>
-				<div className='banner-container'>
+			<PhotosOverlayWrapper>
+				<PhotosBannerContainer>
 					<BannerCarousel
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
 						pageType={PAGE_TYPE.EXPERIENCE}
+						isOverlay
 					/>
-				</div>
-			</div>
+				</PhotosBannerContainer>
+			</PhotosOverlayWrapper>
 		);
 
 		const header = <SimpleHeader text='Photos' />;
@@ -325,10 +493,10 @@ class ProductPageElements extends ProductPageBase {
 
 		if (amp) {
 			return (
-				<div className='details-content-wrapper map-section-wrapper'>
-					<div className='sub-header'>
-						<span>Where?</span>
-					</div>
+				<AccordionContentSection
+					heading={strings.PP_HEADING_WHERE}
+					isOpenOverride
+				>
 					{!latitude ? null : (
 						<div className='map-section'>
 							<amp-iframe
@@ -340,53 +508,24 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</div>
 					)}
-				</div>
+				</AccordionContentSection>
 			);
 		}
 
 		return (
-			<div className='details-content-wrapper map-section-wrapper'>
-				<div className='sub-header'>
-					<LSpan>{strings.PP_HEADING_WHERE}</LSpan>
-				</div>
-				<div className='details-content' onClick={this.showMapOverlay}>
-					<div className='details-content-marker'>
-						<LocationSvg />
-					</div>
-					<div className='details-content-address'>
-						<p
-							className={`product-address ${
-								disableTranslate ? 'notranslate' : ''
-							}`}
-						>
-							{address}
-						</p>
-					</div>
-					<div>
-						<RightArrowThinSvg />
-					</div>
-				</div>
-				{!latitude ? null : (
-					<div className='map-section'>
-						<LazyGMap
-							lat={latitude}
-							lng={longitude}
-							height={'20em'}
-							zoom={14}
-							loadingMessage={''}
-							options={{
-								scrollwheel: false,
-								mapTypeControl: false,
-								fullscreenControlOptions: false,
-								zoomControlOptions: false,
-								fullscreenControl: false,
-								zoomControl: false,
-								disableDefaultUI: true,
-							}}
-						/>
-					</div>
-				)}
-			</div>
+			<AccordionContentSection
+				heading={strings.PP_HEADING_WHERE}
+				isOpenOverride
+			>
+				<MapSection
+					disableTranslate={disableTranslate}
+					latitude={latitude}
+					longitude={longitude}
+					address={address}
+					onAddressClick={this.showMapOverlay}
+					isMobile
+				/>
+			</AccordionContentSection>
 		);
 	};
 
@@ -429,28 +568,41 @@ class ProductPageElements extends ProductPageBase {
 
 	scrollToVariantSection = () => {
 		const variantSectionNode = this.variantSection.current;
+		const { product, pricing } = this.props;
+		const { id } = product;
+		if (pricing)
+			trackEvent({
+				eventName: 'Select Tickets CTA Clicked',
+				'Tour Group ID': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
+	};
+
+	trackVariantSelection = ({ id, variantId }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Variant Selected',
+			'Tour Group ID': id,
+			'Variant ID': variantId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
 	};
 
 	render() {
 		const {
 			product,
 			lang,
-			params,
 			host,
 			reviews,
-			topReviews,
 			helmetFunctions,
 			similarProductIds,
 			cookies,
-			onOpenDiscountedFuturesModal,
-			pricing,
 			amp,
-			booking,
-			query,
 			selectVariantId,
 			variantId,
+			safetyBannerDataFetched,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -458,9 +610,8 @@ class ProductPageElements extends ProductPageBase {
 			overlayHeader,
 			overlayBody,
 			overlayFooter,
-			openNextStepModal,
 		} = this.state;
-		if (!product || !reviews || !booking || !topReviews) {
+		if (!product || !reviews) {
 			return <PageLoader />;
 		}
 		const {
@@ -473,26 +624,21 @@ class ProductPageElements extends ProductPageBase {
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
-			name: headerTitle,
 			exclusions,
 			additionalInfo,
-			imageUploads = new List(),
-			discountedFuturesListingPrice,
-			currency,
-			listingPrice,
+			imageUploads = [],
 			hasFreeCancellation,
 			allTags,
 			variants,
+			reviewsDetails,
+			vendorSanitaryInfo,
+			vendorSanitaryImages,
+			topReviews,
 		} = product;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
-		const {
-			vendorSanitaryInfo,
-			vendorSanitaryImages,
-			reviewsDetails,
-		} = product;
 		const {
 			reviewsCount,
 			ratingsCount,
@@ -500,35 +646,20 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
-		const expiryDate = getTourRelatedExpiryDate({
-			product,
-			booking,
-		});
-		const nextDateForBooking = getDateAfterXDays(30);
-		const experienceLink = {
-			href: getExperienceLinkHref(lang),
-			as: getExperiencePageUrl({
-				id,
-				lang,
-			}),
-		};
-
 		return (
-			<div
-				key='content-page'
-				className='product-page-wrapper product-content-wrapper'
-			>
+			<ProductPageWrapper key='content-page'>
+				<Conditional if={!safetyBannerDataFetched}>
+					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
+				</Conditional>
 				<HelmetUtilities {...helmetFunctions} />
-				{imageUploads.size > 0 ? (
-					<div className='banner-container'>
+				{imageUploads.length > 0 ? (
+					<BannerContainer>
 						<RenderOneOf
 							positionalConditions={[
 								isSafetyDetailsExists(allTags),
 								isDigitalExperienceProduct,
 							]}
 						>
-							<SafeFlag shadow isProductPage isMobile />
-							<FloatingRibbon string={strings.ONLINE} />
 							<FreeCancellationRibbon
 								hasFreeCancellation={hasFreeCancellation}
 							/>
@@ -539,355 +670,196 @@ class ProductPageElements extends ProductPageBase {
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
 							pageType={PAGE_TYPE.EXPERIENCE}
+							isMobile
 						/>
-					</div>
+					</BannerContainer>
 				) : null}
-				<div className='product-wrapper'>
+				<ProductWrapper>
 					<ProductOverview
-						params={params}
-						reviewSectionRef={this.reviewSection}
 						product={product}
 						disableTranslate={true}
 						cookies={cookies}
 					/>
 					<Conditional if={isSafetyDetailsExists(allTags) && !amp}>
-						<div className='safe-banner-wrapper'>
-							<SafeBanner
-								isMobile
-								type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-								heading={strings.SAFE_EXPERIENCE.HEADING}
-								description={
-									strings.SAFE_EXPERIENCE
-										.EXPERIENCE_DESCRIPTION
-								}
-							/>
-						</div>
-					</Conditional>
-					<Conditional if={discountedFuturesListingPrice}>
-						<FuturesBookingCard
-							booking={booking}
-							product={product}
-							onOpenDiscountedFuturesModal={
-								onOpenDiscountedFuturesModal
-							}
+						<SafeBanner
+							isMobile
+							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
 						/>
 					</Conditional>
-					<div className='futures-and-regular-booking-modal'>
-						<Modal
-							open={
-								openNextStepModal ||
-								query[QUERY_PARAM.DF_SELECTION]
-							}
-							containerClassName={'full-width-modal'}
-							contentClassName={'full-width-height'}
+					{shortSummary ? (
+						<HtmlSection
+							id='short-summary-section'
+							htmlContent={shortSummary}
+							disableTranslate={disableTranslate}
+						/>
+					) : null}
+					<Conditional if={isMultiVariantComboProduct(product)}>
+						<VariantListHeading
+							ref={this.variantSection}
+							className='variant-selection-heading'
 						>
-							<div className='discounted-futures-and-regular-container-modal'>
-								<CustomHeader
-									className='booking-flow-header'
-									svgSymbolId='rightArrow'
-									onSVGClick={() =>
-										this.handleNextStepModalClick(false)
-									}
-									experienceLink={
-										query[QUERY_PARAM.DF_SELECTION] &&
-										experienceLink
-									}
-								>
-									<BookingFlowHeader
-										title={headerTitle}
-										pricing={pricing}
-										host={host}
-										product={product}
-									/>
-								</CustomHeader>
-								<div className='regular-booking-wrapper'>
-									<div className='booking-container-box'>
-										<LSpan className={'heading'}>
-											{
-												strings.DISCOUNTED_FUTURE
-													.REGULAR_BOOKING.HEADING
-											}
-										</LSpan>
-										<ProductPriceSection
-											currency={currency}
-											listingPrice={listingPrice}
-										/>
-										<LP className='sub-text'>
-											{
-												strings.DISCOUNTED_FUTURE
-													.REGULAR_BOOKING.SUB_TEXT
-											}
-										</LP>
-										<div
-											className='button-container'
-											onClick={this.routeToBookingFlow}
-										>
-											<LSpan>
-												{strings.BBC_CTA_SELECT_DATE}
-											</LSpan>
-										</div>
-									</div>
-									<div className='booking-container-box'>
-										<LSpan className={'heading'}>
-											{
-												strings.DISCOUNTED_FUTURE
-													.GO_WHENEVER
-											}
-										</LSpan>
-										<ProductPriceSection
-											currency={currency}
-											listingPrice={
-												discountedFuturesListingPrice
-											}
-										/>
-										<div className='description-text-container'>
-											<LSpan className='description-text'>
-												{strings.formatString(
-													strings.DISCOUNTED_FUTURE
-														.BANNER_DESCRIPTION,
-													nextDateForBooking,
-													expiryDate,
-												)}
-											</LSpan>
-										</div>
-										<div
-											className='button-container futures'
-											onClick={() =>
-												handleDiscountedFuturesCTA({
-													lang,
-													product,
-												})
-											}
-										>
-											<LSpan>
-												{
-													strings.DISCOUNTED_FUTURE
-														.CTA_GET_THIS
-												}
-											</LSpan>
-										</div>
-										<div
-											className='learn-more'
-											onClick={
-												onOpenDiscountedFuturesModal
-											}
-										>
-											<LSpan>
-												{
-													strings.DISCOUNTED_FUTURE
-														.LEARN_MORE
-												}
-											</LSpan>
-										</div>
-									</div>
-								</div>
-							</div>
-						</Modal>
-					</div>
-					<div className='product-html-wrapper'>
-						<Conditional if={shortSummary}>
-							<HtmlSection
-								id='short-summary-section'
-								htmlContent={shortSummary}
-								disableTranslate={disableTranslate}
-							/>
-						</Conditional>
-						<Conditional if={isMultiVariantComboProduct(product)}>
-							<VariantListHeading
-								ref={this.variantSection}
-								className='variant-selection-heading'
-							>
-								{strings.SELECT_TICKET_TYPE}
-							</VariantListHeading>
-							<VariantCardList
-								variants={variants}
-								selectVariant={selectedVariantId => {
-									this.trackVariantSelection({
-										id,
-										variantId: selectedVariantId,
-									});
-									selectVariantId({
-										id,
-										variantId: selectedVariantId,
-									});
-								}}
-								selectedVariantId={variantId}
-							/>
-						</Conditional>
-						<Conditional
-							if={vendorSanitaryInfo && vendorSanitaryImages}
-						>
-							<Alert
-								info={vendorSanitaryInfo}
-								images={vendorSanitaryImages}
-							/>
-						</Conditional>
-						{highlights ? (
-							<ReadMoreBox height={1000}>
-								<HtmlSection
-									heading={strings.PP_HEADING_HIGHLIGHTS}
-									htmlContent={highlights}
+							{strings.SELECT_TICKET_TYPE}
+						</VariantListHeading>
+						<VariantCardList
+							variants={variants}
+							selectVariant={selectedVariantId => {
+								this.trackVariantSelection({
+									id,
+									variantId: selectedVariantId,
+								});
+								selectVariantId({
+									id,
+									variantId: selectedVariantId,
+								});
+							}}
+							selectedVariantId={variantId}
+						/>
+					</Conditional>
+					<Conditional
+						if={vendorSanitaryInfo && vendorSanitaryImages}
+					>
+						<Alert
+							info={vendorSanitaryInfo}
+							images={vendorSanitaryImages}
+						/>
+					</Conditional>
+					{highlights ? (
+						<AccordionContentSection
+							heading={strings.PP_HEADING_HIGHLIGHTS}
+							htmlContent={highlights}
+							disableTranslate={disableTranslate}
+							isOpenOverride
+						/>
+					) : null}
+					{inclusions || exclusions ? (
+						<>
+							{inclusions ? (
+								<AccordionContentSection
+									heading={strings.PP_HEADING_INCLUSIONS}
+									htmlContent={inclusions}
 									disableTranslate={disableTranslate}
+									isOpenOverride
 								/>
-							</ReadMoreBox>
-						) : null}
-						{summary ? (
-							<Summary
-								content={summary}
-								disableTranslate={disableTranslate}
-								sectionMaxHeights={150}
-							/>
-						) : null}
-						{inclusions || exclusions ? (
-							<div className='incl-excl-wrapper'>
-								{inclusions ? (
-									<ReadMoreBox height={1000}>
-										<div className='incl-wrapper'>
-											<HtmlSection
-												heading={
-													strings.PP_HEADING_INCLUSIONS
-												}
-												htmlContent={inclusions}
-												disableTranslate={
-													disableTranslate
-												}
-											/>
-										</div>
-									</ReadMoreBox>
-								) : null}
-								{exclusions ? (
-									<ReadMoreBox height={1000}>
-										<div className='excl-wrapper'>
-											<HtmlSection
-												heading={
-													strings.PP_HEADING_EXCLUSIONS
-												}
-												htmlContent={exclusions}
-												disableTranslate={
-													disableTranslate
-												}
-											/>
-										</div>
-									</ReadMoreBox>
-								) : null}
-							</div>
-						) : null}
-						{faq ? (
-							<ReadMoreBox height={200}>
-								<HtmlSection
-									htmlContent={faq}
-									disableTranslate={disableTranslate}
-								/>
-							</ReadMoreBox>
-						) : null}
-						{cancellation ? (
-							<ReadMoreBox height={1000}>
-								<HtmlSection
-									htmlContent={cancellation}
-									disableTranslate={disableTranslate}
-								/>
-							</ReadMoreBox>
-						) : null}
-						{topUserReviews.size > 0 ? (
-							<ReviewSection
-								ref={node => {
-									this.reviewSection = node;
-								}}
-								onShowMoreClick={this.showReviewsOverlay}
-								userReviews={topUserReviews}
-								averageRating={averageRating}
-								collapsed={true}
-								reviewsCount={reviewsCount}
-								ratingsCount={ratingsCount}
-								ratingsSplit={ratingsSplit}
-								product={product}
-							/>
-						) : null}
-						{ticketInfo ? (
-							<ReadMoreBox height={150}>
-								<HtmlSection
-									heading={strings.PP_HEADING_MY_TICKETS}
-									htmlContent={ticketInfo}
-									disableTranslate={disableTranslate}
-								/>
-							</ReadMoreBox>
-						) : null}
-						{this.showAddress(isDigitalExperienceProduct)}
-						{additionalInfo ? (
-							<ReadMoreBox height={150}>
-								<HtmlSection
-									heading={strings.PP_HEADING_ADD_INFO}
-									htmlContent={additionalInfo}
-									disableTranslate={disableTranslate}
-								/>
-							</ReadMoreBox>
-						) : null}
-						{adhoc ? (
-							<ReadMoreBox height={150}>
-								<HtmlSection
-									htmlContent={adhoc}
-									disableTranslate={disableTranslate}
-								/>
-							</ReadMoreBox>
-						) : null}
-						{!amp ? <MissingAnyInfo product={product} /> : null}
-						<div className='similar-product-wrapper'>
-							{similarProductIds.size > 0 && lang === 'en' ? (
-								<div className='similar-product-container'>
-									<HtmlSection
-										heading='Similar Experiences '
-										htmlContent=''
-										disableTranslate={disableTranslate}
-									/>
-									<ProductCardGrid
-										productIds={similarProductIds}
-										showCityName={false}
-										showMoreText=''
-										showMoreLink=''
-										shoeMoreLinkHref=''
-										className='product-content-page'
-										horizontal={true}
-									/>
-								</div>
 							) : null}
-						</div>
-						<WhyHeadoutStrip placement='productPage' host={host} />
-					</div>
-				</div>
-				<Conditional if={!(isMultiVariantComboProduct(product) && amp)}>
-					<div className='product-footer'>
-						<ContentBookButton
-							handleNextStepModalClick={() =>
-								this.handleNextStepModalClick(true)
-							}
-							scrollToVariantSection={this.scrollToVariantSection}
+							{exclusions ? (
+								<AccordionContentSection
+									heading={strings.PP_HEADING_EXCLUSIONS}
+									htmlContent={exclusions}
+									disableTranslate={disableTranslate}
+									isOpenOverride
+								/>
+							) : null}
+						</>
+					) : null}
+					{cancellation ? (
+						<AccordionContentSection
+							htmlContent={cancellation}
+							disableTranslate={disableTranslate}
 						/>
-					</div>
-				</Conditional>
+					) : null}
+					{summary ? (
+						<Summary
+							content={summary}
+							disableTranslate={disableTranslate}
+							sectionMaxHeights={150}
+						/>
+					) : null}
+					{faq ? (
+						<AccordionContentSection
+							htmlContent={faq}
+							disableTranslate={disableTranslate}
+						/>
+					) : null}
+					{ticketInfo ? (
+						<AccordionContentSection
+							heading={strings.PP_HEADING_MY_TICKETS}
+							htmlContent={ticketInfo}
+							disableTranslate={disableTranslate}
+						/>
+					) : null}
+					{topUserReviews.length > 0 ? (
+						<div id='reviews-section'>
+							<AccordionContentSection
+								heading={strings.PPRS_RATINGS_AND_REVIEWS}
+								isOpenOverride
+							>
+								<ReviewSection
+									onShowMoreClick={this.showReviewsOverlay}
+									userReviews={topUserReviews}
+									averageRating={averageRating}
+									collapsed={true}
+									reviewsCount={reviewsCount}
+									ratingsCount={ratingsCount}
+									ratingsSplit={ratingsSplit}
+									product={product}
+								/>
+							</AccordionContentSection>
+						</div>
+					) : null}
 
-				<ContentOverlay visible={overlayVisible}>
-					<div className='content-overlay-wrapper'>
-						<CustomHeader
-							className={overlayHeaderClass}
-							onSVGClick={this.onOverlayCloseClick}
-						>
-							<div>{overlayHeader}</div>
-						</CustomHeader>
-						<div className='overlay-body-container'>
-							{overlayBody}
-						</div>
-						<div
-							className={
-								overlayFooter
-									? 'overlay-footer-container'
-									: 'overlay-footer-container hidden'
-							}
-						>
-							{overlayFooter}
-						</div>
-					</div>
-				</ContentOverlay>
-			</div>
+					{this.showAddress(isDigitalExperienceProduct)}
+
+					{additionalInfo ? (
+						<AccordionContentSection
+							heading={strings.PP_HEADING_ADD_INFO}
+							htmlContent={additionalInfo}
+							disableTranslate={disableTranslate}
+						/>
+					) : null}
+					{adhoc ? (
+						<AccordionContentSection
+							htmlContent={adhoc}
+							disableTranslate={disableTranslate}
+						/>
+					) : null}
+
+					{!amp ? <MissingAnyInfo product={product} /> : null}
+
+					{similarProductIds.length > 0 && lang === 'en' ? (
+						<SimilarProductsContainer>
+							<FeedSectionHeader>
+								Similar Experiences
+							</FeedSectionHeader>
+							<ProductCardGrid
+								productIds={similarProductIds}
+								showCityName={false}
+								showMoreText=''
+								showMoreLink=''
+								shoeMoreLinkHref=''
+								horizontal={true}
+							/>
+						</SimilarProductsContainer>
+					) : null}
+				</ProductWrapper>
+				<DownloadSection />
+				<WhyHeadoutStrip />
+				<BookNowCTA>
+					<ContentBookButton
+						handleNextStepModalClick={() =>
+							this.handleNextStepModalClick(true)
+						}
+						scrollToVariantSection={this.scrollToVariantSection}
+					/>
+				</BookNowCTA>
+				{overlayVisible && (
+					<ContentOverlay>
+						<ContentOverlayWrapper>
+							<CustomHeader
+								className={overlayHeaderClass}
+								onSVGClick={this.onOverlayCloseClick}
+							>
+								<div>{overlayHeader}</div>
+							</CustomHeader>
+							<OverlayBodyContainer>
+								{overlayBody}
+							</OverlayBodyContainer>
+							<OverlayFooterContainer>
+								{overlayFooter}
+							</OverlayFooterContainer>
+						</ContentOverlayWrapper>
+					</ContentOverlay>
+				)}
+			</ProductPageWrapper>
 		);
 	}
 }

@@ -1,4 +1,3 @@
-import { List } from 'immutable';
 import {
 	FLEXIBLE_START_TIME,
 	INFORMATION_BANNER_TYPE,
@@ -60,25 +59,20 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 	const availableVariants = [];
 	let unavailableVariants = [];
 	if (selectedDate && selectedTime) {
-		const datedInventory = inventoryMap.get(selectedDate);
+		const datedInventory = inventoryMap?.[selectedDate];
 		if (
 			selectedTime === FLEXIBLE_START_TIME ||
-			getFlexiTours(tourMap)?.size > 1
+			getFlexiTours(tourMap)?.length > 1
 		) {
 			const flexiTours = getFlexiTours(tourMap);
 			const tourIdsWithFlexibleTime = flexiTours
 				? takeOutKeys(flexiTours)
 				: [];
-			datedInventory
-				.filter(
-					x =>
-						tourIdsWithFlexibleTime.indexOf(
-							String(x.getIn([0, 'tourId'])),
-						) !== -1,
-				)
-				.forEach(inv => {
-					const tourId = String(inv.getIn([0, 'tourId']));
-					const tour = tourMap.getIn([String(tourId), 0]);
+			Object.keys(datedInventory)
+				.filter(x => tourIdsWithFlexibleTime.indexOf(String(x)) !== -1)
+				.forEach(tourKey => {
+					const tourId = String(tourKey);
+					const tour = tourMap?.[String(tourId)]?.[0];
 					const { tags } = tour;
 					if (!tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
 						availableVariants.push({
@@ -88,16 +82,15 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 					}
 				});
 		} else {
-			const filteredInventoryByTime = inventoryMapByDateTime.hasIn([
-				selectedDate,
-				selectedTime,
-			])
-				? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
-				: new List();
+			const filteredInventoryByTime = inventoryMapByDateTime?.[
+				selectedDate
+			]?.[selectedTime]
+				? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
+				: [];
 			if (filteredInventoryByTime) {
 				filteredInventoryByTime.forEach(inv => {
-					const variantId = String(inv.get('tourId'));
-					const tour = tourMap.getIn([variantId, 0]);
+					const variantId = String(inv?.tourId);
+					const tour = tourMap?.[variantId]?.[0];
 					const { tags } = tour;
 					if (!tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
 						availableVariants.push({

@@ -74,7 +74,7 @@ class DropdownFieldValidated extends React.PureComponent {
 			inputStateClass = isValid ? 'correct' : 'wrong';
 		}
 		// searchable dropdown if Entries are more than 10
-		const searchable = this.props.options.size > 10;
+		const searchable = this.props.options.length > 10;
 		const data = {
 			hasToShake,
 			shouldValidate,

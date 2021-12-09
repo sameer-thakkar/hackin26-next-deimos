@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -58,7 +57,7 @@ class HorizontalDateList extends React.Component {
 			isSeatMap,
 		} = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
-			this.props.selectedDate,
+			selectedDate,
 		);
 		// Calculate dates that acutally should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
@@ -71,7 +70,7 @@ class HorizontalDateList extends React.Component {
 		);
 		const dateFromUrl = getDateFromUrl(location);
 		if (
-			inventoryMap.get(firstDateToDisplay) &&
+			inventoryMap?.[firstDateToDisplay] &&
 			(!dateFromUrl || isSeatMap)
 		) {
 			this.onDateBlockClick(firstDateToDisplay);
@@ -104,7 +103,7 @@ class HorizontalDateList extends React.Component {
 			this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 			this.dateScroll.scrollLeft = 0;
 		} else if (!nextProps.isCalendarOpen && this.props.isCalendarOpen) {
-			const datesToDisplay = this.datesToDisplay.toArray();
+			const datesToDisplay = this.datesToDisplay;
 			const index = datesToDisplay.indexOf(currSelectedDate);
 			const width = this.dateScroll.scrollWidth;
 			this.dateScroll.scrollLeft =
@@ -112,7 +111,7 @@ class HorizontalDateList extends React.Component {
 		} else if (currSelectedDate && isNextAvailableDateClick) {
 			// If after clicking the Next Avaiable date we should make the date center align
 			onClickNextAvailableDate(false);
-			const datesToDisplay = this.datesToDisplay.toArray();
+			const datesToDisplay = this.datesToDisplay;
 			const index = datesToDisplay.indexOf(currSelectedDate);
 			const width = this.dateScroll.scrollWidth;
 			this.dateScroll.scrollLeft =
@@ -130,7 +129,7 @@ class HorizontalDateList extends React.Component {
 	onDateBlockClick = key => {
 		const { pricing, id, onDateChange } = this.props;
 		const { inventoryMap } = pricing;
-		const invList = inventoryMap.get(key);
+		const invList = inventoryMap?.[key];
 		if (!invList) {
 			return;
 		}
@@ -148,16 +147,16 @@ class HorizontalDateList extends React.Component {
 	getDateBlocks = () => {
 		const { pricing, selectedDate } = this.props;
 		const dateBlocks = [];
-		const datesToDisplay = this.datesToDisplay.toArray();
+		const datesToDisplay = this.datesToDisplay;
 		datesToDisplay.forEach((dateStr, i) => {
 			const { inventoryMap } = pricing;
-			const invList = inventoryMap.get(dateStr);
+			const invList = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
 				datesToDisplay[i],
 			);
 			const isSoldOut = invList
-				? this.isDateSoldOutMap.get(dateStr)
+				? this.isDateSoldOutMap?.[dateStr]
 				: false;
 			dateBlocks.push(
 				<DateButton
@@ -215,7 +214,7 @@ class HorizontalDateList extends React.Component {
 			startHorizontalListWithDate,
 		);
 		// TODO: In these SHOW_MAX_DATES, if more than 4 unavailable, we fuck order and show first seven available.
-		return new List(datesToDisplay);
+		return datesToDisplay;
 	};
 
 	showCalendarPopUp = dates => {
@@ -225,24 +224,21 @@ class HorizontalDateList extends React.Component {
 		const availabilityForDates = [];
 		dates.forEach(date => {
 			availabilityForDates.push(
-				inventoryMap.get(date)
-					? inventoryMap
-							.get(date)
+				inventoryMap?.[date]
+					? Object.values(inventoryMap?.[date])
 							.find(
-								inv => inv.get('availability') !== 'CLOSED',
+								inv => inv?.availability !== 'CLOSED',
 							) !== undefined
 					: false,
 			);
 		});
-		const countUnavailable = new Map(
-			[...new Set(availabilityForDates)].map(x => [
-				x,
-				availabilityForDates.filter(y => y === x).length,
-			]),
-		);
+		const countUnavailable = [...new Set(availabilityForDates)].map(x => [
+			x,
+			availabilityForDates.filter(y => y === x).length,
+		]);
 		return !(
-			countUnavailable.get(false) &&
-			countUnavailable.get(false) === MIN_DATES_FOR_CALENDAR_POPUP
+			countUnavailable?.false &&
+			countUnavailable?.false === MIN_DATES_FOR_CALENDAR_POPUP
 		);
 	};
 
@@ -254,25 +250,21 @@ class HorizontalDateList extends React.Component {
 			return false;
 		}
 		const availableDatesInDisplay = this.datesToDisplay.filter(
-			date => !!inventoryMap.get(date),
+			date => !!inventoryMap?.[date],
 		);
-		return availableDatesInDisplay.size < sortedInventoryDates.size;
+		return availableDatesInDisplay.length < sortedInventoryDates.length;
 	};
 
 	computeIsDateSoldOutMap() {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return new Map(
-			inventoryMap
-				.keySeq()
-				.map(date => [
-					date,
-					!inventoryMap
-						.get(date)
-						.some(inv => inv.get('availability') !== 'CLOSED'),
-				]),
-		);
+		return Object.keys(inventoryMap)
+			.map(date => [
+				date,
+				!Object.values(inventoryMap?.[date]).some(
+					inv => inv?.availability !== 'CLOSED'),
+			]);
 	}
 
 	computeInitialDateToDisplay = datesToDisplay => {
@@ -286,9 +278,8 @@ class HorizontalDateList extends React.Component {
 		const dateFromUrl = getDateFromUrl(location);
 		const firstAvailDate = sortedInventoryDates.find(
 			date =>
-				inventoryMap
-					.get(date)
-					.find(inv => inv.get('availability') !== 'CLOSED') !==
+				Object.values(inventoryMap?.[date])
+					.find(inv => inv?.availability !== 'CLOSED') !==
 				undefined,
 		);
 		//check if future date inventory is present (After SHOW_MAX_DATES)
@@ -303,9 +294,7 @@ class HorizontalDateList extends React.Component {
 			onClickMoreDates();
 			return null;
 		}
-		return datesToDisplay.get(
-			firstAvailDate ? datesToDisplay.indexOf(firstAvailDate) : 0,
-		);
+		return firstAvailDate ? firstAvailDate : datesToDisplay[0];
 	};
 
 	computeToStartDateFromSelectedDate(selectedDate) {
@@ -365,7 +354,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		id,
 		pricing: getPricing(state, id),
-		selectedDate: getBooking(state, id).get('selectedDate'),
+		selectedDate: getBooking(state, id)?.selectedDate,
 		location,
 	};
 };

@@ -6,7 +6,7 @@ import { getCurrenciesMap } from 'Utils/stateUtils';
 
 const PriceElements = ({ className, currencyCode, currenciesMap, amount }) => {
 	if (!currenciesMap || !currencyCode || !amount) return null;
-	const currency = currenciesMap.get(currencyCode);
+	const currency = currenciesMap?.[currencyCode];
 	if (!currency) return null;
 	return <span className={className}>{formatPrice(amount, currency)}</span>;
 };

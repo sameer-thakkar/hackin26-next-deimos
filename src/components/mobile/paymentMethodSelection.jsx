@@ -42,7 +42,7 @@ const PaymentMethodSelection = ({
 				setFieldValue(selectedPaymentMethod, id, value);
 			};
 			const selectedFieldValue =
-				customFieldValues?.get(selectedPaymentMethod)?.get(id) || '';
+				customFieldValues?.[selectedPaymentMethod]?.[id] || '';
 			const selectionList = options?.map(({ value, label }) => ({
 				selectionCode: value,
 				selectionText: label,

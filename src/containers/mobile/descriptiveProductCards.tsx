@@ -202,7 +202,7 @@ const mapStateToProps = (state, ownProps) => {
 	} = ownProps;
 	let picksTourInfo = {};
 	picksInfoIds.forEach(id => {
-		picksTourInfo[id] = getProductCard(state, id).toJS();
+		picksTourInfo[id] = getProductCard(state, id);
 	});
 	return {
 		picksInfoIds,

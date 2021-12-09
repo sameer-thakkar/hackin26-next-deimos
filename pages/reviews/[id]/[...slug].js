@@ -1,8 +1,18 @@
 import React from 'react';
 
 /* Components/Containers */
-import ReviewsPageDesktopRevamped from 'Containers/desktop/revamp/reviewsPageRevamped';
-import ReviewsPageMobileRevamped from 'Containers/mobile/revamp/reviewsPageRevamped';
+const ReviewsPageDesktop = dynamic(
+	() => import('Containers/desktop/reviewsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const ReviewsPageMobile = dynamic(
+	() => import('Containers/mobile/reviewsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
 import { serverFunctions } from 'Containers/common/reviewsPage';
 import { renderError } from 'Server/errors';
 
@@ -26,18 +36,14 @@ import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
-import { productStore } from 'Reducers/product';
-import { reviewStore } from 'Reducers/review';
-import { pricingStore } from 'Reducers/pricing';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { injectReducers, withReducers } from 'Store/injectReducers';
-import { bookings } from 'Reducers/booking';
+import dynamic from 'next/dynamic';
+import PageLoader from 'Components/common/pageLoader';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
-		<ReviewsPageDesktopRevamped {...props} />
+		<ReviewsPageDesktop {...props} />
 	) : (
-		<ReviewsPageMobileRevamped {...props} />
+		<ReviewsPageMobile {...props} />
 	);
 };
 
@@ -59,9 +65,6 @@ ReviewsPageElements.getInitialProps = async ({
 		getMetaScript,
 		getMetaDescription,
 	} = serverFunctions;
-
-	injectReducers(store, reducers);
-
 	/* PrePush Server Functions */
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
@@ -121,12 +124,4 @@ ReviewsPageElements.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	productStore,
-	reviewStore,
-	pricingStore,
-	discountedFutures,
-	bookings,
-};
-
-export default withReducers(ReviewsPageElements, reducers);
+export default ReviewsPageElements;

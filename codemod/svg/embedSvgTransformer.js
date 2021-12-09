@@ -42,7 +42,7 @@ export default function transformer(file, api) {
 	const root = j(file.source);
 
 	const appendImportStatement = (symbolName, fileName) => {
-		const lastImportIndex = root.find(j.ImportDeclaration).size() - 1;
+		const lastImportIndex = root.find(j.ImportDeclaration).length() - 1;
 		const svgImportName = getSvgImportName(symbolName);
 		const svgImportFileName = getSvgImportFileName(fileName);
 

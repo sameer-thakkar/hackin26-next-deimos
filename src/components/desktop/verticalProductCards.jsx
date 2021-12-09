@@ -1,11 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import ProductCardComp from '../common/productCardComponent';
 
 class VerticalProductCards extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List),
 		showCityName: PropTypes.bool,
 	};
 	mapProductCardToProps = productId => {

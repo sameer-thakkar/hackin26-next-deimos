@@ -1,5 +1,3 @@
-import { fromJS } from 'immutable';
-import User from 'Models/user';
 import { ActionTypes } from 'Actions/actions';
 
 export const changeUserProfileType = ({ userProfileType }) => ({
@@ -17,7 +15,7 @@ export const requestUserDetails = currencyCode => ({
 });
 
 export const receiveUserDetails = ({ json }) => ({
-	user: new User(fromJS(json)),
+	user: json,
 	lastUpdatedAt: new Date().getTime(),
 	type: ActionTypes.RECEIVE_USER_DETAILS,
 });

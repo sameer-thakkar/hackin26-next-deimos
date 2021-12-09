@@ -46,11 +46,11 @@ const ProductCardGrid = props => {
 	);
 	React.useEffect(() => {
 		setStateProductIds(
-			inputProductIds.size === 0 ? stateProductIds : inputProductIds,
+			inputProductIds.length === 0 ? stateProductIds : inputProductIds,
 		);
 	}, [inputProductIds]);
 	const getProductCards = () => {
-		return stateProductIds.map((productId, i) => {
+		return stateProductIds?.map((productId, i) => {
 			const props = {
 				id: productId,
 				className: 'product-card-v2',

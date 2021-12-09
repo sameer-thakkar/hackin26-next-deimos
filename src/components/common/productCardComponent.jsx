@@ -318,7 +318,7 @@ class ProductCardComponentElements extends React.Component {
 			isProductPage,
 			router,
 		} = this.props;
-		const cityName = city && showCityName ? city?.get('displayName') : '';
+		const cityName = city && showCityName ? city?.displayName : '';
 		const {
 			id,
 			name,
@@ -335,10 +335,10 @@ class ProductCardComponentElements extends React.Component {
 			descriptors,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
-			? cancellationPolicy.get('cancellable')
+			? cancellationPolicy?.cancellable
 			: false;
 		const primaryCollectionDisplayName =
-			primaryCollection?.get('displayName') || '';
+			primaryCollection?.displayName || '';
 		let productUrl =
 			productURL ||
 			getProductCardClickUrl({
@@ -513,7 +513,7 @@ const mapStateToProps = (state, ownProps) => {
 		};
 	}
 	const productCard = getProductCard(state, id);
-	const cityCode = productCard.get('cityCode');
+	const cityCode = productCard?.cityCode;
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
 	return {

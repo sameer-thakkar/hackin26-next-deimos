@@ -37,11 +37,7 @@ const enhanceWithThunkErrors = (WrappedComponent, errorCategory) => {
 	};
 
 	const mapStateToProps = state => {
-		const error = state.getIn([
-			'thunkErrorStore',
-			'byCategory',
-			errorCategory,
-		]);
+		const error = state?.thunkErrorStore?.byCategory?.[errorCategory];
 		return {
 			error,
 		};

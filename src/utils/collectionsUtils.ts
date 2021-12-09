@@ -53,7 +53,7 @@ type OwnPropsType = {
 };
 
 export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
-	collectionsInfo: getCollectionById(state, ownProps.id).toJS(),
+	collectionsInfo: getCollectionById(state, ownProps.id),
 	citiesMap: getCitiesMap(state),
 	productListInfo: getProductListByCityCode(state, ownProps.cityCode),
 	isFetching: getFetchingStatus(state),
@@ -153,8 +153,12 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const { name, subCategories, urlSlugs, displayName } =
-				categoryInfoById;
+			const {
+				name,
+				subCategories,
+				urlSlugs,
+				displayName,
+			} = categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
@@ -229,7 +233,7 @@ export const getCollectionUrlAsPath = ({
 	urlSlugs,
 	lang = 'en',
 	isAmp = false,
-}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
 
 export const getCollectionUrlHref = ({ id, lang = 'en' }) =>
 	`/[lang]/collection/[id]/?id=${id}&lang=${lang}`;
@@ -238,7 +242,7 @@ export const getCategoryUrlAsPath = ({
 	urlSlugs,
 	lang = 'en',
 	isAmp = false,
-}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
 
 export const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
@@ -247,7 +251,7 @@ export const getSubCategoryUrlAsPath = ({
 	urlSlugs,
 	lang = 'en',
 	isAmp = false,
-}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
 
 export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
@@ -300,7 +304,7 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 	);
 	return (
 		collectionIds &&
-		collectionIds.size > 0 &&
+		collectionIds.length > 0 &&
 		collectionIds
 			.slice(0, 3)
 			.map(collectionId => getCollectionCardById(state, collectionId))
@@ -358,7 +362,7 @@ export const getLangAlternateTags = ({
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
-			href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
+			href: `${getBaseUrl()}${urlSlugs?.[getApiString(lang) || 'EN']}${
 				isAmp
 					? '?amp=1' +
 					  (queryParamsString ? '&' + queryParamsString : '')
@@ -371,7 +375,7 @@ export const getLangAlternateTags = ({
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs.get('EN')}${
+		href: `${getBaseUrl()}${urlSlugs?.['EN']}${
 			isAmp
 				? '?amp=1' + (queryParamsString ? '&' + queryParamsString : '')
 				: queryParamsString

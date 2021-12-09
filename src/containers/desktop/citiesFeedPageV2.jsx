@@ -3,7 +3,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { List } from 'immutable';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
@@ -84,9 +83,7 @@ class CitiesPageElements extends React.Component {
 		location: PropTypes.object,
 		citiesMap: PropTypes.object,
 		cityDisplayName: PropTypes.string,
-		categoryIds: PropTypes.instanceOf(List),
 		cityCode: PropTypes.string,
-		recommendedProductIds: PropTypes.instanceOf(List),
 		onMountDispatch: PropTypes.func,
 		expandCategories: PropTypes.func,
 		onCityChange: PropTypes.func,
@@ -114,7 +111,7 @@ class CitiesPageElements extends React.Component {
 
 	componentDidUpdate(prevProps) {
 		const { recommendedProductIds } = this.props;
-		if (!prevProps.recommendedProductIds.equals(recommendedProductIds)) {
+		if (prevProps.recommendedProductIds !== recommendedProductIds) {
 			this.sendAnalyticsEvents();
 		}
 	}
@@ -137,9 +134,9 @@ class CitiesPageElements extends React.Component {
 		const {
 			sendUserAttributes,
 			cityDisplayName,
-			recommendedProductIds,
+			availableRecommendedProductIds,
 		} = this.props;
-		const top10Products = getTopProductIds(recommendedProductIds);
+		const top10Products = getTopProductIds(availableRecommendedProductIds);
 		trackPageView({
 			pageType: PAGE_TYPE.CITY,
 			...(Array.isArray(top10Products) &&
@@ -153,7 +150,7 @@ class CitiesPageElements extends React.Component {
 
 	render() {
 		const {
-			recommendedProductIds,
+			availableRecommendedProductIds,
 			cookies,
 			cityDisplayName,
 			host,
@@ -200,7 +197,8 @@ class CitiesPageElements extends React.Component {
 						</div>
 					</Conditional>
 					<SpaceBlock space={!isDigitalExperienceCity ? 1.2 : 3.2} />
-					{recommendedProductIds && recommendedProductIds.size > 0 ? (
+					{availableRecommendedProductIds &&
+					availableRecommendedProductIds.length > 0 ? (
 						<div className='core-column-container'>
 							<FeedSectionHeader
 								headingType={'h1'}
@@ -214,7 +212,10 @@ class CitiesPageElements extends React.Component {
 								)}
 							>
 								<Conditional
-									if={recommendedProductIds.size > 4}
+									if={
+										availableRecommendedProductIds.length >
+										4
+									}
 								>
 									<ViewAllLink
 										href={`${
@@ -231,7 +232,7 @@ class CitiesPageElements extends React.Component {
 								</Conditional>
 							</FeedSectionHeader>
 							<ProductCardList
-								productIds={recommendedProductIds}
+								productIds={availableRecommendedProductIds}
 								showCityName={false}
 								className={this.componentName}
 								listNameInAnalytics='Headout Picks'
@@ -298,21 +299,11 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const cityCode = getApiString(ownProps.router.query.city);
-	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || new List();
-	const cityDisplayName = state.getIn([
-		'city',
-		'citiesMap',
-		cityCode,
-		'displayName',
-	]);
+	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || [];
+	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
 	const recommendedProductIds =
-		state.getIn([
-			'productList',
-			cityCode,
-			`sort-type=${SORT_TYPE.RECOMMENDED}`,
-			'productIdList',
-		]) || new List();
-
+		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
+			?.productIdList || [];
 	return {
 		location,
 		lang,
@@ -322,7 +313,8 @@ const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
-		recommendedProductIds: getAvailableProductIds(
+		recommendedProductIds,
+		availableRecommendedProductIds: getAvailableProductIds(
 			state,
 			recommendedProductIds,
 		),

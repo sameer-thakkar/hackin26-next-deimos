@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { fromJS, List } from 'immutable';
 import {
 	format,
 	getLocalTimezoneSuffix,
@@ -65,8 +64,8 @@ const OrderCardSection = ({
 	const dateTime = localDateTimetoJSDate(startDate, startTime);
 	const date = format(dateTime, "d mmm 'yy");
 	const time = format(dateTime, 'h:MM tt');
-	const isComboBooking = orderDetailsList?.size > 1;
-	const splitUp = bookingSplitUp?.toJS();
+	const isComboBooking = orderDetailsList?.length > 1;
+	const splitUp = bookingSplitUp;
 	const splitUpInfo = groupBooking
 		? `Group: ${groupSize}`
 		: Object.keys(splitUp)
@@ -127,7 +126,7 @@ const OrderCardSection = ({
 	};
 
 	return (
-		<div className='order-card'>
+	    <div className='order-card'>
 			<div
 				className={
 					isOpen ? 'open card-container' : 'closed card-container'
@@ -169,9 +168,7 @@ const OrderCardSection = ({
 					</div>
 					<Conditional if={isOpen}>
 						<OrderDetails
-							orderDetails={fromJS(
-								orderDetailsList?.get(tourIndex || 0),
-							)}
+							orderDetails={orderDetailsList?.[tourIndex || 0]}
 							isComboBooking={isComboBooking}
 							isDigitalExperience={isDigitalExperience}
 						/>
@@ -188,7 +185,6 @@ OrderCardSection.propTypes = {
 	isOpen: PropTypes.bool,
 	onClickOpen: PropTypes.func,
 	onClickClose: PropTypes.func,
-	orderDetailsList: PropTypes.instanceOf(List),
 	getOrderDetails: PropTypes.func.isRequired,
 };
 

@@ -39,10 +39,10 @@ class TimeSlotSelectionElements extends React.Component {
 		onStageChange(tourId, variantId, true);
 	};
 
-	getTourId = () => this.props.pricing?.get('tours')?.first()?.get('id');
+	getTourId = () => this.props.pricing?.tours?.[0]?.id;
 
 	getVariantId = () =>
-		this.props.pricing?.get('tours')?.first()?.get('variantId');
+		this.props.pricing?.tours?.[0]?.variantId;
 
 	getTimeSlots() {
 		const { pricing, booking } = this.props;
@@ -70,7 +70,7 @@ class TimeSlotSelectionElements extends React.Component {
 							onClick={() => this.onTimeSlotClick(timeSlot)}
 						/>
 					))
-					.toArray()}
+					}
 			</div>
 		);
 	}

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import SvgTourSlotComponent from './svgTourSlotComponent';
 import {
 	format,
@@ -63,17 +62,16 @@ class SvgTourSlotList extends React.Component {
 		const availableTours = [];
 		const unavailableTours = [];
 		if (selectedDate && selectedTime) {
-			const filteredInventoryByTime = inventoryMapByDateTime.hasIn([
-				selectedDate,
-				selectedTime,
-			])
-				? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
-				: new List();
+			const filteredInventoryByTime = inventoryMapByDateTime?.[
+				selectedDate
+			]?.[selectedTime]
+				? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
+				: [];
 			if (filteredInventoryByTime) {
 				filteredInventoryByTime.forEach(inv => {
-					const tourId = String(inv.get('tourId'));
-					const tour = tourMap.getIn([String(tourId), 0]);
-					const variantId = tour?.get('variantId');
+					const tourId = String(inv?.tourId);
+					const tour = tourMap?.[String(tourId)]?.[0];
+					const variantId = tour?.variantId;
 					availableTours.push({
 						id: tourId,
 						variantId,
@@ -90,8 +88,8 @@ class SvgTourSlotList extends React.Component {
 			);
 			unavailableToursKeys.forEach(id => {
 				const tourId = String(id);
-				const tour = tourMap.getIn([String(tourId), 0]);
-				const variantId = tour?.get('variantId');
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
 				const nextInfo = this.getNextAvailableInfo(id);
 				unavailableTours.push({
 					id: tourId,
@@ -120,13 +118,13 @@ class SvgTourSlotList extends React.Component {
 	getNextDatesAvailable = id => {
 		const { selectedDate, pricing } = this.props;
 		const { sortedInventoryDates, inventoryMap } = pricing;
-		let nextDatesAvailable = new List();
+		let nextDatesAvailable = [];
 		sortedInventoryDates.forEach(date => {
-			if (date >= selectedDate && inventoryMap.hasIn([date, id])) {
-				const isAvailable = inventoryMap.getIn([date, id]).size > 0;
-				nextDatesAvailable = isAvailable
-					? nextDatesAvailable.push(date)
-					: nextDatesAvailable;
+			if (date >= selectedDate && inventoryMap?.[date]?.[id]) {
+				const isAvailable = inventoryMap?.[date]?.[id].length > 0;
+				if (isAvailable) {
+					nextDatesAvailable.push(date);
+				}
 			}
 		});
 		return nextDatesAvailable;
@@ -136,22 +134,22 @@ class SvgTourSlotList extends React.Component {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return inventoryMap.getIn([nextAvailableDate, id, 0, 'startTime']);
+		return inventoryMap?.[nextAvailableDate]?.[id]?.[0]?.startTime;
 	};
 
 	getNextAvailableInventory = (nextAvailableDate, id) => {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return inventoryMap.getIn([nextAvailableDate, id, 0]);
+		return inventoryMap?.[nextAvailableDate]?.[id]?.[0];
 	};
 
 	getNextAvailableInfo = id => {
 		let nextAvailableDate = '';
 		let nextAvailableTime = '';
 		const nextDatesAvailable = this.getNextDatesAvailable(id);
-		if (nextDatesAvailable.size > 0) {
-			nextAvailableDate = nextDatesAvailable.first();
+		if (nextDatesAvailable.length > 0) {
+			nextAvailableDate = nextDatesAvailable?.[0];
 			const dateTime = localDateToJsDate(nextAvailableDate);
 			const formattedNextAvailableDate = format(dateTime, 'ddd, mmm dd');
 			if (nextAvailableDate) {

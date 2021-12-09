@@ -6,7 +6,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Link from 'next/link';
-import { List } from 'immutable';
 import classNames from 'classnames';
 /* Components */
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
@@ -247,9 +246,7 @@ class CitiesPage extends Component {
 										({ cityCode }) => cityCode,
 									);
 									this.setState({
-										cityCodeSearchResults: new List(
-											topFiveCitySearchCodeResults,
-										),
+										cityCodeSearchResults: topFiveCitySearchCodeResults,
 										isFetchingResults: false,
 									});
 								});
@@ -304,7 +301,7 @@ class CitiesPage extends Component {
 			'search-result-section': searchResults,
 		});
 		return (
-			<ResultSection className={resultSectionClassName}>
+		    <ResultSection className={resultSectionClassName}>
 				<Conditional if={title}>
 					<ResultSectionHeading>{title}</ResultSectionHeading>
 				</Conditional>
@@ -313,7 +310,7 @@ class CitiesPage extends Component {
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
 							const cityDetails =
-								citiesMap && citiesMap.get(code);
+								citiesMap && citiesMap?.[code];
 							if (!cityDetails) return null;
 							const {
 								cityCode,
@@ -331,7 +328,7 @@ class CitiesPage extends Component {
 								  )}&c=${getWebPathString(
 										displayName.toLowerCase(),
 								  )}`
-								: urlSlugs.get(currentLang);
+								: urlSlugs?.[currentLang];
 
 							const pagesHref = searchQuery
 								? `${lang ? '/[lang]' : ''}/search`
@@ -373,20 +370,20 @@ class CitiesPage extends Component {
 			isFetchingResults,
 		} = this.state;
 		const showCloseByCities =
-			closeByCityCodes && closeByCityCodes.size > 0 && !cityInputValue;
-		const recentCitySearches = new List(getRecentCitiesFromLocalStore(5));
+			closeByCityCodes && closeByCityCodes.length > 0 && !cityInputValue;
+		const recentCitySearches = getRecentCitiesFromLocalStore(5);
 		const showRecentSearches =
 			recentCitySearches &&
-			recentCitySearches.size > 0 &&
+			recentCitySearches.length > 0 &&
 			!cityInputValue;
 		const showRecentSearchesCarousel =
-			recentCitySearches && recentCitySearches.size > 0;
+			recentCitySearches && recentCitySearches.length > 0;
 		const showTopLocations =
 			recentCitySearches &&
-			recentCitySearches.size === 0 &&
+			recentCitySearches.length === 0 &&
 			!cityInputValue;
 		const doesCitySearchResultExists = !!(
-			cityCodeSearchResults && cityCodeSearchResults.size > 0
+			cityCodeSearchResults && cityCodeSearchResults.length > 0
 		);
 		const noResultsFound =
 			!doesCitySearchResultExists &&

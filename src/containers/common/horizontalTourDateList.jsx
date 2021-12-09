@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { List } from 'immutable';
 import moment from 'moment';
 import withCookies from 'HOC/withCookies';
 import PlatformUtils from 'Utils/platformUtils';
@@ -19,7 +18,7 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import { formatPrice } from 'Utils/gen';
+import { flatten, formatPrice } from 'Utils/gen';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -175,10 +174,10 @@ class HorizontalTourDateList extends React.Component {
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMapByTourDate } = pricing;
-		const firstDateToDisplay = this.datesToDisplay.get(0);
+		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (
-			inventoryMapByTourDate?.get(tourId)?.get(firstDateToDisplay) &&
+			inventoryMapByTourDate?.[tourId]?.[firstDateToDisplay] &&
 			!selectedTourDate
 		) {
 			this.onDateBlockClick(firstDateToDisplay, false);
@@ -198,10 +197,10 @@ class HorizontalTourDateList extends React.Component {
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMapByTourDate } = pricing;
-		const firstDateToDisplay = this.datesToDisplay.get(0);
+		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (
-			inventoryMapByTourDate?.get(tourId)?.get(firstDateToDisplay) &&
+			inventoryMapByTourDate?.[tourId]?.[firstDateToDisplay] &&
 			!selectedTourDate
 		) {
 			this.onDateBlockClick(firstDateToDisplay, false);
@@ -224,7 +223,7 @@ class HorizontalTourDateList extends React.Component {
 			this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 			scrollOverflowContainer.scrollLeft = 0;
 		} else if (!nextProps.isCalendarOpen && this.props.isCalendarOpen) {
-			const datesToDisplay = this.datesToDisplay.toArray();
+			const datesToDisplay = this.datesToDisplay;
 			const index = datesToDisplay.indexOf(currselectedTourDate);
 			const width = scrollOverflowContainer.scrollWidth;
 			scrollOverflowContainer.scrollLeft =
@@ -238,7 +237,7 @@ class HorizontalTourDateList extends React.Component {
 			eventName: 'Experience Date Selected',
 			'Experience Date': date,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.size,
+			'No of Tours': tourIds?.length,
 			'Tour Group Id': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
@@ -248,7 +247,7 @@ class HorizontalTourDateList extends React.Component {
 	onDateBlockClick = (date, changeQuery) => {
 		const { id, pricing, changeTourDate, tourId } = this.props;
 		const { inventoryMapByTourDate, tourIds } = pricing;
-		if (inventoryMapByTourDate?.get(tourId)?.get(date)) {
+		if (inventoryMapByTourDate?.[tourId]?.[date]) {
 			if (changeQuery)
 				this.trackDateSelected({ id, date, tourId, tourIds });
 			changeTourDate({ id, date, tourId, tourIds }, changeQuery);
@@ -258,25 +257,28 @@ class HorizontalTourDateList extends React.Component {
 	getDateBlocks = () => {
 		const { selectedTourDate, pricing, tourId } = this.props;
 		const dateBlocks = [];
-		const datesToDisplay = this.datesToDisplay.toArray();
+		const datesToDisplay = this.datesToDisplay;
 		const priceOf = inventory => {
-			const finalPriceProfile = inventory?.get('finalPriceProfile');
+			const finalPriceProfile = inventory?.finalPriceProfile;
 			if (!finalPriceProfile) return Number.MAX_SAFE_INTEGER;
 
 			return getListingPriceFromPriceProfile(finalPriceProfile);
 		};
 
 		const { inventoryMapByTourDate, priceProfileMap, currency } = pricing;
-		const minInventoryMap = new Map();
-		inventoryMapByTourDate.get(tourId).forEach((tourInvMap, dateKey) => {
-			const minPriceInv = tourInvMap.minBy(inv => priceOf(inv));
-			minInventoryMap.set(dateKey, minPriceInv);
+		let minInventoryMap = {};
+		Object.keys(inventoryMapByTourDate?.[tourId]).forEach(dateKey => {
+			minInventoryMap = {
+				...minInventoryMap,
+				[dateKey]: inventoryMapByTourDate?.[tourId]?.[dateKey].reduce((current, prev) => {
+					return priceOf(current) < priceOf(prev) ? current : prev;
+				}, {}),
+			};
 		});
-
 		datesToDisplay.forEach((dateStr, i) => {
-			const invList = inventoryMapByTourDate?.get(tourId)?.get(dateStr);
+			const invList = inventoryMapByTourDate?.[tourId]?.[dateStr];
 			const priceTag = getPriceTag(
-				minInventoryMap.get(dateStr),
+				minInventoryMap?.[dateStr],
 				priceProfileMap,
 				currency,
 			);
@@ -291,7 +293,7 @@ class HorizontalTourDateList extends React.Component {
 				datesToDisplay[i],
 			);
 			const isSoldOut = invList
-				? this.isDateSoldOutMap.get(dateStr)
+				? this.isDateSoldOutMap?.[dateStr]
 				: false;
 			dateBlocks.push(
 				<TourDateButton
@@ -338,17 +340,12 @@ class HorizontalTourDateList extends React.Component {
 				pricing: { sortedInventoryDatesByTour, inventoryMapByTourDate },
 				tourId,
 			} = this.props;
-			const firstAvailDate = sortedInventoryDatesByTour
-				?.get(tourId)
-				?.find(
-					date =>
-						inventoryMapByTourDate
-							?.get(tourId)
-							?.get(date)
-							?.find(
-								inv => inv.get('availability') !== 'CLOSED',
-							) !== 'undefined',
-				);
+			const firstAvailDate = sortedInventoryDatesByTour?.[tourId]?.find(
+				date =>
+					inventoryMapByTourDate?.[tourId]?.[date]?.find(
+						inv => inv?.availability !== 'CLOSED',
+					) !== 'undefined',
+			);
 			// If no date available, let firstAvail Date be today.
 			startHorizontalListWithDate = firstAvailDate
 				? moment(firstAvailDate)
@@ -364,7 +361,7 @@ class HorizontalTourDateList extends React.Component {
 		});
 
 		// TODO: In these SHOW_MAX_DATES, if more than 4 unavailable, we fuck order and show first seven available.
-		return new List(datesToDisplay);
+		return datesToDisplay;
 	};
 
 	/* Show more dates button if any available date not in list*/
@@ -373,15 +370,15 @@ class HorizontalTourDateList extends React.Component {
 			pricing: { sortedInventoryDatesByTour, inventoryMapByTourDate },
 			tourId,
 		} = this.props;
-		if (!this.datesToDisplay || !inventoryMapByTourDate?.get(tourId)) {
+		if (!this.datesToDisplay || !inventoryMapByTourDate?.[tourId]) {
 			return false;
 		}
 		const availableDatesInDisplay = this.datesToDisplay.filter(
-			date => !!inventoryMapByTourDate?.get(tourId)?.get(date),
+			date => !!inventoryMapByTourDate?.[tourId]?.[date],
 		);
 		return (
-			availableDatesInDisplay.size <
-			sortedInventoryDatesByTour?.get(tourId)?.length
+			availableDatesInDisplay.length <
+			sortedInventoryDatesByTour?.[tourId]?.length
 		);
 	};
 
@@ -390,18 +387,13 @@ class HorizontalTourDateList extends React.Component {
 			pricing: { inventoryMapByTourDate },
 			tourId,
 		} = this.props;
-		return new Map(
-			inventoryMapByTourDate
-				.get(tourId)
-				?.keySeq()
-				.map(date => [
-					date,
-					!inventoryMapByTourDate
-						.get(tourId)
-						.get(date)
-						.some(inv => inv.get('availability') !== 'CLOSED'),
-				]),
-		);
+		return Object.keys(inventoryMapByTourDate?.[tourId])
+			.map(date => [
+				date,
+				!inventoryMapByTourDate?.[tourId]?.[date].some(
+					inv => inv?.availability !== 'CLOSED',
+				),
+			]);
 	}
 
 	computeToStartDateFromselectedTourDate(selectedTourDate) {
@@ -417,12 +409,12 @@ class HorizontalTourDateList extends React.Component {
 		const toStartDate = moment(selectedTourDate).subtract(2, 'days');
 		if (
 			toStartDate.isAfter(
-				moment(sortedInventoryDatesByTour?.get(tourId)?.[0]),
+				moment(sortedInventoryDatesByTour?.[tourId]?.[0]),
 			)
 		) {
 			return HorizontalTourDateList.getDateStrFromMomentDate(toStartDate);
 		}
-		return sortedInventoryDatesByTour?.get(tourId)?.[0];
+		return sortedInventoryDatesByTour?.[tourId]?.[0];
 	}
 
 	render() {

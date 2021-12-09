@@ -86,19 +86,24 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		const referrer = location?.host?.includes('book.')
 			? document?.referrer
 			: null;
-		let productLink = referrer || urlSlugs?.getIn([getApiString(lang)]);
+		let productLink = referrer || urlSlugs?.[getApiString(lang)];
 		let experienceName = truncateToWord(productName, 34);
 
-		const ticketsSearchParams = new URLSearchParams();
+		let ticketsSearchParams = new URLSearchParams();
 		if (variantId)
-			ticketsSearchParams.set(QUERY_PARAM.VARIANT_ID, variantId);
+			ticketsSearchParams = ({
+			    ...ticketsSearchParams,
+			   [QUERY_PARAM.VARIANT_ID]: variantId
+			});
 
-		const productLinkSearchParams = new URLSearchParams(
+		let productLinkSearchParams = new URLSearchParams(
 			productLink.split('?')[1],
 		);
 		if (isCombo)
-			productLinkSearchParams.set(QUERY_PARAM.VARIANT_ID, 'UNSELECTED');
-
+			productLinkSearchParams = ({
+			    ...productLinkSearchParams,
+			    [QUERY_PARAM.VARIANT_ID]: 'UNSELECTED'
+			});
 		return (
 			<Container align='center'>
 				<ContainerItem>
@@ -169,7 +174,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { variantId: selectedVariantId } = query;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 	return {
-		showCheckoutFlow: getDomainConfig(state, ['showCheckoutFlow']),
+		showCheckoutFlow: getDomainConfig(state)?.['showCheckoutFlow'],
 		query,
 		location,
 		isCombo,

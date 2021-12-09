@@ -210,8 +210,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			}
 		}
 		if (
-			selectionMap !== prevBooking.get('selectionMap') ||
-			groupSize !== prevBooking.get('groupSize')
+			selectionMap !== prevBooking?.selectionMap ||
+			groupSize !== prevBooking?.groupSize
 		) {
 			onFetchBreakup({ id, booking, pricing });
 		}
@@ -256,7 +256,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				customFields?.length > 0 &&
 				customFields.some(
 					({ id }) =>
-						!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+						!customPaymentFieldValues?.[paymentMethod]?.[id],
 				)
 			);
 		}
@@ -281,10 +281,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
 				...(paymentMethod === PAYMENT_METHOD.CARD && {
-					'Card Name': identifyCardProvider(
-						paymentCard.get('cardNumber'),
-					),
-					'Name On Card': paymentCard.get('cardHolderName'),
+					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
+					'Name On Card': paymentCard?.cardHolderName,
 				}),
 			});
 		},
@@ -373,7 +371,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		) {
 			return BOOKING_STATUS.ON_REQUEST;
 		}
-		return this.props.booking.getIn(['bookingResponse', 'status']);
+		return this.props.booking?.bookingResponse?.status;
 	}
 
 	getBookingEditSection({ bookingEditSectionProps }) {
@@ -387,7 +385,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	isCombo = isComboVariant(
 		this.props.pricing,
-		this.props.booking?.get('selectedVariantId'),
+		this.props.booking?.selectedVariantId,
 	);
 
 	getPeopleSectionSection({
@@ -401,7 +399,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<Container tailwind='mt-5'>
 					<PersonSelection
 						{...personSelectionProps}
-						tourGroupId={this.props.product.get('id')}
+						tourGroupId={this.props.product?.id}
 						onPersonSelectionChange={this.onPersonSelectionChange}
 					/>
 				</Container>
@@ -674,14 +672,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 													strings.CP_BILLABLE
 														.DESCRIPTION,
 													<b>
-														{displayCurrency.get(
-															'code',
-														)}
+														{displayCurrency?.code}
 													</b>,
 													<b>
-														{billableCurrency.get(
-															'code',
-														)}
+														{billableCurrency?.code}
 													</b>,
 											  )
 											: null}
@@ -816,8 +810,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const { paymentMethod, userSubscribed } = this.state;
 		const { cancellationPolicy } = product;
 		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
-				? cancellationPolicy.get(`${selectedTourId}`)
+			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
+				? cancellationPolicy?.[`${selectedTourId}`]
 				: null;
 		const childrenProps = this.getChildrenProps();
 		const bookButtonText = getBookButtonText(

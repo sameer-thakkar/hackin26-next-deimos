@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Set } from 'immutable';
 import styled from 'styled-components';
 
 /* Components */
@@ -72,10 +71,13 @@ const TimeFilterStyled = styled.div`
 class TimeFilter extends React.Component {
 	onTimeRangeClicked = ({ id }) => {
 		const { filterTimes, onChange } = this.props;
-		const newFilterTimes = filterTimes.has(id)
-			? filterTimes.delete(id)
-			: filterTimes.add(id);
-		onChange(newFilterTimes);
+		if(filterTimes.includes(id)) {
+			filterTimes.splice(filterTimes.indexOf(id), 1);
+		}
+		else{
+			filterTimes.push(id);
+		}
+		onChange(filterTimes);
 	};
 
 	getTimeRange() {
@@ -111,7 +113,7 @@ class TimeFilter extends React.Component {
 		<TimeRange
 			key={timeRange.id}
 			timeRange={timeRange}
-			isChecked={this.props.filterTimes.has(timeRange.id)}
+			isChecked={this.props.filterTimes?.includes(timeRange?.id)}
 			onClick={() => this.onTimeRangeClicked(timeRange)}
 		/>
 	);
@@ -126,7 +128,7 @@ class TimeFilter extends React.Component {
 }
 
 TimeFilter.propTypes = {
-	filterTimes: PropTypes.instanceOf(Set),
+	filterTimes: PropTypes.any,
 	onChange: PropTypes.func,
 };
 

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List, Map } from 'immutable';
 import DateBig from 'Components/desktop/productPageRevamped/dateBig.jsx';
 import { setBookingDate } from 'Actions/booking';
 import {
@@ -21,7 +20,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { getProductListingPriceValue } from 'Utils/productUtils';
-import { floorPrice, takeOutKeys } from 'Utils/gen';
+import { floorPrice, takeOutKeys, flatten } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
@@ -48,7 +47,7 @@ export class DatePickerBig extends React.Component {
 	state = { minInventoryMap: null };
 
 	getAllDates = () => {
-		let allDates = new List([]);
+		let allDates = [];
 		const {
 			fromDate: fromDateAsString,
 			toDate: toDateAsString,
@@ -66,7 +65,7 @@ export class DatePickerBig extends React.Component {
 		const toDate = localDateToJsDate(lastDayOfMonthInventory);
 		let curDate = addDay(fromDate, 0);
 		while (curDate.getTime() <= toDate.getTime()) {
-			allDates = allDates.push(curDate);
+			allDates.push(curDate);
 			curDate = addDay(curDate, 1);
 		}
 		return allDates;
@@ -89,11 +88,7 @@ export class DatePickerBig extends React.Component {
 		return <div className='day-list'>{divArray}</div>;
 	};
 
-	getDistinctMonths = dates =>
-		dates
-			.map(x => formatInMonthTitleFormat(x))
-			.toOrderedSet()
-			.toList();
+	getDistinctMonths = dates => dates.map(x => formatInMonthTitleFormat(x));
 
 	getEmptyDates = firstDate =>
 		Array.from(new Array(firstDate.getDay()), (_, index) => (
@@ -110,21 +105,17 @@ export class DatePickerBig extends React.Component {
 		const monthDates = allDates.filter(
 			x => formatInMonthTitleFormat(x) === month,
 		);
-		const dummyEmptyObjects = new List(
-			this.getEmptyDates(monthDates.first()),
-		);
+		const dummyEmptyObjects = this.getEmptyDates(monthDates?.[0]);
 		const minInventoryMap = this.getMinInventoryMap();
-		const dummyDateObjects = new List().concat(dummyEmptyObjects);
+		const dummyDateObjects = [].concat(dummyEmptyObjects);
 		if (!minInventoryMap)
 			return dummyDateObjects.concat(
-				new List(
-					this.getDummyDates(monthDates.size, dummyEmptyObjects.size),
-				),
+				this.getDummyDates(monthDates.length, dummyEmptyObjects.length),
 			);
 		let sliceCount = 0;
 		monthDates.forEach(date => {
 			const dateString = format(date, 'yyyy-mm-dd');
-			const minInventory = minInventoryMap.get(dateString);
+			const minInventory = minInventoryMap?.[dateString];
 			if (minInventory) {
 				sliceCount -= date.getDay();
 				return false;
@@ -134,25 +125,25 @@ export class DatePickerBig extends React.Component {
 		});
 		sliceCount = sliceCount < 0 ? 0 : sliceCount;
 		const monthDatesToShow =
-			sliceCount === monthDates.size
+			sliceCount === monthDates.length
 				? monthDates.slice(sliceCount)
 				: monthDates;
-		const emptyObjects = monthDatesToShow.first()
-			? new List(this.getEmptyDates(monthDatesToShow.first()))
-			: new List();
-		const dateObjects = new List().concat(emptyObjects);
-		return monthDatesToShow.size === 0
-			? new List()
+		const emptyObjects = monthDatesToShow?.[0]
+			? this.getEmptyDates(monthDatesToShow?.[0])
+			: [];
+		const dateObjects = [].concat(emptyObjects);
+		return monthDatesToShow.length === 0
+			? []
 			: dateObjects.concat(
 					monthDatesToShow.map((date, index) => {
 						const dateString = format(date, 'yyyy-mm-dd');
-						const minInventory = minInventoryMap.get(dateString);
+						const minInventory = minInventoryMap?.[dateString];
 						const priceTag = getPriceTag(
 							minInventory,
 							priceProfileMap,
 							currency,
 						);
-						const key = index + emptyObjects.size;
+						const key = index + emptyObjects.length;
 						return this.getDateComp(date, priceTag, key);
 					}),
 			  );
@@ -160,18 +151,13 @@ export class DatePickerBig extends React.Component {
 
 	getDateLists = () => {
 		const allDates = this.getAllDates();
-		const months = this.getDistinctMonths(allDates);
+		const months = [...new Set(this.getDistinctMonths(allDates))];
 		return months
 			.map(month => {
 				const dates = this.getMonthDateList(month, allDates);
 				return { name: month, dates };
 			})
-			.filter(x => x.dates.size > 0);
-	};
-
-	getProcessedData = () => {
-		const daysDiv = this.getDaysDiv();
-		return { daysDiv, monthDateMap: this.getDateLists() };
+			.filter(x => x.dates.length > 0);
 	};
 
 	getMinInventoryMap = () => this.minInventoryMap;
@@ -210,8 +196,9 @@ export class DatePickerBig extends React.Component {
 	};
 
 	getDiscountedFuturesTours = tourMap =>
-		tourMap.filter(item => {
-			const tags = item.getIn([0, 'tags']);
+		Object.keys(tourMap).filter(tourId => {
+			const item = tourMap[tourId];
+			const tags = item?.[0]?.tags;
 			return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
 		});
 
@@ -219,26 +206,26 @@ export class DatePickerBig extends React.Component {
 		const priceOf = inventory => {
 			if (!inventory) return Number.MAX_SAFE_INTEGER;
 			return getListingPriceFromPriceProfile(
-				inventory.get('finalPriceProfile'),
+				inventory?.finalPriceProfile,
 			);
 		};
 		const { pricing } = this.props;
 		const { tourMap, inventoryMap } = pricing;
-		let minInventoryMap = new Map();
+		let minInventoryMap = {};
 		const discountedFuturesTours = this.getDiscountedFuturesTours(tourMap);
 		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
-		inventoryMap.forEach((tourInvMap, dateKey) => {
-			const allInv = new List(tourInvMap.valueSeq().flatten(true));
+		Object.keys(inventoryMap).forEach(dateKey => {
+			const allInv = flatten(inventoryMap[dateKey]);
 			const filteredTourInventory = allInv.filter(
 				inventory =>
-					!discountedFuturesKeys.includes(
-						String(inventory.get('tourId')),
-					),
+					!discountedFuturesKeys.includes(String(inventory?.tourId)),
 			);
-			const minPriceInv = filteredTourInventory.minBy(inv =>
-				priceOf(inv),
-			);
-			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
+			minInventoryMap = {
+				...minInventoryMap,
+				[dateKey]: filteredTourInventory.reduce((current, prev) => {
+					return priceOf(current) < priceOf(prev) ? current : prev;
+				}, {}),
+			};
 		});
 		this.setState({ minInventoryMap });
 		this.minInventoryMap = minInventoryMap;

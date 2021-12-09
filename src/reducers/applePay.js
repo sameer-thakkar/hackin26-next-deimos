@@ -1,20 +1,27 @@
 import { applePayActions } from 'Actions/applePay';
-import { ApplePayStore } from 'Models/store/applePay';
 
-export const applePayStore = (state = new ApplePayStore({}), action) => {
+export const applePayStore = (state = {}, action) => {
 	const { type } = action;
 	switch (type) {
 		case applePayActions.REQUEST_AVAILABILITY: {
-			return state.set('isRequestingAvailability', true);
+			return {
+			    ...state,
+			    'isRequestingAvailability': true
+			};
 		}
 		case applePayActions.RECEIVE_AVAILABILITY: {
 			const { isAvailable } = action;
-			return state
-				.set('isAvailable', isAvailable)
-				.set('isRequestingAvailability', false);
+			return {
+			    ...state,
+			    'isAvailable': isAvailable,
+				'isRequestingAvailability': false
+			};
 		}
 		case applePayActions.ERROR_AVAILABILITY: {
-			return state.set('isRequestingAvailability', false);
+			return {
+			    ...state,
+			    'isRequestingAvailability': false
+			};
 		}
 		default:
 			return state;

@@ -85,7 +85,7 @@ BookButtonCard.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
+	showCashbackInfo: getDomainConfig(state)?.['showCashbackInfo'],
 });
 
 export default withCookies(connect(mapStateToProps, null)(BookButtonCard));

@@ -78,7 +78,6 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
-
 	if (!pricing || !product || !booking) {
 		return <PageLoader />;
 	}
@@ -86,11 +85,8 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 	const { id } = product;
 	const { tourIds } = pricing;
 
-	// Early return if the tour details section is not ready
-	if (
-		!pricing?.getIn(['sortedInventoryDatesByTour', tourIds?.first()])
-			?.length
-	)
+	// early return if tour details section is not ready.
+	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
 		return <PageLoader />;
 
 	const breakup = getBreakupObject(booking);

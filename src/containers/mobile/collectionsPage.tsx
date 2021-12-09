@@ -199,7 +199,7 @@ const CollectionsPage = ({
 					picksInfoIds.length <= 3
 				}
 			>
-				<Conditional if={productIds.size >= 1 || isLoading}>
+				<Conditional if={productIds.length >= 1 || isLoading}>
 					<StyledDivider />
 				</Conditional>
 				<ExploreSectionContainer>

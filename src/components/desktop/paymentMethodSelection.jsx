@@ -29,8 +29,8 @@ const PaymentMethodSelection = ({
 	)?.customFields;
 
 	React.useEffect(() => {
-		const jsCustomFields = customFields?.toJS?.();
-		const jsCustomFieldValues = customFieldValues?.toJS?.();
+		const jsCustomFields = customFields;
+		const jsCustomFieldValues = customFieldValues;
 		const areAllFieldsSet =
 			jsCustomFields?.length > 0 &&
 			jsCustomFields?.every(
@@ -52,7 +52,7 @@ const PaymentMethodSelection = ({
 				setFieldValue(selectedPaymentMethod, id, value);
 			};
 			const selectedFieldValue =
-				customFieldValues?.get(selectedPaymentMethod)?.get(id) || '';
+				customFieldValues?.[selectedPaymentMethod]?.[id] || '';
 			return (
 				<Container direction='col' tailwind='w-1/2 mt-4' key={id}>
 					<Text

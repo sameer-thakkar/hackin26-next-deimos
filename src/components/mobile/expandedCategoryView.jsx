@@ -34,7 +34,7 @@ const ExpandedCategoryViewElements = props => {
 	if (!categoryInfo && !categoryProductMap) return null;
 	const { productIds } = categoryProductMap;
 	const { displayName, id, urlSlugs } = categoryInfo;
-	if (productIds === null || productIds.size === 0) {
+	if (productIds === null || productIds.length === 0) {
 		return null;
 	}
 	const categoryUrlAsPath = getCategoryUrlAsPath({
@@ -55,7 +55,7 @@ const ExpandedCategoryViewElements = props => {
 				}`}</h2>
 			</Heading>
 			<ProductCardGrid
-				productIds={productIds.take(12)}
+				productIds={productIds.slice(0 ,12)}
 				showCityName={false}
 				showMoreText={<LSpan>{strings.CMN_SEE_ALL}</LSpan>}
 				showMoreLink={categoryUrlAsPath}

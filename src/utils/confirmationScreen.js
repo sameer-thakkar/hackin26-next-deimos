@@ -5,7 +5,6 @@ import {
 	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
 	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
-import { List } from 'immutable';
 import {
 	getBooking,
 	getCitiesMap,
@@ -59,17 +58,17 @@ export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
 	const ticketDesc = getTicketDescription(booking, pricing);
 	const peopleDesc = getPeopleDescription(booking);
-	const timeZone = citiesMap.getIn([getTourCityCode(product), 'timeZone']);
-	const duration = booking.getIn(['bookingResponse', 'duration']);
-	const startDate = booking.getIn(['bookingResponse', 'inventoryLocalDate']);
-	const startTime = booking.getIn(['bookingResponse', 'inventoryLocalTime']);
-	const tourId = booking.get('selectedTourId');
+	const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+	const duration = booking?.bookingResponse?.duration;
+	const startDate = booking?.bookingResponse?.inventoryLocalDate;
+	const startTime = booking?.bookingResponse?.inventoryLocalTime;
+	const tourId = booking?.selectedTourId;
 	// For no tour id events considering them in FIXED_START_FLEXIBLE_DURATION
 	let inventoryType = INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
 	// Handle case of embedded seat maps - if no tour selected then simple return the time.
 	if (tourId) {
 		const tour = getTour(pricing, tourId);
-		inventoryType = tour.get('inventoryType');
+		inventoryType = tour?.inventoryType;
 	}
 	return {
 		title: productName,
@@ -88,7 +87,7 @@ export const getStatusText = (
 	bookingStatus = null,
 ) => {
 	if (orderStatusConfirmation) {
-		return orderStatusConfirmation.get('orderStatus');
+		return orderStatusConfirmation?.orderStatus;
 	}
 	return bookingStatus;
 };
@@ -177,8 +176,8 @@ export const mapStateToProps = (state, ownProps) => {
 	const id = getItineraryProductId(state, query.piid);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const booking = getBooking(state, id);
-	const currentCityCode = state.get('city').get('currentCityCode');
-	const productTags = getProductTags(state, id, booking).toJS();
+	const currentCityCode = state?.city?.currentCityCode;
+	const productTags = getProductTags(state, id, booking);
 	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
 		productTags,
 	);
@@ -198,18 +197,15 @@ export const mapStateToProps = (state, ownProps) => {
 		isGiftCreditProduct,
 		isDiscountedFutureProduct,
 		booking,
-		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
+		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		citiesMap: getCitiesMap(state),
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		user: getUser(state),
 		trendingProductIds:
-			state.getIn([
-				'productList',
-				currentCityCode,
-				`sort-type=${SORT_TYPE.TRENDING}`,
-				'productIdList',
-			]) || new List(),
+			state?.productList?.[currentCityCode]?.[
+				`sort-type=${SORT_TYPE.TRENDING}`
+			]?.productIdList || [],
 		ticketMap: getTicketMap(state),
 		isFetchingOrderStatusConfirmation: getIsFetchingOrderStatusConfirmation(
 			state,

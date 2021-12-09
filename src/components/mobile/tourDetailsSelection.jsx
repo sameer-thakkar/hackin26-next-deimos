@@ -121,14 +121,13 @@ const TourDetailsSelection = ({
 		inventoryMapByTourDate,
 		tourMap,
 	} = pricing;
-	const isSingleDate = sortedInventoryDatesByTour.get(tourId)?.length === 1;
+	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,
 	);
-	const tour = tourMap?.getIn([String(tourId), 0]);
+	const tour = tourMap?.[String(tourId)]?.[0];
 	const { name } = tour;
-
 	React.useEffect(() => {
 		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			const { selectedTourDate, selectedTourTime } = selectionState;

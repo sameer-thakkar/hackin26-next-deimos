@@ -1,10 +1,12 @@
-import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { reviewActions } from 'Actions/review';
 import { wishlistActions } from 'Actions/wishlist';
 
-export const fetchStore = (state = new Map({}), action) => {
-	const fetched = url => state.set(url, new Date().getTime());
+export const fetchStore = (state = {}, action) => {
+	const fetched = url => ({
+		...state,
+		[url]: new Date().getTime(),
+	});
 	switch (action.type) {
 		case ActionTypes.RECEIVE_PRODUCT:
 		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
@@ -28,7 +30,7 @@ export const fetchStore = (state = new Map({}), action) => {
 	}
 };
 
-export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
+export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 	switch (action.type) {
 		// FIXME: WTF is going on over here. Why do request and response have different types?
 		// This is such a bad way of maintaining a state for ongoing and finished actions.
@@ -43,7 +45,10 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case wishlistActions.REQUEST_USER_WISHLISTS:
 		case ActionTypes.INCREMENT_API_COUNT:
 		case ActionTypes.REQUEST_LANGUAGES: {
-			return state.set('isFetching', state.get('isFetching') + 1);
+			return {
+				...state,
+				isFetching: state?.isFetching + 1,
+			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT:
 		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
@@ -57,10 +62,10 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_LANGUAGES:
 		case ActionTypes.DECREMENT_API_COUNT: {
-			return state.set(
-				'isFetching',
-				Math.max(state.get('isFetching') - 1, 0),
-			);
+			return {
+				...state,
+				isFetching: Math.max(state?.isFetching - 1, 0),
+			};
 		}
 		default:
 			return state;

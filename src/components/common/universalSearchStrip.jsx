@@ -124,8 +124,8 @@ class UniversalSearchStrip extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	showCitiesList: getDomainConfig(state, ['showCitiesList']),
-	showSearch: getDomainConfig(state, ['showSearch']),
+	showCitiesList: getDomainConfig(state)?.['showCitiesList'],
+	showSearch: getDomainConfig(state)?.['showSearch'],
 });
 
 export default withCookies(

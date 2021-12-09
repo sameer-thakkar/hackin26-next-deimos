@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { fromJS, List } from 'immutable';
 import {
 	resetBookingStore,
 	setBookingStage,
@@ -87,8 +86,14 @@ class ProductPageElements extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { id, lang, product, currentCity, onMountDispatch, onUrlChange } =
-			this.props;
+		const {
+			id,
+			lang,
+			product,
+			currentCity,
+			onMountDispatch,
+			onUrlChange,
+		} = this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, lang);
 			onUrlChange({ id });
@@ -112,7 +117,7 @@ class ProductPageElements extends React.Component {
 		if (product) {
 			if (city) {
 				const productCityCode = getTourCityCode(product);
-				const currentCityCode = city.get('cityCode');
+				const currentCityCode = city?.cityCode;
 				if (currentCityCode !== productCityCode) {
 					onCityMismatch({ cityCode: productCityCode });
 				}
@@ -126,25 +131,24 @@ class ProductPageElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id, lang, query } = ownProps;
-	const currentCityCode = state.getIn(['city', 'currentCityCode']);
+	const currentCityCode = state?.city?.currentCityCode;
 	const similarProductIds =
-		state.getIn(['similarProductStore', String(id), 'productIdList']) ||
-		new List();
+		state?.similarProductStore?.[String(id)]?.productIdList || [];
 	return {
 		id,
 		query,
 		lang,
-		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
+		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
-		product: state.getIn(['productStore', 'byId', String(id)]),
-		pricing: state.getIn(['pricingStore', 'byProductId', String(id)]),
-		reviews: getReviewsFromStore(state.getIn(['reviewStore']), id, ''),
+		product: state?.productStore?.byId?.[String(id)],
+		pricing: state?.pricingStore?.byProductId?.[String(id)],
+		reviews: getReviewsFromStore(state?.reviewStore, id, ''),
 		user: getUser(state),
 		host: getHost(state),
 		hsid: getSandboxID(state),
 		similarProductIds,
-		cookies: fromJS(ownProps.cookies),
+		cookies: ownProps.cookies,
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
 		safetyBannerDataFetched: getSafetyData({ state })?.isFetched,

@@ -5,6 +5,7 @@ import moment from 'moment';
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 import styled from 'styled-components';
 import { animateScroll as reactScroll } from 'react-scroll';
+import groupBy from 'lodash.groupby';
 
 /* Utils */
 import {
@@ -25,20 +26,25 @@ import {
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
+
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
+
 /* Components */
 import TimeButton from 'Components/desktop/timeButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import TourTimeListItem from 'Components/common/timeListItem';
+
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import TourTimeListItem from 'Components/common/timeListItem';
+import { strings } from 'Constants/strings';
 import { Chevron } from 'Assets/commonSvgs';
+
+/* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
 
 const TimeListDropdown = styled.div`
 	padding: 0;
@@ -353,10 +359,10 @@ class TimeList extends React.Component {
 			return;
 		}
 		if (!disableScroll) this.scrollToCenter();
-		const firstTour = tours?.first();
-		const tourId = isSingleTour
-			? String(firstTour.get('id'))
-			: selectedTourId;
+
+		const firstTour = tours?.[0];
+		this.scrollToCenter();
+		const tourId = isSingleTour ? String(firstTour?.id) : selectedTourId;
 
 		if (!selectedDate) {
 			return;
@@ -369,7 +375,7 @@ class TimeList extends React.Component {
 			.showFlexibleStartBanner;
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
-		if (!this.props.booking.get('selectedTime') || isFlexiStartTime) {
+		if (!this.props.booking?.selectedTime || isFlexiStartTime) {
 			this.selectFirstAvailableTimeSlot();
 		}
 	}
@@ -379,7 +385,7 @@ class TimeList extends React.Component {
 			selectedTourId,
 			selectedDate,
 		);
-		return timeSlots?.size;
+		return timeSlots?.length;
 	};
 
 	componentWillUpdate(nextProps) {
@@ -461,17 +467,18 @@ class TimeList extends React.Component {
 		const flexiToursMap = getFlexiTours(tourMap);
 		let showFlexibleStartBanner = false;
 		let flexiToursTimeInventoryMap;
-		if (flexiToursMap.size > 0) {
+		if (flexiToursMap.length > 0) {
 			const flexiToursIds = takeOutKeys(flexiToursMap);
 			showFlexibleStartBanner = true;
 			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
-				x => flexiToursIds.indexOf(String(x.getIn(['tourId']))) === -1,
+				x => flexiToursIds.indexOf(String(x?.tourId)) === -1,
 			);
 		} else {
 			flexiToursTimeInventoryMap = this.timeInventoryMap;
 		}
-		flexiToursTimeInventoryMap = flexiToursTimeInventoryMap.groupBy(inv =>
-			inv.get('startTime'),
+		flexiToursTimeInventoryMap = groupBy(
+			flexiToursTimeInventoryMap,
+			'startTime',
 		);
 		return { showFlexibleStartBanner, flexiToursTimeInventoryMap };
 	};
@@ -490,7 +497,7 @@ class TimeList extends React.Component {
 		// {id: {invObj}}
 		// Here we have {id: {0: {invObj}}}
 		const flexiInvList = this.timeInventoryMap.filter(
-			x => flexiToursIds.indexOf(String(x.getIn(['tourId']))) !== -1,
+			x => flexiToursIds.indexOf(String(x?.tourId)) !== -1,
 		);
 		return getMinPriceTag(flexiInvList, priceProfileMap, currency);
 	};
@@ -517,21 +524,22 @@ class TimeList extends React.Component {
 		} = this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);
 		const tour = hasSingleTour
-			? tours?.first()
-			: tourMap.get(selectedTourId?.toString())?.first();
-		const list = flexiToursTimeInventoryMap
-			.map((slot, timeSlot) => {
+			? tours?.[0]
+			: tourMap?.[selectedTourId?.toString()]?.[0];
+		const list = Object.keys(flexiToursTimeInventoryMap)
+			.map(timeSlot => {
+				const slot = flexiToursTimeInventoryMap[timeSlot];
 				const isActive = timeSlot === selectedTime;
 				const priceTag = getMinPriceTag(
 					slot,
 					priceProfileMap,
 					currency,
 				);
-				const inventory = hasSingleTour ? slot.get(0) : null; // Since single tour
-				const tourObject = hasSingleTour ? tours.get(0) : tour; // Since single tour
+				const inventory = hasSingleTour ? slot?.[0] : null; // Since single tour
+				const tourObject = hasSingleTour ? tours?.[0] : tour; // Since single tour
 				const { startTime, endTime, duration } = getSchedule(
 					tourObject,
-					slot.get(0),
+					slot?.[0],
 				);
 				const inventoryType = getInventoryType(tourObject);
 				const openCloseTime = getOpenCloseTime(
@@ -539,7 +547,6 @@ class TimeList extends React.Component {
 					endTime,
 					inventoryType,
 				);
-
 				return (
 					<TourTimeListItem
 						key={timeSlot}
@@ -553,7 +560,7 @@ class TimeList extends React.Component {
 						}
 						duration={duration}
 						inventoryType={inventoryType}
-						inventory={slot.get(0)}
+						inventory={slot?.[0]}
 						inventoryStructure={inventoryStructure}
 						tour={tour}
 						openCloseTime={openCloseTime}
@@ -564,7 +571,7 @@ class TimeList extends React.Component {
 		let flexiStartTimeHTML;
 		if (showFlexibleStartBanner && list.size === 0) {
 			const inventory = inventoryList.find(
-				x => x.get('startDate') === selectedDate,
+				x => x?.startDate === selectedDate,
 			);
 			const { startTime, endTime, duration } = getSchedule(
 				tour,
@@ -602,7 +609,7 @@ class TimeList extends React.Component {
 			);
 			return [flexiStartTimeHTML];
 		}
-		return [...list.toArray()];
+		return [...list];
 	}
 
 	getInventorySlotsMapByTourDate = (selectedTourId, selectedDate) => {
@@ -614,15 +621,9 @@ class TimeList extends React.Component {
 		 * since we are anyways moving out of immutable, i wrote this workaround after wasting almost a day debugging. (forgive me, im embarrassed.)
 		 */
 		const tourInventory =
-			pricing?.getIn([
-				'inventoryMapByTourDate',
-				String(selectedTourId),
-			]) ||
-			pricing?.getIn([
-				'inventoryMapByTourDate',
-				parseInt(selectedTourId),
-			]);
-		return tourInventory?.get(selectedDate);
+			pricing?.inventoryMapByTourDate?.[String(selectedTourId)] ||
+			pricing?.inventoryMapByTourDate?.[parseInt(selectedTourId)];
+		return tourInventory?.[selectedDate];
 	};
 
 	getTimeListDropDown() {
@@ -677,13 +678,9 @@ class TimeList extends React.Component {
 	);
 
 	getFirstAvailableTimeKey = () =>
-		this.timeInventoryMap
-			.groupBy(inv => inv.get('startTime'))
-			.keySeq()
-			.sort(
-				(a, b) => moment(a, 'H:m:s').unix() - moment(b, 'H:m:s').unix(),
-			)
-			.get(0);
+		Object.keys(groupBy(this.timeInventoryMap, 'startTime')).sort(
+			(a, b) => moment(a, 'H:m:s').unix() - moment(b, 'H:m:s').unix(),
+		)?.[0];
 
 	computeTimeInventoryMap(nextProps) {
 		const {
@@ -695,28 +692,28 @@ class TimeList extends React.Component {
 		if (!isSingleTour && !selectedTourId) {
 			return;
 		}
-		const firstTour = tours?.first();
-		const tourId = isSingleTour
-			? String(firstTour.get('id'))
-			: selectedTourId;
+		const firstTour = tours?.[0];
+		const tourId = isSingleTour ? String(firstTour?.id) : selectedTourId;
 
 		if (!selectedDate || !this.isSelectionAvailable(selectedDate, tourId)) {
 			return;
 		}
 
 		// Check how this can be done better.
-		const timeSlotsInvMap = this.getInventorySlotsMapByTourDate(
-			tourId,
-			selectedDate,
-		).groupBy(inv => inv.get('startTime'));
+		const timeSlotsInvMap = groupBy(
+			this.getInventorySlotsMapByTourDate(tourId, selectedDate),
+			'startTime',
+		);
 		const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 
 		this.timeInventoryMap = this.getInventorySlotsMapByTourDate(
 			tourId,
 			selectedDate,
-		).filter(x => allTourKeys.indexOf(String(x.getIn(['tourId']))) !== -1);
+		).filter(x => allTourKeys.indexOf(String(x?.tourId)) !== -1);
 		// Try this without setting length initially
-		this.timeSlotsItemsLength = timeSlotsInvMap ? timeSlotsInvMap.size : 0;
+		this.timeSlotsItemsLength = timeSlotsInvMap
+			? Object.keys(timeSlotsInvMap).length
+			: 0;
 	}
 
 	selectFirstAvailableTimeSlot() {
@@ -725,7 +722,7 @@ class TimeList extends React.Component {
 			pricing: { tourMap },
 		} = this.props;
 		const flexiToursMap = getFlexiTours(tourMap);
-		if (flexiToursMap.size > 0) {
+		if (Object.keys(flexiToursMap).length > 0) {
 			this.onTimeSlotClick(FLEXIBLE_START_TIME);
 		}
 	}

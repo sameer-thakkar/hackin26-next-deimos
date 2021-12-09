@@ -30,11 +30,10 @@ const getListOfIds = searchItems => {
 	if (!searchItems) {
 		return [];
 	}
-	return searchItems
-		.get('hits')
+	return searchItems?.hits
 		.filter(x => !x.isHidden)
-		.map(product => product.get('id'))
-		.toArray();
+		.map(product => product?.id)
+		;
 };
 
 const getProductIds = searchResults => {
@@ -102,12 +101,12 @@ const hasAvailableSearchResults = searchResults => {
 	if (!searchResults) return false;
 	const { products } = searchResults;
 	if (!products) return false;
-	const productHits = filterSearchResults(products.get('hits'));
-	return productHits.size > 0;
+	const productHits = filterSearchResults(products?.hits);
+	return productHits.length > 0;
 };
 
 const hasSearchResults = searchResults =>
-	searchResults && searchResults.has('products');
+	searchResults && searchResults?.products;
 
 const haveSearchResultsLoaded = ({
 	cityBasedSearchResults,
@@ -134,7 +133,7 @@ const mapStateToProps = (state, ownProps) => {
 	const queryParams = ownProps.params;
 	const query = queryParams.q || '';
 	const cityCode = getApiString(
-		queryParams.c || state.getIn(['city', 'currentCityCode']) || '',
+		queryParams.c || state?.city?.currentCityCode || '',
 	);
 	const cityBasedSearchResults = getSearchResults(state, query, cityCode);
 	const worldWideSearchResults = getSearchResults(state, query);

@@ -33,7 +33,7 @@ const CARD_LENGTH_AMERICAN_EXPRESS = 15;
 const CARD_LENGTH_DINERS_CLUB = 14;
 
 export const formatCardNumber = (cardNumber, autoFillSeparator = true) => {
-	const cardNumberText = cardNumber.toString();
+	const cardNumberText = cardNumber?.toString();
 	const strippedNumber = normalizeCardNumber(cardNumberText);
 
 	const type = getType(strippedNumber);
@@ -44,28 +44,28 @@ export const formatCardNumber = (cardNumber, autoFillSeparator = true) => {
 
 	for (let i = 0; i < blockSizes.length; i++) {
 		const end = blockSizes[i] + cur;
-		if (end < strippedNumber.length) {
+		if (end < strippedNumber?.length) {
 			numberBlocks.push(strippedNumber.substring(cur, end));
-		} else if (end === strippedNumber.length) {
+		} else if (end === strippedNumber?.length) {
 			numberBlocks.push(strippedNumber.substring(cur));
 			if (autoFillSeparator) numberBlocks.push('');
 		} else {
-			numberBlocks.push(strippedNumber.substring(cur));
+			numberBlocks.push(strippedNumber?.substring(cur));
 		}
 		cur = end;
 
-		if (cur >= strippedNumber.length) break;
+		if (cur >= strippedNumber?.length) break;
 	}
 
-	if (cur < strippedNumber.length) {
-		numberBlocks.push(strippedNumber.substring(cur));
+	if (cur < strippedNumber?.length) {
+		numberBlocks.push(strippedNumber?.substring(cur));
 	}
 
 	return numberBlocks.filter(x => x !== '').join(' ');
 };
 
 export const normalizeCardNumber = cardNumberText => {
-	return cardNumberText.replace(/[-\s]/g, '');
+	return cardNumberText?.replace(/[-\s]/g, '');
 };
 
 export const getType = number => {
@@ -221,7 +221,7 @@ export const isValidName = cardHolderName => {
 };
 
 export const getCardNumber = ({ paymentCard }) => {
-	return paymentCard ? paymentCard.get('cardNumber') : '';
+	return paymentCard ? paymentCard?.cardNumber : '';
 };
 
 export const getCardBin = (cardNumber = '') => {

@@ -468,7 +468,7 @@ class GlobalMap extends Component<any, any> {
 	render() {
 		const { currentCountry, map } = this.state;
 		return (
-			<StyledContainer>
+		    <StyledContainer>
 				<div className='map-container'>
 					<div
 						ref={el => (this.mapContainer = el)}

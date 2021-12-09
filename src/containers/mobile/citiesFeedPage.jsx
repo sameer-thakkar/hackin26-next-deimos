@@ -2,7 +2,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -23,7 +22,6 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import Banner from 'Models/banner';
 import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
 	getAvailableProductIds,
@@ -153,12 +151,7 @@ class CitiesPageElements extends React.Component {
 		paramLang: PropTypes.string,
 		cityDisplayName: PropTypes.string,
 		banners: PropTypes.object,
-		categoryIds: PropTypes.instanceOf(List).isRequired,
-		categoryMap: PropTypes.instanceOf(Map).isRequired,
 		cityCode: PropTypes.string.isRequired,
-		trendingProductIds: PropTypes.instanceOf(List).isRequired,
-		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
-		bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onCityChange: PropTypes.func.isRequired,
 		cookies: PropTypes.object,
@@ -182,31 +175,29 @@ class CitiesPageElements extends React.Component {
 		if (cityCode !== prevProps.cityCode) {
 			onCityChange({ cityCode });
 		}
-		if (!prevProps.recommendedProductIds.equals(recommendedProductIds)) {
+		if (prevProps.recommendedProductIds !== recommendedProductIds) {
 			this.sendAnalyticsEvents();
 		}
 	}
 
 	showCategories = () => {
 		const { categoryIds, location, cityCode, cityDisplayName } = this.props;
-		return categoryIds
-			.map(categoryId => (
-				<ExpandedCategoryView
-					cityCode={cityCode}
-					location={location}
-					categoryId={categoryId}
-					key={categoryId}
-					className='feed-container no-padding-top'
-					gridClassName={this.componentName}
-					cityDisplayName={cityDisplayName}
-				/>
-			))
-			.toArray();
+		return categoryIds.map(categoryId => (
+			<ExpandedCategoryView
+				cityCode={cityCode}
+				location={location}
+				categoryId={categoryId}
+				key={categoryId}
+				className='feed-container no-padding-top'
+				gridClassName={this.componentName}
+				cityDisplayName={cityDisplayName}
+			/>
+		));
 	};
 
 	sendAnalyticsEvents = () => {
-		const { cityDisplayName, recommendedProductIds } = this.props;
-		const top10Products = getTopProductIds(recommendedProductIds);
+		const { cityDisplayName, availableRecommendedProductIds } = this.props;
+		const top10Products = getTopProductIds(availableRecommendedProductIds);
 		updateUserAttributes({ lastCityViewed: cityDisplayName });
 		trackPageView({
 			pageType: PAGE_TYPE.CITY,
@@ -223,7 +214,7 @@ class CitiesPageElements extends React.Component {
 			cityDisplayName,
 			cityCode,
 			banners,
-			recommendedProductIds,
+			availableRecommendedProductIds,
 			helmetFunctions,
 			isDigitalExperienceCity,
 			nearByCityCodes,
@@ -231,8 +222,8 @@ class CitiesPageElements extends React.Component {
 		if (!citiesMap) return null;
 
 		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
-		const linkUrls = [getGlobalPageUrlAsPath({ paramLang }), ''];
-		const linkHrefs = [getGlobalPageUrlHref({ paramLang }), ''];
+		const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
+		const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
 
 		return (
 			<CityPageWrapper className='feed-page-wrapper'>
@@ -291,7 +282,7 @@ class CitiesPageElements extends React.Component {
 						</Link>
 					</HeadingSection>
 					<ProductCardGrid
-						productIds={recommendedProductIds}
+						productIds={availableRecommendedProductIds}
 						showCityName={false}
 						horizontal={true}
 					/>
@@ -339,12 +330,11 @@ class CitiesPageElements extends React.Component {
 }
 
 const getBanners = (state, params) => {
-	const placeHolderBanners = new List(
-		BANNER_IMAGE_URLS_MOBILE.map(
-			url =>
-				new Banner({ imageUrl: url, redirectUrl: '', imageHtml: '' }),
-		),
-	);
+	const placeHolderBanners = BANNER_IMAGE_URLS_MOBILE.map(url => ({
+		imageUrl: url,
+		redirectUrl: '',
+		imageHtml: '',
+	}));
 	return getBannersfromStateUtils(state, params, placeHolderBanners);
 };
 
@@ -353,20 +343,11 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const paramLang = query.lang;
 	const cityCode = getApiString(query.city);
-	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || new List();
-	const cityDisplayName = state.getIn([
-		'city',
-		'citiesMap',
-		cityCode,
-		'displayName',
-	]);
+	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || [];
+	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
 	const recommendedProductIds =
-		state.getIn([
-			'productList',
-			cityCode,
-			`sort-type=${SORT_TYPE.RECOMMENDED}`,
-			'productIdList',
-		]) || new List();
+		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
+			?.productIdList || [];
 
 	return {
 		location,
@@ -375,7 +356,8 @@ const mapStateToProps = (state, ownProps) => {
 		categoryIds,
 		cityCode,
 		cityDisplayName,
-		recommendedProductIds: getAvailableProductIds(
+		recommendedProductIds,
+		availableRecommendedProductIds: getAvailableProductIds(
 			state,
 			recommendedProductIds,
 		),

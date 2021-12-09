@@ -110,7 +110,7 @@ const SeatmapBottomBarElements = ({ id, params, booking, pricing, show }) => {
 	};
 
 	const getTourFromTourId = tourId =>
-		pricing.getIn(['tourMap', String(tourId), 0]);
+		pricing?.tourMap?.[String(tourId)]?.[0];
 
 	// Title displays: 1. Tour name in Mt case, 2. Date in St case
 	const getTitleText = () => {

@@ -2,15 +2,15 @@ import {
 	CITIES,
 	COOKIE,
 	NYC_CONCIERGE_SUPPORT_PHONE_NUMBER,
+	UserProfileTypes
 } from 'Constants/constants';
 import { getPeopleDescription, getTimeSlot } from './bookingUtils';
 import { format, formatTime } from './dateUtils';
 import { getTour } from './pricingUtils';
-import { ProfileType } from 'Models/user';
 
 export const isAffiliate = cookies =>
 	cookies &&
-	cookies.get(COOKIE.USER_PROFILE_TYPE) === ProfileType.DISTRIBUTION_PARTNER;
+	cookies?.[COOKIE]?.["USER_PROFILE_TYPE"] === UserProfileTypes.DISTRIBUTION_PARTNER;
 
 /**
  * @param pricing
@@ -26,7 +26,7 @@ export const shouldAllowBooking = (pricing, booking) => {
 	const timeSlot = getTimeSlot(pricing, { date, time, tourId });
 	if (!timeSlot) return true;
 
-	const { isLimited, seatsLeft } = timeSlot.get('availability');
+	const { isLimited, seatsLeft } = timeSlot?.availability;
 	return !(isLimited && seatsLeft < 6);
 };
 

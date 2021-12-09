@@ -24,7 +24,7 @@ class SearchCityCardList extends React.Component {
 				city={city}
 				key={index}
 				clickUrl={`/search?q=${query}&c=${getWebPathString(
-					String(city.get('cityCode')),
+					String(city?.cityCode),
 				)}`}
 			/>
 		));

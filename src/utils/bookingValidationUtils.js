@@ -18,7 +18,7 @@ import {
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
 } from 'Utils/validationUtils';
-import { isEmptyString } from 'Utils/gen';
+import { isEmptyString, flatten } from 'Utils/gen';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
 	return !!(
@@ -82,7 +82,7 @@ export const validateUserFieldsInBookingData = (booking, isCombo) => {
 	if (isCombo) {
 		userFields = getCommonTourUserFields(booking);
 	} else {
-		userFields = booking.get('userFields');
+		userFields = booking?.userFields;
 	}
 	const errorsArray = [];
 	userFields.forEach((user, guestIndex) => {
@@ -120,13 +120,12 @@ export const validateUserFieldsInBookingData = (booking, isCombo) => {
 	});
 	if (isCombo) {
 		const { comboSelections } = booking;
-		const invalidCustomFields = comboSelections
-			?.valueSeq()
-			.map(tourSelections =>
-				getInvalidCustomFields(tourSelections.get('tourUserFields')),
-			)
-			?.flatten(2);
-		invalidCustomFields.toJS().forEach(field => {
+		const invalidCustomFields = flatten(
+			Object.values(comboSelections)?.map(tourSelections =>
+				getInvalidCustomFields(tourSelections?.tourUserFields),
+			),
+		);
+		invalidCustomFields.forEach(field => {
 			const {
 				value: fieldValue,
 				name: fieldName,
@@ -163,19 +162,19 @@ export const validateUserFieldsInBookingData = (booking, isCombo) => {
 		isValid: true,
 		fieldId: '',
 		error: '',
-		userFieldsSize: userFields?.size,
+		userFieldsSize: userFields?.length,
 	};
 };
 
 const validateBookingDataOnSelectPage = booking => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
-	const bookingIdError = () => (booking.get('id') ? '' : UNKNOWN_ERROR);
+	const bookingIdError = () => (booking?.id ? '' : UNKNOWN_ERROR);
 	const tourIdError = () =>
-		booking.get('selectedTourId') ? '' : 'Please select a valid tour';
+		booking?.selectedTourId ? '' : 'Please select a valid tour';
 	const dateError = () =>
-		booking.get('selectedDate') ? '' : 'Please select a valid date';
+		booking?.selectedDate ? '' : 'Please select a valid date';
 	const timeError = () =>
-		booking.get('selectedTime') ? '' : 'Please select a valid time';
+		booking?.selectedTime ? '' : 'Please select a valid time';
 	const error =
 		bookingError() ||
 		bookingIdError() ||
@@ -191,9 +190,7 @@ const validateCombosBookingDataOnSelectPage = booking => {
 	const { comboSelections, id } = booking;
 	const bookingIdError = () => (id ? '' : UNKNOWN_ERROR);
 	const comboSelectionError = () =>
-		comboSelections
-			?.valueSeq()
-			.toArray()
+		Object.values(comboSelections)
 			.map(tourSelections => {
 				const {
 					selectedTourDate,
@@ -218,7 +215,7 @@ const validateCombosBookingDataOnSelectPage = booking => {
 			})
 			.find(err => !!err) || '';
 	const variantIdError = () =>
-		booking.get('selectedVariantId') ? '' : 'Please select a valid variant';
+		booking?.selectedVariantId ? '' : 'Please select a valid variant';
 	const error =
 		bookingError() ||
 		bookingIdError() ||
@@ -279,8 +276,7 @@ const validateBookingDataOnCheckoutPage = ({
 
 		return customFields?.length > 0 &&
 			customFields.some(
-				({ id }) =>
-					!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+				({ id }) => !customPaymentFieldValues?.[paymentMethod]?.[id],
 			)
 			? strings.PLEASE_SELECT
 			: '';
@@ -339,11 +335,11 @@ export const checkIfUserFieldsUpdated = ({ booking, prevBooking, isCombo }) => {
 		userFields = getCommonTourUserFields(booking);
 		prevUserFields = getCommonTourUserFields(prevBooking);
 	} else {
-		userFields = booking.get('userFields');
-		prevUserFields = prevBooking.get('userFields');
+		userFields = booking?.userFields;
+		prevUserFields = prevBooking?.userFields;
 	}
-	const jsUserFields = userFields.toJS();
-	const jsPrevUserFields = prevUserFields.toJS();
+	const jsUserFields = userFields;
+	const jsPrevUserFields = prevUserFields;
 	const updatedUserCount = jsUserFields.filter(
 		(user, userIndex) =>
 			user.filter(

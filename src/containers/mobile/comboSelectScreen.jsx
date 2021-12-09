@@ -40,14 +40,11 @@ const ComboSelectScreen = ({
 	const { id } = product;
 	const { tourIds } = pricing;
 
-	// Early return if the tour details section is not ready
-	if (
-		!pricing?.getIn(['sortedInventoryDatesByTour', tourIds?.first()])
-			?.length
-	)
+	// early return if tour details section is not ready.
+	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
 		return <PageLoader />;
 
-	const tourId = tourIds.get(currentStep - 1);
+	const tourId = tourIds?.[currentStep - 1];
 
 	return (
 		<ComboSelectScreenWrapper>
@@ -64,7 +61,7 @@ const ComboSelectScreen = ({
 					tourId={tourId}
 					pricing={pricing}
 					selectionState={getTourSelectionState(booking, tourId)}
-					isLastStep={tourIds.size === currentStep}
+					isLastStep={tourIds.length === currentStep}
 					currentStep={currentStep}
 					jumpToStep={jumpToStep}
 					currentSubstep={currentSubstep}

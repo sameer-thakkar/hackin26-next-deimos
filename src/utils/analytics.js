@@ -400,7 +400,7 @@ export const getLastVisitedCollectionName = () =>
 
 export const getTopProductIds = productIds => {
 	if (productIds) {
-		const topProductIds = productIds.toJS();
+		const topProductIds = productIds;
 		let top10ProductIds = topProductIds;
 		if (topProductIds.length > 10) {
 			top10ProductIds = topProductIds.splice(0, 10);

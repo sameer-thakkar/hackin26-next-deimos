@@ -1,21 +1,43 @@
+/* Node Dependencies */
 import React from 'react';
-import { List } from 'immutable';
-import { withRouter } from 'next/router';
 import styled from 'styled-components';
+import { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { sendAlertData } from 'Utils/subscriptionUtils';
+
+/* Components/Containers */
 import ProductPageBase, {
 	connectProductPage,
-	handleDiscountedFuturesCTA,
-} from '../common/productPage';
-import LazyGMap from 'Components/common/lazyGMap';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import BookButtonCard from './bookButtonCard';
-import ProductOverview from 'Components/desktop/productOverview';
-import HeadoutPitch from 'Components/common/headoutPitch';
-import SideBarAlert from 'Components/desktop/sideBarAlert';
-import HtmlSection from 'Components/common/htmlSection';
-import ReviewSection from 'Components/desktop/reviewSection';
+} from 'Containers/common/productPage';
+import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
+import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
+import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
+import ProductCardList from 'Components/common/productPageRevamped/productCardList';
+import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
+import Summary from 'Components/common/productPageRevamped/summary';
+import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
+import MapSection from 'Components/common/productPageRevamped/mapSection';
+import WishlistModal from 'Components/desktop/wishlistModal';
+import PageLoader from 'Components/common/pageLoader';
+import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
+import Alert from 'Components/common/productPageRevamped/alert';
+import BreadCrumb from 'Components/desktop/productPageRevamped/breadCrumb';
+import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
+import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
+import VariantCardList from 'Components/common/variantCardList';
+import Conditional from 'Components/common/conditional';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import RenderOneOf from 'Components/common/renderOneOf';
+import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
+import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
+import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+
+/* Utilities */
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	getAddressAsString,
 	getPrimaryCollectionId,
@@ -25,13 +47,23 @@ import {
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import ProductCardList from 'Components/common/productCardList';
+import { sendAlertData } from 'Utils/subscriptionUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
-	sendVariableToDataLayer,
-	trackEvent,
-	trackPageView,
-} from 'Utils/analytics';
-import VideoCarousel from 'Components/desktop/videoCarousel';
+	getAnalyticsFlowType,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import {
+	getApiString,
+	getBaseUrl,
+	getVariantFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
+
+/* Constants */
+import { updateUserAttributes } from 'Actions/user';
 import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
@@ -40,37 +72,79 @@ import {
 	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
-import Sticky from 'Components/common/sticky';
-import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import PageLoader from 'Components/common/pageLoader';
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ReadMoreBox from 'Components/common/readMoreBox';
-import Summary from 'Components/common/summary';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
-import HelmetUtilities from 'Utils/helmetUtils';
-import Alert from 'Components/desktop/alert';
-import Conditional from 'Components/common/conditional';
-import FloatingRibbon from 'Components/common/productCardRibbon';
-import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
-import FuturesBookingBanner from 'Components/desktop/futuresBookingBanner';
-import SafeBanner from 'Components/common/safeBanner';
-import SafeFlag from 'Components/common/safeFlag';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import RenderOneOf from 'Components/common/renderOneOf';
-import { MapsIconSvg } from 'Assets/svg/product';
-import VariantCardList from 'Components/common/variantCardList';
-import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
-import {
-	getAnalyticsFlowType,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
-import { smoothScroll } from 'Utils/scrollUtils';
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+/* Typography */
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+const ProductPageWrapper = styled.div`
+	position: relative;
+	margin: auto;
+	width: 120rem;
+	font-family: ${fonts.HALYARD.TEXT};
+	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+
+	.short-summary {
+		padding-bottom: 2.4rem;
+		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+
+	.variant-section {
+		margin: 4rem 0;
+		scroll-margin-top: 14rem;
+
+		.variant-card {
+			width: 29rem;
+		}
+	}
+`;
+
+const ProductWrapperTop = styled.div`
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 4rem;
+`;
+
+const ProductWrapper = styled.div`
+	/* 89.3 + 2.4(padding) + 28.3(right-column) = 120rem */
+	width: 89.3rem;
+	position: relative;
+	float: left;
+	min-height: 85em;
+
+	margin-right: 1.5rem;
+`;
+
+const MarginTopWrapper = styled.div`
+	margin-top: 3rem;
+`;
+
+const RightColumnWrapper = styled.div`
+	width: 28.2rem;
+`;
+
+const StickyWrapper = styled.div`
+	position: sticky;
+	top: 15rem;
+`;
+
+const SimilarProductsContainer = styled.div`
+	margin: 7.2rem 0;
+`;
+
+const SimilarProductsListWrapper = styled.div`
+	width: 120rem;
+`;
+
+const FeedSectionHeader = styled.div`
+	font-family: ${fonts.HALYARD.DISPLAY};
+	font-size: 2.4rem;
+	font-weight: 500;
+	letter-spacing: 0.08rem;
+	color: ${colors.GREY['44']};
+`;
 
 const VariantListHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -84,18 +158,19 @@ class ProductPageElements extends ProductPageBase {
 		const {
 			location,
 			product,
-			topReviews,
 			router,
 			onOpenSafetyDetailsModal,
 		} = this.props;
-		if (product && topReviews) {
-			this.preCalculate(this.props);
+		if (product) {
+			this.preCalculate();
 		}
 		const {
 			query: { safeModalActive },
 		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			this.scrollToVariantSection();
+			if (isMultiVariantComboProduct(product)) {
+				this.scrollToVariantSection();
+			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		if (safeModalActive) {
@@ -105,40 +180,25 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { product, topReviews } = this.props;
+		const { product } = this.props;
 		super.componentDidUpdate(prevProps, prevState);
-		if (product && topReviews) {
-			this.preCalculate(this.props);
+		if (product) {
+			this.preCalculate();
 		}
 	}
 
-	preCalculate = props => {
-		this.address = getAddressAsString(props.product);
+	preCalculate = () => {
+		const { product } = this.props;
+		this.address = getAddressAsString(product);
 		this.userReviews = getReviewsWithImageUrls(
-			props.product.get('id'),
-			props.topReviews,
+			product?.id,
+			product?.topReviews,
 		);
 	};
 
-	getFullWidthCarousel = () => {
-		const { id, imageUploads = new List() } = this.props.product;
-		if (imageUploads.size > 0) {
-			return (
-				<VideoCarousel
-					className='full-width'
-					width={1080}
-					height={540}
-					images={imageUploads}
-					videoId={PRODUCT_VIDEOS[id]}
-				/>
-			);
-		}
-		return null;
-	};
-
 	getColumnWidthCarousel = () => {
-		const { id, imageUploads = new List() } = this.props.product;
-		if (imageUploads.size > 0) {
+		const { id, imageUploads = [] } = this.props.product;
+		if (imageUploads.length > 0) {
 			return (
 				<VideoCarousel
 					className='column-width'
@@ -154,10 +214,10 @@ class ProductPageElements extends ProductPageBase {
 
 	sendAnalyticsEvents = () => {
 		const { product, currentCity } = this.props;
-
 		// product might not exist on navigation from one product to another
-		if (!product || !currentCity) return;
-
+		if (!product || !currentCity) {
+			return;
+		}
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
 		const primaryCollectionName = getPrimaryCollectionName(product);
@@ -192,13 +252,14 @@ class ProductPageElements extends ProductPageBase {
 	scrollToVariantSection = () => {
 		const { product, pricing } = this.props;
 		const { id } = product;
-		if (isMultiVariantComboProduct(product))
+		const variantSectionNode = this.variantSection.current;
+		if (isMultiVariantComboProduct(product) && pricing)
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 			});
-		const variantSectionNode = this.variantSection.current;
+
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
 	};
@@ -226,56 +287,28 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getSideBarContent = () => {
-		const {
-			product,
-			host,
-			cookies,
-			onOpenDiscountedFuturesModal,
-			booking,
-		} = this.props;
-		const {
-			id,
-			listingPrice,
-			city,
-			discountedFuturesListingPrice,
-		} = product;
+		const { product, host, cookies, user } = this.props;
+		const { id, listingPrice, city } = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
-		const isDiscountedFuturesAvailable = Boolean(
-			discountedFuturesListingPrice,
-		);
 
 		return (
-			<div className='product-wrapper-right'>
+			<>
 				<Conditional if={listingPrice}>
 					<BookButtonCard
 						cookies={cookies}
 						product={product}
 						host={host}
-						scrollToVariantSection={
-							isMultiVariantComboProduct(product)
-								? () => this.scrollToVariantSection()
-								: null
+						scrollToVariantSection={() =>
+							this.scrollToVariantSection()
 						}
 					/>
 				</Conditional>
-				<Conditional
-					if={discountedFuturesListingPrice && !listingPrice}
-				>
-					<FuturesBookingCard
-						product={product}
-						onOpenDiscountedFuturesModal={
-							onOpenDiscountedFuturesModal
-						}
-						handleDiscountedFuturesCTA={handleDiscountedFuturesCTA}
-						booking={booking}
-					/>
-				</Conditional>
-				{isInventoryAvailable || isDiscountedFuturesAvailable ? (
-					''
-				) : (
+
+				<Conditional if={!isInventoryAvailable}>
 					<SideBarAlert
 						tourId={id}
+						imageSvgSymbol='emailBox'
 						alertHeader={strings.INVENTORY_ALERT.ALERT_HEADER}
 						alertContent={strings.INVENTORY_ALERT.ALERT_CONTENT}
 						buttonText={strings.INVENTORY_ALERT.BUTTON_TEXT}
@@ -286,44 +319,45 @@ class ProductPageElements extends ProductPageBase {
 						sendAlertData={sendAlertData}
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}
+						user={user}
 					/>
-				)}
+				</Conditional>
 				<HeadoutPitch />
-			</div>
+			</>
 		);
 	};
 
 	getSidebarSection = product =>
 		!isMultiVariantComboProduct(product) ? (
-			<Sticky>{this.getSideBarContent()}</Sticky>
+			<StickyWrapper>{this.getSideBarContent()}</StickyWrapper>
 		) : (
 			this.getSideBarContent()
 		);
 
 	trackVariantSelection = ({ id, variantId }) => {
+		const { pricing } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',
 			'Tour Group ID': id,
 			'Variant ID': variantId,
+			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 	};
 
 	render() {
 		const {
 			product,
-			topReviews,
 			currentCity,
 			similarProductIds,
 			query,
 			helmetFunctions,
 			cookies,
-			onOpenDiscountedFuturesModal,
-			booking,
 			citiesMap,
 			selectVariantId,
 			variantId,
+			safetyBannerDataFetched,
 		} = this.props;
-		if (!product || !topReviews || !currentCity) {
+		if (!product || !currentCity) {
 			return <PageLoader />;
 		}
 		const {
@@ -339,14 +373,13 @@ class ProductPageElements extends ProductPageBase {
 			exclusions,
 			additionalInfo,
 			startLocation,
-			listingPrice,
 			reviewsDetails,
 			name,
-			discountedFuturesListingPrice,
+			variants,
+			topReviews,
 			hasFreeCancellation,
 			allTags,
-			imageUploads = new List(),
-			variants,
+			imageUploads = [],
 		} = product;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
@@ -356,21 +389,54 @@ class ProductPageElements extends ProductPageBase {
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
+		const {
+			collectionsFromRoot,
+			city: { code: cityCode, displayName },
+		} = product;
+
+		const { lang } = query;
+		const apiLang = getApiString(lang);
+
+		const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+		const linkUrl = collection =>
+			`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
+		let linkTexts;
+		let linkUrls;
+		if (collectionsFromRoot.length > 0) {
+			linkTexts = [displayName].concat(
+				collectionsFromRoot.map(collection => collection?.displayName),
+			);
+			linkUrls = [cityFeedLink].concat(
+				collectionsFromRoot.map(collection => linkUrl(collection)),
+			);
+		} else {
+			const { primaryCategory, primarySubCategory } = product;
+
+			linkTexts = [displayName]
+				.concat(primaryCategory?.displayName)
+				.concat(primarySubCategory?.displayName);
+			linkUrls = [cityFeedLink]
+				.concat(linkUrl(primaryCategory))
+				.concat(linkUrl(primarySubCategory));
+		}
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
-				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
-					<div className='product-wrapper-top'>
-						<div className='product-wrapper'>
-							<Conditional if={imageUploads.size}>
+				<Conditional if={!safetyBannerDataFetched}>
+					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
+				</Conditional>
+				<ProductPageWrapper>
+					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+					<ProductWrapperTop>
+						<ProductWrapper>
+							<Conditional if={imageUploads.length}>
 								<RenderOneOf
 									positionalConditions={[
 										isSafetyDetailsExists(allTags),
 										isDigitalExperienceProduct,
 									]}
 								>
-									<SafeFlag shadow isProductPage />
-									<FloatingRibbon string={strings.ONLINE} />
+									{/* <SafeFlag shadow isProductPage /> */}
 									<FreeCancellationRibbon
 										isProductPage
 										hasFreeCancellation={
@@ -382,53 +448,27 @@ class ProductPageElements extends ProductPageBase {
 
 							{this.getColumnWidthCarousel()}
 							<ProductOverview
-								params={query}
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
-								citiesMap={citiesMap}
 							/>
 							<Conditional if={isSafetyDetailsExists(allTags)}>
-								<div className='safe-banner-wrapper'>
-									<SafeBanner
+								<MarginTopWrapper>
+									<SafetyBanner
 										type={
 											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 										}
-										heading={
-											strings.SAFE_EXPERIENCE.HEADING
-										}
-										description={
-											strings.SAFE_EXPERIENCE
-												.EXPERIENCE_DESCRIPTION
-										}
 									/>
-								</div>
+								</MarginTopWrapper>
 							</Conditional>
-							<Conditional
-								if={
-									discountedFuturesListingPrice &&
-									listingPrice
-								}
-							>
-								<div className='safe-banner-wrapper'>
-									<FuturesBookingBanner
-										product={product}
-										onOpenDiscountedFuturesModal={
-											onOpenDiscountedFuturesModal
-										}
-										handleDiscountedFuturesCTA={
-											handleDiscountedFuturesCTA
-										}
-										booking={booking}
-									/>
-								</div>
-							</Conditional>
+
 							<Conditional if={shortSummary}>
-								<HtmlSection
-									id='short-summary-section'
-									htmlContent={shortSummary}
-									disableTranslate={disableTranslate}
-								/>
+								<div className='short-summary'>
+									<HtmlSection
+										htmlContent={shortSummary}
+										disableTranslate={disableTranslate}
+									/>
+								</div>
 							</Conditional>
 							<Conditional
 								if={isMultiVariantComboProduct(product)}
@@ -465,13 +505,43 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</Conditional>
 							{highlights ? (
-								<ReadMoreBox height={1000}>
-									<HtmlSection
-										heading={strings.PP_HEADING_HIGHLIGHTS}
-										htmlContent={highlights}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
+								<AccordionContentSection
+									heading={strings.PP_HEADING_HIGHLIGHTS}
+									htmlContent={highlights}
+									disableTranslate={disableTranslate}
+									isOpenOverride
+								/>
+							) : null}
+							{inclusions || exclusions ? (
+								<>
+									{inclusions ? (
+										<AccordionContentSection
+											heading={
+												strings.PP_HEADING_INCLUSIONS
+											}
+											htmlContent={inclusions}
+											disableTranslate={disableTranslate}
+											isOpenOverride
+										/>
+									) : null}
+									{exclusions ? (
+										<AccordionContentSection
+											heading={
+												strings.PP_HEADING_EXCLUSIONS
+											}
+											htmlContent={exclusions}
+											disableTranslate={disableTranslate}
+											isOpenOverride
+										/>
+									) : null}
+								</>
+							) : null}
+							{cancellation ? (
+								<AccordionContentSection
+									htmlContent={cancellation}
+									disableTranslate={disableTranslate}
+									isOpenOverride
+								/>
 							) : null}
 							{summary ? (
 								<Summary
@@ -480,165 +550,90 @@ class ProductPageElements extends ProductPageBase {
 									sectionMaxHeights={350}
 								/>
 							) : null}
-							{inclusions || exclusions ? (
-								<div className='incl-excl-wrapper'>
-									{inclusions ? (
-										<ReadMoreBox height={1000}>
-											<div className='incl-wrapper'>
-												<HtmlSection
-													heading={
-														strings.PP_HEADING_INCLUSIONS
-													}
-													htmlContent={inclusions}
-													disableTranslate={
-														disableTranslate
-													}
-												/>
-											</div>
-										</ReadMoreBox>
-									) : null}
-									{exclusions ? (
-										<ReadMoreBox height={1000}>
-											<div className='excl-wrapper'>
-												<HtmlSection
-													heading={
-														strings.PP_HEADING_EXCLUSIONS
-													}
-													htmlContent={exclusions}
-													disableTranslate={
-														disableTranslate
-													}
-												/>
-											</div>
-										</ReadMoreBox>
-									) : null}
-								</div>
-							) : null}
+
 							{faq ? (
-								<ReadMoreBox height={350}>
-									<HtmlSection
-										htmlContent={faq}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
-							) : null}
-							{cancellation ? (
-								<ReadMoreBox height={1000}>
-									<HtmlSection
-										htmlContent={cancellation}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
-							) : null}
-							{topReviews.size > 0 ? (
-								<ReviewSection
-									product={product}
-									params={query}
-									userReviews={this.userReviews}
-									averageRating={averageRating}
-									showCount={3}
-									collapsed={true}
-									totalReviews={reviewsCount}
+								<AccordionContentSection
+									htmlContent={faq}
+									disableTranslate={disableTranslate}
 								/>
 							) : null}
+
 							{ticketInfo ? (
-								<ReadMoreBox height={250}>
-									<HtmlSection
-										heading={strings.PP_HEADING_MY_TICKETS}
-										htmlContent={ticketInfo}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
+								<AccordionContentSection
+									heading={strings.PP_HEADING_MY_TICKETS}
+									htmlContent={ticketInfo}
+									disableTranslate={disableTranslate}
+								/>
 							) : null}
+
+							{topReviews.length > 0 ? (
+								<div id='reviews-section'>
+									<AccordionContentSection
+										heading={
+											strings.PPRS_RATINGS_AND_REVIEWS
+										}
+										isOpenOverride
+									>
+										<ReviewSection
+											product={product}
+											params={query}
+											userReviews={this.userReviews}
+											averageRating={averageRating}
+											showCount={5}
+											collapsed={true}
+											totalReviews={reviewsCount}
+										/>
+									</AccordionContentSection>
+								</div>
+							) : null}
+
 							<Conditional
 								if={this.address && !isDigitalExperienceProduct}
 							>
-								<ReadMoreBox height={3000}>
-									<div className='map-section-wrapper'>
-										<div className='sub-header'>
-											<LSpan>
-												{strings.PP_HEADING_WHERE}
-											</LSpan>
-										</div>
-										<p
-											className={`product-address ${
-												disableTranslate
-													? 'notranslate'
-													: ''
-											}`}
-										>
-											{this.address}
-										</p>
-										<Conditional if={latitude}>
-											<div
-												className='view-in-maps-wrapper'
-												onClick={() => {
-													window.open(
-														`https://www.google.com/maps/place/${latitude}+${longitude}/@${latitude},${longitude},12z`,
-													);
-												}}
-											>
-												<div className='maps-icon-svg'>
-													<MapsIconSvg />
-												</div>
-												<LSpan>
-													{strings.PP_LABEL_VIEW_GMAP}
-												</LSpan>
-											</div>
-										</Conditional>
-										<Conditional if={latitude}>
-											<div className='map-section'>
-												<LazyGMap
-													lat={latitude}
-													lng={longitude}
-													width='100%'
-													height='30em'
-													zoom={14}
-													loadingMessage={
-														'Loading map ...'
-													}
-													options={{
-														scrollwheel: false,
-													}}
-												/>
-											</div>
-										</Conditional>
-									</div>
-								</ReadMoreBox>
+								<AccordionContentSection
+									heading={strings.PP_HEADING_WHERE}
+									isOpenOverride
+								>
+									<MapSection
+										address={this.address}
+										disableTranslate={disableTranslate}
+										latitude={latitude}
+										longitude={longitude}
+									/>
+								</AccordionContentSection>
 							</Conditional>
 
 							{additionalInfo ? (
-								<ReadMoreBox height={200}>
-									<HtmlSection
-										heading={strings.PP_HEADING_ADD_INFO}
-										htmlContent={additionalInfo}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
+								<AccordionContentSection
+									heading={strings.PP_HEADING_ADD_INFO}
+									htmlContent={additionalInfo}
+									disableTranslate={disableTranslate}
+								/>
 							) : null}
+
 							{adhoc ? (
-								<ReadMoreBox height={200}>
-									<HtmlSection
-										htmlContent={adhoc}
-										disableTranslate={disableTranslate}
-									/>
-								</ReadMoreBox>
+								<AccordionContentSection
+									htmlContent={adhoc}
+									disableTranslate={disableTranslate}
+								/>
 							) : null}
+
 							<MissingAnyInfo product={product} />
-						</div>
-						<div style={{ width: '310px', marginLeft: '1px' }}>
+						</ProductWrapper>
+						<RightColumnWrapper>
 							{this.getSidebarSection(product)}
-						</div>
-					</div>
-					{similarProductIds.size ? (
-						<div className='similar-products-container'>
-							<div className='similar-product-list-wrapper'>
-								<FeedSectionHeader
-									title={strings.formatString(
+						</RightColumnWrapper>
+					</ProductWrapperTop>
+					{similarProductIds.length ? (
+						<SimilarProductsContainer>
+							<SimilarProductsListWrapper>
+								<FeedSectionHeader>
+									{strings.formatString(
 										strings.PP_HEADING_SIMILAR_PROD,
 										name,
 									)}
-								/>
+								</FeedSectionHeader>
+
 								<ProductCardList
 									productIds={similarProductIds}
 									showCityName={false}
@@ -646,10 +641,10 @@ class ProductPageElements extends ProductPageBase {
 									elementsToShow={4}
 									elementsToSlide={2}
 								/>
-							</div>
-						</div>
+							</SimilarProductsListWrapper>
+						</SimilarProductsContainer>
 					) : null}
-				</div>
+				</ProductPageWrapper>
 				<WishlistModal />
 				<Conditional if={variantId}>
 					<SelectedVariantBar
@@ -658,6 +653,7 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
+				<DownloadAppSection isMid={true} />
 			</div>
 		);
 	}

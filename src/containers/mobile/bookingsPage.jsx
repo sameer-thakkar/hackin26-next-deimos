@@ -88,9 +88,9 @@ class BookingsPageElements extends React.Component {
 
 		const items = getSortedOrderList(orderList, this.getActiveTab());
 
-		return items?.size > 0
+		return items?.length > 0
 			? items.map(item => {
-					const itineraryId = item?.get('id');
+					const itineraryId = item?.id;
 
 					if (!itineraryId) return null;
 
@@ -147,11 +147,11 @@ class BookingsPageElements extends React.Component {
 	};
 
 	hasOrders = () =>
-		getSortedOrderList(this.props.orderList, this.getActiveTab())?.size > 0;
+		getSortedOrderList(this.props.orderList, this.getActiveTab())?.length > 0;
 
 	render() {
 		const { orderList } = this.props;
-		const totalOrders = orderList?.get('total') || 0;
+		const totalOrders = orderList?.total || 0;
 
 		return (
 			<div className='bookings-page-wrapper'>

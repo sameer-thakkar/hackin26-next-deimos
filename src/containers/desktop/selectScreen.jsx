@@ -214,7 +214,7 @@ const SelectScreen = ({
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 		const { inventoryStructure, tours } = pricing;
-		const toursCount = tours?.size;
+		const toursCount = tours?.length;
 
 		if (
 			!selectedTourId &&
@@ -294,7 +294,7 @@ const SelectScreen = ({
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
 	const isSingleDate = isSingleDateProduct(inventoryStructure);
 	const hasSingleTour = isSingleTourProduct(inventoryStructure);
-	const firstTour = tours?.first();
+	const firstTour = tours?.[0];
 	const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 	const { validity } = product;
 	let isMultiTourSingleAvailability = false;
@@ -310,10 +310,10 @@ const SelectScreen = ({
 	const setDefaultTour = () => {
 		const { inventoryList, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
-		if (inventoryList.size > 0) {
-			const { tourId } = inventoryList.first();
-			const tour = tourMap.getIn([String(tourId), 0]);
-			const variantId = Number(tour?.get('variantId'));
+		if (inventoryList.length > 0) {
+			const { tourId } = inventoryList?.[0];
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = Number(tour?.variantId);
 			setBookingVariant({ id, variantId });
 			setBookingTour({ id, tourId: Number(tourId) });
 		}
@@ -376,7 +376,6 @@ const SelectScreen = ({
 	const closeDateChangeBanner = () => {
 		toggleDateChangeBanner(false);
 	};
-
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
@@ -483,7 +482,7 @@ const SelectScreen = ({
 					id={id}
 					selectedTourId={
 						isSingleDate || hasSingleTour
-							? firstTour?.get('id')
+							? firstTour?.id
 							: selectedTourId
 					}
 					selectedDate={selectedDate}
@@ -493,10 +492,10 @@ const SelectScreen = ({
 					onClick={() =>
 						onCheckoutClick(
 							isSingleDate || hasSingleTour
-								? firstTour.get('id')
+								? firstTour?.id
 								: selectedTourId,
 							isSingleDate || hasSingleTour
-								? firstTour.get('variantId')
+								? firstTour?.variantId
 								: selectedVariantId,
 							selectedTime,
 							selectedDate,

@@ -75,7 +75,7 @@ class TourItem extends React.Component {
 	getSchedule() {
 		// Todo: Rewrite this properly once the PRD is final
 		const { tour, inventory, inventoryStructure } = this.props;
-		if (!tour.size || !inventory.size) {
+		if (!tour.length || !inventory.length) {
 			return null;
 		}
 		const { startTime, endTime, duration } = getSchedule(tour, inventory);
@@ -152,8 +152,8 @@ class TourItem extends React.Component {
 		<div className='info-price-wrapper'>
 			<div className='info'>
 				<div className='name m-b-10'>
-					<span className='ff-b-500 fs-16 c-gray'>
-						{this.props.tour?.get('variantName')}
+					<span className='ff-b-600 fs-16 c-gray'>
+						{this.props.tour?.variantName}
 					</span>
 				</div>
 			</div>

@@ -77,16 +77,16 @@ class ReviewsPageElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.params.id;
-	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityCode = state?.city?.currentCityCode;
 	return {
 		id,
 		params: ownProps.params,
 		location: ownProps.location,
-		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
+		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
-		product: state.getIn(['productStore', 'byId', String(id)]),
-		reviews: getReviewsFromStore(state.getIn(['reviewStore']), id, ''),
+		product: state?.productStore?.byId?.[String(id)],
+		reviews: getReviewsFromStore(state?.reviewStore, id, ''),
 		user: getUser(state),
 		host: getHost(state),
 		booking: getBooking(state, id),
@@ -133,12 +133,12 @@ const getMetaScript = ({ store, params }) => {
 	const state = store.getState();
 	const product = getProduct(state, params.id);
 	const reviews = getReviewsFromStore(
-		state.getIn(['reviewStore']),
+		state?.reviewStore,
 		params.id,
 		'',
 	);
-	const currentCityCode = state.getIn(['city', 'currentCityCode']);
-	const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
+	const currentCityCode = state?.city?.currentCityCode;
+	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	if (!product || !currentCity || !reviews) {
 		return null;
 	}
@@ -166,7 +166,7 @@ const isNoIndex = ({ store, params }) =>
 	isNoIndexfromReviewUtils({
 		product: getProduct(store.getState(), params.id),
 		reviews: getReviewsFromStore(
-			store.getState().get('reviewStore'),
+			store.getState()?.reviewStore,
 			params.id,
 			'',
 		),

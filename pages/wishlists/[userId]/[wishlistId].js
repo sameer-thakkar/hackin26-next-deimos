@@ -1,19 +1,18 @@
 /* Node Dependencies */
 import React from 'react';
+
 /* Components/Containers */
 import WishlistPage from 'Containers/desktop/wishlistPage';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
+
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { changePage } from 'Actions/page';
 import { fetchUserWishlists } from 'Thunks/wishlist';
-import { wishlistStore } from 'Reducers/wishlist';
-import { userStore } from 'Reducers/user';
-import { productList } from 'Reducers/productList';
-import { productStore } from 'Reducers/product';
-import { injectReducers, withReducers } from 'Store/injectReducers';
+
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -29,8 +28,6 @@ WishlistPageElements.getInitialProps = async ({ store, req, query }) => {
 	const getCanonicalUrl = ({ params }) =>
 		`/wishlists/${params.userId}/${params.wishlistId}`;
 	const isNoIndex = () => true;
-
-	injectReducers(store, reducers);
 
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchCities());
@@ -48,11 +45,5 @@ WishlistPageElements.getInitialProps = async ({ store, req, query }) => {
 	};
 };
 
-const reducers = {
-	wishlistStore,
-	userStore,
-	productList,
-	productStore,
-};
 
-export default withReducers(WishlistPageElements, reducers);
+export default WishlistPageElements;

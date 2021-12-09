@@ -1,4 +1,3 @@
-import { fromJS } from 'immutable';
 import * as Sentry from '@sentry/nextjs';
 import { parseCookies } from 'nookies';
 import {
@@ -38,7 +37,6 @@ import {
 	getUser,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import CardDetails from 'Models/AMBooking/cardDetails';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -56,7 +54,7 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 	if (paymentInfo)
 		sendVariableToDataLayer({
 			name: 'cardCountry',
-			value: paymentInfo.get('country'),
+			value: paymentInfo?.country,
 		});
 	const performRedirect = json.redirect?.performRedirect;
 	if (performRedirect) {
@@ -140,16 +138,15 @@ const createBookWithToken = bookingRequest => (
 		name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
 		value: paymentToken.country,
 	});
-	const paymentInfo = new CardDetails(
-		fromJS({
+	const paymentInfo =
+		{
 			token: paymentToken.token,
 			country: paymentToken.country,
 			cardHolderName: paymentToken.cardHolderName,
 			cardFirst6: cardNumber.substr(0, 6),
 			cardFirst8: cardNumber.substr(0, 8),
 			cardLast4: cardNumber.substr(cardNumber.length - 4),
-		}),
-	);
+		};
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
@@ -230,7 +227,7 @@ const commonMakeBooking = (bookingRequest, callback) => (
 ) => {
 	const { id, booking } = bookingRequest;
 	if (
-		booking.getIn(['bookingResponse', 'status']) ===
+		booking?.bookingResponse?.status ===
 		BOOKING_STATUS.SUCCESSFUL
 	) {
 		return Promise.reject(new Error('Duplicate booking'));

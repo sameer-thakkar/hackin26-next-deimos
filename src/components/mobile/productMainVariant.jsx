@@ -34,7 +34,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 		requestFullScreen();
 	}
 
-	isSingleTour = () => this.props.pricing.get('tours').size === 1;
+	isSingleTour = () => this.props.pricing?.tours.length === 1;
 
 	render() {
 		const {
@@ -49,7 +49,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 		} = this.props;
 		const { cancellation } = product;
 		const isInstantlyConfirmable =
-			product.getIn(['descriptors', 0, 'code']) ===
+			product?.descriptors?.[0]?.code ===
 			DESCRIPTORS.INSTANT_CONFIRMATION;
 		const { selectedDate, selectedTime } = booking;
 		const { seatingChartUpload } = pricing;

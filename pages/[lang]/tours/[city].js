@@ -21,13 +21,8 @@ import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
-import { changePage } from 'Actions/page';
 import { fetchProductList } from 'Thunks/productList';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { reviewStore } from 'Reducers/review';
-import { injectReducers, withReducers } from 'Store/injectReducers';
+import { changePage } from 'Actions/page';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { changeCity } from 'Actions/city';
 
@@ -79,7 +74,6 @@ CategoryPage.getInitialProps = async ({
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, city } = query;
-	injectReducers(store, reducers);
 	const cityCode = getApiString(city);
 	const citiesMap = getCitiesMap(store.getState());
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
@@ -138,14 +132,6 @@ CategoryPage.getInitialProps = async ({
 	};
 };
 
-const reducers = {
-	banners,
-	productList,
-	similarProductStore,
-	productStore,
-	reviewStore,
-};
-
 export const config = { amp: 'hybrid' };
 
-export default withReducers(CategoryPage, reducers);
+export default CategoryPage;

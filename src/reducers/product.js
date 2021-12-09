@@ -1,31 +1,52 @@
-import { fromJS, List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
-import { combineUnique } from 'Utils/gen';
-import Product from 'Models/product';
-import ProductCard from 'Models/productCard';
-import { ProductStore } from 'Models/store/product';
+import { combineUnique, customMergeDeep } from 'Utils/gen';
 import { getDiscountedFuturesExpiryDate } from 'Utils/productUtils';
 
-const initialState = new ProductStore({
-	byId: fromJS({}),
-	byCardId: fromJS({}),
-	status: fromJS({ isFetching: { byId: {}, byIds: {} } }),
-});
+const initialState = {
+	byId: {},
+	byCardId: {},
+	status: { isFetching: { byId: {}, byIds: {} } },
+};
 
 const addProductCardsToState = (state, productCards) => {
 	const productCardsById = productCards.reduce((acc, p) => {
 		const { id } = p;
-		return acc.set(id.toString(), new ProductCard(fromJS(p)));
-	}, new Map({}));
-	return state
-		.setIn(['status', 'isFetching', 'byIds'], false)
-		.mergeIn(['byCardId'], productCardsById);
+		return {
+			...acc,
+			[id.toString()]: p,
+		};
+	}, {});
+	return {
+		...state,
+		byCardId: {
+			...state.byCardId,
+			...productCardsById,
+		},
+		status: {
+			...state['status'],
+			isFetching: {
+				...state['status']['isFetching'],
+				byIds: false,
+			},
+		},
+	};
 };
 
 export const productStore = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCTS: {
-			return state.setIn(['status', 'isFetching', 'byIds'], true);
+			return {
+				...state,
+
+				status: {
+					...state['status'],
+
+					isFetching: {
+						...state['status']['isFetching'],
+						byIds: true,
+					},
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_PRODUCTS: {
 			const { productCards } = action;
@@ -37,10 +58,19 @@ export const productStore = (state = initialState, action) => {
 			return addProductCardsToState(state, productCards);
 		}
 		case ActionTypes.REQUEST_PRODUCT: {
-			return state.mergeIn(
-				['status', 'isFetching', 'byId'],
-				new Map().set(String(action.id), true),
-			);
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byId: {
+							...state.status.isFetching.byId,
+							[String(action.id)]: true,
+						},
+					},
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
@@ -48,59 +78,70 @@ export const productStore = (state = initialState, action) => {
 			const discountedFuturesExpiryDate = getDiscountedFuturesExpiryDate(
 				variants,
 			);
-			const productMap = state.get('byId');
-			const productObj = fromJS({
+			const productMap = state?.byId;
+			const productObj = {
 				...productJson,
 				discountedFuturesExpiryDate,
-			});
-			return state
-				.set('byId', productMap.set(String(id), productObj))
-				.mergeIn(
-					['status', 'isFetching', 'byId'],
-					new Map().set(String(id), false),
-				);
+			};
+			return {
+				...state,
+				byId: { ...productMap, [String(id)]: productObj },
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byId: {
+							...state.status.isFetching.byId,
+							[String(id)]: false,
+						},
+					},
+				},
+			};
 		}
 		case ActionTypes.RESET_PRODUCT: {
 			const { id } = action.payload;
-			const product = new Product(
-				fromJS({
-					id: Number(id),
-				}),
-			);
-			return state.setIn(['byId', String(id)], product);
+			const product = {
+				id: Number(id),
+			};
+			return {
+				...state,
+
+				byId: {
+					...state['byId'],
+					[String(id)]: product,
+				},
+			};
 		}
 		default:
 			return state;
 	}
 };
 
-export const similarProductStore = (state = new Map({}), action) => {
+export const similarProductStore = (state = {}, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_SIMILAR_PRODUCTS: {
 			const { id } = action;
-			return state.mergeDeep(
-				new Map({}).set(
-					id,
-					new Map({
-						productIdList: new List([]),
-						isFetching: true,
-					}),
-				),
-			);
+			return customMergeDeep(state, {
+				...{},
+				[id]: {
+					productIdList: [],
+					isFetching: true,
+				},
+			});
 		}
 		case ActionTypes.RECEIVE_SIMILAR_PRODUCTS: {
 			const { id, productIdList } = action;
 			const finalProductIdList = combineUnique(
-				state.getIn([id, 'productIdList']),
+				state?.[id]?.productIdList,
 				productIdList,
 			);
-			return state.set(
-				id,
-				new Map({
+			return {
+				...state,
+				[id]: {
 					productIdList: finalProductIdList,
 					isFetching: false,
-				}),
-			);
+				},
+			};
 		}
 		default:
 			return state;

@@ -25,7 +25,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 		</div>
 	);
 	return (
-		<div className='cashback-eligible-wrapper'>
+	    <div className='cashback-eligible-wrapper'>
 			<div className='wallet-svg'>
 				<WalletColoredSvg />
 			</div>
@@ -35,7 +35,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 						<LSpan>
 							{strings.formatString(
 								strings.CNF_CASHBACK_CONGRATS,
-								getFirstName(user.get('name')),
+								getFirstName(user?.name),
 							)}
 						</LSpan>
 					</div>

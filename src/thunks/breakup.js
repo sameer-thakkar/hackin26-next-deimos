@@ -27,7 +27,7 @@ export const fetchBreakup = ({
 	pricing,
 	applyingPromo = true,
 }) => (dispatch, getState) => {
-	const promoCode = booking.getIn(['promoObject', 'promoCode']);
+	const promoCode = booking?.promoObject?.promoCode;
 	const { selectedVariantId } = booking;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 	dispatch(fetchingBreakup({ id, promoCode }));
@@ -85,7 +85,7 @@ export const fetchBreakup = ({
 };
 
 export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
-	const promoCode = booking.getIn(['promoObject', 'promoCode']);
+	const promoCode = booking?.promoObject?.promoCode;
 	dispatch(fetchingBreakup({ id, promoCode }));
 	const { selectedVariantId } = booking;
 	const bookingDetails = getSeatmapBookingDetails({

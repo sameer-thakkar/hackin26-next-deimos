@@ -7,36 +7,36 @@ import {
 } from 'Constants/constants';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 
-export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
+export const getCity = (citiesMap, cityCode) => citiesMap?.[cityCode];
 
 export const getCityUrl = ({ city, paramLang, withBase = false }) => {
-	const urlSlugs = city?.get('urlSlugs');
+	const urlSlugs = city?.urlSlugs;
 	const currentLang = paramLang
 		? paramLang?.toUpperCase()?.replace(/-/g, '_')
 		: 'EN';
-	return urlSlugs?.get(currentLang);
+	return urlSlugs?.[currentLang];
 };
 
 export const getCityPageHref = ({ city, paramLang }) => {
-	const cityCode = city?.get('cityCode').toLowerCase();
+	const cityCode = city?.cityCode.toLowerCase();
 	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
 };
 
 export const getDefaultCurrencyCode = city =>
 	city &&
-	city.hasIn(['country', 'currency', 'code']) &&
-	city.getIn(['country', 'currency', 'code']);
+	city?.country?.currency?.code &&
+	city?.country?.currency?.code;
 
-export const getPhoneNumber = city => city.get('phoneNumber');
+export const getPhoneNumber = city => city?.phoneNumber;
 
 export const getCityDisplayName = (citiesMap, cityCode) =>
-	citiesMap.getIn([cityCode, 'displayName']);
+	citiesMap?.[cityCode]?.displayName;
 
 export const getCityImage = (citiesMap, cityCode) =>
-	citiesMap.getIn([cityCode, 'imageURL']);
+	citiesMap?.[cityCode]?.imageURL;
 
 export const getCityCountryName = (citiesMap, cityCode) =>
-	cityCode ? citiesMap.getIn([cityCode, 'country', 'displayName']) : null;
+	cityCode ? citiesMap?.[cityCode]?.country?.displayName : null;
 
 export const getCitiesList = () => {
 	const url = `${getApiCDNBaseUrl({})}/api/v2/city/list`;
@@ -94,7 +94,7 @@ export const getRecentEntitiesFromLocalStore = () => {
 
 export const getDetailedCityData = (cityCodes, citiesMap) => {
 	if (!citiesMap) return;
-	return cityCodes.map(code => citiesMap.get(code));
+	return cityCodes.map(code => citiesMap?.[code]);
 };
 
 export const saveCityToLocalStorage = ({ key, value }) => {
@@ -112,7 +112,6 @@ export const saveCityToLocalStorage = ({ key, value }) => {
 export const getRecentCitiesFromLocalStore = noOfHits => {
 	if (isServer()) return;
 	const recentlyViewedCities = read(RECENTLY_VIEWED_CITIES_KEY);
-
 	if (!recentlyViewedCities) return;
 
 	const recentlyViewedCitiesArray = recentlyViewedCities
@@ -129,7 +128,7 @@ export const getCityUrlHref = ({ lang, cityCode }) =>
 	)}&lang=${lang}`;
 
 export const getCityUrlAsPath = ({ lang, urlSlugs }) =>
-	`${urlSlugs.get(getApiString(lang) || 'EN')}`;
+	`${urlSlugs?.[getApiString(lang) || 'EN']}`;
 
 export const getGlobalPageUrlHref = ({ lang }) =>
 	`${lang && lang !== 'en' ? '/[lang]/' : '/'}`;

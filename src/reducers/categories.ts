@@ -1,26 +1,25 @@
-// @ts-nocheck
-import { fromJS } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { CategoriesStoreType } from 'ReduxTypes/categories';
 
-const initialState: CategoriesStoreType = fromJS({
-	byCityCode: fromJS({}),
-	categories: fromJS({}),
-	subCategories: fromJS({}),
-	categoriesMap: fromJS({}),
-	status: fromJS({}),
-});
+const initialState: CategoriesStoreType = {
+	byCityCode: {},
+	categories: {},
+	subCategories: {},
+	categoriesMap: {},
+	status: {},
+};
 
 export const categoriesStore = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_CATEGORIES_AND_SUBCATEGORIES: {
 			const { cityCode } = action;
-			return state.mergeIn(
-				['status'],
-				fromJS({
+			return {
+				...state,
+				status: {
+					...state.status,
 					[cityCode]: true,
-				}),
-			);
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_CATEGORIES_AND_SUBCATEGORIES: {
 			const { cityCode, data } = action;
@@ -42,30 +41,33 @@ export const categoriesStore = (state = initialState, action) => {
 				});
 				categoryIdsByCityCode.push(id);
 			});
-			return state
-				.mergeIn(
-					['byCityCode'],
-					fromJS({
-						[cityCode]: categoryIdsByCityCode,
-					}),
-				)
-				.mergeIn(['subCategories'], fromJS({ ...subCategoriesInfo }))
-				.mergeIn(['subCategories'], fromJS({
-					[cityCode]: { ...subCategoriesInfo }
-				}))
-				.mergeIn(['categories'], fromJS({
-					[cityCode]:{ ...categories }
-				}))
-				.mergeIn(['categories'], fromJS({ ...categories }));
+			return {
+				...state,
+				byCityCode: {
+					...state.byCityCode,
+					[cityCode]: categoryIdsByCityCode,
+				},
+				subCategories: {
+					...state.subCategories,
+					...subCategoriesInfo,
+					[cityCode]: { ...subCategoriesInfo },
+				},
+				categories: {
+					...state.categories,
+					[cityCode]: { ...categories },
+					...categories,
+				},
+			};
 		}
 		case ActionTypes.RECEIVE_CATEGORY_FEED: {
 			const { categoryMap } = action;
-			return state.mergeIn(
-				['categoriesMap'],
-				fromJS({
+			return {
+				...state,
+				categoriesMap: {
+					...state.categoriesMap,
 					...categoryMap,
-				}),
-			);
+				},
+			};
 		}
 		default:
 			return state;

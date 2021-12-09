@@ -2,15 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { List, Map } from 'immutable';
 import { getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCard';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
 class CityCardListElements extends React.PureComponent {
 	static propTypes = {
-		cityCodes: PropTypes.instanceOf(List),
-		citiesMap: PropTypes.instanceOf(Map),
 		paramLang: PropTypes.string,
 		excludeCityCode: PropTypes.string,
 	};
@@ -19,7 +16,7 @@ class CityCardListElements extends React.PureComponent {
 		const { paramLang, cityCodes, excludeCityCode, citiesMap } = this.props;
 		const cityCards = cityCodes
 			.filter(cityCode => cityCode !== excludeCityCode)
-			.map(cityCode => citiesMap.get(cityCode))
+			.map(cityCode => citiesMap?.[cityCode])
 			.map((city, index) => (
 				<CityCard
 					city={city}

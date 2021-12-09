@@ -33,7 +33,8 @@ const BookingFlowInactivityBanner = ({
 	const duration = moment.duration(15, 'm');
 	const timerKey = `time-urgency-${tourGroupId}`;
 	const cookieKey = `${COOKIE.TIME_URGENCY_SHOWN}-${tourGroupId}`;
-	const isShown = cookies.get(cookieKey);
+
+	const isShown = cookies[cookieKey];
 
 	const variant = React.useMemo(() => {
 		if (!sandboxId || isCombo) return VARIANTS.HIDE_INACTIVITY_BANNER;

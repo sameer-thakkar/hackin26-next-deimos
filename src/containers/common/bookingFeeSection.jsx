@@ -102,19 +102,19 @@ const BookingFeeSection = ({ breakup, currency, pricing }) => {
 	const tourFeesList = breakupList?.map(tourBreakup => {
 		const { pricePayableBreakup, tourId } = tourBreakup;
 		const extraCharges = pricePayableBreakup?.find(
-			item => item.get('type') === 'EXTRA_CHARGES',
+			item => item?.type === 'EXTRA_CHARGES',
 		);
 		const tour = getTour(pricing, tourId);
 
 		return {
 			tourId,
 			extraCharges,
-			tourName: tour.get('variantName'),
+			tourName: tour?.variantName,
 		};
 	});
 
 	const totalFees = tourFeesList.reduce(
-		(acc, breakupItem) => acc + breakupItem.extraCharges.get('value'),
+		(acc, breakupItem) => acc + breakupItem.extraCharges?.value,
 		0,
 	);
 
@@ -181,7 +181,7 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const breakup = getBreakup(state, id);
 	const pricing = getPricing(state, id);
-	const currency = product.get('currency');
+	const currency = product?.currency;
 	return {
 		breakup,
 		currency,

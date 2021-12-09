@@ -1,4 +1,3 @@
-import { List, Map } from 'immutable';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { fetchProduct } from './product';
 import { fetchPricing } from './pricing';
@@ -70,6 +69,7 @@ const hydrateNonComboApplicationState = ({
 		secureId: piid,
 		totalCashback: cashbackProduct,
 	};
+	let selectionMap = {};
 	let selectedVariantId;
 	if (bookingId) {
 		const selectedBooking = bookings.find(
@@ -77,37 +77,32 @@ const hydrateNonComboApplicationState = ({
 		);
 		selectedVariantId = selectedBooking?.variantId;
 	}
-	let selectionMap = new Map({});
 	let groupSize = 0;
 	const groupData = guestNumbers.find(item => item.type === 'GROUP');
 	if (guestNumbers) {
 		if (groupData) {
 			groupSize = groupData.persons;
 		} else {
-			selectionMap = new Map(
-				guestNumbers.reduce(
-					(acc, item) => ({ ...acc, [item.type]: item.persons }),
-					{},
-				),
+			selectionMap = guestNumbers.reduce(
+				(acc, item) => ({ ...acc, [item.type]: item.persons }),
+				{},
 			);
 		}
 	}
 	const people = { selectionMap, groupSize };
 
-	let seatMapInfo = new List([]);
+	let seatMapInfo = [];
 	if (isSeatmap) {
-		seatMapInfo = new List(
-			seatmapDetails.map(
-				({ price, row, seatCode, seatNumber, section }) => ({
-					currency: clientCurrencySymbol,
-					id: `SE-${section}-${row}-${seatNumber}`,
-					price,
-					seatCode,
-					seatNumber,
-					seatRow: row,
-					seatSection: section,
-				}),
-			),
+		seatMapInfo = seatmapDetails.map(
+			({ price, row, seatCode, seatNumber, section }) => ({
+				currency: clientCurrencySymbol,
+				id: `SE-${section}-${row}-${seatNumber}`,
+				price,
+				seatCode,
+				seatNumber,
+				seatRow: row,
+				seatSection: section,
+			}),
 		);
 	}
 	const name = userDetails[0].find(
@@ -150,10 +145,7 @@ const hydrateNonComboApplicationState = ({
 		.then(() => {
 			dispatch(
 				changeCity({
-					cityCode: getProduct(getState(), id).getIn([
-						'city',
-						'code',
-					]),
+					cityCode: getProduct(getState(), id)?.city?.code,
 				}),
 			);
 			dispatch(changePage(PAGE_TYPE.BOOKING));
@@ -237,10 +229,7 @@ const hydrateComboApplicationState = ({
 		.then(() => {
 			dispatch(
 				changeCity({
-					cityCode: getProduct(getState(), id).getIn([
-						'city',
-						'code',
-					]),
+					cityCode: getProduct(getState(), id)?.city?.code,
 				}),
 			);
 			dispatch(changePage(PAGE_TYPE.BOOKING));
@@ -255,7 +244,7 @@ const hydrateComboApplicationState = ({
 					bookingUserFields: userDetails,
 				} = booking;
 				const pricing = getPricing(getState(), id);
-				let selectionMap = new Map({});
+				let selectionMap = {};
 				let groupSize = 0;
 				const groupData = guestNumbers.find(
 					item => item.type === 'GROUP',
@@ -264,14 +253,12 @@ const hydrateComboApplicationState = ({
 					if (groupData) {
 						groupSize = groupData.persons;
 					} else {
-						selectionMap = new Map(
-							guestNumbers.reduce(
-								(acc, item) => ({
-									...acc,
-									[item.type]: item.persons,
-								}),
-								{},
-							),
+						selectionMap = guestNumbers.reduce(
+							(acc, item) => ({
+								...acc,
+								[item.type]: item.persons,
+							}),
+							{},
 						);
 					}
 				}

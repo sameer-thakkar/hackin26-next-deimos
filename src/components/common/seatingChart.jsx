@@ -1,4 +1,5 @@
 import React from 'react';
+import groupBy from 'lodash.groupby';
 import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
@@ -25,7 +26,7 @@ export default class SeatingChart extends React.Component {
 	}
 
 	getRowData(items) {
-		if (items.size === 0) {
+		if (items.length === 0) {
 			return {
 				text: null,
 				maxContSeats: 0,
@@ -33,14 +34,11 @@ export default class SeatingChart extends React.Component {
 		}
 		const { beginIndex, maxCount } = getMaxSubarrayIncreasingByN(
 			1,
-			items.map(item => item.get('rowNumber')),
+			items.map(item => item?.rowNumber),
 		);
 
 		return {
-			text: `${items.getIn([beginIndex, 'code'])}-${items.getIn([
-				beginIndex + (maxCount - 1),
-				'code',
-			])}`,
+			text: `${items?.[beginIndex]?.code}-${items?.beginIndex + (maxCount - 1)?.code}`,
 			maxContSeats: maxCount,
 		};
 	}
@@ -71,10 +69,10 @@ export default class SeatingChart extends React.Component {
 	}
 
 	getPopupText(availableSeats) {
-		const groupsByRowName = availableSeats.groupBy(x => x.get('rowName'));
+		const groupsByRowName = groupBy(availableSeats, 'rowName');
 		const rowMap = [];
 		groupsByRowName.forEach(items => {
-			const rowName = items.getIn([0, 'rowName']);
+			const rowName = items?.[0]?.rowName;
 			const rowData = this.getRowData(items);
 			const mapValueData = {
 				text: rowData.text,
@@ -89,21 +87,21 @@ export default class SeatingChart extends React.Component {
 	getAllTimeSlotsText() {
 		const { seatmapData } = this.props;
 		const timingText = seatmapData
-			.take(1)
-			.map(item => formatTime(item.get('startTime')))
+			.slice(0, 1)
+			.map(item => formatTime(item?.startTime))
 			.join(', ');
 		return `Timing: ${timingText}`;
 	}
 
 	getAvailableSeats() {
 		const { seatmapData } = this.props;
-		if (seatmapData && seatmapData.size) {
+		if (seatmapData && seatmapData.length) {
 			const seatDetailsForFirstTimeSlot = seatmapData
-				.take(1)
+				.slice(0, 1)
 				.map((item, index) => (
 					<div className='outerDiv' key={index}>
 						<div className='seatNumber'>
-							{this.getPopupText(item.get('availableSeats'))}
+							{this.getPopupText(item?.availableSeats)}
 						</div>
 					</div>
 				));
@@ -179,7 +177,7 @@ export default class SeatingChart extends React.Component {
 						'class',
 						`${svgElement.className} selected`,
 					);
-					if (seatmapData.size) {
+					if (seatmapData.length) {
 						const svgStyle = svgElement.getBoundingClientRect();
 						const svgWidth = svgStyle.width / 2;
 						const svgHeight = svgStyle.height / 2;

@@ -259,7 +259,7 @@ class SeatmapSeatsColumn extends React.Component {
 					selectedSeat => selectedSeat.id === id,
 				);
 				return (
-					<SeatmapSeatDetails
+				    <SeatmapSeatDetails
 						id={id}
 						seat={seatNumber}
 						section={seatSection}
@@ -270,8 +270,8 @@ class SeatmapSeatsColumn extends React.Component {
 						color={color}
 						seatInvalidityDetails={
 							invalidBookableFromSelectedSeats &&
-							invalidBookableFromSelectedSeats.get(id)
-								? invalidBookableFromSelectedSeats.get(id)
+							invalidBookableFromSelectedSeats?.[id]
+								? invalidBookableFromSelectedSeats?.[id]
 								: null
 						}
 						netPrice={netPrice}

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -105,28 +104,6 @@ import {
 	RightArrowIconSvg,
 } from 'Assets/svg/product';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { productList } from 'Reducers/productList';
-import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { paymentCard } from 'Reducers/paymentCard';
-import { fetchingStatus } from 'Reducers/fetch';
-import {
-	orderDetails,
-	orderList,
-	orderStatusConfirmation,
-} from 'Reducers/order';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { ticketStore } from 'Reducers/ticket';
-import { pricingStore } from 'Reducers/pricing';
-import { slotsStore } from 'Reducers/slots';
-import { applePayStore } from 'Reducers/applePay';
-import { thunkErrorStore } from 'Reducers/thunkErrors';
-import { ugcUploads } from 'Reducers/ugcUploads';
-import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { withReducers } from 'Store/injectReducers';
 import { read, write } from 'Utils/localStoreUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -354,7 +331,6 @@ class ConfirmationPage extends React.Component {
 		fetchProductList: PropTypes.func,
 		setBookingStage: PropTypes.func,
 		fetchItineraryDetails: PropTypes.func,
-		trendingProductIds: PropTypes.instanceOf(List),
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
@@ -434,7 +410,7 @@ class ConfirmationPage extends React.Component {
 		);
 		if (
 			orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
-			!ticketMap?.size &&
+			!ticketMap?.length &&
 			!fetchedTickets &&
 			!isCityExcludedFromViewingTickets(currentCityCode)
 		) {
@@ -552,10 +528,9 @@ class ConfirmationPage extends React.Component {
 		if (tourGroupSize) {
 			return strings.formatString(strings.PPD_GROUP_SIZE, tourGroupSize);
 		}
-		return tourSelectionMap
-			?.entrySeq()
-			.toArray()
-			.filter(([_paxType, paxNum]) => Number(paxNum) > 0)
+		return Object.entries(tourSelectionMap)
+
+			?.filter(([_paxType, paxNum]) => Number(paxNum) > 0)
 			.map(([paxType, paxNum]) => {
 				const name =
 					(Number(paxNum) > 1
@@ -573,18 +548,16 @@ class ConfirmationPage extends React.Component {
 		const { variants } = product;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
-			comboSelections?.size > 1;
+			comboSelections?.length > 1;
 
 		if (!isCombo) return null;
 
-		const tourIds = comboSelections.keySeq().toArray();
+		const tourIds = Object.keys(comboSelections);
 		const variant = variants.find(variant =>
-			variant
-				.get('tours')
-				?.some(tour => tourIds.includes(String(tour.get('id')))),
+			variant?.tours?.some(tour => tourIds.includes(String(tour?.id))),
 		);
 
-		return variant?.get('tours').map(tour => {
+		return variant?.tours.map(tour => {
 			const { id } = tour;
 			const selectionState = getTourSelectionState(booking, id);
 
@@ -595,7 +568,7 @@ class ConfirmationPage extends React.Component {
 				tourSelectionMap,
 				tourGroupSize,
 			} = selectionState;
-			const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
+			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 
 			return (
 				<TourSegment key={id}>
@@ -642,7 +615,7 @@ class ConfirmationPage extends React.Component {
 		const { uiOrderId } = bookingResponse;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
-			comboSelections?.size > 1;
+			comboSelections?.length > 1;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
@@ -855,10 +828,10 @@ class ConfirmationPage extends React.Component {
 			selectedVariantId,
 			comboSelections,
 		} = booking;
-		const emailIndex = userFields
-			.get(0)
-			.findIndex(field => field.get('name') === FIELD_NAME.EMAIL);
-		const email = userFields.getIn([0, emailIndex, 'value']);
+		const emailIndex = userFields?.[0].findIndex(
+			field => field?.name === FIELD_NAME.EMAIL,
+		);
+		const email = userFields?.[0]?.[emailIndex]?.value;
 		const {
 			id: itineraryId,
 			freeTourInfo,
@@ -868,10 +841,10 @@ class ConfirmationPage extends React.Component {
 		const shareUrl = `${getBaseUrl()}/${getApiString(lang)}/e-${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isBroadwayProduct = isBroadwayBTTFProduct(id);
-		const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
+		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
-			comboSelections?.size > 1;
+			comboSelections?.length > 1;
 
 		if (showNonExperiencesConfirmationPage(productTags)) {
 			if (user) {
@@ -898,7 +871,7 @@ class ConfirmationPage extends React.Component {
 			);
 		}
 
-		const productImage = productImages.toJS()[0].url;
+		const productImage = productImages[0].url;
 		const imageUrl = getImgixImageUrl(productImage);
 
 		return (
@@ -969,7 +942,7 @@ class ConfirmationPage extends React.Component {
 						/>
 					</div>
 				</Conditional>
-				{freeTourInfo?.get('id') ? (
+				{freeTourInfo?.id ? (
 					<FreeTourSection
 						freeTourInfo={freeTourInfo}
 						currentCity={currentCity}
@@ -1078,38 +1051,8 @@ class ConfirmationPage extends React.Component {
 	}
 }
 
-const reducers = {
-	productStore,
-	productList,
-	bookings,
-	paymentCard,
-	seatSVGs,
-	fetchingStatus,
-	similarProductStore,
-	orderList,
-	orderDetails,
-	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
-	ticketStore,
-	pricingStore,
-	slotsStore,
-	applePayStore,
-	checkoutExtraInformation,
-	thunkErrorStore,
-	ugcUploads,
-	userGeoLocation,
-	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
-};
-
-const ConfirmationScreen = withReducers(
-	withCookies(
-		withRouter(
-			connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage),
-		),
-	),
-	reducers,
+const ConfirmationScreen = withCookies(
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
 );
 
 export default ConfirmationScreen;

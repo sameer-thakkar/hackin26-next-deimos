@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
-import { List } from 'immutable';
 import { notFound } from 'Server/errors';
 import { QUERY_PARAM, REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
 import { fetchProductList } from 'Thunks/productList';
@@ -39,8 +38,6 @@ class ReferralPageElements extends React.PureComponent {
 		updateUserDetails: PropTypes.func,
 		cityStore: PropTypes.object,
 		citiesMap: PropTypes.object,
-		productIds: PropTypes.instanceOf(List),
-		topCategories: PropTypes.instanceOf(List),
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 	};
@@ -90,7 +87,7 @@ class ReferralPageElements extends React.PureComponent {
 					success,
 					name: '', // Disabling name like in old flow
 				};
-				const referrer = referralStore.getIn(['byToken', token]);
+				const referrer = referralStore?.byToken?.[token];
 				const { signupReferralCredits, localSymbol } = referrer;
 				if (success) {
 					write(REFERRAL_LOGIN, {
@@ -102,7 +99,7 @@ class ReferralPageElements extends React.PureComponent {
 					write(REFERRAL_LOGIN, {
 						...obj,
 						offerMoney: signupReferralCredits,
-						getMoney: referrer.get('bookingReferralCredits'),
+						getMoney: referrer?.bookingReferralCredits,
 						localSymbol,
 					});
 				}
@@ -122,18 +119,14 @@ class ReferralPageElements extends React.PureComponent {
 	getRenderVariables = () => {
 		const { cityStore, token, referralStore } = this.props;
 		const { appDownloadLink } = this.state;
-		const referrer = referralStore.getIn(['byToken', token]);
-		const currency = cityStore.getIn([
-			'currencyByCode',
-			referrer.get('currencyCode'),
-		]);
-		const firstName = getFirstName(referrer.get('name'));
-		const referrerImage = referrer.get('imageUrl');
-		const credit =
-			currency.get('localSymbol') + referrer.get('signupReferralCredits');
+		const referrer = referralStore?.byToken?.[token];
+		const currency =
+			cityStore?.currencyByCode?.currencyByCode?.[referrer?.currencyCode];
+		const firstName = getFirstName(referrer?.name);
+		const referrerImage = referrer?.imageUrl;
+		const credit = currency?.localSymbol + referrer?.signupReferralCredits;
 		const inviteCredit =
-			currency.get('localSymbol') +
-			referrer.get('bookingReferralCredits');
+			currency?.localSymbol + referrer?.bookingReferralCredits;
 		const isCashback = token.toLowerCase().indexOf('cashback') !== -1;
 		const primaryBannerImgUrl = getImgixCompressedImageUrl(
 			'https://cdn-s3-open.headout.com/referral/bg1-min.jpg',
@@ -162,11 +155,11 @@ const mapStateToProps = (state, ownProps) => {
 	const citiesMap = getCitiesMap(state);
 	const productIds = getProductIdListFromState(state, SORT_TYPE.POPULARITY);
 	return {
-		cityStore: state.get('cityStore'),
+		cityStore: state?.cityStore,
 		citiesMap,
 		user: getUser(state),
 		productIds,
-		referralStore: state.get('referralStore'),
+		referralStore: state?.referralStore,
 		token: ownProps.params.token,
 		location,
 	};

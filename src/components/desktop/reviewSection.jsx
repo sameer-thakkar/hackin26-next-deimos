@@ -1,5 +1,4 @@
 import React from 'react';
-import { OrderedMap } from 'immutable';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
@@ -29,8 +28,8 @@ export default class ReviewSection extends React.PureComponent {
 	onShowMoreClick = () => {
 		const count =
 			this.state.showCount + this.state.paginationStep >
-			this.props.userReviews.size
-				? this.props.userReviews.size
+			this.props.userReviews.length
+				? this.props.userReviews.length
 				: this.state.showCount + this.state.paginationStep;
 		this.setState({ showCount: count });
 	};
@@ -48,17 +47,21 @@ export default class ReviewSection extends React.PureComponent {
 		const { ratingsCount, ratingsSplit, averageRating } = reviewsDetails;
 
 		const ratingBarComps = [];
-
-		new OrderedMap()
-			.set('5', 0)
-			.set('4', 0)
-			.set('3', 0)
-			.set('2', 0)
-			.set('1', 0)
-			.merge(ratingsSplit)
-			.forEach((countStr, ratingStr) => {
+		const ratingData = {
+			...{
+				'5': 0,
+				'4': 0,
+				'3': 0,
+				'2': 0,
+				'1': 0,
+			},
+			...ratingsSplit,
+		};
+		Object.keys(ratingData)
+			.reverse()
+			.forEach(ratingStr => {
 				const rating = Number(ratingStr);
-				const count = Number(countStr);
+				const count = Number(ratingData[ratingStr]);
 
 				if (rating === 0) {
 					return;
@@ -77,10 +80,10 @@ export default class ReviewSection extends React.PureComponent {
 		const reviewSectionComps = this.getProcessedReviews(
 			this.state.showCount,
 		).map((userReview, index) => (
-			<ReviewElement {...userReview.toJS()} key={index} />
+			<ReviewElement {...userReview} key={index} />
 		));
 		const totalReviews =
-			this.props.totalReviews || this.props.userReviews.size;
+			this.props.totalReviews || this.props.userReviews.length;
 		const reviewsPageUrl = getReviewsPageUrl({
 			product,
 			paramLang: params.lang,

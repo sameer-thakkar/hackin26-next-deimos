@@ -48,7 +48,7 @@ class LanguageSelectorElements extends React.PureComponent {
 
 	getAllLanguages() {
 		const { languageMap, paramLang, languageCode } = this.props;
-		return languageMap.valueSeq().map(language => {
+		return languageMap.map(language => {
 			const { code, displayName } = language;
 			const url = this.getLanguageUrl(paramLang, code);
 			if (code === languageCode) return null;
@@ -72,7 +72,7 @@ class LanguageSelectorElements extends React.PureComponent {
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap.get(getApiString(code));
+			return urlSlugsLanguageMap?.[getApiString(code)];
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
@@ -89,9 +89,9 @@ class LanguageSelectorElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
-	const languageMap = state.getIn(['languageStore', 'languages']);
+	const languageMap = state?.languageStore?.languages;
 	const pageData = getPageDataFromLocation(state, location);
-	const urlSlugsLanguageMap = pageData && pageData.get('urlSlugs');
+	const urlSlugsLanguageMap = pageData && pageData?.urlSlugs;
 
 	return {
 		urlSlugsLanguageMap,

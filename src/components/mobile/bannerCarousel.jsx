@@ -107,7 +107,7 @@ const BannerCarouselSection = ({
 	};
 
 	const createPagination = () => {
-		const size = banners.size;
+		const size = banners.length;
 		if (size <= 1) {
 			return '';
 		}
@@ -132,7 +132,7 @@ const BannerCarouselSection = ({
 		return banners.map((banner, i) => (
 			<Image
 				key={i}
-				url={banner.get('imageUrl')}
+				url={banner?.imageUrl}
 				width={400}
 				height={250}
 				role='presentation'
@@ -164,11 +164,11 @@ const BannerCarouselSection = ({
 		);
 	}
 
-	if (banners.size === 1) {
+	if (banners.length === 1) {
 		return (
 			<SliderWrapper isSingleBanner={true}>
 				<BannerComp
-					banner={banners.first()}
+					banner={banners?.[0]}
 					renderImage={true}
 					pageType={pageType}
 					isMobile={isMobile}
@@ -178,7 +178,7 @@ const BannerCarouselSection = ({
 	}
 
 	return (
-		<SliderWrapper noOfSlides={banners.size}>
+		<SliderWrapper noOfSlides={banners.length}>
 			<Conditional if={amp}>
 				<amp-carousel
 					width='400'
