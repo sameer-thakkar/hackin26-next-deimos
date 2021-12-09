@@ -369,7 +369,6 @@ class HeaderElements extends React.Component {
 			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
-			doesCurrentRouteIncludeString('save', location) ||
 			doesCurrentRouteIncludeString(
 				'global-travel-reopening-tracker',
 				location,
@@ -455,8 +454,8 @@ class HeaderElements extends React.Component {
 			currenciesMap?.[currency]?.localSymbol || '$';
 		const languageText =
 			languageMap
-				.find(({ code }) => code === languageCode)?.code
-				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
+				.find(({ code }) => code === languageCode)
+				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		return (
 			<MobileHeader
 				currentPage={currentPage}
