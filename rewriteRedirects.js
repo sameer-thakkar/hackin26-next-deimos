@@ -88,20 +88,6 @@ const internalRewrites = [
 		source: '/post-covid19-travelling-to-:country/',
 		destination: '/post-covid-attraction-tracker/:country',
 	},
-
-	// Locally seatmap
-	{
-		source: '/seatmap/:path*(/)?',
-		destination: 'https://www.headout.com/seatmap/:path*',
-	},
-	{
-		source: '/assets/css/seatmap/:path*(/)?',
-		destination: 'https://www.headout.com/assets/css/seatmap/:path*',
-	},
-	{
-		source: '/assets/js/seatmap/:path*(/)?',
-		destination: 'https://www.headout.com/assets/js/seatmap/:path*',
-	},
 ];
 
 const externalRewrites = [
