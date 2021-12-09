@@ -16,6 +16,7 @@ import { truncateToWord } from 'Utils/stringUtils';
 import { getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
+import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -72,6 +73,16 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		/>
 	);
 
+	sendAnalyticsEvent = type => {
+		const { id } = this.props;
+
+		trackEvent({
+			'Tour Group ID': Number(id),
+			eventName: 'Navbar Links Clicked',
+			Type: type,
+		});
+	};
+
 	render() {
 		const {
 			productName,
@@ -119,6 +130,9 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 					) : (
 						<a
 							href={`${productLink}?${productLinkSearchParams.toString()}`}
+							onClick={() =>
+								this.sendAnalyticsEvent('Product Page')
+							}
 						>
 							<Text
 								color={colors.GREY_DS.G3}
@@ -135,7 +149,10 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 					{this.getChevronIcon()}
 				</ContainerItem>
 				<ContainerItem>
-					<a href={`/book/${id}/?${ticketsSearchParams.toString()}`}>
+					<a
+						href={`/book/${id}/?${ticketsSearchParams.toString()}`}
+						onClick={() => this.sendAnalyticsEvent('Select Page')}
+					>
 						<Text
 							color={colors.GREY_DS.G3}
 							tailwind={'cursor-pointer hover:underline'}

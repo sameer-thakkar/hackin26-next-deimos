@@ -158,6 +158,7 @@ export class ProductMainCheckout extends React.Component {
 			pricing,
 			paymentMethodsInfo,
 			booking: { selectedVariantId },
+			product: { id },
 		} = this.props;
 		const { paymentMethod } = this.state;
 		this.flowType = getFlowType(pricing);
@@ -189,6 +190,12 @@ export class ProductMainCheckout extends React.Component {
 				this.setState({ exitSurveyVisible: true });
 				markSurveyShown(SURVEY.CHECKOUT_EXIT);
 			}
+
+			// in case of back button clicked, track the event
+			trackEvent({
+				eventName: 'Back Button Clicked On Checkout Page',
+				'Tour Group ID': Number(id),
+			});
 		});
 	}
 

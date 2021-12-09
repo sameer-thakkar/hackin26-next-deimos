@@ -93,6 +93,7 @@ import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
+import { trackEvent } from 'Utils/analytics';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
 import {
 	getBooking,
@@ -338,6 +339,18 @@ class BookingCardCheckout extends React.Component {
 			this.props.pricing,
 		);
 
+	sendAnalyticsEvent = type => {
+		const {
+			product: { id },
+		} = this.props;
+
+		trackEvent({
+			'Tour Group ID': Number(id),
+			eventName: 'Itinerary Card Edit Button Clicked',
+			Type: type,
+		});
+	};
+
 	getBookingCardInfo = () => {
 		const { product, booking, pricing, lang = 'en' } = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
@@ -523,7 +536,12 @@ class BookingCardCheckout extends React.Component {
 							as={dateEditURL}
 							href={dateEditRoute}
 						>
-							<EditLink className='edit-text block'>
+							<EditLink
+								className='edit-text block'
+								onClick={() =>
+									this.sendAnalyticsEvent('Datetime')
+								}
+							>
 								{strings.CMN_EDIT}
 							</EditLink>
 						</Link>
@@ -622,6 +640,7 @@ class BookingCardCheckout extends React.Component {
 		const { id, changeTourId, changeVariantId } = this.props;
 		changeTourId({ id, tourId: null });
 		changeVariantId({ id, variantId: null });
+		this.sendAnalyticsEvent('Tour');
 	};
 
 	renderRatingInfo = () => {
@@ -1217,6 +1236,7 @@ class BookingCardCheckout extends React.Component {
 			stage: BOOKING_FLOW_STAGE.SELECT,
 		});
 		Router.push(calculatedPagesRoute, calculatedRoute);
+		this.sendAnalyticsEvent('Combo Product');
 	};
 
 	getTourBreakupSection = (tourId, index) => {
