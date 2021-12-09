@@ -1841,6 +1841,7 @@ export const IT = {
 	UNAVAILABLE_ON_DATE: 'Non disponibile in questa data',
 	SELECT_TICKET: 'Seleziona il biglietto',
 	PROCEED_TO_PAYMENT: 'Procedi al pagamento',
+	HERE: 'Qui',
 	SELECT_TICKET_TYPE: 'Seleziona il tuo tipo di biglietto',
 	ITINERARY_ID: 'Codice itinerario',
 	SELECT_PREFERRED_DATE: 'Seleziona la data preferita',

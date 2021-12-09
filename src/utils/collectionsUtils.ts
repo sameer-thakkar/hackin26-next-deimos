@@ -39,6 +39,7 @@ import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	COLLECTION_PAGE_SECTIONS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -319,14 +320,12 @@ export const getQueryParamsFromPath = queryString => {
 	return query;
 };
 export const isOldQueryParameter = query => {
-	let returnValue = false;
-	Object.keys(query).every(key => {
-		if (!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)) {
-			returnValue = true;
-			return false;
-		} else return true;
-	});
-	return returnValue;
+	const newQueryParamsList = [
+		...CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+		QUERY_PARAM.AMP,
+	];
+
+	return Object.keys(query).some(key => !newQueryParamsList.includes(key));
 };
 
 export const isNoIndex = ({

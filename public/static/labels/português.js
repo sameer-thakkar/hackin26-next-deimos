@@ -1918,6 +1918,7 @@ export const PT = {
 	UNAVAILABLE_ON_DATE: 'Indisponível nesta data.',
 	SELECT_TICKET: 'Selecionar ingresso',
 	PROCEED_TO_PAYMENT: 'Pagar',
+	HERE: 'Aqui',
 	ITINERARY_ID: 'Número do itinerário',
 	SELECT_TICKET_TYPE: 'Selecione o tipo de ingresso',
 	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',

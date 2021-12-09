@@ -1294,6 +1294,7 @@ export const QUERY_PARAM = {
 	OPEN_CATEGORIES_TRAY: 'categorySelectionTray',
 	EDIT_VARIANT_ID: 'editVariantId',
 	CREDIT_CASHBACK: 'creditCashback',
+	AMP: 'amp',
 };
 
 export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];

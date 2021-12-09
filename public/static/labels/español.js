@@ -1972,6 +1972,7 @@ export const ES = {
 	UNAVAILABLE_ON_DATE: 'No disponible en esta fecha',
 	SELECT_TICKET: 'Selecciona tu entrada',
 	PROCEED_TO_PAYMENT: 'Pagar',
+	HERE: 'Aquí',
 	SELECT_TICKET_TYPE: 'Selecciona el tipo de entrada',
 	ITINERARY_ID: 'Número de itinerario',
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',

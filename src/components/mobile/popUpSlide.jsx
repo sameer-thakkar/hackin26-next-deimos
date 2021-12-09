@@ -6,6 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import { CancelSvg } from 'Assets/svg/product';
 import Conditional from 'Components/common/conditional';
+import withAmp from 'HOC/withAmp';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -106,12 +107,16 @@ class PopUpSlide extends React.Component {
 			isFiltersModal,
 			isSelectorModal,
 			ContainerClassName,
+			amp: isAmp,
 		} = this.props;
 		const contentClassName = classNames({
 			'core-popup-slide-body': true,
 			'modal-categories-selection': isCategoriesModal,
 			'modal-filters-selection': isFiltersModal,
 		});
+
+		if (isAmp) return null;
+
 		return (
 			<CorePopupSlideStyled
 				isSelectorModal
@@ -165,4 +170,4 @@ PopUpSlide.propTypes = {
 	isSelectorModal: PropTypes.bool,
 };
 
-export default PopUpSlide;
+export default withAmp(PopUpSlide);

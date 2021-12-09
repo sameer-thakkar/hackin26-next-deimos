@@ -1918,6 +1918,7 @@ export const NL = {
 	UNAVAILABLE_ON_DATE: 'Niet beschikbaar op deze datum',
 	SELECT_TICKET: 'Kies ticket',
 	PROCEED_TO_PAYMENT: 'Ga verder naar betalen',
+	HERE: 'Hier',
 	SELECT_TICKET_TYPE: 'Selecteer je type ticket',
 	ITINERARY_ID: 'Code reisroute',
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',

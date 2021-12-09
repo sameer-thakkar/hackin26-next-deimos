@@ -1885,6 +1885,7 @@ export const DE = {
 	UNAVAILABLE_ON_DATE: 'An diesem Datum nicht verfügbar.',
 	SELECT_TICKET: 'Ticket wählen',
 	PROCEED_TO_PAYMENT: 'Zur Kasse',
+	HERE: 'Hier',
 	SELECT_TICKET_TYPE: 'Wählen Sie die Ticketvariante aus',
 	ITINERARY_ID: 'Reiseroutennummer',
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
