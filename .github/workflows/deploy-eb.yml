@@ -27,14 +27,11 @@ jobs:
           # Why this? No idea ¯_(ツ)_/¯
           # Refer - https://github.community/t/how-to-install-private-github-repository-via-npm-through-git-https-github-actions-workflow-ci/124302
           persist-credentials: false
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
       - name: Cache node modules + NEXT cache
         uses: actions/cache@v2
         with:
           path: |
-            ${{ steps.yarn-cache-dir-path.outputs.dir }}
+            '**/node_modules'
             ./.next/cache
           key: ${{ runner.os }}-build-npm-${{ hashFiles('**/yarn.lock') }}
           restore-keys: |
