@@ -69,6 +69,8 @@ const Header = styled.div`
 	top: 0;
 	z-index: 1;
 	background: ${colors.WHITE};
+	border-top-left-radius: 2rem;
+	border-top-right-radius: 2rem;
 `;
 
 const SlideUpPopup = ({ heading, children, isFullWidthSlider, onClose }) => {

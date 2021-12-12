@@ -60,7 +60,7 @@ class SmartLook extends React.Component {
 		if (isBot || cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC) {
 			return;
 		}
-		const updatedHsid = hsid || cookies?.[COOKIE]?.SANDBOX_ID;
+		const updatedHsid = hsid || cookies?.[COOKIE.SANDBOX_ID];
 		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
 		if (updatedHsid) {
 			this.abTestingVariant =

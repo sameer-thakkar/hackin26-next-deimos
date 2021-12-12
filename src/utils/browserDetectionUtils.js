@@ -3,7 +3,7 @@ import { COOKIE } from 'Constants/constants';
 
 export const checkIfIE = cookies => {
 	if (isServer()) {
-		const ua = cookies?.[COOKIE]?.['USER_AGENT'];
+		const ua = cookies?.[COOKIE.USER_AGENT];
 		if (ua) {
 			const is_ie =
 				ua.indexOf('MSIE ') > -1 || ua.indexOf('Trident/') > -1;

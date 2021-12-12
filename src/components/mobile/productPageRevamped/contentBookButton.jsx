@@ -21,7 +21,6 @@ import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
-import PageLoader from 'Components/common/pageLoader';
 
 const BookNowButton = styled.div`
 	background: ${colors.PURPS};
@@ -63,10 +62,6 @@ class ContentBookButtonElements extends React.Component {
 		amp: PropTypes.bool,
 	};
 
-	state = {
-		setLoaderView: false,
-	};
-
 	isProductAvailable = () => {
 		const {
 			product: { listingPrice },
@@ -97,9 +92,8 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	routeToBookingFlow = () => {
-		this.setState({
-			setLoaderView: true,
-		});
+		const { setLoaderView } = this.props;
+		setLoaderView(true);
 		const {
 			product,
 			params: { lang },
@@ -144,14 +138,12 @@ class ContentBookButtonElements extends React.Component {
 			params: { lang },
 			amp,
 		} = this.props;
-		const { setLoaderView } = this.state;
 		const isProductAvailable = this.isProductAvailable();
 
 		const bookingFlowAmpUrl = `${getBookingFlowUrl({
 			id,
 			lang,
 		})}`;
-		if (setLoaderView) return <PageLoader />;
 		return isProductAvailable ? (
 			<div className='block' onClick={amp ? null : this.handleCTAClick}>
 				<a

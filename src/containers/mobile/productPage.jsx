@@ -284,6 +284,7 @@ class ProductPageElements extends ProductPageBase {
 		showPushNotification: false,
 		openNextStepModal: false,
 		nextStepCTAClicked: false,
+		showLoaderView: false,
 	};
 
 	componentDidMount() {
@@ -351,6 +352,12 @@ class ProductPageElements extends ProductPageBase {
 			imageHtml: '',
 			alt: image?.alt,
 		}));
+	};
+
+	setLoaderView = val => {
+		this.setState({
+			showLoaderView: val,
+		});
 	};
 
 	setOverlay = (header, body, footer, headerClass = '') => {
@@ -610,8 +617,9 @@ class ProductPageElements extends ProductPageBase {
 			overlayHeader,
 			overlayBody,
 			overlayFooter,
+			showLoaderView,
 		} = this.state;
-		if (!product || !reviews) {
+		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
 		}
 		const {
@@ -838,6 +846,7 @@ class ProductPageElements extends ProductPageBase {
 						handleNextStepModalClick={() =>
 							this.handleNextStepModalClick(true)
 						}
+						setLoaderView={this.setLoaderView}
 						scrollToVariantSection={this.scrollToVariantSection}
 					/>
 				</BookNowCTA>

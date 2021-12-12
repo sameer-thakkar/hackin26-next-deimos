@@ -65,7 +65,7 @@ class ProfilePageElements extends React.Component {
 	componentDidMount() {
 		const { onMountDispatch, currentCityCode, cookies } = this.props;
 		onMountDispatch({ cityCode: currentCityCode, cookies });
-		if (cookies?.[COOKIE]?.['IS_SIGNED_IN']) {
+		if (cookies?.[COOKIE.IS_SIGNED_IN]) {
 			trackPageView({
 				pageType: PAGE_TYPE.ACCOUNT,
 			});

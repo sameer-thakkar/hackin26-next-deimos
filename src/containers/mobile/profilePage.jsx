@@ -352,7 +352,7 @@ class ProfilePageElements extends React.Component {
 	getUserFirstName = name => name.split(' ')[0];
 
 	getLoginSection(user, cookies) {
-		const isSignedInCookie = cookies?.[COOKIE]?.['IS_SIGNED_IN'];
+		const isSignedInCookie = cookies?.[COOKIE.IS_SIGNED_IN];
 		if (user) {
 			return this.getLoggedInContent();
 		}
@@ -682,7 +682,7 @@ class ProfilePageElements extends React.Component {
 	getChangeLanguage = () => {
 		const { languages, languageCode } = this.props;
 		return (
-		    <div
+			<div
 				className='profile-page-item'
 				onClick={this.changeLanguageOnClick}
 			>
@@ -692,8 +692,11 @@ class ProfilePageElements extends React.Component {
 				<Conditional if={languages}>
 					<div className='right-side'>
 						<span>
-							{languages
-								.find(({ code }) => code === languageCode)?.displayName}
+							{
+								languages.find(
+									({ code }) => code === languageCode,
+								)?.displayName
+							}
 						</span>
 						<RightNoTailArrow className='down-arrow' />
 					</div>

@@ -25,7 +25,7 @@ import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
 
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
-// import SafeFlag from 'Components/common/safeFlag';
+import PageLoader from 'Components/common/pageLoader';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -261,6 +261,10 @@ const Descriptor = styled.div`
 `;
 
 class ProductCardComponentElements extends React.Component {
+	state = {
+		showLoaderView: false,
+	};
+
 	handleClick = e => {
 		e.stopPropagation();
 		e.preventDefault();
@@ -277,6 +281,9 @@ class ProductCardComponentElements extends React.Component {
 
 		if (!PlatformUtils.isDesktop()) {
 			// Do not open a new tab if on mobile
+			this.setState({
+				showLoaderView: true,
+			});
 			this.props.router.push(clickUrl);
 		} else {
 			window.open(clickUrl, '_blank');
@@ -302,6 +309,10 @@ class ProductCardComponentElements extends React.Component {
 	};
 
 	render() {
+		const { showLoaderView } = this.state;
+		if (showLoaderView) {
+			return <PageLoader />;
+		}
 		const {
 			city,
 			productCard,
@@ -389,12 +400,10 @@ class ProductCardComponentElements extends React.Component {
 				>
 					<RenderOneOf
 						positionalConditions={[
-							// isSafetyDetailsExists(allTags),
 							isDigitalExperienceProductCard && duration,
 							hasFreeCancellation,
 						]}
 					>
-						{/*<SafeFlag isProductCard />*/}
 						<FloatingRibbon
 							string={duration}
 							iconSymbolID={'timer-clock'}

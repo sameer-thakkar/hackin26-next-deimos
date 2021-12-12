@@ -57,7 +57,7 @@ class CreditsSectionElements extends React.Component {
 
 	handleUserFlow = () => {
 		const { cookies, user, isFetchingUserInfo } = this.props;
-		const isUserSignedIn = cookies?.[COOKIE]?.['IS_SIGNED_IN'];
+		const isUserSignedIn = cookies?.[COOKIE.IS_SIGNED_IN];
 		if (!isUserSignedIn) {
 			Router.replace('/');
 		} else if (!user && !isFetchingUserInfo) {

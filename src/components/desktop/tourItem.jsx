@@ -65,9 +65,11 @@ const Button = styled.button`
 	grid-auto-flow: column;
 	justify-content: center;
 	align-items: center;
-	&:hover {
-		background-color: ${colors.PURPS_LEVEL_10};
-		color: ${colors.PURPS};
+	@media (min-width: 768px) {
+		&:hover {
+			background-color: ${colors.PURPS_LEVEL_10};
+			color: ${colors.PURPS};
+		}
 	}
 	&:disabled {
 		background-color: ${colors.GREY_DS.G7};

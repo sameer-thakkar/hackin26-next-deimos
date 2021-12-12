@@ -2,7 +2,7 @@ import {
 	CITIES,
 	COOKIE,
 	NYC_CONCIERGE_SUPPORT_PHONE_NUMBER,
-	UserProfileTypes
+	UserProfileTypes,
 } from 'Constants/constants';
 import { getPeopleDescription, getTimeSlot } from './bookingUtils';
 import { format, formatTime } from './dateUtils';
@@ -10,7 +10,8 @@ import { getTour } from './pricingUtils';
 
 export const isAffiliate = cookies =>
 	cookies &&
-	cookies?.[COOKIE]?.["USER_PROFILE_TYPE"] === UserProfileTypes.DISTRIBUTION_PARTNER;
+	cookies?.[COOKIE.USER_PROFILE_TYPE] ===
+		UserProfileTypes.DISTRIBUTION_PARTNER;
 
 /**
  * @param pricing
