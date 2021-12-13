@@ -88,19 +88,9 @@ const CustomTourFields = ({
 
 	const handleBlur = ({ index, guestIndex, value }) => {
 		const { id } = booking;
-		const newUserFields = {
-			...userFields,
-
-			[guestIndex]: {
-				...userFields[guestIndex],
-
-				[index]: {
-					...userFields[guestIndex][index],
-					value: value,
-					edited: true,
-				},
-			},
-		};
+		const newUserFields = [...userFields];
+		newUserFields[guestIndex][index].value = value;
+		newUserFields[guestIndex][index].edited = true;
 		setUserDetails(id, tourId, newUserFields);
 	};
 
