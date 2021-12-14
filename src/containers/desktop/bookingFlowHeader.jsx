@@ -75,8 +75,13 @@ const CheckoutHeader = styled.div`
 
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
-		const { currentCityCode, landingUrl, host, currentCity, lang } =
-			this.props;
+		const {
+			currentCityCode,
+			landingUrl,
+			host,
+			currentCity,
+			lang,
+		} = this.props;
 		if (landingUrl) {
 			return landingUrl;
 		}
@@ -94,11 +99,13 @@ class BookingFlowHeaderElement extends React.Component {
 			product: { id, name, urlSlugs },
 			location,
 			host,
-			loginConfig: { showWrapper },
+			loginConfig,
 			showHelpLink,
 			isConfirmationStage,
 			booking: { instantCheckout },
 		} = this.props;
+		const { showWrapper } = loginConfig ?? {};
+
 		return (
 			<CheckoutHeader
 				id='checkout-header'

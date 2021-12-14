@@ -464,7 +464,7 @@ export const getSafetyDetailsModalType = state => {
 
 export const getConfigs = state => state?.domainConfig;
 
-export const getDomainLogoConfig = state => getConfigs(state)?.logo;
+export const getDomainLogoConfig = state => getConfigs(state)?.logo ?? {};
 
 export const showGoogleLoginButton = state =>
 	getConfigs(state)?.login?.showGoogleLoginButton;
