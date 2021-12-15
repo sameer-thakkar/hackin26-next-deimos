@@ -75,6 +75,7 @@ class SelectTimeScreen extends React.PureComponent {
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
+			timeSlots,
 			params: { lang },
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
@@ -102,7 +103,11 @@ class SelectTimeScreen extends React.PureComponent {
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
 					visible={selectedTourId !== null}
-					heading={strings.VP_YOUR_STARTING_TIME}
+					heading={
+						timeSlots?.length > 1
+							? strings.SELECT_TIME
+							: strings.SINGLE_TIME
+					}
 					onClose={this.onTimeListClose}
 				>
 					<TimeList id={id} tourId={selectedTourId} />
@@ -131,7 +136,10 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		selectedTourId,
 		selectedVariantId,
-	} = getBooking(state, id);
+	} = booking;
+
+	const timeSlots =
+		pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)];
 	return {
 		id,
 		params: query,
@@ -143,6 +151,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTourId,
 		selectedVariantId,
 		selectedTime,
+		timeSlots,
 	};
 };
 

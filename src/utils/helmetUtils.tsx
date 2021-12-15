@@ -8,12 +8,13 @@ import stringToReactElement from 'htmr';
 import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
 import { getHost } from 'Utils/stateUtils';
+import { strings } from 'Constants/strings';
 
 const HelmetUtilities = props => {
 	const {
-		metaDescription,
+		metaDescription: tempMetaDescription,
 		isNoIndex,
-		title,
+		title: tempTitle,
 		metaTags,
 		canonicalUrl,
 		scripts,
@@ -22,8 +23,19 @@ const HelmetUtilities = props => {
 		metaDescriptionTags,
 		metaTagString,
 		children,
-		removeCanonical = false
+		removeCanonical = false,
+		pageNo,
 	} = props;
+	const title = pageNo
+		? `${tempTitle}${strings.formatString(strings.PAGE_NO_META, pageNo)}`
+		: tempTitle;
+	const metaDescription = pageNo
+		? `${tempMetaDescription}${strings.formatString(
+				strings.PAGE_NO_META,
+				pageNo,
+		  )}`
+		: tempMetaDescription;
+
 	return (
 		<Head>
 			<title translate='no'>{title || 'Headout'}</title>
@@ -38,16 +50,6 @@ const HelmetUtilities = props => {
 					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
 				/>
 			) : null}
-			{metaTags
-				? metaTags.map((item, index) => {
-					/* Workaround to prevent & in query params encoded to &amp; */
-					if(item.hreflang && item.href.indexOf("&")>0)
-						return (
-							<span dangerouslySetInnerHTML={{__html:`<link rel="${item.rel}" hreflang="${item.hreflang}" href="${item.href}"/>`}}></span>
-						);
-				return <link key={index} {...item} />
-			})
-				: null}
 			{metaDescriptionTags
 				? metaDescriptionTags.map((item, index) => (
 						<meta key={index} {...item} />
@@ -66,6 +68,20 @@ const HelmetUtilities = props => {
 					}
 				/>
 			}
+			{metaTags
+				? metaTags.map((item, index) => {
+						/* Workaround to prevent & in query params encoded to &amp; */
+						if (item.hreflang && item.href.indexOf('&') > 0)
+							return (
+								<span
+									dangerouslySetInnerHTML={{
+										__html: `<link rel="${item.rel}" hreflang="${item.hreflang}" href="${item.href}"/>`,
+									}}
+								></span>
+							);
+						return <link key={index} {...item} />;
+				  })
+				: null}
 			{scripts ? <script {...scripts} /> : null}
 			{metaTagString ? stringToReactElement(metaTagString) : null}
 			{children}

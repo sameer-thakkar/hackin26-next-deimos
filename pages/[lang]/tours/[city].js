@@ -73,6 +73,7 @@ CategoryPage.getInitialProps = async ({
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { href } = location;
 	const { lang, city } = query;
 	const cityCode = getApiString(city);
 	const citiesMap = getCitiesMap(store.getState());
@@ -104,6 +105,7 @@ CategoryPage.getInitialProps = async ({
 			}),
 		),
 	]);
+
 	return {
 		location,
 		query,
@@ -120,7 +122,7 @@ CategoryPage.getInitialProps = async ({
 				lang,
 				'ALL_EXPERIENCES_PAGE.DESCRIPTION',
 			)(cityDisplayName),
-			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, href),
 			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,

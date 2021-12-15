@@ -257,6 +257,7 @@ export const DE = {
 	VPVD_FIX_FLEXI: 'Dauer: flexible Zeiten',
 	VPVD_FLEXI_FLEXI: 'Dauer: beliebig',
 	VPVS_STARTS: 'Öffnungszeit: {0}',
+	STARTS_AT: 'Beginn: {0}',
 	VPVS_CLOSES: 'Schließzeit: {0}',
 	VPVS_CLOSES_AT: 'Schließt um: {0}',
 	VPVS_OPERATING_HOURS: 'Betriebszeiten:\n{0}–{1}',
@@ -1890,6 +1891,8 @@ export const DE = {
 	ITINERARY_ID: 'Reiseroutennummer',
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
 	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
+	SINGLE_TIME: 'Uhrzeit',
+	SELECT_TIME: 'Wählen Sie Ihre gewünschte Uhrzeit',
 	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',
 	GROUP_OF: 'Gruppe mit {0} Personen',
 	ENTER_DETAILS: 'Details eingeben',
@@ -1934,4 +1937,6 @@ export const DE = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	PAGE_NO_UI: ' — Seite {0}',
+	PAGE_NO_META: ' (Seite {0})',
 };

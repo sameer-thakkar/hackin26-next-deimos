@@ -43,6 +43,8 @@ import { changeCity } from 'Actions/city';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -154,6 +156,21 @@ const CollectionsPage = ({
 	const SectionContainerClass = classNames({
 		'section-spacer': totalItems || isLoading,
 	});
+	const inferredPageNo = React.useMemo(() => {
+		try {
+			const queryObject = new URLSearchParams(pageSortingParams);
+			const pageNo =
+				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
+				NEXT_NEW_PRODUCTS_PAGINATION;
+			return pageNo ? pageNo : null;
+		} catch (e) {
+			return null;
+		}
+	}, [pageSortingParams]);
+
+	const paginationSuffix = inferredPageNo
+		? `${strings.formatString(strings.PAGE_NO_UI, inferredPageNo)}`
+		: '';
 
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
@@ -170,10 +187,10 @@ const CollectionsPage = ({
 				)}
 			</Head>
 			<CollectionWrapper>
-				<HelmetUtilities {...helmetFunctions} />
+				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
 				<HeadingSection>
 					<LH1 className={'collection-name'}>
-						{collectionDisplayName}
+						{`${collectionDisplayName}${paginationSuffix}`}
 					</LH1>
 				</HeadingSection>
 				<SectionContainer className={SectionContainerClass}>

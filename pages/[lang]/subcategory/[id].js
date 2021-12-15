@@ -142,12 +142,8 @@ SubCategoryPage.getInitialProps = async ({
 		urlSlugs,
 	} = subCategoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
-	if(correctUrlSlug !== currentUrlPath){
-		return redirectTo(
-			res,
-			`${correctUrlSlug}`,
-			301,
-		);
+	if (correctUrlSlug !== currentUrlPath) {
+		return redirectTo(res, `${correctUrlSlug}`, 301);
 	}
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
@@ -172,7 +168,7 @@ SubCategoryPage.getInitialProps = async ({
 			canonicalUrl: `${getSubCategoryCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryParamsString ? `?${queryParamsString}` : ''}`,
+			})}`,
 			isNoIndex:
 				cityCode && cityCode !== GLOBAL_CITY_CODE
 					? isNoIndex({

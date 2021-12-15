@@ -43,9 +43,7 @@ const SortOrdersElements = props => {
 		const modeObj = SORT_MODE[modeValue];
 		if (modeObj?.type?.urlParamValue === sortType) {
 			if (sortOrder) {
-				return modeObj?.order
-					? modeObj?.order?.urlParamValue === sortOrder
-					: false;
+				return modeObj?.order === sortOrder;
 			}
 			return (
 				modeObj?.order === sortOrder ||

@@ -37,7 +37,11 @@ import { storeLastVisitedCollection } from 'Utils/analytics';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
+import {
+	COLLECTION_PAGE_SECTIONS,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -126,9 +130,8 @@ const CollectionsPage = ({
 	helmetFunctions,
 	isAmp,
 }) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		paginationParams,
-	);
+	const [pageSortingParams, setPageSortingParams] =
+		React.useState(paginationParams);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -142,13 +145,19 @@ const CollectionsPage = ({
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
+	const inferredPageNo = React.useMemo(() => {
+		try {
+			const queryObject = new URLSearchParams(pageSortingParams);
+			const pageNo =
+				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
+				NEXT_NEW_PRODUCTS_PAGINATION;
+			return pageNo ? pageNo : null;
+		} catch (e) {
+			return null;
+		}
+	}, [pageSortingParams]);
 	React.useEffect(() => {
 		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);
@@ -158,7 +167,7 @@ const CollectionsPage = ({
 	});
 	return (
 		<CollectionWrapper className={ampClassName}>
-			<HelmetUtilities {...helmetFunctions} />
+			<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 			</HeadingSection>
@@ -212,6 +221,7 @@ const CollectionsPage = ({
 					{picksInfoIds.map(id => (
 						<DescriptiveProductCard
 							id={id}
+							key={id}
 							fullWidthCards
 							lang={lang}
 							comparisonTableInfo={comparisonTableInfo}

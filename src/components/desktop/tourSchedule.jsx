@@ -73,7 +73,7 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 						color={colors.GREY_DS.G3}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
-						{strings.formatString(strings.VPVS_STARTS, startTime)}
+						{strings.formatString(strings.STARTS_AT, startTime)}
 					</TextBlock>
 				</Booster>
 			</Conditional>

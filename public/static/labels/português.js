@@ -257,6 +257,7 @@ export const PT = {
 	VPVD_FIX_FLEXI: 'Duração: flexível',
 	VPVD_FLEXI_FLEXI: 'Duração: quanto tempo você quiser',
 	VPVS_STARTS: 'Abertura: {0}',
+	STARTS_AT: 'Hora de início: {0}',
 	VPVS_CLOSES: 'Fechamento: {0}',
 	VPVS_CLOSES_AT: 'Fecha às: {0}',
 	VPVS_OPERATING_HOURS: 'Horário de funcionamento:\n{0} - {1}',
@@ -1923,6 +1924,8 @@ export const PT = {
 	SELECT_TICKET_TYPE: 'Selecione o tipo de ingresso',
 	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',
 	SELECT_PREFERRED_TIME: 'Selecione o horário de sua preferência',
+	SINGLE_TIME: 'Horário',
+	SELECT_TIME: 'Selecione o horário de início',
 	GROUP_PRICE_DISPLAYED: 'O preço apresentado é o total para o grupo',
 	GROUP_OF: 'Grupo de {0}',
 	ENTER_DETAILS: 'Insira os detalhes',
@@ -1967,4 +1970,6 @@ export const PT = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	PAGE_NO_UI: ' — Página {0}',
+	PAGE_NO_META: ' (Página {0})',
 };

@@ -253,6 +253,7 @@ export const EN = {
 	VPVD_FIX_FLEXI: 'Duration: Flexible hours',
 	VPVD_FLEXI_FLEXI: "Duration: As long as you'd like",
 	VPVS_STARTS: 'Starts: {0}',
+	STARTS_AT: 'Starts at: {0}',
 	VPVS_CLOSES: 'Closes: {0}',
 	VPVS_CLOSES_AT: 'Closes at: {0}',
 	VPVS_OPERATING_HOURS: 'Operating hours:\n{0} - {1}',
@@ -1780,6 +1781,8 @@ export const EN = {
 	SELECT_TICKET: 'Select Ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
+	SINGLE_TIME: 'Time',
+	SELECT_TIME: 'Select Time',
 	SELECT_TICKET_TYPE: 'Select your ticket type',
 	PROCEED_TO_PAYMENT: 'Proceed To Payment',
 	PROCEED: 'Proceed',
@@ -1834,4 +1837,6 @@ export const EN = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	PAGE_NO_UI: ' — Page {0}',
+	PAGE_NO_META: ' (Page {0})',
 };

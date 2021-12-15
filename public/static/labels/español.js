@@ -269,6 +269,7 @@ export const ES = {
 	VPVD_FIX_FLEXI: 'Duración: horario flexible',
 	VPVD_FLEXI_FLEXI: 'Duración: todo el tiempo que desees',
 	VPVS_STARTS: 'Hora de apertura: {0}',
+	STARTS_AT: 'Commence à : {0}',
 	VPVS_CLOSES: 'Hora de cierre: {0}',
 	VPVS_CLOSES_AT: 'Cierra a las: {0}',
 	VPVS_OPERATING_HOURS: 'Horario de operación:\n{0} - {1}',
@@ -1977,6 +1978,8 @@ export const ES = {
 	ITINERARY_ID: 'Número de itinerario',
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
 	SELECT_PREFERRED_TIME: 'Elige una hora de visita',
+	SINGLE_TIME: 'Hora de inicio',
+	SELECT_TIME: 'Selecciona una hora de inicio',
 	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
 	GROUP_OF: 'Grupo de {0}',
 	ENTER_DETAILS: 'Introduce los datos',
@@ -2021,4 +2024,6 @@ export const ES = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	PAGE_NO_UI: ' — Página {0}',
+	PAGE_NO_META: ' (Página {0})',
 };

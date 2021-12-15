@@ -257,6 +257,7 @@ export const NL = {
 	VPVD_FIX_FLEXI: 'Duur: Flexibele uren',
 	VPVD_FLEXI_FLEXI: 'Duur: zolang als je wilt',
 	VPVS_STARTS: 'Opent: {0}',
+	STARTS_AT: 'Begint om: {0}',
 	VPVS_CLOSES: 'Sluit: {0}',
 	VPVS_CLOSES_AT: 'Sluit om: {0}',
 	VPVS_OPERATING_HOURS: 'openingstijden:\n{0} - {1}',
@@ -1923,6 +1924,8 @@ export const NL = {
 	ITINERARY_ID: 'Code reisroute',
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
 	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
+	SINGLE_TIME: 'Tijd',
+	SELECT_TIME: 'Selecteer tijd',
 	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',
 	GROUP_OF: 'Groep van {0}',
 	ENTER_DETAILS: 'Voer de gegevens in',
@@ -1967,4 +1970,6 @@ export const NL = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	PAGE_NO_UI: '— Pagina {0}',
+	PAGE_NO_META: ' (Pagina {0})',
 };

@@ -287,7 +287,7 @@ CollectionsPage.getInitialProps = async ({
 			canonicalUrl: `${getCollectionCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryParamsString ? `?${queryParamsString}` : ''}`,
+			})}`,
 			isNoIndex: isNoIndex({
 				isCityDiscoverable,
 				overrideNoIndexForOldQueryParams,

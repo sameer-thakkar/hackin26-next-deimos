@@ -50,6 +50,7 @@ import {
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
+	QUERY_PARAM,
 } from 'Constants/constants';
 
 /* Typography */
@@ -114,24 +115,27 @@ const BreadCrumbContainer = styled.div`
 	margin: 6rem auto 4rem;
 `;
 
-class CategoryPageElements extends Component {
-	state = {
-		sentPageViewEvent: false,
-		pageSortingParams: this.props.pageSortingParams,
-	};
+const CategoryPageElements = props => {
+	const [pageSortingParams, setPageSortingParams] = React.useState(
+		props.pageSortingParams,
+	);
 
-	componentDidMount() {
-		this.sendPageViewEvent();
-	}
+	const {
+		location,
+		city,
+		pageType,
+		helmetFunctions,
+		onFetchProductList,
+		lang,
+		categoryId,
+		productListInfo,
+		entityDetails,
+		isSubCategoryPage,
+		subCategoryId,
+		categoryDetails,
+	} = props;
 
-	setPageSortingParams = pageSortingParams => {
-		this.setState({
-			pageSortingParams,
-		});
-	};
-
-	sendPageViewEvent = () => {
-		const { pageType } = this.props;
+	const sendPageViewEvent = () => {
 		trackPageView({
 			pageType: PAGE_TYPE.CATEGORY,
 			'Entity Type':
@@ -141,198 +145,183 @@ class CategoryPageElements extends Component {
 		});
 	};
 
-	render() {
-		const {
-			location,
-			city,
-			pageType,
-			helmetFunctions,
-			onFetchProductList,
-			lang,
-			categoryId,
-			productListInfo,
-			entityDetails,
-			isSubCategoryPage,
-			subCategoryId,
-			categoryDetails,
-		} = this.props;
-		const { pageSortingParams } = this.state;
-		const {
-			displayName: name,
-			name: nameFromEntityInfo,
-			heading,
-		} = entityDetails;
-		let categoryUrlSlugs;
-		let categoryDisplayName;
-		if (categoryDetails) {
-			const { urlSlugs, displayName, name } = categoryDetails;
-			categoryUrlSlugs = urlSlugs;
-			categoryDisplayName = displayName || name;
+	const inferredPageNo = React.useMemo(() => {
+		try {
+			const queryObject = new URLSearchParams(pageSortingParams);
+			const pageNo =
+				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
+				NEXT_NEW_PRODUCTS_PAGINATION;
+			return pageNo ? pageNo : null;
+		} catch (e) {
+			return null;
 		}
-		let cityCode = GLOBAL_CITY_CODE;
-		let cityDisplayName = '';
-		let cityUrlSlugs;
-		let cityId;
-		if (city) {
-			const {
-				cityCode: currentCityCode,
-				displayName,
-				urlSlugs,
-				id,
-			} = city;
-			cityCode = currentCityCode;
-			cityDisplayName = displayName;
-			cityUrlSlugs = urlSlugs;
-			cityId = id;
-		}
-		const {
-			isLoading,
-			nextPageUrl,
-			productIds,
-			nextOffset,
-			totalItems,
-		} = getProductListDetails(productListInfo, pageSortingParams);
-		const productsNotFound = !isLoading && productIds.length === 0;
-		const {
-			breadcrumbsName,
-			breadcrumbsUrlHref,
-			breadcrumbsUrlAsPath,
-		} = getBreadCrumbsForFilterViewPage({
-			pageType,
-			lang,
-			cityDisplayName,
-			cityUrlSlugs,
-			categoryId,
-			cityId,
-			categoryUrlSlugs,
-			categoryDisplayName,
-			cityCode,
-			name: name || nameFromEntityInfo,
-		});
-		return (
-			<>
-				<Head>
-					<link
-						rel='amphtml'
-						href={getPaginatedPageAmpUrl(location)}
-					/>
-				</Head>
-				<CategoryPageWrapper className='tourlist-wrapper'>
-					<HelmetUtilities {...helmetFunctions} />
+	}, [pageSortingParams]);
 
-					<div className='pane-wrapper'>
-						<Filters
-							categoryId={categoryId}
-							pageSortingParams={pageSortingParams}
-							location={location}
-							cityCode={cityCode}
-							pageType={pageType}
-							onFetchProductList={onFetchProductList}
-							isSubCategoryPage={isSubCategoryPage}
-							subCategoryId={subCategoryId}
-							setPageSortingParams={this.setPageSortingParams}
-						/>
-						<div className='main-content-wrapper'>
-							<CategoryNameContainer>
-								<LH1 className={'category-name'}>{heading}</LH1>
-							</CategoryNameContainer>
-							<Conditional
-								if={
-									pageType !==
+	React.useEffect(() => {
+		sendPageViewEvent();
+	}, []);
+
+	const {
+		displayName: name,
+		name: nameFromEntityInfo,
+		heading,
+	} = entityDetails;
+	let categoryUrlSlugs;
+	let categoryDisplayName;
+	if (categoryDetails) {
+		const { urlSlugs, displayName, name } = categoryDetails;
+		categoryUrlSlugs = urlSlugs;
+		categoryDisplayName = displayName || name;
+	}
+	let cityCode = GLOBAL_CITY_CODE;
+	let cityDisplayName = '';
+	let cityUrlSlugs;
+	let cityId;
+	if (city) {
+		const { cityCode: currentCityCode, displayName, urlSlugs, id } = city;
+		cityCode = currentCityCode;
+		cityDisplayName = displayName;
+		cityUrlSlugs = urlSlugs;
+		cityId = id;
+	}
+	const {
+		isLoading,
+		nextPageUrl,
+		productIds,
+		nextOffset,
+		totalItems,
+	} = getProductListDetails(productListInfo, pageSortingParams);
+	const productsNotFound = !isLoading && productIds.length === 0;
+	const {
+		breadcrumbsName,
+		breadcrumbsUrlHref,
+		breadcrumbsUrlAsPath,
+	} = getBreadCrumbsForFilterViewPage({
+		pageType,
+		lang,
+		cityDisplayName,
+		cityUrlSlugs,
+		categoryId,
+		cityId,
+		categoryUrlSlugs,
+		categoryDisplayName,
+		cityCode,
+		name: name || nameFromEntityInfo,
+	});
+	return (
+		<>
+			<Head>
+				<link rel='amphtml' href={getPaginatedPageAmpUrl(location)} />
+			</Head>
+			<CategoryPageWrapper className='tourlist-wrapper'>
+				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
+
+				<div className='pane-wrapper'>
+					<Filters
+						categoryId={categoryId}
+						pageSortingParams={pageSortingParams}
+						location={location}
+						cityCode={cityCode}
+						pageType={pageType}
+						onFetchProductList={onFetchProductList}
+						isSubCategoryPage={isSubCategoryPage}
+						subCategoryId={subCategoryId}
+						setPageSortingParams={setPageSortingParams}
+					/>
+					<div className='main-content-wrapper'>
+						<CategoryNameContainer>
+							<LH1 className={'category-name'}>{heading}</LH1>
+						</CategoryNameContainer>
+						<Conditional
+							if={
+								pageType !==
+								FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
+							}
+						>
+							<SubCategoryCarousel
+								lang={lang}
+								cityCode={cityCode}
+								selectedCategoryId={Number(categoryId)}
+								subCategoryCarousel
+								isSubCategoryPage={isSubCategoryPage}
+								subCategoryId={subCategoryId}
+							/>
+						</Conditional>
+						<ProductCountAndSortingContainer>
+							<SortOrders
+								cityCode={cityCode}
+								categoryId={categoryId}
+								productIds={productIds}
+								location={location}
+								onFetchProductList={onFetchProductList}
+								pageSortingParams={pageSortingParams}
+								setPageSortingParams={setPageSortingParams}
+							/>
+							<ProductCountContainer
+								className={
+									pageType ===
 									FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
+										? 'tour-list-page'
+										: ''
 								}
 							>
-								<SubCategoryCarousel
-									lang={lang}
-									cityCode={cityCode}
-									selectedCategoryId={Number(categoryId)}
-									subCategoryCarousel
-									isSubCategoryPage={isSubCategoryPage}
-									subCategoryId={subCategoryId}
-								/>
-							</Conditional>
-							<ProductCountAndSortingContainer>
-								<SortOrders
+								<span className={'product-count-text'}>
+									{totalItems > 1
+										? strings.formatString(
+												strings.CATEGORY_PAGE
+													.NUMBERS_OF_EXPERIENCES,
+												totalItems || 0,
+										  )
+										: strings.formatString(
+												strings.CATEGORY_PAGE
+													.NUMBERS_OF_EXPERIENCE,
+												totalItems || 0,
+										  )}
+								</span>
+							</ProductCountContainer>
+						</ProductCountAndSortingContainer>
+						<div className='products-wrapper'>
+							{productsNotFound ? (
+								<ProductsNotFound location={location} />
+							) : (
+								<ProductCardGrid
+									location={location}
+									productIds={productIds}
+									pageSortingParams={pageSortingParams}
+									nextOffset={nextOffset}
+									isLoading={isLoading}
+									nextPageUrl={nextPageUrl}
+									showCityName={false}
 									cityCode={cityCode}
 									categoryId={categoryId}
-									productIds={productIds}
-									location={location}
-									onFetchProductList={onFetchProductList}
-									pageSortingParams={pageSortingParams}
-									setPageSortingParams={
-										this.setPageSortingParams
-									}
+									showShowMore={!!nextOffset}
+									showMoreClickCallback={onFetchProductList}
+									setPageSortingParams={setPageSortingParams}
+									totalItems={totalItems}
 								/>
-								<ProductCountContainer
-									className={
-										pageType ===
-										FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-											? 'tour-list-page'
-											: ''
-									}
-								>
-									<span className={'product-count-text'}>
-										{totalItems > 1
-											? strings.formatString(
-													strings.CATEGORY_PAGE
-														.NUMBERS_OF_EXPERIENCES,
-													totalItems || 0,
-											  )
-											: strings.formatString(
-													strings.CATEGORY_PAGE
-														.NUMBERS_OF_EXPERIENCE,
-													totalItems || 0,
-											  )}
-									</span>
-								</ProductCountContainer>
-							</ProductCountAndSortingContainer>
-							<div className='products-wrapper'>
-								{productsNotFound ? (
-									<ProductsNotFound location={location} />
-								) : (
-									<ProductCardGrid
-										location={location}
-										productIds={productIds}
-										pageSortingParams={pageSortingParams}
-										nextOffset={nextOffset}
-										isLoading={isLoading}
-										nextPageUrl={nextPageUrl}
-										showCityName={false}
-										cityCode={cityCode}
-										categoryId={categoryId}
-										showShowMore={!!nextOffset}
-										showMoreClickCallback={
-											onFetchProductList
-										}
-										setPageSortingParams={
-											this.setPageSortingParams
-										}
-										totalItems={totalItems}
-									/>
-								)}
-							</div>
-							{!productsNotFound && <Divider />}
+							)}
 						</div>
+						{!productsNotFound && <Divider />}
 					</div>
-					<WishlistModal />
-					<ThingsToDoSection
-						cityDisplayName={cityDisplayName}
-						cityCode={cityCode}
-						lang={lang}
+				</div>
+				<WishlistModal />
+				<ThingsToDoSection
+					cityDisplayName={cityDisplayName}
+					cityCode={cityCode}
+					lang={lang}
+				/>
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={breadcrumbsName}
+						linkUrls={breadcrumbsUrlAsPath}
+						linkHrefs={breadcrumbsUrlHref}
 					/>
-					<BreadCrumbContainer>
-						<BreadCrumb
-							linkTexts={breadcrumbsName}
-							linkUrls={breadcrumbsUrlAsPath}
-							linkHrefs={breadcrumbsUrlHref}
-						/>
-					</BreadCrumbContainer>
-					<DownloadAppSection isMid={true} />
-				</CategoryPageWrapper>
-			</>
-		);
-	}
-}
+				</BreadCrumbContainer>
+				<DownloadAppSection isMid={true} />
+			</CategoryPageWrapper>
+		</>
+	);
+};
 
 export const mapStateToProps = (state, ownProps) => {
 	const {
