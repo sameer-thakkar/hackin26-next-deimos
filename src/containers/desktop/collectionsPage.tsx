@@ -168,10 +168,6 @@ const CollectionsPage = ({
 		}
 	}, [pageSortingParams]);
 
-	const paginationSuffix = inferredPageNo
-		? `${strings.formatString(strings.PAGE_NO_UI, inferredPageNo)}`
-		: '';
-
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
@@ -190,7 +186,7 @@ const CollectionsPage = ({
 				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
 				<HeadingSection>
 					<LH1 className={'collection-name'}>
-						{`${collectionDisplayName}${paginationSuffix}`}
+						{`${collectionDisplayName}`}
 					</LH1>
 				</HeadingSection>
 				<SectionContainer className={SectionContainerClass}>

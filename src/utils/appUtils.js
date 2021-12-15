@@ -1,5 +1,12 @@
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
-import { getCategoryInfo, getCity, getProduct } from 'Utils/stateUtils';
+import {
+	getCategoryInfo,
+	getCity,
+	getCityCodeFromCityId,
+	getCollectionById,
+	getProduct,
+	getSubCategoriesInfoById,
+} from 'Utils/stateUtils';
 import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 
@@ -41,6 +48,13 @@ export const getPageDataFromLocation = (state, location) => {
 			return getCity(state, getCityFromLocationObject(location));
 		case NEXT_LOCATION_PAGE_PATH.EXPERIENCE_PAGE:
 			return getProduct(state, getProductIdFromLocation(location));
+		case NEXT_LOCATION_PAGE_PATH.COLLECTION_PAGE:
+			const { id: collectionId } = location?.query ?? {};
+			return getCollectionById(state, collectionId);
+		case NEXT_LOCATION_PAGE_PATH.SUB_CATEGORY_PAGE:
+			const { id: subCategoryId, cityId } = location?.query ?? {};
+			const cityCode = getCityCodeFromCityId({ state, cityId });
+			return getSubCategoriesInfoById(state, subCategoryId, cityCode);
 	}
 	return null;
 };
