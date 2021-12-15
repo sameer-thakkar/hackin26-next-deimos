@@ -54,6 +54,18 @@ const BookNowCard = styled.div`
 			box-shadow: 0 3px 4px ${colors.GREY.LIGHTEST};
 		}
 
+		&.is-disabled {
+			cursor: not-allowed;
+
+			:hover {
+				box-shadow: none;
+			}
+
+			.date-selection-button {
+				cursor: not-allowed;
+			}
+		}
+
 		.date-selection-button {
 			align-items: center;
 			color: ${colors.GREY['44']};
@@ -116,7 +128,8 @@ class BookButtonCardElements extends React.Component {
 			const { selectedDate: prevDate } = prevBooking;
 			if (pricing && date && date !== prevDate) {
 				const flowType = getAnalyticsFlowType(pricing);
-				const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+				const timeZone =
+					citiesMap?.[getTourCityCode(product)]?.timeZone;
 				trackEvent({
 					eventName: 'Experience Date Selected',
 					'Tour Group ID': Number(id),
@@ -139,8 +152,18 @@ class BookButtonCardElements extends React.Component {
 	};
 
 	getDateSelector = () => {
-		const { booking } = this.props;
-		let dateSelected;
+		const { booking, pricing } = this.props;
+		let dateSelected,
+			isDisabled = false;
+
+		if (pricing) {
+			const { inventoryMap } = pricing;
+			isDisabled = inventoryMap
+				? Object.keys(inventoryMap).length
+					? false
+					: true
+				: false;
+		}
 		if (booking) {
 			const { selectedDate } = booking;
 			dateSelected = selectedDate;
@@ -150,8 +173,10 @@ class BookButtonCardElements extends React.Component {
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div
-				className='date-selection-wrapper'
-				onClick={this.onClickDateSelector}
+				className={`date-selection-wrapper ${
+					isDisabled ? 'is-disabled' : ''
+				}`}
+				onClick={!isDisabled ? this.onClickDateSelector : () => {}}
 			>
 				<LSpan className='date-selection-button'>{text}</LSpan>
 				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>

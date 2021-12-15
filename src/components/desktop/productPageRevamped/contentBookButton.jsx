@@ -109,9 +109,20 @@ const ContentBookButton = ({
 		}
 	};
 
+	let isDisabled = false;
+
+	if (pricing) {
+		const { inventoryMap } = pricing;
+		isDisabled = inventoryMap
+			? Object.keys(inventoryMap).length
+				? false
+				: true
+			: false;
+	}
+
 	return (
 		<BookNowButton
-			isProductAvailable={isProductAvailable}
+			isProductAvailable={isProductAvailable && !isDisabled}
 			onClick={isProductAvailable ? onClick : null}
 		>
 			<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
