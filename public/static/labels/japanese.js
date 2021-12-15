@@ -718,7 +718,7 @@ export const JA = {
 	FT_BLOG: 'ブログ',
 	FT_PRIVACY_POLICY: 'プライバシー政策',
 	FT_TERMS_USE: '利用規約',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'ホームページに戻る',
 	CMN_ABOUT_US: 'Headoutについて',

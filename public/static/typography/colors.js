@@ -111,6 +111,7 @@ const colors = {
 	CANDY_1: '#E5006E',
 	OKAY_GREEN: '#13BD68',
 	DADDY: '#DADADA',
+	TRANSPARENT: 'rgba(255, 255, 255, 0)',
 };
 
 export default colors;

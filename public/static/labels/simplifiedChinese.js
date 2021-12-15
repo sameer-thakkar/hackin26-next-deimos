@@ -683,7 +683,7 @@ export const ZH_HANS = {
 	FT_BLOG: '博客',
 	FT_PRIVACY_POLICY: '隐私政策',
 	FT_TERMS_USE: '使用条款',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '回主页',
 	CMN_ABOUT_US: '有关我们',

@@ -246,7 +246,7 @@ export const getTicketDescription = (booking, pricing) => {
 export const getPeopleDisplayDescription = booking => {
 	const { selectionMap, groupSize } = booking;
 	const selections = getPeopleSelections(booking);
-	if (selectionMap && selectionMap.length > 0) {
+	if (selectionMap && Object.entries(selectionMap).length > 0) {
 		return selections
 			.map(selection => {
 				let personDisplayName = capitalizeFirstLetter(selection.type);

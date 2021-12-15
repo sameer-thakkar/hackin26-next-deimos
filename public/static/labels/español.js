@@ -893,7 +893,7 @@ export const ES = {
 	FT_TERMS_USE: 'Términos de Uso',
 	FT_HUB: 'Hub para socios proveedores',
 	FT_JOIN_HEADOUT: 'Regístrate en Headout',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️ desde todo el 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️\u00A0 desde todo el 🌎',
 	FT_ABOUT_US: 'Conócenos',
 	FT_BLOG: 'Blog de viajes',
 	FT_COMPANY_BLOG: 'Blog de empresa',

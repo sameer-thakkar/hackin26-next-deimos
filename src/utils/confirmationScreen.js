@@ -8,6 +8,7 @@ import {
 import {
 	getBooking,
 	getCitiesMap,
+	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getDomainLogoConfig,
 	getHost,
@@ -199,6 +200,7 @@ export const mapStateToProps = (state, ownProps) => {
 		booking,
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		citiesMap: getCitiesMap(state),
+		currenciesMap: getCurrenciesMap(state),
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		user: getUser(state),

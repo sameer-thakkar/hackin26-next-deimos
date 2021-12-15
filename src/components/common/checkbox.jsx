@@ -42,7 +42,7 @@ const CheckboxWrapper = styled.div`
 
 	.label {
 		font-family: ${fonts.HALYARD.TEXT};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		vertical-align: middle;
 	}
 `;

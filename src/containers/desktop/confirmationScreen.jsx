@@ -235,7 +235,7 @@ class ConfirmationPage extends React.Component {
 		);
 		if (
 			orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
-			!ticketMap?.length &&
+			!Object.entries(ticketMap)?.length &&
 			!fetchedTickets &&
 			!isCityExcludedFromViewingTickets(currentCityCode)
 		) {
@@ -410,6 +410,7 @@ class ConfirmationPage extends React.Component {
 			productTags,
 			logoConfig,
 			originalTimezone,
+			currenciesMap,
 		} = this.props;
 		const {
 			faq,
@@ -495,6 +496,7 @@ class ConfirmationPage extends React.Component {
 								showViewBooking={this.showViewBooking}
 								params={params}
 								ticketMap={ticketMap}
+								currenciesMap={currenciesMap}
 							/>
 							{freeTourInfo?.id ? (
 								<FreeTourSection

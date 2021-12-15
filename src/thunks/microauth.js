@@ -2,7 +2,6 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import {
-	changeMicroauthStatus,
 	handleMicroauthAttemptFailure,
 	setMicroauthDetails,
 	setMicroauthResponseData,
@@ -21,22 +20,20 @@ export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 	} = bookingRequest;
 	const { cardNumber } = paymentCard;
 	const email = getUserEmailFromUserFields({ userFields });
-	const paymentDetails =
-		{
-			token: paymentToken.token,
-			country: paymentToken.country,
-			cardHolderName: paymentToken.cardHolderName,
-			cardFirst6: cardNumber.substr(0, 6),
-			cardFirst8: cardNumber.substr(0, 8),
-			cardLast4: cardNumber.substr(cardNumber.length - 4),
-		};
-	const microauthCreationData =
-		{
-			email,
-			paymentDetails,
-			paymentGatewayCode: paymentGateway,
-			paymentTransactionId,
-		};
+	const paymentDetails = {
+		token: paymentToken.token,
+		country: paymentToken.country,
+		cardHolderName: paymentToken.cardHolderName,
+		cardFirst6: cardNumber.substr(0, 6),
+		cardFirst8: cardNumber.substr(0, 8),
+		cardLast4: cardNumber.substr(cardNumber.length - 4),
+	};
+	const microauthCreationData = {
+		email,
+		paymentDetails,
+		paymentGatewayCode: paymentGateway,
+		paymentTransactionId,
+	};
 	const request = getPostRequest(microauthCreationData);
 	return fetch(`${getApiBaseUrl()}/api/v1/microauth/`, request)
 		.then(response => response.json())
@@ -45,17 +42,19 @@ export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 };
 
 export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
-	dispatch(setBookingStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH }));
 	fetchPaymentToken(bookingRequest)
 		.then(paymentToken =>
 			initiateMicroauth(json, bookingRequest, paymentToken),
 		)
-		.then(res =>
-			dispatch(setMicroauthDetails({ id, microauthDetails: res })),
-		)
+		.then(res => {
+			dispatch(
+				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH }),
+			);
+			dispatch(setMicroauthDetails({ id, microauthDetails: res }));
+		})
 		.catch(() =>
 			dispatch(
-				changeMicroauthStatus({ id, status: MICROAUTH_STATUS.FAILED }),
+				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION }),
 			),
 		);
 };

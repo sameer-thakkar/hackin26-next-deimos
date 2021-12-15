@@ -188,7 +188,6 @@ export default class TourSlotsList extends TourSlotsListBase {
 	isTourAvailableAtFilteredTime(tourDetails) {
 		const { filteredTime, timeSlots } = tourDetails;
 		if (filteredTime) {
-			// return timeSlots.filter(timeSlot => !this.isFixedStart() || timeSlot.get('time') === filteredTime).length;
 			// Not showing flexi if start time not selected
 			return (
 				timeSlots.filter(

@@ -4,12 +4,9 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import { getDurationInHours } from 'Utils/dateUtils';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import { getCancellationDayAndTime } from 'Utils/dateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -27,7 +24,7 @@ const InfoBanner = styled.div`
 	border-radius: 0.4rem;
 	margin-bottom: 4rem;
 	span {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 

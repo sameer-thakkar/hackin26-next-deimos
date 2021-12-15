@@ -45,7 +45,11 @@ import { GlobeIcon } from 'Assets/svg/header';
 
 /* Constants */
 import { EXPERIMENTS } from 'Constants/experiments';
-import { PAGE_TYPE, PROFILE_PAGE_MODAL } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	PAGE_TYPE,
+	PROFILE_PAGE_MODAL,
+} from 'Constants/constants';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -359,7 +363,14 @@ class HeaderElements extends React.Component {
 
 	hideOnBookingFlow = (currentPage, location) =>
 		currentPage === PAGE_TYPE.BOOKING &&
-		!doesCurrentRouteIncludeString('confirmation', location) &&
+		!doesCurrentRouteIncludeString(
+			BOOKING_FLOW_STAGE.CONFIRMATION,
+			location,
+		) &&
+		!doesCurrentRouteIncludeString(
+			BOOKING_FLOW_STAGE.MICROAUTH,
+			location,
+		) &&
 		!doesCurrentRouteIncludeString('choose-alternative', location);
 
 	shouldHideHeader = () => {

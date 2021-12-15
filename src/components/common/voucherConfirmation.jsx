@@ -332,7 +332,7 @@ const TicketButton = styled.div`
 	}
 
 	&:hover {
-		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+		box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	}
 `;
 
@@ -347,6 +347,7 @@ const VoucherConfirmation = ({
 	showViewBooking,
 	params,
 	ticketMap,
+	currenciesMap,
 }) => {
 	const {
 		name: productName,
@@ -396,10 +397,10 @@ const VoucherConfirmation = ({
 	const breakup = getBreakupObject(booking);
 	const pricePayable =
 		getPricePayable(breakup) || pricePayableClientCurrencyAmount;
-	const { code } = getPricePayable(breakup)
+	const pricePayableCurrency = getPricePayable(breakup)
 		? currency
-		: { code: pricePayableClientCurrencyCode };
-	const imageUrl = getImgixImageUrl(productImages[0].url);
+		: currenciesMap?.[pricePayableClientCurrencyCode] || {};
+	const imageUrl = getImgixImageUrl(productImages?.[0]?.url);
 
 	const getTourSlotDetails = selectionState => {
 		let editSectionText = '';
@@ -509,7 +510,7 @@ const VoucherConfirmation = ({
 										<div className='price-value'>
 											{formatPrice(
 												pricePayable,
-												currency,
+												pricePayableCurrency,
 											)}
 										</div>
 									</div>

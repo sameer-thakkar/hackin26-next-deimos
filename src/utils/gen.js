@@ -57,6 +57,8 @@ export const formatPrice = (
 	truncate = false,
 	truncateAfter = 3,
 ) => {
+	if (!currency) return '';
+
 	const { localSymbol } = currency;
 	let space = '';
 	if (isAlphabeticString(localSymbol)) space = ' ';
@@ -217,7 +219,10 @@ export const hashCode = input => {
  * @param newItems new array/List of items to be pushed
  * @returns {Array}
  */
-export const combineUnique = (oldItems = [], newItems) => [...oldItems, ...newItems];
+export const combineUnique = (oldItems = [], newItems) => [
+	...oldItems,
+	...newItems,
+];
 
 /**
  * @param start integer
@@ -345,13 +350,6 @@ export const getAppMetaTags = () => {
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 };
 
-export const getBookingHeaderHeight = () => {
-	const headerNode = document.getElementsByClassName(
-		'header-component-wrapper',
-	)[0];
-	return headerNode.offsetHeight;
-};
-
 export const getMobileHeaderHeight = () => {
 	const headerNode = document.querySelector('.mobile-header');
 	return headerNode.offsetHeight;
@@ -372,14 +370,13 @@ export const checkIfClassNameExistsInList = (list = [], className) => {
 export const sortObjectAlphabetically = objIds =>
 	objIds.sort((a, b) => a.localeCompare(b));
 
-export const flatten = (obj) => {
-	let flattenArray =[];
-	for(const item in obj){
-		flattenArray.push(...obj[item]);
+export const flatten = obj => {
+	let flattenedArray = [];
+	for (const item in obj) {
+		flattenedArray.push(...obj[item]);
 	}
-	return flattenArray;
-}
-
+	return flattenedArray;
+};
 
 export function debounce(func, wait, immediate) {
 	let timeout;

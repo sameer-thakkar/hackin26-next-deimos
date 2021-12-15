@@ -6,6 +6,7 @@ import {
 } from './bookingFlowUtils';
 import {
 	getBooking,
+	getCurrenciesMap,
 	getItineraryProductId,
 	getPricing,
 	getProduct,
@@ -17,6 +18,7 @@ import { verifyMicroauth } from 'Thunks/microauth';
 import { getMicroauthDetails } from './bookingUtils';
 import { trackEvent } from './analytics';
 import { notify } from 'Components/common/notify';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 export const changeStageToMicroauth = (id, changeStage) => {
 	changeStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH });
@@ -101,13 +103,17 @@ export const handleBookingStage = ({
 };
 
 export const mapStateToProps = (state, ownProps) => {
-	const { query } = ownProps.router;
-	const id = getItineraryProductId(state, query.piid);
+	const { query: params, pathname, asPath } = ownProps.router;
+	const location = getLocationObjectFromRouter(params, pathname, asPath);
+	const id = getItineraryProductId(state, params.piid);
+
 	return {
-		params: query,
+		params,
+		location,
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
+		currenciesMap: getCurrenciesMap(state),
 	};
 };
 

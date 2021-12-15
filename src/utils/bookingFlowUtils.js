@@ -688,7 +688,7 @@ export const getInitialBookingStage = pricing => {
 
 export const resetBookingFlow = ({ id, lang, pricing }) => {
 	bookingFlowReplace({
-		productId: id,
+		id,
 		lang: lang === 'en' ? '' : lang,
 		stage: pricing ? getInitialBookingStage(pricing) : null,
 	});

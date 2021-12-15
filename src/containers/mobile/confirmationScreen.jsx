@@ -799,6 +799,7 @@ class ConfirmationPage extends React.Component {
 			ticketMap,
 			lang,
 			citiesMap,
+			currenciesMap,
 			currentCity,
 			user,
 			cookies,
@@ -923,6 +924,7 @@ class ConfirmationPage extends React.Component {
 							showViewBooking={false}
 							params={params}
 							ticketMap={ticketMap}
+							currenciesMap={currenciesMap}
 						/>
 						<Conditional if={!isBroadwayProduct && !isCombo}>
 							{this.getTicketButton(

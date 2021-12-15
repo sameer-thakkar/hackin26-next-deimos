@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import PageLoader from 'Components/common/pageLoader';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { strings } from 'Constants/strings';
@@ -45,7 +47,230 @@ import {
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 import { AlertIconSvg } from 'Assets/svg/alert';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const MicroauthPageContainer = styled.div`
+	.microauth-page-body {
+		max-width: 120rem;
+		margin: 4em auto;
+		display: flex;
+		justify-content: space-between;
+
+		.microauth-wrapper {
+			width: 100%;
+
+			.microauth-section {
+				padding: 3.2rem 0;
+				border-top: 0.1em solid ${colors.GREY.EB};
+
+				&:first-child {
+					padding-top: 0;
+				}
+
+				&.primary-section {
+					border-top-color: ${colors.TRANSPARENT};
+				}
+
+				&.info-section {
+					scroll-margin-top: 12rem;
+				}
+
+				.section-heading {
+					svg {
+						width: 2em;
+						height: 2em;
+						margin-right: 1rem;
+						fill: ${colors.PURPS};
+					}
+
+					h2 {
+						font-size: 2rem;
+						font-weight: 400;
+						font-family: ${fonts.HALYARD.DISPLAY};
+						color: ${colors.GREY['44']};
+					}
+
+					h3 {
+						font-size: 2rem;
+						font-weight: 400;
+						font-family: ${fonts.HALYARD.DISPLAY};
+						color: ${colors.GREY['44']};
+					}
+
+					&.primary-heading {
+						display: flex;
+						align-items: baseline;
+
+						h2 {
+							margin-right: 1rem;
+						}
+
+						svg {
+							transform: translateY(2px);
+						}
+					}
+
+					&.failed-heading {
+						margin: 2rem 0 1.2rem;
+
+						h3 {
+							color: ${colors.WARNING_RED};
+							font-family: ${fonts.HALYARD.TEXT};
+							${getFontDetailsByLabel(
+								TYPE_LABELS.UI_LABEL_MEDIUM,
+							)};
+						}
+					}
+
+					.microauth-tooltip {
+						cursor: help;
+
+						span {
+							color: ${colors.CYAN};
+							font-size: 1.2rem;
+
+							&:hover {
+								text-decoration: underline;
+							}
+						}
+					}
+				}
+
+				.section-text {
+					white-space: pre-line;
+					margin-top: 1rem;
+
+					> p,
+					> span {
+						font-family: ${fonts.HALYARD.TEXT};
+						${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+					}
+				}
+
+				.section-verify {
+					display: flex;
+					align-items: center;
+					margin-top: 3.2rem;
+					margin-bottom: 0.5rem;
+
+					.field-wrapper {
+						padding-bottom: 0.2em;
+						margin-right: 2em;
+
+						.input-field-validated-wrapper {
+							display: flex;
+							align-items: flex-end;
+							border-bottom: 2px solid ${colors.GREY.E7};
+
+							&.error {
+								border-bottom: 2px solid ${colors.CANDY_PINK};
+							}
+
+							.input-field-animated-wrapper {
+								flex: 1;
+
+								.input-field-animated {
+									display: flex;
+
+									input {
+										-webkit-appearance: textfield;
+										-moz-appearance: textfield;
+										appearance: textfield;
+										margin: 0;
+									}
+
+									.input-field-prefix-wrapper {
+										display: flex;
+										align-items: flex-end;
+										padding: 0 0.4em 0.75em 0;
+
+										.input-field-prefix {
+											line-height: 1;
+										}
+									}
+
+									&.prefix-hidden {
+										.input-field-prefix {
+											visibility: hidden;
+										}
+									}
+								}
+							}
+
+							.error-feedback {
+								white-space: nowrap;
+								margin-bottom: 0.8em;
+								font-size: 1.2em;
+
+								&.correct {
+									color: ${colors.OKAY_GREEN};
+								}
+
+								&.wrong {
+									color: ${colors.CANDY_PINK};
+								}
+
+								svg {
+									width: 1.4em;
+									height: 1.4em;
+								}
+							}
+						}
+					}
+
+					.verification-button {
+						text-transform: uppercase;
+						color: ${colors.WHITE};
+						background: ${colors.PURPS};
+						border-radius: 0.2rem;
+						padding: 1.5em 0;
+						min-width: 18rem;
+						cursor: pointer;
+						text-align: center;
+
+						&.verifying {
+							animation: pulse 1.2s infinite;
+
+							@keyframes pulse {
+								0% {
+									background: ${colors.GREY['9A']};
+								}
+
+								50% {
+									background: ${colors.GREY['6A']};
+								}
+
+								100% {
+									background: ${colors.GREY['9A']};
+								}
+							}
+						}
+
+						&.disabled {
+							background: ${colors.GREY['9A']};
+						}
+
+						span {
+							font-family: ${fonts.HALYARD.DISPLAY};
+							${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+						}
+					}
+				}
+			}
+		}
+
+		.booking-info-wrapper {
+			margin-left: 8rem;
+
+			.voucher-outer-wrapper {
+				position: static;
+				top: auto;
+			}
+		}
+	}
+`;
 
 class MicroauthPage extends React.Component {
 	static propTypes = {
@@ -99,12 +324,13 @@ class MicroauthPage extends React.Component {
 		const {
 			booking,
 			changeMicroauthStatus,
-			setBookingStage,
 			params: { lang, piid },
 		} = this.props;
+
 		if (!booking) {
 			return;
 		}
+
 		const { microauthFailed, microauthAmount } = this.state;
 		const { id } = booking;
 		const microauthVerificationStatus = getMicroauthVerificationStatus(
@@ -141,11 +367,9 @@ class MicroauthPage extends React.Component {
 						amountEntered: microauthAmount,
 					});
 				}
-				const stage = BOOKING_FLOW_STAGE.CONFIRMATION;
-				setBookingStage({ id, stage });
 				bookingFlowPush({
 					lang,
-					stage,
+					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
 					key: piid,
 					trackConversion: true,
 				});
@@ -313,11 +537,12 @@ class MicroauthPage extends React.Component {
 			microauthFailed,
 			storeHasData,
 		} = this.state;
+
 		if (!storeHasData) {
 			return <PageLoader />;
 		}
-		const { booking, product, pricing } = this.props;
-		const { id } = booking;
+
+		const { booking, product, pricing, params, currenciesMap } = this.props;
 		const microauthDetails = getMicroauthDetails(booking);
 		const {
 			id: microauthTransactionId,
@@ -325,9 +550,9 @@ class MicroauthPage extends React.Component {
 			remainingAttempts,
 		} = microauthDetails;
 		const imageNumber = 1;
+
 		return (
-			<div className='microauth-page-container'>
-				<BookingFlowHeader />
+			<MicroauthPageContainer>
 				<div className='microauth-page-body'>
 					<div className='microauth-wrapper'>
 						<div className='microauth-section primary-section'>
@@ -368,7 +593,6 @@ class MicroauthPage extends React.Component {
 								</Conditional>
 							</div>
 						</div>
-
 						<MicroauthVerification
 							microauthFailed={microauthFailed}
 							microauthAmount={microauthAmount}
@@ -381,7 +605,6 @@ class MicroauthPage extends React.Component {
 							onChange={this.onChange}
 							autoFocus={true}
 						/>
-
 						<Conditional
 							if={microauthFailed && !microauthTransactionId}
 						>
@@ -456,16 +679,18 @@ class MicroauthPage extends React.Component {
 							pricing={pricing}
 							imageNumber={imageNumber}
 							showViewBooking={false}
+							params={params}
+							currenciesMap={currenciesMap}
 						/>
 					</div>
 				</div>
-			</div>
+			</MicroauthPageContainer>
 		);
 	}
 }
 
 const MicroauthScreen = withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(MicroauthPage),
+	connect(mapStateToProps, mapDispatchToProps)(MicroauthPage),
 );
 
 export default MicroauthScreen;

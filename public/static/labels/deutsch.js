@@ -864,7 +864,7 @@ export const DE = {
 	FT_TERMS_USE: 'Nutzungsbedingungen',
 	FT_HUB: 'Partner Hub',
 	FT_JOIN_HEADOUT: 'Zusammenarbeit',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Mit ❤️ auf der ganzen 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Mit ❤️\u00A0 auf der ganzen 🌎',
 	FT_ABOUT_US: 'Über uns',
 	FT_BLOG: 'Reiseblog',
 	FT_COMPANY_BLOG: 'Unternehmensblog',
