@@ -490,7 +490,7 @@ class CustomFields extends React.Component {
 		// Showing nothing on correct HTML
 		if (name === FIELD_NAME.NAME) {
 			return (
-				<ContainerItem tailwind={`mb-3`} key={index}>
+				<ContainerItem tailwind={`mb-3 w-full`} key={index}>
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_FULL_NAME}
@@ -581,7 +581,7 @@ class CustomFields extends React.Component {
 			};
 
 			return (
-				<ContainerItem tailwind={`mb-3`} key={index}>
+				<ContainerItem tailwind={`mb-3 w-full`} key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -622,7 +622,7 @@ class CustomFields extends React.Component {
 		}
 
 		return (
-			<ContainerItem tailwind='mb-3' key={index}>
+			<ContainerItem tailwind='mb-3 w-full' key={index}>
 				<FormElement
 					size='full'
 					title={displayNameLabel}
