@@ -26,6 +26,9 @@ yarn-error.log
 public/static/css
 src/css/generated/*
 
+# Downloaded HTML files
+src/html/criticalCSSHTMLDownloads
+
 # Generated Service worker
 public/service-worker.js
 public/service-worker.js.map

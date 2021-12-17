@@ -2,6 +2,7 @@ const fs = require('fs'),
 	path = require('path');
 
 module.exports = {
+	htmlDownloadsPath: '/src/html/criticalCSSHTMLDownloads/',
 	urls: [
 		{
 			displayName: 'COLLECTIONS PAGE',
