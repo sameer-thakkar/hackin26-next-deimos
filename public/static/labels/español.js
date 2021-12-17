@@ -269,7 +269,7 @@ export const ES = {
 	VPVD_FIX_FLEXI: 'Duración: horario flexible',
 	VPVD_FLEXI_FLEXI: 'Duración: todo el tiempo que desees',
 	VPVS_STARTS: 'Hora de apertura: {0}',
-	STARTS_AT: 'Commence à : {0}',
+	STARTS_AT: 'Hora de inicio: {0}',
 	VPVS_CLOSES: 'Hora de cierre: {0}',
 	VPVS_CLOSES_AT: 'Cierra a las: {0}',
 	VPVS_OPERATING_HOURS: 'Horario de operación:\n{0} - {1}',
@@ -2024,6 +2024,12 @@ export const ES = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	// Exit-intent popup
+	EXIT_INTENT_POPUP_TITLE: '¡Disfruta de un 5% de descuento adicional!',
+	EXIT_INTENT_POPUP_DESCRIPTION:
+		'Confirma tu reserva ahora para beneficiarte del descuento.',
+	APPLY_COUPON: 'Aplicar el cupón',
+	SUBJECT_TO_AVAILABILITY: 'Sujeto a disponibilidad',
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
 };

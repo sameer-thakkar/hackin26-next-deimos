@@ -1837,6 +1837,12 @@ export const EN = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	// Exit-intent Popup
+	EXIT_INTENT_POPUP_TITLE: "Here's an extra 5% off!",
+	EXIT_INTENT_POPUP_DESCRIPTION:
+		'Complete the order now to get the discount.',
+	APPLY_COUPON: 'Apply Coupon',
+	SUBJECT_TO_AVAILABILITY: 'Subject to Availability',
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
 };

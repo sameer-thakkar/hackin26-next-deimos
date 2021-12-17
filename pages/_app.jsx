@@ -91,6 +91,12 @@ import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
+const ExitIntentBanner = dynamic(
+	() => import('Components/common/exitIntentBanner'),
+	{
+		ssr: false,
+	},
+);
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -639,6 +645,10 @@ class AppElements extends App {
 				<Conditional if={typeof window !== 'undefined'}>
 					<HeadoutSessionIdSetterComponent />
 				</Conditional>
+				<ExitIntentBanner
+					pageNode={this.selfRef.current}
+					setPaddingForMainContainer={this.setPaddingForMainContainer}
+				/>
 			</Provider>
 		);
 	}

@@ -2,7 +2,7 @@ import { ACTIVITY_TYPES } from 'Constants/constants';
 import React from 'react';
 import { debounce } from 'Utils/gen';
 
-const useActivityObserver = (ref = null) => {
+const useActivityObserver = (ref = null, debounceTime = 250) => {
 	const getActivityObject = type => {
 		const timestamp = new Date().getTime();
 		return {
@@ -31,7 +31,7 @@ const useActivityObserver = (ref = null) => {
 				...lastActivity,
 				...getActivityObject(ACTIVITY_TYPES.KEY_PRESS),
 			});
-		}, 250);
+		}, debounceTime);
 
 		const onClick = () => {
 			setActivity({
@@ -45,7 +45,7 @@ const useActivityObserver = (ref = null) => {
 				...lastActivity,
 				...getActivityObject(ACTIVITY_TYPES.SCROLL),
 			});
-		}, 250);
+		}, debounceTime);
 
 		// Focus out of tab / screen lock etc. (exit intent)
 		const onBlur = () => {

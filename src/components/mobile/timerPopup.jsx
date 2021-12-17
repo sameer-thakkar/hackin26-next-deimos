@@ -20,6 +20,7 @@ import Conditional from '../common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const BannerWrapper = styled.div`
 	display: flex;
@@ -83,7 +84,7 @@ const PrimaryButton = styled.div`
 const Title = styled.span`
 	font-size: 2.5em;
 	color: #545454;
-	font-family: Graphik;
+	font-family: ${fonts.HALYARD.DISPLAY};
 	line-height: 1.27;
 	font-weight: 600;
 	padding-bottom: 1.6em;
@@ -91,7 +92,8 @@ const Title = styled.span`
 
 const Text = styled.span`
 	font-size: 2.2em;
-	font-family: ${props => (props.offerInfoText ? 'Avenir' : 'Graphik')};
+	font-family: ${props =>
+		props.offerInfoText ? 'Avenir' : fonts.HALYARD.DISPLAY};
 	color: ${props => (props.actionable ? '#fff' : '#545454')};
 	line-height: 1.3;
 	font-weight: ${props => (props.offerInfoText ? 'normal' : '500')};
@@ -115,7 +117,7 @@ const CloseModal = styled.div`
 
 const TermsAndCondition = styled.span`
 	font-size: 1.2em;
-	font-family: Graphik;
+	font-family: ${fonts.HALYARD.DISPLAY};
 	color: #545454;
 	line-height: 1.3;
 	font-weight: normal;
@@ -152,7 +154,7 @@ class TimerPopup extends React.PureComponent {
 			d: timeRemaining,
 			type,
 		} = this.props.bannerInfo;
-		if (type === BANNER_TYPES.COUPON) {
+		if (type === BANNER_TYPES.COUPON && !this.props.shouldNotUseAnalytics) {
 			this.sendAnalyticsEvent('Popup Viewed');
 		}
 		if (openModal && isValid) {
@@ -181,10 +183,17 @@ class TimerPopup extends React.PureComponent {
 		this.clearTimer();
 	};
 
-	onModalClose = () => {
+	onModalClose = (fromCTA = false) => {
+		const {
+			shouldNotUseAnalytics,
+			setShowTimerPopUp,
+			onPopUpClose,
+		} = this.props;
+
 		this.setState({
 			openModal: false,
 		});
+
 		try {
 			const storeValue = read(TIMER_INFO_EXPERIMENT);
 			storeValue.openModal = false;
@@ -192,9 +201,16 @@ class TimerPopup extends React.PureComponent {
 		} catch (e) {
 			log(e);
 		}
-		this.props.setShowTimerPopUp(false);
-		this.sendAnalyticsEvent('Popup Closed');
+		setShowTimerPopUp(false);
+
+		if (!shouldNotUseAnalytics) {
+			this.sendAnalyticsEvent('Popup Closed');
+		}
 		this.clearTimer();
+
+		if (onPopUpClose) {
+			onPopUpClose(fromCTA);
+		}
 	};
 
 	getCloseIconHTML = (displayType, isInformationTypeBanner) => (
@@ -416,18 +432,27 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	handlePrimaryBannerClick = (type, action) => {
-		trackEvent({
-			eventName: 'Bi-link Popup Primary Button Clicked',
-		});
+		if (!this.props.shouldNotUseAnalytics) {
+			trackEvent({
+				eventName: 'Bi-link Popup Primary Button Clicked',
+			});
+		}
+
 		switch (type) {
 			case BANNER_TYPES.INFORMATION:
 				this.onModalClose();
+				break;
+			case BANNER_TYPES.APPLY_COUPON:
+				this.props.onCTAClicked?.();
+				this.onModalClose(true);
 				break;
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
-				this.sendAnalyticsEvent('Popup Coupon Copied');
+				if (!this.props.shouldNotUseAnalytics) {
+					this.sendAnalyticsEvent('Popup Coupon Copied');
+				}
 				this.onModalClose();
 				break;
 			case BANNER_TYPES.ACTION:

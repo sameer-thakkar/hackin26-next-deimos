@@ -20,7 +20,8 @@ import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 
 const BannerWrapper = styled.div`
-	background: ${colors.GREY['22']};
+	background: ${props =>
+		props.lightBanner ? colors.WHITE : colors.GREY['22']};
 	width: 100%;
 	position: fixed;
 	display: flex;
@@ -30,6 +31,7 @@ const BannerWrapper = styled.div`
 	top: ${props => (props.position === BANNER_POSITION.TOP ? 0 : 'auto')};
 	bottom: ${props =>
 		props.position === BANNER_POSITION.BOTTOM ? 0 : 'auto'};
+	box-shadow: 0px -2px 3px rgba(50, 50, 50, 0.123);
 `;
 
 const BannerContent = styled.div`
@@ -56,6 +58,10 @@ const DescriptionSection = styled.div`
 	flex-direction: column;
 	justify-content: flex-start;
 	padding: 1.5em 0;
+	.description {
+		color: ${props =>
+			props.lightBanner ? colors.SLATE_BLACK : colors.WHITE};
+	}
 `;
 
 const ActionSection = styled.div`
@@ -65,7 +71,7 @@ const ActionSection = styled.div`
 
 const Title = styled.span`
 	font-size: 1.6em;
-	color: ${colors.WHITE};
+	color: ${props => (props.lightBanner ? colors.BLACK : colors.WHITE)};
 	font-family: ${fonts.GRAPHIK};
 	line-height: 1.5;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
@@ -79,7 +85,12 @@ const SecondaryButton = styled.div`
 	width: ${props => (props.isFreeTour ? '40%' : 'auto')};
 	border: ${props =>
 		props.isCouponCode ? '1px dashed #fff' : '1px solid #fff'};
+	border-color: ${props => (props.lightBanner ? colors.GREY_DS.G4 : '#fff')};
 	margin-right: 1em;
+	span {
+		color: ${props =>
+			props.lightBanner ? colors.SLATE_BLACK : colors.WHITE};
+	}
 `;
 
 const PrimaryButton = styled.div`
@@ -135,6 +146,9 @@ class TimerBanner extends React.Component {
 		this.setState({
 			isModalOpen: false,
 		});
+		if (this.props.onTimerBannerClose) {
+			this.props.onTimerBannerClose();
+		}
 	};
 
 	getCloseIconHTML = () => (
@@ -168,6 +182,7 @@ class TimerBanner extends React.Component {
 							isCouponCode
 							isFreeTour
 							className='notranslate'
+							lightBanner={this.props.lightBanner}
 						>
 							<Text className='block'>{code}</Text>
 						</SecondaryButton>
@@ -333,7 +348,12 @@ class TimerBanner extends React.Component {
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
-				if (!isBannerSticky) this.onBannerClose();
+				if (!isBannerSticky && !this.props.stayOpenOnCTAClick)
+					this.onBannerClose();
+				if (this.props.onPrimaryCTAClicked) {
+					this.props.onPrimaryCTAClicked();
+				}
+
 				break;
 			case BANNER_TYPES.ACTION:
 			default:
@@ -399,8 +419,9 @@ class TimerBanner extends React.Component {
 				  )}. ${strings.CPPC_HURRY_LIMITED_TIME}`
 				: '');
 		return (
-		    <BannerWrapper
-				className='timer-banner'
+			<BannerWrapper
+				className={`timer-banner`}
+				lightBanner={this.props.lightBanner}
 				position={onClose || BANNER_POSITION.BOTTOM}
 			>
 				<BannerContainer>
@@ -409,9 +430,13 @@ class TimerBanner extends React.Component {
 						{this.getPartition(expiryTime)}
 						<DescriptionSection
 							isSecondaryButtonAvailable={!!actionSecondary}
+							lightBanner={this.props.lightBanner}
 						>
 							{title ? (
-								<Title className='block notranslate'>
+								<Title
+									className='block notranslate'
+									lightBanner={this.props.lightBanner}
+								>
 									{title}
 								</Title>
 							) : null}

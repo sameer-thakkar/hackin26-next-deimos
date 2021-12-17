@@ -2,7 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
 import moment from 'moment';
-import { getNodeFromClassName, makeTwoDigit } from 'Utils/gen';
+import {
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	makeTwoDigit,
+} from 'Utils/gen';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
@@ -75,6 +79,18 @@ class TimerBanner extends React.Component {
 
 	componentWillUnmount = () => {
 		this.clearTimer();
+		if (this.props.pageNode) {
+			const mobileHeaderHeight = getHeightForContainerInPixels(
+				getNodeFromClassName('mobile-header') ||
+					getNodeFromClassName('booking-flow-header'),
+			);
+			this.props.pageNode.style.paddingTop = `${mobileHeaderHeight}px`;
+		}
+	};
+
+	onBannerClose = () => {
+		this.setState({ showBanner: false });
+		this.props.onBannerClose?.();
 	};
 
 	getTimerHTML = time => {
@@ -145,8 +161,8 @@ class TimerBanner extends React.Component {
 	};
 
 	getCouponStickyStrip = () => {
-		const { c: code, isValid } = this.props.bannerInfo;
-		const title = strings.FREE_TOUR_CONTENT.MOBILE_BANNER_TITLE;
+		const { c: code, isValid, t } = this.props.bannerInfo;
+		const title = t ? t : strings.FREE_TOUR_CONTENT.MOBILE_BANNER_TITLE;
 		const description = strings.formatString(
 			strings.CPPC_USE_CODE_CHECKOUT.WITHOUT_TITLE,
 			code,
@@ -156,7 +172,7 @@ class TimerBanner extends React.Component {
 			return null;
 		}
 		return (
-		    <div
+			<div
 				className={`timer-banner ${
 					getNodeFromClassName('booking-flow-header')
 						? 'booking-flow-banner'
@@ -191,7 +207,7 @@ class TimerBanner extends React.Component {
 			return null;
 		}
 		return (
-		    <div
+			<div
 				className={`timer-banner with-gradient ${
 					getNodeFromClassName('booking-flow-header')
 						? 'booking-flow-banner'
@@ -243,7 +259,11 @@ class TimerBanner extends React.Component {
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
-				if (!isBannerSticky) this.onBannerClose();
+				if (!isBannerSticky && !this.props.stayOpenOnCTAClick)
+					this.onBannerClose();
+				if (this.props.onPrimaryCTAClicked) {
+					this.props.onPrimaryCTAClicked();
+				}
 				break;
 			case BANNER_TYPES.ACTION:
 			default:

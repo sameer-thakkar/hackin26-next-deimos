@@ -4,7 +4,7 @@
 import sessionStore from 'sessionstorage';
 import * as Sentry from '@sentry/nextjs';
 
-/* NOte:
+/* Note:
  * Session storage gives at max 5mb, and is supported in mordern browsers only.
  * So be careful what kind of data you want to store here.
  */

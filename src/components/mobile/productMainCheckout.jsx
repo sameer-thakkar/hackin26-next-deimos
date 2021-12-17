@@ -42,6 +42,7 @@ import {
 	getBookButtonText,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
+import ExitIntentPopup from 'Components/common/exitIntentPopup';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
@@ -417,6 +418,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
 				}`}
 			>
+				<ExitIntentPopup />
 				<div className='checkout-page-container'>
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}

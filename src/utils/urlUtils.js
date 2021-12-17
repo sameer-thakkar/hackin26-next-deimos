@@ -544,7 +544,7 @@ export const doesCurrentRouteIncludeString = (stringToCheck, location) => {
 		return false;
 	}
 	const { asPath } = location;
-	return asPath.includes(stringToCheck);
+	return asPath?.includes(stringToCheck);
 };
 
 /**

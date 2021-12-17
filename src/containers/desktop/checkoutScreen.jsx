@@ -75,6 +75,7 @@ import {
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import ExitIntentPopup from 'Components/common/exitIntentPopup';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -827,7 +828,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					isGiftCreditProduct={isGiftCreditProduct}
 					isSingleTourDiscountedFuture={isSingleTourDiscountedFuture}
 				/>
-
+				<ExitIntentPopup />
 				<ProductBookingWrapper className='product-booking-wrapper'>
 					<Container
 						justify='between'

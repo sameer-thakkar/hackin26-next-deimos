@@ -1893,6 +1893,12 @@ export const IT = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	// Exit-intent popup
+	EXIT_INTENT_POPUP_TITLE: 'Ti offriamo il 5% di sconto extra!',
+	EXIT_INTENT_POPUP_DESCRIPTION:
+		"Completa l'ordine ora per usufruire dello sconto.",
+	APPLY_COUPON: 'Applica il coupon',
+	SUBJECT_TO_AVAILABILITY: 'Soggetto a disponibilità',
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
 };

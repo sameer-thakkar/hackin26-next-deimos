@@ -1970,6 +1970,12 @@ export const NL = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	// Exit-intent popup
+	EXIT_INTENT_POPUP_TITLE: 'Profiteer van 5% extra korting!',
+	EXIT_INTENT_POPUP_DESCRIPTION:
+		'Voltooi de bestelling nu om de korting te ontvangen.',
+	APPLY_COUPON: 'Coupon toepassen',
+	SUBJECT_TO_AVAILABILITY: 'Afhankelijk van beschikbaarheid',
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
 };

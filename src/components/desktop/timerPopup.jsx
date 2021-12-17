@@ -181,13 +181,10 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const {
-			isValid,
-			openModal,
-			d: timeRemaining,
-			type,
-		} = this.props.bannerInfo;
-		if (type === BANNER_TYPES.COUPON) {
+		const { shouldNotUseAnalytics, bannerInfo } = this.props;
+		const { isValid, openModal, d: timeRemaining, type } = bannerInfo;
+
+		if (type === BANNER_TYPES.COUPON && !shouldNotUseAnalytics) {
 			this.sendAnalyticsEvent('Popup Viewed');
 		}
 		if (openModal && isValid) {
@@ -204,10 +201,11 @@ class TimerPopup extends React.PureComponent {
 		this.clearTimer();
 	};
 
-	onModalClose = () => {
+	onModalClose = (fromCTA = false) => {
 		this.setState({
 			openModal: false,
 		});
+
 		try {
 			const storeValue = read(TIMER_INFO_EXPERIMENT);
 			storeValue.openModal = false;
@@ -215,8 +213,13 @@ class TimerPopup extends React.PureComponent {
 		} catch (e) {
 			log(e);
 		}
-		this.sendAnalyticsEvent('Popup Closed');
+		if (!this.props.shouldNotUseAnalytics) {
+			this.sendAnalyticsEvent('Popup Closed');
+		}
 		this.clearTimer();
+		if (this.props.onPopUpClose) {
+			this.props.onPopUpClose(fromCTA);
+		}
 	};
 
 	getCloseIconHTML = displayType => (
@@ -546,18 +549,29 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	handlePrimaryBannerActionClick = (type, action) => {
-		trackEvent({
-			eventName: 'Bi-link Popup Primary Button Clicked',
-		});
+		const { shouldNotUseAnalytics, bannerInfo, onCTAClicked } = this.props;
+
+		if (!shouldNotUseAnalytics) {
+			trackEvent({
+				eventName: 'Bi-link Popup Primary Button Clicked',
+			});
+		}
+
 		switch (type) {
 			case BANNER_TYPES.INFORMATION:
 				this.onModalClose();
 				break;
+			case BANNER_TYPES.APPLY_COUPON:
+				onCTAClicked?.();
+				this.onModalClose(true);
+				break;
 			case BANNER_TYPES.COUPON:
 			case undefined:
-				const { c: code } = this.props.bannerInfo;
+				const { c: code } = bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
-				this.sendAnalyticsEvent('Popup Coupon Copied');
+				if (!shouldNotUseAnalytics) {
+					this.sendAnalyticsEvent('Popup Coupon Copied');
+				}
 				this.onModalClose();
 				break;
 			case BANNER_TYPES.ACTION:
