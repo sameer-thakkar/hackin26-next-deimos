@@ -5,8 +5,7 @@ import TimerPopupMobile from 'Components/mobile/timerPopup';
 import PlatformUtils from 'Utils/platformUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { getUserGeoLocation } from 'Utils/stateUtils';
-import { getBannerInfo } from 'Utils/biLinkHelperUtils';
-import { trackEvent } from 'Utils/analytics';
+import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
 
 const BiLinkPopup = ({
 	location,
@@ -17,7 +16,11 @@ const BiLinkPopup = ({
 }) => {
 	const { href } = location;
 	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
-	const bannerInfoFromBiLink = getBannerInfo(location, city);
+	let bannerInfoFromBiLink = getBannerInfo(location, city);
+	const { applyUtfDecoding } = bannerInfoFromBiLink;
+	if(applyUtfDecoding){
+		bannerInfoFromBiLink = decodeUtf8BiLink(location);
+	}
 	React.useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
 		if (!enableGeoLocationDiscount) {

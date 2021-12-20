@@ -99,6 +99,23 @@ export const getBannerInfo = (location, city) => {
 export const decodeBiLink = biLink =>
 	JSON.parse(decodeURIComponent(atob(biLink)));
 
+export const decodeUtf8BiLink = location => {
+	const bannerInfoRaw = location.query.bi;
+	if(bannerInfoRaw) {
+		let decodedBilink = atob(bannerInfoRaw);
+		try {
+			decodedBilink = escape(decodedBilink);
+		} catch (e) {
+			log(e);
+		}
+		const biLinkData =  JSON.parse(decodeURIComponent(decodedBilink));
+		biLinkData.isValid = true;
+		biLinkData.openModal = true;
+		return biLinkData;
+	}
+	return {};
+}
+
 export const encodeBiLink = (biLinkObj, isEditor) =>
 	isEditor
 		? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t')))
