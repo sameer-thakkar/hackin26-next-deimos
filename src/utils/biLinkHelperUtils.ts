@@ -101,20 +101,20 @@ export const decodeBiLink = biLink =>
 
 export const decodeUtf8BiLink = location => {
 	const bannerInfoRaw = location.query.bi;
-	if(bannerInfoRaw) {
+	if (bannerInfoRaw) {
 		let decodedBilink = atob(bannerInfoRaw);
 		try {
 			decodedBilink = escape(decodedBilink);
 		} catch (e) {
 			log(e);
 		}
-		const biLinkData =  JSON.parse(decodeURIComponent(decodedBilink));
+		const biLinkData = JSON.parse(decodeURIComponent(decodedBilink));
 		biLinkData.isValid = true;
 		biLinkData.openModal = true;
 		return biLinkData;
 	}
 	return {};
-}
+};
 
 export const encodeBiLink = (biLinkObj, isEditor) =>
 	isEditor

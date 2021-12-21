@@ -218,7 +218,7 @@ class TimerPopup extends React.PureComponent {
 			className={`close-modal ${
 				isInformationTypeBanner ? 'informational-banner-close-icon' : ''
 			}`}
-			onClick={this.onModalClose}
+			onClick={() => this.onModalClose()}
 			fullWidth={displayType === BANNER_DISPLAY_SIZE.FULL}
 		>
 			<CancelIconSvg />

@@ -2,12 +2,12 @@ import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import Cookies from 'js-cookie';
 
 /* Utils, Hooks and Actions */
 import { getSandboxID } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
-import { read, write } from 'Utils/sessionStoreUtil';
 import useTrackTabCloseIntent from 'Hooks/useTrackTabCloseIntent';
 import useIsUserIdle from 'Hooks/useIsUserIdle';
 import useABTesting from 'Hooks/useABTesting';
@@ -24,8 +24,8 @@ import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_TYPES,
 	NOTIFY_TOAST_TYPES,
-	SESSION_KEYS,
 	GROWTH_EXPERIMENT2_CONSTS,
+	COOKIE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -57,8 +57,9 @@ const ExitIntentPopup = ({
 
 	const [showPopup, setShowPopup] = React.useState(false);
 	const isDesktop = PlatformUtils.isDesktop();
-	const sessionKey = SESSION_KEYS.EXIT_INTENT_POPUP_SHOWN;
-	const isShown = read(sessionKey);
+	const isExitIntentBannerShown = Cookies.get(
+		COOKIE.GROWTH_EXP.EXIT_INTENT_POPUP_SHOWN,
+	);
 
 	useEffect(() => {
 		if (variant === VARIANTS.SHOW_EXIT_INTENT_POPUP) {
@@ -71,14 +72,27 @@ const ExitIntentPopup = ({
 	 * If Mobile, user idle for (timeout)s => run experiment
 	 */
 	if (isDesktop) {
-		useTrackTabCloseIntent(() => setResolveABTestingVariant(true));
+		useTrackTabCloseIntent(() => {
+			if (
+				!showPopup &&
+				!resolveABTestingVariant &&
+				!isExitIntentBannerShown
+			) {
+				setResolveABTestingVariant(true);
+			}
+		});
 	} else {
 		const isUserIdle = useIsUserIdle(POPUP_TIMEOUT, IGNORED_ACTIVITIES);
 
 		/**
 		 * Resolve the A/B variant only if user is idle and it doesn't already exist
 		 */
-		if (!showPopup && isUserIdle && !resolveABTestingVariant && !isShown)
+		if (
+			!showPopup &&
+			isUserIdle &&
+			!resolveABTestingVariant &&
+			!isExitIntentBannerShown
+		)
 			setResolveABTestingVariant(true);
 	}
 
@@ -91,15 +105,18 @@ const ExitIntentPopup = ({
 		);
 		trackEvent({
 			eventName: 'Checkout Page Popup CTA Clicked',
+			'Popup type': 'Main Popup',
 			'Tour Group ID': Number(id),
 		});
 	};
 
 	const onPopUpClose = (fromCTA = false) => {
-		write(sessionKey, 1);
+		Cookies.set(COOKIE.GROWTH_EXP.EXIT_INTENT_POPUP_SHOWN, '1', {});
+
 		if (!fromCTA) {
 			trackEvent({
 				eventName: 'Checkout Page Popup Closed',
+				'Popup type': 'Main Popup',
 				'Tour Group ID': Number(id),
 			});
 		}
@@ -111,12 +128,13 @@ const ExitIntentPopup = ({
 		if (showPopup) {
 			trackEvent({
 				eventName: 'Checkout Page Popup Viewed',
+				'Popup type': 'Main Popup',
 				'Tour Group ID': Number(id),
 			});
 		}
 	}, [showPopup, id]);
 
-	if (isShown) return null;
+	if (isExitIntentBannerShown) return null;
 
 	const bannerProps = {
 		setShowTimerPopUp: () => {},

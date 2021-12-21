@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import Cookies from 'js-cookie';
 
 /* Utils, Reducers */
-import { read, write } from 'Utils/sessionStoreUtil';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -19,7 +19,7 @@ import TimerBannerMobile from 'Components/mobile/timerBanner';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { BANNER_TYPES, SESSION_KEYS } from 'Constants/constants';
+import { BANNER_TYPES, COOKIE } from 'Constants/constants';
 
 const ExitIntentBanner = ({
 	location,
@@ -29,6 +29,22 @@ const ExitIntentBanner = ({
 	id,
 }) => {
 	const [hideMobileBanner, setHideMobileBanner] = React.useState(false);
+
+	const isDesktop = PlatformUtils.isDesktop();
+	const shouldShowExitIntentBanner =
+		(Boolean(Cookies.get(COOKIE.GROWTH_EXP.EXIT_INTENT_POPUP_SHOWN)) ||
+			shouldShowBanner) &&
+		!Cookies.get(COOKIE.GROWTH_EXP.DISCOUNT_COUPON_BANNER_CLOSED);
+
+	useEffect(() => {
+		if (shouldShowExitIntentBanner) {
+			trackEvent({
+				eventName: 'Checkout Page Popup Viewed',
+				'Popup type': 'Docked Banner',
+				'Tour Group ID': Number(id),
+			});
+		}
+	}, [id, shouldShowExitIntentBanner]);
 
 	if (
 		!(
@@ -40,27 +56,38 @@ const ExitIntentBanner = ({
 		return null;
 	}
 
-	const isDesktop = PlatformUtils.isDesktop();
-	const shouldShowExitIntentBanner =
-		(Boolean(read(SESSION_KEYS.EXIT_INTENT_POPUP_SHOWN)) ||
-			shouldShowBanner) &&
-		!read(SESSION_KEYS.TIMER_BANNER_CLOSED);
-
 	const timerBannerProps = {
 		location,
 		pageNode:
 			pageNode || document.getElementsByClassName('content-main')[0],
+
 		callback: () => setPaddingForMainContainer(),
-		onTimerBannerClose: () => write(SESSION_KEYS.TIMER_BANNER_CLOSED, 1),
-		onPrimaryCTAClicked: () => {
+		// Desktop
+		onTimerBannerClose: () => {
+			Cookies.set(COOKIE.GROWTH_EXP.DISCOUNT_COUPON_BANNER_CLOSED, 1, {});
 			trackEvent({
-				eventName: 'Checkout Page Popup CTA Clicked',
+				eventName: 'Checkout Page Popup Closed',
+				'Popup type': 'Docked Banner',
 				'Tour Group ID': Number(id),
 			});
 		},
+
+		onPrimaryCTAClicked: () => {
+			trackEvent({
+				eventName: 'Checkout Page Popup CTA Clicked',
+				'Popup type': 'Docked Banner',
+				'Tour Group ID': Number(id),
+			});
+		},
+		// Mobile
 		onBannerClose: () => {
 			setHideMobileBanner(true);
-			write(SESSION_KEYS.TIMER_BANNER_CLOSED, 1);
+			trackEvent({
+				eventName: 'Checkout Page Popup Closed',
+				'Popup type': 'Docked Banner',
+				'Tour Group ID': Number(id),
+			});
+			Cookies.set(COOKIE.GROWTH_EXP.DISCOUNT_COUPON_BANNER_CLOSED, 1, {});
 		},
 		stayOpenOnCTAClick: true,
 		lightBanner: true,
@@ -84,7 +111,9 @@ const ExitIntentBanner = ({
 			<Conditional
 				if={
 					!isDesktop &&
-					!read(SESSION_KEYS.TIMER_BANNER_CLOSED) &&
+					!Cookies.get(
+						COOKIE.GROWTH_EXP.DISCOUNT_COUPON_BANNER_CLOSED,
+					) &&
 					!hideMobileBanner
 				}
 			>

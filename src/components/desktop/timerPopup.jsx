@@ -202,6 +202,9 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	onModalClose = (fromCTA = false) => {
+
+		const { shouldNotUseAnalytics, onPopUpClose } = this.props;
+
 		this.setState({
 			openModal: false,
 		});
@@ -213,19 +216,19 @@ class TimerPopup extends React.PureComponent {
 		} catch (e) {
 			log(e);
 		}
-		if (!this.props.shouldNotUseAnalytics) {
+		if (!shouldNotUseAnalytics) {
 			this.sendAnalyticsEvent('Popup Closed');
 		}
 		this.clearTimer();
-		if (this.props.onPopUpClose) {
-			this.props.onPopUpClose(fromCTA);
+		if (onPopUpClose) {
+			onPopUpClose(fromCTA);
 		}
 	};
 
 	getCloseIconHTML = displayType => (
 		<CloseModal
 			className='close-modal'
-			onClick={this.onModalClose}
+			onClick={() => this.onModalClose()}
 			fullWidth={displayType === BANNER_DISPLAY_SIZE.FULL}
 		>
 			<CancelIconSvg />

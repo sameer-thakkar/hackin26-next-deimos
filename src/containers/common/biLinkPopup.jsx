@@ -18,7 +18,7 @@ const BiLinkPopup = ({
 	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
 	let bannerInfoFromBiLink = getBannerInfo(location, city);
 	const { applyUtfDecoding } = bannerInfoFromBiLink;
-	if(applyUtfDecoding){
+	if (applyUtfDecoding) {
 		bannerInfoFromBiLink = decodeUtf8BiLink(location);
 	}
 	React.useEffect(() => {

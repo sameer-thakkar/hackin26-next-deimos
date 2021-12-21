@@ -318,11 +318,10 @@ export const COOKIE = {
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 	CRITICAL_CSS: 'critical-css-set',
 	TIME_URGENCY_SHOWN: 'time-urgency-shown',
-};
-
-export const SESSION_KEYS = {
-	EXIT_INTENT_POPUP_SHOWN: 'exit-intent-popup-shown',
-	TIMER_BANNER_CLOSED: 'timer-banner-closed',
+	GROWTH_EXP: {
+		EXIT_INTENT_POPUP_SHOWN: 'exit-intent-popup-shown',
+		DISCOUNT_COUPON_BANNER_CLOSED: 'discount-coupon-banner-closed',
+	},
 };
 
 export const CUSTOM_HEADER = {
