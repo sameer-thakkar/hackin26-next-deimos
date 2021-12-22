@@ -18,6 +18,7 @@ import Conditional from 'Components/common/conditional';
 import { FIELD_NAME } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import cloneDeep from 'lodash.clonedeep';
 
 const CustomTourFieldsWrapper = styled.div`
 	width: 100%;
@@ -88,7 +89,7 @@ const CustomTourFields = ({
 
 	const handleBlur = ({ index, guestIndex, value }) => {
 		const { id } = booking;
-		const newUserFields = [...userFields];
+		const newUserFields = cloneDeep(userFields);
 		newUserFields[guestIndex][index].value = value;
 		newUserFields[guestIndex][index].edited = true;
 		setUserDetails(id, tourId, newUserFields);

@@ -60,6 +60,7 @@
 		"less": "^3.11.1",
 		"less-loader": "^6.1.0",
 		"libphonenumber-js": "^1.7.20",
+		"lodash.clonedeep": "^4.5.0",
 		"lodash.groupby": "^4.6.0",
 		"mapbox-gl": "^1.11.0",
 		"memory-cache": "^0.1.6",

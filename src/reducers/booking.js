@@ -21,6 +21,7 @@ import {
 } from 'Utils/pricingUtils';
 import { error } from 'Utils/logUtils';
 import { customMergeDeep } from 'Utils/gen';
+import cloneDeep from 'lodash.clonedeep';
 
 export const bookings = (state = getAllBookingsFromStore(), action) => {
 	switch (action.type) {
@@ -548,7 +549,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					userFields,
 					FIELD_NAME.PHONE,
 				);
-				let updatedUserFields = [...userFields];
+				let updatedUserFields = cloneDeep(userFields);
 				updatedUserFields[0][nameIndex].value = name;
 				updatedUserFields[0][emailIndex].value = email;
 				updatedUserFields[0][phoneIndex].value = phone;
@@ -585,7 +586,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					userFields,
 					FIELD_NAME.PHONE,
 				);
-				let updatedUserFields = [...userFields];
+				let updatedUserFields = cloneDeep(userFields);
 				updatedUserFields[0][nameIndex].value = name;
 				updatedUserFields[0][emailIndex].value = email;
 				updatedUserFields[0][phoneIndex].value = phone;

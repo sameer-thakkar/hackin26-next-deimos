@@ -47,6 +47,7 @@ import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import CustomTourFields from 'Components/common/customTourFields';
+import cloneDeep from 'lodash.clonedeep';
 
 const GuestTitle = styled.div`
 	margin-top: 4rem;
@@ -124,7 +125,7 @@ class CustomFields extends React.Component {
 				nameInStore === '' ||
 				(nameInStore === undefined && !isStoreNameEdited)
 			) {
-				userFieldsName = [...userFields];
+				userFieldsName = cloneDeep(userFields);
 				userFieldsName[0][nameIndex].value = name;
 				onSetUserDetails(id, userFieldsName);
 			}
@@ -132,7 +133,7 @@ class CustomFields extends React.Component {
 				emailInStore === '' ||
 				(emailInStore === undefined && !isMailInStoreEdited)
 			) {
-				userFieldsEmail = [...userFields];
+				userFieldsEmail = cloneDeep(userFields);
 				userFieldsEmail[0][emailIndex].value = email;
 				onSetUserDetails(id, userFieldsEmail);
 			}
@@ -164,12 +165,12 @@ class CustomFields extends React.Component {
 				);
 				const emailInStore = userFields?.[0]?.[emailIndex]?.value;
 				if (nameInStore === '' || nameInStore === undefined) {
-					userFieldsName = [...userFields];
+					userFieldsName = cloneDeep(userFields);
 					userFieldsName[0][nameIndex].value = name;
 					onSetTourUserDetails(id, tourId, userFieldsName);
 				}
 				if (emailInStore === '' || emailInStore === undefined) {
-					userFieldsEmail = [...userFields];
+					userFieldsEmail = cloneDeep(userFields);
 					userFieldsEmail[0][emailIndex].value = email;
 					onSetTourUserDetails(id, tourId, userFieldsEmail);
 				}
@@ -196,7 +197,7 @@ class CustomFields extends React.Component {
 			onSetUserDetails,
 		} = this.props;
 		const { showSameEmailValueError } = this.state;
-		let newUserFields = [...userFields];
+		let newUserFields = cloneDeep(userFields);
 		if (this.isPhoneField(customerIndex, index)) {
 			newUserFields[customerIndex][index].value = `+${value.replace(
 				/\D+/g,
@@ -257,7 +258,7 @@ class CustomFields extends React.Component {
 		const { showSameEmailValueError } = this.state;
 		userFieldsList.forEach((userFields, i) => {
 			const tourId = tourIds?.[i];
-			const newUserFields = [...userFields];
+			const newUserFields = cloneDeep(userFields);
 			if (this.isPhoneField(customerIndex, index)) {
 				newUserFields[customerIndex][index].value = `+${value.replace(
 					/\D+/g,
@@ -456,7 +457,7 @@ class CustomFields extends React.Component {
 			}
 			const { phoneNumber, countryDialCode } = inputValue;
 			if (phoneNumber && countryDialCode) {
-				const newUserField = [...userFields];
+				const newUserField = cloneDeep(userFields);
 				newUserField[0][1].countryDialCode = countryDialCode;
 				onSetUserDetails(id, newUserField);
 
