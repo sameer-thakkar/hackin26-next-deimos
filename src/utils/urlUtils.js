@@ -7,6 +7,7 @@ import { validateDate, validateTime } from './validationUtils';
 import { customMergeDeep, fromEntries } from './gen';
 import { formatToInventoryTime } from './dateUtils';
 import {
+	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
 	FILTER_AND_SORT_KEYS,
 	FILTER_KEYS,
@@ -659,3 +660,17 @@ export const isListPageUrl = pathname =>
 	isCollectionUrl(pathname);
 
 export const isCityPageUrl = pathname => pathname === '/[lang]/cities/[city]';
+
+export const getWhitelistedCanonicalQueryParams = queryStr => {
+	try {
+		const queryObject = new URLSearchParams(queryStr);
+		[...queryObject.keys()].forEach(key => {
+			if (!CANONICAL_QUERY_WHITELIST.includes(key))
+				queryObject.delete(key);
+		});
+		const stringQuery = queryObject.toString();
+		return stringQuery ? `?${stringQuery}` : '';
+	} catch {
+		return '';
+	}
+};

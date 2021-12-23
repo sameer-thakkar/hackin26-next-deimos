@@ -183,7 +183,11 @@ const CollectionsPage = ({
 				)}
 			</Head>
 			<CollectionWrapper>
-				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
+				<HelmetUtilities
+					{...helmetFunctions}
+					pageSortingParams={pageSortingParams}
+					pageNo={inferredPageNo}
+				/>
 				<HeadingSection>
 					<LH1 className={'collection-name'}>
 						{`${collectionDisplayName}`}

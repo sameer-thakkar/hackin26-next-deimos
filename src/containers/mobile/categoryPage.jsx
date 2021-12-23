@@ -381,19 +381,22 @@ const CategoryPageElements = props => {
 			);
 		},
 	);
-	const { breadcrumbsName, breadcrumbsUrlHref, breadcrumbsUrlAsPath } =
-		getBreadCrumbsForFilterViewPage({
-			pageType,
-			lang,
-			cityDisplayName,
-			cityUrlSlugs,
-			categoryId,
-			cityId,
-			categoryUrlSlugs,
-			categoryDisplayName,
-			cityCode,
-			name: name || nameFromEntityInfo,
-		});
+	const {
+		breadcrumbsName,
+		breadcrumbsUrlHref,
+		breadcrumbsUrlAsPath,
+	} = getBreadCrumbsForFilterViewPage({
+		pageType,
+		lang,
+		cityDisplayName,
+		cityUrlSlugs,
+		categoryId,
+		cityId,
+		categoryUrlSlugs,
+		categoryDisplayName,
+		cityCode,
+		name: name || nameFromEntityInfo,
+	});
 	const categoryPageWrapperClass = classNames({
 		'is-amp': isAmp,
 		'tourlist-wrapper': true,
@@ -424,7 +427,11 @@ const CategoryPageElements = props => {
 				<GlobalStyle
 					showModal={isCategoryModalOpen || isFilterModalOpen}
 				/>
-				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
+				<HelmetUtilities
+					{...helmetFunctions}
+					pageSortingParams={pageSortingParams}
+					pageNo={inferredPageNo}
+				/>
 				<CategoryNameContainer
 					onClick={isAmp ? null : onShowCategoriesModalClick}
 					on={
@@ -586,8 +593,14 @@ const CategoryPageElements = props => {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, cityCode, query, categoryId, subCategoryId, pageType } =
-		ownProps;
+	const {
+		location,
+		cityCode,
+		query,
+		categoryId,
+		subCategoryId,
+		pageType,
+	} = ownProps;
 	const { offset, limit, lang } = query;
 	const city =
 		cityCode && cityCode !== GLOBAL_CITY_CODE
@@ -613,13 +626,17 @@ const mapStateToProps = (state, ownProps) => {
 			};
 			break;
 	}
-	const categoriesAndSubCategoriesInfoByCityCode =
-		getCategoriesAndSubCategoriesInfo(state, {
+	const categoriesAndSubCategoriesInfoByCityCode = getCategoriesAndSubCategoriesInfo(
+		state,
+		{
 			cityCode,
 			lang,
-		});
-	const categoriesAndSubCategoriesInfoWorldWide =
-		getCategoriesAndSubCategoriesInfo(state, { lang });
+		},
+	);
+	const categoriesAndSubCategoriesInfoWorldWide = getCategoriesAndSubCategoriesInfo(
+		state,
+		{ lang },
+	);
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
 		: null;

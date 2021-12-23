@@ -130,8 +130,9 @@ const CollectionsPage = ({
 	helmetFunctions,
 	isAmp,
 }) => {
-	const [pageSortingParams, setPageSortingParams] =
-		React.useState(paginationParams);
+	const [pageSortingParams, setPageSortingParams] = React.useState(
+		paginationParams,
+	);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -145,8 +146,13 @@ const CollectionsPage = ({
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
 	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
-	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+	const {
+		isLoading,
+		nextPageUrl,
+		productIds,
+		nextOffset,
+		totalItems,
+	} = getProductListDetails(productListInfo, pageSortingParams);
 	const inferredPageNo = React.useMemo(() => {
 		try {
 			const queryObject = new URLSearchParams(pageSortingParams);
@@ -167,7 +173,11 @@ const CollectionsPage = ({
 	});
 	return (
 		<CollectionWrapper className={ampClassName}>
-			<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
+			<HelmetUtilities
+				{...helmetFunctions}
+				pageSortingParams={pageSortingParams}
+				pageNo={inferredPageNo}
+			/>
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 			</HeadingSection>

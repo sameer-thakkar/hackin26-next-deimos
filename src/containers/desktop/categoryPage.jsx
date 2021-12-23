@@ -214,7 +214,11 @@ const CategoryPageElements = props => {
 				<link rel='amphtml' href={getPaginatedPageAmpUrl(location)} />
 			</Head>
 			<CategoryPageWrapper className='tourlist-wrapper'>
-				<HelmetUtilities {...helmetFunctions} pageNo={inferredPageNo} />
+				<HelmetUtilities
+					{...helmetFunctions}
+					pageSortingParams={pageSortingParams}
+					pageNo={inferredPageNo}
+				/>
 
 				<div className='pane-wrapper'>
 					<Filters

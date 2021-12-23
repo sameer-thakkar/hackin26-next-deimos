@@ -6,7 +6,7 @@ module.exports = {
 	urls: [
 		{
 			displayName: 'COLLECTIONS PAGE',
-			paths: ['https://headout.com/collection/189'],
+			paths: ['https://www.headout.com/vatican-tickets-c-189/'],
 			outputPath: {
 				mobile:
 					'/public/static/css/critical/collections-mobile-critical-styles.css',

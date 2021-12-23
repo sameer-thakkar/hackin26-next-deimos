@@ -5,7 +5,10 @@ import { connect } from 'react-redux';
 import stringToReactElement from 'htmr';
 
 /* Utilities */
-import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
+import {
+	getWhitelistedCanonicalQueryParams,
+	replaceTestingEnvURLwithProductionURL,
+} from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
 import { getHost } from 'Utils/stateUtils';
 import { strings } from 'Constants/strings';
@@ -16,7 +19,7 @@ const HelmetUtilities = props => {
 		isNoIndex,
 		title: tempTitle,
 		metaTags,
-		canonicalUrl,
+		canonicalUrl: canonicalUrlFromServer,
 		scripts,
 		currentUrl = '',
 		host,
@@ -25,7 +28,22 @@ const HelmetUtilities = props => {
 		children,
 		removeCanonical = false,
 		pageNo,
+		pageSortingParams,
 	} = props;
+
+	const canonicalUrl = React.useMemo(() => {
+		// this updates canonical URL on client side route change (usually for filters/sort/pagination)
+		const queryParams = getWhitelistedCanonicalQueryParams(
+			pageSortingParams,
+		);
+		if (queryParams) {
+			const [url] = canonicalUrlFromServer?.split?.('?');
+			return `${url}${queryParams}`;
+		}
+
+		return canonicalUrlFromServer;
+	}, [pageSortingParams, canonicalUrlFromServer]);
+
 	const title = pageNo
 		? `${tempTitle}${strings.formatString(strings.PAGE_NO_META, pageNo)}`
 		: tempTitle;

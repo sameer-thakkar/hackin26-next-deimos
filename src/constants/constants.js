@@ -1300,8 +1300,14 @@ export const QUERY_PARAM = {
 	EDIT_VARIANT_ID: 'editVariantId',
 	CREDIT_CASHBACK: 'creditCashback',
 	LIMIT: 'limit',
+	OFFSET: 'offset',
 	AMP: 'amp',
 };
+
+export const CANONICAL_QUERY_WHITELIST = [
+	QUERY_PARAM.LIMIT,
+	QUERY_PARAM.OFFSET,
+];
 
 export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];
 
