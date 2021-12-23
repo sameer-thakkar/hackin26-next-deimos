@@ -60,7 +60,7 @@ import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
-import CheckoutFootnote from 'Components/common/checkoutFootnote';
+import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
@@ -598,10 +598,13 @@ export class ProductMainCheckout extends React.Component {
 			makeSeatmapBooking,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod } = this.state;
+		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
 			customPaymentFieldValues?.[paymentMethod] || null;
+		const subscriptions = {
+			whatsApp: userSubscribed,
+		};
 		const bookingRequest = {
 			id,
 			product,
@@ -615,6 +618,7 @@ export class ProductMainCheckout extends React.Component {
 			paymentGatewayKey,
 			paymentMethod,
 			externalPaymentSourceInfo,
+			subscriptions,
 		};
 		return makeSeatmapBooking(bookingRequest, callback);
 	};
@@ -637,10 +641,13 @@ export class ProductMainCheckout extends React.Component {
 			makeBooking,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod } = this.state;
+		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
 			customPaymentFieldValues?.[paymentMethod] || null;
+		const subscriptions = {
+			whatsApp: userSubscribed,
+		};
 		const bookingRequest = {
 			id,
 			product,
@@ -654,6 +661,7 @@ export class ProductMainCheckout extends React.Component {
 			paymentGatewayKey,
 			paymentMethod,
 			externalPaymentSourceInfo,
+			subscriptions,
 		};
 		return makeBooking(bookingRequest, callback);
 	};

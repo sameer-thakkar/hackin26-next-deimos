@@ -343,11 +343,11 @@ class CustomFields extends React.Component {
 		const {
 			forceValidate,
 			productTags,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
 			booking,
 			onSetUserDetails,
+			userGeoLocation,
 		} = this.props;
+		const { userCountryCode } = userGeoLocation;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -375,11 +375,7 @@ class CustomFields extends React.Component {
 			customerIndex === 0 &&
 			(showUserFieldsPlaceholder(productTags) ||
 				name === FIELD_NAME.EMAIL)
-				? getUserFieldSubText({
-						name,
-						isGiftCreditProduct,
-						isSelfCreditProduct,
-				  })
+				? getUserFieldSubText({ name, userCountryCode })
 				: '';
 
 		if (displayNameLabel) {

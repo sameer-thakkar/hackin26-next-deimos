@@ -36,7 +36,6 @@ import { setMicroauthDetails } from 'Actions/microauth';
 import { write } from 'Utils/localStoreUtils';
 import { changeCity } from 'Actions/city';
 import { getPatchRequest } from 'Utils/fetchUtils';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const hydrateNonComboApplicationState = ({
 	json,
@@ -340,15 +339,19 @@ const handleDataFetchError = err => dispatch => {
  * @param piid - Public Itinerary Id
  * @param callback - On Success Callback
  * @param bookingId - Calls pricing API with the variantId filter corresponding to the bookingId passed (Optional)
+ * @param microauthDetailsRequired - Tells the API if fetching the microauth details is required or not (Optional param that defaults to true)
  */
-export const fetchItineraryDetails = (
+export const fetchItineraryDetails = ({
 	lang,
 	piid,
 	callback,
 	bookingId,
-) => dispatch => {
+	microauthDetailsRequired = true,
+}) => dispatch => {
 	dispatch(incrementAPICount());
-	return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
+	return fetch(
+		`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}?microauthDetailsRequired=${microauthDetailsRequired}`,
+	)
 		.then(response => response.json())
 		.then(json => {
 			const { bookings } = json;

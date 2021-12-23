@@ -133,12 +133,13 @@ const ChooseAlternativePage = ({
 	const [slotConfirmed, toggleConfirmationState] = React.useState(false);
 
 	React.useEffect(() => {
-		fetchItineraryDetails(
+		fetchItineraryDetails({
 			lang,
 			piid,
-			() => togglePageState(true),
+			callback: () => togglePageState(true),
 			bookingId,
-		);
+			microauthDetailsRequired: false,
+		});
 	}, [bookingId, fetchItineraryDetails, lang, piid]);
 
 	React.useEffect(() => {

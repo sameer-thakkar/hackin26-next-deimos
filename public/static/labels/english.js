@@ -582,7 +582,10 @@ export const EN = {
 		'Your card details are secured using 2048-bit SSL encryption.',
 	CPUD_EMAIL_HELPER_TEXT: "We'll send your tickets here",
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: "Just to ensure we've got this right",
-	CPUD_PHONE_HELPER_TEXT: 'We may reach out for updates here',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'We may reach out for updates here',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: 'Please enter a valid phone number',
 	CP_CONFIRM_NAVIGATION:
 		'Your booking is in progress and will get affected if you move away from this page.',
@@ -1140,7 +1143,10 @@ export const EN = {
 	CHECKOUT_PAGE: {
 		SUBSCRIPTION_TEXT:
 			'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
-		UNSUB_CHECKBOX_TEXT: "I don't want to receive updates and offers",
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: "I don't want to receive updates and offers",
+			WHATSAPP: 'Do not send me offers on email and updates on Whatsapp',
+		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

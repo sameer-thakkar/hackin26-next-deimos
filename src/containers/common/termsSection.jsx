@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
-import Conditional from './conditional';
+import Conditional from 'Components/common/conditional';
 import { showCreditsTermsAndCondition } from 'Utils/checkoutScreenUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -32,7 +32,6 @@ const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
 	productTags,
-	isGiftCreditProduct,
 	headoutCreditsTermsLink,
 	bookButtonText,
 }) => (
@@ -56,11 +55,7 @@ const TermsSection = ({
 					href={headoutCreditsTermsLink}
 					target='_blank'
 				>
-					<a>
-						{isGiftCreditProduct
-							? strings.GIFT_CREDIT_SECTION.GIFT_CREDIT_TERMS
-							: strings.SELF_CREDIT_SECTION.SELF_CREDIT_TERMS}
-					</a>
+					<a>{strings.SELF_CREDIT_SECTION.SELF_CREDIT_TERMS}</a>
 				</Link>{' '}
 			</Conditional>
 			<Link prefetch={false} href={termsOfUsageLink} target='_blank'>
@@ -80,8 +75,6 @@ TermsSection.propTypes = {
 	termsOfUsageLink: PropTypes.string,
 	privacyPolicyLink: PropTypes.string,
 	productTags: PropTypes.array,
-	isGiftCreditProduct: PropTypes.bool,
-	isSelfCreditProduct: PropTypes.bool,
 	headoutCreditsTermsLink: PropTypes.string,
 	bookButtonText: PropTypes.string,
 };

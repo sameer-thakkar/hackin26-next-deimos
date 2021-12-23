@@ -574,7 +574,10 @@ export const NL = {
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Zo weten we zeker dat het correct is',
-	CPUD_PHONE_HELPER_TEXT: 'We kunnen hier contact opnemen voor updates',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'We kunnen hier contact opnemen voor updates',
+		WHATSAPP: 'We kunnen updates sturen via SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: 'Voer een geldig telefoonnummer in',
 	CP_CONFIRM_NAVIGATION:
 		'Je boeking wordt verwerkt en zal worden verstoord als je deze pagina verlaat.',
@@ -1140,8 +1143,11 @@ export const NL = {
 		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
 		SUBSCRIPTION_TEXT:
 			"Je krijgt exclusieve toegang tot 'insider-only-deals', persoonlijke aanbiedingen en updates. Je kunt je op elk moment uitschrijven.",
-		UNSUB_CHECKBOX_TEXT:
-			'Ik wil geen updates en aanbiedingen meer ontvangen.',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: 'Ik wil geen updates en aanbiedingen meer ontvangen',
+			WHATSAPP:
+				'Ik wil geen aanbiedingen en aanbevelingen per e-mail en updates via Whatsapp ontvangen',
+		},
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

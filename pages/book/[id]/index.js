@@ -332,7 +332,7 @@ BookingFlow.getInitialProps = async ctx => {
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
 		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
 	const getItineraryDetails = (lang, piid, callback) =>
-		store.dispatch(fetchItineraryDetails(lang, piid, callback));
+		store.dispatch(fetchItineraryDetails({ lang, piid, callback }));
 
 	let variantId = variantFromUrl;
 	// Auto-select Variant in case of single variant product

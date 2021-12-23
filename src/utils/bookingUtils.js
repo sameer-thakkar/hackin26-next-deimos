@@ -47,6 +47,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import { isWhatsAppUser } from 'Utils/gen';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;
@@ -96,27 +97,20 @@ export const getUserFieldErrorMessage = ({ name }) => {
 };
 
 /**
- * @param name add subtext to user field
- * @param isGiftCreditProduct
- * @param isSelfCreditProduct
  * @returns {string} the error message for that user field
  */
-export const getUserFieldSubText = ({
-	name,
-	isGiftCreditProduct,
-	isSelfCreditProduct,
-}) => {
+export const getUserFieldSubText = ({ name, userCountryCode }) => {
 	switch (name) {
 		case FIELD_NAME.NAME:
 			return strings.CPUD_NAME_HELPER_TEXT;
 		case FIELD_NAME.EMAIL:
-			return isGiftCreditProduct || isSelfCreditProduct
-				? strings.GIFT_CREDIT_SECTION.USER_DETAILS.EMAIL_PLACEHOLDER
-				: strings.CPUD_EMAIL_HELPER_TEXT;
+			return strings.CPUD_EMAIL_HELPER_TEXT;
 		case FIELD_NAME.PHONE:
-			return strings.CPUD_PHONE_HELPER_TEXT;
+			return isWhatsAppUser(userCountryCode)
+				? strings.PHONE_HELPER_TEXT.WHATSAPP
+				: strings.PHONE_HELPER_TEXT.DEFAULT;
 		default:
-			return null;
+			return '';
 	}
 };
 
@@ -855,6 +849,7 @@ export const getBookingData = ({
 	paymentGateway,
 	paymentMethod,
 	externalPaymentSourceInfo,
+	subscriptions,
 }) => {
 	const {
 		id,
@@ -972,6 +967,7 @@ export const getBookingData = ({
 		affiliateMetadata,
 		clientCurrency,
 		clientLanguage: language,
+		subscriptions,
 	};
 };
 

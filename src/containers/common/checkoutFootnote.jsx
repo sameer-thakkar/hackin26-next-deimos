@@ -3,17 +3,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { strings } from 'Constants/strings';
-import Conditional from './conditional';
-import Checkbox from './checkbox';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import TermsSection from './termsSection';
-import { getDomainConfig } from 'Utils/stateUtils';
+import Conditional from 'Components/common/conditional';
+import Checkbox from 'Components/common/checkbox';
+import TermsSection from 'Containers/common/termsSection';
+import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import { ContainerItem } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { isWhatsAppUser } from 'Utils/gen';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};
@@ -34,53 +34,50 @@ const CheckoutFootnote = ({
 	showTermsSection,
 	showUserSubscriptionCheckbox,
 	productTags,
-	isGiftCreditProduct,
-	isSelfCreditProduct,
 	bookButtonText,
 	isBookingCard = false,
-}) => {
-	return (
-		<>
-			<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
-				<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
-			</Conditional>
-			<Conditional
-				if={
-					showUserSubscriptionCheckbox &&
-					showSubscriptionSectionOnBookingSummary(productTags)
+	userCountryCode,
+}) => (
+	<>
+		<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
+			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
+		</Conditional>
+		<Conditional
+			if={
+				showUserSubscriptionCheckbox &&
+				showSubscriptionSectionOnBookingSummary(productTags)
+			}
+		>
+			<ContainerItem tailwind='mt-2'>
+				<SubscriptionInfo isBookingCard={isBookingCard}>
+					{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
+				</SubscriptionInfo>
+			</ContainerItem>
+
+			<Checkbox
+				text={
+					isWhatsAppUser(userCountryCode)
+						? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP
+						: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT
 				}
-			>
-				<ContainerItem tailwind='mt-2'>
-					<SubscriptionInfo isBookingCard={isBookingCard}>
-						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
-					</SubscriptionInfo>
-				</ContainerItem>
+				checked={checkboxState}
+				onToggle={onCheckboxToggle}
+			/>
+			<Separator className='mt-2' />
+		</Conditional>
 
-				<Checkbox
-					text={strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT}
-					checked={checkboxState}
-					onToggle={onCheckboxToggle}
+		<Conditional if={showTermsSection}>
+			<ContainerItem tailwind='mt-2'>
+				<TermsSection
+					host={host}
+					productTags={productTags}
+					headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
+					bookButtonText={bookButtonText}
 				/>
-				<Separator className='mt-2' />
-			</Conditional>
-
-			<Conditional if={showTermsSection}>
-				<ContainerItem tailwind='mt-2'>
-					<TermsSection
-						host={host}
-						productTags={productTags}
-						isGiftCreditProduct={isGiftCreditProduct}
-						isSelfCreditProduct={isSelfCreditProduct}
-						headoutCreditsTermsLink={
-							CREDITS_TERMS_AND_CONDITIONS_LINK
-						}
-						bookButtonText={bookButtonText}
-					/>
-				</ContainerItem>
-			</Conditional>
-		</>
-	);
-};
+			</ContainerItem>
+		</Conditional>
+	</>
+);
 
 CheckoutFootnote.propTypes = {
 	host: PropTypes.string,
@@ -95,9 +92,11 @@ CheckoutFootnote.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showUserSubscriptionCheckbox: getDomainConfig(state)?.userSubscriptionBox?.show,
+	showUserSubscriptionCheckbox: getDomainConfig(state)?.userSubscriptionBox
+		?.show,
 	showTermsSection: getDomainConfig(state)?.termsOfUsage?.show,
 	domainLabel: getDomainConfig(state)?.domainLabel,
+	userCountryCode: getUserGeoLocation(state)?.userCountryCode,
 });
 
 export default connect(mapStateToProps, null)(CheckoutFootnote);

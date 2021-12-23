@@ -15,7 +15,7 @@ import {
 } from '@headout/aer';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import CheckoutFootnote from 'Components/common/checkoutFootnote';
+import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import {
 	getPeopleDisplayDescription,

@@ -580,7 +580,10 @@ export const IT = {
 	CPUD_EMAIL_HELPER_TEXT:
 		'Invieremo i tuoi biglietti a questo indirizzo e-mail',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Per assicurarci che sia tutto corretto',
-	CPUD_PHONE_HELPER_TEXT: 'Potremmo contattarti in caso di aggiornamenti',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'Potremmo contattarti in caso di aggiornamenti',
+		WHATSAPP: 'Potremmo inviarti aggiornamenti via SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
 	CP_CONFIRM_NAVIGATION:
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
@@ -1177,7 +1180,11 @@ export const IT = {
 		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
 		SUBSCRIPTION_TEXT:
 			"Avrai accesso esclusivo a offerte riservate agli specialisti, sconti personalizzati e aggiornamenti. Puoi annullare l'iscrizione in qualsiasi momento.",
-		UNSUB_CHECKBOX_TEXT: 'Non voglio ricevere aggiornamenti e offerte.',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: 'Non voglio ricevere aggiornamenti e offerte',
+			WHATSAPP:
+				'Non voglio ricevere offerte e aggiornamenti sulle prenotazioni via Whatsapp',
+		},
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

@@ -477,7 +477,10 @@ export const KO = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'여러분의 카드 정보는 2048-bit SSL encryption에 의해 안전하게 보호됩니다.',
 	CPUD_EMAIL_HELPER_TEXT: '티켓이 해당 메일로 발송됩니다',
-	CPUD_PHONE_HELPER_TEXT: '해당 번호로 추가 정보가 전달됩니다',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: '해당 번호로 추가 정보가 전달됩니다',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
 
 	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',

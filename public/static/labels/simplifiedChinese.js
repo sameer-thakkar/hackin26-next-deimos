@@ -447,7 +447,10 @@ export const ZH_HANS = {
 	PMPCMN_PAY_PRICE: '支付 {0}',
 	PMPCMN_CARD_SECURE_TEXT: '您的银行卡详细信息使用2048位SSL加密进行保护.',
 	CPUD_EMAIL_HELPER_TEXT: '我们将发送您的票卷到这里',
-	CPUD_PHONE_HELPER_TEXT: '若有任何更新，我们可能会与您取得联系',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: '若有任何更新，我们可能会与您取得联系',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即将售罄',

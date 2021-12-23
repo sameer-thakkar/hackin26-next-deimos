@@ -60,7 +60,7 @@ import Lightning from 'Static/svg/desktop/lightning.svg';
 import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import CheckoutFootnote from 'Components/common/checkoutFootnote';
+import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import {
 	getCheckoutInfoBannerType,

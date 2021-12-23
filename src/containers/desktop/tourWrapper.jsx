@@ -256,7 +256,7 @@ const TourWrapper = ({
 		let unavailableTours = [];
 		if (selectedDate) {
 			const inventoryByDate = inventoryMap?.[selectedDate];
-			Object.keys(inventoryByDate).forEach(tourIdStr => {
+			Object.keys(inventoryByDate || {}).forEach(tourIdStr => {
 				const tourId = String(tourIdStr);
 				const inv = inventoryByDate[tourId];
 				const tour = tourMap?.[String(tourId)]?.[0];

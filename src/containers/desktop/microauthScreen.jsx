@@ -316,7 +316,11 @@ class MicroauthPage extends React.Component {
 			changeStageToMicroauth(id, setBookingStage);
 			this.checkMicroauthStatus();
 		} else {
-			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
+			fetchItineraryDetails({
+				lang,
+				piid,
+				callback: this.onBookingStoreHydration,
+			});
 		}
 	}
 

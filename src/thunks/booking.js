@@ -132,21 +132,21 @@ const createBookWithToken = bookingRequest => (
 		paymentCard,
 		paymentMethod,
 		externalPaymentSourceInfo,
+		subscriptions,
 	} = bookingRequest;
 	const { cardNumber } = paymentCard;
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
 		value: paymentToken.country,
 	});
-	const paymentInfo =
-		{
-			token: paymentToken.token,
-			country: paymentToken.country,
-			cardHolderName: paymentToken.cardHolderName,
-			cardFirst6: cardNumber.substr(0, 6),
-			cardFirst8: cardNumber.substr(0, 8),
-			cardLast4: cardNumber.substr(cardNumber.length - 4),
-		};
+	const paymentInfo = {
+		token: paymentToken.token,
+		country: paymentToken.country,
+		cardHolderName: paymentToken.cardHolderName,
+		cardFirst6: cardNumber.substr(0, 6),
+		cardFirst8: cardNumber.substr(0, 8),
+		cardLast4: cardNumber.substr(cardNumber.length - 4),
+	};
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
@@ -183,6 +183,7 @@ const createBookWithToken = bookingRequest => (
 		paymentGateway,
 		paymentMethod,
 		externalPaymentSourceInfo,
+		subscriptions,
 	});
 
 	const headers = affiliatePublicKey
@@ -226,10 +227,7 @@ const commonMakeBooking = (bookingRequest, callback) => (
 	getState,
 ) => {
 	const { id, booking } = bookingRequest;
-	if (
-		booking?.bookingResponse?.status ===
-		BOOKING_STATUS.SUCCESSFUL
-	) {
+	if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
 		return Promise.reject(new Error('Duplicate booking'));
 	}
 	dispatch(makingBooking({ id }));

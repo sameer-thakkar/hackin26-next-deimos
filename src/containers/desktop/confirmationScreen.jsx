@@ -209,7 +209,11 @@ class ConfirmationPage extends React.Component {
 			}
 			this.setState({ storeHasData: true }, this.onPageLoad);
 		} else {
-			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
+			fetchItineraryDetails({
+				lang,
+				piid,
+				callback: this.onBookingStoreHydration,
+			});
 			this.setState({ bookingLoadedFromApi: true });
 		}
 	}

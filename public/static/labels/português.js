@@ -583,8 +583,10 @@ export const PT = {
 		'Os detalhes do seu cartão estão protegidos com criptografia SSL de 2048 bits.',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Só para garantir que está correto',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos seus ingressos aqui',
-	CPUD_PHONE_HELPER_TEXT:
-		'Podemos entrar em contato para atualizações por aqui',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'Podemos entrar em contato para atualizações por aqui',
+		WHATSAPP: 'Podemos enviar atualizações por SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: 'Insira um número de telefone válido',
 	CP_CONFIRM_NAVIGATION:
 		'Sua reserva está em andamento e pode ser afetada se você sair da página.',
@@ -1150,7 +1152,11 @@ export const PT = {
 		SELECT_PAYMENT_OPTION: 'Selecione sua forma de pagamento',
 		SUBSCRIPTION_TEXT:
 			'Você terá acesso a ofertas exclusivas e personalizadas e a atualizações. E pode cancelar a inscrição a qualquer momento.',
-		UNSUB_CHECKBOX_TEXT: 'Não desejo receber atualizações e ofertas.',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: 'Não desejo receber atualizações e ofertas',
+			WHATSAPP:
+				'Não desejo receber ofertas e recomendações por e-mail e atualizações pelo Whatsapp',
+		},
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

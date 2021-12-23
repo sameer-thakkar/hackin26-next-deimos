@@ -439,9 +439,11 @@ export const ZH_HANT = {
 	PMPCMN_FULL_NAME: '全名（請用注音字母填寫）',
 	PMPCMN_CARD_SECURE_TEXT: '您的銀行卡詳細信息使用2048位SSL加密進行保護.',
 	CPUD_EMAIL_HELPER_TEXT: '我們將發送您的票卷到這裏',
-	CPUD_PHONE_HELPER_TEXT: '若有任何更新，我們可能會與您取得聯繫',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: '若有任何更新，我們可能會與您取得聯繫',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: '請輸入一個有效的電話號碼',
-
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即將售罄',
 	PMPCMN_TERMS_1: "點擊'{0}'即表示您同意我們的行程内容",

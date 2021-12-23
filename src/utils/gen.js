@@ -9,6 +9,7 @@ import {
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
 	UNIT_ABBREVIATIONS,
+	COUNTRY_CODES,
 } from 'Constants/constants';
 import { clear, read, write } from './localStoreUtils';
 import {
@@ -391,3 +392,6 @@ export function debounce(func, wait, immediate) {
 		if (immediate && !timeout) func.apply(context, args);
 	};
 }
+
+export const isWhatsAppUser = userCountryCode =>
+	userCountryCode !== COUNTRY_CODES.US.ISO2;

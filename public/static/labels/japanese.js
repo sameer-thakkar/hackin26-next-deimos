@@ -465,7 +465,10 @@ export const JA = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'カードの詳細は2048ビットSSL暗号化を使用して保護されています。',
 	CPUD_EMAIL_HELPER_TEXT: 'ここにチケットを送信します',
-	CPUD_PHONE_HELPER_TEXT: 'こちらから更新についての連絡する場合があります',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'こちらから更新についての連絡する場合があります',
+		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+	},
 	CPUD_ERROR_PHONE: '有効な電話番号を入力してください',
 
 	PMPCMN_PAYMENT_DETAILS: 'お支払い詳細を追加する',

@@ -351,15 +351,20 @@ export const HASOFFER_TRANSACTION_ID_COOKIE_KEY = 'hasoffer_transaction_id';
 export const HASOFFER_OFFER_ID_COOKIE_KEY = 'hasoffer_offer_id';
 
 export const COUNTRY_CODES = {
+	US: {
+		NAME: 'United States of America',
+		ISO2: 'US',
+		ISO3: 'USA',
+	},
 	FR: {
+		NAME: 'France',
 		ISO2: 'FR',
 		ISO3: 'FRA',
-		NAME: 'France',
 	},
 	IT: {
+		NAME: 'Italy',
 		ISO2: 'IT',
 		ISO3: 'ITA',
-		NAME: 'Italy',
 	},
 	AU: {
 		NAME: 'Australia',
