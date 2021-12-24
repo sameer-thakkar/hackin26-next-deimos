@@ -91,7 +91,7 @@ export const getInventoryWithMinPrice = inventories => {
 
 export const getAvailableInventory = (tourDetails, pricing) => {
 	const { date, time, tourId } = tourDetails;
-	const filteredInventories = pricing?.inventoryList
+	let filteredInventories = pricing?.inventoryList
 		.filter(inv => !tourId || inv?.tourId === tourId)
 		.filter(inv => !date || inv?.startDate === date)
 		.filter(inv => {
@@ -102,7 +102,15 @@ export const getAvailableInventory = (tourDetails, pricing) => {
 			);
 		});
 	if (filteredInventories.length > 0) {
-		return filteredInventories?.[0];
+		let finalAvailableInventory = filteredInventories?.[0];
+		// In case more than 1 `flexible start` invs are present in array, select the one with the correct time
+		if (time && filteredInventories.length > 1) {
+			filteredInventories = filteredInventories.filter(
+				inv => inv?.startTime === time,
+			);
+			finalAvailableInventory = filteredInventories?.[0];
+		}
+		return finalAvailableInventory;
 	}
 	return null;
 };
