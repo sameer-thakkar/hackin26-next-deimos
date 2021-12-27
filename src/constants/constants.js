@@ -1101,11 +1101,6 @@ export const HELP_PAGE = {
 					SRC: 'https://headout.kb.help/2-payment/payment-methods/',
 				},
 				{
-					NAME: 'Refund Information',
-					SRC:
-						'https://headout.kb.help/2-payment/refund-information/',
-				},
-				{
 					NAME: 'Verifying Card Ownership',
 					SRC:
 						'https://headout.kb.help/2-payment/verifying-card-ownership/',
@@ -1161,7 +1156,7 @@ export const HELP_PAGE = {
 				{
 					NAME: 'Headout in different languages',
 					SRC:
-						'https://headout.kb.help/6-general-queries/headout-in-different-languages/',
+						'https://headout.kb.help/headout-in-different-languages-currencies/',
 				},
 				{
 					NAME: 'Headout Credits',
