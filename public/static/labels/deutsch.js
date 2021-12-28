@@ -656,6 +656,10 @@ export const DE = {
 		DESCRIPTION:
 			'Sehen Sie den Status Ihrer Buchung, erstellen Sie Wunschlisten und erhalten Sie zusätzliches Cashback.',
 	},
+	UPCOMING_MONTHS_STRIP: 'Keine Termine von {0} verfügbar',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Keine Termine im {0} verfügbar',
+	LIMITED_DATES_AVAILABLE: 'Termine begrenzt verfügbar',
+	NO_EARLY_DATES: 'Keine früheren Termine verfügbar',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: 'Ihre Vorteile mit Headout',

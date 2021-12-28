@@ -270,6 +270,12 @@ BookingFlow.getInitialProps = async ctx => {
 		}
 	}
 
+	const product = getProduct(store.getState(), id);
+
+	if (!isServer && !product) {
+		await store.dispatch(fetchProduct({ id, lang, req }));
+	}
+
 	const helmetFunctions = {
 		title: getProductPageTitle(getProduct(store.getState(), id)),
 		canonicalUrl: getURLSlugForEntity({
@@ -295,7 +301,6 @@ BookingFlow.getInitialProps = async ctx => {
 	let errorMessageToShow = null;
 	pricing = getPricing(store.getState(), id);
 	const booking = getBooking(store.getState(), id);
-	const product = getProduct(store.getState(), id);
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const onVariantChange = ({ id, variantId }) =>
 		store.dispatch(

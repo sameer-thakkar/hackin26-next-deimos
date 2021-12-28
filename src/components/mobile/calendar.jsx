@@ -1,0 +1,470 @@
+import React, { Fragment, useEffect } from 'react';
+import { getFontDetailsByLabel } from '@headout/aer';
+import styled from 'styled-components';
+import moment from 'moment';
+import { connect } from 'react-redux';
+
+/* Utils */
+import { getProduct } from 'Utils/stateUtils';
+import { format } from 'Utils/dateUtils';
+import { floorPrice } from 'Utils/gen';
+
+/* Components, Containers, Assets */
+import DateBig from 'Components/common/dateBig';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import CalendarLoader from 'Components/common/calendarLoader';
+import { CalendarNewSvg } from 'Assets/svg/calendar';
+
+/* colors, typographies, constants */
+import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import {
+	CALENDAR_TYPE,
+	FADED_DATE_PRICE_LEN,
+	MONTHS_FIRST_INDEX,
+	MONTHS_LAST_INDEX,
+	TOTAL_WEEK_DAYS,
+} from 'Constants/constants';
+
+const CalendarWrapperContainer = styled.div`
+	bottom: 0;
+	top: 0;
+	position: fixed;
+	background: rgb(68 68 68 / 50%);
+	z-index: 1001;
+	width: 100%;
+
+	.calendar-wrapper {
+		height: 76vh;
+		width: 100%;
+		position: fixed;
+		bottom: 0;
+		overflow-y: scroll;
+		overflow-x: hidden;
+		background: ${colors.WHITE};
+		border-radius: 0.8rem 0.8rem 0 0;
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
+	}
+
+	${({ isSvg }) =>
+		isSvg &&
+		`
+		top: 5.6rem;
+
+		.calendar-wrapper {
+			top: 5.6rem;
+			height: calc(100% - 5.6rem);
+			box-shadow: none;
+			border-radius: 0;
+			border: none;
+		}
+	`}
+`;
+
+const CalendarContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+`;
+
+const DayListContainer = styled.div`
+	width: 100%;
+	position: fixed;
+	z-index: 1;
+
+	.day-list {
+		display: flex;
+		justify-content: center;
+		padding: 1.6rem 2rem 0.8rem;
+		background: ${colors.GREY_DS.G8};
+		border-radius: 0.8rem 0.8rem 0 0;
+
+		.day-wrapper span {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+
+			display: flex;
+			justify-content: center;
+			width: 4.8rem;
+			display: inline-flex;
+			color: ${colors.GREY_DS.G4};
+		}
+	}
+`;
+
+const CalendarBody = styled.div`
+	margin: 4.8rem 0 8.8rem;
+`;
+
+const MonthWrapper = styled.div`
+	margin: 3.2rem 2rem 0;
+`;
+
+const MonthTitle = styled.div`
+	margin: 0 0 2.4rem 0.5rem;
+
+	.monthName {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY_DS.G2};
+		display: block;
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+
+		&:after {
+			content: '';
+			position: absolute;
+			bottom: 0.5rem;
+			margin-left: 1.6rem;
+			width: 100%;
+			border-bottom: 1px solid ${colors.GREY_DS.G6};
+		}
+	}
+`;
+
+const DatePicker = styled.div`
+	display: flex;
+	flex-flow: row wrap;
+	width: 33.6rem;
+`;
+
+const DateWrapper = styled.div`
+	.day-name {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY_DS.G4};
+		margin-bottom: 0.8rem;
+		width: 4.8rem;
+		display: flex;
+		justify-content: center;
+	}
+`;
+
+const LimitedDatesStrip = styled.div`
+	position: fixed;
+	z-index: 1;
+	width: 100%;
+
+	.limited-dates-text {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		color: ${colors.PEACHY_ORANGE};
+		display: block;
+		padding: 1.2rem 0;
+		text-align: center;
+		background: ${colors.PALE_YELLOW};
+		border-radius: 0.8rem 0.8rem 0 0;
+	}
+`;
+
+const NoEarlyDatesStrip = styled.div`
+	background: ${colors.PALE_YELLOW};
+	width: 33.6rem;
+	border-radius: 0.4rem;
+	margin: 1.6rem auto 2.4rem;
+	display: flex;
+	padding: 0.8rem 0;
+	justify-content: center;
+	align-items: center;
+
+	svg {
+		margin-right: 0.4rem;
+	}
+
+	.no-earlier-dates {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		color: ${colors.PEACHY_ORANGE};
+	}
+`;
+
+const StyledFootNote = styled.div`
+	padding: 1.6rem 2.4rem 1.2rem;
+	background: ${colors.GREY_DS.G7};
+	display: flex;
+	justify-content: center;
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+
+	.calendar-footnote {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		color: ${colors.GREY_DS.G4};
+		text-align: center;
+	}
+`;
+
+const Calendar = ({
+	selfRef,
+	product,
+	inventoryListsMap,
+	medianPrice,
+	selectedDate,
+	onDateSelected,
+	wrapperClass,
+	type,
+	hidePrice,
+	sendCalendarOpenedEvent,
+	id,
+	isSvg,
+}) => {
+	const [truncatedInvListsMap, setTruncatedInvListsMap] = React.useState(
+		null,
+	);
+
+	const getDaysDiv = () => {
+		const dayInitials = moment.weekdaysShort();
+		const divArray = dayInitials.map((day, index) => (
+			<div className='day-wrapper' key={index}>
+				<LSpan>{day}</LSpan>
+			</div>
+		));
+		return (
+			<DayListContainer>
+				<div className='day-list'>{divArray}</div>
+			</DayListContainer>
+		);
+	};
+
+	const getLimitedDatesStrip = () => (
+		<LimitedDatesStrip>
+			<LSpan className='limited-dates-text'>
+				{strings.LIMITED_DATES_AVAILABLE}
+			</LSpan>
+		</LimitedDatesStrip>
+	);
+
+	const getFootNote = () => {
+		const {
+			currency: { currencyName, symbol },
+		} = product;
+
+		return (
+			<StyledFootNote>
+				<span className='calendar-footnote'>
+					{strings.formatString(
+						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+						`${currencyName} (${symbol})`,
+					)}
+				</span>
+			</StyledFootNote>
+		);
+	};
+
+	const getNoEarlyDatesStrip = (month, index) => {
+		let isUpcoming = false,
+			firstMonth = null,
+			secondMonth = null;
+		const monthsList = moment.months().map(x => x.toLowerCase());
+		const monthsShortList = moment.monthsShort();
+		let prevIndex,
+			nextIndex,
+			rangeStr = '',
+			localizedStr = '';
+
+		const getMonthInLowerCase = monthTitle =>
+			monthTitle.split(' ')[0].toLowerCase();
+
+		const invMonths = [...truncatedInvListsMap.keys()];
+		const currentMonth = new Date().getMonth() - 1;
+		prevIndex =
+			index === 0
+				? currentMonth
+				: monthsList.indexOf(getMonthInLowerCase(invMonths[index - 1]));
+		nextIndex = monthsList.indexOf(getMonthInLowerCase(month));
+
+		const diff =
+			nextIndex > prevIndex
+				? nextIndex - prevIndex - 1
+				: MONTHS_LAST_INDEX - prevIndex + nextIndex;
+
+		/**
+		 * If we have diff between the two months =>
+		 * 1. diff === 1 => Show dates not available in `firstMonth`
+		 * 2. Else (diff > 1) => Show dates not available in `firstMonth - secondMonth`, for eg: Feb-Mar
+		 */
+		if (diff) {
+			isUpcoming = true;
+			firstMonth =
+				monthsShortList[
+					prevIndex < MONTHS_LAST_INDEX
+						? prevIndex + 1
+						: MONTHS_FIRST_INDEX
+				];
+			secondMonth =
+				diff > 1
+					? monthsShortList[
+							nextIndex !== MONTHS_FIRST_INDEX
+								? nextIndex - 1
+								: MONTHS_LAST_INDEX
+					  ]
+					: null;
+			rangeStr =
+				diff > 1 ? `${firstMonth}-${secondMonth}` : `${firstMonth}`;
+			localizedStr =
+				diff > 1
+					? strings.UPCOMING_MONTHS_STRIP
+					: strings.UPCOMING_MONTHS_STRIP_SINGLE_MONTH;
+		}
+
+		return (
+			<>
+				{isUpcoming && (
+					<NoEarlyDatesStrip>
+						<CalendarNewSvg />
+						<LSpan className='no-earlier-dates'>
+							{strings.formatString(localizedStr, rangeStr)}
+						</LSpan>
+					</NoEarlyDatesStrip>
+				)}
+			</>
+		);
+	};
+
+	const getDateComponents = month => (
+		<DatePicker>
+			{truncatedInvListsMap.get(month).map(invDetails => {
+				const { priceTag, date } = invDetails;
+				const dateAsString = String(new Date(date).getDate());
+				const selectedDateAsString = String(selectedDate);
+				const fullDateAsString = format(date, 'yyyy-mm-dd');
+				let displayCurrency,
+					displayPrice,
+					displayCutPrice,
+					isMinPriceDate = false,
+					isFaded;
+
+				if (priceTag) {
+					const { price, currency, originalPrice } = priceTag;
+					displayCutPrice =
+						originalPrice > price
+							? floorPrice(originalPrice)
+							: null;
+					displayCurrency = currency;
+					displayPrice = price;
+					isMinPriceDate = price <= medianPrice;
+					isFaded =
+						String(price).length >= FADED_DATE_PRICE_LEN
+							? true
+							: false;
+				}
+
+				return (
+					<DateWrapper key={invDetails.key}>
+						{type === CALENDAR_TYPE.SEVEN_DAY_CALENDAR && (
+							<LSpan className='day-name'>{invDetails.day}</LSpan>
+						)}
+						<DateBig
+							isAvailable={invDetails.isAvailable}
+							isEmpty={invDetails.isEmpty}
+							dateAsString={dateAsString}
+							price={displayPrice}
+							medianPrice={medianPrice}
+							unavailableText={''}
+							currency={displayCurrency}
+							cutPriceAsString={String(displayCutPrice)}
+							fullDate={fullDateAsString}
+							isMinPrice={isMinPriceDate}
+							onClick={() =>
+								onDateSelected(
+									fullDateAsString,
+									priceTag,
+									type,
+									isFaded,
+									isMinPriceDate,
+								)
+							}
+							selectedDate={selectedDateAsString}
+							hidePrice={hidePrice}
+						/>
+					</DateWrapper>
+				);
+			})}
+		</DatePicker>
+	);
+
+	const getCalendarHTML = () => {
+		const months = [...truncatedInvListsMap.keys()];
+
+		return (
+			<CalendarContainer>
+				{type === CALENDAR_TYPE.REGULAR_CALENDAR
+					? getDaysDiv()
+					: getLimitedDatesStrip()}
+				<CalendarBody>
+					{months.map((month, index) => (
+						<Fragment key={index}>
+							{type === CALENDAR_TYPE.REGULAR_CALENDAR &&
+								getNoEarlyDatesStrip(month, index)}
+							<MonthWrapper>
+								<MonthTitle>
+									<LSpan className='monthName'>{month}</LSpan>
+								</MonthTitle>
+								{getDateComponents(month)}
+							</MonthWrapper>
+						</Fragment>
+					))}
+				</CalendarBody>
+				{getFootNote()}
+			</CalendarContainer>
+		);
+	};
+
+	useEffect(() => {
+		const invListsMap = new Map(inventoryListsMap);
+		const months = [...invListsMap.keys()];
+
+		// Logic for truncated calendars
+		if (type === CALENDAR_TYPE.REGULAR_CALENDAR && months.length >= 1) {
+			let firstMonthInvs = invListsMap.get(months[0]),
+				i = 0,
+				count = 0;
+
+			while (i < firstMonthInvs.length) {
+				if (!firstMonthInvs[i].isAvailable) count++;
+
+				/**
+				 * If first 7 invs of the array are unavailable => Slice first 7 invs (remove the whole row from calendar)
+				 * If count < 7, then we have atleast one available inv => Show the complete row and whole calendar afterwards
+				 */
+				if ((i + 1) % TOTAL_WEEK_DAYS === 0) {
+					if (count === TOTAL_WEEK_DAYS) {
+						// reset counters values and slice first seven invs
+						count = 0;
+						i = -1;
+						firstMonthInvs = firstMonthInvs.slice(
+							TOTAL_WEEK_DAYS,
+							firstMonthInvs.length,
+						);
+					} else {
+						break;
+					}
+				}
+
+				i++;
+			}
+
+			invListsMap.set(months[0], firstMonthInvs);
+		}
+		setTruncatedInvListsMap(invListsMap);
+	}, [inventoryListsMap, type]);
+
+	useEffect(() => {
+		sendCalendarOpenedEvent(id, type);
+	}, [id, sendCalendarOpenedEvent, type]);
+
+	if (!truncatedInvListsMap)
+		return <CalendarLoader wrapperClass={wrapperClass} />;
+
+	return (
+		<CalendarWrapperContainer className={wrapperClass} isSvg={isSvg}>
+			<div ref={selfRef} className='calendar-wrapper'>
+				{getCalendarHTML()}
+			</div>
+		</CalendarWrapperContainer>
+	);
+};
+
+const mapStateToProps = (state, ownProps) => ({
+	product: getProduct(state, ownProps.id),
+});
+
+export default connect(mapStateToProps)(Calendar);

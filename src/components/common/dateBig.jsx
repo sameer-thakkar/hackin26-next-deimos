@@ -1,100 +1,326 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled, { css } from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import colors from 'Static/typography/colors';
 import { formatPrice } from 'Utils/gen';
+import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import { isAlphabeticString } from 'Utils/stringUtils';
+import { FADED_DATE_PRICE_LEN } from 'Constants/constants';
 
-const DateBig = ({
-	dateAsString,
-	isEmpty,
-	isAvailable,
-	isSeatMap,
-	selectedDate,
-	fullDate,
-	price,
-	cutPrice,
-	currency,
-	isMinPrice,
-	unavailableText,
-	onClick,
-	isSoldOut = false,
-	isComparisonTable,
-}) => {
-	const cutPriceDiv = cutPrice ? (
-		<div className='cut-price'>
-			<span>{formatPrice(cutPrice, currency)}</span>
-		</div>
-	) : (
-		''
-	);
-	const selected = fullDate === selectedDate;
-	let dateElementContent = (
-		<>
-			<div className='date-label'>
-				<LSpan>{dateAsString}</LSpan>
-			</div>
-			{isAvailable ? (
-				<div className='price-wrapper'>
-					<div className={`price ${isMinPrice ? 'min-price' : ''}`}>
-						<span>{formatPrice(price, currency)}</span>
-					</div>
-					{cutPriceDiv}
-				</div>
-			) : (
-				<div className='price-wrapper'>{unavailableText}</div>
-			)}{' '}
-		</>
-	);
+const selectedAndHoveredDate = css`
+	border-radius: 0.4rem;
+	background-color: ${colors.PURPS_LEVEL_10};
 
-	if (isSoldOut) {
-		dateElementContent = (
-			<div className='date-label sold-out'>
-				{strings.CMN_SOLD_OUT.toLowerCase()}
-			</div>
-		);
+	.date-label span,
+	.price {
+		color: ${colors.PURPS};
+
+		&.min-price {
+			color: ${colors.PURPS};
+			background: ${colors.WHITE};
+		}
+	}
+`;
+
+export const DateBigWrapper = styled.div`
+	text-align: center;
+	opacity: 1;
+	display: flex;
+	flex-direction: column;
+	width: 6rem;
+	height: 6rem;
+	box-shadow: none;
+	cursor: pointer;
+	transition: all 0.6 ease;
+
+	.date-label {
+		margin-top: 1.3rem;
 	}
 
-	return isEmpty ? (
-		<div
-			className={`${
-				isSeatMap ? 'date-big-wrapper-dual-month' : 'date-big-wrapper'
-			} empty`}
-		/>
-	) : (
-		<div
-			className={`${
-				isSeatMap ? 'date-big-wrapper-dual-month' : 'date-big-wrapper'
-			} ${isAvailable ? '' : 'unavailable'} ${
-				isSeatMap && selected && !isComparisonTable
-					? 'selected-date'
-					: ''
-			} `}
-			onClick={() => {
-				if (onClick) onClick();
-			}}
-		>
-			{dateElementContent}
-		</div>
-	);
-};
+	.date-label span {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		color: ${colors.GREY_DS.G2};
+	}
 
-DateBig.propTypes = {
-	dateAsString: PropTypes.string,
-	cutPrice: PropTypes.number,
-	price: PropTypes.number,
-	isAvailable: PropTypes.bool.isRequired,
-	isEmpty: PropTypes.bool.isRequired,
-	isMinPrice: PropTypes.bool,
-	currency: PropTypes.object,
-	onClick: PropTypes.func,
-	isSeatMap: PropTypes.bool,
-	fullDate: PropTypes.string,
-	selectedDate: PropTypes.string,
-};
+	${props =>
+		props.isSeatMap &&
+		`justify-content: center;
+    margin-bottom: 0.5rem;`}
 
-DateBig.defaultProps = {
-	unavailableText: '',
-};
+	&.empty {
+		pointer-events: none;
+		outline: none;
+		border: none;
+		cursor: auto;
+	}
+
+	&.unavailable {
+		pointer-events: none;
+		cursor: auto;
+
+		.date-label span {
+			color: ${colors.GREY.C4};
+		}
+	}
+
+	&.selected-date {
+		${selectedAndHoveredDate}
+	}
+
+	@media (min-width: 768px) {
+		&:hover {
+			${selectedAndHoveredDate}
+		}
+	}
+
+	${({ isSvgOrSeatmap }) =>
+		isSvgOrSeatmap &&
+		`
+		width: 8rem;
+		height: 8rem;
+		margin: 1rem;
+		box-shadow: 0 0.5em 1.5em 0 rgb(0 0 0 / 10%);
+
+		.date-label {
+			margin-top: 0.8rem;
+		}
+
+		.date-label span{
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		}
+
+		&.empty {
+			box-shadow: none;
+		}
+
+		&:hover {
+			background-color: #f2f2f2;
+    		box-shadow: 0 1px 5px 0 rgb(0 0 0 / 30%);
+
+			.date-label span,
+			.price {
+				color: ${colors.GREY_DS.G2};
+
+				&.min-price {
+					color: ${colors.GREY_DS.G2};
+				}
+			}
+		}
+	`}
+
+	@media (max-width: 768px) {
+		width: 4.8rem;
+		height: 5.8rem;
+
+		.date-label {
+			margin-top: 1.2rem;
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+			}
+		}
+
+		${({ isSvgOrSeatmap }) =>
+			isSvgOrSeatmap &&
+			`
+			width: 14.28571%;
+			margin: 0;
+			box-shadow: none;
+		`}
+	}
+`;
+
+const PriceWrapper = styled.div`
+	width: 100%;
+
+	.sold-out {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+		color: ${colors.GREY_DS.G4a};
+		text-transform: capitalize;
+	}
+
+	.cut-price {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+		color: ${colors.GREY_DS.G4};
+		text-decoration: line-through;
+	}
+
+	${props =>
+		props.unavailable &&
+		`span {
+				display: none;
+		
+			}`}
+`;
+
+const Price = styled.div`
+	display: inline-block;
+	margin-top: 0.2rem;
+
+	.price {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+		color: ${colors.GREY_DS.G4};
+		word-wrap: break-word;
+		padding: 0 0.1rem;
+
+		&.min-price {
+			color: ${colors.GREEN_3};
+			background: ${colors.SOOTHING_GREEN};
+			border-radius: 0.2rem;
+		}
+	}
+
+	.faded-price::after {
+		content: attr(faded-chars);
+		opacity: 0.4;
+	}
+
+	${({ isSvgOrSeatmap }) =>
+		isSvgOrSeatmap &&
+		`
+		.price {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		}
+		`}
+
+	@media (max-width: 768px) {
+		.price {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+		}
+
+		.faded-price {
+			font-size: 0.9rem;
+		}
+	}
+`;
+
+class DateBig extends React.Component {
+	static propTypes = {
+		dateAsString: PropTypes.string,
+		cutPrice: PropTypes.number,
+		price: PropTypes.number,
+		isAvailable: PropTypes.bool,
+		isEmpty: PropTypes.bool,
+		isMinPrice: PropTypes.bool,
+		currency: PropTypes.object,
+		onClick: PropTypes.func,
+		isSvgOrSeatMap: PropTypes.bool,
+		fullDate: PropTypes.string,
+		selectedDate: PropTypes.string,
+		hidePrice: PropTypes.bool,
+	};
+
+	onClick = () => {
+		const { onClick } = this.props;
+		if (onClick) onClick();
+	};
+
+	getPriceDiv = () => {
+		const {
+			price,
+			cutPrice,
+			isAvailable,
+			currency,
+			isMinPrice,
+			isSvgOrSeatmap,
+		} = this.props;
+
+		const cutPriceDiv = cutPrice ? (
+			<div className='cut-price-wrapper'>
+				<span className='cut-price'>
+					{formatPrice(cutPrice, currency, true)}
+				</span>
+			</div>
+		) : (
+			''
+		);
+
+		const getFadedChars = price =>
+			price.length === FADED_DATE_PRICE_LEN
+				? price.slice(FADED_DATE_PRICE_LEN - 1, priceLength)
+				: '';
+
+		let priceWithCurrency = '';
+		const priceAsString = price ? String(price) : '';
+		const priceLength = priceAsString.length;
+
+		if (currency) {
+			const { localSymbol } = currency;
+			let space = '';
+			if (isAlphabeticString(localSymbol)) space = ' ';
+			priceWithCurrency = `${localSymbol}${space}${priceAsString}`;
+		}
+
+		return isAvailable ? (
+			<PriceWrapper>
+				<Price isSvgOrSeatmap={isSvgOrSeatmap}>
+					<span
+						className={`price ${isMinPrice ? 'min-price' : ''} ${
+							priceLength === FADED_DATE_PRICE_LEN &&
+							!isSvgOrSeatmap
+								? 'faded-price'
+								: ''
+						}`}
+						faded-chars={getFadedChars(priceAsString)}
+					>
+						{priceWithCurrency.length >= 6 &&
+						priceLength < FADED_DATE_PRICE_LEN &&
+						!isSvgOrSeatmap
+							? price
+							: priceLength === FADED_DATE_PRICE_LEN &&
+							  !isSvgOrSeatmap
+							? priceAsString.slice(0, FADED_DATE_PRICE_LEN - 1)
+							: formatPrice(price, currency, true)}
+					</span>
+				</Price>
+				{cutPriceDiv}
+			</PriceWrapper>
+		) : (
+			<PriceWrapper unavailable={!isAvailable}>
+				<span className='sold-out'>
+					{strings.CMN_SOLD_OUT.toLowerCase()}
+				</span>
+			</PriceWrapper>
+		);
+	};
+
+	render() {
+		const {
+			dateAsString,
+			isEmpty,
+			isAvailable,
+			selectedDate,
+			fullDate,
+			hidePrice,
+			isSvgOrSeatmap,
+		} = this.props;
+
+		const selected = fullDate === selectedDate;
+		return isEmpty ? (
+			<DateBigWrapper
+				isSvgOrSeatmap={isSvgOrSeatmap}
+				className={`empty`}
+			/>
+		) : (
+			<DateBigWrapper
+				isSvgOrSeatmap={isSvgOrSeatmap}
+				className={`${isAvailable ? '' : 'unavailable'} ${
+					selected ? 'selected-date' : ''
+				} `}
+				onClick={this.onClick}
+			>
+				<div className='date-label'>
+					<LSpan>{dateAsString}</LSpan>
+				</div>
+				<Conditional if={!hidePrice}>{this.getPriceDiv()}</Conditional>
+			</DateBigWrapper>
+		);
+	}
+}
 
 export default DateBig;

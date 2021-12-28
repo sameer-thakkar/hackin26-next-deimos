@@ -31,6 +31,7 @@ import ProductOverview from 'Components/desktop/productPageRevamped/productOverv
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import Calendar from 'Components/common/calendar';
 
 /* Utilities */
 import {
@@ -153,6 +154,8 @@ const VariantListHeading = styled.h2`
 `;
 
 class ProductPageElements extends ProductPageBase {
+	state = { isCalendarOpen: false, isGetTicketsClicked: false };
+
 	componentDidMount() {
 		super.componentDidMount();
 		const {
@@ -302,6 +305,13 @@ class ProductPageElements extends ProductPageBase {
 						scrollToVariantSection={() =>
 							this.scrollToVariantSection()
 						}
+						showDateSelector={this.showDateSelector}
+						dateSelectorClicked={() =>
+							this.setState({ isGetTicketsClicked: false })
+						}
+						bookNowClicked={() =>
+							this.setState({ isGetTicketsClicked: true })
+						}
 					/>
 				</Conditional>
 
@@ -326,6 +336,27 @@ class ProductPageElements extends ProductPageBase {
 			</>
 		);
 	};
+
+	showDateSelector = () => {
+		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+	};
+
+	getBookingCalendarHTML = () => (
+		<Calendar
+			shouldScrollIntoView={false}
+			id={String(this.props.product?.id)}
+			onClose={() => this.setState({ isCalendarOpen: false })}
+			isGetTicketsClicked={this.state.isGetTicketsClicked}
+			useGetTicketsClicked={true}
+			changeQueryOnSelection={false}
+			excludedClassesForClosingCalendar={[
+				'date-selection-wrapper',
+				'date-selection-button',
+				'dropdown-div',
+				'dropdown-svg',
+			]}
+		/>
+	);
 
 	getSidebarSection = product =>
 		!isMultiVariantComboProduct(product) ? (
@@ -357,6 +388,7 @@ class ProductPageElements extends ProductPageBase {
 			variantId,
 			safetyBannerDataFetched,
 		} = this.props;
+		const { isCalendarOpen } = this.state;
 		if (!product || !currentCity) {
 			return <PageLoader />;
 		}
@@ -623,6 +655,7 @@ class ProductPageElements extends ProductPageBase {
 						<RightColumnWrapper>
 							{this.getSidebarSection(product)}
 						</RightColumnWrapper>
+						{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 					</ProductWrapperTop>
 					{similarProductIds.length ? (
 						<SimilarProductsContainer>

@@ -8,7 +8,7 @@ import withCookies from 'HOC/withCookies';
 import SeatmapTourBase from '../common/seatmapTour';
 import SeatmapTimeSelection from './seatmapTimeSelection';
 import { notify } from '../common/notify';
-import DatePickerSmall from '../common/datePickerSmall';
+import HorizontalDateList from 'Containers/common/horizontalDateList';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
@@ -24,20 +24,17 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 const BookingPageHeader = styled.div`
 	background-color: ${colors.GREY_DS.G2};
 	height: 14.4rem;
-	padding: 2.8rem 0 1.6rem;
+	padding: 2.4rem 0 1.6rem;
 
 	.booking-slot {
-		height: 100%auto;
+		height: 100%;
 	}
 
 	.booking-slot-left {
+		margin-top: 0.8rem;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-	}
-
-	.booking-slot-right {
-		margin-top: 0.6rem;
 	}
 
 	.product-name-date-wrapper {
@@ -148,6 +145,10 @@ const BookingPageHeader = styled.div`
 `;
 
 class SeatmapTour extends SeatmapTourBase {
+	state = {
+		isCalendarOpen: false,
+	};
+
 	static propTypes = {
 		cookies: PropTypes.object,
 	};
@@ -202,8 +203,10 @@ class SeatmapTour extends SeatmapTourBase {
 			selectedSeatsValidationDetails,
 			onDeleteSeatFromSelectedSeatsValidationDetails,
 		} = this.props;
-		const { name } = product;
+		const { name, id } = product;
 		const { selectedDate, selectedTime } = booking;
+		const { isCalendarOpen } = this.state;
+
 		return (
 			<div className='product-booking-wrapper'>
 				<BookingPageHeader className='booking-page-header'>
@@ -236,11 +239,20 @@ class SeatmapTour extends SeatmapTourBase {
 						</div>
 						<div className='booking-slot-right'>
 							<div className='booking-slot-date'>
-								<DatePickerSmall
-									className='half'
+								<HorizontalDateList
+									id={id}
 									selectedDate={selectedDate}
 									pricing={pricing}
-									onDateChange={this.onDateChange}
+									onSeatMapDateChange={this.onDateChange}
+									isCalendarOpen={isCalendarOpen}
+									isSeatMap
+									isTourItemWhiteWashed
+									onClickMoreDates={() =>
+										this.setState({ isCalendarOpen: true })
+									}
+									onClose={() =>
+										this.setState({ isCalendarOpen: false })
+									}
 								/>
 							</div>
 							<div className='booking-slot-time'>

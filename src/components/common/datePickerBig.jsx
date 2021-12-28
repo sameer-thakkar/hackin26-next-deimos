@@ -18,6 +18,7 @@ import {
 	getInventoryMap,
 	getPricing,
 	getProduct,
+	getSelectedDate,
 } from 'Utils/stateUtils';
 import { getProductListingPriceValue } from 'Utils/productUtils';
 import { flatten, floorPrice, formatPrice } from 'Utils/gen';
@@ -92,7 +93,12 @@ export class DatePickerBig extends React.Component {
 
 	getEmptyDates = firstDate =>
 		Array.from(new Array(firstDate.getDay()), (_, index) => (
-			<DateBig isAvailable={false} isEmpty={true} key={index} />
+			<DateBig
+				isAvailable={false}
+				isEmpty={true}
+				key={index}
+				isSvgOrSeatmap={true}
+			/>
 		));
 
 	getDummyDates = (n, offset) =>
@@ -168,10 +174,9 @@ export class DatePickerBig extends React.Component {
 	getMinInventoryMap = () => this.minInventoryMap;
 
 	getDateComp = (date, priceTag, key) => {
-		const { isComparisonTable, product } = this.props;
+		const { isComparisonTable, selectedDate } = this.props;
 		let priceToShow;
 		let cutPriceToShow;
-		let isMinPriceDate = false;
 		let displayCurrency;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
@@ -179,7 +184,6 @@ export class DatePickerBig extends React.Component {
 			priceToShow = floorPrice(price);
 			cutPriceToShow =
 				originalPrice > price ? floorPrice(originalPrice) : null;
-			isMinPriceDate = price === getProductListingPriceValue(product);
 		}
 		return (
 			<DateBig
@@ -193,10 +197,10 @@ export class DatePickerBig extends React.Component {
 						: null
 				}
 				currency={displayCurrency}
-				isEmpty={false}
-				isMinPrice={isMinPriceDate}
 				isComparisonTable={isComparisonTable}
 				key={key}
+				isSvgOrSeatmap={true}
+				selectedDate={String(selectedDate)}
 			/>
 		);
 	};
@@ -242,6 +246,7 @@ export const mapStateToProps = (state, ownProps) => ({
 	pricing: getPricing(state, ownProps.router.query.id),
 	booking: getBooking(state, ownProps.router.query.id),
 	inventoryMap: getInventoryMap(state, ownProps.router.query.id),
+	selectedDate: getSelectedDate(state, ownProps.router.query.id),
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,

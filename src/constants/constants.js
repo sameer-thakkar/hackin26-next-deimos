@@ -1851,6 +1851,30 @@ export const DE_TIME_SUFFIX = 'Uhr';
 export const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
 
+export const CALENDAR_TYPE = {
+	DATE_LIST_CALENDAR: 'Date List Calendar',
+	SEVEN_DAY_CALENDAR: 'Seven Day Calendar',
+	REGULAR_CALENDAR: 'Regular Calendar',
+};
+
+export const TOTAL_WEEK_DAYS = 7;
+
+export const FADED_DATE_PRICE_LEN = 8;
+
+export const MONTHS_FIRST_INDEX = 0;
+
+export const MONTHS_LAST_INDEX = 11;
+
+export const SEVEN_DAY_CAL_CONSTS = {
+	MAX_MONTHS_IN_A_COL: 3,
+	MAX_MONTHS_AT_A_TIME: 6,
+};
+
+export const HORIZONTAL_DATE_LIST_CONSTS = {
+	SHOW_MAX_DATES_DESKTOP: 7,
+	SHOW_MAX_DATES_MWEB: 5,
+};
+
 // 🚧 Remove after Growth experiment #2 concludes
 export const GROWTH_EXPERIMENT2_CONSTS = {
 	POPUP_TIMEOUT: 30000,

@@ -37,3 +37,11 @@ export const shuffleArray = array => {
 	}
 	return copyArray;
 };
+
+export const arrayMedian = arr => {
+	const half = Math.floor(arr.length / 2);
+	arr.sort((a, b) => a - b);
+
+	if (arr.length % 2) return arr[half];
+	return (arr[half - 1] + arr[half]) / 2.0;
+};

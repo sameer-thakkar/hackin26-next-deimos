@@ -664,6 +664,10 @@ export const FR = {
 		DESCRIPTION:
 			'Vérifiez le statut de vos commandes et accédez à vos listes de souhaits et à de nombreuses autres réductions supplémentaires.',
 	},
+	UPCOMING_MONTHS_STRIP: 'Dates non disponibles en{0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Dates non disponibles en{0}',
+	LIMITED_DATES_AVAILABLE: 'Dates disponibles limitées',
+	NO_EARLY_DATES: 'Pas de dates antérieures disponibles',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: "Pourquoi s'inscrire sur Headout ?",

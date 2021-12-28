@@ -88,9 +88,11 @@ export default class TourSlotsComponent extends React.Component {
 					{formatTimeSlotPrice(timeSlot)}
 				</span>
 			</div>
-			<div className='time-slot-discount'>
-				<span>{getDiscountText(timeSlot)}</span>
-			</div>
+			{hasDiscount(timeSlot) && (
+				<div className='time-slot-discount'>
+					<span>{getDiscountText(timeSlot)}</span>
+				</div>
+			)}
 		</div>
 	);
 

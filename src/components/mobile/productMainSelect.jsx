@@ -1,10 +1,15 @@
 import React from 'react';
-import DatePickerBig from './datePickerBig';
-import ProductMainBookingBase from '../common/productMainSelect';
-import { scrollTo } from 'Utils/scrollUtils';
+
+/* Utils */
 import { trackEvent } from 'Utils/analytics';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+
+/* Components */
+import ProductMainBookingBase from 'Components/common/productMainSelect';
+import Calendar from 'Components/common/calendar';
+
+/* Constants */
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 class ProductMainSelect extends ProductMainBookingBase {
 	componentDidMount() {
@@ -40,16 +45,15 @@ class ProductMainSelect extends ProductMainBookingBase {
 	};
 
 	render() {
-		const { id, product } = this.props;
+		const { id } = this.props;
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
-				<DatePickerBig
+				<Calendar
 					id={id}
-					product={product}
-					onDateChange={date =>
-						scrollTo(() => this.onDateChange(date))
-					}
-					goToNextStage={this.goToNextStage}
+					isSvg
+					onClose={() => {}} // empty function, as the calendar takes the complete viewport
+					useGetTicketsClicked
+					isGetTicketsClicked
 				/>
 			</div>
 		);

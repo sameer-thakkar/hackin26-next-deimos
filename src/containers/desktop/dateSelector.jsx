@@ -2,10 +2,11 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
-import DualMonthCalendar from './dualMonthBookingCalendar';
+import Calendar from 'Components/common/calendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { formatUsingMoment } from 'Utils/dateUtils';
@@ -13,6 +14,12 @@ import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+
+const DateSelectorStyled = styled.div`
+	.booking-calendar-container-dual-month {
+		right: unset;
+	}
+`;
 
 class DateSelectorElement extends React.PureComponent {
 	static propTypes = {
@@ -45,7 +52,7 @@ class DateSelectorElement extends React.PureComponent {
 	};
 
 	getBookingCalendarHTML = () => (
-		<DualMonthCalendar
+		<Calendar
 			shouldScrollIntoView
 			isSvgCalendar
 			id={this.props.id}
@@ -129,10 +136,12 @@ class DateSelectorElement extends React.PureComponent {
 		const { isSeatMap } = this.props;
 		const { isCalendarOpen } = this.state;
 		return (
-			<div className={`date-selector${isSeatMap ? '-seatmap' : ''}`}>
+			<DateSelectorStyled
+				className={`date-selector${isSeatMap ? '-seatmap' : ''}`}
+			>
 				{this.getDateSelector()}
 				{isCalendarOpen ? this.getBookingCalendarHTML() : null}
-			</div>
+			</DateSelectorStyled>
 		);
 	}
 }

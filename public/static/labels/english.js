@@ -648,6 +648,10 @@ export const EN = {
 		DESCRIPTION:
 			'Get access to order-status, wishlists & many more additional cashbacks',
 	},
+	UPCOMING_MONTHS_STRIP: 'Dates not available in {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Dates not available in {0}',
+	LIMITED_DATES_AVAILABLE: 'Limited dates available',
+	NO_EARLY_DATES: 'Earlier dates not available',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: 'Why join Headout?',

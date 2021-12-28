@@ -1,23 +1,15 @@
-import { DateListItem, getFontDetailsByLabel } from '@headout/aer';
+import React from 'react';
+import { DateListItem } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import PropTypes from 'prop-types';
-import React from 'react';
-import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 import { formatToDay } from 'Utils/dateUtils';
-
-import Conditional from './conditional';
-import LSpan from './localizedTags/localizedSpan';
 
 const TourDateButtonContainer = styled.div`
 	background: none;
 
 	& > div {
 		margin-top: 0;
-	}
-
-	.month-text {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
 
 	.price {
@@ -31,12 +23,12 @@ const TourDateButton = ({
 	id,
 	isAvailable,
 	isHighlighted,
-	showMonth,
 	date,
 	onClick,
 	price,
 	isSoldOut,
 	hidePrice,
+	isWhiteWashed = false,
 }) => {
 	const handleClick = () => {
 		if (isAvailable && onClick) onClick(id);
@@ -57,9 +49,6 @@ const TourDateButton = ({
 
 	return (
 		<TourDateButtonContainer>
-			<Conditional if={showMonth}>
-				<LSpan className='month-text'>{date.format("MMM 'YY")}</LSpan>
-			</Conditional>
 			<DateListItem
 				onClick={handleClick}
 				dayName={formatToDay(date)}
@@ -68,6 +57,7 @@ const TourDateButton = ({
 				formattedDate={date.format('MMM D')}
 				price={!hidePrice ? price : null}
 				priceFallbackString={getPriceFallbackString()}
+				isWhiteWashed={isWhiteWashed}
 			/>
 		</TourDateButtonContainer>
 	);
@@ -77,7 +67,6 @@ TourDateButton.propTypes = {
 	date: PropTypes.object.isRequired, // Moment date object
 	isAvailable: PropTypes.bool.isRequired,
 	isSoldOut: PropTypes.bool.isRequired,
-	showMonth: PropTypes.bool.isRequired,
 	isHighlighted: PropTypes.bool.isRequired,
 	onClick: PropTypes.func,
 	id: PropTypes.string.isRequired,

@@ -13,15 +13,9 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateButton from 'Components/common/dateButton';
-const DualMonthCalendar = dynamic(() =>
-	import('Containers/desktop/dualMonthBookingCalendar'),
-);
-const DualMonthNewCalendar = dynamic(() =>
-	import('Components/desktop/productPageRevamped/dualMonthBookingCalendar'),
-);
+const Calendar = dynamic(() => import('Components/common/calendar'));
 import Conditional from 'Components/common/conditional';
 import DateBlock from 'Components/desktop/dateBlocks';
-import Modal from 'Components/common/modal';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -34,7 +28,6 @@ import {
 } from 'Utils/pricingUtils';
 import { flatten, floorPrice, formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
-import { getTourCityCode } from 'Utils/productUtils';
 
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
@@ -69,6 +62,13 @@ const MoreDatesBlock = styled.div`
 		text-decoration: underline;
 		text-align: center;
 	}
+
+	.comparison-table-calendar-content-wrapper {
+		min-width: auto;
+		min-height: auto;
+		box-shadow: none;
+		background: none;
+	}
 `;
 
 class HorizontalDateList extends React.PureComponent {
@@ -96,8 +96,9 @@ class HorizontalDateList extends React.PureComponent {
 	constructor(props) {
 		super(props);
 		const { selectedDate, pricing, onClickMoreDates } = this.props;
-		const toStartDate =
-			this.computeToStartDateFromSelectedDate(selectedDate);
+		const toStartDate = this.computeToStartDateFromSelectedDate(
+			selectedDate,
+		);
 		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
@@ -220,7 +221,6 @@ class HorizontalDateList extends React.PureComponent {
 		}
 	};
 
-
 	getDateBlocks = () => {
 		const { selectedDate, pricing, isComparisonTable } = this.props;
 		const dateBlocks = [];
@@ -246,9 +246,14 @@ class HorizontalDateList extends React.PureComponent {
 				const flattenInventoryByDate = flatten(inventoryMap[dateKey]);
 				minInventoryMap = {
 					...minInventoryMap,
-					[dateKey]: flattenInventoryByDate.reduce((current, prev) => {
-						return priceOf(current) < priceOf(prev) ? current : prev;
-					}, {}),
+					[dateKey]: flattenInventoryByDate.reduce(
+						(current, prev) => {
+							return priceOf(current) < priceOf(prev)
+								? current
+								: prev;
+						},
+						{},
+					),
 				};
 			});
 			const minInventory = minInventoryMap?.[dateStr];
@@ -310,7 +315,6 @@ class HorizontalDateList extends React.PureComponent {
 			lang,
 			comparisonTableProductInfo,
 		} = this.props;
-		const { isSingleCalendarMonth } = this.state;
 		return isComparisonTable ? (
 			<MoreDatesBlock
 				onClick={onClickMoreDates}
@@ -321,32 +325,24 @@ class HorizontalDateList extends React.PureComponent {
 					{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
 				</LSpan>
 				<Conditional if={isCalendarOpen}>
-					<Modal
-						open={isCalendarOpen}
-						containerClassName='comparison-table-calendar-container'
-						contentClassName={`comparison-table-calendar-content ${
-							isSingleCalendarMonth ? 'single-month' : ''
-						}`}
-					>
-						<DualMonthNewCalendar
-							id={id}
-							onClose={onClose}
-							isComparisonTable={isComparisonTable}
-							excludedClassesForClosingCalendar={[
-								'more-dates-block',
-								'calendar-icon',
-								'more-dates-text',
-							]}
-							comparisonTableProductInfo={
-								comparisonTableProductInfo
-							}
-							lang={lang}
-							sendComparisonTableDateSelectedEvent={
-								this.sendComparisonTableDateSelectedEvent
-							}
-							setSingleCalendarMonth={this.setSingleCalendarMonth}
-						/>
-					</Modal>
+					<Calendar
+						id={id}
+						onClose={onClose}
+						isComparisonTable={isComparisonTable}
+						excludedClassesForClosingCalendar={[
+							'more-dates-block',
+							'calendar-icon',
+							'more-dates-text',
+						]}
+						comparisonTableProductInfo={comparisonTableProductInfo}
+						lang={lang}
+						sendComparisonTableDateSelectedEvent={
+							this.sendComparisonTableDateSelectedEvent
+						}
+						setSingleCalendarMonth={this.setSingleCalendarMonth}
+						useGetTicketsClicked
+						isGetTicketsClicked
+					/>
 				</Conditional>
 			</MoreDatesBlock>
 		) : (
@@ -358,7 +354,7 @@ class HorizontalDateList extends React.PureComponent {
 					</p>
 				</div>
 				<Conditional if={isCalendarOpen}>
-					<DualMonthCalendar
+					<Calendar
 						shouldScrollIntoView
 						id={id}
 						onClose={onClose}
@@ -384,10 +380,10 @@ class HorizontalDateList extends React.PureComponent {
 		} else {
 			const { sortedInventoryDates, inventoryMap } = pricing;
 			const firstAvailDate = sortedInventoryDates.find(date =>
-					Object.values(inventoryMap?.[date]).find(
-						inv => inv?.availability !== 'CLOSED',
-					)
-		);
+				Object.values(inventoryMap?.[date]).find(
+					inv => inv?.availability !== 'CLOSED',
+				),
+			);
 			// If no date available, let firstAvail Date be today.
 			startHorizontalListWithDate = firstAvailDate
 				? moment(firstAvailDate)
@@ -428,13 +424,12 @@ class HorizontalDateList extends React.PureComponent {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return Object.keys(inventoryMap)
-			.map(date => [
-				date,
-				!Object.values(inventoryMap?.[date]).some(
-					inv => inv?.availability !== 'CLOSED',
-				),
-			]);
+		return Object.keys(inventoryMap).map(date => [
+			date,
+			!Object.values(inventoryMap?.[date]).some(
+				inv => inv?.availability !== 'CLOSED',
+			),
+		]);
 	}
 
 	computeToStartDateFromSelectedDate(selectedDate) {

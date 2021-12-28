@@ -13,16 +13,17 @@ import Conditional from 'Components/common/conditional';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import TourDateButton from 'Components/common/tourDateButton';
 import colors from 'Static/typography/colors';
-import CombosDualMonthCalendar from '../desktop/combosDualMonthCalendar';
+import Calendar from 'Components/common/calendar';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import { flatten, formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
+import { HORIZONTAL_DATE_LIST_CONSTS } from 'Constants/constants';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;
@@ -67,9 +68,7 @@ const MoreDatesButtonWrapper = styled.div`
 	}
 
 	&:hover {
-		border: 1px solid ${colors.GREY['DA']};
-		border-color: ${props =>
-			props.isSelected ? colors.PURPS : colors.GREY['DA']};
+		border: 1px solid ${colors.GREY['9F']};
 	}
 
 	svg {
@@ -92,7 +91,7 @@ const MoreDatesButtonWrapper = styled.div`
 		margin-right: 0;
 		right: 0;
 		z-index: 1;
-		width: 5.8rem;
+		width: 5.6rem;
 		height: 7rem;
 
 		.more-dates-button::after {
@@ -128,14 +127,25 @@ const TourDateListWrapper = styled.div`
 		grid-auto-columns: max-content;
 	}
 
+	.calendar-main-wrapper {
+		right: unset;
+	}
+
 	@media (max-width: 768px) {
 		.date-list-container {
 			grid-column-gap: 0;
 		}
+
+		.calendar-main-wrapper {
+			right: 0;
+		}
 	}
 `;
 
-const SHOW_MAX_DATES = 7;
+const {
+	SHOW_MAX_DATES_DESKTOP,
+	SHOW_MAX_DATES_MWEB,
+} = HORIZONTAL_DATE_LIST_CONSTS;
 
 class HorizontalTourDateList extends React.Component {
 	static getDateStrFromMomentDate(date) {
@@ -164,6 +174,9 @@ class HorizontalTourDateList extends React.Component {
 	constructor(props) {
 		super(props);
 		const { selectedTourDate, pricing, tourId } = this.props;
+		this.SHOW_MAX_DATES = PlatformUtils.isDesktop()
+			? SHOW_MAX_DATES_DESKTOP
+			: SHOW_MAX_DATES_MWEB;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			selectedTourDate,
 		);
@@ -270,9 +283,14 @@ class HorizontalTourDateList extends React.Component {
 		Object.keys(inventoryMapByTourDate?.[tourId]).forEach(dateKey => {
 			minInventoryMap = {
 				...minInventoryMap,
-				[dateKey]: inventoryMapByTourDate?.[tourId]?.[dateKey].reduce((current, prev) => {
-					return priceOf(current) < priceOf(prev) ? current : prev;
-				}, {}),
+				[dateKey]: inventoryMapByTourDate?.[tourId]?.[dateKey].reduce(
+					(current, prev) => {
+						return priceOf(current) < priceOf(prev)
+							? current
+							: prev;
+					},
+					{},
+				),
 			};
 		});
 		datesToDisplay.forEach((dateStr, i) => {
@@ -352,7 +370,7 @@ class HorizontalTourDateList extends React.Component {
 				: moment();
 		}
 		const datesToDisplay = [];
-		[...Array(SHOW_MAX_DATES)].forEach((_, i) => {
+		[...Array(this.SHOW_MAX_DATES)].forEach((_, i) => {
 			const key = startHorizontalListWithDate
 				.clone()
 				.add(i, 'days')
@@ -387,13 +405,12 @@ class HorizontalTourDateList extends React.Component {
 			pricing: { inventoryMapByTourDate },
 			tourId,
 		} = this.props;
-		return Object.keys(inventoryMapByTourDate?.[tourId])
-			.map(date => [
-				date,
-				!inventoryMapByTourDate?.[tourId]?.[date].some(
-					inv => inv?.availability !== 'CLOSED',
-				),
-			]);
+		return Object.keys(inventoryMapByTourDate?.[tourId]).map(date => [
+			date,
+			!inventoryMapByTourDate?.[tourId]?.[date].some(
+				inv => inv?.availability !== 'CLOSED',
+			),
+		]);
 	}
 
 	computeToStartDateFromselectedTourDate(selectedTourDate) {
@@ -425,6 +442,7 @@ class HorizontalTourDateList extends React.Component {
 			onClose,
 			changeTourDate,
 			tourId,
+			selectedTourDate,
 		} = this.props;
 		if (!pricing) return null;
 		return (
@@ -440,12 +458,13 @@ class HorizontalTourDateList extends React.Component {
 						: null}
 				</div>
 				<Conditional if={isCalendarOpen}>
-					<CombosDualMonthCalendar
+					<Calendar
 						id={id}
 						onClose={onClose}
 						trackDateSelected={this.trackDateSelected}
 						tourId={tourId}
 						changeTourDate={changeTourDate}
+						selectedTourDate={selectedTourDate}
 					/>
 				</Conditional>
 			</TourDateListWrapper>

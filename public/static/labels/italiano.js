@@ -646,6 +646,10 @@ export const IT = {
 		DESCRIPTION:
 			'Accedi allo status del tuo ordine, alla lista dei desideri & ottieni altri Cashback aggiuntivi',
 	},
+	UPCOMING_MONTHS_STRIP: 'Date non disponibili per {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Date non disponibili per {0}',
+	LIMITED_DATES_AVAILABLE: 'Date disponibili limitate',
+	NO_EARLY_DATES: 'Nessuna data precedente disponibile',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: 'Perché vale la pena creare un account Headout?',

@@ -649,6 +649,10 @@ export const PT = {
 		DESCRIPTION:
 			'Tenha acesso as suas reservas, listas de desejos e mais cashback',
 	},
+	UPCOMING_MONTHS_STRIP: 'Datas não disponíveis em {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Datas não disponíveis em {0}',
+	LIMITED_DATES_AVAILABLE: 'Datas disponíveis limitadas',
+	NO_EARLY_DATES: 'Não há datas anteriores disponíveis',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: 'Por que se inscrever com a Headout?',

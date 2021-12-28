@@ -16,7 +16,7 @@ import SingleDateBlock from 'Containers/common/singleDate';
 import TimeList from './timeList';
 import PageLoader from 'Components/common/pageLoader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateList from './horizontalDateList';
+import DateList from 'Containers/common/horizontalDateList';
 import SeatmapBottomBar from './seatmapBottomBar';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
@@ -25,7 +25,6 @@ import {
 	isSingleDateProduct as isSingleDateProductFromBookingUtils,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
-
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class SeatmapSelectScreen extends React.Component {
@@ -67,15 +66,9 @@ class SeatmapSelectScreen extends React.Component {
 
 	onMoreDatesClick = () => {
 		const { id } = this.props;
-		this.setState({ showLoader: true });
-		import(
-			/* webpackChunkName: 'MobileBookingCalendar' */ './moreDatesPopup'
-		).then(component => {
-			this.setState({
-				isCalendarOpen: true,
-				calendarComp: component.default,
-				showLoader: false,
-			});
+		this.setState({
+			isCalendarOpen: true,
+			showLoader: false,
 		});
 		trackEvent({
 			eventName: 'Calendar Viewed',
@@ -101,9 +94,9 @@ class SeatmapSelectScreen extends React.Component {
 		// For page to function, need to set tourId if single tour product
 		if (inventoryList.length > 0) {
 			const firstDate = sortedInventoryDates?.[0];
-			const { tourId } = inventoryList
-				.filter(inv => inv?.startDate === firstDate)
-				?.[0];
+			const { tourId } = inventoryList.filter(
+				inv => inv?.startDate === firstDate,
+			)?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			setBookingTour(id, tourId);
@@ -148,11 +141,7 @@ class SeatmapSelectScreen extends React.Component {
 	};
 
 	render() {
-		const {
-			calendarComp: BookingCalendar,
-			isCalendarOpen,
-			showLoader,
-		} = this.state;
+		const { isCalendarOpen, showLoader } = this.state;
 		const { inventoryStructure, id } = this.props;
 		const isSingleDateProduct = isSingleDateProductFromBookingUtils(
 			inventoryStructure,
@@ -169,7 +158,6 @@ class SeatmapSelectScreen extends React.Component {
 							}
 						/>
 					}
-					right={isSingleDateProduct ? null : this.getMoreDatesHTML()}
 					className={'p-t-30 p-b-20 p-lr-20'}
 				/>
 				{!isSingleDateProduct ? (
@@ -177,8 +165,9 @@ class SeatmapSelectScreen extends React.Component {
 						id={id}
 						onClickMoreDates={this.onMoreDatesClick}
 						isCalendarOpen={isCalendarOpen}
-						isSeatMap={true}
+						isSeatMap
 						inventoryStructure={inventoryStructure}
+						onClose={this.onCalendarClose}
 					/>
 				) : (
 					<SingleDateBlock id={id} />
@@ -192,9 +181,6 @@ class SeatmapSelectScreen extends React.Component {
 					className={'p-t-30 p-b-20 p-lr-20'}
 				/>
 				{this.getTourTimeSectionHTML()}
-				{isCalendarOpen && BookingCalendar ? (
-					<BookingCalendar id={id} onClose={this.onCalendarClose} />
-				) : null}
 				{showLoader && !isCalendarOpen ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}

@@ -641,6 +641,10 @@ export const NL = {
 		DESCRIPTION:
 			'Krijg toegang tot de bestelstatus, verlanglijstjes en nog veel meer extra cashbacks',
 	},
+	UPCOMING_MONTHS_STRIP: 'Data niet beschikbaar in {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Datums niet beschikbaar in {0}',
+	LIMITED_DATES_AVAILABLE: 'Beperkte datums beschikbaar',
+	NO_EARLY_DATES: 'Eerdere datums niet beschikbaar',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: 'Waarom lid worden van Headout?',

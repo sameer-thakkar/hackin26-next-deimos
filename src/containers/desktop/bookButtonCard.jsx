@@ -8,7 +8,7 @@ import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import DualMonthCalendar from 'Containers/desktop/dualMonthBookingCalendar';
+import Calendar from 'Components/common/calendar';
 import {
 	getBooking,
 	getCitiesMap,
@@ -92,7 +92,7 @@ class BookButtonCardElements extends React.Component {
 	};
 
 	getBookingCalendarHTML = () => (
-		<DualMonthCalendar
+		<Calendar
 			shouldScrollIntoView
 			id={String(this.props.product?.id)}
 			trackDateSelected={this.trackDateSelected}

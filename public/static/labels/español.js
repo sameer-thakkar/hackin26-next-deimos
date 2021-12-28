@@ -680,6 +680,10 @@ export const ES = {
 		DESCRIPTION:
 			'Introduce a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos Headout',
 	},
+	UPCOMING_MONTHS_STRIP: 'Fechas no disponibles en {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Fechas no disponibles en {0}',
+	LIMITED_DATES_AVAILABLE: 'Fechas limitadas disponibles',
+	NO_EARLY_DATES: 'Fechas anteriores no disponibles',
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
 		WHY_JOIN_HEADOUT: '¿Por qué registrarse en Headout?',

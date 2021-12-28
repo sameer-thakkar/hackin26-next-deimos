@@ -7,7 +7,6 @@ import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from './contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/productPageRevamped/bestPriceGuaranteed';
-import DualMonthCalendar from './dualMonthBookingCalendar';
 import {
 	getBooking,
 	getCitiesMap,
@@ -115,7 +114,6 @@ class BookButtonCardElements extends React.Component {
 	};
 
 	state = {
-		isCalendarOpen: false,
 		isGetTicketsClicked: false,
 		isTooltipOpen: false,
 	};
@@ -142,13 +140,15 @@ class BookButtonCardElements extends React.Component {
 	}
 
 	onClickDateSelector = () => {
-		this.setState({ isGetTicketsClicked: false });
-		this.showDateSelector();
+		const { dateSelectorClicked, showDateSelector } = this.props;
+		dateSelectorClicked();
+		showDateSelector();
 	};
 
 	onClickGetTickets = () => {
-		this.showDateSelector();
-		this.setState({ isGetTicketsClicked: true });
+		const { bookNowClicked, showDateSelector } = this.props;
+		bookNowClicked();
+		showDateSelector();
 	};
 
 	getDateSelector = () => {
@@ -184,27 +184,6 @@ class BookButtonCardElements extends React.Component {
 		);
 	};
 
-	getBookingCalendarHTML = () => (
-		<DualMonthCalendar
-			shouldScrollIntoView
-			id={String(this.props.product?.id)}
-			onClose={() => this.setState({ isCalendarOpen: false })}
-			isGetTicketsClicked={this.state.isGetTicketsClicked}
-			useGetTicketsClicked={true}
-			changeQueryOnSelection={false}
-			excludedClassesForClosingCalendar={[
-				'date-selection-wrapper',
-				'date-selection-button',
-				'dropdown-div',
-				'dropdown-svg',
-			]}
-		/>
-	);
-
-	showDateSelector = () => {
-		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
-	};
-
 	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
 
 	render() {
@@ -215,7 +194,6 @@ class BookButtonCardElements extends React.Component {
 			host,
 			scrollToVariantSection,
 		} = this.props;
-		const { isCalendarOpen } = this.state;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
 		const { cashbackValue } = listingPrice || {};
@@ -240,7 +218,6 @@ class BookButtonCardElements extends React.Component {
 					>
 						{this.getDateSelector()}
 					</Conditional>
-					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 					<ContentBookButton
 						openDateCalendar={this.onClickGetTickets}
 						scrollToVariantSection={scrollToVariantSection}

@@ -669,7 +669,7 @@ class HeaderElements extends React.Component {
 		const text = (
 			<div className='categories-dropdown-header'>
 				<div className='categories-dropdown-large-text'>
-					<HamburgerIcon classsName={'menu-icon'} />
+					<HamburgerIcon className={'menu-icon'} />
 					<StyledSpan className={'header-element-text'}>
 						{strings.ALL_CATEGORIES}
 					</StyledSpan>

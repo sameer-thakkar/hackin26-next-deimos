@@ -10,7 +10,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DualMonthCalendar from 'Containers/desktop/dualMonthBookingCalendar';
+import Calendar from 'Components/common/calendar';
 import TourDateButton from 'Components/common/tourDateButton';
 import Conditional from 'Components/common/conditional';
 
@@ -40,7 +40,11 @@ import {
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	HORIZONTAL_DATE_LIST_CONSTS,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
 
 /* Assets */
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
@@ -49,7 +53,6 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 const MoreDatesButtonWrapper = styled.div`
@@ -66,6 +69,7 @@ const MoreDatesButtonWrapper = styled.div`
 	cursor: pointer;
 	border-radius: 8px;
 	position: relative;
+	height: 100%;
 	pointer-events: ${props => (props.isCalendarOpen ? 'none' : 'auto')};
 
 	.more-dates-button {
@@ -80,8 +84,10 @@ const MoreDatesButtonWrapper = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
+
 	.booking-calendar-container-dual-month {
 		right: unset;
+
 		&.comparison-table {
 			top: 0;
 			left: 0;
@@ -102,9 +108,9 @@ const MoreDatesButtonWrapper = styled.div`
 	}
 
 	&:hover {
-		border: 1px solid ${colors.GREY['DA']};
+		border: 1px solid ${colors.GREY_DS.G4a};
 		border-color: ${props =>
-			props.isSelected ? colors.PURPS : colors.GREY['DA']};
+			props.isSelected ? colors.PURPS : colors.GREY_DS.G4a};
 	}
 
 	svg {
@@ -112,7 +118,7 @@ const MoreDatesButtonWrapper = styled.div`
 		width: 2rem;
 
 		path {
-			stroke: ${colors.GREY['44']};
+			stroke: ${colors.GREY['66']};
 		}
 	}
 
@@ -123,12 +129,37 @@ const MoreDatesButtonWrapper = styled.div`
 		}
 	}
 
+	${({ isTourItemWhiteWashed }) =>
+		isTourItemWhiteWashed &&
+		`
+		width: 5.6rem;
+		height: 7.2rem;
+		border-color: ${colors.GREY_DS.G2};
+		background: ${colors.GREY_DS.G2};
+
+		svg {
+			path {
+				stroke: ${colors.WHITE};
+			}
+		}
+
+		.more-dates-button-text {
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+			}
+		}
+
+		&:hover {
+			border-color: ${colors.WHITE};
+		}
+	`}
+
 	@media (max-width: 768px) {
 		margin-right: 0;
 		right: 0;
 		z-index: 1;
-		width: 5.8rem;
-		height: 7rem;
+		width: 5.6rem;
+		height: 7.2rem;
 
 		.more-dates-button::after {
 			content: '';
@@ -145,6 +176,7 @@ const MoreDatesButtonWrapper = styled.div`
 				margin-top: 0.4rem;
 
 				span {
+					color: ${colors.GREY_DS.G3};
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 				}
 			}
@@ -160,17 +192,23 @@ const DateListWrapper = styled.div`
 		display: grid;
 		grid-auto-flow: column;
 		align-items: end;
-		grid-column-gap: 1.4rem;
+		grid-column-gap: ${({ isSeatMap }) => (isSeatMap ? 0 : '1.4rem')};
 		grid-auto-columns: max-content;
+
 		.comparison-table {
 			padding: 0;
 			flex: 1;
 			justify-content: space-between;
 			align-items: center;
 		}
+
 		.month-text {
 			display: none;
 		}
+	}
+
+	.calendar-main-wrapper {
+		right: 0;
 	}
 
 	@media (max-width: 768px) {
@@ -179,23 +217,29 @@ const DateListWrapper = styled.div`
 
 		.date-list-container {
 			grid-column-gap: 0;
-			overflow-x: scroll;
-			padding: 0 2.4rem;
+			padding: 0 2rem;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
 			padding-bottom: 1.6rem;
 			margin-bottom: -1.6rem;
+
 			::-webkit-scrollbar {
 				width: 0;
 				background: transparent;
 			}
+
 			::-webkit-scrollbar-thumb {
 				background: transparent;
 			}
 		}
 	}
 `;
+
+const {
+	SHOW_MAX_DATES_DESKTOP,
+	SHOW_MAX_DATES_MWEB,
+} = HORIZONTAL_DATE_LIST_CONSTS;
 
 class HorizontalDateList extends React.PureComponent {
 	static getDateStrFromMomentDate(date) {
@@ -233,6 +277,10 @@ class HorizontalDateList extends React.PureComponent {
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = pricing;
 		const firstDateToDisplay = this.datesToDisplay?.[0];
+		this.SHOW_MAX_DATES = PlatformUtils.isDesktop()
+			? SHOW_MAX_DATES_DESKTOP
+			: SHOW_MAX_DATES_MWEB;
+
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
 			this.onDateBlockClick(firstDateToDisplay);
@@ -290,15 +338,23 @@ class HorizontalDateList extends React.PureComponent {
 			isComparisonTable,
 			onTourChange,
 			onVariantChange,
+			isSeatMap,
+			onSeatMapDateChange,
 		} = this.props;
 		const { inventoryMap, inventoryStructure } = pricing;
 		const invList = inventoryMap?.[key];
 		if (!invList) {
 			return;
 		}
-		onDateChange({ id, date: key, isComparisonTable });
+
+		if (onSeatMapDateChange) {
+			onSeatMapDateChange(key);
+		} else {
+			onDateChange({ id, date: key, isComparisonTable });
+		}
+
 		// Clear Tour Selection on Date Change.
-		if (!isSingleTourProduct(inventoryStructure)) {
+		if (!isSingleTourProduct(inventoryStructure) && !isSeatMap) {
 			onTourChange({ id });
 			onVariantChange({ id });
 		}
@@ -353,7 +409,12 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	getDateBlocks = () => {
-		const { selectedDate, pricing, hidePrice } = this.props;
+		const {
+			selectedDate,
+			pricing,
+			hidePrice,
+			isTourItemWhiteWashed,
+		} = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay;
 		const { inventoryMap, priceProfileMap, currency } = pricing;
@@ -407,6 +468,7 @@ class HorizontalDateList extends React.PureComponent {
 					isHighlighted={selectedDate === dateStr}
 					price={priceAsString}
 					hidePrice={hidePrice}
+					isWhiteWashed={isTourItemWhiteWashed}
 				/>,
 			);
 		});
@@ -420,10 +482,13 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	getMoreDatesButton() {
-		const { onClickMoreDates } = this.props;
+		const { onClickMoreDates, isTourItemWhiteWashed } = this.props;
 
 		return (
-			<MoreDatesButtonWrapper onClick={onClickMoreDates}>
+			<MoreDatesButtonWrapper
+				onClick={onClickMoreDates}
+				isTourItemWhiteWashed={isTourItemWhiteWashed}
+			>
 				<div className='more-dates-button'>
 					<CalendarIconSvg />
 					<p className='more-dates-button-text'>
@@ -455,7 +520,7 @@ class HorizontalDateList extends React.PureComponent {
 			...Array(
 				isComparisonTable
 					? SHOW_MAX_DATES_COMPARISION_TABLE
-					: SHOW_MAX_DATES,
+					: this.SHOW_MAX_DATES,
 			),
 		].map((_, i) =>
 			firstDateInView.clone().add(i, 'days').format('YYYY-MM-DD'),
@@ -522,12 +587,19 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	render() {
-		const { pricing, id, isCalendarOpen, onClose, hidePrice } = this.props;
+		const {
+			pricing,
+			id,
+			isCalendarOpen,
+			onClose,
+			hidePrice,
+			isSeatMap,
+		} = this.props;
 
 		if (!pricing) return null;
 
 		return (
-			<DateListWrapper>
+			<DateListWrapper isSeatMap={isSeatMap}>
 				<div
 					ref={node => {
 						this.dateScroll = node;
@@ -540,8 +612,7 @@ class HorizontalDateList extends React.PureComponent {
 						: null}
 				</div>
 				<Conditional if={isCalendarOpen}>
-					<DualMonthCalendar
-						shouldScrollIntoView
+					<Calendar
 						id={id}
 						onClose={onClose}
 						trackDateSelected={this.trackDateSelected}
@@ -551,6 +622,7 @@ class HorizontalDateList extends React.PureComponent {
 							'more-dates-button-text',
 						]}
 						hidePrice={hidePrice}
+						isSeatmap={isSeatMap}
 					/>
 				</Conditional>
 			</DateListWrapper>
