@@ -268,7 +268,7 @@ class DateBig extends React.Component {
 						}`}
 						faded-chars={getFadedChars(priceAsString)}
 					>
-						{priceWithCurrency.length >= 6 &&
+						{priceWithCurrency.length > 6 &&
 						priceLength < FADED_DATE_PRICE_LEN &&
 						!isSvgOrSeatmap
 							? price
