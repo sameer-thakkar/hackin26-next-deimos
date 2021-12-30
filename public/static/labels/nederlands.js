@@ -1152,6 +1152,7 @@ export const NL = {
 			WHATSAPP:
 				'Ik wil geen aanbiedingen en aanbevelingen per e-mail en updates via Whatsapp ontvangen',
 		},
+		BOOK_WITH: 'Book with ',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

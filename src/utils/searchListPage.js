@@ -32,8 +32,7 @@ const getListOfIds = searchItems => {
 	}
 	return searchItems?.hits
 		.filter(x => !x.isHidden)
-		.map(product => product?.id)
-		;
+		.map(product => product?.id);
 };
 
 const getProductIds = searchResults => {

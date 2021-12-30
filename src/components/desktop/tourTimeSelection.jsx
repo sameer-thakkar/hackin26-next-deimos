@@ -46,7 +46,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		}
 
 		return (
-		    <div className='tour-time-selection-wrapper'>
+			<div className='tour-time-selection-wrapper'>
 				<div className='tour-seat-times-wrapper'>
 					{seatSVG ? (
 						<div className='seat-map-wrapper'>
@@ -62,9 +62,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 							/>
 							<div className='tour-name'>
 								<Conditional if={highlightedTour}>
-									<span>
-										{highlightedTour?.variantName}
-									</span>
+									<span>{highlightedTour?.variantName}</span>
 								</Conditional>
 							</div>
 						</div>

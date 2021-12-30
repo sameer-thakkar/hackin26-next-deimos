@@ -27,7 +27,6 @@ UserWishListPage.getInitialProps = async ({ store, req, query }) => {
 	const getCanonicalUrl = ({ params }) => `/wishlists/user/${params.userId}`;
 	const isNoIndex = () => true;
 
-
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchCities());
 		await store.dispatch(changePage(PAGE_TYPE.USER_WISHLIST));

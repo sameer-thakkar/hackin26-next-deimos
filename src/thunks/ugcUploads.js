@@ -58,8 +58,10 @@ export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
 		.then(json => {
 			dispatch(decrementAPICount());
 			const allUploads = json.items;
-			const userIdToUploadsMap = groupBy(allUploads
-				.map(x => x) , 'uploaderId' )
+			const userIdToUploadsMap = groupBy(
+				allUploads.map(x => x),
+				'uploaderId',
+			);
 			// TODO: Order this shit
 			dispatch(setUGCUploadsByTourGroup(tourGroupId, userIdToUploadsMap));
 		})

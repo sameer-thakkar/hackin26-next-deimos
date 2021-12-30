@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import { ChevronDownSvg } from 'Assets/svg/product';
 import { TickSvg } from 'Assets/svg/checkout';
@@ -7,6 +8,112 @@ import { strings } from 'Constants/strings';
 import { TextBlock as Text } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+const DropdownWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	margin-right: 1.2rem;
+	position: relative;
+
+	.dropdown-item {
+		padding: 16px;
+		display: flex;
+		cursor: pointer;
+
+		&.selection-wrapper {
+			border: 0.1rem solid ${colors.GREY.E2};
+			border-radius: 0.4rem;
+		}
+
+		span {
+			font-family: ${fonts.HALYARD.TEXT};
+			font-size: 15px;
+			font-weight: 300;
+			font-style: normal;
+			font-feature-settings: 'SS04';
+			line-height: 20px;
+			letter-spacing: 0;
+		}
+
+		svg {
+			height: 16px;
+			max-height: 2.5em;
+			align-self: center;
+			flex-shrink: 0;
+		}
+
+		.current-selection {
+			width: 100%;
+		}
+
+		.down-arrow {
+			justify-self: end;
+		}
+
+		.tick-svg {
+			justify-self: end;
+			fill: ${colors.WHITE};
+		}
+	}
+
+	.dropdown-options-wrapper {
+		position: absolute;
+		bottom: 0;
+		transform: translateY(calc(100% + 0.8rem));
+		width: 100%;
+		background: white;
+		border: 1px solid ${colors.GREY.E2};
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+		z-index: 99;
+		max-height: 220px;
+		overflow: scroll;
+		border-radius: 0.4rem;
+
+		.dropdown-option {
+			.option-label {
+				width: 100%;
+			}
+
+			&:hover:not(.selected) {
+				background: ${colors.GREY.EB};
+			}
+		}
+	}
+
+	&.dropdown-open {
+		.selection-wrapper {
+			border: 1px solid ${colors.GREY['44']};
+
+			.down-arrow {
+				transform: rotate(180deg);
+			}
+		}
+	}
+
+	&.error {
+		.selection-wrapper {
+			border: 1px solid ${colors.WARNING_RED};
+		}
+
+		.error-tooltip {
+			margin-top: 8px;
+
+			span {
+				color: ${colors.WARNING_RED};
+				font-family: ${fonts.HALYARD.TEXT};
+				font-size: 12px;
+				font-weight: 500;
+				line-height: 12px;
+			}
+		}
+	}
+
+	.icon {
+		margin-right: 16px;
+	}
+`;
 
 const SelectionDropdown = ({
 	className,
@@ -56,12 +163,13 @@ const SelectionDropdown = ({
 			</Conditional>
 		</div>
 	));
+
 	return (
-		<div
+		<DropdownWrapper
 			ref={dropdown}
-			className={`selection-dropdown ${className || ''} ${
-				isOpen ? 'dropdown-open' : ''
-			} ${showError ? 'error' : ''}`}
+			className={`${className || ''} ${isOpen ? 'dropdown-open' : ''} ${
+				showError ? 'error' : ''
+			}`}
 		>
 			<div
 				className='selection-wrapper dropdown-item'
@@ -103,7 +211,7 @@ const SelectionDropdown = ({
 					{dropdownOptions}
 				</div>
 			</Conditional>
-		</div>
+		</DropdownWrapper>
 	);
 };
 

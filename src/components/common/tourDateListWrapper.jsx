@@ -8,7 +8,7 @@ const TourDateListWrapper = ({ id, tourId, pricing }) => {
 	const { sortedInventoryDatesByTour } = pricing;
 
 	return (
-	    <div className='date-list-wrapper'>
+		<div className='date-list-wrapper'>
 			{sortedInventoryDatesByTour?.[tourId]?.length > 1 ? (
 				<HorizontalTourDateList
 					id={id}

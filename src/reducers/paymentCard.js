@@ -2,19 +2,22 @@ import { ActionTypes } from 'Actions/actions';
 import { checkFullName } from 'Utils/validationUtils';
 import { customMergeDeep } from 'Utils/gen';
 
-export const paymentCard = (state = {
-	addressCity: '',
-	addressCountry: '',
-	addressLine1: '',
-	addressLine2: '',
-	addressState: '',
-	addressZip: '',
-	cardHolderName: '',
-	cardNumber: '',
-	cvv: '',
-	month: '',
-	year: '',
-}, action) => {
+export const paymentCard = (
+	state = {
+		addressCity: '',
+		addressCountry: '',
+		addressLine1: '',
+		addressLine2: '',
+		addressState: '',
+		addressZip: '',
+		cardHolderName: '',
+		cardNumber: '',
+		cvv: '',
+		month: '',
+		year: '',
+	},
+	action,
+) => {
 	switch (action.type) {
 		case ActionTypes.SET_USER_NAME_COMPLETE: {
 			const { userName } = action;

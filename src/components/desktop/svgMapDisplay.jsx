@@ -36,7 +36,7 @@ export default class SvgMapDisplay extends React.Component {
 		const { hoveredItemData } = this.props;
 		if (hoveredItemData && hoveredItemData.length) {
 			return (
-			    <div className='hovered-tour-data'>
+				<div className='hovered-tour-data'>
 					<div className='name'>{hoveredItemData?.tourId}</div>
 				</div>
 			);

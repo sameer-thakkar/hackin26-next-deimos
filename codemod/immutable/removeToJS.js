@@ -13,7 +13,7 @@ export default function transformer(file, api) {
 		callee: {
 			property: {
 				name: 'toJS',
-			}
+			},
 		},
 	}).forEach(path => j(path).replaceWith(path.node.callee.object));
 

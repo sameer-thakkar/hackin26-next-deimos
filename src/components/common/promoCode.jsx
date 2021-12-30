@@ -221,8 +221,7 @@ class PromoCode extends React.Component {
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
 		const flowType = getAnalyticsFlowType(pricing);
-		const errorMessage =
-			couponError && couponError?.error?.message;
+		const errorMessage = couponError && couponError?.error?.message;
 		const errorCode = couponError && couponError?.error?.code;
 		if (isApplied) {
 			trackEvent({

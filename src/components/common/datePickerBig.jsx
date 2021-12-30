@@ -20,8 +20,7 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import { getProductListingPriceValue } from 'Utils/productUtils';
-import { flatten, floorPrice, formatPrice } from 'Utils/gen';
+import { flatten, floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 

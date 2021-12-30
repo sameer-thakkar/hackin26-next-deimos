@@ -1,11 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-/**
- *
- * @author pulkit
- */
-
 class Singleton extends React.Component {
 	static propTypes = {
 		className: PropTypes.string,

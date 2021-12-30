@@ -49,8 +49,9 @@ class WishlistPageElements extends React.Component {
 		const wishlist = wishlistStore?.byId?.[wishlistId];
 		const { isFetching } = wishlistStore?.status;
 
-		const renderProductIds = wishlist?.tourGroupIds
-			.filter(id => productCardStore?.[id]);
+		const renderProductIds = wishlist?.tourGroupIds.filter(
+			id => productCardStore?.[id],
+		);
 
 		if (renderProductIds.length === 0) {
 			return isFetching === true
@@ -83,7 +84,7 @@ class WishlistPageElements extends React.Component {
 		const wishlist = wishlistStore?.byId?.[wishlistId];
 
 		return (
-		    <div className='core-column-container core-content-container-pad wishlist-wrapper'>
+			<div className='core-column-container core-content-container-pad wishlist-wrapper'>
 				<SectionHeader title={wishlist?.title} />
 				{this.renderProductCards()}
 				<div className='cta-container'>

@@ -10,15 +10,15 @@ export const safetyDetails = (state = initialState, action) => {
 		case ActionTypes.OPEN_SAFETY_DETAILS_MODAL: {
 			const { bannerType } = action;
 			return {
-			    ...state,
-			    'isSafetyDetailsModalOpen': true,
-				bannerType
+				...state,
+				isSafetyDetailsModalOpen: true,
+				bannerType,
 			};
 		}
 		case ActionTypes.CLOSE_SAFETY_DETAILS_MODAL: {
 			return {
-			    ...state,
-			    'isSafetyDetailsModalOpen': false
+				...state,
+				isSafetyDetailsModalOpen: false,
 			};
 		}
 		default:

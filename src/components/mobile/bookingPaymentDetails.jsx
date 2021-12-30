@@ -320,7 +320,6 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 						})}
 					/>
 				</Container>
-				<PaddingContainer />
 			</>
 		);
 	}

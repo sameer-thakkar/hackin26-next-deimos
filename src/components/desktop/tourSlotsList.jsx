@@ -10,7 +10,7 @@ export default class TourSlotsList extends TourSlotsListBase {
 			const { id } = tour;
 			const isHidden = clickedTourId && id !== clickedTourId;
 			return (
-			    <div
+				<div
 					className={`tour-slots-outer-wrapper ${
 						isHidden ? 'hidden' : ''
 					}`}

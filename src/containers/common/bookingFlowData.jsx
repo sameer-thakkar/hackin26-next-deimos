@@ -6,7 +6,6 @@ import PageLoader from 'Components/common/pageLoader';
 import { fetchPricing } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { checkApplePayAvailability } from 'Thunks/applePay';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import {
 	setBookingDate,
@@ -50,7 +49,6 @@ import { trackEvent } from 'Utils/analytics';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import {
 	FLEXIBLE_START_TIME,
-	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
@@ -224,10 +222,7 @@ class BookingFlowData extends React.Component {
 	};
 
 	onPaymentGatewayLoaded = () => {
-		const { paymentGatewayType, onCheckApplePayAvailability } = this.props;
-		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.STRIPE) {
-			onCheckApplePayAvailability();
-		}
+		const { paymentGatewayType } = this.props;
 	};
 
 	getMobileBookingFlowHeader = () => {
@@ -299,7 +294,6 @@ BookingFlowData.propTypes = {
 	onFetchCities: PropTypes.func,
 	paymentGatewayType: PropTypes.string,
 	paymentGatewayKey: PropTypes.string,
-	onCheckApplePayAvailability: PropTypes.func,
 	onSetProductTypeAsDiscountedFuture: PropTypes.func,
 	onSetSingleTourDiscountedFutures: PropTypes.func,
 	onDateChange: PropTypes.func,
@@ -361,9 +355,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				lang: ownProps.router.query.lang,
 			}),
 		);
-	},
-	onCheckApplePayAvailability() {
-		dispatch(checkApplePayAvailability());
 	},
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));

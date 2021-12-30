@@ -16,9 +16,8 @@ import {
 import { trackEvent } from 'Utils/analytics';
 
 /* Constants */
-import { SORT_MODE } from 'Constants/constants';
+import { SORT_FILTER_KEYS, SORT_MODE } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
-import { SORT_FILTER_KEYS } from 'Constants/constants';
 
 /* Styled Components */
 const SortOrdersContainer = styled.div``;

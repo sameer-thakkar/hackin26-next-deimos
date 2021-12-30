@@ -14,7 +14,7 @@ const SearchProductCard = ({
 	cityName,
 }) => {
 	return (
-	    <ProductCardComponent
+		<ProductCardComponent
 			searchCardData={{
 				cityName,
 				className,

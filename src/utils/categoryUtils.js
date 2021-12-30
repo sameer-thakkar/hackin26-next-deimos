@@ -42,20 +42,18 @@ export const isNoIndex = ({ category, paramLang }) => {
 export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 	if (!category) return null;
 	const { supportedLanguages } = category;
-	const tags = supportedLanguages
-		.map(lang => {
-			return {
-				rel: 'alternate',
-				hreflang: getSEOLanguageLabel(lang),
-				href: `${getCategoryUrl({
-					category,
-					paramLang: lang,
-					isAmp,
-					withBase: true,
-				})}`,
-			};
-		})
-		;
+	const tags = supportedLanguages.map(lang => {
+		return {
+			rel: 'alternate',
+			hreflang: getSEOLanguageLabel(lang),
+			href: `${getCategoryUrl({
+				category,
+				paramLang: lang,
+				isAmp,
+				withBase: true,
+			})}`,
+		};
+	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
@@ -127,15 +125,17 @@ export const getProductListDetails = (
 	pageSortingParams,
 ) => {
 	const productIds =
-		productListByCityCode?.[pageSortingParams]?.productIdList ||
-		[];
+		productListByCityCode?.[pageSortingParams]?.productIdList || [];
 	let nextPageUrl;
 	let prevPageUrl;
 	let nextPageOffset;
 	let prevPageOffset;
 	let totalItems;
-	const productListInfo = productListByCityCode?.[pageSortingParams]?.lastUpdatedPageInfo;
-	const totalExperiencesWithoutFilters = productListByCityCode?.[pageSortingParams]?.metaData?.unFilteredMetaData?.totalCount;
+	const productListInfo =
+		productListByCityCode?.[pageSortingParams]?.lastUpdatedPageInfo;
+	const totalExperiencesWithoutFilters =
+		productListByCityCode?.[pageSortingParams]?.metaData?.unFilteredMetaData
+			?.totalCount;
 	if (productListInfo) {
 		const {
 			nextUrl,

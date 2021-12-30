@@ -103,7 +103,7 @@ class CustomEmailField extends React.Component {
 			prompt,
 		} = this.props;
 		return (
-		    <div>
+			<div>
 				<InputFieldValidated
 					className={className}
 					label={label}

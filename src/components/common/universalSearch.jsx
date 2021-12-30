@@ -12,12 +12,12 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getWebPathString } from 'Utils/urlUtils';
 import {
 	getCitiesMap,
-	getDiscoverableCityCodes,
-	getCurrentCityCode,
-	getCurrentPage,
-	getUser,
 	getCloseByCityCodes,
 	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentPage,
+	getDiscoverableCityCodes,
+	getUser,
 } from 'Utils/stateUtils';
 import {
 	getCityCountryName,
@@ -36,16 +36,16 @@ import Image from 'Components/common/image';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
-	SEARCH_LOCATION,
 	PAGE_TYPE,
 	SEARCH_ENTITY_TYPE,
+	SEARCH_LOCATION,
 } from 'Constants/constants';
 
 /* Assets */
 import {
+	CollectionsSvg,
 	LocationSvg,
 	SmallSearchIconSvg,
-	CollectionsSvg,
 } from 'Assets/svg/feedPage';
 
 /* Typography */

@@ -4,7 +4,8 @@ import { RESERVATION_TYPE } from 'Constants/constants';
 export const getSortedOrderList = (orderList, activeTab) => {
 	if (!orderList) return [];
 
-	const list = groupBy(orderList?.items, 'id')
+	const list =
+		groupBy(orderList?.items, 'id')
 			?.map(x => x?.[0])
 			?.filter(item => {
 				const elapsed = item?.elapsed;
@@ -13,8 +14,7 @@ export const getSortedOrderList = (orderList, activeTab) => {
 					: elapsed;
 			}) || [];
 
-	const sortedList =
-		list.length > 0 ? list.sortBy(item => item?.time) : [];
+	const sortedList = list.length > 0 ? list.sortBy(item => item?.time) : [];
 
 	return sortedList?.reverse();
 };

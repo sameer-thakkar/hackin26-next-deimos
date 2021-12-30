@@ -65,7 +65,7 @@ export default class TourSlotsComponent extends React.Component {
 			isSoldOut ? 'sold-out' : ''
 		}`;
 		return (
-		    <div
+			<div
 				className={wrapperClassName}
 				key={index}
 				onClick={() => onSlotChange({ time, tourId: tour?.id })}
@@ -113,9 +113,8 @@ export default class TourSlotsComponent extends React.Component {
 	isAvailableAtFilteredTime = () => {
 		const { filteredTime, timeSlots } = this.props;
 		if (filteredTime) {
-			return timeSlots.filter(
-				timeSlot => timeSlot?.time === filteredTime,
-			).length;
+			return timeSlots.filter(timeSlot => timeSlot?.time === filteredTime)
+				.length;
 		}
 		return timeSlots.length;
 	};
@@ -133,7 +132,7 @@ export default class TourSlotsComponent extends React.Component {
 		const { name, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
 		return (
-		    <div
+			<div
 				ref={node => (this.wrapper = node)}
 				className={`tour-slots-wrapper ${
 					isHighlighted ? 'highlighted' : ''

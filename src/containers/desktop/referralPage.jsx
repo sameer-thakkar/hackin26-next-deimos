@@ -8,7 +8,6 @@ import ReferralBanner from './referralBanner';
 import HeadoutDescription from 'Components/common/headoutDescription';
 import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
-import CityCircleListSection from 'Components/desktop/cityCircleListSection';
 import ProductCardList from 'Components/common/productCardList';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';

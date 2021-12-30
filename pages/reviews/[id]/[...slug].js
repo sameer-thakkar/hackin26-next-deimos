@@ -1,19 +1,4 @@
 import React from 'react';
-
-/* Components/Containers */
-const ReviewsPageDesktop = dynamic(
-	() => import('Containers/desktop/reviewsPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-const ReviewsPageMobile = dynamic(
-	() => import('Containers/mobile/reviewsPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-import { serverFunctions } from 'Containers/common/reviewsPage';
 import { renderError } from 'Server/errors';
 
 /* Constants */
@@ -38,6 +23,22 @@ import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import dynamic from 'next/dynamic';
 import PageLoader from 'Components/common/pageLoader';
+
+/* Components/Containers */
+import { serverFunctions } from 'Containers/common/reviewsPage';
+
+const ReviewsPageDesktop = dynamic(
+	() => import('Containers/desktop/reviewsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const ReviewsPageMobile = dynamic(
+	() => import('Containers/mobile/reviewsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (

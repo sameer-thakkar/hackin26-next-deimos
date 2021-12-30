@@ -190,9 +190,8 @@ export default class TourSlotsList extends TourSlotsListBase {
 		if (filteredTime) {
 			// Not showing flexi if start time not selected
 			return (
-				timeSlots.filter(
-					timeSlot => timeSlot?.time === filteredTime,
-				).length > 0
+				timeSlots.filter(timeSlot => timeSlot?.time === filteredTime)
+					.length > 0
 			);
 		}
 		return timeSlots.length > 0;

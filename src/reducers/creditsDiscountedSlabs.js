@@ -9,8 +9,7 @@ const initialState = {
 	redirecting: false,
 };
 
-export const getGroupedCreditsDiscount = json =>
-	groupBy(json , 'currencyCode');
+export const getGroupedCreditsDiscount = json => groupBy(json, 'currencyCode');
 
 const getSupportedCurrencyCode = json => Object.keys(json);
 
@@ -18,8 +17,8 @@ export const creditsDiscountedSlabs = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_CREDITS_SLAB: {
 			return {
-			    ...state,
-			    'isFetching': true
+				...state,
+				isFetching: true,
 			};
 		}
 		case ActionTypes.RECEIVE_CREDITS_SLAB: {
@@ -35,23 +34,23 @@ export const creditsDiscountedSlabs = (state = initialState, action) => {
 				groupedCreditsDiscountSlabs,
 			);
 			return {
-			    ...state,
-			    'isFetching': false,
+				...state,
+				isFetching: false,
 				slabs: groupedCreditsDiscountSlabs,
 				denominations: groupedCreditsDiscountDenomination,
-				supportedCurrencyCodes:supportedCurrencyCodes,
-			}
+				supportedCurrencyCodes: supportedCurrencyCodes,
+			};
 		}
 		case ActionTypes.REQUEST_CREDITS_REDIRECTION: {
 			return {
-			    ...state,
-			    'redirecting': true
+				...state,
+				redirecting: true,
 			};
 		}
 		case ActionTypes.RECEIVE_CREDITS_REDIRECTION: {
 			return {
-			    ...state,
-			    'redirecting': false
+				...state,
+				redirecting: false,
 			};
 		}
 		default:

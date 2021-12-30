@@ -45,9 +45,9 @@ export default class ProductMainSelect extends React.Component {
 		// For page to function, need to set tourId if single tour product
 		if (inventoryList.length > 0) {
 			const firstDate = sortedInventoryDates?.[0];
-			const { tourId } = inventoryList
-				.filter(inv => inv?.startDate === firstDate)
-				?.[0];
+			const { tourId } = inventoryList.filter(
+				inv => inv?.startDate === firstDate,
+			)?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			onTourChange({ id, tourId });

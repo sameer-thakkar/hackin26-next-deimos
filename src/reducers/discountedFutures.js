@@ -12,27 +12,27 @@ export const discountedFutures = (state = initialState, action) => {
 		case ActionTypes.OPEN_DISCOUNTED_FUTURE_MODAL: {
 			const { showCTA } = action;
 			return {
-			    ...state,
-			    'isDiscountedFuturesModalOpen': true,
-				showCTA
+				...state,
+				isDiscountedFuturesModalOpen: true,
+				showCTA,
 			};
 		}
 		case ActionTypes.DISCOUNTED_FUTURE_PRODUCT_TYPE: {
 			return {
-			    ...state,
-			    'isProductTypeAsDiscountedFuture': true
+				...state,
+				isProductTypeAsDiscountedFuture: true,
 			};
 		}
 		case ActionTypes.CLOSE_DISCOUNTED_FUTURE_MODAL: {
 			return {
-			    ...state,
-			    'isDiscountedFuturesModalOpen': false
+				...state,
+				isDiscountedFuturesModalOpen: false,
 			};
 		}
 		case ActionTypes.DISCOUNTED_FUTURE_SINGLE_TOUR_PRODUCT_TYPE: {
 			return {
-			    ...state,
-			    'isDiscountedFuturesSingleTour': true
+				...state,
+				isDiscountedFuturesSingleTour: true,
 			};
 		}
 		default:

@@ -140,7 +140,9 @@ class StickyFooterElements extends React.Component {
 	getClickUrl = pageType => {
 		const { currentCityCode, paramLang, citiesMap } = this.props;
 		if (currentCityCode && pageType === 'city') {
-			return citiesMap?.[currentCityCode]?.urlSlugs?.paramLang ? paramLang.toUpperCase() : 'EN';
+			return citiesMap?.[currentCityCode]?.urlSlugs?.paramLang
+				? paramLang.toUpperCase()
+				: 'EN';
 		}
 		if (pageType === 'categories') {
 			return `${paramLang ? `/${paramLang}` : ''}/${pageType}/${

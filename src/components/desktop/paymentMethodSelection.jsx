@@ -91,7 +91,7 @@ const PaymentMethodSelection = ({
 			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
-			<Container tailwind='mt-1'>
+			<Container tailwind='mt-2'>
 				<ContainerItem width='1/2' tailwind='relative'>
 					<SelectionDropdown
 						className='payment-method-selection'

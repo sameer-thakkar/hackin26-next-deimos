@@ -49,7 +49,7 @@ export default function transformer(file, api) {
 			value: argumentValue,
 			name: argumentName,
 		} = argumentNode;
-		if( typeof argumentValue === 'number'){
+		if (typeof argumentValue === 'number') {
 			return true;
 		}
 		return (
@@ -96,8 +96,9 @@ export default function transformer(file, api) {
 					callee: { object: existingMemberExpression },
 				},
 			} = path;
-			const {name: memberName} = existingMemberExpression;
-			if(memberName === 'cookie' || !argumentNodePath[0] )return path.node;
+			const { name: memberName } = existingMemberExpression;
+			if (memberName === 'cookie' || !argumentNodePath[0])
+				return path.node;
 			const defaultValueGetInArgument =
 				argumentNodePath.length === 2 ? argumentNodePath[1] : null;
 			return buildDotAndBracketNotationWithOptionalChaining(

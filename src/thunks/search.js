@@ -71,9 +71,7 @@ export const fetchSearchResults = ({
 					return x;
 				});
 			} else {
-				results = json.pageData.items.map(
-					x => x,
-				);
+				results = json.pageData.items.map(x => x);
 			}
 			dispatch(
 				receiveSearchResults({

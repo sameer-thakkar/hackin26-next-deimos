@@ -147,7 +147,7 @@ class SearchListPageElements extends React.Component {
 				: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
 		}</span>`;
 		return (
-		    <div className='search-page-wrapper'>
+			<div className='search-page-wrapper'>
 				{filteredCollectionHits.length > 0 ? (
 					<div className='products-search-results'>
 						<DangerousHTML

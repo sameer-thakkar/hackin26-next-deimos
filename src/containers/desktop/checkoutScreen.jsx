@@ -108,7 +108,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { maxNumber } = this.getProcessedData();
+		const { billableCurrency, maxNumber } = this.getProcessedData();
+		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -127,9 +128,26 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			if (!user) {
 				identifyGuestUser(booking);
 			}
-			isSeatmap
-				? this.makeSeatmapBooking(onStageChange)
-				: this.makeBooking(onStageChange);
+			const makeBooking = isSeatmap
+				? this.makeSeatmapBooking
+				: this.makeBooking;
+			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+				this.makeApplePayBooking({
+					totalAmount: finalPrice,
+					currencyCode: code,
+					callback: (onSuccess, onFailure, applePayInfo) =>
+						makeBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							applePayInfo,
+						),
+				});
+			} else {
+				makeBooking(onStageChange);
+			}
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
@@ -234,7 +252,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			});
 			trackEvent({
 				eventName: 'Checkout Customer Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
@@ -277,7 +295,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			const cartValue = getRetailPriceInUSD(breakup);
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
@@ -755,6 +773,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						this.state.paymentMethod,
 					)}
 					showLock
+					paymentMethod={this.state.paymentMethod}
 				/>
 			</ContainerItem>
 		</Container>
@@ -870,6 +889,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									isSingleTourDiscountedFuture
 								}
 								bookButtonText={bookButtonText}
+								paymentMethod={paymentMethod}
 							/>
 						</ContainerItem>
 					</Container>

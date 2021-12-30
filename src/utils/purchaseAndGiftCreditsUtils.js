@@ -11,8 +11,9 @@ export const getSlabsAndDenominationInformation = ({
 	creditsDiscountedDenominations,
 	selectedCurrency,
 }) => {
-	const denominationsForCurrency = creditsDiscountedDenominations?.[selectedCurrency]
-		.map(denomination => denomination?.amount);
+	const denominationsForCurrency = creditsDiscountedDenominations?.[
+		selectedCurrency
+	].map(denomination => denomination?.amount);
 	const slabsObject = creditsDiscountedSlabs?.[selectedCurrency];
 	const slabsAndDiscountRelation = slabsObject.map((slabs, key) => {
 		return {

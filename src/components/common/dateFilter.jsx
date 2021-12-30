@@ -26,7 +26,6 @@ const MonthText = styled.span`
 	color: ${colors.GREY['44']};
 `;
 
-
 class DateFilter extends React.Component {
 	state = {
 		currentDate: this.props.startDate, // to represent current month
@@ -35,9 +34,9 @@ class DateFilter extends React.Component {
 	onDateClick = date => {
 		const dateString = format(date, 'yyyy-mm-dd');
 		const { filterDates, onChange } = this.props;
-		if(filterDates.indexOf(dateString) !== -1)
-			 filterDates.splice(filterDates.indexOf(dateString), 1)
-		else{
+		if (filterDates.indexOf(dateString) !== -1)
+			filterDates.splice(filterDates.indexOf(dateString), 1);
+		else {
 			filterDates.push(dateString);
 		}
 
@@ -70,7 +69,7 @@ class DateFilter extends React.Component {
 	};
 
 	getCurrentMonthText = () => {
-		const {lang = 'en'} = this.props;
+		const { lang = 'en' } = this.props;
 		let localeCode = lang;
 		if (!localeCode) {
 			return;
@@ -83,8 +82,7 @@ class DateFilter extends React.Component {
 		// Set language from moment JS
 		moment.locale(localeCode);
 		return moment(this.state.currentDate)?.format('MMMM YYYY') || '';
-	}
-
+	};
 
 	isPrevMonthEnabled = () => {
 		const firstDate = this.props.startDate;

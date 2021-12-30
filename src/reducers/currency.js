@@ -13,39 +13,39 @@ export const currencies = (
 	switch (action.type) {
 		case ActionTypes.CHANGE_CURRENCY: {
 			return {
-			    ...state,
-			    'currentCurrencyCode': action.currency
+				...state,
+				currentCurrencyCode: action.currency,
 			};
 		}
 		case ActionTypes.CHANGE_LOCATION_CURRENCY: {
 			return {
-			    ...state,
-			    'locationCurrencyCode': action.currency
+				...state,
+				locationCurrencyCode: action.currency,
 			};
 		}
 		case ActionTypes.REQUEST_CURRENCIES: {
 			return {
-			    ...state,
-			    'isFetching': true
+				...state,
+				isFetching: true,
 			};
 		}
 		case ActionTypes.SET_GEOLOCATION_CURRENCY: {
 			return {
-			    ...state,
-			    'geolocationCurrency': action.currency
+				...state,
+				geolocationCurrency: action.currency,
 			};
 		}
 		case ActionTypes.RECEIVE_CURRENCIES: {
 			const { currenciesList, dataSource } = action;
 			const currenciesMap =
 				currenciesList?.reduce(
-					(result, item) => ({...result, [item.code]: item}),
+					(result, item) => ({ ...result, [item.code]: item }),
 					{},
 				) || {};
 			return {
-			    ...state,
-			    'isFetching': !(dataSource === DATA_SOURCE_TYPE.API),
-				currenciesMap: currenciesMap
+				...state,
+				isFetching: !(dataSource === DATA_SOURCE_TYPE.API),
+				currenciesMap: currenciesMap,
 			};
 		}
 		default:

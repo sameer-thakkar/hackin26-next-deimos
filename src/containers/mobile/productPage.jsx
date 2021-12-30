@@ -24,8 +24,8 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
 	QUERY_PARAM,
+	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
 import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';

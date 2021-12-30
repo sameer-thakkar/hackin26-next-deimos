@@ -167,8 +167,7 @@ export const requestWishlist = (productId, isWishlisted) => (
 	const user = getUser(state);
 	if (user) {
 		const userId = user?.customerId.toString();
-		const userWishlistIds =
-			wishlistStore?.byUserId?.[userId]?.ids || [];
+		const userWishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
 		if (userWishlistIds.length === 1) {
 			const wishlistId = userWishlistIds?.[0];
 			if (isWishlisted) {

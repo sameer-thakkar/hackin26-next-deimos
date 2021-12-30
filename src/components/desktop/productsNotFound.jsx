@@ -14,6 +14,7 @@ import { strings } from 'Constants/strings';
 
 import { NotfoundSvg } from 'Assets/svg/alert';
 import { FILTER_KEYS } from 'Constants/constants';
+
 class ProductsNotFoundElements extends React.Component {
 	onFiltersResetClick = () => {
 		const {
@@ -56,7 +57,7 @@ class ProductsNotFoundElements extends React.Component {
 					}`}
 				>
 					<a className='text-link'>
-						<LSpan>{' '}{strings.CMN_GO_HOME}</LSpan>
+						<LSpan>&nbsp;{strings.CMN_GO_HOME}</LSpan>
 					</a>
 				</Link>
 				.

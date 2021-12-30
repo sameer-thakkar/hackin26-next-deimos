@@ -71,11 +71,35 @@ import {
 import { ErrorCode } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
 import {
-	isCriticalPath,
-	loadCSSAsynchronously,
 	initCriticalPath,
 	isCriticalEnabledPath,
+	isCriticalPath,
+	loadCSSAsynchronously,
 } from 'Utils/criticalCssUtils';
+
+/* Constants */
+import {
+	ACTIVE_LANGUAGE_CODES,
+	ALGOLIA_SEARCH_INDEXES,
+	ANALYTICS_PLATFORM,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	COOKIE,
+	CURRENCY_CODES,
+	EVENTS,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SEARCH_LOCATION,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	TIME,
+	UserProfileTypes,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Context */
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
 
 /* Components/Containers */
 import Footer from 'Containers/common/footer';
@@ -117,30 +141,6 @@ const GoogleOneTapSignin = dynamic(
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
-
-/* Constants */
-import {
-	ACTIVE_LANGUAGE_CODES,
-	ALGOLIA_SEARCH_INDEXES,
-	ANALYTICS_PLATFORM,
-	BARCELONA_PASS_URL,
-	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	COOKIE,
-	CURRENCY_CODES,
-	EVENTS,
-	PAGE_TYPE,
-	QUERY_PARAM,
-	SEARCH_LOCATION,
-	SEO_NON_INDEXABLE_LANGUAGE_CODES,
-	TIME,
-	UserProfileTypes,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
-/* Context */
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();

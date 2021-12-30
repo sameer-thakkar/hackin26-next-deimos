@@ -154,9 +154,7 @@ const FiltersSection = props => {
 	}
 
 	const [selectedCategoryId] = React.useState(highlightedCategoryId);
-	const [filters, setFilters] = React.useState(
-		getFilters(location) || {},
-	);
+	const [filters, setFilters] = React.useState(getFilters(location) || {});
 
 	const query = getQueryObject({
 		search: pageSortingParams,
@@ -184,30 +182,30 @@ const FiltersSection = props => {
 
 	const onTimeFiltersChanged = filterTimesSet => {
 		if (filterTimesSet.length === 0) {
-			const newFilters = {...filters};
-			delete(newFilters['filter-times[]']);
+			const newFilters = { ...filters };
+			delete newFilters['filter-times[]'];
 			onFiltersChanged(newFilters);
 			return;
 		}
 		const filterTimes = `${filterTimesSet.join(',')}`;
 		const newFilters = {
-		    ...filters,
-		    'filter-times[]': filterTimes
+			...filters,
+			'filter-times[]': filterTimes,
 		};
 		onFiltersChanged(newFilters);
 	};
 
 	const onDateFiltersChanged = filterDatesSet => {
 		if (filterDatesSet.length === 0) {
-			const newFilters = {...filters};
-			delete(newFilters['filter-dates[]']);
+			const newFilters = { ...filters };
+			delete newFilters['filter-dates[]'];
 			onFiltersChanged(newFilters);
 			return;
 		}
 		const filterDates = `${filterDatesSet.join(',')}`;
 		const newFilters = {
-		    ...filters,
-		    'filter-dates[]': filterDates
+			...filters,
+			'filter-dates[]': filterDates,
 		};
 		onFiltersChanged(newFilters);
 	};
@@ -215,7 +213,7 @@ const FiltersSection = props => {
 	const onPriceFiltersChanged = filterRange => {
 		const { minPrice, maxPrice } = metaData?.unFilteredMetaData;
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
-			const newFilters = { ...filters};
+			const newFilters = { ...filters };
 			delete newFilters['filter-price-low'];
 			delete newFilters['filter-price-high'];
 
@@ -225,8 +223,8 @@ const FiltersSection = props => {
 		let newFilters = filters;
 		if (filterRange.min) {
 			newFilters = {
-			    ...newFilters,
-			    'filter-price-low': filterRange.min
+				...newFilters,
+				'filter-price-low': filterRange.min,
 			};
 		} else {
 			delete newFilters['filter-price-low'];
@@ -234,8 +232,8 @@ const FiltersSection = props => {
 
 		if (filterRange.max) {
 			newFilters = {
-			    ...newFilters,
-			    'filter-price-high': filterRange.max
+				...newFilters,
+				'filter-price-high': filterRange.max,
 			};
 		} else {
 			delete newFilters['filter-price-high'];
@@ -255,7 +253,7 @@ const FiltersSection = props => {
 		let newFilters = filters;
 		FILTER_KEYS.forEach(filterKey => {
 			delete newFilters[filterKey];
-		})
+		});
 		onFiltersChanged(newFilters);
 	};
 
@@ -384,7 +382,8 @@ const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const params = query;
 	const { lang, id: categoryId } = query;
-	const metaData = state?.productList?.[cityCode]?.[pageSortingParams]?.metaData;
+	const metaData =
+		state?.productList?.[cityCode]?.[pageSortingParams]?.metaData;
 	const host = getHost(state);
 	const categoriesAndSubCategoriesInfo = getCategoriesAndSubCategoriesInfo(
 		state,

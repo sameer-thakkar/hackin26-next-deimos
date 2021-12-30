@@ -1189,6 +1189,7 @@ export const IT = {
 			WHATSAPP:
 				'Non voglio ricevere offerte e aggiornamenti sulle prenotazioni via Whatsapp',
 		},
+		BOOK_WITH: 'Book with ',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

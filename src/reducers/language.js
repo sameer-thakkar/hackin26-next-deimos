@@ -10,23 +10,23 @@ export const languageReducer = (
 	switch (action.type) {
 		case ActionTypes.CHANGE_LANGUAGE: {
 			return {
-			    ...state,
-			    'code': action.code
+				...state,
+				code: action.code,
 			};
 		}
 		case ActionTypes.REQUEST_LANGUAGES: {
 			return {
-			    ...state,
-			    'isFetching': true
+				...state,
+				isFetching: true,
 			};
 		}
 		case ActionTypes.RECEIVE_LANGUAGES: {
 			const { list } = action;
-			const languages = list?.map(item => (item)) || [];
+			const languages = list?.map(item => item) || [];
 			return {
-			    ...state,
-			    'isFetching': false,
-				languages
+				...state,
+				isFetching: false,
+				languages,
 			};
 		}
 		default:

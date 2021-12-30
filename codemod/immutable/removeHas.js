@@ -51,7 +51,7 @@ export default function transformer(file, api) {
 			value: argumentValue,
 			name: argumentName,
 		} = argumentNode;
-		if( typeof argumentValue === 'number'){
+		if (typeof argumentValue === 'number') {
 			return true;
 		}
 		return (

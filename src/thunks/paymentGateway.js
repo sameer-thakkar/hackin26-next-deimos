@@ -8,19 +8,26 @@ import { error } from 'Utils/logUtils';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { getApplePaySupportType } from 'Utils/paymentUtils';
 
-export const fetchPaymentGateway = ({ tourCountry, lang = 'en', cardBin }) => (
-	dispatch,
-	getState,
-) => {
-	const baseUrl = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v2/payment-gateway/`;
+export const fetchPaymentGateway = ({
+	tourCountry,
+	lang = 'en',
+	cardBin,
+}) => async (dispatch, getState) => {
+	const state = getState();
+	const baseUrl = `${getApiCDNBaseUrl({ state })}/api/v2/payment-gateway/`;
 	const langParam = getApiLanguageParameter(lang);
-	const query = { tourCountry, ...(cardBin && { cardBin }) };
+	const applePaySupport = await getApplePaySupportType(state);
+	const query = {
+		tourCountry,
+		...(cardBin && { cardBin }),
+		...(applePaySupport && { applePaySupport }),
+	};
 	const url = `${baseUrl}?${getStringifiedQueryFromObject(query, {
 		sort: false,
 	})}${langParam}`;
+
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {

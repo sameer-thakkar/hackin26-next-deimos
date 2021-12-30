@@ -11,12 +11,10 @@ const CategoryImage = props => {
 	let displayName;
 	if (!hoveredItem) {
 		currentImageUrl =
-			categories?.[0]?.cardImageUrl ||
-			categories?.[0]?.imageUrl; // Support for older categories
+			categories?.[0]?.cardImageUrl || categories?.[0]?.imageUrl; // Support for older categories
 		displayName = categories?.[0]?.displayName;
 	} else {
-		currentImageUrl =
-			hoveredItem?.cardImageUrl || hoveredItem?.imageUrl;
+		currentImageUrl = hoveredItem?.cardImageUrl || hoveredItem?.imageUrl;
 		displayName = hoveredItem?.displayName;
 	}
 	return (

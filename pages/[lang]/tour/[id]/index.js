@@ -58,6 +58,7 @@ import {
 import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+
 const ProductPageDesktop = dynamic(
 	() => import('Containers/desktop/productPage'),
 	{

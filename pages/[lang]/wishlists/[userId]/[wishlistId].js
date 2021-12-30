@@ -27,7 +27,6 @@ WishlistPageElements.getInitialProps = async ({ store, req, query }) => {
 		`/wishlists/${params.userId}/${params.wishlistId}`;
 	const isNoIndex = () => true;
 
-
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchCities());
 		await store.dispatch(changePage(PAGE_TYPE.WISHLIST));

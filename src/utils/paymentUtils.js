@@ -4,22 +4,21 @@ import { error } from './logUtils';
 import { getPatchRequest } from './fetchUtils';
 import { getApiBaseUrl } from './urlUtils';
 import {
-	fetchStripeApplePayAvailability,
-	fetchStripeToken,
-	loadStripeLibrary,
-	removeStripeLoadListener,
-} from './stripeUtils';
-import {
 	fetchCheckoutToken,
 	loadCheckoutLibrary,
 	removeCheckoutLoadListener,
 } from './checkoutUtils';
 import {
+	APPLE_PAY,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD_ICONS,
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
+import { isServer } from 'Utils/envUtils';
+import { notify } from 'Components/common/notify';
+import { sendVariableToDataLayer } from 'Utils/analytics';
+import { shouldEnableApplePay } from 'Utils/stateUtils';
 
 export const fetchPaymentToken = bookingRequest => {
 	const { paymentGatewayType } = bookingRequest;
@@ -27,8 +26,6 @@ export const fetchPaymentToken = bookingRequest => {
 		case PAYMENT_GATEWAY_TYPE.CHECKOUT: {
 			return fetchCheckoutToken(bookingRequest);
 		}
-		case PAYMENT_GATEWAY_TYPE.STRIPE:
-			return fetchStripeToken(bookingRequest);
 		default:
 			return Promise.reject(
 				new Error('Oops! Some Error Occurred. Try reloading the page'),
@@ -79,17 +76,6 @@ export const identifyCardProvider = number => {
 	return '';
 };
 
-export const fetchApplePayAvailability = paymentGatewayType => {
-	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-			return Promise.resolve(false);
-		case PAYMENT_GATEWAY_TYPE.STRIPE:
-			return fetchStripeApplePayAvailability();
-		default:
-			return Promise.resolve(false);
-	}
-};
-
 export const loadPaymentGateway = (
 	paymentGatewayType,
 	paymentGatewayKey,
@@ -98,9 +84,6 @@ export const loadPaymentGateway = (
 	switch (paymentGatewayType) {
 		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 			loadCheckoutLibrary(onLoadListener);
-			break;
-		case PAYMENT_GATEWAY_TYPE.STRIPE:
-			loadStripeLibrary(onLoadListener, paymentGatewayKey);
 			break;
 		default:
 			error(new Error(`Unknown Payment Gateway ${paymentGatewayType}`));
@@ -111,9 +94,6 @@ export const removeLoadListener = (paymentGatewayType, listener) => {
 	switch (paymentGatewayType) {
 		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 			removeCheckoutLoadListener(listener);
-			break;
-		case PAYMENT_GATEWAY_TYPE.STRIPE:
-			removeStripeLoadListener(listener);
 			break;
 		default:
 			error(new Error(`Unknown Payment Gateway ${paymentGatewayType}`));
@@ -152,3 +132,59 @@ export const getPaymentMethodDisplayName = (paymentMethodsInfo, method) =>
 
 export const getCustomPaymentFieldLabel = (options, selectedOption) =>
 	options?.find(({ value }) => selectedOption === value)?.label || '';
+
+export const isApplePaySupported = () =>
+	!isServer() &&
+	window?.ApplePaySession?.supportsVersion(APPLE_PAY.VERSION) &&
+	window?.ApplePaySession?.canMakePayments();
+
+export const getApplePaySupportType = async state => {
+	if (!shouldEnableApplePay(state) || !isApplePaySupported()) {
+		sendVariableToDataLayer({
+			name: 'Is Eligible For Apple Pay',
+			value: false,
+		});
+
+		return null;
+	}
+
+	let supportType = APPLE_PAY.SUPPORT_TYPE.PASSIVE;
+	const merchantIdentifier = APPLE_PAY.MERCHANT_ID;
+	sendVariableToDataLayer({
+		name: 'Is Eligible For Apple Pay',
+		value: true,
+	});
+
+	return await window.ApplePaySession.canMakePaymentsWithActiveCard(
+		merchantIdentifier,
+	)
+		.then(canMakePayments => {
+			if (canMakePayments) {
+				supportType = APPLE_PAY.SUPPORT_TYPE.ACTIVE;
+			}
+			sendVariableToDataLayer({
+				name: 'Is Apple Pay Card Setup',
+				value: !!canMakePayments,
+			});
+
+			return Promise.resolve(supportType);
+		})
+		.catch(() => Promise.reject(supportType));
+};
+
+export const validateApplePayMerchant = async ({
+	session,
+	tourCountry,
+	merchantLabel,
+}) => {
+	await fetch(
+		`${getApiBaseUrl()}/api/v2/payment-gateway/applepay/validate-merchant?tourCountry=${tourCountry}&merchantLabel=${merchantLabel}`,
+	)
+		.then(response => response.json())
+		.then(merchantSession => {
+			session.completeMerchantValidation(merchantSession);
+		})
+		.catch(err => {
+			error('Error fetching merchant session', err);
+		});
+};

@@ -71,30 +71,27 @@ const ExitIntentPopup = ({
 	 * If Desktop, user shows exit intent => run experiment
 	 * If Mobile, user idle for (timeout)s => run experiment
 	 */
-	if (isDesktop) {
-		useTrackTabCloseIntent(() => {
-			if (
-				!showPopup &&
-				!resolveABTestingVariant &&
-				!isExitIntentBannerShown
-			) {
-				setResolveABTestingVariant(true);
-			}
-		});
-	} else {
-		const isUserIdle = useIsUserIdle(POPUP_TIMEOUT, IGNORED_ACTIVITIES);
-
-		/**
-		 * Resolve the A/B variant only if user is idle and it doesn't already exist
-		 */
+	useTrackTabCloseIntent(() => {
 		if (
 			!showPopup &&
-			isUserIdle &&
 			!resolveABTestingVariant &&
 			!isExitIntentBannerShown
-		)
+		) {
 			setResolveABTestingVariant(true);
-	}
+		}
+	});
+	const isUserIdle = useIsUserIdle(POPUP_TIMEOUT, IGNORED_ACTIVITIES);
+
+	/**
+	 * Resolve the A/B variant only if user is idle and it doesn't already exist
+	 */
+	if (
+		!showPopup &&
+		isUserIdle &&
+		!resolveABTestingVariant &&
+		!isExitIntentBannerShown
+	)
+		setResolveABTestingVariant(true);
 
 	const applyCoupon = () => {
 		setAutoAppliedCoupon({ id, couponCode: COUPON_CODE });

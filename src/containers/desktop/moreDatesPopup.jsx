@@ -63,7 +63,10 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	computeMonthDateMap() {
 		this.computeMinInventoryMap();
-		this.monthDateMap = this.getDateLists().map(item => [item.name, item.dates]);
+		this.monthDateMap = this.getDateLists().map(item => [
+			item.name,
+			item.dates,
+		]);
 		if (this.props.selectedDate) {
 			this.setState({
 				currVisibleMonth: formatInMonthTitleFormat(
@@ -101,8 +104,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				id,
 				pricing,
 				{
-				    ...booking,
-				    'selectedDate': dateString
+					...booking,
+					selectedDate: dateString,
 				},
 				{
 					lang: router.query.lang,
@@ -153,7 +156,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getMonthDiv(month) {
 		return (
-		    <div className='month-list' key={month}>
+			<div className='month-list' key={month}>
 				<div className='month-wrapper'>
 					<div className='date-list'>
 						{this.monthDateMap?.[month]}
@@ -177,8 +180,9 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getMonthHead = () => {
 		// TODO: Adjust arrows here
-		const currMonthIndex = Object.keys(this.monthDateMap)
-			.findIndex(x => x === this.state.currVisibleMonth);
+		const currMonthIndex = Object.keys(this.monthDateMap).findIndex(
+			x => x === this.state.currVisibleMonth,
+		);
 		const monthName = this.state.currVisibleMonth;
 		const leftButton = (
 			<div

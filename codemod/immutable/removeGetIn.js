@@ -49,7 +49,7 @@ export default function transformer(file, api) {
 			value: argumentValue,
 			name: argumentName,
 		} = argumentNode;
-		if( typeof argumentValue === 'number'){
+		if (typeof argumentValue === 'number') {
 			return true;
 		}
 		return (
@@ -105,10 +105,11 @@ export default function transformer(file, api) {
 			const {
 				node: {
 					arguments: argumentNodePath,
-					callee: { object: existingMemberExpression },a
+					callee: { object: existingMemberExpression },
+					a,
 				},
 			} = path;
-			const {name: memberName} = existingMemberExpression;
+			const { name: memberName } = existingMemberExpression;
 			const argumentNodes = argumentNodePath[0].elements;
 			const defaultValueGetInArgument =
 				argumentNodePath.length === 2 ? argumentNodePath[1] : null;

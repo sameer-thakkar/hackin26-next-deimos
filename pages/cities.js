@@ -11,8 +11,10 @@ import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getDiscoverableCityCodes, getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getLocalizedMetaTags } from 'Utils/localizationUtils';
-import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import {
+	getLocalizedMetaTags,
+	getLocalizedSelfCanonicalUrl,
+} from 'Utils/localizationUtils';
 import { getHrefLangTags } from 'Utils/metaTagUtils';
 
 /* Context */

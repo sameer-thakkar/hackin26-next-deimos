@@ -15,10 +15,10 @@ export const selectedSeatsValidationDetails = (
 	switch (action.type) {
 		case ActionTypes.REQUEST_VALIDATED_SEAT_SELECTION: {
 			return {
-			    ...state,
-			    'isFetching': true,
-				invalidBookableFromSelectedSeats: null
-			}
+				...state,
+				isFetching: true,
+				invalidBookableFromSelectedSeats: null,
+			};
 		}
 		case ActionTypes.RECEIVE_VALIDATED_SEAT_SELECTION: {
 			const { validationData } = action;
@@ -27,16 +27,17 @@ export const selectedSeatsValidationDetails = (
 				isSelectedSeatsValid,
 			} = getSeatSelectionValidationData(validationData);
 			return {
-			    ...state,
-			    'isFetching': false,
-				invalidBookableFromSelectedSeats:seatsSelectionValidationInfo,
+				...state,
+				isFetching: false,
+				invalidBookableFromSelectedSeats: seatsSelectionValidationInfo,
 				modifiedInvalidBookableFromSelectedSeats: seatsSelectionValidationInfo,
-				isSelectedSeatsValid: isSelectedSeatsValid
-			}
+				isSelectedSeatsValid: isSelectedSeatsValid,
+			};
 		}
 		case ActionTypes.DELETE_INVALID_SELECTED_SEATS: {
 			const { bookableId } = action;
-			let modifiedInvalidBookableFromSelectedSeats = state?.modifiedInvalidBookableFromSelectedSeats;
+			let modifiedInvalidBookableFromSelectedSeats =
+				state?.modifiedInvalidBookableFromSelectedSeats;
 			if (!modifiedInvalidBookableFromSelectedSeats) {
 				return state;
 			}
@@ -44,8 +45,8 @@ export const selectedSeatsValidationDetails = (
 				bookableId,
 			);
 			return {
-			    ...state,
-			    'modifiedInvalidBookableFromSelectedSeats': modifiedInvalidBookableFromSelectedSeats
+				...state,
+				modifiedInvalidBookableFromSelectedSeats: modifiedInvalidBookableFromSelectedSeats,
 			};
 		}
 		default:

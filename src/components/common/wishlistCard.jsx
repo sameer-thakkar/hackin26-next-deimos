@@ -12,7 +12,7 @@ const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 			? strings.LISTING_SINGULAR
 			: strings.LISTING_PLURAL;
 	return (
-	    <Link prefetch={false} as={linkTo} href={linkHref}>
+		<Link prefetch={false} as={linkTo} href={linkHref}>
 			<a>
 				<div className='wishlist-card-container'>
 					<div className='content-container'>

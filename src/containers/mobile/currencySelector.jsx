@@ -73,7 +73,7 @@ class CurrencySelectorElements extends React.Component {
 		currencyCodesList.unshift(geolocationCurrency);
 		return currencyCodesList.map(currencyCode => {
 			const currency = currenciesMap?.[currencyCode];
-			if (!currency) return { };
+			if (!currency) return {};
 			const { code, currencyName, localSymbol } = currency;
 			const symbolString =
 				code.trim() === localSymbol.trim()

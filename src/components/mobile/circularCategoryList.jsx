@@ -17,22 +17,20 @@ const CircularCategoryList = ({
 	const cardsList = categoryIds
 		.slice(0, showMore ? limit - 1 : limit)
 		.map(id => categoryMap?.[id]);
-	const categoryCards = cardsList
-		.map((category, index) => (
-			<CircularCategory
-				title={category?.displayName}
-				imageURL={category?.cardImageUrl}
-				key={index}
-				clickUrl={getCategoryUrl({
-					category,
-					paramLang,
-					withBase: false,
-				})}
-				hrefPage={`/[lang]/category/[id]/?id=${category?.id}&lang=${paramLang}`}
-				renderImageInServer={index < (imagesInView || 0)}
-			/>
-		))
-		;
+	const categoryCards = cardsList.map((category, index) => (
+		<CircularCategory
+			title={category?.displayName}
+			imageURL={category?.cardImageUrl}
+			key={index}
+			clickUrl={getCategoryUrl({
+				category,
+				paramLang,
+				withBase: false,
+			})}
+			hrefPage={`/[lang]/category/[id]/?id=${category?.id}&lang=${paramLang}`}
+			renderImageInServer={index < (imagesInView || 0)}
+		/>
+	));
 	let showMoreCard = null;
 	if (showMore) {
 		const category = categoryMap?.[categoryIds?.limit - 1];

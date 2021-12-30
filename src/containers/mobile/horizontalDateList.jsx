@@ -69,10 +69,7 @@ class HorizontalDateList extends React.Component {
 			this.datesToDisplay,
 		);
 		const dateFromUrl = getDateFromUrl(location);
-		if (
-			inventoryMap?.[firstDateToDisplay] &&
-			(!dateFromUrl || isSeatMap)
-		) {
+		if (inventoryMap?.[firstDateToDisplay] && (!dateFromUrl || isSeatMap)) {
 			this.onDateBlockClick(firstDateToDisplay);
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
@@ -225,10 +222,9 @@ class HorizontalDateList extends React.Component {
 		dates.forEach(date => {
 			availabilityForDates.push(
 				inventoryMap?.[date]
-					? Object.values(inventoryMap?.[date])
-							.find(
-								inv => inv?.availability !== 'CLOSED',
-							) !== undefined
+					? Object.values(inventoryMap?.[date]).find(
+							inv => inv?.availability !== 'CLOSED',
+					  ) !== undefined
 					: false,
 			);
 		});
@@ -259,12 +255,12 @@ class HorizontalDateList extends React.Component {
 		const {
 			pricing: { inventoryMap },
 		} = this.props;
-		return Object.keys(inventoryMap)
-			.map(date => [
-				date,
-				!Object.values(inventoryMap?.[date]).some(
-					inv => inv?.availability !== 'CLOSED'),
-			]);
+		return Object.keys(inventoryMap).map(date => [
+			date,
+			!Object.values(inventoryMap?.[date]).some(
+				inv => inv?.availability !== 'CLOSED',
+			),
+		]);
 	}
 
 	computeInitialDateToDisplay = datesToDisplay => {
@@ -278,9 +274,9 @@ class HorizontalDateList extends React.Component {
 		const dateFromUrl = getDateFromUrl(location);
 		const firstAvailDate = sortedInventoryDates.find(
 			date =>
-				Object.values(inventoryMap?.[date])
-					.find(inv => inv?.availability !== 'CLOSED') !==
-				undefined,
+				Object.values(inventoryMap?.[date]).find(
+					inv => inv?.availability !== 'CLOSED',
+				) !== undefined,
 		);
 		//check if future date inventory is present (After SHOW_MAX_DATES)
 		if (

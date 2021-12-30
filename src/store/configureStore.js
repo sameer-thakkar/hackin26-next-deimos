@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import {createStore, compose, applyMiddleware } from 'redux';
+import { createStore, compose, applyMiddleware } from 'redux';
 import thunkMiddleware from 'redux-thunk';
 
 /* Utilities */
@@ -7,7 +7,6 @@ import { isServer } from 'Utils/envUtils';
 
 /* Redux Store/Thunks */
 import rootReducer from 'Reducers/rootReducer';
-
 
 export const configureStore = preloadedState => {
 	if (isServer()) {

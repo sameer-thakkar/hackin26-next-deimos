@@ -48,8 +48,7 @@ const mapStateToProps = (state, ownProps) => {
 	let isWishlisted = false;
 	if (user) {
 		const userId = user?.customerId.toString();
-		const userWishlistIds =
-			wishlistStore?.byUserId?.[userId]?.ids || [];
+		const userWishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
 		const wishlistedProductIds = userWishlistIds.reduce((acc, wId) => {
 			const productIds = wishlistStore?.byId?.[wId]?.tourGroupIds;
 			return acc.concat(productIds);

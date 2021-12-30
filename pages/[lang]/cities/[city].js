@@ -52,6 +52,7 @@ import { fetchNearByCities } from 'Thunks/city';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPageV2'),
 	{

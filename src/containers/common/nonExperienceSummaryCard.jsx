@@ -114,9 +114,7 @@ class NonExperienceSummaryCard extends React.Component {
 				  );
 		const profileType = priceProfile?.type;
 		const imageUrl =
-			product &&
-			product?.imageUploads &&
-			product?.imageUploads?.[0]
+			product && product?.imageUploads && product?.imageUploads?.[0]
 				? product?.imageUploads?.[0]?.url
 				: null;
 

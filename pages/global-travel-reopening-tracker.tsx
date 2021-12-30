@@ -35,6 +35,7 @@ import InternationalBannerContent, {
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
 import MoreReadsCarousel from 'Components/common/covid19Travel/moreReadsCarousel';
 import { CLOSE } from 'Assets/commonSvgs';
+import fonts from 'Static/typography/fonts';
 
 const SubHeader = styled.div`
 	height: 68px;
@@ -82,7 +83,7 @@ const SubHeaderItem = ({ to, children }) => {
 	return (
 		<div
 			css={`
-				font-family: Graphik;
+				font-family: ${fonts.HALYARD.DISPLAY};
 				font-size: 18px !important;
 				line-height: 20px !important;
 				cursor: pointer;
@@ -101,7 +102,7 @@ const SubHeaderItem = ({ to, children }) => {
 const MobileDisclaimerPopup = styled.div`
 	background: #444444;
 	color: #fff;
-	font-family: Avenir;
+	font-family: ${fonts.HALYARD.TEXT};
 	font-style: normal;
 	font-weight: normal;
 	font-size: 12px;
@@ -368,7 +369,7 @@ const InternationalPage = ({
 				<section>
 					<div
 						css={`
-							font-family: Graphik;
+							font-family: ${fonts.HALYARD.DISPLAY};
 							font-style: normal;
 							font-weight: 500;
 							font-size: 40px;

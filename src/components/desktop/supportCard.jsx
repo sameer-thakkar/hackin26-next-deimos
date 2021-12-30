@@ -8,7 +8,7 @@ import { CallSvg } from 'Assets/svg/product';
 
 const SupportCard = ({ currentCity, cookies }) => {
 	return (
-	    <div className='support-card-wrapper'>
+		<div className='support-card-wrapper'>
 			<div className='support-title'>
 				<LSpan>{strings.PPSC_CONTACT_TITLE}</LSpan>
 			</div>

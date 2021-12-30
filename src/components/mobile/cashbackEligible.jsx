@@ -25,7 +25,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 		</div>
 	);
 	return (
-	    <div className='cashback-eligible-wrapper'>
+		<div className='cashback-eligible-wrapper'>
 			<div className='wallet-svg'>
 				<WalletColoredSvg />
 			</div>

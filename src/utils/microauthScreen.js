@@ -67,10 +67,9 @@ export const initiateVerification = (
 	microauthDetails,
 ) => {
 	const { id: microauthTransactionId } = microauthDetails;
-	const microauthRequest =
-		{
-			verificationAmount: amount,
-		};
+	const microauthRequest = {
+		verificationAmount: amount,
+	};
 	verifyAmount({ id, microauthTransactionId, microauthRequest, callback });
 };
 

@@ -2,10 +2,9 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, Image } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
-import { Image } from '@headout/aer';
 import {
 	setBookingDate,
 	setBookingSeatMap,
@@ -218,13 +217,12 @@ class SvgTourWrapperElement extends React.Component {
 		const { booking, pricing } = this.props;
 		const { selectedDate, selectedTime } = booking;
 		const { inventoryMapByDateTime } = pricing;
-		const inventoryListForParticularDateTime = inventoryMapByDateTime?.[selectedDate]?.[selectedTime];
+		const inventoryListForParticularDateTime =
+			inventoryMapByDateTime?.[selectedDate]?.[selectedTime];
 		const index = inventoryListForParticularDateTime.findIndex(
 			item => item?.tourId === Number(tourId),
 		);
-		return index > -1
-			? inventoryListForParticularDateTime?.[index]
-			: null;
+		return index > -1 ? inventoryListForParticularDateTime?.[index] : null;
 	}
 
 	cashWings = (
@@ -299,9 +297,7 @@ class SvgTourWrapperElement extends React.Component {
 							/>
 							<div className='tour-name'>
 								<Conditional if={highlightedTour}>
-									<span>
-										{highlightedTour?.variantName}
-									</span>
+									<span>{highlightedTour?.variantName}</span>
 								</Conditional>
 							</div>
 						</div>

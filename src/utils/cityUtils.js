@@ -23,9 +23,7 @@ export const getCityPageHref = ({ city, paramLang }) => {
 };
 
 export const getDefaultCurrencyCode = city =>
-	city &&
-	city?.country?.currency?.code &&
-	city?.country?.currency?.code;
+	city && city?.country?.currency?.code && city?.country?.currency?.code;
 
 export const getPhoneNumber = city => city?.phoneNumber;
 

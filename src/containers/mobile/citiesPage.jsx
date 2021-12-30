@@ -111,10 +111,7 @@ const ExploreDigitalExperiencesSection = styled.div`
 	width: 80vw;
 
 	.heading {
-		font-size: 1.4em;
-		line-height: 1.428em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY['44']};
 	}
 `;
@@ -136,11 +133,8 @@ const ExploreDigitalExperienceLink = styled.div`
 	}
 
 	.explore-all-text {
-		font-size: 1.6em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.PURPS};
-		line-height: 1em;
 	}
 `;
 

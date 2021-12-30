@@ -35,9 +35,9 @@ import {
 /* Utilities */
 import {
 	getAllCollectionIds,
-	getCollectionsMap,
 	getCitiesMap,
 	getCloseByCityCodes,
+	getCollectionsMap,
 	getCurrentCity,
 	getDiscoverableCityCodes,
 	getHost,

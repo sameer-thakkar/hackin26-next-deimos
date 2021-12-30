@@ -41,8 +41,7 @@ class TimeSlotSelectionElements extends React.Component {
 
 	getTourId = () => this.props.pricing?.tours?.[0]?.id;
 
-	getVariantId = () =>
-		this.props.pricing?.tours?.[0]?.variantId;
+	getVariantId = () => this.props.pricing?.tours?.[0]?.variantId;
 
 	getTimeSlots() {
 		const { pricing, booking } = this.props;
@@ -62,15 +61,13 @@ class TimeSlotSelectionElements extends React.Component {
 	render() {
 		return (
 			<div className='time-slot-selection-wrapper'>
-				{this.getTimeSlots()
-					.map((timeSlot, index) => (
-						<TimeSlot
-							key={index}
-							timeSlot={timeSlot}
-							onClick={() => this.onTimeSlotClick(timeSlot)}
-						/>
-					))
-					}
+				{this.getTimeSlots().map((timeSlot, index) => (
+					<TimeSlot
+						key={index}
+						timeSlot={timeSlot}
+						onClick={() => this.onTimeSlotClick(timeSlot)}
+					/>
+				))}
 			</div>
 		);
 	}

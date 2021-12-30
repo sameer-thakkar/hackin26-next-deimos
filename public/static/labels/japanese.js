@@ -983,6 +983,7 @@ export const JA = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		BOOK_WITH: 'Book with ',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

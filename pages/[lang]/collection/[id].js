@@ -20,12 +20,12 @@ import {
 	getCollectionCanonicalUrl,
 	getLangAlternateTags,
 	getPaginationParams,
-	isNoIndex,
-	getRedirectionCollectionToCategoryInfo,
-	getRedirectedExperienceId,
-	removeCategoryDefaultParamsKeys,
-	isOldQueryParameter,
 	getQueryParamsFromPath,
+	getRedirectedExperienceId,
+	getRedirectionCollectionToCategoryInfo,
+	isNoIndex,
+	isOldQueryParameter,
+	removeCategoryDefaultParamsKeys,
 } from 'Utils/collectionsUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -35,8 +35,8 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import {
-	fetchCollectionsInfoById,
 	fetchCollectionsInfoByCityCode,
+	fetchCollectionsInfoById,
 } from 'Thunks/collections';
 import { collectionsStore } from 'Reducers/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
@@ -55,6 +55,7 @@ import {
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+
 const CollectionsDesktopPage = dynamic(
 	() => import('Containers/desktop/collectionsPage'),
 	{

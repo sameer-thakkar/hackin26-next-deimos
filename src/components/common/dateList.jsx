@@ -4,7 +4,6 @@ import { formatDateToYYYYMMDD } from 'Utils/dateUtils';
 
 /**
  * Date list component used in stickybooker
- * @author bhavya
  */
 
 class DateList extends React.Component {

@@ -2,23 +2,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-
 /* Utilities */
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
-const CityCollectionsPageDesktop = dynamic(
-	() => import('Containers/desktop/cityCollectionsPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-const CityCollectionsPageMobile = dynamic(
-	() => import('Containers/mobile/cityCollectionsPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
 import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
 /* Constants */
@@ -36,6 +21,22 @@ import { getDiscoverableCityCodes } from 'Utils/stateUtils';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+
+/* Components/Containers */
+import PageLoader from 'Components/common/pageLoader';
+
+const CityCollectionsPageDesktop = dynamic(
+	() => import('Containers/desktop/cityCollectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const CityCollectionsPageMobile = dynamic(
+	() => import('Containers/mobile/cityCollectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
 
 const CityCollectionsPage = props => {
 	return PlatformUtils.isDesktop() ? (

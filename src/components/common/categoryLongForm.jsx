@@ -42,8 +42,6 @@ const CategoryLongForm = ({
 					index,
 				);
 			} catch (sliceExtractionError) {
-				// eslint-disable-next-line no-console
-				console.log({ sliceExtractionError });
 				extractedSlices = [slice];
 			}
 

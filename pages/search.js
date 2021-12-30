@@ -1,13 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-/* Components/Containers */
-const SearchListPageDesktop = dynamic(() =>
-	import('Containers/desktop/searchListPage'),
-);
-const SearchListPageMobile = dynamic(() =>
-	import('Containers/mobile/searchListPage'),
-);
 /* Constants */
 import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
@@ -19,6 +12,14 @@ import { getCurrentCity } from 'Utils/stateUtils';
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+
+/* Components/Containers */
+const SearchListPageDesktop = dynamic(() =>
+	import('Containers/desktop/searchListPage'),
+);
+const SearchListPageMobile = dynamic(() =>
+	import('Containers/mobile/searchListPage'),
+);
 
 const SearchListPageElements = props => {
 	return PlatformUtils.isDesktop() ? (

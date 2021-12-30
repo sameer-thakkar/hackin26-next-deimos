@@ -147,7 +147,8 @@ class BookingsPageElements extends React.Component {
 	};
 
 	hasOrders = () =>
-		getSortedOrderList(this.props.orderList, this.getActiveTab())?.length > 0;
+		getSortedOrderList(this.props.orderList, this.getActiveTab())?.length >
+		0;
 
 	render() {
 		const { orderList } = this.props;

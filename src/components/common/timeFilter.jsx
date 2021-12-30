@@ -71,10 +71,9 @@ const TimeFilterStyled = styled.div`
 class TimeFilter extends React.Component {
 	onTimeRangeClicked = ({ id }) => {
 		const { filterTimes, onChange } = this.props;
-		if(filterTimes.includes(id)) {
+		if (filterTimes.includes(id)) {
 			filterTimes.splice(filterTimes.indexOf(id), 1);
-		}
-		else{
+		} else {
 			filterTimes.push(id);
 		}
 		onChange(filterTimes);

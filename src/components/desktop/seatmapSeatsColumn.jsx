@@ -146,7 +146,7 @@ class SeatmapSeatsColumn extends React.Component {
 					netPrice,
 				} = seat;
 				return (
-				    <SeatmapSeatDetails
+					<SeatmapSeatDetails
 						id={id}
 						seat={seatNumber}
 						section={seatSection}

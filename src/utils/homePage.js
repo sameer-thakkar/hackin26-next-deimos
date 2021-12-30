@@ -5,7 +5,6 @@ import {
 	getCurrentCountryCode,
 	getDiscoverableCityCodes,
 	getHost,
-	getProductIdListFromState,
 	getProductIdListFromTag,
 	getUser,
 } from './stateUtils';
@@ -18,7 +17,6 @@ import {
 	HEADOUT_PICKS_EXPERIENCES,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
-	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchProductListByTag } from 'Thunks/productList';

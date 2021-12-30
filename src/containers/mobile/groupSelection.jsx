@@ -109,9 +109,7 @@ class GroupSelectionElements extends React.Component {
 		const { inventory, pricing, cookies, finalProfileGroups } = this.props;
 		const { minPax, maxPax } = getMinMaxPax(inventory, pricing, cookies);
 		return finalProfileGroups.filter(
-			group =>
-				group?.people >= minPax &&
-				group?.people <= maxPax,
+			group => group?.people >= minPax && group?.people <= maxPax,
 		);
 	};
 
@@ -150,7 +148,6 @@ class GroupSelectionElements extends React.Component {
 
 		return (
 			<MobileGroupSelection className='mobile-group-selection'>
-
 				{validProfileGroups.map((profile, i) => {
 					const { people, price } = profile;
 					const { price: originalPrice } = originalProfileGroups?.[i];
@@ -210,7 +207,8 @@ const mapStateToProps = (state, ownProps) => {
 	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfileGroups = priceProfile?.groups;
-	const originalProfileGroups = pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
+	const originalProfileGroups =
+		pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 
 	return {
 		id,

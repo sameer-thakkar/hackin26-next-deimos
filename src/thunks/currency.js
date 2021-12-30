@@ -18,9 +18,7 @@ export const fetchCurrencies = () => (dispatch, getState) => {
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
-			dispatch(
-				receiveCurrencies({ currenciesList: json, url }),
-			);
+			dispatch(receiveCurrencies({ currenciesList: json, url }));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

@@ -187,9 +187,11 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 	);
 };
 
-const placeHolderBanners = BANNER_IMAGE_URLS.map(
-	url => ({ imageUrl: url, redirectUrl: '', imageHtml: '' }),
-);
+const placeHolderBanners = BANNER_IMAGE_URLS.map(url => ({
+	imageUrl: url,
+	redirectUrl: '',
+	imageHtml: '',
+}));
 
 const getBanners = (state, params) =>
 	getBannersfromStateUtils(state, params, placeHolderBanners);

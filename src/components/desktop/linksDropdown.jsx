@@ -27,7 +27,7 @@ class LinksDropdown extends React.PureComponent {
 			const id = item?.id;
 			const isCurrentlyHovered = id === currentHoveredItemId;
 			return (
-			    <Link
+				<Link
 					key={index}
 					href={`/[lang]/category/[id]/?id=${item?.id}&lang=${paramLang}`}
 					as={getCategoryUrl({

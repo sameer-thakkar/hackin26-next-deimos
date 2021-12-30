@@ -219,9 +219,7 @@ class SearchBoxElements extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => {
 	const query = ownProps.query;
 	const lang = ownProps.router.query.lang;
-	const cityCode = getApiString(
-		state?.city?.currentCityCode || '',
-	);
+	const cityCode = getApiString(state?.city?.currentCityCode || '');
 	return {
 		lang,
 		cityCode,

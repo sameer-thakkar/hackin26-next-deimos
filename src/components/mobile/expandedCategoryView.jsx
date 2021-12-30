@@ -55,7 +55,7 @@ const ExpandedCategoryViewElements = props => {
 				}`}</h2>
 			</Heading>
 			<ProductCardGrid
-				productIds={productIds.slice(0 ,12)}
+				productIds={productIds.slice(0, 12)}
 				showCityName={false}
 				showMoreText={<LSpan>{strings.CMN_SEE_ALL}</LSpan>}
 				showMoreLink={categoryUrlAsPath}

@@ -2,7 +2,6 @@ import {
 	applyPromoCode,
 	resetBookingStore,
 	setBookingDate,
-	setBookingLang,
 	setBookingPeople,
 	setBookingSeatMap,
 	setBookingSlot,
@@ -70,7 +69,6 @@ import { fetchProduct } from 'Thunks/product';
 import { fetchPricing } from 'Thunks/pricing';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import { checkApplePayAvailability } from 'Thunks/applePay';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
@@ -179,11 +177,17 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onUserDetailsChange(userDetails) {
 		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
-	makeBooking(bookingRequest, callback) {
-		dispatch(makeBooking(bookingRequest, callback));
+	makeBooking(bookingRequest, successCallback, failureCallback) {
+		dispatch(makeBooking(bookingRequest, successCallback, failureCallback));
 	},
-	makeSeatmapBooking(bookingRequest, callback) {
-		dispatch(makeSeatmapBooking(bookingRequest, callback));
+	makeSeatmapBooking(bookingRequest, successCallback, failureCallback) {
+		dispatch(
+			makeSeatmapBooking(
+				bookingRequest,
+				successCallback,
+				failureCallback,
+			),
+		);
 	},
 	getOrderStatusConfirmation(itineraryId) {
 		dispatch(fetchOrderStatusConfirmation(itineraryId));
@@ -205,9 +209,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onFetchSeatmapBreakup({ id, booking, pricing }) {
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
-	},
-	onCheckApplePayAvailability() {
-		dispatch(checkApplePayAvailability());
 	},
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
@@ -253,8 +254,9 @@ export const mapStateToProps = (state, ownProps) => {
 		? state?.seatMap?.[Number(id)]
 		: null;
 	const trendingProductIds =
-		state?.productList?.[currentCityCode]?.[`sort-type=${SORT_TYPE.TRENDING}`]?.productIdList || [];
-	const isApplePayAvailable = state?.applePayStore?.isAvailable;
+		state?.productList?.[currentCityCode]?.[
+			`sort-type=${SORT_TYPE.TRENDING}`
+		]?.productIdList || [];
 	const paymentCard = state?.paymentCard;
 	const isCardCheckRequired = getCardCheckFlag(state);
 	const hasAssociatedPaymentGateway = hasAssociatedPaymentGatewayfromStateUtils(
@@ -331,7 +333,6 @@ export const mapStateToProps = (state, ownProps) => {
 		ticketMap,
 		isFetchingOrderStatusConfirmation,
 		orderStatusConfirmation,
-		isApplePayAvailable,
 		currentCityPhoneNumber,
 		host,
 		userGeoLocation,

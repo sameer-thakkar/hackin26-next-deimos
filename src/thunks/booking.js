@@ -220,12 +220,14 @@ const sendBookingRequest = bookingRequest => dispatch => {
 /**
  * Common make booking function for seatmap and non seatmap bookings
  * @param bookingRequest
- * @param callback - function that is called on booking success
+ * @param successCallback - function that is called on booking success
+ * @param failureCallback - function that is called on booking failure
  */
-const commonMakeBooking = (bookingRequest, callback) => (
-	dispatch,
-	getState,
-) => {
+const commonMakeBooking = (
+	bookingRequest,
+	successCallback,
+	failureCallback,
+) => (dispatch, getState) => {
 	const { id, booking } = bookingRequest;
 	if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
 		return Promise.reject(new Error('Duplicate booking'));
@@ -234,8 +236,9 @@ const commonMakeBooking = (bookingRequest, callback) => (
 	dispatch(incrementAPICount());
 	return dispatch(sendBookingRequest(bookingRequest))
 		.then(dispatch(createOnBookingSuccess(bookingRequest)))
-		.then(callback)
+		.then(successCallback)
 		.catch(e => {
+			if (failureCallback) failureCallback();
 			Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
 				extra: {
 					tgid: id,
@@ -247,8 +250,11 @@ const commonMakeBooking = (bookingRequest, callback) => (
 		});
 };
 
-export const makeBooking = (bookingRequest, callback) =>
-	commonMakeBooking(bookingRequest, callback);
+export const makeBooking = (bookingRequest, successCallback, failureCallback) =>
+	commonMakeBooking(bookingRequest, successCallback, failureCallback);
 
-export const makeSeatmapBooking = (bookingRequest, callback) =>
-	commonMakeBooking(bookingRequest, callback);
+export const makeSeatmapBooking = (
+	bookingRequest,
+	successCallback,
+	failureCallback,
+) => commonMakeBooking(bookingRequest, successCallback, failureCallback);

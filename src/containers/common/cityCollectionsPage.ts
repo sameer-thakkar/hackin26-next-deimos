@@ -12,10 +12,7 @@ import {
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 /* Constants */
-import {
-	SEO_INDEXABLE_LANGUAGE_CODES,
-} from 'Constants/constants';
-
+import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode } = ownProps;
@@ -29,32 +26,36 @@ const mapStateToProps = (state, ownProps) => {
 
 const getCityDisplayName = ({ store }) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
-	return store
-		.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
+	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
-const getTitle = ({ store, lang }) => getLocalizedMetaTags(lang, 'COLLECTIONS.TITLE')(
-		getCityDisplayName({store}),
+const getTitle = ({ store, lang }) =>
+	getLocalizedMetaTags(lang, 'COLLECTIONS.TITLE')(
+		getCityDisplayName({ store }),
 		new Date().getFullYear(),
 	);
 
-const getCanonicalUrl = ({  lang = 'en', store }) => {
-	const urlSlug = getCurrentCity(store.getState())?.urlSlugs?.[getApiString(lang)];
+const getCanonicalUrl = ({ lang = 'en', store }) => {
+	const urlSlug = getCurrentCity(store.getState())?.urlSlugs?.[
+		getApiString(lang)
+	];
 	return `${getBaseUrl()}${urlSlug}`;
 };
 
 const getMetaDescription = ({ store, lang }) =>
-	 getLocalizedMetaTags(lang, 'COLLECTIONS.DESCRIPTION')(
-		getCityDisplayName({ store }),
-	);
+	getLocalizedMetaTags(
+		lang,
+		'COLLECTIONS.DESCRIPTION',
+	)(getCityDisplayName({ store }));
 
 const getMetaTags = ({ params }) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
-			href: `${getBaseUrl()}${lang.toLowerCase() !== 'en' ? `/${lang}` : ``
-				}/attractions/${getWebPathString(params.city)}/`,
+			href: `${getBaseUrl()}${
+				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
+			}/attractions/${getWebPathString(params.city)}/`,
 		};
 	});
 	tags.push({

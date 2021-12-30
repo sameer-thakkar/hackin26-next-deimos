@@ -32,12 +32,13 @@ import mobileCollectionsCriticalCSS from '!raw-loader!../public/static/css/criti
 import desktopCollectionsCriticalCSS from '!raw-loader!../public/static/css/critical/collections-desktop-critical-styles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 import {
-	isCriticalPath,
 	initCriticalPath,
 	isCriticalEnabledPath,
+	isCriticalPath,
 } from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
+
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console
 	console.log({ unhandledRejection });

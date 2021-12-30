@@ -102,19 +102,19 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 
 		let ticketsSearchParams = new URLSearchParams();
 		if (variantId)
-			ticketsSearchParams = ({
-			    ...ticketsSearchParams,
-			   [QUERY_PARAM.VARIANT_ID]: variantId
-			});
+			ticketsSearchParams = {
+				...ticketsSearchParams,
+				[QUERY_PARAM.VARIANT_ID]: variantId,
+			};
 
 		let productLinkSearchParams = new URLSearchParams(
 			productLink.split('?')[1],
 		);
 		if (isCombo)
-			productLinkSearchParams = ({
-			    ...productLinkSearchParams,
-			    [QUERY_PARAM.VARIANT_ID]: 'UNSELECTED'
-			});
+			productLinkSearchParams = {
+				...productLinkSearchParams,
+				[QUERY_PARAM.VARIANT_ID]: 'UNSELECTED',
+			};
 		return (
 			<Container align='center'>
 				<ContainerItem>

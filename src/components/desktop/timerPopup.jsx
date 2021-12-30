@@ -202,7 +202,6 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	onModalClose = (fromCTA = false) => {
-
 		const { shouldNotUseAnalytics, onPopUpClose } = this.props;
 
 		this.setState({

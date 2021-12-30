@@ -16,11 +16,11 @@ const { ASC, DESC } = SORT_ORDER;
 
 /* Styled Components */
 const SortTypeText = styled.span`
-	&.sort-type-text{
+	&.sort-type-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
-`
+`;
 
 class SortOrders extends React.Component {
 	static propTypes = {
@@ -59,7 +59,8 @@ class SortOrders extends React.Component {
 		this.getSortType() === POPULARITY &&
 		(!this.getSortOrder() || this.getSortOrder() === DESC);
 
-	isRecommendedOrder = () => !this.getSortType() ||
+	isRecommendedOrder = () =>
+		!this.getSortType() ||
 		(this.getSortType() && this.getSortType() === RECOMMENDED);
 
 	isPriceLowToHighOrder = () =>

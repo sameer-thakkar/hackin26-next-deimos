@@ -2,7 +2,8 @@
  * Generic constants used throughout
  */
 import { strings } from './strings';
-import { ApplePaySvg, CardSvg, IDealSvg, PayPalSvg } from 'Assets/svg/payment';
+import { CardSvg, IDealSvg, PayPalSvg } from 'Assets/svg/payment';
+import { ApplePaySvg } from 'Assets/svg/checkout';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when
@@ -622,7 +623,6 @@ export const SIFT_JS_KEY = {
 
 export const PAYMENT_GATEWAY_TYPE = {
 	CHECKOUT: 'CHECKOUT',
-	STRIPE: 'STRIPE',
 };
 
 export const PAYMENT_METHOD = {
@@ -1883,4 +1883,15 @@ export const GROWTH_EXPERIMENT2_CONSTS = {
 	POPUP_BG_URL:
 		'https://cdn-imgix-open.headout.com/pop-up/free-tour-popup.png',
 	IGNORED_ACTIVITIES: [ACTIVITY_TYPES.BLUR, ACTIVITY_TYPES.SCROLL],
+};
+
+export const APPLE_PAY = {
+	VERSION: 4,
+	MERCHANT_ID: 'merchant.com.tourlandish.checkout',
+	SUPPORT_TYPE: {
+		ACTIVE: 'ACTIVE',
+		PASSIVE: 'PASSIVE',
+	},
+	SUPPORTED_NETWORKS: ['visa', 'masterCard', 'amex', 'discover'],
+	MERCHANT_CAPABILITIES: ['supports3DS'],
 };

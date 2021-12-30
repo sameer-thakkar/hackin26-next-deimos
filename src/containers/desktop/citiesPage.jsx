@@ -175,20 +175,20 @@ const ExploreDigitalExperienceSection = styled.div`
 	align-items: center;
 	padding: 1.6em;
 	cursor: pointer;
+
 	&:hover {
 		background: ${colors.GREY['F8']};
 	}
+
 	.digital-icon {
 		width: 1.6em;
 		height: 1.6em;
 		margin-right: 0.8em;
 	}
+
 	.explore-dex-text {
-		font-size: 1.4em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 		color: ${colors.GREY['44']};
-		line-height: 1.14em;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 `;
 
@@ -301,7 +301,7 @@ class CitiesPage extends Component {
 			'search-result-section': searchResults,
 		});
 		return (
-		    <ResultSection className={resultSectionClassName}>
+			<ResultSection className={resultSectionClassName}>
 				<Conditional if={title}>
 					<ResultSectionHeading>{title}</ResultSectionHeading>
 				</Conditional>
@@ -309,8 +309,7 @@ class CitiesPage extends Component {
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
-							const cityDetails =
-								citiesMap && citiesMap?.[code];
+							const cityDetails = citiesMap && citiesMap?.[code];
 							if (!cityDetails) return null;
 							const {
 								cityCode,

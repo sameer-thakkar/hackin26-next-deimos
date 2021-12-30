@@ -32,7 +32,7 @@ const TopAttractionCarouselElement = ({ collectionIds, isCategoriesPage }) => {
 		.map(collectionId => (
 			<CollectionCard key={collectionId} id={collectionId} />
 		))
-		
+
 		.splice(0, TOP_ATTRACTIONS_COUNT);
 	return (
 		<TopAttractionCarouselWrapper isCategoriesPage={isCategoriesPage}>

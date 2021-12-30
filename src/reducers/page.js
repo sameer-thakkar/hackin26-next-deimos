@@ -1,10 +1,7 @@
 import { ActionTypes } from 'Actions/actions';
 import { PAGE_TYPE } from 'Constants/constants';
 
-export const page = (
-	state = { currentPage: PAGE_TYPE.HOME },
-	action,
-) => {
+export const page = (state = { currentPage: PAGE_TYPE.HOME }, action) => {
 	switch (action.type) {
 		case ActionTypes.CHANGE_PAGE: {
 			const currentPage = state?.currentPage;
@@ -12,9 +9,9 @@ export const page = (
 				return state;
 			}
 			return {
-			    ...state,
-			    'currentPage': action.newPage,
-				prevPage: currentPage
+				...state,
+				currentPage: action.newPage,
+				prevPage: currentPage,
 			};
 		}
 		default:

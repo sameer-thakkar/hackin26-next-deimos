@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Router from 'next/router';
 import moment from 'moment';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { makeTwoDigit } from 'Utils/gen';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
@@ -18,6 +19,7 @@ import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BannerWrapper = styled.div`
 	background: ${props =>
@@ -103,12 +105,9 @@ const PrimaryButton = styled.div`
 	border-radius: 0.4em;
 `;
 
-const Text = styled.span`
-	font-size: 1.6em;
+const ButtonText = styled.span`
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	color: ${colors.WHITE};
-	line-height: 1.3;
-	font-family: ${fonts.AVENIR};
-	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 `;
 
 const Partition = styled.div`
@@ -184,7 +183,7 @@ class TimerBanner extends React.Component {
 							className='notranslate'
 							lightBanner={this.props.lightBanner}
 						>
-							<Text className='block'>{code}</Text>
+							<ButtonText className='block'>{code}</ButtonText>
 						</SecondaryButton>
 						<PrimaryButton
 							isFreeTour
@@ -195,7 +194,9 @@ class TimerBanner extends React.Component {
 								)
 							}
 						>
-							<Text className='block'>{actionText}</Text>
+							<ButtonText className='block'>
+								{actionText}
+							</ButtonText>
 						</PrimaryButton>
 					</ActionSection>
 				);
@@ -204,9 +205,9 @@ class TimerBanner extends React.Component {
 					<ActionSection>
 						{actionSecondary ? (
 							<SecondaryButton className='notranslate block'>
-								<Text className='block'>
+								<ButtonText className='block'>
 									{actionSecondary.text}
-								</Text>
+								</ButtonText>
 							</SecondaryButton>
 						) : null}
 						<PrimaryButton
@@ -217,7 +218,9 @@ class TimerBanner extends React.Component {
 								)
 							}
 						>
-							<Text className='block'>{actionText}</Text>
+							<ButtonText className='block'>
+								{actionText}
+							</ButtonText>
 						</PrimaryButton>
 					</ActionSection>
 				);
@@ -229,15 +232,17 @@ class TimerBanner extends React.Component {
 								isCouponCode
 								className='notranslate block'
 							>
-								<Text className='block'>
+								<ButtonText className='block'>
 									{actionSecondary.text}
-								</Text>
+								</ButtonText>
 							</SecondaryButton>
 						) : null}
 						<PrimaryButton
 							onClick={() => this.handlePrimaryBannerClick()}
 						>
-							<Text className='block'>{actionText}</Text>
+							<ButtonText className='block'>
+								{actionText}
+							</ButtonText>
 						</PrimaryButton>
 					</ActionSection>
 				);
@@ -387,7 +392,21 @@ class TimerBanner extends React.Component {
 		if (isServer() || this.shouldHideBanner()) {
 			return null;
 		}
-		const { onClose, isValid, platform } = this.props.bannerInfo;
+
+		const { bannerInfo, lightBanner } = this.props;
+		const {
+			onClose,
+			isValid,
+			platform,
+			d: expiryTime,
+			t: title,
+			desc,
+			actionSecondary,
+			type,
+			c: code,
+			isBannerSticky = false,
+		} = bannerInfo;
+
 		// Don't want the banner if position is set to NONE or bannerInfo is invalid.
 		if (
 			onClose === BANNER_POSITION.NONE ||
@@ -396,20 +415,14 @@ class TimerBanner extends React.Component {
 		) {
 			return null;
 		}
-		const { d: expiryTime } = this.props.bannerInfo;
+
 		const { timeRemaining: time, isNegativeTime, isModalOpen } = this.state;
+
 		// Don't want to show this as the expiry for the code is already passed.
 		if ((expiryTime && (!time || isNegativeTime)) || !isModalOpen) {
 			return null;
 		}
-		const {
-			t: title,
-			desc,
-			actionSecondary,
-			type,
-			c: code,
-			isBannerSticky = false,
-		} = this.props.bannerInfo;
+
 		const description =
 			desc ||
 			((type === BANNER_TYPES.COUPON || !type) && code
@@ -418,10 +431,11 @@ class TimerBanner extends React.Component {
 						code,
 				  )}. ${strings.CPPC_HURRY_LIMITED_TIME}`
 				: '');
+
 		return (
 			<BannerWrapper
-				className={`timer-banner`}
-				lightBanner={this.props.lightBanner}
+				className='timer-banner'
+				lightBanner={lightBanner}
 				position={onClose || BANNER_POSITION.BOTTOM}
 			>
 				<BannerContainer>
@@ -430,19 +444,19 @@ class TimerBanner extends React.Component {
 						{this.getPartition(expiryTime)}
 						<DescriptionSection
 							isSecondaryButtonAvailable={!!actionSecondary}
-							lightBanner={this.props.lightBanner}
+							lightBanner={lightBanner}
 						>
 							{title ? (
 								<Title
 									className='block notranslate'
-									lightBanner={this.props.lightBanner}
+									lightBanner={lightBanner}
 								>
 									{title}
 								</Title>
 							) : null}
 							{description ? (
 								<DangerousHTML
-									className={'description'}
+									className='description'
 									html={`${description.replace(
 										/\r\n/g,
 										'<br>',

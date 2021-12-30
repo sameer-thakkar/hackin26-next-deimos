@@ -58,8 +58,8 @@ class DropdownField extends React.Component {
 		options.map(
 			option =>
 				option?.label || {
-				    ...option,
-				    'label': option?.value
+					...option,
+					label: option?.value,
 				},
 		);
 
@@ -76,13 +76,11 @@ class DropdownField extends React.Component {
 			noEmptyOption,
 			onClick,
 		} = this.props;
-		const optionsHTML = options
-			.map(({ value, label }, key) => (
-				<option key={key} value={value} label={label || value}>
-					{label || value}
-				</option>
-			))
-			;
+		const optionsHTML = options.map(({ value, label }, key) => (
+			<option key={key} value={value} label={label || value}>
+				{label || value}
+			</option>
+		));
 		const desiredOptions = this.getDesiredOptions(options)
 			? this.getDesiredOptions(options)
 			: null;

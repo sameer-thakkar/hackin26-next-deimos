@@ -193,35 +193,33 @@ const CollectionsPage = ({
 						{`${collectionDisplayName}`}
 					</LH1>
 				</HeadingSection>
-				<SectionContainer className={SectionContainerClass}>
-					<Conditional if={totalItems || isLoading}>
-						<>
-							<FeedSectionHeader
-								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<SpaceBlock />
-						</>
-					</Conditional>
-					<ProductCardGrid
-						isCollectionGrid
-						collectionId={id}
-						listNameInAnalytics={displayName}
-						location={location}
-						productIds={productIds}
-						pageSortingParams={pageSortingParams}
-						nextOffset={nextOffset}
-						isLoading={isLoading}
-						nextPageUrl={nextPageUrl}
-						showCityName={false}
-						cityCode={cityCode}
-						showShowMore={!!nextOffset}
-						showMoreClickCallback={onFetchCollectionsInfoById}
-						setPageSortingParams={setPageSortingParams}
-						totalItems={totalItems}
-					/>
-				</SectionContainer>
+				<Conditional if={totalItems || isLoading}>
+					<SectionContainer className={SectionContainerClass}>
+						<FeedSectionHeader
+							title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+							headingType={'h2'}
+							newDesignSystem
+						/>
+						<SpaceBlock />
+						<ProductCardGrid
+							isCollectionGrid
+							collectionId={id}
+							listNameInAnalytics={displayName}
+							location={location}
+							productIds={productIds}
+							pageSortingParams={pageSortingParams}
+							nextOffset={nextOffset}
+							isLoading={isLoading}
+							nextPageUrl={nextPageUrl}
+							showCityName={false}
+							cityCode={cityCode}
+							showShowMore={!!nextOffset}
+							showMoreClickCallback={onFetchCollectionsInfoById}
+							setPageSortingParams={setPageSortingParams}
+							totalItems={totalItems}
+						/>
+					</SectionContainer>
+				</Conditional>
 				<Conditional
 					if={
 						picksInfoIds &&

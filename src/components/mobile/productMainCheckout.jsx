@@ -47,6 +47,9 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
+import colors from 'Static/typography/colors';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { ApplePaySvg } from 'Assets/svg/payment';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -306,7 +309,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { paymentMethod } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { maxNumber } = this.getProcessedData();
+		const { billableCurrency, maxNumber } = this.getProcessedData();
+		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -321,7 +325,23 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isValid: bookingDataValidity.isValid,
 		});
 		if (bookingDataValidity.isValid) {
-			this.makeBooking(onStageChange);
+			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+				this.makeApplePayBooking({
+					totalAmount: finalPrice,
+					currencyCode: code,
+					callback: (onSuccess, onFailure, applePayInfo) =>
+						this.makeBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							applePayInfo,
+						),
+				});
+			} else {
+				this.makeBooking(onStageChange);
+			}
 		} else {
 			// scroll to first error input field
 			const firstError = document.querySelectorAll('.input-error');
@@ -409,8 +429,23 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			return <PageLoader />;
 		}
 		const { pricePayable, profileType } = this.getProcessedData();
-		const { callToAction, onClickCallback } = this.getButtonAction();
+		const { onClickCallback } = this.getButtonAction();
+		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
+
+		let customButtonStyle = {};
+		let buttonSvg;
+		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+			callToAction = strings.CHECKOUT_PAGE.BOOK_WITH;
+			customButtonStyle = {
+				backgroundColor: colors.BLACK,
+			};
+			buttonSvg = <ApplePaySvg style={{
+				filter: 'invert(1)',
+				width: '48px',
+				transform: 'translateY(2px)',
+			}}/>;
+		}
 
 		return (
 			<div
@@ -446,7 +481,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									bookingStatus === BOOKING_STATUS.PENDING
 								}
 								styleClassName='checkout-confirm-button'
+								customStyle={customButtonStyle}
 								onClick={onClickCallback}
+								buttonSvg={buttonSvg}
 							>
 								{callToAction}
 							</Button>

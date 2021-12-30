@@ -5,8 +5,8 @@ import styled from 'styled-components';
 import { formatPrice } from 'Utils/gen';
 import {
 	getAddressAsString,
-	getPrimaryImageUrl,
 	getTourCityCode,
+	getTourCountryCode,
 } from 'Utils/productUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { getMinMaxPax } from 'Utils/pricingUtils';
@@ -49,7 +49,9 @@ import {
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
+	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
+	COUNTRY_CODES,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
@@ -70,6 +72,9 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 import PlatformUtils from 'Utils/platformUtils';
+import { error } from 'Utils/logUtils';
+import { getHostDisplayName } from 'Utils/hostUtils';
+import { validateApplePayMerchant } from 'Utils/paymentUtils';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -86,6 +91,7 @@ const TotalPayableBlock = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	justify-content: space-between;
+
 	.payable-value,
 	.payable-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -94,7 +100,7 @@ const TotalPayableBlock = styled.div`
 
 const TotalPayableWrapper = styled.div`
 	padding-top: 3.2rem;
-	margin-bottom: 2rem;
+	margin: 2rem 0;
 	border-top: 0.1rem solid ${colors.GREY_DS.G6};
 `;
 
@@ -253,7 +259,7 @@ export class ProductMainCheckout extends React.Component {
 			pricing,
 			product: { id },
 		} = this.props;
-		const { userSubscribed } = this.state;
+		const { paymentMethod, userSubscribed } = this.state;
 		const flowType = getAnalyticsFlowType(pricing);
 		trackEvent({
 			eventName: 'Book Button Clicked',
@@ -261,6 +267,7 @@ export class ProductMainCheckout extends React.Component {
 			'Tour Group ID': id,
 			'Flow Type': flowType,
 			'Details Valid': isValid,
+			'Payment Method': paymentMethod,
 		});
 	};
 
@@ -585,7 +592,11 @@ export class ProductMainCheckout extends React.Component {
 		});
 	};
 
-	makeSeatmapBooking = callback => {
+	makeSeatmapBooking = (
+		successCallback,
+		failureCallback,
+		customPaymentInfo,
+	) => {
 		const {
 			product,
 			pricing,
@@ -601,7 +612,9 @@ export class ProductMainCheckout extends React.Component {
 		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
-			customPaymentFieldValues?.[paymentMethod] || null;
+			customPaymentInfo ||
+			customPaymentFieldValues?.[paymentMethod] ||
+			null;
 		const subscriptions = {
 			whatsApp: userSubscribed,
 		};
@@ -620,7 +633,11 @@ export class ProductMainCheckout extends React.Component {
 			externalPaymentSourceInfo,
 			subscriptions,
 		};
-		return makeSeatmapBooking(bookingRequest, callback);
+		return makeSeatmapBooking(
+			bookingRequest,
+			successCallback,
+			failureCallback,
+		);
 	};
 
 	handlePromoCodeApply = promoObject => {
@@ -628,7 +645,81 @@ export class ProductMainCheckout extends React.Component {
 		onPromoCodeApply(promoObject);
 	};
 
-	makeBooking = callback => {
+	makeApplePayBooking = ({ totalAmount, currencyCode, callback }) => {
+		const { product, host, userGeoLocation } = this.props;
+		const { id } = product;
+		const tourCountry = getTourCountryCode(product);
+		const { userCountryCode } = userGeoLocation || {};
+		const merchantLabel = getHostDisplayName(host) || 'Headout';
+		const request = {
+			countryCode:
+				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
+			currencyCode,
+			supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
+			merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
+			total: { label: merchantLabel, amount: totalAmount },
+		};
+		try {
+			const session = new window.ApplePaySession(
+				APPLE_PAY.VERSION,
+				request,
+			);
+			session.onvalidatemerchant = validateApplePayMerchant({
+				session,
+				tourCountry,
+				merchantLabel,
+			});
+			session.begin();
+			const onSuccess = () =>
+				session.completePayment({
+					status: 0,
+				});
+			const onFailure = () =>
+				session.completePayment({
+					status: 1,
+				});
+			session.onpaymentauthorized = event => {
+				const applePaymentData = event.payment.token.paymentData;
+				const {
+					version,
+					data,
+					signature,
+					header: {
+						ephemeralPublicKey,
+						publicKeyHash,
+						transactionId,
+					},
+				} = applePaymentData;
+				const applePayInfo = {
+					version,
+					data,
+					signature,
+					ephemeralPublicKey,
+					publicKeyHash,
+					transactionId,
+				};
+				trackEvent({
+					eventName: 'Apple Pay Auth Successful',
+					'Tour Group ID': id,
+					'Currency Code': currencyCode,
+					'Cart Value': totalAmount,
+				});
+				callback(onSuccess, onFailure, applePayInfo);
+			};
+			session.oncancel = () => {
+				trackEvent({
+					eventName: 'Apple Pay UI Dismissed',
+					'Tour Group ID': id,
+					'Currency Code': currencyCode,
+					'Cart Value': totalAmount,
+				});
+			};
+		} catch (e) {
+			error(e);
+		}
+	};
+
+	makeBooking = (successCallback, failureCallback, customPaymentInfo) => {
 		const {
 			product,
 			pricing,
@@ -644,7 +735,9 @@ export class ProductMainCheckout extends React.Component {
 		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
 		const externalPaymentSourceInfo =
-			customPaymentFieldValues?.[paymentMethod] || null;
+			customPaymentInfo ||
+			customPaymentFieldValues?.[paymentMethod] ||
+			null;
 		const subscriptions = {
 			whatsApp: userSubscribed,
 		};
@@ -663,6 +756,6 @@ export class ProductMainCheckout extends React.Component {
 			externalPaymentSourceInfo,
 			subscriptions,
 		};
-		return makeBooking(bookingRequest, callback);
+		return makeBooking(bookingRequest, successCallback, failureCallback);
 	};
 }

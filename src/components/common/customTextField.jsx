@@ -73,7 +73,7 @@ class CustomTextField extends React.Component {
 			type,
 		} = this.props;
 		return (
-		    <div className={disableTranslate ? 'notranslate' : ''}>
+			<div className={disableTranslate ? 'notranslate' : ''}>
 				<InputFieldValidated
 					className={className}
 					label={label}

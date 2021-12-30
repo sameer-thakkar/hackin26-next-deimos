@@ -6,11 +6,11 @@
  **/
 
 const objectProps = [
-	{name: 'fromJS', defaultType: 'Object'},
-	{name: 'Map', defaultType: 'Object'},
-	{name: 'List', defaultType: 'Array'},
-	{name: 'OrderedMap', defaultType: 'Object'},
-]
+	{ name: 'fromJS', defaultType: 'Object' },
+	{ name: 'Map', defaultType: 'Object' },
+	{ name: 'List', defaultType: 'Array' },
+	{ name: 'OrderedMap', defaultType: 'Object' },
+];
 
 export default function transformer(file, api) {
 	const j = api.jscodeshift;
@@ -18,35 +18,27 @@ export default function transformer(file, api) {
 
 	const replacePropExpressionPath = (path, defaultType) => {
 		const {
-			node: {
-				arguments: argumentNodePath
-			},
+			node: { arguments: argumentNodePath },
 		} = path;
-		let argumentNodePathWithDefaultValue = argumentNodePath
-		if(argumentNodePath && argumentNodePath.length === 0){
-			switch (defaultType){
+		let argumentNodePathWithDefaultValue = argumentNodePath;
+		if (argumentNodePath && argumentNodePath.length === 0) {
+			switch (defaultType) {
 				case 'Object':
-					argumentNodePathWithDefaultValue = j.objectExpression(
-						[]
-					);
+					argumentNodePathWithDefaultValue = j.objectExpression([]);
 					break;
 				case 'Array':
-					argumentNodePathWithDefaultValue = j.arrayExpression(
-						[]
-					);
+					argumentNodePathWithDefaultValue = j.arrayExpression([]);
 					break;
 				default:
-					argumentNodePathWithDefaultValue = j.objectExpression(
-						[]
-					);
+					argumentNodePathWithDefaultValue = j.objectExpression([]);
 					break;
 			}
 		}
 		return j(path).replaceWith(argumentNodePathWithDefaultValue);
-	}
+	};
 
 	objectProps.forEach(propData => {
-		const {name: propName, defaultType} = propData;
+		const { name: propName, defaultType } = propData;
 		root.find(j.CallExpression, {
 			callee: {
 				name: propName,
@@ -57,7 +49,6 @@ export default function transformer(file, api) {
 				name: propName,
 			},
 		}).forEach(path => replacePropExpressionPath(path, defaultType));
-
 	});
 
 	return root.toSource({ quote: 'single', tabWidth: 4, useTabs: true });

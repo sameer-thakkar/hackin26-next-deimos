@@ -355,18 +355,16 @@ class TourPersonSelection extends React.Component {
 	};
 
 	getTotalSelections = () =>
-		this.props.selectionMap
-			
-			.reduce((people, total) => total + people);
+		this.props.selectionMap.reduce((people, total) => total + people);
 
 	getOriginalPriceMap = () => {
 		let priceMap = {};
 		this.props.originalProfilePersons.map(profileType => {
 			const { type, price } = profileType;
-			return priceMap = {
-			    ...priceMap,
-			    [type.toUpperCase()]: price
-			};
+			return (priceMap = {
+				...priceMap,
+				[type.toUpperCase()]: price,
+			});
 		});
 		return priceMap;
 	};
@@ -374,8 +372,8 @@ class TourPersonSelection extends React.Component {
 	handleSelectionChange = (personType, val, changeQuery) => {
 		const { onPersonSelectionChange, selectionMap } = this.props;
 		const updatedSelectionMap = {
-		    ...selectionMap,
-		    [personType.toUpperCase()]: val
+			...selectionMap,
+			[personType.toUpperCase()]: val,
 		};
 		onPersonSelectionChange(updatedSelectionMap, changeQuery);
 	};

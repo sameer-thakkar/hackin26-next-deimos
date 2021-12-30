@@ -10,8 +10,8 @@ export const userGeoLocation = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_USER_GEO_LOCATION: {
 			return {
-			    ...state,
-			    'isFetching': true
+				...state,
+				isFetching: true,
 			};
 		}
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION: {
@@ -21,10 +21,11 @@ export const userGeoLocation = (state = initialState, action) => {
 
 			return {
 				...state,
-				'userCountryCode': userCountryCode,
+				userCountryCode: userCountryCode,
 				isFetching: false,
-				isUserCountrySameAsCurrentCountryCode: userCountryCode === currentCountryCode,
-			}
+				isUserCountrySameAsCurrentCountryCode:
+					userCountryCode === currentCountryCode,
+			};
 		}
 		default:
 			return state;

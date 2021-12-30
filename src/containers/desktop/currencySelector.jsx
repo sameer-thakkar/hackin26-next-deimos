@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import { UIList, ListItem } from 'Containers/desktop/languageSelector';
+import { ListItem, UIList } from 'Containers/desktop/languageSelector';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 /* Redux */
@@ -27,12 +27,11 @@ import {
 } from 'Utils/stateUtils';
 
 const StyledSpan = styled.span`
-	&.text-element{
+	&.text-element {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 `;
-
 
 class CurrencySelectorElements extends React.PureComponent {
 	static propTypes = {

@@ -354,16 +354,16 @@ const FooterElements = props => {
 										?.toUpperCase()
 										?.replace(/-/g, '_')
 								: 'EN';
-							const url = citiesMap?.[item]?.urlSlugs?.[currentLang];
+							const url =
+								citiesMap?.[item]?.urlSlugs?.[currentLang];
 
-							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[item]?.cityCode
-								.toLowerCase()}&lang=${currentLang}`;
+							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
+								item
+							]?.cityCode.toLowerCase()}&lang=${currentLang}`;
 
 							return (
-							    <Link href={pagesHref} as={url} key={index}>
-									<a>
-										{citiesMap?.[item]?.displayName}
-									</a>
+								<Link href={pagesHref} as={url} key={index}>
+									<a>{citiesMap?.[item]?.displayName}</a>
 								</Link>
 							);
 						})}

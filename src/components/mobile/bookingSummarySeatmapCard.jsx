@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
@@ -18,7 +19,6 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 import { getFontDetailsByLabel, Image } from '@headout/aer';
-import Rating from '../common/rating';
 import { formatPrice } from 'Utils/gen';
 import { getConstructedDateTimeData } from 'Utils/bookingUtils';
 import {
@@ -44,7 +44,6 @@ import {
 } from 'Utils/breakupUtils';
 import { fetchSeatmapBreakup } from 'Thunks/breakup';
 import PromoCode from 'Components/common/promoCode';
-/* Components */
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import styled from 'styled-components';
 import LP from '../common/localizedTags/localizedParagraph';
@@ -54,7 +53,6 @@ import LoginWrapper from '../common/loginWrapper';
 import Conditional from '../common/conditional';
 import { setPromoCode } from 'Actions/booking';
 import { isNormalUser } from 'Utils/userUtils';
-
 import {
 	CalendarIconMin,
 	GreenCheck,
@@ -67,7 +65,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import Link from 'next/link';
 
 const BookingSummaryWrapper = styled.div``;
 
@@ -103,6 +100,7 @@ const ProductSummary = styled.div`
 	.title-container {
 		display: grid;
 		grid-row-gap: 0.8rem;
+
 		.name {
 			margin-bottom: 0.8rem;
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -122,6 +120,7 @@ const DateTicketTypeContainer = styled.div`
 	margin: 2.4rem;
 	display: grid;
 	grid-row-gap: 1.2rem;
+
 	&:empty {
 		display: none;
 	}
@@ -211,7 +210,6 @@ const BoosterContainer = styled.div`
 	border-top: 1px solid ${colors.GREY['E2']};
 	border-bottom: 1px solid ${colors.GREY['E2']};
 	margin: 2.4rem;
-
 	${({ hasCVRBooster }) =>
 		!hasCVRBooster ? `border-bottom: none; padding: 0;` : ''};
 `;
@@ -221,10 +219,12 @@ const Booster = styled.div`
 	grid-template-columns: 1.4rem auto;
 	grid-column-gap: 0.8rem;
 	align-items: center;
+
 	svg {
 		height: 1.4rem;
 		width: 1.4rem;
 	}
+
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
@@ -233,17 +233,19 @@ const Booster = styled.div`
 const EditLink = styled.a`
 	align-self: start;
 	text-align: right;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
+
 	&& {
 		color: ${colors.BEACH};
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
 `;
 
 const TotalPayableWrapper = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	justify-content: space-between;
+
 	.payable-value,
 	.payable-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -273,13 +275,16 @@ const BreakupLabel = styled.div`
 	grid-gap: 0.8rem;
 	align-items: center;
 	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
 	&.tea-green {
 		color: ${colors.GREEN_3};
+
 		path {
 			fill: ${colors.GREEN_3};
 		}
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
 	${({ hasIcon }) =>
 		hasIcon
 			? `
@@ -294,13 +299,14 @@ const BreakupLabel = styled.div`
 
 const BreakupValue = styled.div`
 	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
+
 	&.tea-green {
 		color: ${colors.GREEN_3};
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
 `;
 
-class BookingSummarySeatmapCardElements extends React.PureComponent {
+class BookingSummarySeatmapCardElements extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
 		booking: PropTypes.object,
@@ -333,7 +339,8 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		const hasCustomerCountChanged =
 			booking?.selectionMap !== nextBooking?.selectionMap ||
 			booking?.groupSize !== nextBooking?.groupSize;
-		const shallApplyPromoCode = nextBooking?.promoObject?.shallApplyPromoCode;
+		const shallApplyPromoCode =
+			nextBooking?.promoObject?.shallApplyPromoCode;
 		if (
 			user !== nextUser ||
 			hasCustomerCountChanged ||
@@ -494,7 +501,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			</div>
 		);
 		return (
-		    <div className='price-summary-container'>
+			<div className='price-summary-container'>
 				{pricesWithSelections.map(({ type, number, price }, i) => (
 					<div className='breakup-item-wrapper' key={i}>
 						<BreakupRow>
@@ -561,9 +568,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 					<p className='payable-value'>{priceAsString}</p>
 				</TotalPayableWrapper>
 
-				<Conditional
-					if={billableCurrency?.code !== currency?.code}
-				>
+				<Conditional if={billableCurrency?.code !== currency?.code}>
 					<BreakupItemTooltip
 						text={
 							billableCurrency
@@ -579,9 +584,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 									? strings.formatString(
 											strings.CP_BILLABLE.DESCRIPTION,
 											<b>{currency?.code}</b>,
-											<b>
-												{billableCurrency?.code}
-											</b>,
+											<b>{billableCurrency?.code}</b>,
 									  )
 									: null}
 							</LP>
@@ -636,17 +639,19 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const getToursInformation = inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
+		const getToursInformation = inventoryMapByDateTime?.[selectedDate]?.[
+			selectedTime
+		]
 			? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
 			: undefined;
 		const tourInformation = getToursInformation
-			? getToursInformation.find(
-					item => item?.tourId === selectedTourId,
-			  )
+			? getToursInformation.find(item => item?.tourId === selectedTourId)
 			: null;
 		const { availability, remaining } = tourInformation;
 		const ticketDescription = this.getTicketDescription();
-		const selectedTourCancellationPolicy = cancellationPolicy?.[`${selectedTourId}`]
+		const selectedTourCancellationPolicy = cancellationPolicy?.[
+			`${selectedTourId}`
+		]
 			? cancellationPolicy?.[`${selectedTourId}`]
 			: null;
 
@@ -686,7 +691,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		});
 
 		return (
-		    <BookingSummaryWrapper>
+			<BookingSummaryWrapper>
 				<ProductSummary>
 					<div className='title-container'>
 						<p className='name'>{name}</p>

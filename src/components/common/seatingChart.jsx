@@ -38,7 +38,9 @@ export default class SeatingChart extends React.Component {
 		);
 
 		return {
-			text: `${items?.[beginIndex]?.code}-${items?.beginIndex + (maxCount - 1)?.code}`,
+			text: `${items?.[beginIndex]?.code}-${
+				items?.beginIndex + (maxCount - 1)?.code
+			}`,
 			maxContSeats: maxCount,
 		};
 	}

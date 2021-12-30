@@ -96,14 +96,11 @@ class HomePage extends React.Component {
 	}
 
 	getBanners = () =>
-		BANNER_IMAGE_URLS_MOBILE.map(
-			url =>
-				({
-					imageUrl: url,
-					redirectUrl: '',
-					imageHtml: '',
-				}),
-		);
+		BANNER_IMAGE_URLS_MOBILE.map(url => ({
+			imageUrl: url,
+			redirectUrl: '',
+			imageHtml: '',
+		}));
 
 	render() {
 		const {

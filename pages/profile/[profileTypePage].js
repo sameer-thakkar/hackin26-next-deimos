@@ -52,9 +52,7 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 	const isNoIndex = () => true;
 	await store.dispatch(fetchOrderList());
 	if (PlatformUtils.isDesktop()) {
-		await store.dispatch(
-			fetchUserDetails({ req, cookies: cookies }),
-		);
+		await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	} else {
 		if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {
 			await store.dispatch(changePage(PAGE_TYPE.ORDER_STATUS));

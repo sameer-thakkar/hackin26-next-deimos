@@ -6,21 +6,21 @@ import { ACTIVITY_TYPES } from 'Constants/constants';
 /**
  * Hook to check if the user is idle
  * @param timeout - timeout in ms after which the user is considered idle
- * @param ignoredActivities - acitvity types to ignore; default - `ACTIVITY_TYPES.BLUR` (focus out of tab/app switch etc.)
+ * @param ignoredActivities - activity types to ignore; default - `ACTIVITY_TYPES.BLUR` (focus out of tab/app switch etc.)
+ * @param isDesktop
  */
 
 const useIsUserIdle = (
 	timeout: number,
 	ignoredActivities = [ACTIVITY_TYPES.BLUR],
+	isDesktop,
 ) => {
 	const { lastAction } = useActivityObserver(null, 250);
 	const [isUserIdle, setIsUserIdle] = React.useState(false);
 	const lastTimeoutId = useRef(null);
 
-
-
 	useEffect(() => {
-		if (ignoredActivities.includes(lastAction.type)) return;
+		if (isDesktop || ignoredActivities.includes(lastAction.type)) return;
 
 		/**
 		 * If timeout id exits => a timeout is on going -> clear that timeout
@@ -40,14 +40,21 @@ const useIsUserIdle = (
 		}, timeout);
 
 		return () => {
-			// Do not clear timeout if mounted or ignorned activities
-			if(lastAction.type !== ACTIVITY_TYPES.MOUNT && !ignoredActivities.includes(lastAction.type)){
-				clearTimeout(lastTimeoutId.current)
+			// Do not clear timeout if mounted or ignored activities
+			if (
+				lastAction.type !== ACTIVITY_TYPES.MOUNT &&
+				!ignoredActivities.includes(lastAction.type)
+			) {
+				clearTimeout(lastTimeoutId.current);
 			}
 		};
-
-	// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [ lastAction.timestamp, lastAction.type, timeout]);
+	}, [
+		ignoredActivities,
+		isDesktop,
+		lastAction.timestamp,
+		lastAction.type,
+		timeout,
+	]);
 
 	return isUserIdle;
 };

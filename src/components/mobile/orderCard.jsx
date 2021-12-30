@@ -126,7 +126,7 @@ const OrderCardSection = ({
 	};
 
 	return (
-	    <div className='order-card'>
+		<div className='order-card'>
 			<div
 				className={
 					isOpen ? 'open card-container' : 'closed card-container'

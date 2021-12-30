@@ -31,8 +31,7 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	let linkUrls;
 	if (collectionsFromRoot.length > 0) {
 		linkTexts = [displayName].concat(
-			collectionsFromRoot
-				.map(collection => collection?.displayName),
+			collectionsFromRoot.map(collection => collection?.displayName),
 		);
 		linkUrls = [cityFeedLink].concat(
 			collectionsFromRoot.map(collection => linkUrl(collection)),

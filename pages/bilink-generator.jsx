@@ -59,6 +59,7 @@ const SectionWrapper = styled.div`
 	flex: 2;
 	display: flex;
 	flex-direction: column;
+
 	span {
 		font-size: 16px;
 		font-family: ${fonts.AVENIR};
@@ -67,6 +68,7 @@ const SectionWrapper = styled.div`
 		margin-bottom: 0.5em;
 		text-align: center;
 	}
+
 	&.editorSection {
 		flex: 4.5;
 	}
@@ -76,9 +78,11 @@ const EditorContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
+
 	&.show-editor {
 		height: 60vh;
 		border: 1px solid ${colors.GREY.E2};
+
 		.ace_editor,
 		.ace_editor * {
 			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Droid Sans Mono',
@@ -115,9 +119,11 @@ const ButtonWrapper = styled.div`
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;
+
 	&.copyText {
 		width: 16em;
 	}
+
 	span {
 		font-size: 16px;
 		font-family: ${fonts.GRAPHIK};
@@ -129,12 +135,14 @@ const ButtonWrapper = styled.div`
 const BiLinkResult = styled.div`
 	height: calc(60vh - 8em);
 	width: 100%;
+
 	.biLinkText {
 		height: 100%;
 		width: 100%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
+
 		textarea {
 			border: 1px solid ${colors.GREY.E2};
 			width: 100%;
@@ -146,11 +154,14 @@ const BiLinkResult = styled.div`
 			font-family: ${fonts.GRAPHIK};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
+
 			&::placeholder {
 				color: ${colors.GREY['44']};
 			}
+
 			&:focus {
 				outline: none;
+
 				&::placeholder {
 					color: ${colors.GREY['9F']};
 				}
@@ -172,11 +183,13 @@ const UseEditorSection = styled.div`
 	left: 0;
 	display: flex;
 	align-items: center;
+
 	input {
 		&:focus {
 			outline: none;
 		}
 	}
+
 	label.useEditor {
 		margin-left: 0.4em;
 		font-size: 1.3em;

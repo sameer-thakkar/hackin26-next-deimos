@@ -1,15 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-
-/* eslint-disable react/display-name */
-/* Components/Containers */
-const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
-	loading: () => <PageLoader />,
-});
-const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
-	loading: () => <PageLoader />,
-});
 import PageLoader from 'Components/common/pageLoader';
 
 /* Utilities */
@@ -19,7 +10,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getMetaTags, getTitle, getMetaDescription } from 'Utils/homePage';
+import { getMetaDescription, getMetaTags, getTitle } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
@@ -47,6 +38,14 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { changeCity } from 'Actions/city';
+
+/* Components/Containers */
+const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
+	loading: () => <PageLoader />,
+});
+const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
+	loading: () => <PageLoader />,
+});
 
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (

@@ -21,11 +21,11 @@ import {
 } from 'Utils/urlUtils';
 import {
 	getLangAlternateTags,
+	getQueryParamsFromPath,
 	getSubCategoryCanonicalUrl,
 	isNoIndex,
-	removeCategoryDefaultParamsKeys,
 	isOldQueryParameter,
-	getQueryParamsFromPath,
+	removeCategoryDefaultParamsKeys,
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -47,6 +47,7 @@ import {
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
 	{

@@ -918,8 +918,6 @@ class BookingCardCheckout extends React.Component {
 
 	renderPricePerUserSelection = () => {
 		const { breakup } = this.props;
-		const bookingPriceBreakup = getBookingPriceBreakupList(breakup)?.[0];
-		const finalPrice = bookingPriceBreakup?.finalPrice;
 		const currency = getCurrency(breakup);
 		const { pricesWithSelections, profileType } = this.getBookingCardInfo();
 		if (pricesWithSelections.length === 0) {
@@ -1341,18 +1339,30 @@ class BookingCardCheckout extends React.Component {
 		);
 	};
 
-	renderCheckoutBookButton = () => (
-		<Container tailwind='w-full mt-5'>
-			<CheckoutBookButton
-				className='product-checkout-button'
-				bookingStatus={this.props.bookingStatus}
-				onBookNowClick={this.props.onBookNowClick}
-				bookButtonLockStatus={this.props.bookButtonLockStatus}
-				bookButtonText={this.props.bookButtonText}
-				showLock={!this.props.isOnSelectPage}
-			/>
-		</Container>
-	);
+	renderCheckoutBookButton = () => {
+		const {
+			bookingStatus,
+			onBookNowClick,
+			bookButtonLockStatus,
+			bookButtonText,
+			isOnSelectPage,
+			paymentMethod,
+		} = this.props;
+
+		return (
+			<Container tailwind='w-full mt-5'>
+				<CheckoutBookButton
+					className='product-checkout-button'
+					bookingStatus={bookingStatus}
+					onBookNowClick={onBookNowClick}
+					bookButtonLockStatus={bookButtonLockStatus}
+					bookButtonText={bookButtonText}
+					showLock={!isOnSelectPage}
+					paymentMethod={paymentMethod}
+				/>
+			</Container>
+		);
+	};
 
 	getLtdFaceValue = price => Math.ceil((price / 1.2) * 4) / 4;
 

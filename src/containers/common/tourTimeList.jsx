@@ -502,7 +502,7 @@ class TourTimeList extends React.Component {
 					/>
 				);
 			})
-			
+
 			.sort((a, b) => timeComparator(a, b));
 	};
 
@@ -571,7 +571,8 @@ class TourTimeList extends React.Component {
 			tourId,
 			selectedTourDate,
 		} = this.props;
-		return inventoryMapByTourDate?.[tourId]?.[selectedTourDate]?.[0]?.startTime;
+		return inventoryMapByTourDate?.[tourId]?.[selectedTourDate]?.[0]
+			?.startTime;
 	};
 
 	selectFirstAvailableTimeSlot = () => {

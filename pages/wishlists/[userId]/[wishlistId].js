@@ -45,5 +45,4 @@ WishlistPageElements.getInitialProps = async ({ store, req, query }) => {
 	};
 };
 
-
 export default WishlistPageElements;

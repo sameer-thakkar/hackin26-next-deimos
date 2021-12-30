@@ -7,8 +7,7 @@ import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const getCityDisplayName = ({ store }) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
-	return store
-		.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
+	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
 const getTitle = ({ store, lang }) =>
@@ -26,8 +25,9 @@ const getMetaDescription = ({ store, lang }) =>
 const getCanonicalUrl = ({ store, lang }) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
 	const apiLang = getApiString(lang);
-	return store
-		.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[apiLang];
+	return store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[
+		apiLang
+	];
 };
 
 const getMetaTags = ({ store }) => {

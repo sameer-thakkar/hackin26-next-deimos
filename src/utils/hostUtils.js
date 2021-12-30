@@ -1,5 +1,6 @@
 import { HEADOUT_DOMAIN } from 'Constants/constants';
 import { isAffiliate } from 'Utils/conciergeUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 export const getWhitelistedCategoryIds = ({ host }) => {
 	const subdomain = host.split('.')[0];
@@ -51,3 +52,10 @@ export const checkNoIndex = ({ host, isNoIndex }) =>
 
 export const showCashbackInfoSection = (cookies, host) =>
 	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
+
+export const getHostDisplayName = host =>
+	host
+		?.split('.')?.[1]
+		?.split('-')
+		?.map(str => capitalizeFirstLetter(str))
+		?.join(' ');

@@ -84,8 +84,8 @@ class UserWishlistPageElements extends React.Component {
 			? wishlistStore?.byUserId?.[userId]
 			: { ids: [] };
 
-		const userWishlists = userWishlistIds.map(wId =>
-			wishlistStore?.byId?.[wId],
+		const userWishlists = userWishlistIds.map(
+			wId => wishlistStore?.byId?.[wId],
 		);
 		if (userWishlists.length === 0) {
 			return isFetching === true
@@ -94,7 +94,7 @@ class UserWishlistPageElements extends React.Component {
 		}
 
 		return (
-		    <div className='wishlist-grid'>
+			<div className='wishlist-grid'>
 				{userWishlists.map((w, i) => {
 					// get first product image
 					const defaultImageUrl =
@@ -103,7 +103,7 @@ class UserWishlistPageElements extends React.Component {
 						? productCardStore?.[w?.tourGroupIds?.[0]]
 						: { imageUrl: defaultImageUrl };
 					return (
-					    <div key={i} className='wishlist-grid-item'>
+						<div key={i} className='wishlist-grid-item'>
 							<WishlistCard
 								linkTo={`/wishlists/${userId}/${userWishlistIds?.[i]}`}
 								linkHref={'/wishlists/[userId]/[wishlistId]'}

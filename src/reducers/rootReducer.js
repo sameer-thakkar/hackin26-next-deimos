@@ -1,8 +1,6 @@
-/* Node Dependencies */
 import { combineReducers } from 'redux';
 
 /* Redux Store/Thunks */
-import { applePayStore } from 'Reducers/applePay';
 import { banners } from 'Reducers/banner';
 import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
 import { city, cityReducer } from 'Reducers/city';
@@ -75,7 +73,6 @@ const rootReducer = combineReducers({
 	faqStore,
 	reviewStore,
 	slotsStore,
-	applePayStore,
 	checkoutExtraInformation,
 	thunkErrorStore,
 	ugcUploads,

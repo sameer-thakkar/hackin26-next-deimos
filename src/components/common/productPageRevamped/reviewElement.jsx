@@ -10,6 +10,7 @@ import Rating from 'Components/common/productPageRevamped/rating';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 
 const ReviewWrapper = styled.div`
 	position: relative;
@@ -122,6 +123,13 @@ export default function ReviewElement({
 		return capitalizeFirstLetter(getFirstName(nonCustomerName));
 	};
 
+	const imageUrl = getImgixImageUrlFixed({
+		url: reviewerImageUrl,
+		width: 48,
+		height: 48,
+		compression: 60,
+	});
+
 	return (
 		<ReviewWrapper>
 			<ReviewHeader>
@@ -129,7 +137,7 @@ export default function ReviewElement({
 					<Image
 						className='reviewer-image'
 						alt={nonCustomerName}
-						url={reviewerImageUrl}
+						url={imageUrl}
 						width={48}
 						height={48}
 					/>

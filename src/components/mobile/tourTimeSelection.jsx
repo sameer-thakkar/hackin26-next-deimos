@@ -45,8 +45,9 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		const { selectedDate, selectedTourId } = booking;
 		const { inventoryMapByDateTime } = pricing;
 		if (selectedDate) {
-			const allTimeSlots = Object.keys(inventoryMapByDateTime?.[selectedDate])
-				;
+			const allTimeSlots = Object.keys(
+				inventoryMapByDateTime?.[selectedDate],
+			);
 			// Analytics Mobile Events # TimeSlots Viewed : SVG Flow
 			trackEvent({
 				eventName: 'TimeSlots Viewed',

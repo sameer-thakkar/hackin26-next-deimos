@@ -109,8 +109,7 @@ const SeatmapBottomBarElements = ({ id, params, booking, pricing, show }) => {
 		return localDateTime.format('LT');
 	};
 
-	const getTourFromTourId = tourId =>
-		pricing?.tourMap?.[String(tourId)]?.[0];
+	const getTourFromTourId = tourId => pricing?.tourMap?.[String(tourId)]?.[0];
 
 	// Title displays: 1. Tour name in Mt case, 2. Date in St case
 	const getTitleText = () => {

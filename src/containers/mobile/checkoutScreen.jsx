@@ -45,8 +45,7 @@ function propsGetterWrapper(WrappedComponent) {
 			return strings.CP_CONFIRM_NAVIGATION; // Gecko + Webkit, Safari, Chrome etc.
 		};
 
-		getBookingStatus = booking =>
-			booking?.bookingResponse?.status;
+		getBookingStatus = booking => booking?.bookingResponse?.status;
 
 		disableRouteChangeConfirmation = () => {
 			if (!PlatformUtils.isSafari(navigator?.userAgent)) {

@@ -260,7 +260,7 @@ const CollectionCard = ({
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;
 	if (startingPrice) {
-		const {listingPrice , currency } = startingPrice;
+		const { listingPrice, currency } = startingPrice;
 		const currencyObj = currenciesMap?.[currency];
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}

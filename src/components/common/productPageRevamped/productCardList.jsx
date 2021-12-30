@@ -22,25 +22,23 @@ class ProductCardList extends React.Component {
 		const cardClassName = productIds.length
 			? 'product-card-v2'
 			: 'dummy-product-card';
-		let productCardComponents = productIds
-			.map((productId, index) => {
-				const props = {
-					id: productId,
-					className: cardClassName,
-					showCityName,
-				};
-				const renderImage = renderImagesInServer && index < 4;
-				return (
-					<ProductCardComponent
-						{...props}
-						isProductPage={true}
-						key={productId}
-						cardIndex={index}
-						renderImageInServer={renderImage}
-					/>
-				);
-			})
-			; // lateral list expects children as array;
+		let productCardComponents = productIds.map((productId, index) => {
+			const props = {
+				id: productId,
+				className: cardClassName,
+				showCityName,
+			};
+			const renderImage = renderImagesInServer && index < 4;
+			return (
+				<ProductCardComponent
+					{...props}
+					isProductPage={true}
+					key={productId}
+					cardIndex={index}
+					renderImageInServer={renderImage}
+				/>
+			);
+		}); // lateral list expects children as array;
 		if (!productCardComponents.length) {
 			productCardComponents = [1, 2, 3, 4].map(i => (
 				<DummyProductCard key={i} position={i} />

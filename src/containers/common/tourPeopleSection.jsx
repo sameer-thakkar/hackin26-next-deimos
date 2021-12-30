@@ -93,7 +93,8 @@ const TourPeopleSection = ({
 	};
 
 	if (profileType === PROFILE_TYPE.PER_PERSON) {
-		const originalProfilePersons = priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+		const originalProfilePersons =
+			priceProfileMap?.[String(originalPriceProfileId)]?.persons;
 		const onPersonSelectionChange = (selectionMap, changeQuery) => {
 			const { tourIds } = pricing;
 			if (changeQuery)
@@ -129,7 +130,8 @@ const TourPeopleSection = ({
 			/>
 		);
 	}
-	const originalProfileGroups = priceProfileMap?.[String(originalPriceProfileId)]?.groups;
+	const originalProfileGroups =
+		priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 	const onGroupSelectionChange = (groupSize, changeQuery) =>
 		changeTourPeople(
 			{

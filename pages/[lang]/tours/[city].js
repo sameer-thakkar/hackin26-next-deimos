@@ -16,9 +16,11 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 import { isNoIndex } from 'Utils/collectionsUtils';
-import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import {
+	getLocalizedMetaTags,
+	getLocalizedSelfCanonicalUrl,
+} from 'Utils/localizationUtils';
 import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
-import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
 import { fetchProductList } from 'Thunks/productList';
@@ -29,9 +31,9 @@ import { changeCity } from 'Actions/city';
 /* Constants */
 import {
 	FILTER_VIEW_PAGE_TYPE,
-	PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
 } from 'Constants/constants';
 
 /* Components/Containers */

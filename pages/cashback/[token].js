@@ -77,5 +77,4 @@ ReferralElements.getInitialProps = async ctx => {
 	};
 };
 
-
 export default ReferralElements;

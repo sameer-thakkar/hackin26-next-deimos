@@ -28,8 +28,7 @@ const ProductOverview = ({
 	);
 
 	const linkUrls = [cityFeedLink].concat(
-		collectionsFromRoot
-			.map(category => category?.urlSlugs?.[apiLang]),
+		collectionsFromRoot.map(category => category?.urlSlugs?.[apiLang]),
 	);
 
 	const className = disableTranslate ? 'notranslate' : '';

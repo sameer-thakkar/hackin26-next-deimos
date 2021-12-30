@@ -1,60 +1,43 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LazyImage from '../common/lazyImage';
+import LazyImage from 'Components/common/lazyImage';
 
 /**
  * City card component throughout the app
- *
- * @author: sg
  */
 
-class CityCard extends React.Component {
-	static propTypes = {
-		city: PropTypes.object,
-		className: PropTypes.string,
-		clickUrl: PropTypes.string,
-	};
-
-	getCityCard = () => (
-		<Link
-			className='category-card-link-wrapper block'
-			href={this.props.clickUrl}
-		>
-			<a className='category-card-link-wrapper block'>
-				<div
-					className={`city-card-wrapper ${
-						this.props.className || ''
-					}`}
-				>
-					<div className='city-card'>
-						<LazyImage
-							className='city-image'
-							url={this.props.city?.imageURL}
-							width={60}
-							height={60}
-							alt={this.props.city?.displayName}
-							render={false}
-						/>
-						<div className='city-content-wrapper'>
-							<div className='city-title'>
-								<span>
-									{this.props.city?.displayName}
-								</span>
-							</div>
-							<div className='city-tag-line'>
-								<span>{this.props.city?.tagLine}</span>
-							</div>
+const CityCard = ({ clickUrl, className, city }) => (
+	<Link className='category-card-link-wrapper block' href={clickUrl}>
+		<a className='category-card-link-wrapper block'>
+			<div className={`city-card-wrapper ${className || ''}`}>
+				<div className='city-card'>
+					<LazyImage
+						className='city-image'
+						url={city?.imageURL}
+						width={60}
+						height={60}
+						alt={city?.displayName}
+						render={false}
+					/>
+					<div className='city-content-wrapper'>
+						<div className='city-title'>
+							<span>{city?.displayName}</span>
+						</div>
+						<div className='city-tag-line'>
+							<span>{city?.tagLine}</span>
 						</div>
 					</div>
 				</div>
-			</a>
-		</Link>
-	);
+			</div>
+		</a>
+	</Link>
+);
 
-	render() {
-		return this.getCityCard();
-	}
-}
+CityCard.propTypes = {
+	city: PropTypes.object,
+	className: PropTypes.string,
+	clickUrl: PropTypes.string,
+};
 
 export default CityCard;

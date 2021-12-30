@@ -13,7 +13,7 @@ const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
 
 		const categoryUrl = `/${lang}/-c-${collection?.id}/`;
 		return (
-		    <CollectionCard
+			<CollectionCard
 				title={collection?.displayName}
 				imageURL={collection?.imageUrl}
 				key={index}

@@ -21,47 +21,43 @@ class SearchCardGridElements extends React.PureComponent {
 
 	getProcessedCards = () => {
 		const { products, citiesMap, showCityName } = this.props;
-		return products
-			.map((productSearchResult, index) => {
-				const {
-					id,
-					name,
-					neighbourhood,
-					cityCode,
-					primaryCollection,
-					imageUrl,
-					listingPrice,
-					isHidden,
-				} = productSearchResult;
-				const cityName =
-					cityCode !== ''
-						? getCityDisplayName(citiesMap, cityCode)
-						: '';
-				if (isHidden || !listingPrice) {
-					return null;
-				}
-				return (
-					<SearchProductCard
-						name={name}
-						neighbourhood={neighbourhood}
-						cityName={showCityName ? cityName : ''}
-						primaryCollection={primaryCollection}
-						imageURL={imageUrl}
-						listingPrice={listingPrice}
-						clickUrl={`/tour/${id}`}
-						key={index}
-						clickEvent={() => {
-							trackEvent({
-								eventName: 'Search Results Clicked',
-								'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
-								Placement: 'Results Page',
-								Id: id,
-							});
-						}}
-					/>
-				);
-			})
-			;
+		return products.map((productSearchResult, index) => {
+			const {
+				id,
+				name,
+				neighbourhood,
+				cityCode,
+				primaryCollection,
+				imageUrl,
+				listingPrice,
+				isHidden,
+			} = productSearchResult;
+			const cityName =
+				cityCode !== '' ? getCityDisplayName(citiesMap, cityCode) : '';
+			if (isHidden || !listingPrice) {
+				return null;
+			}
+			return (
+				<SearchProductCard
+					name={name}
+					neighbourhood={neighbourhood}
+					cityName={showCityName ? cityName : ''}
+					primaryCollection={primaryCollection}
+					imageURL={imageUrl}
+					listingPrice={listingPrice}
+					clickUrl={`/tour/${id}`}
+					key={index}
+					clickEvent={() => {
+						trackEvent({
+							eventName: 'Search Results Clicked',
+							'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
+							Placement: 'Results Page',
+							Id: id,
+						});
+					}}
+				/>
+			);
+		});
 	};
 
 	showMoreClickCallback = () => {

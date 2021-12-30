@@ -134,7 +134,7 @@ export default class TourSlotsComponent extends React.Component {
 		const isAvailable = this.isAvailableAtFilteredTime();
 		const shouldLineClamp = tourInfo ? tourInfo.length > 100 : false;
 		return (
-		    <div
+			<div
 				className={`tour-slots-wrapper ${
 					isAvailable && isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}

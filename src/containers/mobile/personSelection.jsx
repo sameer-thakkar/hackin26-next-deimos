@@ -389,8 +389,8 @@ class PersonSelectionElements extends React.Component {
 			groupSize,
 		} = this.props;
 		const updatedSelectionMap = {
-		    ...selectionMap,
-		    [type.toUpperCase()]: value
+			...selectionMap,
+			[type.toUpperCase()]: value,
 		};
 		this.sendAnalyticsEvent(updatedSelectionMap);
 		onPeopleChange({
@@ -545,7 +545,8 @@ const mapStateToProps = (state, ownProps) => {
 	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfilePersons = priceProfile?.persons;
-	const originalProfilePersons = pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+	const originalProfilePersons =
+		pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
 
 	return {
 		id,

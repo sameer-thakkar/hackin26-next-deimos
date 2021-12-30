@@ -64,7 +64,7 @@ const OrderDetails = ({
 		}
 
 		return (
-		    <div className='order-details-section'>
+			<div className='order-details-section'>
 				<div className='one-item'>
 					<div className='item-heading'>
 						{isComboBooking
@@ -177,10 +177,9 @@ const OrderDetails = ({
 						{orderDetails ? (
 							<span>
 								{isDigitalExperience
-									? orderDetails?.startPoint?.addressLine1 || ''
-									: getAddressText(
-											orderDetails?.startPoint,
-									  )}
+									? orderDetails?.startPoint?.addressLine1 ||
+									  ''
+									: getAddressText(orderDetails?.startPoint)}
 							</span>
 						) : (
 							<LineLoader

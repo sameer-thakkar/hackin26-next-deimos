@@ -20,10 +20,11 @@ function handleMouseOutOfTopBounds(evt, onMouseOut: () => void) {
 /**
  * Hook to track tab close intent - adds an eventListener to check if mouse moved out of window top(clientY <=1)
  * @param onMouseOut function to be called when mouse moves out of window top
+ * @param isDesktop
  */
-const useTrackTabCloseIntent = (onMouseOut?: () => void) => {
+const useTrackTabCloseIntent = (onMouseOut?: () => void, isDesktop?) => {
 	useEffect(() => {
-		if (typeof window === 'undefined') {
+		if (typeof window === 'undefined' || !isDesktop) {
 			return;
 		}
 

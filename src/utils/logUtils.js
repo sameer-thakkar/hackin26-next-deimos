@@ -25,7 +25,10 @@ export const logWithTime = (...printStatement) => {
 };
 
 export const error = (...err) => {
-	if (isServer() && !isDevelopmentEnvironment()) {
+	if (
+		(isServer() && !isDevelopmentEnvironment()) ||
+		isProductionEnvironment()
+	) {
 		// TODO: log the error in sentry
 	} else {
 		console.error(...err); // eslint-disable-line no-console

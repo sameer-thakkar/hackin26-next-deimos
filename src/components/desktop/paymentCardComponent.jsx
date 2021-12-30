@@ -104,7 +104,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		const currentYear = d.getFullYear();
 		const customCurrentYear = Number(currentYear.toString().substr(-2));
 		const customMonth = d.getMonth();
-		if (month?.length < 1 && year?.length < 1 && !this.props.forceValidate) {
+		if (
+			month?.length < 1 &&
+			year?.length < 1 &&
+			!this.props.forceValidate
+		) {
 			this.cardExpiryError = null;
 			this.forceUpdate();
 			return;

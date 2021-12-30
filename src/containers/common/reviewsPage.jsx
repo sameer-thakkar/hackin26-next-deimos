@@ -132,11 +132,7 @@ ReviewsPageElements.getMetaScript = ({ product, reviews, isServer }) => {
 const getMetaScript = ({ store, params }) => {
 	const state = store.getState();
 	const product = getProduct(state, params.id);
-	const reviews = getReviewsFromStore(
-		state?.reviewStore,
-		params.id,
-		'',
-	);
+	const reviews = getReviewsFromStore(state?.reviewStore, params.id, '');
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	if (!product || !currentCity || !reviews) {

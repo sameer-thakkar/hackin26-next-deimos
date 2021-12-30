@@ -111,9 +111,7 @@ class DatePickerSmall extends React.PureComponent {
 			<div
 				className={`horizontal-scroll-wrapper date-picker-small ${this.props.className}`}
 			>
-				<HorizontalScroll {...settings}>
-					{dateDivs}
-				</HorizontalScroll>
+				<HorizontalScroll {...settings}>{dateDivs}</HorizontalScroll>
 			</div>
 		);
 	}

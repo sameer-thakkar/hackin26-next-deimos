@@ -4,16 +4,9 @@ import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-const CategoriesPageMobile = dynamic(
-	() => import('Containers/mobile/categoriesPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-
 /* Constants */
 import { strings } from 'Constants/strings';
-import { PAGE_TYPE, GLOBAL_CITY_CODE } from 'Constants/constants';
+import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -25,6 +18,13 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+
+const CategoriesPageMobile = dynamic(
+	() => import('Containers/mobile/categoriesPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
 
 const CategoriesPage = props => {
 	return PlatformUtils.isDesktop() ? null : (
