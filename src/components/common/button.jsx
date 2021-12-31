@@ -55,7 +55,7 @@ const Button = ({
 			}}
 			style={customStyle}
 		>
-			<ButtonTextWrapper class='block'>{children}</ButtonTextWrapper>
+			<ButtonTextWrapper className='block'>{children}</ButtonTextWrapper>
 			<Conditional if={buttonSvg}>
 				<ButtonSvgWrapper>{buttonSvg}</ButtonSvgWrapper>
 			</Conditional>
