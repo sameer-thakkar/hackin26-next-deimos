@@ -1982,12 +1982,7 @@ export const PT = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
-	// Exit-intent popup
-	EXIT_INTENT_POPUP_TITLE: 'Desconto adicional de 5%!',
-	EXIT_INTENT_POPUP_DESCRIPTION:
-		'Complete a reserva agora para receber o desconto.',
-	APPLY_COUPON: 'Usar cupom',
-	SUBJECT_TO_AVAILABILITY: 'Sujeito a disponibilidade',
+
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
 };

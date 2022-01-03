@@ -1950,12 +1950,7 @@ export const DE = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
-	// Exit-intent popup
-	EXIT_INTENT_POPUP_TITLE: 'Hier ist ein extra Rabatt von 5 %!',
-	EXIT_INTENT_POPUP_DESCRIPTION:
-		'Jetzt die Bestellung abschließen und den Rabatt sichern.',
-	APPLY_COUPON: 'Coupon einlösen',
-	SUBJECT_TO_AVAILABILITY: 'Je nach Verfügbarkeit',
+
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
 };

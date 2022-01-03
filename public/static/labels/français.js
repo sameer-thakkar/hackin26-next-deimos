@@ -1883,12 +1883,7 @@ export const FR = {
 		SLOT_CHANGED:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
-	// Exit-intent popup
-	EXIT_INTENT_POPUP_TITLE: 'Voici une réduction supplémentaire de 5 % !',
-	EXIT_INTENT_POPUP_DESCRIPTION:
-		'Finalisez la commande maintenant pour bénéficier de la réduction',
-	APPLY_COUPON: 'Utiliser le coupon',
-	SUBJECT_TO_AVAILABILITY: 'Sous réserve de disponibilité',
+
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
 };

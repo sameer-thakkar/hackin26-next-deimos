@@ -319,10 +319,6 @@ export const COOKIE = {
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 	CRITICAL_CSS: 'critical-css-set',
 	TIME_URGENCY_SHOWN: 'time-urgency-shown',
-	GROWTH_EXP: {
-		EXIT_INTENT_POPUP_SHOWN: 'exit-intent-popup-shown',
-		DISCOUNT_COUPON_BANNER_CLOSED: 'discount-coupon-banner-closed',
-	},
 };
 
 export const CUSTOM_HEADER = {
@@ -1881,16 +1877,6 @@ export const SEVEN_DAY_CAL_CONSTS = {
 export const HORIZONTAL_DATE_LIST_CONSTS = {
 	SHOW_MAX_DATES_DESKTOP: 7,
 	SHOW_MAX_DATES_MWEB: 5,
-};
-
-// 🚧 Remove after Growth experiment #2 concludes
-export const GROWTH_EXPERIMENT2_CONSTS = {
-	POPUP_TIMEOUT: 30000,
-	NOTIFICATION_TIMEOUT: 1500,
-	COUPON_CODE: 'GIVEME5',
-	POPUP_BG_URL:
-		'https://cdn-imgix-open.headout.com/pop-up/free-tour-popup.png',
-	IGNORED_ACTIVITIES: [ACTIVITY_TYPES.BLUR, ACTIVITY_TYPES.SCROLL],
 };
 
 export const APPLE_PAY = {

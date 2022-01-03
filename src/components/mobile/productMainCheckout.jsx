@@ -42,7 +42,6 @@ import {
 	getBookButtonText,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
-import ExitIntentPopup from 'Components/common/exitIntentPopup';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
@@ -440,11 +439,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customButtonStyle = {
 				backgroundColor: colors.BLACK,
 			};
-			buttonSvg = <ApplePaySvg style={{
-				filter: 'invert(1)',
-				width: '48px',
-				transform: 'translateY(2px)',
-			}}/>;
+			buttonSvg = (
+				<ApplePaySvg
+					style={{
+						filter: 'invert(1)',
+						width: '48px',
+						transform: 'translateY(2px)',
+					}}
+				/>
+			);
 		}
 
 		return (
@@ -453,7 +456,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
 				}`}
 			>
-				<ExitIntentPopup />
 				<div className='checkout-page-container'>
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}

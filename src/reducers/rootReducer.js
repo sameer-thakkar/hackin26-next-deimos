@@ -40,7 +40,6 @@ import { safetyDetails } from 'Reducers/safetyDetails';
 import { collectionsStore } from 'Reducers/collections';
 import { categoriesStore } from 'Reducers/categories';
 import { prismicStore } from 'Reducers/prismic';
-import { growthExperimentsStore } from 'Reducers/growthExperiments';
 
 const rootReducer = combineReducers({
 	city,
@@ -85,7 +84,6 @@ const rootReducer = combineReducers({
 	collectionsStore,
 	categoriesStore,
 	prismicStore,
-	growthExperimentsStore,
 });
 
 export default rootReducer;
