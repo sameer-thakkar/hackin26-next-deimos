@@ -864,6 +864,7 @@ export const NL = {
 	FT_ABOUT_US: 'Over ons',
 	FT_BLOG: 'Reisblog',
 	FT_COMPANY_BLOG: 'Bedrijfsblog',
+	CREATOR_PARTNERSHIPS: 'Samenwerkingen met influencers',
 	FT_AFFILIATES_PORTAL: 'Aangesloten ondernemingen',
 	FT_SP_SUPPORT: 'Partner support',
 	//* ---------Common (Header/footer/extras)--------- *//

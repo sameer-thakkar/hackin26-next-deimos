@@ -863,6 +863,7 @@ export const EN = {
 	FT_ABOUT_US: 'About Us',
 	FT_BLOG: 'Travel Blog',
 	FT_COMPANY_BLOG: 'Company Blog',
+	CREATOR_PARTNERSHIPS: 'Creator Partnerships',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Supply Partner Support',
 	//* ---------Common (Header/footer/extras)--------- *//

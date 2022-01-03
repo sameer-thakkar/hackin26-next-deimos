@@ -13,6 +13,7 @@ import {
 	BLOG_LINK,
 	COMPANY_BLOG_LINK,
 	HUB_LINK,
+	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
 	POWERED_BY_HEADOUT,
 	TOP_PERFORMING_CITIES,
@@ -407,6 +408,11 @@ const FooterElements = props => {
 					<Link href={COMPANY_BLOG_LINK} prefetch={false}>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.FT_COMPANY_BLOG}
+						</a>
+					</Link>
+					<Link href={INFLUENCER_PROGRAM_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.CREATOR_PARTNERSHIPS}
 						</a>
 					</Link>
 				</FooterColumn>

@@ -875,6 +875,7 @@ export const DE = {
 	FT_ABOUT_US: 'Über uns',
 	FT_BLOG: 'Reiseblog',
 	FT_COMPANY_BLOG: 'Unternehmensblog',
+	CREATOR_PARTNERSHIPS: 'Influencer Kooperation',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Partner Support',
 

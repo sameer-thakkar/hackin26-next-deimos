@@ -870,6 +870,7 @@ export const PT = {
 	FT_ABOUT_US: 'Quem somos',
 	FT_BLOG: 'Blog de Viagens',
 	FT_COMPANY_BLOG: 'Blog da Empresa',
+	CREATOR_PARTNERSHIPS: 'Parcerias com influenciadores',
 	FT_AFFILIATES_PORTAL: 'Portal dos afiliados',
 	FT_SP_SUPPORT: 'Suporte aos parceiros',
 	//* ---------Common (Header/footer/extras)--------- *//

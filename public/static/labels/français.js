@@ -888,6 +888,7 @@ export const FR = {
 	FT_ABOUT_US: 'Qui sommes-nous ?',
 	FT_BLOG: 'Blog de voyage',
 	FT_COMPANY_BLOG: 'Notre blog',
+	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
 	FT_AFFILIATES_PORTAL: 'Espace affiliés',
 	FT_SP_SUPPORT: 'Espace fournisseurs',
 	//* ---------Common (Header/footer/extras)--------- *//

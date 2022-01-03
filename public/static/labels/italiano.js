@@ -894,6 +894,7 @@ export const IT = {
 	FT_ABOUT_US: 'Chi siamo',
 	FT_BLOG: 'Blog di viaggio',
 	FT_COMPANY_BLOG: 'Blog della compagnia',
+	CREATOR_PARTNERSHIPS: 'Collaborazioni con influencers',
 	FT_AFFILIATES_PORTAL: 'Portale per affiliati',
 	FT_SP_SUPPORT: 'Servizio di supporto per i partner',
 	//* ---------Common (Header/footer/extras)--------- *//
