@@ -467,6 +467,10 @@ class HeaderElements extends React.Component {
 			languageMap
 				.find(({ code }) => code === languageCode)
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
+		const isErrorPage = [PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(
+			currentPage,
+		);
+
 		return (
 			<MobileHeader
 				currentPage={currentPage}
@@ -487,11 +491,13 @@ class HeaderElements extends React.Component {
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>
 					<HeaderElementSection onClick={this.changeLanguageOnClick}>
-						<GlobeIcon
-							isMobile={true}
-							className='descriptionIcon'
-						/>
-						<span className='elementText'>{languageText}</span>
+						<Conditional if={!isErrorPage}>
+							<GlobeIcon
+								isMobile={true}
+								className='descriptionIcon'
+							/>
+							<span className='elementText'>{languageText}</span>
+						</Conditional>
 					</HeaderElementSection>
 					<HeaderElementSection onClick={this.changeCurrencyOnClick}>
 						<span className='elementText no-margin currency-local-symbol'>
@@ -506,7 +512,7 @@ class HeaderElements extends React.Component {
 				</div>
 				<Conditional if={!isAMP}>
 					<>
-						{this.getLanguageSelectorModal()}
+						{!isErrorPage ? this.getLanguageSelectorModal() : null}
 						{this.getCurrencySelectorModal()}
 					</>
 				</Conditional>

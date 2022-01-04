@@ -68,7 +68,7 @@ import {
 	setCustomDimensions,
 	trackEvent,
 } from 'Utils/analytics';
-import { ErrorCode } from 'Server/errors';
+import { ErrorCode, renderError } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
 import {
 	initCriticalPath,
@@ -700,15 +700,19 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				`${location.asPath.replace(`/${paramLang}`, `/${cookieLang}`)}`,
 			);
 		} else {
-			return redirectTo(
-				res,
-				`${location.asPath.replace(`/${paramLang}`, '')}`,
-			);
+			// redirect if invalid language param (assuming our lang param are at most 5chars)
+			if (paramLang?.length <= 5)
+				return redirectTo(
+					res,
+					`${location.asPath.replace(`/${paramLang}`, '')}`,
+				);
+			else renderError(res, 404);
 		}
 	} else if (
 		cookieLang &&
 		ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
-		cookieLang !== 'en'
+		cookieLang !== 'en' &&
+		!location?.asPath?.includes?.(`/${cookieLang}/`) // avoid infinite locale redirects on 404 (query is empty in such cases)
 	) {
 		store.dispatch(
 			changeLanguage({

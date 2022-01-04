@@ -833,6 +833,9 @@ class HeaderElements extends React.Component {
 				?.displayName || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
+		const isErrorPage = [PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(
+			currentPage,
+		);
 
 		return (
 			<HeaderWrapperStyled
@@ -881,32 +884,41 @@ class HeaderElements extends React.Component {
 							>
 								<GhostViewSection />
 							</Conditional>
-							<HeaderElementSection
-								className={
-									showLanguageDropdown ? 'selected' : ''
-								}
-								onClick={() => this.setShowLanguageDropdown()}
-							>
-								<GlobeIcon className='descriptionIcon' />
-								<span className='elementText'>
-									{languageText}
-								</span>
-								<DropdownContainer
-									className={`language-selector ${
-										!showLanguageDropdown ? 'hidden' : ''
-									}`}
+							<Conditional if={!isErrorPage}>
+								<HeaderElementSection
+									className={
+										showLanguageDropdown ? 'selected' : ''
+									}
+									onClick={() =>
+										this.setShowLanguageDropdown()
+									}
 								>
-									<LanguageSelector
-										location={location}
-										query={query}
-										paramLang={paramLang}
-										languageCode={languageCode}
-										onCloseModal={() =>
-											this.setShowLanguageDropdown(false)
-										}
-									/>
-								</DropdownContainer>
-							</HeaderElementSection>
+									<GlobeIcon className='descriptionIcon' />
+									<span className='elementText'>
+										{languageText}
+									</span>
+
+									<DropdownContainer
+										className={`language-selector ${
+											!showLanguageDropdown
+												? 'hidden'
+												: ''
+										}`}
+									>
+										<LanguageSelector
+											location={location}
+											query={query}
+											paramLang={paramLang}
+											languageCode={languageCode}
+											onCloseModal={() =>
+												this.setShowLanguageDropdown(
+													false,
+												)
+											}
+										/>
+									</DropdownContainer>
+								</HeaderElementSection>
+							</Conditional>
 							<HeaderElementSection
 								className={
 									showCurrencyDropdown ? 'selected' : ''
