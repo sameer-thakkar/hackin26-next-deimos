@@ -274,7 +274,7 @@ const RegularCalendar = ({
 				.get(isSecondMonth ? nextVisibleMonth : currVisibleMonth)
 				.map(invDetails => {
 					const { priceTag, date } = invDetails;
-					const dateAsString = String(new Date(date).getDate());
+					const dateAsString = String(new Date(date).getUTCDate());
 					const selectedDateAsString = String(selectedDate);
 					const fullDateAsString = format(date, 'yyyy-mm-dd');
 					let displayCurrency,
