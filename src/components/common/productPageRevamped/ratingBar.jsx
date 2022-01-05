@@ -25,6 +25,7 @@ const RatingLabel = styled.div`
 const BarWrapper = styled.div`
 	flex: 1 0 auto;
 `;
+
 const BarBase = styled.div`
 	height: 0.4rem;
 	border-radius: 0.4rem;
@@ -45,14 +46,10 @@ const RatingCount = styled.div`
 	font-size: 1.2rem;
 `;
 
-export default function RatingBar({ rating, count, totalCount }) {
-	const getFillLength = () => {
-		let length = (100 * count) / totalCount;
-		if (length <= 2 && length !== 0) {
-			length = 2;
-		}
-		return `${length}%`;
-	};
+const RatingBar = ({ rating, count, totalCount }) => {
+	const length = (100 * count) / totalCount;
+	const displayLength =
+		length <= 2 && length !== 0 ? 2 : Math.min(length, 100);
 
 	return (
 		<RatingBarWrapper>
@@ -61,16 +58,18 @@ export default function RatingBar({ rating, count, totalCount }) {
 			</RatingLabel>
 			<BarWrapper>
 				<BarBase>
-					<BarFill style={{ width: getFillLength() }} />
+					<BarFill style={{ width: `${displayLength}%` }} />
 				</BarBase>
 			</BarWrapper>
 			<RatingCount>{count}</RatingCount>
 		</RatingBarWrapper>
 	);
-}
+};
 
 RatingBar.propTypes = {
 	rating: PropTypes.number,
 	count: PropTypes.number,
 	totalCount: PropTypes.number,
 };
+
+export default RatingBar;
