@@ -78,6 +78,8 @@ const RatingContainer = styled.div`
 const ReviewContentWrapper = styled.div`
 	display: inline-block;
 	flex: 1;
+	word-break: break-word;
+	hyphens: auto;
 `;
 
 const ReviewTitle = styled.span`
