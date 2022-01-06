@@ -15,7 +15,15 @@ import colors from 'Static/typography/colors';
 const CorePopupSlideStyled = styled.div`
 	${({ isSelectorModal }) =>
 		isSelectorModal &&
-		` 
+		`
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    visibility: hidden;
+		transition: visibility 0.2s;
 	.core-popup-slide-body {
 		border-radius: 2rem 2rem 0px 0px;
 

@@ -28,12 +28,11 @@ import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
 import desktopCss from '!raw-loader!../public//static/css/desktopStyles.css';
 import mobileCss from '!raw-loader!../public/static/css/mobileStyles.css';
-import mobileCollectionsCriticalCSS from '!raw-loader!../public/static/css/critical/collections-mobile-critical-styles.css';
-import desktopCollectionsCriticalCSS from '!raw-loader!../public/static/css/critical/collections-desktop-critical-styles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 import {
 	initCriticalPath,
 	isCriticalEnabledPath,
+	getCriticalCSSFileForPath,
 	isCriticalPath,
 } from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
@@ -114,6 +113,9 @@ class MyDocument extends Document {
 				if (isCriticalEnabledForPath) {
 					if (isCritical) {
 						initCriticalPath(res);
+						const criticalCSSString = getCriticalCSSFileForPath(
+							pathname,
+						);
 						stylesElement = (
 							<>
 								{initialProps.styles}
@@ -122,8 +124,8 @@ class MyDocument extends Document {
 									dangerouslySetInnerHTML={{
 										__html:
 											deviceType === DEVICE_TYPE.DESKTOP
-												? desktopCollectionsCriticalCSS
-												: mobileCollectionsCriticalCSS,
+												? criticalCSSString.desktop
+												: criticalCSSString.mobile,
 									}}
 								/>
 								{sheet.getStyleElement()}

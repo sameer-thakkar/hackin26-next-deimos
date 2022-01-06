@@ -45,6 +45,16 @@ import colors from 'Static/typography/colors';
 
 /* Styled Components */
 const StickyFooterWrapper = styled.div`
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	background-color: #fff;
+	z-index: 100;
+	border-top: 1px solid #e2e2e2;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	height: 6em;
 	.icon {
 		font-size: 10px;
 	}

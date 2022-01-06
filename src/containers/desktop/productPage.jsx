@@ -454,9 +454,6 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
-				<Conditional if={!safetyBannerDataFetched}>
-					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
-				</Conditional>
 				<ProductPageWrapper>
 					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 					<ProductWrapperTop>

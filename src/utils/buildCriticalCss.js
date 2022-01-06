@@ -11,9 +11,8 @@ const applyUncss = (
 	outputPath,
 	device,
 	downloadPath,
-	index,
 ) => {
-	const files = urls.map(url => {
+	const files = urls.map((url, index) => {
 		return fetch(url)
 			.then(data => data.text())
 			.then(response => {
@@ -62,8 +61,8 @@ const applyUncss = (
 				)}/${device}/${index}.html`;
 			});
 	});
-	Promise.all(files).then(file => {
-		uncss(file, options, (error, output) => {
+	Promise.all(files).then(allFileReferences => {
+		uncss(allFileReferences, options, (error, output) => {
 			if (
 				!fs.existsSync(
 					path.resolve('.') +
@@ -82,7 +81,7 @@ const applyUncss = (
 	});
 };
 const main = () => {
-	criticalCSSConfig.urls.map((url, index) => {
+	criticalCSSConfig.urls.map(url => {
 		applyUncss(
 			url.paths,
 			criticalCSSConfig.mobileConfig,
@@ -90,7 +89,6 @@ const main = () => {
 			url.outputPath.mobile,
 			'MOBILE',
 			criticalCSSConfig.htmlDownloadsPath,
-			index,
 		);
 		applyUncss(
 			url.paths,
@@ -99,7 +97,6 @@ const main = () => {
 			url.outputPath.desktop,
 			'DESKTOP',
 			criticalCSSConfig.htmlDownloadsPath,
-			index,
 		);
 	});
 };

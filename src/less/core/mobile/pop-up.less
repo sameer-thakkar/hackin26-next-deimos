@@ -16,14 +16,12 @@
 	bottom: 0;
 	z-index: 999;
 	visibility: hidden;
-	animation: 200ms parent-hide;
-	animation-fill-mode: forwards;
+	transition: visibility 0.2s;
 	&.core-popup-show {
 		visibility: visible;
-		animation: none;
 	}
 
-	.top-notch{
+	.top-notch {
 		width: 3.2em;
 		height: 0.4em;
 		background: @gray-f0;
