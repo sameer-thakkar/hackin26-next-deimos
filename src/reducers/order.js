@@ -26,7 +26,7 @@ export const orderList = (state = {}, action) => {
 			const { orderList } = action.payload;
 			return {
 				...state,
-				orderList,
+				...(orderList || {}),
 			};
 		default:
 			return state;
