@@ -264,7 +264,9 @@ const BookingSummaryContainer = styled.div`
 	padding: 0 2.4rem;
 
 	.info-item-wrapper {
-		margin-top: 1.6rem;
+		:not(.service-fee-tooltip) {
+			margin-top: 1.6rem;
+		}
 
 		.info-item {
 			display: grid;

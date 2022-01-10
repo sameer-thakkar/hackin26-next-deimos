@@ -852,7 +852,7 @@ class CustomFields extends React.Component {
 					direction='col'
 					tailwind='w-full pt-4'
 				>
-					<ContainerItem tailwind='w-full h-2'>
+					<ContainerItem tailwind='w-full h-2 mt-1.5'>
 						<TextBlock
 							size='2'
 							weight='bold'

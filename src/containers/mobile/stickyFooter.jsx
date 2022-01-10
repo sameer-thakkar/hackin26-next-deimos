@@ -1,6 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
@@ -150,9 +150,8 @@ class StickyFooterElements extends React.Component {
 	getClickUrl = pageType => {
 		const { currentCityCode, paramLang, citiesMap } = this.props;
 		if (currentCityCode && pageType === 'city') {
-			return citiesMap?.[currentCityCode]?.urlSlugs?.paramLang
-				? paramLang.toUpperCase()
-				: 'EN';
+			const urlSlugs = citiesMap?.[currentCityCode]?.urlSlugs;
+			return urlSlugs?.[paramLang] || urlSlugs?.['EN'];
 		}
 		if (pageType === 'categories') {
 			return `${paramLang ? `/${paramLang}` : ''}/${pageType}/${
@@ -160,27 +159,6 @@ class StickyFooterElements extends React.Component {
 			}`;
 		}
 		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
-	};
-
-	getClickUrlHref = pageType => {
-		const { currentCityCode, paramLang, citiesMap } = this.props;
-		if (currentCityCode && pageType === 'city') {
-			const cityDisplayName = getCityDisplayName(
-				citiesMap,
-				currentCityCode,
-			);
-			return `${
-				paramLang ? '/[lang]' : ''
-			}/${pageType}/[city]?city=${getWebPathString(
-				cityDisplayName,
-			)}&lang=${paramLang ? paramLang : 'en'}`;
-		}
-		if (pageType === 'categories') {
-			return `${paramLang ? '/[lang]' : ''}/${pageType}/${
-				currentCityCode ? '[city]' : ''
-			}`;
-		}
-		return `${paramLang ? `/[lang]/${pageType}` : `/${pageType}`}`;
 	};
 
 	handleSearchTabClick = e => {
@@ -266,10 +244,7 @@ class StickyFooterElements extends React.Component {
 					ref={this.stickyFooterNode}
 				>
 					<Link
-						as={this.getClickUrl(currentCityCode ? 'city' : '')}
-						href={this.getClickUrlHref(
-							currentCityCode ? 'city' : '',
-						)}
+						href={this.getClickUrl(currentCityCode ? 'city' : '')}
 					>
 						<a
 							className={'tile feed-tab'}
@@ -285,29 +260,23 @@ class StickyFooterElements extends React.Component {
 							</div>
 						</a>
 					</Link>
-					<Link
-						prefetch={false}
-						as={this.getClickUrl('categories')}
-						href={this.getClickUrlHref('categories')}
+					<div
+						className={'tile categories-tab'}
+						onClick={e => {
+							this.switchActiveTab(e);
+							Router.push(this.getClickUrl('categories'));
+						}}
 					>
-						<a
-							className={'tile categories-tab'}
-							onClick={this.switchActiveTab}
-						>
-							<div className='icon'>
-								<CollectionsGridSvg />
-							</div>
-							<div className='footer-element-text'>
-								<LSpan className={'text'}>
-									{strings.STICKY_FOOTER.HEADING.CATEGORIES}
-								</LSpan>
-							</div>
-						</a>
-					</Link>
-					<Link
-						as={this.getClickUrl('search')}
-						href={this.getClickUrlHref('search')}
-					>
+						<div className='icon'>
+							<CollectionsGridSvg />
+						</div>
+						<div className='footer-element-text'>
+							<LSpan className={'text'}>
+								{strings.STICKY_FOOTER.HEADING.CATEGORIES}
+							</LSpan>
+						</div>
+					</div>
+					<Link href={this.getClickUrl('search')}>
 						<a
 							className={'tile search-tab'}
 							onClick={this.handleSearchTabClick}

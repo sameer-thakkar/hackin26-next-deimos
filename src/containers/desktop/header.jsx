@@ -1,5 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
+import Router from 'next/router';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled, { keyframes } from 'styled-components';
@@ -87,7 +89,6 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import dynamic from 'next/dynamic';
 
 const OverflowAnimation = keyframes`
 	0% {
@@ -696,12 +697,14 @@ class HeaderElements extends React.Component {
 			</HoverLink>
 		);
 		const bestSellers = (
-			<Link
+			<div
 				href={`${this.props.paramLang ? '/[lang]' : ''}/tours/[city]`}
-				as={this.getProductClickUrl()}
+				onClick={() => {
+					Router.push(this.getProductClickUrl());
+				}}
 				key='best-sellers'
 			>
-				<a
+				<div
 					className={`header-element-wrapper ${
 						currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
 					}`}
@@ -711,8 +714,8 @@ class HeaderElements extends React.Component {
 							{strings.HD_BEST_SELLERS}
 						</StyledSpan>
 					</div>
-				</a>
-			</Link>
+				</div>
+			</div>
 		);
 
 		const topThreeCollections = this.getTopCollectionsLink();
