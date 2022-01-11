@@ -14,7 +14,6 @@ const DropdownWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	margin-right: 1.2rem;
 	position: relative;
 
 	.dropdown-item {
@@ -123,7 +122,7 @@ const SelectionDropdown = ({
 	options,
 	onChange,
 	forceValidate,
-	sendPaymentOptionSelectionEvent,
+	onDropdownOpen,
 }) => {
 	const [isOpen, toggleDropdown] = React.useState(false);
 	const dropdown = React.useRef(null);
@@ -175,8 +174,8 @@ const SelectionDropdown = ({
 				className='selection-wrapper dropdown-item'
 				onClick={() => {
 					toggleDropdown(!isOpen);
-					if (!isOpen && sendPaymentOptionSelectionEvent) {
-						sendPaymentOptionSelectionEvent();
+					if (!isOpen && onDropdownOpen) {
+						onDropdownOpen();
 					}
 				}}
 			>

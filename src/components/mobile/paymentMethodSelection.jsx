@@ -13,6 +13,7 @@ import SelectionModal from 'Components/mobile/selectionModal';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import SelectionDropdown from 'Components/common/selectionDropdown';
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -22,15 +23,8 @@ const PaymentMethodSelection = ({
 	forceValidate,
 	customFieldValues,
 	toggleBookButton,
+	sendPaymentOptionSelectionEvent,
 }) => {
-	const paymentOptions = getPaymentOptions(paymentMethodsInfo)?.map(
-		({ value, label, Icon }) => ({
-			selectionCode: value,
-			selectionText: label,
-			Icon,
-		}),
-	);
-
 	const customFields = paymentMethodsInfo.find(
 		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
@@ -86,7 +80,7 @@ const PaymentMethodSelection = ({
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 			<ContainerItem tailwind='relative mt-1'>
-				<SelectionModal
+				<SelectionDropdown
 					className='payment-method-selection'
 					selectedValue={selectedPaymentMethod}
 					selectedLabel={getPaymentMethodDisplayName(
@@ -95,10 +89,9 @@ const PaymentMethodSelection = ({
 					)}
 					SelectedIcon={PAYMENT_METHOD_ICONS[selectedPaymentMethod]}
 					onChange={onChange}
-					options={paymentOptions}
+					options={getPaymentOptions(paymentMethodsInfo)}
 					forceValidate={forceValidate}
-					toggleBookButton={toggleBookButton}
-					heading={strings.CPPD_PAY_SECURE}
+					onDropdownOpen={sendPaymentOptionSelectionEvent}
 				/>
 			</ContainerItem>
 			<ContainerItem tailwind='mt-1'>

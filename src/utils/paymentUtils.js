@@ -105,6 +105,13 @@ export const isValidCardNo = cardNo => {
 	return cardValidator.number(cardNo).isValid;
 };
 
+/**
+ * @see https://github.com/braintree/card-validator#credit-card-validator--
+ */
+export const isCardNumberPotentiallyValid = cardNo => {
+	return cardValidator.number(cardNo).isPotentiallyValid;
+};
+
 export const confirmPayment = (secureId, sessionId, status) => {
 	const requestData = getPatchRequest({ sessionId });
 	return fetch(

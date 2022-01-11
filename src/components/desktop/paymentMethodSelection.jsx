@@ -7,7 +7,7 @@ import {
 	getPaymentOptions,
 } from 'Utils/paymentUtils';
 import { strings } from 'Constants/strings';
-import SelectionDropdown from 'Components/desktop/selectionDropdown';
+import SelectionDropdown from 'Components/common/selectionDropdown';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
 import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
@@ -73,9 +73,7 @@ const PaymentMethodSelection = ({
 							onChange={onFieldValueChange}
 							options={options}
 							forceValidate={forceValidate}
-							sendPaymentOptionSelectionEvent={
-								sendPaymentOptionSelectionEvent
-							}
+							onDropdownOpen={sendPaymentOptionSelectionEvent}
 						/>
 					</ContainerItem>
 				</Container>
@@ -111,7 +109,7 @@ const PaymentMethodSelection = ({
 						}
 					/>
 				</ContainerItem>
-				<ContainerItem width='1/2' tailwind='pl-1.5 items-center'>
+				<ContainerItem width='1/2' tailwind='pl-1.5 ml-1 items-center'>
 					<AcceptedPaymentMethods />
 				</ContainerItem>
 			</Container>

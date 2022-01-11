@@ -10,6 +10,8 @@ import {
 	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
 import { getTourCountryCode } from 'Utils/productUtils';
+import { isCardNumberPotentiallyValid } from 'Utils/paymentUtils';
+import { strings } from 'Constants/strings';
 
 export default class PaymentCardComponent extends React.Component {
 	static propTypes = {
@@ -107,21 +109,30 @@ export default class PaymentCardComponent extends React.Component {
 
 	handleCardNumberChange = value => {
 		const { onCardNumberChange } = this.props;
+
 		if (
 			value === '' ||
 			checkCardDetail(normalizeCardNumber(value), 1, 16, null, null)
 		) {
 			const currentCardNumberText = this.getCardNumberText();
+
 			let newValue = value;
 			if (`${value}-` === currentCardNumberText) {
 				// if user pressed backspace when text is xxxx-
 				newValue = value.slice(0, value.length - 1);
 			}
 			const normalizedNewValue = normalizeCardNumber(newValue);
+
 			if (
 				normalizeCardNumber(currentCardNumberText) !==
 				normalizedNewValue
 			) {
+				this.cardError = !isCardNumberPotentiallyValid(
+					normalizedNewValue,
+				)
+					? strings.CPUD_ENTER_VALID_CARD
+					: null;
+
 				onCardNumberChange(normalizedNewValue);
 			}
 			this.setPaymentCardIcon(normalizedNewValue);

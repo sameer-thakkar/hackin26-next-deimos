@@ -506,6 +506,9 @@ export class ProductMainCheckout extends React.Component {
 						customFieldValues={customPaymentFieldValues}
 						forceValidate={forceValidate}
 						toggleBookButton={this.toggleBookButton}
+						sendPaymentOptionSelectionEvent={
+							this.sendPaymentOptionSelectionEvent
+						}
 					/>
 				</Conditional>
 				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>

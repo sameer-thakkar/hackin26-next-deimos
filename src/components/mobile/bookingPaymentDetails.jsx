@@ -149,44 +149,6 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		return (
 			<>
 				<Container tailwind='mt-4' direction='col'>
-					<ContainerItem
-						tailwind={this.cardHolderError ? 'mb-6' : 'mb-3'}
-					>
-						<FormElement
-							size='full'
-							title={strings.PMP_HOLDER_NAME.title}
-							error={this.cardHolderError}
-							noSubtitle
-						>
-							<Container tailwind='w-full' direction='col'>
-								<ContainerItem>
-									<Input
-										className={
-											this.cardHolderError
-												? 'input-error'
-												: ''
-										}
-										size='full'
-										id='credit-card-name'
-										handleChange={
-											this.onCardHolderNameChange
-										}
-										value={cardHolderName}
-										placeholder={cardHolderName}
-										handleBlur={this.validateCardHolderName}
-										tailwind={`fs-block ${
-											this.cardHolderError
-												? 'border-rhapsody'
-												: ''
-										}`}
-										autoComplete='cc-name'
-										noSubtitle
-									/>
-								</ContainerItem>
-							</Container>
-						</FormElement>
-					</ContainerItem>
-
 					<ContainerItem tailwind={this.cardError ? 'mb-6' : 'mb-3'}>
 						<FormElement
 							size='full'
@@ -207,7 +169,9 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 								maxLength={19}
 								icon={this.icon}
 								tailwind={`fs-block ${
-									this.cardError ? 'border-rhapsody' : ''
+									this.cardError
+										? 'border-rhapsody focus:border-rhapsody'
+										: ''
 								}`}
 								autoComplete='cc-number'
 							/>
@@ -217,8 +181,8 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 					<ContainerItem
 						tailwind={
 							this.cardExpiryError || this.cardCVVError
-								? 'mb-7.5'
-								: 'mb-3'
+								? 'mb-5'
+								: 'mb-1.5'
 						}
 					>
 						<Container
@@ -295,6 +259,44 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 								</FormElement>
 							</ContainerItem>
 						</Container>
+					</ContainerItem>
+
+					<ContainerItem
+						tailwind={this.cardHolderError ? 'mb-6' : 'mb-3'}
+					>
+						<FormElement
+							size='full'
+							title={strings.PMP_HOLDER_NAME.title}
+							error={this.cardHolderError}
+							noSubtitle
+						>
+							<Container tailwind='w-full' direction='col'>
+								<ContainerItem>
+									<Input
+										className={
+											this.cardHolderError
+												? 'input-error'
+												: ''
+										}
+										size='full'
+										id='credit-card-name'
+										handleChange={
+											this.onCardHolderNameChange
+										}
+										value={cardHolderName}
+										placeholder={cardHolderName}
+										handleBlur={this.validateCardHolderName}
+										tailwind={`fs-block ${
+											this.cardHolderError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										autoComplete='cc-name'
+										noSubtitle
+									/>
+								</ContainerItem>
+							</Container>
+						</FormElement>
 					</ContainerItem>
 
 					<ContainerItem>
