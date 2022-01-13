@@ -239,7 +239,8 @@ const SelectScreen = ({
 		if (
 			!(
 				isSingleDateProduct(inventoryStructure) ||
-				isSingleTourProduct(inventoryStructure)
+				isSingleTourProduct(inventoryStructure) ||
+				isSingleTimeProduct(inventoryStructure)
 			)
 		)
 			clearTimeSelection({ id, time: null });
