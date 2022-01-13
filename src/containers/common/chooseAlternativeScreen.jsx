@@ -341,6 +341,7 @@ export const mapDispatchToProps = {
 	fetchItineraryDetails,
 	confirmAlternateSlot,
 };
+
 const ChooseAlternativeScreen = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(ChooseAlternativePage),
 );

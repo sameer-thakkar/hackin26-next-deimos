@@ -69,13 +69,6 @@ const hydrateNonComboApplicationState = ({
 		totalCashback: cashbackProduct,
 	};
 	let selectionMap = {};
-	let selectedVariantId;
-	if (bookingId) {
-		const selectedBooking = bookings.find(
-			({ id }) => Number(id) === Number(bookingId),
-		);
-		selectedVariantId = selectedBooking?.variantId;
-	}
 	let groupSize = 0;
 	const groupData = guestNumbers.find(item => item.type === 'GROUP');
 	if (guestNumbers) {
@@ -89,6 +82,15 @@ const hydrateNonComboApplicationState = ({
 		}
 	}
 	const people = { selectionMap, groupSize };
+	let selectedVariantId;
+	let paxSelections;
+	if (bookingId) {
+		const selectedBooking = bookings.find(
+			({ id }) => Number(id) === Number(bookingId),
+		);
+		selectedVariantId = selectedBooking?.variantId;
+		paxSelections = groupSize ? { GROUP: groupSize } : selectionMap;
+	}
 
 	let seatMapInfo = [];
 	if (isSeatmap) {
@@ -137,6 +139,7 @@ const hydrateNonComboApplicationState = ({
 				lang,
 				inventoryDateLimit: false,
 				variantId: selectedVariantId,
+				paxSelections,
 			}),
 		),
 		dispatch(fetchCities()),

@@ -24,6 +24,7 @@ export const fetchPricing = ({
 	req,
 	inventoryDateLimit = false,
 	variantId,
+	paxSelections,
 }) => (dispatch, getState) => {
 	dispatch(requestPricing(productId));
 	const currentCurrencyCode = getCurrentCurrency(getState());
@@ -39,9 +40,12 @@ export const fetchPricing = ({
 			? `&for-days=${INITIAL_INVENTORY_DATE_RANGE}`
 			: '';
 	const variantIdParam = variantId ? `&variantId=${variantId}` : '';
+	const paxSelectionsParam = paxSelections
+		? `&paxSelections=${JSON.stringify(paxSelections)}`
+		: '';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v6/tour-groups/${productId}/inventories?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}${variantIdParam}`;
+	})}/api/v6/tour-groups/${productId}/inventories?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())
