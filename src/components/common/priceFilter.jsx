@@ -72,7 +72,7 @@ class PriceFilter extends React.Component {
 			});
 	}
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		const minChanged = nextProps.min !== this.props.min;
 		const maxChanged = nextProps.max !== this.props.max;
 		const startChanged = nextProps.start !== this.props.start;
@@ -86,10 +86,12 @@ class PriceFilter extends React.Component {
 	}
 
 	onSliderChange = value => {
-		this.setState({
-			start: value.min,
-			end: value.max,
-		});
+		if (value.max <= this.props.max) {
+			this.setState({
+				start: value.min,
+				end: value.max,
+			});
+		}
 	};
 
 	onSliderChangeComplete = range => {
