@@ -1073,6 +1073,11 @@ export const HELP_PAGE = {
 					SRC:
 						'https://headout.kb.help/1-booking-details/reduced-price-tickets/',
 				},
+				{
+					NAME: 'Delay in ticket confirmation',
+					SRC:
+						'https://headout.kb.help/delay-in-ticket-confirmation/',
+				},
 			],
 		},
 		{
