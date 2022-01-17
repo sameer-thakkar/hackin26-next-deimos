@@ -35,6 +35,11 @@ app.prepare().then(() => {
 		);
 	});
 
+	// Headout Mobile Apps
+	server.get('/app', (req, res) => {
+		res.redirect(302, 'https://headout.app.link/32Zz99pJMmb');
+	});
+
 	// Embed Redirects
 	server.get('/privacy-policy/', (req, res, next) => {
 		if (

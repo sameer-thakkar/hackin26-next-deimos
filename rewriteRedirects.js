@@ -90,6 +90,8 @@ const internalRewrites = [
 	},
 ];
 
+// Add in server.js too
+// Remember the trailing slash, otherwise it won't work and go to the homepage
 const externalRewrites = [
 	{
 		source: '/covid-travel-restrictions/',
@@ -119,6 +121,10 @@ const externalRewrites = [
 	{
 		source: '/partner/:slug(/)?',
 		destination: 'https://affiliate-tools.netlify.app/:slug',
+	},
+	{
+		source: '/app/',
+		destination: 'https://headout.app.link/32Zz99pJMmb',
 	},
 ];
 
