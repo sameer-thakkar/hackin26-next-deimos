@@ -1586,34 +1586,6 @@ export const ES = {
 		EU_PREFIX: 'Atención: ',
 		IT_PREFIX: 'Importante : ',
 		DESCRIPTION_CTA: 'Más información.',
-		IT_DESCRIPTION: {
-			TEXT:
-				'A partir del 6 de agosto de 2021, todos los visitantes mayores de 11 años deben presentar un pase verde o un certificado COVID de la UE.',
-		},
-		EU_DESCRIPTION: {
-			TEXT:
-				'A partir del 21 de julio de 2021, todos los visitantes mayores de 12 años deben presentar un certificado COVID de la UE.',
-		},
-		AU_DESCRIPTION: {
-			TEXT:
-				'Los visitantes mayores de 16 años deben presentar una prueba de vacunación contra el COVID-19 o una exención médica.',
-		},
-		SG_DESCRIPTION: {
-			TEXT:
-				'A partir del 22 de noviembre de 2021, solo podrán entrar personas totalmente vacunadas en grupos de 5. Los niños de 12 años o menos no están sujetos a ningún estado de vacunación, pero se contarán en el grupo de 5. Antes de entrar, el operador te pedirá que presentes una prueba del estado de vacunación, un resultado negativo reciente de la prueba COVID-19 y/o cualquier documentación de recuperación.',
-		},
-		NL_DESCRIPTION: {
-			TEXT:
-				'Los visitantes mayores de 13 años deben presentar un certificado COVID (digital o impreso) que demuestre que han sido vacunados, o bien una prueba con un resultado negativo o prueba de recuperación reciente de COVID-19. Es obligatorio llevar una mascarilla facial.',
-		},
-		BERLIN_DESCRIPTION: {
-			TEXT:
-				'Se aplican las normas "2G": solo se permitirá el acceso a los visitantes totalmente vacunados y a los visitantes con prueba de recuperación de la enfermedad. Las personas menores de 18 años o las que no puedan vacunarse por razones médicas deberán presentar a la entrada un resultado negativo de la prueba COVID. En el caso de las personas que no puedan vacunarse por motivos médicos, deberán también presentar a la entrada un certificado médico que demuestre su imposibilidad de vacunarse.',
-		},
-		AT_DESCRIPTION: {
-			TEXT:
-				'Se aplican las normas ""2G"": el acceso al alojamiento, a las instituciones culturales y a los restaurantes/bares, entre otros, solo es posible con una prueba de vacunación completa o prueba de recuperación de la enfermedad. Una prueba COVID-19 negativa ya no es suficiente.',
-		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout ha lanzado la campaña ',
 			MID: 'Experiencias Seguras',

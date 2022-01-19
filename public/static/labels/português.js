@@ -1546,34 +1546,6 @@ export const PT = {
 		EU_PREFIX: 'Atenção: ',
 		IT_PREFIX: 'Atenção: ',
 		DESCRIPTION_CTA: 'Saiba mais.',
-		IT_DESCRIPTION: {
-			TEXT:
-				'A partir de 6 de agosto de 2021, todos os visitantes com 11 anos ou mais devem apresentar um Passe Verde ou um Certificado de COVID da UE.',
-		},
-		EU_DESCRIPTION: {
-			TEXT:
-				'A partir de 21 de julho de 2021, todos os visitantes a partir de 12 anos de idade devem apresentar um Certificado de COVID da UE.',
-		},
-		AU_DESCRIPTION: {
-			TEXT:
-				'Visitantes com idade igual ou superior a 16 anos devem apresentar prova de vacinação da COVID-19 ou isenção médica.',
-		},
-		SG_DESCRIPTION: {
-			TEXT:
-				'Seit dem 22. November 2021 können nur vollständig geimpfte Personen in Gruppen von 5 Personen eintreten. Für Kinder unter 12 Jahren ist kein Impfstatus erforderlich, sie werden jedoch in der 5er-Gruppe mitgezählt. Der Veranstalter verlangt vor dem Einlass einen Impf- oder Genesungsnachweis oder ein aktuelles negatives COVID-19-Testergebnis.',
-		},
-		NL_DESCRIPTION: {
-			TEXT:
-				'Visitantes com 13 anos ou mais devem ter (cópia digital ou impressa de) um Certificado COVID que confirme a vacinação, resultado negativo do teste, ou documento que comprove a recuperação da COVID-19. O uso de uma máscara facial é obrigatório.',
-		},
-		BERLIN_DESCRIPTION: {
-			TEXT:
-				'As normas 2G se aplicam: somente visitantes totalmente vacinados e recuperados com prova do mesmo terão acesso. Visitantes menores de 18 anos ou aqueles que não podem ser vacinados por razões médicas devem apresentar um resultado negativo de teste COVID na entrada. Aqueles que não podem ser vacinados por razões médicas também devem comprovar sua impossibilidade de serem vacinados por meio de um certificado médico na entrada.',
-		},
-		AT_DESCRIPTION: {
-			TEXT:
-				'As normas 2G se aplicam: o acesso a acomodações, instituições culturais e restaurantes/bares, entre outros, só é possível com prova de vacinação total ou de infecção nos últimos 6 meses. Um teste Covid-19 negativo não é mais suficiente.',
-		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout apresenta ',
 			MID: 'Experiências Seguras',

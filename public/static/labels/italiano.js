@@ -1450,34 +1450,6 @@ export const IT = {
 		EU_PREFIX: 'Nota bene: ',
 		IT_PREFIX: 'Avviso : ',
 		DESCRIPTION_CTA: 'Per saperne di più.',
-		IT_DESCRIPTION: {
-			TEXT:
-				'Dal 6 agosto 2021, tutti i visitatori dagli 11 anni in su dovranno presentare un Green Pass o un certificato EU COVID.',
-		},
-		EU_DESCRIPTION: {
-			TEXT:
-				'Dal 21 luglio 2021 tutti i visitatori dai 12 anni in su devono presentare un certificato EU COVID.',
-		},
-		AU_DESCRIPTION: {
-			TEXT:
-				"I visitatori dai 16 anni in su devono mostrare una prova di avvenuta vaccinazione COVID-19 o un'esenzione medica.",
-		},
-		SG_DESCRIPTION: {
-			TEXT:
-				"Dal 22 novembre 2021, solo le persone completamente vaccinate possono entrare in gruppi di 5. I bambini di età pari o inferiore ai 12 anni non sono soggetti ad alcun obbligo di vaccinazione, ma saranno contati nel gruppo di 5. L'operatore richiederà di mostrare prima di entrare la prova dello stato di vaccinazione, un risultato negativo recente del test COVID-19 e/o qualsiasi documentazione che certifica l'avvenuta guarigione.",
-		},
-		NL_DESCRIPTION: {
-			TEXT:
-				"I visitatori dai 13 anni in su devono presentarsi con un certificato COVID (copia digitale o stampata) che dimostri l'avvenuta vaccinazione oppure un risultato negativo del test antigenico o un documento che certifichi l'avvenuta guarigione da COVID-19. Indossare una maschera facciale è obbligatorio.",
-		},
-		BERLIN_DESCRIPTION: {
-			TEXT:
-				"Si applica il regolamento 2G: potranno accedere solo gli ospiti completamente vaccinati o guariti e dotati di certificato comprovante lo stato di guarigione o avvenuta vaccinazione. Gli ospiti sotto i 18 anni o coloro che non possono essere vaccinati per motivi medici devono presentare all'ingresso un risultato negativo del test per COVID. Coloro che non possono essere vaccinati per ragioni mediche devono dimostrare all'ingresso la loro impossibilità di essere vaccinati per mezzo di un certificato medico.",
-		},
-		AT_DESCRIPTION: {
-			TEXT:
-				"Si applicano i regolamenti 2G: l'accesso agli alloggi, alle istituzioni culturali, ai ristoranti/bar e altri ritrovi pubblici è possibile solo se si esibisce la prova di completata vaccinazione o di guarigione da infezione pregressa. Mostrare un test Covid-19 dall'esito negativo non è più sufficiente.",
-		},
 		GENERAL_DESCRIPTION: {
 			START: "Headout ha inaugurato l'iniziativa ",
 			MID: 'Esperienze Sicure',
