@@ -13,7 +13,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
-	COUNTRY_CODES,
 	DEFAULT_SAFETY_TYPES,
 	SAFETY_BANNERS_TYPE,
 	SAFETY_DETAILS_IMAGES,
@@ -21,7 +20,6 @@ import {
 
 /* Utilities */
 import {
-	getCurrentCountryCode,
 	getHost,
 	getItineraryProductId,
 	getProduct,
@@ -256,7 +254,7 @@ class SafetyDetailsModal extends Component {
 		);
 
 	render() {
-		const { modalStatus, product, bannerType, countryCode } = this.props;
+		const { modalStatus, product, bannerType } = this.props;
 		const isMobile = !PlatformUtils.isDesktop();
 		const isExperiencePageBanner =
 			bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE;
@@ -298,26 +296,7 @@ class SafetyDetailsModal extends Component {
 							<Conditional if={isMobile}>
 								<Divider />
 							</Conditional>
-							<Conditional
-								if={countryCode === COUNTRY_CODES.FR.ISO2}
-							>
-								<AttentionStrip>
-									{
-										strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-											.TEXT
-									}
-								</AttentionStrip>
-							</Conditional>
-							<Conditional
-								if={countryCode === COUNTRY_CODES.IT.ISO2}
-							>
-								<AttentionStrip>
-									{
-										strings.SAFE_EXPERIENCE.IT_DESCRIPTION
-											.TEXT
-									}
-								</AttentionStrip>
-							</Conditional>
+
 							<SubHeading
 								className='info-sub-heading'
 								isMobile={isMobile}
@@ -386,7 +365,6 @@ const mapStateToProps = (state, ownProps) => ({
 			getItineraryProductId(state, ownProps.router.query.piid),
 	),
 	bannerType: getSafetyDetailsModalType(state),
-	countryCode: getCurrentCountryCode(state),
 });
 
 const mapDispatchToProps = {
