@@ -266,14 +266,16 @@ class BookingFlowData extends React.Component {
 
 	render() {
 		const { isDataLoaded } = this.state;
-		const { children, id } = this.props;
+		const { children, id, location } = this.props;
 		if (!isDataLoaded) return <PageLoader />;
 		return PlatformUtils.isDesktop() ? (
 			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
 				{this.getMobileBookingFlowHeader()}
-				<CartValueBasedDiscountBanner id={id} />
+				{getCurrentBookingStage(location) === 'checkout' && (
+					<CartValueBasedDiscountBanner id={id} />
+				)}
 				{children}
 			</div>
 		);

@@ -114,10 +114,6 @@ const {
 } = GROWTH_EXPERIMENT_3;
 
 export const CartValueBasedDiscountBannerBasic = ({ id }) => {
-	/**
-	 * A banner viewed cookie is required only to make sure that the tracking event does not fire multiple times
-	 * going from select page to checkout on mweb
-	 */
 	const isBannerViewed = Boolean(
 		Cookies.get(`${BANNER_VIEWED_COOKIE_PREFIX}-${id}`),
 	);
