@@ -10,7 +10,10 @@ import {
 	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
 import { getTourCountryCode } from 'Utils/productUtils';
-import { isCardNumberPotentiallyValid } from 'Utils/paymentUtils';
+import {
+	isCardNumberPotentiallyValid,
+	isValidCardNo,
+} from 'Utils/paymentUtils';
 import { strings } from 'Constants/strings';
 
 export default class PaymentCardComponent extends React.Component {
@@ -134,6 +137,15 @@ export default class PaymentCardComponent extends React.Component {
 					: null;
 
 				onCardNumberChange(normalizedNewValue);
+			}
+
+			/**
+			 * Instantly validate on 16 digits
+			 */
+			if (normalizedNewValue.length === 16) {
+				this.cardError = !isValidCardNo(normalizedNewValue)
+					? strings.CPUD_ENTER_VALID_CARD
+					: null;
 			}
 			this.setPaymentCardIcon(normalizedNewValue);
 		}
