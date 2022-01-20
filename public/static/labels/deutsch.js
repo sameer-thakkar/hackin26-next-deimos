@@ -1925,4 +1925,8 @@ export const DE = {
 
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
+
+	// Growth experiment #3
+	GROWTH_EXP_3_BANNER_TEXT:
+		'Hier sind 5 % Rabatt für Sie, da Ihr Bestellwert {0} überschritten hat.',
 };

@@ -9,6 +9,9 @@ import {
 import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
 import { formatPrice } from './gen';
+import fetchWrapper from './fetchWrapper';
+import { getBaseUrl } from './urlUtils';
+import { log } from './logUtils';
 
 export const getAvailableDates = pricing => {
 	const inventoryList = pricing?.inventoryList;
@@ -285,3 +288,16 @@ export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
 	Object.values(invMap?.[tourId])?.every(invList => invList.length === 1);
 
 export const getClientCurrency = pricing => pricing?.currency?.code;
+
+export const getCurrencyToUSDConversionRate = async currencyCode => {
+	try {
+		const response = await fetchWrapper(
+			`${getBaseUrl()}/api/v1/currency/convert?from-currency=${currencyCode}&to-currency=USD`,
+		);
+		const data = await response.json();
+
+		return data.conversionRate;
+	} catch (error) {
+		log('Failed to get USD to currency conversion rate');
+	}
+};

@@ -1957,4 +1957,8 @@ export const PT = {
 
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
+
+	// Growth experiment #3
+	GROWTH_EXP_3_BANNER_TEXT:
+		'Oferecemos um desconto de 5% já que seu pedido foi superior a {0}.',
 };

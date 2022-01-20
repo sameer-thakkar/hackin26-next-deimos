@@ -2011,4 +2011,8 @@ export const ES = {
 
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
+
+	// Growth experiment #3
+	GROWTH_EXP_3_BANNER_TEXT:
+		'Aquí tienes un descuento del 5 % ya que tu pedido es superior a {0}.',
 };

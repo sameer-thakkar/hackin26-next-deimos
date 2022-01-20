@@ -12,7 +12,7 @@ const useABTesting = (
 	sandboxId,
 	noTrack = false,
 ) => {
-	const [variant, setVariant] = React.useState<boolean>(null);
+	const [variant, setVariant] = React.useState<string>(null);
 
 	useEffect(() => {
 		if (!shouldResolveVariant || !sandboxId) return;

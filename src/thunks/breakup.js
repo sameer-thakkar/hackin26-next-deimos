@@ -30,7 +30,8 @@ export const fetchBreakup = ({
 	const promoCode = booking?.promoObject?.promoCode;
 	const { selectedVariantId } = booking;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
-	dispatch(fetchingBreakup({ id, promoCode }));
+	const timestamp = new Date().getTime();
+	dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
@@ -66,6 +67,7 @@ export const fetchBreakup = ({
 					couponCode: promoCode,
 					json,
 					selectedVariantId,
+					timestamp,
 				}),
 			);
 		})
@@ -86,7 +88,9 @@ export const fetchBreakup = ({
 
 export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 	const promoCode = booking?.promoObject?.promoCode;
-	dispatch(fetchingBreakup({ id, promoCode }));
+	const timestamp = new Date().getTime();
+
+	dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 	const { selectedVariantId } = booking;
 	const bookingDetails = getSeatmapBookingDetails({
 		booking,
@@ -107,6 +111,7 @@ export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 					couponCode: promoCode,
 					json,
 					selectedVariantId,
+					timestamp,
 				}),
 			);
 		})

@@ -623,7 +623,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.FETCHING_BREAKUP: {
-			const { id, promoCode } = action;
+			const { id, promoCode, timestamp } = action;
 			let booking = state?.[id];
 			if (booking) {
 				const promoObject = {
@@ -638,6 +638,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				booking = {
 					...booking,
 					fetchingBreakup: true,
+					breakupFetchTimestamp: timestamp,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -651,7 +652,9 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			const { id, couponCode, breakup, selectedVariantId } = action;
 			const { usingCoupon } = breakup;
 			let booking = state?.[id];
-			if (booking) {
+			const isLatestFetchData =
+				action.timestamp >= booking.breakupFetchTimestamp;
+			if (booking && isLatestFetchData) {
 				const { breakup: previousBreakup } = booking;
 				const promoObject = {
 					promoCode: couponCode,

@@ -666,9 +666,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			const originalPrice = originalProfilePersons.find(
 				profile => profile?.type === type,
 			)?.price;
-			const finalPrice = finalProfilePersons.find(
-				profile => profile?.type === type,
-			)?.price;
+
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
 					<BreakupLabel className='block bolder item-name'>
@@ -680,7 +678,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 					</BreakupLabel>
 					<BreakupValue className='block-inline-flex'>
 						<span className='block bold value'>
-							{formatPrice(finalPrice * number, currency)}
+							{formatPrice(originalPrice * number, currency)}
 						</span>
 					</BreakupValue>
 				</BreakupRow>

@@ -71,7 +71,9 @@ export const formatPrice = (
 	);
 
 	const leadingSymbol = showCurrencySymbolAfterAmount ? '' : localSymbol;
-	const trailingSymbol = showCurrencySymbolAfterAmount ? localSymbol : '';
+	const trailingSymbol = showCurrencySymbolAfterAmount
+		? ` ${localSymbol}`
+		: '';
 
 	return `${leadingSymbol}${space}${formatPriceValue(
 		price,
@@ -79,7 +81,7 @@ export const formatPrice = (
 		truncate,
 		truncateAfter,
 		lang,
-	)} ${trailingSymbol}`;
+	)}${trailingSymbol}`;
 };
 
 export const floorPrice = price => {

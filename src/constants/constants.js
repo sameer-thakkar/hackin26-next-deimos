@@ -1765,31 +1765,6 @@ export const BOOKING_API_FLOW_EVENTS = {
 	FAILURE: 'Booking API Failure',
 };
 
-export const SECONDS_IN_HOURS = 3600000;
-
-export const FAQ_POI_IDS = {
-	dubaiSafariPark: ['8843'],
-	vaticanAndSistine: [
-		'9379',
-		'9682',
-		'6732',
-		'6796',
-		'7969',
-		'3137',
-		'3241',
-		'8846',
-		'8847',
-	],
-	dubaiFrame: ['8541', '14089'],
-	burj: ['3022', '1864', '2700'],
-	img: ['4445', '6867'],
-	gardensByTheBay: ['7358'],
-	gardenGlow: ['7210'],
-	floralFantasy: ['13841'],
-	phillipIslandNaturePark: ['13942', '14496'],
-	interlakenTandemParagliding: ['13884'],
-};
-
 export const FILTER_VIEW_PAGE_TYPE = {
 	CATEGORY: 'Category Page',
 	SUB_CATEGORY: 'Sub Category Page',
@@ -1893,4 +1868,12 @@ export const APPLE_PAY = {
 	},
 	SUPPORTED_NETWORKS: ['visa', 'masterCard', 'amex', 'discover'],
 	MERCHANT_CAPABILITIES: ['supports3DS'],
+};
+
+// 🚧 Remove after growth experiment #3
+export const GROWTH_EXPERIMENT_3 = {
+	DISCOUNTABLE_CART_VALUE_USD: 100,
+	BANNER_CLOSED_COOKIE_PREFIX: 'closed-cart-value-discount-banner',
+	BANNER_VIEWED_COOKIE_PREFIX: 'viewed-cart-value-discount-banner',
+	COUPON_CODE: 'HIGHROLLER',
 };

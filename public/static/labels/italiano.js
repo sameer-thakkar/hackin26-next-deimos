@@ -1881,4 +1881,8 @@ export const IT = {
 
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
+
+	// Growth experiment #3
+	GROWTH_EXP_3_BANNER_TEXT:
+		'Ti offriamo uno sconto del 5% visto che il valore del tuo ordine ha superato i {0}.',
 };
