@@ -128,7 +128,7 @@ const TourDateListWrapper = styled.div`
 	}
 
 	.calendar-main-wrapper {
-		right: unset;
+		right: 6rem;
 	}
 
 	@media (max-width: 768px) {
