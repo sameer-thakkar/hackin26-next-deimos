@@ -1,14 +1,19 @@
 import PropTypes from 'prop-types';
 import React from 'react';
+import { useSelector } from 'react-redux';
 import { loadChat } from 'Utils/chatUtils';
 import { LIVE_CHAT_DELAY } from 'Constants/constants';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
 
 const LiveChat = ({ isBot, location }) => {
+	const isLiveChatDisabled = useSelector(
+		state => getDomainConfig(state)?.disableLiveChat,
+	);
 	React.useEffect(() => {
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
-		if (!isBot) {
+		if (!isBot && !isLiveChatDisabled) {
 			isHelpPage
 				? loadChat({
 						isDelayed: false,
@@ -21,7 +26,7 @@ const LiveChat = ({ isBot, location }) => {
 						});
 				  }, LIVE_CHAT_DELAY);
 		}
-	}, [isBot, location]);
+	}, [isBot, location, isLiveChatDisabled]);
 
 	return null;
 };
