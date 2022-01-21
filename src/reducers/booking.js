@@ -653,8 +653,11 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			const { usingCoupon } = breakup;
 			let booking = state?.[id];
 			const isLatestFetchData =
-				action.timestamp >= booking.breakupFetchTimestamp;
-			if (booking && isLatestFetchData) {
+				action.timestamp >= booking?.breakupFetchTimestamp;
+			if (booking) {
+				if (!isLatestFetchData) {
+					return state;
+				}
 				const { breakup: previousBreakup } = booking;
 				const promoObject = {
 					promoCode: couponCode,
@@ -681,7 +684,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					fetchingBreakup: false,
 				};
 			} else {
-				throw new Error('Booking object not set');
+				throw new Error(`Booking object not set`);
 			}
 			return {
 				...state,

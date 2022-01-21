@@ -161,11 +161,14 @@ export const CartValueBasedDiscountBannerBasic = ({ id }) => {
 	const cartValue = getCartValue(booking, pricing);
 	const cartValueInUSD = cartValue * currencyToUSDConversionRate || 0;
 
+	const isCartValueAboveThreshold =
+		cartValueInUSD >= DISCOUNTABLE_CART_VALUE_USD;
+
 	const abTestingVariant = useABTesting(
 		resolveABTestingVariant,
 		EXPERIMENT_NAMES.CART_VALUE_BASED_DISCOUNT_EXPERIMENT,
 		sandboxId,
-		isBannerViewed,
+		isBannerViewed, // notrack=isBannerViewed
 	);
 
 	/**
@@ -176,36 +179,70 @@ export const CartValueBasedDiscountBannerBasic = ({ id }) => {
 			return;
 		}
 
-		if (cartValueInUSD >= DISCOUNTABLE_CART_VALUE_USD) {
+		if (isCartValueAboveThreshold) {
 			setResolveABTestingVariant(true);
 		}
-	}, [cartValueInUSD, isBannerShownAndClosed, isBannerViewed]);
+	}, [isCartValueAboveThreshold, isBannerShownAndClosed, id]);
 
 	/**
-	 * Tracks banner view event
+	 * Effect to make sure "experiment viewed" event is only triggered once for a tgid, using a cookie
 	 */
 	useEffect(() => {
-		if (isBannerViewed) return;
-
-		if (abTestingVariant === VARIANTS.SHOW_CART_VALUE_DISCOUNT_BANNER) {
-			trackEvent({
-				eventName: 'Banner Viewed',
-				'Banner Type': 'Cart Value Experiment Banner',
-				'Tour Group ID': id,
-			});
+		if (
+			abTestingVariant === VARIANTS.SHOW_CART_VALUE_DISCOUNT_BANNER &&
+			!isBannerViewed
+		) {
 			Cookies.set(`${BANNER_VIEWED_COOKIE_PREFIX}-${id}`, 1, {});
 		}
 	}, [abTestingVariant, id, isBannerViewed]);
 
 	/**
+	 * Tracks banner view event
+	 */
+	useEffect(() => {
+		if (isBannerShownAndClosed) {
+			return;
+		}
+
+		if (abTestingVariant !== VARIANTS.SHOW_CART_VALUE_DISCOUNT_BANNER) {
+			return;
+		}
+
+		/**
+		 * This will trigger initially when cart value crosses $100 and on subsequent cart values going above $100
+		 */
+		if (isCartValueAboveThreshold) {
+			trackEvent({
+				eventName: 'Banner Viewed',
+				'Banner Type': 'Cart Value Experiment Banner',
+				'Tour Group ID': id,
+			});
+		} else {
+			trackEvent({
+				eventName: 'Banner Closed',
+				'Banner Type': 'Cart Value Experiment Banner',
+				'Tour Group ID': id,
+			});
+		}
+	}, [
+		abTestingVariant,
+		isCartValueAboveThreshold,
+		id,
+		isBannerShownAndClosed,
+	]);
+
+	/**
 	 * Applies coupon
 	 */
-
 	useEffect(() => {
 		if (
 			abTestingVariant !== VARIANTS.SHOW_CART_VALUE_DISCOUNT_BANNER ||
 			isBannerShownAndClosed
 		) {
+			return;
+		}
+
+		if (breakup?.usingCoupon) {
 			return;
 		}
 
@@ -223,6 +260,7 @@ export const CartValueBasedDiscountBannerBasic = ({ id }) => {
 		dispatch,
 		id,
 		isBannerShownAndClosed,
+		breakup?.usingCoupon,
 	]);
 
 	if (isBannerShownAndClosed) return null;
