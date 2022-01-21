@@ -639,6 +639,7 @@ class AppElements extends App {
 				<Conditional if={typeof window !== 'undefined'}>
 					<HeadoutSessionIdSetterComponent />
 				</Conditional>
+				<div id='modal-root' />
 			</Provider>
 		);
 	}

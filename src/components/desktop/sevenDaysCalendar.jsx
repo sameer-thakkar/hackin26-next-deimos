@@ -14,33 +14,22 @@ import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
 
 /* Components, Assets */
-import Modal from 'Components/common/modal';
+import Modal from 'Components/common/modalRevamped';
 import DateBig from 'Components/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import CalendarLoader from 'Components/common/calendarLoader';
+import DummyCalendar from 'Components/desktop/dummyCalendar';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { SEVEN_DAY_CAL_CONSTS } from 'Constants/constants';
+import { CALENDAR_CONSTS } from 'Constants/constants';
 
-const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL_CONSTS;
+const { SEVEN_DAY_CAL } = CALENDAR_CONSTS;
+const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL;
 
-const ModalWrapper = styled.div`
-	.calendar-modal-container {
-		align-items: flex-start;
-	}
-
-	.calendar-content-wrapper {
-		min-width: auto;
-		min-height: auto;
-		box-shadow: none;
-		background: none;
-		margin-top: 16.8rem;
-	}
-`;
+const ModalWrapper = styled.div``;
 
 const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
@@ -329,7 +318,15 @@ const SevenDaysCalendar = ({
 		sendCalendarOpenedEvent(id, type);
 	}, [id, sendCalendarOpenedEvent, type]);
 
-	if (!firstColIndexs) return <CalendarLoader wrapperClass={wrapperClass} />;
+	if (!firstColIndexs)
+		return (
+			<DummyCalendar
+				selfRef={selfRef}
+				type={type}
+				inventoryListsMap={inventoryListsMap}
+				wrapperClass={wrapperClass}
+			/>
+		);
 
 	const monthsLength = [...inventoryListsMap.keys()].length;
 	return (

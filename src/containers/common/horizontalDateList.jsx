@@ -28,7 +28,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { flatten, formatPrice } from 'Utils/gen';
+import { flatten, formatPrice, toFixedWithPrecision } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Actions */
@@ -42,7 +42,7 @@ import {
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
-	HORIZONTAL_DATE_LIST_CONSTS,
+	CALENDAR_CONSTS,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 
@@ -52,8 +52,6 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-
-const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;
@@ -236,10 +234,13 @@ const DateListWrapper = styled.div`
 	}
 `;
 
+const { HORIZONTAL_DATE_LIST } = CALENDAR_CONSTS;
 const {
 	SHOW_MAX_DATES_DESKTOP,
 	SHOW_MAX_DATES_MWEB,
-} = HORIZONTAL_DATE_LIST_CONSTS;
+	PRICE_ROUND_UP_THRESHOLD,
+} = HORIZONTAL_DATE_LIST;
+const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 class HorizontalDateList extends React.PureComponent {
 	static getDateStrFromMomentDate(date) {
@@ -455,6 +456,15 @@ class HorizontalDateList extends React.PureComponent {
 			if (priceTag) {
 				const { price, currency: priceTagCurrency } = priceTag;
 				priceAsString = formatPrice(price, priceTagCurrency, true);
+
+				// Round up the price when length is more than 6
+				if (priceAsString.length > PRICE_ROUND_UP_THRESHOLD) {
+					priceAsString = formatPrice(
+						toFixedWithPrecision(price, 0),
+						priceTagCurrency,
+						true,
+					);
+				}
 			}
 			dateBlocks.push(
 				<TourDateButton

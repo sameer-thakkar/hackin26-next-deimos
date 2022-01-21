@@ -1835,28 +1835,28 @@ export const DE_TIME_SUFFIX = 'Uhr';
 export const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
 
-export const CALENDAR_TYPE = {
-	DATE_LIST_CALENDAR: 'Date List Calendar',
-	SEVEN_DAY_CALENDAR: 'Seven Day Calendar',
-	REGULAR_CALENDAR: 'Regular Calendar',
-};
-
-export const TOTAL_WEEK_DAYS = 7;
-
-export const FADED_DATE_PRICE_LEN = 8;
-
-export const MONTHS_FIRST_INDEX = 0;
-
-export const MONTHS_LAST_INDEX = 11;
-
-export const SEVEN_DAY_CAL_CONSTS = {
-	MAX_MONTHS_IN_A_COL: 3,
-	MAX_MONTHS_AT_A_TIME: 6,
-};
-
-export const HORIZONTAL_DATE_LIST_CONSTS = {
-	SHOW_MAX_DATES_DESKTOP: 7,
-	SHOW_MAX_DATES_MWEB: 5,
+export const CALENDAR_CONSTS = {
+	TOTAL_WEEK_DAYS: 7,
+	FADED_DATE_PRICE_LEN: 8,
+	MONTHS_FIRST_INDEX: 0,
+	MONTHS_LAST_INDEX: 11,
+	MAX_INVS_IN_DATE_LIST_CAL: 12,
+	REGULAR_DUMMY_CAL_ROWS_COUNT: 5,
+	DUMMY_CAL_MONTHS_COUNT_MWEB: 3,
+	CAL_TYPES: {
+		DATE_LIST_CALENDAR: 'Date List Calendar',
+		SEVEN_DAY_CALENDAR: 'Seven Day Calendar',
+		REGULAR_CALENDAR: 'Regular Calendar',
+	},
+	SEVEN_DAY_CAL: {
+		MAX_MONTHS_IN_A_COL: 3,
+		MAX_MONTHS_AT_A_TIME: 6,
+	},
+	HORIZONTAL_DATE_LIST: {
+		SHOW_MAX_DATES_DESKTOP: 7,
+		SHOW_MAX_DATES_MWEB: 5,
+		PRICE_ROUND_UP_THRESHOLD: 6,
+	},
 };
 
 export const APPLE_PAY = {

@@ -23,7 +23,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { HORIZONTAL_DATE_LIST_CONSTS } from 'Constants/constants';
+import { CALENDAR_CONSTS } from 'Constants/constants';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;
@@ -142,10 +142,8 @@ const TourDateListWrapper = styled.div`
 	}
 `;
 
-const {
-	SHOW_MAX_DATES_DESKTOP,
-	SHOW_MAX_DATES_MWEB,
-} = HORIZONTAL_DATE_LIST_CONSTS;
+const { HORIZONTAL_DATE_LIST } = CALENDAR_CONSTS;
+const { SHOW_MAX_DATES_DESKTOP, SHOW_MAX_DATES_MWEB } = HORIZONTAL_DATE_LIST;
 
 class HorizontalTourDateList extends React.Component {
 	static getDateStrFromMomentDate(date) {

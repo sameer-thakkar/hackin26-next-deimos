@@ -9,23 +9,27 @@ import { getProduct } from 'Utils/stateUtils';
 import { format } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
 
-/* Components, Containers, Assets */
+/* Components */
 import DateBig from 'Components/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import CalendarLoader from 'Components/common/calendarLoader';
+import DummyCalendar from 'Components/mobile/dummyCalendar';
+
+/* Assets */
 import { CalendarNewSvg } from 'Assets/svg/calendar';
 
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import {
-	CALENDAR_TYPE,
+import { CALENDAR_CONSTS } from 'Constants/constants';
+
+const {
+	CAL_TYPES,
 	FADED_DATE_PRICE_LEN,
 	MONTHS_FIRST_INDEX,
 	MONTHS_LAST_INDEX,
 	TOTAL_WEEK_DAYS,
-} from 'Constants/constants';
+} = CALENDAR_CONSTS;
 
 const CalendarWrapperContainer = styled.div`
 	bottom: 0;
@@ -349,7 +353,7 @@ const Calendar = ({
 
 				return (
 					<DateWrapper key={invDetails.key}>
-						{type === CALENDAR_TYPE.SEVEN_DAY_CALENDAR && (
+						{type === CAL_TYPES.SEVEN_DAY_CALENDAR && (
 							<LSpan className='day-name'>{invDetails.day}</LSpan>
 						)}
 						<DateBig
@@ -386,13 +390,13 @@ const Calendar = ({
 
 		return (
 			<CalendarContainer>
-				{type === CALENDAR_TYPE.REGULAR_CALENDAR
+				{type === CAL_TYPES.REGULAR_CALENDAR
 					? getDaysDiv()
 					: getLimitedDatesStrip()}
 				<CalendarBody>
 					{months.map((month, index) => (
 						<Fragment key={index}>
-							{type === CALENDAR_TYPE.REGULAR_CALENDAR &&
+							{type === CAL_TYPES.REGULAR_CALENDAR &&
 								getNoEarlyDatesStrip(month, index)}
 							<MonthWrapper>
 								<MonthTitle>
@@ -413,7 +417,7 @@ const Calendar = ({
 		const months = [...invListsMap.keys()];
 
 		// Logic for truncated calendars
-		if (type === CALENDAR_TYPE.REGULAR_CALENDAR && months.length >= 1) {
+		if (type === CAL_TYPES.REGULAR_CALENDAR && months.length >= 1) {
 			let firstMonthInvs = invListsMap.get(months[0]),
 				i = 0,
 				count = 0;
@@ -452,7 +456,14 @@ const Calendar = ({
 	}, [id, sendCalendarOpenedEvent, type]);
 
 	if (!truncatedInvListsMap)
-		return <CalendarLoader wrapperClass={wrapperClass} />;
+		return (
+			<DummyCalendar
+				type={type}
+				isSvg={isSvg}
+				wrapperClass={wrapperClass}
+				selfRef={selfRef}
+			/>
+		);
 
 	return (
 		<CalendarWrapperContainer className={wrapperClass} isSvg={isSvg}>

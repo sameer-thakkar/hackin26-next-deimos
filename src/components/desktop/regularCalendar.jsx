@@ -15,10 +15,10 @@ import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
 
 /* Components, Containers */
-import Modal from 'Components/common/modal';
+import Modal from 'Components/common/modalRevamped';
 import DateBig from 'Components/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import CalendarLoader from 'Components/common/calendarLoader';
+import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 /* Assets */
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
@@ -28,21 +28,11 @@ import { CalendarNewSvg } from 'Assets/svg/calendar';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } from 'Constants/constants';
+import { CALENDAR_CONSTS } from 'Constants/constants';
 
-const ModalWrapper = styled.div`
-	.calendar-modal-container {
-		align-items: flex-start;
-	}
+const { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } = CALENDAR_CONSTS;
 
-	.calendar-content-wrapper {
-		min-width: auto;
-		min-height: auto;
-		box-shadow: none;
-		background: none;
-		margin-top: 16.8rem;
-	}
-`;
+const ModalWrapper = styled.div``;
 
 const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
@@ -500,7 +490,14 @@ const RegularCalendar = ({
 	}, [id, sendCalendarOpenedEvent, type]);
 
 	if (!currVisibleMonth)
-		return <CalendarLoader wrapperClass={wrapperClass} />;
+		return (
+			<DummyCalendar
+				selfRef={selfRef}
+				type={type}
+				inventoryListsMap={inventoryListsMap}
+				wrapperClass={wrapperClass}
+			/>
+		);
 
 	return (
 		<ModalWrapper>

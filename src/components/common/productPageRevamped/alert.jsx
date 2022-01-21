@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Carousel from 'nuka-carousel';
 import styled from 'styled-components';
 
-import Modal from './modal';
+import Modal from 'Components/common/modalRevamped';
 import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import { strings } from 'Constants/strings';
 

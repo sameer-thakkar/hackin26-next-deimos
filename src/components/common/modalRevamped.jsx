@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
@@ -26,6 +27,29 @@ const CoreModalContainer = styled.div`
 		opacity: 0;
 		height: 0;
 		top: 50%;
+	}
+
+	&.calendar-modal-container {
+		align-items: flex-start;
+	}
+
+	.calendar-content-wrapper {
+		min-width: auto;
+		min-height: auto;
+		box-shadow: none;
+		background: none;
+		margin-top: 16.8rem;
+	}
+
+	@media (max-width: 768px) {
+		.product-alert-modal-content {
+			width: 100% !important;
+			min-height: 200px !important;
+		}
+
+		&.product-alert-modal-control {
+			align-items: flex-end !important;
+		}
 	}
 `;
 
@@ -108,30 +132,33 @@ class Modal extends React.Component {
 			onRequestClose,
 			children,
 		} = this.props;
-		return open ? (
-			<CoreModalContainer
-				className={` ${containerClassName} ${
-					!open ? `core-modal-hide ${containerHideClassName}` : ''
-				}`}
-				onClick={e => {
-					e.preventDefault();
-					if (onRequestClose) {
-						onRequestClose(e);
-					}
-				}}
-			>
-				<CoreModalContent
-					className={` ${contentClassName}`}
+		return ReactDOM.createPortal(
+			open ? (
+				<CoreModalContainer
+					className={` ${containerClassName} ${
+						!open ? `core-modal-hide ${containerHideClassName}` : ''
+					}`}
 					onClick={e => {
-						// need both as one was not enough
-						e.stopPropagation();
 						e.preventDefault();
+						if (onRequestClose) {
+							onRequestClose(e);
+						}
 					}}
 				>
-					{children}
-				</CoreModalContent>
-			</CoreModalContainer>
-		) : null;
+					<CoreModalContent
+						className={` ${contentClassName}`}
+						onClick={e => {
+							// need both as one was not enough
+							e.stopPropagation();
+							e.preventDefault();
+						}}
+					>
+						{children}
+					</CoreModalContent>
+				</CoreModalContainer>
+			) : null,
+			document.getElementById('modal-root'),
+		);
 	}
 }
 

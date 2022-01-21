@@ -1,71 +1,80 @@
 import React from 'react';
-import styled from 'styled-components';
-
-/* Utils */
-import PlatformUtils from 'Utils/platformUtils';
+import styled, { keyframes } from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components */
-import Modal from 'Components/common/modal';
-import PageLoader from './pageLoader';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Colors */
+/* Colors, Typography */
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-const ModalWrapper = styled.div`
-	.calendar-modal-container {
-		align-items: flex-start;
-	}
+/* Constants */
+import { strings } from 'Constants/strings';
 
-	.calendar-content-wrapper {
-		min-width: auto;
-		min-height: auto;
-		box-shadow: none;
-		background: none;
-		margin-top: 16.8rem;
-	}
+const spinAnimation = keyframes`
+	0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 `;
 
 const CalendarLoaderView = styled.div`
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
+	border-radius: 0.4rem;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-	border: 1px solid ${colors.GREY['EB']};
-	min-width: 24rem;
-	width: 100%;
+	border: 1px solid ${colors.GREY_DS.G6};
+	width: 24.2rem;
+	height: 4rem;
+	margin-top: 0.6rem;
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.2rem;
 
-	.page-loader {
-		height: ${({ isSvg }) => (isSvg ? 'calc(100vh - 5.6rem)' : '24rem')};
-		border-radius: 0.8rem;
+	.loading-text {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 
 	@media (max-width: 768px) {
-		max-width: 100%;
+		width: 100%;
+		height: ${({ isSvg }) => (isSvg ? 'calc(100vh - 5.6rem)' : '20rem')};
+		margin-top: ${({ isSvg }) => (isSvg ? '0' : '1rem')};
+		flex-direction: column-reverse;
+		justify-content: center;
+
+		.loading-text {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+			margin-top: 2rem;
+		}
 	}
 `;
 
-const CalendarLoader = ({ wrapperClass, isSvg, onClose, ...props }) => {
-	const isDesktop = PlatformUtils.isDesktop();
+const Loader = styled.div`
+	height: 2.4rem;
+	width: 2.4rem;
+	border-radius: 50%;
+	border: 4px solid ${colors.GREY_DS.G6};
+	border-top: 4px solid ${colors.PURPS};
+	animation: ${spinAnimation} 1s infinite;
 
-	return isDesktop ? (
-		<ModalWrapper>
-			<Modal
-				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-				onRequestClose={onClose}
-			>
-				<CalendarLoaderView
-					isSvg={isSvg}
-					className={wrapperClass}
-					{...props}
-				>
-					<PageLoader />
-				</CalendarLoaderView>
-			</Modal>
-		</ModalWrapper>
-	) : (
-		<CalendarLoaderView isSvg={isSvg} className={wrapperClass} {...props}>
-			<PageLoader />
+	@media (max-width: 768px) {
+		width: 4rem;
+		height: 4rem;
+	}
+`;
+
+const CalendarLoader = ({ wrapperClass, isSvg, selfRef, ...props }) => {
+	return (
+		<CalendarLoaderView
+			ref={selfRef}
+			isSvg={isSvg}
+			className={wrapperClass}
+			{...props}
+		>
+			<LSpan className='loading-text'>{strings.LOADING}</LSpan>
+			<Loader />
 		</CalendarLoaderView>
 	);
 };

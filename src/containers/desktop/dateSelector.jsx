@@ -16,8 +16,9 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 const DateSelectorStyled = styled.div`
-	.booking-calendar-container-dual-month {
-		right: unset;
+	.calendar-main-wrapper {
+		right: 0;
+		top: 5.2rem;
 	}
 `;
 
@@ -53,7 +54,6 @@ class DateSelectorElement extends React.PureComponent {
 
 	getBookingCalendarHTML = () => (
 		<Calendar
-			shouldScrollIntoView
 			isSvgCalendar
 			id={this.props.id}
 			trackDateSelected={this.trackDateSelected}

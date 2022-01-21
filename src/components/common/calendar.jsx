@@ -46,13 +46,22 @@ const RegularCalendar = dynamic(() =>
 const SevenDaysCalendar = dynamic(() =>
 	import('Components/desktop/sevenDaysCalendar'),
 );
+const DateListCalendar = dynamic(() =>
+	import('Components/desktop/dateListCalendar'),
+);
 const MobileCalendar = dynamic(() => import('Components/mobile/calendar'));
 const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
 
 /* Constants */
-import { CALENDAR_TYPE, PAGE_TYPE } from 'Constants/constants';
+import { CALENDAR_CONSTS, PAGE_TYPE } from 'Constants/constants';
+
+const {
+	CAL_TYPES,
+	MAX_INVS_IN_DATE_LIST_CAL,
+	TOTAL_WEEK_DAYS,
+} = CALENDAR_CONSTS;
 
 const Calendar = ({
 	id,
@@ -260,11 +269,13 @@ const Calendar = ({
 
 	const getInventoryStats = () => {
 		const monthWiseCount = {};
-		let maxInvInAMonth = 0;
+		let maxInvInAMonth = 0,
+			totalInvs = 0;
 
 		minInventoryMap.forEach((inv, date) => {
 			const month = formatInMonthTitleFormat(date);
 			let count = monthWiseCount[month];
+			totalInvs++;
 			if (count) {
 				monthWiseCount[month] = ++count;
 			} else {
@@ -277,14 +288,17 @@ const Calendar = ({
 		});
 
 		return {
-			totalMonths: Object.keys(monthWiseCount).length,
+			totalInvs,
 			maxInvInAMonth,
 		};
 	};
 
-	const getCalendarType = (totalMonths, maxInvInAMonth) => {
-		if (maxInvInAMonth <= 7) return CALENDAR_TYPE.SEVEN_DAY_CALENDAR;
-		return CALENDAR_TYPE.REGULAR_CALENDAR;
+	const getCalendarType = (totalInvs, maxInvInAMonth) => {
+		if (totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
+			return CAL_TYPES.DATE_LIST_CALENDAR;
+		if (maxInvInAMonth <= TOTAL_WEEK_DAYS)
+			return CAL_TYPES.SEVEN_DAY_CALENDAR;
+		return CAL_TYPES.REGULAR_CALENDAR;
 	};
 
 	const getDesiredFullMonthDate = (monthDate, isLastDayDate) => {
@@ -445,8 +459,8 @@ const Calendar = ({
 
 	const getMonthInvLists = calendarType => {
 		if (
-			calendarType === CALENDAR_TYPE.SEVEN_DAY_CALENDAR ||
-			calendarType === CALENDAR_TYPE.DATE_LIST_CALENDAR
+			calendarType === CAL_TYPES.SEVEN_DAY_CALENDAR ||
+			calendarType === CAL_TYPES.DATE_LIST_CALENDAR
 		)
 			return getMonthWiseInventoryLists();
 		return getDateLists();
@@ -454,7 +468,9 @@ const Calendar = ({
 
 	const getDesktopComponent = (type, propsObj) => {
 		switch (type) {
-			case CALENDAR_TYPE.SEVEN_DAY_CALENDAR:
+			case CAL_TYPES.DATE_LIST_CALENDAR:
+				return <DateListCalendar {...propsObj} />;
+			case CAL_TYPES.SEVEN_DAY_CALENDAR:
 				return <SevenDaysCalendar {...propsObj} />;
 			default:
 				return <RegularCalendar {...propsObj} />;
@@ -491,15 +507,15 @@ const Calendar = ({
 	if (!minInventoryMap)
 		return (
 			<CalendarLoader
+				selfRef={getNode}
 				wrapperClass={'calendar-main-wrapper'}
 				isSvg={isSvg}
-				onClose={closeCalendar}
 			/>
 		);
 
 	const medianPrice = getMedianPrice();
-	const { totalMonths, maxInvInAMonth } = getInventoryStats();
-	calendarType = getCalendarType(totalMonths, maxInvInAMonth);
+	const { totalInvs, maxInvInAMonth } = getInventoryStats();
+	calendarType = getCalendarType(totalInvs, maxInvInAMonth);
 	const inventoryListsMap = getMonthInvLists(calendarType);
 
 	const propsObj = {

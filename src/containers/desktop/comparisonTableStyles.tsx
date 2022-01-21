@@ -151,6 +151,15 @@ export const AvailabilitySection = styled.div`
 	flex: 1;
 	justify-content: space-between;
 	margin: 0 4.8em 2.4em 0;
+
+	.more-dates-block {
+		position: relative;
+
+		.calendar-main-wrapper {
+			right: 0;
+			top: 7rem;
+		}
+	}
 `;
 
 export const InclusionsContainer = styled.div`

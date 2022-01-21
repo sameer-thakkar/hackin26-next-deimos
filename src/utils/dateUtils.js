@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
  * Converts the given date to format provided
  * @param date jsDate or any date string that can be parsed by Date.parse() in javascript
  * @param formatAsString reference: https://github.com/felixge/node-dateformat
- * @param timeZone City Timezone
+ * @param timeZone City Timezone, pass 'true' for UTC
  */
 export const format = (date, formatAsString, timeZone) => {
 	return dateFormat(date, formatAsString, timeZone);

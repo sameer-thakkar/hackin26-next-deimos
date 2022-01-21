@@ -7,6 +7,7 @@ import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from './contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/productPageRevamped/bestPriceGuaranteed';
+import Calendar from 'Components/common/calendar';
 import {
 	getBooking,
 	getCitiesMap,
@@ -140,15 +141,36 @@ class BookButtonCardElements extends React.Component {
 	}
 
 	onClickDateSelector = () => {
-		const { dateSelectorClicked, showDateSelector } = this.props;
-		dateSelectorClicked();
+		const { showDateSelector } = this.props;
+		this.setState({ isGetTicketsClicked: false });
 		showDateSelector();
 	};
 
 	onClickGetTickets = () => {
-		const { bookNowClicked, showDateSelector } = this.props;
-		bookNowClicked();
+		const { showDateSelector } = this.props;
 		showDateSelector();
+		this.setState({ isGetTicketsClicked: true });
+	};
+
+	getBookingCalendarHTML = () => {
+		const { product, showDateSelector } = this.props;
+		const { isGetTicketsClicked } = this.state;
+
+		return (
+			<Calendar
+				id={String(product?.id)}
+				onClose={showDateSelector}
+				isGetTicketsClicked={isGetTicketsClicked}
+				useGetTicketsClicked={true}
+				changeQueryOnSelection={false}
+				excludedClassesForClosingCalendar={[
+					'date-selection-wrapper',
+					'date-selection-button',
+					'dropdown-div',
+					'dropdown-svg',
+				]}
+			/>
+		);
 	};
 
 	getDateSelector = () => {
@@ -193,6 +215,7 @@ class BookButtonCardElements extends React.Component {
 			user,
 			host,
 			scrollToVariantSection,
+			isCalendarOpen,
 		} = this.props;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
@@ -218,6 +241,7 @@ class BookButtonCardElements extends React.Component {
 					>
 						{this.getDateSelector()}
 					</Conditional>
+					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 					<ContentBookButton
 						openDateCalendar={this.onClickGetTickets}
 						scrollToVariantSection={scrollToVariantSection}

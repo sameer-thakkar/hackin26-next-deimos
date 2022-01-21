@@ -10,7 +10,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { isAlphabeticString } from 'Utils/stringUtils';
-import { FADED_DATE_PRICE_LEN } from 'Constants/constants';
+import { CALENDAR_CONSTS } from 'Constants/constants';
+
+const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.4rem;
