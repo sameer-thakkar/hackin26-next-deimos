@@ -461,6 +461,7 @@ class HeaderElements extends React.Component {
 			onFetchCategoriesByCityCode,
 			onFetchCollectionsInfoByCityCode,
 			paramLang,
+			currentPage,
 		} = this.props;
 		onFetchCategoriesByCityCode({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
@@ -469,6 +470,7 @@ class HeaderElements extends React.Component {
 		onFetchCollectionsInfoByCityCode({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
 			lang: paramLang,
+			limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
 		});
 		const elem = this.selfRef.current;
 		if (!isServer()) {
@@ -519,6 +521,7 @@ class HeaderElements extends React.Component {
 			currentCityCode,
 			onFetchCollectionsInfoByCityCode,
 			paramLang,
+			currentPage,
 		} = this.props;
 		if (
 			typeof prevProps.currentCityCode === 'undefined' &&
@@ -531,6 +534,7 @@ class HeaderElements extends React.Component {
 			onFetchCollectionsInfoByCityCode({
 				cityCode: currentCityCode,
 				lang: paramLang,
+				limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
 			});
 		}
 		if (
