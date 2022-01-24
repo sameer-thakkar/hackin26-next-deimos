@@ -219,7 +219,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			});
 			trackEvent({
 				eventName: 'Checkout Customer Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
@@ -261,7 +261,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		({ pricing, id, cartValue, paymentMethod, paymentCard }) => {
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,

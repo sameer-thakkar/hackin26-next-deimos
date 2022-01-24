@@ -86,7 +86,7 @@ const TourPeopleSection = ({
 			selectionMap: selectionMap,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
-			'Tour Group Id': id,
+			'Tour Group ID': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
@@ -115,6 +115,7 @@ const TourPeopleSection = ({
 				changeQuery,
 			);
 		};
+
 		return (
 			<TourPersonSelection
 				finalProfilePersons={finalProfilePersons}
@@ -130,6 +131,7 @@ const TourPeopleSection = ({
 			/>
 		);
 	}
+
 	const originalProfileGroups =
 		priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 	const onGroupSelectionChange = (groupSize, changeQuery) =>
@@ -142,6 +144,7 @@ const TourPeopleSection = ({
 			},
 			changeQuery,
 		);
+
 	return (
 		<TourGroupSelection
 			finalProfileGroups={finalProfileGroups}

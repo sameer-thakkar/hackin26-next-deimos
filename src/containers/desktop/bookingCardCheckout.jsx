@@ -1202,7 +1202,9 @@ class BookingCardCheckout extends React.Component {
 				}
 			});
 		}
+
 		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
+
 		return (
 			<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
 				<PaxDetails>
@@ -1475,6 +1477,7 @@ class BookingCardCheckout extends React.Component {
 			booking,
 		} = this.props;
 		const { booking: prevBooking } = prevProps;
+
 		return tourIds.some(
 			tourId =>
 				getTourSelectionState(booking, tourId)?.selectedTourDate !==
@@ -1488,6 +1491,7 @@ class BookingCardCheckout extends React.Component {
 			booking,
 		} = this.props;
 		const { booking: prevBooking } = prevProps;
+
 		return tourIds.some(
 			tourId =>
 				getTourSelectionState(booking, tourId)?.selectedTourTime !==
@@ -1501,6 +1505,7 @@ class BookingCardCheckout extends React.Component {
 			booking,
 		} = this.props;
 		const { booking: prevBooking } = prevProps;
+
 		return tourIds.some(
 			tourId =>
 				getTourSelectionState(booking, tourId)?.['tourSelectionMap'] !==
@@ -1516,6 +1521,7 @@ class BookingCardCheckout extends React.Component {
 			booking,
 		} = this.props;
 		const { booking: prevBooking } = prevProps;
+
 		return tourIds.some(
 			tourId =>
 				getTourSelectionState(booking, tourId)?.tourGroupSize !==
@@ -1529,7 +1535,9 @@ class BookingCardCheckout extends React.Component {
 	render() {
 		const { breakup } = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
+
 		if (!priceBreakup) return null;
+
 		return (
 			<>
 				<Sticky buffer={-32}>

@@ -73,10 +73,7 @@ const applyUncss = (
 					path.resolve('.') +
 						outputPath.substring(0, outputPath.lastIndexOf('/')),
 				);
-			fs.writeFileSync(path.resolve('.') + outputPath, output);
-			// console.log('====================');
-			// console.log(`${pathName}:${device} CRITICAL CSS GENERATED`);
-			// console.log('====================');
+			fs.writeFileSync(path.resolve('.') + outputPath, output || '');
 		});
 	});
 };

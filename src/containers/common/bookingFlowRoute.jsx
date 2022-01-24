@@ -14,8 +14,8 @@ const ComboSelectScreenDesktop = dynamic(
 		loading: PageLoader,
 	},
 );
-const ComboSelectScreenMobile = dynamic(
-	() => import('Containers/mobile/comboSelectScreen'),
+const CombosExperiment = dynamic(
+	() => import('Containers/mobile/combosExperiment'),
 	{
 		loading: PageLoader,
 	},
@@ -129,15 +129,14 @@ import withCookies from 'HOC/withCookies';
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
-const BookingFlowRouteScreen = props => {
-	const {
-		location: { href, query },
-		calculatedLocationFromQuery = {},
-		errorMessageToShow,
-		isCombo,
-		comboStep,
-		comboSubstep,
-	} = props;
+const BookingFlowRouteScreen = ({
+	location: { href, query },
+	calculatedLocationFromQuery = {},
+	errorMessageToShow,
+	isCombo,
+	comboStep,
+	comboSubstep,
+}) => {
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -174,8 +173,9 @@ const BookingFlowRouteScreen = props => {
 	) : (
 		<SelectScreenDesktop />
 	);
+
 	const mobileSelectStage = isCombo ? (
-		<ComboSelectScreenMobile
+		<CombosExperiment
 			startingStep={comboStep}
 			startingSubstep={comboSubstep}
 		/>

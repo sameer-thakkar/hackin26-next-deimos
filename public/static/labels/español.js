@@ -2011,6 +2011,11 @@ export const ES = {
 
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
+	COMBO_OF: 'Combo de {0} experiencias',
+	PLAN_YOUR_COMBO: 'Planifica tu combo',
+	WHO_ALL: '¿Cuántas personas vienen?',
+	WHAT_TIME: '¿Qué horario prefieres?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

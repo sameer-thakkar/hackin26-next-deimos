@@ -1925,6 +1925,11 @@ export const DE = {
 
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
+	COMBO_OF: '{0}er Kombi',
+	PLAN_YOUR_COMBO: 'Planen Sie Ihr Kombi-Erlebnis',
+	WHO_ALL: 'Wer kommt mit?',
+	WHAT_TIME: 'Ihre gewünschte Uhrzeit?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

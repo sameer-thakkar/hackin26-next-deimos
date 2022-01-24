@@ -18,9 +18,11 @@ const TourSelectionBarWrapper = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G7};
 	border-bottom: 1px solid ${colors.GREY_DS.G7};
 	max-width: 79.3rem;
+
 	@media (min-width: 1024px) and (max-width: 1280px) {
 		max-width: 99.125rem;
 	}
+
 	@media (min-width: 1280px) and (max-width: 1400px) {
 		max-width: 88.11rem;
 	}

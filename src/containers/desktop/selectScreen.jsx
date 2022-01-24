@@ -40,7 +40,7 @@ import {
 import TourWrapper from './tourWrapper';
 import { strings } from 'Constants/strings';
 import { getAvailableInventory } from 'Utils/pricingUtils';
-import { selectPageEvents } from 'Utils/bookingUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
@@ -224,13 +224,13 @@ const SelectScreen = ({
 			setDefaultTour();
 		}
 
-		selectPageEvents(
+		triggerSelectPageEvents({
 			flowType,
-			finalPrice,
+			price: finalPrice,
 			currencyCode,
-			router.query?.currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
-		);
+		});
 	}, []);
 
 	React.useEffect(() => {

@@ -287,6 +287,13 @@ export const getPaxPriceDetails = (selectionMap, finalPriceProfile) => {
 export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
 	Object.values(invMap?.[tourId])?.every(invList => invList.length === 1);
 
+export const doesTourDateHaveSingleTimeSlot = (invMap, tourId, tourDate) =>
+	tourDate
+		? Object.values(invMap?.[tourId]?.[tourDate])?.every(
+				invList => invList.length === 1,
+		  )
+		: false;
+
 export const getClientCurrency = pricing => pricing?.currency?.code;
 
 export const getCurrencyToUSDConversionRate = async currencyCode => {

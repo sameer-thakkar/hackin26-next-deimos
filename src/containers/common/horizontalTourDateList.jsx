@@ -249,7 +249,7 @@ class HorizontalTourDateList extends React.Component {
 			'Experience Date': date,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
-			'Tour Group Id': id,
+			'Tour Group ID': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});

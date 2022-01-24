@@ -1,85 +1,230 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/mobile/tourDetailsSelection';
-import { getTourSelectionState } from 'Utils/bookingUtils';
-import TourSelectionSummary from 'Containers/mobile/tourSelectionSummary';
-import { removePageQuery } from 'Utils/urlUtils';
-import { COMBO_SUBSTEP, QUERY_PARAM } from 'Constants/constants';
-
-const ComboSelectScreenWrapper = styled.div``;
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
+import {
+	getQueryObjectFromUrl,
+	getSanitizedTourPaxQuery,
+	removePageQuery,
+} from 'Utils/urlUtils';
+import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+import fonts from 'Static/typography/fonts';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+} from 'Utils/bookingFlowUtils';
+import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
+import { trackEvent } from 'Utils/analytics';
+import { EN } from 'Static/labels/english';
 
 const TourSelections = styled.div`
-	padding: 2.4rem 2.4rem 7.2rem;
+	padding: 2.4rem 2.4rem 0;
+	border-bottom: 1px solid ${colors.GREY.E2};
+	margin-bottom: 2.4rem;
 `;
 
-const ComboSelectScreen = ({
-	pricing,
-	product,
-	booking,
-	startingStep,
-	startingSubstep,
-}) => {
-	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
-	const [currentSubstep, jumpToSubstep] = React.useState(
-		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
-	);
+const ComboHeading = styled.div`
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	margin-bottom: 3.2rem;
+`;
 
+const ButtonWrapper = styled.div`
+	width: 100%;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	background: ${colors.WHITE};
+	padding: 1.4rem 2.4rem;
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+`;
+
+const NextButton = styled.button`
+	width: 100%;
+	padding: 1.5rem 0;
+	font-family: ${fonts.HALYARD.DISPLAY};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	background-color: ${props =>
+		props.disabled ? colors.GREY_DS.G5 : colors.PURPS};
+	color: ${colors.WHITE};
+	border-radius: 0.8rem;
+	box-shadow: ${props =>
+		props.disabled
+			? `0 8px 15px ${colors.GREY_DS.G5}`
+			: '0 8px 15px rgba(128, 0, 255, 0.3)'};
+	cursor: pointer;
+`;
+
+const SummaryCardWrapper = styled.div`
+	margin-bottom: 7.2rem;
+	padding-bottom: 4rem;
+`;
+
+const SummaryHeading = styled.div`
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	margin-bottom: 0.8rem;
+	padding: 0 2.4rem;
+`;
+
+const ComboSelectScreen = ({ pricing, product, booking }) => {
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
+
+	React.useEffect(() => {
+		if (!pricing || !product) return;
+
+		const { listingPrice } = product;
+
+		if (!listingPrice) return;
+
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
+
+		triggerSelectPageEvents({
+			flowType,
+			finalPrice,
+			currencyCode,
+			toursCount,
+		});
+	}, [pricing, product]);
+
+	const [hasValidSelections, toggleSelectionValidity] = React.useState(false);
+
+	const validateSelections = React.useCallback(
+		() =>
+			pricing?.tourIds.every(tourId => {
+				const selectionState = getTourSelectionState(booking, tourId);
+
+				if (!selectionState) return false;
+
+				const {
+					selectedTourDate,
+					selectedTourTime,
+					tourSelectionMap,
+					tourGroupSize,
+				} = selectionState;
+
+				return (
+					selectedTourDate &&
+					selectedTourTime &&
+					validateTourPaxSelections(tourSelectionMap, tourGroupSize)
+				);
+			}),
+		[booking, pricing?.tourIds],
+	);
+
+	React.useEffect(() => {
+		if (validateSelections()) {
+			toggleSelectionValidity(true);
+		} else {
+			toggleSelectionValidity(false);
+		}
+	}, [validateSelections]);
 
 	if (!pricing || !product || !booking) {
 		return <PageLoader />;
 	}
 
 	const { id } = product;
-	const { tourIds } = pricing;
+	const { tourIds, tourMap } = pricing;
 
 	// early return if tour details section is not ready.
 	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
 		return <PageLoader />;
 
-	const tourId = tourIds?.[currentStep - 1];
+	const handleButtonClick = () => {
+		if (!hasValidSelections) {
+			return;
+		}
+
+		trackEvent({
+			eventName: 'Select Page CTA Clicked',
+			'Tour Group ID': id,
+			'CTA Type': EN.PROCEED_TO_PAYMENT,
+		});
+
+		const { lang } = Router.query;
+		const url = window?.location.href || Router.asPath;
+		const currentQuery = getQueryObjectFromUrl(url);
+		const query = tourIds.reduce((queryObj, tourId) => {
+			const selectionState = getTourSelectionState(booking, tourId);
+			const {
+				selectedTourDate,
+				selectedTourTime,
+				tourSelectionMap,
+				tourGroupSize,
+			} = selectionState;
+			const people = {
+				selectionMap: tourSelectionMap,
+				groupSize: tourGroupSize,
+			};
+			const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
+			const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
+			return {
+				...currentQuery,
+				[dateQueryParam]: selectedTourDate,
+				[timeQueryParam]: selectedTourTime,
+				...getSanitizedTourPaxQuery(people, tourId),
+			};
+		}, currentQuery);
+		const {
+			calculatedRoute: checkoutLink,
+			calculatedPagesRoute: checkoutRoute,
+		} = getBookingFlowRoutes({
+			id,
+			lang,
+			query,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		});
+		Router.push(checkoutRoute, checkoutLink);
+	};
 
 	return (
-		<ComboSelectScreenWrapper>
-			<TourSelectionSummary
-				booking={booking}
-				pricing={pricing}
-				currentStep={currentStep}
-				jumpToStep={jumpToStep}
-				jumpToSubstep={jumpToSubstep}
-			/>
+		<>
 			<TourSelections>
-				<TourDetailsSelection
-					id={id}
-					tourId={tourId}
-					pricing={pricing}
-					selectionState={getTourSelectionState(booking, tourId)}
-					isLastStep={tourIds.length === currentStep}
-					currentStep={currentStep}
-					jumpToStep={jumpToStep}
-					currentSubstep={currentSubstep}
-					jumpToSubstep={jumpToSubstep}
-				/>
+				<ComboHeading>{strings.PLAN_YOUR_COMBO}</ComboHeading>
+				{tourIds.map((tourId, index) => (
+					<TourDetailsSelection
+						id={id}
+						key={tourId}
+						tourId={tourId}
+						tourNumber={index + 1}
+						tour={tourMap?.[String(tourId)]?.[0]}
+						pricing={pricing}
+						selectionState={getTourSelectionState(booking, tourId)}
+					/>
+				))}
 			</TourSelections>
-		</ComboSelectScreenWrapper>
+			<SummaryCardWrapper>
+				<SummaryHeading>{strings.COMBO_SUMMARY}</SummaryHeading>
+				<BookingSummaryCard isCombo isOnSelectPage />
+			</SummaryCardWrapper>
+			<ButtonWrapper>
+				<NextButton
+					disabled={!hasValidSelections}
+					onClick={handleButtonClick}
+				>
+					{strings.PROCEED_TO_PAYMENT}
+				</NextButton>
+			</ButtonWrapper>
+		</>
 	);
-};
-
-ComboSelectScreen.propTypes = {
-	product: PropTypes.object,
-	pricing: PropTypes.object,
-	booking: PropTypes.object,
-	setTime: PropTypes.func.isRequired,
-	host: PropTypes.string.isRequired,
-	startingStep: PropTypes.number,
-	startingSubstep: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => ({

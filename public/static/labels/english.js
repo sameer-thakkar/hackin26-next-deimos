@@ -520,8 +520,8 @@ export const EN = {
 	CPUD_ENTER_VALID_CARD: 'Enter valid card',
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'This card is expired, please try another',
+	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
 
-	CPUD_ERROR_VALUE: 'Please Enter a valid value', // text input
 	// CARD VALIDATION
 	CPUD_CARD_ERROR_NAME: 'Please enter a valid card holder name',
 	CPUD_CARD_ERROR_NUMBER: 'Please enter a valid card number',
@@ -1812,6 +1812,11 @@ export const EN = {
 
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
+	COMBO_OF: 'Combo of {0}',
+	PLAN_YOUR_COMBO: 'Plan Your Combo',
+	WHO_ALL: 'Who all are coming?',
+	WHAT_TIME: 'What time do you prefer?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

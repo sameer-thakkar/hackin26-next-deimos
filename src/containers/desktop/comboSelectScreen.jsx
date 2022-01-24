@@ -8,7 +8,10 @@ import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import { getTourSelectionState } from 'Utils/bookingUtils';
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
 import {
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
@@ -78,6 +81,27 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
+
+	React.useEffect(() => {
+		if (!pricing || !product) return;
+
+		const { listingPrice } = product;
+
+		if (!listingPrice) return;
+
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
+
+		triggerSelectPageEvents({
+			flowType,
+			finalPrice,
+			currencyCode,
+			toursCount,
+		});
+	}, [pricing, product]);
+
 	if (!pricing || !product || !booking) {
 		return <PageLoader />;
 	}
@@ -120,7 +144,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 
 		trackEvent({
 			eventName: 'Select Screen Proceed To Payment CTA Clicked',
-			'Tour Group Id': id,
+			'Tour Group ID': id,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 
@@ -194,7 +218,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 					<BookingCardCheckout
 						onBookNowClick={handleNextClick}
 						bookButtonText={strings.PROCEED_TO_PAYMENT}
-						isOnSelectPage={true}
+						isOnSelectPage
 					/>
 				</SidebarWrapper>
 			</PageWrapper>
@@ -208,7 +232,6 @@ ComboSelectScreen.propTypes = {
 	booking: PropTypes.object,
 	setTime: PropTypes.func.isRequired,
 	host: PropTypes.string.isRequired,
-	startingStep: PropTypes.number.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => ({

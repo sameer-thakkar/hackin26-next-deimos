@@ -1881,6 +1881,11 @@ export const IT = {
 
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
+	COMBO_OF: 'Combo di {0} esperienze',
+	PLAN_YOUR_COMBO: 'Pianifica la tua combo',
+	WHO_ALL: 'Quanti partecipanti?',
+	WHAT_TIME: 'Quale orario preferisci?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

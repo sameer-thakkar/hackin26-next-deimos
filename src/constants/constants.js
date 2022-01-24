@@ -1870,6 +1870,11 @@ export const APPLE_PAY = {
 	MERCHANT_CAPABILITIES: ['supports3DS'],
 };
 
+export const TOUR_SELECTION_MODAL = {
+	TIME: 'TIME',
+	PAX: 'PAX',
+};
+
 // 🚧 Remove after growth experiment #3
 export const GROWTH_EXPERIMENT_3 = {
 	DISCOUNTABLE_CART_VALUE_USD: 100,

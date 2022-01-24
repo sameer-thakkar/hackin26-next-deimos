@@ -293,8 +293,16 @@ const CorePersonSelection = styled.div`
 		.person-profile {
 			align-items: center;
 			grid-template-columns: repeat(3, 1fr);
+			padding-bottom: 2rem;
+			border-bottom: 1px dashed ${colors.GREY.E2};
+
+			&:last-child {
+				border-bottom: none;
+			}
 
 			.profile-description {
+				text-align: left;
+
 				.profile-type {
 					font-weight: 500;
 					font-size: 1.5rem;
@@ -304,6 +312,7 @@ const CorePersonSelection = styled.div`
 				.profile-text {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 					color: ${colors.GREY['88']};
+					margin-top: 0.4rem;
 				}
 			}
 
@@ -422,7 +431,7 @@ class TourPersonSelection extends React.Component {
 			this.onPickerChange(type, selectionCount);
 		}
 
-		const showPrice = price * (isOverlay ? 1 : selectionCount);
+		const showPrice = price * (isOverlay ? 1 : Math.max(selectionCount, 1));
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (

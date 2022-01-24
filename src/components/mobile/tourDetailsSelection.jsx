@@ -1,72 +1,142 @@
 import React from 'react';
-import Router from 'next/router';
 import styled from 'styled-components';
-import PropTypes from 'prop-types';
-import moment from 'moment';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
 import TimeListWrapper from 'Containers/common/tourTimeList';
-import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
+import {
+	doesTourDateHaveSingleTimeSlot,
+	doesTourHaveSingleTimeSlot,
+} from 'Utils/pricingUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
-import {
-	changePageQuery,
-	getQueryObjectFromUrl,
-	getSanitizedTourPaxQuery,
-	pushPageQuery,
-} from 'Utils/urlUtils';
-import {
-	BOOKING_FLOW_STAGE,
-	COMBO_SUBSTEP,
-	FLEXIBLE_START_TIME,
-	NOTIFY_TOAST_TYPES,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import { notify } from 'Components/common/notify';
-import { truncateWithEllipsis } from 'Utils/gen';
-import { formatTime } from 'Utils/dateUtils';
-import { validateTourPaxSelections } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+import { getTourPaxDescription } from 'Utils/bookingFlowUtils';
+import Modal from 'Components/common/modal';
+import { FLEXIBLE_START_TIME, TOUR_SELECTION_MODAL } from 'Constants/constants';
+import fonts from 'Static/typography/fonts';
+import { formatTime } from 'Utils/dateUtils';
+import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
+import { notify } from 'Components/common/notify';
+import { trackEvent } from 'Utils/analytics';
+import { EN } from 'Static/labels/english';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;
 	position: relative;
-	padding-bottom: 2.4rem;
+	padding-bottom: 4.8rem;
+	margin-bottom: 4.8rem;
 	scroll-margin-top: 8rem;
+	border-bottom: 1px solid ${colors.GREY.E2};
+
+	&:last-child {
+		margin-bottom: 0;
+		border-bottom: none;
+	}
 
 	.date-list-wrapper {
-		padding-left: 0;
+		padding: 0;
+		margin-top: 0.8rem;
 	}
 `;
 
-const TabContent = styled.div`
-	width: 100%;
+const TourHeading = styled.div`
+	display: flex;
+`;
+
+const StepNumber = styled.div`
+	grid-area: step;
+	border-radius: 50%;
+	background-color: ${colors.GREY['44']};
+	margin-right: 0.8rem;
+	height: 2.8rem;
+	width: 2.8rem;
+	display: flex;
+	flex-shrink: 0;
+	justify-content: center;
+	align-items: center;
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_SMALL_HEAVY)};
+`;
+
+const TourName = styled.div`
+	grid-area: name;
+	align-self: center;
+
+	.tour-name-text {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
 `;
 
 const TitleText = styled.div`
+	margin-top: 3.2rem;
+
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 		color: ${colors.GREY['66']};
 	}
+`;
 
-	&.section-spacing {
-		margin-top: 4rem;
+const SelectionBox = styled.div`
+	height: 4.8rem;
+	border: 1px solid ${colors.GREY.E2};
+	width: 100%;
+	margin-top: 0.8rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1.6rem;
+
+	svg {
+		width: 16px;
+		height: 16px;
+	}
+`;
+
+const SelectionBoxText = styled.span`
+	font-family: ${fonts.HALYARD.TEXT};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	color: ${colors.GREY_DS.G2};
+`;
+
+const ModalWrapper = styled.div`
+	.modal-container {
+		width: 100%;
+		align-items: flex-end;
+		padding-bottom: 7.2rem;
+	}
+
+	.modal-content {
+		width: 100%;
+		min-height: 30%;
+		max-height: 70%;
+		border-radius: 20px 20px 0 0;
+		padding: 2.4rem;
+
+		.tour-time-dropdown-wrapper {
+			width: 100%;
+			margin: 0;
+		}
+	}
+`;
+
+const ModalTitleText = styled.div`
+	text-align: left;
+	width: 100%;
+
+	.modal-title-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY['66']};
 	}
 `;
 
 const ButtonWrapper = styled.div`
 	width: 100%;
 	position: fixed;
-	display: grid;
-	grid-auto-flow: column;
-	grid-template-columns: ${props =>
-		props.fullWidthButton ? 'none' : 'repeat(2, 1fr)'};
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
@@ -78,218 +148,182 @@ const NextButton = styled.button`
 	width: 100%;
 	padding: 1.5rem 0;
 	font-family: ${fonts.HALYARD.DISPLAY};
-	font-size: 1.6rem;
-	letter-spacing: 0.6px;
-	line-height: 2rem;
-	background-color: ${colors.PURPS};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	background-color: ${props =>
+		props.disabled ? colors.GREY_DS.G5 : colors.PURPS};
 	color: ${colors.WHITE};
 	border-radius: 0.8rem;
 	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	cursor: pointer;
 `;
 
-const TourSelectionDetails = styled.div`
-	display: flex;
-	flex-direction: column;
-`;
-
-const TourName = styled.div`
-	color: ${colors.GREY['44']};
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	margin-bottom: 0.4rem;
-`;
-
-const DateTime = styled.div`
-	color: ${colors.GREY['66']};
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-`;
-
 const TourDetailsSelection = ({
 	id,
 	tourId,
+	tourNumber,
+	tour,
 	pricing,
 	selectionState,
-	isLastStep,
-	currentStep,
-	jumpToStep,
-	currentSubstep,
-	jumpToSubstep,
 }) => {
-	const activeTab = React.useRef(null);
-	const {
-		sortedInventoryDatesByTour,
-		inventoryMapByTourDate,
-		tourMap,
-	} = pricing;
+	const [activeModal, changeActiveModal] = React.useState(null);
+	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
 	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,
 	);
-	const tour = tourMap?.[String(tourId)]?.[0];
-	const { name } = tour;
-	React.useEffect(() => {
-		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
-			const { selectedTourDate, selectedTourTime } = selectionState;
-			if (!selectedTourDate || !selectedTourTime) {
-				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);
-			}
-		}
-	}, [selectionState, currentSubstep, jumpToSubstep]);
+	const isSingleTimeUnderDate = doesTourDateHaveSingleTimeSlot(
+		inventoryMapByTourDate,
+		tourId,
+		selectionState?.selectedTourDate,
+	);
 
-	const getTourSelections = () => {
-		let tourSelectionText = '';
-		if (selectionState) {
-			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const formattedDate = momentDate.format('MMM D');
-			if (selectedTourTime === FLEXIBLE_START_TIME) {
-				tourSelectionText = formattedDate;
-			} else {
-				const formattedTime = formatTime(selectedTourTime);
-				tourSelectionText = `${formattedDate}, ${formattedTime}`;
-			}
-		}
+	const getSelectionBoxSvg = selection =>
+		selection ? <PencilSvg /> : <PlusSvg />;
 
-		return tourSelectionText;
-	};
-
-	const handleNextClick = () => {
-		if (!selectionState) return;
-
-		const {
-			selectedTourDate,
-			selectedTourTime,
-			tourSelectionMap,
-			tourGroupSize,
-		} = selectionState;
-
-		if (currentSubstep === COMBO_SUBSTEP.DATE_TIME) {
-			const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
-			const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
-			changePageQuery(
-				{
-					[dateQueryParam]: selectedTourDate,
-					[timeQueryParam]: selectedTourTime,
-				},
-				false,
-				false,
-			);
-			pushPageQuery(
-				{
-					[dateQueryParam]: selectedTourDate,
-					[timeQueryParam]: selectedTourTime,
-				},
-				false,
-			);
-			jumpToSubstep(COMBO_SUBSTEP.PAX_FIELDS);
-			activeTab.current?.scrollIntoView({
-				behavior: 'smooth',
-			});
-		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
-			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
-				notify.show(
-					strings.CP_VALIDATION_TEXT.SINGULAR,
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
-				return;
-			}
-			const people = {
-				selectionMap: tourSelectionMap,
-				groupSize: tourGroupSize,
-			};
-			if (isLastStep) {
-				changePageQuery(
-					getSanitizedTourPaxQuery(people, tourId),
-					false,
-					false,
-				);
-				const { lang } = Router.query;
-				const url = window?.location.href || Router.asPath;
-				const query = getQueryObjectFromUrl(url);
-				const {
-					calculatedRoute: checkoutLink,
-					calculatedPagesRoute: checkoutRoute,
-				} = getBookingFlowRoutes({
-					id,
-					lang,
-					query,
-					stage: BOOKING_FLOW_STAGE.CHECKOUT,
-				});
-				Router.push(checkoutRoute, checkoutLink);
-			} else {
-				changePageQuery(
-					getSanitizedTourPaxQuery(people, tourId),
-					false,
-					false,
-				);
-				pushPageQuery(getSanitizedTourPaxQuery(people, tourId), false);
-				jumpToStep(currentStep + 1);
-				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);
-				activeTab.current?.scrollIntoView({
-					behavior: 'smooth',
-				});
-			}
-		}
-	};
+	const { selectedTourTime } = selectionState || {};
+	const tourPaxDesc = getTourPaxDescription({
+		pricing,
+		selectionState,
+		tourId,
+	});
 
 	return (
-		<TourDetailsWrapper ref={activeTab}>
-			<TabContent>
-				<Conditional if={currentSubstep === COMBO_SUBSTEP.DATE_TIME}>
+		<TourDetailsWrapper>
+			<TourHeading>
+				<StepNumber>{tourNumber}</StepNumber>
+				<TourName>
+					<LSpan className='tour-name-text'>
+						{getPrefixedTourName(tour)}
+					</LSpan>
+				</TourName>
+			</TourHeading>
+			<TitleText>
+				<LSpan className='select-text'>
+					{strings.SELECT_PREFERRED_DATE}
+				</LSpan>
+			</TitleText>
+			<TourDateListWrapper id={id} tourId={tourId} pricing={pricing} />
+			<Conditional if={!(isSingleDate && isSingleTime)}>
+				<Conditional
+					if={
+						!isSingleTime &&
+						!isSingleTimeUnderDate &&
+						selectedTourTime !== FLEXIBLE_START_TIME
+					}
+				>
 					<TitleText>
 						<LSpan className='select-text'>
-							{strings.SELECT_PREFERRED_DATE}
+							{strings.SELECT_PREFERRED_TIME}
 						</LSpan>
 					</TitleText>
-					<TourDateListWrapper
-						id={id}
-						tourId={tourId}
-						pricing={pricing}
-					/>
-					<Conditional if={!(isSingleDate && isSingleTime)}>
-						<TimeListWrapper id={id} tourId={tourId} />
-					</Conditional>
+					<SelectionBox
+						onClick={() => {
+							changeActiveModal(TOUR_SELECTION_MODAL.TIME);
+							trackEvent({
+								eventName: 'Select Page Dropdown Clicked',
+								'Tour Group ID': id,
+								'Dropdown Type': TOUR_SELECTION_MODAL.TIME,
+							});
+						}}
+					>
+						<SelectionBoxText>
+							{selectedTourTime
+								? formatTime(selectedTourTime)
+								: ''}
+						</SelectionBoxText>
+						{getSelectionBoxSvg(selectedTourTime)}
+					</SelectionBox>
 				</Conditional>
-				<Conditional if={currentSubstep === COMBO_SUBSTEP.PAX_FIELDS}>
-					<TitleText>
-						<LSpan className='select-text'>
-							{strings.CP_SELECT_NUMBER_OF_TIX}
-						</LSpan>
-					</TitleText>
-					<TourPeopleSection id={id} tourId={tourId} />
+				<Conditional
+					if={
+						isSingleTime ||
+						isSingleTimeUnderDate ||
+						selectedTourTime === FLEXIBLE_START_TIME
+					}
+				>
+					<TimeListWrapper id={id} tourId={tourId} />
 				</Conditional>
-			</TabContent>
-			<ButtonWrapper
-				fullWidthButton={currentSubstep !== COMBO_SUBSTEP.PAX_FIELDS}
+			</Conditional>
+			<TitleText>
+				<LSpan className='select-text'>{strings.WHO_ALL}</LSpan>
+			</TitleText>
+			<SelectionBox
+				onClick={() => {
+					if (selectedTourTime) {
+						changeActiveModal(TOUR_SELECTION_MODAL.PAX);
+						trackEvent({
+							eventName: 'Select Page Dropdown Clicked',
+							'Tour Group ID': id,
+							'Dropdown Type': TOUR_SELECTION_MODAL.PAX,
+						});
+					} else {
+						notify.show(
+							strings.SELECT_PREFERRED_TIME,
+							'error',
+							4000,
+						);
+					}
+				}}
 			>
-				<Conditional if={currentSubstep === COMBO_SUBSTEP.PAX_FIELDS}>
-					<TourSelectionDetails>
-						<TourName>
-							{truncateWithEllipsis({ text: name, limit: 20 })}
-						</TourName>
-						<DateTime>{getTourSelections()}</DateTime>
-					</TourSelectionDetails>
-				</Conditional>
-				<NextButton onClick={handleNextClick}>
-					{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}
-				</NextButton>
-			</ButtonWrapper>
+				<SelectionBoxText>{tourPaxDesc}</SelectionBoxText>
+				{getSelectionBoxSvg(tourPaxDesc)}
+			</SelectionBox>
+			<ModalWrapper>
+				<Modal
+					open={activeModal === TOUR_SELECTION_MODAL.TIME}
+					onRequestClose={() => changeActiveModal(null)}
+					containerClassName='modal-container'
+					contentClassName='modal-content'
+				>
+					<TimeListWrapper id={id} tourId={tourId} modalView />
+					<ButtonWrapper>
+						<NextButton
+							onClick={() => {
+								changeActiveModal(null);
+								trackEvent({
+									eventName: 'Select Page CTA Clicked',
+									'Tour Group ID': id,
+									'CTA Type': EN.NEXT,
+								});
+							}}
+						>
+							{strings.NEXT}
+						</NextButton>
+					</ButtonWrapper>
+				</Modal>
+			</ModalWrapper>
+			<ModalWrapper>
+				<Modal
+					open={activeModal === TOUR_SELECTION_MODAL.PAX}
+					onRequestClose={() => changeActiveModal(null)}
+					containerClassName='modal-container'
+					contentClassName='modal-content'
+				>
+					<ModalTitleText>
+						<LSpan className='modal-title-text'>
+							{strings.WHO_ALL}
+						</LSpan>
+					</ModalTitleText>
+					<TourPeopleSection id={id} tourId={tourId} />
+					<ButtonWrapper>
+						<NextButton
+							onClick={() => {
+								changeActiveModal(null);
+								trackEvent({
+									eventName: 'Select Page CTA Clicked',
+									'Tour Group ID': id,
+									'CTA Type': EN.NEXT,
+								});
+							}}
+						>
+							{strings.NEXT}
+						</NextButton>
+					</ButtonWrapper>
+				</Modal>
+			</ModalWrapper>
 		</TourDetailsWrapper>
 	);
-};
-
-TourDetailsSelection.propTypes = {
-	id: PropTypes.string.isRequired,
-	tourId: PropTypes.string.isRequired,
-	pricing: PropTypes.object.isRequired,
-	selectionState: PropTypes.object.isRequired,
-	isLastStep: PropTypes.bool.isRequired,
-	currentStep: PropTypes.number.isRequired,
-	jumpToStep: PropTypes.func.isRequired,
-	currentSubstep: PropTypes.number.isRequired,
-	jumpToSubstep: PropTypes.func.isRequired,
 };
 
 export default TourDetailsSelection;

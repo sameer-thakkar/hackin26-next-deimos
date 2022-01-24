@@ -118,10 +118,6 @@ export const validatePaymentField = (name, value) => {
 	}
 };
 
-/**
- * @param name the user field or just the name of the user field as an object
- * @returns {string} the error message for that user field
- */
 export const getUserFieldErrorMessage = field => {
 	const { name } = field;
 	switch (name) {
@@ -292,9 +288,10 @@ export const getInvalidCustomFields = userFields =>
 
 export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 	const initPaxCount = tourGroupSize ? tourGroupSize : 0;
-	const totalPax = Object.values(tourSelectionMap).reduce(
+	const totalPax = Object.values(tourSelectionMap || {}).reduce(
 		(acc, val) => acc + val,
 		initPaxCount,
 	);
+
 	return totalPax > 0;
 };

@@ -26,7 +26,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "headout/aer#9ac0bf3736aa8d2345f93dbfa52de2b2bbeb79db",
+		"@headout/aer": "headout/aer#56707ba8ec1016cabfc60dd8954cd10118f0d4d7",
 		"@next/bundle-analyzer": "^9.4.1",
 		"@sentry/integrations": "^6.10.0",
 		"@sentry/nextjs": "^6.10.0",

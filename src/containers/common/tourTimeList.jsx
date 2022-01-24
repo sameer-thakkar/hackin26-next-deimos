@@ -122,6 +122,8 @@ const TourTimeDropdownWrapper = styled.div`
 const TimeListDropdown = styled.div`
 	padding: 0;
 	display: grid;
+	max-height: 48rem;
+	overflow: ${props => (props.modalView ? 'scroll' : 'visible')};
 
 	.core-dropdown {
 		width: 40rem;
@@ -331,7 +333,7 @@ const TimeListDropdown = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		padding-bottom: 4rem;
+		padding-bottom: ${props => (props.modalView ? '0' : '4rem')};
 		grid-row-gap: 1.2rem;
 
 		.time-list-item-container {
@@ -370,7 +372,13 @@ const TitleText = styled.div`
 		color: ${colors.GREY['44']};
 
 		@media (max-width: 768px) {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+			${props =>
+				props.modalView
+					? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
+					: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+			margin: ${props =>
+				props.modalView ? '0 0 2.4rem' : '2rem 0 2.4rem'};
+			text-align: ${props => (props.modalView ? 'left' : 'center')};
 		}
 	}
 `;
@@ -385,6 +393,7 @@ class TourTimeList extends React.Component {
 		changeTourTime: PropTypes.func.isRequired,
 		selectedTourDate: PropTypes.string,
 		selectedTourTime: PropTypes.string,
+		modalView: PropTypes.bool,
 	};
 
 	state = {
@@ -421,7 +430,7 @@ class TourTimeList extends React.Component {
 			'Experience Time': time,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
-			'Tour Group Id': id,
+			'Tour Group ID': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
@@ -512,6 +521,7 @@ class TourTimeList extends React.Component {
 			pricing,
 			tourId,
 			selectedTourDate,
+			modalView,
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
@@ -532,12 +542,14 @@ class TourTimeList extends React.Component {
 			);
 			return (
 				<>
-					<TitleText>
+					<TitleText modalView={modalView}>
 						<LSpan className='select-text'>
-							{strings.SELECT_PREFERRED_TIME}
+							{modalView
+								? strings.WHAT_TIME
+								: strings.SELECT_PREFERRED_TIME}
 						</LSpan>
 					</TitleText>
-					<TimeListDropdown>
+					<TimeListDropdown modalView={modalView}>
 						{isDesktop ? (
 							<TabularDropdown
 								open={isDropdownOpen}
@@ -594,11 +606,13 @@ class TourTimeList extends React.Component {
 
 	render() {
 		const { selectedTourDate } = this.props;
+
 		if (!selectedTourDate) {
 			return null;
 		}
+
 		return (
-			<TourTimeDropdownWrapper>
+			<TourTimeDropdownWrapper className='tour-time-dropdown-wrapper'>
 				{this.getTimeListDropDown()}
 			</TourTimeDropdownWrapper>
 		);

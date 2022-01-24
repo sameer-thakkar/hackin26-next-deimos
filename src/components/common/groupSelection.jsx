@@ -136,37 +136,29 @@ const GroupSelection = ({
 				originalPrice,
 			};
 		})
-		.filter(
-			group => group.length >= minNumber && group.length <= maxNumber,
-		);
+		.filter(group => group.size >= minNumber && group.size <= maxNumber);
 
-	const getGroupOptions = () => {
-		return selectionOptions.map(({ size, price, originalPrice }) => {
-			const isSelected = size === groupSize;
-			return (
-				<GroupOption key={size} onClick={() => onGroupSizeChange(size)}>
-					<div className='radio-button'>
-						{isSelected ? (
-							<RadioButtonSelected />
-						) : (
-							<RadioButtonUnselected />
-						)}
-						<LSpan className='group-number'>
-							{strings.formatString(strings.GROUP_OF, size)}
-						</LSpan>
-					</div>
-					<div className='price-info'>
-						<div className='final-price'>{price}</div>
-						<Conditional if={originalPrice}>
-							<div className='original-price'>
-								{originalPrice}
-							</div>
-						</Conditional>
-					</div>
-				</GroupOption>
-			);
-		});
-	};
+	const getGroupOptions = () =>
+		selectionOptions.map(({ size, price, originalPrice }) => (
+			<GroupOption key={size} onClick={() => onGroupSizeChange(size)}>
+				<div className='radio-button'>
+					{size === groupSize ? (
+						<RadioButtonSelected />
+					) : (
+						<RadioButtonUnselected />
+					)}
+					<LSpan className='group-number'>
+						{strings.formatString(strings.GROUP_OF, size)}
+					</LSpan>
+				</div>
+				<div className='price-info'>
+					<div className='final-price'>{price}</div>
+					<Conditional if={originalPrice}>
+						<div className='original-price'>{originalPrice}</div>
+					</Conditional>
+				</div>
+			</GroupOption>
+		));
 
 	return (
 		<GroupSelectionWrapper>
@@ -184,9 +176,9 @@ GroupSelection.propTypes = {
 	originalProfileGroups: PropTypes.object.isRequired,
 	onGroupSizeChange: PropTypes.func.isRequired,
 	groupSize: PropTypes.number.isRequired,
-	currency: PropTypes.string.isRequired,
+	currency: PropTypes.object.isRequired,
 	maxNumber: PropTypes.number.isRequired,
-	minNumber: PropTypes.object.isRequired,
+	minNumber: PropTypes.number.isRequired,
 };
 
 export default GroupSelection;

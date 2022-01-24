@@ -114,6 +114,7 @@ import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import { trackEvent } from 'Utils/analytics';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -222,8 +223,9 @@ const ProductSummary = styled.div`
 	.title-container {
 		display: grid;
 		grid-row-gap: 0.8rem;
+
 		.name {
-			margin-bottom: 0.8rem;
+			margin-bottom: ${props => (props.isOnSelectPage ? '0' : '0.8rem')};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
 	}
@@ -483,22 +485,92 @@ class BookingSummaryCardElements extends React.PureComponent {
 		this.fetchBreakup({ booking, pricing });
 	}
 
-	componentWillReceiveProps(nextProps) {
-		const { user: nextUser, booking: nextBooking } = nextProps;
+	componentDidUpdate(prevProps) {
+		const { user: prevUser, booking: prevBooking } = prevProps;
 		const { user, booking } = this.props;
 		const hasCustomerCountChanged =
-			booking?.selectionMap !== nextBooking?.selectionMap ||
-			booking?.groupSize !== nextBooking?.groupSize;
+			booking?.selectionMap !== prevBooking?.selectionMap ||
+			booking?.groupSize !== prevBooking?.groupSize;
 		const shallApplyPromoCode =
-			nextBooking?.promoObject?.shallApplyPromoCode;
+			prevBooking?.promoObject?.shallApplyPromoCode;
 		if (
-			user !== nextUser ||
+			user !== prevUser ||
 			hasCustomerCountChanged ||
-			shallApplyPromoCode
+			shallApplyPromoCode ||
+			this.haveComboSelectionsChanged(prevProps)
 		) {
-			this.fetchBreakup(nextProps);
+			this.fetchBreakup(prevProps);
 		}
 	}
+
+	haveComboSelectionsChanged = prevProps => {
+		if (!this.props.isCombo) return false;
+
+		return (
+			this.hasTourDateChanged(prevProps) ||
+			this.hasTourTimeChanged(prevProps) ||
+			this.haveTourPeoplePaxChanged(prevProps) ||
+			this.haveTourGroupPaxChanged(prevProps)
+		);
+	};
+
+	hasTourDateChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId)?.selectedTourDate !==
+				getTourSelectionState(prevBooking, tourId)?.selectedTourDate,
+		);
+	};
+
+	hasTourTimeChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId)?.selectedTourTime !==
+				getTourSelectionState(prevBooking, tourId)?.selectedTourTime,
+		);
+	};
+
+	haveTourPeoplePaxChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId)?.['tourSelectionMap'] !==
+				getTourSelectionState(prevBooking, tourId)?.[
+					'tourSelectionMap'
+				],
+		);
+	};
+
+	haveTourGroupPaxChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId)?.tourGroupSize !==
+				getTourSelectionState(prevBooking, tourId)?.tourGroupSize,
+		);
+	};
 
 	getDateTime = () => {
 		const {
@@ -752,6 +824,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 			query: modifiedQuery,
 			stage: BOOKING_FLOW_STAGE.SELECT,
 		});
+		trackEvent({
+			eventName: 'Itinerary Card Edit Clicked',
+		});
 		Router.push(calculatedPagesRoute, calculatedRoute);
 	};
 
@@ -840,29 +915,34 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const priceProfile = inventory?.finalPriceProfile;
 		if (!priceProfile) return null;
 		const { type, persons } = priceProfile;
+
 		if (type === PROFILE_TYPE.PER_PERSON) {
-			return Object.entries(tourSelectionMap).map(([paxType, paxNum]) => {
-				const { displayName } =
-					persons.find(person => person?.type === paxType) || {};
-				const name =
-					(Number(paxNum) > 1
-						? strings.CP_PERSON_TYPES[paxType]?.plural
-						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-					displayName;
-				const price = priceBreakupByPaxType?.[paxType]?.listingPrice;
-				if (!price || !name) return null;
-				const paxSelectionText = `${paxNum} ${name}`;
-				const priceText = formatPrice(price, currency);
-				return (
-					<Conditional key={paxType} if={Number(paxNum) > 0}>
-						<PaxDetails>
-							<PaxSelection>{paxSelectionText}</PaxSelection>
-							<PaxPrice>{priceText}</PaxPrice>
-						</PaxDetails>
-					</Conditional>
-				);
-			});
+			return Object.entries(tourSelectionMap || {}).map(
+				([paxType, paxNum]) => {
+					const { displayName } =
+						persons.find(person => person?.type === paxType) || {};
+					const name =
+						(Number(paxNum) > 1
+							? strings.CP_PERSON_TYPES[paxType]?.plural
+							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						displayName;
+					const price =
+						priceBreakupByPaxType?.[paxType]?.listingPrice;
+					if (!price || !name) return null;
+					const paxSelectionText = `${paxNum} ${name}`;
+					const priceText = formatPrice(price, currency);
+					return (
+						<Conditional key={paxType} if={Number(paxNum) > 0}>
+							<PaxDetails>
+								<PaxSelection>{paxSelectionText}</PaxSelection>
+								<PaxPrice>{priceText}</PaxPrice>
+							</PaxDetails>
+						</Conditional>
+					);
+				},
+			);
 		}
+
 		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
 		return (
 			<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
@@ -870,7 +950,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 					<PaxSelection>
 						{strings.formatString(
 							strings.PPD_GROUP_SIZE,
-							tourGroupSize,
+							tourGroupSize || 0,
 						)}
 					</PaxSelection>
 					<PaxPrice>{formatPrice(groupPrice, currency)}</PaxPrice>
@@ -901,6 +981,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			productTags,
 			showCashbackInfo,
 			isCombo,
+			isOnSelectPage,
 		} = this.props;
 		const {
 			priceAsString,
@@ -945,6 +1026,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 				<LoginWrapper user={user} />
 			</div>
 		);
+
 		return (
 			<BookingSummaryContainer className='price-summary'>
 				<div className='price-summary-container'>
@@ -1071,7 +1153,11 @@ class BookingSummaryCardElements extends React.PureComponent {
 						/>
 					) : null}
 
-					<Conditional if={showPromoCodeSection(productTags)}>
+					<Conditional
+						if={
+							showPromoCodeSection(productTags) && !isOnSelectPage
+						}
+					>
 						<PromoCode
 							booking={booking}
 							product={product}
@@ -1185,6 +1271,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			pricing,
 			productTags,
 			isCombo,
+			isOnSelectPage,
 		} = this.props;
 		const isLimitedSeats = false;
 		const priceBreakup = getPriceBreakup(breakup);
@@ -1235,7 +1322,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 
 		return (
 			<BookingSummaryWrapper>
-				<ProductSummary>
+				<ProductSummary isOnSelectPage={isOnSelectPage}>
 					<div className='title-container'>
 						<p className='name'>{name}</p>
 						<Conditional if={priceSavedAmount > 0}>
@@ -1279,47 +1366,51 @@ class BookingSummaryCardElements extends React.PureComponent {
 							{this.renderTicketSelection()}
 						</DateTicketTypeContainer>
 					</Conditional>
-					<BoosterContainer hasCVRBooster={hasCVRBooster}>
-						<Conditional if={reviewCount > 20}>
-							<Booster>
-								<RatingStarMin />
-								<LSpan className='block'>
-									{strings.formatString(
-										strings.PMPCMN_RATING,
-										averageRating,
-										reviewCount,
-									)}
-								</LSpan>
-							</Booster>
-						</Conditional>
-						<Conditional if={cancellationPolicyString}>
-							<Booster>
-								<GreenCheck />
-								<LSpan className='block'>
-									{cancellationPolicyString}
-								</LSpan>
-							</Booster>
-						</Conditional>
-						{!(extraChargesList && extraChargesList.length > 0) ? (
-							<Booster className='no-additional-fee'>
-								<SavedMoneySvg className='saved-money' />{' '}
-								<LSpan className='block'>
-									{strings.CVRB.NO_ADDITIONAL_FEE}
-								</LSpan>
-							</Booster>
-						) : null}
-						<Conditional if={availability}>
-							<AvailabilityText
-								availability={availability}
-								remaining={remaining}
-								isSeatmapFlow={false}
-							/>
-						</Conditional>
-					</BoosterContainer>
+					<Conditional if={!isOnSelectPage}>
+						<BoosterContainer hasCVRBooster={hasCVRBooster}>
+							<Conditional if={reviewCount > 20}>
+								<Booster>
+									<RatingStarMin />
+									<LSpan className='block'>
+										{strings.formatString(
+											strings.PMPCMN_RATING,
+											averageRating,
+											reviewCount,
+										)}
+									</LSpan>
+								</Booster>
+							</Conditional>
+							<Conditional if={cancellationPolicyString}>
+								<Booster>
+									<GreenCheck />
+									<LSpan className='block'>
+										{cancellationPolicyString}
+									</LSpan>
+								</Booster>
+							</Conditional>
+							{!(
+								extraChargesList && extraChargesList.length > 0
+							) && !isOnSelectPage ? (
+								<Booster className='no-additional-fee'>
+									<SavedMoneySvg className='saved-money' />{' '}
+									<LSpan className='block'>
+										{strings.CVRB.NO_ADDITIONAL_FEE}
+									</LSpan>
+								</Booster>
+							) : null}
+							<Conditional if={availability && !isOnSelectPage}>
+								<AvailabilityText
+									availability={availability}
+									remaining={remaining}
+									isSeatmapFlow={false}
+								/>
+							</Conditional>
+						</BoosterContainer>
+					</Conditional>
 					<Conditional if={isCombo}>
 						{this.getComboBreakupSection()}
 					</Conditional>
-					<Conditional if={isLimitedSeats}>
+					<Conditional if={isLimitedSeats && !isOnSelectPage}>
 						<Separator dashed />
 						<BookingSummaryContainer>
 							<IconTextWrapper className='cvr-boosters timer'>

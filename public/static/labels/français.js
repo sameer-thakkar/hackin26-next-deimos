@@ -1857,6 +1857,11 @@ export const FR = {
 
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
+	COMBO_OF: 'Combo de {0}',
+	PLAN_YOUR_COMBO: 'Planifiez votre visite combo',
+	WHO_ALL: 'Pour combien de personnes ?',
+	WHAT_TIME: 'Quelle heure préférez-vous ?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

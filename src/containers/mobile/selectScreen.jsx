@@ -36,7 +36,7 @@ import ValidityStrip from 'Components/common/validityStrip';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { selectPageEvents } from 'Utils/bookingUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TourWrapperSection from 'Containers/desktop/tourWrapper';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -110,13 +110,13 @@ class SelectScreen extends React.Component {
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
-		selectPageEvents(
+		triggerSelectPageEvents({
 			flowType,
-			finalPrice,
+			price: finalPrice,
 			currencyCode,
-			router.query?.currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
-		);
+		});
 	}
 
 	componentDidUpdate() {

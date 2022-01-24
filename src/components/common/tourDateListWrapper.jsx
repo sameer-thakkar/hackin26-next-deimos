@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import HorizontalTourDateList from 'Containers/common/horizontalTourDateList';
 import SingleTourDate from 'Containers/common/singleTourDate';
+import { trackEvent } from 'Utils/analytics';
 
 const TourDateListWrapper = ({ id, tourId, pricing }) => {
 	const [isCalendarOpen, toggleCalendar] = React.useState(false);
@@ -13,7 +14,12 @@ const TourDateListWrapper = ({ id, tourId, pricing }) => {
 				<HorizontalTourDateList
 					id={id}
 					tourId={tourId}
-					onClickMoreDates={() => toggleCalendar(true)}
+					onClickMoreDates={() => {
+						toggleCalendar(true);
+						trackEvent({
+							eventName: 'More Dates Button Clicked',
+						});
+					}}
 					isCalendarOpen={isCalendarOpen}
 					onClose={() => toggleCalendar(false)}
 				/>

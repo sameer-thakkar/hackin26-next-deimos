@@ -147,7 +147,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		if (userFieldsValidity.isValid) {
 			trackEvent({
 				eventName: 'Checkout Customer Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
@@ -173,7 +173,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		if (paymentDetailsValidity) {
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
-				'Tour Group Id': id,
+				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
@@ -314,11 +314,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 			customButtonStyle = {
 				backgroundColor: colors.BLACK,
 			};
-			buttonSvg = <ApplePaySvg style={{
-				filter: 'invert(1)',
-				width: '48px',
-				transform: 'translateY(2px)',
-			}}/>;
+			buttonSvg = (
+				<ApplePaySvg
+					style={{
+						filter: 'invert(1)',
+						width: '48px',
+						transform: 'translateY(2px)',
+					}}
+				/>
+			);
 		}
 
 		return (
@@ -353,9 +357,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					>
 						<Button
 							primary
-							disabled={
-								bookingStatus === BOOKING_STATUS.PENDING
-							}
+							disabled={bookingStatus === BOOKING_STATUS.PENDING}
 							styleClassName='checkout-confirm-button'
 							customStyle={customButtonStyle}
 							onClick={onClickCallback}

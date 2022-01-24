@@ -9,11 +9,10 @@ import {
 	hasComboVariantsInPricing,
 } from 'Utils/productUtils';
 import {
-	format,
 	formatDurationToHoursMinutes,
 	formatTimeLocalised,
-	localDateToJsDate,
 	formatUsingMoment,
+	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -38,11 +37,12 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import {
 	getAvailableDates,
+	getAvailableInventory,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
 	getMinMaxPax,
 } from 'Utils/pricingUtils';
-import { fromEntries, takeOutKeys, flatten } from 'Utils/gen';
+import { flatten, formatPrice, fromEntries, takeOutKeys } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -53,6 +53,12 @@ import {
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
+import {
+	getBookingPriceBreakupByPaxType,
+	getBreakupObject,
+} from 'Utils/breakupUtils';
+import Conditional from 'Components/common/conditional';
+import { getTourSelectionState } from 'Utils/bookingUtils';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -925,7 +931,7 @@ export const checkVariantIdValidity = (product, variantId) =>
 
 export const hasValidDate = (pricing, dateFromUrl) => {
 	const availableDates = getAvailableDates(pricing);
-	return availableDates.includes(dateFromUrl);
+	return availableDates?.includes(dateFromUrl);
 };
 
 export const hasValidTourDate = (pricing, dateFromUrl, tourId) => {
@@ -1201,4 +1207,51 @@ export const getUpdatedPaxDetails = (selectionMap, prevSelectionMap) => {
 			return updatePaxCount != jsPrevSelectionMap?.[paxType];
 		}) || [];
 	return { updatedPaxType, updatePaxCount };
+};
+
+export const getTourPaxDescription = ({ pricing, selectionState, tourId }) => {
+	const {
+		selectedTourDate,
+		selectedTourTime,
+		tourSelectionMap,
+		tourGroupSize,
+	} = selectionState || {};
+
+	if (!selectedTourDate || !selectedTourTime) return '';
+
+	const inventory = getAvailableInventory(
+		{
+			date: selectedTourDate,
+			time: selectedTourTime,
+			tourId,
+		},
+		pricing,
+	);
+	const priceProfile = inventory?.finalPriceProfile;
+
+	if (!priceProfile || !tourSelectionMap) return '';
+
+	const { type, persons } = priceProfile;
+	if (type === PROFILE_TYPE.PER_PERSON) {
+		return Object.entries(tourSelectionMap)
+			.map(([paxType, paxNum]) => {
+				const { displayName } =
+					persons.find(person => person?.type === paxType) || {};
+				const name =
+					(Number(paxNum) > 1
+						? strings.CP_PERSON_TYPES[paxType]?.plural
+						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+					displayName;
+
+				if (!paxNum || !name) return '';
+
+				return `${paxNum} ${name}`;
+			})
+			.filter(x => !!x)
+			.join(', ');
+	}
+
+	return Number(tourGroupSize) > 0
+		? strings.formatString(strings.PPD_GROUP_SIZE, tourGroupSize)
+		: '';
 };

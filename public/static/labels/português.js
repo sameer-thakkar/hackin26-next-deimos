@@ -1957,6 +1957,11 @@ export const PT = {
 
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
+	COMBO_OF: 'Combo de {0} experiências',
+	PLAN_YOUR_COMBO: 'Planeje seu combo',
+	WHO_ALL: 'Quantos participantes?',
+	WHAT_TIME: 'Qual é o horário de preferência?',
+	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

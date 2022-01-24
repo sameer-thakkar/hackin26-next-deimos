@@ -1292,15 +1292,16 @@ export const getCommonTourUserFields = booking =>
  * @param price
  * @param currencyCode
  * @param hasCurrencyParam: boolean
+ * @param toursCount
  * @returns triggers the event for select page.
  */
-export const selectPageEvents = (
+export const triggerSelectPageEvents = ({
 	flowType,
 	price,
 	currencyCode,
 	hasCurrencyParam,
 	toursCount,
-) => {
+}) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
