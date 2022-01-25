@@ -837,7 +837,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			const momentDate = moment(selectedTourDate);
 			const day = getDayName(momentDate);
 			const formattedDate = momentDate.format('D MMMM, YYYY');
-			if (selectedTourTime === FLEXIBLE_START_TIME) {
+			if (selectedTourTime === FLEXIBLE_START_TIME || !selectedTourTime) {
 				editSectionText = `${day}, ${formattedDate}`;
 			} else {
 				const formattedTime = formatTime(selectedTourTime);

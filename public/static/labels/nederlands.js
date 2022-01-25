@@ -1957,10 +1957,10 @@ export const NL = {
 
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
-	COMBO_OF: 'Combo of {0}',
-	PLAN_YOUR_COMBO: 'Plan Your Combo',
-	WHO_ALL: 'Who all are coming?',
-	WHAT_TIME: 'What time do you prefer?',
+	COMBO_OF: 'Combinatie van {0}',
+	PLAN_YOUR_COMBO: 'Plan Je Combo',
+	WHO_ALL: 'Wie komt er allemaal?',
+	WHAT_TIME: 'Welk tijdstip prefereer je?',
 	COMBO_SUMMARY: 'Your Combo Summary',
 
 	// Growth experiment #3
