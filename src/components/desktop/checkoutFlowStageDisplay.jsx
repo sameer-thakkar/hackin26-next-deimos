@@ -13,9 +13,9 @@ import {
 import chevron from 'Static/svg/desktop/chevron.svg';
 import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import { truncateToWord } from 'Utils/stringUtils';
-import { getDomainConfig, getPricing } from 'Utils/stateUtils';
+import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { isComboVariant } from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl, isComboVariant } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -35,23 +35,25 @@ const STAGES = {
 	},
 };
 
-class CheckoutFlowStageDisplay extends React.PureComponent {
-	static propTypes = {
-		tourId: PropTypes.number.isRequired,
-		productName: PropTypes.string.isRequired,
-		location: PropTypes.object.isRequired,
-		host: PropTypes.string,
-		showCheckoutFlow: PropTypes.bool.isRequired,
-		urlSlugs: PropTypes.object.isRequired,
-	};
+const CheckoutFlowStageDisplay = ({
+	id,
+	location,
+	productName,
+	showCheckoutFlow,
+	urlSlugs,
+	isCombo,
+	query,
+	booking,
+}) => {
+	const { lang = 'en' } = query;
 
-	getStage = () => {
-		const pathArray = this.props.location.href.split('/');
+	const getStage = () => {
+		const pathArray = location.href.split('/');
 		return pathArray[pathArray.length - 1];
 	};
 
-	getCurrentStage = () => {
-		const stage = this.getStage();
+	const getCurrentStage = () => {
+		const stage = getStage();
 		switch (stage) {
 			case BOOKING_FLOW_STAGE.SVG_SELECT:
 			case BOOKING_FLOW_STAGE.SVG_VARIANT:
@@ -63,19 +65,15 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		}
 	};
 
-	getChevronIcon = () => (
+	const chevronIcon = (
 		<Icon
-			src={
-				this.getCurrentStage() === STAGES.PAY ? chevron : chevronGallery
-			}
+			src={getCurrentStage() === STAGES.PAY ? chevron : chevronGallery}
 			height={1.5}
 			width={1.5}
 		/>
 	);
 
-	sendAnalyticsEvent = type => {
-		const { id } = this.props;
-
+	const sendAnalyticsEvent = type => {
 		trackEvent({
 			'Tour Group ID': Number(id),
 			eventName: 'Navbar Links Clicked',
@@ -83,75 +81,41 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		});
 	};
 
-	render() {
-		const {
-			productName,
-			id,
-			showCheckoutFlow,
-			urlSlugs,
-			isCombo,
-			query: { lang = 'en', variantId },
-			location,
-		} = this.props;
+	const referrer = location?.host?.includes('book.')
+		? document?.referrer
+		: null;
+	let productLink = referrer || urlSlugs?.[getApiString(lang)];
+	let experienceName = truncateToWord(productName, 34);
+	let productLinkSearchParams = new URLSearchParams(
+		productLink.split('?')[1],
+	);
+	if (isCombo)
+		productLinkSearchParams.set(QUERY_PARAM.VARIANT_ID, 'UNSELECTED');
+	const selectPageUrl = getBookingFlowUrl({
+		id,
+		lang,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+		date: booking?.selectedDate,
+		variantId: booking?.selectedVariantId,
+		tourId: booking?.selectedTourId,
+	});
 
-		const referrer = location?.host?.includes('book.')
-			? document?.referrer
-			: null;
-		let productLink = referrer || urlSlugs?.[getApiString(lang)];
-		let experienceName = truncateToWord(productName, 34);
-
-		let ticketsSearchParams = new URLSearchParams();
-		if (variantId)
-			ticketsSearchParams = {
-				...ticketsSearchParams,
-				[QUERY_PARAM.VARIANT_ID]: variantId,
-			};
-
-		let productLinkSearchParams = new URLSearchParams(
-			productLink.split('?')[1],
-		);
-		if (isCombo)
-			productLinkSearchParams = {
-				...productLinkSearchParams,
-				[QUERY_PARAM.VARIANT_ID]: 'UNSELECTED',
-			};
-		return (
-			<Container align='center'>
-				<ContainerItem>
-					{showCheckoutFlow ? (
-						<Text
-							color={colors.GREY_DS.G3}
-							tailwind={'cursor-pointer'}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-							className='block'
-						>
-							1. {truncateToWord(productName, 34)}
-						</Text>
-					) : (
-						<a
-							href={`${productLink}?${productLinkSearchParams.toString()}`}
-							onClick={() =>
-								this.sendAnalyticsEvent('Product Page')
-							}
-						>
-							<Text
-								color={colors.GREY_DS.G3}
-								tailwind={'cursor-pointer hover:underline'}
-								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-								className='block'
-							>
-								1. {experienceName}
-							</Text>
-						</a>
-					)}
-				</ContainerItem>
-				<ContainerItem tailwind='ml-2 mr-2'>
-					{this.getChevronIcon()}
-				</ContainerItem>
-				<ContainerItem>
+	return (
+		<Container align='center'>
+			<ContainerItem>
+				{showCheckoutFlow ? (
+					<Text
+						color={colors.GREY_DS.G3}
+						tailwind={'cursor-pointer'}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						className='block'
+					>
+						1. {truncateToWord(productName, 34)}
+					</Text>
+				) : (
 					<a
-						href={`/book/${id}/?${ticketsSearchParams.toString()}`}
-						onClick={() => this.sendAnalyticsEvent('Select Page')}
+						href={`${productLink}?${productLinkSearchParams.toString()}`}
+						onClick={() => sendAnalyticsEvent('Product Page')}
 					>
 						<Text
 							color={colors.GREY_DS.G3}
@@ -159,30 +123,53 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 							className='block'
 						>
-							2. {strings.TICKETS}
+							1. {experienceName}
 						</Text>
 					</a>
-				</ContainerItem>
-				<ContainerItem tailwind='ml-2 mr-2'>
-					{this.getChevronIcon()}
-				</ContainerItem>
-				<ContainerItem>
+				)}
+			</ContainerItem>
+			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
+			<ContainerItem>
+				<a
+					href={selectPageUrl}
+					onClick={() => sendAnalyticsEvent('Select Page')}
+				>
 					<Text
-						color={
-							this.getCurrentStage() === STAGES.PAY
-								? colors.GREY_DS.G3
-								: colors.GREY_DS.G4a
-						}
+						color={colors.GREY_DS.G3}
+						tailwind={'cursor-pointer hover:underline'}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 						className='block'
 					>
-						{strings.CPCB_CONFIRM_N_PAY}
+						2. {strings.TICKETS}
 					</Text>
-				</ContainerItem>
-			</Container>
-		);
-	}
-}
+				</a>
+			</ContainerItem>
+			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
+			<ContainerItem>
+				<Text
+					color={
+						getCurrentStage() === STAGES.PAY
+							? colors.GREY_DS.G3
+							: colors.GREY_DS.G4a
+					}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					className='block'
+				>
+					{strings.CPCB_CONFIRM_N_PAY}
+				</Text>
+			</ContainerItem>
+		</Container>
+	);
+};
+
+CheckoutFlowStageDisplay.propTypes = {
+	tourId: PropTypes.number.isRequired,
+	productName: PropTypes.string.isRequired,
+	location: PropTypes.object.isRequired,
+	host: PropTypes.string,
+	showCheckoutFlow: PropTypes.bool.isRequired,
+	urlSlugs: PropTypes.object.isRequired,
+};
 
 const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
@@ -190,11 +177,13 @@ const mapStateToProps = (state, ownProps) => {
 	const pricing = getPricing(state, ownProps.id);
 	const { variantId: selectedVariantId } = query;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
+
 	return {
 		showCheckoutFlow: getDomainConfig(state)?.['showCheckoutFlow'],
 		query,
 		location,
 		isCombo,
+		booking: getBooking(state, ownProps.id),
 	};
 };
 

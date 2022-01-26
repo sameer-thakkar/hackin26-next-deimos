@@ -1,7 +1,7 @@
-/* eslint-disable no-console */
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { ContainerItem } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import Checkbox from 'Components/common/checkbox';
@@ -10,7 +10,6 @@ import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
-import { ContainerItem } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { isWhatsAppUser } from 'Utils/gen';
@@ -86,8 +85,6 @@ CheckoutFootnote.propTypes = {
 	showTermsSection: PropTypes.bool,
 	showUserSubscriptionCheckbox: PropTypes.bool,
 	productTags: PropTypes.array,
-	isGiftCreditProduct: PropTypes.bool,
-	isSelfCreditProduct: PropTypes.bool,
 	bookButtonText: PropTypes.string,
 };
 

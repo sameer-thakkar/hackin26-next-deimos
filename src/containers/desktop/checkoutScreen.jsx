@@ -816,10 +816,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			product,
 			booking,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
 			productTags,
-			isSingleTourDiscountedFuture,
 			paymentMethodsInfo,
 		} = this.props;
 		const { selectedTourId } = booking;
@@ -841,12 +838,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return (
 			<>
-				<BookingFlowHeader
-					productTags={productTags}
-					isSelfCreditProduct={isSelfCreditProduct}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSingleTourDiscountedFuture={isSingleTourDiscountedFuture}
-				/>
+				<BookingFlowHeader />
 
 				<CartValueBasedDiscountBanner id={this.props.id} />
 
@@ -880,16 +872,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						>
 							<BookingCardCheckout
 								productTags={productTags}
-								isSelfCreditProduct={isSelfCreditProduct}
-								isGiftCreditProduct={isGiftCreditProduct}
 								onBookNowClick={this.onBookNowClick}
 								bookingStatus={this.getBookingStatus()}
 								bookButtonLockStatus={this.getBookButtonLockStatus()}
 								checkboxState={!userSubscribed}
 								onCheckboxToggle={this.onCheckboxToggle}
-								isSingleTourDiscountedFuture={
-									isSingleTourDiscountedFuture
-								}
 								bookButtonText={bookButtonText}
 								paymentMethod={paymentMethod}
 							/>

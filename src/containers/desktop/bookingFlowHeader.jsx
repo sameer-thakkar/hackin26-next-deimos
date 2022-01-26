@@ -202,7 +202,6 @@ BookingFlowHeaderElement.propTypes = {
 	currentCityPhoneNumber: PropTypes.string,
 	loginConfig: PropTypes.object.isRequired,
 	showHelpLink: PropTypes.bool.isRequired,
-	productTags: PropTypes.array,
 	isConfirmationStage: PropTypes.bool,
 };
 

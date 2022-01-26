@@ -394,16 +394,11 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderTopSection = () => {
-		const {
-			isSelfCreditProduct,
-			isGiftCreditProduct,
-			breakup,
-		} = this.props;
+		const { breakup } = this.props;
 		const { name, imageUrl } = this.getBookingCardInfo();
 		const priceSavedAmount = getPriceSaved(breakup);
 		const currency = getCurrency(breakup);
 		const priceSavedAsString = formatPrice(priceSavedAmount, currency);
-
 		const Title = ({ name }) => (
 			<>
 				<Text
@@ -423,27 +418,7 @@ class BookingCardCheckout extends React.Component {
 				</Conditional>
 			</>
 		);
-		if (isGiftCreditProduct || isSelfCreditProduct) {
-			return (
-				<Container justify='between'>
-					<ContainerItem width='3/4' tailwind={'flex-col'}>
-						<Title name={name} />
-					</ContainerItem>
-					<ContainerItem width='1/4' tailwind='ml-2'>
-						<Image
-							src={getImgixUrl({
-								url: imageUrl,
-								width: 100,
-								quality: 25,
-							})}
-							style={{ maxHeight: 44, width: '100%' }}
-							fit='cover'
-							tailwind='rounded '
-						/>
-					</ContainerItem>
-				</Container>
-			);
-		}
+
 		// If no image, text occupies full width
 		if (!imageUrl) {
 			return (
@@ -952,8 +927,6 @@ class BookingCardCheckout extends React.Component {
 			cookies,
 			productTags,
 			isOnSelectPage,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
 		} = this.props;
 		const {
 			currency,
@@ -980,8 +953,6 @@ class BookingCardCheckout extends React.Component {
 			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
 			: strings.CMN_HEADOUT_DISCOUNT;
 		const hasFeeDiscountSection =
-			isSelfCreditProduct ||
-			isGiftCreditProduct ||
 			inventoryDiscount > 0 ||
 			walletCreditsUsed > 0 ||
 			breakup?.usingCoupon;
@@ -997,28 +968,8 @@ class BookingCardCheckout extends React.Component {
 					{this.renderPricePerUserSelection()}
 				</Conditional>
 
-				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
-					{this.renderPricingInfo({
-						label: isSelfCreditProduct
-							? strings.CMN_HEADOUT_CREDITS
-							: strings.CMN_HEADOUT_GIFT_CREDITS,
-						price: `${cashbackAsString}`,
-						textColor: 'davy-grey',
-						textMargin: 1.5,
-					})}
-				</Conditional>
-
 				<Conditional if={hasFeeDiscountSection}>
 					<Separator dashed className='mt-2.5 mb-2.5' />
-				</Conditional>
-
-				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
-					{this.renderPricingInfo({
-						label: strings.CMN_HEADOUT_DISCOUNT,
-						price: `- ${creditAndPurchaseDiscount}`,
-						textColor: colors.GREEN_3,
-						textMargin: 1.5,
-					})}
 				</Conditional>
 
 				<Conditional if={inventoryDiscount > 0}>
@@ -1319,8 +1270,6 @@ class BookingCardCheckout extends React.Component {
 			checkboxState,
 			onCheckboxToggle,
 			productTags,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
 			bookButtonText,
 			isOnSelectPage,
 		} = this.props;
@@ -1333,8 +1282,6 @@ class BookingCardCheckout extends React.Component {
 				host={host}
 				checkboxState={checkboxState}
 				productTags={productTags}
-				isGiftCreditProduct={isGiftCreditProduct}
-				isSelfCreditProduct={isSelfCreditProduct}
 				bookButtonText={bookButtonText}
 				isBookingCard
 			/>
@@ -1566,9 +1513,7 @@ const mapStateToProps = (state, ownProps) => {
 	const fetchingStatus = getBreakupFetchingStatus(state, id);
 	const host = getHost(state);
 	const showCashbackInfo = getDomainConfig(state)?.['showCashbackInfo'];
-	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
-		state,
-	);
+
 	return {
 		id,
 		lang,
@@ -1582,7 +1527,6 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		host,
 		showCashbackInfo,
-		isDiscountedFutureProductType,
 	};
 };
 
