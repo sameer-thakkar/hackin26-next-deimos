@@ -198,8 +198,6 @@ class HeaderUserBox extends React.Component {
 		user: PropTypes.object,
 		onSignOut: PropTypes.func,
 		currentPage: PropTypes.string,
-		wishlistCount: PropTypes.number,
-		showWishlist: PropTypes.bool,
 		host: PropTypes.string,
 		loginConfig: PropTypes.object,
 		checkoutFlow: PropTypes.bool,
@@ -416,7 +414,6 @@ class HeaderUserBox extends React.Component {
 											}/profile/${
 												PROFILE_PAGE_TAB.CREDITS
 											}`}
-											noLinkCondition={!showWishlist}
 											className={'item-link'}
 										>
 											<a
@@ -440,28 +437,6 @@ class HeaderUserBox extends React.Component {
 										</LinkWrapper>
 									</div>
 								</Conditional>
-								<Conditional if={showWishlist}>
-									<Link
-										href={`${
-											lang ? '/[lang]' : ''
-										}/wishlists/user/[userId]`}
-										as={`${
-											lang ? `/${lang}` : ''
-										}/wishlists/user/${user?.customerId}`}
-									>
-										<a
-											className='item-link account-item'
-											rel='nofollow'
-										>
-											<div className='label'>
-												<span>
-													{strings.UPP_TABS.WISHLISTS}{' '}
-													({wishlistCount})
-												</span>
-											</div>
-										</a>
-									</Link>
-								</Conditional>
 								<div
 									className='account-item sign-out-wrapper'
 									onClick={this.onSignOut}
@@ -484,7 +459,6 @@ class HeaderUserBox extends React.Component {
 const mapStateToProps = state => ({
 	host: getHost(state),
 	loginConfig: getDomainConfig(state)?.['login'],
-	showWishlist: getDomainConfig(state)?.['showWishlist'],
 });
 
 export default withRouter(
