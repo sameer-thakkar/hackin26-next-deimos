@@ -141,17 +141,21 @@ const TourTitle = styled.div`
 const TourNumber = styled.div`
 	grid-area: tour-number;
 	border-radius: 50%;
-	border: 1px solid ${colors.GREY['88']};
 	margin-right: 0.8rem;
 	height: 2.4rem;
 	width: 2.4rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	border: ${props =>
+		props.isOnSelectPage ? 'none' : `1px solid ${colors.GREY['88']}`};
+	background-color: ${props =>
+		props.isOnSelectPage ? colors.GREY['44'] : 'none'};
 
 	.tour-number-text {
 		${getFontDetailsByLabel(TYPE_LABELS.TABLE_SMALL_HEAVY)};
-		color: ${colors.GREY['88']};
+		color: ${props =>
+			props.isOnSelectPage ? colors.WHITE : colors.GREY['88']};
 	}
 `;
 
@@ -809,9 +813,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 		}
 	};
 
-	editSelection = tourId => {
+	editSelection = (tourId, index) => {
 		const {
 			product: { id },
+			booking: { selectedVariantId },
 		} = this.props;
 		const url = window?.location.href || Router.asPath;
 		const query = getQueryObjectFromUrl(url);
@@ -826,6 +831,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 		});
 		trackEvent({
 			eventName: 'Itinerary Card Edit Clicked',
+			Ranking: index + 1,
+			'Tour Group ID': id,
+			'Variant ID': selectedVariantId,
+			'Tour ID': tourId,
 		});
 		Router.push(calculatedPagesRoute, calculatedRoute);
 	};
@@ -848,7 +857,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	getTourBreakupSection = (tourId, index) => {
-		const { pricing, booking } = this.props;
+		const { pricing, booking, isOnSelectPage } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
 		if (!tour || !selectionState) return null;
@@ -857,7 +866,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			<TourBreakupSection key={tourId}>
 				<TourDetails>
 					<TourTitle>
-						<TourNumber>
+						<TourNumber isOnSelectPage={isOnSelectPage}>
 							<span className='tour-number-text'>
 								{index + 1}
 							</span>
@@ -866,11 +875,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 							<LSpan className='tour-name-text'>
 								{truncateWithEllipsis({
 									text: getPrefixedTourName(tour),
-									limit: 38,
+									limit: 32,
 								})}
 							</LSpan>
 						</TourName>
-						<EditButton onClick={() => this.editSelection(tourId)}>
+						<EditButton
+							onClick={() => this.editSelection(tourId, index)}
+						>
 							<div className='edit-text'>{strings.CMN_EDIT}</div>
 						</EditButton>
 					</TourTitle>

@@ -12,8 +12,11 @@ import {
 import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
 import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
 import { removePageQuery } from 'Utils/urlUtils';
-import { COMBO_SUBSTEP, QUERY_PARAM } from 'Constants/constants';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	ANALYTICS_FLOW_TYPE,
+	COMBO_SUBSTEP,
+	QUERY_PARAM,
+} from 'Constants/constants';
 
 const ComboSelectScreenWrapper = styled.div``;
 
@@ -47,10 +50,9 @@ const ComboSelectScreen = ({
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
 
 		triggerSelectPageEvents({
-			flowType,
+			flowType: ANALYTICS_FLOW_TYPE.COMBO,
 			finalPrice,
 			currencyCode,
 			toursCount,

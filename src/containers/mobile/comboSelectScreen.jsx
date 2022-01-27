@@ -15,16 +15,17 @@ import {
 	getSanitizedTourPaxQuery,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_STAGE,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
-import {
-	getAnalyticsFlowType,
-	getBookingFlowRoutes,
-} from 'Utils/bookingFlowUtils';
+import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
 import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
 import { trackEvent } from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
@@ -43,12 +44,13 @@ const ComboHeading = styled.div`
 
 const ButtonWrapper = styled.div`
 	width: 100%;
-	position: fixed;
+	position: ${props => (props.hasValidSelections ? 'fixed' : 'static')};
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
 	padding: 1.4rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	z-index: 5;
 `;
 
 const NextButton = styled.button`
@@ -94,10 +96,9 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
 
 		triggerSelectPageEvents({
-			flowType,
+			flowType: ANALYTICS_FLOW_TYPE.COMBO,
 			finalPrice,
 			currencyCode,
 			toursCount,
@@ -215,7 +216,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 				<SummaryHeading>{strings.COMBO_SUMMARY}</SummaryHeading>
 				<BookingSummaryCard isCombo isOnSelectPage />
 			</SummaryCardWrapper>
-			<ButtonWrapper>
+			<ButtonWrapper hasValidSelections={hasValidSelections}>
 				<NextButton
 					disabled={!hasValidSelections}
 					onClick={handleButtonClick}

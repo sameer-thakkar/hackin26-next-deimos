@@ -27,12 +27,15 @@ import {
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
 	QUERY_PARAM,
+	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { formatTime } from 'Utils/dateUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackEvent } from 'Utils/analytics';
+import { EN } from 'Static/labels/english';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;
@@ -186,6 +189,18 @@ const TourDetailsSelection = ({
 			activeTab.current?.scrollIntoView({
 				behavior: 'smooth',
 			});
+			trackEvent({
+				eventName: 'Select Page CTA Clicked',
+				'Tour Group ID': id,
+				'CTA Type': EN.NEXT,
+				Ranking: currentStep,
+			});
+			trackEvent({
+				eventName: 'Select Page Drawer Viewed',
+				'Tour Group ID': id,
+				'Drawer Type': TOUR_SELECTION_MODAL.PAX,
+				Ranking: currentStep,
+			});
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
 				notify.show(
@@ -217,6 +232,12 @@ const TourDetailsSelection = ({
 					query,
 					stage: BOOKING_FLOW_STAGE.CHECKOUT,
 				});
+				trackEvent({
+					eventName: 'Select Page CTA Clicked',
+					'Tour Group ID': id,
+					'CTA Type': EN.PROCEED_TO_PAYMENT,
+					Ranking: currentStep,
+				});
 				Router.push(checkoutRoute, checkoutLink);
 			} else {
 				changePageQuery(
@@ -229,6 +250,18 @@ const TourDetailsSelection = ({
 				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);
 				activeTab.current?.scrollIntoView({
 					behavior: 'smooth',
+				});
+				trackEvent({
+					eventName: 'Select Page CTA Clicked',
+					'Tour Group ID': id,
+					'CTA Type': EN.NEXT,
+					Ranking: currentStep,
+				});
+				trackEvent({
+					eventName: 'Select Page Drawer Viewed',
+					'Tour Group ID': id,
+					'Drawer Type': TOUR_SELECTION_MODAL.TIME,
+					Ranking: currentStep,
 				});
 			}
 		}

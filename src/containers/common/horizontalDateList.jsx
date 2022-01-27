@@ -369,7 +369,7 @@ class HorizontalDateList extends React.PureComponent {
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
-			'Tour Id': tourId,
+			'Tour ID': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 	};

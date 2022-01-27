@@ -22,7 +22,7 @@ const CombosExperiment = ({ comboStep, comboSubstep, cookies }) => {
 	const experimentName = 'COMBOS_MWEB_UI_OVERHAUL';
 	const combosMwebUI = React.useMemo(
 		() => getABTestingVariant(experimentName, cookies),
-		[cookies],
+		[],
 	);
 
 	return combosMwebUI === VARIANTS.OLD_COMBOS_MWEB_UI ? (

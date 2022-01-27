@@ -376,10 +376,11 @@ const TitleText = styled.div`
 				props.modalView
 					? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
 					: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-			margin: ${props =>
-				props.modalView ? '0 0 2.4rem' : '2rem 0 2.4rem'};
-			text-align: ${props => (props.modalView ? 'left' : 'center')};
 		}
+	}
+
+	@media (max-width: 768px) {
+		margin: ${props => (props.modalView ? '0 0 2.4rem' : '2rem 0 2.4rem')};
 	}
 `;
 
@@ -431,7 +432,7 @@ class TourTimeList extends React.Component {
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
-			'Tour Id': tourId,
+			'Tour ID': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 	};
@@ -463,8 +464,11 @@ class TourTimeList extends React.Component {
 
 	onDropdownSelect = () => this.setState({ isDropdownOpen: false });
 
-	onDropDownItemSelect = selectedTimeSlot =>
+	onDropDownItemSelect = selectedTimeSlot => {
+		const { onClick } = this.props;
 		this.onTimeSlotClick(selectedTimeSlot, true);
+		if (onClick) onClick();
+	};
 
 	getTimeSlotHTMLVerticalMode = () => {
 		const {

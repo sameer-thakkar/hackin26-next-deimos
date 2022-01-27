@@ -1,5 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import Conditional from 'Components/common/conditional';
+import { CloseIcon } from 'Assets/svg/checkout';
+
+const CloseButton = styled.div`
+	height: 2.4rem;
+	width: 2.4rem;
+	z-index: 2;
+	position: absolute;
+	top: 2.4rem;
+	right: 1.2rem;
+	margin: 0.8rem;
+`;
 
 /**
  * This is a core modal component
@@ -37,6 +50,7 @@ class Modal extends React.Component {
 			);
 		}
 	};
+
 	render() {
 		const {
 			open,
@@ -47,6 +61,7 @@ class Modal extends React.Component {
 			children,
 			preserveContent,
 			dimensionsStyle,
+			showCloseButton,
 		} = this.props;
 		return preserveContent || open ? (
 			<div
@@ -69,6 +84,11 @@ class Modal extends React.Component {
 					}}
 					style={dimensionsStyle}
 				>
+					<Conditional if={showCloseButton}>
+						<CloseButton onClick={onRequestClose}>
+							<CloseIcon />
+						</CloseButton>
+					</Conditional>
 					{children}
 				</div>
 			</div>

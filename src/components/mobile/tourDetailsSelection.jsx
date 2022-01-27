@@ -38,8 +38,8 @@ const TourDetailsWrapper = styled.div`
 	}
 
 	.date-list-wrapper {
-		padding: 0;
 		margin-top: 0.8rem;
+		padding: 0 0 1.2rem 0;
 	}
 `;
 
@@ -107,7 +107,7 @@ const ModalWrapper = styled.div`
 	.modal-container {
 		width: 100%;
 		align-items: flex-end;
-		padding-bottom: 7.2rem;
+		padding-bottom: ${props => (props.hasButton ? '7.2rem' : '0')};
 	}
 
 	.modal-content {
@@ -116,6 +116,7 @@ const ModalWrapper = styled.div`
 		max-height: 70%;
 		border-radius: 20px 20px 0 0;
 		padding: 2.4rem;
+		overflow: scroll;
 
 		.tour-time-dropdown-wrapper {
 			width: 100%;
@@ -188,6 +189,20 @@ const TourDetailsSelection = ({
 		tourId,
 	});
 
+	const closeModal = () => {
+		changeActiveModal(null);
+		document.body.style.overflow = 'unset';
+	};
+
+	const cancelActiveModal = drawerType => {
+		trackEvent({
+			eventName: 'Select Page Drawer Closed',
+			'Tour Group ID': id,
+			'Drawer Type': drawerType,
+		});
+		closeModal();
+	};
+
 	return (
 		<TourDetailsWrapper>
 			<TourHeading>
@@ -220,10 +235,12 @@ const TourDetailsSelection = ({
 					<SelectionBox
 						onClick={() => {
 							changeActiveModal(TOUR_SELECTION_MODAL.TIME);
+							document.body.style.overflow = 'hidden';
 							trackEvent({
-								eventName: 'Select Page Dropdown Clicked',
+								eventName: 'Select Page Drawer Viewed',
 								'Tour Group ID': id,
-								'Dropdown Type': TOUR_SELECTION_MODAL.TIME,
+								'Drawer Type': TOUR_SELECTION_MODAL.TIME,
+								Ranking: tourNumber,
 							});
 						}}
 					>
@@ -252,10 +269,12 @@ const TourDetailsSelection = ({
 				onClick={() => {
 					if (selectedTourTime) {
 						changeActiveModal(TOUR_SELECTION_MODAL.PAX);
+						document.body.style.overflow = 'hidden';
 						trackEvent({
-							eventName: 'Select Page Dropdown Clicked',
+							eventName: 'Select Page Drawer Viewed',
 							'Tour Group ID': id,
-							'Dropdown Type': TOUR_SELECTION_MODAL.PAX,
+							'Drawer Type': TOUR_SELECTION_MODAL.PAX,
+							Ranking: tourNumber,
 						});
 					} else {
 						notify.show(
@@ -272,33 +291,30 @@ const TourDetailsSelection = ({
 			<ModalWrapper>
 				<Modal
 					open={activeModal === TOUR_SELECTION_MODAL.TIME}
-					onRequestClose={() => changeActiveModal(null)}
+					onRequestClose={() =>
+						cancelActiveModal(TOUR_SELECTION_MODAL.TIME)
+					}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
+					showCloseButton
 				>
-					<TimeListWrapper id={id} tourId={tourId} modalView />
-					<ButtonWrapper>
-						<NextButton
-							onClick={() => {
-								changeActiveModal(null);
-								trackEvent({
-									eventName: 'Select Page CTA Clicked',
-									'Tour Group ID': id,
-									'CTA Type': EN.NEXT,
-								});
-							}}
-						>
-							{strings.NEXT}
-						</NextButton>
-					</ButtonWrapper>
+					<TimeListWrapper
+						id={id}
+						tourId={tourId}
+						modalView
+						onClick={closeModal}
+					/>
 				</Modal>
 			</ModalWrapper>
-			<ModalWrapper>
+			<ModalWrapper hasButton>
 				<Modal
 					open={activeModal === TOUR_SELECTION_MODAL.PAX}
-					onRequestClose={() => changeActiveModal(null)}
+					onRequestClose={() =>
+						cancelActiveModal(TOUR_SELECTION_MODAL.PAX)
+					}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
+					showCloseButton
 				>
 					<ModalTitleText>
 						<LSpan className='modal-title-text'>
@@ -309,11 +325,12 @@ const TourDetailsSelection = ({
 					<ButtonWrapper>
 						<NextButton
 							onClick={() => {
-								changeActiveModal(null);
+								closeModal();
 								trackEvent({
 									eventName: 'Select Page CTA Clicked',
 									'Tour Group ID': id,
 									'CTA Type': EN.NEXT,
+									Ranking: tourNumber,
 								});
 							}}
 						>

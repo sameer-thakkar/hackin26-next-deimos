@@ -75,7 +75,7 @@ class DateSelectorElement extends React.PureComponent {
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.size,
 			'Tour Group Id': id,
-			'Tour Id': tourId,
+			'Tour ID': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 	};
