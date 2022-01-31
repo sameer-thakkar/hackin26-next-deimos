@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { toFixedWithPrecision } from 'Utils/gen';
 /* Const */
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -47,9 +48,10 @@ const RatingCount = styled.div`
 `;
 
 const RatingBar = ({ rating, count, totalCount }) => {
-	const length = (100 * count) / totalCount;
+	const percentage = (100 * count) / totalCount;
+	const roundedPercentage = toFixedWithPrecision(percentage, 0);
 	const displayLength =
-		length <= 2 && length !== 0 ? 2 : Math.min(length, 100);
+		percentage <= 2 && percentage !== 0 ? 2 : Math.min(percentage, 100);
 
 	return (
 		<RatingBarWrapper>
@@ -61,7 +63,7 @@ const RatingBar = ({ rating, count, totalCount }) => {
 					<BarFill style={{ width: `${displayLength}%` }} />
 				</BarBase>
 			</BarWrapper>
-			<RatingCount>{count}</RatingCount>
+			<RatingCount>{roundedPercentage}%</RatingCount>
 		</RatingBarWrapper>
 	);
 };
