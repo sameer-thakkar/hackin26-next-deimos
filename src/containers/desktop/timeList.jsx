@@ -420,10 +420,9 @@ class TimeList extends React.Component {
 					.getBoundingClientRect();
 				const windowHeight = window?.innerHeight;
 				const isDropdownOffscreen = windowHeight < top + height;
-				const percentOnScreen = ((windowHeight - top) / height) * 100;
-				const offset = 50;
-				if (isDropdownOffscreen && percentOnScreen < 40) {
-					reactScroll.scrollTo(window.scrollY + height + offset);
+
+				if (isDropdownOffscreen) {
+					this.scrollToCenter();
 				}
 			} catch (e) {
 				//
