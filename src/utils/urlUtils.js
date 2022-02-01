@@ -38,7 +38,7 @@ export const getApiString = str => (str || '').toUpperCase().replace(/-/g, '_');
 
 /**
  * Returns internal host for server-side calls, else the public endpoint
- * Uses environment variables API_HOST_INTERNAL and API_HOST,
+ * Uses environment variables API_HOST_INTERNAL,
  *
  * @returns string - The api server location
  */
@@ -46,7 +46,7 @@ export const getApiBaseUrl = () => {
 	if (isServer()) {
 		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
 	}
-	return process.env.NEXT_PUBLIC_API_BASE_URL;
+	return ''; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
 };
 
 export const getApiCDNBaseUrl = ({ state = {} }) => {
