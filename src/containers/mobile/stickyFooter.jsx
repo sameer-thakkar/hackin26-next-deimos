@@ -128,6 +128,7 @@ class StickyFooterElements extends React.Component {
 	componentDidMount() {
 		this.updateActiveTab();
 		this.initialInnerHeight = window.innerHeight;
+		this.initialInnerWidth = window.innerWidth;
 		window.addEventListener('resize', this.toggleFooterVisiblity);
 	}
 
@@ -140,7 +141,11 @@ class StickyFooterElements extends React.Component {
 	}
 
 	toggleFooterVisiblity = () => {
-		if (window.innerHeight < this.initialInnerHeight) {
+		const hasOrientationChanged =
+			window.innerHeight === this.initialInnerWidth;
+		const hasKeyboardOpened = window.innerHeight < this.initialInnerHeight;
+
+		if (hasKeyboardOpened && !hasOrientationChanged) {
 			this.setState({ hideFooter: true });
 		} else {
 			this.setState({ hideFooter: false });
