@@ -82,10 +82,18 @@ const BookingCardColumn = styled.div`
 `;
 
 class ReviewsPageElements extends ReviewsPageBase {
+	state = {
+		isCalendarOpen: false,
+	};
+
 	userReviews = getReviewsWithImageUrls(
 		this.props.product?.id,
 		this.props.reviews,
 	);
+
+	showDateSelector = () => {
+		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+	};
 
 	render() {
 		const {
@@ -97,6 +105,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			cookies,
 			user,
 		} = this.props;
+		const { isCalendarOpen } = this.state;
 
 		if (!product || !reviews) {
 			return <PageLoader />;
@@ -166,6 +175,8 @@ class ReviewsPageElements extends ReviewsPageBase {
 												productLink,
 											)
 										}
+										isCalendarOpen={isCalendarOpen}
+										showDateSelector={this.showDateSelector}
 									/>
 								</Conditional>
 
