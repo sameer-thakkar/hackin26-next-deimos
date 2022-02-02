@@ -13,7 +13,7 @@ export const NL = {
 	},
 	CTP_CFP_TOP_TEN_EXP: 'Top 10 Ervaringen',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Topervaringen in {0}',
+		title: 'De beste ervaringen in {0}',
 		description: 'Zorgvuldig gekozen activiteiten speciaal voor jou',
 	},
 	BROWSE_BY_CATEGORIES: 'Zoeken per categorie',

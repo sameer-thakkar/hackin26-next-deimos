@@ -254,6 +254,7 @@ const CategoryPageElements = props => {
 		categoryDetails,
 		isAmp,
 	} = props;
+
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
 	);
@@ -315,6 +316,7 @@ const CategoryPageElements = props => {
 		name: nameFromEntityInfo,
 		urlSlugs: entityUrlSlugs,
 	} = entityDetails;
+
 	let categoryUrlSlugs;
 	let categoryDisplayName;
 	if (categoryDetails) {
@@ -442,7 +444,14 @@ const CategoryPageElements = props => {
 					role={'button'}
 					tabIndex={0}
 				>
-					<LH1 className={'category-name'}>{heading}</LH1>
+					<LH1 className={'category-name'}>
+						{heading
+							? heading
+							: strings.formatString(
+									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									cityDisplayName,
+							  )}
+					</LH1>
 					<ChevronDownSvg />
 				</CategoryNameContainer>
 				<PopUpSlide
