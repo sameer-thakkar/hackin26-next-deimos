@@ -21,7 +21,7 @@ class FacebookSDK extends React.Component {
 		buttonText: strings.CNF_CONTINUE.TITLE.FACEBOOK,
 		scope: 'public_profile,email',
 		xfbml: true,
-		version: '2.11',
+		version: '12.0',
 		appId: getFBAppId(),
 	};
 

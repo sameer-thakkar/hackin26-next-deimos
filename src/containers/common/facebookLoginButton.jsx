@@ -67,8 +67,8 @@ class FacebookLoginButtonElements extends React.Component {
 
 	static defaultProps = {
 		scope: 'public_profile,email',
-		xfbml: false,
-		version: '2.11',
+		xfbml: true,
+		version: '12.0',
 		appId: getFBAppId(),
 	};
 
