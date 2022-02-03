@@ -1,14 +1,43 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import classNames from 'classnames';
+import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
+
+import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import LinkWrapper from 'Components/common/linkWrapper';
-import { useAmp } from 'next/amp';
 import { isWhitelabel } from 'Utils/hostUtils';
+
+import LinkWrapper from 'Components/common/linkWrapper';
+import Conditional from 'Components/common/conditional';
+
+import { PoweredByHeadout } from 'Assets/svg/header';
+
+const LogoWrapper = styled.div`
+	display: flex;
+	column-gap: 1rem;
+	align-items: center;
+
+	img {
+		width: 15.3rem;
+
+		&.whitewash {
+			filter: brightness(0) invert(1);
+		}
+	}
+
+	.whitelabel-logo {
+		height: 3.2rem;
+		width: auto;
+	}
+	.powered-by-headout {
+		height: 3.2rem;
+		width: auto;
+	}
+`;
 
 const LogoSection = ({
 	logo,
@@ -33,8 +62,13 @@ const LogoSection = ({
 		PlatformUtils.isDesktop() &&
 		host.startsWith('book.');
 
-	const { logoUrl, showLogo = true, showPoweredLogo, redirectUrl } = logo;
-
+	const {
+		logoUrl,
+		showLogo = true,
+		redirectUrl,
+		showPoweredLogo,
+		invertLogo,
+	} = logo;
 	const linkUrl = redirectUrl || clickUrl;
 
 	if (!showLogo || !logoUrl) return null;
@@ -44,9 +78,9 @@ const LogoSection = ({
 	const logoClassNames = classNames('logo-image-wrapper', {
 		whitewash:
 			whitewashLogo ||
-			(showPoweredLogo && PlatformUtils.isDesktop()) ||
 			forceFullyWhitewash ||
-			confirmationPageLogo,
+			confirmationPageLogo ||
+			invertLogo,
 		'whitelabel-logo': isWhitelabelHost,
 	});
 
@@ -57,7 +91,7 @@ const LogoSection = ({
 			href={linkUrl}
 			linkProps={linkProps}
 		>
-			<div className='main-logo-wrapper'>
+			<LogoWrapper className='main-logo-wrapper'>
 				{amp ? (
 					<amp-img
 						src={optimizedLogoURI}
@@ -72,7 +106,10 @@ const LogoSection = ({
 						alt='logo'
 					/>
 				)}
-			</div>
+				<Conditional if={showPoweredLogo}>
+					<PoweredByHeadout className='powered-by-headout' />
+				</Conditional>
+			</LogoWrapper>
 		</LinkWrapper>
 	);
 };
