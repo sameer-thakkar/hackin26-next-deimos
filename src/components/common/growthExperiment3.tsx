@@ -30,7 +30,7 @@ const SimpleBannerContainer = styled.div`
 	color: ${colors.GREY_DS.G2};
 	position: sticky;
 	top: 7.7rem;
-	z-index: 1000;
+	z-index: 1;
 
 	@media (max-width: 768px) {
 		top: 5.6rem;
