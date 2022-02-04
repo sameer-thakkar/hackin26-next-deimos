@@ -23,7 +23,7 @@ const SocialMedia = () => (
 		</a>
 		<a
 			className='footer-tc-content icon-text'
-			href='https://instagram.com/headoutApp'
+			href='https://www.instagram.com/headout'
 			rel='noopener noreferrer'
 			target='_blank'
 			title='Headout - Instagram'

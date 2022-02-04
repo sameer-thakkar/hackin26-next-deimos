@@ -25,7 +25,7 @@ export const ORGANIZATION = {
 		'https://twitter.com/headout',
 		'https://www.facebook.com/headoutapp',
 		'https://www.pinterest.com/headoutapp/',
-		'https://www.instagram.com/headoutApp/',
+		'https://www.instagram.com/headout/',
 		'https://in.linkedin.com/company/headout-com',
 		'https://www.youtube.com/channel/UCb6JNJlk_HwKF0XWsIEIkDA',
 		'https://www.crunchbase.com/organization/tourlandish',
