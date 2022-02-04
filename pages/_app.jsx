@@ -124,7 +124,7 @@ const BiLinkBanner = dynamic(() => import('Containers/common/biLinkBanner'), {
 const BiLinkPopup = dynamic(() => import('Containers/common/biLinkPopup'), {
 	ssr: false,
 });
-const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
+// const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
 const SafetyDetailsModal = dynamic(
 	() => import('Containers/common/safetyDetailsModal'),
 	{ ssr: false },
@@ -596,7 +596,7 @@ class AppElements extends App {
 							currentPage={currentPage}
 						/>
 					</Conditional>
-					<FacebookSDK key='fb-sdk' />
+					{/* <FacebookSDK key='fb-sdk' /> */}
 
 					<HasOffers key='has-offers' />
 					<Conditional if={pageLoaded}>
