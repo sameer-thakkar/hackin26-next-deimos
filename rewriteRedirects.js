@@ -81,6 +81,9 @@ const internalRewrites = [
 		source: '/(.*)-glsc-:id(\\d+)/',
 		destination: '/en/subcategory/:id',
 	},
+	// Reviews pages
+	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
+	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
 	// Cities Pages
 	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
 	{ source: '/(.*)city-:city/', destination: '/en/cities/:city' },
