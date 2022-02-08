@@ -260,7 +260,7 @@ class CitiesPageElements extends React.Component {
 					<SpaceBlock space={6} />
 					<div className='core-column-container'>
 						<FeedSectionHeader
-							headingType={'h1'}
+							headingType={'h2'}
 							title={strings.NEARBY_DESTINATION}
 						>
 							<ViewAllLink
