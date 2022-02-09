@@ -261,13 +261,6 @@ class MyDocument extends Document {
 					/>
 					<link rel='shortcut icon' href={favicon} />
 					{isWhitelabelHost ? null : (
-						<link
-							rel='mask-icon'
-							href='/static/favicons/safari-pinned-tab.svg'
-							color='#5bbad5'
-						/>
-					)}
-					{isWhitelabelHost ? null : (
 						<meta
 							name='apple-mobile-web-app-title'
 							content='Headout'
