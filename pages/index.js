@@ -29,6 +29,10 @@ import { fetchBanners } from 'Thunks/banner';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
+/* Actions */
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
 /* Constants */
 import {
 	BANNER_NON_CITY_KEY,
@@ -37,7 +41,6 @@ import {
 	GLOBAL_HEADOUT_PICKS_TAG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { changeCity } from 'Actions/city';
 
 /* Components/Containers */
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
@@ -90,6 +93,7 @@ HomePage.getInitialProps = async ({
 		await store.dispatch(changeCity({ cityCode: null }));
 	}
 	/* PreRender Server Functions */
+	await store.dispatch(changePage());
 	await store.dispatch(fetchCities());
 	await store.dispatch(
 		fetchCollectionsInfoByCityCode({
