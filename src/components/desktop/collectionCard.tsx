@@ -97,6 +97,7 @@ const CollectionCard = ({
 	const {
 		displayName,
 		heroImageUrl,
+		cardImageUrl,
 		startingPrice,
 		urlSlugs,
 		cityCode,
@@ -134,7 +135,7 @@ const CollectionCard = ({
 				<CollectionCardContainer>
 					<ImageContainer>
 						<LazyImage
-							url={heroImageUrl}
+							url={cardImageUrl || heroImageUrl}
 							width={180}
 							height={240}
 							alt={displayName}
