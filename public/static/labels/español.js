@@ -1973,6 +1973,7 @@ export const ES = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Seleccionada',
 	NEXT_AVAILABLE: 'Próxima disponible:',
+	PREV_AVAILABLE: 'Próxima fecha disponible:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guía {0}',

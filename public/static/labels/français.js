@@ -1818,7 +1818,8 @@ export const FR = {
 	NUMBER_OF_HOURS: '{0} heures',
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Sélectionné',
-	NEXT_AVAILABLE: 'Prochaine disponibilité : ',
+	NEXT_AVAILABLE: 'Prochaine disponibilité:',
+	PREV_AVAILABLE: 'Prochaine date disponibile:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guide : {0}',

@@ -27,7 +27,7 @@ class TourSelectionList extends React.Component {
 		onTourClick: PropTypes.func.isRequired,
 		setBookingVariant: PropTypes.func.isRequired,
 		getNextAvailableDate: PropTypes.func,
-		onClickNextAvailableDate: PropTypes.func,
+		onClickClosestAvailableDate: PropTypes.func,
 		params: PropTypes.object,
 		isDiscountedFutureProduct: PropTypes.bool,
 		onDateChange: PropTypes.func,
@@ -71,7 +71,7 @@ class TourSelectionList extends React.Component {
 			selectedDate,
 			pricing,
 			getNextAvailableDate,
-			onClickNextAvailableDate,
+			onClickClosestAvailableDate,
 			isDiscountedFutureProduct,
 			hsid,
 			product,
@@ -121,7 +121,9 @@ class TourSelectionList extends React.Component {
 						tourId={tourId}
 						variantId={variantId}
 						onTourItemClick={this.onTourItemClick}
-						onClickNextAvailableDate={onClickNextAvailableDate}
+						onClickClosestAvailableDate={
+							onClickClosestAvailableDate
+						}
 						inventoryStructure={inventoryStructure}
 						selectedDate={selectedDate}
 						getNextAvailableDate={getNextAvailableDate}

@@ -39,7 +39,7 @@ class HorizontalDateList extends React.Component {
 		onDateChange: PropTypes.func,
 		onClickMoreDates: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
-		onClickNextAvailableDate: PropTypes.func,
+		onClickClosestAvailableDate: PropTypes.func,
 		isNextAvailableDateClick: PropTypes.bool,
 		inventoryStructure: PropTypes.string,
 		isSeatMap: PropTypes.bool,
@@ -87,7 +87,7 @@ class HorizontalDateList extends React.Component {
 		const currSelectedDate = nextProps.selectedDate;
 		const {
 			isNextAvailableDateClick,
-			onClickNextAvailableDate,
+			onClickClosestAvailableDate,
 		} = nextProps;
 		if (
 			currSelectedDate &&
@@ -107,7 +107,7 @@ class HorizontalDateList extends React.Component {
 				((index - 1.5) / (datesToDisplay.length + 1)) * width; // To align it to center
 		} else if (currSelectedDate && isNextAvailableDateClick) {
 			// If after clicking the Next Avaiable date we should make the date center align
-			onClickNextAvailableDate(false);
+			onClickClosestAvailableDate(false);
 			const datesToDisplay = this.datesToDisplay;
 			const index = datesToDisplay.indexOf(currSelectedDate);
 			const width = this.dateScroll.scrollWidth;

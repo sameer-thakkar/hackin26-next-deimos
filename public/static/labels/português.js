@@ -1919,6 +1919,7 @@ export const PT = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Selecionada',
 	NEXT_AVAILABLE: 'Próxima disponibilidade em',
+	PREV_AVAILABLE: 'Próxima data disponível:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guia {0}',

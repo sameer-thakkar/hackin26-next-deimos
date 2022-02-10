@@ -370,7 +370,7 @@ const SelectScreen = ({
 		});
 	};
 
-	const onNextAvailableClick = () => {
+	const onClosestAvailableClick = () => {
 		toggleDateChangeBanner(true);
 	};
 
@@ -444,7 +444,7 @@ const SelectScreen = ({
 						</TitlePillWrapper>
 						<TourWrapper
 							id={id}
-							onNextAvailableClick={onNextAvailableClick}
+							onClosestAvailableClick={onClosestAvailableClick}
 							onTourItemClick={onTourItemClick}
 							isDiscountedFutureProduct={
 								isDiscountedFutureProduct

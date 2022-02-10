@@ -55,7 +55,7 @@ class TourItem extends React.Component {
 		inventoryStructure: PropTypes.string.isRequired,
 		selectedDate: PropTypes.string,
 		getNextAvailableDate: PropTypes.func,
-		onClickNextAvailableDate: PropTypes.func,
+		onClickClosestAvailableDate: PropTypes.func,
 	};
 
 	onClick = e => {
@@ -189,14 +189,14 @@ class TourItem extends React.Component {
 			selectedDate,
 			id,
 			nextAvailableJsDate,
-			onClickNextAvailableDate,
+			onClickClosestAvailableDate,
 		} = this.props;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
 		if (selectedDate !== nextAvailableJsDate) {
-			onClickNextAvailableDate(true);
+			onClickClosestAvailableDate(true);
 			getNextAvailableDate({ id, date: nextAvailableJsDate });
 		}
 	};

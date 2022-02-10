@@ -1841,8 +1841,9 @@ export const IT = {
 	GUEST_NUMBER: 'Ospite n. {0}',
 	NUMBER_OF_HOURS: '{0} ore',
 	SHOW_ALL: 'Show all',
-	NEXT_AVAILABLE: 'Prossimo disponibile:',
 	SELECTED: 'Selezionato',
+	NEXT_AVAILABLE: 'Prossimo disponibile:',
+	PREV_AVAILABLE: 'Date più vicine disponibili:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} - guida rapida',

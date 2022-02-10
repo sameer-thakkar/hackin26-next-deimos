@@ -1919,6 +1919,7 @@ export const NL = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Geselecteerd',
 	NEXT_AVAILABLE: 'Volgende beschikbaar op',
+	PREV_AVAILABLE: 'Eerstvolgende beschikbaarheidsdatum:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Gids',

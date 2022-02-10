@@ -1887,6 +1887,7 @@ export const DE = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Ausgewählt',
 	NEXT_AVAILABLE: 'Verfügbar am',
+	PREV_AVAILABLE: 'Früheres Datum verfügbar:',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Guide',

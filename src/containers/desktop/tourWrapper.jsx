@@ -1,4 +1,5 @@
 import React from 'react';
+// import { useState } from 'react';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -92,9 +93,9 @@ const TourWrapper = ({
 	onTourClick,
 	saveTourSortingOrder,
 	tourOrdering,
-	setNextAvailableDate,
-	setNextAvailableTime,
-	onNextAvailableClick,
+	setClosestAvailableDate,
+	setClosestAvailableTime,
+	onClosestAvailableClick,
 	onVariantChange,
 	clearBookingTime,
 	onSlotSelect,
@@ -164,85 +165,109 @@ const TourWrapper = ({
 		}
 	};
 
-	const getNextDatesAvailable = id => {
+	const getClosestDatesAvailable = id => {
 		const { sortedInventoryDates, inventoryMap } = pricing;
-		let nextDatesAvailable = [];
+		let hasNextAvailableInventory = true;
+
+		let nextAvailableDates = [],
+			prevAvailableDates = [];
+
 		sortedInventoryDates.forEach(date => {
+			const isAvailable = inventoryMap?.[date]?.[id]?.length > 0;
+
+			if (!isAvailable) return;
+
 			if (date >= selectedDate && inventoryMap?.[date]?.[id]) {
-				const isAvailable = inventoryMap?.[date]?.[id].length > 0;
-				if (isAvailable) {
-					nextDatesAvailable.push(date);
-				}
+				nextAvailableDates.push(date);
+			} else {
+				prevAvailableDates.unshift(date); //Check for previous available inventory in case no next available inventory is present
 			}
 		});
-		return nextDatesAvailable;
+
+		hasNextAvailableInventory = !!nextAvailableDates.length;
+
+		return {
+			closestDatesAvailable: hasNextAvailableInventory
+				? nextAvailableDates
+				: prevAvailableDates,
+			hasNextAvailableInventory,
+		};
 	};
 
-	const getNextAvailableTime = (nextDatesAvailable, id) => {
+	const getClosestAvailableTime = (closestDatesAvailable, id) => {
 		const { inventoryMap } = pricing;
-		let nextAvailableDate = '';
-		let nextAvailableTime = '';
-		let isNextAvailableTime = false;
-		nextDatesAvailable.some(date => {
+		let closestAvailableDate = '';
+		let closestAvailableTime = '';
+		let isClosestAvailableTime = false;
+		closestDatesAvailable.some(date => {
 			const availableTimeSlots = inventoryMap?.[date]?.[id].length;
 			[...Array(availableTimeSlots)].some((_, i) => {
 				const availableTime =
 					inventoryMap?.[date]?.[id]?.[i]?.startTime;
-				nextAvailableTime = availableTime;
+				closestAvailableTime = availableTime;
 				if (
 					compareTime(availableTime, selectedTime, selectedDate) ||
 					date !== selectedDate ||
 					selectedTime === FLEXIBLE_START_TIME
 				) {
-					isNextAvailableTime = true;
+					isClosestAvailableTime = true;
 					return true;
 				}
 				return false;
 			});
-			nextAvailableDate = date;
-			return isNextAvailableTime;
+			closestAvailableDate = date;
+			return isClosestAvailableTime;
 		});
 		if (
-			nextAvailableDate === selectedDate &&
-			!compareTime(nextAvailableTime, selectedTime, selectedDate) &&
+			closestAvailableDate === selectedDate &&
+			!compareTime(closestAvailableTime, selectedTime, selectedDate) &&
 			selectedTime !== FLEXIBLE_START_TIME
 		) {
-			nextAvailableTime = '';
-			nextAvailableDate = '';
+			closestAvailableTime = '';
+			closestAvailableDate = '';
 		}
-		return { nextAvailableDate, nextAvailableTime };
+		return { closestAvailableDate, closestAvailableTime };
 	};
 
-	const getNextAvailableInventory = (nextAvailableDate, id) => {
+	const getClosestAvailableInventory = (closestAvailableDate, id) => {
 		const { inventoryMap } = pricing;
-		return inventoryMap?.[nextAvailableDate]?.[id]?.[0];
+		return inventoryMap?.[closestAvailableDate]?.[id]?.[0];
 	};
 
-	const getNextAvailableInfo = id => {
-		const nextDatesAvailable = getNextDatesAvailable(id);
-		if (nextDatesAvailable.length > 0) {
-			const nextAvailableInfo = getNextAvailableTime(
-				nextDatesAvailable,
+	const getClosestAvailableInfo = id => {
+		const {
+			closestDatesAvailable,
+			hasNextAvailableInventory,
+		} = getClosestDatesAvailable(id);
+		if (closestDatesAvailable.length > 0) {
+			const closestAvailableInfo = getClosestAvailableTime(
+				closestDatesAvailable,
 				id,
 			);
-			let { nextAvailableDate, nextAvailableTime } = nextAvailableInfo;
-			const nextAvailableDateInfo = nextAvailableDate;
-			const nextAvailableJsTime = nextAvailableTime;
-			const nextAvailableJsDate = nextAvailableDate;
-			if (nextAvailableTime && nextAvailableDate) {
-				nextAvailableDate = moment(
-					localDateToJsDate(nextAvailableDate),
+			let {
+				closestAvailableDate,
+				closestAvailableTime,
+			} = closestAvailableInfo;
+			const closestAvailableDateInfo = closestAvailableDate;
+			const closestAvailableJsTime = closestAvailableTime;
+			const closestAvailableJsDate = closestAvailableDate;
+			if (closestAvailableTime && closestAvailableDate) {
+				closestAvailableDate = moment(
+					localDateToJsDate(closestAvailableDate),
 				).format('Do MMM');
-				nextAvailableTime = getHumanReadableTime(nextAvailableTime);
+				closestAvailableTime = getHumanReadableTime(
+					closestAvailableTime,
+				);
 				return {
-					nextAvailableDate,
-					nextAvailableTime,
-					nextAvailableInventory: getNextAvailableInventory(
-						nextAvailableDateInfo,
+					closestAvailableDate,
+					closestAvailableTime,
+					closestAvailableInventory: getClosestAvailableInventory(
+						closestAvailableDateInfo,
 						id,
 					),
-					nextAvailableJsTime,
-					nextAvailableJsDate,
+					closestAvailableJsTime,
+					closestAvailableJsDate,
+					hasNextAvailableInventory,
 				};
 			}
 		}
@@ -280,7 +305,7 @@ const TourWrapper = ({
 					id: tourId,
 					variantId,
 					isAvailable: true,
-					nextAvailable: null,
+					closestAvailable: null,
 					tour,
 					inventory: minPriceInv,
 					scheduleInventory: firstSlot,
@@ -297,32 +322,36 @@ const TourWrapper = ({
 					const tourId = String(id);
 					const tour = tourMap?.[String(tourId)]?.[0];
 					const variantId = tour?.variantId;
-					const nextInfo = getNextAvailableInfo(id);
+					const closestInfo = getClosestAvailableInfo(id);
+
 					return {
 						id: tourId,
 						variantId,
 						isAvailable: false,
-						isNextAvailable: !!nextInfo,
-						nextAvailable: {
-							nextAvailableDate: nextInfo
-								? nextInfo.nextAvailableDate
+						isClosestAvailable: !!closestInfo,
+						closestAvailable: {
+							closestAvailableDate: closestInfo
+								? closestInfo.closestAvailableDate
 								: null,
-							nextAvailableTime: nextInfo
-								? nextInfo.nextAvailableTime
+							closestAvailableTime: closestInfo
+								? closestInfo.closestAvailableTime
 								: null,
-							nextAvailableJsTime: nextInfo
-								? nextInfo.nextAvailableJsTime
+							closestAvailableJsTime: closestInfo
+								? closestInfo.closestAvailableJsTime
 								: null,
-							nextAvailableJsDate: nextInfo
-								? nextInfo.nextAvailableJsDate
+							closestAvailableJsDate: closestInfo
+								? closestInfo.closestAvailableJsDate
 								: null,
 						},
 						tour,
-						inventory: nextInfo
-							? nextInfo.nextAvailableInventory
+						inventory: closestInfo
+							? closestInfo.closestAvailableInventory
 							: null,
-						scheduleInventory: nextInfo
-							? nextInfo.nextAvailableInventory
+						scheduleInventory: closestInfo
+							? closestInfo.closestAvailableInventory
+							: null,
+						hasNextAvailableInventory: closestInfo
+							? closestInfo.hasNextAvailableInventory
 							: null,
 					};
 				})
@@ -338,6 +367,7 @@ const TourWrapper = ({
 
 	const getToursHTML = (pricing, selectedDate, tourList) => {
 		if (!tourList) return null;
+
 		// For single tour
 		if (tourList.length === 1) {
 			const item = tourList[0];
@@ -377,11 +407,12 @@ const TourWrapper = ({
 				id: tourId,
 				variantId,
 				isAvailable,
-				nextAvailable,
+				closestAvailable,
 				tour,
 				inventory,
 				hasOtherPrices,
 				scheduleInventory,
+				hasNextAvailableInventory,
 			}) => (
 				<TourItem
 					id={id}
@@ -392,16 +423,17 @@ const TourWrapper = ({
 					inventory={inventory}
 					scheduleInventory={scheduleInventory}
 					isAvailable={isAvailable}
-					nextAvailable={nextAvailable}
-					onNextAvailableClick={onNextAvailableClick}
+					closestAvailable={closestAvailable}
+					onClosestAvailableClick={onClosestAvailableClick}
 					onTourItemClick={onTourItemClick}
-					setNextAvailableDate={setNextAvailableDate}
-					setNextAvailableTime={setNextAvailableTime}
+					setClosestAvailableDate={setClosestAvailableDate}
+					setClosestAvailableTime={setClosestAvailableTime}
 					selectedDate={selectedDate}
 					currency={currency}
 					priceProfileMap={priceProfileMap}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
+					hasNextAvailableInventory={hasNextAvailableInventory}
 				/>
 			),
 		);
@@ -516,10 +548,10 @@ const mapDispatchToProps = dispatch => ({
 	saveTourSortingOrder(id, tourOrdering) {
 		dispatch(setTourOrdering({ id, tourOrdering }));
 	},
-	setNextAvailableDate({ id, date }) {
+	setClosestAvailableDate({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},
-	setNextAvailableTime({ id, time }) {
+	setClosestAvailableTime({ id, time }) {
 		dispatch(setBookingTime({ id, time }));
 	},
 	clearBookingTime({ id }) {

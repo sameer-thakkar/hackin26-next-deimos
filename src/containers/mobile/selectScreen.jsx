@@ -158,7 +158,7 @@ class SelectScreen extends React.Component {
 		this.setState({ isCalendarOpen: false });
 	};
 
-	onClickNextAvailableDate = val => {
+	onClickClosestAvailableDate = val => {
 		this.setState({
 			isNextAvailableDateClick: val,
 		});
@@ -285,8 +285,8 @@ class SelectScreen extends React.Component {
 						<DateList
 							id={id}
 							onClickMoreDates={this.onMoreDatesClick}
-							onClickNextAvailableDate={
-								this.onClickNextAvailableDate
+							onClickClosestAvailableDate={
+								this.onClickClosestAvailableDate
 							}
 							onClose={this.onCalendarClose}
 							isNextAvailableDateClick={isNextAvailableDateClick}
@@ -317,7 +317,9 @@ class SelectScreen extends React.Component {
 					<Conditional if={!isSingleTour}>
 						<TourWrapperSection
 							id={id}
-							onNextAvailableClick={this.onClickNextAvailableDate}
+							onClosestAvailableClick={
+								this.onClickClosestAvailableDate
+							}
 						/>
 					</Conditional>
 					<Conditional if={isSingleTour}>
