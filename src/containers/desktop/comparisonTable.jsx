@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import Router from 'next/router';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -62,14 +63,14 @@ const BookNowLink = ({ lang, id }) => {
 	}book/${id}/select`;
 	return (
 		<BookNowButton
-			href={booingFlowUrl}
 			className={'link-wrapper'}
-			onClick={() =>
+			onClick={() => {
 				trackButtonClick({
 					buttonText: EN.CBB_BOOK_NOW,
 					intent: 'Book',
-				})
-			}
+				});
+				Router.push(booingFlowUrl);
+			}}
 		>
 			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
 		</BookNowButton>

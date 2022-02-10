@@ -97,7 +97,8 @@ export const SvgContainer = styled.div`
 	}
 `;
 
-export const BookNowButton = styled.a`
+export const BookNowButton = styled.div`
+	cursor: pointer;
 	&.link-wrapper {
 		display: flex;
 		justify-content: center;
