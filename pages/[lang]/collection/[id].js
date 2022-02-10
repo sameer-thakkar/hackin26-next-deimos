@@ -197,6 +197,7 @@ CollectionsPage.getInitialProps = async ({
 		metaDescription,
 		urlSlugs: urlSlugsMutable,
 		noIndex,
+		supportedLanguages,
 	} = collectionInfo;
 	const overrideNoIndexForOldQueryParams =
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
@@ -288,6 +289,7 @@ CollectionsPage.getInitialProps = async ({
 			canonicalUrl: `${getCollectionCanonicalUrl({
 				urlSlugs,
 				lang,
+				supportedLanguages,
 			})}`,
 			isNoIndex: isNoIndex({
 				isCityDiscoverable,
@@ -298,6 +300,7 @@ CollectionsPage.getInitialProps = async ({
 				lang,
 				isAmp: isAmp,
 				queryParamsString,
+				supportedLanguages,
 			}),
 			currentUrl,
 			scripts: await getListPageScriptMeta({

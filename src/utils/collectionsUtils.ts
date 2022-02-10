@@ -291,10 +291,14 @@ export const getCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
 		isAmp: false,
 	})}`;
 
-export const getCollectionCanonicalUrl = ({ urlSlugs, lang }) =>
+export const getCollectionCanonicalUrl = ({
+	urlSlugs,
+	lang,
+	supportedLanguages,
+}) =>
 	`${getBaseUrl()}${getCollectionUrlAsPath({
 		urlSlugs,
-		lang,
+		lang: supportedLanguages.includes(lang) ? lang : 'en',
 		isAmp: false,
 	})}`;
 
@@ -356,12 +360,30 @@ export const getLangAlternateTags = ({
 	lang,
 	isAmp = false,
 	queryParamsString,
+	supportedLanguages = SEO_INDEXABLE_LANGUAGE_CODES,
 }) => {
-	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
-		return {
+	let tags = [];
+	if (supportedLanguages.includes(lang)) {
+		supportedLanguages.forEach(lang => {
+			tags.push({
+				rel: 'alternate',
+				hreflang: getSEOLanguageLabel(lang),
+				href: `${getBaseUrl()}${
+					urlSlugs?.[getApiString(lang) || 'EN']
+				}${
+					isAmp
+						? '?amp=1' +
+						  (queryParamsString ? '&' + queryParamsString : '')
+						: queryParamsString
+						? '?' + queryParamsString
+						: ''
+				}`,
+			});
+		});
+		tags.push({
 			rel: 'alternate',
-			hreflang: getSEOLanguageLabel(lang),
-			href: `${getBaseUrl()}${urlSlugs?.[getApiString(lang) || 'EN']}${
+			hreflang: 'x-default',
+			href: `${getBaseUrl()}${urlSlugs?.['EN']}${
 				isAmp
 					? '?amp=1' +
 					  (queryParamsString ? '&' + queryParamsString : '')
@@ -369,19 +391,8 @@ export const getLangAlternateTags = ({
 					? '?' + queryParamsString
 					: ''
 			}`,
-		};
-	});
-	tags.push({
-		rel: 'alternate',
-		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs?.['EN']}${
-			isAmp
-				? '?amp=1' + (queryParamsString ? '&' + queryParamsString : '')
-				: queryParamsString
-				? '?' + queryParamsString
-				: ''
-		}`,
-	});
+		});
+	}
 	return tags;
 };
 
