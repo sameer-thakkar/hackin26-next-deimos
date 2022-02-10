@@ -74,6 +74,7 @@ const ContentBookButton = ({
 	};
 
 	const getCTAText = () => {
+		const isCombo = hasComboVariants(product);
 		switch (true) {
 			case !isProductAvailable:
 				return strings.CMN_UNAVAILABLE;
@@ -81,8 +82,10 @@ const ContentBookButton = ({
 				return strings.SELECT_TICKET;
 			case isMultiVariant && !!selectedVariantId:
 				return strings.CBB_CTA;
+			case isCombo:
+				return strings.CBB_CTA;
 			default:
-				return strings.CBB_BOOK_NOW;
+				return strings.CBB_CHECK_AVAIL;
 		}
 	};
 
