@@ -11,6 +11,7 @@ import {
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 	isAmpUrl,
+	getLowerCaseLangCodes
 } from 'Utils/urlUtils';
 import { PrismicClient } from 'config/prismic-config';
 import { groupSlices } from 'Utils/prismicUtils';
@@ -197,8 +198,9 @@ CollectionsPage.getInitialProps = async ({
 		metaDescription,
 		urlSlugs: urlSlugsMutable,
 		noIndex,
-		supportedLanguages,
+		supportedLanguages: unFormattedSupportedLanguages,
 	} = collectionInfo;
+	const supportedLanguages = getLowerCaseLangCodes(unFormattedSupportedLanguages);
 	const overrideNoIndexForOldQueryParams =
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);

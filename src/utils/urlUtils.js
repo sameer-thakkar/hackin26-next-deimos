@@ -674,3 +674,5 @@ export const getWhitelistedCanonicalQueryParams = queryStr => {
 		return '';
 	}
 };
+
+export const getLowerCaseLangCodes = (code) => code?.map(lang  => lang.toLowerCase())
