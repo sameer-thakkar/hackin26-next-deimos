@@ -1,7 +1,7 @@
 import cardValidator from 'card-validator';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
-import { getPatchRequest } from './fetchUtils';
+import { getPatchRequest, getPostRequest } from './fetchUtils';
 import { getApiBaseUrl } from './urlUtils';
 import {
 	fetchCheckoutToken,
@@ -184,8 +184,11 @@ export const validateApplePayMerchant = async ({
 	tourCountry,
 	merchantLabel,
 }) => {
+	const request = getPostRequest();
+
 	await fetch(
 		`${getApiBaseUrl()}/api/v2/payment-gateway/applepay/validate-merchant?tourCountry=${tourCountry}&merchantLabel=${merchantLabel}`,
+		request,
 	)
 		.then(response => response.json())
 		.then(merchantSession => {
