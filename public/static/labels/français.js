@@ -1863,6 +1863,7 @@ export const FR = {
 	WHO_ALL: 'Pour combien de personnes ?',
 	WHAT_TIME: 'Quelle heure préférez-vous ?',
 	COMBO_SUMMARY: 'Your Combo Summary',
+	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

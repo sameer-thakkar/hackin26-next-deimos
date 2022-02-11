@@ -2017,6 +2017,7 @@ export const ES = {
 	WHO_ALL: '¿Cuántas personas vienen?',
 	WHAT_TIME: '¿Qué horario prefieres?',
 	COMBO_SUMMARY: 'Your Combo Summary',
+	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

@@ -112,7 +112,7 @@ export const isCardNumberPotentiallyValid = cardNo => {
 	return cardValidator.number(cardNo).isPotentiallyValid;
 };
 
-export const confirmPayment = (secureId, sessionId, status) => {
+export const confirmPayment = ({ secureId, sessionId, status }) => {
 	const requestData = getPatchRequest({ sessionId });
 	return fetch(
 		`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/payment/confirm?status=${status}`,

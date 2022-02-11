@@ -11,16 +11,16 @@ import redirectToLandingPage from '../../../../src/html/redirect3DS';
 
 function handler(req, res) {
 	const {
-		query: { piid },
+		query: { piid: secureId },
 	} = req;
 	const sessionId = req.query['cko-session-id'];
 	const status = 'success';
-	confirmPayment(piid, sessionId, status);
+	confirmPayment({ secureId, sessionId, status });
 	res.send(
 		redirectToLandingPage(
 			getBookingFlowUrl({
 				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-				key: piid,
+				key: secureId,
 				trackConversion: true,
 			}),
 		),

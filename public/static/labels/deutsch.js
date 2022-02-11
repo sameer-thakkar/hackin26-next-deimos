@@ -1931,6 +1931,7 @@ export const DE = {
 	WHO_ALL: 'Wer kommt mit?',
 	WHAT_TIME: 'Ihre gewünschte Uhrzeit?',
 	COMBO_SUMMARY: 'Your Combo Summary',
+	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:

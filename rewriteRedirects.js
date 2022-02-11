@@ -4,18 +4,6 @@ const apiRewrites = [
 		destination: '/api/:path*',
 	},
 	{
-		source: '/3ds-verification/:piid/failure/',
-		destination: '/api/3ds-verification/failure/:piid',
-	},
-	{
-		source: '/3ds-verification/:piid/success/',
-		destination: '/api/3ds-verification/success/:piid',
-	},
-	{
-		source: '/verification/:piid/failure/',
-		destination: '/api/verification/failure/:piid',
-	},
-	{
 		source: '/verification/:piid/success/',
 		destination: '/api/verification/success/:piid',
 	},

@@ -55,7 +55,9 @@ import {
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
+	QUERY_PARAM,
 	SURVEY,
+	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
@@ -74,7 +76,13 @@ import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 import PlatformUtils from 'Utils/platformUtils';
 import { error } from 'Utils/logUtils';
 import { getHostDisplayName } from 'Utils/hostUtils';
-import { validateApplePayMerchant } from 'Utils/paymentUtils';
+import { confirmPayment, validateApplePayMerchant } from 'Utils/paymentUtils';
+import {
+	getQueryFromURLByName,
+	removeMultiplePageQueries,
+	removePageQuery,
+} from 'Utils/urlUtils';
+import { notify } from 'Components/common/notify';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -165,6 +173,7 @@ export class ProductMainCheckout extends React.Component {
 			paymentMethodsInfo,
 			booking: { selectedVariantId },
 			product: { id },
+			location,
 		} = this.props;
 		const { paymentMethod } = this.state;
 		this.flowType = getFlowType(pricing);
@@ -182,6 +191,8 @@ export class ProductMainCheckout extends React.Component {
 		}
 
 		this.setUserSubscriptionStatus();
+
+		this.handle3DSFailureRedirection(location);
 
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
@@ -244,6 +255,32 @@ export class ProductMainCheckout extends React.Component {
 			},
 			this.setUserSubscriptionStatus,
 		);
+	};
+
+	handle3DSFailureRedirection = location => {
+		const redirectType = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.REDIRECT,
+		);
+		const secureId = getQueryFromURLByName(location, QUERY_PARAM.SECURE_ID);
+		const ckoSessionId = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.CKO_SESSION_ID,
+		);
+		if (
+			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+			secureId &&
+			ckoSessionId
+		) {
+			const status = 'fail';
+			confirmPayment({ secureId, sessionId: ckoSessionId, status });
+			notify.show(strings.PAYMENT_VERIFICATION_FAILED, 'error', 8000);
+		}
+		removeMultiplePageQueries([
+			QUERY_PARAM.REDIRECT,
+			QUERY_PARAM.SECURE_ID,
+			QUERY_PARAM.CKO_SESSION_ID,
+		]);
 	};
 
 	setUserSubscriptionStatus = () => {

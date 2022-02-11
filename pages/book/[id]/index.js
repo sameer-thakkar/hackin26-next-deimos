@@ -43,13 +43,11 @@ import {
 	getCouponCodeFromUrl,
 	getCurrentUrl,
 	getDateFromUrl,
-	getErrorMessageFromUrl,
 	getInstantCheckoutFromUrl,
 	getLocationObjectFromRouter,
 	getPaxFromUrl,
 	getSanitizedPaxQuery,
 	getSanitizedTourPaxQuery,
-	getSourcePiidFromUrl,
 	getTimeFromUrl,
 	getTourDateFromUrl,
 	getTourFromUrl,
@@ -79,7 +77,6 @@ import {
 	hasValidDate,
 	hasValidPax,
 	hasValidPricingInLimitedInventoryData,
-	hasValidSourcePiid,
 	hasValidTime,
 	hasValidTimeUnderTour,
 	hasValidTour,
@@ -93,7 +90,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isDateParamsWithinRange } from 'Utils/dateUtils';
 import { read, write } from 'Utils/localStoreUtils';
-import { fetchItineraryDetails } from 'Thunks/itinerary';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -102,7 +98,6 @@ const getSelectionInfoFromUrl = location => ({
 	variantFromUrl: getVariantFromUrl(location),
 	paxFromUrl: getPaxFromUrl(location),
 	couponCodeFromUrl: getCouponCodeFromUrl(location),
-	sourcePiidFromUrl: getSourcePiidFromUrl(location),
 	instantCheckout: getInstantCheckoutFromUrl(location),
 });
 
@@ -197,7 +192,6 @@ BookingFlow.getInitialProps = async ctx => {
 		tourFromUrl,
 		variantFromUrl,
 		paxFromUrl,
-		sourcePiidFromUrl,
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
 	let pricing;
@@ -336,8 +330,6 @@ BookingFlow.getInitialProps = async ctx => {
 	};
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
 		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
-	const getItineraryDetails = (lang, piid, callback) =>
-		store.dispatch(fetchItineraryDetails({ lang, piid, callback }));
 
 	let variantId = variantFromUrl;
 	// Auto-select Variant in case of single variant product
@@ -346,55 +338,6 @@ BookingFlow.getInitialProps = async ctx => {
 		onVariantChange({ id, variantId });
 	}
 	const isCombo = isComboVariant(pricing, variantId);
-
-	const onBookingStoreDataFetch = () => {
-		const {
-			id,
-			selectedVariantId,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			groupSize,
-			selectionMap,
-		} = booking;
-		const people = {
-			groupSize,
-			selectionMap,
-		};
-		const errorMessageFromURL = getErrorMessageFromUrl(location);
-		if (errorMessageFromURL) {
-			errorMessageToShow = errorMessageFromURL;
-		}
-		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
-			id,
-			getPricing(store.getState(), id),
-			getBooking(store.getState(), id),
-			{
-				location,
-				lang,
-				variantId: selectedVariantId,
-				date: selectedDate,
-				time: selectedTime,
-				tourId: selectedTourId,
-				pax: getSanitizedPaxQuery(people),
-			},
-			isServer,
-			res,
-		);
-		return {
-			helmetFunctions,
-			calculatedLocationFromQuery,
-			isServer,
-			isCombo,
-			errorMessageToShow,
-			location,
-		};
-	};
-
-	// 3DS  Failure
-	if (isServer && hasValidSourcePiid(sourcePiidFromUrl)) {
-		getItineraryDetails(lang, sourcePiidFromUrl, onBookingStoreDataFetch);
-	}
 
 	if (isMultiVariant && !hasValidVariant(pricing, variantId)) {
 		const { id } = product;

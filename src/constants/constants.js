@@ -941,11 +941,6 @@ export const PROFILE_PAGE_MODAL = {
 
 export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
 
-export const THREE_DS_MESSAGE = {
-	SUCCESS: '3DS Success Flow',
-	FAILURE: '3DS Failure Flow',
-};
-
 export const BROADWAY_SHOWS_LISTS = [
 	9403,
 	9415,
@@ -1303,6 +1298,9 @@ export const QUERY_PARAM = {
 	LIMIT: 'limit',
 	OFFSET: 'offset',
 	AMP: 'amp',
+	REDIRECT: 'redirect',
+	SECURE_ID: 'secureId',
+	CKO_SESSION_ID: 'cko-session-id',
 };
 
 export const CANONICAL_QUERY_WHITELIST = [
@@ -1873,6 +1871,11 @@ export const APPLE_PAY = {
 export const TOUR_SELECTION_MODAL = {
 	TIME: 'TIME',
 	PAX: 'PAX',
+};
+
+export const THREE_DS_REDIRECT_TYPE = {
+	FAILURE: '3DS_FAILURE',
+	SUCCESS: '3DS_SUCCESS',
 };
 
 // 🚧 Remove after growth experiment #3

@@ -11,6 +11,8 @@ import {
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
+	QUERY_PARAM,
+	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -952,6 +954,7 @@ export const getBookingData = ({
 	};
 	const cardDetails =
 		paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null;
+	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${THREE_DS_REDIRECT_TYPE.FAILURE}`;
 	const paymentDetails = {
 		cardDetails,
 		paymentGateway,
@@ -959,6 +962,7 @@ export const getBookingData = ({
 		usingHeadoutWalletPay: true,
 		couponCode,
 		externalPaymentSourceInfo,
+		threeDSFailureRedirectUrl,
 	};
 
 	return {
@@ -1003,7 +1007,7 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 		};
 	};
 
-	const availabilityAsJSObj = inventories
+	return inventories
 		.map(inv => {
 			const {
 				availability,
@@ -1026,7 +1030,6 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 			return { isLimited, seatsLeft: isLimited ? remaining : 0 };
 		})
 		.reduce(combineAvailability, { isLimited: true, seatsLeft: 0 });
-	return availabilityAsJSObj;
 };
 
 export const getFreshUserFieldsArray = ({

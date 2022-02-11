@@ -1963,6 +1963,7 @@ export const NL = {
 	WHO_ALL: 'Wie komt er allemaal?',
 	WHAT_TIME: 'Welk tijdstip prefereer je?',
 	COMBO_SUMMARY: 'Your Combo Summary',
+	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
