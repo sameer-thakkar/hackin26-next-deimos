@@ -397,3 +397,22 @@ export function debounce(func, wait, immediate) {
 
 export const isWhatsAppUser = userCountryCode =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
+
+export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
+	const containerCurrentYPos = parseInt(
+		elementRef.getBoundingClientRect().top,
+	);
+	const headerHeight = parseInt(
+		document.querySelector('.header-wrapper')?.getBoundingClientRect()
+			.height,
+	);
+	if (containerCurrentYPos !== headerHeight)
+		window.scrollTo({
+			top:
+				containerCurrentYPos +
+				window.pageYOffset -
+				headerHeight -
+				offset,
+			behavior: 'smooth',
+		});
+};

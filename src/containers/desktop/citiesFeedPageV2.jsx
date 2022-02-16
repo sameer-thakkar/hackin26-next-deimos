@@ -189,6 +189,7 @@ class CitiesPageElements extends React.Component {
 						setFetchNearbyCities={setFetchNearbyCities}
 						searchBarDropdownStatus={searchBarDropdownStatus}
 						handleSearchBarDropdown={handleSearchBarDropdown}
+						autoScrollOnFocus
 					/>
 					<SpaceBlock space={0.8} />
 					<Conditional if={!isDigitalExperienceCity}>

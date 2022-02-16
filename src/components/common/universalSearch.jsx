@@ -27,6 +27,7 @@ import {
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 import { trackEvent } from 'Utils/analytics';
+import { scrollElementToBelowDesktopHeader } from 'Utils/gen';
 
 /* Components/Containers */
 import Conditional from 'Components/common/conditional';
@@ -291,6 +292,7 @@ class UniversalSelectorElements extends React.Component {
 		location: PropTypes.object,
 		handleSearchBarDropdown: PropTypes.func,
 		searchBarDropdownStatus: PropTypes.string,
+		autoScrollOnFocus: PropTypes.bool,
 	};
 
 	state = {
@@ -304,6 +306,7 @@ class UniversalSelectorElements extends React.Component {
 		topCollectionsSearchCodeResults: [],
 		hoveredItem: 0,
 	};
+	containerRef = React.createRef();
 
 	sendAnalyticsEvent = () => {
 		const { searchLocation } = this.props;
@@ -429,10 +432,13 @@ class UniversalSelectorElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchLocation,
+			autoScrollOnFocus,
 		} = this.props;
 		this.setState({
 			isUniversalSearchInputFocused: true,
 		});
+		if (autoScrollOnFocus)
+			scrollElementToBelowDesktopHeader(this.containerRef.current, 5);
 		handleSearchBarDropdown(searchLocation);
 		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
@@ -840,7 +846,10 @@ class UniversalSelectorElements extends React.Component {
 			cityDisplayName,
 		)}`;
 		return (
-			<UniversalSearchWrapper className='city-selector-wrapper'>
+			<UniversalSearchWrapper
+				className='city-selector-wrapper'
+				ref={this.containerRef}
+			>
 				<SmallSearchIconSvg className={locationPinClass} />
 				<input
 					id='universal-search-input'

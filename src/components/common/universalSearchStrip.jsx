@@ -88,6 +88,7 @@ class UniversalSearchStrip extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			autoScrollOnFocus,
 		} = this.props;
 		const universalSearchStripClassName = classNames({
 			'universal-search-strip': true,
@@ -114,6 +115,7 @@ class UniversalSearchStrip extends React.Component {
 								handleSearchBarDropdown={
 									handleSearchBarDropdown
 								}
+								autoScrollOnFocus={autoScrollOnFocus}
 							/>
 						</Conditional>
 					</UniversalSearchStripStyled>

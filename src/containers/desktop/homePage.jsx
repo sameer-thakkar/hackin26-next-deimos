@@ -100,6 +100,7 @@ class HomePage extends React.Component {
 					setFetchNearbyCities={setFetchNearbyCities}
 					searchBarDropdownStatus={searchBarDropdownStatus}
 					handleSearchBarDropdown={handleSearchBarDropdown}
+					autoScrollOnFocus
 				/>
 				<SpaceBlock space={4} />
 				<div className='core-column-container'>
