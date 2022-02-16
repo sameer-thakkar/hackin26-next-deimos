@@ -17,7 +17,8 @@ const resolveResponse = response => {
 	}
 	if (
 		response.url.indexOf(process.env.NEXT_PUBLIC_API_BASE_URL) === 0 ||
-		response.url.indexOf(process.env.NEXT_PUBLIC_API_CDN_BASE_URL) === 0
+		response.url.indexOf(process.env.NEXT_PUBLIC_API_CDN_BASE_URL) === 0 ||
+		response.url.includes('book.')
 	) {
 		if (status === 404) {
 			return Promise.reject(makeError(response, 'Not Found'));
