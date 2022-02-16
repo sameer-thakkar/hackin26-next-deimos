@@ -31,7 +31,11 @@ NEXT_PUBLIC_API_CDN_BASE_URL = 'https://api.headout.com'
 NEXT_PUBLIC_API_BASE_URL_INTERNAL = 'https://www.headout.com'
 NEXT_PUBLIC_CDN_BASE_URL = 'https://assets-web.headout.com'
 NEXT_PUBLIC_NODE_ENV = 'development'
+ALT_CANCEL_SLACK_BOT_TOKEN = ''
+ZENDESK_API_TOKEN = ''
 ```
+
+Note: Take `ALT_CANCEL_SLACK_BOT_TOKEN` and `ZENDESK_API_TOKEN` from #passwords slack channel.
 
 NPM `build` and `dev` targets are auto set to configure environment variables depending on the `APP_ENV` env variable provided. It generates a new `.env.local` locally that is hard-linked to the relevant env file.
 Mapping of `.env.local` to target env files:

@@ -2022,4 +2022,11 @@ export const ES = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		'Aquí tienes un descuento del 5 % ya que tu pedido es superior a {0}.',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Confirma si deseas cancelar y recibir un reembolso.',
+	CANCELLATION_BUTTON_TEXT: 'Cancelar la reserva',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Tu reserva ha sido cancelada. Recibirás un correo electrónico confirmando el reembolso en los próximos 30 minutos.',
 };

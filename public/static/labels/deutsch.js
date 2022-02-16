@@ -1936,4 +1936,11 @@ export const DE = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		'Hier sind 5 % Rabatt für Sie, da Ihr Bestellwert {0} überschritten hat.',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Bestätigen Sie bitte, ob Sie die Buchung stornieren und eine Rückerstattung haben möchten.',
+	CANCELLATION_BUTTON_TEXT: 'Buchung stornieren',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Ihre Buchung wurde storniert. Innerhalb der nächsten 30 Minuten werden Sie eine E-Mail zur Bestätigung erhalten.',
 };

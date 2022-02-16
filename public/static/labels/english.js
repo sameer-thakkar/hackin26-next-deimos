@@ -1823,4 +1823,11 @@ export const EN = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		"Here's a 5% discount for you since your order value crossed {0}.",
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Please confirm if you wish to cancel & get a refund.',
+	CANCELLATION_BUTTON_TEXT: 'Cancel Booking',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Your booking has been cancelled. You will receive an email confirming refund within the next 30 minutes.',
 };

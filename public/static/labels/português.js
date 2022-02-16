@@ -1968,4 +1968,11 @@ export const PT = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		'Oferecemos um desconto de 5% já que seu pedido foi superior a {0}.',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Confirme se deseja cancelar e receber um reembolso.',
+	CANCELLATION_BUTTON_TEXT: 'Cancelar reserva',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Sua reserva foi cancelada. Você receberá um e-mail confirmando o reembolso dentro de 30 minutos.',
 };

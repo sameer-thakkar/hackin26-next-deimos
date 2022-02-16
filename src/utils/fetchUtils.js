@@ -13,11 +13,12 @@ export const getPostRequest = (postData = {}, headers = {}) => ({
 	body: JSON.stringify(postData),
 });
 
-export const getPutRequest = (putData = {}) => ({
+export const getPutRequest = (putData = {}, headers = {}) => ({
 	method: 'PUT',
 	headers: {
 		Accept: 'application/json',
 		'Content-Type': 'application/json',
+		...headers,
 	},
 	body: JSON.stringify(putData),
 });

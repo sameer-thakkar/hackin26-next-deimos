@@ -1,0 +1,63 @@
+import React from 'react';
+import styled from 'styled-components';
+import { strings } from 'Constants/strings';
+import fetch from 'Utils/fetchWrapper';
+
+const MessageWrapper = styled.div`
+	font-size: 30px;
+	font-weight: 500;
+	font-style: normal;
+	line-height: 38px;
+	margin: 5.6rem auto 12rem;
+	text-align: center;
+	font-family: halyard-display, sans-serif;
+	@media (max-width: 768px) {
+		font-size: 18px;
+		margin: 4rem 1em 12rem;
+	}
+`;
+
+const MessageText = styled.div``;
+
+const CancelButton = styled.button`
+	background-color: #8000ff;
+	border-radius: 6px;
+	color: white;
+	padding: 10px 20px;
+	margin-top: 30px;
+	font-size: 20px;
+	@media (max-width: 768px) {
+		font-size: 16px;
+		padding: 5px 10px;
+	}
+`;
+
+const CancellationPage = props => {
+	const [isConfirmed, setIsConfirmed] = React.useState(false);
+
+	const handleCancel = async () => {
+		await fetch('/feapi/alts-cancellation/', {
+			method: 'POST',
+			body: JSON.stringify(props),
+		}).then(r => r.json());
+
+		setIsConfirmed(true);
+	};
+
+	return (
+		<MessageWrapper>
+			<MessageText>
+				{isConfirmed
+					? strings.CANCELLATION_CONFIRMED_TEXT
+					: strings.CANCELLATION_CONFIRMATION_TEXT}
+			</MessageText>
+			{!isConfirmed && (
+				<CancelButton onClick={handleCancel}>
+					{strings.CANCELLATION_BUTTON_TEXT}
+				</CancelButton>
+			)}
+		</MessageWrapper>
+	);
+};
+
+export default CancellationPage;

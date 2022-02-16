@@ -1968,4 +1968,11 @@ export const NL = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		'Hier ontvang je 5% korting omdat je bestelling {0} overschrijdt.',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Bevestig of je wilt annuleren en je geld terug wilt krijgen.',
+	CANCELLATION_BUTTON_TEXT: 'Boeking annuleren',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Je boeking is geannuleerd. Je ontvangt een e-mail ter bevestiging van de terugbetaling in de komende 30 minuten.',
 };

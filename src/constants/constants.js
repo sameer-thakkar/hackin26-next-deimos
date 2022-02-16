@@ -1885,3 +1885,6 @@ export const GROWTH_EXPERIMENT_3 = {
 	BANNER_VIEWED_COOKIE_PREFIX: 'viewed-cart-value-discount-banner',
 	COUPON_CODE: 'HIGHROLLER',
 };
+
+// Alts cancellation
+export const ATL_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';

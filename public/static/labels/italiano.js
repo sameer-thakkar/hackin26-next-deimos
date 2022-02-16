@@ -1892,4 +1892,11 @@ export const IT = {
 	// Growth experiment #3
 	GROWTH_EXP_3_BANNER_TEXT:
 		'Ti offriamo uno sconto del 5% visto che il valore del tuo ordine ha superato i {0}.',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Ti preghiamo di confermare se desideri cancellare e ottenere un rimborso.',
+	CANCELLATION_BUTTON_TEXT: 'Cancella la prenotazione',
+	CANCELLATION_CONFIRMED_TEXT:
+		"La tua prenotazione è stata cancellata. Riceverai un'e-mail di conferma del rimborso entro i prossimi 30 minuti.",
 };
