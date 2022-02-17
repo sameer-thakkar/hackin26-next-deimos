@@ -55,7 +55,6 @@ import {
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
-import { CartValueBasedDiscountBanner } from 'Components/common/growthExperiment3';
 
 class BookingFlowData extends React.Component {
 	state = {
@@ -266,16 +265,13 @@ class BookingFlowData extends React.Component {
 
 	render() {
 		const { isDataLoaded } = this.state;
-		const { children, id, location } = this.props;
+		const { children } = this.props;
 		if (!isDataLoaded) return <PageLoader />;
 		return PlatformUtils.isDesktop() ? (
 			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
 				{this.getMobileBookingFlowHeader()}
-				{getCurrentBookingStage(location) === 'checkout' && (
-					<CartValueBasedDiscountBanner id={id} />
-				)}
 				{children}
 			</div>
 		);

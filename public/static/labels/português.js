@@ -1965,10 +1965,6 @@ export const PT = {
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
-	// Growth experiment #3
-	GROWTH_EXP_3_BANNER_TEXT:
-		'Oferecemos um desconto de 5% já que seu pedido foi superior a {0}.',
-
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Confirme se deseja cancelar e receber um reembolso.',

@@ -1933,10 +1933,6 @@ export const DE = {
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
-	// Growth experiment #3
-	GROWTH_EXP_3_BANNER_TEXT:
-		'Hier sind 5 % Rabatt für Sie, da Ihr Bestellwert {0} überschritten hat.',
-
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Bestätigen Sie bitte, ob Sie die Buchung stornieren und eine Rückerstattung haben möchten.',

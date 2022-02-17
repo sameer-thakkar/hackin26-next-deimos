@@ -1820,10 +1820,6 @@ export const EN = {
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
-	// Growth experiment #3
-	GROWTH_EXP_3_BANNER_TEXT:
-		"Here's a 5% discount for you since your order value crossed {0}.",
-
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Please confirm if you wish to cancel & get a refund.',

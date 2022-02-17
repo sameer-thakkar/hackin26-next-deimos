@@ -1965,10 +1965,6 @@ export const NL = {
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
-	// Growth experiment #3
-	GROWTH_EXP_3_BANNER_TEXT:
-		'Hier ontvang je 5% korting omdat je bestelling {0} overschrijdt.',
-
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Bevestig of je wilt annuleren en je geld terug wilt krijgen.',

@@ -82,7 +82,6 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
-import { CartValueBasedDiscountBanner } from 'Components/common/growthExperiment3';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -839,9 +838,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<BookingFlowHeader />
-
-				<CartValueBasedDiscountBanner id={this.props.id} />
-
 				<ProductBookingWrapper className='product-booking-wrapper'>
 					<Container
 						justify='between'

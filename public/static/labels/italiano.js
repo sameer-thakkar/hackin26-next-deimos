@@ -1889,10 +1889,6 @@ export const IT = {
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
 
-	// Growth experiment #3
-	GROWTH_EXP_3_BANNER_TEXT:
-		'Ti offriamo uno sconto del 5% visto che il valore del tuo ordine ha superato i {0}.',
-
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Ti preghiamo di confermare se desideri cancellare e ottenere un rimborso.',
