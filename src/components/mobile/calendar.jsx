@@ -75,7 +75,8 @@ const CalendarContainer = styled.div`
 
 const DayListContainer = styled.div`
 	width: 100%;
-	position: fixed;
+	position: sticky;
+	top: 0;
 	z-index: 1;
 
 	.day-list {
@@ -98,7 +99,7 @@ const DayListContainer = styled.div`
 `;
 
 const CalendarBody = styled.div`
-	margin: 4.8rem 0 8.8rem;
+	margin-bottom: 8.8rem;
 `;
 
 const MonthWrapper = styled.div`
