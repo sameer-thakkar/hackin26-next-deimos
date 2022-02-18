@@ -266,7 +266,7 @@ const RegularCalendar = ({
 					const { priceTag, date } = invDetails;
 					const dateAsString = String(new Date(date).getUTCDate());
 					const selectedDateAsString = String(selectedDate);
-					const fullDateAsString = format(date, 'yyyy-mm-dd');
+					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 					let displayCurrency,
 						displayPrice,
 						displayCutPrice,
