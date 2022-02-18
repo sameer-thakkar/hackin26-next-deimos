@@ -354,7 +354,7 @@ const Calendar = ({
 			isEmpty: false,
 			isAvailable: false,
 			day: null,
-			date: format(date, 'yyyy-mm-dd', true),
+			date: format(date, 'yyyy-mm-dd'),
 			priceTag: null,
 			key: index + offset,
 		}));
@@ -376,7 +376,7 @@ const Calendar = ({
 		// slice the complete date list if the month has no inventory available
 		let sliceCount = 0;
 		monthDates.forEach(date => {
-			const dateString = format(date, 'yyyy-mm-dd', true);
+			const dateString = format(date, 'yyyy-mm-dd');
 			const minInventory = minInventoryMap.get(dateString);
 			if (!minInventory) sliceCount++;
 		});
@@ -391,7 +391,7 @@ const Calendar = ({
 		const datePriceList = [...dateObjects];
 
 		monthDatesToShow.forEach((date, index) => {
-			const dateString = format(date, 'yyyy-mm-dd', true);
+			const dateString = format(date, 'yyyy-mm-dd');
 			const minInventory = minInventoryMap.get(dateString);
 			const priceTag = getPriceTag(
 				minInventory,
