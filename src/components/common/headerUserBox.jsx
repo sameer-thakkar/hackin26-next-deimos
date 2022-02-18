@@ -154,7 +154,7 @@ const HeaderUserBoxWrapper = styled.div`
 
 					&:hover {
 						.label {
-							color: ${colors.CHARCOAL};
+							color: ${colors.PURPS};
 						}
 					}
 
