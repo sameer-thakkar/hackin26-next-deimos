@@ -292,11 +292,11 @@ class BookingCardCheckout extends React.Component {
 			fetchingStatus,
 			onFetchBreakup,
 			onFetchSeatmapBreakup,
+			flowType,
 		} = this.props;
 		const { id, selectedVariantId } = booking;
-		this.flowType = getFlowType(pricing);
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
-		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (!fetchingStatus) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
@@ -310,9 +310,10 @@ class BookingCardCheckout extends React.Component {
 			pricing,
 			onFetchBreakup,
 			onFetchSeatmapBreakup,
+			flowType,
 		} = this.props;
 		const { id } = booking;
-		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (
 			this.hasUserChanged(prevProps) ||
 			this.hasCustomerCountChanged(prevProps) ||
@@ -352,20 +353,19 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	getBookingCardInfo = () => {
-		const { product, booking, pricing, lang = 'en' } = this.props;
+		const { product, booking, pricing, lang = 'en', flowType } = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
-
 		const slotDesc = getSlotDescription(booking, pricing, product, lang);
 
 		const ticketDesc =
-			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
+			flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getTicketDescriptionfromSeatmapUtils(booking, pricing)
 				: getTicketDescriptionfromBookingUtils(booking, pricing);
 		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const priceProfile = getPriceProfile(pricing, booking);
 		const pricesWithSelections =
-			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
+			flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getPricesWithSelectionsfromSeatmapUtils(booking)
 				: getPricesWithSelectionsfromBookingUtils(
 						pricing,
@@ -461,9 +461,10 @@ class BookingCardCheckout extends React.Component {
 			product: { id },
 			productTags,
 			booking: { instantCheckout },
+			flowType,
 		} = this.props;
 		let stage;
-		switch (this.flowType) {
+		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
 				break;
@@ -541,10 +542,10 @@ class BookingCardCheckout extends React.Component {
 			productTags,
 			isSingleTourDiscountedFuture,
 			booking: { instantCheckout },
+			flowType,
 		} = this.props;
-
 		let stage;
-		switch (this.flowType) {
+		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;

@@ -45,7 +45,6 @@ import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
-	getFlowType,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -174,9 +173,9 @@ export class ProductMainCheckout extends React.Component {
 			booking: { selectedVariantId },
 			product: { id },
 			location,
+			flowType,
 		} = this.props;
 		const { paymentMethod } = this.state;
-		this.flowType = getFlowType(pricing);
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
@@ -194,7 +193,7 @@ export class ProductMainCheckout extends React.Component {
 
 		this.handle3DSFailureRedirection(location);
 
-		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
+		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
 		window.addEventListener('popstate', e => {

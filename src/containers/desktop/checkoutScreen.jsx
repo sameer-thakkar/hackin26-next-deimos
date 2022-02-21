@@ -104,6 +104,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			user,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			flowType,
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
@@ -119,7 +120,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 		});
-		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
@@ -163,11 +164,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
 			product,
+			flowType,
 		} = this.props;
 		const { id } = booking;
-
 		this.setState({ isExitIntentPopupOpen: false });
-		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		isSeatmap
 			? onFetchSeatmapBreakup({ id, booking, pricing })
 			: onFetchBreakup({ id, booking, pricing });
@@ -329,8 +330,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isSelfCreditProduct,
 			isGiftCreditProduct,
 		} = this.getProcessedData();
-
-		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		const { flowType } = this.props;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		const bookingEditSectionProps = {
 			title: !isSeatmap
@@ -383,9 +384,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	}
 
 	getBookingStatus() {
+		const { flowType } = this.props;
 		if (
 			this.isBookingOnRequest() &&
-			this.flowType !== BOOKING_FLOW_TYPE.SEATMAP
+			flowType !== BOOKING_FLOW_TYPE.SEATMAP
 		) {
 			return BOOKING_STATUS.ON_REQUEST;
 		}
@@ -471,13 +473,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderUserCountSelection = childrenProps => {
-		const { productTags } = this.props;
+		const { productTags, flowType } = this.props;
 		const seatsInfoContent = this.renderSeatsInfo();
 		return (
 			<Conditional
 				if={
 					showPaxSelectionElement({
-						flowType: this.flowType,
+						flowType,
 						productTags,
 					}) && !this.isCombo
 				}
@@ -536,11 +538,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			productTags,
 			isSelfCreditProduct,
 		} = childrenProps;
+		const { flowType } = this.props;
 		const { profileType } = this.getProcessedData();
-		const isNotSeatmap = this.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
+		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
 		const showPaxSelectionElem =
 			showPaxSelectionElement({
-				flowType: this.flowType,
+				flowType,
 				productTags,
 			}) && !this.isCombo;
 		return (
@@ -797,9 +800,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	);
 
 	getCheckoutSection = childrenProps => {
+		const { flowType } = this.props;
 		if (
 			this.isBookingOnRequest() &&
-			this.flowType !== BOOKING_FLOW_TYPE.SEATMAP
+			flowType !== BOOKING_FLOW_TYPE.SEATMAP
 		) {
 			return this.getConciergeOnRequestSection(childrenProps);
 		}
@@ -817,6 +821,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			booking,
 			productTags,
 			paymentMethodsInfo,
+			flowType,
 		} = this.props;
 		const { selectedTourId } = booking;
 		const breakup = getBreakupObject(booking);
@@ -875,6 +880,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								onCheckboxToggle={this.onCheckboxToggle}
 								bookButtonText={bookButtonText}
 								paymentMethod={paymentMethod}
+								flowType={flowType}
 							/>
 						</ContainerItem>
 					</Container>

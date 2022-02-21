@@ -3,7 +3,11 @@ import { POST_CHECKOUT_STAGES } from 'Constants/constants';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { bookingFlowPush, getConfirmationStage } from 'Utils/bookingFlowUtils';
+import {
+	bookingFlowPush,
+	getConfirmationStage,
+	getFlowType,
+} from 'Utils/bookingFlowUtils';
 import PropTypes from 'prop-types';
 import PageLoader from 'Components/common/pageLoader';
 import CheckoutScreen from './checkoutScreen';
@@ -99,11 +103,12 @@ class CheckoutWrapper extends React.Component {
 	};
 
 	render() {
-		const { booking } = this.props;
+		const { booking, pricing } = this.props;
 
 		if (!booking || this.hasStageChanged(booking)) {
 			return <PageLoader />;
 		}
+		const flowType = getFlowType(pricing);
 
 		return (
 			<>
@@ -112,6 +117,7 @@ class CheckoutWrapper extends React.Component {
 					onDateChange={this.onDateChange}
 					onPeopleChange={this.onPeopleChange}
 					onStageChange={this.onStageChange}
+					flowType={flowType}
 				/>
 			</>
 		);
