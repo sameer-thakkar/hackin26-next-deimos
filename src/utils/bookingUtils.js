@@ -43,6 +43,7 @@ import { getSmartLookUrl } from 'Utils/smartLookUtils';
 import { strings } from 'Constants/strings';
 import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
 import {
+	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTourDate,
 	isComboVariant,
 	isSeatmap,
@@ -617,6 +618,11 @@ export const getBookingDetails = ({
 		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
 		pricing,
 	);
+	const inventoryTime = getFirstAvailableTimeAcrossTours(
+		pricing,
+		selectedDate,
+		selectedTime,
+	);
 	const calipsoPriceProfileHid =
 		inventory && inventory?.finalPriceProfile?.hid;
 	const filteredTour = pricing?.tours.filter(
@@ -632,7 +638,7 @@ export const getBookingDetails = ({
 	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
-		inventoryTime: selectedTime,
+		inventoryTime,
 		calipsoPriceProfileHid,
 		tourGroupId: id,
 		tourId: selectedTourId,

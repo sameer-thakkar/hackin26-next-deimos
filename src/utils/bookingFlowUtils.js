@@ -396,33 +396,27 @@ export const getFirstAvailableTimeAcrossTours = (
 	pricing,
 	selectedDate,
 	selectedTime,
-) => {
-	if (selectedTime === FLEXIBLE_START_TIME) {
-		return Object.keys(
-			groupBy(
-				flatten(pricing?.inventoryMapByDateTime?.[selectedDate]),
-				'startTime',
-			),
-		)[0];
-	}
-	return selectedTime;
-};
+) =>
+	selectedTime === FLEXIBLE_START_TIME
+		? Object.keys(
+				groupBy(
+					flatten(pricing?.inventoryMapByDateTime?.[selectedDate]),
+					'startTime',
+				),
+		  )?.[0]
+		: selectedTime;
 
 export const getFirstAvailableTimeInTour = (
 	pricing,
 	selectedDate,
 	selectedTourId,
 	selectedTime,
-) => {
-	if (
-		selectedTime === FLEXIBLE_START_TIME &&
-		pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]?.startTime
-	) {
-		return pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]
-			?.startTime;
-	}
-	return selectedTime;
-};
+) =>
+	selectedTime === FLEXIBLE_START_TIME &&
+	pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]?.startTime
+		? pricing?.inventoryMap?.[selectedDate]?.[selectedTourId]?.[0]
+				?.startTime
+		: selectedTime;
 
 export const getFirstAvailableTimeInTourDate = (
 	pricing,

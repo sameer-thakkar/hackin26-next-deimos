@@ -12,6 +12,7 @@ import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { capitalizeFirstLetter } from './stringUtils';
 import { strings } from 'Constants/strings';
+import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
 
 export const getAMPeopleProfile = ({ groupSize, seatMapInfo }) => {
 	const type =
@@ -75,6 +76,11 @@ export const getSeatmapBookingDetails = ({
 		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
 		pricing,
 	);
+	const inventoryTime = getFirstAvailableTimeAcrossTours(
+		pricing,
+		selectedDate,
+		selectedTime,
+	);
 	const calipsoPriceProfileHid = inventory?.finalPriceProfile?.hid;
 	const filteredTour = pricing?.tours.filter(
 		tour => tour?.id === selectedTourId,
@@ -90,7 +96,7 @@ export const getSeatmapBookingDetails = ({
 	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
-		inventoryTime: selectedTime,
+		inventoryTime,
 		calipsoPriceProfileHid,
 		tourGroupId: id,
 		tourId: selectedTourId,
