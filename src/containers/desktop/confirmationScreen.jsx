@@ -34,6 +34,7 @@ import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
+	CUSTOM_DIMENSIONS_KEYS,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
@@ -72,6 +73,7 @@ import { getLocalTimezone } from 'Utils/dateUtils';
 import { read, write } from 'Utils/localStoreUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import CashbackSection from 'Components/common/cashbackSection';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -312,11 +314,16 @@ class ConfirmationPage extends React.Component {
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.ORDER_CONFIRMATION,
+			'Itinerary ID': itineraryId,
 			'Flow Type': flowType,
 		});
 		sendVariableToDataLayer({
 			name: 'customerEmail',
 			value: email,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.ITINERARY_ID,
+			value: itineraryId,
 		});
 	};
 
@@ -395,26 +402,26 @@ class ConfirmationPage extends React.Component {
 
 	render() {
 		const { storeHasData } = this.state;
+
 		if (!storeHasData) {
 			return <PageLoader />;
 		}
+
 		const {
 			params,
 			booking,
 			currentCity,
-			currentCityCode,
 			orderStatusConfirmation,
 			ticketMap,
 			product,
 			pricing,
 			isFetchingOrderStatusConfirmation,
 			user,
-			cookies,
-			host,
 			productTags,
-			logoConfig,
 			originalTimezone,
 			currenciesMap,
+			cookies,
+			host,
 		} = this.props;
 		const {
 			faq,
@@ -443,7 +450,6 @@ class ConfirmationPage extends React.Component {
 		const name = getNameFromUserFields({ userFields });
 		const userName = getFirstName(name);
 		const email = getUserEmailFromUserFields({ userFields });
-		const { phoneNumber } = currentCity;
 		const imageNumber = 1;
 		const {
 			id: itineraryId,
@@ -535,6 +541,7 @@ class ConfirmationPage extends React.Component {
 										email={email}
 										ticketMap={ticketMap}
 										isCombo={isCombo}
+										itineraryId={itineraryId}
 									/>
 								</div>
 							</Conditional>
@@ -623,6 +630,14 @@ class ConfirmationPage extends React.Component {
 					</div>
 					<Divider></Divider>
 					<div className='feed-container'>
+						<CashbackSection
+							product={product}
+							booking={booking}
+							city={currentCity}
+							user={user}
+							cookies={cookies}
+							host={host}
+						/>
 						<div className='heading-container'>
 							<Heading
 								heading={strings.DPCP_HANDPICK_ACTIVIY.title}

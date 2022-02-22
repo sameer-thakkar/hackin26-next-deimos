@@ -22,8 +22,8 @@ export const getCityPageHref = ({ city, paramLang }) => {
 	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
 };
 
-export const getDefaultCurrencyCode = city =>
-	city && city?.country?.currency?.code && city?.country?.currency?.code;
+export const getDefaultCurrency = city =>
+	city && city?.country?.currency?.code && city?.country?.currency;
 
 export const getPhoneNumber = city => city?.phoneNumber;
 

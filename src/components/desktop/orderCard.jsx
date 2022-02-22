@@ -34,6 +34,7 @@ import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { Chevron } from 'Assets/commonSvgs';
+import { trackEvent } from 'Utils/analytics';
 
 const TourReservationsWrapper = styled.div`
 	display: flex;

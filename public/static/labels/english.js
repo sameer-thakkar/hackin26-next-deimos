@@ -664,10 +664,9 @@ export const EN = {
 	// seatmapConfirmation.jsx
 	CNFSM_YOU_GOT_CASHBACK: 'Yay! You got {0} cashback.',
 	// cashbackMissed.jsx
-	CNF_MISSED_CASHBACK: 'You missed {0} cashback!',
-	CNF_CLAIM_NOW: 'Claim Now',
-	CNF_CASHBACK_SIGN_IN: 'Sign in now and you can get credits worth {0}',
-	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER: 'Sign in to book faster and get {0}',
+	JUST_MISSED_CASHBACK: 'You just missed a cashback of {0}!',
+	CLAIM_CASHBACK: 'Claim Cashback',
+	CASHBACK_SIGN_IN: 'Get it back by signing in with just a tap.',
 	// cashbackEligible.jsx
 	CNF_CASHBACK_CONGRATS: 'Congratulations {0}!',
 	CNF_CASHBACK_ELIGIBLE: 'You are eligible for {0} cashback',
@@ -859,7 +858,7 @@ export const EN = {
 	FT_TERMS_USE: 'Terms of Usage',
 	FT_HUB: 'Supply Partner Hub',
 	FT_JOIN_HEADOUT: 'Join Headout',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 	FT_ABOUT_US: 'About Us',
 	FT_BLOG: 'Travel Blog',
 	FT_COMPANY_BLOG: 'Company Blog',

@@ -46,6 +46,7 @@ import { getPricePayableUsd } from './breakupUtils';
 import { getLocationObjectFromRouter, getWebPathString } from './urlUtils';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { ifIntersectionBetweenArraysExists } from './gen';
+import { trackEvent } from 'Utils/analytics';
 
 const EXCLUDED_PRODUCT_TAGS = {
 	[PRODUCT_BOOKING_STAGE.CONFIRMATION]: [
@@ -93,7 +94,12 @@ export const getStatusText = (
 	return bookingStatus;
 };
 
-export const handleViewTickets = url => {
+export const handleViewTickets = (url, itineraryId) => {
+	trackEvent({
+		eventName: 'View Tickets Button Clicked',
+		'Itinerary ID': itineraryId,
+		'Ticket URL': url,
+	});
 	const ticketTab = window.open(url, '_blank');
 	ticketTab.focus();
 };

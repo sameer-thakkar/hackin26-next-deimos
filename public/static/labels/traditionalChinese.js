@@ -502,10 +502,9 @@ export const ZH_HANT = {
 	// seatmapConfirmation.jsx
 	CNFSM_YOU_GOT_CASHBACK: '恭喜！您獲得{0}現金返還。',
 	// cashbackMissed.jsx
-	CNF_MISSED_CASHBACK: '您錯過了{0}現金返還！',
-	CNF_CLAIM_NOW: '立即獲取',
-	CNF_CASHBACK_SIGN_IN: '現在馬上登錄，您將獲得 {0}現金返還',
-	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER: '更快預訂請登入并獲取{0}',
+	JUST_MISSED_CASHBACK: '您錯過了{0}現金返還！',
+	CLAIM_CASHBACK: '立即獲取',
+	CASHBACK_SIGN_IN: '現在馬上登錄，您將獲得 {0}現金返還',
 	// cashbackEligible.jsx
 	CNF_CASHBACK_CONGRATS: '祝賀{0}！',
 	CNF_CASHBACK_ELIGIBLE: '您將獲取{0}現金返還',
@@ -674,7 +673,7 @@ export const ZH_HANT = {
 	FT_BLOG: '博客',
 	FT_PRIVACY_POLICY: '癮私政策',
 	FT_TERMS_USE: '使用條款',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '回主頁',
 	CMN_ABOUT_US: '有關我們',

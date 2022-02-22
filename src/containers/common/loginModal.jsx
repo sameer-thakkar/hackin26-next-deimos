@@ -66,8 +66,8 @@ const LoginModalWrapper = styled.div`
 					grid-row-gap: 1.6rem;
 				}
 
-				.fb-login-btn,
-				.google-login-btn {
+				.fb-login-button,
+				.google-login-button {
 					height: 4.8rem;
 				}
 

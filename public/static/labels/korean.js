@@ -554,11 +554,9 @@ export const KO = {
 	// seatmapConfirmation.jsx
 	CNFSM_YOU_GOT_CASHBACK: '와우! {0} 캐시백이 지급되었습니다.',
 	// cashbackMissed.jsx
-	CNF_MISSED_CASHBACK: '아쉽게도 {0} 캐시백 적립의 기회를 놓치셨군요!',
-	CNF_CLAIM_NOW: '클레임하기',
-	CNF_CASHBACK_SIGN_IN: '지금 로그인하고 {0} 크레딧을 받아보세요',
-	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER:
-		'더 빠른 예약을 위해 로그인하고 {0}을 받으세요',
+	JUST_MISSED_CASHBACK: '아쉽게도 {0} 캐시백 적립의 기회를 놓치셨군요!',
+	CLAIM_CASHBACK: '클레임하기',
+	CASHBACK_SIGN_IN: '지금 로그인하고 {0} 크레딧을 받아보세요',
 	// cashbackEligible.jsx
 	CNF_CASHBACK_CONGRATS: '축하합니다 {0}!',
 	CNF_CASHBACK_ELIGIBLE: '{0} 캐시백을 받으실 수 있습니다',
@@ -742,7 +740,7 @@ export const KO = {
 	FT_BLOG: '블로그',
 	FT_PRIVACY_POLICY: '개인정보보호정책',
 	FT_TERMS_USE: '이용약관',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '홈으로',
 	CMN_ABOUT_US: '헤드아웃 알아보기',

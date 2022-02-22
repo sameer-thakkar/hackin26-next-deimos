@@ -19,7 +19,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 
 const FacebookButton = styled.div`
-	&.fb-login-btn {
+	&.fb-login-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -43,7 +43,7 @@ const FacebookButton = styled.div`
 		}
 	}
 
-	&.fb-login-btn-disabled {
+	&.fb-login-button-disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
@@ -208,8 +208,8 @@ class FacebookLoginButtonElements extends React.Component {
 		) : (
 			<FacebookButton
 				onClick={() => this.handleClick()}
-				className={`login-btn fb-login-btn ${
-					loading ? 'fb-login-btn-disabled' : ''
+				className={`login-button fb-login-button ${
+					loading ? 'fb-login-button-disabled' : ''
 				}`}
 			>
 				<FbIconSvg className='fb-svg' />

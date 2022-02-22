@@ -542,10 +542,9 @@ export const JA = {
 	// seatmapConfirmation.jsx
 	CNFSM_YOU_GOT_CASHBACK: 'おめでとう!{0}キャッシュバックを取得します。',
 	// cashbackMissed.jsx
-	CNF_MISSED_CASHBACK: '{0}キャッシュバックをお見逃しです！',
-	CNF_CLAIM_NOW: 'すぐに入手する',
-	CNF_CASHBACK_SIGN_IN: '今すぐ登録すると、{0}ポイントを取得できる',
-	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER: '登録するとはやく予約して{0}を取得',
+	JUST_MISSED_CASHBACK: '{0}キャッシュバックをお見逃しです！',
+	CLAIM_CASHBACK: 'すぐに入手する',
+	CASHBACK_SIGN_IN: '今すぐ登録すると、{0}ポイントを取得できる',
 	// cashbackEligible.jsx
 	CNF_CASHBACK_CONGRATS: 'おめでとう{0}！',
 	CNF_CASHBACK_ELIGIBLE: '{0}キャッシュバックを取得します',
@@ -721,7 +720,7 @@ export const JA = {
 	FT_BLOG: 'ブログ',
 	FT_PRIVACY_POLICY: 'プライバシー政策',
 	FT_TERMS_USE: '利用規約',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0 all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'ホームページに戻る',
 	CMN_ABOUT_US: 'Headoutについて',

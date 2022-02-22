@@ -6,7 +6,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { useAmp } from 'next/amp';
 import classNames from 'classnames';
 
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -20,6 +19,7 @@ import { ChevronDownSvg, ChevronUpSvg } from 'Assets/svg/productPage';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackEvent } from 'Utils/analytics';
 
 const MoreInclusionsSection = styled.div`
 	display: flex;
@@ -48,6 +48,13 @@ const ReadMoreBox = ({ height, className, children, isInclusions }) => {
 		'is-desktop': isDesktop,
 		'is-mobile': !isDesktop,
 	});
+	const handleClick = () => {
+		trackEvent({
+			eventName: 'Read More Clicked',
+		});
+		setIsExpanded(!isExpanded);
+	};
+
 	return (
 		<div className={readMoreContainerClass}>
 			<div
@@ -76,9 +83,7 @@ const ReadMoreBox = ({ height, className, children, isInclusions }) => {
 							? 'expanded-read-more-text'
 							: ''
 					} ${isInclusions ? 'inclusion-text' : ''}`}
-					onClick={() => {
-						setIsExpanded(!isExpanded);
-					}}
+					onClick={handleClick}
 					style={{
 						top:
 							isExpanded && isInclusions

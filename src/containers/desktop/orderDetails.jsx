@@ -18,6 +18,7 @@ const OrderDetails = ({
 		orderDetails?.orderStatus === ORDER_STATUS_TYPES.CANCELLED;
 	const orderStatusText = orderDetails?.orderStatus;
 	const userEmail = orderDetails?.emailId || null;
+	const itineraryId = orderDetails?.id || null;
 
 	const getAddressText = startPoint => {
 		if (!startPoint) return null;
@@ -257,19 +258,16 @@ const OrderDetails = ({
 		);
 	};
 
-	const getOrderDetailsForZopim = action => {
-		const itineraryId = orderDetails?.id || null;
-		return `Hey I'd like to ${action} my reservation. (Id: ${itineraryId})`;
-	};
+	const getOrderDetailsForZopim = action =>
+		`Hey I'd like to ${action} my reservation. (Id: ${itineraryId})`;
 
 	return (
 		<div className='card-expanded-wrapper'>
-			{
-				<OrderStatusSection
-					orderStatusText={orderStatusText}
-					email={userEmail}
-				/>
-			}
+			<OrderStatusSection
+				orderStatusText={orderStatusText}
+				email={userEmail}
+				itineraryId={itineraryId}
+			/>
 			{getOrderDetailsSection()}
 			<Conditional if={!isDigitalExperience}>
 				{getMapsSection()}

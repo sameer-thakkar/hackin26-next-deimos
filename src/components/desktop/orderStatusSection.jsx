@@ -10,6 +10,7 @@ import ConfirmationPageSvg from 'Static/svg/order-status-section.svg';
 import Conditional from 'Components/common/conditional';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { handleViewTickets } from 'Utils/confirmationScreen';
 
 const OrderStatusSectionWrapper = styled.div`
 	padding-bottom: 4.8rem;
@@ -60,6 +61,7 @@ class OrderStatusSection extends React.Component {
 		isFetching: PropTypes.bool,
 		email: PropTypes.string,
 		bookingId: PropTypes.number,
+		itineraryId: PropTypes.number,
 		ticketMap: PropTypes.object,
 		isCombo: PropTypes.bool,
 	};
@@ -69,7 +71,13 @@ class OrderStatusSection extends React.Component {
 	getEmail = () => this.props.email || ' . . . ';
 
 	getOrderStatusSection = () => {
-		const { orderStatusText, bookingId, ticketMap, isCombo } = this.props;
+		const {
+			orderStatusText,
+			bookingId,
+			ticketMap,
+			isCombo,
+			itineraryId,
+		} = this.props;
 		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		let statusText;
 		let statusSectionClass;
@@ -132,6 +140,7 @@ class OrderStatusSection extends React.Component {
 				processSectionClass = 'status-section yellow';
 				svgId = 'mail-icon';
 		}
+
 		return (
 			<OrderStatusSectionWrapper className='order-popup-status'>
 				{!isCancelled ? (
@@ -182,7 +191,9 @@ class OrderStatusSection extends React.Component {
 					>
 						<div
 							className='view-tickets-button'
-							onClick={() => this.handleViewTickets(ticketUrl)}
+							onClick={() =>
+								handleViewTickets(ticketUrl, itineraryId)
+							}
 						>
 							<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 						</div>
@@ -210,11 +221,6 @@ class OrderStatusSection extends React.Component {
 				<div className='bottom-line' />
 			</OrderStatusSectionWrapper>
 		);
-	};
-
-	handleViewTickets = url => {
-		const ticketTab = window.open(url, '_blank');
-		ticketTab.focus();
 	};
 
 	render() {

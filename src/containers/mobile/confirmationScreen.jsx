@@ -34,6 +34,7 @@ import ShareExperience from 'Components/mobile/shareExperience';
 import AddToCalendar from 'Components/mobile/addToCalendar';
 import {
 	BOOKING_FLOW_STAGE,
+	CUSTOM_DIMENSIONS_KEYS,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	INSTANT_CHECKOUT_TOUR_IDS,
@@ -487,11 +488,16 @@ class ConfirmationPage extends React.Component {
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.ORDER_CONFIRMATION,
+			'Itinerary ID': itineraryId,
 			'Flow Type': flowType,
 		});
 		sendVariableToDataLayer({
 			name: 'customerEmail',
 			value: email,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.ITINERARY_ID,
+			value: itineraryId,
 		});
 	};
 
@@ -548,7 +554,8 @@ class ConfirmationPage extends React.Component {
 
 	getTourDetailsSection = () => {
 		const { booking, pricing, product, ticketMap } = this.props;
-		const { selectedVariantId, comboSelections } = booking;
+		const { selectedVariantId, comboSelections, bookingResponse } = booking;
+		const { id: itineraryId } = bookingResponse;
 		const { variants } = product;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
@@ -591,7 +598,9 @@ class ConfirmationPage extends React.Component {
 					<Conditional if={ticketUrl}>
 						<TicketButton
 							className='combo-ticket-button'
-							onClick={() => handleViewTickets(ticketUrl)}
+							onClick={() =>
+								handleViewTickets(ticketUrl, itineraryId)
+							}
 						>
 							<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 						</TicketButton>
@@ -602,17 +611,11 @@ class ConfirmationPage extends React.Component {
 	};
 
 	getTopContent = () => {
-		const {
-			booking,
-			pricing,
-			product,
-			params: { instantCheckout: instantCheckoutParam },
-		} = this.props;
+		const { booking, pricing, product } = this.props;
 		const { bookingLoadedFromApi } = this.state;
 		const {
 			bookingId,
 			bookingResponse,
-			instantCheckout,
 			selectedVariantId,
 			comboSelections,
 		} = booking;
@@ -655,12 +658,13 @@ class ConfirmationPage extends React.Component {
 		ticketUrl,
 		email,
 		bookingStatus,
+		itineraryId,
 	) =>
 		getStatusText(orderStatusConfirmation, bookingStatus) ===
 			ORDER_STATUS_TYPES.COMPLETED && ticketUrl ? (
 			<div
 				className='view-tickets-button'
-				onClick={() => handleViewTickets(ticketUrl)}
+				onClick={() => handleViewTickets(ticketUrl, itineraryId)}
 			>
 				<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 			</div>
@@ -809,7 +813,6 @@ class ConfirmationPage extends React.Component {
 			cookies,
 			host,
 			productTags,
-			countryCode,
 		} = this.props;
 		const {
 			faq,
@@ -936,6 +939,7 @@ class ConfirmationPage extends React.Component {
 								ticketUrl,
 								email,
 								bookingStatus,
+								itineraryId,
 							)}
 						</Conditional>
 					</div>
@@ -1027,7 +1031,6 @@ class ConfirmationPage extends React.Component {
 					<CashbackSection
 						product={product}
 						booking={booking}
-						city={currentCity}
 						user={user}
 						cookies={cookies}
 						host={host}

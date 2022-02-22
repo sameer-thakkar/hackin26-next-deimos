@@ -13,7 +13,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 
 const EmailButton = styled.div`
-	&.email-login-btn {
+	&.email-login-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -38,7 +38,10 @@ const EmailButton = styled.div`
 `;
 
 const EmailLoginButtonElements = ({ openModal }) => (
-	<EmailButton onClick={openModal} className='login-btn email-login-btn'>
+	<EmailButton
+		onClick={openModal}
+		className='login-button email-login-button'
+	>
 		<EmailIconSvg className='email-svg' />
 		<LSpan>{strings.CNF_CONTINUE.TITLE.EMAIL}</LSpan>
 	</EmailButton>

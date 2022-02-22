@@ -21,7 +21,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 
 const GoogleButton = styled.div`
-	&.google-login-btn {
+	&.google-login-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -44,7 +44,7 @@ const GoogleButton = styled.div`
 		}
 	}
 
-	&.google-login-btn-disabled {
+	&.google-login-button-disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
@@ -178,8 +178,8 @@ class GoogleLoginButtonElements extends React.Component {
 				<GoogleAuth key='google-auth' host={host} />
 				<GoogleButton
 					onClick={() => this.handleClick()}
-					className={`login-btn google-login-btn ${
-						loading ? 'google-login-btn-disabled' : ''
+					className={`login-button google-login-button ${
+						loading ? 'google-login-button-disabled' : ''
 					}`}
 				>
 					<GoogleIconSvg className='google-svg' />

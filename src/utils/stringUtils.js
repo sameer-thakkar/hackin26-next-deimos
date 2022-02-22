@@ -1,9 +1,11 @@
 export const getFirstName = fullName => {
 	if (!fullName) return '';
+
 	const name = fullName.trim();
 	if (name && name.indexOf(' ') > -1) {
 		return name.slice(0, name.indexOf(' '));
 	}
+
 	return name;
 };
 

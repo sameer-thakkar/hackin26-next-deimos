@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
-import { getDefaultCurrencyCode } from 'Utils/cityUtils';
+import { getDefaultCurrency } from 'Utils/cityUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -658,7 +658,7 @@ class ProfilePageElements extends React.Component {
 		}
 		let defaultCurrencyCode;
 		if (!currencyCode) {
-			defaultCurrencyCode = getDefaultCurrencyCode(currentCity);
+			defaultCurrencyCode = getDefaultCurrency(currentCity)?.code;
 		}
 		const currentCurrencyCode = currencyCode || defaultCurrencyCode;
 		return (

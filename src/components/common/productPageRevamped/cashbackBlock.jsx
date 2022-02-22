@@ -1,17 +1,16 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-
 import Conditional from 'Components/common/conditional';
 import { getCashbackAmount, getCashbackString } from 'Utils/productUtils';
 import { showCashbackInfoSection } from 'Utils/hostUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LoginWrapper from './loginWrapper';
 import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import LoginWrapper from 'Components/common/loginWrapper';
 
 const CashbackInfoSection = styled.div`
 	text-align: left;

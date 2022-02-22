@@ -903,6 +903,7 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 	NO_OF_TOUS: 'No of Tours',
+	ITINERARY_ID: 'Itinerary ID',
 };
 
 export const PERSONA = {

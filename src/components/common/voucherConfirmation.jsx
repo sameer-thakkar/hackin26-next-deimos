@@ -41,6 +41,7 @@ import { formatTime, getDayName } from 'Utils/dateUtils';
 import { FIELD_NAME, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { handleViewTickets } from 'Utils/confirmationScreen';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+import { trackEvent } from 'Utils/analytics';
 
 const DesktopVoucherWrapper = styled.div`
 	.voucher-wrapper {
@@ -476,7 +477,9 @@ const VoucherConfirmation = ({
 					<Conditional if={ticketUrl}>
 						<TicketButton
 							className='combo-ticket-button'
-							onClick={() => handleViewTickets(ticketUrl)}
+							onClick={() =>
+								handleViewTickets(ticketUrl, itineraryId)
+							}
 						>
 							<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 						</TicketButton>
@@ -485,6 +488,12 @@ const VoucherConfirmation = ({
 			);
 		});
 	};
+
+	const trackButtonClick = () =>
+		trackEvent({
+			eventName: 'View Reservation Button Clicked',
+			'Itinerary ID': itineraryId,
+		});
 
 	return (
 		<VoucherOuterWrapper isCombo={isCombo}>
@@ -589,7 +598,10 @@ const VoucherConfirmation = ({
 						</Conditional>
 					</Conditional>
 					<Conditional if={showViewBooking}>
-						<div className='view-booking'>
+						<div
+							className='view-booking'
+							onClick={trackButtonClick}
+						>
 							<Link
 								href={`/profile/[profileTypePage]?nav=BOOKING&tab=UPCOMING&itineraryId=${itineraryId}`}
 								as={`/profile/booking?nav=BOOKING&tab=UPCOMING&itineraryId=${itineraryId}`}
