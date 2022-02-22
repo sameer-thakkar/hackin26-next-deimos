@@ -1297,6 +1297,7 @@ class BookingCardCheckout extends React.Component {
 			bookButtonText,
 			isOnSelectPage,
 			paymentMethod,
+			flowType,
 		} = this.props;
 
 		return (
@@ -1309,6 +1310,7 @@ class BookingCardCheckout extends React.Component {
 					bookButtonText={bookButtonText}
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
+					flowType={flowType}
 				/>
 			</Container>
 		);

@@ -384,7 +384,7 @@ class TourPersonSelection extends React.Component {
 			...selectionMap,
 			[personType.toUpperCase()]: val,
 		};
-		onPersonSelectionChange(updatedSelectionMap, changeQuery);
+		onPersonSelectionChange(updatedSelectionMap, changeQuery, personType);
 	};
 
 	renderProfile = (profile, i, data, isOverlay = false) => {

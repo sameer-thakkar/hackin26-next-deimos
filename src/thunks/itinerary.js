@@ -152,21 +152,35 @@ const hydrateNonComboApplicationState = ({
 			);
 			dispatch(changePage(PAGE_TYPE.BOOKING));
 			dispatch(setBookingLang({ id, lang }));
-			dispatch(setBookingDate({ id, date }, false));
-			dispatch(setBookingTime({ id, time }, false));
+			dispatch(
+				setBookingDate({ id, date, defaultSelection: true }, false),
+			);
+			dispatch(
+				setBookingTime({ id, time, defaultSelection: true }, false),
+			);
 			dispatch(
 				setBookingVariantId(
-					{ id, variantId: Number(variantId) },
+					{
+						id,
+						variantId: Number(variantId),
+						defaultSelection: true,
+					},
 					false,
 				),
 			);
-			dispatch(setBookingTourId({ id, tourId: Number(tourId) }, false));
+			dispatch(
+				setBookingTourId(
+					{ id, tourId: Number(tourId), defaultSelection: true },
+					false,
+				),
+			);
 			dispatch(
 				setBookingPeople(
 					{
 						id,
 						pricing: getPricing(getState(), id),
 						people,
+						defaultSelection: true,
 					},
 					false,
 				),

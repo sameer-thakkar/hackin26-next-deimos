@@ -44,11 +44,16 @@ import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
-import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	FLEXIBLE_START_TIME,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { trackPageLoaded } from 'Utils/analytics';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -193,6 +198,7 @@ const SelectScreen = ({
 		highlightTimeSelection,
 		toggleHighlightTimeSelection,
 	] = React.useState(false);
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const [dateUpdated, setDateUpdated] = React.useState(false);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
 	const pillRef = React.createRef(null);
@@ -284,6 +290,17 @@ const SelectScreen = ({
 		toggleAutoScrollTimeEl(false);
 	}, [selectedDate]);
 
+	React.useEffect(() => {
+		if (!pricing || !product) return; // pageLoader condition.
+		setPageLoaded(true);
+
+		if (!pageLoadTracked)
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+	}, [pageLoadTracked, pricing, product]);
+
 	if (!pricing || !product) return <PageLoader />;
 
 	const onTourItemClick = () => {
@@ -315,13 +332,17 @@ const SelectScreen = ({
 			const { tourId } = inventoryList?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = Number(tour?.variantId);
-			setBookingVariant({ id, variantId });
-			setBookingTour({ id, tourId: Number(tourId) });
+			setBookingVariant({ id, variantId, defaultSelection: true });
+			setBookingTour({
+				id,
+				tourId: Number(tourId),
+				defaultSelection: true,
+			});
 		}
 	};
 
 	const setDefaultTime = ({ startTime }) => {
-		setTime({ id, time: startTime });
+		setTime({ id, time: startTime, defaultSelection: true });
 	};
 
 	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {
@@ -347,7 +368,10 @@ const SelectScreen = ({
 				pricing,
 				tourId: parseInt(tourId),
 			});
-			setBookingTour({ id, tourId: parseInt(tourId) }, false);
+			setBookingTour(
+				{ id, tourId: parseInt(tourId), defaultSelection: true },
+				false,
+			);
 		} else {
 			setSlot({
 				id,
@@ -355,9 +379,16 @@ const SelectScreen = ({
 				pricing,
 				tourId: parseInt(tourId),
 			});
-			setBookingTour({ id, tourId: parseInt(tourId) }, false);
+			setBookingTour(
+				{ id, tourId: parseInt(tourId), defaultSelection: true },
+				false,
+			);
 		}
-		setBookingVariant({ id, variantId: parseInt(variantId) });
+		setBookingVariant({
+			id,
+			variantId: parseInt(variantId),
+			defaultSelection: true,
+		});
 
 		bookingFlowPush({
 			id,

@@ -20,7 +20,7 @@ import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from './tourBasicPriceWrapper';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
@@ -129,12 +129,11 @@ class BookButtonCardElements extends React.Component {
 				const flowType = getAnalyticsFlowType(pricing);
 				const timeZone =
 					citiesMap?.[getTourCityCode(product)]?.timeZone;
-				trackEvent({
-					eventName: 'Experience Date Selected',
-					'Tour Group ID': Number(id),
-					'Flow Type': flowType,
-					'Experience Date': date,
-					'Lead Time Days': computeDaysTillExperience(date, timeZone),
+				trackDateSelected({
+					date,
+					flowType,
+					tgid: id,
+					leadingDays: computeDaysTillExperience(date, timeZone),
 				});
 			}
 		}

@@ -79,7 +79,7 @@ class VerticalTimeList extends React.Component {
 		}
 	}
 
-	onTimeSlotClick = selectedTimeKey => {
+	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }) => {
 		const { id, pricing, onTimeChange } = this.props;
 		onTimeChange({
 			id,
@@ -132,7 +132,10 @@ class VerticalTimeList extends React.Component {
 					singleTimeSlotMode={timeSlots?.length === 1}
 					isSingleTour={isSingleTour}
 					onDropDownItemSelect={
-						isActive ? null : this.onTimeSlotClick
+						isActive
+							? null
+							: selectedTimeKey =>
+									this.onTimeSlotClick({ selectedTimeKey })
 					}
 					duration={duration}
 					inventoryType={inventoryType}
@@ -156,7 +159,10 @@ class VerticalTimeList extends React.Component {
 			inv => inv?.availability !== 'CLOSED',
 		);
 		if (timeSlot) {
-			this.onTimeSlotClick(timeSlot?.startTime);
+			this.onTimeSlotClick({
+				selectedTimeKey: timeSlot?.startTime,
+				defaultSelection: true,
+			});
 		}
 	}
 
@@ -234,8 +240,8 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-	onTimeChange({ id, time, pricing, tourId }) {
-		dispatch(setBookingTime({ id, time }));
+	onTimeChange({ id, time, pricing, tourId, defaultSelection }) {
+		dispatch(setBookingTime({ id, time, defaultSelection }));
 		dispatch(setBookingSlot({ id, time, pricing, tourId }));
 	},
 });

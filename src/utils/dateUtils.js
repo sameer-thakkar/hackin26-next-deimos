@@ -160,6 +160,16 @@ export const compareTime = (a, b, date) =>
 export const computeDaysTillExperience = (experienceDate, timeZone) =>
 	moment(experienceDate).diff(moment().tz(timeZone), 'days');
 
+export const computeDaysTillExperienceWithTime = ({
+	experienceDate,
+	experienceTime,
+	timeZone,
+}) =>
+	moment(`${experienceDate} ${experienceTime}`).diff(
+		moment().tz(timeZone),
+		'days',
+	);
+
 export const getDurationInHours = duration => Math.round(duration / 60);
 
 export const toLocalDateTime = (dateStr, timeStr, originalTimezone) => {

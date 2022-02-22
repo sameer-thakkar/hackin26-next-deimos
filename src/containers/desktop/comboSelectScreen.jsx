@@ -18,15 +18,22 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	NOTIFY_TOAST_TYPES,
+	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import { notify } from 'Components/common/notify';
-import { trackEvent } from 'Utils/analytics';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackPageLoaded,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoutes,
@@ -41,6 +48,7 @@ import {
 import { formatPrice } from 'Utils/gen';
 import fonts from 'Static/typography/fonts';
 import Conditional from 'Components/common/conditional';
+import { EN } from 'Static/labels/english';
 
 const ComboSelectScreenWrapper = styled.div``;
 
@@ -78,9 +86,29 @@ const TotalPayable = styled.div`
 `;
 
 const ComboSelectScreen = ({ pricing, product, booking }) => {
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
+
+	React.useEffect(() => {
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			flowType: ANALYTICS_FLOW_TYPE.COMBO,
+		});
+	}, []);
+
+	React.useEffect(() => {
+		if (!pricing || !product || !booking) return;
+
+		setPageLoaded(true);
+
+		if (!pageLoadTracked)
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': ANALYTICS_FLOW_TYPE.COMBO,
+			});
+	}, [pricing, product, booking, pageLoadTracked]);
 
 	React.useEffect(() => {
 		if (!pricing || !product) return;
@@ -142,10 +170,10 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 
 		if (hasInvalidSelections) return;
 
-		trackEvent({
-			eventName: 'Select Screen Proceed To Payment CTA Clicked',
-			'Tour Group ID': id,
-			'Flow Type': getAnalyticsFlowType(pricing),
+		trackBookingFlowCTAClick({
+			label: EN.PROCEED_TO_PAYMENT,
+			tgid: id,
+			flowType: getAnalyticsFlowType(pricing),
 		});
 
 		const url = window?.location.href || Router.asPath;

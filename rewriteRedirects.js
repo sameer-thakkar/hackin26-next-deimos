@@ -11,6 +11,27 @@ const apiRewrites = [
 		source: '/login/token/',
 		destination: '/api/login/token',
 	},
+	// Ensures NGINX defined routes runs locally.
+	...(process.env.NEXT_PUBLIC_NODE_ENV === 'development'
+		? [
+				{
+					source: '/api/:path*/',
+					destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/:path*`,
+				},
+				{
+					source: '/seatmap/:path*(/)?',
+					destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/seatmap/:path*`,
+				},
+				{
+					source: '/assets/css/seatmap/:path*(/)?',
+					destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/assets/css/seatmap/:path*`,
+				},
+				{
+					source: '/assets/js/seatmap/:path*(/)?',
+					destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/assets/js/seatmap/:path*`,
+				},
+		  ]
+		: []),
 ];
 
 const internalRewrites = [

@@ -5,7 +5,7 @@ import { TextBlock } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
@@ -29,6 +29,7 @@ import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import Conditional from 'Components/common/conditional';
@@ -126,6 +127,19 @@ class SelectScreen extends React.Component {
 		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
 			this.setDefaultTour();
 		}
+
+		if (!this.state.isPageLoadTracked)
+			this.setState(
+				{
+					isPageLoadTracked: true,
+				},
+				() => {
+					trackPageLoaded({
+						pageType: PAGE_TYPE.SELECT,
+						'Flow Type': getAnalyticsFlowType(pricing),
+					});
+				},
+			);
 	}
 
 	onMoreDatesClick = () => {
@@ -172,8 +186,8 @@ class SelectScreen extends React.Component {
 			const { tourId } = inventoryList?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
-			setBookingVariant({ id, variantId });
-			setBookingTour(id, tourId);
+			setBookingVariant({ id, variantId, defaultSelection: true });
+			setBookingTour(id, tourId, true);
 		}
 	};
 
@@ -369,13 +383,25 @@ const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingTime({ id, time: null }));
+		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
-	setBookingVariant({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
+	setBookingVariant({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
 	},
-	setBookingTour(id, tourId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	setBookingTour(id, tourId, defaultSelection) {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: parseInt(tourId, 10),
+				defaultSelection,
+			}),
+		);
 	},
 });
 

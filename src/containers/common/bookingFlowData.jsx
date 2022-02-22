@@ -41,13 +41,18 @@ import {
 	checkVariantIdValidity,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
+	getSelectedInventoryDiscount,
 	getUpdatedPaxDetails,
 	hasValidPax,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
-import { trackEvent } from 'Utils/analytics';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
+	computeDaysTillExperience,
+	computeDaysTillExperienceWithTime,
+} from 'Utils/dateUtils';
+import {
+	ANALYTICS_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
@@ -67,7 +72,6 @@ class BookingFlowData extends React.Component {
 			lang,
 			pricing,
 			product,
-			selectScreenVariant,
 			paymentGatewayType,
 			paymentGatewayKey,
 			onFetchPricing,
@@ -99,7 +103,6 @@ class BookingFlowData extends React.Component {
 				() => {
 					this.postProductFetch();
 					this.hydrateBookingStore();
-					this.sendAnalyticsEvents({}, selectScreenVariant);
 				},
 			);
 		}
@@ -112,7 +115,6 @@ class BookingFlowData extends React.Component {
 			product,
 			pricing,
 			citiesMap,
-			selectScreenVariant,
 		} = this.props;
 		const { isDataLoaded } = this.state;
 		if (prevProps.pricing !== pricing) {
@@ -123,7 +125,7 @@ class BookingFlowData extends React.Component {
 			}
 		}
 		if (product && pricing && citiesMap) {
-			this.sendAnalyticsEvents(prevProps.booking, selectScreenVariant);
+			this.sendAnalyticsEvents(prevProps.booking);
 		}
 		if (!prevProps.paymentGatewayType && paymentGatewayType) {
 			loadPaymentGateway(
@@ -134,7 +136,7 @@ class BookingFlowData extends React.Component {
 		}
 	}
 
-	sendAnalyticsEvents = (prevBooking, selectScreenVariant) => {
+	sendAnalyticsEvents = prevBooking => {
 		const { citiesMap, product, pricing, booking } = this.props;
 		const {
 			id,
@@ -142,6 +144,10 @@ class BookingFlowData extends React.Component {
 			selectedTime: time,
 			selectedVariantId: variantId,
 			selectedTourId: tourId,
+			isDefaultTime,
+			isDefaultDate,
+			isDefaultTour,
+			isDefaultVariant,
 			selectionMap,
 			groupSize,
 		} = booking;
@@ -157,42 +163,50 @@ class BookingFlowData extends React.Component {
 			groupSize: prevGroupSize,
 		} = prevBooking;
 		const flowType = getAnalyticsFlowType(pricing);
-		if (date && date !== prevDate) {
-			const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
-			trackEvent({
-				eventName: 'Experience Date Selected',
-				'Tour Group ID': Number(id),
-				'Flow Type': flowType,
-				'Experience Date': date,
-				'Lead Time Days': computeDaysTillExperience(date, timeZone),
-				'Select Screen Variant': selectScreenVariant,
+		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		if (!isCombo && date && date !== prevDate) {
+			trackDateSelected({
+				tgid: id,
+				isDefaultDate,
+				flowType,
+				leadingDays: computeDaysTillExperience(date, timeZone),
+				date,
+				tourId,
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
+			const discount = getSelectedInventoryDiscount({
+				pricing,
+				tourId,
+				date,
+			});
 			trackEvent({
 				eventName: 'Experience Time Selected',
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Experience Time': time,
-				'Select Screen Variant': selectScreenVariant,
+				Discount: discount,
+				'Triggered By': isDefaultTime ? 'Automatic' : 'User',
+				leadingDays: computeDaysTillExperienceWithTime({
+					experienceDate: date,
+					experienceTime: time,
+					timeZone,
+				}),
 			});
 		}
-		if (variantId && variantId !== prevVariantId) {
-			trackEvent({
-				eventName: 'Experience Variant Selected',
-				'Tour Group ID': Number(id),
-				'Flow Type': flowType,
-				'Variant ID': Number(variantId),
-				'Select Screen Variant': selectScreenVariant,
-			});
-		}
-		if (tourId && tourId !== prevTourId) {
+		if (
+			(tourId && tourId !== prevTourId) ||
+			(variantId && variantId !== prevVariantId)
+		) {
 			trackEvent({
 				eventName: 'Experience Tour Selected',
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Tour ID': Number(tourId),
-				'Select Screen Variant': selectScreenVariant,
+				'Variant ID': Number(variantId),
+				'Triggered By':
+					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
 			});
 		}
 		if (

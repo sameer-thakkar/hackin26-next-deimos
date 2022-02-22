@@ -752,6 +752,11 @@ export const MICROAUTH_STATUS = {
 	INVALID: 'INVALID',
 };
 
+export const MWEB_DRAWER_TYPES = {
+	PAX_DRAWER: 'Pax Drawer',
+	TIME_DRAWER: 'Time Drawer',
+};
+
 export const MICROAUTH_SOURCE = {
 	BOOKING: 'booking',
 	EMAIL: 'email',

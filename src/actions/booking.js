@@ -19,7 +19,10 @@ export const setBookingLang = ({ id, lang }) => ({
 	type: ActionTypes.SET_BOOKING_LANG,
 });
 
-export const setBookingVariantId = ({ id, variantId }, changeQuery = true) => {
+export const setBookingVariantId = (
+	{ id, variantId, defaultSelection },
+	changeQuery = true,
+) => {
 	if (changeQuery && variantId) {
 		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: variantId }, false);
 	}
@@ -27,14 +30,14 @@ export const setBookingVariantId = ({ id, variantId }, changeQuery = true) => {
 		payload: {
 			id: String(id),
 			variantId,
+			defaultSelection,
 		},
 		type: ActionTypes.SET_BOOKING_VARIANT_ID,
 	};
 };
 
-
 export const setBookingDate = (
-	{ id, date, isComparisonTable },
+	{ id, date, isComparisonTable, defaultSelection },
 	changeQuery = true,
 ) => {
 	if (changeQuery && date && !isComparisonTable) {
@@ -44,12 +47,13 @@ export const setBookingDate = (
 	return {
 		id: String(id),
 		date,
+		defaultSelection,
 		type: ActionTypes.SET_BOOKING_DATE,
 	};
 };
 
 export const setBookingTime = (
-	{ id, time, isComparisonTable },
+	{ id, time, isComparisonTable, defaultSelection },
 	changeQuery = true,
 ) => {
 	write('timeQuery', time);
@@ -60,10 +64,14 @@ export const setBookingTime = (
 		id: String(id),
 		time,
 		type: ActionTypes.SET_BOOKING_TIME,
+		defaultSelection,
 	};
 };
 
-export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
+export const setBookingTourId = (
+	{ id, tourId, defaultSelection },
+	changeQuery = true,
+) => {
 	if (changeQuery && tourId) {
 		changePageQuery({ [QUERY_PARAM.TOUR_ID]: tourId }, false, true);
 	}
@@ -71,6 +79,7 @@ export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
 		id: String(id),
 		tourId,
 		type: ActionTypes.SET_BOOKING_TOUR_ID,
+		defaultSelection,
 	};
 };
 
@@ -129,7 +138,10 @@ export const setTourDate = ({ id, date, tourId }, changeQuery = true) => {
 	};
 };
 
-export const setTourTime = ({ id, time, tourId }, changeQuery = true) => {
+export const setTourTime = (
+	{ id, time, tourId, defaultSelection },
+	changeQuery = true,
+) => {
 	if (changeQuery && time) {
 		const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
 		changePageQuery({ [timeQueryParam]: time }, false, false);
@@ -139,6 +151,7 @@ export const setTourTime = ({ id, time, tourId }, changeQuery = true) => {
 			id: String(id),
 			time,
 			tourId: String(tourId),
+			defaultSelection,
 		},
 		type: ActionTypes.SET_TOUR_TIME,
 	};

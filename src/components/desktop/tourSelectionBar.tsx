@@ -10,6 +10,10 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TYPE_LABELS from 'Static/typography/labels';
 import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
 import { getPricing, getProduct } from 'Utils/stateUtils';
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
+import { useRouter } from 'next/router';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { EN } from 'Static/labels/english';
 
 const TourSelectionBarWrapper = styled.div`
 	width: 100%;
@@ -73,9 +77,11 @@ const TourSelectionBarElements = ({
 	onClick,
 	isSelectionValid,
 	isSingleTour,
+	flowType,
 	isSingleTime,
 }) => {
 	const containerRef = React.useRef(null);
+	const router = useRouter();
 
 	const scrollToCenter = React.useCallback(() => {
 		const containerEl = containerRef?.current;
@@ -96,6 +102,19 @@ const TourSelectionBarElements = ({
 			scrollToCenter();
 		}
 	}, [isSingleTime, selectedTourId, scrollToCenter]);
+
+	const onNextClick = () => {
+		const {
+			query: { id },
+		} = router;
+		onClick();
+		trackBookingFlowCTAClick({
+			label: EN.NEXT,
+			tgid: id,
+			flowType,
+		});
+	};
+
 	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
 	const momentDate = moment(selectedDate);
 	const momentTime = moment(selectedTime, 'HH:mm:ss');
@@ -123,7 +142,7 @@ const TourSelectionBarElements = ({
 					</TextBlock>
 				</SelectionDetails>
 
-				<Button onClick={onClick}>
+				<Button onClick={onNextClick}>
 					<LSpan className='button-text'>{strings.NEXT}</LSpan>
 				</Button>
 			</BarContent>
@@ -140,6 +159,7 @@ TourSelectionBarElements.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { id, selectedTourId, selectedDate } = ownProps;
 	const pricing = getPricing(state, id);
+	const flowType = getAnalyticsFlowType(pricing);
 	const product = getProduct(state, id);
 	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;
@@ -151,6 +171,7 @@ const mapStateToProps = (state, ownProps) => {
 		tourName,
 		tourGroupName,
 		isSelectionValid,
+		flowType,
 	};
 };
 

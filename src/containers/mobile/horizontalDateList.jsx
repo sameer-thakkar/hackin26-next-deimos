@@ -70,7 +70,10 @@ class HorizontalDateList extends React.Component {
 		);
 		const dateFromUrl = getDateFromUrl(location);
 		if (inventoryMap?.[firstDateToDisplay] && (!dateFromUrl || isSeatMap)) {
-			this.onDateBlockClick(firstDateToDisplay);
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
 			);
@@ -123,14 +126,14 @@ class HorizontalDateList extends React.Component {
 		}
 	}
 
-	onDateBlockClick = key => {
+	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
 		const { pricing, id, onDateChange } = this.props;
 		const { inventoryMap } = pricing;
-		const invList = inventoryMap?.[key];
+		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {
 			return;
 		}
-		onDateChange({ id, date: key });
+		onDateChange({ id, date: selectedDateKey });
 	};
 
 	onClickMoreDates = () => {
@@ -163,7 +166,9 @@ class HorizontalDateList extends React.Component {
 					isAvailable={Boolean(invList)}
 					isSoldOut={isSoldOut}
 					showMonth={showMonth}
-					onClick={id => this.onDateBlockClick(id)}
+					onClick={id =>
+						this.onDateBlockClick({ selectedDateKey: id })
+					}
 					isHighlighted={selectedDate === dateStr}
 				/>,
 			);
@@ -285,7 +290,10 @@ class HorizontalDateList extends React.Component {
 			!dateFromUrl
 		) {
 			if (!selectedDate) {
-				this.onDateBlockClick(firstAvailDate);
+				this.onDateBlockClick({
+					selectedDateKey: firstAvailDate,
+					defaultSelection: true,
+				});
 			}
 			onClickMoreDates();
 			return null;
@@ -356,8 +364,8 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-	onDateChange({ id, date }) {
-		dispatch(setBookingDate({ id, date }));
+	onDateChange({ id, date, defaultSelection }) {
+		dispatch(setBookingDate({ id, date, defaultSelection }));
 	},
 });
 

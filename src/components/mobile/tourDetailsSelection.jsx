@@ -14,14 +14,26 @@ import TourPeopleSection from 'Containers/common/tourPeopleSection';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
-import { getTourPaxDescription } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getTourPaxDescription,
+} from 'Utils/bookingFlowUtils';
 import Modal from 'Components/common/modal';
-import { FLEXIBLE_START_TIME, TOUR_SELECTION_MODAL } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	FLEXIBLE_START_TIME,
+	MWEB_DRAWER_TYPES,
+	TOUR_SELECTION_MODAL,
+} from 'Constants/constants';
 import fonts from 'Static/typography/fonts';
 import { formatTime } from 'Utils/dateUtils';
 import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
 import { notify } from 'Components/common/notify';
-import { trackEvent } from 'Utils/analytics';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackMwebDrawer,
+} from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
 
 const TourDetailsWrapper = styled.div`
@@ -236,11 +248,12 @@ const TourDetailsSelection = ({
 						onClick={() => {
 							changeActiveModal(TOUR_SELECTION_MODAL.TIME);
 							document.body.style.overflow = 'hidden';
-							trackEvent({
-								eventName: 'Select Page Drawer Viewed',
-								'Tour Group ID': id,
-								'Drawer Type': TOUR_SELECTION_MODAL.TIME,
+							trackMwebDrawer({
+								isOpen: true,
+								tgid: id,
+								type: MWEB_DRAWER_TYPES.TIME_DRAWER,
 								Ranking: tourNumber,
+								flowType: ANALYTICS_FLOW_TYPE.COMBO,
 							});
 						}}
 					>
@@ -270,11 +283,12 @@ const TourDetailsSelection = ({
 					if (selectedTourTime) {
 						changeActiveModal(TOUR_SELECTION_MODAL.PAX);
 						document.body.style.overflow = 'hidden';
-						trackEvent({
-							eventName: 'Select Page Drawer Viewed',
-							'Tour Group ID': id,
-							'Drawer Type': TOUR_SELECTION_MODAL.PAX,
+						trackMwebDrawer({
+							isOpen: true,
+							tgid: id,
+							type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 							Ranking: tourNumber,
+							flowType: ANALYTICS_FLOW_TYPE.COMBO,
 						});
 					} else {
 						notify.show(
@@ -291,9 +305,16 @@ const TourDetailsSelection = ({
 			<ModalWrapper>
 				<Modal
 					open={activeModal === TOUR_SELECTION_MODAL.TIME}
-					onRequestClose={() =>
-						cancelActiveModal(TOUR_SELECTION_MODAL.TIME)
-					}
+					onRequestClose={() => {
+						trackMwebDrawer({
+							isOpen: false,
+							tgid: id,
+							type: MWEB_DRAWER_TYPES.TIME,
+							Ranking: tourNumber,
+							flowType: ANALYTICS_FLOW_TYPE.COMBO,
+						});
+						cancelActiveModal(TOUR_SELECTION_MODAL.TIME);
+					}}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
 					showCloseButton
@@ -309,9 +330,16 @@ const TourDetailsSelection = ({
 			<ModalWrapper hasButton>
 				<Modal
 					open={activeModal === TOUR_SELECTION_MODAL.PAX}
-					onRequestClose={() =>
-						cancelActiveModal(TOUR_SELECTION_MODAL.PAX)
-					}
+					onRequestClose={() => {
+						trackMwebDrawer({
+							isOpen: false,
+							tgid: id,
+							type: MWEB_DRAWER_TYPES.PAX,
+							Ranking: tourNumber,
+							flowType: ANALYTICS_FLOW_TYPE.COMBO,
+						});
+						cancelActiveModal(TOUR_SELECTION_MODAL.PAX);
+					}}
 					containerClassName='modal-container'
 					contentClassName='modal-content'
 					showCloseButton
@@ -326,11 +354,12 @@ const TourDetailsSelection = ({
 						<NextButton
 							onClick={() => {
 								closeModal();
-								trackEvent({
-									eventName: 'Select Page CTA Clicked',
-									'Tour Group ID': id,
-									'CTA Type': EN.NEXT,
-									Ranking: tourNumber,
+								trackBookingFlowCTAClick({
+									label: EN.NEXT,
+									tgid: id,
+									drawerType: MWEB_DRAWER_TYPES.PAX_DRAWER,
+									flowType: getAnalyticsFlowType(pricing),
+									ranking: tourNumber,
 								});
 							}}
 						>

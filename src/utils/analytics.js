@@ -78,6 +78,13 @@ export const trackPageView = ({ pageType, ...otherProps }) => {
 	});
 };
 
+export const trackPageLoaded = ({ pageType, ...otherProps }) => {
+	trackEvent({
+		eventName: `${pageType} Loaded`,
+		...otherProps,
+	});
+};
+
 export const trackButtonClick = ({ buttonText, intent }) => {
 	trackEvent({
 		eventName: 'ButtonClicked',
@@ -252,6 +259,54 @@ export const trackOrderFailure = (bookingRequest, error) => {
 		'Coupon Code': appliedPromoCode,
 		'Error Code': errorCode,
 		'Error Reason': errorMessage,
+	});
+};
+
+export const trackDateSelected = ({
+	flowType,
+	date,
+	tourId,
+	tourIds,
+	tgid,
+	leadingDays,
+	isDefaultDate,
+}) => {
+	trackEvent({
+		eventName: 'Experience Date Selected',
+		'Experience Date': date,
+		Ranking: tourIds ? tourIds?.indexOf(Number(tourId)) + 1 : null,
+		'No of Tours': tourIds?.length ?? null,
+		'Tour Group ID': Number(tgid) ?? null,
+		'Tour ID': tourId ?? null,
+		'Flow Type': flowType,
+		'Lead Time Days': leadingDays ?? null,
+		'Triggered By': isDefaultDate ? 'Automatic' : 'User',
+	});
+};
+
+export const trackMwebDrawer = ({ isOpen, flowType, tgid, type }) => {
+	trackEvent({
+		eventName: `Select Page Drawer ${isOpen ? 'Open' : 'Closed'}`,
+		'Tour Group ID': tgid,
+		'Flow Type': flowType,
+		'Drawer Type': type,
+	});
+};
+
+export const trackBookingFlowCTAClick = ({
+	label,
+	tgid,
+	drawerType = null,
+	flowType = null,
+	ranking = null,
+}) => {
+	trackEvent({
+		eventName: 'Select Page CTA Clicked',
+		label,
+		'Drawer Type': drawerType,
+		'Tour Group ID': tgid,
+		'Flow Type': flowType,
+		Ranking: ranking,
 	});
 };
 

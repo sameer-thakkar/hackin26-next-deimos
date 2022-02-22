@@ -776,6 +776,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					)}
 					showLock
 					paymentMethod={this.state.paymentMethod}
+					flowType={this.flowType}
 				/>
 			</ContainerItem>
 		</Container>

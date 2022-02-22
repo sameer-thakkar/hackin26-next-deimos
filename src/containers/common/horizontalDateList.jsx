@@ -23,7 +23,7 @@ import {
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -284,7 +284,10 @@ class HorizontalDateList extends React.PureComponent {
 
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
-			this.onDateBlockClick(firstDateToDisplay);
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
 		}
 	}
 
@@ -306,7 +309,10 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
-			this.onDateBlockClick(firstDateToDisplay);
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
 		}
 	}
 
@@ -331,7 +337,7 @@ class HorizontalDateList extends React.PureComponent {
 		}
 	}
 
-	onDateBlockClick = key => {
+	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
 		const {
 			id,
 			pricing,
@@ -343,35 +349,27 @@ class HorizontalDateList extends React.PureComponent {
 			onSeatMapDateChange,
 		} = this.props;
 		const { inventoryMap, inventoryStructure } = pricing;
-		const invList = inventoryMap?.[key];
+		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {
 			return;
 		}
 
 		if (onSeatMapDateChange) {
-			onSeatMapDateChange(key);
+			onSeatMapDateChange(selectedDateKey);
 		} else {
-			onDateChange({ id, date: key, isComparisonTable });
+			onDateChange({
+				id,
+				date: selectedDateKey,
+				isComparisonTable,
+				defaultSelection,
+			});
 		}
 
 		// Clear Tour Selection on Date Change.
 		if (!isSingleTourProduct(inventoryStructure) && !isSeatMap) {
-			onTourChange({ id });
-			onVariantChange({ id });
+			onTourChange({ id, defaultSelection: true });
+			onVariantChange({ id, defaultSelection: true });
 		}
-	};
-
-	trackDateSelected = ({ date, tourIds, tourId, id }) => {
-		const { pricing } = this.props;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Experience Date': date,
-			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.length,
-			'Tour Group ID': id,
-			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
-		});
 	};
 
 	sendComparisonTableDateSelectedEvent = dateStr => {
@@ -379,14 +377,18 @@ class HorizontalDateList extends React.PureComponent {
 			id,
 			citiesMap,
 			comparisonTableProductInfo: { cityCode },
+			pricing,
+			booking,
 		} = this.props;
+		const { selectedTourId } = booking;
+		const flowType = getAnalyticsFlowType(pricing);
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Tour Group ID': Number(id),
-			'Flow Type': 'Comparison Table',
-			'Experience Date': dateStr,
-			'Lead Time Days': computeDaysTillExperience(dateStr, timeZone),
+		trackDateSelected({
+			date: dateStr,
+			leadingDays: computeDaysTillExperience(dateStr, timeZone),
+			tgid: id,
+			flowType,
+			tourId: selectedTourId,
 		});
 	};
 
@@ -474,7 +476,9 @@ class HorizontalDateList extends React.PureComponent {
 					date={moment(dateStr)}
 					isAvailable={Boolean(invList)}
 					isSoldOut={isSoldOut}
-					onClick={() => this.onDateBlockClick(dateStr)}
+					onClick={() =>
+						this.onDateBlockClick({ selectedDateKey: dateStr })
+					}
 					isHighlighted={selectedDate === dateStr}
 					price={priceAsString}
 					hidePrice={hidePrice}
@@ -625,7 +629,6 @@ class HorizontalDateList extends React.PureComponent {
 					<Calendar
 						id={id}
 						onClose={onClose}
-						trackDateSelected={this.trackDateSelected}
 						excludedClassesForClosingCalendar={[
 							'more-dates-button',
 							'more-dates-button-wrapper',

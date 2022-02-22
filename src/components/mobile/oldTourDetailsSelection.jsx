@@ -22,6 +22,7 @@ import {
 	pushPageQuery,
 } from 'Utils/urlUtils';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	COMBO_SUBSTEP,
 	FLEXIBLE_START_TIME,
@@ -34,7 +35,7 @@ import { truncateWithEllipsis } from 'Utils/gen';
 import { formatTime } from 'Utils/dateUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackEvent } from 'Utils/analytics';
+import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
 
 const TourDetailsWrapper = styled.div`
@@ -189,17 +190,12 @@ const TourDetailsSelection = ({
 			activeTab.current?.scrollIntoView({
 				behavior: 'smooth',
 			});
-			trackEvent({
-				eventName: 'Select Page CTA Clicked',
-				'Tour Group ID': id,
-				'CTA Type': EN.NEXT,
-				Ranking: currentStep,
-			});
-			trackEvent({
-				eventName: 'Select Page Drawer Viewed',
-				'Tour Group ID': id,
-				'Drawer Type': TOUR_SELECTION_MODAL.PAX,
-				Ranking: currentStep,
+			trackBookingFlowCTAClick({
+				label: EN.NEXT,
+				tgid: id,
+				drawerType: TOUR_SELECTION_MODAL.TIME,
+				flowType: ANALYTICS_FLOW_TYPE.COMBO,
+				ranking: currentStep,
 			});
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
@@ -232,11 +228,12 @@ const TourDetailsSelection = ({
 					query,
 					stage: BOOKING_FLOW_STAGE.CHECKOUT,
 				});
-				trackEvent({
-					eventName: 'Select Page CTA Clicked',
-					'Tour Group ID': id,
-					'CTA Type': EN.PROCEED_TO_PAYMENT,
-					Ranking: currentStep,
+				trackBookingFlowCTAClick({
+					label: EN.PROCEED_TO_PAYMENT,
+					tgid: id,
+					drawerType: TOUR_SELECTION_MODAL.PAX,
+					flowType: ANALYTICS_FLOW_TYPE.COMBO,
+					ranking: currentStep,
 				});
 				Router.push(checkoutRoute, checkoutLink);
 			} else {
@@ -251,11 +248,12 @@ const TourDetailsSelection = ({
 				activeTab.current?.scrollIntoView({
 					behavior: 'smooth',
 				});
-				trackEvent({
-					eventName: 'Select Page CTA Clicked',
-					'Tour Group ID': id,
-					'CTA Type': EN.NEXT,
-					Ranking: currentStep,
+				trackBookingFlowCTAClick({
+					label: EN.PROCEED_TO_PAYMENT,
+					tgid: id,
+					drawerType: TOUR_SELECTION_MODAL.PAX,
+					flowType: ANALYTICS_FLOW_TYPE.COMBO,
+					ranking: currentStep,
 				});
 				trackEvent({
 					eventName: 'Select Page Drawer Viewed',

@@ -10,7 +10,11 @@ import React from 'react';
 import { connect } from 'react-redux';
 import colors from 'Static/typography/colors';
 import styled from 'styled-components';
-import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	isFlexiStart,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import {
 	getBooking,
@@ -19,6 +23,8 @@ import {
 } from 'Utils/stateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { notify } from 'Components/common/notify';
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
+import { EN } from 'Static/labels/english';
 
 const StyledBottomBar = styled.div`
 	width: 100%;
@@ -89,6 +95,7 @@ const BottomBarElements = ({
 	isDigitalExperienceCity,
 	isDiscountedFutureProduct,
 	instantCheckout,
+	drawerType,
 }) => {
 	const onClick = () => {
 		if (error) {
@@ -99,6 +106,12 @@ const BottomBarElements = ({
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			Router.push({ id, stage });
 		}
+		trackBookingFlowCTAClick({
+			label: EN.NEXT,
+			drawerType,
+			tgid: id,
+			flowType: getAnalyticsFlowType(pricing),
+		});
 	};
 
 	/* Subtitle displays: 1. Date time in Fixed start case & Mt. Only time in Fixed start & St case.

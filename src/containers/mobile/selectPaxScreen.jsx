@@ -11,6 +11,7 @@ import {
 import { fetchBreakup } from 'Thunks/breakup';
 import {
 	BOOKING_FLOW_STAGE,
+	MWEB_DRAWER_TYPES,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
@@ -32,9 +33,10 @@ import {
 } from 'Utils/stateUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
+	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCurrentBookingStage,
@@ -152,19 +154,39 @@ class selectPaxScreen extends React.PureComponent {
 		});
 	};
 
+	componentWillUnmount() {
+		const { id, pricing } = this.props;
+
+		trackMwebDrawer({
+			isOpen: false,
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: id,
+		});
+	}
+
 	sendAnalyticsEvent = () => {
-		const { id, booking, inventoryStructure } = this.props;
+		const { id, booking, inventoryStructure, pricing } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const flowType = isMultiTour
+			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
+
+		trackMwebDrawer({
+			isOpen: true,
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: id,
+		});
+
 		trackEvent({
 			eventName: 'Pax Viewed',
 			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
 			tourId: selectedTourId,
-			'Flow Type': isMultiTour
-				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
-				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
+			'Flow Type': flowType,
 		});
 	};
 
@@ -261,6 +283,7 @@ class selectPaxScreen extends React.PureComponent {
 					isDiscountedFutureProduct={isDiscountedFutureProduct}
 					instantCheckout={instantCheckout}
 					error={paxError}
+					drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
 				/>
 			</PaxSelectionWrapper>
 		);
@@ -318,7 +341,7 @@ const mapDispatchToProps = dispatch => ({
 	onPaxSelectionClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingTime({ id, time: null }));
+		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 	setBookingTour(id, tourId) {
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));

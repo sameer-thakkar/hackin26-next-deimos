@@ -305,11 +305,12 @@ class TimeSelectorElement extends React.PureComponent {
 		}
 	}
 
-	onTimeSlotClick = selectedTimeKey => {
+	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }) => {
 		const { onTimeChange, id } = this.props;
 		onTimeChange({
 			id,
 			time: selectedTimeKey,
+			defaultSelection,
 		});
 	};
 
@@ -325,8 +326,8 @@ class TimeSelectorElement extends React.PureComponent {
 		this.setState({ isDropdownOpen: false });
 	};
 
-	onDropDownItemSelect = selectedTimeSlot => {
-		this.onTimeSlotClick(selectedTimeSlot);
+	onDropDownItemSelect = selectedTimeKey => {
+		this.onTimeSlotClick({ selectedTimeKey });
 	};
 
 	getTimeItemsToDisplay = () =>
@@ -424,7 +425,9 @@ class TimeSelectorElement extends React.PureComponent {
 			timeSlot={timeSlot}
 			isActive={isActive}
 			timeSlotKey={slotTimeKey}
-			onTimeSlotClick={this.onTimeSlotClick}
+			onTimeSlotClick={selectedTimeKey =>
+				this.onTimeSlotClick({ selectedTimeKey })
+			}
 		/>
 	);
 
@@ -474,7 +477,10 @@ class TimeSelectorElement extends React.PureComponent {
 	selectFirstAvailableTimeSlot() {
 		const firstAvailTimeKey = this.getFirstAvailableTimeKey();
 		if (firstAvailTimeKey) {
-			this.onTimeSlotClick(firstAvailTimeKey);
+			this.onTimeSlotClick({
+				selectedTimeKey: firstAvailTimeKey,
+				defaultSelection: true,
+			});
 		}
 	}
 	render() {
@@ -497,8 +503,8 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const mapDispatchToProps = dispatch => ({
-	onTimeChange({ id, time }) {
-		dispatch(setBookingTime({ id, time }));
+	onTimeChange({ id, time, defaultSelection }) {
+		dispatch(setBookingTime({ id, time, defaultSelection }));
 	},
 });
 

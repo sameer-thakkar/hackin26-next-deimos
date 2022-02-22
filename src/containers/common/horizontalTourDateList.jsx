@@ -5,7 +5,12 @@ import styled from 'styled-components';
 import moment from 'moment';
 import withCookies from 'HOC/withCookies';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPricing, getSelectedTourDate } from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getCurrentCityCode,
+	getPricing,
+	getSelectedTourDate,
+} from 'Utils/stateUtils';
 import { setTourDate } from 'Actions/booking';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -15,7 +20,7 @@ import TourDateButton from 'Components/common/tourDateButton';
 import colors from 'Static/typography/colors';
 import Calendar from 'Components/common/calendar';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import { formatPrice } from 'Utils/gen';
@@ -23,7 +28,8 @@ import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
 } from 'Utils/pricingUtils';
-import { CALENDAR_CONSTS } from 'Constants/constants';
+import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;
@@ -242,16 +248,19 @@ class HorizontalTourDateList extends React.Component {
 		}
 	}
 
-	trackDateSelected = ({ date, tourIds, tourId, id }) => {
-		const { pricing } = this.props;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Experience Date': date,
-			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.length,
-			'Tour Group ID': id,
-			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+	trackDateSelected = ({ date, tourId, id }) => {
+		const { pricing, currentCityCode, citiesMap } = this.props;
+		const timeZone = citiesMap?.[currentCityCode]?.timeZone;
+		const { tourIds } = pricing;
+
+		trackDateSelected({
+			tgid: id,
+			date,
+			tourId,
+			pricing,
+			flowType: ANALYTICS_FLOW_TYPE.COMBO,
+			tourIds,
+			leadingDays: computeDaysTillExperience(date, timeZone),
 		});
 	};
 
@@ -259,8 +268,7 @@ class HorizontalTourDateList extends React.Component {
 		const { id, pricing, changeTourDate, tourId } = this.props;
 		const { inventoryMapByTourDate, tourIds } = pricing;
 		if (inventoryMapByTourDate?.[tourId]?.[date]) {
-			if (changeQuery)
-				this.trackDateSelected({ id, date, tourId, tourIds });
+			if (changeQuery) this.trackDateSelected({ id, date, tourId });
 			changeTourDate({ id, date, tourId, tourIds }, changeQuery);
 		}
 	};
@@ -473,6 +481,8 @@ class HorizontalTourDateList extends React.Component {
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	pricing: getPricing(state, ownProps.id),
+	citiesMap: getCitiesMap(state),
+	currentCityCode: getCurrentCityCode(state),
 	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
 });
 

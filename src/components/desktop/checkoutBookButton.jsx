@@ -14,6 +14,9 @@ import lock from 'Static/svg/desktop/lock.svg';
 import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
 import { ApplePaySvg } from 'Assets/svg/payment';
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
+import { useRouter } from 'next/router';
+import { EN } from 'Static/labels/english';
 
 const ButtonSvgWrapper = styled.span`
 	white-space: pre;
@@ -25,13 +28,27 @@ const CheckoutBookButton = ({
 	bookButtonText,
 	showLock,
 	paymentMethod,
+	flowType,
 }) => {
+	const router = useRouter();
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	if (bookingStatus === BOOKING_STATUS.ON_REQUEST) {
 		bookingButtonText = strings.CPCB_ON_REQUEST;
 	} else if (bookingStatus === BOOKING_STATUS.PENDING) {
 		bookingButtonText = strings.CPCB_PENDING;
 	}
+
+	const onCheckoutClick = e => {
+		const {
+			query: { id },
+		} = router;
+		trackBookingFlowCTAClick({
+			label: EN.CPCB_CONFIRM_N_PAY,
+			tgid: id,
+			flowType,
+		});
+		onBookNowClick(e);
+	};
 
 	let bgcolor = colors.PURPS;
 	let buttonSvg;
@@ -52,7 +69,7 @@ const CheckoutBookButton = ({
 		<Button
 			width='full'
 			tailwind='rounded-lg p-1.5'
-			handleClick={onBookNowClick}
+			handleClick={onCheckoutClick}
 			id='checkout-book-button'
 			bgcolor={bgcolor}
 		>

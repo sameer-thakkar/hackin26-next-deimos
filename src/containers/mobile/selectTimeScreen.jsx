@@ -5,8 +5,10 @@ import { withRouter } from 'next/router';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import {
 	bookingFlowReplace,
+	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import {
 	setBookingTime,
@@ -17,8 +19,14 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import TimeList from './timeList';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { trackMwebDrawer } from 'Utils/analytics';
 
 class SelectTimeScreen extends React.PureComponent {
 	static propTypes = {
@@ -40,7 +48,15 @@ class SelectTimeScreen extends React.PureComponent {
 			id,
 			booking: { selectedDate, selectedTourId },
 			params: { lang },
+			pricing,
 		} = this.props;
+
+		trackMwebDrawer({
+			isOpen: true,
+			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: id,
+		});
 		if (!selectedDate || !selectedTourId) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
 			bookingFlowReplace({
@@ -49,6 +65,17 @@ class SelectTimeScreen extends React.PureComponent {
 				stage,
 			});
 		}
+	}
+
+	componentWillUnmount() {
+		const { pricing, id } = this.props;
+
+		trackMwebDrawer({
+			isOpen: false,
+			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: id,
+		});
 	}
 
 	onTimeListClose = () => {
@@ -118,6 +145,7 @@ class SelectTimeScreen extends React.PureComponent {
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
+					drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 				/>
 			</div>
 		);
@@ -159,7 +187,7 @@ const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingTime({ id, time: null }));
+		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 });
 

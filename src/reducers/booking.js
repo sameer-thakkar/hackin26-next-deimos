@@ -140,12 +140,13 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.SET_BOOKING_DATE: {
-			const { id, date } = action;
+			const { id, date, defaultSelection } = action;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
 					selectedDate: date,
+					isDefaultDate: defaultSelection,
 				};
 				if (!date) {
 					booking = {
@@ -166,13 +167,13 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.SET_BOOKING_TIME: {
-			const { id } = action;
-			const { time } = action;
+			const { time, defaultSelection, id } = action;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
 					selectedTime: time,
+					isDefaultTime: defaultSelection,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -183,12 +184,13 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.SET_BOOKING_TOUR_ID: {
-			const { id, tourId } = action;
+			const { id, tourId, defaultSelection } = action;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
 					selectedTourId: tourId,
+					isDefaultTour: defaultSelection,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -199,12 +201,13 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.SET_BOOKING_VARIANT_ID: {
-			const { id, variantId } = action.payload;
+			const { id, variantId, defaultSelection } = action.payload;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
 					...booking,
 					selectedVariantId: variantId,
+					isDefaultVariant: defaultSelection,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -241,7 +244,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 		case ActionTypes.SET_TOUR_TIME: {
-			const { id, time, tourId } = action.payload;
+			const { id, time, tourId, defaultSelection } = action.payload;
 			let booking = state?.[id];
 			if (booking) {
 				booking = {
@@ -251,6 +254,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						[tourId]: {
 							...booking['comboSelections'][tourId],
 							selectedTourTime: time,
+							isDefaultTime: defaultSelection,
 						},
 					},
 				};

@@ -1203,6 +1203,14 @@ export const getUpdatedPaxDetails = (selectionMap, prevSelectionMap) => {
 	return { updatedPaxType, updatePaxCount };
 };
 
+export const getSelectedInventoryDiscount = ({ pricing, date, tourId }) => {
+	const { inventoryMapByTourDate } = pricing;
+	const inventoryList = inventoryMapByTourDate?.[tourId]?.[date];
+	const { discount } =
+		inventoryList?.find?.(inv => inv.tourId === tourId) ?? {};
+	return discount > 0 ? discount : null;
+};
+
 export const getTourPaxDescription = ({ pricing, selectionState, tourId }) => {
 	const {
 		selectedTourDate,

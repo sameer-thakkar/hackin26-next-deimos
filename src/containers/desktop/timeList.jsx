@@ -19,6 +19,7 @@ import { takeOutKeys } from 'Utils/gen';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
+	getAnalyticsFlowType,
 	getFlexiTours,
 	getInventoryType,
 	getSchedule,
@@ -45,6 +46,7 @@ import { Chevron } from 'Assets/commonSvgs';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackEvent } from 'Utils/analytics';
 
 const TimeListDropdown = styled.div`
 	padding: 0;
@@ -430,15 +432,25 @@ class TimeList extends React.Component {
 		}
 	}
 
-	onTimeSlotClick = selectedTimeKey => {
+	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }) => {
 		const { onTimeChange, id } = this.props;
 		onTimeChange({
 			id,
 			time: selectedTimeKey,
+			defaultSelection,
 		});
 	};
 
 	onDropdownOpen = () => {
+		const { pricing, id, booking } = this.props;
+		const { selectedTourId } = booking;
+		trackEvent({
+			eventName: 'Experience Time Dropdown Clicked',
+			'Tour Group ID': Number(id),
+			'Tour ID': selectedTourId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+
 		this.setState({ isDropdownOpen: true });
 	};
 
@@ -450,8 +462,8 @@ class TimeList extends React.Component {
 		this.setState({ isDropdownOpen: false });
 	};
 
-	onDropDownItemSelect = selectedTimeSlot => {
-		this.onTimeSlotClick(selectedTimeSlot);
+	onDropDownItemSelect = selectedTimeKey => {
+		this.onTimeSlotClick({ selectedTimeKey });
 	};
 
 	/*
@@ -672,7 +684,9 @@ class TimeList extends React.Component {
 			timeSlot={timeSlot}
 			isActive={isActive}
 			timeSlotKey={slotTimeKey}
-			onTimeSlotClick={this.onTimeSlotClick}
+			onTimeSlotClick={selectedTimeKey =>
+				this.onTimeSlotClick({ selectedTimeKey })
+			}
 		/>
 	);
 
@@ -722,7 +736,10 @@ class TimeList extends React.Component {
 		} = this.props;
 		const flexiToursMap = getFlexiTours(tourMap);
 		if (Object.keys(flexiToursMap).length > 0) {
-			this.onTimeSlotClick(FLEXIBLE_START_TIME);
+			this.onTimeSlotClick({
+				selectedTimeKey: FLEXIBLE_START_TIME,
+				defaultSelection: true,
+			});
 		}
 	}
 

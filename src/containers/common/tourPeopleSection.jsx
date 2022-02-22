@@ -79,11 +79,13 @@ const TourPeopleSection = ({
 		id,
 		profileType,
 		selectionMap,
+		personType,
 	}) => {
 		trackEvent({
 			eventName: 'Experience Pax Updated',
 			profileType,
-			selectionMap: selectionMap,
+			'Pax Type': personType,
+			'Pax Count': selectionMap[personType],
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
@@ -95,7 +97,11 @@ const TourPeopleSection = ({
 	if (profileType === PROFILE_TYPE.PER_PERSON) {
 		const originalProfilePersons =
 			priceProfileMap?.[String(originalPriceProfileId)]?.persons;
-		const onPersonSelectionChange = (selectionMap, changeQuery) => {
+		const onPersonSelectionChange = (
+			selectionMap,
+			changeQuery,
+			personType,
+		) => {
 			const { tourIds } = pricing;
 			if (changeQuery)
 				trackTourPeopleChange({
@@ -104,6 +110,7 @@ const TourPeopleSection = ({
 					id,
 					profileType,
 					selectionMap,
+					personType,
 				});
 			changeTourPeople(
 				{

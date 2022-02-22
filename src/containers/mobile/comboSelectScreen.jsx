@@ -18,6 +18,7 @@ import {
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
+	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import colors from 'Static/typography/colors';
@@ -25,9 +26,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
-import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+} from 'Utils/bookingFlowUtils';
 import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
-import { trackEvent } from 'Utils/analytics';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackPageLoaded,
+} from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
 
 const TourSelections = styled.div`
@@ -82,6 +90,7 @@ const SummaryHeading = styled.div`
 `;
 
 const ComboSelectScreen = ({ pricing, product, booking }) => {
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
@@ -104,6 +113,17 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 			toursCount,
 		});
 	}, [pricing, product]);
+
+	React.useEffect(() => {
+		if (!pricing || !product || !booking) return; // pageLoader condition.
+		setPageLoaded(true);
+
+		if (!pageLoadTracked)
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+	}, [pageLoadTracked, pricing, product, booking]);
 
 	const [hasValidSelections, toggleSelectionValidity] = React.useState(false);
 
@@ -154,10 +174,10 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 			return;
 		}
 
-		trackEvent({
-			eventName: 'Select Page CTA Clicked',
-			'Tour Group ID': id,
-			'CTA Type': EN.PROCEED_TO_PAYMENT,
+		trackBookingFlowCTAClick({
+			label: EN.PROCEED_TO_PAYMENT,
+			tgid: id,
+			flowType: getAnalyticsFlowType(pricing),
 		});
 
 		const { lang } = Router.query;

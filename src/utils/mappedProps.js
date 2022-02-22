@@ -112,8 +112,8 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},
-	onTimeChange({ id, time }) {
-		dispatch(setBookingTime({ id, time }));
+	onTimeChange({ id, time, defaultSelection }) {
+		dispatch(setBookingTime({ id, time, defaultSelection }));
 	},
 	onSlotChange({ id, pricing, time, tourId }) {
 		dispatch(setBookingSlot({ id, pricing, time, tourId }));

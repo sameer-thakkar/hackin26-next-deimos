@@ -86,6 +86,7 @@ const Calendar = ({
 	changeTourDate,
 	tourId,
 	selectedTourDate,
+	trackDateSelected,
 }) => {
 	let calendarType;
 	const isDesktop = PlatformUtils.isDesktop();
@@ -133,6 +134,9 @@ const Calendar = ({
 	);
 
 	const sendDateSelectedEvent = (date, type, isFaded, isMinPrice) => {
+		if (trackDateSelected) {
+			trackDateSelected({ date, tourId, id });
+		}
 		trackEvent({
 			eventName: 'Calendar Date Selected',
 			'Tour Group ID': Number(id),
@@ -176,6 +180,7 @@ const Calendar = ({
 					id,
 					time: getFirstAvailableTimeKey(timeInventoryMap),
 					isComparisonTable,
+					defaultSelection: true,
 				},
 				changeQuery,
 			);
@@ -186,8 +191,8 @@ const Calendar = ({
 				!isSeatmap &&
 				!tourId
 			) {
-				onTourChange({ id });
-				onVariantChange({ id });
+				onTourChange({ id, defaultSelection: true });
+				onVariantChange({ id, defaultSelection: true });
 			}
 
 			// combos

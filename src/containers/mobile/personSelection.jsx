@@ -392,7 +392,10 @@ class PersonSelectionElements extends React.Component {
 			...selectionMap,
 			[type.toUpperCase()]: value,
 		};
-		this.sendAnalyticsEvent(updatedSelectionMap);
+		this.sendAnalyticsEvent({
+			selectionMap: updatedSelectionMap,
+			personType: type,
+		});
 		onPeopleChange({
 			id,
 			pricing,
@@ -408,7 +411,7 @@ class PersonSelectionElements extends React.Component {
 		}, 0.0);
 	};
 
-	sendAnalyticsEvent = selectionMap => {
+	sendAnalyticsEvent = ({ selectionMap, personType }) => {
 		const { id, booking, pricing } = this.props;
 		const { inventoryStructure } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -422,7 +425,8 @@ class PersonSelectionElements extends React.Component {
 			date: selectedDate,
 			time: selectedTime,
 			tourId: selectedTourId,
-			paxSelected: selectionMap,
+			'Pax Type': personType,
+			'Pax Count': selectionMap[personType],
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: tourFlowType,

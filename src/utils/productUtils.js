@@ -1063,9 +1063,7 @@ export const hasComboVariants = product =>
 	getAvailableVariants(product)?.some(variant => variant?.tours?.length > 1);
 
 export const hasComboVariantsInPricing = pricing =>
-	getAvailableVariants(pricing)?.variants?.some(
-		variant => variant?.tours?.length > 1,
-	);
+	getAvailableVariants(pricing)?.some(variant => variant?.tours?.length > 1);
 
 export const isMultiVariantComboProduct = product =>
 	isMultiVariantProduct(product) && hasComboVariants(product);

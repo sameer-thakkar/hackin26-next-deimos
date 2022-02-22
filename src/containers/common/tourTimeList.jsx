@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import {
 	getBooking,
+	getCitiesMap,
 	getPricing,
 	getProduct,
 	getSelectedTourDate,
@@ -13,10 +14,14 @@ import {
 	getAnalyticsFlowType,
 	getInventoryType,
 	getSchedule,
+	getSelectedInventoryDiscount,
 	isFlexiTour,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-import { timeComparator } from 'Utils/dateUtils';
+import {
+	computeDaysTillExperienceWithTime,
+	timeComparator,
+} from 'Utils/dateUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
 import { setTourTime } from 'Actions/booking';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
@@ -32,6 +37,7 @@ import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { getTourCityCode } from 'Utils/productUtils';
 
 const TourTimeDropdownWrapper = styled.div`
 	.single-time-single-tour-wrapper {
@@ -424,8 +430,15 @@ class TourTimeList extends React.Component {
 		}
 	}
 
-	trackTimeSelected = ({ time, id, tourId, tourIds }) => {
-		const { pricing } = this.props;
+	trackTimeSelected = ({ time, id, tourId, tourIds, defaultSelection }) => {
+		const { pricing, selectedTourDate, citiesMap, product } = this.props;
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const discount = getSelectedInventoryDiscount({
+			pricing,
+			tourId,
+			date: selectedTourDate,
+		});
+
 		trackEvent({
 			eventName: 'Experience Time Selected',
 			'Experience Time': time,
@@ -433,11 +446,18 @@ class TourTimeList extends React.Component {
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
 			'Tour ID': tourId,
+			Discount: discount,
 			'Flow Type': getAnalyticsFlowType(pricing),
+			'Triggered By': defaultSelection ? 'Automatic' : 'User',
+			'Lead Time Days': computeDaysTillExperienceWithTime({
+				experienceDate: selectedTourDate,
+				experienceTime: time,
+				timeZone,
+			}),
 		});
 	};
 
-	onTimeSlotClick = (selectedTimeKey, changeQuery) => {
+	onTimeSlotClick = ({ selectedTimeKey, changeQuery, defaultSelection }) => {
 		const { changeTourTime, id, tourId, pricing } = this.props;
 		const { tourIds } = pricing;
 		if (changeQuery)
@@ -446,6 +466,7 @@ class TourTimeList extends React.Component {
 				id,
 				tourId,
 				tourIds,
+				defaultSelection,
 			});
 		changeTourTime(
 			{
@@ -453,20 +474,31 @@ class TourTimeList extends React.Component {
 				time: selectedTimeKey,
 				tourId,
 				tourIds,
+				defaultSelection,
 			},
 			changeQuery,
 		);
 	};
 
-	onDropdownOpen = () => this.setState({ isDropdownOpen: true });
+	onDropdownOpen = () => {
+		this.setState({ isDropdownOpen: true });
+
+		const { pricing, id, tourId } = this.props;
+		trackEvent({
+			eventName: 'Experience Time Dropdown Clicked',
+			'Tour Group ID': Number(id),
+			'Tour ID': tourId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+	};
 
 	onDropdownClose = () => this.setState({ isDropdownOpen: false });
 
 	onDropdownSelect = () => this.setState({ isDropdownOpen: false });
 
-	onDropDownItemSelect = selectedTimeSlot => {
+	onDropDownItemSelect = selectedTimeKey => {
 		const { onClick } = this.props;
-		this.onTimeSlotClick(selectedTimeSlot, true);
+		this.onTimeSlotClick({ selectedTimeKey, changeQuery: true });
 		if (onClick) onClick();
 	};
 
@@ -599,11 +631,19 @@ class TourTimeList extends React.Component {
 		} = this.props;
 		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
 		if (hasFlexiStartTime) {
-			this.onTimeSlotClick(FLEXIBLE_START_TIME, false);
+			this.onTimeSlotClick({
+				selectedTimeKey: FLEXIBLE_START_TIME,
+				changeQuery: false,
+				defaultSelection: true,
+			});
 		} else {
 			const firstAvailTimeKey = this.getFirstAvailableTimeKey();
 			if (firstAvailTimeKey) {
-				this.onTimeSlotClick(firstAvailTimeKey, false);
+				this.onTimeSlotClick({
+					selectedTimeKey: firstAvailTimeKey,
+					changeQuery: false,
+					defaultSelection: true,
+				});
 			}
 		}
 	};
@@ -627,6 +667,7 @@ const mapStateToProps = (state, ownProps) => ({
 	pricing: getPricing(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
+	citiesMap: getCitiesMap(state),
 	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
 	selectedTourTime: getSelectedTourTime(state, ownProps.id, ownProps.tourId),
 });

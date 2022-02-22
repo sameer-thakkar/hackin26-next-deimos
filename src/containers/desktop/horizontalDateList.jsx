@@ -21,7 +21,7 @@ import DateBlock from 'Components/desktop/dateBlocks';
 import PlatformUtils from 'Utils/platformUtils';
 import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -109,7 +109,10 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
-			this.onDateBlockClick(firstDateToDisplay);
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
 			// open full calendar if auto-selecting future date
 			if (
 				!PlatformUtils.isDesktop() &&
@@ -140,7 +143,10 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
-			this.onDateBlockClick(firstDateToDisplay);
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
 			// open full calendar if auto-selecting future date
 			if (
 				!PlatformUtils.isDesktop() &&
@@ -174,14 +180,19 @@ class HorizontalDateList extends React.PureComponent {
 		}
 	}
 
-	onDateBlockClick = key => {
+	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
 		const { id, pricing, onDateChange, isComparisonTable } = this.props;
 		const { inventoryMap } = pricing;
-		const invList = inventoryMap?.[key];
+		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {
 			return;
 		}
-		onDateChange({ id, date: key, isComparisonTable });
+		onDateChange({
+			id,
+			date: selectedDateKey,
+			isComparisonTable,
+			defaultSelection,
+		});
 	};
 
 	sendComparisonTableDateSelectedEvent = dateStr => {
@@ -191,12 +202,11 @@ class HorizontalDateList extends React.PureComponent {
 			comparisonTableProductInfo: { cityCode },
 		} = this.props;
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Tour Group ID': Number(id),
-			'Flow Type': 'Comparison Table',
-			'Experience Date': dateStr,
-			'Lead Time Days': computeDaysTillExperience(dateStr, timeZone),
+		trackDateSelected({
+			flowType: 'Comparison Table',
+			tgid: id,
+			date: dateStr,
+			leadingDays: computeDaysTillExperience(dateStr, timeZone),
 		});
 	};
 
@@ -290,7 +300,9 @@ class HorizontalDateList extends React.PureComponent {
 						isAvailable={Boolean(invList)}
 						isSoldOut={isSoldOut}
 						showMonth={showMonth}
-						onClick={id => this.onDateBlockClick(id)}
+						onClick={id =>
+							this.onDateBlockClick({ selectedDateKey: id })
+						}
 						isHighlighted={selectedDate === dateStr}
 					/>
 				),
@@ -504,8 +516,10 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const mapDispatchToProps = dispatch => ({
-	onDateChange({ id, date, isComparisonTable }) {
-		dispatch(setBookingDate({ id, date, isComparisonTable }));
+	onDateChange({ id, date, isComparisonTable, defaultSelection }) {
+		dispatch(
+			setBookingDate({ id, date, isComparisonTable, defaultSelection }),
+		);
 	},
 });
 

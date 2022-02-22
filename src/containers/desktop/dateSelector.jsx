@@ -3,17 +3,23 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
+import {
+	getBooking,
+	getCitiesMap,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import { getTourCityCode } from 'Utils/productUtils';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 import Calendar from 'Components/common/calendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { formatUsingMoment } from 'Utils/dateUtils';
+import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 const DateSelectorStyled = styled.div`
 	.calendar-main-wrapper {
@@ -67,16 +73,16 @@ class DateSelectorElement extends React.PureComponent {
 		/>
 	);
 
-	trackDateSelected = ({ date, tourIds, tourId, id }) => {
-		const { pricing } = this.props;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Experience Date': date,
-			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.size,
-			'Tour Group Id': id,
-			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+	trackDateSelected = ({ date, tourId, id }) => {
+		const { pricing, citiesMap, product } = this.props;
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+
+		trackDateSelected({
+			flowType: getAnalyticsFlowType(pricing),
+			date,
+			tgid: id,
+			tourId,
+			leadingDays: computeDaysTillExperience(date, timeZone),
 		});
 	};
 
@@ -129,6 +135,7 @@ class DateSelectorElement extends React.PureComponent {
 		onDateChange({
 			id,
 			date: sortedInventoryDates?.[0],
+			defaultSelection: true,
 		});
 	};
 
@@ -153,12 +160,13 @@ const mapStateToProps = (state, ownProps) => {
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
+		citiesMap: getCitiesMap(state),
 	};
 };
 
 const mapDispatchToProps = dispatch => ({
-	onDateChange({ id, date }) {
-		dispatch(setBookingDate({ id, date }));
+	onDateChange({ id, date, defaultSelection }) {
+		dispatch(setBookingDate({ id, date, defaultSelection }));
 	},
 });
 

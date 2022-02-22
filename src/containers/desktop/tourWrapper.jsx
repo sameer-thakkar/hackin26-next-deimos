@@ -118,9 +118,9 @@ const TourWrapper = ({
 				selectedDate,
 				selectedTime,
 			);
-			onTourItemClick(tourId, variantId, firstAvailStartTime);
+			onTourItemClick(tourId, variantId, firstAvailStartTime, true);
 		} else {
-			onTourItemClick(tourId, variantId, selectedTime);
+			onTourItemClick(tourId, variantId, selectedTime, true);
 		}
 	};
 
@@ -129,10 +129,11 @@ const TourWrapper = ({
 		variantId,
 		selectedDateFromCard,
 		selectedTimeFromCard,
+		defaultSelection,
 	) => {
 		const { lang } = params;
-		onTourClick(id, pricing, tourId);
-		onVariantChange({ id, variantId });
+		onTourClick(id, pricing, tourId, defaultSelection);
+		onVariantChange({ id, variantId, defaultSelection });
 		if (parentOnTourItemClick) parentOnTourItemClick();
 		const { inventoryStructure } = pricing;
 		const isSingleTimeSlot =
@@ -529,11 +530,23 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const mapDispatchToProps = dispatch => ({
-	onVariantChange({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
+	onVariantChange({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
 	},
-	onTourClick(id, pricing, tourId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	onTourClick(id, pricing, tourId, defaultSelection) {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: parseInt(tourId, 10),
+				defaultSelection,
+			}),
+		);
 	},
 	onSlotSelect({ id, pricing, tourId, time }) {
 		dispatch(

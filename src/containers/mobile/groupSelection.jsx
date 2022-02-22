@@ -127,7 +127,8 @@ class GroupSelectionElements extends React.Component {
 			date: selectedDate,
 			time: selectedTime,
 			tourId: selectedTourId,
-			paxSelected: { groupSize },
+			'Pax Type': 'Group',
+			'Pax Count': groupSize,
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: tourFlowType,

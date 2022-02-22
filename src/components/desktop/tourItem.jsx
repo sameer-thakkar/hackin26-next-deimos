@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import TourSchedule from './tourSchedule';
 import Conditional from '../common/conditional';
-import { isFlexiStart } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
@@ -17,12 +17,16 @@ import htmlParser from 'react-markdown/plugins/html-parser';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import {
+	getBooking,
+	getPricing,
 	getSelectedVariantId,
+	getTourOrdering,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import useWindowSize from 'Hooks/useWindowSize';
+import useOnScreen from 'Hooks/useOnScreen';
 
 const TourItemWrapper = styled.div`
 	padding: 1.6rem;
@@ -187,6 +191,8 @@ const TourItemElements = ({
 	selectedVariantId,
 	hasOtherPrices,
 	scheduleInventory,
+	pricing,
+	tourOrdering,
 	hasNextAvailableInventory,
 }) => {
 	const { variantInfo, variantName: name } = tour;
@@ -196,6 +202,8 @@ const TourItemElements = ({
 	const isFlexi = isFlexiStart(tour);
 	const contentRef = React.useRef(null);
 	const tourItemRef = React.useRef(null);
+	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+	const isOnScreen = useOnScreen({ ref: tourItemRef });
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
 	const isTourSelectable = PlatformUtils.isDesktop();
@@ -222,6 +230,20 @@ const TourItemElements = ({
 			);
 		tourItemRef?.current?.classList?.remove('default-auto-height');
 	}, [contentRef, windowWidth, selectedDate]);
+
+	React.useEffect(() => {
+		if (!isVisibilityTracked && isOnScreen) {
+			trackEvent({
+				eventName: 'Tour Card Visible',
+				'Tour ID': tourId,
+				'Flow Type': getAnalyticsFlowType(pricing),
+				'Variant ID': variantId,
+				'Tour Group ID': id,
+				Ranking: tourOrdering?.indexOf(tourId) + 1,
+			});
+			setTrackVisibility(true);
+		}
+	}, [isOnScreen]);
 
 	const onTourSelect = () => {
 		if (isAvailable) {
@@ -370,12 +392,16 @@ TourItemElements.PropTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
+	const pricing = getPricing(state, ownProps.id);
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		state,
 	);
+	const tourOrdering = getTourOrdering(state, ownProps.id);
 	return {
 		selectedVariantId,
 		isDigitalExperienceCity,
+		pricing,
+		tourOrdering,
 	};
 };
 

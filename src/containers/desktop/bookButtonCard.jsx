@@ -23,7 +23,7 @@ import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
@@ -51,12 +51,11 @@ class BookButtonCardElements extends React.Component {
 		const { pricing, citiesMap, product } = this.props;
 		const flowType = getAnalyticsFlowType(pricing);
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
-		trackEvent({
-			eventName: 'Experience Date Selected',
-			'Tour Group ID': Number(id),
-			'Flow Type': flowType,
-			'Experience Date': date,
-			'Lead Time Days': computeDaysTillExperience(date, timeZone),
+		trackDateSelected({
+			flowType,
+			tgid: id,
+			date,
+			leadingDays: computeDaysTillExperience(date, timeZone),
 		});
 	};
 

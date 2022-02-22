@@ -218,7 +218,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingTime({ id, time: null }));
+		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 	setBookingTour(id, tourId) {
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
