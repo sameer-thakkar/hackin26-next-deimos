@@ -674,11 +674,11 @@ export const EN = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Why Headout?',
 	GWHS_TITLE_DESKTOP:
-		"We've served 9 million+ guests and we are here for you",
+		"We've served 9 Million+ guests and we are here for you",
 	GWHS_TITLE_MOBILE: 'Why trust Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '9 million +',
+			title: '9 Million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -686,18 +686,18 @@ export const EN = {
 			description: '5,000+ verified reviews with 90% excellent score',
 		},
 		{
-			title: 'In the media',
+			title: 'In the Media',
 			description: 'Featured and recommended by the best brands',
 		},
 		{
-			title: '24 x 7 help Center',
+			title: '24 x 7 Help Center',
 			description:
 				'Have a question? Live chat with local experts anywhere, anytime',
 		},
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '9 million +',
+			title: '9 Million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -705,7 +705,7 @@ export const EN = {
 			description: '5,000+ verified reviews with 90% excellent score',
 		},
 		{
-			title: 'In the media',
+			title: 'In the Media',
 			description: 'Featured and recommended by the best brands',
 		},
 	],

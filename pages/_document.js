@@ -217,7 +217,7 @@ class MyDocument extends Document {
 					})()}
 					<link
 						rel='preload'
-						href='https://use.typekit.net/uet6lwb.css'
+						href='https://use.typekit.net/rql1une.css'
 						as='style'
 					/>
 					<link
@@ -302,7 +302,7 @@ class MyDocument extends Document {
 
 					<link
 						rel='stylesheet'
-						href='https://use.typekit.net/uet6lwb.css'
+						href='https://use.typekit.net/rql1une.css'
 					/>
 					<meta
 						name='google-signin-client_id'
