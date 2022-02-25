@@ -134,6 +134,7 @@ const GoogleOneTapSignin = dynamic(
 	{ ssr: false },
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
+const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
 
 const NonAmpAnalytics = ({ host }) => {
@@ -525,6 +526,9 @@ class AppElements extends App {
 					searchIndexes={ALGOLIA_SEARCH_INDEXES}
 					lang={lang}
 				>
+					<Conditional if={hsidReady}>
+						<SiftAnalytics cookies={cookies} />
+					</Conditional>
 					<Conditional if={!isSignedIn(cookies)}>
 						<GoogleOneTapSignin />
 					</Conditional>

@@ -612,10 +612,7 @@ export const GMAPS_PARAM = {
 	key: 'AIzaSyASJdYx_PaF1NYURepT0FuEgqJIgy0wt30',
 };
 
-export const SIFT_JS_KEY = {
-	TEST: '263038aa45',
-	PROD: 'e6f5f84411',
-};
+export const SIFT_JS_KEY = '263038aa45';
 
 export const PAYMENT_GATEWAY_TYPE = {
 	CHECKOUT: 'CHECKOUT',

@@ -12,6 +12,7 @@ import {
 	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
 	PAPERTRAIL_CONFIG,
+	SIFT_JS_KEY,
 } from 'Constants/constants';
 
 export const getFBAppId = () => {
@@ -82,3 +83,4 @@ export const getAlgoliaConfig = () => ({
 });
 
 export const getPapertrailConfig = () => PAPERTRAIL_CONFIG;
+export const getSiftAPIKey = () => SIFT_JS_KEY;
