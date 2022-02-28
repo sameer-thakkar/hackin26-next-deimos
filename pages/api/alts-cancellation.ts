@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import fetch from 'Utils/fetchWrapper';
 
-import { ATL_CANCELLATION_SLACK_CHANNEL_ID } from 'Constants/constants';
+import { ALTS_CANCELLATION_SLACK_CHANNEL_ID } from 'Constants/constants';
 import { getPostRequest, getPutRequest } from 'Utils/fetchUtils';
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
@@ -10,7 +10,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		const { bookingId, zendeskId } = JSON.parse(body);
 
 		const slackRequestBody = {
-			channel: ATL_CANCELLATION_SLACK_CHANNEL_ID,
+			channel: ALTS_CANCELLATION_SLACK_CHANNEL_ID,
 			text: `<!channel> ${bookingId} - Please cancel & refund asap. Guest did not opt for alternative slots.`,
 		};
 		const slackRequestHeaders = {

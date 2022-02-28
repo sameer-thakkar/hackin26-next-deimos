@@ -14,7 +14,7 @@ import {
 	getUserFieldsArray,
 	initialBookingState,
 } from 'Utils/bookingUtils';
-import { getAllBookingsFromStore } from 'Utils/localStoreUtils';
+import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
 import {
 	getInventoriesForTuple,
 	getPeopleSelectionsFromProduct,

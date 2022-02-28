@@ -33,7 +33,7 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { read } from 'Utils/localStoreUtils';
+import { read } from 'Utils/localStorageUtils';
 import { BOOKING_FLOW_TYPE, PLATFORM } from 'Constants/constants';
 import {
 	showBoosterOnBookingSummary,

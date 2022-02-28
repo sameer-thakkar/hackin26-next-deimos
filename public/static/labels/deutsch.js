@@ -1940,4 +1940,6 @@ export const DE = {
 	CANCELLATION_BUTTON_TEXT: 'Buchung stornieren',
 	CANCELLATION_CONFIRMED_TEXT:
 		'Ihre Buchung wurde storniert. Innerhalb der nächsten 30 Minuten werden Sie eine E-Mail zur Bestätigung erhalten.',
+
+	EARLIER_DATE_UNAVAILABLE: 'Das zuvor ausgewählte Datum ist nicht verfügbar',
 };

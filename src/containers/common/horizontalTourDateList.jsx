@@ -19,8 +19,8 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import TourDateButton from 'Components/common/tourDateButton';
 import colors from 'Static/typography/colors';
 import Calendar from 'Components/common/calendar';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
+import { validateTourDateSelection } from 'Utils/bookingFlowUtils';
+import { trackDateSelected } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import { formatPrice } from 'Utils/gen';
@@ -30,6 +30,7 @@ import {
 } from 'Utils/pricingUtils';
 import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
+import { readTourDateSelection } from 'Utils/localStorageUtils';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;
@@ -177,50 +178,60 @@ class HorizontalTourDateList extends React.Component {
 
 	constructor(props) {
 		super(props);
-		const { selectedTourDate, pricing, tourId } = this.props;
+		const { id, selectedTourDate, pricing, tourId } = this.props;
 		this.SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
 			: SHOW_MAX_DATES_MWEB;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			selectedTourDate,
 		);
-		// Calculate dates that acutally should be displayed in horizontal date list
+		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMapByTourDate } = pricing;
-		const firstDateToDisplay = this.datesToDisplay?.[0];
+		const cachedDate = validateTourDateSelection(
+			pricing,
+			readTourDateSelection(id, tourId),
+			tourId,
+		);
+		const firstDateToDisplay = cachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (
 			inventoryMapByTourDate?.[tourId]?.[firstDateToDisplay] &&
 			!selectedTourDate
 		) {
-			this.onDateBlockClick(firstDateToDisplay, false);
+			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
 	}
 
 	componentDidMount() {
-		const { selectedTourDate, pricing, tourId } = this.props;
+		const { id, selectedTourDate, pricing, tourId } = this.props;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			this.props.selectedTourDate,
 		);
 
-		// Calculate dates that acutally should be displayed in horizontal date list
+		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMapByTourDate } = pricing;
-		const firstDateToDisplay = this.datesToDisplay?.[0];
+		const cachedDate = validateTourDateSelection(
+			pricing,
+			readTourDateSelection(id, tourId),
+			tourId,
+		);
+		const firstDateToDisplay = cachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (
 			inventoryMapByTourDate?.[tourId]?.[firstDateToDisplay] &&
 			!selectedTourDate
 		) {
-			this.onDateBlockClick(firstDateToDisplay, false);
+			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
 	}
 
@@ -264,12 +275,15 @@ class HorizontalTourDateList extends React.Component {
 		});
 	};
 
-	onDateBlockClick = (date, changeQuery) => {
+	onDateBlockClick = (date, defaultSelection, changeQuery) => {
 		const { id, pricing, changeTourDate, tourId } = this.props;
 		const { inventoryMapByTourDate, tourIds } = pricing;
 		if (inventoryMapByTourDate?.[tourId]?.[date]) {
 			if (changeQuery) this.trackDateSelected({ id, date, tourId });
-			changeTourDate({ id, date, tourId, tourIds }, changeQuery);
+			changeTourDate(
+				{ id, date, tourId, tourIds, defaultSelection },
+				changeQuery,
+			);
 		}
 	};
 
@@ -328,7 +342,7 @@ class HorizontalTourDateList extends React.Component {
 					isSoldOut={isSoldOut}
 					showMonth={showMonth}
 					onClick={date => {
-						this.onDateBlockClick(date, true);
+						this.onDateBlockClick(date, false, true);
 					}}
 					isHighlighted={selectedTourDate === dateStr}
 					price={priceAsString}

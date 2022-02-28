@@ -105,7 +105,7 @@ import {
 	RightArrowIconSvg,
 } from 'Assets/svg/product';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';

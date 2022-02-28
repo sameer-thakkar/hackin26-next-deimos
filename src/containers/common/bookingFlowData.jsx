@@ -35,7 +35,7 @@ import {
 	hasComboVariants,
 } from 'Utils/productUtils';
 import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
-import { write } from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	checkVariantIdValidity,

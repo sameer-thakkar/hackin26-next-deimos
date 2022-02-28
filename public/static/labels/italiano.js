@@ -1899,4 +1899,7 @@ export const IT = {
 	CANCELLATION_BUTTON_TEXT: 'Cancella la prenotazione',
 	CANCELLATION_CONFIRMED_TEXT:
 		"La tua prenotazione è stata cancellata. Riceverai un'e-mail di conferma del rimborso entro i prossimi 30 minuti.",
+
+	EARLIER_DATE_UNAVAILABLE:
+		'La data antecedente selezionata non è disponibile',
 };

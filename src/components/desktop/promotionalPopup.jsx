@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import ImageModal from './imageModal';
 

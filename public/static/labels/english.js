@@ -1838,4 +1838,6 @@ export const EN = {
 	CANCELLATION_BUTTON_TEXT: 'Cancel Booking',
 	CANCELLATION_CONFIRMED_TEXT:
 		'Your booking has been cancelled. You will receive an email confirming refund within the next 30 minutes.',
+
+	EARLIER_DATE_UNAVAILABLE: 'The date selected earlier is not available',
 };

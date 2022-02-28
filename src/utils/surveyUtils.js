@@ -1,7 +1,7 @@
 /**
  * Created by shivam on 8/25/17.
  */
-import { read, write } from './localStoreUtils';
+import { read, write } from './localStorageUtils';
 
 export const constructSurveyStoreKey = survey => `${survey}SuveyShown`;
 

@@ -1974,4 +1974,6 @@ export const NL = {
 	CANCELLATION_BUTTON_TEXT: 'Boeking annuleren',
 	CANCELLATION_CONFIRMED_TEXT:
 		'Je boeking is geannuleerd. Je ontvangt een e-mail ter bevestiging van de terugbetaling in de komende 30 minuten.',
+
+	EARLIER_DATE_UNAVAILABLE: 'De datum die je eerder koos is niet beschikbaar',
 };

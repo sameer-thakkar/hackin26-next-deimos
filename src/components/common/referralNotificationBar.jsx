@@ -5,7 +5,7 @@ import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import EmbedSVG from './embedSVG';
 import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
-import { read, remove } from 'Utils/localStoreUtils';
+import { read, remove } from 'Utils/localStorageUtils';
 import Button from './button';
 import { CancelSvg } from 'Assets/svg/referralNotificationBar';
 

@@ -28,7 +28,7 @@ import {
 	getProductPropertiesForConversionEvent,
 } from './productUtils';
 import { getFirstLastName } from './stringUtils';
-import { read, remove, write } from './localStoreUtils';
+import { read, remove, write } from './localStorageUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
 

@@ -27,6 +27,7 @@ import {
 	INVENTORY_START_TYPE,
 	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
+	LSCACHE_PARAM,
 	NON_BOOKING_FLOW_REGEX,
 	PAGE_TYPE,
 	POST_CHECKOUT_STAGES,
@@ -42,7 +43,7 @@ import {
 	getListingPriceFromPriceProfile,
 	getMinMaxPax,
 } from 'Utils/pricingUtils';
-import { flatten, formatPrice, fromEntries, takeOutKeys } from 'Utils/gen';
+import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -53,12 +54,9 @@ import {
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
-import {
-	getBookingPriceBreakupByPaxType,
-	getBreakupObject,
-} from 'Utils/breakupUtils';
-import Conditional from 'Components/common/conditional';
-import { getTourSelectionState } from 'Utils/bookingUtils';
+import { notify } from 'Components/common/notify';
+import { trackEvent } from 'Utils/analytics';
+import { removeFromCache } from 'Utils/localStorageUtils';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -902,15 +900,15 @@ export const getCorrectRouteToBookingFlow = (
 	};
 };
 
-export const hasValidCurrencyCode = (currencyFromUrl, currentCurrencyCode) =>
-	currencyFromUrl &&
-	CURRENCY_CODES.includes(currencyFromUrl) &&
-	currentCurrencyCode !== currencyFromUrl;
+export const hasValidCurrencyCode = (currency, currentCurrencyCode) =>
+	currency &&
+	CURRENCY_CODES.includes(currency) &&
+	currentCurrencyCode !== currency;
 
-export const hasValidLanguageCode = (languageFromUrl, currentLanguageCode) =>
-	languageFromUrl &&
-	ACTIVE_LANGUAGE_CODES.includes(languageFromUrl) &&
-	currentLanguageCode !== languageFromUrl;
+export const hasValidLanguageCode = (language, currentLanguageCode) =>
+	language &&
+	ACTIVE_LANGUAGE_CODES.includes(language) &&
+	currentLanguageCode !== language;
 
 export const hasValidSourcePiid = piid => !!piid;
 
@@ -923,81 +921,81 @@ export const checkVariantIdValidity = (product, variantId) =>
 	product?.variants?.some(variant => variant?.id === Number(variantId)) ||
 	null;
 
-export const hasValidDate = (pricing, dateFromUrl) => {
+export const hasValidDate = (pricing, date) => {
 	const availableDates = getAvailableDates(pricing);
-	return availableDates?.includes(dateFromUrl);
+	return availableDates?.includes(date);
 };
 
-export const hasValidTourDate = (pricing, dateFromUrl, tourId) => {
+export const validateDateSelection = (pricing, date) =>
+	hasValidDate(pricing, date) ? date : null;
+
+export const hasValidTourDate = (pricing, date, tourId) => {
 	const { inventoryMapByTourDate } = pricing;
 	const availableDates = Object.keys(inventoryMapByTourDate?.[tourId]);
-	return availableDates?.includes(dateFromUrl);
+	return availableDates?.includes(date);
 };
 
-export const hasValidTime = (pricing, dateFromUrl, timeFromUrl) => {
+export const validateTourDateSelection = (pricing, date, tourId) =>
+	hasValidTourDate(pricing, date, tourId) ? date : null;
+
+export const hasValidTime = (pricing, date, time) => {
 	const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
 	return (
-		inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl] ||
-		(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
+		inventoryMapByDateTime?.[date]?.[time] ||
+		(isFlexiProduct(pricing) && time === FLEXIBLE_START_TIME)
 	);
 };
 
-export const hasValidTourTime = (pricing, dateFromUrl, timeFromUrl, tourId) => {
+export const validateTimeSelection = (pricing, date, time) =>
+	hasValidTime(pricing, date, time) ? time : null;
+
+export const hasValidTourTime = (pricing, date, time, tourId) => {
 	const { inventoryMapByTourDate } = pricing;
 	return (
-		inventoryMapByTourDate?.[Number(tourId)]?.[dateFromUrl]?.some(
-			inv => inv?.startTime === timeFromUrl,
+		inventoryMapByTourDate?.[Number(tourId)]?.[date]?.some(
+			inv => inv?.startTime === time,
 		) ||
-		(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
+		(isFlexiProduct(pricing) && time === FLEXIBLE_START_TIME)
 	);
 };
 
-export const hasValidTourUnderTime = (
-	pricing,
-	dateFromUrl,
-	timeFromUrl,
-	tourFromUrl,
-) => {
-	const tourId = Number(tourFromUrl);
+export const validateTourTimeSelection = (pricing, date, time, tourId) =>
+	hasValidTourTime(pricing, date, time, tourId) ? time : null;
+
+export const hasValidTourUnderTime = (pricing, date, time, tour) => {
+	const tourId = Number(tour);
 	const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
 	if (
-		hasValidTime(pricing, dateFromUrl, timeFromUrl) &&
-		inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl]
+		hasValidTime(pricing, date, time) &&
+		inventoryMapByDateTime?.[date]?.[time]
 	) {
-		return inventoryMapByDateTime?.[dateFromUrl]?.[timeFromUrl].some(
-			tours => {
-				const { tourId: invTourId } = tours;
-				return tourId === invTourId;
-			},
-		);
+		return inventoryMapByDateTime?.[date]?.[time].some(tours => {
+			const { tourId: invTourId } = tours;
+			return tourId === invTourId;
+		});
 	}
 	return false;
 };
 
-export const hasValidTour = (pricing, dateFromUrl, tourFromUrl) => {
-	const tourId = Number(tourFromUrl);
-	const tourList = getTourList(pricing, dateFromUrl, false, true);
+export const hasValidTour = (pricing, date, tour) => {
+	const tourId = Number(tour);
+	const tourList = getTourList(pricing, date, false, true);
 	return !!tourList.find(
 		({ id: validTourId, isAvailable }) =>
 			tourId === Number(validTourId) && isAvailable,
 	);
 };
 
-export const hasValidTimeUnderTour = (
-	pricing,
-	dateFromUrl,
-	tourFromUrl,
-	timeFromUrl,
-) => {
-	if (hasValidTour(pricing, dateFromUrl, tourFromUrl)) {
+export const hasValidTimeUnderTour = (pricing, date, tour, time) => {
+	if (hasValidTour(pricing, date, tour)) {
 		const inventoryMap = pricing?.inventoryMap;
-		if (inventoryMap?.[dateFromUrl]?.[tourFromUrl]) {
+		if (inventoryMap?.[date]?.[tour]) {
 			return (
-				inventoryMap?.[dateFromUrl]?.[tourFromUrl].some(tour => {
+				inventoryMap?.[date]?.[tour].some(tour => {
 					const startTime = tour?.startTime;
-					return startTime === timeFromUrl;
+					return startTime === time;
 				}) ||
-				(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
+				(isFlexiProduct(pricing) && time === FLEXIBLE_START_TIME)
 			);
 		}
 	}
@@ -1009,29 +1007,23 @@ export const hasValidPax = people =>
 	((people.selectionMap && Object.keys(people.selectionMap).length) ||
 		people.groupSize);
 
-export const getValidPax = (
-	pricing,
-	cookies,
-	dateFromUrl,
-	timeFromUrl,
-	tourFromUrl,
-	paxFromUrl,
-) => {
-	if (!paxFromUrl || !Object.entries(paxFromUrl).length) {
+export const getValidPax = (pricing, cookies, date, time, tour, pax) => {
+	if (!pax || !Object.entries(pax).length) {
 		return null;
 	}
+
 	if (
-		hasValidTourUnderTime(pricing, dateFromUrl, timeFromUrl, tourFromUrl) &&
-		hasValidTimeUnderTour(pricing, dateFromUrl, tourFromUrl, timeFromUrl)
+		hasValidTourUnderTime(pricing, date, time, tour) &&
+		hasValidTimeUnderTour(pricing, date, tour, time)
 	) {
 		const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
-		const tourId = Number(tourFromUrl);
-		const inventorySlot = inventoryMapByDateTime?.[dateFromUrl]?.[
-			timeFromUrl
-		].find(tours => {
-			const { tourId: invTourId } = tours;
-			return tourId === invTourId;
-		});
+		const tourId = Number(tour);
+		const inventorySlot = inventoryMapByDateTime?.[date]?.[time].find(
+			tours => {
+				const { tourId: invTourId } = tours;
+				return tourId === invTourId;
+			},
+		);
 		if (inventorySlot) {
 			const {
 				finalPriceProfile: { type: profileType, groups, persons },
@@ -1044,7 +1036,7 @@ export const getValidPax = (
 			if (profileType === PROFILE_TYPE.PER_PERSON) {
 				const personTypes = persons.map(person => person?.type);
 				const selections = fromEntries(
-					Object.entries(paxFromUrl)
+					Object.entries(pax)
 						.map(([paxType, paxSelections]) => [
 							paxType.toUpperCase(),
 							Number(paxSelections),
@@ -1067,7 +1059,7 @@ export const getValidPax = (
 				}
 			} else if (profileType === PROFILE_TYPE.PER_GROUP) {
 				const groupSizes = groups.map(group => group?.people);
-				const groupSizeSelection = Number(paxFromUrl.groupSize);
+				const groupSizeSelection = Number(pax.groupSize);
 				if (
 					groupSizeSelection &&
 					groupSizes.includes(groupSizeSelection) &&
@@ -1085,24 +1077,17 @@ export const getValidPax = (
 	return null;
 };
 
-export const getValidTourPax = (
-	pricing,
-	variantFromUrl,
-	tourId,
-	dateFromUrl,
-	timeFromUrl,
-	paxFromUrl,
-) => {
+export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 	if (
-		!paxFromUrl ||
-		!Object.entries(paxFromUrl).length ||
-		!hasValidTourTime(pricing, dateFromUrl, timeFromUrl, tourId)
+		!pax ||
+		!Object.entries(pax).length ||
+		!hasValidTourTime(pricing, date, time, tourId)
 	) {
 		return null;
 	}
 	const inventoryMapByTourDate = pricing?.inventoryMapByTourDate;
-	const inventorySlot = inventoryMapByTourDate?.[tourId]?.[dateFromUrl]?.find(
-		inv => inv?.startTime === timeFromUrl,
+	const inventorySlot = inventoryMapByTourDate?.[tourId]?.[date]?.find(
+		inv => inv?.startTime === time,
 	);
 
 	if (!inventorySlot) return null;
@@ -1113,7 +1098,7 @@ export const getValidTourPax = (
 	if (profileType === PROFILE_TYPE.PER_PERSON) {
 		const personTypes = persons.map(person => person?.type);
 		const selections = fromEntries(
-			Object.entries(paxFromUrl)
+			Object.entries(pax)
 				.map(([paxType, paxSelections]) => [
 					paxType.toUpperCase(),
 					Number(paxSelections),
@@ -1136,7 +1121,7 @@ export const getValidTourPax = (
 		}
 	} else if (profileType === PROFILE_TYPE.PER_GROUP) {
 		const groupSizes = groups.map(group => group?.people);
-		const groupSizeSelection = Number(paxFromUrl.groupSize);
+		const groupSizeSelection = Number(pax.groupSize);
 		if (
 			groupSizeSelection &&
 			groupSizes.includes(groupSizeSelection) &&
@@ -1256,4 +1241,13 @@ export const getTourPaxDescription = ({ pricing, selectionState, tourId }) => {
 	return Number(tourGroupSize) > 0
 		? strings.formatString(strings.PPD_GROUP_SIZE, tourGroupSize)
 		: '';
+};
+
+export const handleCachedDateExpiry = (id, date) => {
+	removeFromCache(id, LSCACHE_PARAM.DATE);
+	notify.show(strings.EARLIER_DATE_UNAVAILABLE, 'error', 4000);
+	trackEvent({
+		eventName: 'Date Expiry Message Displayed',
+		Date: date,
+	});
 };

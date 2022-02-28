@@ -28,6 +28,7 @@ import {
 	isSingleDateProduct,
 	isSingleTimeProduct,
 	isSingleTourProduct,
+	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { getVariantList } from 'Utils/tourUtils';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
@@ -54,6 +55,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
+import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -280,7 +282,7 @@ const SelectScreen = ({
 					pricing,
 				);
 				if (defaultInventory) {
-					setDefaultTime(defaultInventory);
+					setDefaultTime(id, pricing, defaultInventory);
 				}
 			}
 		}
@@ -341,8 +343,14 @@ const SelectScreen = ({
 		}
 	};
 
-	const setDefaultTime = ({ startTime }) => {
-		setTime({ id, time: startTime, defaultSelection: true });
+	const setDefaultTime = (id, pricing, defaultInventory) => {
+		const { startTime } = defaultInventory;
+		const cachedTime = validateTimeSelection(
+			pricing,
+			readDateSelection(id),
+			readTimeSelection(id),
+		);
+		setTime({ id, time: cachedTime || startTime, defaultSelection: true });
 	};
 
 	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {

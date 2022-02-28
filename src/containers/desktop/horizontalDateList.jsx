@@ -19,7 +19,11 @@ import DateBlock from 'Components/desktop/dateBlocks';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import {
+	handleCachedDateExpiry,
+	isSingleTourProduct,
+	validateDateSelection,
+} from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
@@ -43,6 +47,7 @@ import { CalendarSvg } from 'Assets/svg/calendar';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { readDateSelection } from 'Utils/localStorageUtils';
 
 const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
@@ -95,7 +100,7 @@ class HorizontalDateList extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		const { selectedDate, pricing, onClickMoreDates } = this.props;
+		const { id, selectedDate, pricing, onClickMoreDates } = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			selectedDate,
 		);
@@ -106,7 +111,11 @@ class HorizontalDateList extends React.PureComponent {
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = pricing;
-		const firstDateToDisplay = this.datesToDisplay?.[0];
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
+		const firstDateToDisplay = validCachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
 			this.onDateBlockClick({
@@ -128,19 +137,23 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { selectedDate, pricing, onClickMoreDates } = this.props;
+		const { id, selectedDate, pricing, onClickMoreDates } = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			this.props.selectedDate,
 		);
 
-		// Calculate dates that acutally should be displayed in horizontal date list
+		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = pricing;
-		const firstDateToDisplay = this.datesToDisplay?.[0];
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
+		const firstDateToDisplay = validCachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
 		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
 			this.onDateBlockClick({

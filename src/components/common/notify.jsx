@@ -90,6 +90,12 @@ const show = (text, type, timeout = defaultTimeout) => {
 	if (isServer()) return;
 	// Render Component with Props.
 	if (toast) {
+		if (type === 'error') {
+			trackEvent({
+				eventName: 'Error Viewed',
+				'Error Message': text,
+			});
+		}
 		toast.displayToast(text, type, timeout);
 	}
 };

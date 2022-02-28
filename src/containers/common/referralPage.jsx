@@ -23,7 +23,7 @@ import {
 	getLocationObjectFromRouter,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { write } from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStorageUtils';
 import { getFirstName } from 'Utils/stringUtils';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 

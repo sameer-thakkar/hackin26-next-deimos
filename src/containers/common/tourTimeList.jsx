@@ -17,6 +17,7 @@ import {
 	getSelectedInventoryDiscount,
 	isFlexiTour,
 	isSingleTourProduct,
+	validateTourTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import {
 	computeDaysTillExperienceWithTime,
@@ -38,6 +39,10 @@ import { getOpenCloseTime } from 'Utils/tourUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getTourCityCode } from 'Utils/productUtils';
+import {
+	readTourDateSelection,
+	readTourTimeSelection,
+} from 'Utils/localStorageUtils';
 
 const TourTimeDropdownWrapper = styled.div`
 	.single-time-single-tour-wrapper {
@@ -625,10 +630,8 @@ class TourTimeList extends React.Component {
 
 	selectFirstAvailableTimeSlot = () => {
 		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
-		const {
-			pricing: { tourMap },
-			tourId,
-		} = this.props;
+		const { id, pricing, tourId } = this.props;
+		const { tourMap } = pricing;
 		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
 		if (hasFlexiStartTime) {
 			this.onTimeSlotClick({
@@ -637,10 +640,17 @@ class TourTimeList extends React.Component {
 				defaultSelection: true,
 			});
 		} else {
-			const firstAvailTimeKey = this.getFirstAvailableTimeKey();
-			if (firstAvailTimeKey) {
+			const cachedTime = validateTourTimeSelection(
+				pricing,
+				readTourDateSelection(id, tourId),
+				readTourTimeSelection(id, tourId),
+				tourId,
+			);
+			const defaultTimeSelection =
+				cachedTime || this.getFirstAvailableTimeKey();
+			if (defaultTimeSelection) {
 				this.onTimeSlotClick({
-					selectedTimeKey: firstAvailTimeKey,
+					selectedTimeKey: defaultTimeSelection,
 					changeQuery: false,
 					defaultSelection: true,
 				});

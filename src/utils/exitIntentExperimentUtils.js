@@ -2,7 +2,7 @@ import {
 	EXIT_INTENT_EXPERIMENT_KEY,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
-import { read, write } from './localStoreUtils';
+import { read, write } from './localStorageUtils';
 import { isServer } from './envUtils';
 import { getImgixImageUrlFixed } from './imageUtils';
 import { copyTextToClipboard } from './clipboardUtils';

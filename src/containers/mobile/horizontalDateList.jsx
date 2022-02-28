@@ -14,9 +14,14 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 /* Utils */
-import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import {
+	handleCachedDateExpiry,
+	isSingleTourProduct,
+	validateDateSelection,
+} from 'Utils/bookingFlowUtils';
 import { getDateFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { readDateSelection } from 'Utils/localStorageUtils';
 
 const SHOW_MAX_DATES = 14;
 const MIN_DATES_FOR_CALENDAR_POPUP = 2;
@@ -270,6 +275,7 @@ class HorizontalDateList extends React.Component {
 
 	computeInitialDateToDisplay = datesToDisplay => {
 		const {
+			id,
 			pricing,
 			selectedDate,
 			onClickMoreDates,
@@ -283,22 +289,27 @@ class HorizontalDateList extends React.Component {
 					inv => inv?.availability !== 'CLOSED',
 				) !== undefined,
 		);
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
+		const dateToDisplay = validCachedDate || firstAvailDate;
 		//check if future date inventory is present (After SHOW_MAX_DATES)
 		if (
-			firstAvailDate &&
-			!datesToDisplay.includes(firstAvailDate) &&
+			dateToDisplay &&
+			!datesToDisplay.includes(dateToDisplay) &&
 			!dateFromUrl
 		) {
 			if (!selectedDate) {
 				this.onDateBlockClick({
-					selectedDateKey: firstAvailDate,
+					selectedDateKey: dateToDisplay,
 					defaultSelection: true,
 				});
 			}
 			onClickMoreDates();
 			return null;
 		}
-		return firstAvailDate ? firstAvailDate : datesToDisplay[0];
+		return dateToDisplay ? dateToDisplay : datesToDisplay[0];
 	};
 
 	computeToStartDateFromSelectedDate(selectedDate) {

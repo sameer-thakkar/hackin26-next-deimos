@@ -17,7 +17,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { isServer } from 'Utils/envUtils';

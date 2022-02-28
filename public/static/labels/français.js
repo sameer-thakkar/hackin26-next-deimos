@@ -1875,4 +1875,7 @@ export const FR = {
 	CANCELLATION_BUTTON_TEXT: 'Annuler la réservation',
 	CANCELLATION_CONFIRMED_TEXT:
 		'Votre réservation a été annulée. Vous recevrez un e-mail dans les 30 prochaines minutes pour confirmer le remboursement.',
+
+	EARLIER_DATE_UNAVAILABLE:
+		"La date que vous avez choisie plus tôt n'est pas disponible",
 };

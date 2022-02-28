@@ -2028,4 +2028,6 @@ export const ES = {
 	CANCELLATION_BUTTON_TEXT: 'Cancelar la reserva',
 	CANCELLATION_CONFIRMED_TEXT:
 		'Tu reserva ha sido cancelada. Recibirás un correo electrónico confirmando el reembolso en los próximos 30 minutos.',
+
+	EARLIER_DATE_UNAVAILABLE: 'La fecha seleccionada no está disponible',
 };

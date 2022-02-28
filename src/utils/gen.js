@@ -11,7 +11,7 @@ import {
 	UNIT_ABBREVIATIONS,
 	COUNTRY_CODES,
 } from 'Constants/constants';
-import { clear, read, write } from './localStoreUtils';
+import { clear, read, write } from './localStorageUtils';
 import {
 	isAlphabeticString,
 	replaceDotByComma,

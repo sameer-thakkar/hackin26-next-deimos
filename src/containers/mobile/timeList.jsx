@@ -13,6 +13,7 @@ import {
 	getInventoryType,
 	getSchedule,
 	isSingleTourProduct,
+	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import PageLoader from 'Components/common/pageLoader';
@@ -23,6 +24,7 @@ import Conditional from 'Components/common/conditional';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import TimeListItem from 'Components/common/timeListItem';
 import { getOpenCloseTime } from 'Utils/tourUtils';
+import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -149,18 +151,26 @@ class VerticalTimeList extends React.Component {
 	}
 
 	selectFirstAvailableTimeSlot(selectedTime) {
+		const { id, pricing } = this.props;
 		const selectedTimeSlot = this.getTimeSlots().find(
 			inv =>
 				inv?.availability !== 'CLOSED' &&
 				inv?.startTime === selectedTime,
 		);
+
 		if (selectedTimeSlot) return; // valid selectedTime -> retain selection
+
+		const cachedTime = validateTimeSelection(
+			pricing,
+			readDateSelection(id),
+			readTimeSelection(id),
+		);
 		const timeSlot = this.getTimeSlots().find(
 			inv => inv?.availability !== 'CLOSED',
 		);
 		if (timeSlot) {
 			this.onTimeSlotClick({
-				selectedTimeKey: timeSlot?.startTime,
+				selectedTimeKey: cachedTime || timeSlot?.startTime,
 				defaultSelection: true,
 			});
 		}

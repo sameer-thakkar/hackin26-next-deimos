@@ -6,7 +6,13 @@ import {
 	getSanitizedTourPaxQuery,
 } from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
-import { write } from 'Utils/localStoreUtils';
+import {
+	storeDateSelection,
+	storeTimeSelection,
+	storeTourDateSelection,
+	storeTourTimeSelection,
+	write,
+} from 'Utils/localStorageUtils';
 
 export const resetBookingStore = ({ id }) => ({
 	id: String(id),
@@ -40,6 +46,7 @@ export const setBookingDate = (
 	{ id, date, isComparisonTable, defaultSelection },
 	changeQuery = true,
 ) => {
+	if (!defaultSelection) storeDateSelection(id, date);
 	if (changeQuery && date && !isComparisonTable) {
 		write('dateQuery', date);
 		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
@@ -57,6 +64,7 @@ export const setBookingTime = (
 	changeQuery = true,
 ) => {
 	write('timeQuery', time);
+	if (!defaultSelection) storeTimeSelection(id, time);
 	if (changeQuery && time && !isComparisonTable) {
 		changePageQuery({ [QUERY_PARAM.TIME]: time }, false);
 	}
@@ -123,7 +131,11 @@ export const setTourSlot = ({ id, tourId, time, pricing }) => ({
 	type: ActionTypes.SET_TOUR_SLOT,
 });
 
-export const setTourDate = ({ id, date, tourId }, changeQuery = true) => {
+export const setTourDate = (
+	{ id, date, tourId, defaultSelection },
+	changeQuery = true,
+) => {
+	if (!defaultSelection) storeTourDateSelection(id, tourId, date);
 	if (changeQuery && date) {
 		const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
 		changePageQuery({ [dateQueryParam]: date }, false, false);
@@ -142,6 +154,7 @@ export const setTourTime = (
 	{ id, time, tourId, defaultSelection },
 	changeQuery = true,
 ) => {
+	if (!defaultSelection) storeTourTimeSelection(id, tourId, time);
 	if (changeQuery && time) {
 		const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
 		changePageQuery({ [timeQueryParam]: time }, false, false);

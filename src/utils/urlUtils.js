@@ -20,7 +20,7 @@ import {
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
 import { getUserProfileType } from './stateUtils';
-import { read } from 'Utils/localStoreUtils';
+import { read } from 'Utils/localStorageUtils';
 import { getCookie } from 'Utils/cookieUtils';
 
 export const getWebPathString = str =>

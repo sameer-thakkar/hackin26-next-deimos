@@ -10,7 +10,7 @@ import {
 } from 'Constants/constants';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import Modal from 'Components/common/modal';
 import LazyImage from 'Components/common/lazyImage';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';

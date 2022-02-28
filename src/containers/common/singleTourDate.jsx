@@ -53,8 +53,10 @@ const SingleTourDateSection = ({
 	const time = isSingleTime && dateMap?.[date]?.[0]?.startTime;
 
 	React.useEffect(() => {
-		if (date) changeTourDate({ id, tourId, date }, false);
-		if (time) changeTourTime({ id, tourId, time }, false);
+		if (date)
+			changeTourDate({ id, tourId, date, defaultSelection: true }, false);
+		if (time)
+			changeTourTime({ id, tourId, time, defaultSelection: true }, false);
 	}, [id, tourId, date, time, changeTourDate, changeTourTime]);
 
 	const getDateTimeText = () => {

@@ -19,7 +19,12 @@ import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	handleCachedDateExpiry,
+	validateDateSelection,
+} from 'Utils/bookingFlowUtils';
+import { readDateSelection } from 'Utils/localStorageUtils';
 
 const DateSelectorStyled = styled.div`
 	.calendar-main-wrapper {
@@ -132,9 +137,13 @@ class DateSelectorElement extends React.PureComponent {
 	selectFirstAvailableDate = () => {
 		const { id, pricing, onDateChange } = this.props;
 		const { sortedInventoryDates } = pricing;
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
 		onDateChange({
 			id,
-			date: sortedInventoryDates?.[0],
+			date: validCachedDate || sortedInventoryDates?.[0],
 			defaultSelection: true,
 		});
 	};

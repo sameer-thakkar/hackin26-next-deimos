@@ -70,7 +70,7 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { getLocalTimezone } from 'Utils/dateUtils';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import CashbackSection from 'Components/common/cashbackSection';

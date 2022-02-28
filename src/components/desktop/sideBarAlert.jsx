@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { checkEmail } from 'Utils/validationUtils';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';

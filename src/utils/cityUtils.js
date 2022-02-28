@@ -1,4 +1,4 @@
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
 import {

@@ -3,7 +3,7 @@ import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
-import { read, write } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import { cleanSeatMapSvg } from 'Utils/svgUtils';
 import { receiveSeatingSVG, requestSeatingSVG } from 'Actions/booking';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';

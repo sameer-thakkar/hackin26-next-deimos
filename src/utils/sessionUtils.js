@@ -1,4 +1,4 @@
-import { read, write } from './localStoreUtils';
+import { read, write } from './localStorageUtils';
 import { SESSION_TIME, TIME } from 'Constants/constants';
 
 export const getSessionDuration = () => {

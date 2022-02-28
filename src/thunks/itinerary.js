@@ -33,7 +33,7 @@ import {
 import { changePage } from 'Actions/page';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
-import { write } from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStorageUtils';
 import { changeCity } from 'Actions/city';
 import { getPatchRequest } from 'Utils/fetchUtils';
 
@@ -304,8 +304,18 @@ const hydrateComboApplicationState = ({
 					gifteeEmailAddress,
 				};
 
-				dispatch(setTourDate({ id, date, tourId }, false));
-				dispatch(setTourTime({ id, time, tourId }, false));
+				dispatch(
+					setTourDate(
+						{ id, date, tourId, defaultSelection: true },
+						false,
+					),
+				);
+				dispatch(
+					setTourTime(
+						{ id, time, tourId, defaultSelection: true },
+						false,
+					),
+				);
 				dispatch(
 					setTourSlot({
 						id,

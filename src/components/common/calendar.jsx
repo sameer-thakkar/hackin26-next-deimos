@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
@@ -17,9 +17,9 @@ import {
 	addDay,
 	format,
 	formatInMonthTitleFormat,
+	formatToDay,
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
-	formatToDay,
 } from 'Utils/dateUtils';
 import {
 	getListingPriceFromPriceProfile,
@@ -27,8 +27,12 @@ import {
 } from 'Utils/pricingUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { arrayMedian } from 'Utils/arrayUtils';
-import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import {
+	isComboVariant,
+	isSingleTourProduct,
+	routeToBookingFlow,
+	validateTimeSelection,
+} from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { flatten } from 'Utils/gen';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
@@ -38,6 +42,9 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
+/* Constants */
+import { CALENDAR_CONSTS, PAGE_TYPE } from 'Constants/constants';
+import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -53,9 +60,6 @@ const MobileCalendar = dynamic(() => import('Components/mobile/calendar'));
 const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
-
-/* Constants */
-import { CALENDAR_CONSTS, PAGE_TYPE } from 'Constants/constants';
 
 const {
 	CAL_TYPES,
@@ -164,6 +168,8 @@ const Calendar = ({
 
 	const onDateSelected = (date, priceTag, type, isFaded, isMinPrice) => {
 		const { tourIds, inventoryStructure } = pricing;
+		const { selectedVariantId } = booking;
+		const isCombo = isComboVariant(pricing, selectedVariantId);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 		const changeQuery = currentPage === PAGE_TYPE.BOOKING;
@@ -172,32 +178,38 @@ const Calendar = ({
 		if (selectedDateAsString === fullDateAsString) {
 			closeCalendar();
 		} else if (priceTag) {
-			sendDateSelectedEvent(date, type, isFaded, isMinPrice);
-			changeBookingDate({ id, date, tourIds });
-			// set the first available time on date change
-			changeBookingTime(
-				{
-					id,
-					time: getFirstAvailableTimeKey(timeInventoryMap),
-					isComparisonTable,
-					defaultSelection: true,
-				},
-				changeQuery,
-			);
-
-			// clears the tour selection on date change, their are no variants in case of seatmap and combos
-			if (
-				!isSingleTourProduct(inventoryStructure) &&
-				!isSeatmap &&
-				!tourId
-			) {
-				onTourChange({ id, defaultSelection: true });
-				onVariantChange({ id, defaultSelection: true });
-			}
-
-			// combos
-			if (tourId) {
+			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
+			} else {
+				sendDateSelectedEvent(date, type, isFaded, isMinPrice);
+				changeBookingDate({ id, date, tourIds });
+				// set the first available time on date change
+				const cachedTime = validateTimeSelection(
+					pricing,
+					readDateSelection(id),
+					readTimeSelection(id),
+				);
+				changeBookingTime(
+					{
+						id,
+						time:
+							cachedTime ||
+							getFirstAvailableTimeKey(timeInventoryMap),
+						isComparisonTable,
+						defaultSelection: true,
+					},
+					changeQuery,
+				);
+
+				// clears the tour selection on date change
+				if (!isSingleTourProduct(inventoryStructure) && !isSeatmap) {
+					onTourChange({ id, tourId: null, defaultSelection: true });
+					onVariantChange({
+						id,
+						variantId: null,
+						defaultSelection: true,
+					});
+				}
 			}
 
 			closeCalendar();

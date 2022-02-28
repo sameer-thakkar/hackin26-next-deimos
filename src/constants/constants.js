@@ -1307,6 +1307,11 @@ export const QUERY_PARAM = {
 	CKO_SESSION_ID: 'cko-session-id',
 };
 
+export const LSCACHE_PARAM = {
+	DATE: 'date',
+	TIME: 'time',
+};
+
 export const CANONICAL_QUERY_WHITELIST = [
 	QUERY_PARAM.LIMIT,
 	QUERY_PARAM.OFFSET,
@@ -1885,5 +1890,6 @@ export const THREE_DS_REDIRECT_TYPE = {
 	SUCCESS: '3DS_SUCCESS',
 };
 
-// Alts cancellation
-export const ATL_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
+export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
+
+export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
