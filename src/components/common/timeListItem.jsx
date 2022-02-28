@@ -17,6 +17,7 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import TourSchedule from 'Components/desktop/tourSchedule';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
+import { ClockMin } from 'Assets/svg/selectScreen';
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -246,6 +247,41 @@ const TimeListWrapper = styled.div`
 	}
 `;
 
+const TimeListStrip = styled.div`
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 1.6rem 2rem;
+	border-radius: 1.2rem;
+	cursor: default;
+	background-color: ${colors.FADED_PALE};
+	div {
+		color: ${colors.PEACHY_ORANGE};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+	.min-clock {
+		height: 1.6rem;
+		width: 1.6rem;
+		path {
+			stroke: ${colors.PEACHY_ORANGE};
+		}
+	}
+
+	@media (max-width: 768px) {
+		align-items: start;
+		.min-clock {
+			margin-top: 0.05rem;
+		}
+	}
+`;
+
+const Time = styled.span`
+	@media (max-width: 768px) {
+		display: block;
+	}
+`;
+
 const SlotInfo = styled.div`
 	margin-bottom: 0.8rem;
 	display: flex;
@@ -334,6 +370,26 @@ const TimeListItem = ({
 	const durationText = duration
 		? strings.formatString(strings.VPVD_FIXED, duration)
 		: null;
+
+	if (singleTimeSlotMode && openCloseTime && inventory) {
+		const { startTime, endTime } = inventory;
+		return (
+			<TimeListStrip>
+				<ClockMin className='min-clock' />
+				<div className='single-time-slot'>
+					{strings.VPTLI_ENTER_INFO}
+					{': '}
+					<Time>
+						{strings.formatString(
+							'{0} - {1}',
+							getHumanReadableTime(startTime),
+							getHumanReadableTime(endTime),
+						)}
+					</Time>
+				</div>
+			</TimeListStrip>
+		);
+	}
 
 	return (
 		<TimeListWrapper
