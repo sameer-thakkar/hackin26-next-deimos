@@ -63,7 +63,6 @@ const ReadMoreBox = ({
 		setIsExpanded(!isExpanded);
 	};
 
-
 	return (
 		<div className={readMoreContainerClass}>
 			<div
@@ -97,8 +96,7 @@ const ReadMoreBox = ({
 						top:
 							isExpanded && isInclusions
 								? 'auto'
-								: `calc(${
-                        }px + (${readMoreHeightCalc}px - (100% - 20px)) * 20)`,
+								: `calc(${readMoreHeightCalc}px + (${readMoreHeightCalc}px - (100% - 20px)) * 20)`,
 					}}
 				>
 					{isInclusions ? (
