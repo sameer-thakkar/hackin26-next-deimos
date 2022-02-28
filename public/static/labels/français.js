@@ -5,7 +5,7 @@ export const FR = {
 	CTP_CFP_FRET_NOT:
 		"Pas d'inquiétude, il y en a d'autres parmi lesquelles vous pouvez choisir.",
 	CTP_CFP_BESTSELLERS: {
-		title: 'Meilleures ventes',
+		title: 'Meilleure vente',
 		description: 'Parcourez nos activités les plus populaires',
 	},
 	CTP_CFP_COLLECTIONS: {
@@ -1732,14 +1732,13 @@ export const FR = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Meilleures attractions et monuments',
-		CITY: 'Meilleures attractions à {0}',
+		GLOBAL: ' Meilleures choses à faire dans le monde entier',
+		CITY: 'Meilleures choses à faire à {0}',
 		FROM: 'À partir de',
 		ALL: 'Toutes les attractions à {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Que faire à {0}',
-		GLOBAL: ' Choses à faire à travers le monde',
+		CITY: ' Parcourir par thèmes',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Réinitialiser',
@@ -1856,6 +1855,13 @@ export const FR = {
 
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
+
+	BANNER_CITY: {
+		HEADING: 'Les meilleures expériences de {0} vous attendent.',
+		SUB_HEADING:
+			'Découvrez ce que {0} a de mieux à offrir, selon des spécialistes. Profitez de réductions de dernière minute, de cashback, recevez vos billets immédiatement et bien plus.',
+	},
+
 	COMBO_OF: 'Combo de {0}',
 	PLAN_YOUR_COMBO: 'Planifiez votre visite combo',
 	WHO_ALL: 'Pour combien de personnes ?',

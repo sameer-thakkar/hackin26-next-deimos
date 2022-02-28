@@ -36,6 +36,7 @@ import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
@@ -177,9 +178,23 @@ CityPage.getInitialProps = async ({
 		),
 	]);
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
+	const {
+		slices,
+		entityHeadingOverride,
+		entitySubtextOverride,
+		lfcSuffixOverride,
+		wrapInFAQSchema,
+	} = await getPrismicSlicesForEntity({ id: `city-${cityCode}`, lang, req });
 	return {
 		params: query,
 		cityCode,
+		prismicLongFormContent: {
+			slices,
+			entityHeadingOverride,
+			entitySubtextOverride,
+			lfcSuffixOverride,
+			wrapInFAQSchema,
+		},
 		helmetFunctions: {
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),

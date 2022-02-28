@@ -1,7 +1,44 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import Image from '../common/image';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Constants */
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Components/Containers */
+import Image from 'Components/common/image';
+
+/* Utilities */
 import { getBannerDimensions } from 'Utils/gen';
+import Conditional from 'Components/common/conditional';
+
+/* Typography */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const BannerTextContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	top: 7em;
+	left: 7em;
+`;
+
+const BannerHeading = styled.h1`
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_REGULAR)};
+	max-width: 15.5em;
+`;
+
+const BannerSubHeading = styled.h2`
+	margin-top: 12px;
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	max-width: 30em;
+`;
 
 class Banner extends React.PureComponent {
 	static propTypes = {
@@ -19,6 +56,7 @@ class Banner extends React.PureComponent {
 			renderImage,
 			singleBannerStyles,
 			pageType,
+			cityDisplayName,
 		} = this.props;
 		const { imageUrl, redirectUrl } = banner;
 		const style = {
@@ -26,7 +64,6 @@ class Banner extends React.PureComponent {
 			display: 'block',
 			...singleBannerStyles,
 		};
-
 		const height = getBannerDimensions(pageType).height;
 		const width = getBannerDimensions(pageType).width;
 
@@ -51,6 +88,22 @@ class Banner extends React.PureComponent {
 				style={style}
 				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
 			>
+				<Conditional if={pageType === PAGE_TYPE.CITY}>
+					<BannerTextContainer>
+						<BannerHeading>
+							{strings.formatString(
+								strings.BANNER_CITY.HEADING,
+								cityDisplayName,
+							)}
+						</BannerHeading>
+						<BannerSubHeading>
+							{strings.formatString(
+								strings.BANNER_CITY.SUB_HEADING,
+								cityDisplayName,
+							)}
+						</BannerSubHeading>
+					</BannerTextContainer>
+				</Conditional>
 				<Image
 					url={imageUrl}
 					height={height}

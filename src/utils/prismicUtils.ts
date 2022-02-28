@@ -1,4 +1,5 @@
-import { PRISMIC_CUSTOM_TYPES } from 'Constants/constants';
+import { PrismicClient } from '../../config/prismic-config';
+import { PRISMIC_CUSTOM_TYPES, PRISMIC_LANG_MAP } from 'Constants/constants';
 
 class Stack extends Array {
 	peek() {
@@ -174,6 +175,57 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 		items: slice.items,
 	};
 };
+
+/*
+	UUID - `identifier-id-cityID`
+	City Page - `city-LONDON`
+	Category Page(City) - `ca-1-666`
+	Sub Category Page(City) - `sc-1001-666`
+	Category Page(Global) - `glca-1`
+	Sub Category Page(Global) - `glsc-1001`
+	Collection Page - `c-189`
+ */
+export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
+	(await PrismicClient(req)
+		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
+			lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
+		})
+		.then(async prismicDoc => {
+			if (!prismicDoc) return;
+			const { data: categoryBody } = prismicDoc;
+			if (categoryBody && categoryBody.content_framework.id) {
+				const {
+					meta_description_override: metaDescriptionOverride,
+					meta_title_override: metaTitleOverride,
+					category_heading_override: entityHeadingOverride,
+					category_subtext_override: entitySubtextOverride,
+					lfc_suffix_override: lfcSuffixOverride,
+					use_accordion_as_faq_schema: wrapInFAQSchema,
+				} = categoryBody;
+				const contentFramework = await PrismicClient(req).getByID(
+					categoryBody.content_framework.id,
+				);
+				let slices;
+				if (contentFramework) {
+					const {
+						data: { body: cfBody },
+					} = contentFramework;
+					slices = groupSlices(cfBody);
+				}
+				return {
+					slices,
+					metaDescriptionOverride,
+					metaTitleOverride,
+					entityHeadingOverride,
+					entitySubtextOverride,
+					lfcSuffixOverride,
+					wrapInFAQSchema,
+				};
+			}
+		})
+		.catch(() => {
+			return {};
+		})) || {};
 
 export const getSafetyData = ({ state }) => {
 	return state?.['prismicStore']?.[PRISMIC_CUSTOM_TYPES.SAFETY_BANNER];

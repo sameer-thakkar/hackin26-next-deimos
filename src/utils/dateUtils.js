@@ -77,6 +77,11 @@ export const getHumanReadableDate = formattedDate => {
 	return moment(formattedDate, 'YYYY-MM-DD').format('Do MMM');
 };
 
+export const getMomentLocaleAndHumanReadableDate = (formattedDate, lang) => {
+	moment.locale(lang);
+	return getHumanReadableDate(formattedDate);
+};
+
 export const getHumanReadableTime = formattedTime => {
 	return moment(formattedTime, 'HH:mm:ss').format('LT');
 };

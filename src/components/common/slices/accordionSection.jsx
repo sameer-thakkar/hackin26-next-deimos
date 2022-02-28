@@ -10,12 +10,13 @@ const Wrapper = styled.div`
 	grid-row-gap: 3.2rem;
 `;
 
-const AccordionSection = ({ heading, body }) => {
+const AccordionSection = ({ heading, body, useSchema }) => {
 	return (
 		<Wrapper>
 			<Accordion
 				content={<RichTextBox items={body} />}
 				heading={<RichContent render={heading} />}
+				useSchema={useSchema}
 			/>
 		</Wrapper>
 	);

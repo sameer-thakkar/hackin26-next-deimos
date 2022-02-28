@@ -155,28 +155,24 @@ const FiltersSection = props => {
 
 	const [selectedCategoryId] = React.useState(highlightedCategoryId);
 	const [filters, setFilters] = React.useState(getFilters(location) || {});
-
 	const query = getQueryObject({
 		search: pageSortingParams,
 	});
-
 	React.useEffect(() => {
 		const newQuery = getStringifiedQueryFromObject(
 			Object.assign({}, filters),
 		);
-
 		onFetchProductList({
 			cityCode,
 			queryParams: newQuery,
 			nextPageUrl: null,
-			categoryId,
 		});
 		window.scrollTo({
 			top: 0,
 			left: 0,
 			behavior: 'smooth',
 		});
-	}, [categoryId, cityCode, filters, onFetchProductList]);
+	}, [filters]);
 
 	if (!metaData) return <FilterSection style={{ width: '28.2em' }} />;
 

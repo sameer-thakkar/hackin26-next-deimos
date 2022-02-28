@@ -42,6 +42,7 @@ const SliderWrapper = styled.div`
 		margin: ${({ isSingleBanner }) => (isSingleBanner ? 'auto' : '0')};
 		background-size: cover;
 		background-position: center;
+		position: relative;
 
 		img {
 			height: 40rem;
@@ -89,6 +90,7 @@ const BannerCarouselSection = ({
 	isMobile,
 	className,
 	amp,
+	cityDisplayName,
 }) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
@@ -102,6 +104,7 @@ const BannerCarouselSection = ({
 				renderImage={true}
 				pageType={pageType}
 				isMobile={isMobile}
+				cityDisplayName={cityDisplayName}
 			/>
 		));
 	};
@@ -172,6 +175,7 @@ const BannerCarouselSection = ({
 					renderImage={true}
 					pageType={pageType}
 					isMobile={isMobile}
+					cityDisplayName={cityDisplayName}
 				/>
 			</SliderWrapper>
 		);

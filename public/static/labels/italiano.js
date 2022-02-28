@@ -5,7 +5,7 @@ export const IT = {
 	CTP_CFP_FRET_NOT:
 		'Non preoccuparti, ci sono altre esperienze tra cui puoi scegliere',
 	CTP_CFP_BESTSELLERS: {
-		title: 'I più venduti',
+		title: 'Il più venduto',
 		description: 'Sfoglia le nostre offerte più popolari',
 	},
 	CTP_CFP_COLLECTIONS: {
@@ -875,7 +875,7 @@ export const IT = {
 	HD_CHANGE_PLANS: 'Cambio di programma? Nessun problema!',
 	HD_FREE_CANCELLATION:
 		"Cancellazione GRATUITA fino a {0} prima dell'inizio della tua esperienza",
-	HD_BEST_SELLERS: 'I Più Venduti',
+	HD_BEST_SELLERS: 'I più venduti',
 	HD_BROWSE_BY: 'Visualizza per',
 	HD_HEADOUT_PICKS: 'Selezionati da Headout',
 
@@ -1754,14 +1754,13 @@ export const IT = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Attrazioni e punti di interesse principali',
-		CITY: 'Attrazioni principali a {0}',
+		GLOBAL: 'Le migliori cose da fare in tutto il mondo',
+		CITY: 'Le migliori cose da fare a {0}',
 		FROM: 'Da',
 		ALL: 'Tutte le Attrazioni a {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Cose da fare a {0}',
-		GLOBAL: 'Cose da fare in tutto il mondo',
+		CITY: 'Scegli una categoria',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Reimposta',
@@ -1880,6 +1879,13 @@ export const IT = {
 
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
+
+	BANNER_CITY: {
+		HEADING: 'Le migliori esperienze di {0} aspettano solo te.',
+		SUB_HEADING:
+			'Scopri le migliori offerte per {0} grazie ai consigli dei nostri esperti. Approfitta di sconti last minute, biglietti istantanei, Cashback e molto altro ancora.',
+	},
+
 	COMBO_OF: 'Combo di {0} esperienze',
 	PLAN_YOUR_COMBO: 'Pianifica la tua combo',
 	WHO_ALL: 'Quanti partecipanti?',

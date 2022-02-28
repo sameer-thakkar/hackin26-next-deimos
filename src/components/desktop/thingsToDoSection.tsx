@@ -41,18 +41,11 @@ interface Props {
 }
 
 const ThingsToDoSection = (props: Props) => {
-	const { cityDisplayName, categoriesAndSubCategoriesInfo } = props;
+	const { categoriesAndSubCategoriesInfo } = props;
 	return (
 		<ThingsToDoSectionWrapper>
 			<FeedSectionHeader
-				title={
-					cityDisplayName
-						? strings.formatString(
-								strings.THINGS_TO_DO.CITY,
-								cityDisplayName,
-						  )
-						: strings.THINGS_TO_DO.GLOBAL
-				}
+				title={strings.THINGS_TO_DO.CITY}
 				headingType={'h2'}
 				newDesignSystem
 			/>

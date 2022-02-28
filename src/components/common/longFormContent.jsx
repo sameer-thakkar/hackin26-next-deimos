@@ -27,11 +27,11 @@ const LongformWrapper = styled.div`
 	}
 `;
 
-const CategoryLongForm = ({
+const LongFormContent = ({
 	slices,
-	parentProps,
-	collectionDisplayName = '',
+	entityDisplayName = '',
 	lfcSuffixOverride = '',
+	wrapInFAQSchema = false,
 }) => {
 	const finalSlices = slices.reduce((acc, slice, index) => {
 		if (slice.slice_type.startsWith('rich_text')) {
@@ -54,10 +54,10 @@ const CategoryLongForm = ({
 	// and hardcode its heading as `<collectionName> Guide` as specified by content team.
 	if (finalSlices[0]?.slice_type?.startsWith?.('rich_text')) {
 		const fallbackHeading = lfcSuffixOverride
-			? `${collectionDisplayName} ${lfcSuffixOverride}`
+			? `${entityDisplayName} ${lfcSuffixOverride}`
 			: strings.formatString(
 					strings.LFC_FALLBACK_SUFFIX,
-					collectionDisplayName,
+					entityDisplayName,
 			  );
 		const modifiedSlice = convertRichTextToAccordion(
 			finalSlices[0],
@@ -66,8 +66,19 @@ const CategoryLongForm = ({
 		finalSlices.splice(0, 1, modifiedSlice);
 	}
 
+	const dynamicProps = {
+		...(wrapInFAQSchema && {
+			itemType: 'https://schema.org/FAQPage',
+			itemScope: true,
+		}),
+	};
+
+	const parentProps = {
+		wrapInFAQSchema,
+	};
+
 	return (
-		<LongformWrapper>
+		<LongformWrapper {...dynamicProps}>
 			{finalSlices
 				.map(slice => sliceHandler(slice, parentProps))
 				.filter(slice => !!slice)}
@@ -75,9 +86,9 @@ const CategoryLongForm = ({
 	);
 };
 
-CategoryLongForm.prototype = {
+LongFormContent.prototype = {
 	slices: PropTypes.array,
 	parentProps: PropTypes.any,
 };
 
-export default CategoryLongForm;
+export default LongFormContent;

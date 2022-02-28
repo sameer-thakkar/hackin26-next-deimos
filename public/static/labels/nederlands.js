@@ -4,7 +4,7 @@ export const NL = {
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Niet in jouw stad?',
 	CTP_CFP_FRET_NOT: 'Geen zorgen, we hebben een ruim aanbod',
 	CTP_CFP_BESTSELLERS: {
-		title: 'Bestsellers',
+		title: 'Bestseller',
 		description: 'Bekijk nu onze populairste ervaringen',
 	},
 	CTP_CFP_COLLECTIONS: {
@@ -843,7 +843,7 @@ export const NL = {
 	HD_CHANGE_PLANS: 'Gewijzigde plannen? Geen probleem.',
 	HD_FREE_CANCELLATION:
 		'GRATIS annulering tot {0} voor aanvang van je ervaring',
-	HD_BEST_SELLERS: 'Best Sellers',
+	HD_BEST_SELLERS: 'Bestsellers',
 	HD_BROWSE_BY: 'Browese door',
 	HD_HEADOUT_PICKS: 'Headouts Tips',
 
@@ -1832,14 +1832,13 @@ export const NL = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Top Attracties & Bezienswaardigheden',
-		CITY: 'Top Attracties in {0}',
+		GLOBAL: 'Top attracties en bezienswaardigheden',
+		CITY: 'Top dingen om te doen in de {0}',
 		FROM: 'Vanaf',
 		ALL: 'Alle Attracties in {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Dingen om te doen in {0}',
-		GLOBAL: 'Dingen om te doen',
+		CITY: 'Zoek op thema',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Reset',
@@ -1955,6 +1954,13 @@ export const NL = {
 
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
+
+	BANNER_CITY: {
+		HEADING: '{0}’s geweldige ervaringen wachten op jou.',
+		SUB_HEADING:
+			'Ontdek de beste aanbiedingen van {0} - samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
+	},
+
 	COMBO_OF: 'Combinatie van {0}',
 	PLAN_YOUR_COMBO: 'Plan Je Combo',
 	WHO_ALL: 'Wie komt er allemaal?',

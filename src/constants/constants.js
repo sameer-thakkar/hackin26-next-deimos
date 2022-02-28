@@ -127,6 +127,7 @@ export const PAGE_TYPE = {
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
 	CATEGORY: 'Category Page',
+	SUB_CATEGORY: 'Sub Category Page',
 	CATEGORY_TAB: 'Category Tab Page',
 	EXPERIENCE: 'Experience Page',
 	SEARCH: 'Search Page',
@@ -1757,6 +1758,8 @@ export const COLLECTION_PAGE_SECTIONS = {
 	COLLECTION: 'GENERIC',
 	CATEGORY: 'CATEGORY',
 	SUB_CATEGORY: 'SUB_CATEGORY',
+	PINNED_CARDS: 'PINNED_CARDS',
+	CAROUSAL: 'CAROUSEL',
 };
 
 export const GLOBAL_CITY_CODE = 'GLOBAL';
@@ -1792,6 +1795,7 @@ export const MAX_COLLECTION_CARDS_IN_HEADER = 15;
 export const PRODUCT_CARD_TYPE = {
 	COMPARISON: 'Comparison',
 	STANDARD: 'Standard',
+	PINNED: 'Pinned',
 };
 
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;

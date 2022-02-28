@@ -83,6 +83,7 @@ const TopAttractionSection = ({
 	lang,
 	isGlobalHomePage,
 	isCategoriesPage,
+	currentCollectionId,
 }) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
@@ -125,6 +126,7 @@ const TopAttractionSection = ({
 					lang={lang}
 					cityCode={cityCode || GLOBAL_CITY_CODE}
 					isCategoriesPage={isCategoriesPage}
+					currentCollectionId={currentCollectionId}
 				/>
 			</SectionContainer>
 		</TopAttractionSectionWrapper>

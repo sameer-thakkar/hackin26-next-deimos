@@ -1800,14 +1800,13 @@ export const DE = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Die besten Attraktionen und Wahrzeichen',
-		CITY: 'Top-Attraktionen in {0}',
+		GLOBAL: 'Top-Erlebnisse weltweit',
+		CITY: 'Top-Erlebnisse in {0}',
 		FROM: 'Ab',
 		ALL: 'Alle Attraktionen in {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Erlebnisse in {0}',
-		GLOBAL: 'Weltweite Erlebnisse',
+		CITY: 'Kategorien durchstöbern',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Zurücksetzen',
@@ -1923,6 +1922,11 @@ export const DE = {
 
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
+	BANNER_CITY: {
+		HEADING: '{0}s beste Erlebnisse warten auf Sie.',
+		SUB_HEADING:
+			'Finden Sie {0}s beste Angebote – von Experten empfohlen und mit Last-Minute-Rabatten, Soforttickets, Cashback und noch so viel mehr.',
+	},
 	COMBO_OF: '{0}er Kombi',
 	PLAN_YOUR_COMBO: 'Planen Sie Ihr Kombi-Erlebnis',
 	WHO_ALL: 'Wer kommt mit?',

@@ -5,6 +5,7 @@ import withCookies from 'HOC/withCookies';
 import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import withAmp from 'HOC/withAmp';
@@ -22,6 +23,9 @@ import ProductCardGrid from 'Components/common/productCardGrid';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Constants */
 import {
@@ -253,6 +257,7 @@ const CategoryPageElements = props => {
 		subCategoryId,
 		categoryDetails,
 		isAmp,
+		prismicLongFormContent,
 	} = props;
 
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
@@ -423,6 +428,8 @@ const CategoryPageElements = props => {
 						isAmp: false,
 					}),
 			  )}?${QUERY_PARAM.OPEN_CATEGORIES_TRAY}=1`;
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
 	return (
 		<>
 			<CategoryPageWrapper className={categoryPageWrapperClass}>
@@ -549,6 +556,15 @@ const CategoryPageElements = props => {
 					cityCode={cityCode}
 					lang={lang}
 				/>
+				<Conditional if={slices}>
+					<LongFormContent
+						slices={slices}
+						isAmp={false}
+						lfcSuffixOverride={lfcSuffixOverride}
+						entityDisplayName={nameFromEntityInfo}
+						wrapInFAQSchema={wrapInFAQSchema}
+					/>
+				</Conditional>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={breadcrumbsName}

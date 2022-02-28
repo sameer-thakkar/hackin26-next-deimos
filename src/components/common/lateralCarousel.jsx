@@ -30,6 +30,7 @@ const LateralCarousel = ({
 	elementsToSlide,
 	elementsToShow,
 	flatArrows,
+	isCardsArrowsRequired,
 }) => {
 	const target = useRef(null);
 
@@ -102,7 +103,6 @@ const LateralCarousel = ({
 		if (childWidth * elementsToShow >= childWidth * childrenLength)
 			setHideNext(true);
 	}, [elementsToShow, getChildWidth, getChildrenAsArray]);
-
 	return (
 		<CarouselWrapper className={className}>
 			<ArrowButtonList
@@ -113,6 +113,7 @@ const LateralCarousel = ({
 				isSubCategoryCarousel={isSubCategoryCarousel}
 				isCollectionCarousel={isCollectionCarousel}
 				flatArrows={flatArrows}
+				isCardsArrowsRequired={isCardsArrowsRequired}
 			>
 				<InnerCarouselWrapper
 					className={innerWrapperClassName}

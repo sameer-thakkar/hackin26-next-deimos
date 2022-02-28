@@ -63,10 +63,11 @@ const ArrowButtonList = ({
 	isCollectionCarousel,
 	hidePrev,
 	hideNext,
+	isCardsArrowsRequired = true,
 	icon = null,
 }) => (
 	<ArrowButtonListWrapper className='arrow-button-list-wrapper'>
-		<Conditional if={!hidePrev}>
+		<Conditional if={isCardsArrowsRequired && !hidePrev}>
 			<ArrowButtonWrapper
 				className={`arrow-button-wrapper prev-button-wrapper ${
 					isCollectionCarousel ? 'adjust-top' : ''
@@ -80,7 +81,7 @@ const ArrowButtonList = ({
 				/>
 			</ArrowButtonWrapper>
 		</Conditional>
-		<Conditional if={!hideNext}>
+		<Conditional if={isCardsArrowsRequired && !hideNext}>
 			<ArrowButtonWrapper
 				className={`arrow-button-wrapper next-button-wrapper ${
 					isCollectionCarousel ? 'adjust-top' : ''

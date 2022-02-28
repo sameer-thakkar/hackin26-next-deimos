@@ -6,17 +6,24 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
 import ProductCardGrid from 'Components/common/productCardGrid';
+import ProductCardGridMobile from 'Components/mobile/productCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import DescriptiveProductCard from 'Containers/mobile/descriptiveProductCards';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
-import CategoryLongForm from 'Components/common/categoryLongForm';
+import ReadMoreBox from 'Components/common/readMoreBox';
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 import BreadCrumb from 'Components/common/breadCrumb';
+import ProductCard from 'Components/common/productCardComponent';
+import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
@@ -54,11 +61,10 @@ const CollectionWrapper = styled.div`
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-start;
-	overflow: hidden;
 
 	.mobile-grid-wrapper {
 		flex-direction: column;
-		padding: 0 1.6rem 1.6rem 0rem;
+		padding: 0 1.6rem 1.6rem 0;
 	}
 
 	.mobile-list-wrapper {
@@ -81,6 +87,12 @@ const CollectionWrapper = styled.div`
 	}
 `;
 
+const PinnedSection = styled.div`
+	margin-top: 2.4em;
+	padding: 2.4em;
+	background-color: ${colors.GREY['F8']};
+`;
+
 const HeadingSection = styled.div`
 	margin-top: 3.2em;
 	padding: 0 2.4em;
@@ -88,6 +100,29 @@ const HeadingSection = styled.div`
 	.collection-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
+	.collection-desc-container {
+		position: relative;
+		z-index: 10;
+	}
+
+	.collection-desc {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	}
+	.core-read-more-container {
+		padding-bottom: 0;
+		margin-top: 1.4em;
+	}
+
+	.core-read-more-text {
+		transform: translateY(0) !important;
+		text-align: start !important;
+		background: ${colors.WHITE};
+	}
+	.expanded-read-more-text-content {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	}
 `;
 
@@ -102,15 +137,30 @@ const ExploreSectionContainer = styled.div`
 	}
 `;
 
+const CarouselSectionContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	margin-top: 3.2em;
+	.carousel-sections {
+		display: flex;
+		flex-direction: column;
+		margin-bottom: 4.8em;
+		.core-section-text-container {
+			margin: 0 0 2.4em 2.4em;
+		}
+	}
+	.product-list-wrapper {
+		width: 100%;
+	}
+`;
+
 const SpaceBlock = styled.div`
 	width: 100%;
 	height: 2.4em;
-`;
-
-const StyledDivider = styled.div`
-	margin: 0 auto 4.8rem;
-	width: calc(100% - 4.8rem);
-	border-top: 1px solid ${colors.GREY_DS.G6};
+	&.pinned-cards {
+		height: 1.6em;
+	}
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -122,7 +172,7 @@ const CollectionsPage = ({
 	collectionsInfo,
 	lang,
 	location,
-	prismicCategoryContent,
+	prismicLongFormContent,
 	citiesMap,
 	paginationParams,
 	onFetchCollectionsInfoById,
@@ -138,14 +188,18 @@ const CollectionsPage = ({
 		displayName: collectionDisplayName,
 		collectionSectionProductMap,
 		cityCode,
+		subtext,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName, urlSlugs } = city;
 	const dispatch = useDispatch();
-	const { slices, lfcSuffixOverride } = prismicCategoryContent || {};
-	const comparisonTableInfo =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
-	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
+	const pinnedCardsInfo =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
+	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
+	const carousalSections =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
 	const {
 		isLoading,
 		nextPageUrl,
@@ -180,7 +234,59 @@ const CollectionsPage = ({
 			/>
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
+				<Conditional if={subtext}>
+					<ReadMoreBox height={68} readMoreHeight={48}>
+						<LH2 className={'collection-desc'}>{subtext}</LH2>
+					</ReadMoreBox>
+				</Conditional>
 			</HeadingSection>
+			<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
+				<PinnedSection>
+					<FeedSectionHeader
+						title={strings.CTP_CFP_BESTSELLERS.title}
+						headingType={'h2'}
+						newDesignSystem
+					/>
+					<SpaceBlock className={'pinned-cards'} />
+					<ProductCard
+						id={pinnedCardsId[0]}
+						key={pinnedCardsId[0]}
+						fullWidthCards
+						renderImageInServer
+						isMobile
+					/>
+				</PinnedSection>
+			</Conditional>
+			<CarouselSectionContainer>
+				<Conditional
+					if={carousalSections && carousalSections.length >= 4}
+				>
+					<SectionsTabCarousel carousalSections={carousalSections} />
+				</Conditional>
+				{carousalSections.map(section => {
+					const { title, tourGroupIds, type } = section;
+					if (tourGroupIds && tourGroupIds.length > 0) {
+						return (
+							<div
+								id={`${type}_${title.replace(/ /g, '_')}`}
+								className={'carousel-sections'}
+							>
+								<FeedSectionHeader
+									title={title}
+									headingType={'h2'}
+									newDesignSystem
+								/>
+								<ProductCardGridMobile
+									productIds={tourGroupIds}
+									showCityName={false}
+									renderImagesInServer={false}
+								/>
+							</div>
+						);
+					}
+					return null;
+				})}
+			</CarouselSectionContainer>
 			<ExploreSectionContainer className='explore-collections'>
 				<Conditional if={totalItems || isLoading}>
 					<>
@@ -211,38 +317,11 @@ const CollectionsPage = ({
 					isMobile
 				/>
 			</ExploreSectionContainer>
-			<Conditional
-				if={
-					picksInfoIds &&
-					picksInfoIds.length >= 1 &&
-					picksInfoIds.length <= 3
-				}
-			>
-				<Conditional if={productIds.length >= 1 || isLoading}>
-					<StyledDivider />
-				</Conditional>
-				<ExploreSectionContainer>
-					<FeedSectionHeader
-						title={strings.CTP_CFP_HEADOUT_PICKS.title}
-						headingType={'h2'}
-						newDesignSystem
-					/>
-					<SpaceBlock />
-					{picksInfoIds.map(id => (
-						<DescriptiveProductCard
-							id={id}
-							key={id}
-							fullWidthCards
-							lang={lang}
-							comparisonTableInfo={comparisonTableInfo}
-						/>
-					))}
-				</ExploreSectionContainer>
-			</Conditional>
 			<TopAttractionSection
 				cityName={displayName}
 				lang={lang}
 				cityCode={cityCode}
+				currentCollectionId={id}
 			/>
 			<ThingsToDoSection
 				cityDisplayName={displayName}
@@ -250,11 +329,12 @@ const CollectionsPage = ({
 				lang={lang}
 			/>
 			<Conditional if={slices}>
-				<CategoryLongForm
+				<LongFormContent
 					slices={slices}
 					isAmp={false}
 					lfcSuffixOverride={lfcSuffixOverride}
-					collectionDisplayName={collectionDisplayName}
+					entityDisplayName={collectionDisplayName}
+					wrapInFAQSchema={wrapInFAQSchema}
 				/>
 			</Conditional>
 			<BreadCrumbContainer>

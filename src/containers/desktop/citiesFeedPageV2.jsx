@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
+import dynamic from 'next/dynamic';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -56,6 +57,9 @@ import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import CityCardList from 'Components/common/cityCardListV2';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Constants */
 import {
@@ -165,8 +169,10 @@ class CitiesPageElements extends React.Component {
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
 			nearByCityCodes,
+			prismicLongFormContent,
 		} = this.props;
-
+		const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+			prismicLongFormContent || {};
 		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
 		const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
@@ -177,6 +183,7 @@ class CitiesPageElements extends React.Component {
 				<div className='feed-page-wrapper'>
 					<BannerCarousel
 						bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
+						cityDisplayName={cityDisplayName}
 					/>
 					<UniversalSearchStrip
 						onCityChange={onCityChange}
@@ -280,6 +287,15 @@ class CitiesPageElements extends React.Component {
 							isNearByCitiesSection
 						/>
 					</div>
+					<Conditional if={slices}>
+						<LongFormContent
+							slices={slices}
+							isAmp={false}
+							lfcSuffixOverride={lfcSuffixOverride}
+							entityDisplayName={cityDisplayName}
+							wrapInFAQSchema={wrapInFAQSchema}
+						/>
+					</Conditional>
 					<BreadCrumbContainer>
 						<BreadCrumb
 							linkTexts={linkTexts}

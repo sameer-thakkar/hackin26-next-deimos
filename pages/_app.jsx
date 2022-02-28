@@ -212,7 +212,7 @@ class AppElements extends App {
 		this.setState({ pageLoaded: true });
 	};
 
-	loadCriticalCSS(c) {
+	loadCriticalCSS() {
 		if (this.props.isCriticalEnabled && this.props.isCritical) {
 			window.addEventListener('load', () => {
 				loadCSSAsynchronously(

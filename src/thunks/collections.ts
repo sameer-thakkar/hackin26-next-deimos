@@ -1,3 +1,4 @@
+//@ts-nocheck
 /* Node Dependencies */
 import { ThunkAction } from 'redux-thunk';
 import { Action } from 'redux';
@@ -45,9 +46,10 @@ export const fetchCollectionsInfoById = ({
 	const langParam = getApiLanguageParameter(lang);
 	const limitParam = `&limit=${limit}`;
 	const unavailableTours = '&include-unavailable=true';
+	const sectionCarousel = `&include-carousel-sections=1`;
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}`;
+	})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestCollectionById(Number(id)));
 	dispatch(incrementAPICount());
@@ -65,12 +67,11 @@ export const fetchCollectionsInfoById = ({
 			const collectionSections = Object.assign([], sections);
 			delete json.sections;
 			let collectionSectionProductMap = {};
+			let carouselSection = [];
 			collectionSections.forEach(section => {
-				const { name, type, tourGroups: pageData } = section;
+				const { name, type, tourGroups: pageData, title } = section;
 				const { items, nextUrl } = pageData;
-				if (type === COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS) {
-					dispatch(receiveProducts({ productCards: items }));
-				} else {
+				if (type === COLLECTION_PAGE_SECTIONS.COLLECTION) {
 					dispatch(
 						receiveProductList({
 							cityCode,
@@ -80,14 +81,29 @@ export const fetchCollectionsInfoById = ({
 							url,
 						}),
 					);
+				} else {
+					dispatch(receiveProducts({ productCards: items }));
 				}
 				const tourGroupIds = items.map(({ id }) => id);
-				collectionSectionProductMap[type] = {
-					name,
-					type,
-					tourGroupIds,
-				};
+				if (type === COLLECTION_PAGE_SECTIONS.CAROUSAL) {
+					carouselSection.push({
+						name,
+						type,
+						tourGroupIds,
+						title,
+					});
+				} else {
+					collectionSectionProductMap[type] = {
+						name,
+						type,
+						tourGroupIds,
+						title,
+					};
+				}
 			});
+			collectionSectionProductMap[
+				COLLECTION_PAGE_SECTIONS.CAROUSAL
+			] = carouselSection;
 			json.collection.collectionSectionProductMap = collectionSectionProductMap;
 			dispatch(receiveCollectionById(Number(id), collection, url));
 		})

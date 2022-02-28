@@ -17,12 +17,14 @@ import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 class TopAttractionCarouselElement extends React.Component {
 	render() {
-		const { collectionIds } = this.props;
+		const { collectionIds, currentCollectionId } = this.props;
 		const isCardsArrowsRequired = collectionIds.length > 6;
 		const collectionCards = collectionIds
-			.map(collectionId => (
-				<CollectionCard key={collectionId} id={collectionId} />
-			))
+			.map(collectionId =>
+				currentCollectionId !== collectionId ? (
+					<CollectionCard key={collectionId} id={collectionId} />
+				) : null,
+			)
 			.splice(0, TOP_ATTRACTIONS_COUNT);
 		const settings = {
 			className: 'cities-card-list',

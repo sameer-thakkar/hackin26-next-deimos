@@ -29,6 +29,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
@@ -113,7 +114,7 @@ SubCategoryPage.getInitialProps = async ({
 		await store.dispatch(changeCity({ cityCode }));
 	}
 	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.CATEGORY)),
+		store.dispatch(changePage(PAGE_TYPE.SUB_CATEGORY)),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
 			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
@@ -152,6 +153,15 @@ SubCategoryPage.getInitialProps = async ({
 	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 		getQueryParamsFromPath(asPath),
 	);
+	const longFormContentId =
+		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityId}`;
+	const {
+		slices,
+		entityHeadingOverride,
+		entitySubtextOverride,
+		lfcSuffixOverride,
+		wrapInFAQSchema,
+	} = await getPrismicSlicesForEntity({ id: longFormContentId, lang, req });
 	return {
 		categoryId,
 		location,
@@ -163,6 +173,13 @@ SubCategoryPage.getInitialProps = async ({
 		isSubCategoryPage: true,
 		pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 		subCategoryId: id,
+		prismicLongFormContent: {
+			slices,
+			entityHeadingOverride,
+			entitySubtextOverride,
+			lfcSuffixOverride,
+			wrapInFAQSchema,
+		},
 		helmetFunctions: {
 			title: metaTitle,
 			metaDescription,

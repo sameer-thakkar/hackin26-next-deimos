@@ -42,6 +42,7 @@ const FeedPageBanner = styled.div`
 	.slider-image-wrapper {
 		margin: 0 ${marginX}rem;
 		width: ${slideWidth}rem;
+		position: relative;
 
 		img {
 			height: 50rem;
@@ -56,14 +57,14 @@ const FeedPageBanner = styled.div`
 	}
 
 	#pager {
-		padding: 0px;
+		padding: 0;
 		position: absolute;
 		z-index: 10;
 		bottom: 1.6rem;
 		right: ${({ dotsPosition }) => `calc(${dotsPosition}px + 2.8rem)`};
 
 		li {
-			padding: 0px;
+			padding: 0;
 			margin-left: 0.8rem;
 			width: 1rem;
 			height: 1rem;
@@ -84,7 +85,7 @@ const FeedPageBanner = styled.div`
 	}
 `;
 
-const BannerCarouselElements = ({ banners, currentPage }) => {
+const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
 	const [dotsPosition, setDotsPosition] = React.useState(null);
@@ -147,6 +148,7 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 					banner={banners?.[0]}
 					renderImage={true}
 					singleBannerStyles={singleBannerStyles}
+					cityDisplayName={cityDisplayName}
 				/>
 			</FeedPageBanner>
 		);
@@ -167,6 +169,7 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 						pageType={currentPage}
 						banner={banner}
 						renderImage={true}
+						cityDisplayName={cityDisplayName}
 					/>
 				))}
 			</Slider>

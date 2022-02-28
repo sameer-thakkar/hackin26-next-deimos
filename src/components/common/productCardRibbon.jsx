@@ -19,7 +19,7 @@ const StyledRibbon = styled.div`
 	left: 0.8em;
 	color: ${colors.GREY['44']};
 
-	box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 	display: grid;
 	grid-template-columns: auto auto;
 	grid-column-gap: 0.5em;

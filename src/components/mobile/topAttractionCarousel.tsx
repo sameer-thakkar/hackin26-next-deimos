@@ -27,11 +27,17 @@ const TopAttractionCarouselWrapper = styled.div`
 	}
 `;
 
-const TopAttractionCarouselElement = ({ collectionIds, isCategoriesPage }) => {
+const TopAttractionCarouselElement = ({
+	collectionIds,
+	isCategoriesPage,
+	currentCollectionId,
+}) => {
 	const collectionCards = collectionIds
-		.map(collectionId => (
-			<CollectionCard key={collectionId} id={collectionId} />
-		))
+		.map(collectionId =>
+			currentCollectionId !== collectionId ? (
+				<CollectionCard key={collectionId} id={collectionId} />
+			) : null,
+		)
 
 		.splice(0, TOP_ATTRACTIONS_COUNT);
 	return (

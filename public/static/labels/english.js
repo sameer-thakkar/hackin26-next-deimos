@@ -4,7 +4,7 @@ export const EN = {
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Not in your city?',
 	CTP_CFP_FRET_NOT: "Fret not, there's more you can choose from",
 	CTP_CFP_BESTSELLERS: {
-		title: 'Bestsellers',
+		title: 'Bestseller',
 		description: 'Browse our most popular experiences now',
 	},
 	BROWSE_BY_CATEGORIES: 'Browse by categories',
@@ -845,7 +845,7 @@ export const EN = {
 	HD_CHANGE_PLANS: 'Change of plans? No problem.',
 	HD_FREE_CANCELLATION:
 		'FREE cancellation up to {0} before the start of your experience',
-	HD_BEST_SELLERS: 'Best Sellers',
+	HD_BEST_SELLERS: 'Bestsellers',
 	HD_BROWSE_BY: 'Browse by',
 	HD_HEADOUT_PICKS: 'Headout Picks',
 
@@ -1690,14 +1690,13 @@ export const EN = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Top Attractions & Landmarks',
-		CITY: 'Top Attractions in {0}',
+		GLOBAL: 'Top Things To Do Worldwide',
+		CITY: 'Top Things To Do In {0}',
 		FROM: 'From',
 		ALL: 'All Attractions in {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Things To Do in {0}',
-		GLOBAL: 'Things To Do Worldwide',
+		CITY: 'Browse By Themes',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'RESET',
@@ -1797,9 +1796,16 @@ export const EN = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'Selling out fast',
+		BESTSELLER: 'Bestseller',
+		SAFETY: 'Best Safety',
+		PEOPLE_CHOICE: 'People’s Choice',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		"We're holding your tickets for the next {0}",
-
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
@@ -1812,6 +1818,13 @@ export const EN = {
 
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
+
+	BANNER_CITY: {
+		HEADING: "{0}'s best experiences are waiting for you.",
+		SUB_HEADING:
+			'Find the best {0} has to offer curated by experts. Get last-minute discounts, instant tickets, cashback and so much more.',
+	},
+
 	COMBO_OF: 'Combo of {0}',
 	PLAN_YOUR_COMBO: 'Plan Your Combo',
 	WHO_ALL: 'Who all are coming?',

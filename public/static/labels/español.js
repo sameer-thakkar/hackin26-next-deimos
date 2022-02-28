@@ -4,7 +4,7 @@ export const ES = {
 	CTP_CFP_NOT_IN_YOUR_CITY: '¿No es la ciudad que estás buscando?',
 	CTP_CFP_FRET_NOT: 'No te preocupes, tenemos otras opciones para ti',
 	CTP_CFP_BESTSELLERS: {
-		title: 'Los más vendidos',
+		title: 'Lo más vendido',
 		description: 'Explora nuestras experiencias más populares',
 	},
 	CTP_CFP_COLLECTIONS: {
@@ -883,7 +883,7 @@ export const ES = {
 	HD_CHANGE_PLANS: '¿Cambio de planes? No hay problema.',
 	HD_FREE_CANCELLATION:
 		'Cancelación GRATUITA hasta {0} antes del inicio de tu experiencia',
-	HD_BEST_SELLERS: 'Lo más vendido',
+	HD_BEST_SELLERS: 'Los más vendidos',
 	HD_BROWSE_BY: 'Ordenar por',
 	HD_HEADOUT_PICKS: 'Seleccionados por Headout',
 
@@ -1885,14 +1885,13 @@ export const ES = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Principales sitios y atracciones',
-		CITY: 'Las mejores atracciones en {0}',
+		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',
+		CITY: ' Las mejores cosas que hacer en {0}',
 		FROM: 'Desde',
 		ALL: 'Todas las atracciones en {0}',
 	},
 	THINGS_TO_DO: {
-		CITY: 'Cosas que hacer en {0}',
-		GLOBAL: 'Cosas que hacer en el mundo',
+		CITY: 'Buscar por categorías',
 	},
 	CATEGORY_PAGE: {
 		RESET: 'Restablecer',
@@ -2009,6 +2008,13 @@ export const ES = {
 
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
+
+	BANNER_CITY: {
+		HEADING: 'Las mejores experiencias de {0} te esperan.',
+		SUB_HEADING:
+			'Descubre las mejores atracciones de {0}, seleccionadas por expertos. Consigue descuentos de última hora, entradas al instante, cashback y mucho más.',
+	},
+
 	COMBO_OF: 'Combo de {0} experiencias',
 	PLAN_YOUR_COMBO: 'Planifica tu combo',
 	WHO_ALL: '¿Cuántas personas vienen?',

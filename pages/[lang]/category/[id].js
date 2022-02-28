@@ -28,6 +28,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
@@ -141,6 +142,15 @@ CategoryPage.getInitialProps = async ({
 	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 		getQueryParamsFromPath(asPath),
 	);
+	const longFormContentId =
+		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
+	const {
+		slices,
+		entityHeadingOverride,
+		entitySubtextOverride,
+		lfcSuffixOverride,
+		wrapInFAQSchema,
+	} = await getPrismicSlicesForEntity({ id: longFormContentId, lang, req });
 	return {
 		categoryId: id,
 		location,
@@ -151,6 +161,13 @@ CategoryPage.getInitialProps = async ({
 		isCategoryPage: true,
 		isAmp,
 		pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
+		prismicLongFormContent: {
+			slices,
+			entityHeadingOverride,
+			entitySubtextOverride,
+			lfcSuffixOverride,
+			wrapInFAQSchema,
+		},
 		helmetFunctions: {
 			title: metaTitle,
 			metaDescription,

@@ -242,7 +242,6 @@ export const getProductCardClickUrl = ({
 	if (isOneTimeEvent(productCard)) {
 		return bookingPageUrl;
 	}
-
 	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
 	const entitySlug = productCard?.urlSlugs?.[getApiString(currentLang)];
 
@@ -1093,4 +1092,24 @@ export const getProductImage = ({ product }) => {
 		height: 300,
 		compression: 30,
 	});
+};
+
+export const productCardBoosterOrder = ({
+	hasSellingOutFastBooster,
+	hasFreeCancellation,
+}) => {
+	const constructBoosterObject = name => ({ name, utilized: false });
+	const boosterOrder = {
+		...(hasSellingOutFastBooster && {
+			sellingOutFast: constructBoosterObject(
+				strings.BOOSTERS.SELLING_OUT_FAST,
+			),
+		}),
+		...(hasFreeCancellation && {
+			freeCancellation: constructBoosterObject(strings.PPD_FREE_CANCEL),
+		}),
+	};
+	return boosterOrder
+		? Object.values(boosterOrder).map(booster => booster.name)
+		: [];
 };

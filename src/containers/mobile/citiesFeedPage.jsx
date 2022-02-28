@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 
 /* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
@@ -53,6 +54,9 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Constants */
 import {
@@ -96,6 +100,10 @@ const CityPageWrapper = styled.div`
 
 	.things-to-do-section {
 		margin-top: 0;
+	}
+
+	.margin-bottom {
+		margin-bottom: 4em;
 	}
 `;
 
@@ -218,13 +226,15 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			nearByCityCodes,
+			prismicLongFormContent,
 		} = this.props;
 		if (!citiesMap) return null;
 
 		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
 		const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
-
+		const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+			prismicLongFormContent || {};
 		return (
 			<CityPageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -233,6 +243,7 @@ class CitiesPageElements extends React.Component {
 					className='main-page-banner'
 					pageType={PAGE_TYPE.CITY}
 					isMobile
+					cityDisplayName={cityDisplayName}
 				/>
 				<div className='feed-container search-feed-container'>
 					<SearchBox
@@ -299,7 +310,7 @@ class CitiesPageElements extends React.Component {
 					cityCode={cityCode}
 					lang={paramLang}
 				/>
-				<div className='feed-container no-top-padding'>
+				<div className='feed-container no-top-padding margin-bottom'>
 					<Heading className='feed-elements-heading'>
 						<LH2 className={'heading-text'}>
 							{strings.NEARBY_DESTINATION}
@@ -315,6 +326,15 @@ class CitiesPageElements extends React.Component {
 						isNearbyCities
 					/>
 				</div>
+				<Conditional if={slices}>
+					<LongFormContent
+						slices={slices}
+						isAmp={false}
+						lfcSuffixOverride={lfcSuffixOverride}
+						entityDisplayName={cityDisplayName}
+						wrapInFAQSchema={wrapInFAQSchema}
+					/>
+				</Conditional>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={linkTexts}

@@ -58,6 +58,7 @@ const TopAttractionSection = ({
 	lang,
 	isGlobalHomePage,
 	collectionIds,
+	currentCollectionId,
 }) => {
 	return (
 		<TopAttractionSectionWrapper>
@@ -84,7 +85,11 @@ const TopAttractionSection = ({
 						/>
 					</Conditional>
 				</FeedSectionHeader>
-				<TopAttractionCarousel lang={lang} cityCode={cityCode} />
+				<TopAttractionCarousel
+					lang={lang}
+					cityCode={cityCode}
+					currentCollectionId={currentCollectionId}
+				/>
 			</SectionContainer>
 		</TopAttractionSectionWrapper>
 	);

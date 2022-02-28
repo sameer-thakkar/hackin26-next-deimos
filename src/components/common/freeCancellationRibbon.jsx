@@ -8,7 +8,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 
 /* Components */
-import Conditional from './conditional';
+import Conditional from 'Components/common/conditional';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';

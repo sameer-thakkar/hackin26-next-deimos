@@ -14,6 +14,7 @@
 		"performanceChecks:prod": "APP_ENV=production yarn setupEnvLocal && lhci autorun",
 		"performanceChecks:test": "APP_ENV=test yarn setupEnvLocal && lhci autorun",
 		"performanceChecks:stage": "APP_ENV=stage yarn setupEnvLocal && lhci autorun",
+
 		"buildCss:critical": "node src/utils/buildCriticalCss.js",
 		"buildCss:amp": "node src/utils/buildAmpCss.js",
 		"buildCss:nonAmp": "node src/utils/buildNonAmpCss.js",

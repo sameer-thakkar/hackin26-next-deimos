@@ -1,12 +1,12 @@
 /* Node Dependencies */
-import React, { Component } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Head from 'next/head';
-import { useAmp } from 'next/amp';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -20,6 +20,9 @@ import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Redux Store */
 import {
@@ -133,6 +136,7 @@ const CategoryPageElements = props => {
 		isSubCategoryPage,
 		subCategoryId,
 		categoryDetails,
+		prismicLongFormContent,
 	} = props;
 
 	const sendPageViewEvent = () => {
@@ -161,6 +165,9 @@ const CategoryPageElements = props => {
 		sendPageViewEvent();
 	}, []);
 
+	const onFetchProductListCallback = React.useCallback(args => {
+		onFetchProductList(args);
+	}, []);
 	const {
 		displayName: name,
 		name: nameFromEntityInfo,
@@ -208,6 +215,8 @@ const CategoryPageElements = props => {
 		cityCode,
 		name: name || nameFromEntityInfo,
 	});
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
 	return (
 		<>
 			<Head>
@@ -227,7 +236,7 @@ const CategoryPageElements = props => {
 						location={location}
 						cityCode={cityCode}
 						pageType={pageType}
-						onFetchProductList={onFetchProductList}
+						onFetchProductList={onFetchProductListCallback}
 						isSubCategoryPage={isSubCategoryPage}
 						subCategoryId={subCategoryId}
 						setPageSortingParams={setPageSortingParams}
@@ -257,7 +266,8 @@ const CategoryPageElements = props => {
 								categoryId={categoryId}
 								productIds={productIds}
 								location={location}
-								onFetchProductList={onFetchProductList}
+								onFetchProductList={onFetchProductListCallback}
+								subCategoryId={subCategoryId}
 								pageSortingParams={pageSortingParams}
 								setPageSortingParams={setPageSortingParams}
 							/>
@@ -299,7 +309,9 @@ const CategoryPageElements = props => {
 									cityCode={cityCode}
 									categoryId={categoryId}
 									showShowMore={!!nextOffset}
-									showMoreClickCallback={onFetchProductList}
+									showMoreClickCallback={
+										onFetchProductListCallback
+									}
 									setPageSortingParams={setPageSortingParams}
 									totalItems={totalItems}
 								/>
@@ -314,6 +326,15 @@ const CategoryPageElements = props => {
 					cityCode={cityCode}
 					lang={lang}
 				/>
+				<Conditional if={slices}>
+					<LongFormContent
+						slices={slices}
+						isAmp={false}
+						lfcSuffixOverride={lfcSuffixOverride}
+						entityDisplayName={nameFromEntityInfo}
+						wrapInFAQSchema={wrapInFAQSchema}
+					/>
+				</Conditional>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={breadcrumbsName}

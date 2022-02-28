@@ -1,0 +1,375 @@
+// @ts-nocheck
+/* Node Dependencies */
+import React from 'react';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Utilities */
+import { truncateNumber } from 'Utils/gen';
+import {
+	getDescriptorByType,
+	getDescriptorList,
+	getProductCardClickUrl,
+	getProductCashback,
+} from 'Utils/productUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+import { getMomentLocaleAndHumanReadableDate } from 'Utils/dateUtils';
+
+/* Components/Containers */
+import Image from 'Components/common/image';
+import PriceBlock from 'Components/common/priceBlock';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import L1Booster from 'Components/common/l1Booster';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import { DESCRIPTORS, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { descriptorSvg } from 'Constants/descriptorSvg';
+
+/* Assets */
+import { StarSvg } from 'Assets/svg/feedPage';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Styled Component */
+import {
+	Ratings,
+	Reviews,
+	ProductRatingContainer,
+	PriceContainer,
+} from 'Components/common/productCardComponent';
+const PinnedCardWrapper = styled.div`
+	display: grid;
+	background-color: ${colors.GREY['F8']};
+	height: 24em;
+	border-radius: 1.6em;
+	width: 100%;
+	position: relative;
+	grid-template-areas:
+		'image heading descriptors'
+		'image rating descriptors'
+		'image booster descriptors'
+		'image price descriptors';
+	grid-template-columns: 38.3em 1.8936170213fr 1fr;
+	margin-top: 2.4em;
+`;
+
+const PeopleChoiceSection = styled.div`
+	position: absolute;
+	display: flex;
+	height: 2.8em;
+	padding: 0.6em 0.8em;
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+	border-radius: 0.2em;
+	background-color: ${colors.WHITE};
+	top: 2em;
+	left: 2em;
+	z-index: 99;
+	justify-content: center;
+	align-items: center;
+	svg {
+		width: 1.2em;
+		height: 1.2em;
+		margin-right: 0.4em;
+	}
+	.text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		color: ${colors.GREY['44']};
+	}
+`;
+
+const ProductImage = styled.div`
+	grid-template-areas: 'image';
+	height: 24em;
+	width: 38.4em;
+	img {
+		border-top-left-radius: 1.6em;
+		border-bottom-left-radius: 1.6em;
+	}
+`;
+
+const ProductContentSection = styled.div`
+	padding: 2.4em;
+`;
+
+const ProductName = styled.div`
+	margin-bottom: 0.8em;
+	.product-name {
+		width: 85%;
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		margin-bottom: 1em;
+	}
+`;
+
+const ProductBoostersL3 = styled.div`
+	margin: 1em 0 2.4em 0;
+	height: 2rem;
+	.l3-boosters {
+		color: ${colors.BLUE_TERTIARY};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+`;
+
+const ProductDescriptorsSection = styled.div`
+	grid-template-areas: 'descriptors';
+	margin-right: 2.4em;
+	display: flex;
+`;
+
+const Divider = styled.div`
+	border-left: 1px dashed ${colors.GREY['E2']};
+	height: calc(100% - 6.4em);
+	margin-top: 3.2em;
+	width: 2.4em;
+`;
+
+const ProductDescriptorsContent = styled.div`
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+`;
+
+const Descriptor = styled.div`
+	display: grid;
+	grid-template-columns: 1.6em auto;
+	grid-column-gap: 0.8rem;
+	margin-bottom: 1.2em;
+	span.descriptor-name {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+
+	svg {
+		height: 1.6em;
+		width: 1.6em;
+	}
+`;
+
+interface Props {
+	productCardInfo: any;
+	cityInfo: object;
+	lang: string;
+}
+
+const PinnedCardComponent = (props: Props) => {
+	const { productCardInfo, lang } = props;
+	const {
+		id,
+		name,
+		imageUrl,
+		listingPrice,
+		averageRating,
+		reviewCount,
+		productURL,
+		descriptors,
+		listingAvailability,
+		cancellationPolicy,
+	} = productCardInfo;
+	const handleClick = e => {
+		e.stopPropagation();
+		e.preventDefault();
+		sendAnalyticsEvent();
+		const clickUrl =
+			productURL ||
+			getProductCardClickUrl({
+				productCard: productCardInfo,
+				paramLang: lang,
+			});
+		window.open(clickUrl, '_blank');
+		return false;
+	};
+
+	const sendAnalyticsEvent = () => {
+		trackEvent({
+			eventName: 'Experience Card Clicked',
+			'Tour Group ID': id,
+			'Card Type': PRODUCT_CARD_TYPE.PINNED,
+		});
+	};
+
+	const constructStructuralData = averageRating > 0 && reviewCount > 0;
+	const productUrl =
+		productURL ||
+		getProductCardClickUrl({
+			productCard: productCardInfo,
+			paramLang: lang,
+		});
+	const hasInstantConfirmation =
+		getDescriptorByType({
+			descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
+			descriptors,
+		}) || false;
+	const cashback = getProductCashback(productCardInfo);
+	const descriptorsList = getDescriptorList(productCardInfo)
+		?.filter(x => x)
+		?.slice(0, 3);
+	const paxAvailabilityOnNextDate =
+		listingAvailability?.['nextAvailableDate']?.['availability'];
+	const paxRemainingOnNextDate =
+		listingAvailability?.['nextAvailableDate']?.['remaining'];
+	const nextAvailableDate = null;
+	const hasSellingOutFastBooster =
+		paxAvailabilityOnNextDate === 'LIMITED'
+			? paxRemainingOnNextDate && paxRemainingOnNextDate < 9
+			: false;
+	const hasFreeCancellation = cancellationPolicy
+		? cancellationPolicy?.['cancellable']
+		: false;
+	return (
+		<PinnedCardWrapper
+			{...(constructStructuralData && {
+				itemProp: 'product',
+				itemScope: true,
+				itemType: 'https://schema.org/Product',
+			})}
+			onClick={handleClick}
+			role={'button'}
+			tabIndex={0}
+		>
+			<meta itemProp='url' content={productUrl} />
+			<meta itemProp='name' content={name} />
+			<meta itemProp='image' content={`https:${imageUrl}`} />
+			<Conditional if={hasFreeCancellation}>
+				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
+			</Conditional>
+			<ProductImage>
+				<Image
+					className='product-image'
+					alt={name}
+					url={imageUrl}
+					width={384}
+					height={240}
+					render={true}
+				/>
+			</ProductImage>
+			<ProductContentSection>
+				<ProductName>
+					<LSpan className={'product-name'}>{name}</LSpan>
+				</ProductName>
+				<ProductRatingContainer
+					className='product-review-wrapper pinned-cards-rating-container'
+					{...(constructStructuralData && {
+						itemProp: 'aggregateRating',
+						itemScope: true,
+						itemType: 'https://schema.org/AggregateRating',
+					})}
+				>
+					<Ratings>
+						<div className='product-rating'>
+							<LSpan className={'rating-count'}>
+								{averageRating
+									? averageRating.toFixed(1)
+									: strings.CMN_NEW}
+							</LSpan>
+							<Conditional if={averageRating}>
+								<StarSvg className='star-svg' />
+							</Conditional>
+						</div>
+						<Conditional if={constructStructuralData}>
+							<meta itemProp='bestRating' content={'5'} />
+							<meta itemProp='worstRating' content={'1'} />
+							<meta
+								itemProp='ratingValue'
+								content={averageRating}
+							/>
+							<meta
+								itemProp='ratingCount'
+								content={reviewCount}
+							/>
+							<meta
+								itemProp='reviewCount'
+								content={reviewCount}
+							/>
+							<Reviews
+								className={
+									'review-count pinned-card-review-count'
+								}
+							>
+								({truncateNumber(reviewCount)})
+							</Reviews>
+						</Conditional>
+					</Ratings>
+				</ProductRatingContainer>
+				<ProductBoostersL3>
+					<Conditional if={hasSellingOutFastBooster}>
+						<LSpan className={'l3-boosters'}>
+							{strings.BOOSTERS.SELLING_OUT_FAST}
+						</LSpan>
+					</Conditional>
+					<Conditional
+						if={hasSellingOutFastBooster && nextAvailableDate}
+					>
+						<LSpan className={'l3-boosters'}>
+							&nbsp;&#9679;&nbsp;
+						</LSpan>
+					</Conditional>
+					<Conditional if={nextAvailableDate}>
+						<LSpan className={'l3-boosters'}>
+							{`${
+								strings.COLLECTIONS_PAGE.COMPARISON_TABLE
+									.NEXT_AVAILABLE
+							}: ${getMomentLocaleAndHumanReadableDate(
+								nextAvailableDate,
+								lang,
+							)}`}
+						</LSpan>
+					</Conditional>
+				</ProductBoostersL3>
+				<PriceContainer>
+					<PriceBlock
+						listingPrice={listingPrice}
+						showSavings={true}
+						cashback={cashback}
+					/>
+				</PriceContainer>
+			</ProductContentSection>
+			<ProductDescriptorsSection>
+				<Divider />
+				<ProductDescriptorsContent>
+					<Conditional if={hasInstantConfirmation}>
+						{descriptorsList.map(item => {
+							const { icon, label } = item;
+							const DescriptorSVG = descriptorSvg[icon];
+							return (
+								<Descriptor key={label}>
+									<DescriptorSVG />
+									<LSpan className={'descriptor-name'}>
+										{label}
+									</LSpan>
+								</Descriptor>
+							);
+						})}
+					</Conditional>
+				</ProductDescriptorsContent>
+			</ProductDescriptorsSection>
+		</PinnedCardWrapper>
+	);
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const {
+		id,
+		router: {
+			query: { lang },
+		},
+	} = ownProps;
+	const productCardInfo = getProductCard(state, id);
+	const cityCode = productCardInfo?.['cityCode'];
+	const cityInfo = getCity(state, cityCode);
+	return {
+		productCardInfo,
+		cityInfo,
+		lang,
+	};
+};
+
+const PinnedCard = withRouter(connect(mapStateToProps)(PinnedCardComponent));
+
+export default PinnedCard;

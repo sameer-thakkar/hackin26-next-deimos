@@ -9,26 +9,22 @@ import withCookies from 'HOC/withCookies';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utilities */
-import { truncateNumber, truncateWithEllipsis } from 'Utils/gen';
+import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorByType,
 	getProductCardClickUrl,
 	getProductCashback,
-	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
-	// isSafetyDetailsExists,
+	productCardBoosterOrder,
 } from 'Utils/productUtils';
-import { getCity, getProductCard } from 'Utils/stateUtils';
+import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
-import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
 
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
+import L1Booster from 'Components/common/l1Booster';
 import PageLoader from 'Components/common/pageLoader';
-import FloatingRibbon from 'Components/common/productCardRibbon';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import RenderOneOf from 'Components/common/renderOneOf';
 import PriceBlock from 'Components/common/priceBlock';
 import Conditional from 'Components/common/conditional';
 import withAmp from 'HOC/withAmp';
@@ -38,6 +34,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import {
 	DESCRIPTORS,
+	PAGE_TYPE,
 	PRODUCT_CARD_TYPE,
 	PRODUCT_CARD_TYPES,
 } from 'Constants/constants';
@@ -164,6 +161,10 @@ const L2Booster = styled.div`
 	span {
 		color: ${colors.GREY['88']};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		width: 19.5rem;
 	}
 
 	svg {
@@ -184,7 +185,7 @@ const ProductTitle = styled.h3`
 	overflow: hidden;
 `;
 
-const ProductRatingContainer = styled.div`
+export const ProductRatingContainer = styled.div`
 	grid-area: tour-rating;
 	justify-self: right;
 	display: flex;
@@ -202,7 +203,7 @@ const ProductRatingContainer = styled.div`
 	}
 `;
 
-const Ratings = styled.div`
+export const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 
@@ -217,7 +218,7 @@ const Ratings = styled.div`
 	}
 `;
 
-const Reviews = styled.span`
+export const Reviews = styled.span`
 	&.review-count {
 		margin-left: 0.4rem;
 		text-transform: uppercase;
@@ -226,8 +227,8 @@ const Reviews = styled.span`
 	}
 `;
 
-const PriceContainer = styled.div`
-	margin-top: 0.8rem;
+export const PriceContainer = styled.div`
+	margin-top: 0.8em;
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;
@@ -320,16 +321,14 @@ class ProductCardComponentElements extends React.Component {
 			className = '',
 			amp,
 			cardType,
-			fullWidthCard,
 			isComparisonTable,
 			fullWidthCards,
 			isTopPicks,
 			verticalGapBetweenCard,
-			showCityName,
 			isProductPage,
+			pageType,
 			router,
 		} = this.props;
-		const cityName = city && showCityName ? city?.displayName : '';
 		const {
 			id,
 			name,
@@ -339,33 +338,91 @@ class ProductCardComponentElements extends React.Component {
 			reviewCount,
 			primaryCollection,
 			cancellationPolicy,
-			allTags,
-			minDuration,
+			combo,
 			productURL,
 			discountedFuturesListingPrice,
 			descriptors,
+			listingAvailability,
+			primarySubCategory,
+			primaryCategory,
 		} = productCard;
-		const hasFreeCancellation = cancellationPolicy
-			? cancellationPolicy?.cancellable
-			: false;
+		let l2Booster;
+		const cityName = city?.['displayName'] || '';
 		const primaryCollectionDisplayName =
-			primaryCollection?.displayName || '';
+			primaryCollection?.['displayName'] || '';
+		const primarySubCategoryDisplayName =
+			primarySubCategory?.['displayName'] || '';
+		const primaryCategoryDisplayName =
+			primaryCategory?.['displayName'] || '';
+		const paxAvailabilityOnNextDate =
+			listingAvailability?.['nextAvailableDate']?.['availability'];
+		const numPaxAvailabilityOnNextDate =
+			listingAvailability?.['nextAvailableDate']?.['remaining'];
+		const hasFreeCancellation = cancellationPolicy
+			? cancellationPolicy?.['cancellable']
+			: false;
+		const hasSellingOutFastBooster =
+			paxAvailabilityOnNextDate === 'LIMITED' &&
+			numPaxAvailabilityOnNextDate < 9 &&
+			numPaxAvailabilityOnNextDate > 0;
+		const availableBoostersInfo = productCardBoosterOrder({
+			hasSellingOutFastBooster,
+			hasFreeCancellation,
+		});
+		let l1Booster = availableBoostersInfo?.[0];
+		availableBoostersInfo.shift();
+		const availableBoostersInfoLength = availableBoostersInfo.length;
+		switch (pageType) {
+			case PAGE_TYPE.HOME:
+				l2Booster = cityName;
+				break;
+			case PAGE_TYPE.CITY:
+				l2Booster = primaryCollectionDisplayName;
+				if (!l2Booster) {
+					l2Booster = primarySubCategoryDisplayName;
+				}
+				if (!l2Booster) {
+					if (availableBoostersInfoLength > 0)
+						l2Booster = availableBoostersInfo[0];
+					else {
+						l2Booster = l1Booster;
+						l1Booster = '';
+					}
+				}
+				break;
+			case PAGE_TYPE.SUB_CATEGORY:
+				l2Booster = primaryCollectionDisplayName;
+				if (!l2Booster) {
+					l2Booster = primaryCategoryDisplayName;
+				}
+				if (!l2Booster) {
+					if (availableBoostersInfoLength > 0)
+						l2Booster = availableBoostersInfo[0];
+					else {
+						l2Booster = l1Booster;
+						l1Booster = '';
+					}
+				}
+				break;
+			case PAGE_TYPE.CATEGORY:
+				l2Booster = primaryCollectionDisplayName;
+				if (!l2Booster) {
+					l2Booster = primarySubCategoryDisplayName;
+				}
+				break;
+			default:
+				l2Booster = primarySubCategoryDisplayName;
+				break;
+		}
+		if (combo && pageType !== PAGE_TYPE.SUB_CATEGORY) {
+			l2Booster = strings.BOOSTERS.COMBO;
+		}
 		let productUrl =
 			productURL ||
 			getProductCardClickUrl({
 				productCard,
 				paramLang,
 			});
-		const l2BoosterText = cityName
-			? cityName
-			: truncateWithEllipsis({
-					text: primaryCollectionDisplayName,
-					limit: fullWidthCard ? 40 : 25,
-			  });
-		const isDigitalExperienceProductCard = isDigitalExperienceProductCardfromProductUtils(
-			productCard,
-		);
-		const duration = formatDurationToHoursMinutes(minDuration);
 		if (amp) {
 			productUrl = `${productUrl}?amp=1`;
 		}
@@ -398,21 +455,9 @@ class ProductCardComponentElements extends React.Component {
 					fullWidthCards={fullWidthCards}
 					isComparisonTable={isComparisonTable}
 				>
-					<RenderOneOf
-						positionalConditions={[
-							isDigitalExperienceProductCard && duration,
-							hasFreeCancellation,
-						]}
-					>
-						<FloatingRibbon
-							string={duration}
-							iconSymbolID={'timer-clock'}
-						/>
-						<FreeCancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
-						/>
-					</RenderOneOf>
-
+					<Conditional if={l1Booster}>
+						<L1Booster boosterText={l1Booster} />
+					</Conditional>
 					<ProductImage isTopPicks={isTopPicks}>
 						<LazyImage
 							className='product-image'
@@ -428,12 +473,11 @@ class ProductCardComponentElements extends React.Component {
 						hasDescriptors={hasDescriptors}
 						isTopPicks={isTopPicks}
 					>
-						<Conditional if={l2BoosterText}>
+						<Conditional if={l2Booster}>
 							<L2Booster>
-								<LSpan className='block'>{l2BoosterText}</LSpan>
+								<LSpan className='block'>{l2Booster}</LSpan>
 							</L2Booster>
 						</Conditional>
-
 						<Link prefetch={false} href={productUrl} passHref>
 							<ProductTitle
 								onClick={this.handleClick}
@@ -445,7 +489,6 @@ class ProductCardComponentElements extends React.Component {
 								{name}
 							</ProductTitle>
 						</Link>
-
 						<Conditional if={hasDescriptors}>
 							<Descriptors>
 								<Conditional if={hasInstantConfirmation}>
@@ -525,10 +568,12 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = productCard?.cityCode;
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
+	const pageType = getCurrentPage(state);
 	return {
 		productCard,
 		city,
 		paramLang,
+		pageType,
 		cardType: PRODUCT_CARD_TYPES.REGULAR,
 	};
 };

@@ -40,7 +40,13 @@ const MoreInclusionsSection = styled.div`
 	}
 `;
 
-const ReadMoreBox = ({ height, className, children, isInclusions }) => {
+const ReadMoreBox = ({
+	height,
+	className,
+	children,
+	isInclusions,
+	readMoreHeight,
+}) => {
 	const [isExpanded, setIsExpanded] = React.useState(useAmp());
 	const isDesktop = PlatformUtils.isDesktop();
 	const readMoreContainerClass = classNames({
@@ -48,12 +54,15 @@ const ReadMoreBox = ({ height, className, children, isInclusions }) => {
 		'is-desktop': isDesktop,
 		'is-mobile': !isDesktop,
 	});
+	const readMoreHeightCalc = readMoreHeight || height;
+
 	const handleClick = () => {
 		trackEvent({
 			eventName: 'Read More Clicked',
 		});
 		setIsExpanded(!isExpanded);
 	};
+
 
 	return (
 		<div className={readMoreContainerClass}>
@@ -88,7 +97,8 @@ const ReadMoreBox = ({ height, className, children, isInclusions }) => {
 						top:
 							isExpanded && isInclusions
 								? 'auto'
-								: `calc(${height}px + (${height}px - (100% - 20px)) * 20)`,
+								: `calc(${
+                        }px + (${readMoreHeightCalc}px - (100% - 20px)) * 20)`,
 					}}
 				>
 					{isInclusions ? (
@@ -103,7 +113,9 @@ const ReadMoreBox = ({ height, className, children, isInclusions }) => {
 							{isExpanded ? <ChevronUpSvg /> : <ChevronDownSvg />}
 						</MoreInclusionsSection>
 					) : (
-						<span>{strings.PPRM_READ_MORE}</span>
+						<span className={'expanded-read-more-text-content'}>
+							{strings.PPRM_READ_MORE}
+						</span>
 					)}
 				</div>
 			) : null}

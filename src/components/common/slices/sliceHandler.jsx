@@ -44,7 +44,13 @@ const getSlice = (slice, props = {}) => {
 				/>
 			);
 		case 'accordion_row':
-			return <AccordionSection body={items} heading={primary.heading} />;
+			return (
+				<AccordionSection
+					useSchema={props?.wrapInFAQSchema}
+					body={items}
+					heading={primary.heading}
+				/>
+			);
 		case 'faq_row':
 			return <FaqRow items={items} heading={primary.heading} />;
 		default:

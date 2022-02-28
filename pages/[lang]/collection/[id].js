@@ -11,10 +11,9 @@ import {
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 	isAmpUrl,
-	getLowerCaseLangCodes
+	getLowerCaseLangCodes,
 } from 'Utils/urlUtils';
-import { PrismicClient } from 'config/prismic-config';
-import { groupSlices } from 'Utils/prismicUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { trackPageView } from 'Utils/analytics';
 import { renderError } from 'Server/errors';
 import {
@@ -39,7 +38,6 @@ import {
 	fetchCollectionsInfoByCityCode,
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
-import { collectionsStore } from 'Reducers/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
@@ -48,8 +46,6 @@ import {
 	COLLECTION_TYPE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
-	PRISMIC_CUSTOM_TYPES,
-	PRISMIC_LANG_MAP,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 
@@ -200,7 +196,9 @@ CollectionsPage.getInitialProps = async ({
 		noIndex,
 		supportedLanguages: unFormattedSupportedLanguages,
 	} = collectionInfo;
-	const supportedLanguages = getLowerCaseLangCodes(unFormattedSupportedLanguages);
+	const supportedLanguages = getLowerCaseLangCodes(
+		unFormattedSupportedLanguages,
+	);
 	const overrideNoIndexForOldQueryParams =
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
@@ -228,48 +226,11 @@ CollectionsPage.getInitialProps = async ({
 	);
 	const {
 		slices,
-		categoryHeadingOverride,
-		categorySubtextOverride,
+		entityHeadingOverride,
+		entitySubtextOverride,
 		lfcSuffixOverride,
-	} =
-		(await PrismicClient(req)
-			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
-				lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
-			})
-			.then(async prismicDoc => {
-				if (!prismicDoc) return;
-				const { data: categoryBody } = prismicDoc;
-				if (categoryBody && categoryBody.content_framework.id) {
-					const {
-						meta_description_override: metaDescriptionOverride,
-						meta_title_override: metaTitleOverride,
-						category_heading_override: categoryHeadingOverride,
-						category_subtext_override: categorySubtextOverride,
-						lfc_suffix_override: lfcSuffixOverride,
-					} = categoryBody;
-					const contentFramework = await PrismicClient(req).getByID(
-						categoryBody.content_framework.id,
-					);
-					let slices;
-					if (contentFramework) {
-						const {
-							data: { body: cfBody },
-						} = contentFramework;
-						slices = groupSlices(cfBody);
-					}
-					return {
-						slices,
-						metaDescriptionOverride,
-						metaTitleOverride,
-						categoryHeadingOverride,
-						categorySubtextOverride,
-						lfcSuffixOverride,
-					};
-				}
-			})
-			.catch(() => {
-				return {};
-			})) || {};
+		wrapInFAQSchema,
+	} = await getPrismicSlicesForEntity({ id: `c-${id}`, lang, req });
 	return {
 		id,
 		location,
@@ -279,11 +240,12 @@ CollectionsPage.getInitialProps = async ({
 		paginationParams,
 		collectionInfo,
 		isAmp,
-		prismicCategoryContent: {
+		prismicLongFormContent: {
 			slices,
-			categoryHeadingOverride,
-			categorySubtextOverride,
+			entityHeadingOverride,
+			entitySubtextOverride,
 			lfcSuffixOverride,
+			wrapInFAQSchema,
 		},
 		helmetFunctions: {
 			title,
