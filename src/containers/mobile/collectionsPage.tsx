@@ -130,7 +130,6 @@ const ExploreSectionContainer = styled.div`
 	margin: 0 2.4em;
 	display: flex;
 	flex-direction: column;
-	width: 100%;
 
 	&.explore-collections {
 		margin: 3.2em 2.4em 0 2.4em;
@@ -164,7 +163,6 @@ const SpaceBlock = styled.div`
 `;
 
 const BreadCrumbContainer = styled.div`
-	width: 100%;
 	margin: 1.2rem 2.4rem 3.2rem;
 `;
 

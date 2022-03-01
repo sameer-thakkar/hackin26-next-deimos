@@ -236,7 +236,6 @@ const CollectionsPage = ({
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
-
 	return (
 		<>
 			<Head>
@@ -299,7 +298,7 @@ const CollectionsPage = ({
 						/>
 					</Conditional>
 					<Conditional
-						if={carousalSections && carousalSections.length <= 4}
+						if={carousalSections && carousalSections.length < 4}
 					>
 						<BigSpaceBlock />
 					</Conditional>
