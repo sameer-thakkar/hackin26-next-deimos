@@ -64,7 +64,7 @@ export const storeDateSelection = (id, date) => {
 		'Tour Group ID': id,
 		Date: date,
 	});
-	lscache.setBucket(id);
+	lscache.setBucket(String(id));
 	lscache.flushExpired();
 	lscache.set(LSCACHE_PARAM.DATE, date, BOOKING_SELECTION_LSCACHE_EXPIRY);
 };
@@ -72,7 +72,7 @@ export const storeDateSelection = (id, date) => {
 export const readDateSelection = id => {
 	if (!lscache) return null;
 
-	lscache.setBucket(id);
+	lscache.setBucket(String(id));
 	const date = lscache.get(LSCACHE_PARAM.DATE);
 
 	const hasExpired = checkIfExpired(id, LSCACHE_PARAM.DATE);
@@ -101,7 +101,7 @@ export const storeTimeSelection = (id, time) => {
 		'Tour Group ID': id,
 		Time: time,
 	});
-	lscache.setBucket(id);
+	lscache.setBucket(String(id));
 	lscache.flushExpired();
 	lscache.set(LSCACHE_PARAM.TIME, time, BOOKING_SELECTION_LSCACHE_EXPIRY);
 };
@@ -109,7 +109,7 @@ export const storeTimeSelection = (id, time) => {
 export const readTimeSelection = id => {
 	if (!lscache) return null;
 
-	lscache.setBucket(id);
+	lscache.setBucket(String(id));
 	lscache.flushExpired();
 	const time = lscache.get(LSCACHE_PARAM.TIME);
 	if (time) {
@@ -197,6 +197,6 @@ const checkIfExpired = (bucket, key) => {
 };
 
 export const removeFromCache = (bucket, key) => {
-	lscache.setBucket(bucket);
+	lscache.setBucket(String(bucket));
 	lscache.remove(key);
 };
