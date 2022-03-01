@@ -1,6 +1,7 @@
 // @ts-nocheck
 /* Node Dependencies */
 import React from 'react';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -23,6 +24,7 @@ import Image from 'Components/common/image';
 import PriceBlock from 'Components/common/priceBlock';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import L1Booster from 'Components/common/l1Booster';
 
 /* Constants */
@@ -101,10 +103,10 @@ const ProductContentSection = styled.div`
 const ProductName = styled.div`
 	margin-bottom: 0.8em;
 	.product-name {
-		width: 85%;
+		margin-bottom: 8px;
+		width: 95%;
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		margin-bottom: 1em;
 	}
 `;
 
@@ -250,9 +252,16 @@ const PinnedCardComponent = (props: Props) => {
 				/>
 			</ProductImage>
 			<ProductContentSection>
-				<ProductName>
-					<LSpan className={'product-name'}>{name}</LSpan>
-				</ProductName>
+				<Link prefetch={false} href={productUrl} passHref>
+					<ProductName
+						as={'a'}
+						target='_blank'
+						rel='noopener noreferrer'
+						onClick={handleClick}
+					>
+						<LH3 className={'product-name'}>{name}</LH3>
+					</ProductName>
+				</Link>
 				<ProductRatingContainer
 					className='product-review-wrapper pinned-cards-rating-container'
 					{...(constructStructuralData && {

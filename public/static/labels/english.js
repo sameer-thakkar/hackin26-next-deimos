@@ -1820,7 +1820,7 @@ export const EN = {
 	PAGE_NO_META: ' (Page {0})',
 
 	BANNER_CITY: {
-		HEADING: "{0}'s best experiences are waiting for you.",
+		HEADING: 'Best things to do in {0}',
 		SUB_HEADING:
 			'Find the best {0} has to offer curated by experts. Get last-minute discounts, instant tickets, cashback and so much more.',
 	},
