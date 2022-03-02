@@ -170,7 +170,6 @@ const PinnedCardComponent = (props: Props) => {
 		averageRating,
 		reviewCount,
 		productURL,
-		descriptors,
 		listingAvailability,
 		cancellationPolicy,
 	} = productCardInfo;
@@ -203,11 +202,6 @@ const PinnedCardComponent = (props: Props) => {
 			productCard: productCardInfo,
 			paramLang: lang,
 		});
-	const hasInstantConfirmation =
-		getDescriptorByType({
-			descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
-			descriptors,
-		}) || false;
 	const cashback = getProductCashback(productCardInfo);
 	const descriptorsList = getDescriptorList(productCardInfo)
 		?.filter(x => x)
@@ -342,20 +336,18 @@ const PinnedCardComponent = (props: Props) => {
 			<ProductDescriptorsSection>
 				<Divider />
 				<ProductDescriptorsContent>
-					<Conditional if={hasInstantConfirmation}>
-						{descriptorsList.map(item => {
-							const { icon, label } = item;
-							const DescriptorSVG = descriptorSvg[icon];
-							return (
-								<Descriptor key={label}>
-									<DescriptorSVG />
-									<LSpan className={'descriptor-name'}>
-										{label}
-									</LSpan>
-								</Descriptor>
-							);
-						})}
-					</Conditional>
+					{descriptorsList.map(item => {
+						const { icon, label } = item;
+						const DescriptorSVG = descriptorSvg[icon];
+						return (
+							<Descriptor key={label}>
+								<DescriptorSVG />
+								<LSpan className={'descriptor-name'}>
+									{label}
+								</LSpan>
+							</Descriptor>
+						);
+					})}
 				</ProductDescriptorsContent>
 			</ProductDescriptorsSection>
 		</PinnedCardWrapper>
