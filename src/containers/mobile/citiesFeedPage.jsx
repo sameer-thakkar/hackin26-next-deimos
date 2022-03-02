@@ -60,7 +60,7 @@ const LongFormContent = dynamic(() =>
 
 /* Constants */
 import {
-	BANNER_IMAGE_URLS_MOBILE,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
@@ -350,7 +350,7 @@ class CitiesPageElements extends React.Component {
 }
 
 const getBanners = (state, params) => {
-	const placeHolderBanners = BANNER_IMAGE_URLS_MOBILE.map(url => ({
+	const placeHolderBanners = BANNER_IMAGE_URLS_CITY_PAGE_MOBILE.map(url => ({
 		imageUrl: url,
 		redirectUrl: '',
 		imageHtml: '',

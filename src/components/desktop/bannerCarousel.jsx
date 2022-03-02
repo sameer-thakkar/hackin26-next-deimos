@@ -14,6 +14,7 @@ import {
 	PAGE_TYPE,
 	BANNER_HOMEPAGE,
 	BANNER_IMAGE_URLS,
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 } from 'Constants/constants';
 import { debounce } from 'Utils/gen';
 
@@ -190,19 +191,26 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 	);
 };
 
-const placeHolderBanners = BANNER_IMAGE_URLS.map(url => ({
-	imageUrl: url,
-	redirectUrl: '',
-	imageHtml: '',
-}));
+const placeHolderBanners = currentPage =>
+	(currentPage === PAGE_TYPE.CITY
+		? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP
+		: BANNER_IMAGE_URLS
+	).map(url => ({
+		imageUrl: url,
+		redirectUrl: '',
+		imageHtml: '',
+	}));
 
-const getBanners = (state, params) =>
-	getBannersfromStateUtils(state, params, placeHolderBanners);
+const getBanners = (state, params, currentPage) =>
+	getBannersfromStateUtils(state, params, placeHolderBanners(currentPage));
 
-const mapStateToProps = (state, ownProps) => ({
-	banners: getBanners(state, ownProps.bannerParams),
-	currentPage: getCurrentPage(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const currentPage = getCurrentPage(state);
+	return {
+		banners: getBanners(state, ownProps.bannerParams, currentPage),
+		currentPage,
+	};
+};
 
 const BannerCarousel = connect(mapStateToProps)(BannerCarouselElements);
 
