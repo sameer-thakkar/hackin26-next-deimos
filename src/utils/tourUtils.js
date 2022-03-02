@@ -91,7 +91,7 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 				filteredInventoryByTime.forEach(inv => {
 					const variantId = String(inv?.tourId);
 					const tour = tourMap?.[variantId]?.[0];
-					const { tags } = tour;
+					const tags = tour?.tags;
 					if (!tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
 						availableVariants.push({
 							id: variantId,
