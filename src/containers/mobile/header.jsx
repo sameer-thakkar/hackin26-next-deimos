@@ -36,6 +36,7 @@ import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	checkIfClassNameExistsInList,
+	checkIfErrorPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
@@ -467,9 +468,7 @@ class HeaderElements extends React.Component {
 			languageMap
 				.find(({ code }) => code === languageCode)
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
-		const isErrorPage = [PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(
-			currentPage,
-		);
+		const isErrorPage = checkIfErrorPage(currentPage);
 
 		return (
 			<MobileHeader

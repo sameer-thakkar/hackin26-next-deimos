@@ -116,7 +116,7 @@ ReviewsPageElements.getInitialProps = async ({
 		params: query,
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),
-			canonicalUrl: getCanonicalUrl({ store, params: query }),
+			removeCanonical: true,
 			metaDescription: getMetaDescription({ store, params: query }),
 			isNoIndex: isNoIndex({ store, params: query }),
 			scripts: getMetaScript({ store, params: query }),

@@ -68,6 +68,7 @@ HomePage.getInitialProps = async ({
 	localizedStrings,
 }) => {
 	const { lang } = query;
+	const [path] = asPath?.split('?') || [];
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const isBot = isBotfromStateUtils(state);
@@ -133,7 +134,7 @@ HomePage.getInitialProps = async ({
 	return {
 		helmetFunctions: {
 			title: getTitle({ lang }),
-			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, path),
 			metaDescription: getMetaDescription({ lang }),
 			metaTags: getMetaTags(),
 			currentUrl,

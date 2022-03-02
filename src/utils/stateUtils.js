@@ -237,6 +237,9 @@ export const getOrderDetails = (state, itineraryId) =>
 
 export const getErrorInfo = state => state?.serverStatus?.pageStatus?.info;
 
+export const getServerPageStatusCode = state =>
+	state?.serverStatus?.pageStatus?.statusCode;
+
 export const getAPIServerError = state => state?.serverStatus?.APIStatus;
 
 export const getAllCollectionIds = state => {

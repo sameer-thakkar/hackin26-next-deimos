@@ -1,5 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
+import { useDispatch } from 'react-redux';
+import Head from 'next/head';
 
 /* Components/Containers */
 import MobileNotFound from 'Containers/mobile/notFound';
@@ -23,6 +25,11 @@ import { PAGE_TYPE } from 'Constants/constants';
 const Error = props => {
 	const { statusCode } = props;
 	const [searchBarDropdownStatus, setSearchStatus] = React.useState(null);
+	const dispatch = useDispatch();
+
+	React.useEffect(() => {
+		dispatch(changePage(PAGE_TYPE.ERROR));
+	}, []);
 
 	const handleSearchBarDropdown = val => {
 		trackEvent({
@@ -48,7 +55,14 @@ const Error = props => {
 		) : (
 			<MobileError {...props} />
 		);
-	return PlatformUtils.isDesktop() ? desktopError : mobileError;
+	return (
+		<>
+			<Head>
+				<link rel='amphtml' />
+			</Head>
+			{PlatformUtils.isDesktop() ? desktopError : mobileError};
+		</>
+	);
 };
 
 Error.getInitialProps = async ({

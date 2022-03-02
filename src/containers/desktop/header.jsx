@@ -72,6 +72,7 @@ import {
 import { showCategories } from 'Utils/categoryUtils';
 import {
 	checkIfClassNameExistsInList,
+	checkIfErrorPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
@@ -841,9 +842,7 @@ class HeaderElements extends React.Component {
 				?.displayName || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
-		const isErrorPage = [PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(
-			currentPage,
-		);
+		const isErrorPage = checkIfErrorPage(currentPage);
 
 		return (
 			<HeaderWrapperStyled

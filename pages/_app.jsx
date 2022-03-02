@@ -50,6 +50,7 @@ import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
+	isErrorStatusCode,
 } from 'Utils/gen';
 import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
 import {
@@ -114,6 +115,7 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+import { changePage } from 'Actions/page';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -818,6 +820,9 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 
 	const url = req ? req.url : window?.location.href;
 	await store.dispatch(setServerPageStatus(url, pageStatusCode));
+	if (isErrorStatusCode(pageStatusCode)) {
+		store.dispatch(changePage(PAGE_TYPE.ERROR));
+	}
 
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;

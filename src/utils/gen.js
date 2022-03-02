@@ -398,6 +398,12 @@ export function debounce(func, wait, immediate) {
 export const isWhatsAppUser = userCountryCode =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
 
+
+export const isErrorStatusCode = statusCode => /[45][\d]{2}/.test(statusCode);
+
+export const checkIfErrorPage = pageType =>
+	[PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(pageType);
+
 export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
 	const containerCurrentYPos = parseInt(
 		elementRef.getBoundingClientRect().top,
@@ -416,3 +422,4 @@ export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
 			behavior: 'smooth',
 		});
 };
+
