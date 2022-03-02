@@ -284,7 +284,7 @@ export const BANNER_IMAGE_URLS = [
 ];
 
 export const BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP = [
-	'https://cdn-imgix-open.headout.com/banners/non-city-specific/desktop/headout-default-banner-desktop.png',
+	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop-1.png',
 ];
 
 export const BANNER_IMAGE_URLS_MOBILE = [
@@ -292,7 +292,7 @@ export const BANNER_IMAGE_URLS_MOBILE = [
 ];
 
 export const BANNER_IMAGE_URLS_CITY_PAGE_MOBILE = [
-	'https://cdn-imgix-open.headout.com/banners/non-city-specific/apps/headout-default-banner-mobile.png',
+	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile-1.png',
 ];
 
 export const ACTIVITY_TYPES = {
