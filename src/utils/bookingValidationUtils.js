@@ -52,10 +52,7 @@ export const checkPhoneNumberValidity = field => {
 		return true;
 	}
 
-	if (value && parsePhoneNumberFromString(String(value))) {
-		return parsePhoneNumberFromString(String(value)).isValid();
-	}
-	return true;
+	return value && parsePhoneNumberFromString(String(value))?.isValid();
 };
 
 /**
