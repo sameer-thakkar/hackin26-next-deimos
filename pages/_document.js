@@ -26,7 +26,7 @@ import { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
-import desktopCss from '!raw-loader!../public//static/css/desktopStyles.css';
+import desktopCss from '!raw-loader!../public/static/css/desktopStyles.css';
 import mobileCss from '!raw-loader!../public/static/css/mobileStyles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 import {

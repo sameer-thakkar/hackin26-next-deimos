@@ -48,14 +48,17 @@ const CollectionCardsSection = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 0 auto 9.6em auto;
+	margin: 3.2em auto 9.6em auto;
 	display: flex;
 	flex-wrap: wrap;
+	gap: 3.2em 2.4em;
+	justify-content: space-between;
+	&:after {
+		content: '';
+		flex: auto;
+	}
 	.collection-card {
-		margin: 3.2em 2.4em 0 0;
-		&:nth-child(6n) {
-			margin: 3.2em 0 0 0;
-		}
+		margin: 0;
 	}
 `;
 
