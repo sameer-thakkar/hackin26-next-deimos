@@ -184,7 +184,7 @@ const TimeListDropdown = styled.div`
 				width: 100%;
 				height: unset;
 				padding: 0;
-				display: flex;
+				display: flex !important;
 				align-items: center;
 				border-bottom: 1px solid ${colors.GREY.E2};
 				border-left: 0.4em solid ${colors.WHITE};

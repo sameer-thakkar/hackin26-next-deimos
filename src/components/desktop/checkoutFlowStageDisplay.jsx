@@ -82,7 +82,8 @@ const CheckoutFlowStageDisplay = ({
 	};
 
 	const referrer = location?.host?.includes('book.')
-		? document?.referrer
+		? document?.referrer ||
+		  `https://${location?.host?.replace('book.', 'www.')}`
 		: null;
 	let productLink = referrer || urlSlugs?.[getApiString(lang)];
 	let experienceName = truncateToWord(productName, 34);

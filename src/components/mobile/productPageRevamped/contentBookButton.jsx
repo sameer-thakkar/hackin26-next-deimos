@@ -117,16 +117,10 @@ class ContentBookButtonElements extends React.Component {
 	getCtaText = () => {
 		const { product, selectedVariantId } = this.props;
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
-		const isProductAvailable = this.isProductAvailable();
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
-		const isCombo = hasComboVariants(product);
+
 		switch (true) {
 			case isMultiVariantCombo && !selectedVariantId:
 				return strings.SELECT_TICKET;
-			case isDiscountedFuturesAvailable && !isProductAvailable:
-				return strings.DISCOUNTED_FUTURE.CTA_TEXT;
-			case isCombo:
-				return strings.CBB_CTA;
 			default:
 				return strings.CBB_CHECK_AVAIL;
 		}
