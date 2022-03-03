@@ -47,10 +47,10 @@ export const CalendarNewSvg = () => (
 		fill='none'
 		viewBox='0 0 16 16'
 	>
-		<path fill='url(#pattern0)' d='M15.05 15.948v-15h-15v15h15z'></path>
+		<path fill='url(#calendar)' d='M15.05 15.948v-15h-15v15h15z'></path>
 		<defs>
 			<pattern
-				id='pattern0'
+				id='calendar'
 				width='1'
 				height='1'
 				patternContentUnits='objectBoundingBox'

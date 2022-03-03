@@ -461,7 +461,9 @@ const RegularCalendar = ({
 
 		if (selectedDate) {
 			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
-			let currMonthIndex = months.indexOf(currSelectedMonth);
+			const selectedDateMonthIndex = months.indexOf(currSelectedMonth);
+			let currMonthIndex =
+				selectedDateMonthIndex >= 0 ? selectedDateMonthIndex : 0;
 			let nextMonthIndex =
 				currMonthIndex >= months.length - 1 ? null : currMonthIndex + 1;
 			//If users selects last month, show nextMonth as currentMonth

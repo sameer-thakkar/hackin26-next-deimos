@@ -288,9 +288,10 @@ const SevenDaysCalendar = ({
 
 		// If a date is already selected and we have extended calendar
 		if (selectedDate && length > MAX_MONTHS_AT_A_TIME) {
-			const currMonthIndex = months.indexOf(
-				formatInMonthTitleFormat(selectedDate),
-			);
+			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
+			const selectedDateMonthIndex = months.indexOf(currSelectedMonth);
+			let currMonthIndex =
+				selectedDateMonthIndex >= 0 ? selectedDateMonthIndex : 0;
 			const firstIndex =
 				parseInt(currMonthIndex / MAX_MONTHS_IN_A_COL) *
 				MAX_MONTHS_IN_A_COL;
