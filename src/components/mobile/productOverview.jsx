@@ -10,7 +10,7 @@ import ProductPriceSection from './productPriceSection';
 import { PeopleWatchingSvg } from 'Assets/svg/boosters';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
-const ProductOverview = ({ product, cookies }) => {
+const ProductOverview = ({ product }) => {
 	const {
 		reviewsDetails,
 		name,
@@ -77,7 +77,7 @@ const ProductOverview = ({ product, cookies }) => {
 					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
 				</p>
 			) : null}
-			<ProductPageDescriptors product={product} cookies={cookies} />
+			<ProductPageDescriptors product={product} />
 		</div>
 	);
 };

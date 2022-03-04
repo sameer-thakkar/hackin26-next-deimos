@@ -14,6 +14,8 @@ import {
 	SUFFIX_PRODUCT_NAME,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
+	DESCRIPTORS_RANKING_LOGIC,
+	MAX_DESCRIPTORS_DISPLAYED,
 } from 'Constants/constants';
 /* Constants */
 import { EN } from 'Static/labels/english';
@@ -29,7 +31,6 @@ import { getFlexiTours, isComboVariant, isSeatmap } from './bookingFlowUtils';
 import { getPriceProfile } from './bookingUtils';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
-import { isAffiliate } from './conciergeUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -661,7 +662,7 @@ export const getPaxDetails = ({ booking, pricing }) => {
 };
 
 export const getStructuredFilters = filters => {
-	const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
+	const { POPULARITY, PRICE } = SORT_TYPE;
 	const { ASC } = SORT_ORDER;
 	if (filters?.['sort-type']) {
 		const sortOrder = filters?.['sort-order'];
@@ -957,11 +958,17 @@ export const getDescriptorObject = descriptor => {
 	return DESCRIPTOR_MAP[descriptor];
 };
 
-export const getDescriptorList = (product, cookies) => {
-	const { flexiDate, minDuration, maxDuration, descriptors } = product;
-	const cashbackText = !isAffiliate(cookies)
-		? getCashbackString(product)
-		: null;
+export const rankDescriptorList = descriptorList => {
+	const rankedDescriptorList = descriptorList.sort(
+		(a, b) =>
+			DESCRIPTORS_RANKING_LOGIC.indexOf(a?.icon) -
+			DESCRIPTORS_RANKING_LOGIC.indexOf(b?.icon),
+	);
+	return rankedDescriptorList;
+};
+
+export const getDescriptorList = product => {
+	const { minDuration, maxDuration, descriptors } = product;
 	let durationText;
 	if (!minDuration || !maxDuration) {
 		durationText = strings.PPD_FLEXI_HOURS;
@@ -974,15 +981,9 @@ export const getDescriptorList = (product, cookies) => {
 			durationText = `${durationMin} - ${durationMax}`;
 		}
 	}
-	const flexiDateDescriptor = flexiDate
-		? { icon: 'flexidate', label: strings.PPD_FLEXI_DATE }
-		: null;
-	const cashbackDescriptor = cashbackText
-		? { icon: 'wallet', label: cashbackText }
-		: null;
-	const descriptorList = descriptors
-		.map(descriptor => getDescriptorObject(descriptor?.code))
-		.concat([flexiDateDescriptor, cashbackDescriptor]);
+	const descriptorList = descriptors.map(descriptor =>
+		getDescriptorObject(descriptor?.code),
+	);
 	if (
 		descriptorList.filter(x => x).length > 0 &&
 		!hasComboVariants(product)
@@ -990,8 +991,8 @@ export const getDescriptorList = (product, cookies) => {
 		const DurationDescriptor = { icon: 'clock', label: durationText };
 		descriptorList.push(DurationDescriptor);
 	}
-
-	return descriptorList;
+	const rankedDescriptorList = rankDescriptorList(descriptorList);
+	return rankedDescriptorList.slice(0, MAX_DESCRIPTORS_DISPLAYED);
 };
 
 export const getProductCashback = product => {

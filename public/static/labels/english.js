@@ -118,19 +118,19 @@ export const EN = {
 	RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
-	MOBILE_TICKET: 'Mobile Ticket',
+	PPD_MOBILE_TICKET: 'Mobile Ticket',
 	PPD_HOTEL_PICKUP: 'Hotel Pickup',
 	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
-	PPD_SKIP_LINE: 'Skip the Line and Save Time',
+	PPD_SKIP_LINE: 'Skip the Line',
 	PPD_FLEXI_DATE: 'Flexible Dates',
 	PPD_FLEXI_HOURS: 'Flexible Hours',
 	PPD_FREE_CANCEL: 'Free Cancellation',
-	GET_CASHBACK: 'Get {0} Cashback',
-	PPD_SUITABLE_FOR_FAMILY: 'Suitable for Family',
-	PPD_SUITABLE_FOR_KIDS: 'Suitable for Kids',
-	PPD_SUITABLE_FOR_COUPLE: 'Suitable for Couples',
-	PPD_SUITABLE_FOR_ANYONE: 'Suitable for Anyone',
-	PPD_GROUP_SIZE: 'Group Size {0}',
+	PPD_DURATION: 'Duration: {0}',
+	PPD_AUDIO_GUIDE: 'Audio Guide',
+	PPD_GUIDED_TOUR: 'Guided Tour',
+	PPD_RETURN_TRANSFERS: 'Return Transfers',
+	PPD_MEALS_INCLUDED: 'Meals Included',
+	PPD_VALIDITY: 'Extended Validity',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',

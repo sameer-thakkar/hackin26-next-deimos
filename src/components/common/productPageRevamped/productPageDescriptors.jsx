@@ -31,8 +31,8 @@ const DescriptorsWrapper = styled.div`
 	}
 `;
 
-const ProductPageDescriptors = ({ product, cookies }) => {
-	const descriptors = getDescriptorList(product, cookies).filter(x => x);
+const ProductPageDescriptors = ({ product }) => {
+	const descriptors = getDescriptorList(product).filter(x => x);
 
 	const descriptorsLength = descriptors.length;
 	return (

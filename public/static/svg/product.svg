@@ -40,7 +40,7 @@
 		<path d="M16.7 8.8L15.8 8.8C15.7 7.5 15.3 6.4 14.3 5.5 13.4 4.6 12.2 4.1 10.9 4.1L10.9 3.2C13.9 3.1 16.8 5.5 16.7 8.8" />
 		<path d="M12.6 8.8C12.5 7.8 11.9 7.3 10.9 7.2L10.9 6.3C12.2 6.2 13.6 7.4 13.5 8.8L12.6 8.8Z" />
 	</symbol>
-	<symbol id='circle-cancel' viewBox="0 0 38 42">
+	<symbol id='cancel' viewBox="0 0 38 42">
 		<g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
 			<g id="freeCancellation-5.16.35-PM" transform="translate(-1.000000, 1.000000)">
 				<rect id="Rectangle-5" x="0" y="0" width="40" height="40"></rect>

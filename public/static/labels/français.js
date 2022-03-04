@@ -122,19 +122,19 @@ export const FR = {
 	RATINGS: { singular: 'Note', plural: 'Notes' },
 
 	// productPageDescriptors.jsx, PPD
-	MOBILE_TICKET: 'Billet électronique',
+	PPD_MOBILE_TICKET: 'Billet mobiles',
 	PPD_HOTEL_PICKUP: "Départ depuis l'hôtel",
 	PPD_INSTANT_CONFIRMATION: 'Confirmation immédiate',
-	PPD_SKIP_LINE: "Coupez la file d'attente et gagnez du temps",
+	PPD_SKIP_LINE: 'Coupe-file',
 	PPD_FLEXI_DATE: 'Dates flexibles',
 	PPD_FLEXI_HOURS: 'Horaires flexibles',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
-	GET_CASHBACK: 'Recevez {0} de cashback',
-	PPD_SUITABLE_FOR_FAMILY: 'Pour les familles',
-	PPD_SUITABLE_FOR_KIDS: 'Pour les enfants',
-	PPD_SUITABLE_FOR_COUPLE: 'Pour les couples',
-	PPD_SUITABLE_FOR_ANYONE: 'Pour tout le monde',
-	PPD_GROUP_SIZE: 'Groupe de {0} personnes',
+	PPD_DURATION: 'Durée : {0}',
+	PPD_AUDIO_GUIDE: 'Audioguide',
+	PPD_GUIDED_TOUR: 'Visite guidée',
+	PPD_RETURN_TRANSFERS: 'Navettes aller-retour',
+	PPD_MEALS_INCLUDED: 'Repas inclus',
+	PPD_VALIDITY: 'Validité prolongée',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Points forts',

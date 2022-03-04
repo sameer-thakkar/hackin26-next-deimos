@@ -1195,7 +1195,7 @@ export const HEADOUT_DOMAIN = 'www.headout.com';
 
 export const getDescriptorsMap = () => ({
 	FREE_CANCELLATION: {
-		icon: 'circle-cancel',
+		icon: 'cancel',
 		label: strings.PPD_FREE_CANCEL,
 	},
 	HOTEL_PICKUP: { icon: 'taxi', label: strings.PPD_HOTEL_PICKUP },
@@ -1203,24 +1203,24 @@ export const getDescriptorsMap = () => ({
 		icon: 'instant',
 		label: strings.PPD_INSTANT_CONFIRMATION,
 	},
-	MOBILE_TICKET: { icon: 'mobile', label: strings.MOBILE_TICKET },
+	MOBILE_TICKET: { icon: 'mobile', label: strings.PPD_MOBILE_TICKET },
 	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
-	GROUP_SIZE: { icon: 'group', label: strings.PPD_GROUP_SIZE },
-	SUITABLE_FOR_FAMILY: {
-		icon: 'suitable',
-		label: strings.PPD_SUITABLE_FOR_FAMILY,
+	AUDIO_GUIDE: {
+		icon: 'headphones',
+		label: strings.PPD_AUDIO_GUIDE,
 	},
-	SUITABLE_FOR_KIDS: {
-		icon: 'suitable',
-		label: strings.PPD_SUITABLE_FOR_KIDS,
+	GUIDED_TOUR: { icon: 'guide', label: strings.PPD_GUIDED_TOUR },
+	EXTENDED_VALIDITY: {
+		icon: 'validity',
+		label: strings.PPD_VALIDITY,
 	},
-	SUITABLE_FOR_COUPLE: {
-		icon: 'suitable',
-		label: strings.PPD_SUITABLE_FOR_COUPLE,
+	RETURN_TRANSFERS: {
+		icon: 'transfer',
+		label: strings.PPD_RETURN_TRANSFERS,
 	},
-	SUITABLE_FOR_ANYONE: {
-		icon: 'suitable',
-		label: strings.PPD_SUITABLE_FOR_ANYONE,
+	MEALS_INCLUDED: {
+		icon: 'food',
+		label: strings.PPD_MEALS_INCLUDED,
 	},
 });
 
@@ -1901,3 +1901,19 @@ export const THREE_DS_REDIRECT_TYPE = {
 export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
 
 export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
+
+export const DESCRIPTORS_RANKING_LOGIC = [
+	'mobile',
+	'instant',
+	'clock',
+	'headphones',
+	'cancel',
+	'skip',
+	'guide',
+	'transfer',
+	'taxi',
+	'food',
+	'validity',
+];
+
+export const MAX_DESCRIPTORS_DISPLAYED = 6;

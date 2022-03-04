@@ -117,19 +117,19 @@ export const DE = {
 	RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
 
 	// productPageDescriptors.jsx, PPD
-	MOBILE_TICKET: 'Digitales Ticket',
+	PPD_MOBILE_TICKET: 'Digitale Tickets',
 	PPD_HOTEL_PICKUP: 'Hotel-Abholung',
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
 	PPD_SKIP_LINE: 'Zeitsparender Schnelleinlass',
 	PPD_FLEXI_DATE: 'Flexible Termine',
 	PPD_FLEXI_HOURS: 'Flexible Zeiten',
 	PPD_FREE_CANCEL: 'Kostenfreie Stornierung',
-	GET_CASHBACK: '{0} Cashback sichern',
-	PPD_GROUP_SIZE: 'Gruppengröße {0}',
-	PPD_SUITABLE_FOR_FAMILY: 'Für Familien',
-	PPD_SUITABLE_FOR_KIDS: 'Für Kinder',
-	PPD_SUITABLE_FOR_COUPLE: 'Für Paare',
-	PPD_SUITABLE_FOR_ANYONE: 'Für jedermann',
+	PPD_DURATION: 'Dauer: {0}',
+	PPD_AUDIO_GUIDE: 'Audioguide',
+	PPD_GUIDED_TOUR: 'Geführte Tour',
+	PPD_RETURN_TRANSFERS: 'Hin- und Rücktransfer',
+	PPD_MEALS_INCLUDED: 'Inkl. Mahlzeit',
+	PPD_VALIDITY: 'Verlängerte Gültigkeit',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',

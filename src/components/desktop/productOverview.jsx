@@ -6,13 +6,7 @@ import ProductPageDescriptors from './productPageDescriptors';
 import { getApiString } from 'Utils/urlUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
-const ProductOverview = ({
-	product,
-	params,
-	disableTranslate,
-	cookies,
-	citiesMap,
-}) => {
+const ProductOverview = ({ product, params, disableTranslate, citiesMap }) => {
 	const {
 		collectionsFromRoot,
 		name,
@@ -47,7 +41,7 @@ const ProductOverview = ({
 					avgRating={averageRating}
 				/>
 			) : null}
-			<ProductPageDescriptors product={product} cookies={cookies} />
+			<ProductPageDescriptors product={product} />
 		</div>
 	);
 };
