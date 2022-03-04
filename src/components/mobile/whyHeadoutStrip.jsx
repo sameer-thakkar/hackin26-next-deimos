@@ -15,7 +15,10 @@ import {
 } from 'Assets/svg/trust';
 
 const WhyHeadoutContainer = styled.div`
-	margin: 0 2.4rem 4.8rem;
+	margin: 4.8rem 2.4rem;
+	.payment-section-wrapper + & {
+		margin: 0 2.4rem 4.8rem;
+	}
 
 	.title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

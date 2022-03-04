@@ -112,7 +112,9 @@ const SelectedVariantBar = ({ selectedVariantId, product, onClick }) => {
 					<span className='price-text'>{price}</span>
 				</Price>
 				<Button onClick={onClick}>
-					<LSpan className='button-text'>{strings.CBB_CTA}</LSpan>
+					<LSpan className='button-text'>
+						{strings.CBB_CHECK_AVAIL}
+					</LSpan>
 				</Button>
 			</BarContent>
 		</BarWrapper>
