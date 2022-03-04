@@ -44,6 +44,8 @@ const Paginator = styled.li`
 	${props => props.isActive && `opacity: 1;`}
 `;
 
+const Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
+
 const BannerCarouselSection = ({
 	onClick,
 	banners,
@@ -62,11 +64,13 @@ const BannerCarouselSection = ({
 		const bannerNode = bannerRef.current;
 		let xPos = xPosRef.current;
 		let yPos = yPosRef.current;
-		bannerNode?.addEventListener('touchstart', event => {
+
+		const touchStartCallback = event => {
 			xPos = event.touches[0].clientX;
 			yPos = event.touches[0].clientY;
-		});
-		bannerNode?.addEventListener('touchmove', event => {
+		};
+
+		const touchMoveCallback = event => {
 			let xCount = curIndex;
 			if (!xPos || !yPos) {
 				return;
@@ -77,6 +81,10 @@ const BannerCarouselSection = ({
 			const y = event.touches[0].clientY;
 			const xDiff = xPos - x;
 			const yDiff = yPos - y;
+
+			if (yDiff < Y_AXIS_SCROLL_MIN_THRESHOLD) {
+				event.preventDefault();
+			}
 
 			if (
 				xDiff > 0 &&
@@ -97,14 +105,22 @@ const BannerCarouselSection = ({
 			setIndex(xCount);
 
 			xPos = null;
-		});
+		};
+
+		bannerNode?.addEventListener('touchstart', touchStartCallback);
+		bannerNode?.addEventListener('touchmove', touchMoveCallback);
 		xPosRef.current = xPos;
 		yPosRef.current = yPos;
+
+		return () => {
+			bannerNode?.removeEventListener('touchstart', touchStartCallback);
+			bannerNode?.removeEventListener('touchmove', touchMoveCallback);
+		};
 	}, [curIndex]);
 
 	React.useEffect(() => {
 		if (banners.length > 1) {
-			swiper();
+			return swiper();
 		}
 	}, [banners.length, swiper]);
 
