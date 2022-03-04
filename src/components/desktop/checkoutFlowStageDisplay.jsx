@@ -44,6 +44,7 @@ const CheckoutFlowStageDisplay = ({
 	isCombo,
 	query,
 	booking,
+	host,
 }) => {
 	const { lang = 'en' } = query;
 
@@ -81,9 +82,8 @@ const CheckoutFlowStageDisplay = ({
 		});
 	};
 
-	const referrer = location?.host?.includes('book.')
-		? document?.referrer ||
-		  `https://${location?.host?.replace('book.', 'www.')}`
+	const referrer = host?.includes('book.')
+		? document?.referrer || `https://${host?.replace('book.', 'www.')}`
 		: null;
 	let productLink = referrer || urlSlugs?.[getApiString(lang)];
 	let experienceName = truncateToWord(productName, 34);
