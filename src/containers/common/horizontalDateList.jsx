@@ -103,7 +103,6 @@ const MoreDatesButtonWrapper = styled.div`
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 			text-decoration: underline;
-			width: min-content;
 			display: inline-block;
 		}
 	}

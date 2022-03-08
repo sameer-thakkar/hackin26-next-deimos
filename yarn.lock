@@ -1722,9 +1722,9 @@
   dependencies:
     "@hapi/hoek" "^8.3.0"
 
-"@headout/aer@headout/aer#56707ba8ec1016cabfc60dd8954cd10118f0d4d7":
+"@headout/aer@headout/aer#51c457ecd64ffa767d572959250648018891e35b":
   version "0.1.6"
-  resolved "git+ssh://git@github.com/headout/aer.git#56707ba8ec1016cabfc60dd8954cd10118f0d4d7"
+  resolved "git+ssh://git@github.com/headout/aer.git#51c457ecd64ffa767d572959250648018891e35b"
   dependencies:
     classnames "^2.3.1"
     husky-run "^0.0.0"
