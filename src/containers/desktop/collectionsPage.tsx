@@ -4,7 +4,6 @@ import React from 'react';
 import styled from 'styled-components';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
-import classNames from 'classnames';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import { useAmp } from 'next/amp';
@@ -20,7 +19,6 @@ import ComparisonTable from 'Containers/desktop/comparisonTable';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import withCookies from 'HOC/withCookies';
-import ProductCardGrid from 'Components/common/productCardGrid';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
@@ -52,8 +50,6 @@ import { changeCity } from 'Actions/city';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
-	NEXT_NEW_PRODUCTS_PAGINATION,
-	QUERY_PARAM,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -144,12 +140,6 @@ const SectionContainer = styled.div`
 		margin: 0 auto 4.8em auto;
 	}
 `;
-
-const SpaceBlock = styled.div`
-	width: 100%;
-	height: 1.6em;
-`;
-
 const BigSpaceBlock = styled.div`
 	width: 100%;
 	height: 4em;
@@ -169,7 +159,6 @@ const CollectionsPage = ({
 	prismicLongFormContent,
 	citiesMap,
 	paginationParams,
-	onFetchCollectionsInfoById,
 	productListInfo,
 	helmetFunctions,
 	onMountDispatch,
@@ -201,13 +190,10 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, productIds } = getProductListDetails(
+		productListInfo,
+		pageSortingParams,
+	);
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
@@ -218,21 +204,6 @@ const CollectionsPage = ({
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
-	const SectionContainerClass = classNames({
-		'section-spacer': totalItems || isLoading,
-	});
-	const inferredPageNo = React.useMemo(() => {
-		try {
-			const queryObject = new URLSearchParams(pageSortingParams);
-			const pageNo =
-				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
-				NEXT_NEW_PRODUCTS_PAGINATION;
-			return pageNo ? pageNo : null;
-		} catch (e) {
-			return null;
-		}
-	}, [pageSortingParams]);
-
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
@@ -247,11 +218,7 @@ const CollectionsPage = ({
 				)}
 			</Head>
 			<CollectionWrapper>
-				<HelmetUtilities
-					{...helmetFunctions}
-					pageSortingParams={pageSortingParams}
-					pageNo={inferredPageNo}
-				/>
+				<HelmetUtilities {...helmetFunctions} />
 				<Conditional if={!subtext}>
 					<HeadingSection>
 						<LH1 className={'collection-name'}>
@@ -325,35 +292,6 @@ const CollectionsPage = ({
 						}
 						return null;
 					})}
-				</SectionContainer>
-				<SectionContainer className={SectionContainerClass}>
-					<Conditional if={totalItems || isLoading}>
-						<>
-							<FeedSectionHeader
-								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<SpaceBlock />
-						</>
-					</Conditional>
-					<ProductCardGrid
-						isCollectionGrid
-						collectionId={id}
-						listNameInAnalytics={displayName}
-						location={location}
-						productIds={productIds}
-						pageSortingParams={pageSortingParams}
-						nextOffset={nextOffset}
-						isLoading={isLoading}
-						nextPageUrl={nextPageUrl}
-						showCityName={false}
-						cityCode={cityCode}
-						showShowMore={!!nextOffset}
-						showMoreClickCallback={onFetchCollectionsInfoById}
-						setPageSortingParams={setPageSortingParams}
-						totalItems={totalItems}
-					/>
 				</SectionContainer>
 				<Conditional
 					if={

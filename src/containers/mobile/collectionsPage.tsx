@@ -13,7 +13,6 @@ import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
-import ProductCardGrid from 'Components/common/productCardGrid';
 import ProductCardGridMobile from 'Components/mobile/productCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
@@ -36,7 +35,6 @@ import {
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
-import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 
@@ -44,11 +42,7 @@ import { storeLastVisitedCollection } from 'Utils/analytics';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import {
-	COLLECTION_PAGE_SECTIONS,
-	NEXT_NEW_PRODUCTS_PAGINATION,
-	QUERY_PARAM,
-} from 'Constants/constants';
+import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -126,16 +120,6 @@ const HeadingSection = styled.div`
 	}
 `;
 
-const ExploreSectionContainer = styled.div`
-	margin: 0 2.4em;
-	display: flex;
-	flex-direction: column;
-
-	&.explore-collections {
-		margin: 3.2em 2.4em 0 2.4em;
-	}
-`;
-
 const CarouselSectionContainer = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -169,18 +153,11 @@ const BreadCrumbContainer = styled.div`
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
-	location,
 	prismicLongFormContent,
 	citiesMap,
-	paginationParams,
-	onFetchCollectionsInfoById,
-	productListInfo,
 	helmetFunctions,
 	isAmp,
 }) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		paginationParams,
-	);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -198,24 +175,6 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
-	const inferredPageNo = React.useMemo(() => {
-		try {
-			const queryObject = new URLSearchParams(pageSortingParams);
-			const pageNo =
-				parseInt(queryObject.get(QUERY_PARAM.LIMIT)) /
-				NEXT_NEW_PRODUCTS_PAGINATION;
-			return pageNo ? pageNo : null;
-		} catch (e) {
-			return null;
-		}
-	}, [pageSortingParams]);
 	React.useEffect(() => {
 		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);
@@ -225,11 +184,7 @@ const CollectionsPage = ({
 	});
 	return (
 		<CollectionWrapper className={ampClassName}>
-			<HelmetUtilities
-				{...helmetFunctions}
-				pageSortingParams={pageSortingParams}
-				pageNo={inferredPageNo}
-			/>
+			<HelmetUtilities {...helmetFunctions} />
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 				<Conditional if={subtext}>
@@ -285,36 +240,6 @@ const CollectionsPage = ({
 					return null;
 				})}
 			</CarouselSectionContainer>
-			<ExploreSectionContainer className='explore-collections'>
-				<Conditional if={totalItems || isLoading}>
-					<>
-						<FeedSectionHeader
-							title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-						<SpaceBlock />
-					</>
-				</Conditional>
-				<ProductCardGrid
-					isCollectionGrid
-					collectionId={id}
-					listNameInAnalytics={displayName}
-					location={location}
-					productIds={productIds}
-					pageSortingParams={pageSortingParams}
-					nextOffset={nextOffset}
-					isLoading={isLoading}
-					nextPageUrl={nextPageUrl}
-					showCityName={false}
-					cityCode={cityCode}
-					showShowMore={!!nextOffset}
-					showMoreClickCallback={onFetchCollectionsInfoById}
-					setPageSortingParams={setPageSortingParams}
-					totalItems={totalItems}
-					isMobile
-				/>
-			</ExploreSectionContainer>
 			<TopAttractionSection
 				cityName={displayName}
 				lang={lang}
