@@ -316,7 +316,13 @@ const CollectionsPage = ({
 						picksInfoIds.length <= 3
 					}
 				>
-					<Conditional if={productIds.length >= 1 || isLoading}>
+					<Conditional
+						if={
+							(carousalSections.length >= 1 &&
+								productIds.length >= 1) ||
+							isLoading
+						}
+					>
 						<StyledDivider />
 					</Conditional>
 					<SectionContainer className={'headout-picks'}>
