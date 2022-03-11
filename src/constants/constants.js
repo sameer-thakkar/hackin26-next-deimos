@@ -1879,7 +1879,7 @@ export const CALENDAR_CONSTS = {
 
 export const APPLE_PAY = {
 	VERSION: 4,
-	MERCHANT_ID: 'merchant.com.tourlandish.checkout',
+	MERCHANT_ID: 'merchant.com.tourlandish.checkout.www.eu',
 	SUPPORT_TYPE: {
 		ACTIVE: 'ACTIVE',
 		PASSIVE: 'PASSIVE',
