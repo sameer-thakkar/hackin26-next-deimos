@@ -9,6 +9,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
 
 /* Components/Containers */
+import ProductCardGrid from 'Components/common/productCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
@@ -27,6 +28,7 @@ import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 /* Utilities */
+import { getProductListDetails } from 'Utils/categoryUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/collectionsUtils';
 import {
 	getCity,
@@ -42,7 +44,11 @@ import { storeLastVisitedCollection } from 'Utils/analytics';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
+import {
+	COLLECTION_PAGE_SECTIONS,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -78,6 +84,15 @@ const CollectionWrapper = styled.div`
 		.product-list-wrapper {
 			margin-right: 1.6em;
 		}
+	}
+`;
+
+const ExploreSectionContainer = styled.div`
+	margin: 0 2.4em;
+	display: flex;
+	flex-direction: column;
+	&.explore-collections {
+		margin: 3.2em 2.4em 0 2.4em;
 	}
 `;
 
@@ -157,7 +172,14 @@ const CollectionsPage = ({
 	citiesMap,
 	helmetFunctions,
 	isAmp,
+	location,
+	paginationParams,
+	onFetchCollectionsInfoById,
+	productListInfo,
 }) => {
+	const [pageSortingParams, setPageSortingParams] = React.useState(
+		paginationParams,
+	);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -175,6 +197,13 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+	const {
+		isLoading,
+		nextPageUrl,
+		productIds,
+		nextOffset,
+		totalItems,
+	} = getProductListDetails(productListInfo, pageSortingParams);
 	React.useEffect(() => {
 		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);
@@ -240,6 +269,36 @@ const CollectionsPage = ({
 					return null;
 				})}
 			</CarouselSectionContainer>
+			<ExploreSectionContainer className='explore-collections'>
+				<Conditional if={totalItems || isLoading}>
+					<>
+						<FeedSectionHeader
+							title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+							headingType={'h2'}
+							newDesignSystem
+						/>
+						<SpaceBlock />
+					</>
+				</Conditional>
+				<ProductCardGrid
+					isCollectionGrid
+					collectionId={id}
+					listNameInAnalytics={displayName}
+					location={location}
+					productIds={productIds}
+					pageSortingParams={pageSortingParams}
+					nextOffset={nextOffset}
+					isLoading={isLoading}
+					nextPageUrl={nextPageUrl}
+					showCityName={false}
+					cityCode={cityCode}
+					showShowMore={!!nextOffset}
+					showMoreClickCallback={onFetchCollectionsInfoById}
+					setPageSortingParams={setPageSortingParams}
+					totalItems={totalItems}
+					isMobile
+				/>
+			</ExploreSectionContainer>
 			<TopAttractionSection
 				cityName={displayName}
 				lang={lang}

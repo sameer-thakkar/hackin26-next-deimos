@@ -120,7 +120,7 @@ export const categoryDropdownProps = (
 };
 
 export const getCategoriesAndSubCategoriesInfo = (
-	state: object,
+	state: any,
 	ownProps: OwnPropsType,
 ) => {
 	const {
@@ -135,7 +135,13 @@ export const getCategoriesAndSubCategoriesInfo = (
 	let categoriesAndSubCategoriesInfo = [];
 	if (isHeaderDropdown) {
 		categoriesAndSubCategoriesInfo.push({
-			name: strings.TOP_ATTRACTION.GLOBAL,
+			name:
+				cityCode === GLOBAL_CITY_CODE
+					? strings.TOP_ATTRACTION.GLOBAL
+					: strings.formatString(
+							strings.TOP_ATTRACTION.CITY,
+							state?.city?.citiesMap?.[cityCode]?.displayName,
+					  ),
 			id: ALL_COLLECTIONS,
 			isCategory: true,
 			href: getAllAttractionsHref({ lang }),

@@ -2,6 +2,7 @@
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
+import classNames from 'classnames';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Head from 'next/head';
@@ -25,6 +26,7 @@ import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
+import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
 
@@ -51,6 +53,8 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
 	UserProfileTypes,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -80,6 +84,11 @@ const CollectionWrapper = styled.div`
 		align-items: center;
 		font-size: 10px;
 	}
+`;
+
+const SpaceBlock = styled.div`
+	width: 100%;
+	height: 1.6em;
 `;
 
 const HeadingSection = styled.div`
@@ -161,6 +170,7 @@ const CollectionsPage = ({
 	paginationParams,
 	productListInfo,
 	helmetFunctions,
+	onFetchCollectionsInfoById,
 	onMountDispatch,
 	cookies,
 	isFetching,
@@ -190,10 +200,13 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
-	const { isLoading, productIds } = getProductListDetails(
-		productListInfo,
-		pageSortingParams,
-	);
+	const {
+		isLoading,
+		nextPageUrl,
+		productIds,
+		nextOffset,
+		totalItems,
+	} = getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
@@ -204,6 +217,9 @@ const CollectionsPage = ({
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
+	const SectionContainerClass = classNames({
+		'section-spacer': totalItems || isLoading,
+	});
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
@@ -315,6 +331,35 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
+				<SectionContainer className={SectionContainerClass}>
+					<Conditional if={totalItems || isLoading}>
+						<>
+							<FeedSectionHeader
+								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<SpaceBlock />
+						</>
+					</Conditional>
+					<ProductCardGrid
+						isCollectionGrid
+						collectionId={id}
+						listNameInAnalytics={displayName}
+						location={location}
+						productIds={productIds}
+						pageSortingParams={pageSortingParams}
+						nextOffset={nextOffset}
+						isLoading={isLoading}
+						nextPageUrl={nextPageUrl}
+						showCityName={false}
+						cityCode={cityCode}
+						showShowMore={!!nextOffset}
+						showMoreClickCallback={onFetchCollectionsInfoById}
+						setPageSortingParams={setPageSortingParams}
+						totalItems={totalItems}
+					/>
+				</SectionContainer>
 				<TopAttractionSection
 					cityName={displayName}
 					lang={lang}
