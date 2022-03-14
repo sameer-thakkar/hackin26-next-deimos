@@ -199,6 +199,10 @@ const HelpStrip = () => {
 						<img src='https://cdn-imgix-open.headout.com/Home%20Page/1280-px-flag-of-the-united-kingdom-svg@3x.png' />
 						<span>+44 117 325 5305</span>
 					</a>
+					<a href='tel:+971 8 000 321171'>
+						<img src='https://cdn-imgix-open.headout.com/Home%20Page/uae.png' />
+						<span>+971 8 000 321171</span>
+					</a>
 				</div>
 			</Conditional>
 		</HelpStripWrapper>
