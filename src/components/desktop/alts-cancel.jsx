@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { strings } from 'Constants/strings';
 import fetch from 'Utils/fetchWrapper';
@@ -34,6 +34,15 @@ const CancelButton = styled.button`
 
 const CancellationPage = props => {
 	const [isConfirmed, setIsConfirmed] = React.useState(false);
+
+	useEffect(() => {
+		const { bookingId } = props;
+		fetch(`/feapi/alts-cancellation/?bookingId=${bookingId}`, {
+			method: 'GET',
+		})
+			.then(res => res.json())
+			.then(status => setIsConfirmed(status));
+	}, []);
 
 	const handleCancel = async () => {
 		await fetch('/feapi/alts-cancellation/', {
