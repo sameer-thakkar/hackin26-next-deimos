@@ -1939,6 +1939,10 @@ export const NL = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'Snel uitverkocht',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		"We're holding your tickets for the next {0}",
 
@@ -1955,6 +1959,11 @@ export const NL = {
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
 
+	BANNER: {
+		HEADING: 'Het beste wat de wereld te bieden heeft wacht op je.',
+		SUBHEADING:
+			'Vind uitzonderlijke real-life ervaringen samengesteld door experts. Krijg last minute kortingen, bespaar geld met cashback en nog veel meer.',
+	},
 	BANNER_CITY: {
 		HEADING: '{0}’s geweldige ervaringen wachten op jou.',
 		SUB_HEADING:

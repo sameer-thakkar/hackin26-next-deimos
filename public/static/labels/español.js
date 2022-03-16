@@ -1993,6 +1993,10 @@ export const ES = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'Se agota rápido',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Tus entradas están reservadas durante {0} minutos.',
 
@@ -2009,6 +2013,11 @@ export const ES = {
 	PAGE_NO_UI: ' — Página {0}',
 	PAGE_NO_META: ' (Página {0})',
 
+	BANNER: {
+		HEADING: 'Las mejores experiencias del mundo esperan por ti.',
+		SUBHEADING:
+			'Descubre experiencias únicas seleccionadas por expertos. No dejes escapar descuentos de última hora, grandes ahorros con cashback y mucho más.',
+	},
 	BANNER_CITY: {
 		HEADING: 'Las mejores experiencias de {0} te esperan.',
 		SUB_HEADING:

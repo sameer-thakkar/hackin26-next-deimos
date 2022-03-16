@@ -1800,9 +1800,6 @@ export const EN = {
 	BOOSTERS: {
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'Selling out fast',
-		BESTSELLER: 'Bestseller',
-		SAFETY: 'Best Safety',
-		PEOPLE_CHOICE: 'People’s Choice',
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		"We're holding your tickets for the next {0}",
@@ -1819,12 +1816,16 @@ export const EN = {
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
 
+	BANNER: {
+		HEADING: "The world's best is waiting for you.",
+		SUBHEADING:
+			'Find exceptional real-life experiences curated by experts. Get last minute discounts, save with cashback and much more.',
+	},
 	BANNER_CITY: {
 		HEADING: 'Best things to do in {0}',
 		SUB_HEADING:
 			'Find the best {0} has to offer curated by experts. Get last-minute discounts, instant tickets, cashback and so much more.',
 	},
-
 	COMBO_OF: 'Combo of {0}',
 	PLAN_YOUR_COMBO: 'Plan Your Combo',
 	WHO_ALL: 'Who all are coming?',

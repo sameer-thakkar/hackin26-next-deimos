@@ -1840,6 +1840,10 @@ export const FR = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'Vite en rupture de stock',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Nous conservons vos billets pendant encore {0}.',
 
@@ -1856,6 +1860,11 @@ export const FR = {
 	PAGE_NO_UI: ' — Page {0}',
 	PAGE_NO_META: ' (Page {0})',
 
+	BANNER: {
+		HEADING: 'Les meilleures expériences du monde vous attendent.',
+		SUBHEADING:
+			'Trouvez des expériences exceptionnelles, triées sur le volet. Profitez de réductions de dernière minute, faites des économies avec du cashback et bien plus encore.',
+	},
 	BANNER_CITY: {
 		HEADING: 'Les meilleures expériences de {0} vous attendent.',
 		SUB_HEADING:

@@ -1864,6 +1864,10 @@ export const IT = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'In rapido esaurimento',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Puoi confermare la prenotazione entro {0} minuti.',
 
@@ -1880,6 +1884,11 @@ export const IT = {
 	PAGE_NO_UI: '— Pagina {0}',
 	PAGE_NO_META: ' (Pagina {0})',
 
+	BANNER: {
+		HEADING: 'Le migliori esperienze del mondo ti stanno aspettando.',
+		SUBHEADING:
+			'Scopri esperienze uniche selezionate da esperti. Non perdere gli sconti last minute, risparmia alla grande riscattando Cashback e tanto altro ancora!',
+	},
 	BANNER_CITY: {
 		HEADING: 'Le migliori esperienze di {0} aspettano solo te.',
 		SUB_HEADING:

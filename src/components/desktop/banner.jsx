@@ -23,8 +23,8 @@ const BannerTextContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	position: absolute;
-	top: 7em;
-	left: 7em;
+	top: 16.6rem;
+	left: 7.8rem;
 `;
 
 const BannerHeading = styled.h1`
@@ -34,9 +34,9 @@ const BannerHeading = styled.h1`
 `;
 
 const BannerSubHeading = styled.h2`
-	margin-top: 12px;
+	margin-top: 0.8rem;
 	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	max-width: 30em;
 `;
 

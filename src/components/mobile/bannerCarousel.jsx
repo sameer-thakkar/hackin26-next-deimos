@@ -160,7 +160,6 @@ const BannerCarouselSection = ({
 		return (
 			<StaticBanner
 				pageType={pageType}
-				isMobile={true}
 				banner={BANNER_HOMEPAGE_MOBILE}
 				renderImage={true}
 			/>

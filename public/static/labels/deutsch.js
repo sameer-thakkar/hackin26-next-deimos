@@ -1907,6 +1907,10 @@ export const DE = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	BOOSTERS: {
+		COMBO: 'Kombi-Erlebnis',
+		SELLING_OUT_FAST: 'Schnell ausverkauft',
+	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Wir reservieren Ihre Tickets für {0} Minuten.',
 
@@ -1922,6 +1926,11 @@ export const DE = {
 
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
+	BANNER: {
+		HEADING: 'Die weltweit besten Erlebnisse warten auf Sie.',
+		SUBHEADING:
+			'Finden Sie außergewöhnliche Erlebnisse – von Experten empfohlen und mit Last-Minute-Rabatten, Cashback uvm.',
+	},
 	BANNER_CITY: {
 		HEADING: '{0}s beste Erlebnisse warten auf Sie.',
 		SUB_HEADING:

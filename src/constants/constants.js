@@ -268,13 +268,13 @@ export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
 export const BANNER_HOMEPAGE = {
 	imageUrl:
-		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-banner-desktop-english-1.png',
+		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop.png',
 	redirectUrl: '',
 };
 
 export const BANNER_HOMEPAGE_MOBILE = {
 	imageUrl:
-		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-banner-mobile-english.png',
+		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile-1.png',
 	alt: '',
 	imageHtml: '',
 };

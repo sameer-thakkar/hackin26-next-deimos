@@ -25,21 +25,14 @@ const BannerTextContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	position: absolute;
-	top: 2.4em;
-	left: 2.4em;
+	top: 3.2rem;
+	left: 3.2em;
+	right: 3.2rem;
 `;
 
 const BannerHeading = styled.h1`
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	max-width: 85%;
-`;
-
-const BannerSubHeading = styled.h2`
-	margin-top: 12px;
-	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-	max-width: 75%;
 `;
 
 class BannerComp extends React.Component {
@@ -79,12 +72,6 @@ class BannerComp extends React.Component {
 								cityDisplayName,
 							)}
 						</BannerHeading>
-						<BannerSubHeading>
-							{strings.formatString(
-								strings.BANNER_CITY.SUB_HEADING,
-								cityDisplayName,
-							)}
-						</BannerSubHeading>
 					</BannerTextContainer>
 				</Conditional>
 				<LazyImage
