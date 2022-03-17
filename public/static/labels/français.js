@@ -1842,7 +1842,7 @@ export const FR = {
 	},
 	BOOSTERS: {
 		COMBO: 'Combo',
-		SELLING_OUT_FAST: 'Vite en rupture de stock',
+		SELLING_OUT_FAST: 'Bientôt épuisé',
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Nous conservons vos billets pendant encore {0}.',

@@ -1909,7 +1909,7 @@ export const DE = {
 	},
 	BOOSTERS: {
 		COMBO: 'Kombi-Erlebnis',
-		SELLING_OUT_FAST: 'Schnell ausverkauft',
+		SELLING_OUT_FAST: 'Hohe Nachfrage',
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Wir reservieren Ihre Tickets für {0} Minuten.',
