@@ -1,13 +1,38 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import classNames from 'classnames';
+import styled from 'styled-components';
 import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import withAmp from 'HOC/withAmp';
-import classNames from 'classnames';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
+
+const ProductCardCarouselAmp = styled.div`
+	display: flex;
+	overflow-x: auto;
+	padding: 0 2.4rem 2.4rem;
+	scrollbar-width: none;
+	margin-bottom: 2rem;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	.amp-product-card-wrapper {
+		margin-right: 1.6rem;
+
+		&:last-child {
+			margin-right: 0;
+		}
+
+		> .product-card {
+			width: 27rem;
+		}
+	}
+`;
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
@@ -104,23 +129,14 @@ class ProductCardGrid extends React.PureComponent {
 		);
 
 		const productCardAmp = (
-			<amp-carousel
-				className='product-grid-carousel'
-				autoplay=''
-				controls=''
-				height='280'
-				width='300'
-				layout='responsive'
-				type='slides'
-			>
-				{productCardComps}
-			</amp-carousel>
+			<ProductCardCarouselAmp>{productCardComps}</ProductCardCarouselAmp>
 		);
 		const productGripWrapperClass = classNames({
 			'amp-product-grid-wrapper': amp,
 			'product-grid-wrapper': !amp,
 			'vertical-list': showAsVerticalList,
 		});
+
 		return (
 			<div className={`product-list-wrapper ${className || ''}`}>
 				<div

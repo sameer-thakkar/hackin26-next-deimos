@@ -12,7 +12,6 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
-	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { getCity, getProductCard } from 'Utils/stateUtils';
 import LazyImage from '../lazyImage';
@@ -20,7 +19,6 @@ import { strings } from 'Constants/strings';
 import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
 import { InstantConfirmationSvg } from 'Assets/svg/product';
-import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
@@ -118,7 +116,6 @@ const ProductContent = styled.div`
 
 const L2Booster = styled.div`
 	grid-area: tour-l2booster;
-	/* margin-bottom: 0.2em; */
 	color: ${colors.GREY['88']};
 	align-self: center;
 	justify-self: left;
@@ -302,7 +299,6 @@ class ProductCardComponentElements extends React.Component {
 			reviewCount,
 			primaryCollection,
 			cancellationPolicy,
-			allTags,
 			minDuration,
 			productURL,
 			discountedFuturesListingPrice,
@@ -366,7 +362,6 @@ class ProductCardComponentElements extends React.Component {
 							hasFreeCancellation,
 						]}
 					>
-						{/*<SafeFlag isProductCard />*/}
 						<FloatingRibbon
 							string={duration}
 							iconSymbolID={'timer-clock'}

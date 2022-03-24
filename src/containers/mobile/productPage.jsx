@@ -601,7 +601,6 @@ class ProductPageElements extends ProductPageBase {
 		const {
 			product,
 			lang,
-			host,
 			reviews,
 			helmetFunctions,
 			similarProductIds,
@@ -656,7 +655,7 @@ class ProductPageElements extends ProductPageBase {
 		const disableTranslate = this.shouldDisableTranslate();
 		return (
 			<ProductPageWrapper key='content-page'>
-				<Conditional if={!safetyBannerDataFetched}>
+				<Conditional if={!safetyBannerDataFetched && !amp}>
 					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
 				</Conditional>
 				<HelmetUtilities {...helmetFunctions} />

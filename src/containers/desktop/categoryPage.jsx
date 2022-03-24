@@ -217,10 +217,14 @@ const CategoryPageElements = props => {
 	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
+
 	return (
 		<>
 			<Head>
-				<link rel='amphtml' href={getPaginatedPageAmpUrl(location)} />
+				{!!paginatedPageAmpUrl && (
+					<link rel='amphtml' href={paginatedPageAmpUrl} />
+				)}
 			</Head>
 			<CategoryPageWrapper className='tourlist-wrapper'>
 				<HelmetUtilities

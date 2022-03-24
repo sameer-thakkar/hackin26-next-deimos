@@ -315,8 +315,8 @@ const FooterElements = props => {
 							'/'
 						}
 						whitewash={false}
-						ampWidth={138}
-						ampHeight={22}
+						ampWidth={153}
+						ampHeight={22.39}
 					/>
 					<Conditional if={showLogo && showPoweredLogo}>
 						<PoweredByLogo>

@@ -174,15 +174,17 @@ const L2Booster = styled.div`
 `;
 
 const ProductTitle = styled.h3`
-	grid-area: tour-name;
-	color: ${colors.GREY[44]};
-	white-space: break-spaces;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-	width: 100%;
-	display: -webkit-box !important;
-	-webkit-box-orient: vertical !important;
-	-webkit-line-clamp: 2;
-	overflow: hidden;
+	&.product-title {
+		grid-area: tour-name;
+		color: ${colors.GREY[44]};
+		white-space: break-spaces;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+		width: 100%;
+		display: -webkit-box !important;
+		-webkit-box-orient: vertical !important;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
 `;
 
 export const ProductRatingContainer = styled.div`
@@ -247,10 +249,10 @@ const Descriptor = styled.div`
 	grid-column-gap: 0.4rem;
 	align-items: end;
 
-	span {
+	.descriptor-text {
 		color: ${colors.GREY['66']};
-		font-size: 1.4rem !important;
-		line-height: 16px !important;
+		font-size: 1.4rem;
+		line-height: 1.6rem;
 		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 	}
@@ -330,7 +332,6 @@ class ProductCardComponentElements extends React.Component {
 			router,
 		} = this.props;
 		const {
-			id,
 			name,
 			imageUrl,
 			listingPrice,
@@ -494,7 +495,7 @@ class ProductCardComponentElements extends React.Component {
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>
 										<InstantConfirmationSvg />
-										<LSpan>
+										<LSpan className='descriptor-text'>
 											{strings.PPD_INSTANT_CONFIRMATION}
 										</LSpan>
 									</Descriptor>

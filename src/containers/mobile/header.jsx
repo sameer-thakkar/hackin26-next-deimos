@@ -483,8 +483,8 @@ class HeaderElements extends React.Component {
 							lang,
 							citiesMap,
 						})}
-						ampWidth={125}
-						ampHeight={20}
+						ampWidth={112.5}
+						ampHeight={18}
 					/>
 				</div>
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
