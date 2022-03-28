@@ -40,14 +40,6 @@ export const getCanonicalURL = ({ product, paramLang }) => {
 	return getCanonicalURLfromProductUtils({ product, paramLang });
 };
 
-export const isNoIndex = ({ product, reviews, paramLang }) => {
-	if (!product) return true;
-	if (!reviews) return true;
-	if (paramLang && paramLang.toUpperCase() !== 'EN') return true;
-	if (getReviewsCount(reviews) < 15) return true;
-	return product?.noIndex;
-};
-
 export const getSiteMapMetaData = (product, reviews) => {
 	const { name, imageUploads: image, averageRating, reviewCount } = product;
 	const imageUrl = image.length

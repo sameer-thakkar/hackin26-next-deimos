@@ -27,7 +27,6 @@ import {
 	getReviewsMetaDescription,
 	getReviewsPageTitle,
 	getSiteMapMetaData,
-	isNoIndex as isNoIndexfromReviewUtils,
 } from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
@@ -158,17 +157,6 @@ const getCanonicalUrl = ({ store, params }) =>
 const getMetaDescription = ({ store, params }) =>
 	getReviewsMetaDescription(getProduct(store.getState(), params.id));
 
-const isNoIndex = ({ store, params }) =>
-	isNoIndexfromReviewUtils({
-		product: getProduct(store.getState(), params.id),
-		reviews: getReviewsFromStore(
-			store.getState()?.reviewStore,
-			params.id,
-			'',
-		),
-		paramLang: params.lang,
-	});
-
 const checkForRedirect = ({ store, location, params, cookies }) => {
 	const { id, lang } = params;
 	const url = `${location.pathname}${location.search}`;
@@ -215,7 +203,6 @@ const serverFunctions = {
 	getTitle,
 	getMetaDescription,
 	getMetaScript,
-	isNoIndex,
 	getCanonicalUrl,
 	prePush: checkForRedirect,
 	preRender,
