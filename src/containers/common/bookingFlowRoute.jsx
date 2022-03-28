@@ -14,8 +14,8 @@ const ComboSelectScreenDesktop = dynamic(
 		loading: PageLoader,
 	},
 );
-const CombosExperiment = dynamic(
-	() => import('Containers/mobile/combosExperiment'),
+const OldComboSelectScreenMobile = dynamic(
+	() => import('Containers/mobile/oldComboSelectScreen'),
 	{
 		loading: PageLoader,
 	},
@@ -175,7 +175,7 @@ const BookingFlowRouteScreen = ({
 	);
 
 	const mobileSelectStage = isCombo ? (
-		<CombosExperiment
+		<OldComboSelectScreenMobile
 			startingStep={comboStep}
 			startingSubstep={comboSubstep}
 		/>
