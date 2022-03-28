@@ -52,7 +52,10 @@ import {
 	getNodeFromClassName,
 	isErrorStatusCode,
 } from 'Utils/gen';
-import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
+import {
+	isProductionEnvironment,
+	isServer as isServerfromEnvUtils,
+} from 'Utils/envUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
@@ -663,8 +666,9 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const languageFromUrl = getLanguageFromUrl(location);
-	const isCritical = isCriticalPath(ctx);
-	const isCriticalEnabled = isCriticalEnabledPath(pathname);
+	const isCritical = isProductionEnvironment() && isCriticalPath(ctx);
+	const isCriticalEnabled =
+		isProductionEnvironment() && isCriticalEnabledPath(pathname);
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({

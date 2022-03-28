@@ -4,6 +4,21 @@ const uncss = require('uncss'),
 	fetch = require('isomorphic-fetch'),
 	criticalCSSConfig = require('../../criticalCss.config');
 
+const criticalFileNames = [
+	'collections-mobile-critical-styles',
+	'collections-desktop-critical-styles',
+	'city-desktop-critical-styles',
+	'city-mobile-critical-styles',
+	'category-mobile-critical-styles',
+	'category-desktop-critical-styles',
+	'sub-category-mobile-critical-styles',
+	'sub-category-desktop-critical-styles',
+	'homepage-mobile-critical-styles',
+	'homepage-desktop-critical-styles',
+	'experience-mobile-critical-styles',
+	'experience-desktop-critical-styles',
+];
+
 const applyUncss = (
 	urls,
 	options,
@@ -78,24 +93,39 @@ const applyUncss = (
 	});
 };
 const main = () => {
-	criticalCSSConfig.urls.map(url => {
-		applyUncss(
-			url.paths,
-			criticalCSSConfig.mobileConfig,
-			url.displayName,
-			url.outputPath.mobile,
-			'MOBILE',
-			criticalCSSConfig.htmlDownloadsPath,
-		);
-		applyUncss(
-			url.paths,
-			criticalCSSConfig.desktopConfig,
-			url.displayName,
-			url.outputPath.desktop,
-			'DESKTOP',
-			criticalCSSConfig.htmlDownloadsPath,
-		);
-	});
+	if (process.env.NEXT_PUBLIC_NODE_ENV === 'production') {
+		criticalCSSConfig.urls.map(url => {
+			applyUncss(
+				url.paths,
+				criticalCSSConfig.mobileConfig,
+				url.displayName,
+				url.outputPath.mobile,
+				'MOBILE',
+				criticalCSSConfig.htmlDownloadsPath,
+			);
+			applyUncss(
+				url.paths,
+				criticalCSSConfig.desktopConfig,
+				url.displayName,
+				url.outputPath.desktop,
+				'DESKTOP',
+				criticalCSSConfig.htmlDownloadsPath,
+			);
+		});
+	} else {
+		if (
+			!fs.existsSync(path.resolve('.') + '/public/static/css/critical/')
+		) {
+			fs.mkdirSync(path.resolve('.') + '/public/static/css/critical/');
+		}
+		criticalFileNames.map(fileName => {
+			fs.writeFileSync(
+				path.resolve('.') +
+					`/public/static/css/critical/${fileName}.css`,
+				'',
+			);
+		});
+	}
 };
 
 module.exports = main();
