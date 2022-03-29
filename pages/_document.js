@@ -194,8 +194,8 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{isProductionEnvironment() && !isAmp
 						? newRelicPerformanceMonitoring(
-								NEWRELIC_RUM_CONFIG.PRODUCTION,
-						  )
+							NEWRELIC_RUM_CONFIG.PRODUCTION,
+						)
 						: null}
 					{(() => {
 						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
@@ -253,11 +253,6 @@ class MyDocument extends Document {
 						type='image/png'
 						href={favicon}
 						sizes='16x16'
-					/>
-					<link
-						rel='icon'
-						href='/static/favicons/favicon-dynamic.svg'
-						sizes='192x192'
 					/>
 					<link rel='shortcut icon' href={favicon} />
 					{isWhitelabelHost ? null : (
