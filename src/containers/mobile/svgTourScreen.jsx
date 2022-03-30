@@ -2,8 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { requestFullScreen } from 'Utils/addressBarCollapseUtils';
 import { trackPageView } from 'Utils/analytics';
 import {
@@ -14,6 +16,33 @@ import {
 import { filterInventoriesByDate } from 'Utils/pricingUtils';
 import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getBookPageInstructions } from 'Utils/productUtils';
+
+const ProductPageWrapper = styled.div`
+	${({ hasBookPageInstructions }) =>
+		hasBookPageInstructions &&
+		`
+		overflow-x: unset;
+
+		.tour-time-selection-wrapper {
+			postion: relative;
+
+			.seat-time-selector-wrapper {
+				position: sticky;
+				top: 5.6rem;
+			}
+
+			.times-wrapper {
+				padding-top: 0;
+				margin-top: 3rem;
+			}
+		}
+
+		.instructions-banner {
+			margin: 1.6rem 0 3.2rem;
+		}
+	`}
+`;
 
 class SvgTourScreen extends React.Component {
 	static propTypes = {
@@ -39,6 +68,8 @@ class SvgTourScreen extends React.Component {
 			pageType: PAGE_TYPE.TOURS,
 		});
 		requestFullScreen();
+		// scroll to the top to make sure book instructions banner is visible
+		window.scroll(0, 0);
 	}
 
 	onDateChange = date => {
@@ -129,11 +160,21 @@ class SvgTourScreen extends React.Component {
 			booking,
 			availableSeatsMap,
 			children,
+			product,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		const { seatingChartUpload } = pricing;
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
+
 		return (
-			<div className='product-page-wrapper product-booking-wrapper'>
+			<ProductPageWrapper
+				hasBookPageInstructions={hasBookPageInstructions}
+				className='product-page-wrapper product-booking-wrapper'
+			>
+				{hasBookPageInstructions && (
+					<BookPageBanner markdown={bookPageInstructions} />
+				)}
 				<div className='after-date-wrapper'>
 					{this.hasSingleTour() ? (
 						<TimeSlotSelection onStageChange={this.onStageChange} />
@@ -153,7 +194,7 @@ class SvgTourScreen extends React.Component {
 					)}
 				</div>
 				{children}
-			</div>
+			</ProductPageWrapper>
 		);
 	}
 }

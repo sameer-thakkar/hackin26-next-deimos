@@ -31,6 +31,7 @@ import {
 	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { formatTime } from 'Utils/dateUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
@@ -118,6 +119,7 @@ const TourDetailsSelection = ({
 	jumpToStep,
 	currentSubstep,
 	jumpToSubstep,
+	paxSelectionGuide,
 }) => {
 	const activeTab = React.useRef(null);
 	const {
@@ -265,6 +267,8 @@ const TourDetailsSelection = ({
 		}
 	};
 
+	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
+
 	return (
 		<TourDetailsWrapper ref={activeTab}>
 			<TabContent>
@@ -289,6 +293,12 @@ const TourDetailsSelection = ({
 							{strings.CP_SELECT_NUMBER_OF_TIX}
 						</LSpan>
 					</TitleText>
+					{!!paxSelectionInfo && (
+						<BookPageBanner
+							markdown={paxSelectionInfo}
+							showHeading={false}
+						/>
+					)}
 					<TourPeopleSection id={id} tourId={tourId} />
 				</Conditional>
 			</TabContent>

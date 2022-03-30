@@ -2,6 +2,7 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
@@ -9,7 +10,6 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import SingleDateBlock from 'Containers/common/singleDate';
@@ -18,6 +18,7 @@ import PageLoader from 'Components/common/pageLoader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateList from 'Containers/common/horizontalDateList';
 import SeatmapBottomBar from './seatmapBottomBar';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
 import {
@@ -25,7 +26,14 @@ import {
 	isSingleDateProduct as isSingleDateProductFromBookingUtils,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+const SelectScreenPageWrapper = styled.div`
+	.instructions-banner {
+		margin: 1.6rem 0 0.2rem;
+	}
+`;
 
 class SeatmapSelectScreen extends React.Component {
 	static propTypes = {
@@ -56,7 +64,7 @@ class SeatmapSelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, pricing } = this.props;
+		const { pricing } = this.props;
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
@@ -142,12 +150,18 @@ class SeatmapSelectScreen extends React.Component {
 
 	render() {
 		const { isCalendarOpen, showLoader } = this.state;
-		const { inventoryStructure, id } = this.props;
+		const { inventoryStructure, id, product } = this.props;
 		const isSingleDateProduct = isSingleDateProductFromBookingUtils(
 			inventoryStructure,
 		);
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
+
 		return (
-			<div className='select-screen-page-wrapper m-b-50'>
+			<SelectScreenPageWrapper className='select-screen-page-wrapper m-b-50'>
+				{hasBookPageInstructions && (
+					<BookPageBanner markdown={bookPageInstructions} />
+				)}
 				<LeftRightContent
 					left={
 						<BookingFlowTitle
@@ -184,7 +198,7 @@ class SeatmapSelectScreen extends React.Component {
 				{showLoader && !isCalendarOpen ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}
-			</div>
+			</SelectScreenPageWrapper>
 		);
 	}
 }

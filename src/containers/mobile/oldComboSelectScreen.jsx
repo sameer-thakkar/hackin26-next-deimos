@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
@@ -11,14 +11,22 @@ import {
 } from 'Utils/bookingUtils';
 import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
 import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
+import BookPageBanner from 'Components/common/bookPageBanner';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import { removePageQuery } from 'Utils/urlUtils';
+import { fetchDummyBreakup } from 'Thunks/breakup';
+import { getPaxSelectionGuideMap } from 'Utils/breakupUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	QUERY_PARAM,
 } from 'Constants/constants';
 
-const ComboSelectScreenWrapper = styled.div``;
+const ComboSelectScreenWrapper = styled.div`
+	.instructions-banner {
+		margin: 1.6rem 0 3.2rem;
+	}
+`;
 
 const TourSelections = styled.div`
 	padding: 2.4rem 2.4rem 7.2rem;
@@ -35,12 +43,13 @@ const ComboSelectScreen = ({
 	const [currentSubstep, jumpToSubstep] = React.useState(
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
 	);
+	const [dummyBreakUpData, setDummyBreakUpData] = React.useState(null);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product) return;
 
 		const { listingPrice } = product;
@@ -59,6 +68,21 @@ const ComboSelectScreen = ({
 		});
 	}, [pricing, product]);
 
+	const getDummyBreakupData = async () => {
+		const metadata = await fetchDummyBreakup({
+			id,
+			booking,
+			pricing,
+		});
+		setDummyBreakUpData(metadata);
+	};
+
+	useEffect(() => {
+		if (!dummyBreakUpData) {
+			getDummyBreakupData();
+		}
+	}, [booking, dummyBreakUpData]);
+
 	if (!pricing || !product || !booking) {
 		return <PageLoader />;
 	}
@@ -71,9 +95,20 @@ const ComboSelectScreen = ({
 		return <PageLoader />;
 
 	const tourId = tourIds?.[currentStep - 1];
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
+	let paxSelectionGuideMap = {};
+
+	if (dummyBreakUpData) {
+		paxSelectionGuideMap = getPaxSelectionGuideMap(dummyBreakUpData);
+	}
 
 	return (
 		<ComboSelectScreenWrapper>
+			{currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
+				hasBookPageInstructions && (
+					<BookPageBanner markdown={bookPageInstructions} />
+				)}
 			<TourSelectionSummary
 				booking={booking}
 				pricing={pricing}
@@ -92,6 +127,7 @@ const ComboSelectScreen = ({
 					jumpToStep={jumpToStep}
 					currentSubstep={currentSubstep}
 					jumpToSubstep={jumpToSubstep}
+					paxSelectionGuide={paxSelectionGuideMap[tourId]}
 				/>
 			</TourSelections>
 		</ComboSelectScreenWrapper>

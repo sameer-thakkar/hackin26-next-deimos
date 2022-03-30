@@ -71,9 +71,17 @@ const Header = styled.div`
 	background: ${colors.WHITE};
 	border-top-left-radius: 2rem;
 	border-top-right-radius: 2rem;
+	padding-bottom: ${({ headerPaddingBottom }) =>
+		headerPaddingBottom ? `${headerPaddingBottom}rem` : '2.4rem'};
 `;
 
-const SlideUpPopup = ({ heading, children, isFullWidthSlider, onClose }) => {
+const SlideUpPopup = ({
+	heading,
+	children,
+	isFullWidthSlider,
+	onClose,
+	headerPaddingBottom,
+}) => {
 	React.useEffect(() => {
 		toggleBodyOverflow(false);
 		return () => toggleBodyOverflow(true);
@@ -100,7 +108,7 @@ const SlideUpPopup = ({ heading, children, isFullWidthSlider, onClose }) => {
 					isFullWidthSlider ? 'full-width' : ''
 				}`}
 			>
-				<Header>
+				<Header headerPaddingBottom={headerPaddingBottom}>
 					<TextBlock
 						className='block'
 						typeSetLabel={TYPE_LABELS.HEADING_SMALL}

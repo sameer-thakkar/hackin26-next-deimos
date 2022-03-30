@@ -75,6 +75,7 @@ import {
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -88,6 +89,11 @@ const ProductBookingWrapper = styled.div`
 		.value {
 			margin: 0 1.2rem;
 		}
+	}
+
+	.instructions-banner {
+		margin-top: 2.4rem;
+		margin-bottom: -0.8rem;
 	}
 `;
 
@@ -329,6 +335,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			productTags,
 			isSelfCreditProduct,
 			isGiftCreditProduct,
+			paxSelectionGuide,
 		} = this.getProcessedData();
 		const { flowType } = this.props;
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
@@ -380,6 +387,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			bookingEditSectionProps,
 			personSelectionProps,
 			groupSelectionProps,
+			paxSelectionGuide,
 		};
 	}
 
@@ -475,6 +483,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderUserCountSelection = childrenProps => {
 		const { productTags, flowType } = this.props;
 		const seatsInfoContent = this.renderSeatsInfo();
+		const { paxSelectionGuide } = childrenProps;
+		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
 		return (
 			<Conditional
 				if={
@@ -493,6 +503,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Text>
 				<Conditional if={seatsInfoContent}>
 					<Container tailwind='mt-1'>{seatsInfoContent}</Container>
+				</Conditional>
+				<Conditional if={!!paxSelectionInfo}>
+					<BookPageBanner
+						showHeading={false}
+						markdown={paxSelectionInfo}
+					/>
 				</Conditional>
 				{this.getPeopleSectionSection(childrenProps)}
 			</Conditional>

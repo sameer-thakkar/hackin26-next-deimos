@@ -33,6 +33,7 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 	getWalletCreditsUsedForBooking,
+	getPaxSelectionGuide,
 } from 'Utils/breakupUtils';
 import {
 	sendVariableToDataLayer,
@@ -79,7 +80,6 @@ import { confirmPayment, validateApplePayMerchant } from 'Utils/paymentUtils';
 import {
 	getQueryFromURLByName,
 	removeMultiplePageQueries,
-	removePageQuery,
 } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 
@@ -349,6 +349,7 @@ export class ProductMainCheckout extends React.Component {
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
 		let billablePriceAsString = null;
+		const paxSelectionGuide = getPaxSelectionGuide(breakup);
 		if (billableCurrency) {
 			billablePriceAsString = formatPrice(
 				billablePrice,
@@ -441,6 +442,7 @@ export class ProductMainCheckout extends React.Component {
 			productTags,
 			isSelfCreditProduct,
 			isGiftCreditProduct,
+			paxSelectionGuide,
 		};
 	};
 

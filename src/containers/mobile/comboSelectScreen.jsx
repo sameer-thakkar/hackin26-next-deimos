@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
@@ -31,11 +31,7 @@ import {
 	getBookingFlowRoutes,
 } from 'Utils/bookingFlowUtils';
 import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
-import {
-	trackBookingFlowCTAClick,
-	trackEvent,
-	trackPageLoaded,
-} from 'Utils/analytics';
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
 
 const TourSelections = styled.div`
@@ -91,11 +87,12 @@ const SummaryHeading = styled.div`
 
 const ComboSelectScreen = ({ pricing, product, booking }) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
-	React.useEffect(() => {
+
+	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product) return;
 
 		const { listingPrice } = product;
@@ -114,7 +111,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 		});
 	}, [pricing, product]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product || !booking) return; // pageLoader condition.
 		setPageLoaded(true);
 
@@ -150,7 +147,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 		[booking, pricing?.tourIds],
 	);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (validateSelections()) {
 			toggleSelectionValidity(true);
 		} else {

@@ -28,9 +28,9 @@ import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import { notify } from 'Components/common/notify';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import {
 	trackBookingFlowCTAClick,
-	trackEvent,
 	trackPageLoaded,
 	trackPageView,
 } from 'Utils/analytics';
@@ -43,12 +43,14 @@ import colors from 'Static/typography/colors';
 import {
 	getBreakupObject,
 	getCurrency,
+	getPaxSelectionGuideMap,
 	getPricePayable,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import fonts from 'Static/typography/fonts';
 import Conditional from 'Components/common/conditional';
 import { EN } from 'Static/labels/english';
+import { getBookPageInstructions } from 'Utils/productUtils';
 
 const ComboSelectScreenWrapper = styled.div``;
 
@@ -59,7 +61,8 @@ const PageWrapper = styled.div`
 `;
 
 const TourSelections = styled.div`
-	margin: 3.2rem 0 2rem;
+	margin: ${({ hasBookPageInstructions }) =>
+		hasBookPageInstructions ? '4rem 0 2rem' : '3.2rem 0 2rem'};
 `;
 
 const NextButton = styled.button`
@@ -142,12 +145,14 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 		return <PageLoader />;
 
 	const breakup = getBreakupObject(booking);
-	let totalPayable;
+	let totalPayable,
+		paxSelectionGuideMap = {};
 	if (breakup) {
 		totalPayable = formatPrice(
 			getPricePayable(breakup),
 			getCurrency(breakup),
 		);
+		paxSelectionGuideMap = getPaxSelectionGuideMap(breakup);
 	}
 
 	const handleNextClick = () => {
@@ -224,24 +229,35 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 			key={tourId}
 			pricing={pricing}
 			index={index}
+			paxSelectionGuide={paxSelectionGuideMap[tourId]}
 		/>
 	));
+
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
 
 	return (
 		<ComboSelectScreenWrapper>
 			<BookingFlowHeader />
 			<PageWrapper>
-				<TourSelections>
-					{tourLevelSelections}
-					<Conditional if={totalPayable}>
-						<TotalPayable>
-							{strings.CP_TOTAL_PAYABLE}: {totalPayable}
-						</TotalPayable>
-					</Conditional>
-					<NextButton onClick={handleNextClick}>
-						{strings.PROCEED_TO_PAYMENT}
-					</NextButton>
-				</TourSelections>
+				<div>
+					{hasBookPageInstructions && (
+						<BookPageBanner markdown={bookPageInstructions} />
+					)}
+					<TourSelections
+						hasBookPageInstructions={hasBookPageInstructions}
+					>
+						{tourLevelSelections}
+						<Conditional if={totalPayable}>
+							<TotalPayable>
+								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
+							</TotalPayable>
+						</Conditional>
+						<NextButton onClick={handleNextClick}>
+							{strings.PROCEED_TO_PAYMENT}
+						</NextButton>
+					</TourSelections>
+				</div>
 				<SidebarWrapper>
 					<BookingCardCheckout
 						onBookNowClick={handleNextClick}

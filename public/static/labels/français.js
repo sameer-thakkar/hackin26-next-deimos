@@ -1887,4 +1887,5 @@ export const FR = {
 
 	EARLIER_DATE_UNAVAILABLE:
 		"La date que vous avez choisie plus tôt n'est pas disponible",
+	IMPORTANT_INFORMATION: 'Informations importantes',
 };

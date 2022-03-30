@@ -1951,4 +1951,5 @@ export const DE = {
 		'Ihre Buchung wurde storniert. Innerhalb der nächsten 30 Minuten werden Sie eine E-Mail zur Bestätigung erhalten.',
 
 	EARLIER_DATE_UNAVAILABLE: 'Das zuvor ausgewählte Datum ist nicht verfügbar',
+	IMPORTANT_INFORMATION: 'Wichtige Informationen',
 };

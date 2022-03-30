@@ -18,6 +18,7 @@ import {
 import { getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getBooking,
+	getBreakup,
 	getDiscountedFutureModalStatus,
 	getGroupSize,
 	getHost,
@@ -55,6 +56,8 @@ import PersonSelection, {
 } from 'Containers/mobile/personSelection';
 import GroupSelection from 'Containers/mobile/groupSelection';
 import BottomBar from 'Containers/mobile/bottomBar';
+import BookPageBanner from 'Components/common/bookPageBanner';
+import { getPaxSelectionGuide } from 'Utils/breakupUtils';
 import { getCustomerCount } from 'Utils/validationUtils';
 
 const PaxSelectionWrapper = styled.div`
@@ -83,6 +86,10 @@ const PaxSelectionWrapper = styled.div`
 	}
 	.total-price-wrapper {
 		padding: 1.6rem 0;
+	}
+
+	.instructions-banner {
+		margin-bottom: 2.4rem;
 	}
 `;
 
@@ -208,6 +215,7 @@ class selectPaxScreen extends React.PureComponent {
 			host,
 			location,
 			discountedFutureModalStatus,
+			breakup,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { name: headerTitle } = product;
@@ -242,12 +250,17 @@ class selectPaxScreen extends React.PureComponent {
 		if (getCustomerCount({ selectionMap, groupSize }) < 1) {
 			paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
 		}
+		const paxSelectionGuide = getPaxSelectionGuide(breakup);
+		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
+		const hasPaxSelectionInfo = !!paxSelectionInfo;
+
 		return (
 			<PaxSelectionWrapper>
 				<SlideUpPopup
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
+					headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
 				>
 					<Conditional if={instantCheckout}>
 						<>
@@ -267,6 +280,12 @@ class selectPaxScreen extends React.PureComponent {
 								/>
 							</CustomHeader>
 						</>
+					</Conditional>
+					<Conditional if={hasPaxSelectionInfo}>
+						<BookPageBanner
+							markdown={paxSelectionInfo}
+							showHeading={false}
+						/>
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
 						<PersonSelection />
@@ -310,6 +329,7 @@ const mapStateToProps = (state, ownProps) => {
 	);
 	const host = getHost(state);
 	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
+	const breakup = getBreakup(state, id);
 	return {
 		id,
 		params: ownProps.router.query,
@@ -334,6 +354,7 @@ const mapStateToProps = (state, ownProps) => {
 		isDiscountedFutureProduct,
 		isSingleTourDiscountedFuture,
 		discountedFutureModalStatus,
+		breakup,
 	};
 };
 

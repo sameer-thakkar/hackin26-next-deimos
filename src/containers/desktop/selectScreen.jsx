@@ -45,6 +45,7 @@ import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import {
 	BOOKING_FLOW_STAGE,
 	FLEXIBLE_START_TIME,
@@ -56,9 +57,10 @@ import moment from 'moment';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 
 const PaddingDiv = styled.div`
-	height: 10em;
+	height: ${({ space }) => `${space}rem`};
 `;
 
 const Section = styled.div`
@@ -87,7 +89,12 @@ const SelectScreenWrapper = styled.div`
 	display: grid;
 	grid-row-gap: 6rem;
 	max-width: 120rem;
-	margin: 3.2rem auto;
+	margin: ${({ hasBookPageInstructions }) =>
+		hasBookPageInstructions ? '0 auto 3.2rem' : '3.2rem auto'};
+
+	.instructions-banner {
+		margin-bottom: 0.8rem;
+	}
 `;
 
 const TitlePillWrapper = styled.div`
@@ -416,11 +423,20 @@ const SelectScreen = ({
 	const closeDateChangeBanner = () => {
 		toggleDateChangeBanner(false);
 	};
+
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
+
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
-			<SelectScreenWrapper>
+			<SelectScreenWrapper
+				hasBookPageInstructions={hasBookPageInstructions}
+			>
 				<Section>
+					{hasBookPageInstructions && (
+						<BookPageBanner markdown={bookPageInstructions} />
+					)}
 					<TextBlock
 						as='div'
 						color={colors.GREY_DS.G2}
@@ -545,7 +561,7 @@ const SelectScreen = ({
 			</SelectScreenWrapper>
 
 			{/* Whitespace for footer */}
-			<PaddingDiv />
+			<PaddingDiv space={10} />
 			<ImageModal
 				onClose={() => {
 					toggleExitIntentPopup(false);

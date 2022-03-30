@@ -39,6 +39,7 @@ function propsGetterWrapper(WrappedComponent) {
 		getWrappedComponent = () => (
 			<WrappedComponent
 				{...this.props}
+				isSvg={true}
 				onDateChange={this.onDateChange}
 				onTimeChange={this.onTimeChange}
 				onSlotChange={this.onSlotChange}

@@ -8,6 +8,7 @@ import TimeListWrapper from 'Containers/common/tourTimeList';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
@@ -19,9 +20,15 @@ const TourDetailsWrapper = styled.div`
 	padding-bottom: 6.8rem;
 	margin-bottom: 4.4rem;
 	scroll-margin-top: 8rem;
+
 	&:last-child {
 		border-bottom: none;
 		margin-bottom: 0;
+	}
+
+	.instructions-banner {
+		margin-top: 2.4rem;
+		margin-bottom: -0.8rem;
 	}
 `;
 
@@ -70,7 +77,13 @@ const TitleText = styled.div`
 
 const Block = styled.div``;
 
-const TourDetailsSelection = ({ id, tourId, pricing, index }) => {
+const TourDetailsSelection = ({
+	id,
+	tourId,
+	pricing,
+	index,
+	paxSelectionGuide,
+}) => {
 	const {
 		sortedInventoryDatesByTour,
 		inventoryMapByTourDate,
@@ -82,6 +95,7 @@ const TourDetailsSelection = ({ id, tourId, pricing, index }) => {
 		inventoryMapByTourDate,
 		tourId,
 	);
+	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
 
 	return (
 		<TourDetailsWrapper>
@@ -110,6 +124,12 @@ const TourDetailsSelection = ({ id, tourId, pricing, index }) => {
 							{strings.CP_SELECT_NUMBER_OF_TIX}
 						</LSpan>
 					</TitleText>
+					{!!paxSelectionInfo && (
+						<BookPageBanner
+							markdown={paxSelectionInfo}
+							showHeading={false}
+						/>
+					)}
 					<TourPeopleSection id={id} tourId={tourId} />
 				</Block>
 			</TourSectionContent>

@@ -2,13 +2,16 @@ import React from 'react';
 import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import ProductMainSelectBase from '../common/productMainSelect';
 import DatePickerBig from './datePickerBig';
 import BookingCardBooking from '../common/bookingCardBooking';
 import SupportCard from './supportCard';
 import HeadoutPitch from '../common/headoutPitch';
-import { getAddressAsString, getPrimaryImageUrl } from 'Utils/productUtils';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import {
+	getAddressAsString,
+	getBookPageInstructions,
+} from 'Utils/productUtils';
 import {
 	bookingFlowPush,
 	getCurrentBookingStage,
@@ -16,10 +19,22 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+const ProductBookingWrapper = styled.div`
+	.instructions-banner {
+		margin-top: 1.2rem;
+		margin-bottom: 4rem;
+
+		.markdown-container {
+			width: 70rem;
+		}
+	}
+`;
 
 class ProductMainSelect extends ProductMainSelectBase {
 	static propTypes = {
@@ -72,17 +87,25 @@ class ProductMainSelect extends ProductMainSelectBase {
 	};
 
 	render() {
-		const { booking, product, currentCity, host, pricing } = this.props;
+		const { booking, product, currentCity, pricing, isSvg } = this.props;
 		if (booking && product && pricing) {
 			const { selectedDate, selectedTime } = booking;
 			const { name, averageRating } = product;
 			const address = getAddressAsString(product);
+			const bookPageInstructions = getBookPageInstructions(product);
+			const hasBookPageInstructions = !!bookPageInstructions;
+
 			return (
-				<div className='product-booking-wrapper'>
+				<ProductBookingWrapper className='product-booking-wrapper'>
 					<BookingFlowHeader />
 					<div className='product-page-wrapper product-select-wrapper'>
 						<div className='product-page-pane-wrapper'>
 							<div className='product-page-center'>
+								{hasBookPageInstructions && !isSvg && (
+									<BookPageBanner
+										markdown={bookPageInstructions}
+									/>
+								)}
 								<div className='before-date-wrapper'>
 									<div className='product-booking-header'>
 										<LSpan>
@@ -108,7 +131,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 							</div>
 						</div>
 					</div>
-				</div>
+				</ProductBookingWrapper>
 			);
 		}
 		return null;

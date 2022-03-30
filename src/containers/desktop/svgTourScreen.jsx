@@ -11,6 +11,7 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
@@ -18,13 +19,23 @@ import DateSelector from './dateSelector';
 import SvgTourWrapper from './svgTourWrapper';
 import { PAGE_TYPE } from 'Constants/constants';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { trackPageView } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const SvgTourScrennWrapper = styled.div`
+	.instructions-banner {
+		.markdown-container {
+			margin-left: 3rem;
+		}
+	}
+`;
+
 const DateTimeWrapper = styled.div`
-	margin: 5rem 0 3.6rem;
+	margin: ${({ hasBookPageInstructions }) =>
+		hasBookPageInstructions ? '3rem 0 3.6rem' : '5rem 0 3.6rem'};
 
 	.date-time-content {
 		display: flex;
@@ -93,14 +104,24 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id } = this.props;
+		const { id, product } = this.props;
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
 
 		return (
-			<div className={`desktop-booking-flow-entry-wrapper pad-top`}>
+			<SvgTourScrennWrapper
+				className={`desktop-booking-flow-entry-wrapper pad-top`}
+			>
 				<BookingFlowHeader />
 				<div className='desktop-svg-select-screen-page-container'>
 					<div className='desktop-svg-select-screen-page-wrapper'>
-						<DateTimeWrapper className='date-time-wrapper'>
+						{hasBookPageInstructions && (
+							<BookPageBanner markdown={bookPageInstructions} />
+						)}
+						<DateTimeWrapper
+							hasBookPageInstructions={hasBookPageInstructions}
+							className='date-time-wrapper'
+						>
 							<div className='date-time-content'>
 								<div className='wrap-with-title date-wrap'>
 									<TitleSelectScreen
@@ -128,7 +149,7 @@ class SvgTourScreen extends React.Component {
 
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
-			</div>
+			</SvgTourScrennWrapper>
 		);
 	}
 }

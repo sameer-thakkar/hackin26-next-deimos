@@ -1986,4 +1986,5 @@ export const PT = {
 		'Sua reserva foi cancelada. Você receberá um e-mail confirmando o reembolso dentro de 30 minutos.',
 
 	EARLIER_DATE_UNAVAILABLE: 'A data selecionada não está disponível',
+	IMPORTANT_INFORMATION: 'Informações importantes',
 };

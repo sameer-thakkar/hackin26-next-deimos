@@ -1911,4 +1911,5 @@ export const IT = {
 
 	EARLIER_DATE_UNAVAILABLE:
 		'La data antecedente selezionata non è disponibile',
+	IMPORTANT_INFORMATION: 'Informazioni importanti',
 };

@@ -11,7 +11,13 @@ import {
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
-import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getBreakup,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -30,6 +36,8 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
+import { getPaxSelectionGuide } from 'Utils/breakupUtils';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
@@ -60,13 +68,14 @@ const SVGSelectPaxScreenContainer = styled.div`
 
 	.mobile-person-selection {
 		.person-profile {
-			margin: 1rem 2.4rem 0.6rem;
+			margin: 1rem 0 0.6rem;
+			width: 100%;
 		}
 
 		.total-price-wrapper {
 			margin-top: 0;
 			border-top: none;
-			padding: 1rem 2.4rem 1.6rem;
+			padding: 1rem 0 1.6rem;
 			display: flex;
 			align-items: center;
 
@@ -75,6 +84,10 @@ const SVGSelectPaxScreenContainer = styled.div`
 				line-height: 2.4rem;
 			}
 		}
+	}
+
+	.instructions-banner {
+		margin: 0 0 1.4rem;
 	}
 `;
 
@@ -165,6 +178,7 @@ class SvgSelectPaxScreen extends React.Component {
 			pricing,
 			booking,
 			host,
+			breakup,
 		} = this.props;
 		const { name: headerTitle } = product;
 		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
@@ -187,6 +201,10 @@ class SvgSelectPaxScreen extends React.Component {
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 		});
+		const paxSelectionGuide = getPaxSelectionGuide(breakup);
+		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
+		const hasPaxSelectionInfo = !!paxSelectionInfo;
+
 		return (
 			<SVGSelectPaxScreenContainer className='p-lr-20 p-b-20'>
 				<SlideUpPopup
@@ -194,6 +212,7 @@ class SvgSelectPaxScreen extends React.Component {
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
 					isFullWidthSlider={instantCheckout}
+					headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
 				>
 					<Conditional if={instantCheckout}>
 						<>
@@ -211,6 +230,12 @@ class SvgSelectPaxScreen extends React.Component {
 								/>
 							</CustomHeader>
 						</>
+					</Conditional>
+					<Conditional if={hasPaxSelectionInfo}>
+						<BookPageBanner
+							markdown={paxSelectionInfo}
+							showHeading={false}
+						/>
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
 						<PersonSelection />
@@ -255,6 +280,7 @@ const mapStateToProps = (state, ownProps) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.type;
 	const host = getHost(state);
+	const breakup = getBreakup(state, id);
 	return {
 		id,
 		params,
@@ -273,6 +299,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		instantCheckout,
 		host,
+		breakup,
 	};
 };
 

@@ -1114,3 +1114,6 @@ export const productCardBoosterOrder = ({
 		? Object.values(boosterOrder).map(booster => booster.name)
 		: [];
 };
+
+export const getBookPageInstructions = product =>
+	product?.selectPageInstructions;

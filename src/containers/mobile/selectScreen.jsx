@@ -34,7 +34,9 @@ import {
 } from 'Constants/constants';
 import Conditional from 'Components/common/conditional';
 import ValidityStrip from 'Components/common/validityStrip';
+import BookPageBanner from 'Components/common/bookPageBanner';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
@@ -45,7 +47,9 @@ const SelectScreenWrapper = styled.div`
 	display: flex;
 	row-gap: 4rem;
 	flex-direction: column;
-	margin: 3.2rem auto;
+	margin: ${({ hasBookPageInstructions }) =>
+		hasBookPageInstructions ? '1.6rem auto 3.2rem' : '3.2rem auto'};
+
 	.page-loader {
 		z-index: 10;
 		position: fixed;
@@ -283,9 +287,17 @@ class SelectScreen extends React.Component {
 		);
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
 
 		return (
-			<SelectScreenWrapper className='select-screen-page-wrapper m-b-50'>
+			<SelectScreenWrapper
+				hasBookPageInstructions={hasBookPageInstructions}
+				className='select-screen-page-wrapper m-b-50'
+			>
+				{hasBookPageInstructions && (
+					<BookPageBanner markdown={bookPageInstructions} />
+				)}
 				<Section>
 					<TextBlock
 						className='block'
@@ -311,13 +323,11 @@ class SelectScreen extends React.Component {
 						<SingleDateBlock id={id} />
 					)}
 				</Section>
-
 				<Conditional if={validity}>
 					<ValidityContainer className='p-lr-20'>
 						<ValidityStrip validity={validity} isSelectScreen />
 					</ValidityContainer>
 				</Conditional>
-
 				<Section>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
