@@ -32,10 +32,13 @@ const CheckoutBookButton = ({
 }) => {
 	const router = useRouter();
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
+	let isButtonDisabled = false;
 	if (bookingStatus === BOOKING_STATUS.ON_REQUEST) {
 		bookingButtonText = strings.CPCB_ON_REQUEST;
+		isButtonDisabled = true;
 	} else if (bookingStatus === BOOKING_STATUS.PENDING) {
 		bookingButtonText = strings.CPCB_PENDING;
+		isButtonDisabled = true;
 	}
 
 	const onCheckoutClick = e => {
@@ -72,6 +75,7 @@ const CheckoutBookButton = ({
 			handleClick={onCheckoutClick}
 			id='checkout-book-button'
 			bgcolor={bgcolor}
+			disabled={isButtonDisabled}
 		>
 			<Container justify='center' align='center'>
 				<Conditional if={showLock}>
