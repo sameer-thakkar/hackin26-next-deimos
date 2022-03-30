@@ -214,23 +214,24 @@ const PaxPrice = styled.div`
 `;
 
 const ProductSummary = styled.div`
-	display: grid;
-	grid-template-columns: 1fr 10.4rem;
-	grid-column-gap: 0.8rem;
-	padding: 2.4rem 2rem 0;
-	align-items: flex-start;
-
+	display: flex;
+	justify-content: space-between;
+	width: 100vw;
+	padding: ${({ isStickyVariant }) =>
+		isStickyVariant ? '0.5rem 0 0' : '2.4rem 2rem 0'};
 	.review {
 		margin-top: -0.8rem;
 	}
 
 	.title-container {
-		display: grid;
-		grid-row-gap: 0.8rem;
-
+		padding-left: ${({ isStickyVariant }) => isStickyVariant && '2.4rem'};
+		width: ${({ isStickyVariant }) => (isStickyVariant ? '100%' : '70%')};
 		.name {
 			margin-bottom: ${props => (props.isOnSelectPage ? '0' : '0.8rem')};
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			${({ isStickyVariant, pageHasScrolled }) =>
+				isStickyVariant && pageHasScrolled
+					? getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)
+					: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
 	}
 
@@ -239,7 +240,16 @@ const ProductSummary = styled.div`
 			aspect-ratio: 16 / 10;
 			border-radius: 0.4rem;
 			object-fit: cover;
+			width: ${({ isStickyVariant, pageHasScrolled }) =>
+				isStickyVariant && pageHasScrolled ? '85%' : '100%'};
 		}
+		${({ isStickyVariant, pageHasScrolled }) =>
+			isStickyVariant && pageHasScrolled
+				? `width: 20%;`
+				: `
+					width: 30%;
+					margin-right: 1rem
+				`};
 	}
 `;
 
@@ -247,6 +257,7 @@ const SavedBooster = styled.div`
 	display: grid;
 	grid-column-gap: 0.4rem;
 	padding: 0.4rem 0.6rem;
+	margin-top: 0.5rem;
 	border-radius: 0.2rem;
 	background: ${colors.SOOTHING_GREEN};
 	width: max-content;
@@ -264,7 +275,21 @@ const SavedBooster = styled.div`
 	}
 `;
 
-const BookingSummaryWrapper = styled.div``;
+const BookingSummaryWrapper = styled.div`
+	margin-top: ${({ isStickyVariant, marginTop }) =>
+		isStickyVariant ? `${marginTop}px` : '0'};
+`;
+const BookingDetails = styled.div`
+	${({ isStickyVariant }) =>
+		isStickyVariant &&
+		`
+		position: fixed;
+		top: 5.6rem;
+		background-color: ${colors.WHITE};
+		z-index: 15;
+		border-bottom: 1px solid ${colors.GREY['E2']};
+	`};
+`;
 
 const BookingSummaryContainer = styled.div`
 	padding: 0 2.4rem;
@@ -325,7 +350,8 @@ const BookingSummaryContainer = styled.div`
 `;
 
 const DateTicketTypeContainer = styled.div`
-	margin: 2.4rem;
+	margin: ${({ isStickyVariant }) =>
+		isStickyVariant ? '1rem 2.4rem' : '2.4rem'};
 	display: grid;
 	grid-row-gap: 1.2rem;
 
@@ -420,8 +446,8 @@ const BoosterContainer = styled.div`
 	display: grid;
 	grid-row-gap: 1.6rem;
 	padding: 2.4rem 0 0;
+	margin: 0rem 2.4rem 2.4rem;
 	border-top: 1px solid ${colors.GREY['E2']};
-	margin: 2.4rem;
 
 	${({ hasCVRBooster }) =>
 		!hasCVRBooster ? `border-bottom: none; padding: 0;` : ''};
@@ -481,12 +507,27 @@ class BookingSummaryCardElements extends React.PureComponent {
 		showCashbackInfo: PropTypes.bool.isRequired,
 		isDigitalExperienceProduct: PropTypes.bool.isRequired,
 		isCombo: PropTypes.bool,
+		isStickyVariant: PropTypes.bool,
+	};
+
+	bookingDetailsRef = React.createRef();
+
+	state = {
+		bookingDetailsHeight: this.bookingDetailsRef?.current?.clientHeight,
+		pageHasScrolled: window.scrollY > 0,
+	};
+
+	setPageScrollStatus = () => {
+		this.setState(() => ({
+			pageHasScrolled: window.scrollY > 0,
+		}));
 	};
 
 	componentDidMount() {
 		const { booking, pricing } = this.props;
 		this.isSeatmapProduct = isSeatmap(pricing);
 		this.fetchBreakup({ booking, pricing });
+		window.addEventListener('scroll', this.setPageScrollStatus);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -505,7 +546,23 @@ class BookingSummaryCardElements extends React.PureComponent {
 		) {
 			this.fetchBreakup(prevProps);
 		}
+
+		this.setState(() => ({
+			bookingDetailsHeight: this.bookingDetailsRef?.current?.clientHeight,
+		}));
 	}
+
+	sendAnalyticsEvent = type => {
+		const {
+			product: { id },
+		} = this.props;
+
+		trackEvent({
+			'Tour Group ID': Number(id),
+			eventName: 'Itinerary Card Edit Button Clicked',
+			Type: type,
+		});
+	};
 
 	haveComboSelectionsChanged = prevProps => {
 		if (!this.props.isCombo) return false;
@@ -993,6 +1050,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			showCashbackInfo,
 			isCombo,
 			isOnSelectPage,
+			isStickyVariant,
 		} = this.props;
 		const {
 			priceAsString,
@@ -1010,6 +1068,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 			walletCreditsAsString,
 			inventoryDiscount,
 			inventoryDiscountAsString,
+			priceSavedAmount,
+			priceSavedAsString,
 		} = this.getBreakupInfo();
 
 		const discountLabel = isNonHeadoutWhitelabel({ host })
@@ -1114,11 +1174,21 @@ class BookingSummaryCardElements extends React.PureComponent {
 						</BreakupRow>
 					) : null}
 					<Separator noMargin />
-					<TotalPayableWrapper>
+					<TotalPayableWrapper isStickyVariant={isStickyVariant}>
 						<div className='payable-title'>
 							{strings.CP_TOTAL_PAYABLE}
 						</div>
 						<div className='payable-value'>{priceAsString}</div>
+						<Conditional
+							if={isStickyVariant && priceSavedAmount > 0}
+						>
+							<SavedBooster isStickyVariant={isStickyVariant}>
+								<SavedMoneySvg className='saved-money' />
+								<span className='block'>
+									{strings.YOU_SAVED} {priceSavedAsString}
+								</span>
+							</SavedBooster>
+						</Conditional>
 					</TotalPayableWrapper>
 
 					<Conditional if={billableCurrency?.code !== currency?.code}>
@@ -1189,6 +1259,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const { id, changeTourId, changeVariantId } = this.props;
 		changeTourId({ id, tourId: null });
 		changeVariantId({ id, variantId: null });
+		this.sendAnalyticsEvent('Tour');
 	};
 
 	renderDateTimeSelection = () => {
@@ -1221,7 +1292,12 @@ class BookingSummaryCardElements extends React.PureComponent {
 				<CalendarIconMin />
 				<LSpan className='block'>{this.getDateTime()}</LSpan>
 				<Link href={dateEditRoute} as={dateEditURL} passHref>
-					<EditLink className='block'>{strings.CMN_EDIT}</EditLink>
+					<EditLink
+						onClick={() => this.sendAnalyticsEvent('Datetime')}
+						className='block'
+					>
+						{strings.CMN_EDIT}
+					</EditLink>
 				</Link>
 			</IconTextWrapper>
 		);
@@ -1283,11 +1359,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 			productTags,
 			isCombo,
 			isOnSelectPage,
+			priceSavedAmount,
+			priceSavedAsString,
+			isStickyVariant,
 		} = this.props;
 		const isLimitedSeats = false;
 		const priceBreakup = getPriceBreakup(breakup);
-		const { priceSavedAmount, priceSavedAsString } =
-			this.getBreakupInfo() ?? {};
+
 		const {
 			name,
 			reviewCount,
@@ -1332,39 +1410,47 @@ class BookingSummaryCardElements extends React.PureComponent {
 			(availability === 'LIMITED' && remaining < 10 && remaining > 0);
 
 		return (
-			<BookingSummaryWrapper>
-				<ProductSummary isOnSelectPage={isOnSelectPage}>
-					<div className='title-container'>
-						<p className='name'>{name}</p>
-						<Conditional if={priceSavedAmount > 0}>
-							<SavedBooster>
-								<SavedMoneySvg className='saved-money' />
-								<span className='block'>
-									{strings.YOU_SAVED} {priceSavedAsString}
-								</span>
-							</SavedBooster>
-						</Conditional>
-					</div>
-					<Conditional if={productImage}>
-						<div className='image-container'>
-							<Image
-								src={getImgixUrl({
-									url: productImage?.url,
-									width: 100,
-									quality: 25,
-								})}
-								style={{ maxHeight: 62 }}
-								fit='cover'
-								tailwind='rounded '
-							/>
-						</div>
-					</Conditional>
-				</ProductSummary>
-				<div
-					className={`booking-summary ${
-						isCombo ? 'combo-summary' : ''
-					}`}
+			<BookingSummaryWrapper
+				isStickyVariant={isStickyVariant}
+				marginTop={this.state.bookingDetailsHeight}
+			>
+				<BookingDetails
+					isStickyVariant={isStickyVariant}
+					ref={this.bookingDetailsRef}
 				>
+					<ProductSummary
+						isStickyVariant={isStickyVariant}
+						pageHasScrolled={this.state.pageHasScrolled}
+						isOnSelectPage={isOnSelectPage}
+					>
+						<div className='title-container'>
+							<p className='name'>{name}</p>
+							<Conditional
+								if={!isStickyVariant && priceSavedAmount > 0}
+							>
+								<SavedBooster isStickyVariant={isStickyVariant}>
+									<SavedMoneySvg className='saved-money' />
+									<span className='block'>
+										{strings.YOU_SAVED} {priceSavedAsString}
+									</span>
+								</SavedBooster>
+							</Conditional>
+						</div>
+						<Conditional if={productImage}>
+							<div className='image-container'>
+								<Image
+									src={getImgixUrl({
+										url: productImage?.url,
+										width: 100,
+										quality: 25,
+									})}
+									style={{ maxHeight: 62 }}
+									fit='cover'
+									tailwind='rounded '
+								/>
+							</div>
+						</Conditional>
+					</ProductSummary>
 					<Conditional
 						if={
 							showDateTimeOnBookingSummary(productTags) &&
@@ -1372,13 +1458,24 @@ class BookingSummaryCardElements extends React.PureComponent {
 							!isCombo
 						}
 					>
-						<DateTicketTypeContainer>
+						<DateTicketTypeContainer
+							isStickyVariant={isStickyVariant}
+						>
 							{this.renderDateTimeSelection()}
 							{this.renderTicketSelection()}
 						</DateTicketTypeContainer>
 					</Conditional>
+				</BookingDetails>
+				<div
+					className={`booking-summary ${
+						isCombo ? 'combo-summary' : ''
+					}`}
+				>
 					<Conditional if={!isOnSelectPage}>
-						<BoosterContainer hasCVRBooster={hasCVRBooster}>
+						<BoosterContainer
+							isStickyVariant={isStickyVariant}
+							hasCVRBooster={hasCVRBooster}
+						>
 							<Conditional if={reviewCount > 20}>
 								<Booster>
 									<RatingStarMin />
