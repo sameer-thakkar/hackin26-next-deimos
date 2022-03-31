@@ -108,7 +108,7 @@ const CheckoutFlowStageDisplay = ({
 					<Text
 						color={colors.GREY_DS.G3}
 						tailwind={'cursor-pointer'}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 						className='block'
 					>
 						1. {truncateToWord(productName, 34)}
@@ -121,7 +121,7 @@ const CheckoutFlowStageDisplay = ({
 						<Text
 							color={colors.GREY_DS.G3}
 							tailwind={'cursor-pointer hover:underline'}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 							className='block'
 						>
 							1. {experienceName}
@@ -138,7 +138,7 @@ const CheckoutFlowStageDisplay = ({
 					<Text
 						color={colors.GREY_DS.G3}
 						tailwind={'cursor-pointer hover:underline'}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 						className='block'
 					>
 						2. {strings.TICKETS}
@@ -153,7 +153,7 @@ const CheckoutFlowStageDisplay = ({
 							? colors.GREY_DS.G3
 							: colors.GREY_DS.G4a
 					}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 					className='block'
 				>
 					{strings.CPCB_CONFIRM_N_PAY}
