@@ -537,6 +537,7 @@ export const KO = {
 		TITLE: {
 			FACEBOOK: '페이스북으로 계속하기',
 			GOOGLE: '구글로 계속하기',
+			APPLE: '애플 계속하기',
 			EMAIL: '이메일로 계속하기',
 		},
 		DESCRIPTION:

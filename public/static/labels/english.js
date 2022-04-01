@@ -643,6 +643,7 @@ export const EN = {
 		TITLE: {
 			FACEBOOK: 'Continue with Facebook',
 			GOOGLE: 'Continue with Google',
+			APPLE: 'Continue with Apple',
 			EMAIL: 'Continue with email',
 		},
 		DESCRIPTION:

@@ -675,6 +675,7 @@ export const ES = {
 		TITLE: {
 			FACEBOOK: 'Continuar con Facebook',
 			GOOGLE: 'Continuar con Google',
+			APPLE: 'Continuar con Apple',
 			EMAIL: 'Acceder con correo electrónico',
 		},
 		DESCRIPTION:

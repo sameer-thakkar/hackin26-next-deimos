@@ -659,6 +659,7 @@ export const FR = {
 		TITLE: {
 			FACEBOOK: 'Continuer avec Facebook',
 			GOOGLE: 'Continuer avec Google',
+			APPLE: 'Continuer avec Apple',
 			EMAIL: 'Connectez-vous via e-mail',
 		},
 		DESCRIPTION:

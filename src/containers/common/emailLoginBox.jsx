@@ -14,7 +14,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { LOGIN_TYPE, QUERY_PARAM } from 'Constants/constants';
+import { LOGIN_OPTION, QUERY_PARAM } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -122,7 +122,7 @@ class EmailLoginBoxSection extends React.Component {
 		onSend(email);
 		trackEvent({
 			eventName: 'Sign In Clicked Step2',
-			type: LOGIN_TYPE.EMAIL,
+			type: LOGIN_OPTION.EMAIL,
 		});
 		notify.show(strings.EMAIL_LOGIN.EMAIL_SENT, 'success', 3000);
 	};

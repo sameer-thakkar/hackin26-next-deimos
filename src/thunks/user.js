@@ -12,7 +12,7 @@ import {
 import {
 	COOKIE,
 	CUSTOM_HEADER,
-	LOGIN_TYPE,
+	LOGIN_OPTION,
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -147,15 +147,18 @@ export const authenticateAffiliate = ({ creds }) => dispatch => {
 		});
 };
 
-const loginFlow = (
-	loginType,
-	dispatch,
-	cookies,
+export const signInUser = ({
+	loginOption,
 	request,
-	successCallback,
-	failureCallback,
-) => {
-	const url = `/api/v2/account/auth/${loginType}-access-token`;
+	cookies,
+	onSuccess,
+	onFailure,
+}) => (dispatch, getState) => {
+	const state = getState();
+	const currencyCode = getCurrentCurrency(state);
+	dispatch(requestUserDetails(currencyCode));
+	const url = `/api/v2/account/auth/${loginOption}-access-token`;
+
 	fetch(url, request)
 		.then(response => {
 			if (response.headers?.['X-H-AT'] !== null) {
@@ -177,8 +180,8 @@ const loginFlow = (
 			dispatch(receiveUserDetails({ json }));
 			sendUserVariablesToDataLayer(json);
 			identifyUser({ email: json.email, attributes: json });
-			if (successCallback) {
-				successCallback();
+			if (onSuccess) {
+				onSuccess();
 			}
 			return json;
 		})
@@ -188,59 +191,14 @@ const loginFlow = (
 			}
 		})
 		.catch(err => {
-			error(`Error while signing in the user with ${loginType}`, err);
+			error(`Error while signing in the user with ${loginOption}`, err);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			notify.showNetworkError(err);
 			dispatch(handleLoginFailure());
-			if (failureCallback) {
-				failureCallback();
+			if (onFailure) {
+				onFailure();
 			}
 		});
-};
-
-export const submitFbLoginToken = (
-	{ token, cookies },
-	successCallback,
-	failureCallback,
-) => (dispatch, getState) => {
-	const request = getPostRequest({
-		token,
-		app: 'desktop',
-		nuc: true,
-	});
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	dispatch(requestUserDetails(currencyCode));
-
-	return loginFlow(
-		LOGIN_TYPE.FACEBOOK,
-		dispatch,
-		cookies,
-		request,
-		successCallback,
-		failureCallback,
-	);
-};
-
-export const submitGoogleAuthToken = (
-	{ token, cookies },
-	successCallback,
-	failureCallback,
-) => (dispatch, getState) => {
-	const request = getPostRequest({
-		token,
-	});
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	dispatch(requestUserDetails(currencyCode));
-	return loginFlow(
-		LOGIN_TYPE.GOOGLE,
-		dispatch,
-		cookies,
-		request,
-		successCallback,
-		failureCallback,
-	);
 };
 
 export const updateAffiliateDetails = body => dispatch => {

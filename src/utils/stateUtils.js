@@ -472,6 +472,9 @@ export const getDomainLogoConfig = state => getConfigs(state)?.logo ?? {};
 export const showGoogleLoginButton = state =>
 	getConfigs(state)?.login?.showGoogleLoginButton;
 
+export const showAppleLoginButton = state =>
+	getConfigs(state)?.login?.showAppleLoginButton;
+
 export const shouldEnableApplePay = state =>
 	getConfigs(state)?.payment?.enableApplePay;
 

@@ -2,13 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
+import { fetchUserDetails, signInUser } from 'Thunks/user';
 import { getFBAppId } from 'Utils/keyUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
-import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
+import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
 import embedScript from 'Components/common/embedScript';
 import { FbIconSvg } from 'Assets/svg/signIn';
 import { getUser } from 'Utils/stateUtils';
@@ -17,6 +17,7 @@ import colors from 'Static/typography/colors';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
+import { getPostRequest } from 'Utils/fetchUtils';
 
 const FacebookButton = styled.div`
 	&.fb-login-button {
@@ -50,10 +51,10 @@ const FacebookButton = styled.div`
 `;
 class FacebookLoginButtonElements extends React.Component {
 	static propTypes = {
-		onSubmitFbLoginToken: PropTypes.func,
+		handleSignIn: PropTypes.func,
 		onSuccess: PropTypes.func,
 		failureCallback: PropTypes.func,
-		onFetchUserDetails: PropTypes.func,
+		fetchUser: PropTypes.func,
 		appId: PropTypes.string,
 		xfbml: PropTypes.bool,
 		scope: PropTypes.string,
@@ -82,9 +83,9 @@ class FacebookLoginButtonElements extends React.Component {
 	}
 
 	componentDidMount() {
-		const { onFetchUserDetails, cookies, user } = this.props;
+		const { fetchUser, cookies, user } = this.props;
 
-		if (!user) onFetchUserDetails({ cookies });
+		if (!user) fetchUser({ cookies });
 
 		if (!window || !window.FB) {
 			embedScript({
@@ -106,8 +107,8 @@ class FacebookLoginButtonElements extends React.Component {
 			onSuccess();
 		}
 		trackEvent({
-			eventName: 'Sign In Successful',
-			source: LOGIN_TYPE.FACEBOOK,
+			eventName: LOGIN_EVENT.SUCCESSFUL,
+			source: LOGIN_OPTION.FACEBOOK,
 		});
 	};
 
@@ -124,7 +125,7 @@ class FacebookLoginButtonElements extends React.Component {
 	};
 
 	checkPermissions = () => {
-		const { appId, onSubmitFbLoginToken, cookies } = this.props;
+		const { appId, handleSignIn, cookies } = this.props;
 		window.FB.api('/me/permissions', { client_id: appId }, response => {
 			const permissionsObject = response.data;
 			let permissionsGranted = false;
@@ -137,11 +138,18 @@ class FacebookLoginButtonElements extends React.Component {
 				}
 			});
 			if (permissionsGranted) {
-				onSubmitFbLoginToken(
-					{ token: this.fbAccessToken, cookies },
-					this.onSuccessfulLogin,
-					this.handleFailure,
-				);
+				const request = getPostRequest({
+					token: this.fbAccessToken,
+					app: 'desktop',
+					nuc: true,
+				});
+				handleSignIn({
+					loginOption: LOGIN_OPTION.FACEBOOK,
+					request,
+					cookies,
+					onSuccess: this.onSuccessfulLogin,
+					onFailure: this.handleFailure,
+				});
 			}
 		});
 	};
@@ -182,7 +190,7 @@ class FacebookLoginButtonElements extends React.Component {
 		});
 		trackEvent({
 			eventName: 'Sign In Clicked Step2',
-			type: LOGIN_TYPE.FACEBOOK,
+			type: LOGIN_OPTION.FACEBOOK,
 		});
 	};
 
@@ -194,7 +202,7 @@ class FacebookLoginButtonElements extends React.Component {
 		}
 		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
-			source: LOGIN_TYPE.FACEBOOK,
+			source: LOGIN_OPTION.FACEBOOK,
 		});
 	};
 
@@ -225,24 +233,10 @@ const mapStateToProps = state => ({
 	user: getUser(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	onSubmitFbLoginToken: (
-		{ token, cookies },
-		successCallback,
-		failureCallback,
-	) => {
-		dispatch(
-			submitFbLoginToken(
-				{ token, cookies },
-				successCallback,
-				failureCallback,
-			),
-		);
-	},
-	onFetchUserDetails: ({ cookies }) => {
-		dispatch(fetchUserDetails({ cookies }));
-	},
-});
+const mapDispatchToProps = {
+	fetchUser: fetchUserDetails,
+	handleSignIn: signInUser,
+};
 
 const FacebookLoginButton = withCookies(
 	connect(mapStateToProps, mapDispatchToProps)(FacebookLoginButtonElements),

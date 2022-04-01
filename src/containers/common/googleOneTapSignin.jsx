@@ -5,7 +5,7 @@ import withCookies from 'HOC/withCookies';
 import withAmp from 'HOC/withAmp';
 import { notify } from 'Components/common/notify';
 import embedScript from 'Components/common/embedScript';
-import { submitGoogleAuthToken } from 'Thunks/user';
+import { signInUser } from 'Thunks/user';
 import { trackEvent } from 'Utils/analytics';
 import { showGoogleLoginButton } from 'Utils/stateUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
@@ -14,11 +14,12 @@ import {
 	GOOGLE_ONE_TAP_SCRIPT,
 	LOGIN_EVENT,
 	LOGIN_RECIPES,
-	LOGIN_TYPE,
+	LOGIN_OPTION,
 } from 'Constants/constants';
 import { isSignedIn } from 'Utils/userUtils';
 import { error as logError } from 'Utils/logUtils';
 import { isDevelopmentEnvironment } from 'Utils/envUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 
 class GoogleOneTapSigninHandler extends React.Component {
 	constructor(props) {
@@ -86,28 +87,33 @@ class GoogleOneTapSigninHandler extends React.Component {
 		}
 		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
-			source: LOGIN_TYPE.GOOGLE,
+			source: LOGIN_OPTION.GOOGLE,
 			recipe: LOGIN_RECIPES.GOOGLE_ONE_TAP_SIGNIN,
 		});
 	}
 
 	onLoginSuccessCallback() {
 		trackEvent({
-			eventName: 'Sign In Successful',
-			source: LOGIN_TYPE.GOOGLE,
+			eventName: LOGIN_EVENT.SUCCESSFUL,
+			source: LOGIN_OPTION.GOOGLE,
 			recipe: LOGIN_RECIPES.GOOGLE_ONE_TAP_SIGNIN,
 		});
 	}
 
 	onAuthCallback(response = {}) {
-		const { cookies, sendToken } = this.props;
+		const { cookies, handleSignIn } = this.props;
 		const { credential: token } = response;
+		const request = getPostRequest({
+			token,
+		});
 
-		sendToken(
-			{ token, cookies },
-			this.onLoginSuccessCallback,
-			this.onLoginFailureCallback,
-		);
+		handleSignIn({
+			loginOption: LOGIN_OPTION.GOOGLE,
+			request,
+			cookies,
+			onSuccess: this.onLoginSuccessCallback,
+			onFailure: this.onLoginFailureCallback,
+		});
 	}
 
 	componentDidMount() {
@@ -139,17 +145,9 @@ const mapStateToProps = state => ({
 	showGoogleLogin: showGoogleLoginButton(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	sendToken: ({ token, cookies }, successCallback, failureCallback) => {
-		dispatch(
-			submitGoogleAuthToken(
-				{ token, cookies },
-				successCallback,
-				failureCallback,
-			),
-		);
-	},
-});
+const mapDispatchToProps = {
+	handleSignIn: signInUser,
+};
 
 const GoogleOneTapSignin = withAmp(
 	withCookies(

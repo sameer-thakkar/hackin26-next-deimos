@@ -641,6 +641,7 @@ export const IT = {
 		TITLE: {
 			FACEBOOK: 'Continua con Facebook',
 			GOOGLE: 'Continua con Google',
+			APPLE: 'Continua con Apple',
 			EMAIL: 'Accedi con la tua e-mail',
 		},
 		DESCRIPTION:

@@ -526,6 +526,7 @@ export const JA = {
 		TITLE: {
 			FACEBOOK: 'Facebookで登録して継続する',
 			GOOGLE: 'Googleで登録して継続する',
+			APPLE: 'Appleで登録して継続する',
 			EMAIL: 'メールで登録して継続する',
 		},
 		DESCRIPTION:

@@ -6,6 +6,7 @@ import GoogleLoginButton from 'Containers/common/googleLoginButton';
 import EmailLoginButton from 'Containers/common/emailLoginButton';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
+import AppleLoginButton from 'Containers/common/appleLoginButton';
 
 const LoginButtonContainer = styled.div`
 	width: 100%;
@@ -36,7 +37,7 @@ const LoginButtonContainer = styled.div`
 		}
 
 		span {
-			margin-left: 1rem;
+			margin-left: 0.2rem;
 			font-weight: 300;
 		}
 
@@ -52,6 +53,7 @@ const LoginWrapper = ({ user, className, hideEmailButton, ...otherProps }) => (
 		<LoginButtonContainer className={`login-wrapper ${className || ''}`}>
 			{/* <FacebookLoginButton {...otherProps} /> */}
 			<GoogleLoginButton {...otherProps} />
+			<AppleLoginButton {...otherProps} />
 			<Conditional if={!hideEmailButton}>
 				<EmailLoginButton />
 			</Conditional>

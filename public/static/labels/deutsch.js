@@ -651,6 +651,7 @@ export const DE = {
 		TITLE: {
 			FACEBOOK: 'Mit Facebook anmelden',
 			GOOGLE: 'Mit Google anmelden',
+			APPLE: 'Mit Apple anmelden',
 			EMAIL: 'Mit E-Mail-Adresse anmelden',
 		},
 		DESCRIPTION:

@@ -140,16 +140,18 @@ class CustomFields extends React.Component {
 			const isMailInStoreEdited = userFields?.[0]?.[emailIndex]?.edited;
 			const emailInStore = userFields?.[0]?.[emailIndex]?.value;
 			if (
-				nameInStore === '' ||
-				(nameInStore === undefined && !isStoreNameEdited)
+				name &&
+				(nameInStore === '' ||
+					(nameInStore === undefined && !isStoreNameEdited))
 			) {
 				userFieldsName = cloneDeep(userFields);
 				userFieldsName[0][nameIndex].value = name;
 				onSetUserDetails(id, userFieldsName);
 			}
 			if (
-				emailInStore === '' ||
-				(emailInStore === undefined && !isMailInStoreEdited)
+				email &&
+				(emailInStore === '' ||
+					(emailInStore === undefined && !isMailInStoreEdited))
 			) {
 				userFieldsEmail = cloneDeep(userFields);
 				userFieldsEmail[0][emailIndex].value = email;

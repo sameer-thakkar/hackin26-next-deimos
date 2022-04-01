@@ -636,6 +636,7 @@ export const NL = {
 		TITLE: {
 			FACEBOOK: 'Ga verder met Facebook',
 			GOOGLE: 'Ga verder met Google',
+			APPLE: 'Ga verder met Apple',
 			EMAIL: 'Ga door met je email',
 		},
 		DESCRIPTION:

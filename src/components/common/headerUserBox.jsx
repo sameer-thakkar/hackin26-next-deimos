@@ -9,7 +9,7 @@ import {
 	PROFILE_PAGE_TAB,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
@@ -350,7 +350,12 @@ class HeaderUserBox extends React.Component {
 										<span>{name}</span>
 									</div>
 									<div className='user-email'>
-										<span>{email}</span>
+										<span>
+											{truncateWithEllipsis({
+												text: email,
+												limit: 21,
+											})}
+										</span>
 									</div>
 								</div>
 							</div>

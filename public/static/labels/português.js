@@ -644,6 +644,7 @@ export const PT = {
 		TITLE: {
 			FACEBOOK: 'Continuar com Facebook',
 			GOOGLE: 'Continuar com Google',
+			APPLE: 'Continuar com Apple',
 			EMAIL: 'Continuar com e-mail',
 		},
 		DESCRIPTION:

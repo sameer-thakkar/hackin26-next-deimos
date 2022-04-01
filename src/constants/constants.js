@@ -817,9 +817,10 @@ export const BANNER_DISPLAY_SIZE = {
 	BOTTOM: 'BOTTOM',
 };
 
-export const LOGIN_TYPE = {
+export const LOGIN_OPTION = {
 	FACEBOOK: 'facebook',
 	GOOGLE: 'google',
+	APPLE: 'apple',
 	EMAIL: 'email',
 };
 
@@ -847,8 +848,8 @@ export const GOOGLE_AUTH_CLIENT_ID =
 	'519261007287-b6lj2ppf2r8gk8cnd7bt23d8t1jkro11.apps.googleusercontent.com';
 
 export const LOGIN_EVENT = {
-	ATTEMPTED: 'Login Attempted',
-	SUCCESSFUL: 'Login Successful',
+	ATTEMPTED: 'Sign In Attempted',
+	SUCCESSFUL: 'Sign In Successful',
 	FAILED: 'Sign In Failed',
 };
 
@@ -1917,3 +1918,17 @@ export const DESCRIPTORS_RANKING_LOGIC = [
 ];
 
 export const MAX_DESCRIPTORS_DISPLAYED = 6;
+
+export const LOCALE_MAP = {
+	en: 'en_US',
+	es: 'es_ES',
+	fr: 'fr_FR',
+	de: 'de_DE',
+	it: 'it_IT',
+	nl: 'nl_NL',
+	pt: 'pt_PT',
+};
+
+export const APPLE_SIGN_IN = {
+	CLIENT_ID: 'com.headout.websignin',
+};

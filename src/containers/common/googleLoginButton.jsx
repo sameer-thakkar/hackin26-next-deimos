@@ -2,12 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
+import { fetchUserDetails, signInUser } from 'Thunks/user';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
-import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
+import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
 import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
 import GoogleAuth from 'Components/common/googleAuth';
@@ -19,6 +19,7 @@ import colors from 'Static/typography/colors';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
+import { getPostRequest } from 'Utils/fetchUtils';
 
 const GoogleButton = styled.div`
 	&.google-login-button {
@@ -53,9 +54,9 @@ const GoogleButton = styled.div`
 class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
 		host: PropTypes.string,
-		sendToken: PropTypes.func,
+		handleSignIn: PropTypes.func,
 		onSuccess: PropTypes.func,
-		onFetchUserDetails: PropTypes.func,
+		fetchUser: PropTypes.func,
 		onClick: PropTypes.func,
 		cookies: PropTypes.object,
 		user: PropTypes.object,
@@ -68,14 +69,9 @@ class GoogleLoginButtonElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const {
-			onFetchUserDetails,
-			cookies,
-			showGoogleLogin,
-			user,
-		} = this.props;
+		const { fetchUser, cookies, showGoogleLogin, user } = this.props;
 
-		if (!user) onFetchUserDetails({ cookies });
+		if (!user) fetchUser({ cookies });
 
 		if (!showGoogleLogin) return;
 
@@ -102,13 +98,19 @@ class GoogleLoginButtonElements extends React.Component {
 	};
 
 	onAuthorization = googleUser => {
-		const { cookies, sendToken } = this.props;
+		const { cookies, handleSignIn } = this.props;
 		const token = googleUser.getAuthResponse().id_token;
-		sendToken(
-			{ token, cookies },
-			this.onSuccessfulLogin,
-			this.handleFailure,
-		);
+		const request = getPostRequest({
+			token,
+		});
+
+		handleSignIn({
+			loginOption: LOGIN_OPTION.GOOGLE,
+			request,
+			cookies,
+			onSuccess: this.onSuccessfulLogin,
+			onFailure: this.handleFailure,
+		});
 	};
 
 	onSuccessfulLogin = () => {
@@ -117,8 +119,8 @@ class GoogleLoginButtonElements extends React.Component {
 			onSuccess();
 		}
 		trackEvent({
-			eventName: 'Sign In Successful',
-			source: LOGIN_TYPE.GOOGLE,
+			eventName: LOGIN_EVENT.SUCCESSFUL,
+			source: LOGIN_OPTION.GOOGLE,
 		});
 	};
 
@@ -154,7 +156,7 @@ class GoogleLoginButtonElements extends React.Component {
 		this.onSignIn();
 		trackEvent({
 			eventName: 'Sign In Clicked Step2',
-			type: LOGIN_TYPE.GOOGLE,
+			type: LOGIN_OPTION.GOOGLE,
 		});
 	};
 
@@ -166,7 +168,7 @@ class GoogleLoginButtonElements extends React.Component {
 		}
 		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
-			source: LOGIN_TYPE.GOOGLE,
+			source: LOGIN_OPTION.GOOGLE,
 		});
 	};
 
@@ -182,7 +184,7 @@ class GoogleLoginButtonElements extends React.Component {
 						loading ? 'google-login-button-disabled' : ''
 					}`}
 				>
-					<GoogleIconSvg className='google-svg' />
+					<GoogleIconSvg />
 					<LSpan>{strings.CNF_CONTINUE.TITLE.GOOGLE}</LSpan>
 				</GoogleButton>
 			</Conditional>
@@ -196,20 +198,10 @@ const mapStateToProps = state => ({
 	showGoogleLogin: showGoogleLoginButton(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	sendToken: ({ token, cookies }, successCallback, failureCallback) => {
-		dispatch(
-			submitGoogleAuthToken(
-				{ token, cookies },
-				successCallback,
-				failureCallback,
-			),
-		);
-	},
-	onFetchUserDetails: ({ cookies }) => {
-		dispatch(fetchUserDetails({ cookies }));
-	},
-});
+const mapDispatchToProps = {
+	fetchUser: fetchUserDetails,
+	handleSignIn: signInUser,
+};
 
 const GoogleLoginButton = withCookies(
 	connect(mapStateToProps, mapDispatchToProps)(GoogleLoginButtonElements),
