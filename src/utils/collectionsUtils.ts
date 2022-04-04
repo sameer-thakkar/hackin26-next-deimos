@@ -160,12 +160,8 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const {
-				name,
-				subCategories,
-				urlSlugs,
-				displayName,
-			} = categoryInfoById;
+			const { name, subCategories, urlSlugs, displayName } =
+				categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
@@ -269,19 +265,19 @@ export const getAllAttractionsAsPath = ({ lang, cityCode }) =>
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/attractions/${replaceNotAlphaNumbericWithHyphen(
 		cityCode?.toLowerCase(),
-	)}`;
+	)}/`;
 
 export const getAllAttractionsHref = ({ lang }) =>
-	`${lang && lang !== 'en' ? '/[lang]' : ''}/attractions/[city]`;
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/attractions/[city]/`;
 
 export const getTourListPageAsPath = ({ lang, cityCode }) =>
 	cityCode &&
 	`${
 		lang && lang !== 'en' ? `/${lang}` : ''
-	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}`;
+	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
 export const getTourListPageHref = ({ lang }) =>
-	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]/`;
 
 export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
 	`${getBaseUrl()}${getSubCategoryUrlAsPath({
@@ -341,7 +337,12 @@ export const isOldQueryParameter = query => {
 export const isNoIndex = ({
 	isCityDiscoverable,
 	overrideNoIndexForOldQueryParams = false,
+	supportedLanguages,
+	lang,
 }) => {
+	if (!supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN'))
+		return true;
+
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
 };
 
@@ -369,6 +370,8 @@ export const getLangAlternateTags = ({
 	supportedLanguages = SEO_INDEXABLE_LANGUAGE_CODES,
 }) => {
 	let tags = [];
+	if (supportedLanguages?.length > 1) return tags; // Show alt-lang, only if there's atleast one non english supported language.
+
 	if (supportedLanguages.includes(lang)) {
 		supportedLanguages.forEach(lang => {
 			tags.push({

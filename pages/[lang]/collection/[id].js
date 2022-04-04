@@ -258,6 +258,8 @@ CollectionsPage.getInitialProps = async ({
 			isNoIndex: isNoIndex({
 				isCityDiscoverable,
 				overrideNoIndexForOldQueryParams,
+				supportedLanguages: unFormattedSupportedLanguages,
+				lang,
 			}),
 			metaTags: getLangAlternateTags({
 				urlSlugs,

@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import Router from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -38,6 +39,10 @@ export const ListItem = styled.li`
 	}
 `;
 
+export const Anchor = styled.a`
+	cursor: pointer;
+`;
+
 class LanguageSelectorElements extends React.PureComponent {
 	static propTypes = {
 		languageMap: PropTypes.array,
@@ -47,18 +52,35 @@ class LanguageSelectorElements extends React.PureComponent {
 	};
 
 	getAllLanguages() {
-		const { languageMap, paramLang, languageCode } = this.props;
+		const {
+			languageMap,
+			paramLang,
+			languageCode,
+			supportedLanguages,
+		} = this.props;
+		const maskedRouteChange = url => Router.push(url);
+
 		return languageMap.map(language => {
 			const { code, displayName } = language;
+			const isFallback = !supportedLanguages?.includes(
+				code?.toUpperCase?.(),
+			);
 			const url = this.getLanguageUrl(paramLang, code);
 			if (code === languageCode) return null;
 			return (
 				<ListItem key={code}>
-					<a href={url} className='block core-language-link'>
+					<Anchor
+						onClick={
+							isFallback ? () => maskedRouteChange(url) : null
+						}
+						href={isFallback ? null : url}
+						as={isFallback ? 'div' : 'a'}
+						className='block core-language-link'
+					>
 						<StyledSpan className='text-element'>
 							{displayName}
 						</StyledSpan>
-					</a>
+					</Anchor>
 				</ListItem>
 			);
 		});
@@ -91,10 +113,10 @@ const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
 	const languageMap = state?.languageStore?.languages;
 	const pageData = getPageDataFromLocation(state, location);
-	const urlSlugsLanguageMap = pageData && pageData?.urlSlugs;
 
 	return {
-		urlSlugsLanguageMap,
+		urlSlugsLanguageMap: pageData?.urlSlugs,
+		supportedLanguages: pageData?.supportedLanguages,
 		languageMap,
 		paramLang: ownProps.paramLang,
 	};

@@ -117,7 +117,9 @@ export const isNoIndex = ({
 }) => {
 	if (!product) return false;
 	if (!isCityDiscoverable) return true;
-	const { noIndex } = product;
+	const { noIndex, supportedLanguages } = product;
+	if (!supportedLanguages?.includes(paramLang?.toUpperCase?.() || 'EN'))
+		return true;
 	if (noIndex === true) return true;
 	return false;
 };
@@ -308,11 +310,8 @@ export const getSiteMapMetaData = ({
 
 		// Adding AggregateRating as a part of StructuredData
 		if (reviewsDetails) {
-			const {
-				reviewsCount,
-				averageRating,
-				ratingsCount,
-			} = reviewsDetails;
+			const { reviewsCount, averageRating, ratingsCount } =
+				reviewsDetails;
 			if (reviewsCount || averageRating || ratingsCount) {
 				metaData.aggregateRating = {
 					'@type': 'AggregateRating',
@@ -404,13 +403,8 @@ export const getSiteMapMetaData = ({
 };
 export const getLocationSchema = product => {
 	const { startLocation } = product;
-	const {
-		addressLine1,
-		addressLine2,
-		postalCode,
-		state,
-		countryCode,
-	} = startLocation;
+	const { addressLine1, addressLine2, postalCode, state, countryCode } =
+		startLocation;
 
 	return {
 		'@type': 'Place',
@@ -521,7 +515,8 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 		isProductSupportedInCurrentLanguage({
 			paramLang: paramLang,
 			supportedLanguages,
-		})
+		}) &&
+		supportedLanguages?.length > 1 // Show alt-lang, only if there's atleast one non english supported language.
 	) {
 		tags.push(
 			`<link rel="alternate" hreflang="x-default" href="${getURLSlugForEntity(

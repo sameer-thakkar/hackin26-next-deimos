@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
+import classNames from 'classnames';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -64,6 +65,10 @@ import colors from 'Static/typography/colors';
 const CategoryPageWrapper = styled.div`
 	&.tourlist-wrapper {
 		padding: 4.8rem 0 0;
+	}
+
+	&.full-width .main-content-wrapper {
+    width: 100%;
 	}
 
 	.products-not-found {
@@ -218,6 +223,9 @@ const CategoryPageElements = props => {
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
+	const wrapperClassNames = classNames('tourlist-wrapper', {
+		'full-width': productsNotFound
+	})
 
 	return (
 		<>
@@ -226,7 +234,7 @@ const CategoryPageElements = props => {
 					<link rel='amphtml' href={paginatedPageAmpUrl} />
 				)}
 			</Head>
-			<CategoryPageWrapper className='tourlist-wrapper'>
+			<CategoryPageWrapper className={wrapperClassNames}>
 				<HelmetUtilities
 					{...helmetFunctions}
 					pageSortingParams={pageSortingParams}
