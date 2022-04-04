@@ -18,6 +18,7 @@ import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/commo
 import PageLoader from '../common/pageLoader';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import {
 	BOOKING_STATUS,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -49,6 +50,7 @@ import { debounce } from 'Utils/gen';
 import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ApplePaySvg } from 'Assets/svg/payment';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -106,6 +108,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		} = this.props;
 		const { id } = booking;
 
+		const { STICKY_MWEB_CHECKOUT_HEADER_EXPERIMENT } = EXPERIMENT_NAMES;
+		this.isStickyVariant =
+			getABTestingVariant(
+				STICKY_MWEB_CHECKOUT_HEADER_EXPERIMENT,
+				cookies,
+			) === 'Treatment';
 		onFetchBreakup({ id, booking, pricing });
 		if (!user) {
 			fetchUserDetails({ cookies });
@@ -461,6 +469,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}
 						isCombo={this.isCombo}
+						isStickyVariant={this.isStickyVariant}
 					/>
 					<BookingUserDetails
 						profileType={profileType}
