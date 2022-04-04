@@ -17,7 +17,12 @@ import { strings } from 'Constants/strings';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import {
+	getCityUrlAsPath,
+	getCityUrlHref,
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+} from 'Utils/cityUtils';
 
 /* Redux Store/Thunks */
 
@@ -73,17 +78,37 @@ interface Props {
 	cityCode: string;
 	cityDisplayName: string;
 	collectionIds: Array<string>;
+	city: object;
 }
 
 const CityCollectionsPage = (props: Props) => {
-	const { helmetFunctions, collectionIds, cityDisplayName, query } = props;
+	const {
+		helmetFunctions,
+		collectionIds,
+		cityDisplayName,
+		query,
+		city,
+	} = props;
 	const { lang } = query;
 	const collectionCards = collectionIds.map(collectionId => (
 		<CollectionCard key={collectionId} id={collectionId} />
 	));
-	const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
-	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
-	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+	const { cityCode, urlSlugs } = city;
+	const linkTexts = [
+		strings.BREADCRUMB_HOME,
+		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		strings.formatString(strings.CITY_TOURIST_ATTRACTIONS, cityDisplayName),
+	];
+	const linkUrls = [
+		getGlobalPageUrlAsPath({ lang }),
+		getCityUrlAsPath({ urlSlugs, lang }),
+		'',
+	];
+	const linkHrefs = [
+		getGlobalPageUrlHref({ lang }),
+		getCityUrlHref({ lang, cityCode }),
+		'',
+	];
 
 	return (
 		<CityCollectionWrapper>

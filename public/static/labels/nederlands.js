@@ -1986,5 +1986,9 @@ export const NL = {
 		'Je boeking is geannuleerd. Je ontvangt een e-mail ter bevestiging van de terugbetaling in de komende 30 minuten.',
 
 	EARLIER_DATE_UNAVAILABLE: 'De datum die je eerder koos is niet beschikbaar',
+	THINGS_TO_DO_IN_CITY: 'Dingen om te doen in {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Toeristische attracties in {0}',
+	TOP_EXPERIENCES_IN_CITY: 'De beste ervaringen in {0}',
+	TOURIST_ATTRACTIONS: 'Toeristische attracties',
 	IMPORTANT_INFORMATION: 'Belangrijke informatie',
 };

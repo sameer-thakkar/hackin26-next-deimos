@@ -16,11 +16,13 @@ import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode } = ownProps;
-	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
+	const city = state?.city?.citiesMap?.[cityCode];
+	const cityDisplayName = city?.displayName;
 	return {
 		collectionIds: getCollectionCardIdsByCityCode(state, cityCode),
 		cityCode,
 		cityDisplayName,
+		city,
 	};
 };
 

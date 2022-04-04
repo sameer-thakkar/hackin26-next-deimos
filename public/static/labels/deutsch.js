@@ -1952,5 +1952,9 @@ export const DE = {
 		'Ihre Buchung wurde storniert. Innerhalb der nächsten 30 Minuten werden Sie eine E-Mail zur Bestätigung erhalten.',
 
 	EARLIER_DATE_UNAVAILABLE: 'Das zuvor ausgewählte Datum ist nicht verfügbar',
+	THINGS_TO_DO_IN_CITY: 'Erlebnisse in {0}',
+	CITY_TOP_ATTRACTIONS: '{0} Touristen-Attraktionen',
+	TOP_EXPERIENCES_IN_CITY: 'Top-Erlebnisse in {0}',
+	TOURIST_ATTRACTIONS: 'Touristen-Attraktionen',
 	IMPORTANT_INFORMATION: 'Wichtige Informationen',
 };

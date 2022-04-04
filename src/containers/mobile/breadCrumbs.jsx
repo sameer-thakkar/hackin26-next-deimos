@@ -5,8 +5,8 @@ import styled from 'styled-components';
 import PropTypes from 'prop-types';
 
 /* Utilities */
-import { getApiString, getBaseUrl } from 'Utils/urlUtils';
 import { getCitiesMap, getProduct } from 'Utils/stateUtils';
+import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
 
 /* Components */
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -17,41 +17,25 @@ const BreadCrumbWrapper = styled.div`
 
 const BreadCrumbs = ({ params, product, citiesMap }) => {
 	if (!product) return null;
+
 	const {
-		collectionsFromRoot,
-		city: { code: cityCode, displayName },
+		city: { code },
 	} = product;
 	const { lang = 'en' } = params;
 
-	const apiLang = getApiString(lang);
-	const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-	const linkUrl = category =>
-		`${getBaseUrl()}${category?.urlSlugs?.[apiLang]}`;
-	let linkTexts;
-	let linkUrls;
-	if (collectionsFromRoot.length > 0) {
-		linkTexts = [displayName].concat(
-			collectionsFromRoot.map(collection => collection?.displayName),
-		);
-		linkUrls = [cityFeedLink].concat(
-			collectionsFromRoot.map(collection => linkUrl(collection)),
-		);
-	} else {
-		const { primaryCategory, primarySubCategory } = product;
+	const currentCity = citiesMap?.[code];
+	const { linkTexts, linkUrls, linkTitles } = getBreadcrumbsForProductPage({
+		product,
+		city: currentCity,
+		lang,
+	});
 
-		linkTexts = [displayName]
-			.concat(primaryCategory?.displayName)
-			.concat(primarySubCategory?.displayName);
-		linkUrls = [cityFeedLink]
-			.concat(linkUrl(primaryCategory))
-			.concat(linkUrl(primarySubCategory));
-	}
 	return (
 		<BreadCrumbWrapper className={'bread-crumb-container'}>
 			<BreadCrumb
 				linkTexts={linkTexts}
 				linkUrls={linkUrls}
-				lastUrlClickable
+				linkTitles={linkTitles}
 			/>
 		</BreadCrumbWrapper>
 	);

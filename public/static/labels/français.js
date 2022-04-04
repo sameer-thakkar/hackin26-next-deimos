@@ -1889,4 +1889,8 @@ export const FR = {
 	EARLIER_DATE_UNAVAILABLE:
 		"La date que vous avez choisie plus tôt n'est pas disponible",
 	IMPORTANT_INFORMATION: 'Informations importantes',
+	THINGS_TO_DO_IN_CITY: 'Que faire à {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Principales attractions à {0}',
+	TOP_EXPERIENCES_IN_CITY: 'Meilleures expériences à {0}',
+	TOURIST_ATTRACTIONS: 'Principales attractions',
 };

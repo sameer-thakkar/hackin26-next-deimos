@@ -15,7 +15,8 @@ const LinkWrapper = styled.span`
 	display: inline-flex;
 	align-items: center;
 
-	a {
+	a,
+	span {
 		color: ${colors.GREY['88']};
 		font-size: 1.2rem !important;
 		display: block;
@@ -28,7 +29,7 @@ const LinkWrapper = styled.span`
 	}
 `;
 
-const BreadCrumb = ({ linkTexts, linkUrls }) => {
+const BreadCrumb = ({ linkTexts, linkUrls, linkTitles }) => {
 	const size = Math.min(linkTexts.length, linkUrls.length);
 	const linkTextsCopy = clone(linkTexts);
 	return (
@@ -37,14 +38,23 @@ const BreadCrumb = ({ linkTexts, linkUrls }) => {
 				const link = linkUrls[index];
 				return (
 					<LinkWrapper key={index}>
-						<a
-							className={
-								index === size - 1 ? 'underline' : undefined
-							}
-							href={link}
-						>
-							{text}
-						</a>
+						{link !== '' ? (
+							<a
+								href={link}
+								title={linkTitles ? linkTitles[index] : ''}
+							>
+								{text}
+							</a>
+						) : (
+							<span
+								className={
+									index === size - 1 ? 'underline' : undefined
+								}
+								title={linkTitles ? linkTitles[index] : ''}
+							>
+								{text}
+							</span>
+						)}
 						{index < size - 1 ? getRightArrowSvg() : null}
 					</LinkWrapper>
 				);

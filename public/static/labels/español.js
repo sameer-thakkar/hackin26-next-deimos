@@ -2040,5 +2040,9 @@ export const ES = {
 		'Tu reserva ha sido cancelada. Recibirás un correo electrónico confirmando el reembolso en los próximos 30 minutos.',
 
 	EARLIER_DATE_UNAVAILABLE: 'La fecha seleccionada no está disponible',
+	THINGS_TO_DO_IN_CITY: 'Cosas que hacer en {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Principales atracciones en {0}',
+	TOP_EXPERIENCES_IN_CITY: 'Las mejores experiencias en {0}',
+	TOURIST_ATTRACTIONS: 'Principales atracciones',
 	IMPORTANT_INFORMATION: 'Información importante',
 };

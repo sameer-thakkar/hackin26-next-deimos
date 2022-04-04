@@ -230,7 +230,10 @@ class CitiesPageElements extends React.Component {
 		} = this.props;
 		if (!citiesMap) return null;
 
-		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
+		const linkTexts = [
+			strings.BREADCRUMB_HOME,
+			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		];
 		const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
 		const { slices, lfcSuffixOverride, wrapInFAQSchema } =

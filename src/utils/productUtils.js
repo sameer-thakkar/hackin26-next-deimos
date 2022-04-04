@@ -16,6 +16,7 @@ import {
 	VARIABLE_DESCRIPTORS,
 	DESCRIPTORS_RANKING_LOGIC,
 	MAX_DESCRIPTORS_DISPLAYED,
+	TICKETS_CATEGORY,
 } from 'Constants/constants';
 /* Constants */
 import { EN } from 'Static/labels/english';
@@ -40,6 +41,8 @@ import {
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
+import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
+import { getAllAttractionsAsPath } from './collectionsUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1112,3 +1115,75 @@ export const productCardBoosterOrder = ({
 
 export const getBookPageInstructions = product =>
 	product?.selectPageInstructions;
+
+export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
+	const apiLang = getApiString(lang);
+	const {
+		urlSlugs: cityUrlSlugs,
+		displayName: cityDisplayName,
+		cityCode,
+	} = city;
+	const {
+		primaryCategory,
+		primarySubCategory,
+		collectionsFromRoot,
+	} = product;
+
+	const linkUrl = collection =>
+		`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
+
+	let linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName],
+		linkTitles = [
+			strings.BREADCRUMB_HOME,
+			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		],
+		linkUrls = [
+			getGlobalPageUrlAsPath(lang),
+			getCityUrlAsPath({ urlSlugs: cityUrlSlugs, lang }),
+		];
+
+	if (primaryCategory) {
+		if (primaryCategory?.displayName === TICKETS_CATEGORY) {
+			linkTexts = linkTexts.concat([strings.TOURIST_ATTRACTIONS]);
+			linkTitles = linkTitles.concat([
+				strings.formatString(
+					strings.CITY_TOURIST_ATTRACTIONS,
+					cityDisplayName,
+				),
+			]);
+			linkUrls = linkUrls.concat([
+				getAllAttractionsAsPath({ lang, cityCode }),
+			]);
+		}
+
+		linkTexts = linkTexts.concat([
+			primaryCategory?.displayName,
+			primarySubCategory?.displayName,
+		]);
+		linkTitles = linkTitles.concat([
+			primaryCategory?.heading,
+			primarySubCategory?.heading,
+		]);
+		linkUrls = linkUrls.concat([
+			linkUrl(primaryCategory),
+			linkUrl(primarySubCategory),
+		]);
+	}
+
+	if (collectionsFromRoot.length > 0) {
+		linkTexts = linkTexts.concat(
+			collectionsFromRoot.map(collection => collection?.displayName),
+		);
+		linkTitles = linkTitles.concat(
+			collectionsFromRoot.map(collection => collection?.displayName),
+		);
+		linkUrls = linkUrls.concat(
+			collectionsFromRoot.map(collection =>
+				// don't link if the collection is not active.
+				collection.active ? linkUrl(collection) : '',
+			),
+		);
+	}
+
+	return { linkUrls, linkTexts, linkTitles };
+};

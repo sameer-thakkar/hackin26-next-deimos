@@ -1987,5 +1987,9 @@ export const PT = {
 		'Sua reserva foi cancelada. Você receberá um e-mail confirmando o reembolso dentro de 30 minutos.',
 
 	EARLIER_DATE_UNAVAILABLE: 'A data selecionada não está disponível',
+	THINGS_TO_DO_IN_CITY: 'Coisas para fazer em {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Principais atrações em {0}',
+	TOP_EXPERIENCES_IN_CITY: 'As melhores experiências em {0}',
+	TOURIST_ATTRACTIONS: 'Principais atrações',
 	IMPORTANT_INFORMATION: 'Informações importantes',
 };

@@ -416,6 +416,8 @@ export const getBreadCrumbsForFilterViewPage = ({
 	categoryDisplayName,
 	cityCode,
 	name,
+	categoryHeading,
+	heading,
 }) => {
 	let breadcrumbsName;
 	let breadcrumbsUrlHref;
@@ -447,7 +449,14 @@ export const getBreadCrumbsForFilterViewPage = ({
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			breadcrumbsName = cityDisplayName
-				? [strings.BREADCRUMB_HOME, cityDisplayName, name]
+				? [
+						strings.BREADCRUMB_HOME,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						name,
+				  ]
 				: [strings.BREADCRUMB_HOME, name];
 			breadcrumbsUrlHref = cityDisplayName
 				? [globalPageHref, cityUrlHref, '']
@@ -460,9 +469,12 @@ export const getBreadCrumbsForFilterViewPage = ({
 			breadcrumbsName = cityDisplayName
 				? [
 						strings.BREADCRUMB_HOME,
-						cityDisplayName,
-						categoryDisplayName,
-						name,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						categoryHeading,
+						heading,
 				  ]
 				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
 			breadcrumbsUrlHref = cityDisplayName
@@ -471,6 +483,27 @@ export const getBreadCrumbsForFilterViewPage = ({
 			breadcrumbsUrlAsPath = cityDisplayName
 				? [globalPageAsPath, cityUrlAsPath, categoryUrlAsPath, '']
 				: [globalPageAsPath, categoryUrlAsPath, ''];
+			break;
+		case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE:
+			breadcrumbsName = cityDisplayName
+				? [
+						strings.BREADCRUMB_HOME,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						strings.formatString(
+							strings.TOP_EXPERIENCES_IN_CITY,
+							cityDisplayName,
+						),
+				  ]
+				: [strings.BREADCRUMB_HOME, ''];
+			breadcrumbsUrlHref = cityDisplayName
+				? [globalPageHref, cityUrlHref, '']
+				: [globalPageHref, ''];
+			breadcrumbsUrlAsPath = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, '']
+				: [globalPageAsPath, ''];
 			break;
 		default:
 			breadcrumbsName = [];

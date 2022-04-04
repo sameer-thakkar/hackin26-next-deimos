@@ -1912,5 +1912,9 @@ export const IT = {
 
 	EARLIER_DATE_UNAVAILABLE:
 		'La data antecedente selezionata non è disponibile',
+	THINGS_TO_DO_IN_CITY: 'Cose da fare a {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Attrazioni turistiche a {0}',
+	TOP_EXPERIENCES_IN_CITY: 'Le migliori esperienze a {0}',
+	TOURIST_ATTRACTIONS: 'Attrazioni turistiche',
 	IMPORTANT_INFORMATION: 'Informazioni importanti',
 };

@@ -1932,3 +1932,5 @@ export const LOCALE_MAP = {
 export const APPLE_SIGN_IN = {
 	CLIENT_ID: 'com.headout.websignin',
 };
+
+export const TICKETS_CATEGORY = 'Tickets';

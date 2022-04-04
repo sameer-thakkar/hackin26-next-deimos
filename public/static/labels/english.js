@@ -1842,5 +1842,9 @@ export const EN = {
 		'Your booking has been cancelled. You will receive an email confirming refund within the next 30 minutes.',
 
 	EARLIER_DATE_UNAVAILABLE: 'The date selected earlier is not available',
+	THINGS_TO_DO_IN_CITY: 'Things to do in {0}',
+	CITY_TOURIST_ATTRACTIONS: '{0} Tourist Attractions',
+	TOP_EXPERIENCES_IN_CITY: 'Top Experiences in {0}',
+	TOURIST_ATTRACTIONS: 'Tourist Attractions',
 	IMPORTANT_INFORMATION: 'Important Information',
 };

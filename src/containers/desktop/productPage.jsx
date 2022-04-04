@@ -40,6 +40,7 @@ import {
 } from 'Utils/analytics';
 import {
 	getAddressAsString,
+	getBreadcrumbsForProductPage,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
 	hasComboVariants,
@@ -54,12 +55,7 @@ import {
 	getAnalyticsFlowType,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import {
-	getApiString,
-	getBaseUrl,
-	getVariantFromUrl,
-	removePageQuery,
-} from 'Utils/urlUtils';
+import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 
 /* Constants */
@@ -366,10 +362,8 @@ class ProductPageElements extends ProductPageBase {
 			query,
 			helmetFunctions,
 			cookies,
-			citiesMap,
 			selectVariantId,
 			variantId,
-			safetyBannerDataFetched,
 		} = this.props;
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -402,42 +396,26 @@ class ProductPageElements extends ProductPageBase {
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
-
-		const {
-			collectionsFromRoot,
-			city: { code: cityCode, displayName },
-		} = product;
-
 		const { lang } = query;
-		const apiLang = getApiString(lang);
+		const {
+			linkTexts,
+			linkUrls,
+			linkTitles,
+		} = getBreadcrumbsForProductPage({
+			product,
+			city: currentCity,
+			lang,
+		});
 
-		const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-		const linkUrl = collection =>
-			`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
-		let linkTexts;
-		let linkUrls;
-		if (collectionsFromRoot.length > 0) {
-			linkTexts = [displayName].concat(
-				collectionsFromRoot.map(collection => collection?.displayName),
-			);
-			linkUrls = [cityFeedLink].concat(
-				collectionsFromRoot.map(collection => linkUrl(collection)),
-			);
-		} else {
-			const { primaryCategory, primarySubCategory } = product;
-
-			linkTexts = [displayName]
-				.concat(primaryCategory?.displayName)
-				.concat(primarySubCategory?.displayName);
-			linkUrls = [cityFeedLink]
-				.concat(linkUrl(primaryCategory))
-				.concat(linkUrl(primarySubCategory));
-		}
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
 				<ProductPageWrapper>
-					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkTitles={linkTitles}
+					/>
 					<ProductWrapperTop>
 						<ProductWrapper>
 							<Conditional if={imageUploads.length}>

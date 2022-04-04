@@ -179,11 +179,12 @@ const CategoryPageElements = props => {
 		heading,
 	} = entityDetails;
 	let categoryUrlSlugs;
-	let categoryDisplayName;
+	let categoryDisplayName, categoryHeading;
 	if (categoryDetails) {
-		const { urlSlugs, displayName, name } = categoryDetails;
+		const { urlSlugs, displayName, name, heading } = categoryDetails;
 		categoryUrlSlugs = urlSlugs;
 		categoryDisplayName = displayName || name;
+		categoryHeading = heading;
 	}
 	let cityCode = GLOBAL_CITY_CODE;
 	let cityDisplayName = '';
@@ -219,6 +220,8 @@ const CategoryPageElements = props => {
 		categoryDisplayName,
 		cityCode,
 		name: name || nameFromEntityInfo,
+		categoryHeading,
+		heading,
 	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};

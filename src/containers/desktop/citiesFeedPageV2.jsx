@@ -173,7 +173,10 @@ class CitiesPageElements extends React.Component {
 		} = this.props;
 		const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 			prismicLongFormContent || {};
-		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
+		const linkTexts = [
+			strings.BREADCRUMB_HOME,
+			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		];
 		const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
 

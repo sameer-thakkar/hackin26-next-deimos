@@ -46,31 +46,49 @@ const BreadCrumbWrapper = styled.div`
 				margin: 0.3em 0.8em 0 0.8em;
 			}
 		}
+
+		@media (max-width: 768px) {
+			overflow-x: auto;
+
+			&::-webkit-scrollbar {
+				width: 0;
+			}
+
+			.breadcrumb-text {
+				width: max-content;
+			}
+		}
 	}
 `;
 
 const BreadCrumb = props => {
-	const { linkTexts, linkUrls, linkHrefs, lastUrlClickable = false } = props;
+	const { linkTexts, linkUrls, linkHrefs, linkTitles } = props;
 	const size = Math.min(linkTexts.length, linkUrls.length);
 	const linkTextsCopy = clone(linkTexts);
 	const links = linkTextsCopy.splice(0, size).map((text, index) => {
 		const linkHref = linkHrefs ? linkHrefs[index] : linkUrls[index];
 		const linkAsPath = linkUrls[index];
+		const linkTitle = linkTitles ? linkTitles[index] : null;
 		return (
 			<span className='link-wrapper breadcrumb' key={index}>
-				<Conditional if={index === size - 1 && !lastUrlClickable}>
-					<span className={'block breadcrumb-text fade-text'}>
+				<Conditional if={!linkHref}>
+					<span
+						className={`block breadcrumb-text ${
+							index === size - 1 ? 'fade-text' : ''
+						}`}
+						title={linkTitle ? linkTitle : ''}
+					>
 						{text}
 					</span>
 				</Conditional>
-				<Conditional if={index === size - 1 && lastUrlClickable}>
+				<Conditional if={linkHref}>
 					<Link href={linkHref} as={linkAsPath} passHref>
-						<a className={`block breadcrumb-text`}>{text}</a>
-					</Link>
-				</Conditional>
-				<Conditional if={index !== size - 1}>
-					<Link href={linkHref} as={linkAsPath} passHref>
-						<a className={`block breadcrumb-text`}>{text}</a>
+						<a
+							className={`block breadcrumb-text`}
+							title={linkTitle ? linkTitle : ''}
+						>
+							{text}
+						</a>
 					</Link>
 				</Conditional>
 				{index < size - 1 ? (

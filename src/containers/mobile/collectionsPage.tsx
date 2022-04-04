@@ -323,7 +323,10 @@ const CollectionsPage = ({
 				<BreadCrumb
 					linkTexts={[
 						strings.BREADCRUMB_HOME,
-						displayName,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							displayName,
+						),
 						collectionDisplayName,
 					]}
 					linkUrls={[
