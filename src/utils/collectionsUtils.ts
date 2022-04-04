@@ -370,9 +370,9 @@ export const getLangAlternateTags = ({
 	supportedLanguages = SEO_INDEXABLE_LANGUAGE_CODES,
 }) => {
 	let tags = [];
-	if (supportedLanguages?.length > 1) return tags; // Show alt-lang, only if there's atleast one non english supported language.
 
-	if (supportedLanguages.includes(lang)) {
+	// Show alt-lang, only if there's atleast one non english supported language.
+	if (supportedLanguages.includes(lang) && supportedLanguages?.length > 1) {
 		supportedLanguages.forEach(lang => {
 			tags.push({
 				rel: 'alternate',
