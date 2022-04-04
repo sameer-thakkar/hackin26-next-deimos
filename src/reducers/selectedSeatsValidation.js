@@ -41,9 +41,7 @@ export const selectedSeatsValidationDetails = (
 			if (!modifiedInvalidBookableFromSelectedSeats) {
 				return state;
 			}
-			modifiedInvalidBookableFromSelectedSeats = modifiedInvalidBookableFromSelectedSeats.delete(
-				bookableId,
-			);
+			delete modifiedInvalidBookableFromSelectedSeats[bookableId];
 			return {
 				...state,
 				modifiedInvalidBookableFromSelectedSeats: modifiedInvalidBookableFromSelectedSeats,
