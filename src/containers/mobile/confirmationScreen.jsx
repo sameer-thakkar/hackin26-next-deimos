@@ -18,7 +18,6 @@ import {
 	getConversionTrackingParameterFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import SafeBanner from 'Components/common/safeBanner';
 import FreeTourSection from 'Components/mobile/freeTourSection';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
@@ -42,7 +41,6 @@ import {
 	ORDER_STATUS_TYPES,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	SAFETY_BANNERS_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import ReadMoreBox from 'Components/common/readMoreBox';
@@ -61,7 +59,6 @@ import Conditional from 'Components/common/conditional';
 import {
 	getTourCityCode,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
 import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
@@ -822,7 +819,6 @@ class ConfirmationPage extends React.Component {
 			exclusions,
 			additionalInfo,
 			confirmedTicketInfo,
-			allTags,
 			name: productName,
 			imageUploads: productImages,
 		} = product;
@@ -942,14 +938,6 @@ class ConfirmationPage extends React.Component {
 								itineraryId,
 							)}
 						</Conditional>
-					</div>
-				</Conditional>
-				<Conditional if={isSafetyDetailsExists(allTags)}>
-					<div className='safe-banner-wrapper'>
-						<SafeBanner
-							isMobile
-							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-						/>
 					</div>
 				</Conditional>
 				{freeTourInfo?.id ? (

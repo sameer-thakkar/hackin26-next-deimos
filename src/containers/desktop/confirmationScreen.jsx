@@ -22,7 +22,6 @@ import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
-import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import {
 	getAnalyticsFlowType,
@@ -40,13 +39,11 @@ import {
 	ORDER_STATUS_TYPES,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	SAFETY_BANNERS_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import {
 	getTourCityCode,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import {
 	getStatusText,
@@ -431,7 +428,6 @@ class ConfirmationPage extends React.Component {
 			exclusions,
 			additionalInfo,
 			confirmedTicketInfo,
-			allTags,
 		} = product;
 		const { bookingLoadedFromApi } = this.state;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
@@ -546,13 +542,6 @@ class ConfirmationPage extends React.Component {
 								</div>
 							</Conditional>
 						</div>
-						<Conditional if={isSafetyDetailsExists(allTags)}>
-							<div className='safe-banner-wrapper'>
-								<SafeBanner
-									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-								/>
-							</div>
-						</Conditional>
 						<Heading className='confirm-ticket-heading'>
 							<h2>{strings.DPCP_HOW_IT_WORKS}</h2>
 						</Heading>

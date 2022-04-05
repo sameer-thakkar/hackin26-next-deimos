@@ -48,7 +48,6 @@ import Heading from 'Components/common/heading';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
-import SafeBanner from 'Components/common/safeBanner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
@@ -63,7 +62,6 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -142,11 +140,6 @@ const HeadingSection = styled.div`
 const SpaceBlock = styled.div`
 	width: 100%;
 	height: 2.4em;
-`;
-
-const SectionSpaceBlock = styled.div`
-	width: 100%;
-	height: 5.6em;
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -254,14 +247,6 @@ class CitiesPageElements extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<Conditional if={!isDigitalExperienceCity}>
-					<div className='feed-container no-padding-top'>
-						<SafeBanner
-							isMobile
-							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						/>
-					</div>
-				</Conditional>
 				<div className='feed-container no-padding-top'>
 					<HeadingSection>
 						<Heading className='city-page-heading-container'>

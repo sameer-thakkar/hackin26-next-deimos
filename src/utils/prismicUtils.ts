@@ -226,28 +226,3 @@ export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
 		.catch(() => {
 			return {};
 		})) || {};
-
-export const getSafetyData = ({ state }) => {
-	return state?.['prismicStore']?.[PRISMIC_CUSTOM_TYPES.SAFETY_BANNER];
-};
-
-export const getRegionalSafetyDescription = ({
-	state,
-	cityCode,
-	countryCode,
-}) => {
-	const options = getSafetyData({ state })?.safetyBannerOptions;
-	if (!options) return null;
-
-	return options.find(opt => {
-		const [_countryDisplayName, optCountryCode] =
-			opt.country?.split?.('-') || [];
-		const isOptCurrentCity = opt.city?.cityCode === cityCode;
-		const isOptCurrentCountry = optCountryCode === countryCode;
-
-		return (
-			(isOptCurrentCity && isOptCurrentCountry) ||
-			(!opt.city && isOptCurrentCountry)
-		);
-	});
-};

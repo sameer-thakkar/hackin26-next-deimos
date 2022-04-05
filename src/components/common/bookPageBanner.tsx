@@ -35,10 +35,10 @@ const StyledBanner = styled.div`
 
 		ul {
 			list-style: disc;
-			list-style-position: inside;
-			padding-left: 0.74rem;
+			margin-left: 2rem;
 
 			li {
+				margin-left: 0.4rem;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			}
 		}
@@ -58,9 +58,8 @@ const StyledBanner = styled.div`
 			}
 
 			ul {
-				padding-left: 0.8rem;
-
 				li {
+					margin-left: 0.3rem;
 					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 				}
 			}

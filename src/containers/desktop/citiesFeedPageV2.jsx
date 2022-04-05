@@ -50,7 +50,6 @@ import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import Conditional from 'Components/common/conditional';
-import SafeBanner from 'Components/common/safeBanner';
 import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
@@ -65,7 +64,6 @@ const LongFormContent = dynamic(() =>
 import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -201,13 +199,7 @@ class CitiesPageElements extends React.Component {
 						handleSearchBarDropdown={handleSearchBarDropdown}
 						autoScrollOnFocus
 					/>
-					<SpaceBlock space={0.8} />
-					<Conditional if={!isDigitalExperienceCity}>
-						<div className='core-column-container'>
-							<SafeBanner type={SAFETY_BANNERS_TYPE.CITY_PAGE} />
-						</div>
-					</Conditional>
-					<SpaceBlock space={!isDigitalExperienceCity ? 1.2 : 3.2} />
+					<SpaceBlock space={4} />
 					{availableRecommendedProductIds &&
 					availableRecommendedProductIds.length > 0 ? (
 						<div className='core-column-container'>

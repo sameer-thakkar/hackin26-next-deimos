@@ -357,7 +357,6 @@ class ProductCardComponentElements extends React.Component {
 				<CardContainer isAmp={amp} className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
-							// isSafetyDetailsExists(allTags),
 							isDigitalExperienceProductCard && duration,
 							hasFreeCancellation,
 						]}

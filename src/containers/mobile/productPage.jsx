@@ -17,7 +17,6 @@ import {
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
-	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
 import {
@@ -25,7 +24,6 @@ import {
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
 import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';
@@ -54,7 +52,6 @@ import {
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
 import withAmp from 'HOC/withAmp';
-import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
 
@@ -289,23 +286,12 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const {
-			router,
-			location,
-			onOpenSafetyDetailsModal,
-			product,
-		} = this.props;
-		const {
-			query: { safeModalActive },
-		} = router;
+		const { location, product } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (isMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
-		}
-		if (safeModalActive) {
-			onOpenSafetyDetailsModal();
 		}
 		this.sendAnalyticsEvents();
 	}
@@ -608,7 +594,6 @@ class ProductPageElements extends ProductPageBase {
 			amp,
 			selectVariantId,
 			variantId,
-			safetyBannerDataFetched,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -635,7 +620,6 @@ class ProductPageElements extends ProductPageBase {
 			additionalInfo,
 			imageUploads = [],
 			hasFreeCancellation,
-			allTags,
 			variants,
 			reviewsDetails,
 			vendorSanitaryInfo,
@@ -655,17 +639,11 @@ class ProductPageElements extends ProductPageBase {
 		const disableTranslate = this.shouldDisableTranslate();
 		return (
 			<ProductPageWrapper key='content-page'>
-				<Conditional if={!safetyBannerDataFetched && !amp}>
-					<PageLoader shouldOverlay={!safetyBannerDataFetched} />
-				</Conditional>
 				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.length > 0 ? (
 					<BannerContainer>
 						<RenderOneOf
-							positionalConditions={[
-								isSafetyDetailsExists(allTags),
-								isDigitalExperienceProduct,
-							]}
+							positionalConditions={[isDigitalExperienceProduct]}
 						>
 							<FreeCancellationRibbon
 								hasFreeCancellation={hasFreeCancellation}
@@ -687,12 +665,6 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
-					<Conditional if={isSafetyDetailsExists(allTags) && !amp}>
-						<SafeBanner
-							isMobile
-							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-						/>
-					</Conditional>
 					{shortSummary ? (
 						<HtmlSection
 							id='short-summary-section'

@@ -8,7 +8,6 @@ import {
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
-import { fetchSafetyBannerCopy } from 'Thunks/prismic';
 import { fetchProduct } from 'Thunks/product';
 import { fetchPricing } from 'Thunks/pricing';
 import { changePage } from 'Actions/page';
@@ -26,9 +25,7 @@ import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 import { sendVariableToDataLayer } from 'Utils/analytics';
-import { getSafetyData } from 'Utils/prismicUtils';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -55,7 +52,6 @@ class ProductPageElements extends React.Component {
 		onUrlChange: PropTypes.func.isRequired,
 		onStageChange: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
-		onOpenSafetyDetailsModal: PropTypes.func.isRequired,
 		selectVariantId: PropTypes.func.isRequired,
 		variantId: PropTypes.number,
 		countryCode: PropTypes.string,
@@ -151,7 +147,6 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: ownProps.cookies,
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
-		safetyBannerDataFetched: getSafetyData({ state })?.isFetched,
 	};
 };
 
@@ -164,7 +159,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchProduct({ id, lang }));
 		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
-		dispatch(fetchSafetyBannerCopy());
 	},
 	onStageChange({ id, stage }) {
 		dispatch(setBookingStage({ id, stage }));
@@ -180,9 +174,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onOpenDiscountedFuturesModal({ showCTA }) {
 		dispatch(openDiscountedFuturesModal({ showCTA }));
-	},
-	onOpenSafetyDetailsModal() {
-		dispatch(openSafetyDetailsModal());
 	},
 	selectVariantId({ id, variantId }) {
 		dispatch(setBookingVariantId({ id, variantId }, false));

@@ -38,7 +38,7 @@ const SlideWrapper = styled.div`
 const Indicator = styled.div`
 	position: absolute;
 	width: 100%;
-	bottom: ${props => (props.IsSafetyDetailsCarousel ? '6em' : '1.6em')};
+	bottom: 1.6em;
 	z-index: 2;
 	text-align: center;
 `;
@@ -148,7 +148,7 @@ class Carousel extends React.PureComponent {
 	};
 
 	render() {
-		const { safetyDetailsCarousel, children, isMobile } = this.props;
+		const { children, isMobile } = this.props;
 		return (
 			<CoreCarouselWrapper>
 				{children.map((c, i) => {
@@ -160,7 +160,7 @@ class Carousel extends React.PureComponent {
 					);
 				})}
 				{children.length > 1 ? (
-					<Indicator isSafetyDetailsCarousel={safetyDetailsCarousel}>
+					<Indicator>
 						{children.map((c, i) => {
 							const relIndex = i - this.state.activeIndex;
 							return (
@@ -178,20 +178,12 @@ class Carousel extends React.PureComponent {
 					</Indicator>
 				) : null}
 				{children.length > 1 && !isMobile ? (
-					<ArrowButton
-						isModalCarousel={safetyDetailsCarousel}
-						onClick={this.onPreviousClick}
-						left
-					>
+					<ArrowButton onClick={this.onPreviousClick} left>
 						<LeftArrowSvg />
 					</ArrowButton>
 				) : null}
 				{children.length > 1 && !isMobile ? (
-					<ArrowButton
-						isModalCarousel={safetyDetailsCarousel}
-						onClick={this.onNextClick}
-						right
-					>
+					<ArrowButton onClick={this.onNextClick} right>
 						<RightArrowSvg />
 					</ArrowButton>
 				) : null}
@@ -206,7 +198,6 @@ Carousel.propTypes = {
 	children: PropTypes.node,
 	onChange: PropTypes.func,
 	isMobile: PropTypes.bool,
-	safetyDetailsCarousel: PropTypes.bool,
 };
 
 Carousel.defaultProps = {

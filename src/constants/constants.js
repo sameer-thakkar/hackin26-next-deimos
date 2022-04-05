@@ -1480,111 +1480,6 @@ export const SELECT_SCREEN_SECTIONS = {
 	TIME: 'SELECT_SCREEN_SECTION_TIME',
 };
 
-export const SAFETY_BANNERS_TYPE = {
-	CITY_PAGE: 'SAFETY_BANNERS_TYPE_CITY_PAGE',
-	EXPERIENCE_PAGE: 'SAFETY_BANNERS_TYPE_EXPERIENCE_PAGE',
-};
-
-export const SAFETY_DETAILS_IMAGES = {
-	SAFETY_MASK_STAFF:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/mask.jpg',
-	SAFETY_MASK_GUEST:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/mask.jpg',
-	SAFETY_MASK_BOTH:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/mask.jpg',
-	SAFETY_MASK_DEFAULT:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/mask.jpg',
-	SAFETY_TEMPERATURE_STAFF:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/temp.jpg',
-	SAFETY_TEMPERATURE_GUEST:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/temp.jpg',
-	SAFETY_TEMPERATURE_DEFAULT:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/temp.jpg',
-	SAFETY_HANDWASH:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/handwash.jpg',
-	SAFETY_CLEANED_VEHICLES:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/equipments.jpg',
-	SAFETY_CLEANED_EQUIPMENTS:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/equipments.jpg',
-	SAFETY_CLEANED_DEFAULT:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/equipments.jpg',
-	SAFETY_TRAINED_STAFF:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/trained.jpg',
-	SAFETY_SOCIAL_DISTANCING:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/guidelines.jpg',
-	SAFETY_RESTRICTED_CAPACITY:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/guidelines.jpg',
-	SAFETY_SOCIAL_DISTANCING_NO_GROUPS:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/guidelines.jpg',
-	SAFETY_RESTRICTED_CAPACITY_NO_GROUPS:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/guidelines.jpg',
-	SAFETY_SOCIAL_DISTANCING_DEFAULT:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/guidelines.jpg',
-	SAFETY_CONTACTLESS:
-		'https://cdn-s3.headout.com/assets/images/safe-experiences/contactless.jpg',
-};
-
-export const SAFETY_DETAILS_TYPE = {
-	SAFETY_MASK_STAFF: 'SAFETY_MASK_STAFF',
-	SAFETY_MASK_GUEST: 'SAFETY_MASK_GUEST',
-	SAFETY_MASK_BOTH: 'SAFETY_MASK_BOTH',
-	SAFETY_MASK_DEFAULT: 'SAFETY_MASK_DEFAULT',
-	SAFETY_TEMPERATURE_STAFF: 'SAFETY_TEMPERATURE_STAFF',
-	SAFETY_TEMPERATURE_GUEST: 'SAFETY_TEMPERATURE_GUEST',
-	SAFETY_TEMPERATURE_DEFAULT: 'SAFETY_TEMPERATURE_DEFAULT',
-	SAFETY_HANDWASH: 'SAFETY_HANDWASH',
-	SAFETY_CLEANED_VEHICLES: 'SAFETY_CLEANED_VEHICLES',
-	SAFETY_CLEANED_EQUIPMENTS: 'SAFETY_CLEANED_EQUIPMENTS',
-	SAFETY_CLEANED_DEFAULT: 'SAFETY_CLEANED_DEFAULT',
-	SAFETY_TRAINED_STAFF: 'SAFETY_TRAINED_STAFF',
-	SAFETY_SOCIAL_DISTANCING: 'SAFETY_SOCIAL_DISTANCING',
-	SAFETY_RESTRICTED_CAPACITY: 'SAFETY_RESTRICTED_CAPACITY',
-	SAFETY_SOCIAL_DISTANCING_NO_GROUPS: 'SAFETY_SOCIAL_DISTANCING_NO_GROUPS',
-	SAFETY_RESTRICTED_CAPACITY_NO_GROUPS:
-		'SAFETY_RESTRICTED_CAPACITY_NO_GROUPS',
-	SAFETY_SOCIAL_DISTANCING_DEFAULT: 'SAFETY_SOCIAL_DISTANCING_DEFAULT',
-	SAFETY_NO_GROUPS: 'SAFETY_NO_GROUPS',
-	SAFETY_CONTACTLESS: 'SAFETY_CONTACTLESS',
-};
-
-export const DEFAULT_SAFETY_TYPES = [
-	SAFETY_DETAILS_TYPE.SAFETY_MASK_DEFAULT,
-	SAFETY_DETAILS_TYPE.SAFETY_TEMPERATURE_DEFAULT,
-	SAFETY_DETAILS_TYPE.SAFETY_HANDWASH,
-	SAFETY_DETAILS_TYPE.SAFETY_CLEANED_DEFAULT,
-	SAFETY_DETAILS_TYPE.SAFETY_TRAINED_STAFF,
-	SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING_DEFAULT,
-	SAFETY_DETAILS_TYPE.SAFETY_CONTACTLESS,
-];
-
-export const CLUBBED_SAFETY_TAGS = {
-	MASK: [
-		SAFETY_DETAILS_TYPE.SAFETY_MASK_STAFF,
-		SAFETY_DETAILS_TYPE.SAFETY_MASK_GUEST,
-		SAFETY_DETAILS_TYPE.SAFETY_MASK_BOTH,
-	],
-	TEMPERATURE: [
-		SAFETY_DETAILS_TYPE.SAFETY_TEMPERATURE_STAFF,
-		SAFETY_DETAILS_TYPE.SAFETY_TEMPERATURE_GUEST,
-		SAFETY_DETAILS_TYPE.SAFETY_TEMPERATURE_DEFAULT,
-	],
-	CLEAN: [
-		SAFETY_DETAILS_TYPE.SAFETY_CLEANED_VEHICLES,
-		SAFETY_DETAILS_TYPE.SAFETY_CLEANED_EQUIPMENTS,
-		SAFETY_DETAILS_TYPE.SAFETY_CLEANED_DEFAULT,
-	],
-	DISTANCING_NO_GROUP: [
-		SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING,
-		SAFETY_DETAILS_TYPE.SAFETY_NO_GROUPS,
-		SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING_NO_GROUPS,
-	],
-	RESTRICTED_CAPACITY_NO_GROUPS: [
-		SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY,
-		SAFETY_DETAILS_TYPE.SAFETY_NO_GROUPS,
-		SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY_NO_GROUPS,
-	],
-};
-
 export const BUY_HEADOUT_POPUP = {
 	LINK: 'https://www.headout.com/buy-gift-credits',
 	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
@@ -1612,7 +1507,6 @@ export const SLAB_TEXT_DISCOUNT_COLORS = [
 
 export const PRISMIC_CUSTOM_TYPES = {
 	HO_CATEGORY_CONTENT: 'ho_category_content',
-	SAFETY_BANNER: 'safety_banner',
 };
 
 export const PRISMIC_LANG_MAP = {

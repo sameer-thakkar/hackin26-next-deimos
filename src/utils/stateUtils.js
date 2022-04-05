@@ -457,14 +457,6 @@ export const showDiscountedFuturesCTA = state => {
 	return state?.discountedFutures?.showCTA;
 };
 
-export const getSafetyDetailsModalStatus = state => {
-	return state?.safetyDetails?.isSafetyDetailsModalOpen;
-};
-
-export const getSafetyDetailsModalType = state => {
-	return state?.safetyDetails?.bannerType;
-};
-
 export const getConfigs = state => state?.domainConfig;
 
 export const getDomainLogoConfig = state => getConfigs(state)?.logo ?? {};

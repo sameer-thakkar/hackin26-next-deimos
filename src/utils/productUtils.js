@@ -1,13 +1,10 @@
 import groupBy from 'lodash.groupby';
 import {
-	CLUBBED_SAFETY_TAGS,
-	DEFAULT_SAFETY_TYPES,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
-	SAFETY_DETAILS_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
 	SORT_TYPE,
@@ -144,43 +141,6 @@ export const isBroadwayProduct = productCard => {
 	return allTags.filter(x => x.includes('BROAD')).length > 0;
 };
 
-export const isSafetyDetailsExists = (tags, isImmutable = true) => {
-	return isImmutable
-		? tags?.filter(x => x.includes('SAFETY')).length > 0
-		: tags?.filter(x => x.includes('SAFETY')).length > 0;
-};
-
-export const ifProductIncludesSafetyDetails = products => {
-	return products.some(product =>
-		isSafetyDetailsExists(product.allTags, false),
-	);
-};
-
-export const getFilteredSafetyTags = allTags => {
-	const tags = [...allTags];
-	if (!isSafetyDetailsExists(tags, false)) {
-		return DEFAULT_SAFETY_TYPES;
-	}
-
-	if (
-		tags?.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) &&
-		tags?.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)
-	) {
-		tags.splice(
-			tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING),
-			1,
-		);
-	}
-	for (let [_key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
-		if (tags?.includes(value[0]) && tags?.includes(value[1])) {
-			tags.splice(tags.indexOf(value[0]), 1);
-			tags.splice(tags.indexOf(value[1]), 1);
-			tags.push(value[2]);
-		}
-	}
-	return tags;
-};
-
 export const isSelfCreditProduct = tags => {
 	if (!tags || Object.keys(tags).length === 0) return null;
 	return (
@@ -313,8 +273,11 @@ export const getSiteMapMetaData = ({
 
 		// Adding AggregateRating as a part of StructuredData
 		if (reviewsDetails) {
-			const { reviewsCount, averageRating, ratingsCount } =
-				reviewsDetails;
+			const {
+				reviewsCount,
+				averageRating,
+				ratingsCount,
+			} = reviewsDetails;
 			if (reviewsCount || averageRating || ratingsCount) {
 				metaData.aggregateRating = {
 					'@type': 'AggregateRating',
@@ -406,8 +369,13 @@ export const getSiteMapMetaData = ({
 };
 export const getLocationSchema = product => {
 	const { startLocation } = product;
-	const { addressLine1, addressLine2, postalCode, state, countryCode } =
-		startLocation;
+	const {
+		addressLine1,
+		addressLine2,
+		postalCode,
+		state,
+		countryCode,
+	} = startLocation;
 
 	return {
 		'@type': 'Place',

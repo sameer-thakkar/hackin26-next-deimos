@@ -29,7 +29,6 @@ import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
-import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Utilities */
@@ -46,7 +45,6 @@ import {
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
-	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -66,7 +64,6 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -113,10 +110,6 @@ const ProductWrapper = styled.div`
 	margin-right: 1.5rem;
 `;
 
-const MarginTopWrapper = styled.div`
-	margin-top: 3rem;
-`;
-
 const RightColumnWrapper = styled.div`
 	width: 28.2rem;
 `;
@@ -153,26 +146,15 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const {
-			location,
-			product,
-			router,
-			onOpenSafetyDetailsModal,
-		} = this.props;
+		const { location, product } = this.props;
 		if (product) {
 			this.preCalculate();
 		}
-		const {
-			query: { safeModalActive },
-		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (isMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
-		}
-		if (safeModalActive) {
-			onOpenSafetyDetailsModal();
 		}
 		this.sendAnalyticsEvents();
 	}
@@ -386,7 +368,6 @@ class ProductPageElements extends ProductPageBase {
 			variants,
 			topReviews,
 			hasFreeCancellation,
-			allTags,
 			imageUploads = [],
 		} = product;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
@@ -421,11 +402,9 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={imageUploads.length}>
 								<RenderOneOf
 									positionalConditions={[
-										isSafetyDetailsExists(allTags),
 										isDigitalExperienceProduct,
 									]}
 								>
-									{/* <SafeFlag shadow isProductPage /> */}
 									<FreeCancellationRibbon
 										isProductPage
 										hasFreeCancellation={
@@ -441,16 +420,6 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
-							<Conditional if={isSafetyDetailsExists(allTags)}>
-								<MarginTopWrapper>
-									<SafetyBanner
-										type={
-											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
-										}
-									/>
-								</MarginTopWrapper>
-							</Conditional>
-
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
 									<HtmlSection

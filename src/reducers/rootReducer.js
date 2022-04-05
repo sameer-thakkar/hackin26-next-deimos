@@ -36,10 +36,8 @@ import { domainConfig } from 'Reducers/domainConfig';
 import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { safetyDetails } from 'Reducers/safetyDetails';
 import { collectionsStore } from 'Reducers/collections';
 import { categoriesStore } from 'Reducers/categories';
-import { prismicStore } from 'Reducers/prismic';
 
 const rootReducer = combineReducers({
 	city,
@@ -80,10 +78,8 @@ const rootReducer = combineReducers({
 	selectedSeatsValidationDetails,
 	discountedFutures,
 	creditsDiscountedSlabs,
-	safetyDetails,
 	collectionsStore,
 	categoriesStore,
-	prismicStore,
 });
 
 export default rootReducer;
