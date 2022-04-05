@@ -111,11 +111,6 @@ const AppleLoginButtonElements = ({
 				});
 			})
 			.catch(err => error(err));
-
-		trackEvent({
-			eventName: 'Sign In Clicked Step2',
-			type: LOGIN_OPTION.APPLE,
-		});
 	};
 
 	return (
