@@ -135,6 +135,7 @@ export const FR = {
 	PPD_RETURN_TRANSFERS: 'Navettes aller-retour',
 	PPD_MEALS_INCLUDED: 'Repas inclus',
 	PPD_VALIDITY: 'Validité prolongée',
+	GET_CASHBACK: 'Recevez {0} de cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Points forts',

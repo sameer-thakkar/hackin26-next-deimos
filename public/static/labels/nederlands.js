@@ -132,6 +132,7 @@ export const NL = {
 	PPD_RETURN_TRANSFERS: 'Retour transfers',
 	PPD_MEALS_INCLUDED: 'Inclusief maaltijden',
 	PPD_VALIDITY: 'Verlengde geldigheid',
+	GET_CASHBACK: 'Ontvang {0} Cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',

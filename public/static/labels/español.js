@@ -135,6 +135,7 @@ export const ES = {
 	PPD_RETURN_TRANSFERS: 'Traslados de ida y vuelta',
 	PPD_MEALS_INCLUDED: 'Comidas incluidas',
 	PPD_VALIDITY: 'Validez ampliada',
+	GET_CASHBACK: 'Consigue {0} en Cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Lo más Destacado',

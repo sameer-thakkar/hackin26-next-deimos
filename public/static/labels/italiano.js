@@ -134,6 +134,7 @@ export const IT = {
 	PPD_RETURN_TRANSFERS: 'Trasferimenti inclusi',
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
 	PPD_VALIDITY: 'Validità estesa',
+	GET_CASHBACK: 'Ricevi {0} in Cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',

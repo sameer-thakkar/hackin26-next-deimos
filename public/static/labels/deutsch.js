@@ -130,6 +130,7 @@ export const DE = {
 	PPD_RETURN_TRANSFERS: 'Hin- und Rücktransfer',
 	PPD_MEALS_INCLUDED: 'Inkl. Mahlzeit',
 	PPD_VALIDITY: 'Verlängerte Gültigkeit',
+	GET_CASHBACK: '{0} Cashback sichern',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
