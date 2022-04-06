@@ -340,7 +340,7 @@ export const isNoIndex = ({
 	supportedLanguages,
 	lang,
 }) => {
-	if (!supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN'))
+	if (supportedLanguages && !supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN'))
 		return true;
 
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
