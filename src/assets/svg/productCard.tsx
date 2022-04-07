@@ -1,4 +1,10 @@
 import * as React from 'react';
+import styled from 'styled-components';
+
+const ChevronRightStyle = styled.svg`
+	width:.85714286em;
+	height:.85714286em;
+`;
 
 export const CloseSvg = props => {
 	return (
@@ -58,18 +64,18 @@ export const MessageIconSvg = props => {
 
 export const ChevronRight = props => {
 	return (
-		<svg
+		<ChevronRightStyle
 			viewBox='0 0 16 16'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
-		>
-			<path
-				d='M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
+			>
+				<path
+					d='M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337'
+					stroke='#444444'
+					strokeLinecap='round'
+					strokeLinejoin='round'
+				/>
+		</ChevronRightStyle>
 	);
 };
