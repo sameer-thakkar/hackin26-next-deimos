@@ -104,6 +104,7 @@ class BookingFlowHeaderElement extends React.Component {
 			isConfirmationStage,
 			booking: { instantCheckout },
 		} = this.props;
+
 		const { showWrapper } = loginConfig ?? {};
 
 		return (

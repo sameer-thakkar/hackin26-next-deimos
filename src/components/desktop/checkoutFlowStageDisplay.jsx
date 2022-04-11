@@ -2,7 +2,11 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	QUERY_PARAM,
+	ANALYTICS_FLOW_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	Container,
@@ -15,7 +19,11 @@ import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import { truncateToWord } from 'Utils/stringUtils';
 import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getBookingFlowUrl, isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	getBookingFlowUrl,
+	isComboVariant,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -45,6 +53,7 @@ const CheckoutFlowStageDisplay = ({
 	query,
 	booking,
 	host,
+	isSeatmap,
 }) => {
 	const { lang = 'en' } = query;
 
@@ -108,7 +117,11 @@ const CheckoutFlowStageDisplay = ({
 					<Text
 						color={colors.GREY_DS.G3}
 						tailwind={'cursor-pointer'}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+						typeSetLabel={
+							isSeatmap
+								? TYPE_LABELS.UI_LABEL_REGULAR
+								: TYPE_LABELS.UI_LABEL_SMALL
+						}
 						className='block'
 					>
 						1. {truncateToWord(productName, 34)}
@@ -121,7 +134,11 @@ const CheckoutFlowStageDisplay = ({
 						<Text
 							color={colors.GREY_DS.G3}
 							tailwind={'cursor-pointer hover:underline'}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+							typeSetLabel={
+								isSeatmap
+									? TYPE_LABELS.UI_LABEL_REGULAR
+									: TYPE_LABELS.UI_LABEL_SMALL
+							}
 							className='block'
 						>
 							1. {experienceName}
@@ -138,7 +155,11 @@ const CheckoutFlowStageDisplay = ({
 					<Text
 						color={colors.GREY_DS.G3}
 						tailwind={'cursor-pointer hover:underline'}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+						typeSetLabel={
+							isSeatmap
+								? TYPE_LABELS.UI_LABEL_REGULAR
+								: TYPE_LABELS.UI_LABEL_SMALL
+						}
 						className='block'
 					>
 						2. {strings.TICKETS}
@@ -153,7 +174,11 @@ const CheckoutFlowStageDisplay = ({
 							? colors.GREY_DS.G3
 							: colors.GREY_DS.G4a
 					}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+					typeSetLabel={
+						isSeatmap
+							? TYPE_LABELS.UI_LABEL_REGULAR
+							: TYPE_LABELS.UI_LABEL_SMALL
+					}
 					className='block'
 				>
 					{strings.CPCB_CONFIRM_N_PAY}
@@ -170,6 +195,7 @@ CheckoutFlowStageDisplay.propTypes = {
 	host: PropTypes.string,
 	showCheckoutFlow: PropTypes.bool.isRequired,
 	urlSlugs: PropTypes.object.isRequired,
+	isSeatmap: PropTypes.bool.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -178,6 +204,8 @@ const mapStateToProps = (state, ownProps) => {
 	const pricing = getPricing(state, ownProps.id);
 	const { variantId: selectedVariantId } = query;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
+	const isSeatmap =
+		getAnalyticsFlowType(pricing) === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 
 	return {
 		showCheckoutFlow: getDomainConfig(state)?.['showCheckoutFlow'],
@@ -185,6 +213,7 @@ const mapStateToProps = (state, ownProps) => {
 		location,
 		isCombo,
 		booking: getBooking(state, ownProps.id),
+		isSeatmap,
 	};
 };
 
