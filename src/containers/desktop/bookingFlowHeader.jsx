@@ -120,7 +120,7 @@ class BookingFlowHeaderElement extends React.Component {
 					minWidth={1248}
 					tailwind='py-2.75 ml-auto mr-auto w-full'
 				>
-					<ContainerItem id='header-left-section' width='1/6'>
+					<ContainerItem id='header-left-section' width='fit-content'>
 						<ContainerItem id='header-logo-section'>
 							<Logo
 								clickUrl={this.getFeedClickUrl()}
