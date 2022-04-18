@@ -10,7 +10,7 @@ import { format } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
 
 /* Components */
-import DateBig from 'Components/common/dateBig';
+import DateBig from 'Containers/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/mobile/dummyCalendar';
 

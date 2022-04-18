@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateBig from './dateBig';
+
+import DateBig from 'Containers/common/dateBig';
 import { setBookingDate } from 'Actions/booking';
 import {
 	addDay,
@@ -9,18 +10,14 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import {
-	getListingPriceFromPriceProfile,
-	getPriceTag,
-} from 'Utils/pricingUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getBooking,
-	getInventoryMap,
-	getPricing,
+	getCalendarInventories,
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import { flatten, floorPrice } from 'Utils/gen';
+import { floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
@@ -29,9 +26,8 @@ export class DatePickerBig extends React.Component {
 		id: PropTypes.string,
 		product: PropTypes.object,
 		booking: PropTypes.object,
-		pricing: PropTypes.object,
+		inventoryData: PropTypes.object,
 		location: PropTypes.object,
-		inventoryMap: PropTypes.object,
 		onDateSelected: PropTypes.func,
 		goToNextStage: PropTypes.func,
 		selectedDate: PropTypes.string,
@@ -51,7 +47,7 @@ export class DatePickerBig extends React.Component {
 		const {
 			fromDate: fromDateAsString,
 			toDate: toDateAsString,
-		} = this.props.pricing;
+		} = this.props.inventoryData;
 		// get All Dates from month
 		const firstDayOfMonthInventory = this.getDesiredFullMonthDate(
 			fromDateAsString,
@@ -106,7 +102,8 @@ export class DatePickerBig extends React.Component {
 		));
 
 	getMonthDateList = (month, allDates) => {
-		const { priceProfileMap, currency } = this.props.pricing;
+		const { inventoryData } = this.props;
+		const { currency } = inventoryData;
 		const monthDates = allDates.filter(
 			x => formatInMonthTitleFormat(x) === month,
 		);
@@ -120,7 +117,7 @@ export class DatePickerBig extends React.Component {
 		let sliceCount = 0;
 		monthDates.forEach(date => {
 			const dateString = format(date, 'yyyy-mm-dd');
-			const minInventory = minInventoryMap?.[dateString];
+			const minInventory = minInventoryMap.get(dateString);
 			if (minInventory) {
 				sliceCount -= date.getDay();
 				return false;
@@ -142,10 +139,9 @@ export class DatePickerBig extends React.Component {
 			: dateObjects.concat(
 					monthDatesToShow.map((date, index) => {
 						const dateString = format(date, 'yyyy-mm-dd');
-						const minInventory = minInventoryMap?.[dateString];
-						const priceTag = getPriceTag(
+						const minInventory = minInventoryMap.get(dateString);
+						const priceTag = getPriceTagFromCalendarInv(
 							minInventory,
-							priceProfileMap,
 							currency,
 						);
 						const key = index + emptyObjects.length;
@@ -212,24 +208,9 @@ export class DatePickerBig extends React.Component {
 		});
 
 	computeMinInventoryMap = () => {
-		const priceOf = inventory => {
-			if (!inventory) return Number.MAX_SAFE_INTEGER;
-			return getListingPriceFromPriceProfile(
-				inventory?.finalPriceProfile,
-			);
-		};
-		const { pricing } = this.props;
-		const { inventoryMap } = pricing;
-		let minInventoryMap = {};
-		Object.keys(inventoryMap).forEach(dateKey => {
-			const flattenInventoryByDate = flatten(inventoryMap[dateKey]);
-			minInventoryMap = {
-				...minInventoryMap,
-				[dateKey]: flattenInventoryByDate.reduce((current, prev) => {
-					return priceOf(current) < priceOf(prev) ? current : prev;
-				}, {}),
-			};
-		});
+		const { inventoryData } = this.props;
+		const { inventoryMap } = inventoryData;
+		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		this.setState({ minInventoryMap });
 		this.minInventoryMap = minInventoryMap;
 	};
@@ -240,18 +221,20 @@ export class DatePickerBig extends React.Component {
 	}
 }
 
-export const mapStateToProps = (state, ownProps) => ({
-	product: getProduct(state, ownProps.router.query.id),
-	pricing: getPricing(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-	inventoryMap: getInventoryMap(state, ownProps.router.query.id),
-	selectedDate: getSelectedDate(state, ownProps.router.query.id),
-	location: getLocationObjectFromRouter(
-		ownProps.router.query,
-		ownProps.router.pathname,
-		ownProps.router.asPath,
-	),
-});
+export const mapStateToProps = (state, ownProps) => {
+	const {
+		router: { query, pathname, asPath },
+	} = ownProps;
+	const { id } = query;
+
+	return {
+		product: getProduct(state, id),
+		inventoryData: getCalendarInventories(state, id),
+		booking: getBooking(state, id),
+		selectedDate: getSelectedDate(state, id),
+		location: getLocationObjectFromRouter(query, pathname, asPath),
+	};
+};
 
 export const mapDispatchToProps = dispatch => ({
 	onDateSelected(product, date) {

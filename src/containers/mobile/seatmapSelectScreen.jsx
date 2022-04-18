@@ -3,7 +3,12 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
 	setBookingTime,
@@ -45,7 +50,7 @@ class SeatmapSelectScreen extends React.Component {
 		onTimeListClose: PropTypes.func.isRequired,
 		selectedTourId: PropTypes.number,
 		inventoryStructure: PropTypes.string.isRequired,
-		inventoryList: PropTypes.object.isRequired,
+		availabilities: PropTypes.object.isRequired,
 		sortedInventoryDates: PropTypes.object.isRequired,
 		tourMap: PropTypes.object.isRequired,
 		setBookingTour: PropTypes.func.isRequired,
@@ -94,17 +99,17 @@ class SeatmapSelectScreen extends React.Component {
 		const {
 			id,
 			tourMap,
-			inventoryList,
+			availabilities,
 			sortedInventoryDates,
 			setBookingTour,
 			setBookingVariant,
 		} = this.props;
 		// For page to function, need to set tourId if single tour product
-		if (inventoryList.length > 0) {
+		if (availabilities.length > 0) {
 			const firstDate = sortedInventoryDates?.[0];
-			const { tourId } = inventoryList.filter(
+			const { tourId } = availabilities.find(
 				inv => inv?.startDate === firstDate,
-			)?.[0];
+			);
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			setBookingTour(id, tourId);
@@ -150,12 +155,19 @@ class SeatmapSelectScreen extends React.Component {
 
 	render() {
 		const { isCalendarOpen, showLoader } = this.state;
-		const { inventoryStructure, id, product } = this.props;
+		const {
+			inventoryStructure,
+			id,
+			isPriceFetchInProgress,
+			product,
+		} = this.props;
 		const isSingleDateProduct = isSingleDateProductFromBookingUtils(
 			inventoryStructure,
 		);
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+
+		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
 			<SelectScreenPageWrapper className='select-screen-page-wrapper m-b-50'>
@@ -210,11 +222,12 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const {
 		inventoryStructure,
-		inventoryList,
+		availabilities,
 		sortedInventoryDates,
 		tourMap,
 	} = pricing;
 	const { selectedTourId } = getBooking(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	return {
 		id,
 		product,
@@ -222,13 +235,14 @@ const mapStateToProps = (state, ownProps) => {
 		booking,
 		selectedTourId,
 		inventoryStructure,
-		inventoryList,
+		availabilities,
 		tourMap,
 		sortedInventoryDates,
+		isPriceFetchInProgress,
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
+const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));

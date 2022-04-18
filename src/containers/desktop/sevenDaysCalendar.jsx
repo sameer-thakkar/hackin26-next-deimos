@@ -15,7 +15,7 @@ import { floorPrice } from 'Utils/gen';
 
 /* Components, Assets */
 import Modal from 'Components/common/modalRevamped';
-import DateBig from 'Components/common/dateBig';
+import DateBig from 'Containers/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';

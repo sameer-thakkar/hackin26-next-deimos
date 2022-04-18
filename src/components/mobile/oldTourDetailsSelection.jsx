@@ -6,6 +6,7 @@ import moment from 'moment';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
 import { strings } from 'Constants/strings';
 import TimeListWrapper from 'Containers/common/tourTimeList';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
@@ -134,6 +135,10 @@ const TourDetailsSelection = ({
 	);
 	const tour = tourMap?.[String(tourId)]?.[0];
 	const { name } = tour;
+	const showLoader =
+		selectionState?.selectedTourDate &&
+		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
+
 	React.useEffect(() => {
 		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
@@ -159,6 +164,10 @@ const TourDetailsSelection = ({
 
 		return tourSelectionText;
 	};
+
+	if (showLoader) {
+		return <PageLoader height={500} />;
+	}
 
 	const handleNextClick = () => {
 		if (!selectionState) return;

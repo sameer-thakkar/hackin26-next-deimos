@@ -9,12 +9,13 @@ import {
 import { changeCity } from 'Actions/city';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchProduct } from 'Thunks/product';
-import { fetchPricing } from 'Thunks/pricing';
+import { fetchCalendarInventories } from 'Thunks/calendar';
 import { changePage } from 'Actions/page';
 import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
 import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
+	getCalendarInventories,
 	getCitiesMap,
 	getHost,
 	getSandboxID,
@@ -33,7 +34,6 @@ class ProductPageElements extends React.Component {
 		currentCity: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		product: PropTypes.object,
-		pricing: PropTypes.object,
 		// TODO: Overall reviews is not used in product page now. Only top reviews are.
 		// Nevertheless, mobile page shows all reviews in a popup in the page and they are not being fetched
 		// asynchronously. Hence keeping this for now. Make it async and remove this call since it's an
@@ -49,7 +49,6 @@ class ProductPageElements extends React.Component {
 		preMountDispatch: PropTypes.func.isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onCityMismatch: PropTypes.func.isRequired,
-		onUrlChange: PropTypes.func.isRequired,
 		onStageChange: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
 		selectVariantId: PropTypes.func.isRequired,
@@ -82,17 +81,9 @@ class ProductPageElements extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const {
-			id,
-			lang,
-			product,
-			currentCity,
-			onMountDispatch,
-			onUrlChange,
-		} = this.props;
+		const { id, lang, product, currentCity, onMountDispatch } = this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, lang);
-			onUrlChange({ id });
 		}
 		this.alignStateToProduct(product, currentCity);
 		this.updateDocumentTitle();
@@ -138,7 +129,7 @@ const mapStateToProps = (state, ownProps) => {
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
 		product: state?.productStore?.byId?.[String(id)],
-		pricing: state?.pricingStore?.byProductId?.[String(id)],
+		inventoryData: getCalendarInventories(state, id),
 		reviews: getReviewsFromStore(state?.reviewStore, id, ''),
 		user: getUser(state),
 		host: getHost(state),
@@ -157,20 +148,15 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch(id, lang) {
 		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 		dispatch(fetchProduct({ id, lang }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
+		dispatch(fetchCalendarInventories({ id }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
+		dispatch(resetBookingStore({ id }));
 	},
 	onStageChange({ id, stage }) {
 		dispatch(setBookingStage({ id, stage }));
 	},
 	onCityMismatch({ cityCode }) {
 		dispatch(changeCity({ cityCode }));
-	},
-	onUrlChange({ id }) {
-		dispatch(resetBookingStore({ id }));
-		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
-		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
 	},
 	onOpenDiscountedFuturesModal({ showCTA }) {
 		dispatch(openDiscountedFuturesModal({ showCTA }));

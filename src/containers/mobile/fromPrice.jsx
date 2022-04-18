@@ -28,7 +28,7 @@ const FromPriceItem = ({
 		bookingDate = inventory?.startDate;
 	}
 	const timeSlots = pricing?.inventoryMap?.[bookingDate]?.[tourId];
-	const { priceProfileMap, currency } = pricing;
+	const { currency } = pricing;
 	let showFrom = false;
 	if (timeSlots.length > 1) {
 		showFrom = true;
@@ -37,7 +37,7 @@ const FromPriceItem = ({
 		price,
 		originalPrice,
 		discountInPercent: discount,
-	} = getMinPriceTag(timeSlots, priceProfileMap, currency);
+	} = getMinPriceTag({ inventories: timeSlots, currency });
 	return (
 		<div className='from-price-wrapper'>
 			{showFrom ? (

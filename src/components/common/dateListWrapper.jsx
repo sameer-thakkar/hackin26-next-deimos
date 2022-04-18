@@ -12,13 +12,13 @@ import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 const DateListWrapper = ({
 	id,
 	lang,
-	pricing,
+	inventoryData,
 	isComparisonTable,
 	comparisonTableProductInfo,
 	hidePrice,
 }) => {
 	const [isCalendarOpen, toggleCalendar] = React.useState(false);
-	const { inventoryStructure } = pricing;
+	const { inventoryStructure } = inventoryData;
 
 	const onCalendarClose = () => {
 		toggleCalendar(false);

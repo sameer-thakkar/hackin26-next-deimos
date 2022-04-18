@@ -274,3 +274,7 @@ export const getDayName = momentDate => {
 	}
 	return formatToDay(momentDate);
 };
+
+export const checkIfDateInBetweenDateRange = ({ date, startDate, endDate }) => {
+	return moment(date).isBetween(moment(startDate), moment(endDate));
+};

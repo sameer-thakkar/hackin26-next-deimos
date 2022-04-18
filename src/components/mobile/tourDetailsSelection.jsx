@@ -35,6 +35,7 @@ import {
 	trackMwebDrawer,
 } from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
+import PageLoader from 'Components/common/pageLoader';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;
@@ -181,6 +182,14 @@ const TourDetailsSelection = ({
 	const [activeModal, changeActiveModal] = React.useState(null);
 	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
 	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
+	const showLoader =
+		selectionState?.selectedTourDate &&
+		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
+
+	if (showLoader) {
+		return <PageLoader height={500} />;
+	}
+
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,

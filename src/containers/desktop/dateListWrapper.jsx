@@ -9,7 +9,7 @@ import HorizontalDateList from 'Containers/desktop/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
 
 /* Utilities */
-import { getPricing, getProduct } from 'Utils/stateUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 
 // whyDidYouUpdate(React, {include: /^HorizontalDateList/, exclude: /^Connect/});
@@ -17,7 +17,7 @@ import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 class DateListWrapperElem extends React.PureComponent {
 	static propTypes = {
 		id: PropTypes.string,
-		inventoryStructure: PropTypes.string,
+		inventoryData: PropTypes.object,
 		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
@@ -44,7 +44,7 @@ class DateListWrapperElem extends React.PureComponent {
 			isComparisonTable,
 			lang,
 			comparisonTableProductInfo,
-			pricing: { inventoryStructure },
+			inventoryData: { inventoryStructure },
 		} = this.props;
 		const { isCalendarOpen } = this.state;
 		const dateListWrapperClassName = classNames({
@@ -72,7 +72,7 @@ class DateListWrapperElem extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	pricing: getPricing(state, ownProps.id),
+	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 
 const DateListWrapper = connect(mapStateToProps)(DateListWrapperElem);

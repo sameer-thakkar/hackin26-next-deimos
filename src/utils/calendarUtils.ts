@@ -1,0 +1,64 @@
+import { getCalendarInventories } from 'Utils/stateUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	NORMAL_BOOKING_FLOW,
+} from 'Constants/constants';
+
+export const getPriceTagFromCalendarInv = (inventory, currency) => {
+	if (!inventory) return null;
+
+	const { listingPrice: price, originalPrice } = inventory;
+	const discount = originalPrice > price ? originalPrice - price : 0;
+	const discountInPercent = discount ? (discount / originalPrice) * 100 : 0;
+	return {
+		price,
+		originalPrice,
+		discount,
+		discountInPercent,
+		currency,
+	};
+};
+
+export const getAnalyticsFlowTypeFromCalendarInv = inventoryData => {
+	let { inventoryStructure, flowType } = inventoryData;
+	flowType = String(flowType).toLowerCase();
+
+	switch (flowType) {
+		case BOOKING_FLOW_TYPE.COMBO:
+			return ANALYTICS_FLOW_TYPE.COMBO;
+		case BOOKING_FLOW_TYPE.SEATMAP:
+			return ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
+		case BOOKING_FLOW_TYPE.SVG:
+			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
+		default:
+			return !isSingleTourProduct(inventoryStructure)
+				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
+				: ANALYTICS_FLOW_TYPE.SINGLE_TOUR;
+	}
+};
+
+export const getFlowTypeFromCalInv = inventoryData => {
+	const { flowType } = inventoryData;
+	if (flowType === NORMAL_BOOKING_FLOW) return '';
+	return String(flowType).toLowerCase();
+};
+
+export const isCalendarDataAvailable = ({ state, id, tourIds = [] }) => {
+	let isAvailable = true;
+	if (tourIds.length > 1) {
+		tourIds.forEach(tourId => {
+			const invData = getCalendarInventories(state, id, tourId);
+			if (!invData) {
+				isAvailable = false;
+			}
+		});
+	} else {
+		const invData = getCalendarInventories(state, id);
+		if (!invData) {
+			isAvailable = false;
+		}
+	}
+	return isAvailable;
+};

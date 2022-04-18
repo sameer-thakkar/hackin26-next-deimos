@@ -13,7 +13,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateButton from 'Components/common/dateButton';
-const Calendar = dynamic(() => import('Components/common/calendar'));
+const Calendar = dynamic(() => import('Containers/common/calendar'));
 import Conditional from 'Components/common/conditional';
 import DateBlock from 'Components/desktop/dateBlocks';
 
@@ -26,12 +26,11 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import {
-	getListingPriceFromPriceProfile,
-	getPriceTag,
-} from 'Utils/pricingUtils';
-import { flatten, floorPrice, formatPrice } from 'Utils/gen';
+import { getCalendarInventories, getCurrenciesMap } from 'Utils/stateUtils';
+import { floorPrice, formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { readDateSelection } from 'Utils/localStorageUtils';
 
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
@@ -47,7 +46,6 @@ import { CalendarSvg } from 'Assets/svg/calendar';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { readDateSelection } from 'Utils/localStorageUtils';
 
 const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
@@ -89,18 +87,25 @@ class HorizontalDateList extends React.PureComponent {
 
 	static propTypes = {
 		id: PropTypes.string,
-		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
 		onDateChange: PropTypes.func,
 		onClickMoreDates: PropTypes.func,
 		onClose: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
 		cookies: PropTypes.object,
+		inventoryData: PropTypes.object,
+		currenciesMap: PropTypes.object,
 	};
 
 	constructor(props) {
 		super(props);
-		const { id, selectedDate, pricing, onClickMoreDates } = this.props;
+		const {
+			id,
+			selectedDate,
+			pricing,
+			onClickMoreDates,
+			inventoryData,
+		} = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			selectedDate,
 		);
@@ -110,7 +115,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = pricing;
+		const { inventoryMap } = inventoryData;
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(pricing, cachedDate);
 		if (cachedDate && !validCachedDate)
@@ -137,7 +142,13 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { id, selectedDate, pricing, onClickMoreDates } = this.props;
+		const {
+			id,
+			selectedDate,
+			pricing,
+			onClickMoreDates,
+			inventoryData,
+		} = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			this.props.selectedDate,
 		);
@@ -148,7 +159,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = pricing;
+		const { inventoryMap } = inventoryData;
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(pricing, cachedDate);
 		if (cachedDate && !validCachedDate)
@@ -194,8 +205,13 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
-		const { id, pricing, onDateChange, isComparisonTable } = this.props;
-		const { inventoryMap } = pricing;
+		const {
+			id,
+			inventoryData,
+			onDateChange,
+			isComparisonTable,
+		} = this.props;
+		const { inventoryMap } = inventoryData;
 		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {
 			return;
@@ -245,49 +261,27 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	getDateBlocks = () => {
-		const { selectedDate, pricing, isComparisonTable } = this.props;
+		const {
+			selectedDate,
+			inventoryData,
+			isComparisonTable,
+			currenciesMap,
+		} = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay;
-		const priceOf = inventory => {
-			if (!inventory) return Number.MAX_SAFE_INTEGER;
-			return getListingPriceFromPriceProfile(
-				inventory?.finalPriceProfile,
-			);
-		};
 		datesToDisplay.forEach((dateStr, i) => {
-			const { inventoryMap, priceProfileMap, currency } = pricing;
-			const invList = inventoryMap?.[dateStr];
+			const { inventoryMap, currency } = inventoryData;
+			const inventory = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
 				datesToDisplay[i],
 			);
-			const isSoldOut = invList
-				? this.isDateSoldOutMap?.[dateStr]
-				: false;
-			let minInventoryMap = {};
-			Object.keys(inventoryMap).forEach(dateKey => {
-				const flattenInventoryByDate = flatten(inventoryMap[dateKey]);
-				minInventoryMap = {
-					...minInventoryMap,
-					[dateKey]: flattenInventoryByDate.reduce(
-						(current, prev) => {
-							return priceOf(current) < priceOf(prev)
-								? current
-								: prev;
-						},
-						{},
-					),
-				};
-			});
-			const minInventory = minInventoryMap?.[dateStr];
-			const priceTag = getPriceTag(
-				minInventory,
-				priceProfileMap,
-				currency,
-			);
+			const isSoldOut = inventory ? false : true;
+			const priceTag = getPriceTagFromCalendarInv(inventory, currency);
 			let priceAsString;
 			if (priceTag) {
-				const { price, currency: priceTagCurrency } = priceTag;
+				const { price, currency } = priceTag;
+				const priceTagCurrency = currenciesMap[currency];
 				priceAsString = formatPrice(
 					floorPrice(price),
 					priceTagCurrency,
@@ -300,7 +294,7 @@ class HorizontalDateList extends React.PureComponent {
 						id={dateStr}
 						key={dateStr}
 						dateObj={moment(dateStr)}
-						isAvailable={Boolean(invList)}
+						isAvailable={Boolean(inventory)}
 						isSoldOut={isSoldOut}
 						priceAsString={priceAsString}
 						onClick={() => this.goToBookingFlow(dateStr)}
@@ -310,7 +304,7 @@ class HorizontalDateList extends React.PureComponent {
 						id={dateStr}
 						key={dateStr}
 						date={moment(dateStr)}
-						isAvailable={Boolean(invList)}
+						isAvailable={Boolean(inventory)}
 						isSoldOut={isSoldOut}
 						showMonth={showMonth}
 						onClick={id =>
@@ -322,12 +316,6 @@ class HorizontalDateList extends React.PureComponent {
 			);
 		});
 		return dateBlocks;
-	};
-
-	setSingleCalendarMonth = val => {
-		this.setState({
-			isSingleCalendarMonth: val,
-		});
 	};
 
 	getMoreDatesButton() {
@@ -364,7 +352,6 @@ class HorizontalDateList extends React.PureComponent {
 						sendComparisonTableDateSelectedEvent={
 							this.sendComparisonTableDateSelectedEvent
 						}
-						setSingleCalendarMonth={this.setSingleCalendarMonth}
 						useGetTicketsClicked
 						isGetTicketsClicked
 					/>
@@ -398,17 +385,13 @@ class HorizontalDateList extends React.PureComponent {
 		// TODO: The naming conv is fucked up repair it
 		// Our date list start with day which has first available inventory
 		// Or with the date selected in booking
-		const { isComparisonTable, pricing } = this.props;
+		const { isComparisonTable, inventoryData } = this.props;
 		let startHorizontalListWithDate;
 		if (toStartDate) {
 			startHorizontalListWithDate = moment(toStartDate);
 		} else {
-			const { sortedInventoryDates, inventoryMap } = pricing;
-			const firstAvailDate = sortedInventoryDates.find(date =>
-				Object.values(inventoryMap?.[date]).find(
-					inv => inv?.availability !== 'CLOSED',
-				),
-			);
+			const { sortedInventoryDates } = inventoryData;
+			const firstAvailDate = sortedInventoryDates[0];
 			// If no date available, let firstAvail Date be today.
 			startHorizontalListWithDate = firstAvailDate
 				? moment(firstAvailDate)
@@ -435,7 +418,7 @@ class HorizontalDateList extends React.PureComponent {
 
 	/* Show more dates button if any available date not in list*/
 	shouldShowMoreDatesButton = () => {
-		const { sortedInventoryDates, inventoryMap } = this.props.pricing;
+		const { inventoryMap, sortedInventoryDates } = this.props.inventoryData;
 		if (!this.datesToDisplay || !inventoryMap) {
 			return false;
 		}
@@ -447,7 +430,7 @@ class HorizontalDateList extends React.PureComponent {
 
 	computeIsDateSoldOutMap() {
 		const {
-			pricing: { inventoryMap },
+			inventoryData: { inventoryMap },
 		} = this.props;
 		return Object.keys(inventoryMap).map(date => [
 			date,
@@ -464,7 +447,7 @@ class HorizontalDateList extends React.PureComponent {
 		}
 		// Else first date within selected date - 2 days is the start date.
 		const {
-			pricing: { sortedInventoryDates },
+			inventoryData: { sortedInventoryDates },
 		} = this.props;
 		const toStartDate = moment(selectedDate).subtract(2, 'days');
 		if (toStartDate.isAfter(moment(sortedInventoryDates[0]))) {
@@ -476,7 +459,7 @@ class HorizontalDateList extends React.PureComponent {
 	sendAnalyticsEvent = () => {
 		const {
 			id,
-			pricing: { inventoryStructure },
+			inventoryData: { inventoryStructure },
 		} = this.props;
 		const isMultiTour = !isSingleTourProduct(inventoryStructure);
 		// Analytics Desktop Events # Calendar Viewed
@@ -491,8 +474,8 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	render() {
-		const { pricing, isComparisonTable } = this.props;
-		if (!pricing) return <span>No pricing</span>;
+		const { inventoryData, isComparisonTable } = this.props;
+		if (!inventoryData) return <span>No pricing</span>;
 		const dateListWrapperClassName = classNames({
 			'date-list-wrapper': true,
 			'comparison-table': isComparisonTable,
@@ -521,11 +504,13 @@ class HorizontalDateList extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
-	pricing: getPricing(state, ownProps.id),
+	inventoryData: getCalendarInventories(state, ownProps.id),
 	citiesMap: getCitiesMap(state),
+	currenciesMap: getCurrenciesMap(state),
 	selectedDate: ownProps.isComparisonTable
 		? null
 		: getBooking(state, ownProps.id)?.selectedDate,
+	pricing: getPricing(state, ownProps.id),
 });
 
 const mapDispatchToProps = dispatch => ({

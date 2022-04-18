@@ -4,7 +4,12 @@ import styled from 'styled-components';
 import { TextBlock } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -40,7 +45,7 @@ import { getBookPageInstructions } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import TourWrapperSection from 'Containers/desktop/tourWrapper';
+import TourWrapperSection from 'Containers/common/tourWrapper';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SelectScreenWrapper = styled.div`
@@ -184,10 +189,10 @@ class SelectScreen extends React.Component {
 
 	setDefaultTour = () => {
 		const { id, pricing, setBookingTour, setBookingVariant } = this.props;
-		const { inventoryList, tourMap } = pricing;
+		const { availabilities, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
-		if (inventoryList.length > 0) {
-			const { tourId } = inventoryList?.[0];
+		if (availabilities.length > 0) {
+			const { tourId } = availabilities?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			setBookingVariant({ id, variantId, defaultSelection: true });
@@ -276,8 +281,14 @@ class SelectScreen extends React.Component {
 			showLoader,
 			isNextAvailableDateClick,
 		} = this.state;
-		const { id, children, pricing, product } = this.props;
-		if (!pricing) return <PageLoader />;
+		const {
+			id,
+			children,
+			pricing,
+			product,
+			isPriceFetchInProgress,
+		} = this.props;
+		if (isPriceFetchInProgress) return <PageLoader />;
 
 		const { validity } = product;
 
@@ -364,6 +375,7 @@ const mapStateToProps = (state, ownProps) => {
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const {
 		selectedDate,
 		selectedTime,
@@ -386,6 +398,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTourId,
 		selectedVariantId,
 		selectedTime,
+		isPriceFetchInProgress,
 	};
 };
 

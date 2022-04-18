@@ -30,6 +30,7 @@ import {
 	LSCACHE_PARAM,
 	NON_BOOKING_FLOW_REGEX,
 	PAGE_TYPE,
+	PAX_TYPES,
 	POST_CHECKOUT_STAGES,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
@@ -41,7 +42,8 @@ import {
 	getAvailableInventory,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
-	getMinMaxPax,
+	getTour,
+	validatePaxSelections,
 } from 'Utils/pricingUtils';
 import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
@@ -54,6 +56,7 @@ import {
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
+import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
 import { notify } from 'Components/common/notify';
 import { trackEvent } from 'Utils/analytics';
 import { removeFromCache } from 'Utils/localStorageUtils';
@@ -371,9 +374,9 @@ export const getMetaDescription = ({ store, params }) => {
 export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 	const { inventoryMap } = pricing;
-	const inventoryList = inventoryMap?.[selectedDate]?.[tourId];
-	const inventory = getInventoryWithMinPrice(inventoryList);
-	return getListingPriceFromPriceProfile(inventory?.finalPriceProfile);
+	const availabilities = inventoryMap?.[selectedDate]?.[tourId];
+	const inventory = getInventoryWithMinPrice(availabilities);
+	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
 export const getNextDatesAvailable = (id, pricing, selectedDate) => {
@@ -758,6 +761,7 @@ export const getRoutingInfo = (
 	pricing,
 	booking,
 	validSelectionInfo = {},
+	inventoryData = null,
 ) => {
 	const {
 		selectedVariantId,
@@ -765,7 +769,9 @@ export const getRoutingInfo = (
 		selectedTime,
 		selectedTourId,
 	} = booking;
-	const flowType = getFlowType(pricing);
+	const flowType = inventoryData
+		? getFlowTypeFromCalInv(inventoryData)
+		: getFlowType(pricing);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
 		flowStage = getDesktopFlowStage(flowType, validSelectionInfo, booking);
@@ -797,11 +803,22 @@ export const routeToBookingFlow = (
 	booking,
 	selectionInfo,
 	reload,
+	inventoryData = null,
 ) => {
 	const { lang } = selectionInfo;
-	const { route, pathname, query } = getRoutingInfo(id, pricing, booking, {
-		lang,
-	});
+	const { route, pathname, query } = !inventoryData
+		? getRoutingInfo(id, pricing, booking, {
+				lang,
+		  })
+		: getRoutingInfo(
+				id,
+				{},
+				booking,
+				{
+					lang,
+				},
+				inventoryData,
+		  );
 	const sanitizedQuery = fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
 	);
@@ -1026,14 +1043,11 @@ export const getValidPax = (pricing, cookies, date, time, tour, pax) => {
 		);
 		if (inventorySlot) {
 			const {
-				finalPriceProfile: { type: profileType, groups, persons },
+				priceProfile: { priceProfileType, groups, persons },
+				paxAvailability,
+				paxValidation,
 			} = inventorySlot;
-			const { maxPax, minPax } = getMinMaxPax(
-				inventorySlot,
-				pricing,
-				cookies,
-			);
-			if (profileType === PROFILE_TYPE.PER_PERSON) {
+			if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 				const personTypes = persons.map(person => person?.type);
 				const selections = fromEntries(
 					Object.entries(pax)
@@ -1043,23 +1057,24 @@ export const getValidPax = (pricing, cookies, date, time, tour, pax) => {
 						])
 						.filter(([paxType]) => personTypes.includes(paxType)),
 				);
-				const totalPaxSelections = Object.values(selections).reduce(
-					(totalPax, paxPerPerson) => totalPax + Number(paxPerPerson),
-					0,
-				);
-				if (
-					totalPaxSelections &&
-					totalPaxSelections >= minPax &&
-					totalPaxSelections <= maxPax
-				) {
+				const { isValid: isPaxSelectionValid } = validatePaxSelections({
+					selectionMap: selections,
+					paxAvailability,
+					paxValidation,
+					tour: getTour(pricing, tourId),
+				});
+
+				if (isPaxSelectionValid) {
 					return {
 						groupSize: 0,
 						selectionMap: selections,
 					};
 				}
-			} else if (profileType === PROFILE_TYPE.PER_GROUP) {
+			} else if (priceProfileType === PROFILE_TYPE.PER_GROUP) {
 				const groupSizes = groups.map(group => group?.people);
 				const groupSizeSelection = Number(pax.groupSize);
+				const { minPax, maxPax } =
+					paxValidation?.[PAX_TYPES.GROUP] ?? {};
 				if (
 					groupSizeSelection &&
 					groupSizes.includes(groupSizeSelection) &&
@@ -1086,16 +1101,18 @@ export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 		return null;
 	}
 	const inventoryMapByTourDate = pricing?.inventoryMapByTourDate;
+	const tour = getTour(pricing, Number(tourId));
 	const inventorySlot = inventoryMapByTourDate?.[tourId]?.[date]?.find(
 		inv => inv?.startTime === time,
 	);
 
 	if (!inventorySlot) return null;
 	const {
-		finalPriceProfile: { type: profileType, groups, persons },
+		priceProfile: { priceProfileType, groups, persons },
+		paxAvailability,
+		paxValidation,
 	} = inventorySlot;
-	const { maxPax, minPax } = getMinMaxPax(inventorySlot, pricing);
-	if (profileType === PROFILE_TYPE.PER_PERSON) {
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		const personTypes = persons.map(person => person?.type);
 		const selections = fromEntries(
 			Object.entries(pax)
@@ -1109,19 +1126,22 @@ export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 			(totalPax, paxPerPerson) => totalPax + Number(paxPerPerson),
 			0,
 		);
-		if (
-			totalPaxSelections &&
-			totalPaxSelections >= minPax &&
-			totalPaxSelections <= maxPax
-		) {
+		const { isValid: isPaxSelectionValid } = validatePaxSelections({
+			selectionMap: selections,
+			paxAvailability,
+			paxValidation,
+			tour,
+		});
+		if (totalPaxSelections && isPaxSelectionValid) {
 			return {
 				groupSize: 0,
 				selectionMap: selections,
 			};
 		}
-	} else if (profileType === PROFILE_TYPE.PER_GROUP) {
+	} else if (priceProfileType === PROFILE_TYPE.PER_GROUP) {
 		const groupSizes = groups.map(group => group?.people);
 		const groupSizeSelection = Number(pax.groupSize);
+		const { minPax, maxPax } = paxValidation?.[PAX_TYPES.GROUP] ?? {};
 		if (
 			groupSizeSelection &&
 			groupSizes.includes(groupSizeSelection) &&
@@ -1214,12 +1234,12 @@ export const getTourPaxDescription = ({ pricing, selectionState, tourId }) => {
 		},
 		pricing,
 	);
-	const priceProfile = inventory?.finalPriceProfile;
+	const priceProfile = inventory?.priceProfile;
 
 	if (!priceProfile || !tourSelectionMap) return '';
 
-	const { type, persons } = priceProfile;
-	if (type === PROFILE_TYPE.PER_PERSON) {
+	const { priceProfileType, persons } = priceProfile;
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		return Object.entries(tourSelectionMap)
 			.map(([paxType, paxNum]) => {
 				const { displayName } =

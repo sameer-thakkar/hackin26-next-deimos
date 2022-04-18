@@ -5,17 +5,23 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-/* Comps */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constants */
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import {
+	getBooking,
+	getCalendarInventories,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
+
+/* Components */
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const BookNowButton = styled.div`
 	text-align: center;
@@ -52,11 +58,11 @@ const BookNowButton = styled.div`
 
 const ContentBookButton = ({
 	product,
-	pricing,
 	booking,
 	openDateCalendar,
 	lang,
 	scrollToVariantSection,
+	inventoryData,
 }) => {
 	if (!booking) return null;
 	const { id, listingPrice } = product;
@@ -85,7 +91,7 @@ const ContentBookButton = ({
 	};
 
 	const goToNextStage = () => {
-		if (pricing) {
+		if (inventoryData) {
 			if (
 				selectedDate ||
 				(isMultiVariant && selectedVariantId) ||
@@ -93,13 +99,14 @@ const ContentBookButton = ({
 			) {
 				routeToBookingFlow(
 					id,
-					pricing,
+					{},
 					booking,
 					{
 						lang,
 						variantId: selectedVariantId,
 					},
 					true,
+					inventoryData,
 				);
 			} else {
 				openDateCalendar();
@@ -109,8 +116,8 @@ const ContentBookButton = ({
 
 	let isDisabled = false;
 
-	if (pricing) {
-		const { inventoryMap } = pricing;
+	if (inventoryData) {
+		const { inventoryMap } = inventoryData;
 		isDisabled = inventoryMap
 			? Object.keys(inventoryMap).length
 				? false
@@ -132,8 +139,8 @@ const mapStateToProps = (state, ownProps) => {
 	const { id, lang } = ownProps.router.query;
 	return {
 		product: getProduct(state, id),
-		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
+		inventoryData: getCalendarInventories(state, id),
 		location: ownProps.router,
 		lang,
 	};
@@ -141,8 +148,8 @@ const mapStateToProps = (state, ownProps) => {
 
 ContentBookButton.propTypes = {
 	product: PropTypes.object,
-	pricing: PropTypes.object,
 	booking: PropTypes.object.isRequired,
+	inventoryData: PropTypes.object,
 	openDateCalendar: PropTypes.func.isRequired,
 	scrollToVariantSection: PropTypes.func,
 };

@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import {
 	getBooking,
+	getCalendarInventories,
 	getItineraryProductId,
 	getPricing,
 	getProduct,
@@ -124,6 +125,7 @@ const ChooseAlternativePage = ({
 	product,
 	booking,
 	pricing,
+	inventoryData,
 	params,
 	fetchItineraryDetails,
 	confirmAlternateSlot,
@@ -287,7 +289,12 @@ const ChooseAlternativePage = ({
 					<Conditional if={validity}>
 						<ValidityStrip validity={validity} isSelectScreen />
 					</Conditional>
-					<DateList pricing={pricing} id={id} lang={lang} hidePrice />
+					<DateList
+						inventoryData={inventoryData}
+						id={id}
+						lang={lang}
+						hidePrice
+					/>
 				</Section>
 				<Conditional if={!(isSingleDate && isSingleTime)}>
 					{isMobile ? (
@@ -334,6 +341,7 @@ export const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, id),
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
+		inventoryData: getCalendarInventories(state, id),
 	};
 };
 

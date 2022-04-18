@@ -9,7 +9,7 @@ import {
 	getSelectedInventory,
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
-import { getMinMaxPax } from 'Utils/pricingUtils';
+import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -374,7 +374,6 @@ class PersonSelectionElements extends React.Component {
 		selectionMap: PropTypes.object,
 		onPeopleChange: PropTypes.func,
 		finalProfilePersons: PropTypes.object,
-		originalProfilePersons: PropTypes.object,
 		currency: PropTypes.object,
 		groupSize: PropTypes.number,
 		cookies: PropTypes.object,
@@ -406,7 +405,7 @@ class PersonSelectionElements extends React.Component {
 	calcTotal = () => {
 		const { finalProfilePersons, selectionMap } = this.props;
 		return finalProfilePersons.reduce((sum, profile) => {
-			const { type, price } = profile;
+			const { type, listingPrice: price } = profile;
 			return sum + selectionMap?.[type] * price;
 		}, 0.0);
 	};
@@ -435,36 +434,30 @@ class PersonSelectionElements extends React.Component {
 
 	renderProfile = (profile, i, data, isOverlay = false) => {
 		const {
-			finalProfilePersons,
-			originalProfilePersons,
 			currency,
 			selectionMap,
-			inventory,
-			pricing,
 			id,
-			cookies,
+			paxValidation,
+			paxAvailability,
+			tour,
 		} = this.props;
 
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 
-		const { maxPax: maxNumber } = getMinMaxPax(inventory, pricing, cookies);
-		let minNumber = finalProfilePersons.length > 1 ? 0 : 1;
+		const { type, listingPrice: price } = profile;
+		const { displayName, ageFrom, ageTo, description } =
+			paxValidation?.[type] || {};
 
-		if (isBroadwayShowfromBookingUtils(bookingId)) {
-			minNumber = 2;
-		}
+		const { minPax, maxPax } = getMinMaxPaxForPaxType({
+			paxAvailability,
+			paxValidation,
+			paxType: type,
+			selectionMap,
+			tour,
+		});
 
-		const {
-			type,
-			displayName,
-			price,
-			ageFrom,
-			ageTo,
-			description,
-		} = profile;
-		const { price: originalPrice } = originalProfilePersons?.[i];
-		let selectionCount = selectionMap?.[type] || minNumber;
+		let selectionCount = selectionMap?.[type] ?? minPax;
 
 		if (selectionCount === 1 && isBroadwayShow) {
 			selectionCount = 2;
@@ -487,8 +480,8 @@ class PersonSelectionElements extends React.Component {
 				</div>
 				<NumberPicker
 					value={selectionCount}
-					minValue={minNumber}
-					maxValue={maxNumber}
+					minValue={minPax}
+					maxValue={maxPax}
 					onChange={value => {
 						this.onPickerChange(type, value);
 					}}
@@ -546,11 +539,10 @@ const mapStateToProps = (state, ownProps) => {
 	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking?.selectionMap || {};
 	const groupSize = booking?.groupSize || 0;
-	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfilePersons = priceProfile?.persons;
-	const originalProfilePersons =
-		pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+	const { paxValidation, paxAvailability, tourId } = inventory || {};
+	const tour = getTour(pricing, tourId);
 
 	return {
 		id,
@@ -564,9 +556,11 @@ const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, String(id)),
 		selectionMap,
 		finalProfilePersons,
-		originalProfilePersons,
+		paxValidation,
+		paxAvailability,
 		groupSize,
 		currency: product?.currency,
+		tour,
 	};
 };
 

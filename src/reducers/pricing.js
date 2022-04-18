@@ -2,7 +2,8 @@ import groupBy from 'lodash.groupby';
 import { pricingActions } from 'Actions/pricing';
 import { ActionTypes } from 'Actions/actions';
 import { toLocalDateTime } from 'Utils/dateUtils';
-import { FIELD_NAME } from 'Constants/constants';
+import { FIELD_NAME, PRICE_RANGE_DELIMETER } from 'Constants/constants';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 /**
  *  Takes in userFields array and returns new userFields after
@@ -138,7 +139,7 @@ const computeInventoryStructure = ({
 };
 
 const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
-	const localDateInventoryList = apiJSON.inventoryList.map(
+	const localDateAvailabilities = apiJSON.availabilities.map(
 		({
 			startDate,
 			startTime,
@@ -172,15 +173,23 @@ const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 
 	return {
 		...apiJSON,
-		inventoryList: localDateInventoryList,
+		availabilities: localDateAvailabilities,
 	};
 };
 
-const createPricingFromJson = (pricingJson, variantId) => {
-	const { variants, ...otherPricingProps } = pricingJson;
+const createPricingFromJson = (
+	pricingJson,
+	variantId,
+	variants,
+	currency,
+	currentAvailabilities = [],
+) => {
 	if (!variants?.length) {
 		return null;
 	}
+	const accumulatedAvailabilities = currentAvailabilities.concat(
+		pricingJson.availabilities,
+	);
 	const variantIds = variants.map(({ id }) => id);
 	const hasComboVariants = variants.some(({ tours }) => tours.length > 1);
 	let { tours } = variants.find(({ id }) => id === variantId) || variants[0];
@@ -195,14 +204,14 @@ const createPricingFromJson = (pricingJson, variantId) => {
 		};
 	});
 	const tourIds = tours.map(({ id }) => id);
-	let inventoryMapFromList = pricingJson.inventoryList;
+	let inventoryMapList = accumulatedAvailabilities;
 	if (hasComboVariants) {
-		inventoryMapFromList = inventoryMapFromList.filter(inv =>
+		inventoryMapList = accumulatedAvailabilities.filter(inv =>
 			tourIds.includes(inv?.tourId),
 		);
 	}
-	const inventoryMapByDate = groupBy(inventoryMapFromList, 'startDate');
-	const inventoryMapByTour = groupBy(inventoryMapFromList, 'tourId');
+	const inventoryMapByDate = groupBy(inventoryMapList, 'startDate');
+	const inventoryMapByTour = groupBy(inventoryMapList, 'tourId');
 	const inventoryMap = createInventoryMapByDateTour(inventoryMapByDate);
 	const inventoryMapByDateTime = createInventoryMapByDateTime(
 		inventoryMapByDate,
@@ -234,14 +243,18 @@ const createPricingFromJson = (pricingJson, variantId) => {
 		sortedInventoryDatesByTour,
 		inventoryStructure,
 		inventoryMapByDate,
-		...otherPricingProps,
+		...pricingJson,
+		currency,
+		availabilities: accumulatedAvailabilities,
 	};
 };
 
 export const pricingStore = (state = {}, action) => {
 	switch (action.type) {
-		case pricingActions.REQUEST_PRICING: {
-			const { productId } = action;
+		case pricingActions.REQUEST_PRICING_FOR_RANGE: {
+			const {
+				payload: { productId, fromDate, toDate },
+			} = action;
 			return {
 				...state,
 				status: {
@@ -249,11 +262,14 @@ export const pricingStore = (state = {}, action) => {
 					isFetching: {
 						...state?.['status']?.['isFetching'],
 						[String(productId)]: true,
+						[`${String(productId)}${PRICE_RANGE_DELIMETER}${
+							fromDate ?? ''
+						}${PRICE_RANGE_DELIMETER}${toDate ?? ''}`]: true,
 					},
 				},
 			};
 		}
-		case pricingActions.RECEIVE_PRICING: {
+		case pricingActions.RECEIVE_PRICING_FOR_RANGE: {
 			const {
 				payload: {
 					productId,
@@ -261,12 +277,24 @@ export const pricingStore = (state = {}, action) => {
 					pricingJSON,
 					isDigitalExperience,
 					inventoryTimeZone,
+					variants,
+					currenciesMap,
 				},
 			} = action;
+			const { fromDate, toDate } = pricingJSON;
 			const finalPricingJson = isDigitalExperience
 				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
 				: pricingJSON;
-			const pricing = createPricingFromJson(finalPricingJson, variantId);
+			const currentAvailabilities =
+				state?.byProductId?.[String(productId)]?.availabilities ?? [];
+
+			const pricing = createPricingFromJson(
+				finalPricingJson,
+				variantId,
+				variants,
+				currenciesMap[finalPricingJson?.currencyCode],
+				currentAvailabilities,
+			);
 			return {
 				...state,
 				byProductId: {
@@ -282,6 +310,9 @@ export const pricingStore = (state = {}, action) => {
 					isFetching: {
 						...state?.status?.isFetching,
 						[String(productId)]: false,
+						[`${String(productId)}${PRICE_RANGE_DELIMETER}${
+							fromDate ?? ''
+						}${PRICE_RANGE_DELIMETER}${toDate ?? ''}`]: false,
 					},
 				},
 			};

@@ -613,7 +613,8 @@ export const getPaxDetails = ({ booking, pricing }) => {
 	if (!priceProfile || isComboVariant(pricing, selectedVariantId)) {
 		return null;
 	}
-	const profileType = priceProfile?.type;
+	const profileType =
+		priceProfile?.priceProfileType || PROFILE_TYPE.PER_PERSON;
 	let paxDetails;
 	if (profileType === PROFILE_TYPE.PER_PERSON && !isSeatmap(pricing)) {
 		paxDetails = getPaxPriceDetails(selectionMap, priceProfile);
@@ -713,13 +714,7 @@ export const getStructuredFilters = filters => {
 };
 
 export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
-	const {
-		inventoryMap,
-		inventoryMapByDateTime,
-		tourMap,
-		priceProfileMap,
-		currency,
-	} = pricing;
+	const { inventoryMap, inventoryMapByDateTime, tourMap, currency } = pricing;
 	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate && selectedTime) {
@@ -735,7 +730,6 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
 					const { price, originalPrice } = getPriceTag(
 						inv?.[0],
-						priceProfileMap,
 						currency,
 						inventoryType,
 					);
@@ -756,11 +750,7 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 				filteredInventoryByTime.forEach(inv => {
 					const tourId = String(inv?.tourId);
 					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
-					const { price, originalPrice } = getPriceTag(
-						inv,
-						priceProfileMap,
-						currency,
-					);
+					const { price, originalPrice } = getPriceTag(inv, currency);
 					toursList.push({
 						id: tourId,
 						availability: true,
@@ -787,7 +777,7 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 };
 
 export const getStructuredTourListMobile = (selectedDate, pricing) => {
-	const { inventoryMap, tourMap, priceProfileMap, currency } = pricing;
+	const { inventoryMap, tourMap, currency } = pricing;
 	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate) {
@@ -801,7 +791,6 @@ export const getStructuredTourListMobile = (selectedDate, pricing) => {
 				const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
 				const { price, originalPrice } = getPriceTag(
 					inv?.[0],
-					priceProfileMap,
 					currency,
 				);
 				toursList.push({
@@ -872,6 +861,9 @@ export const getTourCountryCode = product => product?.city?.country?.code;
 export const getTourCityCode = product => product?.city?.code;
 
 export const getCityDisplayName = product => product?.city?.displayName;
+
+/* To do: might have to update the variable name depending on BE changes */
+export const getFlowType = product => product?.flowType;
 
 export const isDigitalExperienceProduct = product =>
 	product && product?.city?.code === DIGITAL_EXPERIENCE_CITY_CODE;

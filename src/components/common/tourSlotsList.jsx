@@ -38,10 +38,10 @@ class TourSlotsList extends React.PureComponent {
 			highlightedTourId,
 			availableSeatsMap,
 		} = props;
-		const { inventoryList, tours } = pricing;
+		const { availabilities, tours } = pricing;
 		const toursWithSlotsProps = tours.map(tour => {
 			const tourId = tour?.id;
-			const times = getDistinctTimes(inventoryList, {
+			const times = getDistinctTimes(availabilities, {
 				date,
 				tourId,
 			});

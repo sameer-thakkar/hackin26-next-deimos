@@ -1,9 +1,14 @@
+import moment from 'moment';
 import groupBy from 'lodash.groupby';
-import { localDateTimetoJSDate } from './dateUtils';
-import { isAffiliate as isAffiliateFromConciergeUtils } from './conciergeUtils';
+import {
+	checkIfDateInBetweenDateRange,
+	localDateTimetoJSDate,
+} from './dateUtils';
 import {
 	AVAILABILITY_TYPE,
 	INVENTORY_TYPE,
+	PRICE_FETCH_STATUS,
+	PRICE_RANGE_DELIMETER,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
@@ -14,8 +19,8 @@ import { getBaseUrl } from './urlUtils';
 import { log } from './logUtils';
 
 export const getAvailableDates = pricing => {
-	const inventoryList = pricing?.inventoryList;
-	return inventoryList?.map(inventory => inventory?.startDate);
+	const availabilities = pricing?.availabilities;
+	return availabilities?.map(inventory => inventory?.startDate);
 };
 
 export const getDistinctTimes = (inventories, timingDetails) => {
@@ -36,6 +41,69 @@ export const getDistinctTimes = (inventories, timingDetails) => {
 				localDateTimetoJSDate('2001-01-01', b),
 		)
 		.reduce(pushIfDistinct, []);
+};
+
+/**
+ * @namespace
+ * @property {string} selectedDate date for which week range is required
+ * @property {Array} sortedInventoryDates [null] - optional, array of already fetched inventory dates from state
+ * @returns {*} selected dates start of week as fromDate & end of week as toDate
+ */
+export const getDateWeekRange = ({
+	selectedDate,
+	sortedInventoryDates = null,
+}) => {
+	const date = moment(selectedDate);
+	let startOffset = 2; // Horizontal Date List shows 2 previous dates.
+	let endOffset = 7;
+
+	if (sortedInventoryDates) {
+		const checkIfDateCollide = date =>
+			sortedInventoryDates.indexOf(date.format('YYYY-MM-DD')) > -1;
+
+		// Ensures selected range doesnt collide with existing inventory
+		let isStartColliding, isEndColliding;
+		do {
+			const iteratorDate = moment(selectedDate);
+			let iteratorStartRange = moment(
+				iteratorDate.subtract(startOffset, 'd'),
+			);
+			let iteratorEndRange = moment(iteratorDate.add(endOffset, 'd'));
+			isStartColliding = checkIfDateCollide(iteratorStartRange);
+			isEndColliding = checkIfDateCollide(iteratorEndRange);
+
+			const areAdjacentDate = iteratorStartRange
+				.clone()
+				.add(1, 'd')
+				.isSame(iteratorEndRange); // (01/01/2022, 02/01/2022)
+
+			if (areAdjacentDate) {
+				// Since API is Not Inclusive of Start/End Date.
+				startOffset = 1;
+				endOffset = 1;
+				break;
+			}
+
+			if (isStartColliding) startOffset--;
+			if (isEndColliding) endOffset--;
+		} while (isStartColliding || isEndColliding);
+	}
+
+	let distinctFromDate = moment(date.subtract(startOffset, 'd'));
+	let distinctToDate = moment(date.add(endOffset, 'd'));
+
+	if (distinctFromDate.isSame(selectedDate))
+		// since API is not inclusive
+		distinctFromDate.subtract(1, 'd');
+
+	if (distinctToDate.isSame(selectedDate))
+		// since API is not inclusive
+		distinctToDate.add(1, 'd');
+
+	return {
+		fromDate: distinctFromDate?.format('YYYY-MM-DD'),
+		toDate: distinctToDate?.format('YYYY-MM-DD'),
+	};
 };
 
 export const getTour = (pricing, tourId) =>
@@ -64,7 +132,7 @@ export const filterInventoriesByTourId = (inventories, tourId) => {
 };
 
 export const getInventoriesForTuple = ({ date, time, tourId }, pricing) => {
-	let inventories = pricing?.inventoryList;
+	let inventories = pricing?.availabilities;
 	inventories =
 		tourId !== null
 			? filterInventoriesByTourId(inventories, tourId)
@@ -84,9 +152,13 @@ export const getInventoriesForTuple = ({ date, time, tourId }, pricing) => {
 };
 
 export const getInventoryWithMinPrice = inventories => {
+	const priceOf = inventory => {
+		if (!inventory?.priceProfile) return Number.MAX_SAFE_INTEGER;
+		return getListingPriceFromPriceProfile(inventory?.priceProfile);
+	};
+
 	return inventories.reduce((current, prev) => {
-		return getListingPriceFromPriceProfile(current?.finalPriceProfile) <
-			getListingPriceFromPriceProfile(prev?.finalPriceProfile)
+		return priceOf(current?.priceProfile) < priceOf(prev?.priceProfile)
 			? current
 			: prev;
 	}, {});
@@ -94,7 +166,7 @@ export const getInventoryWithMinPrice = inventories => {
 
 export const getAvailableInventory = (tourDetails, pricing) => {
 	const { date, time, tourId } = tourDetails;
-	let filteredInventories = pricing?.inventoryList
+	let filteredInventories = pricing?.availabilities
 		.filter(inv => !tourId || inv?.tourId === tourId)
 		.filter(inv => !date || inv?.startDate === date)
 		.filter(inv => {
@@ -118,25 +190,61 @@ export const getAvailableInventory = (tourDetails, pricing) => {
 	return null;
 };
 
-export const getMinMaxPax = (inventory, pricing, cookies) => {
-	const { tourId: invTourId, availability, remaining } = inventory;
-	const tour = getTour(pricing, invTourId);
-	let minPax = getMinPax(inventory, pricing);
+export const validatePaxSelections = ({
+	selectionMap,
+	paxAvailability,
+	paxValidation,
+	isCombo,
+	tour,
+}) => {
+	if (isCombo) return { isValid: true }; // For Combo Pax Selection Validation Takes Place at Select Screen.
+	const { maxPax: tourMaxPax } = tour ?? {};
+	let totalPaxCount = 0;
 
-	const isAffiliate = isAffiliateFromConciergeUtils(cookies);
-	let maxPax = isAffiliate
-		? Math.max(minPax + 29, minPax * 2)
-		: Math.max(minPax + 19, minPax * 2);
-	if (availability === AVAILABILITY_TYPE.LIMITED) {
-		maxPax = Math.min(maxPax, remaining);
+	for (const [paxType, paxSelectionCount] of Object.entries(selectionMap)) {
+		const paxGroup = paxAvailability?.find(paxGroup =>
+			paxGroup?.paxTypes.includes(paxType),
+		);
+		const { maxPax, minPax } = paxValidation?.[paxType] || {};
+		const { availability, remaining, paxTypes } = paxGroup;
+		totalPaxCount += paxSelectionCount;
+
+		if (paxSelectionCount < minPax) {
+			return {
+				isValid: false,
+				invalidPaxDetails: { ...paxValidation[paxType] },
+			};
+		}
+
+		if (availability === AVAILABILITY_TYPE.LIMITED) {
+			const selectionSum = paxTypes.reduce(
+				(accSum, localPaxType) =>
+					accSum + (selectionMap[localPaxType] ?? 0),
+				0,
+			);
+			const finalMaxPax = Math.min(remaining, maxPax, tourMaxPax);
+
+			if (selectionSum > finalMaxPax)
+				return {
+					isValid: false,
+					invalidPaxDetails: {
+						...paxValidation[paxType],
+						maxPax: finalMaxPax,
+					},
+				};
+		}
+
+		if (
+			availability === AVAILABILITY_TYPE.UNLIMITED &&
+			totalPaxCount > tourMaxPax
+		)
+			return {
+				isValid: false,
+				invalidPaxDetails: { ...paxValidation[paxType] },
+			};
 	}
 
-	// NOTE: 10 is the default max-pax in suppliers
-	if (tour?.maxPax && tour?.maxPax < 20) {
-		maxPax = Math.min(maxPax, tour?.maxPax);
-	}
-
-	return { minPax, maxPax };
+	return { isValid: true };
 };
 
 export const getMinPax = (inventory, pricing) => {
@@ -146,53 +254,65 @@ export const getMinPax = (inventory, pricing) => {
 };
 
 export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
-	const priceProfileFromInventory = inventory?.finalPriceProfile;
-	let selectionMap = {};
-	let groupSize = 0;
-	for (const person of priceProfileFromInventory?.persons) {
-		selectionMap = {
-			...selectionMap,
-			[person?.type.toUpperCase()]: 0,
-		};
+	let groupSize = 0,
+		selectionMap = {};
+	const tourMinPax = getMinPax(inventory, pricing);
+	const { priceProfile, paxValidation } = inventory;
+	const { priceProfileType, groups } = priceProfile;
+
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		selectionMap = Object.entries(paxValidation).reduce(
+			(acc, [paxType, thisPaxValidation], index) => {
+				const isFirstKey = index === 0;
+				const { minPax } = thisPaxValidation || { minPax: 0 };
+				return {
+					...acc,
+					[paxType?.toUpperCase()]:
+						isFirstKey && minPax === 0 ? 1 : minPax,
+				};
+			},
+			{},
+		);
 	}
 
-	const minPax = getMinPax(inventory, pricing);
-	if (priceProfileFromInventory?.type === PROFILE_TYPE.PER_PERSON) {
-		const firstKey = Object.keys(selectionMap)?.[0];
-		selectionMap = {
-			...selectionMap,
-			[firstKey]: minPax,
-		};
-	} else if (priceProfileFromInventory?.type === PROFILE_TYPE.PER_GROUP) {
-		groupSize = priceProfileFromInventory?.groups?.[0]?.people || minPax;
+	if (priceProfileType === PROFILE_TYPE.PER_GROUP) {
+		groupSize = groups?.[0]?.people ?? tourMinPax;
 	}
 
 	return { selectionMap, groupSize };
 };
 
 export const getListingPriceFromPriceProfile = priceProfile => {
-	if (priceProfile?.type === PROFILE_TYPE.PER_PERSON) {
-		return priceProfile?.persons?.[0]?.price;
+	const { priceProfileType, persons, groups } = priceProfile;
+
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		return persons?.[0]?.listingPrice;
 	}
-	return priceProfile?.groups?.[0]?.price;
+	return groups?.[0]?.listingPrice;
+};
+
+export const getOriginalPriceFromAvailablePrices = priceProfile => {
+	if (priceProfile?.priceProfileType === PROFILE_TYPE.PER_PERSON) {
+		return priceProfile?.persons?.[0]?.retailPrice;
+	}
+	return priceProfile?.groups?.[0]?.retailPrice;
 };
 
 export const getListingPriceFromInventory = inventory => {
 	if (!inventory) return null;
-	return getListingPriceFromPriceProfile(inventory?.finalPriceProfile);
+	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
-export const getPriceTag = (inventory, priceProfileMap, currency) => {
+export const getPriceTag = (inventory, currency) => {
 	if (!inventory) return null;
-	const priceProfile = inventory?.finalPriceProfile;
-	const originalPriceProfile =
-		priceProfileMap?.[String(inventory?.originalPriceProfileId)];
-	const price = getListingPriceFromPriceProfile(priceProfile);
-	const originalPrice = getListingPriceFromPriceProfile(originalPriceProfile);
-	const discount = originalPrice > price ? originalPrice - price : 0;
+	const { priceProfile } = inventory;
+	const listingPrice = getListingPriceFromPriceProfile(priceProfile);
+	const originalPrice = getOriginalPriceFromAvailablePrices(priceProfile);
+	const discount =
+		originalPrice > listingPrice ? originalPrice - listingPrice : 0;
 	const discountInPercent = discount ? (discount / originalPrice) * 100 : 0;
 	return {
-		price,
+		price: listingPrice,
 		originalPrice,
 		discount,
 		discountInPercent,
@@ -202,12 +322,11 @@ export const getPriceTag = (inventory, priceProfileMap, currency) => {
 
 export const getListingPrice = (
 	inventory,
-	priceProfileMap,
 	currency,
 	hasOtherPrices = false,
 ) => {
 	if (!currency) return null;
-	const priceTag = getPriceTag(inventory, priceProfileMap, currency);
+	const priceTag = getPriceTag(inventory, currency);
 	if (!priceTag) return null;
 	const {
 		price: finalPrice,
@@ -226,25 +345,23 @@ export const getListingPrice = (
 	};
 };
 
-export const getMinPriceTag = (inventories, priceProfileMap, currency) => {
+export const getMinPriceTag = ({ inventories, currency }) => {
 	if (!inventories || inventories.length === 0) return null;
 
 	const minPriceInventory = getInventoryWithMinPrice(inventories);
-	return getPriceTag(minPriceInventory, priceProfileMap, currency);
+	return getPriceTag(minPriceInventory, currency);
 };
 
 export const getStructuredTimeList = (timeSlots, pricing, isSeatMap) => {
-	const { currency, priceProfileMap } = pricing;
+	const { currency } = pricing;
 	const structuredTimeSlots = [];
 	timeSlots.forEach(inventory => {
-		const { price, originalPrice } = getPriceTag(
-			inventory,
-			priceProfileMap,
-			currency,
-		);
+		const { price, originalPrice } = getPriceTag(inventory, currency);
 		const { availability, remaining } = inventory;
 		const isBoosters =
-			availability === 'LIMITED' && remaining < 10 && remaining > 0;
+			availability === AVAILABILITY_TYPE.LIMITED &&
+			remaining < 10 &&
+			remaining > 0;
 		let boostersTextSeatmap = null;
 		let boostersText = null;
 		if (isBoosters) {
@@ -272,7 +389,7 @@ export const getPaxPriceDetails = (selectionMap, finalPriceProfile) => {
 		let pricePerPax = null;
 		finalPriceProfile?.persons.forEach(paxDetails => {
 			if (paxDetails?.type === pax) {
-				pricePerPax = paxDetails?.price;
+				pricePerPax = paxDetails?.listingPrice;
 			}
 		});
 		paxPriceDetails.push({
@@ -307,4 +424,81 @@ export const getCurrencyToUSDConversionRate = async currencyCode => {
 	} catch (error) {
 		log('Failed to get USD to currency conversion rate');
 	}
+};
+
+export const getPriceStoreStatus = state => {
+	return state?.pricingStore?.status;
+};
+
+export const getPriceFetchingStatusForDate = ({ status, date, productId }) => {
+	const dateRangeEntries = Object.entries(status?.isFetching ?? {}).filter(
+		([key]) => key?.includes(`${productId}${PRICE_RANGE_DELIMETER}`),
+	);
+	let fetchStatus = PRICE_FETCH_STATUS.NOT_FETCHED;
+
+	dateRangeEntries?.forEach(([key, isFetching]) => {
+		const [_productId, startDate, endDate] =
+			key?.split?.(PRICE_RANGE_DELIMETER) ?? [];
+
+		if (
+			checkIfDateInBetweenDateRange({
+				date,
+				startDate,
+				endDate,
+			})
+		)
+			fetchStatus = isFetching
+				? PRICE_FETCH_STATUS.IN_PROGRESS
+				: PRICE_FETCH_STATUS.COMPLETE;
+	});
+
+	return fetchStatus;
+};
+
+export const getMinMaxPaxForPaxType = ({
+	paxAvailability,
+	paxValidation,
+	selectionMap = {},
+	paxType: currentPaxType,
+	tour,
+}) => {
+	const { minPax: tourMinPax, maxPax: tourMaxPax } = tour;
+	const paxAvailabilityGroup = paxAvailability.find(paxGroup =>
+		paxGroup.paxTypes.includes(currentPaxType),
+	);
+	const { availability, remaining, paxTypes } = paxAvailabilityGroup || {};
+	const { minPax, maxPax } = paxValidation?.[currentPaxType] || {};
+	let finalMaxPax = 0,
+		finalMinPax = 0;
+
+	const selectionTuples = Object.entries(selectionMap);
+	const currentTotalPaxSelection = selectionTuples.reduce(
+		(accumulatedSum, [selectionPaxType, paxCount]) =>
+			accumulatedSum + (selectionPaxType !== currentPaxType ? paxCount : 0),  // Doesnt Include currentPaxType in the sum. 
+		0,
+	);
+
+	const tourRemainingMaxPax = tourMaxPax - currentTotalPaxSelection;
+
+	finalMinPax = Math.max(tourMinPax, minPax);
+	finalMaxPax = Math.min(tourMaxPax, maxPax, tourRemainingMaxPax);
+
+	if (availability === AVAILABILITY_TYPE.LIMITED) {
+		// Different Sum, since each paxAvailability group can have its own remaining value.
+		const currentGroupedSelectionSum = selectionTuples.reduce(
+			(accumulatedSum, [selectionPaxType, paxCount]) =>
+				selectionPaxType !== currentPaxType &&  // Doesnt Include currentPaxType in the sum.
+				paxTypes?.includes(selectionPaxType)
+					? accumulatedSum + paxCount
+					: accumulatedSum,
+			0,
+		);
+		const remainingMaxPax = remaining - currentGroupedSelectionSum;
+		finalMaxPax = Math.min(finalMaxPax, remainingMaxPax);
+	}
+
+	return {
+		maxPax: finalMaxPax,
+		minPax: finalMinPax,
+	};
 };

@@ -4,14 +4,13 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from 'Components/common/conditional';
-
-import { getFontDetailsByLabel } from '@headout/aer';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 import { getApiString } from 'Utils/urlUtils';
@@ -106,7 +105,6 @@ const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 BookingFlowHeader.propTypes = {
 	title: PropTypes.string,
 	stage: PropTypes.string,
-	pricing: PropTypes.object,
 	booking: PropTypes.object,
 	host: PropTypes.string.isRequired,
 	showHelpLink: PropTypes.bool.isRequired,

@@ -2,23 +2,25 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import {
-	getAnalyticsFlowType,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+	getBooking,
+	getCalendarInventories,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
 
 class ContentBookButton extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
-		pricing: PropTypes.object,
+		inventoryData: PropTypes.object,
 		booking: PropTypes.object,
 		openDateCalendar: PropTypes.func,
 		onClick: PropTypes.func,
@@ -30,7 +32,7 @@ class ContentBookButton extends React.Component {
 			product,
 			scrollToVariantSection,
 			booking: { selectedVariantId },
-			pricing,
+			inventoryData,
 		} = this.props;
 		const { id } = product;
 		const isMultiVariant = isMultiVariantComboProduct(product);
@@ -43,7 +45,9 @@ class ContentBookButton extends React.Component {
 					'Tour Group ID': id,
 					'Variant ID': selectedVariantId,
 					Position: 'Sidebar',
-					'Flow Type': getAnalyticsFlowType(pricing),
+					'Flow Type': getAnalyticsFlowTypeFromCalendarInv(
+						inventoryData,
+					),
 				});
 			this.goToNextStage();
 		}
@@ -78,15 +82,15 @@ class ContentBookButton extends React.Component {
 	goToNextStage = () => {
 		const {
 			product,
-			pricing,
 			booking,
 			openDateCalendar,
 			lang,
+			inventoryData,
 		} = this.props;
 		const { selectedDate, selectedVariantId } = booking;
 		const { id } = product;
 		const isMultiVariant = isMultiVariantComboProduct(product);
-		if (pricing) {
+		if (inventoryData) {
 			if (
 				selectedDate ||
 				(isMultiVariant && selectedVariantId) ||
@@ -94,13 +98,14 @@ class ContentBookButton extends React.Component {
 			) {
 				routeToBookingFlow(
 					id,
-					pricing,
+					{},
 					booking,
 					{
 						lang,
 						variantId: selectedVariantId,
 					},
 					true,
+					inventoryData,
 				);
 			} else {
 				openDateCalendar();
@@ -126,8 +131,8 @@ class ContentBookButton extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const { id, lang } = ownProps.router.query;
 	return {
+		inventoryData: getCalendarInventories(state, id),
 		product: getProduct(state, id),
-		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
 		location: ownProps.router,
 		lang,

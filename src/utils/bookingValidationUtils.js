@@ -19,6 +19,7 @@ import {
 	validatePromoCodeInBookingData,
 } from 'Utils/validationUtils';
 import { isEmptyString, flatten } from 'Utils/gen';
+import { validatePaxSelections } from './pricingUtils';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
 	return !!(
@@ -227,10 +228,12 @@ const validateBookingDataOnCheckoutPage = ({
 	paymentCard,
 	finalPrice,
 	paymentMethod,
-	maxNumber,
+	paxValidation,
+	paxAvailability,
 	paymentMethodsInfo,
 	customPaymentFieldValues,
 	isCombo,
+	tour,
 }) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
@@ -239,10 +242,21 @@ const validateBookingDataOnCheckoutPage = ({
 			? ''
 			: strings.PMPCMN_NO_TICKETS_ERROR;
 
-	const maxNumberOfBookingError = () =>
-		!isCombo && getTotalPassengersFromBooking(booking) > maxNumber
-			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxNumber)
+	const maxNumberOfBookingError = () => {
+		const { selectionMap } = booking;
+		const { isValid, invalidPaxDetails } =
+			validatePaxSelections({
+				selectionMap,
+				paxAvailability,
+				paxValidation,
+				isCombo,
+				tour,
+			}) ?? {};
+		const { maxPax } = invalidPaxDetails ?? {};
+		return !isCombo && !isValid
+			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxPax)
 			: '';
+	};
 
 	const userFieldsError = () => {
 		const userFieldsValidity = validateUserFieldsInBookingData(
@@ -297,10 +311,12 @@ export const validateBookingData = ({
 	paymentCard,
 	finalPrice,
 	paymentMethod,
-	maxNumber,
+	paxValidation,
+	paxAvailability,
 	paymentMethodsInfo,
 	customPaymentFieldValues,
 	isCombo,
+	tour,
 }) => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
@@ -314,10 +330,12 @@ export const validateBookingData = ({
 			paymentCard,
 			finalPrice,
 			paymentMethod,
-			maxNumber,
+			paxValidation,
+			paxAvailability,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
 			isCombo,
+			tour,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

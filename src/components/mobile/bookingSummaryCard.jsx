@@ -64,6 +64,7 @@ import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import PromoCode from 'Components/common/promoCode';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import {
+	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
@@ -500,7 +501,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 		priceProfile: PropTypes.object,
 		currency: PropTypes.object,
 		onSetPromoCode: PropTypes.func,
-		originalPriceProfileId: PropTypes.number,
 		breakup: PropTypes.object,
 		onFetchBreakup: PropTypes.func,
 		onFetchSeatmapBreakup: PropTypes.func,
@@ -791,20 +791,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	getPaxSelectionPrices = () => {
-		const {
-			paxSelections,
-			pricing,
-			priceProfile,
-			originalPriceProfileId,
-			currency,
-		} = this.props;
-		const finalProfilePersons = priceProfile?.persons;
-		const originalProfilePersons =
-			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+		const { paxSelections, priceProfile, currency } = this.props;
+		const priceProfilePersons = priceProfile?.persons;
+
 		return paxSelections.map(({ type, number }, index) => {
-			const originalPrice = originalProfilePersons.find(
+			const originalPrice = priceProfilePersons.find(
 				profile => profile?.type === type,
-			)?.price;
+			)?.retailPrice;
 
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
@@ -986,11 +979,11 @@ class BookingSummaryCardElements extends React.PureComponent {
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.finalPriceProfile;
+		const priceProfile = inventory?.priceProfile;
 		if (!priceProfile) return null;
-		const { type, persons } = priceProfile;
+		const { priceProfileType, persons } = priceProfile;
 
-		if (type === PROFILE_TYPE.PER_PERSON) {
+		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 			return Object.entries(tourSelectionMap || {}).map(
 				([paxType, paxNum]) => {
 					const { displayName } =
@@ -1396,7 +1389,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const tourInformation =
 			getTourInformation?.find(item => item?.tourId === selectedTourId) ||
 			{};
-		const { availability, remaining } = tourInformation;
+		const { paxAvailability } = tourInformation ?? {};
+		const remaining = paxAvailability?.reduce(
+			(accSum, paxGroup) => paxGroup?.remaining + accSum,
+			0,
+		);
+		const availability = paxAvailability?.[0]?.availability;
+
 		const selectedTourCancellationPolicy =
 			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
 				? cancellationPolicy?.[`${selectedTourId}`]
@@ -1413,7 +1412,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 			reviewCount > 20 ||
 			cancellationPolicyString ||
 			!(extraChargesList && extraChargesList.length > 0) ||
-			(availability === 'LIMITED' && remaining < 10 && remaining > 0);
+			(availability === AVAILABILITY_TYPE.LIMITED &&
+				remaining < 10 &&
+				remaining > 0);
 
 		return (
 			<BookingSummaryWrapper
@@ -1552,11 +1553,9 @@ const mapStateToProps = (state, ownProps) => {
 	);
 	const breakup = getBreakup(state, id);
 	const user = getUser(state);
-	const inventory = getSelectedInventory(pricing, booking);
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile && priceProfile?.type;
+	const profileType = priceProfile && priceProfile?.priceProfileType;
 	const paxSelections = getPeopleSelections(booking);
-	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const currency = product?.currency;
 	const host = getHost(state);
 	const productTags = getProductTags(state, id, booking);
@@ -1572,7 +1571,6 @@ const mapStateToProps = (state, ownProps) => {
 		breakup,
 		user,
 		priceProfile,
-		originalPriceProfileId,
 		currency,
 		host,
 		productTags,

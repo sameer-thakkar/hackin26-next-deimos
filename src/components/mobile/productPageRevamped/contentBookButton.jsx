@@ -5,12 +5,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import {
-	getBooking,
-	getPricing,
-	getProduct,
-	getSelectedVariantId,
-} from 'Utils/stateUtils';
+import { getBooking, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import withAmp from 'HOC/withAmp';
@@ -54,7 +49,6 @@ class ContentBookButtonElements extends React.Component {
 
 	static propTypes = {
 		product: PropTypes.object,
-		pricing: PropTypes.object,
 		booking: PropTypes.object,
 		location: PropTypes.object,
 		params: PropTypes.object,
@@ -163,10 +157,9 @@ class ContentBookButtonElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.router.query.id;
+	const { id } = ownProps.router.query;
 	return {
 		product: getProduct(state, id),
-		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,

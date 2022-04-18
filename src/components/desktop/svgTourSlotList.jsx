@@ -26,7 +26,7 @@ class SvgTourSlotList extends React.Component {
 
 	getToursHTML = (pricing, selectedDate, selectedTime, highlightedTourId) => {
 		const tourList = this.getTourList(pricing, selectedDate, selectedTime);
-		const { currency, priceProfileMap } = pricing;
+		const { currency } = pricing;
 		const { tourGroupId, onTourItemClick, onTourHover } = this.props;
 		return tourList.map(
 			({
@@ -49,7 +49,6 @@ class SvgTourSlotList extends React.Component {
 					onTourItemClick={onTourItemClick}
 					onTourHover={onTourHover}
 					currency={currency}
-					priceProfileMap={priceProfileMap}
 					isHighlighted={Number(id) === highlightedTourId}
 				/>
 			),

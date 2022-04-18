@@ -80,7 +80,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			return list;
 		}, []);
 		const showScheduleInfo = uniqueScheduleInfos.length === 1;
-		const allTimeSlots = getDistinctTimes(pricing?.inventoryList, {
+		const allTimeSlots = getDistinctTimes(pricing?.availabilities, {
 			date,
 		});
 

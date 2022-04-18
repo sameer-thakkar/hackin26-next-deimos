@@ -14,7 +14,6 @@ function propsGetterWrapper(WrappedComponent) {
 			product: PropTypes.object,
 			location: PropTypes.object,
 			params: PropTypes.object,
-			onFetchPricing: PropTypes.func,
 			onDateChange: PropTypes.func,
 			onTimeChange: PropTypes.func,
 			onSlotChange: PropTypes.func,

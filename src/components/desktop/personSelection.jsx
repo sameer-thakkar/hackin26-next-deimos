@@ -7,6 +7,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import { Container, TextBlock as Text } from '@headout/aer';
+import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
 
 export default class PersonSelection extends PersonSelectionBase {
 	getNonGroupComponents() {
@@ -15,22 +16,25 @@ export default class PersonSelection extends PersonSelectionBase {
 			selectionMap,
 			currency,
 			tourGroupId,
+			paxValidation,
+			paxAvailability,
+			tour,
 		} = this.props;
-		const originalPriceMap = this.getOriginalPriceMap();
+
 		return finalProfilePersons.map((finalPricePerson, index) => {
-			const {
-				type,
-				price,
-				ageFrom,
-				ageTo,
-				displayName,
-				description,
-			} = finalPricePerson;
-			const originalPrice = getSelectedNumberFromMap(
-				type,
-				originalPriceMap,
-			);
-			const hasDiscount = originalPrice > price;
+			const { type, listingPrice, retailPrice } = finalPricePerson;
+			const { ageFrom, ageTo, displayName, description } =
+				paxValidation?.[type] || {};
+
+			const { minPax, maxPax } = getMinMaxPaxForPaxType({
+				paxAvailability,
+				paxValidation,
+				paxType: type,
+				selectionMap,
+				tour,
+			});
+
+			const hasDiscount = retailPrice > listingPrice;
 			const profileText = description || getProfileText(ageFrom, ageTo);
 
 			return (
@@ -43,11 +47,11 @@ export default class PersonSelection extends PersonSelectionBase {
 					selectedNumber={
 						getSelectedNumberFromMap(type, selectionMap) || 0
 					}
-					minNumber={this.getMinNumber()}
-					maxNumber={this.getMaxNumber()}
-					price={formatPrice(price, currency)}
+					minNumber={minPax}
+					maxNumber={maxPax}
+					price={formatPrice(listingPrice, currency)}
 					cutPrice={
-						hasDiscount ? formatPrice(originalPrice, currency) : ''
+						hasDiscount ? formatPrice(retailPrice, currency) : ''
 					}
 					onSelectionChange={this.handleSelectionChange}
 					key={index}

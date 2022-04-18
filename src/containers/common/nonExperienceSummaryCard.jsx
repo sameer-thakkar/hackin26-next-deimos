@@ -112,7 +112,7 @@ class NonExperienceSummaryCard extends React.Component {
 						booking,
 						priceProfile,
 				  );
-		const profileType = priceProfile?.type;
+		const profileType = priceProfile?.priceProfileType;
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
 				? product?.imageUploads?.[0]?.url

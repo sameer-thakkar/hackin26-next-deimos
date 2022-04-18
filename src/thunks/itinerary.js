@@ -1,6 +1,6 @@
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { fetchProduct } from './product';
-import { fetchPricing } from './pricing';
+import { fetchPricingForRange } from './pricing';
 import { fetchCities } from './city';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -36,6 +36,7 @@ import { setMicroauthDetails } from 'Actions/microauth';
 import { write } from 'Utils/localStorageUtils';
 import { changeCity } from 'Actions/city';
 import { getPatchRequest } from 'Utils/fetchUtils';
+import { getDateWeekRange } from 'Utils/pricingUtils';
 
 const hydrateNonComboApplicationState = ({
 	json,
@@ -123,6 +124,7 @@ const hydrateNonComboApplicationState = ({
 			.value;
 	const couponCode = coupon ? coupon.code : null;
 	write('appliedCouponCode', couponCode);
+	const { fromDate, toDate } = getDateWeekRange({ selectedDate: date });
 
 	const userFieldValues = { name, email, phone, gifteeEmailAddress };
 	dispatch(decrementAPICount());
@@ -133,17 +135,22 @@ const hydrateNonComboApplicationState = ({
 
 	return Promise.all([
 		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
-		dispatch(
-			fetchPricing({
-				productId: id,
-				lang,
-				inventoryDateLimit: false,
-				variantId: selectedVariantId,
-				paxSelections,
-			}),
-		),
 		dispatch(fetchCities()),
 	])
+		.then(() => {
+			// Fetching Price Separately since its dependent on Product.
+			return dispatch(
+				fetchPricingForRange({
+					fromDate,
+					toDate,
+					selectedDate: date,
+					productId: id,
+					paxSelections,
+					lang,
+					variantId: selectedVariantId,
+				}),
+			);
+		})
 		.then(() => {
 			dispatch(
 				changeCity({
@@ -212,14 +219,16 @@ const hydrateComboApplicationState = ({
 		coupon,
 	} = json;
 	const { tourGroupId: id, variantId } = bookings[0];
-	let selectedVariantId;
+	let selectedVariantId, selectedDate;
 	if (bookingId) {
 		const selectedBooking = bookings.find(
 			({ id }) => Number(id) === Number(bookingId),
 		);
 		selectedVariantId = selectedBooking?.variantId;
+		selectedDate = selectedBooking?.selectedDate;
 	}
 	const couponCode = coupon ? coupon.code : null;
+	const { fromDate, toDate } = getDateWeekRange({ selectedDate });
 	write('appliedCouponCode', couponCode);
 	const itineraryDetails = {
 		...json,
@@ -233,10 +242,12 @@ const hydrateComboApplicationState = ({
 	return Promise.all([
 		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
 		dispatch(
-			fetchPricing({
+			fetchPricingForRange({
+				fromDate,
+				toDate,
+				selectedDate,
 				productId: id,
 				lang,
-				inventoryDateLimit: false,
 				variantId: selectedVariantId,
 			}),
 		),

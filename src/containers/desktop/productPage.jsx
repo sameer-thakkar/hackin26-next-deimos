@@ -49,11 +49,12 @@ import {
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import {
-	getAnalyticsFlowType,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
+	getVariantFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 
 /* Constants */
@@ -230,14 +231,14 @@ class ProductPageElements extends ProductPageBase {
 	variantSection = React.createRef();
 
 	scrollToVariantSection = () => {
-		const { product, pricing } = this.props;
+		const { product, inventoryData } = this.props;
 		const { id } = product;
 		const variantSectionNode = this.variantSection.current;
-		if (isMultiVariantComboProduct(product) && pricing)
+		if (isMultiVariantComboProduct(product) && inventoryData)
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 			});
 
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
@@ -245,24 +246,25 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	handleVariantBarClick = () => {
-		const { pricing, booking, lang } = this.props;
+		const { inventoryData, booking, lang } = this.props;
 		const { id, selectedVariantId } = booking;
 		trackEvent({
 			eventName: 'Lets Go CTA Clicked',
 			'Tour Group ID': id,
 			'Variant ID': selectedVariantId,
 			Position: 'Sticky Footer',
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 		});
 		routeToBookingFlow(
 			id,
-			pricing,
+			{},
 			booking,
 			{
 				lang,
 				variantId: selectedVariantId,
 			},
 			true,
+			inventoryData,
 		);
 	};
 
@@ -314,9 +316,7 @@ class ProductPageElements extends ProductPageBase {
 		);
 	};
 
-	showDateSelector = () => {
-		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
-	};
+
 
 	getSidebarSection = product => {
 		return !isMultiVariantComboProduct(product) ? (
@@ -327,12 +327,12 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	trackVariantSelection = ({ id, variantId }) => {
-		const { pricing } = this.props;
+		const { inventoryData } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',
 			'Tour Group ID': id,
 			'Variant ID': variantId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 		});
 	};
 

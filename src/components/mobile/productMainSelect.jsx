@@ -6,7 +6,7 @@ import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 
 /* Components */
 import ProductMainBookingBase from 'Components/common/productMainSelect';
-import Calendar from 'Components/common/calendar';
+import Calendar from 'Containers/common/calendar';
 
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';

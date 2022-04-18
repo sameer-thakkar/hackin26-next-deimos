@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
-import { fetchPricing } from 'Thunks/pricing';
 import { notFound, redirect } from 'Server/errors';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
@@ -29,6 +28,7 @@ import {
 	getSiteMapMetaData,
 } from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
+import { fetchCalendarInventories } from 'Thunks/calendar';
 
 class ReviewsPageElements extends React.Component {
 	static propTypes = {
@@ -92,19 +92,19 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
+const mapDispatchToProps = dispatch => ({
 	preMountDispatch(id) {
 		dispatch(resetBookingStore({ id }));
 	},
 	onMountDispatch(id) {
 		dispatch(changePage(PAGE_TYPE.REVIEW));
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
+		dispatch(fetchCalendarInventories({ id }));
 		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 	},
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
+		dispatch(fetchCalendarInventories({ id }));
 	},
 	onOpenDiscountedFuturesModal() {
 		dispatch(openDiscountedFuturesModal());

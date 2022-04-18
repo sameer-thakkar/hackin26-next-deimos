@@ -16,6 +16,14 @@ export const DATA_SOURCE_TYPE = {
 	STORE: 'STORE',
 };
 
+export const PRICE_RANGE_DELIMETER = '~';
+
+export const PRICE_FETCH_STATUS = {
+	IN_PROGRESS: 'IN_PROGRESS',
+	NOT_FETCHED: 'NOT_FETCHED',
+	COMPLETE: 'COMPLETE',
+};
+
 export const TOUR_TYPE = {
 	TOUR: 'TOUR',
 	ACTIVITY: 'ACTIVITY',
@@ -66,7 +74,10 @@ export const BOOKING_FLOW_TYPE = {
 	SEATMAP: 'seatmap',
 	SVG: 'svg',
 	NORMAL: '',
+	COMBO: 'combo',
 };
+
+export const NORMAL_BOOKING_FLOW = 'NORMAL';
 
 export const PRODUCT_BOOKING_STAGE = {
 	CONTENT: 'content',
@@ -200,6 +211,10 @@ export const INVENTORY_DURATION_TYPE = {
 export const AVAILABILITY_TYPE = {
 	LIMITED: 'LIMITED',
 	UNLIMITED: 'UNLIMITED',
+};
+
+export const PAX_TYPES = {
+	GROUP: 'GROUP',
 };
 
 export const TIME = {

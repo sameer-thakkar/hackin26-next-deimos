@@ -107,7 +107,7 @@ class SvgSelectPaxScreen extends React.Component {
 		selectedTourId: PropTypes.number,
 		selectedVariantId: PropTypes.number,
 		inventoryStructure: PropTypes.string.isRequired,
-		inventoryList: PropTypes.object.isRequired,
+		availabilities: PropTypes.object.isRequired,
 		setBookingTour: PropTypes.func.isRequired,
 		groupSize: PropTypes.number,
 	};
@@ -267,7 +267,7 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { inventoryStructure, inventoryList } = getPricing(state, id);
+	const { inventoryStructure, availabilities } = getPricing(state, id);
 	const {
 		selectedTourId,
 		selectedVariantId,
@@ -278,7 +278,7 @@ const mapStateToProps = (state, ownProps) => {
 		instantCheckout,
 	} = booking;
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile?.type;
+	const profileType = priceProfile?.priceProfileType;
 	const host = getHost(state);
 	const breakup = getBreakup(state, id);
 	return {
@@ -294,7 +294,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectionMap,
 		groupSize,
 		inventoryStructure,
-		inventoryList,
+		availabilities,
 		profileType,
 		selectedDate,
 		instantCheckout,

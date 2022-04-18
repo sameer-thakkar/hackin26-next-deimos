@@ -391,7 +391,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			nextButtonClicked,
 			isUndoMode,
 		} = this.state;
-		const allTimeSlots = getDistinctTimes(pricing?.inventoryList, {
+		const allTimeSlots = getDistinctTimes(pricing?.availabilities, {
 			date,
 		});
 		const showFilters = allTimeSlots.length > 1;

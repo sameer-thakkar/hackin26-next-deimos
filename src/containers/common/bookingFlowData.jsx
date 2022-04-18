@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
 import PageLoader from 'Components/common/pageLoader';
-import { fetchPricing } from 'Thunks/pricing';
+import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchProduct } from 'Thunks/product';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
@@ -38,7 +38,6 @@ import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
 import { write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	checkVariantIdValidity,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	getSelectedInventoryDiscount,
@@ -51,6 +50,7 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
+import { isCalendarDataAvailable } from 'Utils/calendarUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
@@ -74,18 +74,13 @@ class BookingFlowData extends React.Component {
 			product,
 			paymentGatewayType,
 			paymentGatewayKey,
-			onFetchPricing,
+			onFetchCalendarInventories,
 			requestUserGeoLocation,
 			onSetBookingLang,
-			variantId,
+			hasCalendarData,
 		} = this.props;
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
-		onFetchPricing({
-			id,
-			...(checkVariantIdValidity(product, variantId) &&
-				hasComboVariants(product) && { variantId }),
-		});
 		requestUserGeoLocation();
 		onSetBookingLang(id, lang);
 		if (paymentGatewayType) {
@@ -105,6 +100,17 @@ class BookingFlowData extends React.Component {
 					this.hydrateBookingStore();
 				},
 			);
+		}
+		if (!hasCalendarData) {
+			// combos
+			if (hasComboVariants(product) && pricing) {
+				const { tourIds } = pricing;
+				tourIds.forEach(tourId =>
+					onFetchCalendarInventories({ id, tourId }),
+				);
+			} else {
+				onFetchCalendarInventories({ id });
+			}
 		}
 	}
 
@@ -254,7 +260,6 @@ class BookingFlowData extends React.Component {
 				<BookingFlowHeader
 					title={headerTitle}
 					stage={stage}
-					pricing={pricing}
 					booking={booking}
 					host={host}
 					product={product}
@@ -302,7 +307,7 @@ BookingFlowData.propTypes = {
 	product: PropTypes.object,
 	citiesMap: PropTypes.object,
 	onMountBookingFlow: PropTypes.func,
-	onFetchPricing: PropTypes.func,
+	onFetchCalendarInventories: PropTypes.func,
 	onFetchProduct: PropTypes.func,
 	onFetchPaymentGateway: PropTypes.func,
 	onFetchCities: PropTypes.func,
@@ -332,6 +337,11 @@ const mapStateToProps = (state, ownProps) => {
 	const currencyCode =
 		getCurrentCurrency(state) ||
 		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
+	let hasCalendarData = false;
+	if (pricing) {
+		const { tourIds = [] } = pricing;
+		hasCalendarData = isCalendarDataAvailable({ state, id, tourIds });
+	}
 	return {
 		id,
 		lang,
@@ -346,21 +356,16 @@ const mapStateToProps = (state, ownProps) => {
 		citiesMap,
 		currentCityCode,
 		userGeoLocation,
+		hasCalendarData,
 	};
 };
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
-	onFetchPricing({ id, variantId }) {
-		dispatch(
-			fetchPricing({
-				productId: id,
-				lang: ownProps.router.query.lang,
-				variantId,
-			}),
-		);
-	},
 	onFetchProduct(id) {
 		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
+	},
+	onFetchCalendarInventories({ id, tourId }) {
+		dispatch(fetchCalendarInventories({ id, tourId }));
 	},
 	onFetchPaymentGateway(country) {
 		dispatch(

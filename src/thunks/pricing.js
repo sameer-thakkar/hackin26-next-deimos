@@ -1,11 +1,16 @@
 import { isServer } from 'Utils/envUtils';
 import {
+	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getCurrentCurrency,
+	getProductVariants,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { fetchSeatingSVG } from './seatingSVG';
-import { receivePricing, requestPricing } from 'Actions/pricing';
+import {
+	receivePricingForRange,
+	requestPricingForRange,
+} from 'Actions/pricing';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -15,49 +20,66 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
-import { INITIAL_INVENTORY_DATE_RANGE } from 'Constants/constants';
+import { PRICE_FETCH_STATUS } from 'Constants/constants';
+import {
+	getPriceFetchingStatusForDate,
+	getPriceStoreStatus,
+} from 'Utils/pricingUtils';
 
-export const fetchPricing = ({
+export const fetchPricingForRange = ({
 	productId,
 	useSeatmapPrices = true,
 	lang = 'en',
 	req,
-	inventoryDateLimit = false,
 	variantId,
 	paxSelections,
+	fromDate,
+	toDate,
+	selectedDate,
 }) => (dispatch, getState) => {
-	dispatch(requestPricing(productId));
+	const state = getState();
+	const fetchStatus = getPriceFetchingStatusForDate({
+		status: getPriceStoreStatus(state),
+		date: selectedDate,
+		productId,
+	});
+	if (fetchStatus !== PRICE_FETCH_STATUS.NOT_FETCHED) return;
+
+	dispatch(requestPricingForRange({ productId, fromDate, toDate }));
 	const currentCurrencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
+	const variants = getProductVariants({ productId, state: getState() });
+	const currenciesMap = getCurrenciesMap(getState());
+
 	const inventoryTimeZone = getCurrentCityTimeZone(getState());
-	// 8 days so that in the UI "more dates" button shows up after server render
-	const daysParam =
-		isServer() && inventoryDateLimit
-			? `&for-days=${INITIAL_INVENTORY_DATE_RANGE}`
-			: '';
+
+	const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
+	const toDateParam = toDate ? `&to-date=${toDate}` : '';
 	const variantIdParam = variantId ? `&variantId=${variantId}` : '';
 	const paxSelectionsParam = paxSelections
 		? `&paxSelections=${JSON.stringify(paxSelections)}`
 		: '';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v6/tour-groups/${productId}/inventories?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
+	})}/api/v7/tour-groups/${productId}/inventories?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())
 		.then(pricingJson => {
 			dispatch(
-				receivePricing(
+				receivePricingForRange({
 					productId,
 					variantId,
-					pricingJson,
+					pricingJSON: pricingJson,
 					inventoryTimeZone,
-					isDigitalExperienceCity,
-				),
+					isDigitalExperience: isDigitalExperienceCity,
+					variants,
+					currenciesMap,
+				}),
 			);
 			if (pricingJson.seatingChartUpload) {
 				dispatch(

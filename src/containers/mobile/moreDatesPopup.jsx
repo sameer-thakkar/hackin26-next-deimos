@@ -9,7 +9,7 @@ import { format } from 'Utils/dateUtils';
 import { setBookingDate } from 'Actions/booking';
 /* Components */
 import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
-import DateBig from 'Components/common/dateBig';
+import DateBig from 'Containers/common/dateBig';
 import DatePickerBigBase from 'Components/common/datePickerBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */

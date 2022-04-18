@@ -13,7 +13,7 @@ import {
 	setTourOrdering,
 } from 'Actions/booking';
 import { strings } from 'Constants/strings';
-import TourItem from 'Components/desktop/tourItem';
+import TourItem from 'Components/common/tourItem';
 import Button from 'Components/common/button';
 import {
 	BOOKING_FLOW_STAGE,
@@ -288,9 +288,10 @@ const TourWrapper = ({
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
 				const priceOf = inventory => {
-					if (!inventory) return Number.MAX_SAFE_INTEGER;
+					if (!inventory?.priceProfile)
+						return Number.MAX_SAFE_INTEGER;
 					return getListingPriceFromPriceProfile(
-						inventory?.finalPriceProfile,
+						inventory?.priceProfile,
 					);
 				};
 				let minPriceInv = inv.reduce((current, prev) => {
@@ -388,7 +389,7 @@ const TourWrapper = ({
 			);
 		}
 		// For multi tour case
-		const { currency, priceProfileMap, inventoryStructure } = pricing;
+		const { currency, inventoryStructure } = pricing;
 
 		let sortedTourList;
 		if (tourOrdering?.length > 0) {
@@ -431,7 +432,6 @@ const TourWrapper = ({
 					setClosestAvailableTime={setClosestAvailableTime}
 					selectedDate={selectedDate}
 					currency={currency}
-					priceProfileMap={priceProfileMap}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
 					hasNextAvailableInventory={hasNextAvailableInventory}
@@ -455,17 +455,9 @@ const TourWrapper = ({
 			return 1; // a > b
 		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
-			const { currency, priceProfileMap } = pricing;
-			const { price: priceOfA } = getPriceTag(
-				a.inventory,
-				priceProfileMap,
-				currency,
-			);
-			const { price: priceOfB } = getPriceTag(
-				b.inventory,
-				priceProfileMap,
-				currency,
-			);
+			const { currency } = pricing;
+			const { price: priceOfA } = getPriceTag(a.inventory, currency);
+			const { price: priceOfB } = getPriceTag(b.inventory, currency);
 			// if same price then sort according to start time
 			if (priceOfA === priceOfB) {
 				const aStartTime = a.scheduleInventory?.startTime;

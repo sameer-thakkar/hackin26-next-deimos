@@ -6,18 +6,22 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
-import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	PAX_TYPES,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { formatPrice } from 'Utils/gen';
 import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import { getMinMaxPax } from 'Utils/pricingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 
 const MobileGroupSelection = styled.div`
 	margin-top: -0.6rem;
@@ -75,8 +79,6 @@ class GroupSelectionElements extends React.Component {
 		booking: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
 		inventory: PropTypes.object.isRequired,
-		finalProfileGroups: PropTypes.object.isRequired,
-		originalProfileGroups: PropTypes.object.isRequired,
 		groupSize: PropTypes.number.isRequired,
 		currency: PropTypes.object.isRequired,
 		onPeopleChange: PropTypes.func.isRequired,
@@ -106,8 +108,16 @@ class GroupSelectionElements extends React.Component {
 	};
 
 	getValidProfileGroups = () => {
-		const { inventory, pricing, cookies, finalProfileGroups } = this.props;
-		const { minPax, maxPax } = getMinMaxPax(inventory, pricing, cookies);
+		const { inventory, finalProfileGroups, pricing } = this.props;
+		const { paxAvailability, tourId, paxValidation } = inventory;
+		const tour = getTour(pricing, tourId);
+		const { minPax, maxPax } = getMinMaxPaxForPaxType({
+			paxValidation,
+			paxAvailability,
+			paxType: PAX_TYPES.GROUP,
+			tour,
+		});
+
 		return finalProfileGroups.filter(
 			group => group?.people >= minPax && group?.people <= maxPax,
 		);
@@ -143,15 +153,18 @@ class GroupSelectionElements extends React.Component {
 	};
 
 	render() {
-		const { originalProfileGroups, currency, booking } = this.props;
+		const { currency, booking } = this.props;
 		const { groupSize } = booking;
 		const validProfileGroups = this.getValidProfileGroups();
 
 		return (
 			<MobileGroupSelection className='mobile-group-selection'>
 				{validProfileGroups.map((profile, i) => {
-					const { people, price } = profile;
-					const { price: originalPrice } = originalProfileGroups?.[i];
+					const {
+						people,
+						listingPrice: price,
+						retailPrice: originalPrice,
+					} = profile;
 					const formattedPrice = formatPrice(price, currency);
 
 					return (
@@ -205,11 +218,8 @@ const mapStateToProps = (state, ownProps) => {
 	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking?.selectionMap || {};
 	const groupSize = booking?.groupSize || 0;
-	const originalPriceProfileId = inventory?.originalPriceProfileId;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfileGroups = priceProfile?.groups;
-	const originalProfileGroups =
-		pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 
 	return {
 		id,
@@ -222,7 +232,6 @@ const mapStateToProps = (state, ownProps) => {
 		inventory,
 		selectionMap,
 		finalProfileGroups,
-		originalProfileGroups,
 		groupSize,
 		currency: product?.currency,
 	};

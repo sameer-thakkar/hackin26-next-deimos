@@ -38,6 +38,7 @@ import {
 	getPaymentGatewayKey,
 	getPaymentGatewayType,
 	getPaymentMethodsInfo,
+	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
 	getProductTags,
@@ -66,13 +67,13 @@ import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import { fetchProduct } from 'Thunks/product';
-import { fetchPricing } from 'Thunks/pricing';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
+import { fetchPricingForRange } from 'Thunks/pricing';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {
@@ -92,7 +93,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch(id, stage, currentCity) {
 		dispatch(changePage(PAGE_TYPE.BOOKING));
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id }));
 		dispatch(
 			fetchProductList({
 				cityCode: currentCity?.cityCode,
@@ -106,7 +106,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onUrlChange({ id }) {
 		dispatch(resetBookingStore({ id }));
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id }));
 		dispatch(fetchSimilarProducts({ id }));
 	},
 	onDateChange({ id, date }) {
@@ -214,9 +213,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));
 	},
-	onFetchPricing(id) {
-		dispatch(fetchPricing({ productId: id }));
-	},
 	onUpdateCardDetails(id, paymentCardDetails) {
 		dispatch(setCardDetails(id, paymentCardDetails));
 	},
@@ -229,6 +225,25 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSettingCustomPaymentFieldValue(paymentMethod, customFieldId, value) {
 		dispatch(
 			setCustomPaymentFieldValue(paymentMethod, customFieldId, value),
+		);
+	},
+	onFetchPricingForDateRange({
+		productId,
+		fromDate,
+		toDate,
+		selectedDate,
+		variantId,
+		lang,
+	}) {
+		dispatch(
+			fetchPricingForRange({
+				productId,
+				fromDate,
+				toDate,
+				variantId,
+				lang,
+				selectedDate,
+			}),
 		);
 	},
 });
@@ -304,6 +319,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 		product,
 	);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	return {
 		id,
 		location,
@@ -342,6 +358,7 @@ export const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceProduct,
 		isSingleTourDiscountedFuture,
 		geolocationCurrency,
+		isPriceFetchInProgress,
 	};
 };
 

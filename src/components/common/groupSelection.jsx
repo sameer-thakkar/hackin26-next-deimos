@@ -13,6 +13,8 @@ import {
 } from 'Assets/svg/bookingPage';
 import Conditional from 'Components/common/conditional';
 import TYPE_LABELS from 'Static/typography/labels';
+import { PAX_TYPES } from 'Constants/constants';
+import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
 
 const GroupSelectionWrapper = styled.div`
 	width: 100%;
@@ -109,23 +111,28 @@ const GroupOption = styled.div`
 
 const GroupSelection = ({
 	finalProfileGroups,
-	originalProfileGroups,
 	currency,
 	groupSize,
 	onGroupSizeChange,
-	minNumber,
-	maxNumber,
+	paxValidation,
+	paxAvailability,
+	tour,
 }) => {
-	const getOriginalPriceValue = size =>
-		originalProfileGroups.find(
-			originalGroup => originalGroup?.people === size,
-		)?.price;
+	const { minPax: minNumber, maxPax: maxNumber } = getMinMaxPaxForPaxType({
+		paxValidation,
+		paxAvailability,
+		paxType: PAX_TYPES.GROUP,
+		tour,
+	});
 
 	const selectionOptions = finalProfileGroups
 		.map(group => {
-			const { people, price: finalPriceValue } = group;
+			const {
+				people,
+				listingPrice: finalPriceValue,
+				retailPrice: originalPriceValue,
+			} = group;
 			const price = formatPrice(finalPriceValue, currency);
-			const originalPriceValue = getOriginalPriceValue(people);
 			const originalPrice =
 				originalPriceValue > finalPriceValue
 					? formatPrice(originalPriceValue, currency)
@@ -173,7 +180,6 @@ const GroupSelection = ({
 
 GroupSelection.propTypes = {
 	finalProfileGroups: PropTypes.object.isRequired,
-	originalProfileGroups: PropTypes.object.isRequired,
 	onGroupSizeChange: PropTypes.func.isRequired,
 	groupSize: PropTypes.number.isRequired,
 	currency: PropTypes.object.isRequired,

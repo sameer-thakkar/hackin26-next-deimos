@@ -30,8 +30,8 @@ class FilterTime extends React.Component {
 			date,
 			onTimeChange,
 		} = this.props;
-		const { inventoryList } = pricing;
-		const allTimes = getDistinctTimes(inventoryList, { date });
+		const { availabilities } = pricing;
+		const allTimes = getDistinctTimes(availabilities, { date });
 		const timeFromUrl = getTimeFromUrl(location);
 		if (!filteredTime) {
 			if (timeFromUrl) {
@@ -94,8 +94,8 @@ class FilterTime extends React.Component {
 
 	autoSelectFirstTime = nextProps => {
 		const { pricing, date } = nextProps;
-		const { inventoryList } = pricing;
-		const allTimes = getDistinctTimes(inventoryList, { date });
+		const { availabilities } = pricing;
+		const allTimes = getDistinctTimes(availabilities, { date });
 		if (allTimes.length >= 1) {
 			this.onFilterTimeClick(allTimes?.[0]);
 		}
@@ -103,8 +103,8 @@ class FilterTime extends React.Component {
 
 	tryAutoSelect = nextProps => {
 		const { pricing, date } = nextProps;
-		const { inventoryList } = pricing;
-		const allTimes = getDistinctTimes(inventoryList, { date });
+		const { availabilities } = pricing;
+		const allTimes = getDistinctTimes(availabilities, { date });
 		if (allTimes.length === 1) {
 			this.onFilterTimeClick(allTimes?.[0]);
 		}
@@ -112,8 +112,8 @@ class FilterTime extends React.Component {
 
 	render() {
 		const { pricing, date } = this.props;
-		const { inventoryList } = pricing;
-		const allTimes = getDistinctTimes(inventoryList, { date });
+		const { availabilities } = pricing;
+		const allTimes = getDistinctTimes(availabilities, { date });
 		const settings = {
 			className: 'time-listing',
 			elementsToSlide: 5,

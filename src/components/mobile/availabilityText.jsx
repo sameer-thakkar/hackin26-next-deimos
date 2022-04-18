@@ -9,6 +9,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { AVAILABILITY_TYPE } from 'Constants/constants';
 
 const Booster = styled.div`
 	display: grid;
@@ -37,7 +38,12 @@ class AvailabilityText extends React.PureComponent {
 
 	render() {
 		const { availability, remaining, isSeatmapFlow } = this.props;
-		if (availability === 'LIMITED' && remaining < 10 && remaining > 0) {
+
+		if (
+			availability === AVAILABILITY_TYPE.LIMITED &&
+			remaining < 10 &&
+			remaining > 0
+		) {
 			return (
 				<Booster>
 					<BoltIconSvg />

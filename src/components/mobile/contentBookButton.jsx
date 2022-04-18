@@ -2,17 +2,14 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import {
-	getAnalyticsFlowType,
-	getBookingFlowUrl,
-} from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
-	getPricing,
+	getCalendarInventories,
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import withAmp from 'HOC/withAmp';
 import {
@@ -21,13 +18,14 @@ import {
 } from 'Utils/productUtils';
 import { QUERY_PARAM } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 
 class ContentBookButtonElements extends React.Component {
 	displayName = 'ContentBookButton';
 
 	static propTypes = {
 		product: PropTypes.object,
-		pricing: PropTypes.object,
+		inventoryData: PropTypes.object,
 		booking: PropTypes.object,
 		location: PropTypes.object,
 		params: PropTypes.object,
@@ -57,7 +55,7 @@ class ContentBookButtonElements extends React.Component {
 			selectedVariantId,
 			scrollToVariantSection,
 			handleNextStepModalClick,
-			pricing,
+			inventoryData,
 		} = this.props;
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
@@ -76,7 +74,9 @@ class ContentBookButtonElements extends React.Component {
 					'Tour Group ID': id,
 					'Variant ID': selectedVariantId,
 					Position: 'Sticky Footer Mobile',
-					'Flow Type': getAnalyticsFlowType(pricing),
+					'Flow Type': getAnalyticsFlowTypeFromCalendarInv(
+						inventoryData,
+					),
 				});
 			this.routeToBookingFlow();
 		}
@@ -172,7 +172,7 @@ const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
 		product: getProduct(state, id),
-		pricing: getPricing(state, id),
+		inventoryData: getCalendarInventories(state, id),
 		booking: getBooking(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,

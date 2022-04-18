@@ -32,7 +32,7 @@ import {
 import { getApiString } from 'Utils/urlUtils';
 
 /* Redux Store */
-import { fetchPricing } from 'Thunks/pricing';
+import { fetchCalendarInventories } from 'Thunks/calendar';
 import { resetBookingStore } from 'Actions/booking';
 
 /* Constants */
@@ -106,9 +106,9 @@ const MoreDetailsLink = ({ urlSlug }) => {
 	);
 };
 
-const fetchPricingForPicks = async (
+const fetchInventoryForPicks = async (
 	picksInfoIds,
-	onFetchPricing,
+	onFetchCalendarInvs,
 	onResetBookingStore,
 ) => {
 	await Promise.all(
@@ -120,8 +120,8 @@ const fetchPricingForPicks = async (
 	);
 	await Promise.all(
 		picksInfoIds.map(id =>
-			onFetchPricing({
-				productId: id,
+			onFetchCalendarInvs({
+				id,
 			}),
 		),
 	);
@@ -315,22 +315,21 @@ const productBookNowSection = ({ picksInfoIds, picksTourInfo, lang }) =>
 		);
 	});
 
-const ComparisonTable = props => {
-	const {
-		onFetchPricing,
-		picksInfoIds,
-		onResetBookingStore,
-		picksTourInfo,
-		lang,
-	} = props;
+const ComparisonTable = ({
+	onFetchCalendarInvs,
+	picksInfoIds,
+	onResetBookingStore,
+	picksTourInfo,
+	lang,
+}) => {
 	const [hasInventoryLoaded, setHasInventoryLoaded] = React.useState(false);
 	React.useEffect(() => {
-		fetchPricingForPicks(
+		fetchInventoryForPicks(
 			picksInfoIds,
-			onFetchPricing,
+			onFetchCalendarInvs,
 			onResetBookingStore,
 		).then(() => setHasInventoryLoaded(true));
-	}, []);
+	}, [onFetchCalendarInvs, onResetBookingStore, picksInfoIds]);
 	return (
 		<TableContainer>
 			<TableRow className={'sticky-wrapper'}>
@@ -420,7 +419,7 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = {
-	onFetchPricing: fetchPricing,
+	onFetchCalendarInvs: fetchCalendarInventories,
 	onResetBookingStore: resetBookingStore,
 };
 

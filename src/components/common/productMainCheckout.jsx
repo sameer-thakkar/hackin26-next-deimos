@@ -9,7 +9,6 @@ import {
 	getTourCountryCode,
 } from 'Utils/productUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
-import { getMinMaxPax } from 'Utils/pricingUtils';
 import {
 	getCustomerEmail,
 	getPeopleSelections,
@@ -82,6 +81,7 @@ import {
 	removeMultiplePageQueries,
 } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
+import { getTour } from 'Utils/pricingUtils';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -375,23 +375,14 @@ export class ProductMainCheckout extends React.Component {
 		const priceAsString = formatPrice(totalPrice, currency);
 		const pricePayableAsString = formatPrice(pricePayable, currency);
 		const {
-			type: profileType,
+			priceProfileType: profileType,
 			persons: finalProfilePersons,
 			groups: finalProfileGroups,
 		} = priceProfile;
 		const inventory = getSelectedInventory(pricing, booking);
-		const { originalPriceProfileId } = inventory;
-		const originalProfilePersons =
-			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.persons;
-		const originalProfileGroups =
-			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
-		const { maxPax: maxNumber, minPax: minNumber } = getMinMaxPax(
-			inventory,
-			pricing,
-			cookies,
-			product,
-			selectedTourId,
-		);
+		const { paxValidation, paxAvailability, tourId } = inventory ?? {};
+		const tour = getTour(pricing, tourId);
+
 		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
 		const cashbackAmountAsString = formatPrice(cashbackAmount, currency);
 		const extraChargesList = getExtraChargesList(breakup) || [];
@@ -425,12 +416,9 @@ export class ProductMainCheckout extends React.Component {
 			priceProfile,
 			finalProfilePersons,
 			finalProfileGroups,
+			tour,
 			selectionMap,
 			groupSize,
-			minNumber,
-			maxNumber,
-			originalProfilePersons,
-			originalProfileGroups,
 			walletCreditsUsed,
 			cashbackAmount,
 			cashbackAmountAsString,
@@ -442,6 +430,8 @@ export class ProductMainCheckout extends React.Component {
 			productTags,
 			isSelfCreditProduct,
 			isGiftCreditProduct,
+			paxValidation,
+			paxAvailability,
 			paxSelectionGuide,
 		};
 	};

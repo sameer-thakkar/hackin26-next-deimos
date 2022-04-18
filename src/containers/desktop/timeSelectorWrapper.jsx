@@ -296,11 +296,15 @@ class TimeSelectorElement extends React.PureComponent {
 
 	state = { isDropdownOpen: false };
 
-	componentWillUpdate(nextProps) {
+	componentDidUpdate(prevProps) {
+		const { booking, pricing } = this.props;
+		const { selectedDate } = booking ?? {};
+		const { booking: prevBooking, pricing: prevPricing } = prevProps;
 		if (
-			this.props.booking?.selectedDate !== nextProps.booking?.selectedDate
+			booking?.selectedDate !== prevBooking?.selectedDate ||
+			pricing?.[selectedDate] !== prevPricing?.[selectedDate]
 		) {
-			this.computeTimeInventoryMap(nextProps);
+			this.computeTimeInventoryMap(this.props);
 			this.selectFirstAvailableTimeSlot();
 		}
 	}
@@ -334,12 +338,7 @@ class TimeSelectorElement extends React.PureComponent {
 		groupBy(flatten(this.timeInventoryMap), 'startTime');
 
 	getTimeSlotHTMLVerticalMode() {
-		const {
-			currency,
-			priceProfileMap,
-			inventoryStructure,
-			tours,
-		} = this.props.pricing;
+		const { currency, inventoryStructure, tours } = this.props.pricing;
 		const { selectedTime } = this.props.booking;
 		const timeListItems = this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);
@@ -347,11 +346,10 @@ class TimeSelectorElement extends React.PureComponent {
 			.map(timeSlot => {
 				const invList = timeListItems[timeSlot];
 				const isActive = timeSlot === selectedTime;
-				const priceTag = getMinPriceTag(
-					invList,
-					priceProfileMap,
+				const priceTag = getMinPriceTag({
+					inventories: invList,
 					currency,
-				);
+				});
 				const inventory = hasSingleTour ? invList?.[0] : null; // Since single tour
 				const tourObject = hasSingleTour ? tours?.[0] : null; // Since single tour
 				return this.getVerticalTimeListItem({

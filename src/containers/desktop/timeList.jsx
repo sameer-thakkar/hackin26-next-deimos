@@ -498,7 +498,6 @@ class TimeList extends React.Component {
 		tourMap,
 		inventoryMapByDateTime,
 		selectedDate,
-		priceProfileMap,
 		currency,
 	) => {
 		/* Find flexi tour items possible and pass that inventory list to calculate the min price possible */
@@ -510,18 +509,17 @@ class TimeList extends React.Component {
 		const flexiInvList = this.timeInventoryMap.filter(
 			x => flexiToursIds.indexOf(String(x?.tourId)) !== -1,
 		);
-		return getMinPriceTag(flexiInvList, priceProfileMap, currency);
+		return getMinPriceTag({ inventories: flexiInvList, currency });
 	};
 
 	getTimeSlotsList() {
 		const {
 			currency,
-			priceProfileMap,
 			inventoryMapByDateTime,
 			tourMap,
 			inventoryStructure,
 			tours,
-			inventoryList,
+			availabilities,
 		} = this.props.pricing;
 		const {
 			selectedTime,
@@ -541,11 +539,10 @@ class TimeList extends React.Component {
 			.map(timeSlot => {
 				const slot = flexiToursTimeInventoryMap[timeSlot];
 				const isActive = timeSlot === selectedTime;
-				const priceTag = getMinPriceTag(
-					slot,
-					priceProfileMap,
+				const priceTag = getMinPriceTag({
+					inventories: slot,
 					currency,
-				);
+				});
 				const inventory = hasSingleTour ? slot?.[0] : null; // Since single tour
 				const tourObject = hasSingleTour ? tours?.[0] : tour; // Since single tour
 				const { startTime, endTime, duration } = getSchedule(
@@ -581,7 +578,7 @@ class TimeList extends React.Component {
 			.sort((a, b) => timeComparator(a, b));
 		let flexiStartTimeHTML;
 		if (showFlexibleStartBanner && list.size === 0) {
-			const inventory = inventoryList.find(
+			const inventory = availabilities.find(
 				x => x?.startDate === selectedDate,
 			);
 			const { startTime, endTime, duration } = getSchedule(
@@ -599,7 +596,6 @@ class TimeList extends React.Component {
 						tourMap,
 						inventoryMapByDateTime,
 						selectedDate,
-						priceProfileMap,
 						currency,
 					)}
 					singleTimeSlotMode={this.timeSlotsItemsLength === 1}

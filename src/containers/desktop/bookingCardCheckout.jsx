@@ -314,6 +314,7 @@ class BookingCardCheckout extends React.Component {
 		} = this.props;
 		const { id } = booking;
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
+
 		if (
 			this.hasUserChanged(prevProps) ||
 			this.hasCustomerCountChanged(prevProps) ||
@@ -372,7 +373,7 @@ class BookingCardCheckout extends React.Component {
 						booking,
 						priceProfile,
 				  );
-		const profileType = priceProfile?.type;
+		const profileType = priceProfile?.priceProfileType;
 		const { reviewCount } = product;
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
@@ -1123,12 +1124,12 @@ class BookingCardCheckout extends React.Component {
 			},
 			pricing,
 		);
-		const priceProfile = inventory?.finalPriceProfile;
+		const priceProfile = inventory?.priceProfile;
 
 		if (!priceProfile) return null;
 
-		const { type, persons } = priceProfile;
-		if (type === PROFILE_TYPE.PER_PERSON) {
+		const { priceProfileType, persons } = priceProfile;
+		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 			return Object.entries(tourSelectionMap).map(([paxType, paxNum]) => {
 				const person = persons.find(person => person?.type === paxType);
 				if (person) {

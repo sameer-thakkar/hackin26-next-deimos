@@ -108,7 +108,7 @@ class VerticalTimeList extends React.Component {
 
 	getTimeSlotHTML() {
 		const { tour, pricing, booking } = this.props;
-		const { currency, priceProfileMap, inventoryStructure } = pricing;
+		const { currency, inventoryStructure } = pricing;
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const { selectedTime } = booking;
 		const timeSlots = this.getTimeSlots();
@@ -117,7 +117,7 @@ class VerticalTimeList extends React.Component {
 			const { startTime: slotTimeKey } = slot;
 			const { endTime, duration } = getSchedule(tour, slot);
 			const isActive = slotTimeKey === selectedTime;
-			const priceTag = getPriceTag(slot, priceProfileMap, currency);
+			const priceTag = getPriceTag(slot, currency);
 			const inventoryType = getInventoryType(tour);
 			const openCloseTime = getOpenCloseTime(
 				slotTimeKey,

@@ -229,6 +229,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 			key={tourId}
 			pricing={pricing}
 			index={index}
+			booking={booking}
 			paxSelectionGuide={paxSelectionGuideMap[tourId]}
 		/>
 	));

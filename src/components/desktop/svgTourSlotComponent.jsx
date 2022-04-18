@@ -10,6 +10,7 @@ import { formatPrice } from 'Utils/gen';
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { AVAILABILITY_TYPE } from 'Constants/constants';
 
 const SvgToursSlotWrapper = styled.div`
 	margin-bottom: 0;
@@ -179,7 +180,6 @@ export default class SvgTourSlotComponent extends React.Component {
 		variantId: PropTypes.string.isRequired,
 		nextAvailable: PropTypes.object,
 		currency: PropTypes.object.isRequired,
-		priceProfileMap: PropTypes.object.isRequired,
 		onTourItemClick: PropTypes.func.isRequired,
 		isHighlighted: PropTypes.bool.isRequired,
 		onTourHover: PropTypes.func.isRequired,
@@ -205,13 +205,13 @@ export default class SvgTourSlotComponent extends React.Component {
 		) : null;
 
 	getTourPriceWrapper = () => {
-		const { inventory, priceProfileMap, currency } = this.props;
+		const { inventory, currency } = this.props;
 		const {
 			price,
 			originalPrice,
 			discount,
 			discountInPercent,
-		} = getPriceTag(inventory, priceProfileMap, currency);
+		} = getPriceTag(inventory, currency);
 
 		return (
 			<div className='tour-card-price-wrapper'>
@@ -246,19 +246,19 @@ export default class SvgTourSlotComponent extends React.Component {
 			tour,
 			isAvailable,
 			inventory,
-			nextAvailable,
 			isHighlighted,
 			tourId,
 			onTourHover,
-			priceProfileMap,
-			currency,
 		} = this.props;
 		const { variantName: name } = tour;
 		let remaining;
 		let availability;
 		if (inventory) {
-			remaining = inventory?.remaining;
-			availability = inventory?.availability;
+			remaining = inventory?.paxAvailability?.reduce(
+				(accSum, paxGroup) => paxGroup?.remaining + accSum,
+				0,
+			);
+			availability = inventory?.paxAvailability?.[0]?.availability;
 		}
 
 		return (
@@ -282,7 +282,7 @@ export default class SvgTourSlotComponent extends React.Component {
 							{isAvailable &&
 							remaining < 10 &&
 							remaining > 0 &&
-							availability === 'LIMITED' ? (
+							availability === AVAILABILITY_TYPE.LIMITED ? (
 								<LSpan>
 									<BoltIconSvg />
 									{remaining === 1

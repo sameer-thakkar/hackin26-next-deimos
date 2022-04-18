@@ -12,7 +12,7 @@ import {
 import { getTourCityCode } from 'Utils/productUtils';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
-import Calendar from 'Components/common/calendar';
+import Calendar from 'Containers/common/calendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';

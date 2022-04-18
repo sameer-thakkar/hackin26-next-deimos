@@ -8,7 +8,7 @@ import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import Calendar from 'Components/common/calendar';
+import Calendar from 'Containers/common/calendar';
 import {
 	getBooking,
 	getCitiesMap,
@@ -23,7 +23,7 @@ import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
+import { trackDateSelected } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';

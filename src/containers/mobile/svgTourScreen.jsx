@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
 import BookPageBanner from 'Components/common/bookPageBanner';
+import PageLoader from 'Components/common/pageLoader';
 import { requestFullScreen } from 'Utils/addressBarCollapseUtils';
 import { trackPageView } from 'Utils/analytics';
 import {
@@ -13,7 +14,7 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { filterInventoriesByDate } from 'Utils/pricingUtils';
+import { filterInventoriesByDate, getDateWeekRange } from 'Utils/pricingUtils';
 import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -62,8 +63,21 @@ class SvgTourScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, onFetchPricing } = this.props;
-		onFetchPricing(id);
+		const { id, onFetchPricingForDateRange, booking } = this.props;
+		const {
+			selectedDate,
+			selectedVariantId: variantId,
+			language: lang,
+		} = booking;
+		const { fromDate, toDate } = getDateWeekRange({ selectedDate });
+		onFetchPricingForDateRange({
+			productId: id,
+			fromDate,
+			toDate,
+			selectedDate,
+			variantId,
+			lang,
+		});
 		trackPageView({
 			pageType: PAGE_TYPE.TOURS,
 		});
@@ -138,9 +152,9 @@ class SvgTourScreen extends React.Component {
 		const { pricing, booking } = this.props;
 		const { selectedDate } = booking;
 
-		const { tours, inventoryList } = pricing;
+		const { tours, availabilities } = pricing;
 		const inventoriesForDate = filterInventoriesByDate(
-			inventoryList,
+			availabilities,
 			selectedDate,
 		);
 		if (tours.length > 1 || inventoriesForDate.length > 1) {
@@ -160,8 +174,12 @@ class SvgTourScreen extends React.Component {
 			booking,
 			availableSeatsMap,
 			children,
+			isPriceFetchInProgress,
 			product,
 		} = this.props;
+		if (isPriceFetchInProgress) {
+			return <PageLoader />;
+		}
 		const { selectedDate, selectedTime } = booking;
 		const { seatingChartUpload } = pricing;
 		const bookPageInstructions = getBookPageInstructions(product);

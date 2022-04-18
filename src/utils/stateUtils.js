@@ -117,7 +117,7 @@ export const getInventoryMapByTourDate = (state, productId) => {
 };
 
 export const getInventory = (state, productId) => {
-	return getPricing(state, productId)?.inventoryList?.[0];
+	return getPricing(state, productId)?.availabilities?.[0];
 };
 
 export const getInventoryStructure = (state, productId) => {
@@ -412,6 +412,10 @@ export const getSelectedSeatsValidationDetails = state => {
 	return state?.selectedSeatsValidationDetails;
 };
 
+export const getPriceFetchingStatus = (state, productId) => {
+	return state?.pricingStore?.status?.isFetching?.[productId];
+};
+
 export const getOriginalPricingObject = (state, productId) => {
 	return state?.pricingStore?.byProductIdCopy?.[String(productId)];
 };
@@ -564,4 +568,14 @@ export const getCityCodeFromCityId = ({ state, cityId }) => {
 
 export const getCityIdByCityCode = (state, cityCode) => {
 	return state?.city?.citiesMap?.[cityCode]?.id;
+};
+
+export const getCalendarInventories = (state, productId, tourId) => {
+	return tourId
+		? state?.calendarInvsStore?.byTourId?.[`${tourId}`]
+		: state?.calendarInvsStore?.byProductId?.[`${productId}`];
+};
+
+export const getProductVariants = ({ state, productId }) => {
+	return getProduct(state, productId)?.variants;
 };

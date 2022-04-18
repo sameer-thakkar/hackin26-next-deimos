@@ -1,4 +1,5 @@
 import {
+	AVAILABILITY_TYPE,
 	BROADWAY_SHOWS_LISTS,
 	CUSTOM_DIMENSIONS_KEYS,
 	DAY_DATE_MONTH_FORMAT,
@@ -332,35 +333,25 @@ export const getPeopleSelections = booking => {
  * @returns {Array} [{number: 2, type: ADULT, price: 80.50},...] or [{number: 3, type: Tickets, price: 200}]
  */
 export const getPricesWithSelections = (pricing, booking, priceProfile) => {
+	// TODO: Check the implementation here.
 	let pricesWithSelections = [];
 	if (!priceProfile) return pricesWithSelections;
-	const { type, persons, groups } = priceProfile;
-	const inventory = getSelectedInventory(pricing, booking);
-	const { originalPriceProfileId } = inventory;
+	const { priceProfileType, persons, groups } = priceProfile;
 	const selections = getPeopleSelections(booking);
 
 	const getPerson = personType =>
 		persons.find(person => person?.type === personType);
 
-	if (type === PROFILE_TYPE.PER_PERSON) {
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		pricesWithSelections = selections.map(selection => {
 			const person = getPerson(selection.type);
-			const price = person?.price;
-			const displayName = person?.displayName;
-			const originalProfilePersons =
-				pricing?.priceProfileMap?.[String(originalPriceProfileId)]
-					?.persons;
-			const originalPricingObject = originalProfilePersons.find(
-				object => {
-					return person?.type === object?.type;
-				},
-			);
+			const { listingPrice, displayName, retailPrice } = person ?? {};
 
 			return {
 				number: selection.number,
 				type: selection.type,
-				price,
-				originalPrice: originalPricingObject?.price,
+				price: listingPrice,
+				originalPrice: retailPrice,
 				displayName:
 					(Number(selection.number) > 1
 						? strings.CP_PERSON_TYPES[selection.type]?.plural
@@ -370,20 +361,16 @@ export const getPricesWithSelections = (pricing, booking, priceProfile) => {
 		});
 	} else {
 		const numPeople = selections[0].number;
-		const originalProfileGroups =
-			pricing?.priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 
-		const originalPrice = originalProfileGroups.filter(
-			item => item?.people === numPeople,
-		)?.[0]?.price;
-		const groupForNumPeople = getGroupForNumPeople(groups, numPeople);
+		const { listingPrice, retailPrice } =
+			getGroupForNumPeople(groups, numPeople) ?? {};
 
 		pricesWithSelections = [
 			{
 				number: numPeople,
 				type: selections[0].type,
-				originalPrice,
-				price: groupForNumPeople?.price,
+				originalPrice: retailPrice,
+				price: listingPrice,
 			},
 		];
 	}
@@ -418,19 +405,18 @@ export const getSelectedInventory = (pricing, booking) => {
 export const getPriceProfile = (pricing, booking) => {
 	const inventory = getSelectedInventory(pricing, booking);
 	if (inventory) {
-		return inventory?.finalPriceProfile;
+		return inventory?.priceProfile;
 	}
 	const { seatmapEmbeddedUrl } = pricing;
 	const { seatMapInfo } = booking;
 	if (seatmapEmbeddedUrl && seatMapInfo) {
 		log('seatMapInfo', seatMapInfo);
 		return seatMapInfo.map(info => ({
-			type: PROFILE_TYPE.PER_PERSON,
-			hid: 0,
+			priceProfileType: PROFILE_TYPE.PER_PERSON,
 
 			persons: {
 				type: 'ADULT',
-				price: info.price,
+				listingPrice: info.price,
 				ageFrom: 5,
 			},
 		}));
@@ -464,17 +450,17 @@ export const getTotalPriceForProfile = (priceProfile, selections) => {
 		selections,
 	);
 
-	const { type } = priceProfile;
+	const { priceProfileType } = priceProfile;
 	let totalPrice = 0;
-	if (type === PROFILE_TYPE.PER_PERSON) {
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		totalPrice = pricesWithSelections
 			.map(priceWithSelection => {
-				const { price, number } = priceWithSelection;
-				return number * price;
+				const { listingPrice, number } = priceWithSelection;
+				return number * listingPrice;
 			})
 			.reduce((total, curr) => total + curr, 0);
 	} else {
-		totalPrice = pricesWithSelections[0].price;
+		totalPrice = pricesWithSelections[0].listingPrice;
 	}
 
 	return totalPrice;
@@ -614,21 +600,12 @@ export const getBookingDetails = ({
 		groupSize,
 		seatMapInfo,
 	});
-	const inventory = getAvailableInventory(
-		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
-		pricing,
-	);
+
 	const inventoryTime = getFirstAvailableTimeAcrossTours(
 		pricing,
 		selectedDate,
 		selectedTime,
 	);
-	const calipsoPriceProfileHid =
-		inventory && inventory?.finalPriceProfile?.hid;
-	const filteredTour = pricing?.tours.filter(
-		tour => tour?.id === selectedTourId,
-	);
-	const tourHid = filteredTour?.[0]?.hid;
 	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const clientLanguage = booking?.language;
 	const clientTimezone = getLocalTimezone();
@@ -638,11 +615,9 @@ export const getBookingDetails = ({
 	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
-		inventoryTime,
-		calipsoPriceProfileHid,
 		tourGroupId: id,
+		inventoryTime,
 		tourId: selectedTourId,
-		tourHid,
 		peopleProfile,
 		pricePayable,
 		seatInfos: seatMapInfo,
@@ -686,16 +661,6 @@ export const getBreakupRequest = ({
 		groupSize,
 		seatMapInfo,
 	});
-	const inventory = getAvailableInventory(
-		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
-		pricing,
-	);
-	const calipsoPriceProfileHid =
-		inventory && inventory?.finalPriceProfile?.hid;
-	const filteredTour = pricing?.tours.filter(
-		tour => tour?.id === selectedTourId,
-	);
-	const tourHid = filteredTour?.[0]?.hid;
 	const time = getFirstAvailableTimeInTourDate(
 		pricing,
 		selectedTourId,
@@ -711,10 +676,8 @@ export const getBreakupRequest = ({
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: time,
-		calipsoPriceProfileHid,
 		tourGroupId: id,
 		tourId: selectedTourId,
-		tourHid,
 		peopleProfile,
 		pricePayable,
 		seatInfos: seatMapInfo,
@@ -775,10 +738,15 @@ export const getComboBreakupRequest = ({
 			tourGroupSize,
 		} = tourSelections;
 
+		const time = getFirstAvailableTimeInTourDate(
+			pricing,
+			tourId,
+			selectedTourDate,
+			selectedTourTime,
+		);
+
 		return (
-			!selectedTourDate ||
-			!selectedTourTime ||
-			!(tourSelectionMap || tourGroupSize)
+			!selectedTourDate || !time || !(tourSelectionMap || tourGroupSize)
 		);
 	});
 
@@ -800,19 +768,12 @@ export const getComboBreakupRequest = ({
 			selectionMap: tourSelectionMap,
 			groupSize: tourGroupSize,
 		});
-		const inventory = getAvailableInventory(
-			{ date: selectedTourDate, time: selectedTourTime, tourId },
-			pricing,
-		);
 		const time = getFirstAvailableTimeInTourDate(
 			pricing,
 			tourId,
 			selectedTourDate,
 			selectedTourTime,
 		);
-		const calipsoPriceProfileHid = inventory?.finalPriceProfile?.hid;
-		const filteredTour = pricing?.tours.filter(tour => tour?.id === tourId);
-		const tourHid = filteredTour?.[0]?.hid;
 		const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 		const clientTimezone = getLocalTimezone();
 		const billableValue = booking?.breakup?.billablePrice?.value;
@@ -821,10 +782,8 @@ export const getComboBreakupRequest = ({
 			comment: `${getSmartLookUrl() || ''} ${comment}`,
 			inventoryDate: selectedTourDate,
 			inventoryTime: time,
-			calipsoPriceProfileHid,
 			tourGroupId: id,
 			tourId,
-			tourHid,
 			peopleProfile,
 			pricePayable,
 			seatInfos: seatMapInfo,
@@ -886,22 +845,12 @@ export const getBookingData = ({
 				selectionMap: tourSelectionMap,
 				groupSize: tourGroupSize,
 			});
-			const inventory = getAvailableInventory(
-				{ date: selectedTourDate, time: selectedTourTime, tourId },
-				pricing,
-			);
 			const time = getFirstAvailableTimeInTourDate(
 				pricing,
 				tourId,
 				selectedTourDate,
 				selectedTourTime,
 			);
-			const calipsoPriceProfileHid =
-				inventory && inventory?.finalPriceProfile?.hid;
-			const filteredTour = pricing?.tours.filter(
-				tour => tour?.id === tourId,
-			);
-			const tourHid = filteredTour?.[0]?.hid;
 			const pricePayable = Number(
 				getPricePayable(getBreakupObject(booking)),
 			);
@@ -915,10 +864,8 @@ export const getBookingData = ({
 				comment: `${getSmartLookUrl() || ''} ${comment}`,
 				inventoryDate: selectedTourDate,
 				inventoryTime: time,
-				calipsoPriceProfileHid,
 				tourGroupId: id,
 				tourId,
-				tourHid,
 				peopleProfile,
 				pricePayable,
 				seatInfos: seatMapInfo,
@@ -983,7 +930,7 @@ export const getBookingData = ({
 
 export const getTimeSlot = (pricing, tourDetails, availableSeatsMap) => {
 	const { date, time, tourId } = tourDetails;
-	const { priceProfileMap, currency } = pricing;
+	const { currency } = pricing;
 	const inventories = getInventoriesForTuple({ date, time, tourId }, pricing);
 	if (!inventories) return null;
 
@@ -991,7 +938,7 @@ export const getTimeSlot = (pricing, tourDetails, availableSeatsMap) => {
 		inventories,
 		availableSeatsMap,
 	);
-	const priceTag = getMinPriceTag(inventories, priceProfileMap, currency);
+	const priceTag = getMinPriceTag({ inventories, currency });
 	return { time, priceTag, availability };
 };
 
@@ -1032,7 +979,7 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 				remaining = filteredSeatMapData?.[0]?.availableSeats.length;
 			}
 			// possible values of availability are UNLIMITED, LIMITED, CLOSED
-			const isLimited = availability !== 'UNLIMITED';
+			const isLimited = availability !== AVAILABILITY_TYPE.UNLIMITED;
 			return { isLimited, seatsLeft: isLimited ? remaining : 0 };
 		})
 		.reduce(combineAvailability, { isLimited: true, seatsLeft: 0 });

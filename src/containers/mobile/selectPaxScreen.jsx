@@ -105,7 +105,7 @@ class selectPaxScreen extends React.PureComponent {
 		onFetchBreakup: PropTypes.func.isRequired,
 		profileType: PropTypes.string.isRequired,
 		inventoryStructure: PropTypes.string.isRequired,
-		inventoryList: PropTypes.object.isRequired,
+		availabilities: PropTypes.object.isRequired,
 		setBookingTour: PropTypes.func.isRequired,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
@@ -314,7 +314,7 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { inventoryStructure, inventoryList } = getPricing(state, id);
+	const { inventoryStructure, availabilities } = getPricing(state, id);
 	const selectedDate = getSelectedDate(state, id);
 	const selectedTourId = getSelectedTourId(state, id);
 	const selectedVariantId = getSelectedVariantId(state, id);
@@ -322,7 +322,7 @@ const mapStateToProps = (state, ownProps) => {
 	const selectionMap = getSelectionMap(state, id);
 	const groupSize = getGroupSize(state, id);
 	const priceProfile = getPriceProfile(pricing, booking);
-	const profileType = priceProfile?.type;
+	const profileType = priceProfile?.priceProfileType;
 	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
 	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
 		state,
@@ -349,7 +349,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectionMap,
 		groupSize,
 		inventoryStructure,
-		inventoryList,
+		availabilities,
 		profileType,
 		isDiscountedFutureProduct,
 		isSingleTourDiscountedFuture,

@@ -52,7 +52,7 @@ export const fetchBreakup = ({
 		applyingPromo,
 	});
 
-	if (!breakupRequest) return Promise.reject();
+	if (!breakupRequest) return Promise.reject('Breakup Object Incomplete');
 
 	const request = getPostRequest(breakupRequest);
 	dispatch(incrementAPICount());

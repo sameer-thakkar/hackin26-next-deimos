@@ -12,6 +12,8 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import PageLoader from 'Components/common/pageLoader';
 
 const TourDetailsWrapper = styled.div`
 	max-width: 80rem;
@@ -82,6 +84,7 @@ const TourDetailsSelection = ({
 	tourId,
 	pricing,
 	index,
+	booking,
 	paxSelectionGuide,
 }) => {
 	const {
@@ -95,6 +98,10 @@ const TourDetailsSelection = ({
 		inventoryMapByTourDate,
 		tourId,
 	);
+	const selectionState = getTourSelectionState(booking, tourId);
+	const showLoader = !inventoryMapByTourDate?.[tourId]?.[
+		selectionState?.selectedTourDate
+	];
 	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
 
 	return (
@@ -119,11 +126,13 @@ const TourDetailsSelection = ({
 					</Block>
 				</Conditional>
 				<Block>
-					<TitleText>
-						<LSpan className='select-text'>
-							{strings.CP_SELECT_NUMBER_OF_TIX}
-						</LSpan>
-					</TitleText>
+					<Conditional if={!showLoader}>
+						<TitleText>
+							<LSpan className='select-text'>
+								{strings.CP_SELECT_NUMBER_OF_TIX}
+							</LSpan>
+						</TitleText>
+					</Conditional>
 					{!!paxSelectionInfo && (
 						<BookPageBanner
 							markdown={paxSelectionInfo}
@@ -133,6 +142,9 @@ const TourDetailsSelection = ({
 					<TourPeopleSection id={id} tourId={tourId} />
 				</Block>
 			</TourSectionContent>
+			<Conditional if={showLoader}>
+				<PageLoader height={500} />
+			</Conditional>
 		</TourDetailsWrapper>
 	);
 };

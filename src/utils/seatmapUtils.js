@@ -22,7 +22,7 @@ export const getAMPeopleProfile = ({ groupSize, seatMapInfo }) => {
 		{
 			type: 'ADULT',
 			people: seatMapInfo.length,
-			prices: seatMapInfo ? seatMapInfo.map(x => x.price) : null,
+			priceProfile: seatMapInfo ? seatMapInfo.map(x => x.price) : null,
 		},
 	];
 	return {
@@ -72,20 +72,11 @@ export const getSeatmapBookingDetails = ({
 		seatMapInfo,
 	});
 
-	const inventory = getAvailableInventory(
-		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
-		pricing,
-	);
 	const inventoryTime = getFirstAvailableTimeAcrossTours(
 		pricing,
 		selectedDate,
 		selectedTime,
 	);
-	const calipsoPriceProfileHid = inventory?.finalPriceProfile?.hid;
-	const filteredTour = pricing?.tours.filter(
-		tour => tour?.id === selectedTourId,
-	);
-	const tourHid = filteredTour?.[0]?.hid;
 	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const bookables = getBookables(seatMapInfo);
 	const clientLanguage = booking?.language;
@@ -97,10 +88,8 @@ export const getSeatmapBookingDetails = ({
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime,
-		calipsoPriceProfileHid,
 		tourGroupId: id,
 		tourId: selectedTourId,
-		tourHid,
 		peopleProfile,
 		couponCode,
 		pricePayable,
@@ -233,7 +222,7 @@ export const filterSeatMapBySlot = ({
 };
 
 export const getAvailableTourId = ({ time, date }, pricing) => {
-	return pricing?.inventoryList
+	return pricing?.availabilities
 		.filter(x => x?.startDate === date)
 		.filter(x => x?.startTime === time)?.[0]?.tourId;
 };

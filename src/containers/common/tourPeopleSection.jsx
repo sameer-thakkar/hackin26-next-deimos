@@ -3,10 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { FLEXIBLE_START_TIME, PROFILE_TYPE } from 'Constants/constants';
 import TourPersonSelection from 'Components/common/tourPersonSelection';
-import {
-	getMinMaxPax,
-	getPeopleSelectionsFromProduct,
-} from 'Utils/pricingUtils';
+import { getPeopleSelectionsFromProduct } from 'Utils/pricingUtils';
 import {
 	getPricing,
 	getProduct,
@@ -31,7 +28,7 @@ const TourPeopleSection = ({
 	product,
 	changeTourPeople,
 }) => {
-	const { inventoryMapByTourDate, priceProfileMap } = pricing;
+	const { inventoryMapByTourDate } = pricing;
 	const { currency } = product;
 	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
 	let inventory;
@@ -59,19 +56,12 @@ const TourPeopleSection = ({
 
 	if (!inventory || !tourSelectionMap || isNaN(tourGroupSize)) return null;
 
+	const { priceProfile } = inventory;
 	const {
-		finalPriceProfile: priceProfile,
-		originalPriceProfileId,
-	} = inventory;
-	const {
-		type: profileType,
+		priceProfileType,
 		persons: finalProfilePersons,
 		groups: finalProfileGroups,
 	} = priceProfile;
-	const { maxPax: maxNumber, minPax: minNumber } = getMinMaxPax(
-		inventory,
-		pricing,
-	);
 
 	const trackTourPeopleChange = ({
 		tourIds,
@@ -94,9 +84,7 @@ const TourPeopleSection = ({
 		});
 	};
 
-	if (profileType === PROFILE_TYPE.PER_PERSON) {
-		const originalProfilePersons =
-			priceProfileMap?.[String(originalPriceProfileId)]?.persons;
+	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		const onPersonSelectionChange = (
 			selectionMap,
 			changeQuery,
@@ -108,7 +96,7 @@ const TourPeopleSection = ({
 					tourId,
 					tourIds,
 					id,
-					profileType,
+					profileType: priceProfileType,
 					selectionMap,
 					personType,
 				});
@@ -127,10 +115,7 @@ const TourPeopleSection = ({
 			<TourPersonSelection
 				finalProfilePersons={finalProfilePersons}
 				tourGroupId={id}
-				originalProfilePersons={originalProfilePersons}
 				selectionMap={tourSelectionMap}
-				minNumber={minNumber}
-				maxNumber={maxNumber}
 				currency={currency}
 				inventory={inventory}
 				pricing={pricing}
@@ -139,8 +124,6 @@ const TourPeopleSection = ({
 		);
 	}
 
-	const originalProfileGroups =
-		priceProfileMap?.[String(originalPriceProfileId)]?.groups;
 	const onGroupSelectionChange = (groupSize, changeQuery) =>
 		changeTourPeople(
 			{
@@ -155,10 +138,7 @@ const TourPeopleSection = ({
 	return (
 		<TourGroupSelection
 			finalProfileGroups={finalProfileGroups}
-			originalProfileGroups={originalProfileGroups}
 			groupSize={tourGroupSize}
-			maxNumber={maxNumber}
-			minNumber={minNumber}
 			onGroupSizeChange={onGroupSelectionChange}
 			currency={currency}
 		/>

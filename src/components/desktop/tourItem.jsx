@@ -182,7 +182,6 @@ const TourItemElements = ({
 	isAvailable,
 	inventory,
 	currency,
-	priceProfileMap,
 	inventoryStructure,
 	isDigitalExperienceCity,
 	tourId,
@@ -305,7 +304,6 @@ const TourItemElements = ({
 						<PriceBlock
 							listingPrice={getListingPrice(
 								inventory,
-								priceProfileMap,
 								currency,
 								hasOtherPrices,
 							)}
@@ -380,7 +378,6 @@ TourItemElements.PropTypes = {
 	variantId: PropTypes.string.isRequired,
 	closestAvailable: PropTypes.object,
 	currency: PropTypes.object.isRequired,
-	priceProfileMap: PropTypes.object.isRequired,
 	onTourItemClick: PropTypes.func.isRequired,
 	selectedDate: PropTypes.string.isRequired,
 	selectedTime: PropTypes.string.isRequired,

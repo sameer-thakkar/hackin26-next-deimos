@@ -516,7 +516,6 @@ class TourTimeList extends React.Component {
 		} = this.props;
 		const {
 			inventoryMapByTourDate,
-			priceProfileMap,
 			currency,
 			inventoryStructure,
 		} = pricing;
@@ -540,7 +539,7 @@ class TourTimeList extends React.Component {
 						key={startTime}
 						timeSlot={startTime}
 						isActive={isActive}
-						priceTag={getPriceTag(slot, priceProfileMap, currency)}
+						priceTag={getPriceTag(slot, currency)}
 						singleTimeSlotMode={invSlots?.length === 1}
 						isSingleTour={isSingleTour}
 						onDropDownItemSelect={

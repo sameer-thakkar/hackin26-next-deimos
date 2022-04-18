@@ -3,13 +3,12 @@ import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import groupBy from 'lodash.groupby';
 
 /* Utils, Actions, Hooks */
 import {
 	getBooking,
+	getCalendarInventories,
 	getCurrentPage,
-	getPricing,
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
@@ -21,20 +20,15 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import {
-	getListingPriceFromPriceProfile,
-	getPriceTag,
-} from 'Utils/pricingUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
-	isComboVariant,
 	isSingleTourProduct,
 	routeToBookingFlow,
-	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import { flatten } from 'Utils/gen';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import {
 	setBookingDate,
@@ -42,21 +36,21 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
+
 /* Constants */
-import { CALENDAR_CONSTS, PAGE_TYPE } from 'Constants/constants';
-import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { CALENDAR_CONSTS } from 'Constants/constants';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
-	import('Components/desktop/regularCalendar'),
+	import('Containers/desktop/regularCalendar'),
 );
 const SevenDaysCalendar = dynamic(() =>
-	import('Components/desktop/sevenDaysCalendar'),
+	import('Containers/desktop/sevenDaysCalendar'),
 );
 const DateListCalendar = dynamic(() =>
-	import('Components/desktop/dateListCalendar'),
+	import('Containers/desktop/dateListCalendar'),
 );
-const MobileCalendar = dynamic(() => import('Components/mobile/calendar'));
+const MobileCalendar = dynamic(() => import('Containers/mobile/calendar'));
 const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
@@ -69,7 +63,6 @@ const {
 
 const Calendar = ({
 	id,
-	pricing,
 	onClose,
 	excludedClassesForClosingCalendar,
 	selectedDate,
@@ -85,12 +78,12 @@ const Calendar = ({
 	hidePrice,
 	isSeatmap,
 	isSvg,
-	currentPage,
-	changeBookingTime,
 	changeTourDate,
 	tourId,
 	selectedTourDate,
+	inventoryData,
 	trackDateSelected,
+	product,
 }) => {
 	let calendarType;
 	const isDesktop = PlatformUtils.isDesktop();
@@ -163,18 +156,11 @@ const Calendar = ({
 		});
 	};
 
-	const getFirstAvailableTimeKey = timeInventoryMap =>
-		Object.keys(groupBy(flatten(timeInventoryMap), 'startTime'))?.[0];
-
 	const onDateSelected = (date, priceTag, type, isFaded, isMinPrice) => {
-		const { tourIds, inventoryStructure } = pricing;
-		const { selectedVariantId } = booking;
-		const isCombo = isComboVariant(pricing, selectedVariantId);
+		const { inventoryStructure } = inventoryData;
+		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
-		const changeQuery = currentPage === PAGE_TYPE.BOOKING;
-		const timeInventoryMap = pricing?.inventoryMap?.[fullDateAsString];
-
 		if (selectedDateAsString === fullDateAsString) {
 			closeCalendar();
 		} else if (priceTag) {
@@ -182,24 +168,7 @@ const Calendar = ({
 				changeTourDate({ id, date, tourId }, true);
 			} else {
 				sendDateSelectedEvent(date, type, isFaded, isMinPrice);
-				changeBookingDate({ id, date, tourIds });
-				// set the first available time on date change
-				const cachedTime = validateTimeSelection(
-					pricing,
-					readDateSelection(id),
-					readTimeSelection(id),
-				);
-				changeBookingTime(
-					{
-						id,
-						time:
-							cachedTime ||
-							getFirstAvailableTimeKey(timeInventoryMap),
-						isComparisonTable,
-						defaultSelection: true,
-					},
-					changeQuery,
-				);
+				changeBookingDate({ id, date });
 
 				// clears the tour selection on date change
 				if (!isSingleTourProduct(inventoryStructure) && !isSeatmap) {
@@ -223,7 +192,7 @@ const Calendar = ({
 			} = router;
 			routeToBookingFlow(
 				id,
-				pricing,
+				{},
 				{
 					...booking,
 					selectedDate: fullDateAsString,
@@ -231,45 +200,22 @@ const Calendar = ({
 				{
 					lang,
 				},
+				false,
+				inventoryData,
 			);
 		}
 	};
 
 	const priceOf = inventory => {
 		if (!inventory) return Number.MAX_SAFE_INTEGER;
-		return getListingPriceFromPriceProfile(inventory['finalPriceProfile']);
+		return inventory?.listingPrice;
 	};
 
 	const computeMinInventoryMap = useCallback(() => {
-		let { inventoryMap } = pricing;
-
-		// if combos
-		if (tourId) {
-			const { inventoryMapByTourDate } = pricing;
-			inventoryMap = inventoryMapByTourDate[tourId];
-		}
-
-		let minInventoryMap = new Map();
-
-		Object.keys(inventoryMap).forEach(dateKey => {
-			let flattenInventoryByDate = inventoryMap[dateKey];
-
-			// if not combos
-			if (!tourId) {
-				flattenInventoryByDate = flatten(inventoryMap[dateKey]);
-			}
-
-			const minPriceInv = flattenInventoryByDate.reduce(
-				(current, prev) => {
-					return priceOf(current) < priceOf(prev) ? current : prev;
-				},
-				{},
-			);
-			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
-		});
+		let { inventoryMap } = inventoryData;
+		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		setMinInventoryMap(minInventoryMap);
-		return minInventoryMap;
-	}, [pricing, tourId]);
+	}, [inventoryData]);
 
 	const getMedianPrice = () => {
 		const priceList = new Set();
@@ -327,7 +273,10 @@ const Calendar = ({
 
 	const getAllDates = () => {
 		let allDates = [];
-		const { fromDate: fromDateAsString, toDate: toDateAsString } = pricing;
+		const {
+			fromDate: fromDateAsString,
+			toDate: toDateAsString,
+		} = inventoryData;
 		const firstDayOfMonthInventory = getDesiredFullMonthDate(
 			fromDateAsString,
 			false,
@@ -371,13 +320,13 @@ const Calendar = ({
 			isEmpty: false,
 			isAvailable: false,
 			day: null,
-			date: format(date, 'yyyy-mm-dd'),
+			date: format(date, 'yyyy-mm-dd'), // not passing third arguement as date here is an object
 			priceTag: null,
 			key: index + offset,
 		}));
 
 	const getMonthDateList = (month, allDates) => {
-		const { priceProfileMap, currency } = pricing;
+		const { currency } = inventoryData;
 		const monthDates = allDates.filter(
 			x => formatInMonthTitleFormat(x) === month,
 		);
@@ -393,7 +342,7 @@ const Calendar = ({
 		// slice the complete date list if the month has no inventory available
 		let sliceCount = 0;
 		monthDates.forEach(date => {
-			const dateString = format(date, 'yyyy-mm-dd');
+			const dateString = format(date, 'yyyy-mm-dd'); // not passing third arguement here as date is an object
 			const minInventory = minInventoryMap.get(dateString);
 			if (!minInventory) sliceCount++;
 		});
@@ -408,13 +357,9 @@ const Calendar = ({
 		const datePriceList = [...dateObjects];
 
 		monthDatesToShow.forEach((date, index) => {
-			const dateString = format(date, 'yyyy-mm-dd');
+			const dateString = format(date, 'yyyy-mm-dd'); // not passing third arguement here as date is an object
 			const minInventory = minInventoryMap.get(dateString);
-			const priceTag = getPriceTag(
-				minInventory,
-				priceProfileMap,
-				currency,
-			);
+			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
 			const key = index + emptyObjects.length;
 			const day = formatToDay(moment(date));
 			datePriceList.push({
@@ -446,10 +391,10 @@ const Calendar = ({
 
 	const getMonthWiseInventoryLists = () => {
 		const inventoryListsMap = new Map();
-		const { priceProfileMap, currency } = pricing;
+		const { currency } = inventoryData;
 
 		minInventoryMap.forEach((inv, date) => {
-			const priceTag = getPriceTag(inv, priceProfileMap, currency);
+			const priceTag = getPriceTagFromCalendarInv(inv, currency);
 			const month = formatInMonthTitleFormat(date);
 			let datesList = inventoryListsMap.get(month);
 
@@ -497,10 +442,10 @@ const Calendar = ({
 	useCaptureClickOutside({ current: node }, handleClose);
 
 	useEffect(() => {
-		if (pricing) {
+		if (inventoryData) {
 			computeMinInventoryMap();
 		}
-	}, [computeMinInventoryMap, pricing]);
+	}, [computeMinInventoryMap, inventoryData]);
 
 	// remove window scroll when mobile calendar is open
 	useEffect(() => {
@@ -558,12 +503,19 @@ const Calendar = ({
 };
 
 const mapStateToProps = (state, ownProps) => {
+	const { id, tourId } = ownProps;
+	const inventoryData = getCalendarInventories(state, id, tourId),
+		booking = getBooking(state, id),
+		selectedDate = getSelectedDate(state, id),
+		currentPage = getCurrentPage(state),
+		product = getProduct(state, id);
+
 	return {
-		pricing: getPricing(state, ownProps.id),
-		booking: getBooking(state, ownProps.id),
-		selectedDate: getSelectedDate(state, ownProps.id),
-		currentPage: getCurrentPage(state),
-		product: getProduct(state, ownProps.id),
+		inventoryData,
+		booking,
+		selectedDate,
+		currentPage,
+		product,
 	};
 };
 

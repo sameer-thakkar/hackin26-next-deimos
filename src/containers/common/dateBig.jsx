@@ -2,14 +2,21 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import { connect } from 'react-redux';
 
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import colors from 'Static/typography/colors';
+/* Utils */
 import { formatPrice } from 'Utils/gen';
+import { isAlphabeticString } from 'Utils/stringUtils';
+import { getCurrenciesMap } from 'Utils/stateUtils';
+
+/* Components */
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+
+/* Colors, Labels, Constants */
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import { isAlphabeticString } from 'Utils/stringUtils';
 import { CALENDAR_CONSTS } from 'Constants/constants';
 
 const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
@@ -215,6 +222,7 @@ class DateBig extends React.Component {
 		fullDate: PropTypes.string,
 		selectedDate: PropTypes.string,
 		hidePrice: PropTypes.bool,
+		currenciesMap: PropTypes.object,
 	};
 
 	onClick = () => {
@@ -230,12 +238,14 @@ class DateBig extends React.Component {
 			currency,
 			isMinPrice,
 			isSvgOrSeatmap,
+			currenciesMap,
 		} = this.props;
+		const currencyObj = currenciesMap[currency];
 
 		const cutPriceDiv = cutPrice ? (
 			<div className='cut-price-wrapper'>
 				<span className='cut-price'>
-					{formatPrice(cutPrice, currency, true)}
+					{formatPrice(cutPrice, currencyObj, true)}
 				</span>
 			</div>
 		) : (
@@ -251,8 +261,8 @@ class DateBig extends React.Component {
 		const priceAsString = price ? String(price) : '';
 		const priceLength = priceAsString.length;
 
-		if (currency) {
-			const { localSymbol } = currency;
+		if (currencyObj) {
+			const { localSymbol } = currencyObj;
 			let space = '';
 			if (isAlphabeticString(localSymbol)) space = ' ';
 			priceWithCurrency = `${localSymbol}${space}${priceAsString}`;
@@ -277,7 +287,7 @@ class DateBig extends React.Component {
 							: priceLength === FADED_DATE_PRICE_LEN &&
 							  !isSvgOrSeatmap
 							? priceAsString.slice(0, FADED_DATE_PRICE_LEN - 1)
-							: formatPrice(price, currency, true)}
+							: formatPrice(price, currencyObj, true)}
 					</span>
 				</Price>
 				{cutPriceDiv}
@@ -325,4 +335,8 @@ class DateBig extends React.Component {
 	}
 }
 
-export default DateBig;
+const mapStateToProps = state => ({
+	currenciesMap: getCurrenciesMap(state),
+});
+
+export default connect(mapStateToProps)(DateBig);

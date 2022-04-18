@@ -4,10 +4,9 @@ import { getPriceTag } from 'Utils/pricingUtils';
 import { formatPrice } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 
-const TourCardPrice = ({ inventory, priceProfileMap, currency }) => {
+const TourCardPrice = ({ inventory, currency }) => {
 	const { price, originalPrice, discount, discountInPercent } = getPriceTag(
 		inventory,
-		priceProfileMap,
 		currency,
 	);
 	return (
@@ -38,7 +37,6 @@ const TourCardPrice = ({ inventory, priceProfileMap, currency }) => {
 
 TourCardPrice.propTypes = {
 	inventory: PropTypes.object.isRequired,
-	priceProfileMap: PropTypes.object.isRequired,
 	currency: PropTypes.object.isRequired,
 };
 

@@ -47,10 +47,8 @@ import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
-import {
-	getAnalyticsFlowType,
-	getBookingFlowUrl,
-} from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import withAmp from 'HOC/withAmp';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
@@ -561,25 +559,25 @@ class ProductPageElements extends ProductPageBase {
 
 	scrollToVariantSection = () => {
 		const variantSectionNode = this.variantSection.current;
-		const { product, pricing } = this.props;
+		const { product, inventoryData } = this.props;
 		const { id } = product;
-		if (pricing)
+		if (inventoryData)
 			trackEvent({
 				eventName: 'Select Tickets CTA Clicked',
 				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
+				'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 			});
 		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
 	};
 
 	trackVariantSelection = ({ id, variantId }) => {
-		const { pricing } = this.props;
+		const { inventoryData } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',
 			'Tour Group ID': id,
 			'Variant ID': variantId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 		});
 	};
 

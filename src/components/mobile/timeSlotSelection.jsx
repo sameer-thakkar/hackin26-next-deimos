@@ -45,10 +45,10 @@ class TimeSlotSelectionElements extends React.Component {
 
 	getTimeSlots() {
 		const { pricing, booking } = this.props;
-		const { inventoryList } = pricing;
+		const { availabilities } = pricing;
 		const { selectedDate: date } = booking;
 		const tourId = this.getTourId();
-		const times = getDistinctTimes(inventoryList, {
+		const times = getDistinctTimes(availabilities, {
 			date,
 			tourId,
 		});

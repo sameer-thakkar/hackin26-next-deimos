@@ -24,6 +24,7 @@ import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import PageLoader from 'Components/common/pageLoader';
 
 const ProductBookingWrapper = styled.div`
 	.instructions-banner {
@@ -87,7 +88,16 @@ class ProductMainSelect extends ProductMainSelectBase {
 	};
 
 	render() {
-		const { booking, product, currentCity, pricing, isSvg } = this.props;
+		const {
+			booking,
+			product,
+			currentCity,
+			pricing,
+			isPriceFetchInProgress,
+			isSvg,
+		} = this.props;
+		if (isPriceFetchInProgress) return <PageLoader />;
+
 		if (booking && product && pricing) {
 			const { selectedDate, selectedTime } = booking;
 			const { name, averageRating } = product;

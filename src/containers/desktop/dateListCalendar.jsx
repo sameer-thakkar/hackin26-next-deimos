@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
 import styled, { css } from 'styled-components';
@@ -6,6 +7,7 @@ import styled, { css } from 'styled-components';
 /* Utils */
 import { format } from 'Utils/dateUtils';
 import { floorPrice, formatPrice } from 'Utils/gen';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 /* Colors, Typography */
 import colors from 'Static/typography/colors';
@@ -130,6 +132,7 @@ const DateListCalendar = ({
 	id,
 	type,
 	sendCalendarOpenedEvent,
+	currenciesMap,
 }) => {
 	const getCalendarHTML = () => {
 		const invMonths = [...inventoryListsMap.keys()];
@@ -138,7 +141,7 @@ const DateListCalendar = ({
 			return inventoryListsMap.get(month).map(invDetails => {
 				const { key, date, priceTag } = invDetails;
 				const { originalPrice, price, currency } = priceTag;
-
+				const currencyObj = currenciesMap[currency];
 				const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 				const formattedDate = format(date, 'ddd, mmm d, yyyy', true);
 				const isMinPriceDate = price <= medianPrice;
@@ -164,7 +167,7 @@ const DateListCalendar = ({
 						<div className='price-wrapper'>
 							{cutPrice && (
 								<span className='original-price'>
-									{formatPrice(cutPrice, currency, true)}
+									{formatPrice(cutPrice, currencyObj, true)}
 								</span>
 							)}
 							<span
@@ -173,7 +176,7 @@ const DateListCalendar = ({
 									'min-price': isMinPriceDate,
 								})}
 							>
-								{formatPrice(price, currency, true)}
+								{formatPrice(price, currencyObj, true)}
 							</span>
 						</div>
 					</StyledDate>
@@ -193,4 +196,8 @@ const DateListCalendar = ({
 	);
 };
 
-export default DateListCalendar;
+const mapStateToProps = state => ({
+	currenciesMap: getCurrenciesMap(state),
+});
+
+export default connect(mapStateToProps)(DateListCalendar);

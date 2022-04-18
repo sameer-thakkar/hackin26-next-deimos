@@ -1,4 +1,5 @@
 import React from 'react';
+import moment from 'moment';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -14,8 +15,10 @@ import TimeListWrapper from 'Containers/desktop/timeList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import {
 	getBooking,
+	getCalendarInventories,
 	getCurrentLanguageCode,
 	getPricing,
+	getPriceFetchingStatus,
 	getProduct,
 	getSelectedTourId,
 	isDiscountedFutureProductType,
@@ -38,12 +41,13 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import TourWrapper from './tourWrapper';
+import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import {
@@ -53,7 +57,6 @@ import {
 } from 'Constants/constants';
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import moment from 'moment';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
@@ -94,6 +97,11 @@ const SelectScreenWrapper = styled.div`
 
 	.instructions-banner {
 		margin-bottom: 0.8rem;
+	}
+
+	.page-loader.overlay {
+		left: 0;
+		top: 0;
 	}
 `;
 
@@ -181,6 +189,7 @@ const SelectScreen = ({
 	id,
 	product,
 	pricing,
+	inventoryData,
 	booking,
 	setTime,
 	isDiscountedFutureProduct,
@@ -190,6 +199,7 @@ const SelectScreen = ({
 	languageCode,
 	setSlot,
 	clearTimeSelection,
+	isPriceFetchInProgress,
 }) => {
 	const {
 		selectedDate,
@@ -248,7 +258,7 @@ const SelectScreen = ({
 		});
 	}, []);
 
-	React.useEffect(() => {
+	useDidUpdateEffect(() => {
 		// Reset time selection on date change.
 		const { inventoryStructure } = pricing;
 		if (
@@ -310,7 +320,7 @@ const SelectScreen = ({
 			});
 	}, [pageLoadTracked, pricing, product]);
 
-	if (!pricing || !product) return <PageLoader />;
+	if (!pricing || !product || isPriceFetchInProgress) return <PageLoader />;
 
 	const onTourItemClick = () => {
 		toggleAutoScrollTimeEl(true);
@@ -325,7 +335,7 @@ const SelectScreen = ({
 	const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 	const { validity } = product;
 	let isMultiTourSingleAvailability = false;
-	if (selectedDate && selectedTime) {
+	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);
 		isMultiTourSingleAvailability =
 			!hasSingleTour &&
@@ -335,10 +345,10 @@ const SelectScreen = ({
 	}
 
 	const setDefaultTour = () => {
-		const { inventoryList, tourMap } = pricing;
+		const { availabilities, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
-		if (inventoryList.length > 0) {
-			const { tourId } = inventoryList?.[0];
+		if (availabilities.length > 0) {
+			const { tourId } = availabilities?.[0];
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = Number(tour?.variantId);
 			setBookingVariant({ id, variantId, defaultSelection: true });
@@ -450,7 +460,7 @@ const SelectScreen = ({
 					<Conditional if={validity}>
 						<ValidityStrip validity={validity} isSelectScreen />
 					</Conditional>
-					<DateListWrapper pricing={pricing} id={id} />
+					<DateListWrapper inventoryData={inventoryData} id={id} />
 				</Section>
 
 				<Conditional
@@ -506,6 +516,10 @@ const SelectScreen = ({
 							}
 						/>
 					</Section>
+				</Conditional>
+
+				<Conditional if={isPriceFetchInProgress}>
+					<PageLoader shouldOverlay />
 				</Conditional>
 
 				<Conditional
@@ -584,6 +598,7 @@ SelectScreen.propTypes = {
 	id: PropTypes.string,
 	product: PropTypes.object,
 	pricing: PropTypes.object,
+	inventoryData: PropTypes.object,
 	booking: PropTypes.object,
 	setTime: PropTypes.func.isRequired,
 	isDiscountedFutureProduct: PropTypes.bool,
@@ -592,18 +607,22 @@ SelectScreen.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	const pricing = getPricing(state, id);
+	const inventoryData = getCalendarInventories(state, id);
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
 	const tourId = getSelectedTourId(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 
 	return {
 		id,
 		pricing,
+		inventoryData,
 		product,
 		booking,
 		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		tourId,
 		languageCode: getCurrentLanguageCode(state),
+		isPriceFetchInProgress,
 	};
 };
 

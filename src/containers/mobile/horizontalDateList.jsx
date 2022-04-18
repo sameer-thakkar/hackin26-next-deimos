@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { getBooking, getCalendarInventories } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import DateButton from 'Components/common/dateButton';
 import { setBookingDate } from 'Actions/booking';
@@ -39,7 +39,7 @@ class HorizontalDateList extends React.Component {
 
 	static propTypes = {
 		id: PropTypes.string,
-		pricing: PropTypes.object,
+		inventoryData: PropTypes.object,
 		selectedDate: PropTypes.string,
 		onDateChange: PropTypes.func,
 		onClickMoreDates: PropTypes.func,
@@ -55,7 +55,7 @@ class HorizontalDateList extends React.Component {
 	constructor(props) {
 		super(props);
 		const {
-			pricing,
+			inventoryData,
 			selectedDate,
 			onClickMoreDates,
 			location,
@@ -69,7 +69,7 @@ class HorizontalDateList extends React.Component {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = pricing;
+		const { inventoryMap } = inventoryData;
 		const firstDateToDisplay = this.computeInitialDateToDisplay(
 			this.datesToDisplay,
 		);
@@ -138,7 +138,7 @@ class HorizontalDateList extends React.Component {
 		if (!invList) {
 			return;
 		}
-		onDateChange({ id, date: selectedDateKey });
+		onDateChange({ id, date: selectedDateKey, defaultSelection });
 	};
 
 	onClickMoreDates = () => {
@@ -150,11 +150,11 @@ class HorizontalDateList extends React.Component {
 	};
 
 	getDateBlocks = () => {
-		const { pricing, selectedDate } = this.props;
+		const { inventoryData, selectedDate } = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay;
 		datesToDisplay.forEach((dateStr, i) => {
-			const { inventoryMap } = pricing;
+			const { inventoryMap } = inventoryData;
 			const invList = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
@@ -226,7 +226,7 @@ class HorizontalDateList extends React.Component {
 
 	showCalendarPopUp = dates => {
 		const {
-			pricing: { inventoryMap },
+			inventoryData: { inventoryMap },
 		} = this.props;
 		const availabilityForDates = [];
 		dates.forEach(date => {
@@ -250,8 +250,8 @@ class HorizontalDateList extends React.Component {
 
 	/* Show more dates button if any available date not in list*/
 	shouldShowMoreDatesButton = () => {
-		const { pricing } = this.props;
-		const { sortedInventoryDates, inventoryMap } = pricing;
+		const { inventoryData } = this.props;
+		const { sortedInventoryDates, inventoryMap } = inventoryData;
 		if (!this.datesToDisplay || !inventoryMap) {
 			return false;
 		}
@@ -263,7 +263,7 @@ class HorizontalDateList extends React.Component {
 
 	computeIsDateSoldOutMap() {
 		const {
-			pricing: { inventoryMap },
+			inventoryData: { inventoryMap },
 		} = this.props;
 		return Object.keys(inventoryMap).map(date => [
 			date,
@@ -275,13 +275,14 @@ class HorizontalDateList extends React.Component {
 
 	computeInitialDateToDisplay = datesToDisplay => {
 		const {
+			inventoryData,
 			id,
 			pricing,
 			selectedDate,
 			onClickMoreDates,
 			location,
 		} = this.props;
-		const { sortedInventoryDates, inventoryMap } = pricing;
+		const { sortedInventoryDates, inventoryMap } = inventoryData;
 		const dateFromUrl = getDateFromUrl(location);
 		const firstAvailDate = sortedInventoryDates.find(
 			date =>
@@ -318,8 +319,8 @@ class HorizontalDateList extends React.Component {
 			return null;
 		}
 		// Else first date within selected date - 2 days is the start date.
-		const { pricing } = this.props;
-		const { sortedInventoryDates } = pricing;
+		const { inventoryData } = this.props;
+		const { sortedInventoryDates } = inventoryData;
 		const toStartDate = moment(selectedDate).subtract(2, 'days');
 		if (toStartDate.isAfter(moment(sortedInventoryDates[0]))) {
 			return HorizontalDateList.getDateStrFromMomentDate(toStartDate);
@@ -342,8 +343,8 @@ class HorizontalDateList extends React.Component {
 	};
 
 	render() {
-		const { pricing } = this.props;
-		if (!pricing) return <span>No pricing</span>;
+		const { inventoryData } = this.props;
+		if (!inventoryData) return <span>No pricing</span>;
 		return (
 			<div
 				className='date-list-wrapper'
@@ -368,7 +369,7 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	return {
 		id,
-		pricing: getPricing(state, id),
+		inventoryData: getCalendarInventories(state, id),
 		selectedDate: getBooking(state, id)?.selectedDate,
 		location,
 	};

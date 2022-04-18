@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import {
+	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
 	DISNEY_SHOWS_PRODUCT_IDS,
 } from 'Constants/constants';
@@ -647,7 +648,11 @@ class BookingSummarySeatmapCardElements extends React.Component {
 		const tourInformation = getToursInformation
 			? getToursInformation.find(item => item?.tourId === selectedTourId)
 			: null;
-		const { availability, remaining } = tourInformation;
+		const { availability, paxAvailability } = tourInformation;
+		const remaining = paxAvailability?.reduce(
+			(accSum, paxGroup) => paxGroup?.remaining + accSum,
+			0,
+		);
 		const ticketDescription = this.getTicketDescription();
 		const selectedTourCancellationPolicy = cancellationPolicy?.[
 			`${selectedTourId}`
@@ -664,7 +669,9 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			reviewCount > 20 ||
 			cancellationPolicyString ||
 			!(extraChargesList?.length > 0) ||
-			(availability === 'LIMITED' && remaining < 10 && remaining > 0);
+			(availability === AVAILABILITY_TYPE.LIMITED &&
+				remaining < 10 &&
+				remaining > 0);
 
 		const dateEditRoute = getBookingFlowRoute({
 			lang,

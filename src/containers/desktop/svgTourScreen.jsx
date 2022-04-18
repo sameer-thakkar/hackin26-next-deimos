@@ -6,7 +6,13 @@ import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getHost,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
@@ -24,6 +30,7 @@ import { trackPageView } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import PageLoader from 'Components/common/pageLoader';
 
 const SvgTourScrennWrapper = styled.div`
 	.instructions-banner {
@@ -104,9 +111,11 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, product } = this.props;
+		const { id, isPriceFetchInProgress, product } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+
+		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
 			<SvgTourScrennWrapper
@@ -159,6 +168,10 @@ const mapStateToProps = (state, ownProps) => ({
 	pricing: getPricing(state, ownProps.router.query.id),
 	product: getProduct(state, ownProps.router.query.id),
 	booking: getBooking(state, ownProps.router.query.id),
+	isPriceFetchInProgress: getPriceFetchingStatus(
+		state,
+		ownProps.router.query.id,
+	),
 	host: getHost(state),
 });
 

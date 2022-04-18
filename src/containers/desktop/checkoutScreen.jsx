@@ -13,6 +13,7 @@ import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/commo
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import {
+	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -114,17 +115,24 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { billableCurrency, maxNumber } = this.getProcessedData();
+		const {
+			billableCurrency,
+			paxValidation,
+			paxAvailability,
+			tour,
+		} = this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
 			finalPrice,
-			maxNumber,
+			paxValidation,
+			paxAvailability,
 			paymentMethod,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
+			tour,
 		});
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		this.sendBookButtonClickedEvent({
@@ -326,15 +334,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			scheduleInfo,
 			pricePayable,
 			profileType,
-			minNumber,
-			maxNumber,
-			originalProfilePersons,
-			originalProfileGroups,
 			cashbackAmount,
 			cashbackAmountAsString,
 			productTags,
 			isSelfCreditProduct,
 			isGiftCreditProduct,
+			paxValidation,
+			paxAvailability,
+			tour,
 			paxSelectionGuide,
 		} = this.getProcessedData();
 		const { flowType } = this.props;
@@ -361,19 +368,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		const personSelectionProps = {
 			finalProfilePersons,
+			paxValidation,
+			paxAvailability,
 			selectionMap,
-			minNumber,
-			maxNumber,
 			currency,
-			originalProfilePersons,
+			tour,
 		};
 		const groupSelectionProps = {
 			finalProfileGroups,
-			originalProfileGroups,
-			minNumber,
-			maxNumber,
+			paxValidation,
+			paxAvailability,
 			groupSize,
 			currency,
+			tour,
 		};
 
 		return {
@@ -443,13 +450,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderSeatsInfo = () => {
 		const { booking, pricing } = this.props;
-		const { remaining, availability } = getSelectedInventory(
-			pricing,
-			booking,
+		const inventory = getSelectedInventory(pricing, booking);
+		const { paxAvailability } = inventory;
+		const { availability } = paxAvailability?.[0] || {};
+		const remaining = paxAvailability?.reduce(
+			(accSum, paxGroup) => paxGroup?.remaining + accSum,
+			0,
 		);
+
 		let remainingText = null;
 
-		if (availability !== 'LIMITED') return null;
+		if (availability !== AVAILABILITY_TYPE.LIMITED) return null;
 
 		if (remaining > 20) {
 			remainingText = strings.CVRB.SELL_OUT_SOON;
