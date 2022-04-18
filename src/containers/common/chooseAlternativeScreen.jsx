@@ -1,4 +1,5 @@
 import React from 'react';
+import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
@@ -15,7 +16,10 @@ import { confirmAlternateSlot, fetchItineraryDetails } from 'Thunks/itinerary';
 import PageLoader from 'Components/common/pageLoader';
 import DesktopTimeList from 'Containers/desktop/timeList';
 import MobileTimeList from 'Containers/mobile/timeList';
-import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
+import {
+	doesTourHaveSingleTimeSlot,
+	getDateWeekRange,
+} from 'Utils/pricingUtils';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
@@ -30,9 +34,12 @@ import fonts from 'Static/typography/fonts';
 import {
 	bookingFlowPush,
 	getFirstAvailableTimeInTourDate,
+	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
+import { fetchPricingForRange } from 'Thunks/pricing';
+import { getTourSelectionState } from 'Utils/bookingUtils';
 
 const PageWrapper = styled.div`
 	display: grid;
@@ -133,6 +140,7 @@ const ChooseAlternativePage = ({
 	const { lang, piid, bookingId, token } = params;
 	const [isPageReady, togglePageState] = React.useState(false);
 	const [slotConfirmed, toggleConfirmationState] = React.useState(false);
+	const dispatch = useDispatch();
 
 	React.useEffect(() => {
 		fetchItineraryDetails({
@@ -162,6 +170,54 @@ const ChooseAlternativePage = ({
 			}),
 		[piid],
 	);
+
+	React.useEffect(() => {
+		if (!pricing || !booking) return;
+
+		const {
+			inventoryMapByDate,
+			tourIds,
+			inventoryMapByTourDate,
+			sortedInventoryDates,
+		} = pricing || {};
+		let { selectedDate, selectedVariantId: variantId } = booking || {};
+		let isInventoryDataAvailable = inventoryMapByDate?.[selectedDate];
+		const isCombo = isComboVariant(pricing, variantId);
+
+		if (isCombo) {
+			tourIds.forEach(tourId => {
+				const selectionState = getTourSelectionState(booking, tourId);
+				const { selectedTourDate } = selectionState || {};
+
+				// early return, date Selection for next tour in combo hasnt happened yet.
+				if (!selectedTourDate) return;
+
+				const isInventoryAvailable =
+					inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
+
+				if (!isInventoryAvailable) {
+					isInventoryDataAvailable = false;
+					selectedDate = selectedTourDate;
+				}
+			});
+		}
+
+		if (selectedDate && !isInventoryDataAvailable) {
+			const dateRange = getDateWeekRange({
+				selectedDate,
+				sortedInventoryDates,
+			});
+			dispatch(
+				fetchPricingForRange({
+					productId: id,
+					variantId,
+					lang: lang,
+					selectedDate,
+					...dateRange,
+				}),
+			);
+		}
+	}, [booking, pricing]);
 
 	React.useEffect(() => {
 		if (isPageReady && bookingId && booking) {
