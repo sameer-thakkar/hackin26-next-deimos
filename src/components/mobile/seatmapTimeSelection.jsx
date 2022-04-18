@@ -145,9 +145,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			});
 			onVariantChange({ id, variantId }, false);
 		}
-		const experimentName = 'SEATS_SELECTION_VALIDATION';
-		this.triggerSeatsValidation =
-			getABTestingVariant(experimentName, cookies) === 'SHOW';
 		const elem = this.selfRef.current;
 		if (!isServer()) {
 			const observer = new MutationObserver(
@@ -217,8 +214,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 		if (
 			selectedSeatsValidationDetails !==
-				prevProps.selectedSeatsValidationDetails &&
-			this.triggerSeatsValidation
+			prevProps.selectedSeatsValidationDetails
 		) {
 			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
 				this.setState(
@@ -336,30 +332,24 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			currentSelectedSeats &&
 			currentSelectedSeats.length > 0
 		) {
-			if (this.triggerSeatsValidation) {
-				this.setState(
-					{
-						nextButtonClicked: true,
-						toastMessageShown: false,
-					},
-					() => {
-						onFetchSelectedSeatsValidationDetails({
-							id,
-							venueId,
-							tourId: selectedTourId,
-							inventoryDate: selectedDate,
-							inventoryTime: selectedTime,
-							bookableIds: currentSelectedSeats.map(
-								bookable => bookable.id,
-							),
-						});
-					},
-				);
-			} else {
-				onSeatMapChange({
-					seatMapInfo: currentSelectedSeats,
-				});
-			}
+			this.setState(
+				{
+					nextButtonClicked: true,
+					toastMessageShown: false,
+				},
+				() => {
+					onFetchSelectedSeatsValidationDetails({
+						id,
+						venueId,
+						tourId: selectedTourId,
+						inventoryDate: selectedDate,
+						inventoryTime: selectedTime,
+						bookableIds: currentSelectedSeats.map(
+							bookable => bookable.id,
+						),
+					});
+				},
+			);
 		}
 	};
 

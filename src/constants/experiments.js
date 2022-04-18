@@ -1,8 +1,6 @@
 import Experiment from 'Utils/experiments/experiment';
 
 export const VARIANTS = {
-	HIDE_SEATS_SELECTION_VALIDATION: 'HIDE',
-	SHOW_SEATS_SELECTION_VALIDATION: 'SHOW',
 	NEGLECT_USER_RECORDING_SCRIPT: 'NEGLECT',
 	LOAD_USER_RECORDING_SCRIPT: 'LOAD',
 	HIDE_AUDIO_GUIDE: 'HIDE',
@@ -17,14 +15,6 @@ export const EXPERIMENT_NAMES = {
 };
 
 export const EXPERIMENTS = {
-	SEATS_SELECTION_VALIDATION: new Experiment(
-		'Selected Seats Validation',
-		[
-			VARIANTS.HIDE_SEATS_SELECTION_VALIDATION,
-			VARIANTS.SHOW_SEATS_SELECTION_VALIDATION,
-		],
-		[50, 50],
-	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
 		[
