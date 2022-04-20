@@ -131,7 +131,7 @@ const TourWrapper = ({
 		selectedTimeFromCard,
 		defaultSelection,
 	) => {
-		const { lang } = params;
+		const { lang, couponCode } = params;
 		onTourClick(id, pricing, tourId, defaultSelection);
 		onVariantChange({ id, variantId, defaultSelection });
 		if (parentOnTourItemClick) parentOnTourItemClick();
@@ -162,6 +162,7 @@ const TourWrapper = ({
 				date: selectedDateFromCard,
 				tourId,
 				variantId,
+				couponCode,
 			});
 		}
 	};

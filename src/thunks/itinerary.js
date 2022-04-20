@@ -137,7 +137,9 @@ const hydrateNonComboApplicationState = ({
 	return Promise.all([
 		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
 		dispatch(fetchCities()),
-		dispatch(fetchCalendarInventories({ id, currency: clientCurrencyCode })),
+		dispatch(
+			fetchCalendarInventories({ id, currency: clientCurrencyCode }),
+		),
 	])
 		.then(() => {
 			// Fetching Price Separately since its dependent on Product.
@@ -253,7 +255,9 @@ const hydrateComboApplicationState = ({
 				variantId: selectedVariantId,
 			}),
 		),
-		dispatch(fetchCalendarInventories({ id, currency: clientCurrencyCode })),
+		dispatch(
+			fetchCalendarInventories({ id, currency: clientCurrencyCode }),
+		),
 		dispatch(fetchCities()),
 	])
 		.then(() => {

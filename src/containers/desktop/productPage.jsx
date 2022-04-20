@@ -51,10 +51,7 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import {
-	getVariantFromUrl,
-	removePageQuery,
-} from 'Utils/urlUtils';
+import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 
 /* Constants */
@@ -315,8 +312,6 @@ class ProductPageElements extends ProductPageBase {
 			</>
 		);
 	};
-
-
 
 	getSidebarSection = product => {
 		return !isMultiVariantComboProduct(product) ? (

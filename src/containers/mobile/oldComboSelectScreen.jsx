@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import {
@@ -21,6 +22,10 @@ import {
 	COMBO_SUBSTEP,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const ComboSelectScreenWrapper = styled.div`
 	.instructions-banner {
@@ -43,6 +48,8 @@ const ComboSelectScreen = ({
 	const [currentSubstep, jumpToSubstep] = React.useState(
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
 	);
+	const { couponCode } = Router.query;
+	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
 	const [dummyBreakUpData, setDummyBreakUpData] = React.useState(null);
 
 	useEffect(() => {
@@ -77,6 +84,10 @@ const ComboSelectScreen = ({
 		setDummyBreakUpData(metadata);
 	};
 
+	const closePromoBanner = () => {
+		setShowPromoBanner(false);
+	};
+
 	useEffect(() => {
 		if (!dummyBreakUpData) {
 			getDummyBreakupData();
@@ -105,6 +116,13 @@ const ComboSelectScreen = ({
 
 	return (
 		<ComboSelectScreenWrapper>
+			<Conditional if={showPromoBanner}>
+				<PromoBanner
+					bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+					isComboSelectScreen={true}
+					onClickCloseBanner={closePromoBanner}
+				/>
+			</Conditional>
 			{currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
 				hasBookPageInstructions && (
 					<BookPageBanner markdown={bookPageInstructions} />

@@ -159,7 +159,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { paxValidation, paxAvailability, tour } = this.getProcessedData();
+		const {
+			paxValidation,
+			paxAvailability,
+			tour,
+		} = this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,

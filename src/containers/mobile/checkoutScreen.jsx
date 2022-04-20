@@ -15,6 +15,8 @@ import {
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import PlatformUtils from 'Utils/platformUtils';
+import { getBreakupObject } from 'Utils/breakupUtils';
+import { getIsApplied } from 'Utils/promoUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -29,6 +31,7 @@ function propsGetterWrapper(WrappedComponent) {
 			product: PropTypes.object,
 			location: PropTypes.object,
 		};
+		state = { autoApplied: false };
 
 		componentDidMount() {
 			const { id, pricing, onFetchPricing } = this.props;
@@ -66,9 +69,10 @@ function propsGetterWrapper(WrappedComponent) {
 		};
 
 		componentDidUpdate(prevProps) {
-			const { booking, instantCheckout } = this.props;
+			const { booking, instantCheckout, router } = this.props;
 			const { booking: prevBooking } = prevProps;
 			const { stage, bookingResponse } = booking;
+			const { couponCode } = router.query;
 			const bookingStatus = this.getBookingStatus(booking);
 			const prevBookingStatus = this.getBookingStatus(prevBooking);
 			const hasBookingStatusChanged = prevBookingStatus !== bookingStatus;
@@ -87,6 +91,24 @@ function propsGetterWrapper(WrappedComponent) {
 					key: secureId,
 					trackConversion: true,
 					instantCheckout,
+					couponCode,
+				});
+			}
+
+			const { onSetPromoCode, onPromoCodeApply } = this.props;
+			const { id } = booking;
+			const breakup = getBreakupObject(booking);
+			const isApplied = getIsApplied(booking);
+
+			if (
+				couponCode &&
+				!this.state.autoApplied &&
+				breakup &&
+				!isApplied
+			) {
+				this.setState({ autoApplied: true }, () => {
+					onSetPromoCode(couponCode);
+					onPromoCodeApply({ id, booking });
 				});
 			}
 		}

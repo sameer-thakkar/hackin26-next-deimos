@@ -11,6 +11,8 @@ import {
 import PropTypes from 'prop-types';
 import PageLoader from 'Components/common/pageLoader';
 import CheckoutScreen from './checkoutScreen';
+import { getBreakupObject } from 'Utils/breakupUtils';
+import { getIsApplied } from 'Utils/promoUtils';
 
 class CheckoutWrapper extends React.Component {
 	static propTypes = {
@@ -34,6 +36,7 @@ class CheckoutWrapper extends React.Component {
 		onUserDetailsChange: PropTypes.func,
 		onPromoCodeInputChange: PropTypes.func,
 		onPromoCodeApply: PropTypes.func,
+		onSetPromoCode: PropTypes.func,
 		onUserNameComplete: PropTypes.func,
 		onCardHolderNameChange: PropTypes.func,
 		onCardNumberChange: PropTypes.func,
@@ -47,13 +50,31 @@ class CheckoutWrapper extends React.Component {
 		paymentGateway: PropTypes.string,
 		onAddressChange: PropTypes.func.isRequired,
 	};
+	state = { autoApplied: false };
 
 	componentDidMount() {
 		this.triggerStageChange();
 	}
 
-	componentDidUpdate() {
+	componentDidUpdate(prevProps) {
 		this.triggerStageChange();
+		const {
+			booking,
+			onSetPromoCode,
+			onPromoCodeApply,
+			router,
+		} = this.props;
+		const { id } = booking;
+		const breakup = getBreakupObject(booking);
+		const { couponCode } = router.query;
+		const isApplied = getIsApplied(booking);
+
+		if (couponCode && !this.state.autoApplied && breakup && !isApplied) {
+			this.setState({ autoApplied: true }, () => {
+				onSetPromoCode(couponCode);
+				onPromoCodeApply({ id, booking });
+			});
+		}
 	}
 
 	onStageChange = () => {
@@ -84,7 +105,7 @@ class CheckoutWrapper extends React.Component {
 			product,
 			booking,
 			router: {
-				query: { lang },
+				query: { lang, couponCode },
 			},
 		} = this.props;
 		const { id } = product;
@@ -98,6 +119,7 @@ class CheckoutWrapper extends React.Component {
 				key: secureId,
 				trackConversion: true,
 				instantCheckout,
+				couponCode,
 			});
 		}
 	};

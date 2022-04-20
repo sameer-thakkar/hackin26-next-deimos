@@ -143,7 +143,7 @@ class selectPaxScreen extends React.PureComponent {
 	onPaxSelectionClose = () => {
 		const {
 			id,
-			params: { lang },
+			params: { lang, couponCode },
 			onPaxSelectionClose,
 			selectedDate,
 			booking: { instantCheckout },
@@ -158,6 +158,7 @@ class selectPaxScreen extends React.PureComponent {
 			lang,
 			stage,
 			date: selectedDate,
+			couponCode,
 		});
 	};
 
@@ -201,7 +202,7 @@ class selectPaxScreen extends React.PureComponent {
 		const {
 			id,
 			profileType,
-			params: { lang },
+			params: { lang, couponCode },
 			selectedDate,
 			selectedTourId,
 			selectedVariantId,
@@ -230,6 +231,7 @@ class selectPaxScreen extends React.PureComponent {
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
+			couponCode,
 		});
 		const nextUrl = getBookingFlowUrl({
 			id,
@@ -241,6 +243,7 @@ class selectPaxScreen extends React.PureComponent {
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
+			couponCode,
 		});
 		if (!selectedDate || !selectedTime) {
 			return null;

@@ -1,5 +1,6 @@
 import React from 'react';
 import Router, { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
@@ -52,6 +53,8 @@ import Conditional from 'Components/common/conditional';
 import { EN } from 'Static/labels/english';
 import { getBookPageInstructions } from 'Utils/productUtils';
 
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
 const ComboSelectScreenWrapper = styled.div``;
 
 const PageWrapper = styled.div`
@@ -88,8 +91,15 @@ const TotalPayable = styled.div`
 	margin-bottom: 4.8rem;
 `;
 
-const ComboSelectScreen = ({ pricing, product, booking }) => {
+const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
+	const { couponCode } = router.query;
+
+	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	const closePromoBanner = () => {
+		setShowPromoBanner(false);
+	};
+
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
@@ -245,9 +255,19 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 					{hasBookPageInstructions && (
 						<BookPageBanner markdown={bookPageInstructions} />
 					)}
+
 					<TourSelections
 						hasBookPageInstructions={hasBookPageInstructions}
 					>
+						<Conditional if={showPromoBanner}>
+							<PromoBanner
+								bannerNotification={
+									strings.CPCD_PROMO_CODE_APPLIED
+								}
+								isComboSelectScreen={true}
+								onClickCloseBanner={closePromoBanner}
+							/>
+						</Conditional>
 						{tourLevelSelections}
 						<Conditional if={totalPayable}>
 							<TotalPayable>

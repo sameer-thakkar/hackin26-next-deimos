@@ -96,7 +96,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 		}
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { paxAvailability, paxValidation, tour } = this.getProcessedData();
+		const {
+			paxAvailability,
+			paxValidation,
+			tour,
+		} = this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -107,7 +111,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			isCombo: this.isCombo,
 			paxAvailability,
 			paxValidation,
-			tour
+			tour,
 		});
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
@@ -218,7 +222,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { billableCurrency, paxAvailability, paxValidation, tour } = this.getProcessedData();
+		const {
+			billableCurrency,
+			paxAvailability,
+			paxValidation,
+			tour,
+		} = this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -230,7 +239,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			isCombo: this.isCombo,
 			paxAvailability,
 			paxValidation,
-			tour
+			tour,
 		});
 		if (bookingDataValidity.isValid) {
 			this.sendBookButtonClickedEvent({

@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { TextBlock } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import {
 	getBooking,
 	getPriceFetchingStatus,
@@ -47,6 +48,8 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TourWrapperSection from 'Containers/common/tourWrapper';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const SelectScreenWrapper = styled.div`
 	display: flex;
@@ -107,11 +110,13 @@ class SelectScreen extends React.Component {
 		calendarComp: null,
 		showLoader: false,
 		isNextAvailableDateClick: false,
+		showPromoBanner: false,
 	};
 
 	componentDidMount() {
 		const { pricing, product, router } = this.props;
-
+		const { couponCode } = router.query;
+		if (couponCode) this.setState({ showPromoBanner: true });
 		const { listingPrice } = product;
 		if (!listingPrice) return;
 
@@ -186,7 +191,9 @@ class SelectScreen extends React.Component {
 			isNextAvailableDateClick: val,
 		});
 	};
-
+	closePromoBanner = () => {
+		this.setState({ showPromoBanner: false });
+	};
 	setDefaultTour = () => {
 		const { id, pricing, setBookingTour, setBookingVariant } = this.props;
 		const { availabilities, tourMap } = pricing;
@@ -220,7 +227,7 @@ class SelectScreen extends React.Component {
 			selectedTime,
 			selectedTourId,
 			selectedVariantId,
-			params: { lang },
+			params: { lang, couponCode },
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
@@ -232,6 +239,7 @@ class SelectScreen extends React.Component {
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
+			couponCode,
 		});
 		const nextUrl = getBookingFlowUrl({
 			id,
@@ -242,6 +250,7 @@ class SelectScreen extends React.Component {
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
+			couponCode,
 		});
 
 		return (
@@ -281,6 +290,7 @@ class SelectScreen extends React.Component {
 			showLoader,
 			isNextAvailableDateClick,
 		} = this.state;
+
 		const {
 			id,
 			children,
@@ -306,6 +316,12 @@ class SelectScreen extends React.Component {
 				hasBookPageInstructions={hasBookPageInstructions}
 				className='select-screen-page-wrapper m-b-50'
 			>
+				<Conditional if={this.state.showPromoBanner}>
+					<PromoBanner
+						bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+						onClickCloseBanner={this.closePromoBanner}
+					/>
+				</Conditional>
 				{hasBookPageInstructions && (
 					<BookPageBanner markdown={bookPageInstructions} />
 				)}

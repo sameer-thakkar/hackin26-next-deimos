@@ -12,10 +12,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
 
-const StyledBanner = styled.div`
+const StyledBanner = styled.div<{ showPromoBanner: boolean }>`
 	width: 100%;
 	max-width: 120rem;
-	margin: 3.2rem auto 0;
+	margin: ${({ showPromoBanner }) =>
+		!showPromoBanner ? '3.2rem auto 0' : 'unset'};
 
 	.markdown-container {
 		background: ${colors.PALE_YELLOW};
@@ -67,9 +68,16 @@ const StyledBanner = styled.div`
 	}
 `;
 
-const BookPageBanner = ({ markdown, showHeading = true }) => {
+const BookPageBanner = ({
+	markdown,
+	showHeading = true,
+	showPromoBanner = false,
+}) => {
 	return (
-		<StyledBanner className='instructions-banner'>
+		<StyledBanner
+			showPromoBanner={showPromoBanner}
+			className='instructions-banner'
+		>
 			<div className='markdown-container'>
 				{showHeading && (
 					<LSpan className='banner-heading'>

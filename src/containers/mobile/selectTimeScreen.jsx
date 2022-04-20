@@ -81,7 +81,7 @@ class SelectTimeScreen extends React.PureComponent {
 	onTimeListClose = () => {
 		const {
 			id,
-			params: { lang },
+			params: { lang, couponCode },
 			onTimeListClose,
 			selectedDate,
 		} = this.props;
@@ -92,6 +92,7 @@ class SelectTimeScreen extends React.PureComponent {
 			lang,
 			stage,
 			date: selectedDate,
+			couponCode,
 		});
 	};
 
@@ -103,7 +104,7 @@ class SelectTimeScreen extends React.PureComponent {
 			selectedTourId,
 			selectedVariantId,
 			timeSlots,
-			params: { lang },
+			params: { lang, couponCode },
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
@@ -115,6 +116,7 @@ class SelectTimeScreen extends React.PureComponent {
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
+			couponCode,
 		});
 		const nextUrl = getBookingFlowUrl({
 			id,
@@ -125,6 +127,7 @@ class SelectTimeScreen extends React.PureComponent {
 			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
+			couponCode,
 		});
 		return (
 			<div className='p-lr-20 p-b-20'>

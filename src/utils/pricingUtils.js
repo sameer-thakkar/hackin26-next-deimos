@@ -431,9 +431,9 @@ export const getPriceStoreStatus = state => {
 };
 
 export const getPriceFetchingStatusForDate = ({ status, date, productId }) => {
-	const dateRangeEntries = Object.entries(status?.isFetching ?? {}).filter(
-		([key]) => key?.includes(`${productId}${PRICE_RANGE_DELIMETER}`),
-	);
+	const dateRangeEntries = Object.entries(
+		status?.isFetching ?? {},
+	).filter(([key]) => key?.includes(`${productId}${PRICE_RANGE_DELIMETER}`));
 	let fetchStatus = PRICE_FETCH_STATUS.NOT_FETCHED;
 
 	dateRangeEntries?.forEach(([key, isFetching]) => {
@@ -474,7 +474,8 @@ export const getMinMaxPaxForPaxType = ({
 	const selectionTuples = Object.entries(selectionMap);
 	const currentTotalPaxSelection = selectionTuples.reduce(
 		(accumulatedSum, [selectionPaxType, paxCount]) =>
-			accumulatedSum + (selectionPaxType !== currentPaxType ? paxCount : 0),  // Doesnt Include currentPaxType in the sum. 
+			accumulatedSum +
+			(selectionPaxType !== currentPaxType ? paxCount : 0), // Doesnt Include currentPaxType in the sum.
 		0,
 	);
 
@@ -488,7 +489,7 @@ export const getMinMaxPaxForPaxType = ({
 		// Different Sum, since each paxAvailability group can have its own remaining value.
 		const currentGroupedSelectionSum = selectionTuples.reduce(
 			(accumulatedSum, [selectionPaxType, paxCount]) =>
-				selectionPaxType !== currentPaxType &&  // Doesnt Include currentPaxType in the sum.
+				selectionPaxType !== currentPaxType && // Doesnt Include currentPaxType in the sum.
 				paxTypes?.includes(selectionPaxType)
 					? accumulatedSum + paxCount
 					: accumulatedSum,

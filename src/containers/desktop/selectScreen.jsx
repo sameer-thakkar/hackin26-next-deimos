@@ -3,6 +3,7 @@ import moment from 'moment';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import { animateScroll as reactScroll } from 'react-scroll';
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
@@ -62,6 +63,8 @@ import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
 const PaddingDiv = styled.div`
 	height: ${({ space }) => `${space}rem`};
 `;
@@ -92,8 +95,10 @@ const SelectScreenWrapper = styled.div`
 	display: grid;
 	grid-row-gap: 6rem;
 	max-width: 120rem;
-	margin: ${({ hasBookPageInstructions }) =>
-		hasBookPageInstructions ? '0 auto 3.2rem' : '3.2rem auto'};
+	margin: ${({ hasBookPageInstructions, showPromoBanner }) =>
+		hasBookPageInstructions || showPromoBanner
+			? '0 auto 3.2rem'
+			: '3.2rem auto'};
 
 	.instructions-banner {
 		margin-bottom: 0.8rem;
@@ -207,12 +212,16 @@ const SelectScreen = ({
 		selectedTourId,
 		selectedVariantId,
 	} = booking;
+	const { couponCode } = router.query;
+
 	const [isExitIntentPopupOpen, toggleExitIntentPopup] = React.useState(
 		false,
 	);
 	const [showDateChangeBanner, toggleDateChangeBanner] = React.useState(
 		false,
 	);
+	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+
 	const [
 		highlightTimeSelection,
 		toggleHighlightTimeSelection,
@@ -326,6 +335,10 @@ const SelectScreen = ({
 		toggleAutoScrollTimeEl(true);
 	};
 
+	const closePromoBanner = () => {
+		setShowPromoBanner(false);
+	};
+
 	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryStructure, tourMap, tours } = pricing;
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
@@ -423,6 +436,7 @@ const SelectScreen = ({
 			time: selectedTime,
 			tourId,
 			variantId,
+			couponCode,
 		});
 	};
 
@@ -433,7 +447,6 @@ const SelectScreen = ({
 	const closeDateChangeBanner = () => {
 		toggleDateChangeBanner(false);
 	};
-
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 
@@ -442,10 +455,20 @@ const SelectScreen = ({
 			<BookingFlowHeader />
 			<SelectScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
+				showPromoBanner={showPromoBanner}
 			>
+				<Conditional if={showPromoBanner}>
+					<PromoBanner
+						bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+						onClickCloseBanner={closePromoBanner}
+					/>
+				</Conditional>
 				<Section>
 					{hasBookPageInstructions && (
-						<BookPageBanner markdown={bookPageInstructions} />
+						<BookPageBanner
+							markdown={bookPageInstructions}
+							showPromoBanner={showPromoBanner}
+						/>
 					)}
 					<TextBlock
 						as='div'
@@ -612,7 +635,7 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const tourId = getSelectedTourId(state, id);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
-
+	const { couponCode } = ownProps.router.query;
 	return {
 		id,
 		pricing,
@@ -623,6 +646,7 @@ const mapStateToProps = (state, ownProps) => {
 		tourId,
 		languageCode: getCurrentLanguageCode(state),
 		isPriceFetchInProgress,
+		promoCode: couponCode,
 	};
 };
 
