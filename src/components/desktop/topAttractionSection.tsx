@@ -60,38 +60,43 @@ const TopAttractionSection = ({
 	collectionIds,
 	currentCollectionId,
 }) => {
+	const updatedCollectionIds = collectionIds.filter(
+		collectionId => collectionId !== currentCollectionId,
+	);
 	return (
-		<TopAttractionSectionWrapper>
-			<SectionContainer>
-				<FeedSectionHeader
-					title={
-						isGlobalHomePage
-							? strings.TOP_ATTRACTION.GLOBAL
-							: strings.formatString(
-									strings.TOP_ATTRACTION.CITY,
-									cityName,
-							  )
-					}
-					headingType={'h2'}
-					newDesignSystem
-				>
-					<Conditional
-						if={!isGlobalHomePage && collectionIds.length > 6}
+		<Conditional if={updatedCollectionIds.length > 0}>
+			<TopAttractionSectionWrapper>
+				<SectionContainer>
+					<FeedSectionHeader
+						title={
+							isGlobalHomePage
+								? strings.TOP_ATTRACTION.GLOBAL
+								: strings.formatString(
+										strings.TOP_ATTRACTION.CITY,
+										cityName,
+								  )
+						}
+						headingType={'h2'}
+						newDesignSystem
 					>
-						<ViewAllLink
-							href={getAllAttractionsHref({ lang })}
-							to={getAllAttractionsAsPath({ lang, cityCode })}
-							text={strings.CMN_SEE_ALL}
-						/>
-					</Conditional>
-				</FeedSectionHeader>
-				<TopAttractionCarousel
-					lang={lang}
-					cityCode={cityCode}
-					currentCollectionId={currentCollectionId}
-				/>
-			</SectionContainer>
-		</TopAttractionSectionWrapper>
+						<Conditional
+							if={!isGlobalHomePage && collectionIds.length > 6}
+						>
+							<ViewAllLink
+								href={getAllAttractionsHref({ lang })}
+								to={getAllAttractionsAsPath({ lang, cityCode })}
+								text={strings.CMN_SEE_ALL}
+							/>
+						</Conditional>
+					</FeedSectionHeader>
+					<TopAttractionCarousel
+						lang={lang}
+						cityCode={cityCode}
+						currentCollectionId={currentCollectionId}
+					/>
+				</SectionContainer>
+			</TopAttractionSectionWrapper>
+		</Conditional>
 	);
 };
 

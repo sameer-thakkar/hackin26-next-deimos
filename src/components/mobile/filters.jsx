@@ -19,7 +19,6 @@ import Conditional from 'Components/common/conditional';
 import { capitalizeFirstLetter, getArrayFromString } from 'Utils/stringUtils';
 import {
 	getFilters,
-	getQueryObject,
 	getStringifiedQueryFromObject,
 	replacePageQuery,
 } from 'Utils/urlUtils';

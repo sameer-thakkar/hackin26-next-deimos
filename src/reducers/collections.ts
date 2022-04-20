@@ -5,6 +5,8 @@ const initialState: CollectionByIdStoreType = {
 	byId: {},
 	byCardIds: {},
 	byCityCode: {},
+	byCategoryId: {},
+	bySubcategoryId: {},
 	status: {},
 };
 
@@ -61,6 +63,54 @@ export const collectionsStore = (state = initialState, action) => {
 					[collectionId]: {
 						...data,
 					},
+				},
+			};
+		}
+		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CATEGORY_ID: {
+			const { categoryId } = action;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`CategoryId-${categoryId}`]: true,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CATEGORY_ID: {
+			const { categoryId, data } = action;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`CategoryId-${categoryId}`]: false,
+				},
+				byCategoryId: {
+					...state.byCategoryId,
+					[categoryId]: data,
+				},
+			};
+		}
+		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_SUBCATEGORY_ID: {
+			const { subCategoryId } = action;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`SubcategoryId-${subCategoryId}`]: true,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_SUBCATEGORY_ID: {
+			const { subCategoryId, data } = action;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[`SubcategoryId-${subCategoryId}`]: false,
+				},
+				bySubcategoryId: {
+					...state.bySubcategoryId,
+					[subCategoryId]: data,
 				},
 			};
 		}

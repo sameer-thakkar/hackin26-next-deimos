@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import classNames from 'classnames';
@@ -10,7 +10,6 @@ import dynamic from 'next/dynamic';
 /* Components/Containers */
 import withAmp from 'HOC/withAmp';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
-import Filters from 'Components/mobile/filters';
 import FloatingButton from 'Components/common/floatingButton';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -26,6 +25,13 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
+import {
+	CategoriesGridSection,
+	CategoryBlock,
+	HeadingSection,
+} from 'Containers/mobile/categoriesPage';
+import SortOrders from 'Components/mobile/sortOrders';
+import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 
 /* Constants */
 import {
@@ -47,37 +53,41 @@ import {
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getFilters, getUrlWithBase, removePageQuery } from 'Utils/urlUtils';
+import {
+	getFilters,
+	getStringifiedQueryFromObject,
+	getUrlWithBase,
+	removePageQuery,
+	replacePageQuery,
+} from 'Utils/urlUtils';
 import {
 	getCategoriesInfoById,
 	getCity,
+	getCollectionCardIdsByCategoryId,
+	getCollectionCardIdsBySubcategoryId,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { trackPageView } from 'Utils/analytics';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
 	getCategoryUrlAsPath,
 } from 'Utils/collectionsUtils';
+import { getStructuredFilters } from 'Utils/productUtils';
 
 /* Assets */
-import { FilterSliderSvg } from 'Assets/svg/tourListPage';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import { NotfoundSvg } from 'Assets/svg/alert';
 import { CrossSvg } from 'Assets/svg/crossIcon';
+import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Styled Components */
-import {
-	CategoriesGridSection,
-	CategoryBlock,
-	HeadingSection,
-} from 'Containers/mobile/categoriesPage';
 
 const GlobalStyle = createGlobalStyle`
   body {
@@ -102,7 +112,7 @@ const CategoryPageWrapper = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 		}
 
-		.filters-icon {
+		.sort-icon {
 			margin: 0.3em 0 0 0.6em;
 			width: 1.2em;
 			height: 1.2em;
@@ -122,6 +132,16 @@ const CategoryPageWrapper = styled.div`
 	.modal-filters-selection {
 		border-top-left-radius: 1em;
 		border-top-right-radius: 1em;
+		height: auto;
+		position: fixed;
+		bottom: 0;
+		margin-top: 0;
+		padding: 0 0 2rem;
+
+		.sort-orders {
+			padding: 0 2.4rem;
+			margin-top: 1.2rem;
+		}
 	}
 
 	.mobile-list-wrapper {
@@ -148,6 +168,13 @@ const CategoryPageWrapper = styled.div`
 	.product-list-wrapper {
 		margin-bottom: 3.2rem;
 	}
+
+	.top-experiences-heading {
+		margin-left: 2.4rem;
+		color: ${colors.GREY_DS.G2};
+		margin-top: ${({ hasCollections }) => (hasCollections ? 0 : '3.2rem')};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
 `;
 
 const CategoryNameContainer = styled.div`
@@ -173,9 +200,18 @@ const CategoryNameContainer = styled.div`
 	}
 `;
 
+const TopAttractionsWrapper = styled.div`
+	margin-top: 3.2rem;
+
+	.top-attractions-heading {
+		margin: 0 0 2.4rem 2.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
+`;
+
 const ResultsDataAndCityName = styled.div`
 	display: flex;
-	margin: 4.8rem 2.4rem 0;
+	margin: 3.2rem 2.4rem 0;
 	justify-content: space-between;
 	align-items: flex-end;
 	.city-name {
@@ -257,8 +293,9 @@ const CategoryPageElements = props => {
 		categoryDetails,
 		isAmp,
 		prismicLongFormContent,
+		collectionIds,
 	} = props;
-
+	const [filters, setFilters] = React.useState(getFilters(location) || {});
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
 	);
@@ -269,11 +306,11 @@ const CategoryPageElements = props => {
 		props.pageSortingParams,
 	);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		sendPageViewEvent();
 	}, []);
 
-	const inferredPageNo = React.useMemo(() => {
+	const inferredPageNo = useMemo(() => {
 		try {
 			const queryObject = new URLSearchParams(pageSortingParams);
 			const pageNo =
@@ -294,6 +331,45 @@ const CategoryPageElements = props => {
 					: CATEGORY_TYPE.SUB_CATEGORY,
 			'Category Id': categoryId,
 		});
+	};
+
+	const sendAnalyticsEvent = filters => {
+		const structuredFilters = getStructuredFilters(filters);
+		trackEvent({
+			eventName: 'Category Sorted',
+			...structuredFilters,
+		});
+	};
+
+	const onSortFiltersChanged = (sortType, sortOrder) => {
+		let newFilters = { ...filters };
+		if (!sortType || !sortOrder) {
+			delete newFilters['sort-order'];
+			delete newFilters['sort-type'];
+		}
+		newFilters = {
+			...newFilters,
+			'sort-type': sortType,
+			'sort-order': sortOrder,
+		};
+		if (!sortOrder) delete newFilters['sort-order'];
+		if (!sortType) delete newFilters['sort-type'];
+		applyFilter(newFilters);
+	};
+
+	const applyFilter = newFilters => {
+		setFilters(newFilters);
+		const newQueryObj = Object.assign({}, newFilters);
+		const newQuery = getStringifiedQueryFromObject(newQueryObj);
+		setPageSortingParams(newQuery);
+		sendAnalyticsEvent(newFilters);
+		replacePageQuery(newQueryObj, false);
+		onFetchProductList({
+			cityCode,
+			queryParams: newQuery,
+			nextPageUrl: null,
+		});
+		onFilterClose();
 	};
 
 	const onFilterFabClick = () => {
@@ -434,7 +510,10 @@ const CategoryPageElements = props => {
 		prismicLongFormContent || {};
 	return (
 		<>
-			<CategoryPageWrapper className={categoryPageWrapperClass}>
+			<CategoryPageWrapper
+				className={categoryPageWrapperClass}
+				hasCollections={collectionIds?.length}
+			>
 				<GlobalStyle
 					showModal={isCategoryModalOpen || isFilterModalOpen}
 				/>
@@ -503,6 +582,27 @@ const CategoryPageElements = props => {
 						isSubCategoryPage={isSubCategoryPage}
 						subCategoryId={subCategoryId}
 					/>
+				</Conditional>
+				<Conditional if={collectionIds?.length > 0}>
+					<TopAttractionsWrapper>
+						<LH1 className='top-attractions-heading'>
+							{strings.POPULAR_THINGS_TO_DO}
+						</LH1>
+						<TopAttractionCarousel
+							lang={lang}
+							cityCode={cityCode}
+							categoryId={categoryId}
+							subCategoryId={subCategoryId}
+							isCategoryPage
+						/>
+					</TopAttractionsWrapper>
+				</Conditional>
+				<Conditional
+					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
+				>
+					<LH1 className='top-experiences-heading'>
+						{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+					</LH1>
 				</Conditional>
 				<ResultsDataAndCityName>
 					<LSpan className='city-name'>{regionName}</LSpan>
@@ -581,9 +681,9 @@ const CategoryPageElements = props => {
 						className={'filters-section-container'}
 					>
 						<LSpan className={'filters-text'}>
-							{strings.CATEGORY_PAGE.FILTER}
+							{strings.CPF_SORT_BY}
 						</LSpan>
-						<FilterSliderSvg className={'filters-icon'} />
+						<SortIconSvg className='sort-icon' />
 					</FloatingButton>
 				</Conditional>
 				<PopUpSlide
@@ -595,20 +695,15 @@ const CategoryPageElements = props => {
 						<CategoryHeadingSection>
 							<HeadingSection className={'modal-heading-section'}>
 								<LH2 className={'name'}>
-									{strings.CATEGORY_PAGE.FILTER}
+									{strings.CPF_SORT_BY}
 								</LH2>
 							</HeadingSection>
 							<CrossSvg onClick={onFilterClose} />
 						</CategoryHeadingSection>
 						<Divider />
-						<Filters
-							location={location}
-							pageSortingParams={pageSortingParams}
-							onApply={onFilterClose}
-							productIds={productIds}
-							cityCode={cityCode}
-							onFetchProductList={onFetchProductList}
-							setPageSortingParams={setPageSortingParams}
+						<SortOrders
+							onChange={onSortFiltersChanged}
+							filters={filters}
 						/>
 					</CategoryModalContent>
 				</PopUpSlide>
@@ -633,18 +728,22 @@ const mapStateToProps = (state, ownProps) => {
 		cityCode && cityCode !== GLOBAL_CITY_CODE
 			? getCity(state, cityCode)
 			: null;
-	const filters = getFilters(location);
 	const productListInfo = getProductListByCityCode(state, cityCode);
-	let entityDetails;
+	let entityDetails, collectionIds;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			entityDetails = getCategoriesInfoById(state, categoryId, cityCode);
+			collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			entityDetails = getSubCategoriesInfoById(
 				state,
 				subCategoryId,
 				cityCode,
+			);
+			collectionIds = getCollectionCardIdsBySubcategoryId(
+				state,
+				subCategoryId,
 			);
 			break;
 		default:
@@ -672,7 +771,6 @@ const mapStateToProps = (state, ownProps) => {
 		location,
 		city,
 		entityDetails,
-		filters,
 		categoryId,
 		subCategoryId,
 		lang,
@@ -682,6 +780,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoriesAndSubCategoriesInfoByCityCode,
 		categoriesAndSubCategoriesInfoWorldWide,
 		categoryDetails,
+		collectionIds,
 	};
 };
 

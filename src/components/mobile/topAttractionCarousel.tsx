@@ -9,7 +9,11 @@ import { connect } from 'react-redux';
 import CollectionCard from 'Components/mobile/collectionCard';
 
 /* Utilities */
-import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
+import {
+	getCollectionCardIdsByCategoryId,
+	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsBySubcategoryId,
+} from 'Utils/stateUtils';
 
 /* Constants */
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
@@ -31,11 +35,16 @@ const TopAttractionCarouselElement = ({
 	collectionIds,
 	isCategoriesPage,
 	currentCollectionId,
+	isCategoryPage,
 }) => {
 	const collectionCards = collectionIds
-		.map(collectionId =>
+		.map((collectionId, index) =>
 			currentCollectionId !== collectionId ? (
-				<CollectionCard key={collectionId} id={collectionId} />
+				<CollectionCard
+					collectionNamePrefix={isCategoryPage ? index + 1 : null}
+					key={collectionId}
+					id={collectionId}
+				/>
 			) : null,
 		)
 
@@ -47,9 +56,21 @@ const TopAttractionCarouselElement = ({
 	);
 };
 
-const mapStateToProps = (state, ownProps) => ({
-	collectionIds: getCollectionCardIdsByCityCode(state, ownProps.cityCode),
-});
+const mapStateToProps = (state, ownProps) => {
+	const { categoryId, subCategoryId, cityCode } = ownProps;
+	let collectionIds;
+
+	if (subCategoryId)
+		collectionIds = getCollectionCardIdsBySubcategoryId(
+			state,
+			subCategoryId,
+		);
+	else if (categoryId)
+		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+
+	return { collectionIds };
+};
 
 const TopAttractionCarousel = connect(mapStateToProps)(
 	TopAttractionCarouselElement,

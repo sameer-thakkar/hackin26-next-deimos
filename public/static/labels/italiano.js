@@ -1777,4 +1777,5 @@ export const IT = {
 	TOP_EXPERIENCES_IN_CITY: 'Le migliori esperienze a {0}',
 	TOURIST_ATTRACTIONS: 'Attrazioni turistiche',
 	IMPORTANT_INFORMATION: 'Informazioni importanti',
+	POPULAR_THINGS_TO_DO: 'Le esperienze più popolari',
 };

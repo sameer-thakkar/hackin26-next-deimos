@@ -9,6 +9,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -36,6 +37,8 @@ import colors from 'Static/typography/colors';
 const CollectionContainerWrapper = styled.div`
 	display: flex;
 	margin: 1.2em 0.8em;
+	position: relative;
+
 	&.collection-card {
 		font-size: 10px;
 		line-height: 1em;
@@ -59,8 +62,25 @@ const ImageContainer = styled.div`
 	}
 `;
 
+const CollectionIndex = styled.div`
+	position: absolute;
+	top: 0.8rem;
+	left: 0.8rem;
+	width: 2.4rem;
+	height: 2.4rem;
+	color: ${colors.GREY_DS.G2};
+	background: ${colors.GREY_DS.G8};
+	border: 1px solid ${colors.GREY_DS.G5};
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+`;
+
 const CollectionName = styled.div`
 	margin-top: 0.8em;
+	width: 15.6em;
 
 	.collection-name {
 		color: ${colors.GREY['44']};
@@ -84,6 +104,7 @@ const CollectionCard = ({
 	citiesMap,
 	currentCityCode,
 	currenciesMap,
+	collectionNamePrefix,
 }) => {
 	const {
 		displayName,
@@ -132,6 +153,11 @@ const CollectionCard = ({
 							render={false}
 						/>
 					</ImageContainer>
+					<Conditional if={collectionNamePrefix}>
+						<CollectionIndex>
+							<span>{collectionNamePrefix}</span>
+						</CollectionIndex>
+					</Conditional>
 					<CollectionName>
 						<LSpan className='collection-name'>{displayName}</LSpan>
 					</CollectionName>

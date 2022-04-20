@@ -16,7 +16,7 @@ import { getSanitizedCityName } from 'Utils/gen';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 const CategoriesPageMobile = dynamic(
@@ -53,7 +53,7 @@ CategoriesPage.getInitialProps = async ({
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY_TAB)),
 		store.dispatch(
-			fetchCollectionsInfoByCityCode({
+			fetchCollections({
 				cityCode: currentCityCode || GLOBAL_CITY_CODE,
 				lang,
 				limit: 20,

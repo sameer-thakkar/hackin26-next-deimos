@@ -20,7 +20,7 @@ import { getDiscoverableCityCodes } from 'Utils/stateUtils';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -70,7 +70,7 @@ CityCollectionsPage.getInitialProps = async ({
 		store.dispatch(changePage(PAGE_TYPE.ATTRACTIONS)),
 		store.dispatch(changeCity({ cityCode: currentCityCode })),
 		store.dispatch(
-			fetchCollectionsInfoByCityCode({
+			fetchCollections({
 				cityCode: currentCityCode,
 				lang,
 				includeChildCollection: true,

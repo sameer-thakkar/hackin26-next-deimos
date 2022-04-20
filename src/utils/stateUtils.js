@@ -508,6 +508,14 @@ export const getCollectionCardIdsByCityCode = (state, cityCode) => {
 	return state?.collectionsStore?.byCityCode?.[cityCode];
 };
 
+export const getCollectionCardIdsByCategoryId = (state, categoryId) => {
+	return state?.collectionsStore?.byCategoryId?.[categoryId];
+};
+
+export const getCollectionCardIdsBySubcategoryId = (state, subCategoryId) => {
+	return state?.collectionsStore?.bySubcategoryId?.[subCategoryId];
+};
+
 export const getCollectionCardById = (state, id) => {
 	return state?.collectionsStore?.byCardIds?.[String(id)];
 };

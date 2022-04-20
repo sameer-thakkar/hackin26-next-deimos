@@ -11,7 +11,7 @@ import { getCurrentCity } from 'Utils/stateUtils';
 
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 
 /* Components/Containers */
 const SearchListPageDesktop = dynamic(() =>
@@ -47,7 +47,7 @@ SearchListPageElements.getInitialProps = async ({
 		currentCityCode = currentCity?.cityCode;
 	}
 	await store.dispatch(
-		fetchCollectionsInfoByCityCode({
+		fetchCollections({
 			cityCode: currentCityCode,
 			lang,
 			includeChildCollection: true,

@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import LateralCarousel from 'Components/common/lateralCarousel';
+import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -24,12 +24,9 @@ import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-const NUM_OF_SLIDING_ELEMENT = 2;
-
 /* Styled Components */
 const SubCategoryCarouselContainer = styled.div`
 	margin: 2.4em 0 3.2em 0;
-	width: 89.4em;
 
 	.prev-button-wrapper {
 		left: 0;
@@ -63,6 +60,16 @@ const SubCategoryCarouselContainer = styled.div`
 	.arrow-button-list {
 		width: 100%;
 		transform: none;
+	}
+
+	.sub-category-filters-link {
+		&:first-child {
+			margin-left: 0;
+		}
+
+		&:last-child {
+			margin-right: 0;
+		}
 	}
 `;
 
@@ -131,7 +138,7 @@ class SubCategoryCarouselElement extends React.Component {
 			subCategoryId,
 			isSubCategoryPage,
 		} = this.props;
-		const { innerWrapperWidth, initialOffset } = this.state;
+		const { innerWrapperWidth } = this.state;
 		const subCategoriesInfo = getSubCategoriesInfoByCategoryId(
 			categoriesAndSubCategoriesInfo,
 			selectedCategoryId,
@@ -159,9 +166,6 @@ class SubCategoryCarouselElement extends React.Component {
 		const settings = {
 			className: 'cities-card-list',
 			innerWrapperClassName: 'sub-category-carousel-wrapper',
-			elementsToSlide: NUM_OF_SLIDING_ELEMENT,
-			elementsToShow: 7,
-			numberOfSlidingElementWidth: initialOffset,
 			isSubCategoryCarousel: true,
 		};
 		const containerClass = classNames({
@@ -172,14 +176,14 @@ class SubCategoryCarouselElement extends React.Component {
 		return (
 			<SubCategoryCarouselContainer className={containerClass}>
 				<Conditional if={isCardsArrowsRequired}>
-					<LateralCarousel {...settings}>
+					<DynamicWidthContentCarousel {...settings}>
 						{subCollectionCards}
-					</LateralCarousel>
+					</DynamicWidthContentCarousel>
 				</Conditional>
 				<Conditional if={!isCardsArrowsRequired}>
-					<LateralCarousel {...settings}>
+					<DynamicWidthContentCarousel {...settings}>
 						{subCollectionCards}
-					</LateralCarousel>
+					</DynamicWidthContentCarousel>
 				</Conditional>
 			</SubCategoryCarouselContainer>
 		);

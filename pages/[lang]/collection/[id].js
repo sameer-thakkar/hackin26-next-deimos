@@ -34,10 +34,7 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 /* Redux Store */
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
-import {
-	fetchCollectionsInfoByCityCode,
-	fetchCollectionsInfoById,
-} from 'Thunks/collections';
+import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
@@ -216,9 +213,7 @@ CollectionsPage.getInitialProps = async ({
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	await Promise.all([
 		store.dispatch(changeCity({ cityCode })),
-		store.dispatch(
-			fetchCollectionsInfoByCityCode({ cityCode, lang, limit: 20 }),
-		),
+		store.dispatch(fetchCollections({ cityCode, lang, limit: 20 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 	]);
 	const queryParamsString = getStringifiedQueryFromObject(

@@ -34,6 +34,7 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 /* Redux Store */
 import { fetchProductListByCategoryId } from 'Thunks/productList';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollections } from 'Thunks/collections';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 
@@ -124,6 +125,14 @@ CategoryPage.getInitialProps = async ({
 				limit: NEXT_NEW_PRODUCTS_PAGINATION,
 				lang,
 				categoryId: id,
+			}),
+		),
+		store.dispatch(
+			fetchCollections({
+				lang,
+				cityCode,
+				categoryId: id,
+				limit: 8,
 			}),
 		),
 	]);

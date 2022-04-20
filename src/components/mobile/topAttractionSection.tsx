@@ -28,6 +28,12 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import {
+	getCollectionCardIdsByCategoryId,
+	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsBySubcategoryId,
+} from 'Utils/stateUtils';
+import { connect } from 'react-redux';
 
 /* Styled Components */
 const TopAttractionSectionWrapper = styled.div`
@@ -84,52 +90,60 @@ const TopAttractionSection = ({
 	isGlobalHomePage,
 	isCategoriesPage,
 	currentCollectionId,
+	collectionIds,
 }) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
 		!cityCode ||
 		(cityCode && cityCode === GLOBAL_CITY_CODE)
 	);
+	const updatedCollectionIds = collectionIds?.length
+		? collectionIds?.filter(
+				collectionId => collectionId !== currentCollectionId,
+		  )
+		: [];
 	return (
-		<TopAttractionSectionWrapper isCategoriesPage={isCategoriesPage}>
-			<SectionContainer isCategoriesPage={isCategoriesPage}>
-				<FeedSectionHeader>
-					<LH2 className={'heading-text'}>
-						{!cityCode || isGlobalHomePage
-							? strings.TOP_ATTRACTION.GLOBAL
-							: strings.formatString(
-									strings.TOP_ATTRACTION.CITY,
-									cityName,
-							  )}
-					</LH2>
-					<Conditional if={isCityBasedEntity}>
-						<Link
-							href={getAllAttractionsHref({ lang })}
-							as={getAllAttractionsAsPath({ lang, cityCode })}
-							passHref
-						>
-							<a
-								className='view-all-link'
-								rel='noopener noreferrer'
+		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
+			<TopAttractionSectionWrapper isCategoriesPage={isCategoriesPage}>
+				<SectionContainer isCategoriesPage={isCategoriesPage}>
+					<FeedSectionHeader>
+						<LH2 className={'heading-text'}>
+							{!cityCode || isGlobalHomePage
+								? strings.TOP_ATTRACTION.GLOBAL
+								: strings.formatString(
+										strings.TOP_ATTRACTION.CITY,
+										cityName,
+								  )}
+						</LH2>
+						<Conditional if={isCityBasedEntity}>
+							<Link
+								href={getAllAttractionsHref({ lang })}
+								as={getAllAttractionsAsPath({ lang, cityCode })}
+								passHref
 							>
-								<div className='view-all-link-container'>
-									<LSpan className='view-all-link-text'>
-										{strings.CMN_SEE_ALL}
-									</LSpan>
-									<ChevronRight />
-								</div>
-							</a>
-						</Link>
-					</Conditional>
-				</FeedSectionHeader>
-				<TopAttractionCarousel
-					lang={lang}
-					cityCode={cityCode || GLOBAL_CITY_CODE}
-					isCategoriesPage={isCategoriesPage}
-					currentCollectionId={currentCollectionId}
-				/>
-			</SectionContainer>
-		</TopAttractionSectionWrapper>
+								<a
+									className='view-all-link'
+									rel='noopener noreferrer'
+								>
+									<div className='view-all-link-container'>
+										<LSpan className='view-all-link-text'>
+											{strings.CMN_SEE_ALL}
+										</LSpan>
+										<ChevronRight />
+									</div>
+								</a>
+							</Link>
+						</Conditional>
+					</FeedSectionHeader>
+					<TopAttractionCarousel
+						lang={lang}
+						cityCode={cityCode || GLOBAL_CITY_CODE}
+						isCategoriesPage={isCategoriesPage}
+						currentCollectionId={currentCollectionId}
+					/>
+				</SectionContainer>
+			</TopAttractionSectionWrapper>
+		</Conditional>
 	);
 };
 
@@ -141,4 +155,20 @@ TopAttractionSection.propTypes = {
 	isCategoriesPage: PropTypes.bool,
 };
 
-export default TopAttractionSection;
+const mapStateToProps = (state, ownProps) => {
+	const { categoryId, subCategoryId, cityCode } = ownProps;
+	let collectionIds;
+
+	if (subCategoryId)
+		collectionIds = getCollectionCardIdsBySubcategoryId(
+			state,
+			subCategoryId,
+		);
+	else if (categoryId)
+		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+
+	return { collectionIds };
+};
+
+export default connect(mapStateToProps)(TopAttractionSection);

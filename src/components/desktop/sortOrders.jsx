@@ -97,11 +97,6 @@ const SortOrdersElements = props => {
 			queryParams: newQuery,
 			nextPageUrl: null,
 		});
-		window.scrollTo({
-			top: 0,
-			left: 0,
-			behavior: 'smooth',
-		});
 		setIsSortDropdownOpen(false);
 	}, [filters]);
 

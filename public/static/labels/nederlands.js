@@ -1868,4 +1868,5 @@ export const NL = {
 	TOP_EXPERIENCES_IN_CITY: 'De beste ervaringen in {0}',
 	TOURIST_ATTRACTIONS: 'Toeristische attracties',
 	IMPORTANT_INFORMATION: 'Belangrijke informatie',
+	POPULAR_THINGS_TO_DO: 'Populaire ervaringen',
 };

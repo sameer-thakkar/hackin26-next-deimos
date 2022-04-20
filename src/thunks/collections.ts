@@ -5,11 +5,15 @@ import { Action } from 'redux';
 
 /* Actions */
 import {
+	receiveCollectionByCategoryId,
 	receiveCollectionByCityCode,
 	receiveCollectionById,
+	receiveCollectionBySubcategoryId,
 	receiveCollectionCardById,
+	requestCollectionByCategoryId,
 	requestCollectionByCityCode,
 	requestCollectionById,
+	requestCollectionBySubcategoryId,
 } from 'Actions/collections';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProductList, receiveProducts } from 'Actions/product';
@@ -126,11 +130,18 @@ export const fetchCollectionsInfoById = ({
 		});
 };
 
-export const fetchCollectionsInfoByCityCode = ({
+/*
+This API can be used to fetch collections using city, 
+categoryId (city param is optional in this case), 
+and subCategoryId (city param is optional in this case)
+*/
+export const fetchCollections = ({
 	cityCode = GLOBAL_CITY_CODE,
 	lang = 'en',
 	limit = 20,
 	includeChildCollection = false,
+	categoryId = null,
+	subCategoryId = null,
 }): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
 	const cityCodeParam =
 		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
@@ -138,14 +149,25 @@ export const fetchCollectionsInfoByCityCode = ({
 	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const limitParam = `&limit=${limit}`;
+	const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
+	const subCategoryParam = subCategoryId
+		? `&subCategoryId=${subCategoryId}`
+		: '';
 	const childCollectionParam = includeChildCollection
 		? `&include-child-collections=1`
 		: '';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${childCollectionParam}`;
+	})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-	dispatch(requestCollectionByCityCode(cityCode));
+
+	if (categoryId) {
+		dispatch(requestCollectionByCategoryId(cityCode, categoryId));
+	} else if (subCategoryId) {
+		dispatch(requestCollectionBySubcategoryId(cityCode, subCategoryId));
+	} else {
+		dispatch(requestCollectionByCityCode(cityCode));
+	}
 
 	return fetch(url)
 		.then(response => response.json())
@@ -158,7 +180,27 @@ export const fetchCollectionsInfoByCityCode = ({
 				const { id } = collection;
 				dispatch(receiveCollectionCardById(id, collection));
 			});
-			dispatch(receiveCollectionByCityCode(cityCode, collectionIds, url));
+			if (categoryId) {
+				dispatch(
+					receiveCollectionByCategoryId(
+						cityCode,
+						categoryId,
+						collectionIds,
+					),
+				);
+			} else if (subCategoryId) {
+				dispatch(
+					receiveCollectionBySubcategoryId(
+						cityCode,
+						subCategoryId,
+						collectionIds,
+					),
+				);
+			} else {
+				dispatch(
+					receiveCollectionByCityCode(cityCode, collectionIds, url),
+				);
+			}
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

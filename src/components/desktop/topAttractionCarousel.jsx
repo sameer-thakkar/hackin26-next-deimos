@@ -10,19 +10,31 @@ import LateralCarousel from 'Components/common/lateralCarousel';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
-import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
+import {
+	getCollectionCardIdsByCategoryId,
+	getCollectionCardIdsByCityCode,
+	getCollectionCardIdsBySubcategoryId,
+} from 'Utils/stateUtils';
 
 /* Constants */
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 class TopAttractionCarouselElement extends React.Component {
 	render() {
-		const { collectionIds, currentCollectionId } = this.props;
+		const {
+			collectionIds,
+			currentCollectionId,
+			isCategoryPage,
+		} = this.props;
 		const isCardsArrowsRequired = collectionIds.length > 6;
 		const collectionCards = collectionIds
-			.map(collectionId =>
+			.map((collectionId, index) =>
 				currentCollectionId !== collectionId ? (
-					<CollectionCard key={collectionId} id={collectionId} />
+					<CollectionCard
+						key={collectionId}
+						collectionNamePrefix={isCategoryPage ? index + 1 : null}
+						id={collectionId}
+					/>
 				) : null,
 			)
 			.splice(0, TOP_ATTRACTIONS_COUNT);
@@ -54,9 +66,21 @@ class TopAttractionCarouselElement extends React.Component {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	collectionIds: getCollectionCardIdsByCityCode(state, ownProps.cityCode),
-});
+const mapStateToProps = (state, ownProps) => {
+	const { categoryId, subCategoryId, cityCode } = ownProps;
+	let collectionIds;
+
+	if (subCategoryId)
+		collectionIds = getCollectionCardIdsBySubcategoryId(
+			state,
+			subCategoryId,
+		);
+	else if (categoryId)
+		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+
+	return { collectionIds };
+};
 
 const TopAttractionCarousel = connect(mapStateToProps)(
 	TopAttractionCarouselElement,

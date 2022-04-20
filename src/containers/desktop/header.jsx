@@ -28,7 +28,7 @@ const CategoriesDropdownInformation = dynamic(
 /* Redux Store */
 import { changeCity } from 'Actions/city';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -460,7 +460,7 @@ class HeaderElements extends React.Component {
 		const {
 			currentCityCode,
 			onFetchCategoriesByCityCode,
-			onFetchCollectionsInfoByCityCode,
+			onFetchCollections,
 			paramLang,
 			currentPage,
 		} = this.props;
@@ -468,7 +468,7 @@ class HeaderElements extends React.Component {
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
 			lang: paramLang,
 		});
-		onFetchCollectionsInfoByCityCode({
+		onFetchCollections({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
 			lang: paramLang,
 			limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
@@ -520,7 +520,7 @@ class HeaderElements extends React.Component {
 		const {
 			onFetchCategoriesByCityCode,
 			currentCityCode,
-			onFetchCollectionsInfoByCityCode,
+			onFetchCollections,
 			paramLang,
 			currentPage,
 		} = this.props;
@@ -532,7 +532,7 @@ class HeaderElements extends React.Component {
 				cityCode: currentCityCode,
 				lang: paramLang,
 			});
-			onFetchCollectionsInfoByCityCode({
+			onFetchCollections({
 				cityCode: currentCityCode,
 				lang: paramLang,
 				limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
@@ -1096,7 +1096,7 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = {
 	onFetchCategoriesByCityCode: fetchCategoriesByCityCode,
 	onCitySelected: changeCity,
-	onFetchCollectionsInfoByCityCode: fetchCollectionsInfoByCityCode,
+	onFetchCollections: fetchCollections,
 };
 
 const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);

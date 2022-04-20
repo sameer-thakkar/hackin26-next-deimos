@@ -9,6 +9,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -67,6 +68,22 @@ const ImageContainer = styled.div`
 	}
 `;
 
+const CollectionIndex = styled.div`
+	position: absolute;
+	top: 0.8rem;
+	left: 0.8rem;
+	width: 2.4rem;
+	height: 2.4rem;
+	background: ${colors.GREY_DS.G8};
+	border: 1px solid ${colors.GREY_DS.G5};
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+`;
+
 const CollectionName = styled.div`
 	margin-top: 0.8rem;
 	width: 18em;
@@ -93,6 +110,7 @@ const CollectionCard = ({
 	citiesMap,
 	currentCityCode,
 	currenciesMap,
+	collectionNamePrefix,
 }) => {
 	const {
 		displayName,
@@ -142,6 +160,11 @@ const CollectionCard = ({
 							render={false}
 						/>
 					</ImageContainer>
+					<Conditional if={collectionNamePrefix}>
+						<CollectionIndex>
+							<span>{collectionNamePrefix}</span>
+						</CollectionIndex>
+					</Conditional>
 					<CollectionName>
 						<LSpan className='collection-name'>{displayName}</LSpan>
 					</CollectionName>

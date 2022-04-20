@@ -26,7 +26,7 @@ import { isServer } from 'Utils/envUtils';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Actions */
@@ -97,7 +97,7 @@ HomePage.getInitialProps = async ({
 	await store.dispatch(changePage());
 	await store.dispatch(fetchCities());
 	await store.dispatch(
-		fetchCollectionsInfoByCityCode({
+		fetchCollections({
 			cityCode: GLOBAL_CITY_CODE,
 			lang,
 			limit: 20,

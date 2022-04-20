@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useMemo, useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -13,7 +13,6 @@ import classNames from 'classnames';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import ProductsNotFound from 'Components/desktop/productsNotFound';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import Filters from 'Components/desktop/filters';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
@@ -24,6 +23,7 @@ import DownloadAppSection from 'Components/desktop/downloadAppSection';
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
+import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 
 /* Redux Store */
 import {
@@ -39,6 +39,8 @@ import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import {
 	getCategoriesInfoById,
 	getCity,
+	getCollectionCardIdsByCategoryId,
+	getCollectionCardIdsBySubcategoryId,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
@@ -68,7 +70,12 @@ const CategoryPageWrapper = styled.div`
 	}
 
 	&.full-width .main-content-wrapper {
-    width: 100%;
+		width: 100%;
+	}
+
+	.top-experiences-heading {
+		margin: 5.8rem 0 3.2rem;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
 	.products-not-found {
@@ -90,6 +97,14 @@ const CategoryNameContainer = styled.div`
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	}
+`;
+
+const TopAttractionsWrapper = styled.div`
+	margin-top: 4.8rem;
+
+	.top-attractions-heading {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
 
@@ -142,6 +157,7 @@ const CategoryPageElements = props => {
 		subCategoryId,
 		categoryDetails,
 		prismicLongFormContent,
+		collectionIds,
 	} = props;
 
 	const sendPageViewEvent = () => {
@@ -154,7 +170,7 @@ const CategoryPageElements = props => {
 		});
 	};
 
-	const inferredPageNo = React.useMemo(() => {
+	const inferredPageNo = useMemo(() => {
 		try {
 			const queryObject = new URLSearchParams(pageSortingParams);
 			const pageNo =
@@ -166,13 +182,14 @@ const CategoryPageElements = props => {
 		}
 	}, [pageSortingParams]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		sendPageViewEvent();
 	}, []);
 
-	const onFetchProductListCallback = React.useCallback(args => {
+	const onFetchProductListCallback = useCallback(args => {
 		onFetchProductList(args);
 	}, []);
+
 	const {
 		displayName: name,
 		name: nameFromEntityInfo,
@@ -227,8 +244,8 @@ const CategoryPageElements = props => {
 		prismicLongFormContent || {};
 	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
 	const wrapperClassNames = classNames('tourlist-wrapper', {
-		'full-width': productsNotFound
-	})
+		'full-width': productsNotFound,
+	});
 
 	return (
 		<>
@@ -245,17 +262,6 @@ const CategoryPageElements = props => {
 				/>
 
 				<div className='pane-wrapper'>
-					<Filters
-						categoryId={categoryId}
-						pageSortingParams={pageSortingParams}
-						location={location}
-						cityCode={cityCode}
-						pageType={pageType}
-						onFetchProductList={onFetchProductListCallback}
-						isSubCategoryPage={isSubCategoryPage}
-						subCategoryId={subCategoryId}
-						setPageSortingParams={setPageSortingParams}
-					/>
 					<div className='main-content-wrapper'>
 						<CategoryNameContainer>
 							<LH1 className={'category-name'}>{heading}</LH1>
@@ -275,17 +281,24 @@ const CategoryPageElements = props => {
 								subCategoryId={subCategoryId}
 							/>
 						</Conditional>
+						<Conditional if={collectionIds?.length > 0}>
+							<TopAttractionsWrapper>
+								<LH1 className='top-attractions-heading'>
+									{strings.POPULAR_THINGS_TO_DO}
+								</LH1>
+								<TopAttractionCarousel
+									lang={lang}
+									cityCode={cityCode}
+									categoryId={categoryId}
+									subCategoryId={subCategoryId}
+									isCategoryPage
+								/>
+							</TopAttractionsWrapper>
+						</Conditional>
+						<LH1 className='top-experiences-heading'>
+							{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+						</LH1>
 						<ProductCountAndSortingContainer>
-							<SortOrders
-								cityCode={cityCode}
-								categoryId={categoryId}
-								productIds={productIds}
-								location={location}
-								onFetchProductList={onFetchProductListCallback}
-								subCategoryId={subCategoryId}
-								pageSortingParams={pageSortingParams}
-								setPageSortingParams={setPageSortingParams}
-							/>
 							<ProductCountContainer
 								className={
 									pageType ===
@@ -308,6 +321,16 @@ const CategoryPageElements = props => {
 										  )}
 								</span>
 							</ProductCountContainer>
+							<SortOrders
+								cityCode={cityCode}
+								categoryId={categoryId}
+								productIds={productIds}
+								location={location}
+								onFetchProductList={onFetchProductListCallback}
+								subCategoryId={subCategoryId}
+								pageSortingParams={pageSortingParams}
+								setPageSortingParams={setPageSortingParams}
+							/>
 						</ProductCountAndSortingContainer>
 						<div className='products-wrapper'>
 							{productsNotFound ? (
@@ -373,19 +396,24 @@ export const mapStateToProps = (state, ownProps) => {
 		pageType,
 	} = ownProps;
 	const { offset, limit, lang } = query;
-	let entityDetails;
+	let entityDetails, collectionIds;
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
 		: null;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			entityDetails = categoryDetails;
+			collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			entityDetails = getSubCategoriesInfoById(
 				state,
 				subCategoryId,
 				cityCode,
+			);
+			collectionIds = getCollectionCardIdsBySubcategoryId(
+				state,
+				subCategoryId,
 			);
 			break;
 		default:
@@ -413,6 +441,7 @@ export const mapStateToProps = (state, ownProps) => {
 		offset,
 		limit,
 		categoryDetails,
+		collectionIds,
 	};
 };
 

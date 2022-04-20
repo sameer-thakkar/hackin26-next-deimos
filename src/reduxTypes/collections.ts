@@ -44,5 +44,41 @@ export type CollectionByIdStoreType = {
 	byId: any;
 	byCityCode: any;
 	byCardIds: any;
+	byCategoryId: object;
+	bySubcategoryId: object;
 	status: any;
 };
+
+interface requestCollectionByCategoryId {
+	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CATEGORY_ID;
+	cityCode: string;
+	categoryId: number;
+}
+
+interface receiveCollectionByCategoryId {
+	type: typeof ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CATEGORY_ID;
+	cityCode: string;
+	categoryId: number;
+	data: object;
+}
+
+export type CollectionByCategoryIdActionTypes =
+	| requestCollectionByCategoryId
+	| receiveCollectionByCategoryId;
+
+interface requestCollectionBySubcategoryId {
+	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_SUBCATEGORY_ID;
+	cityCode: string;
+	subCategoryId: number;
+}
+
+interface receiveCollectionBySubcategoryId {
+	type: typeof ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_SUBCATEGORY_ID;
+	cityCode: string;
+	subCategoryId: number;
+	data: object;
+}
+
+export type CollectionBySubcategoryIdActionTypes =
+	| requestCollectionBySubcategoryId
+	| receiveCollectionBySubcategoryId;

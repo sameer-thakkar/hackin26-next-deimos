@@ -3,6 +3,8 @@ import {
 	CollectionByIdActionTypes,
 	CollectionByCityCodeActionTypes,
 	CollectionCardByIdActionTypes,
+	CollectionByCategoryIdActionTypes,
+	CollectionBySubcategoryIdActionTypes,
 } from 'ReduxTypes/collections';
 
 export const requestCollectionById = (
@@ -47,5 +49,45 @@ export const receiveCollectionCardById = (
 ): CollectionCardByIdActionTypes => ({
 	type: ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID,
 	collectionId: id,
+	data,
+});
+
+export const requestCollectionByCategoryId = (
+	cityCode: string,
+	categoryId: number,
+): CollectionByCategoryIdActionTypes => ({
+	type: ActionTypes.REQUEST_COLLECTIONS_DATA_BY_CATEGORY_ID,
+	cityCode,
+	categoryId,
+});
+
+export const receiveCollectionByCategoryId = (
+	cityCode: string,
+	categoryId: number,
+	data: object,
+): CollectionByCategoryIdActionTypes => ({
+	type: ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CATEGORY_ID,
+	cityCode,
+	categoryId,
+	data,
+});
+
+export const requestCollectionBySubcategoryId = (
+	cityCode: string,
+	subCategoryId: number,
+): CollectionBySubcategoryIdActionTypes => ({
+	type: ActionTypes.REQUEST_COLLECTIONS_DATA_BY_SUBCATEGORY_ID,
+	cityCode,
+	subCategoryId,
+});
+
+export const receiveCollectionBySubcategoryId = (
+	cityCode: string,
+	subCategoryId: number,
+	data: object,
+): CollectionBySubcategoryIdActionTypes => ({
+	type: ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_SUBCATEGORY_ID,
+	cityCode,
+	subCategoryId,
 	data,
 });

@@ -43,7 +43,7 @@ import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
-import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCollections } from 'Thunks/collections';
 import {
 	fetchCategoriesByCityCode,
 	fetchCategoryFeed,
@@ -142,7 +142,7 @@ CityPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(
-			fetchCollectionsInfoByCityCode({
+			fetchCollections({
 				cityCode: currentCityCode,
 				lang,
 				limit: 20,
