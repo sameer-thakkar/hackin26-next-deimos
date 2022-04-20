@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import { useSelector } from 'react-redux';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
@@ -26,6 +27,7 @@ import {
 	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
 import fonts from 'Static/typography/fonts';
+import { getCalendarInventories } from 'Utils/stateUtils';
 import { formatTime } from 'Utils/dateUtils';
 import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
 import { notify } from 'Components/common/notify';
@@ -180,8 +182,15 @@ const TourDetailsSelection = ({
 	selectionState,
 }) => {
 	const [activeModal, changeActiveModal] = React.useState(null);
-	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
-	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
+	const { inventoryMapByTourDate } = pricing;
+	const { tourMinInventoryData } = useSelector(state => {
+		return {
+			tourMinInventoryData:
+				getCalendarInventories(state, id, tourId) ?? {},
+		};
+	});
+	const { sortedInventoryDates } = tourMinInventoryData;
+	const isSingleDate = sortedInventoryDates?.length === 1;
 	const showLoader =
 		selectionState?.selectedTourDate &&
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];

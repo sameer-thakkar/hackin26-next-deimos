@@ -1,6 +1,7 @@
 import React from 'react';
 import Router from 'next/router';
 import styled from 'styled-components';
+import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -34,6 +35,7 @@ import {
 import { notify } from 'Components/common/notify';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { truncateWithEllipsis } from 'Utils/gen';
+import { getCalendarInventories } from 'Utils/stateUtils';
 import { formatTime } from 'Utils/dateUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -123,12 +125,15 @@ const TourDetailsSelection = ({
 	paxSelectionGuide,
 }) => {
 	const activeTab = React.useRef(null);
-	const {
-		sortedInventoryDatesByTour,
-		inventoryMapByTourDate,
-		tourMap,
-	} = pricing;
-	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
+	const { inventoryMapByTourDate, tourMap } = pricing;
+	const { tourMinInventoryData } = useSelector(state => {
+		return {
+			tourMinInventoryData:
+				getCalendarInventories(state, id, tourId) ?? {},
+		};
+	});
+	const { sortedInventoryDates } = tourMinInventoryData;
+	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,

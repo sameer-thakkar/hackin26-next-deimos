@@ -1,10 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
+import { useSelector } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
 import TimeListWrapper from 'Containers/common/tourTimeList';
+import { getCalendarInventories } from 'Utils/stateUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
@@ -87,13 +89,16 @@ const TourDetailsSelection = ({
 	booking,
 	paxSelectionGuide,
 }) => {
-	const {
-		sortedInventoryDatesByTour,
-		inventoryMapByTourDate,
-		tourMap,
-	} = pricing;
+	const { inventoryMapByTourDate, tourMap } = pricing;
+	const { tourMinInventoryData } = useSelector(state => {
+		return {
+			tourMinInventoryData:
+				getCalendarInventories(state, id, tourId) ?? {},
+		};
+	});
+	const { sortedInventoryDates } = tourMinInventoryData;
 	const tour = tourMap?.[String(tourId)]?.[0];
-	const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
+	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
 		tourId,
