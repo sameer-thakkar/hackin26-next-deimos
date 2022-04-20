@@ -479,8 +479,9 @@ export const getMinMaxPaxForPaxType = ({
 	);
 
 	const tourRemainingMaxPax = tourMaxPax - currentTotalPaxSelection;
+	const tourRemainingMinPax = tourMinPax - currentTotalPaxSelection;
 
-	finalMinPax = Math.max(tourMinPax, minPax);
+	finalMinPax = Math.max(tourRemainingMinPax, minPax);
 	finalMaxPax = Math.min(tourMaxPax, maxPax, tourRemainingMaxPax);
 
 	if (availability === AVAILABILITY_TYPE.LIMITED) {
