@@ -53,8 +53,6 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
 	UserProfileTypes,
-	NEXT_NEW_PRODUCTS_PAGINATION,
-	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -98,7 +96,7 @@ const HeadingSection = styled.div`
 	max-width: 120em;
 	min-width: 100em;
 	margin: 4.8em auto 0 auto;
-	grid-row-gap: 1.6em;
+	grid-row-gap: ${({ hasSubtext }) => (hasSubtext ? '1.6em' : 0)};
 
 	.collection-name {
 		grid-area: heading;
@@ -185,7 +183,7 @@ const CollectionsPage = ({
 		collectionSectionProductMap,
 		cityCode,
 		subtext,
-		cardImageUrl,
+		heroImageUrl,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName, urlSlugs } = city;
@@ -243,7 +241,7 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={subtext}>
-					<HeadingSection>
+					<HeadingSection hasSubtext>
 						<LH1 className={'collection-name'}>
 							{collectionDisplayName}
 						</LH1>
@@ -252,7 +250,7 @@ const CollectionsPage = ({
 							alt={collectionDisplayName}
 							className='collection-image'
 							src={getImgixUrl({
-								url: cardImageUrl,
+								url: heroImageUrl,
 								height: 302,
 								width: 484,
 							})}
@@ -281,7 +279,12 @@ const CollectionsPage = ({
 						/>
 					</Conditional>
 					<Conditional
-						if={carousalSections && carousalSections.length < 4}
+						if={
+							carousalSections &&
+							carousalSections.length < 4 &&
+							pinnedCardsId &&
+							pinnedCardsId.length === 1
+						}
 					>
 						<BigSpaceBlock />
 					</Conditional>

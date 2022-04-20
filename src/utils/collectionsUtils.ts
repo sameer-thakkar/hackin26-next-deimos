@@ -160,8 +160,12 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const { name, subCategories, urlSlugs, displayName } =
-				categoryInfoById;
+			const {
+				name,
+				subCategories,
+				urlSlugs,
+				displayName,
+			} = categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
@@ -340,7 +344,10 @@ export const isNoIndex = ({
 	supportedLanguages,
 	lang,
 }) => {
-	if (supportedLanguages && !supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN'))
+	if (
+		supportedLanguages &&
+		!supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN')
+	)
 		return true;
 
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
@@ -549,7 +556,13 @@ export const getRedirectedExperienceId = collectionInfo => {
 	const genericSectionIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION]
 			?.tourGroupIds;
-	tourCount = headoutPicksIds.length + genericSectionIds.length;
+	const pinnedCardsIds =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
+			?.tourGroupIds;
+	tourCount =
+		headoutPicksIds.length +
+		genericSectionIds.length +
+		pinnedCardsIds.length;
 	if (tourCount === 1) {
 		if (headoutPicksIds.length === 1) {
 			redirectedTourId = headoutPicksIds[0];
