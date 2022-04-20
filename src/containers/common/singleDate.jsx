@@ -12,7 +12,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import {
 	getInventory,
 	getInventoryStructure,
-	getPricing,
+	getCalendarInventories,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 
@@ -48,11 +48,11 @@ const SingleTourDateSectionWrapper = styled.div`
 const SingleTourDateSection = ({
 	id,
 	tourId,
-	pricing,
+	inventoryData,
 	changeDate,
 	changeTime,
 }) => {
-	const { inventoryMap } = pricing;
+	const { inventoryMap } = inventoryData;
 	const dateMap = inventoryMap;
 	const date = dateMap?.length === 1 ? Object.keys(dateMap)[0] : null;
 	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
@@ -96,7 +96,7 @@ const SingleTourDateSection = ({
 SingleTourDateSection.propTypes = {
 	id: PropTypes.string.isRequired,
 	tourId: PropTypes.string.isRequired,
-	pricing: PropTypes.object.isRequired,
+	inventoryData: PropTypes.object.isRequired,
 	changeDate: PropTypes.func.isRequired,
 	changeTime: PropTypes.func.isRequired,
 };
@@ -105,7 +105,7 @@ const mapStateToProps = (state, ownProps) => ({
 	inventory: getInventory(state, ownProps.id),
 	inventoryStructure: getInventoryStructure(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),
-	pricing: getPricing(state, ownProps.id),
+	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 
 export const mapDispatchToProps = {
