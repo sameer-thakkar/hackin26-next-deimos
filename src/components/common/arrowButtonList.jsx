@@ -40,7 +40,7 @@ const ArrowButtonListWrapper = styled.div`
 	}
 
 	.adjust-top {
-		top: 133px;
+		top: 13.2em;
 
 		.arrow-button {
 			margin-top: -2em;

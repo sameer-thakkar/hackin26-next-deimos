@@ -42,7 +42,7 @@ const CollectionContainerWrapper = styled.div`
 	top: 0;
 
 	&.collection-card {
-		font-size: 10px;
+		font-size: 1em;
 		line-height: 1em;
 	}
 
@@ -60,6 +60,7 @@ const ImageContainer = styled.div`
 	width: 18em;
 	height: 24em;
 	border-radius: 0.4em;
+
 	img {
 		width: 100%;
 		height: 100%;

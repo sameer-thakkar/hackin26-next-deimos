@@ -549,7 +549,7 @@ export const removeCategoryDefaultParamsKeys = query => {
 export const getRedirectedExperienceId = collectionInfo => {
 	const { collectionSectionProductMap } = collectionInfo;
 	let redirectedTourId = null;
-	let tourCount = 0;
+	const sectionTourIds = new Set();
 	const headoutPicksIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS]
 			?.tourGroupIds;
@@ -559,15 +559,17 @@ export const getRedirectedExperienceId = collectionInfo => {
 	const pinnedCardsIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
 			?.tourGroupIds;
-	tourCount =
-		headoutPicksIds.length +
-		genericSectionIds.length +
-		pinnedCardsIds.length;
-	if (tourCount === 1) {
+	headoutPicksIds.forEach(tourId => sectionTourIds.add(tourId));
+	genericSectionIds.forEach(tourId => sectionTourIds.add(tourId));
+	pinnedCardsIds.forEach(tourId => sectionTourIds.add(tourId));
+
+	if (sectionTourIds.size === 1) {
 		if (headoutPicksIds.length === 1) {
 			redirectedTourId = headoutPicksIds[0];
-		} else {
+		} else if (genericSectionIds.length === 1) {
 			redirectedTourId = genericSectionIds[0];
+		} else {
+			redirectedTourId = pinnedCardsIds[0];
 		}
 	}
 	return redirectedTourId;
