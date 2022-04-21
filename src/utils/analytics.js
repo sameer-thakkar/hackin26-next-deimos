@@ -315,8 +315,9 @@ export const getExperiencePageEventCommonProperties = product => {
 		language: lang,
 		id: tgid,
 		city: { code },
-		listingPrice: { finalPrice, currencyCode },
+		listingPrice,
 	} = product;
+	const { finalPrice, currencyCode } = listingPrice ?? {}; 
 
 	return {
 		'Tour Group ID': Number(tgid),
