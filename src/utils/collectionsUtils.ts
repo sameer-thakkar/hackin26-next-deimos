@@ -548,8 +548,10 @@ export const removeCategoryDefaultParamsKeys = query => {
 
 export const getRedirectedExperienceId = collectionInfo => {
 	const { collectionSectionProductMap } = collectionInfo;
-	let redirectedTourId = null;
-	const sectionTourIds = new Set();
+	let redirectedTourGroupId = null;
+	let carouselIds = [];
+	const sectionTourGroupIDs = new Set();
+
 	const headoutPicksIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS]
 			?.tourGroupIds;
@@ -559,18 +561,27 @@ export const getRedirectedExperienceId = collectionInfo => {
 	const pinnedCardsIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
 			?.tourGroupIds;
-	headoutPicksIds.forEach(tourId => sectionTourIds.add(tourId));
-	genericSectionIds.forEach(tourId => sectionTourIds.add(tourId));
-	pinnedCardsIds.forEach(tourId => sectionTourIds.add(tourId));
+	collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL]?.forEach(
+		items => {
+			carouselIds = carouselIds.concat(items?.tourGroupIds);
+		},
+	);
 
-	if (sectionTourIds.size === 1) {
+	headoutPicksIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
+	genericSectionIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
+	pinnedCardsIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
+	carouselIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
+
+	if (sectionTourGroupIDs.size === 1) {
 		if (headoutPicksIds.length === 1) {
-			redirectedTourId = headoutPicksIds[0];
+			redirectedTourGroupId = headoutPicksIds[0];
 		} else if (genericSectionIds.length === 1) {
-			redirectedTourId = genericSectionIds[0];
+			redirectedTourGroupId = genericSectionIds[0];
+		} else if (pinnedCardsIds.length === 1) {
+			redirectedTourGroupId = pinnedCardsIds[0];
 		} else {
-			redirectedTourId = pinnedCardsIds[0];
+			redirectedTourGroupId = carouselIds[0];
 		}
 	}
-	return redirectedTourId;
+	return redirectedTourGroupId;
 };
