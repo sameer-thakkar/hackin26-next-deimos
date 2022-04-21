@@ -69,7 +69,7 @@ export const fetchPricingForRange = ({
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())
-		.then(pricingJson => {
+		.then(async pricingJson => {
 			dispatch(
 				receivePricingForRange({
 					productId,
@@ -82,7 +82,7 @@ export const fetchPricingForRange = ({
 				}),
 			);
 			if (pricingJson.seatingChartUpload) {
-				dispatch(
+				await dispatch(
 					fetchSeatingSVG({
 						id: productId,
 						svgUrl: pricingJson.seatingChartUpload.url,

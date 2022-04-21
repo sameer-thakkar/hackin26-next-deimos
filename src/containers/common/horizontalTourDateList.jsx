@@ -199,9 +199,8 @@ class HorizontalTourDateList extends React.Component {
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
 		const cachedDate = validateTourDateSelection(
-			pricing,
+			inventoryData,
 			readTourDateSelection(id, tourId),
-			tourId,
 		);
 		const firstDateToDisplay = cachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
@@ -230,9 +229,8 @@ class HorizontalTourDateList extends React.Component {
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
 		const cachedDate = validateTourDateSelection(
-			pricing,
+			inventoryData,
 			readTourDateSelection(id, tourId),
-			tourId,
 		);
 		const firstDateToDisplay = cachedDate || this.datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs

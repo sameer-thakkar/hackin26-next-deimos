@@ -291,7 +291,10 @@ class HorizontalDateList extends React.Component {
 				) !== undefined,
 		);
 		const cachedDate = readDateSelection(id);
-		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		const validCachedDate = validateDateSelection(
+			inventoryData,
+			cachedDate,
+		);
 		if (cachedDate && !validCachedDate)
 			handleCachedDateExpiry(id, cachedDate);
 		const dateToDisplay = validCachedDate || firstAvailDate;

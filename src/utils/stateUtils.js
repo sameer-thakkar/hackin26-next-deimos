@@ -584,6 +584,19 @@ export const getCalendarInventories = (state, productId, tourId) => {
 		: state?.calendarInvsStore?.byProductId?.[`${productId}`];
 };
 
+export const getFirstAvailableDateForAllTours = state => {
+	return Object.entries(state?.calendarInvsStore?.byTourId).reduce(
+		(acc, [tourId, inventories]) => {
+			const { sortedInventoryDates } = inventories;
+			return {
+				...acc,
+				[tourId]: sortedInventoryDates?.[0],
+			};
+		},
+		{},
+	);
+};
+
 export const getProductVariants = ({ state, productId }) => {
 	return getProduct(state, productId)?.variants;
 };

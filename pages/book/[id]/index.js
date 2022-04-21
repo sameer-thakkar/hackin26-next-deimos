@@ -35,6 +35,8 @@ import { fetchPricingForRange } from 'Thunks/pricing';
 import { renderError } from 'Server/errors';
 import {
 	getBooking,
+	getCalendarInventories,
+	getFirstAvailableDateForAllTours,
 	getPricing,
 	getProduct,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
@@ -83,6 +85,7 @@ import {
 	hasValidTourTime,
 	hasValidVariant,
 	isComboVariant,
+	isComboVariantFromProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -263,6 +266,39 @@ BookingFlow.getInitialProps = async ctx => {
 				}),
 			);
 		});
+
+		/**
+		 * Calendar Data Fetch.
+		 */
+		const product = getProduct(store.getState(), id);
+		let variantId = Number(variantFromUrl);
+		const isMultiVariant = isMultiVariantComboProduct(product);
+		if (!isMultiVariant && hasComboVariants(product)) {
+			variantId = getAvailableVariants(product)?.[0]?.id;
+		}
+		const isCombo = isComboVariantFromProduct(product, variantId);
+
+		let calendarAPIFetchPromises = [
+			store.dispatch(fetchCalendarInventories({ id })),
+		];
+		if (isCombo) {
+			const comboVariants = product.variants.filter(
+				variant => variant.tours?.length > 1,
+			);
+			const selectedVariant = comboVariants.find(
+				variant => Number(variant.id) === Number(variantId),
+			);
+			const tourIds = selectedVariant.tours
+				.map(tour => tour?.id)
+				.filter(Boolean);
+
+			if (tourIds.length)
+				calendarAPIFetchPromises = tourIds.map(tourId =>
+					store.dispatch(fetchCalendarInventories({ id, tourId })),
+				);
+		}
+		await Promise.all(calendarAPIFetchPromises);
+
 		if (instantCheckout) {
 			store.dispatch(setInstantCheckoutType({ id }));
 		}
@@ -282,7 +318,10 @@ BookingFlow.getInitialProps = async ctx => {
 					fetchPricingForRange({
 						productId: id,
 						...(isVariantFromUrlValid &&
-							isComboVariant(pricing, variantFromUrl) && {
+							isComboVariantFromProduct(
+								product,
+								variantFromUrl,
+							) && {
 								variantId: variantFromUrl,
 							}),
 						...(dateFromUrl
@@ -388,10 +427,6 @@ BookingFlow.getInitialProps = async ctx => {
 		};
 	}
 
-	if (isServer && !isCombo) {
-		await store.dispatch(fetchCalendarInventories({ id }));
-	}
-
 	if (isCombo && isServer) {
 		let selectionQuery = {};
 		const { tourIds } = pricing;
@@ -407,15 +442,53 @@ BookingFlow.getInitialProps = async ctx => {
 		let comboSubstep = COMBO_SUBSTEP.DATE_TIME;
 		let isEditFlow = false;
 
-		const calendarDataPromises = [];
+		/**
+		 * Combo Handler for Edge Case where start date of two (or more) tourIds part of combo
+		 * are weeks/months apart (since we only fetch 1st week initially, if other tids are not
+		 * within that range, there wont be any inventory for other tourIds)
+		 */
+		const tourFirstAvailabilityDateMap = getFirstAvailableDateForAllTours(
+			store.getState(),
+		);
+		const comboTourIdsWithNoInventory = [];
+		const { inventoryMapByTourDate, sortedInventoryDates } = pricing;
+		tourIds.forEach(tourId => {
+			const dateInventoryMap = inventoryMapByTourDate?.[tourId];
+			if (Object.keys(dateInventoryMap ?? {})?.length === 0) {
+				// Check if atleast one date exists for a tourId
+				comboTourIdsWithNoInventory.push(tourId);
+			}
+		});
+		if (comboTourIdsWithNoInventory.length > 0) {
+			await Promise.all(
+				comboTourIdsWithNoInventory.map(tourId => {
+					const selectedDate = tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store.
+					const dateRange = getDateWeekRange({
+						selectedDate,
+						sortedInventoryDates,
+					});
+					return store.dispatch(
+						fetchPricingForRange({
+							productId: id,
+							variantId: variantFromUrl,
+							lang: lang,
+							selectedDate,
+							...dateRange,
+						}),
+					);
+				}),
+			);
+		}
 
 		tourIds.forEach((tourId, index) => {
 			let tourSelectionQuery = {};
 			const tourDateFromUrl = getTourDateFromUrl(location, tourId);
-			calendarDataPromises.push(
-				store.dispatch(fetchCalendarInventories({ id, tourId })),
+			const tourMinInventoryData = getCalendarInventories(
+				store.getState(),
+				id,
+				tourId,
 			);
-			if (hasValidTourDate(pricing, tourDateFromUrl, tourId)) {
+			if (hasValidTourDate(tourMinInventoryData, tourDateFromUrl)) {
 				const dateQueryParam = `${QUERY_PARAM.DATE}.${tourId}`;
 				tourSelectionQuery = {
 					[dateQueryParam]: tourDateFromUrl,
@@ -486,7 +559,6 @@ BookingFlow.getInitialProps = async ctx => {
 				...tourSelectionQuery,
 			};
 		});
-		await Promise.all(calendarDataPromises);
 		calculatedLocationFromQuery = getBookingFlowRoutes({
 			id,
 			lang,
@@ -518,7 +590,11 @@ BookingFlow.getInitialProps = async ctx => {
 		if (hasValidVariant(pricing, variantId)) {
 			onVariantChange({ id, variantId });
 		}
-		if (hasValidDate(pricing, dateFromUrl)) {
+		const tourMinInventoryData = getCalendarInventories(
+			store.getState(),
+			id,
+		);
+		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
 			if (hasValidTour(pricing, dateFromUrl, tourIdFromUrl)) {
 				onTourChange({ id, tourId: tourIdFromUrl });
@@ -677,7 +753,11 @@ BookingFlow.getInitialProps = async ctx => {
 		if (hasValidTour(pricing, dateFromUrl, tourIdFromUrl)) {
 			onTourChange({ id, tourId: tourIdFromUrl });
 		}
-		if (hasValidDate(pricing, dateFromUrl)) {
+		const tourMinInventoryData = getCalendarInventories(
+			store.getState(),
+			id,
+		);
+		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
 			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
 				const time = getFirstAvailableTimeAcrossTours(

@@ -3,6 +3,7 @@ import {
 	FIELD_DESCRIPTION,
 	FIELD_LEVEL,
 	FIELD_NAME,
+	FLEXIBLE_START_TIME,
 	PAYMENT_FIELD_NAME,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
@@ -58,7 +59,8 @@ export const checkFullName = fullName => {
 };
 
 export const checkEmail = email => {
-	const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+	const regex =
+		/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 	return email && regex.test(email) && !email.endsWith('.con');
 };
 
@@ -294,4 +296,37 @@ export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 	);
 
 	return totalPax > 0;
+};
+
+export const validateAllSelections = ({ booking, pricing }) => {
+	const { comboSelections, selectedDate, selectedTime, selectedTourId } =
+		booking;
+	const { inventoryMapByTourDate } = pricing;
+	const isCombo = Object.keys(comboSelections || {}).length;
+
+	if (isCombo) {
+		return Object.entries(comboSelections || {}).every(
+			([tourId, selections]) => {
+				const { selectedTourDate, selectedTourTime } = selections;
+				const inventoryTimeSlots =
+					inventoryMapByTourDate?.[tourId]?.[selectedTourDate] ?? [];
+				const isDateValid = inventoryTimeSlots?.length > 0;
+				const isTimeValid =
+					selectedTourTime === FLEXIBLE_START_TIME ||
+					inventoryTimeSlots.find(
+						slot => slot.startTime === selectedTourTime,
+					);
+				return isDateValid && isTimeValid;
+			},
+		);
+	} else {
+		const inventoryTimeSlots =
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+		const isDateValid = inventoryTimeSlots?.length > 0;
+		const isTimeValid =
+			selectedTime === FLEXIBLE_START_TIME ||
+			inventoryTimeSlots.find(slot => slot.startTime === selectedTime);
+
+		return isDateValid && isTimeValid;
+	}
 };

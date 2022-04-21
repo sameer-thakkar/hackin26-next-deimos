@@ -57,7 +57,7 @@ export const fetchBreakup = ({
 	const request = getPostRequest(breakupRequest);
 	dispatch(incrementAPICount());
 
-	return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup`, request)
+	return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
@@ -100,7 +100,7 @@ export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 	const request = getPostRequest(bookingDetails);
 
 	dispatch(incrementAPICount());
-	const url = `${getApiBaseUrl()}/api/v4/booking/breakup`;
+	const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
 	return fetch(url, request)
 		.then(response => response.json())
 		.then(json => {
@@ -161,7 +161,7 @@ export const fetchDummyBreakup = ({
 	if (!breakupRequest) return Promise.reject();
 
 	const request = getPostRequest(breakupRequest);
-	return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup`, request)
+	return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
 		.then(response => response.json())
 		.then(json => json)
 		.catch(err => {

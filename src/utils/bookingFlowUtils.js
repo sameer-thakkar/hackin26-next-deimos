@@ -948,22 +948,21 @@ export const checkVariantIdValidity = (product, variantId) =>
 	product?.variants?.some(variant => variant?.id === Number(variantId)) ||
 	null;
 
-export const hasValidDate = (pricing, date) => {
-	const availableDates = getAvailableDates(pricing);
-	return availableDates?.includes(date);
+export const hasValidDate = (tourMinInventoryData, date) => {
+	const { sortedInventoryDates } = tourMinInventoryData ?? {};
+	return sortedInventoryDates?.includes(date);
 };
 
-export const validateDateSelection = (pricing, date) =>
-	hasValidDate(pricing, date) ? date : null;
+export const validateDateSelection = (inventoryData, date) =>
+	hasValidDate(inventoryData, date) ? date : null;
 
-export const hasValidTourDate = (pricing, date, tourId) => {
-	const { inventoryMapByTourDate } = pricing;
-	const availableDates = Object.keys(inventoryMapByTourDate?.[tourId]);
-	return availableDates?.includes(date);
+export const hasValidTourDate = (tourMinInventoryData, date) => {
+	const { sortedInventoryDates } = tourMinInventoryData;
+	return sortedInventoryDates?.includes(date);
 };
 
-export const validateTourDateSelection = (pricing, date, tourId) =>
-	hasValidTourDate(pricing, date, tourId) ? date : null;
+export const validateTourDateSelection = (inventoryData, date) =>
+	hasValidTourDate(inventoryData, date) ? date : null;
 
 export const hasValidTime = (pricing, date, time) => {
 	const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
@@ -1180,6 +1179,9 @@ export const isMultiTourVariant = (pricing, variantId) =>
 
 export const isComboVariant = (pricing, variantId) =>
 	isMultiTourVariant(pricing, variantId);
+
+export const isComboVariantFromProduct = (product, variantId) =>
+	isMultiTourVariant(product, variantId);
 
 export const getBookingFlowRoutes = ({ id, lang, query, stage, source }) => {
 	const queryString = getQueryStringFromObject(query);

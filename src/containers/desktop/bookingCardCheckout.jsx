@@ -112,6 +112,7 @@ import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { validateAllSelections } from 'Utils/validationUtils';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -304,6 +305,11 @@ class BookingCardCheckout extends React.Component {
 		}
 	}
 
+	isSelectionsValid() {
+		const { pricing, booking } = this.props;
+		return validateAllSelections({ booking, pricing });
+	}
+
 	componentDidUpdate(prevProps) {
 		const {
 			booking,
@@ -321,6 +327,8 @@ class BookingCardCheckout extends React.Component {
 			this.shallApplyPromoCode(this.props) ||
 			this.haveComboSelectionsChanged(prevProps)
 		) {
+			if (!this.isSelectionsValid()) return;
+
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });

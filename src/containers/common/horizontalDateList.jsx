@@ -287,7 +287,10 @@ class HorizontalDateList extends React.PureComponent {
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
 		const cachedDate = readDateSelection(id);
-		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		const validCachedDate = validateDateSelection(
+			inventoryData,
+			cachedDate,
+		);
 		if (cachedDate && !validCachedDate)
 			handleCachedDateExpiry(id, cachedDate);
 		const firstDateToDisplay = validCachedDate || this.datesToDisplay?.[0];
@@ -317,7 +320,10 @@ class HorizontalDateList extends React.PureComponent {
 		// Auto Select First date if available, but only if no date selected
 		const { inventoryMap } = inventoryData;
 		const cachedDate = readDateSelection(id);
-		const validCachedDate = validateDateSelection(pricing, cachedDate);
+		const validCachedDate = validateDateSelection(
+			inventoryData,
+			cachedDate,
+		);
 		if (cachedDate && !validCachedDate)
 			handleCachedDateExpiry(id, cachedDate);
 		const firstDateToDisplay = validCachedDate || this.datesToDisplay?.[0];
