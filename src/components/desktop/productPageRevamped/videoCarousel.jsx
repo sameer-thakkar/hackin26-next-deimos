@@ -69,7 +69,7 @@ const VideoWrapper = styled.div`
 	width: 100%;
 	height: 100%;
 	opacity: 0;
-	z-index: 1;
+	z-index: -1;
 	transition: all 0.7s ease;
 	div {
 		height: 100%;
