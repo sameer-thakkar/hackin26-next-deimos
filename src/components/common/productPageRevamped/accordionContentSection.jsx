@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import DangerousHTML from '../dangerousHTML';
@@ -8,6 +8,7 @@ import Accordion from './accordion';
 import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
 import { trackEvent } from 'Utils/analytics';
+import useOnScreen from 'Hooks/useOnScreen';
 
 const Container = styled.div`
 	margin-top: 4.4rem;
@@ -186,6 +187,8 @@ const AccordionContentSection = ({
 	children,
 	heading,
 	isOpenOverride,
+	trackSectionViews,
+	shouldFireSectionViewedEvents = true,
 }) => {
 	const extractedHeading = heading
 		? heading
@@ -202,8 +205,27 @@ const AccordionContentSection = ({
 		});
 	};
 
+	const accordianRef = useRef();
+
+	useEffect(() => {
+		let hasFiredOnce = false;
+		const observer = new IntersectionObserver(([entry]) => {
+			if (
+				entry.isIntersecting &&
+				!hasFiredOnce &&
+				shouldFireSectionViewedEvents
+			) {
+				hasFiredOnce = true;
+				trackSectionViews?.(extractedHeading, isOpenOverride ?? false);
+			}
+		});
+		observer.observe(accordianRef.current);
+
+		return () => observer.disconnect();
+	}, [shouldFireSectionViewedEvents]);
+
 	return (
-		<Container>
+		<Container ref={accordianRef}>
 			<AmpAccordionWrapper isAmp={isAmp}>
 				<Accordion
 					header={

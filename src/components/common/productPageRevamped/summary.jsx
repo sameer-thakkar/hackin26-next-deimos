@@ -20,6 +20,8 @@ class Summary extends React.PureComponent {
 		sectionMaxHeights: PropTypes.number, // height in px
 		content: PropTypes.string,
 		disableTranslate: PropTypes.bool,
+		trackSectionViews: PropTypes.func,
+		shouldFireSectionViewedEvents: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -68,7 +70,11 @@ class Summary extends React.PureComponent {
 
 	render() {
 		const { preData, data } = this.formattedData;
-		const { disableTranslate } = this.props;
+		const {
+			disableTranslate,
+			trackSectionViews,
+			shouldFireSectionViewedEvents,
+		} = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const headings = data?.map(d => d.title?.match(/<h2>(.*?)<\/h2>/)[1]);
 		return (
@@ -87,6 +93,10 @@ class Summary extends React.PureComponent {
 							heading={headings[index]}
 							htmlContent={content}
 							disableTranslate={disableTranslate}
+							trackSectionViews={trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					))}
 				</Conditional>

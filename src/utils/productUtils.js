@@ -1088,7 +1088,6 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 		primarySubCategory,
 		collectionsFromRoot,
 	} = product;
-
 	const linkUrl = collection =>
 		`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
 
@@ -1100,7 +1099,8 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 		linkUrls = [
 			getGlobalPageUrlAsPath(lang),
 			getCityUrlAsPath({ urlSlugs: cityUrlSlugs, lang }),
-		];
+		],
+		linkTypes = ['Home Page', 'City Page'];
 
 	if (primaryCategory) {
 		if (primaryCategory?.displayName === TICKETS_CATEGORY) {
@@ -1114,6 +1114,7 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 			linkUrls = linkUrls.concat([
 				getAllAttractionsAsPath({ lang, cityCode }),
 			]);
+			linkTypes.push('Attractions Page');
 		}
 
 		linkTexts = linkTexts.concat([
@@ -1128,6 +1129,7 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 			linkUrl(primaryCategory),
 			linkUrl(primarySubCategory),
 		]);
+		linkTypes = linkTypes.concat(['Category Page', 'Sub-Category Page']);
 	}
 
 	if (collectionsFromRoot.length > 0) {
@@ -1143,7 +1145,10 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 				collection.active ? linkUrl(collection) : '',
 			),
 		);
+		linkTypes = linkTypes.concat(
+			collectionsFromRoot.map(() => 'Collection Page'),
+		);
 	}
 
-	return { linkUrls, linkTexts, linkTitles };
+	return { linkUrls, linkTexts, linkTitles, linkTypes };
 };

@@ -86,7 +86,7 @@ const CheckoutFlowStageDisplay = ({
 	const sendAnalyticsEvent = type => {
 		trackEvent({
 			'Tour Group ID': Number(id),
-			eventName: 'Navbar Links Clicked',
+			eventName: 'Navigation Breadcrumbs Clicked',
 			Type: type,
 		});
 	};

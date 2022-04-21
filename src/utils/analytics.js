@@ -310,6 +310,23 @@ export const trackBookingFlowCTAClick = ({
 	});
 };
 
+export const getExperiencePageEventCommonProperties = product => {
+	const {
+		language: lang,
+		id: tgid,
+		city: { code },
+		listingPrice: { finalPrice, currencyCode },
+	} = product;
+
+	return {
+		'Tour Group ID': Number(tgid),
+		City: code,
+		'Display Price': finalPrice,
+		'Display Currency': currencyCode,
+		Language: lang,
+	};
+};
+
 export const clearLastVisitedCollectionId = () =>
 	remove(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID);
 

@@ -94,7 +94,7 @@ const HeaderChatButton = styled.a`
 	}
 `;
 
-function MissingAnyInfo() {
+function MissingAnyInfo({ onMissingInfoClick }) {
 	const [yesClick, setYesClick] = React.useState(false);
 	const [noClick, setNoClick] = React.useState(false);
 	const {
@@ -106,10 +106,12 @@ function MissingAnyInfo() {
 			openChat();
 		}
 		setYesClick(true);
+		onMissingInfoClick?.(true);
 	};
 
 	const onNoClick = () => {
 		setNoClick(true);
+		onMissingInfoClick?.(false);
 	};
 
 	if (noClick) {

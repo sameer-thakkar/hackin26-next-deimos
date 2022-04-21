@@ -40,7 +40,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	sendVariableToDataLayer,
 	trackEvent,
-	trackPageView,
+	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import { updateUserAttributes } from 'Actions/user';
 import Alert from 'Components/common/productPageRevamped/alert';
@@ -280,6 +280,8 @@ class ProductPageElements extends ProductPageBase {
 		openNextStepModal: false,
 		nextStepCTAClicked: false,
 		showLoaderView: false,
+		showMoreReviewsClickCount: 0,
+		shouldFireSectionViewedEvents: true,
 	};
 
 	componentDidMount() {
@@ -297,6 +299,20 @@ class ProductPageElements extends ProductPageBase {
 	componentWillUnmount() {
 		removeBodyScroll(false);
 	}
+
+	trackShowMoreReviewsClicks = () => {
+		const { product } = this.props;
+		const clickCount = this.state.showMoreReviewsClickCount + 1;
+
+		this.setState(() => ({
+			showMoreReviewsClickCount: clickCount,
+		}));
+		trackEvent({
+			eventName: 'Show More Reviews Clicked',
+			'Click Count': clickCount,
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
 
 	onOverlayCloseClick = () => {
 		removeBodyScroll(false);
@@ -418,6 +434,7 @@ class ProductPageElements extends ProductPageBase {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
 		const { product, reviews } = this.props;
+		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
 			return;
@@ -447,6 +464,7 @@ class ProductPageElements extends ProductPageBase {
 					reviewsCount={reviewsCount}
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
+					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
 				/>
 			</ReviewOverlayWrapper>
 		);
@@ -458,6 +476,7 @@ class ProductPageElements extends ProductPageBase {
 			<PhotosOverlayWrapper>
 				<PhotosBannerContainer>
 					<BannerCarousel
+						onSwipe={this.trackExperienceImageScrolled}
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
 						pageType={PAGE_TYPE.EXPERIENCE}
@@ -474,6 +493,7 @@ class ProductPageElements extends ProductPageBase {
 
 	showAddress = isDigitalExperienceProduct => {
 		const { amp, product } = this.props;
+		const { shouldFireSectionViewedEvents } = this.state;
 		if (!product) return;
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
@@ -486,6 +506,10 @@ class ProductPageElements extends ProductPageBase {
 			return (
 				<AccordionContentSection
 					heading={strings.PP_HEADING_WHERE}
+					trackSectionViews={this.trackSectionViews}
+					shouldFireSectionViewedEvents={
+						shouldFireSectionViewedEvents
+					}
 					isOpenOverride
 				>
 					{!latitude ? null : (
@@ -506,6 +530,8 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<AccordionContentSection
 				heading={strings.PP_HEADING_WHERE}
+				trackSectionViews={this.trackSectionViews}
+				shouldFireSectionViewedEvents={shouldFireSectionViewedEvents}
 				isOpenOverride
 			>
 				<MapSection
@@ -542,12 +568,9 @@ class ProductPageElements extends ProductPageBase {
 			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
-		trackPageView({
-			pageType: PAGE_TYPE.EXPERIENCE,
-		});
 		trackEvent({
-			eventName: 'Experience Details Viewed',
-			'Tour Group ID': id,
+			eventName: 'Experience Page Loaded',
+			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,
@@ -581,6 +604,38 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackExperienceImageScrolled = index => {
+		trackEvent({
+			eventName: 'Experience Page Image Scrolled',
+			Ranking: Number(index),
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackMissingInformation = missingInfo => {
+		trackEvent({
+			eventName: 'Missing Any Information Clicked',
+			'Missing Information': missingInfo,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackSectionViews = (sectionName, expanded) => {
+		if (this.state.shouldFireSectionViewedEvents) {
+			trackEvent({
+				eventName: 'Experience Page Section Viewed',
+				Section: sectionName,
+				Expanded: expanded,
+				...getExperiencePageEventCommonProperties(this.props.product),
+			});
+		}
+	};
+	toggleShouldFireSectionViewedEvents = value => {
+		this.setState({
+			shouldFireSectionViewedEvents: value,
+		});
+	};
+
 	render() {
 		const {
 			product,
@@ -600,6 +655,7 @@ class ProductPageElements extends ProductPageBase {
 			overlayBody,
 			overlayFooter,
 			showLoaderView,
+			shouldFireSectionViewedEvents,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -649,6 +705,7 @@ class ProductPageElements extends ProductPageBase {
 						</RenderOneOf>
 
 						<BannerCarousel
+							onSwipe={this.trackExperienceImageScrolled}
 							banners={this.getBanners()}
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
@@ -662,6 +719,9 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						disableTranslate={true}
 						cookies={cookies}
+						toggleShouldFireSectionViewedEvents={
+							this.toggleShouldFireSectionViewedEvents
+						}
 					/>
 					{shortSummary ? (
 						<HtmlSection
@@ -705,6 +765,10 @@ class ProductPageElements extends ProductPageBase {
 							heading={strings.PP_HEADING_HIGHLIGHTS}
 							htmlContent={highlights}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 							isOpenOverride
 						/>
 					) : null}
@@ -715,6 +779,10 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_INCLUSIONS}
 									htmlContent={inclusions}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 									isOpenOverride
 								/>
 							) : null}
@@ -723,6 +791,10 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_EXCLUSIONS}
 									htmlContent={exclusions}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 									isOpenOverride
 								/>
 							) : null}
@@ -732,6 +804,10 @@ class ProductPageElements extends ProductPageBase {
 						<AccordionContentSection
 							htmlContent={cancellation}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					) : null}
 					{summary ? (
@@ -739,12 +815,17 @@ class ProductPageElements extends ProductPageBase {
 							content={summary}
 							disableTranslate={disableTranslate}
 							sectionMaxHeights={150}
+							trackSectionViews={this.trackSectionViews}
 						/>
 					) : null}
 					{faq ? (
 						<AccordionContentSection
 							htmlContent={faq}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					) : null}
 					{ticketInfo ? (
@@ -752,12 +833,20 @@ class ProductPageElements extends ProductPageBase {
 							heading={strings.PP_HEADING_MY_TICKETS}
 							htmlContent={ticketInfo}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					) : null}
 					{topUserReviews.length > 0 ? (
 						<div id='reviews-section'>
 							<AccordionContentSection
 								heading={strings.PPRS_RATINGS_AND_REVIEWS}
+								trackSectionViews={this.trackSectionViews}
+								shouldFireSectionViewedEvents={
+									shouldFireSectionViewedEvents
+								}
 								isOpenOverride
 							>
 								<ReviewSection
@@ -769,6 +858,9 @@ class ProductPageElements extends ProductPageBase {
 									ratingsCount={ratingsCount}
 									ratingsSplit={ratingsSplit}
 									product={product}
+									trackShowMoreReviewsClicks={
+										this.trackShowMoreReviewsClicks
+									}
 								/>
 							</AccordionContentSection>
 						</div>
@@ -781,16 +873,29 @@ class ProductPageElements extends ProductPageBase {
 							heading={strings.PP_HEADING_ADD_INFO}
 							htmlContent={additionalInfo}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					) : null}
 					{adhoc ? (
 						<AccordionContentSection
 							htmlContent={adhoc}
 							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							shouldFireSectionViewedEvents={
+								shouldFireSectionViewedEvents
+							}
 						/>
 					) : null}
 
-					{!amp ? <MissingAnyInfo product={product} /> : null}
+					{!amp ? (
+						<MissingAnyInfo
+							product={product}
+							onMissingInfoClick={this.trackMissingInformation}
+						/>
+					) : null}
 
 					{similarProductIds.length > 0 && lang === 'en' ? (
 						<SimilarProductsContainer>

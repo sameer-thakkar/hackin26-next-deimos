@@ -12,6 +12,11 @@ import { PeopleWatchingSvg } from 'Assets/svg/boosters';
 import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+// Utils
+import {
+	trackEvent,
+	getExperiencePageEventCommonProperties,
+} from 'Utils/analytics';
 
 const ProductName = styled.h1`
 	font-family: ${fonts.HALYARD.DISPLAY};
@@ -48,7 +53,11 @@ const CVRBoosters = styled.p`
 	}
 `;
 
-const ProductOverview = ({ product, cookies }) => {
+const ProductOverview = ({
+	product,
+	cookies,
+	toggleShouldFireSectionViewedEvents,
+}) => {
 	const {
 		reviewsDetails,
 		name,
@@ -81,6 +90,13 @@ const ProductOverview = ({ product, cookies }) => {
 	const peopleWatching = false;
 	const suffixProductName = getSuffixNameFromTag(allTags);
 
+	const trackRatingsWidgetClicks = () => {
+		trackEvent({
+			eventName: 'Ratings Widget Clicked',
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
+
 	return (
 		<>
 			<ProductName>{`${name}${suffixProductName}`}</ProductName>
@@ -94,6 +110,10 @@ const ProductOverview = ({ product, cookies }) => {
 					<ProductRating
 						numRatings={ratingsCount}
 						avgRating={averageRating}
+						trackRatingsWidgetClicks={trackRatingsWidgetClicks}
+						toggleShouldFireSectionViewedEvents={
+							toggleShouldFireSectionViewedEvents
+						}
 					/>
 				</Conditional>
 			</PriceRatingWrapper>

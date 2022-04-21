@@ -53,6 +53,7 @@ class ReviewSection extends React.PureComponent {
 		ratingsSplit: PropTypes.object,
 		product: PropTypes.object,
 		amp: PropTypes.bool,
+		trackShowMoreReviewsClicks: PropTypes.func,
 	};
 
 	state = {
@@ -62,6 +63,7 @@ class ReviewSection extends React.PureComponent {
 
 	onShowMoreClick = e => {
 		e.stopPropagation(); // prevent Accordion Collapse
+		this.props.trackShowMoreReviewsClicks?.();
 		const showAllReviewsCount = this.getShowAllReviewsCount();
 		const count =
 			this.state.showCount + this.state.paginationStep >

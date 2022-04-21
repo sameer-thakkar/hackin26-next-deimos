@@ -62,15 +62,30 @@ const BreadCrumbWrapper = styled.div`
 `;
 
 const BreadCrumb = props => {
-	const { linkTexts, linkUrls, linkHrefs, linkTitles } = props;
+	const {
+		linkTexts,
+		linkUrls,
+		linkHrefs,
+		linkTitles,
+		linkTypes,
+		trackNavigationBreadcrumbsClick,
+	} = props;
 	const size = Math.min(linkTexts.length, linkUrls.length);
 	const linkTextsCopy = clone(linkTexts);
+	const onBreadcrumbClick = index => {
+		trackNavigationBreadcrumbsClick?.(linkTypes[index]);
+	};
+
 	const links = linkTextsCopy.splice(0, size).map((text, index) => {
 		const linkHref = linkHrefs ? linkHrefs[index] : linkUrls[index];
 		const linkAsPath = linkUrls[index];
 		const linkTitle = linkTitles ? linkTitles[index] : null;
 		return (
-			<span className='link-wrapper breadcrumb' key={index}>
+			<span
+				className='link-wrapper breadcrumb'
+				key={index}
+				onClick={() => onBreadcrumbClick(index)}
+			>
 				<Conditional if={!linkHref}>
 					<span
 						className={`block breadcrumb-text ${

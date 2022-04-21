@@ -661,6 +661,8 @@ export const isListPageUrl = pathname =>
 
 export const isCityPageUrl = pathname => pathname === '/[lang]/cities/[city]';
 
+export const isExperiencePageUrl = pathname => pathname === '/[lang]/tour/[id]';
+
 export const getWhitelistedCanonicalQueryParams = queryStr => {
 	try {
 		const queryObject = new URLSearchParams(queryStr);

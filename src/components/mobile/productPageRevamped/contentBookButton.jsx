@@ -12,6 +12,11 @@ import withAmp from 'HOC/withAmp';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+/* Utilities */
+import {
+	trackEvent,
+	getExperiencePageEventCommonProperties,
+} from 'Utils/analytics';
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
@@ -76,6 +81,11 @@ class ContentBookButtonElements extends React.Component {
 			selectedVariantId,
 			scrollToVariantSection,
 		} = this.props;
+		trackEvent({
+			eventName: 'Check Availability Clicked',
+			'Experience Date': null,
+			...getExperiencePageEventCommonProperties(product),
+		});
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
 		if (isMultiVariantCombo && !selectedVariantId) {

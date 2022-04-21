@@ -7,7 +7,12 @@ import ProductRating from './productRating';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
+// Utils
 import { getSuffixNameFromTag } from 'Utils/productUtils';
+import {
+	trackEvent,
+	getExperiencePageEventCommonProperties,
+} from 'Utils/analytics';
 
 const ProductOverviewWrapper = styled.div`
 	margin: 3rem 0;
@@ -31,12 +36,24 @@ const ProductName = styled.h1`
 	color: ${colors.GREY['44']};
 `;
 
-const ProductOverview = ({ product, disableTranslate, cookies }) => {
+const ProductOverview = ({
+	product,
+	disableTranslate,
+	cookies,
+	toggleShouldFireSectionViewedEvents,
+}) => {
 	const { id, name, reviewsDetails, allTags } = product;
 
 	const className = disableTranslate ? 'notranslate' : '';
 	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
 	const suffixProductName = getSuffixNameFromTag(allTags);
+
+	const trackRatingsWidgetClicks = () => {
+		trackEvent({
+			eventName: 'Ratings Widget Clicked',
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
 
 	return (
 		<ProductOverviewWrapper className={className}>
@@ -48,6 +65,10 @@ const ProductOverview = ({ product, disableTranslate, cookies }) => {
 					reviewsCount={reviewsCount}
 					numRatings={ratingsCount}
 					avgRating={averageRating}
+					trackRatingsWidgetClicks={trackRatingsWidgetClicks}
+					toggleShouldFireSectionViewedEvents={
+						toggleShouldFireSectionViewedEvents
+					}
 				/>
 			) : null}
 			<ProductPageDescriptors product={product} cookies={cookies} />

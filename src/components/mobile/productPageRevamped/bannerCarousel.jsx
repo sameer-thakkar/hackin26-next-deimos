@@ -54,6 +54,7 @@ const BannerCarouselSection = ({
 	className,
 	amp,
 	isOverlay,
+	onSwipe,
 }) => {
 	const [curIndex, setIndex] = React.useState(0);
 	const bannerRef = React.useRef(null);
@@ -103,7 +104,7 @@ const BannerCarouselSection = ({
 			}
 
 			setIndex(xCount);
-
+			if (onSwipe) onSwipe(xCount + 1);
 			xPos = null;
 		};
 

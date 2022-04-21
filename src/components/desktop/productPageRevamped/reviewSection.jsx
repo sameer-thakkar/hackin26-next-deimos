@@ -63,6 +63,7 @@ const ReviewSection = ({
 	collapsed,
 	showCount: initialShowCount,
 	totalReviews: totalReviewsCount,
+	onShowAllClick,
 }) => {
 	const [showCount, setShowCount] = React.useState(initialShowCount || 3);
 	const [paginationStep] = React.useState(20);
@@ -124,6 +125,11 @@ const ReviewSection = ({
 		paramLang: params.lang,
 	});
 
+	const handleShowAllClick = e => {
+		e.stopPropagation();
+		onShowAllClick?.();
+	};
+
 	return (
 		<Wrapper>
 			<Ratings>
@@ -145,7 +151,7 @@ const ReviewSection = ({
 					>
 						<a target='_blank' rel='nofollow noreferrer noopener'>
 							{/* prevent accordion collapse on click */}
-							<ShowMoreButton onClick={e => e.stopPropagation()}>
+							<ShowMoreButton onClick={handleShowAllClick}>
 								<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
 								<Chevron
 									orientation='right'

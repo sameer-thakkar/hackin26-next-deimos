@@ -29,15 +29,28 @@ const LinkWrapper = styled.span`
 	}
 `;
 
-const BreadCrumb = ({ linkTexts, linkUrls, linkTitles }) => {
+const BreadCrumb = ({
+	linkTexts,
+	linkUrls,
+	linkTitles,
+	linkTypes,
+	trackNavigationBreadcrumbsClick,
+}) => {
 	const size = Math.min(linkTexts.length, linkUrls.length);
 	const linkTextsCopy = clone(linkTexts);
+
+	const onBreadcrumbClick = index => {
+		trackNavigationBreadcrumbsClick?.(linkTypes[index]);
+	};
 	return (
 		<BreadCrumbWrapper className='notranslate'>
 			{linkTextsCopy.splice(0, size).map((text, index) => {
 				const link = linkUrls[index];
 				return (
-					<LinkWrapper key={index}>
+					<LinkWrapper
+						key={index}
+						onClick={() => onBreadcrumbClick(index)}
+					>
 						{link !== '' ? (
 							<a
 								href={link}

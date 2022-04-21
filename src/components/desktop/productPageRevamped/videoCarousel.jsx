@@ -5,7 +5,6 @@ import PropTypes from 'prop-types';
 import Carousel from './carousel';
 import YT from 'Constants/youtube';
 import Image from 'Components/common/image';
-import { trackEvent } from 'Utils/analytics';
 
 const Youtube = dynamic(() => import('Components/common/youtubeVideo'));
 
@@ -85,7 +84,15 @@ const VideoWrapper = styled.div`
  * videos to the user
  */
 
-const VideoCarousel = ({ videoId, images, className, width, height }) => {
+const VideoCarousel = ({
+	videoId,
+	images,
+	className,
+	width,
+	height,
+	trackExperienceVideoViewed,
+	trackExperienceImageScrolled,
+}) => {
 	const [videoReady, setVideoReady] = React.useState(false);
 	const [showVideo, setShowVideo] = React.useState(false);
 	const [loadedIndexes, setLoadedIndexes] = React.useState([0]);
@@ -101,9 +108,12 @@ const VideoCarousel = ({ videoId, images, className, width, height }) => {
 		}
 	};
 
-	const onIndexChange = index => {
+	const onIndexChange = (index, deliberate) => {
 		setActiveIndex(index);
 		setLoadedIndexes([...loadedIndexes, index]);
+		if (deliberate) {
+			trackExperienceImageScrolled(index + 1);
+		}
 	};
 
 	// handle youtube iframe events
@@ -113,9 +123,7 @@ const VideoCarousel = ({ videoId, images, className, width, height }) => {
 				setShowVideo(false);
 				break;
 			case YT.State.PLAYING:
-				trackEvent({
-					eventName: 'Experience Page Video Viewed',
-				});
+				trackExperienceVideoViewed();
 				setShowVideo(true);
 				break;
 			case YT.State.PAUSED:

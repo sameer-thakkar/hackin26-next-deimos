@@ -35,7 +35,7 @@ import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import {
 	sendVariableToDataLayer,
 	trackEvent,
-	trackPageView,
+	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import {
 	getAddressAsString,
@@ -140,7 +140,7 @@ const VariantListHeading = styled.h2`
 `;
 
 class ProductPageElements extends ProductPageBase {
-	state = { isCalendarOpen: false };
+	state = { isCalendarOpen: false, shouldFireSectionViewedEvents: true };
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -176,6 +176,20 @@ class ProductPageElements extends ProductPageBase {
 
 	getColumnWidthCarousel = () => {
 		const { id, imageUploads = [] } = this.props.product;
+		const trackExperienceVideoViewed = () => {
+			trackEvent({
+				eventName: 'Experience Page Video Viewed',
+				...getExperiencePageEventCommonProperties(this.props.product),
+			});
+		};
+		const trackExperienceImageScrolled = index => {
+			trackEvent({
+				eventName: 'Experience Page Image Scrolled',
+				Ranking: Number(index),
+				...getExperiencePageEventCommonProperties(this.props.product),
+			});
+		};
+
 		if (imageUploads.length > 0) {
 			return (
 				<VideoCarousel
@@ -184,6 +198,8 @@ class ProductPageElements extends ProductPageBase {
 					height={500}
 					images={imageUploads}
 					videoId={PRODUCT_VIDEOS[id]}
+					trackExperienceVideoViewed={trackExperienceVideoViewed}
+					trackExperienceImageScrolled={trackExperienceImageScrolled}
 				/>
 			);
 		}
@@ -212,12 +228,9 @@ class ProductPageElements extends ProductPageBase {
 			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
-		trackPageView({
-			pageType: PAGE_TYPE.EXPERIENCE,
-		});
 		trackEvent({
-			eventName: 'Experience Details Viewed',
-			'Tour Group ID': id,
+			eventName: 'Experience Page Loaded',
+			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,
@@ -331,6 +344,45 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackShowAllReviews = () => {
+		trackEvent({
+			eventName: 'Show All Reviews Clicked',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackMissingInformation = missingInfo => {
+		trackEvent({
+			eventName: 'Missing Any Information Clicked',
+			'Missing Information': missingInfo,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackSectionViews = (sectionName, expanded) => {
+		if (this.state.shouldFireSectionViewedEvents) {
+			trackEvent({
+				eventName: 'Experience Page Section Viewed',
+				Section: sectionName,
+				Expanded: expanded,
+				...getExperiencePageEventCommonProperties(this.props.product),
+			});
+		}
+	};
+	toggleShouldFireSectionViewedEvents = value => {
+		this.setState({
+			shouldFireSectionViewedEvents: value,
+		});
+	};
+
+	trackNavigationBreadcrumbsClick = type => {
+		trackEvent({
+			eventName: 'Navigation Breadcrumbs Clicked',
+			Type: type,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	render() {
 		const {
 			product,
@@ -377,11 +429,14 @@ class ProductPageElements extends ProductPageBase {
 			linkTexts,
 			linkUrls,
 			linkTitles,
+			linkTypes,
 		} = getBreadcrumbsForProductPage({
 			product,
 			city: currentCity,
 			lang,
 		});
+
+		const { shouldFireSectionViewedEvents } = this.state;
 
 		return (
 			<div>
@@ -391,6 +446,10 @@ class ProductPageElements extends ProductPageBase {
 						linkTexts={linkTexts}
 						linkUrls={linkUrls}
 						linkTitles={linkTitles}
+						linkTypes={linkTypes}
+						trackNavigationBreadcrumbsClick={
+							this.trackNavigationBreadcrumbsClick
+						}
 					/>
 					<ProductWrapperTop>
 						<ProductWrapper>
@@ -414,6 +473,9 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
+								toggleShouldFireSectionViewedEvents={
+									this.toggleShouldFireSectionViewedEvents
+								}
 							/>
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
@@ -462,6 +524,10 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_HIGHLIGHTS}
 									htmlContent={highlights}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 									isOpenOverride
 								/>
 							) : null}
@@ -474,6 +540,12 @@ class ProductPageElements extends ProductPageBase {
 											}
 											htmlContent={inclusions}
 											disableTranslate={disableTranslate}
+											trackSectionViews={
+												this.trackSectionViews
+											}
+											shouldFireSectionViewedEvents={
+												shouldFireSectionViewedEvents
+											}
 											isOpenOverride
 										/>
 									) : null}
@@ -484,6 +556,12 @@ class ProductPageElements extends ProductPageBase {
 											}
 											htmlContent={exclusions}
 											disableTranslate={disableTranslate}
+											trackSectionViews={
+												this.trackSectionViews
+											}
+											shouldFireSectionViewedEvents={
+												shouldFireSectionViewedEvents
+											}
 											isOpenOverride
 										/>
 									) : null}
@@ -493,6 +571,10 @@ class ProductPageElements extends ProductPageBase {
 								<AccordionContentSection
 									htmlContent={cancellation}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 									isOpenOverride
 								/>
 							) : null}
@@ -501,6 +583,10 @@ class ProductPageElements extends ProductPageBase {
 									content={summary}
 									disableTranslate={disableTranslate}
 									sectionMaxHeights={350}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								/>
 							) : null}
 
@@ -508,6 +594,10 @@ class ProductPageElements extends ProductPageBase {
 								<AccordionContentSection
 									htmlContent={faq}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								/>
 							) : null}
 
@@ -516,6 +606,10 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_MY_TICKETS}
 									htmlContent={ticketInfo}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								/>
 							) : null}
 
@@ -526,6 +620,12 @@ class ProductPageElements extends ProductPageBase {
 											strings.PPRS_RATINGS_AND_REVIEWS
 										}
 										isOpenOverride
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										shouldFireSectionViewedEvents={
+											shouldFireSectionViewedEvents
+										}
 									>
 										<ReviewSection
 											product={product}
@@ -535,6 +635,9 @@ class ProductPageElements extends ProductPageBase {
 											showCount={5}
 											collapsed={true}
 											totalReviews={reviewsCount}
+											onShowAllClick={
+												this.trackShowAllReviews
+											}
 										/>
 									</AccordionContentSection>
 								</div>
@@ -546,6 +649,10 @@ class ProductPageElements extends ProductPageBase {
 								<AccordionContentSection
 									heading={strings.PP_HEADING_WHERE}
 									isOpenOverride
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								>
 									<MapSection
 										address={this.address}
@@ -561,6 +668,10 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_ADD_INFO}
 									htmlContent={additionalInfo}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								/>
 							) : null}
 
@@ -568,10 +679,19 @@ class ProductPageElements extends ProductPageBase {
 								<AccordionContentSection
 									htmlContent={adhoc}
 									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									shouldFireSectionViewedEvents={
+										shouldFireSectionViewedEvents
+									}
 								/>
 							) : null}
 
-							<MissingAnyInfo product={product} />
+							<MissingAnyInfo
+								product={product}
+								onMissingInfoClick={
+									this.trackMissingInformation
+								}
+							/>
 						</ProductWrapper>
 						<RightColumnWrapper>
 							{this.getSidebarSection(product)}

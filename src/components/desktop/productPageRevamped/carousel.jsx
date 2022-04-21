@@ -125,12 +125,12 @@ class Carousel extends React.PureComponent {
 	onPreviousClick = () => {
 		const length = this.props.children.length || this.props.children.length;
 		const prevIndex = (this.state.activeIndex - 1) % length;
-		this.changeActiveIndex(prevIndex < 0 ? prevIndex + 5 : prevIndex);
+		this.changeActiveIndex(prevIndex < 0 ? prevIndex + 5 : prevIndex, true);
 	};
 
 	onNextClick = () => {
 		const length = this.props.children.length || this.props.children.length;
-		this.changeActiveIndex((this.state.activeIndex + 1) % length);
+		this.changeActiveIndex((this.state.activeIndex + 1) % length, true);
 	};
 
 	resetSlideshow = () => {
@@ -142,9 +142,9 @@ class Carousel extends React.PureComponent {
 		}, this.props.defaultTransitionDuration);
 	};
 
-	changeActiveIndex = activeIndex => {
+	changeActiveIndex = (activeIndex, deliberate = false) => {
 		this.setState({ activeIndex });
-		if (this.props.onChange) this.props.onChange(activeIndex);
+		if (this.props.onChange) this.props.onChange(activeIndex, deliberate);
 	};
 
 	render() {
@@ -169,7 +169,7 @@ class Carousel extends React.PureComponent {
 									key={i}
 									onClick={() => {
 										if (this.state.activeIndex !== i) {
-											this.changeActiveIndex(i);
+											this.changeActiveIndex(i, true);
 										}
 									}}
 								/>

@@ -40,11 +40,28 @@ const ReviewLink = styled.div`
 	}
 `;
 
-const ProductRating = ({ avgRating, numRatings, reviewsCount }) => {
+const ProductRating = ({
+	avgRating,
+	numRatings,
+	reviewsCount,
+	trackRatingsWidgetClicks,
+	toggleShouldFireSectionViewedEvents,
+}) => {
 	const onRatingClick = () => {
 		const reviewSectionNode = document?.querySelector('#reviews-section');
+		trackRatingsWidgetClicks?.();
 		if (reviewSectionNode) {
-			smoothScroll(reviewSectionNode, 200, () => {}, null, false, 120);
+			toggleShouldFireSectionViewedEvents?.(false);
+			smoothScroll(
+				reviewSectionNode,
+				200,
+				() => {
+					toggleShouldFireSectionViewedEvents?.(true);
+				},
+				null,
+				false,
+				120,
+			);
 		}
 	};
 

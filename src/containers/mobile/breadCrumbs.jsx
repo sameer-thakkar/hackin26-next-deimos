@@ -7,7 +7,10 @@ import PropTypes from 'prop-types';
 /* Utilities */
 import { getCitiesMap, getProduct } from 'Utils/stateUtils';
 import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
-
+import {
+	trackEvent,
+	getExperiencePageEventCommonProperties,
+} from 'Utils/analytics';
 /* Components */
 import BreadCrumb from 'Components/common/breadCrumb';
 
@@ -24,11 +27,24 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	const { lang = 'en' } = params;
 
 	const currentCity = citiesMap?.[code];
-	const { linkTexts, linkUrls, linkTitles } = getBreadcrumbsForProductPage({
+	const {
+		linkTexts,
+		linkUrls,
+		linkTitles,
+		linkTypes,
+	} = getBreadcrumbsForProductPage({
 		product,
 		city: currentCity,
 		lang,
 	});
+
+	const trackNavigationBreadcrumbsClick = type => {
+		trackEvent({
+			eventName: 'Navigation Breadcrumbs Clicked',
+			Type: type,
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
 
 	return (
 		<BreadCrumbWrapper className={'bread-crumb-container'}>
@@ -36,6 +52,10 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 				linkTexts={linkTexts}
 				linkUrls={linkUrls}
 				linkTitles={linkTitles}
+				linkTypes={linkTypes}
+				trackNavigationBreadcrumbsClick={
+					trackNavigationBreadcrumbsClick
+				}
 			/>
 		</BreadCrumbWrapper>
 	);

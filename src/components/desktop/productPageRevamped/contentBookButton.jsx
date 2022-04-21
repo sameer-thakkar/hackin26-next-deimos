@@ -7,21 +7,24 @@ import styled from 'styled-components';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
-	getCalendarInventories,
 	getProduct,
+	getCalendarInventories,
 } from 'Utils/stateUtils';
-import {
-	hasComboVariants,
-	isMultiVariantComboProduct,
-} from 'Utils/productUtils';
-
-/* Components */
+/* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
 /* Constants */
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+/* Utilities */
+import {
+	trackEvent,
+	getExperiencePageEventCommonProperties,
+} from 'Utils/analytics';
+import {
+	hasComboVariants,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
 
 const BookNowButton = styled.div`
 	text-align: center;
@@ -72,6 +75,11 @@ const ContentBookButton = ({
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
+		trackEvent({
+			eventName: 'Check Availability Clicked',
+			'Experience Date': selectedDate,
+			...getExperiencePageEventCommonProperties(product),
+		});
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
 			scrollToVariantSection();
 		} else {
