@@ -1,10 +1,8 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import enhanceWithClickOutside from 'react-click-outside';
 import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from './toolTip';
-import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
 import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
@@ -35,88 +33,80 @@ const InfoItem = styled.div`
 	}
 `;
 
-class PriceBreakupItemTooltip extends React.Component {
-	static propTypes = {
-		text: PropTypes.any,
-		tooltipHTML: PropTypes.node,
-		position: PropTypes.string,
-		triggerCondition: PropTypes.string,
-		disableToolTipIcon: PropTypes.bool,
-		children: PropTypes.element,
-		className: PropTypes.string,
-		tooltipType: PropTypes.string,
-	};
+const PriceBreakupItemTooltip = ({
+	tooltipType,
+	text,
+	position,
+	tooltipHTML,
+	children,
+	className = '',
+	icon,
+	heading = '',
+	triggerCondition,
+}) => {
+	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
-	state = { isTooltipOpen: false, trackTooltipEvent: false };
+	const [trackedTooltipEvent, markAsTracked] = React.useState(false);
 
-	isMobile = !PlatformUtils.isDesktop();
+	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
 
-	getSvg = icon => <EmbedSvg path={this.walletSvg} symbolID={icon} />;
+	const isClickTheTrigger = triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
 
-	isClickTheTrigger = () =>
-		this.props.triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
+	const onTooltipClick = () => {
+		if (!isClickTheTrigger && !isMobile) return;
 
-	onTooltipClick = () => {
-		if (!this.isClickTheTrigger() && !this.isMobile) return;
-
-		this.trackTooltip();
-		if (this.state.isTooltipOpen) {
-			this.setState({ isTooltipOpen: false });
-			this.toggleCursorPointer(true);
+		trackTooltip();
+		if (isTooltipOpen) {
+			toggleTooltip(false);
+			toggleCursorPointer(true);
 		} else {
-			this.setState({ isTooltipOpen: true });
-			this.toggleCursorPointer(false);
+			toggleTooltip(true);
+			toggleCursorPointer(false);
 		}
 	};
 
-	trackTooltip = () => {
-		const { tooltipType } = this.props;
-		const { trackTooltipEvent } = this.state;
+	const trackTooltip = () => {
+		if (trackedTooltipEvent) return;
 
-		if (trackTooltipEvent) return;
-
-		this.setState({ trackTooltipEvent: true }, () => {
-			trackEvent({
-				eventName: 'Tooltip Viewed',
-				...(tooltipType && { 'Tooltip Type': tooltipType }),
-			});
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			...(tooltipType && { 'Tooltip Type': tooltipType }),
 		});
+		markAsTracked(true);
 	};
 
-	onTooltipHover = () => {
-		if (this.isMobile || this.isClickTheTrigger()) return;
-		this.trackTooltip();
-		this.setState({ isTooltipOpen: true });
-		this.toggleCursorPointer(false);
+	const onTooltipHover = () => {
+		if (isMobile || isClickTheTrigger) return;
+
+		trackTooltip();
+		toggleTooltip(true);
+		toggleCursorPointer(false);
 	};
 
-	handleClickOutside = () => {
-		if (!this.isClickTheTrigger() && !this.isMobile) return;
+	const handleClickOutside = () => {
+		if (!isClickTheTrigger && !isMobile) return;
 
-		this.setState({ isTooltipOpen: false });
-		this.toggleCursorPointer(true);
+		toggleTooltip(false);
+		toggleCursorPointer(true);
 	};
 
-	handleHoverOut = () => {
-		if (this.isMobile || this.isClickTheTrigger()) return;
+	const handleHoverOut = () => {
+		if (isMobile || isClickTheTrigger) return;
 
-		this.timer();
-	};
-
-	timer = () =>
-		setTimeout(() => {
-			this.setState({ isTooltipOpen: false });
-			this.toggleCursorPointer(true);
+		window.tooltipTimer = setTimeout(() => {
+			toggleTooltip(false);
+			toggleCursorPointer(true);
 		}, 300);
+	};
 
-	onTooltipContentHover = () => {
-		if (this.isMobile || this.isClickTheTrigger()) return;
+	const onTooltipContentHover = () => {
+		if (isMobile || isClickTheTrigger) return;
 
-		clearTimeout(this.timer);
+		clearTimeout(window.tooltipTimer);
 	};
 
 	// Note: Need to do the following to detect an external click on mobile ios Safari: https://github.com/kentor/react-click-outside/issues/4
-	toggleCursorPointer = isCursorPointer => {
+	const toggleCursorPointer = isCursorPointer => {
 		if (!isCursorPointer) {
 			window.document.body.className +=
 				window.document.body.className === ''
@@ -130,57 +120,41 @@ class PriceBreakupItemTooltip extends React.Component {
 		}
 	};
 
-	render() {
-		const {
-			text,
-			position,
-			tooltipHTML,
-			children,
-			className = '',
-			icon,
-			heading = '',
-		} = this.props;
-		const { isTooltipOpen: isActive } = this.state;
-		const isMobile = !PlatformUtils.isDesktop();
-		const renderElement = isMobile ? (
-			<Drawer
-				closeHandler={this.onTooltipClick}
-				contents={tooltipHTML}
-				isActive={isActive}
-				heading={heading}
-			/>
-		) : (
-			<Tooltip
-				position={position || 'bc'}
-				className='info-item-tooltip-container'
-				show={isActive}
-				onHover={this.onTooltipContentHover}
-			>
-				{tooltipHTML}
-			</Tooltip>
-		);
+	const renderElement = isMobile ? (
+		<Drawer
+			closeHandler={onTooltipClick}
+			contents={tooltipHTML}
+			isActive={isTooltipOpen}
+			heading={heading}
+		/>
+	) : (
+		<Tooltip
+			position={position || 'bc'}
+			className='info-item-tooltip-container'
+			show={isTooltipOpen}
+			onMouseEnter={onTooltipContentHover}
+		>
+			{tooltipHTML}
+		</Tooltip>
+	);
 
-		return (
-			<div
-				className={`info-item-wrapper cursor-pointer ${className}`}
-				onMouseEnter={this.onTooltipHover}
-				onMouseLeave={this.handleHoverOut}
-			>
-				<InfoItem
-					className='cursor-pointer'
-					onClick={this.onTooltipClick}
-				>
-					{icon}
-					<CashbackText>{text || children}</CashbackText>
-					<Conditional if={isMobile}>
-						<InfoIconSvg className='tooltip-svg' />
-					</Conditional>
-				</InfoItem>
-				<Conditional if={isActive}>{renderElement}</Conditional>
-			</div>
-		);
-	}
-}
+	return (
+		<div
+			className={`info-item-wrapper cursor-pointer ${className}`}
+			onMouseEnter={onTooltipHover}
+			onMouseLeave={handleHoverOut}
+		>
+			<InfoItem className='cursor-pointer' onClick={onTooltipClick}>
+				{icon}
+				<CashbackText>{text || children}</CashbackText>
+				<Conditional if={isMobile}>
+					<InfoIconSvg className='tooltip-svg' />
+				</Conditional>
+			</InfoItem>
+			<Conditional if={isTooltipOpen}>{renderElement}</Conditional>
+		</div>
+	);
+};
 
 const BreakupItemTooltip = enhanceWithClickOutside(PriceBreakupItemTooltip);
 
