@@ -40,7 +40,6 @@ import {
 } from 'Utils/seatmapUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { log } from 'Utils/logUtils';
-import { getSmartLookUrl } from 'Utils/smartLookUtils';
 import { strings } from 'Constants/strings';
 import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
 import {
@@ -50,8 +49,14 @@ import {
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
-import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
+import { getSmartLookUrl } from './smartLookUtils';
+import { getClarityUrl } from './clarityUtils';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;
@@ -611,7 +616,10 @@ export const getBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
-
+	trackEvent({
+		event: 'Clarity playback url',
+		URL: getClarityUrl(),
+	});
 	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
@@ -672,6 +680,11 @@ export const getBreakupRequest = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
+
+	trackEvent({
+		event: 'Clarity playback url',
+		URL: getClarityUrl(),
+	});
 	const bookingDetails = {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
@@ -778,6 +791,10 @@ export const getComboBreakupRequest = ({
 		const clientTimezone = getLocalTimezone();
 		const billableValue = booking?.breakup?.billablePrice?.value;
 
+		trackEvent({
+			event: 'Clarity playback url',
+			URL: getClarityUrl(),
+		});
 		return {
 			comment: `${getSmartLookUrl() || ''} ${comment}`,
 			inventoryDate: selectedTourDate,
@@ -859,6 +876,10 @@ export const getBookingData = ({
 			const listBookingUserFields = getTourUserDetails({
 				booking,
 				tourId,
+			});
+			trackEvent({
+				event: 'Clarity playback url',
+				URL: getClarityUrl(),
 			});
 			const bookingDetails = {
 				comment: `${getSmartLookUrl() || ''} ${comment}`,

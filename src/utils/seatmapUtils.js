@@ -9,10 +9,12 @@ import { getAMGroupProfile } from './bookingUtils';
 import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
 import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
-import { getSmartLookUrl } from './smartLookUtils';
 import { capitalizeFirstLetter } from './stringUtils';
 import { strings } from 'Constants/strings';
 import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
+import { getSmartLookUrl } from './smartLookUtils';
+import { trackEvent } from './analytics';
+import { getClarityUrl } from './clarityUtils';
 
 export const getAMPeopleProfile = ({ groupSize, seatMapInfo }) => {
 	const type =
@@ -83,7 +85,10 @@ export const getSeatmapBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = booking?.breakup?.billablePrice?.value;
-
+	trackEvent({
+		event: 'Clarity playback url',
+		URL: getClarityUrl(),
+	});
 	return {
 		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,

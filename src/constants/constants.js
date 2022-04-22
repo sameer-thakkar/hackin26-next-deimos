@@ -1843,3 +1843,14 @@ export const APPLE_SIGN_IN = {
 };
 
 export const TICKETS_CATEGORY = 'Tickets';
+
+export const CLARITY_PROJECT_ID_BING = '9rreh7u7o5';
+
+export const CLARITY_PROJECT_ID_1 = 'bkr8q7wx0t';
+
+export const CLARITY_PROJECT_ID_2 = 'bkra4tjmu8';
+
+export const CLARITY_PROJECT_ID_SESSION_STORAGE_KEY = '_clPK';
+
+export const CLARITY_PLAYER_URL = 'https://clarity.microsoft.com/player/';
+

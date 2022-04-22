@@ -1,12 +1,25 @@
-export const pushHSIDToClarity = hsid => {
-	const maxCount = 3;
-	let counter = 0;
-	const interval = window.setInterval(() => {
-		if (window.clarity !== undefined) {
-			window.clarity('identify', hsid);
-			window.clearInterval(interval);
-		}
-		if (counter >= maxCount) window.clearInterval(interval);
-		counter++;
-	}, 1000);
+import { isServer } from './envUtils';
+import { getCookie } from './cookieUtils';
+import {
+	CLARITY_PLAYER_URL,
+	CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
+} from 'Constants/constants';
+
+export const getClarityUrl = () => {
+	if (isServer()) {
+		return null;
+	}
+	const userIdCookie = getCookie('_clck');
+	const userId = userIdCookie?.split('|')[0];
+	const sessionIdCookie = getCookie('_clsk');
+	const sessionId = sessionIdCookie?.split('|')[0];
+	const clarityProjectId = window.sessionStorage.getItem(
+		CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
+	);
+
+	return userIdCookie === null ||
+		sessionIdCookie === null ||
+		clarityProjectId === null
+		? null
+		: `${CLARITY_PLAYER_URL}${clarityProjectId}/${userId}/${sessionId}`;
 };

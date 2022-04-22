@@ -80,7 +80,6 @@ import {
 	isCriticalPath,
 	loadCSSAsynchronously,
 } from 'Utils/criticalCssUtils';
-import { pushHSIDToClarity } from 'Utils/clarityUtils';
 
 /* Constants */
 import {
@@ -200,7 +199,6 @@ class AppElements extends App {
 		}
 		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });
-		if (hsid !== null) pushHSIDToClarity(hsid);
 	}
 	componentMountedRouteStartHandler = () => {
 		window.scrollTo({

@@ -6,6 +6,8 @@ import {
 	APP_DEEP_LINKS,
 	DEVICE_TYPE,
 	NEWRELIC_RUM_CONFIG,
+	CLARITY_PROJECT_ID_1,
+	CLARITY_PROJECT_ID_2,
 } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -19,6 +21,7 @@ import {
 import {
 	initializeNoScriptGTM,
 	newRelicPerformanceMonitoring,
+	initializeClarity,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
@@ -194,8 +197,15 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{isProductionEnvironment() && !isAmp
 						? newRelicPerformanceMonitoring(
-							NEWRELIC_RUM_CONFIG.PRODUCTION,
-						)
+								NEWRELIC_RUM_CONFIG.PRODUCTION,
+						  )
+						: null}
+					{isProductionEnvironment() && !isAmp
+						? initializeClarity(
+								Math.floor(Math.random() * 10) < 5
+									? CLARITY_PROJECT_ID_1
+									: CLARITY_PROJECT_ID_2,
+						  )
 						: null}
 					{(() => {
 						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
