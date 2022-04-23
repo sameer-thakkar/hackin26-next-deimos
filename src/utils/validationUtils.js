@@ -325,7 +325,7 @@ export const validateAllSelections = ({ booking, pricing }) => {
 		const isDateValid = inventoryTimeSlots?.length > 0;
 		const isTimeValid =
 			selectedTime === FLEXIBLE_START_TIME ||
-			inventoryTimeSlots.find(slot => slot.startTime === selectedTime);
+			inventoryTimeSlots?.find(slot => slot.startTime === selectedTime);
 
 		return isDateValid && isTimeValid;
 	}

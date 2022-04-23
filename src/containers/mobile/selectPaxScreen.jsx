@@ -58,7 +58,7 @@ import GroupSelection from 'Containers/mobile/groupSelection';
 import BottomBar from 'Containers/mobile/bottomBar';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { getPaxSelectionGuide } from 'Utils/breakupUtils';
-import { getCustomerCount } from 'Utils/validationUtils';
+import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 
 const PaxSelectionWrapper = styled.div`
 	${CorePersonSelection} {
@@ -137,7 +137,8 @@ class selectPaxScreen extends React.PureComponent {
 			});
 		}
 		this.sendAnalyticsEvent();
-		onFetchBreakup({ id, booking, pricing });
+		if(validateAllSelections({booking, pricing}))
+			onFetchBreakup({ id, booking, pricing });
 	}
 
 	onPaxSelectionClose = () => {

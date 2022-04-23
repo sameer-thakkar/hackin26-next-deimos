@@ -100,6 +100,8 @@ export const getDateWeekRange = ({
 		// since API is not inclusive
 		distinctToDate.add(1, 'd');
 
+	if (!distinctFromDate.isValid() || !distinctToDate.isValid()) return {};
+
 	return {
 		fromDate: distinctFromDate?.format('YYYY-MM-DD'),
 		toDate: distinctToDate?.format('YYYY-MM-DD'),
@@ -206,7 +208,7 @@ export const validatePaxSelections = ({
 			paxGroup?.paxTypes.includes(paxType),
 		);
 		const { maxPax, minPax } = paxValidation?.[paxType] || {};
-		const { availability, remaining, paxTypes } = paxGroup;
+		const { availability, remaining, paxTypes } = paxGroup || {};
 		totalPaxCount += paxSelectionCount;
 
 		if (paxSelectionCount < minPax) {
