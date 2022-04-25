@@ -169,6 +169,21 @@ const HeadoutSessionIdSetterComponent = () => {
 class AppElements extends App {
 	constructor(props) {
 		super(props);
+		if (!isServerfromEnvUtils()) {
+			const { host, location } = props;
+			const { asPath } = location;
+			window.addEventListener('error', err => {
+				trackEvent({
+					event: 'Javascript Error',
+					Domain: host,
+					Path: asPath,
+					'Error Message': err.message,
+					'File Name': err.filename,
+					'Error Stack': err.error.stack + '',
+				});
+				return false;
+			});
+		}
 		strings.setContent({
 			default: props.localizedStrings,
 		});
