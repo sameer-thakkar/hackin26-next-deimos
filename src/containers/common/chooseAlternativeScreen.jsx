@@ -8,6 +8,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getItineraryProductId,
+	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
@@ -136,6 +137,7 @@ const ChooseAlternativePage = ({
 	params,
 	fetchItineraryDetails,
 	confirmAlternateSlot,
+	isPriceFetchInProgress,
 }) => {
 	const { lang, piid, bookingId, token } = params;
 	const [isPageReady, togglePageState] = React.useState(false);
@@ -238,7 +240,8 @@ const ChooseAlternativePage = ({
 
 	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
 
-	if (!isPageReady || !bookingId || !token) return <PageLoader />;
+	if (!isPageReady || !bookingId || !token || isPriceFetchInProgress)
+		return <PageLoader />;
 
 	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
 	const { comboSelections, itineraryDetails } = booking;
@@ -398,6 +401,7 @@ export const mapStateToProps = (state, ownProps) => {
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		inventoryData: getCalendarInventories(state, id),
+		isPriceFetchInProgress: getPriceFetchingStatus(state, id),
 	};
 };
 

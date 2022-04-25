@@ -385,7 +385,10 @@ const SelectScreen = ({
 
 	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {
 		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
-		if (!selectedTime) {
+		if (
+			!selectedTime ||
+			!validateTimeSelection(pricing, selectedDate, selectedTime)
+		) {
 			toggleHighlightTimeSelection(true);
 			return;
 		}

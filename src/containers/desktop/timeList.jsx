@@ -25,6 +25,7 @@ import {
 	getSchedule,
 	isSingleTimeProduct,
 	isSingleTourProduct,
+	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 
@@ -411,7 +412,7 @@ class TimeList extends React.Component {
 		}
 	}
 
-	componentDidUpdate() {
+	componentDidUpdate(prevProps) {
 		const { isDropdownOpen } = this.state;
 		if (isDropdownOpen) {
 			try {
@@ -430,6 +431,8 @@ class TimeList extends React.Component {
 				//
 			}
 		}
+
+		this.selectFirstAvailableTimeSlot(prevProps);
 	}
 
 	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }) => {
@@ -725,15 +728,42 @@ class TimeList extends React.Component {
 			: 0;
 	}
 
-	selectFirstAvailableTimeSlot() {
-		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
+	selectFirstAvailableTimeSlot(prevProps) {
+		const { pricing, booking } = this.props;
+
+		const { booking: prevBooking } = prevProps ?? {};
 		const {
-			pricing: { tourMap },
-		} = this.props;
+			selectedDate: prevSelectedDate,
+			selectedTourId: prevSelectedTourId,
+		} = prevBooking ?? {};
+		const { selectedDate, selectedTourId, selectedTime } = booking ?? {};
+
+		if (
+			selectedDate === prevSelectedDate &&
+			selectedTourId === prevSelectedTourId
+		)
+			return;
+
+		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
+		const { tourMap } = pricing;
 		const flexiToursMap = getFlexiTours(tourMap);
 		if (Object.keys(flexiToursMap).length > 0) {
 			this.onTimeSlotClick({
 				selectedTimeKey: FLEXIBLE_START_TIME,
+				defaultSelection: true,
+			});
+			return;
+		}
+
+		const isSingleTime = this.timeSlotsItemsLength === 1;
+
+		if (
+			isSingleTime &&
+			!validateTimeSelection(pricing, selectedDate, selectedTime)
+		) {
+			const firstTimeSlot = this.getFirstAvailableTimeKey();
+			this.onTimeSlotClick({
+				selectedTimeKey: firstTimeSlot,
 				defaultSelection: true,
 			});
 		}
@@ -768,6 +798,7 @@ class TimeList extends React.Component {
 		const timeListDropdown = this.getTimeListDropDown();
 		const showHeading = !isSingleTimeSingleTour && !isSingleTime;
 		if (!timeListDropdown) return null;
+
 		return (
 			<TimeSelectionWrapper
 				ref={this.containerRef}

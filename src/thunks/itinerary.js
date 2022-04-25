@@ -243,23 +243,33 @@ const hydrateComboApplicationState = ({
 	dispatch(setItineraryDetails({ id, itineraryDetails }));
 	dispatch(setBookingResponseData({ id, json: itineraryDetails }));
 
-	return Promise.all([
-		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
+	const calendarPromises = bookings.map(({ tourId }) =>
 		dispatch(
-			fetchPricingForRange({
-				fromDate,
-				toDate,
-				selectedDate,
-				productId: id,
-				lang,
-				variantId: selectedVariantId,
+			fetchCalendarInventories({
+				id,
+				currency: clientCurrencyCode,
+				tourId,
 			}),
 		),
-		dispatch(
-			fetchCalendarInventories({ id, currency: clientCurrencyCode }),
-		),
+	);
+	return Promise.all([
+		dispatch(fetchProduct({ id, lang, clientCurrencyCode })),
 		dispatch(fetchCities()),
+		...calendarPromises,
 	])
+		.then(() =>
+			// Fetching Price Separately since its dependent on Product.
+			dispatch(
+				fetchPricingForRange({
+					fromDate,
+					toDate,
+					selectedDate,
+					productId: id,
+					lang,
+					variantId: selectedVariantId,
+				}),
+			),
+		)
 		.then(() => {
 			dispatch(
 				changeCity({

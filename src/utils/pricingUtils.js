@@ -53,6 +53,7 @@ export const getDateWeekRange = ({
 	selectedDate,
 	sortedInventoryDates = null,
 }) => {
+	if (!selectedDate) return {};
 	const date = moment(selectedDate);
 	let startOffset = 2; // Horizontal Date List shows 2 previous dates.
 	let endOffset = 7;
