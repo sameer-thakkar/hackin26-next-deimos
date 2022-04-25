@@ -96,7 +96,7 @@ const HeadingSection = styled.div`
 	max-width: 120em;
 	min-width: 100em;
 	margin: 4.8em auto 0 auto;
-	grid-row-gap: ${({ hasSubtext }) => (hasSubtext ? '1.6em' : 0)};
+	grid-row-gap: 1.6em;
 
 	.collection-name {
 		grid-area: heading;
@@ -139,6 +139,9 @@ const SectionContainer = styled.div`
 	}
 	&.section-spacer {
 		margin: 6.4em auto 0 auto;
+	}
+	&.section-top-spacer {
+		margin: 1.6rem auto 0;
 	}
 	&.pinned-cards {
 		margin: 4.8em auto 0 auto;
@@ -241,7 +244,7 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={subtext}>
-					<HeadingSection hasSubtext>
+					<HeadingSection>
 						<LH1 className={'collection-name'}>
 							{collectionDisplayName}
 						</LH1>
@@ -270,7 +273,11 @@ const CollectionsPage = ({
 						<PinnedCard id={pinnedCardsId[0]} />
 					</SectionContainer>
 				</Conditional>
-				<SectionContainer className={'section-tab-wrapper'}>
+				<SectionContainer
+					className={
+						pinnedCardsId.length === 0 ? 'section-top-spacer' : ''
+					}
+				>
 					<Conditional
 						if={carousalSections && carousalSections.length >= 4}
 					>
@@ -340,7 +347,13 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
-				<SectionContainer className={SectionContainerClass}>
+				<SectionContainer
+					className={
+						pinnedCardsId.length > 0
+							? SectionContainerClass
+							: 'section-top-spacer'
+					}
+				>
 					<Conditional if={totalItems || isLoading}>
 						<>
 							<FeedSectionHeader
