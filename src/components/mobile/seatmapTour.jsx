@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import SeatmapTimeSelection from './seatmapTimeSelection';
 import SeatmapTourBase from '../common/seatmapTour';
 import { setBookingVariantId } from 'Actions/booking';
+import { getDomainConfig } from 'Utils/stateUtils';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {

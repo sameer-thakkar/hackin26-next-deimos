@@ -17,6 +17,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	getBooking,
 	getCurrentCity,
+	getDomainConfig,
 	getHost,
 	getPricing,
 	getProduct,
@@ -138,7 +139,7 @@ class SvgTourWrapperElement extends React.Component {
 		} = this.props;
 		const { selectedTime } = booking;
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
-		onVariantChange({ id: Number(id), variantId });
+		onVariantChange({ id: Number(id), variantId, defaultSelection: false });
 		this.onTourStageChange(tourId, variantId, false);
 	};
 
@@ -251,6 +252,7 @@ class SvgTourWrapperElement extends React.Component {
 			user,
 			cookies,
 			host,
+			domainConfig,
 		} = this.props;
 		const { highlightedTourId, hoveredItemData } = this.state;
 		const { selectedDate, selectedTime } = booking;
@@ -283,6 +285,7 @@ class SvgTourWrapperElement extends React.Component {
 						availableSeatsMap={seatMap}
 						highlightedTourId={highlightedTourId}
 						onRemoveClickedTour={() => this.onSvgClick(0)}
+						name={domainConfig.name}
 					/>
 					<Conditional if={seatSVG}>
 						<div className='seat-map-wrapper' ref={this.selfRef}>
@@ -328,6 +331,7 @@ const mapStateToProps = (state, ownProps) => ({
 		? state?.seatMap?.ownProps.router.query.id
 		: null,
 	host: getHost(state),
+	domainConfig: getDomainConfig(state),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -354,8 +358,14 @@ const mapDispatchToProps = dispatch => ({
 			}),
 		);
 	},
-	onVariantChange({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
+	onVariantChange({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
 	},
 });
 

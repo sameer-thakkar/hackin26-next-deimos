@@ -6,11 +6,12 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 /* Utils */
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { getBooking, getPricing, getDomainConfig } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
 	isFlexiStart,
 	isSingleTourProduct,
+	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 /* Components */
 import Button from 'Components/common/button';
@@ -21,6 +22,9 @@ import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
+import { EN } from 'Static/labels/english';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;
@@ -80,10 +84,27 @@ const BottomBarWrapper = styled.div`
 	}
 `;
 
-const SeatmapBottomBarElements = ({ id, params, booking, pricing, show }) => {
+const SeatmapBottomBarElements = ({
+	id,
+	params,
+	booking,
+	pricing,
+	show,
+	domainConfig,
+}) => {
 	const onClick = () => {
 		const { lang } = params,
 			{ selectedDate, selectedTime } = booking;
+		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		trackBookingFlowCTAClick({
+			label: EN.NEXT,
+			tgid: id,
+			flowType,
+			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+			drawerType: 'Selected Seats Drawer',
+		});
 		bookingFlowPush({
 			id,
 			lang,
@@ -152,6 +173,7 @@ SeatmapBottomBarElements.propTypes = {
 	booking: PropTypes.object,
 	pricing: PropTypes.object,
 	show: PropTypes.bool,
+	domainConfig: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => ({
@@ -160,6 +182,7 @@ const mapStateToProps = (state, ownProps) => ({
 	show: ownProps.show,
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
+	domainConfig: getDomainConfig(state),
 });
 
 const SeatmapBottomBar = withRouter(

@@ -1,20 +1,24 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import { getDistinctTimes } from 'Utils/pricingUtils';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackBookingFlowCTAClick } from 'Utils/analytics';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { EN } from 'Static/labels/english';
 
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
@@ -44,10 +48,21 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		onSeatAdded: seat => {
 			const {
 				product: { id },
+				pricing,
+				mbName,
 			} = this.props;
+			const { seatCode, seatSection, description, price } = seat;
 			trackEvent({
-				eventName: 'Experience Seat Selected',
-				'Tour Group ID': id,
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
 			});
 			this.setState({
 				lastAddedSeat: seat,
@@ -58,6 +73,23 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		},
 
 		onSeatRemoved: seat => {
+			const {
+				product: { id },
+				pricing,
+				mbName,
+			} = this.props;
+			const { seatCode, seatSection, description, price } = seat;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+			});
 			this.setState({
 				lastRemovedSeat: seat,
 			});
@@ -99,7 +131,20 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			});
 		},
 
-		onZoomLevelChanged: () => {},
+		onZoomLevelChanged: () => {
+			const {
+				product: { id },
+				pricing,
+				mbName,
+			} = this.props;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.ZOOMED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+			});
+		},
 
 		onZoomInDoubleClick: () => {},
 
@@ -107,9 +152,36 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 		onZoomOutButtonClick: () => {},
 
-		onZoomResetButtonClick: () => {},
+		onZoomResetButtonClick: () => {
+			const {
+				product: { id },
+				pricing,
+				mbName,
+			} = this.props;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.RESET_ZOOM_CLICK,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+			});
+		},
 
 		onPriceFilterClick: filters => {
+			const stringifiedPriceFilters = filters.map(String);
+			const {
+				product: { id },
+				pricing,
+				mbName,
+			} = this.props;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_TYPE_CHECKBOX_CLICK,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.SEAT.ARRAY]: stringifiedPriceFilters,
+			});
 			this.setState({
 				currentAppliedFilters: filters,
 			});
@@ -143,7 +215,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				time: filteredTime,
 				tourId,
 			});
-			onVariantChange({ id, variantId }, false);
+			onVariantChange({ id, variantId, defaultSelection: true }, false);
 		}
 		const elem = this.selfRef.current;
 		if (!isServer()) {
@@ -322,7 +394,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			onFetchSelectedSeatsValidationDetails,
 			booking,
 			product,
+			pricing,
 			onSeatMapChange,
+			mbName,
 		} = this.props;
 		const { id, selectedTime, selectedDate, selectedTourId } = booking;
 		const { venueId } = product;
@@ -332,6 +406,14 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			currentSelectedSeats &&
 			currentSelectedSeats.length > 0
 		) {
+			trackBookingFlowCTAClick({
+				label: EN.NEXT,
+				tgid: product.id,
+				flowType: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				drawerType: 'Selected Seats Drawer',
+			});
 			this.setState(
 				{
 					nextButtonClicked: true,
@@ -378,6 +460,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			selectedSeatsValidationDetails: {
 				modifiedInvalidBookableFromSelectedSeats,
 			},
+			product,
+			mbName,
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -449,6 +533,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							toastMessageShown={toastMessageShown}
 							enableUndoMode={this.enableUndoMode}
 							isUndoMode={isUndoMode}
+							pricing={pricing}
+							product={product}
+							mbName={mbName}
 						/>
 					) : null}
 				</div>
@@ -457,4 +544,12 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	}
 }
 
-export default withCookies(SeatmapTimeSelection);
+const mapStateToProps = state => {
+	const { name } = getDomainConfig(state);
+	return { mbName: name };
+};
+
+export default connect(
+	mapStateToProps,
+	null,
+)(withCookies(SeatmapTimeSelection));

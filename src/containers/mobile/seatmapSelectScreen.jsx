@@ -3,13 +3,13 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getBooking,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
 	setBookingTime,
 	setBookingTourId,
@@ -33,6 +33,9 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {
@@ -40,49 +43,61 @@ const SelectScreenPageWrapper = styled.div`
 	}
 `;
 
-class SeatmapSelectScreen extends React.Component {
-	static propTypes = {
-		id: PropTypes.string.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onTimeListClose: PropTypes.func.isRequired,
-		selectedTourId: PropTypes.number,
-		inventoryStructure: PropTypes.string.isRequired,
-		availabilities: PropTypes.object.isRequired,
-		sortedInventoryDates: PropTypes.object.isRequired,
-		tourMap: PropTypes.object.isRequired,
-		setBookingTour: PropTypes.func.isRequired,
-		setBookingVariant: PropTypes.func.isRequired,
-	};
+const SeatmapSelectScreen = ({
+	inventoryStructure,
+	id,
+	product,
+	pricing,
+	tourMap,
+	sortedInventoryDates,
+	setBookingTour,
+	setBookingVariant,
+	mbName,
+	router,
+	selectedTourId,
+	isPriceFetchInProgress,
+	availabilities,
+}) => {
+	const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
+	const [calendarComp, setCalendarComp] = React.useState(null);
+	const [showLoader, setShowLoader] = React.useState(false);
+	const [constructorHasRun, setConstructorHasRun] = React.useState(false);
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 
-	constructor(props) {
-		super(props);
-		this.setDefaultTour();
-	}
-
-	state = {
-		isCalendarOpen: false,
-		calendarComp: null,
-		showLoader: false,
-	};
-
-	componentDidMount() {
-		const { pricing } = this.props;
-		const flowType = getAnalyticsFlowType(pricing);
-		trackPageView({
-			pageType: PAGE_TYPE.SELECT,
-			'Flow Type': flowType,
+	React.useEffect(() => {
+		const { listingPrice } = product;
+		const { finalPrice, currencyCode } = listingPrice;
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		triggerSelectPageEvents({
+			flowType: getAnalyticsFlowType(pricing),
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+			mbName: mbName === 'Headout' ? null : mbName,
 		});
-	}
+	}, []);
 
-	onMoreDatesClick = () => {
-		const { id } = this.props;
-		this.setState({
-			isCalendarOpen: true,
-			showLoader: false,
-		});
+	React.useEffect(() => {
+		if (!pricing || !product) return; // pageLoader condition.
+		setPageLoaded(true);
+
+		if (!pageLoadTracked) {
+			trackPageLoaded({
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				pageType: PAGE_TYPE.SELECT,
+			});
+		}
+	}, [pageLoadTracked, pricing, product]);
+
+	const onMoreDatesClick = () => {
+		setIsCalendarOpen(true);
+		setShowLoader(false);
 		trackEvent({
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
@@ -91,19 +106,11 @@ class SeatmapSelectScreen extends React.Component {
 		});
 	};
 
-	onCalendarClose = () => {
-		this.setState({ isCalendarOpen: false });
+	const onCalendarClose = () => {
+		setIsCalendarOpen(false);
 	};
 
-	setDefaultTour = () => {
-		const {
-			id,
-			tourMap,
-			availabilities,
-			sortedInventoryDates,
-			setBookingTour,
-			setBookingVariant,
-		} = this.props;
+	const setDefaultTour = () => {
 		// For page to function, need to set tourId if single tour product
 		if (availabilities.length > 0) {
 			const firstDate = sortedInventoryDates?.[0];
@@ -112,15 +119,22 @@ class SeatmapSelectScreen extends React.Component {
 			);
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
-			setBookingTour(id, tourId);
-			setBookingVariant({ id, variantId });
+			setBookingTour({ id, tourId, defaultSelection: true });
+			setBookingVariant({ id, variantId, defaultSelection: true });
 		}
 	};
 
-	getMoreDatesHTML = () => {
+	const constructor = () => {
+		if (constructorHasRun) return;
+		setDefaultTour();
+		setConstructorHasRun(true);
+	};
+	constructor();
+
+	const getMoreDatesHTML = () => {
 		const svg = <CalendarIconSvg />;
 		return (
-			<div className='more-dates-wrapper' onClick={this.onMoreDatesClick}>
+			<div className='more-dates-wrapper' onClick={onMoreDatesClick}>
 				{svg}
 				<a className='more-dates-text'>
 					<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
@@ -129,8 +143,7 @@ class SeatmapSelectScreen extends React.Component {
 		);
 	};
 
-	getTourTimeSectionHTML = () => {
-		const { id, selectedTourId: selectedTourId } = this.props;
+	const getTourTimeSectionHTML = () => {
 		return (
 			<div>
 				<div>
@@ -145,75 +158,78 @@ class SeatmapSelectScreen extends React.Component {
 		);
 	};
 
-	getTourTimeSectionTitle = () => {
-		const { inventoryStructure } = this.props;
+	const getTourTimeSectionTitle = () => {
 		if (isUnavailableProduct(inventoryStructure)) {
 			return null;
 		}
 		return strings.VP_TITLE_SHOWTIME;
 	};
 
-	render() {
-		const { isCalendarOpen, showLoader } = this.state;
-		const {
-			inventoryStructure,
-			id,
-			isPriceFetchInProgress,
-			product,
-		} = this.props;
-		const isSingleDateProduct = isSingleDateProductFromBookingUtils(
-			inventoryStructure,
-		);
-		const bookPageInstructions = getBookPageInstructions(product);
-		const hasBookPageInstructions = !!bookPageInstructions;
+	const isSingleDateProduct = isSingleDateProductFromBookingUtils(
+		inventoryStructure,
+	);
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
 
-		if (isPriceFetchInProgress) return <PageLoader />;
+	if (isPriceFetchInProgress) return <PageLoader />;
 
-		return (
-			<SelectScreenPageWrapper className='select-screen-page-wrapper m-b-50'>
-				{hasBookPageInstructions && (
-					<BookPageBanner markdown={bookPageInstructions} />
-				)}
-				<LeftRightContent
-					left={
-						<BookingFlowTitle
-							title={
-								isSingleDateProduct
-									? strings.VP_TITLE_DATE
-									: strings.VP_TITLE_SELECT_DATE
-							}
-						/>
-					}
-					className={'p-t-30 p-b-20 p-lr-20'}
-				/>
-				{!isSingleDateProduct ? (
-					<DateList
-						id={id}
-						onClickMoreDates={this.onMoreDatesClick}
-						isCalendarOpen={isCalendarOpen}
-						isSeatMap
-						inventoryStructure={inventoryStructure}
-						onClose={this.onCalendarClose}
+	return (
+		<SelectScreenPageWrapper className='select-screen-page-wrapper m-b-50'>
+			{hasBookPageInstructions && (
+				<BookPageBanner markdown={bookPageInstructions} />
+			)}
+			<LeftRightContent
+				left={
+					<BookingFlowTitle
+						title={
+							isSingleDateProduct
+								? strings.VP_TITLE_DATE
+								: strings.VP_TITLE_SELECT_DATE
+						}
 					/>
-				) : (
-					<SingleDateBlock id={id} />
-				)}
-				<LeftRightContent
-					left={
-						<BookingFlowTitle
-							title={this.getTourTimeSectionTitle()}
-						/>
-					}
-					className={'p-t-30 p-b-20 p-lr-20'}
+				}
+				className={'p-t-30 p-b-20 p-lr-20'}
+			/>
+			{!isSingleDateProduct ? (
+				<DateList
+					id={id}
+					onClickMoreDates={onMoreDatesClick}
+					isCalendarOpen={isCalendarOpen}
+					isSeatMap
+					inventoryStructure={inventoryStructure}
+					onClose={onCalendarClose}
 				/>
-				{this.getTourTimeSectionHTML()}
-				{showLoader && !isCalendarOpen ? (
-					<PageLoader className={'more-date-loader'} />
-				) : null}
-			</SelectScreenPageWrapper>
-		);
-	}
-}
+			) : (
+				<SingleDateBlock id={id} />
+			)}
+			<LeftRightContent
+				left={<BookingFlowTitle title={getTourTimeSectionTitle()} />}
+				className={'p-t-30 p-b-20 p-lr-20'}
+			/>
+			{getTourTimeSectionHTML()}
+			{showLoader && !isCalendarOpen ? (
+				<PageLoader className={'more-date-loader'} />
+			) : null}
+		</SelectScreenPageWrapper>
+	);
+};
+
+SeatmapSelectScreen.propTypes = {
+	id: PropTypes.string.isRequired,
+	product: PropTypes.object.isRequired,
+	pricing: PropTypes.object.isRequired,
+	booking: PropTypes.object.isRequired,
+	onMountDispatch: PropTypes.func.isRequired,
+	onTimeListClose: PropTypes.func.isRequired,
+	selectedTourId: PropTypes.number,
+	inventoryStructure: PropTypes.string.isRequired,
+	inventoryList: PropTypes.object.isRequired,
+	sortedInventoryDates: PropTypes.object.isRequired,
+	tourMap: PropTypes.object.isRequired,
+	setBookingTour: PropTypes.func.isRequired,
+	setBookingVariant: PropTypes.func.isRequired,
+	mbName: PropTypes.string.isRequired,
+};
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
@@ -227,6 +243,7 @@ const mapStateToProps = (state, ownProps) => {
 		tourMap,
 	} = pricing;
 	const { selectedTourId } = getBooking(state, id);
+	const { name } = getDomainConfig(state);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	return {
 		id,
@@ -238,21 +255,42 @@ const mapStateToProps = (state, ownProps) => {
 		availabilities,
 		tourMap,
 		sortedInventoryDates,
+		mbName: name,
 		isPriceFetchInProgress,
 	};
 };
 
 const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
-		dispatch(setBookingTourId({ id, tourId: null }));
-		dispatch(setBookingVariantId({ id, variantId: null }));
+		dispatch(
+			setBookingTourId({ id, tourId: null, defaultSelection: true }),
+		);
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: null,
+				defaultSelection: true,
+			}),
+		);
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
-	setBookingTour(id, tourId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	setBookingTour({ id, tourId, defaultSelection }) {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: parseInt(tourId, 10),
+				defaultSelection,
+			}),
+		);
 	},
-	setBookingVariant({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
+	setBookingVariant({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
 	},
 });
 

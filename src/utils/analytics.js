@@ -270,6 +270,7 @@ export const trackDateSelected = ({
 	tgid,
 	leadingDays,
 	isDefaultDate,
+	...otherProps
 }) => {
 	trackEvent({
 		eventName: 'Experience Date Selected',
@@ -281,15 +282,23 @@ export const trackDateSelected = ({
 		'Flow Type': flowType,
 		'Lead Time Days': leadingDays ?? null,
 		'Triggered By': isDefaultDate ? 'Automatic' : 'User',
+		...otherProps,
 	});
 };
 
-export const trackMwebDrawer = ({ isOpen, flowType, tgid, type }) => {
+export const trackMwebDrawer = ({
+	isOpen,
+	flowType,
+	tgid,
+	type,
+	...otherProps
+}) => {
 	trackEvent({
 		eventName: `Select Page Drawer ${isOpen ? 'Open' : 'Closed'}`,
 		'Tour Group ID': tgid,
 		'Flow Type': flowType,
 		'Drawer Type': type,
+		...otherProps,
 	});
 };
 
@@ -299,14 +308,16 @@ export const trackBookingFlowCTAClick = ({
 	drawerType = null,
 	flowType = null,
 	ranking = null,
+	...otherProps
 }) => {
 	trackEvent({
 		eventName: 'Select Page CTA Clicked',
 		label,
 		'Drawer Type': drawerType,
-		'Tour Group ID': tgid,
+		'Tour Group ID': Number(tgid),
 		'Flow Type': flowType,
 		Ranking: ranking,
+		...otherProps,
 	});
 };
 

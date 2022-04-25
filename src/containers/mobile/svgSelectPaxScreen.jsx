@@ -14,6 +14,7 @@ import { getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getBreakup,
+	getDomainConfig,
 	getHost,
 	getPricing,
 	getProduct,
@@ -25,12 +26,13 @@ import GroupSelection from './groupSelection';
 import PersonSelection from './personSelection';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	resetBookingFlow,
+	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import {
 	getLocationObjectFromRouter,
@@ -43,6 +45,8 @@ import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { MWEB_DRAWER_TYPES } from 'Constants/constants';
 
 const SVGSelectPaxScreenContainer = styled.div`
 	.slideup-popup-content-wrapper {
@@ -134,7 +138,17 @@ class SvgSelectPaxScreen extends React.Component {
 			onPaxSelectionClose,
 			selectedTime,
 			booking: { instantCheckout },
+			pricing,
+			mbName,
 		} = this.props;
+		trackMwebDrawer({
+			isOpen: false,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: Number(id),
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
 		if (instantCheckout) {
 			Router.back();
 		}
@@ -150,8 +164,18 @@ class SvgSelectPaxScreen extends React.Component {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking } = this.props;
+		const { id, booking, pricing, mbName } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
+
+		trackMwebDrawer({
+			isOpen: true,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: Number(id),
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+
 		trackEvent({
 			eventName: 'Pax Viewed',
 			'Tour Group ID': id,
@@ -281,6 +305,7 @@ const mapStateToProps = (state, ownProps) => {
 	const profileType = priceProfile?.priceProfileType;
 	const host = getHost(state);
 	const breakup = getBreakup(state, id);
+	const { name } = getDomainConfig(state);
 	return {
 		id,
 		params,
@@ -300,6 +325,7 @@ const mapStateToProps = (state, ownProps) => {
 		instantCheckout,
 		host,
 		breakup,
+		mbName: name,
 	};
 };
 

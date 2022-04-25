@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React from 'react';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
@@ -9,6 +9,8 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getCurrentPage,
+	getDomainConfig,
+	getPricing,
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
@@ -25,6 +27,7 @@ import { arrayMedian } from 'Utils/arrayUtils';
 import {
 	isSingleTourProduct,
 	routeToBookingFlow,
+	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -39,6 +42,7 @@ import {
 
 /* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -63,6 +67,7 @@ const {
 
 const Calendar = ({
 	id,
+	pricing,
 	onClose,
 	excludedClassesForClosingCalendar,
 	selectedDate,
@@ -83,6 +88,7 @@ const Calendar = ({
 	selectedTourDate,
 	inventoryData,
 	trackDateSelected,
+	domainConfig: { name },
 	product,
 }) => {
 	let calendarType;
@@ -114,11 +120,11 @@ const Calendar = ({
 		}
 	};
 
-	const getNode = useCallback(node => {
+	const getNode = React.useCallback(node => {
 		if (node !== null) setNode(node);
 	}, []);
 
-	const sendCalendarOpenedEvent = useCallback(
+	const sendCalendarOpenedEvent = React.useCallback(
 		(id, type) => {
 			trackEvent({
 				eventName: 'Calendar Opened',
@@ -171,7 +177,11 @@ const Calendar = ({
 				changeBookingDate({ id, date });
 
 				// clears the tour selection on date change
-				if (!isSingleTourProduct(inventoryStructure) && !isSeatmap) {
+				if (
+					!isSingleTourProduct(inventoryStructure) &&
+					!isSeatmap &&
+					!isSvg
+				) {
 					onTourChange({ id, tourId: null, defaultSelection: true });
 					onVariantChange({
 						id,
@@ -180,7 +190,6 @@ const Calendar = ({
 					});
 				}
 			}
-
 			closeCalendar();
 		}
 
@@ -211,7 +220,7 @@ const Calendar = ({
 		return inventory?.listingPrice;
 	};
 
-	const computeMinInventoryMap = useCallback(() => {
+	const computeMinInventoryMap = React.useCallback(() => {
 		let { inventoryMap } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		setMinInventoryMap(minInventoryMap);
@@ -441,14 +450,14 @@ const Calendar = ({
 
 	useCaptureClickOutside({ current: node }, handleClose);
 
-	useEffect(() => {
+	React.useEffect(() => {
 		if (inventoryData) {
 			computeMinInventoryMap();
 		}
 	}, [computeMinInventoryMap, inventoryData]);
 
 	// remove window scroll when mobile calendar is open
-	useEffect(() => {
+	React.useEffect(() => {
 		if (!isDesktop && typeof window !== 'undefined') {
 			window.document?.body?.classList?.add('no-scroll');
 		}
@@ -457,7 +466,7 @@ const Calendar = ({
 		};
 	}, [isDesktop]);
 
-	useEffect(() => {
+	React.useEffect(() => {
 		if (isDesktop && shouldScrollIntoView && node) {
 			node.scrollIntoView({
 				behavior: 'smooth',
@@ -465,6 +474,22 @@ const Calendar = ({
 			});
 		}
 	}, [isDesktop, node, shouldScrollIntoView]);
+
+	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+
+	React.useEffect(() => {
+		if (!isVisibilityTracked && minInventoryMap && isSvg) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_VIEWED,
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					name === 'Headout' ? null : name,
+				[ANALYTICS_PROPERTIES.MONTHS_SHOWN]: inventoryListsMap.size,
+			});
+			setTrackVisibility(true);
+		}
+	}, [minInventoryMap]);
 
 	if (!minInventoryMap)
 		return (
@@ -508,7 +533,9 @@ const mapStateToProps = (state, ownProps) => {
 		booking = getBooking(state, id),
 		selectedDate = getSelectedDate(state, id),
 		currentPage = getCurrentPage(state),
-		product = getProduct(state, id);
+		product = getProduct(state, id),
+		pricing = getPricing(state, id),
+		domainConfig = getDomainConfig(state);
 
 	return {
 		inventoryData,
@@ -516,6 +543,8 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		currentPage,
 		product,
+		pricing,
+		domainConfig,
 	};
 };
 

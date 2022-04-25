@@ -11,6 +11,7 @@ import Calendar from 'Containers/common/calendar';
 import {
 	getBooking,
 	getCitiesMap,
+	getDomainConfig,
 	getHost,
 	getPricing,
 	getUser,
@@ -28,6 +29,7 @@ import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import { CashbackBlock } from 'Components/common/productPageRevamped/cashbackBlock';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
@@ -120,20 +122,21 @@ class BookButtonCardElements extends React.Component {
 	};
 
 	componentDidUpdate(prevProps) {
-		const { product, pricing, booking, citiesMap } = this.props;
+		const { product, pricing, booking, citiesMap, mbName } = this.props;
 		const { booking: prevBooking } = prevProps;
 		if (booking && prevBooking) {
 			const { id, selectedDate: date } = booking;
 			const { selectedDate: prevDate } = prevBooking;
 			if (pricing && date && date !== prevDate) {
-				const flowType = getAnalyticsFlowType(pricing);
 				const timeZone =
 					citiesMap?.[getTourCityCode(product)]?.timeZone;
 				trackDateSelected({
 					date,
-					flowType,
+					flowType: getAnalyticsFlowType(pricing),
 					tgid: id,
 					leadingDays: computeDaysTillExperience(date, timeZone),
+					[ANALYTICS_PROPERTIES.MB_NAME]:
+						mbName === 'Headout' ? null : mbName,
 				});
 			}
 		}
@@ -151,6 +154,21 @@ class BookButtonCardElements extends React.Component {
 		this.setState({ isGetTicketsClicked: true });
 	};
 
+	trackDateSelected = ({ id, date, tourId }) => {
+		const { pricing, citiesMap, product, mbName } = this.props;
+		// const flowType = getAnalyticsFlowType(pricing);
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		trackDateSelected({
+			// flowType,
+			tourId,
+			tgid: id,
+			date,
+			leadingDays: computeDaysTillExperience(date, timeZone),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+	};
+
 	getBookingCalendarHTML = () => {
 		const { product, showDateSelector } = this.props;
 		const { isGetTicketsClicked } = this.state;
@@ -158,6 +176,7 @@ class BookButtonCardElements extends React.Component {
 		return (
 			<Calendar
 				id={String(product?.id)}
+				trackDateSelected={this.trackDateSelected}
 				onClose={showDateSelector}
 				isGetTicketsClicked={isGetTicketsClicked}
 				useGetTicketsClicked={true}
@@ -256,12 +275,14 @@ class BookButtonCardElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
+	const { name } = getDomainConfig(state);
 	return {
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
 		citiesMap: getCitiesMap(state),
 		user: getUser(state),
 		host: getHost(state),
+		mbName: name,
 	};
 };
 

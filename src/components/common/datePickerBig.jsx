@@ -13,6 +13,7 @@ import {
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getBooking,
+	getDomainConfig,
 	getCalendarInventories,
 	getProduct,
 	getSelectedDate,
@@ -38,6 +39,7 @@ export class DatePickerBig extends React.Component {
 		shouldScrollIntoView: PropTypes.bool,
 		currentPage: PropTypes.string,
 		isDiscountedFutures: PropTypes.bool,
+		domainConfig: PropTypes.object,
 	};
 
 	state = { minInventoryMap: null };
@@ -233,6 +235,7 @@ export const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, id),
 		selectedDate: getSelectedDate(state, id),
 		location: getLocationObjectFromRouter(query, pathname, asPath),
+		domainConfig: getDomainConfig(state),
 	};
 };
 

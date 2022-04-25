@@ -41,8 +41,8 @@ export default class SeatmapTour extends React.Component {
 		this.props.onSlotChange(slot);
 	};
 
-	onVariantChange = ({ id, variantId }) => {
-		this.props.onVariantChange({ id, variantId });
+	onVariantChange = ({ id, variantId, defaultSelection }) => {
+		this.props.onVariantChange({ id, variantId, defaultSelection });
 	};
 
 	onSeatMapChange = seatMapInfo => {

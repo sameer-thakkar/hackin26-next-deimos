@@ -20,11 +20,13 @@ import {
 	getBooking,
 	getPricing,
 	isDigitalExperienceCity,
+	getDomainConfig,
 } from 'Utils/stateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { notify } from 'Components/common/notify';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import { EN } from 'Static/labels/english';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const StyledBottomBar = styled.div`
 	width: 100%;
@@ -95,7 +97,7 @@ const BottomBarElements = ({
 	isDigitalExperienceCity,
 	isDiscountedFutureProduct,
 	instantCheckout,
-	drawerType,
+	domainConfig,
 }) => {
 	const onClick = () => {
 		if (error) {
@@ -106,11 +108,15 @@ const BottomBarElements = ({
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			Router.push({ id, stage });
 		}
+		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		trackBookingFlowCTAClick({
 			label: EN.NEXT,
-			drawerType,
 			tgid: id,
-			flowType: getAnalyticsFlowType(pricing),
+			flowType,
+			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+			drawerType: 'Selected Seats Drawer',
 		});
 	};
 
@@ -190,6 +196,7 @@ BottomBarElements.PropTypes = {
 	onClick: PropTypes.func,
 	isDigitalExperienceCity: PropTypes.bool,
 	isDiscountedFutureProduct: PropTypes.bool,
+	domainConfig: PropTypes.object,
 };
 
 BottomBarElements.defaultProps = {
@@ -201,6 +208,7 @@ const mapStateToProps = (state, ownProps) => ({
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),
+	domainConfig: getDomainConfig(state),
 });
 
 const BottomBar = connect(mapStateToProps)(BottomBarElements);

@@ -95,12 +95,12 @@ class SvgTourScreen extends React.Component {
 		this.onTimeChange(null);
 	};
 
-	onTimeChange = time => {
+	onTimeChange = (time, defaultSelection) => {
 		const {
 			product: { id },
 			onTimeChange,
 		} = this.props;
-		onTimeChange({ id, time });
+		onTimeChange({ id, time, defaultSelection });
 	};
 
 	onSlotChange = ({ time, tourId, variantId }, auto = false) => {
@@ -111,7 +111,7 @@ class SvgTourScreen extends React.Component {
 			pricing,
 		} = this.props;
 		onSlotChange({ id, pricing, time, tourId });
-		onVariantChange({ id, variantId });
+		onVariantChange({ id, variantId, defaultSelection: false });
 		this.onStageChange(tourId, variantId, auto);
 	};
 

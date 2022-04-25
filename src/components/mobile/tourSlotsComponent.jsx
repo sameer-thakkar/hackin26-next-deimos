@@ -1,4 +1,5 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import DangerousHTML from '../common/dangerousHTML';
 import {
@@ -9,9 +10,13 @@ import {
 } from 'Utils/timeSlotUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import ReadMore from './readMore';
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 
 // TODO: refactor this and its parents until TourTimeSelection
-export default class TourSlotsComponent extends React.Component {
+class TourSlotsComponent extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
 		tour: PropTypes.object,
@@ -53,14 +58,48 @@ export default class TourSlotsComponent extends React.Component {
 		if (!this.isAvailableAtFilteredTime()) {
 			return;
 		}
-		const { isHighlighted, filteredTime, seatSelection, tour } = this.props;
+		const {
+			id,
+			isHighlighted,
+			filteredTime,
+			seatSelection,
+			tour,
+			timeSlots,
+			showTour,
+			pricing,
+			mbName,
+		} = this.props;
 
 		// FIXME: This logic needs to change.
 		if (seatSelection && !isHighlighted) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: this.getPriceAnalytics(
+					timeSlots,
+					filteredTime,
+					showTour,
+				),
+			});
 			this.props.onTourHighlight(filteredTime);
 		} else if (!seatSelection || (seatSelection && isHighlighted)) {
 			const { id: tourId, variantId } = tour;
 			this.onSlotClick(filteredTime, tourId, variantId);
+		}
+	};
+
+	getPriceAnalytics = (timeSlots, filteredTime, showTour) => {
+		const filteredTimeSlots = timeSlots.filter(
+			slot => slot?.time === filteredTime,
+		);
+		if (!this.isFixedStart()) {
+			return timeSlots?.[0]?.priceTag?.price;
+		} else if (filteredTimeSlots.length > 0 || !showTour) {
+			return filteredTimeSlots?.[0]?.priceTag?.price;
 		}
 	};
 
@@ -180,3 +219,10 @@ export default class TourSlotsComponent extends React.Component {
 		);
 	}
 }
+
+const mapStateToProps = state => {
+	const { name } = getDomainConfig(state);
+	return { mbName: name };
+};
+
+export default connect(mapStateToProps, null)(TourSlotsComponent);

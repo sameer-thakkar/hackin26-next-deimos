@@ -188,8 +188,16 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
-		dispatch(setBookingTourId({ id, tourId: null }));
-		dispatch(setBookingVariantId({ id, variantId: null }));
+		dispatch(
+			setBookingTourId({ id, tourId: null, defaultSelection: true }),
+		);
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: null,
+				defaultSelection: true,
+			}),
+		);
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 });

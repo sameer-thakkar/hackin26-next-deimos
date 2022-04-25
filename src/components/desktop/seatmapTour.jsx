@@ -12,7 +12,7 @@ import HorizontalDateList from 'Containers/common/horizontalDateList';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush, getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { VerticalLineSvg } from 'Assets/svg/bookingPage';
 import { setBookingVariantId } from 'Actions/booking';
@@ -20,6 +20,9 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { getDomainConfig } from 'Utils/stateUtils';
 
 const BookingPageHeader = styled.div`
 	background-color: ${colors.GREY_DS.G2};
@@ -186,8 +189,18 @@ class SeatmapTour extends SeatmapTourBase {
 	goToDateSelectionStage = () => {
 		const {
 			product: { id },
+			pricing,
+			mbName,
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEATMAP.EDIT_BUTTON_CLICK,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+
 		bookingFlowPush({ id, stage });
 	};
 
@@ -296,8 +309,16 @@ class SeatmapTour extends SeatmapTourBase {
 	}
 }
 
+const mapStateToProps = state => {
+	const { name } = getDomainConfig(state);
+	return { mbName: name };
+};
+
 const mapDispatchToProps = {
 	onVariantChange: setBookingVariantId,
 };
 
-export default connect(null, mapDispatchToProps)(withCookies(SeatmapTour));
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(withCookies(SeatmapTour));

@@ -1,4 +1,5 @@
 import {
+	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BROADWAY_SHOWS_LISTS,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -55,6 +56,7 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getSmartLookUrl } from './smartLookUtils';
 import { getClarityUrl } from './clarityUtils';
 
@@ -1278,6 +1280,8 @@ export const triggerSelectPageEvents = ({
 	currencyCode,
 	hasCurrencyParam,
 	toursCount,
+	id,
+	mbName,
 }) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1286,13 +1290,29 @@ export const triggerSelectPageEvents = ({
 		});
 	}
 
-	trackPageView({
-		pageType: PAGE_TYPE.SELECT,
-		'Flow Type': flowType,
-		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
-		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
-		[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
-	});
+	if (
+		flowType === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP ||
+		flowType === ANALYTICS_FLOW_TYPE.LOFI_SEATMAP
+	) {
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			[ANALYTICS_PROPERTIES.TGID]: Number(id),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
+			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
+			[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
+		});
+	} else {
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			[ANALYTICS_PROPERTIES.TGID]: Number(id),
+			'Flow Type': flowType,
+			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
+			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
+			[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
+		});
+	}
 };
 
 export const initialBookingState = {

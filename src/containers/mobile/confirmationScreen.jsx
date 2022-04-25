@@ -879,7 +879,7 @@ class ConfirmationPage extends React.Component {
 		const imageUrl = getImgixImageUrl(productImage);
 
 		return (
-			<ProductConfirmWrapper className='product-page-wrapper product-confirm-wrapper'>
+			<ProductConfirmWrapper className=' product-confirm-wrapper'>
 				<div className='product-confirm-top'>
 					<div>
 						<div>

@@ -29,7 +29,7 @@ const StyledTimeButton = styled.div`
 const TimeButton = ({ selected, time, onClick }) => (
 	<StyledTimeButton
 		className={selected ? 'selected' : ''}
-		onClick={() => onClick(time)}
+		onClick={() => onClick(time, false)}
 	>
 		{formatTime(time)}
 	</StyledTimeButton>
@@ -62,7 +62,7 @@ class TimeSelector extends React.Component {
 
 		if (timeFromUrl) {
 			if (timeSlots.includes(timeFromUrl)) {
-				this.onTimeSlotChange(timeFromUrl);
+				this.onTimeSlotChange(timeFromUrl, false);
 			} else {
 				const humanReadableTime = getHumanReadableTime(timeFromUrl);
 				notify.show(
@@ -77,7 +77,7 @@ class TimeSelector extends React.Component {
 		} else {
 			const selectedTime =
 				timeSlots.length >= 1 ? timeSlots?.[0] : filteredTime;
-			this.onTimeSlotChange(selectedTime);
+			this.onTimeSlotChange(selectedTime, true);
 		}
 		if (filteredTime && this.timeBubbles[filteredTime]) {
 			this.timeBubbles[filteredTime].scrollIntoView();
@@ -93,8 +93,8 @@ class TimeSelector extends React.Component {
 		}
 	}
 
-	onTimeSlotChange = time => {
-		this.props.onTimeSlotChange(time);
+	onTimeSlotChange = (time, defaultSelection) => {
+		this.props.onTimeSlotChange(time, defaultSelection);
 	};
 
 	getTimeBubbles(times) {

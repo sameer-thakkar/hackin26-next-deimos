@@ -21,8 +21,7 @@ function propsGetterWrapper(WrappedComponent) {
 			onSlotChange: PropTypes.func,
 			onSeatMapChange: PropTypes.func,
 			onFetchSelectedSeatsValidationDetails: PropTypes.func,
-			onDeleteSeatFromSelectedSeatsValidationDetails:
-				PropTypes.func,
+			onDeleteSeatFromSelectedSeatsValidationDetails: PropTypes.func,
 			selectedSeatsValidationDetails: PropTypes.object,
 			currentCity: PropTypes.object,
 			seatSVG: PropTypes.string,
@@ -35,9 +34,9 @@ function propsGetterWrapper(WrappedComponent) {
 			onDateChange({ id, date });
 		};
 
-		onTimeChange = ({ id, time }) => {
+		onTimeChange = ({ id, time, defaultSelection }) => {
 			const { onTimeChange } = this.props;
-			onTimeChange({ id, time });
+			onTimeChange({ id, time, defaultSelection });
 		};
 
 		onSlotChange = ({ time, tourId }) => {

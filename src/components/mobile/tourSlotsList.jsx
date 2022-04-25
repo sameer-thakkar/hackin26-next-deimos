@@ -1,14 +1,17 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import smoothScroll from 'smoothscroll';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourSlotsComponent from './tourSlotsComponent';
 import TourSlotsListBase from '../common/tourSlotsList';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-
-const PAGE_TRANSITION = 400;
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { INVENTORY_TYPE } from 'Constants/constants';
 
 const TourSlotsListWrapper = styled.div`
 	padding: 0 2.4rem;
@@ -93,7 +96,7 @@ const TourSlotsListWrapper = styled.div`
 	}
 `;
 
-export default class TourSlotsList extends TourSlotsListBase {
+class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
 		id: PropTypes.string,
 		pricing: PropTypes.object,
@@ -129,12 +132,46 @@ export default class TourSlotsList extends TourSlotsListBase {
 			);
 			const index = this.sortedTourSlotsProps.indexOf(highlightedSlot);
 			this.scrollToSlot(index);
+
+			const { id, pricing, mbName } = this.props;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]:
+					highlightedSlot.tour.variantName,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: this.getPriceAnalytics(
+					highlightedSlot,
+				),
+			});
 		}
 	}
 
 	componentWillUnmount() {
 		this.ismounted = false;
 	}
+
+	isFixedStart(highlightedSlot) {
+		const { inventoryType } = highlightedSlot.tour;
+		return (
+			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
+			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+		);
+	}
+
+	getPriceAnalytics = highlightedSlot => {
+		const { timeSlots, filteredTime, showTour } = highlightedSlot;
+		const filteredTimeSlots = timeSlots.filter(
+			slot => slot?.time === filteredTime,
+		);
+		if (!this.isFixedStart(highlightedSlot)) {
+			return timeSlots?.[0]?.priceTag?.price;
+		} else if (filteredTimeSlots.length > 0 || !showTour) {
+			return filteredTimeSlots?.[0]?.priceTag?.price;
+		}
+	};
 
 	scrollToSlot = scrollToSlot => {
 		const slotRef = this.slotRefs[scrollToSlot];
@@ -204,6 +241,7 @@ export default class TourSlotsList extends TourSlotsListBase {
 				onStageChange,
 				seatSelection,
 				onTourHover,
+				pricing,
 			} = this.props;
 			const { tour } = tourSlotsProps;
 			const isAvailable = this.isTourAvailableAtFilteredTime(
@@ -227,6 +265,7 @@ export default class TourSlotsList extends TourSlotsListBase {
 						onTourHover(tour?.id, time);
 						this.scrollToSlot(index);
 					}}
+					pricing={pricing}
 				/>
 			);
 		});
@@ -244,3 +283,10 @@ export default class TourSlotsList extends TourSlotsListBase {
 		);
 	}
 }
+
+const mapStateToProps = state => {
+	const { name } = getDomainConfig(state);
+	return { mbName: name };
+};
+
+export default connect(mapStateToProps, null)(TourSlotsList);

@@ -65,7 +65,7 @@ class FilterTime extends React.Component {
 		}
 	}
 
-	onFilterTimeClick = time => {
+	onFilterTimeClick = ({ time, defaultSelection }) => {
 		const {
 			filteredTime,
 			autoSelect,
@@ -73,9 +73,9 @@ class FilterTime extends React.Component {
 			product: { id },
 		} = this.props;
 		if (filteredTime === time && !autoSelect) {
-			onTimeChange({ id, time: null });
+			onTimeChange({ id, time: null, defaultSelection });
 		} else {
-			onTimeChange({ id, time });
+			onTimeChange({ id, time, defaultSelection });
 		}
 	};
 
@@ -86,7 +86,7 @@ class FilterTime extends React.Component {
 					time === this.props.filteredTime ? 'selected' : ''
 				}`}
 				key={index}
-				onClick={() => this.onFilterTimeClick(time)}
+				onClick={() => this.onFilterTimeClick({ time })}
 			>
 				<span>{formatTime(time)}</span>
 			</div>
@@ -97,7 +97,10 @@ class FilterTime extends React.Component {
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 		if (allTimes.length >= 1) {
-			this.onFilterTimeClick(allTimes?.[0]);
+			this.onFilterTimeClick({
+				time: allTimes?.[0],
+				defaultSelection: true,
+			});
 		}
 	};
 
@@ -106,7 +109,10 @@ class FilterTime extends React.Component {
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 		if (allTimes.length === 1) {
-			this.onFilterTimeClick(allTimes?.[0]);
+			this.onFilterTimeClick({
+				time: allTimes?.[0],
+				defaultSelection: true,
+			});
 		}
 	};
 

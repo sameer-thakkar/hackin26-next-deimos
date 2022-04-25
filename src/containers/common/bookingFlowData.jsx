@@ -21,6 +21,7 @@ import {
 	getBooking,
 	getCitiesMap,
 	getCurrentCurrency,
+	getDomainConfig,
 	getPaymentGatewayKey,
 	getPaymentGatewayType,
 	getPricing,
@@ -60,6 +61,7 @@ import {
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 class BookingFlowData extends React.Component {
 	state = {
@@ -143,7 +145,13 @@ class BookingFlowData extends React.Component {
 	}
 
 	sendAnalyticsEvents = prevBooking => {
-		const { citiesMap, product, pricing, booking } = this.props;
+		const {
+			citiesMap,
+			product,
+			pricing,
+			booking,
+			domainConfig,
+		} = this.props;
 		const {
 			id,
 			selectedDate: date,
@@ -169,6 +177,8 @@ class BookingFlowData extends React.Component {
 			groupSize: prevGroupSize,
 		} = prevBooking;
 		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		if (!isCombo && date && date !== prevDate) {
@@ -199,6 +209,7 @@ class BookingFlowData extends React.Component {
 					experienceTime: time,
 					timeZone,
 				}),
+				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 			});
 		}
 		if (
@@ -213,6 +224,7 @@ class BookingFlowData extends React.Component {
 				'Variant ID': Number(variantId),
 				'Triggered By':
 					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
+				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 			});
 		}
 		if (
@@ -320,6 +332,7 @@ BookingFlowData.propTypes = {
 	onTourChange: PropTypes.func,
 	helmetFunctions: PropTypes.object,
 	variantId: PropTypes.string,
+	domainConfig: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -337,6 +350,7 @@ const mapStateToProps = (state, ownProps) => {
 	const currencyCode =
 		getCurrentCurrency(state) ||
 		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
+	const domainConfig = getDomainConfig(state);
 	let hasCalendarData = false;
 	if (pricing) {
 		const { tourIds = [] } = pricing;
@@ -356,6 +370,7 @@ const mapStateToProps = (state, ownProps) => {
 		citiesMap,
 		currentCityCode,
 		userGeoLocation,
+		domainConfig,
 		hasCalendarData,
 	};
 };

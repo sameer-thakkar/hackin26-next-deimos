@@ -24,7 +24,13 @@ class SvgTourSlotList extends React.Component {
 		onTourItemClick: PropTypes.func.isRequired,
 	};
 
-	getToursHTML = (pricing, selectedDate, selectedTime, highlightedTourId) => {
+	getToursHTML = (
+		pricing,
+		selectedDate,
+		selectedTime,
+		highlightedTourId,
+		name,
+	) => {
 		const tourList = this.getTourList(pricing, selectedDate, selectedTime);
 		const { currency } = pricing;
 		const { tourGroupId, onTourItemClick, onTourHover } = this.props;
@@ -50,6 +56,8 @@ class SvgTourSlotList extends React.Component {
 					onTourHover={onTourHover}
 					currency={currency}
 					isHighlighted={Number(id) === highlightedTourId}
+					pricing={pricing}
+					mbName={name}
 				/>
 			),
 		);
@@ -189,6 +197,7 @@ class SvgTourSlotList extends React.Component {
 			selectedTime,
 			highlightedTourId,
 			onTourHover,
+			name,
 		} = this.props;
 		return (
 			<div className='svg-tours-slot-list-wrapper'>
@@ -201,6 +210,7 @@ class SvgTourSlotList extends React.Component {
 						selectedDate,
 						selectedTime,
 						highlightedTourId,
+						name,
 					)}
 				</div>
 			</div>

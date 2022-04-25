@@ -30,6 +30,7 @@ import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
+	getDomainConfig,
 	getGeolocationCurrency,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
@@ -117,11 +118,19 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSlotChange({ id, pricing, time, tourId }) {
 		dispatch(setBookingSlot({ id, pricing, time, tourId }));
 	},
-	onTourChange({ id, tourId }) {
-		dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
+	onTourChange({ id, tourId, defaultSelection }) {
+		dispatch(
+			setBookingTourId({ id, tourId: Number(tourId), defaultSelection }),
+		);
 	},
-	onVariantChange({ id, variantId }) {
-		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
+	onVariantChange({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
 	},
 	onSeatMapChange({ id, seatMapInfo }) {
 		dispatch(setBookingSeatMap({ id, seatMapInfo }));
@@ -319,6 +328,8 @@ export const mapStateToProps = (state, ownProps) => {
 	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 		product,
 	);
+	const domainConfig = getDomainConfig(state);
+
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	return {
 		id,
@@ -358,6 +369,7 @@ export const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceProduct,
 		isSingleTourDiscountedFuture,
 		geolocationCurrency,
+		domainConfig,
 		isPriceFetchInProgress,
 	};
 };

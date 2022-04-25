@@ -12,6 +12,10 @@ import Calendar from 'Containers/common/calendar';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 class ProductMainSelect extends ProductMainBookingBase {
+	state = {
+		pageLoadTracked: false,
+	};
+
 	componentDidMount() {
 		super.componentDidMount();
 		this.sendAnalyticsEvent();

@@ -88,6 +88,7 @@ class VerticalTimeList extends React.Component {
 			time: selectedTimeKey,
 			tourId: this.getSelectedTourId(),
 			pricing,
+			defaultSelection,
 		});
 	};
 

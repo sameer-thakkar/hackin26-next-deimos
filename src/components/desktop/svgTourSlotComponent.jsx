@@ -10,6 +10,10 @@ import { formatPrice } from 'Utils/gen';
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { EN } from 'Static/labels/english';
 import { AVAILABILITY_TYPE } from 'Constants/constants';
 
 const SvgToursSlotWrapper = styled.div`
@@ -183,10 +187,43 @@ export default class SvgTourSlotComponent extends React.Component {
 		onTourItemClick: PropTypes.func.isRequired,
 		isHighlighted: PropTypes.bool.isRequired,
 		onTourHover: PropTypes.func.isRequired,
+		pricing: PropTypes.object.isRequired,
+		mbName: PropTypes.string.isRequired,
 	};
 
-	onClick = () =>
+	onClick = () => {
+		const {
+			tourGroupId,
+			pricing,
+			mbName,
+			tour,
+			inventory,
+			priceProfileMap,
+			currency,
+		} = this.props;
+		const priceTagObject = getPriceTag(
+			inventory,
+			priceProfileMap,
+			currency,
+		);
+		trackBookingFlowCTAClick({
+			label: EN.NEXT,
+			tgid: tourGroupId,
+			flowType: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+			[ANALYTICS_PROPERTIES.TGID]: Number(tourGroupId),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+			[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
+			[ANALYTICS_PROPERTIES.SEAT.PRICE]: priceTagObject.price,
+		});
 		this.props.onTourItemClick(this.props.tourId, this.props.variantId);
+	};
 
 	getNextAvailableText = nextAvailable =>
 		nextAvailable &&

@@ -3,7 +3,9 @@ import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { CrossCircle } from 'Assets/svg/mobile/bookingPage';
-
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { trackEvent } from 'Utils/analytics';
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
@@ -22,6 +24,9 @@ class SeatmapSeatDetails extends React.Component {
 		onUndoClick: PropTypes.func,
 		isSelectedSeat: PropTypes.bool,
 		seatInvalidityDetails: PropTypes.object,
+		mbName: PropTypes.string,
+		code: PropTypes.string,
+		tgid: PropTypes.number,
 	};
 
 	constructor(props) {
@@ -47,9 +52,31 @@ class SeatmapSeatDetails extends React.Component {
 	};
 
 	handleSeatUndo = () => {
-		const { id } = this.props;
+		const {
+			id,
+			tgid,
+			pricing,
+			mbName,
+			code,
+			section,
+			description,
+			price,
+		} = this.props;
 		this.setState({ isRemovedSeat: false });
 		this.props.onCloseClick(id);
+
+		const flowType = getAnalyticsFlowType(pricing);
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEATMAP.SELECT_UNDO_CLICK,
+			[ANALYTICS_PROPERTIES.TGID]: tgid,
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: code,
+			[ANALYTICS_PROPERTIES.SEAT.SECTION]: section,
+			[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: description ? true : false,
+			[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+		});
 	};
 
 	render() {

@@ -34,11 +34,11 @@ function propsGetterWrapper(WrappedComponent) {
 			onTimeChange({ id, time });
 		};
 
-		onTourChange = ({ id, tourId }) =>
-			this.props.onTourChange({ id, tourId });
+		onTourChange = ({ id, tourId, defaultSelection }) =>
+			this.props.onTourChange({ id, tourId, defaultSelection });
 
-		onVariantChange = ({ id, variantId }) =>
-			this.props.onVariantChange({ id, variantId });
+		onVariantChange = ({ id, variantId, defaultSelection }) =>
+			this.props.onVariantChange({ id, variantId, defaultSelection });
 
 		onSlotChange = ({ time, tourId }) => {
 			const {

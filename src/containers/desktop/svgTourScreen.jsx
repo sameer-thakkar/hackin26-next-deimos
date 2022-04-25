@@ -8,6 +8,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import {
 	getBooking,
+	getDomainConfig,
 	getHost,
 	getPriceFetchingStatus,
 	getPricing,
@@ -23,13 +24,16 @@ import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
 import DateSelector from './dateSelector';
 import SvgTourWrapper from './svgTourWrapper';
-import { PAGE_TYPE } from 'Constants/constants';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { trackPageView } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { trackPageLoaded } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 import PageLoader from 'Components/common/pageLoader';
 
 const SvgTourScrennWrapper = styled.div`
@@ -97,16 +101,51 @@ class SvgTourScreen extends React.Component {
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
 		host: PropTypes.string,
+		domainConfig: PropTypes.object,
+		router: PropTypes.object,
 	};
 
 	state = {
 		isExitIntentPopupOpen: false,
+		pageLoadTracked: false,
 	};
 
 	componentDidMount = () => {
-		trackPageView({
-			pageType: PAGE_TYPE.TOURS,
+		const { id, router, product, pricing, domainConfig } = this.props;
+		const { listingPrice } = product;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+
+		triggerSelectPageEvents({
+			flowType,
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+			mbName,
 		});
+		if (pricing && product) {
+			if (!pricing || !product) return; // pageLoader condition.
+			this.setState({ pageLoadTracked: true });
+			if (!this.state.pageLoadTracked) {
+				trackPageLoaded({
+					[ANALYTICS_PROPERTIES.TGID]: Number(id),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
+						pricing,
+					),
+					[ANALYTICS_PROPERTIES.MB_NAME]:
+						domainConfig.name === 'Headout'
+							? null
+							: domainConfig.name,
+					pageType: PAGE_TYPE.SELECT,
+				});
+			}
+		}
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	};
 
@@ -173,6 +212,7 @@ const mapStateToProps = (state, ownProps) => ({
 		ownProps.router.query.id,
 	),
 	host: getHost(state),
+	domainConfig: getDomainConfig(state),
 });
 
 const SvgTourPage = withRouter(connect(mapStateToProps, null)(SvgTourScreen));

@@ -10,6 +10,9 @@ import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { CrossSvg } from 'Assets/svg/product';
+import { trackMwebDrawer } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const SeatsOverlayWrapper = styled.div`
 	.bottom-bar {
@@ -178,6 +181,8 @@ class SeatmapSeatsColumn extends React.Component {
 		invalidBookableFromSelectedSeats: PropTypes.object,
 		nextButtonClicked: PropTypes.bool,
 		toastMessageShown: PropTypes.bool,
+		pricing: PropTypes.object,
+		product: PropTypes.object,
 	};
 
 	state = {
@@ -254,6 +259,7 @@ class SeatmapSeatsColumn extends React.Component {
 					price,
 					description,
 					netPrice,
+					seatCode,
 				} = seat;
 				const isSelectedSeat = selectedSeats.some(
 					selectedSeat => selectedSeat.id === id,
@@ -280,6 +286,10 @@ class SeatmapSeatsColumn extends React.Component {
 						priceWithCurrency={priceWithCurrency}
 						onCloseClick={identity => this.onSeatRemoved(identity)}
 						onUndoClick={identity => onSeatAdd(identity)}
+						code={seatCode}
+						mbName={this.props.mbName}
+						tgid={this.props.product.id}
+						pricing={this.props.pricing}
 					/>
 				);
 			});
@@ -299,6 +309,17 @@ class SeatmapSeatsColumn extends React.Component {
 
 	handleToggleView = () => {
 		const { collapsed } = this.state;
+		const { product, pricing, mbName } = this.props;
+
+		trackMwebDrawer({
+			isOpen: this.state.collapsed,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: product.id,
+			type: 'Selected Seat Drawer',
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+
 		const { selectedSeats, enableUndoMode } = this.props;
 		if (selectedSeats && selectedSeats.length === 0) {
 			this.setState({
@@ -322,7 +343,13 @@ class SeatmapSeatsColumn extends React.Component {
 
 	closeSeatDetails = () => {
 		const { collapsed } = this.state;
-		const { selectedSeats, enableUndoMode } = this.props;
+		const {
+			product,
+			pricing,
+			mbName,
+			selectedSeats,
+			enableUndoMode,
+		} = this.props;
 		if (selectedSeats && selectedSeats.length === 0) {
 			this.setState({
 				collapsed: true,
@@ -335,6 +362,14 @@ class SeatmapSeatsColumn extends React.Component {
 		this.setState({
 			collapsed: true,
 			isSaveState: false,
+		});
+		trackMwebDrawer({
+			isOpen: false,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: product.id,
+			type: 'Selected Seat Drawer',
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 	};
 
