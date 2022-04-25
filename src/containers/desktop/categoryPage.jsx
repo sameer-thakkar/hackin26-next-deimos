@@ -74,7 +74,8 @@ const CategoryPageWrapper = styled.div`
 	}
 
 	.top-experiences-heading {
-		margin: 5.8rem 0 3.2rem;
+		margin: ${({ isTourListPage }) =>
+			isTourListPage ? '0 0 3.2rem' : '5.8rem 0 3.2rem'};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
@@ -89,6 +90,7 @@ const CategoryPageWrapper = styled.div`
 		}
 	}
 `;
+
 const CategoryNameContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
@@ -246,6 +248,7 @@ const CategoryPageElements = props => {
 	const wrapperClassNames = classNames('tourlist-wrapper', {
 		'full-width': productsNotFound,
 	});
+	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 
 	return (
 		<>
@@ -254,7 +257,10 @@ const CategoryPageElements = props => {
 					<link rel='amphtml' href={paginatedPageAmpUrl} />
 				)}
 			</Head>
-			<CategoryPageWrapper className={wrapperClassNames}>
+			<CategoryPageWrapper
+				isTourListPage={isTourListPage}
+				className={wrapperClassNames}
+			>
 				<HelmetUtilities
 					{...helmetFunctions}
 					pageSortingParams={pageSortingParams}
@@ -266,12 +272,7 @@ const CategoryPageElements = props => {
 						<CategoryNameContainer>
 							<LH1 className={'category-name'}>{heading}</LH1>
 						</CategoryNameContainer>
-						<Conditional
-							if={
-								pageType !==
-								FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-							}
-						>
+						<Conditional if={!isTourListPage}>
 							<SubCategoryCarousel
 								lang={lang}
 								cityCode={cityCode}
@@ -301,10 +302,7 @@ const CategoryPageElements = props => {
 						<ProductCountAndSortingContainer>
 							<ProductCountContainer
 								className={
-									pageType ===
-									FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-										? 'tour-list-page'
-										: ''
+									isTourListPage ? 'tour-list-page' : ''
 								}
 							>
 								<span className={'product-count-text'}>
