@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import Markdown from 'react-markdown';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -96,16 +96,17 @@ const BookPageBanner = ({
 	shouldClampText = false,
 }) => {
 	const [clampText, setClampText] = React.useState(shouldClampText);
-
-	const isTextClamped = () => {
-		const element = document.querySelector('.markdown-wrapper');
-		if (!element) return true;
-
-		const { scrollHeight, clientHeight } = element;
-		return scrollHeight > clientHeight;
-	};
+	const [isTextClamped, setIsTextClamped] = React.useState(false);
 
 	const unClampText = () => setClampText(false);
+
+	useEffect(() => {
+		const element = document.querySelector('.markdown-wrapper');
+		if (!element) return;
+
+		const { scrollHeight, clientHeight } = element;
+		setIsTextClamped(scrollHeight > clientHeight);
+	}, []);
 
 	const isSingleItem = markdown
 		? markdown.replaceAll(' ', '').indexOf('\n-') === -1
@@ -126,7 +127,7 @@ const BookPageBanner = ({
 				<div className='markdown-wrapper'>
 					<Markdown>{markdown}</Markdown>
 				</div>
-				{clampText && isTextClamped() && (
+				{clampText && isTextClamped && (
 					<button className='read-more-button' onClick={unClampText}>
 						{strings.PPRM_READ_MORE}
 					</button>
