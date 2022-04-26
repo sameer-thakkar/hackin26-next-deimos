@@ -88,6 +88,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
 			});
 			this.setState({

@@ -74,7 +74,8 @@ class SeatmapSeatDetails extends React.Component {
 				mbName === 'Headout' ? null : mbName,
 			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: code,
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: section,
-			[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: description ? true : false,
+			[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+			[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 			[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
 		});
 	};
