@@ -12,7 +12,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
 
-const StyledBanner = styled.div<{ showPromoBanner: boolean }>`
+const StyledBanner = styled.div<{
+	showPromoBanner: boolean;
+	clampText: boolean;
+	isSingleItem: boolean;
+}>`
 	width: 100%;
 	max-width: 120rem;
 	margin: ${({ showPromoBanner }) =>
@@ -35,8 +39,9 @@ const StyledBanner = styled.div<{ showPromoBanner: boolean }>`
 		}
 
 		ul {
-			list-style: disc;
-			margin-left: 2rem;
+			list-style: ${({ isSingleItem }) =>
+				isSingleItem ? 'none' : 'disc'};
+			margin-left: ${({ isSingleItem }) => (isSingleItem ? '0' : '2rem')};
 
 			li {
 				margin-left: 0.4rem;
@@ -58,6 +63,22 @@ const StyledBanner = styled.div<{ showPromoBanner: boolean }>`
 				margin-bottom: 1.2rem;
 			}
 
+			${({ clampText }) =>
+				clampText &&
+				`
+			.markdown-wrapper {
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			 	overflow: hidden;
+			}
+
+			.read-more-button {
+				margin: 0.4rem 0 0 2.3rem;
+				color: ${colors.JOY_MUSTARD_3};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			}`}
+
 			ul {
 				li {
 					margin-left: 0.3rem;
@@ -72,11 +93,29 @@ const BookPageBanner = ({
 	markdown,
 	showHeading = true,
 	showPromoBanner = false,
+	shouldClampText = false,
 }) => {
+	const [clampText, setClampText] = React.useState(shouldClampText);
+
+	const isTextClamped = () => {
+		const element = document.querySelector('.markdown-wrapper');
+		if (!element) return true;
+
+		const { scrollHeight, clientHeight } = element;
+		return scrollHeight > clientHeight;
+	};
+
+	const unClampText = () => setClampText(false);
+
+	const isSingleItem = markdown
+		? markdown.replaceAll(' ', '').indexOf('\n-') === -1
+		: false;
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}
+			clampText={clampText}
 			className='instructions-banner'
+			isSingleItem={isSingleItem}
 		>
 			<div className='markdown-container'>
 				{showHeading && (
@@ -84,7 +123,14 @@ const BookPageBanner = ({
 						<Info /> {strings.IMPORTANT_INFORMATION}
 					</LSpan>
 				)}
-				<Markdown>{markdown}</Markdown>
+				<div className='markdown-wrapper'>
+					<Markdown>{markdown}</Markdown>
+				</div>
+				{clampText && isTextClamped() && (
+					<button className='read-more-button' onClick={unClampText}>
+						{strings.PPRM_READ_MORE}
+					</button>
+				)}
 			</div>
 		</StyledBanner>
 	);

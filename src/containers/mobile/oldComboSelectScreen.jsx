@@ -123,9 +123,13 @@ const ComboSelectScreen = ({
 					onClickCloseBanner={closePromoBanner}
 				/>
 			</Conditional>
-			{currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
+			{(currentStep === 1 || currentStep === startingStep) &&
+				currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
 				hasBookPageInstructions && (
-					<BookPageBanner markdown={bookPageInstructions} />
+					<BookPageBanner
+						shouldClampText
+						markdown={bookPageInstructions}
+					/>
 				)}
 			<TourSelectionSummary
 				booking={booking}
