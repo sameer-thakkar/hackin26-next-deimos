@@ -249,11 +249,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 				this.makeApplePayBooking({
 					totalAmount: finalPrice,
 					currencyCode: code,
-					callback: (onSuccess, onFailure) =>
-						this.makeSeatmapBooking(() => {
-							onSuccess();
-							onStageChange();
-						}, onFailure),
+					callback: (onSuccess, onFailure, applePayInfo) =>
+						this.makeSeatmapBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							applePayInfo,
+						),
 				});
 			} else {
 				this.makeSeatmapBooking(onStageChange);
