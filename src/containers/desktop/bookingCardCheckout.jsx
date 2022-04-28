@@ -91,7 +91,7 @@ import {
 } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
-import { formatTime, getDayName } from 'Utils/dateUtils';
+import { formatTime, getCancellationDayAndTime, getDayName, getDurationInHours } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
@@ -655,10 +655,19 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderCancellationInfo = () => {
-		const { product } = this.props;
-		const { hasFreeCancellation } = product;
+		const { product, booking } = this.props;
+		const { selectedTourId, selectedDate, selectedTime } = booking ?? {};
+		const { cancellationPolicy } = product;
+		const { cancellable, cancellableUpTo } = cancellationPolicy?.[selectedTourId] ?? {};
+		const durationInHours = getDurationInHours(cancellableUpTo);
+		const cancellationValidity = getCancellationDayAndTime({
+			durationInHours,
+			selectedDate,
+			selectedTime,
+		})
+
 		return (
-			<Conditional if={hasFreeCancellation}>
+			<Conditional if={cancellable && cancellationValidity}>
 				<Container align='center' family='ui'>
 					<ContainerItem>
 						<TickSvg className='w-2 h-2' />
@@ -669,7 +678,7 @@ class BookingCardCheckout extends React.Component {
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 							className='block'
 						>
-							{strings.PMPCMN_FREE_CANCELLATION}
+							{strings.PPD_FREE_CANCEL}
 						</Text>
 					</ContainerItem>
 				</Container>
