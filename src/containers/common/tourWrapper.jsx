@@ -1,5 +1,4 @@
 import React from 'react';
-// import { useState } from 'react';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -21,6 +20,7 @@ import {
 	FLEXIBLE_START_TIME,
 } from 'Constants/constants';
 import {
+	getCalendarInventories,
 	getHost,
 	getPricing,
 	getProduct,
@@ -100,6 +100,7 @@ const TourWrapper = ({
 	clearBookingTime,
 	onSlotSelect,
 	onTourItemClick: parentOnTourItemClick,
+	inventoryData,
 }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -168,18 +169,20 @@ const TourWrapper = ({
 	};
 
 	const getClosestDatesAvailable = id => {
-		const { sortedInventoryDates, inventoryMap } = pricing;
+		const { sortedInventoryDates, inventoryMap } = inventoryData;
 		let hasNextAvailableInventory = true;
 
 		let nextAvailableDates = [],
 			prevAvailableDates = [];
 
 		sortedInventoryDates.forEach(date => {
-			const isAvailable = inventoryMap?.[date]?.[id]?.length > 0;
+			const isAvailable = inventoryMap?.[
+				date
+			]?.availableTourIds?.includes(id);
 
 			if (!isAvailable) return;
 
-			if (date >= selectedDate && inventoryMap?.[date]?.[id]) {
+			if (date >= selectedDate && inventoryMap?.[date]) {
 				nextAvailableDates.push(date);
 			} else {
 				prevAvailableDates.unshift(date); //Check for previous available inventory in case no next available inventory is present
@@ -360,7 +363,8 @@ const TourWrapper = ({
 				})
 				.sort(
 					(a, b) =>
-						Number(b.isNextAvailable) - Number(a.isNextAvailable),
+						Number(b.isClosestAvailable) -
+						Number(a.isClosestAvailable),
 				);
 		} else {
 			return null;
@@ -520,6 +524,7 @@ const mapStateToProps = (state, ownProps) => ({
 	host: getHost(state),
 	hsid: getSandboxID(state),
 	product: getProduct(state, ownProps.id),
+	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 
 const mapDispatchToProps = dispatch => ({
