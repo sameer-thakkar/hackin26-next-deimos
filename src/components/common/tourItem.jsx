@@ -246,7 +246,7 @@ const TourItemElements = ({
 		onClosestAvailableClick();
 		if (selectedDate !== closestAvailableJsDate) {
 			setClosestAvailableDate({ id, date: closestAvailableJsDate });
-		} else {
+		} else if (setClosestAvailableTime || isFlexi) {
 			setClosestAvailableTime({
 				id,
 				time: isFlexi ? FLEXIBLE_START_TIME : closestAvailableJsTime,
