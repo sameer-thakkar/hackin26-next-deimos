@@ -1151,7 +1151,7 @@ export const EN = {
 			'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: "I don't want to receive updates and offers",
-			WHATSAPP: 'Do not send me offers on email and updates on Whatsapp',
+			WHATSAPP: 'Do not send me offers over email or updates on Whatsapp',
 		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
