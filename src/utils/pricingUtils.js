@@ -17,6 +17,7 @@ import { formatPrice } from './gen';
 import fetchWrapper from './fetchWrapper';
 import { getBaseUrl } from './urlUtils';
 import { log } from './logUtils';
+import { isSeatmap } from 'Utils/bookingFlowUtils';
 
 export const getAvailableDates = pricing => {
 	const availabilities = pricing?.availabilities;
@@ -262,13 +263,18 @@ export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
 	const tourMinPax = getMinPax(inventory, pricing);
 	const { priceProfile, paxValidation } = inventory;
 	const { priceProfileType, groups } = priceProfile;
-
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		selectionMap = Object.entries(paxValidation).reduce(
-			(acc, [paxType]) => {
+			(acc, [paxType, thisPaxValidation], index) => {
+				const isFirstKey = index === 0;
+				const { minPax } = thisPaxValidation || { minPax: 0 };
 				return {
 					...acc,
-					[paxType?.toUpperCase()]: 0,
+					[paxType?.toUpperCase()]: isSeatmap(pricing)
+						? isFirstKey && minPax === 0
+							? 1
+							: minPax
+						: 0,
 				};
 			},
 			{},

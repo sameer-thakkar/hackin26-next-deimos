@@ -73,7 +73,8 @@ const NextButton = styled.button`
 	padding: 1.6rem 0;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	font-family: ${fonts.HALYARD.DISPLAY};
-	background-color: ${colors.PURPS};
+	background-color: ${({ deactivated }) =>
+		deactivated ? colors.GREY_DS.G5 : colors.PURPS};
 	color: ${colors.WHITE};
 	border-radius: 4px;
 	cursor: pointer;
