@@ -2,7 +2,6 @@
 import { isServer } from './envUtils';
 import { getCookie } from './cookieUtils';
 import {
-	ANALYTICS_FLOW_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
 	HSID_COOKIE_NAME,
 	PROFILE_TYPE,
