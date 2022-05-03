@@ -398,6 +398,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		};
 	}
 
+	getMinNumberOfTickets() {
+		const { tour } = this.getProcessedData();
+		return tour.minPax;
+	}
+
 	getBookingStatus() {
 		const { flowType } = this.props;
 		if (
@@ -789,25 +794,35 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
-	renderBookButton = () => (
-		<Container tailwind='w-full mt-6 mb-10'>
-			<ContainerItem width='1/2' tailwind='pr-1.5'>
-				<CheckoutBookButton
-					className='product-checkout-button'
-					bookingStatus={this.getBookingStatus()}
-					onBookNowClick={this.onBookNowClick}
-					bookButtonLockStatus={this.getBookButtonLockStatus()}
-					bookButtonText={getBookButtonText(
-						this.props.paymentMethodsInfo,
-						this.state.paymentMethod,
-					)}
-					showLock
-					paymentMethod={this.state.paymentMethod}
-					flowType={this.flowType}
-				/>
-			</ContainerItem>
-		</Container>
-	);
+	renderBookButton = () => {
+		const { selectionMap } = this.getProcessedData();
+		const selectedPaxCount = Object.values(selectionMap).reduce(
+			(people, total) => total + people,
+		);
+
+		return (
+			<Container tailwind='w-full mt-6 mb-10'>
+				<ContainerItem width='1/2' tailwind='pr-1.5'>
+					<CheckoutBookButton
+						className='product-checkout-button'
+						bookingStatus={this.getBookingStatus()}
+						onBookNowClick={this.onBookNowClick}
+						bookButtonLockStatus={this.getBookButtonLockStatus()}
+						bookButtonText={getBookButtonText(
+							this.props.paymentMethodsInfo,
+							this.state.paymentMethod,
+						)}
+						showLock
+						paymentMethod={this.state.paymentMethod}
+						flowType={this.flowType}
+						deactivated={
+							selectedPaxCount < this.getMinNumberOfTickets()
+						}
+					/>
+				</ContainerItem>
+			</Container>
+		);
+	};
 
 	getNormalCheckoutSection = childrenProps => (
 		<>
@@ -909,6 +924,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								bookButtonText={bookButtonText}
 								paymentMethod={paymentMethod}
 								flowType={flowType}
+								minNumberofPax={this.getMinNumberOfTickets()}
 							/>
 						</ContainerItem>
 					</Container>

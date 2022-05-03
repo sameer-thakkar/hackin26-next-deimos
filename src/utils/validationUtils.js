@@ -59,8 +59,7 @@ export const checkFullName = fullName => {
 };
 
 export const checkEmail = email => {
-	const regex =
-		/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+	const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 	return email && regex.test(email) && !email.endsWith('.con');
 };
 
@@ -299,8 +298,12 @@ export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 };
 
 export const validateAllSelections = ({ booking, pricing }) => {
-	const { comboSelections, selectedDate, selectedTime, selectedTourId } =
-		booking;
+	const {
+		comboSelections,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+	} = booking;
 	const { inventoryMapByTourDate } = pricing;
 	const isCombo = Object.keys(comboSelections || {}).length;
 

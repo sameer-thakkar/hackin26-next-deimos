@@ -164,26 +164,26 @@ const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 		);
 		paxSelectionGuideMap = getPaxSelectionGuideMap(breakup);
 	}
-
-	const handleNextClick = () => {
-		const hasInvalidSelections = tourIds.some(tourId => {
+	const hasInvalidSelections = () => {
+		return tourIds.some(tourId => {
 			const selectionState = getTourSelectionState(booking, tourId);
 
 			if (!selectionState) return true;
 
 			const { tourSelectionMap, tourGroupSize } = selectionState;
-			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
-				notify.show(
-					strings.CP_VALIDATION_TEXT.SINGULAR,
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
-
-				return true;
-			}
+			return !validateTourPaxSelections(tourSelectionMap, tourGroupSize);
 		});
+	};
 
-		if (hasInvalidSelections) return;
+	const handleNextClick = () => {
+		if (hasInvalidSelections()) {
+			notify.show(
+				strings.CP_VALIDATION_TEXT.SINGULAR,
+				NOTIFY_TOAST_TYPES.ERROR,
+				5000,
+			);
+			return;
+		}
 
 		trackBookingFlowCTAClick({
 			label: EN.PROCEED_TO_PAYMENT,
@@ -274,7 +274,10 @@ const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
 							</TotalPayable>
 						</Conditional>
-						<NextButton onClick={handleNextClick}>
+						<NextButton
+							onClick={handleNextClick}
+							deactivated={hasInvalidSelections()}
+						>
 							{strings.PROCEED_TO_PAYMENT}
 						</NextButton>
 					</TourSelections>
@@ -283,6 +286,7 @@ const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 					<BookingCardCheckout
 						onBookNowClick={handleNextClick}
 						bookButtonText={strings.PROCEED_TO_PAYMENT}
+						hasInvalidComboSelections={hasInvalidSelections()}
 						isOnSelectPage
 					/>
 				</SidebarWrapper>

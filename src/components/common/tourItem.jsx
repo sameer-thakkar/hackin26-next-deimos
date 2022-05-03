@@ -131,7 +131,7 @@ const SoldoutText = styled.div`
 	margin-bottom: -0.4rem;
 `;
 
-const NextAvailableCTA = styled.div`
+const ClosestAvailableCTA = styled.div`
 	cursor: pointer;
 	display: grid;
 	grid-template-columns: auto auto;
@@ -170,10 +170,10 @@ const Body = styled.div`
 const TourItemElements = ({
 	id,
 	selectedDate,
-	setNextAvailableDate,
-	setNextAvailableTime,
-	nextAvailable,
-	onNextAvailableClick,
+	setClosestAvailableDate,
+	setClosestAvailableTime,
+	closestAvailable,
+	onClosestAvailableClick,
 	tour,
 	isAvailable,
 	inventory,
@@ -186,6 +186,7 @@ const TourItemElements = ({
 	selectedVariantId,
 	hasOtherPrices,
 	scheduleInventory,
+	hasNextAvailableInventory,
 }) => {
 	const { variantInfo, variantName: name } = tour;
 	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
@@ -197,7 +198,8 @@ const TourItemElements = ({
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
 	const isTourSelectable = PlatformUtils.isDesktop();
-	const showNextAvailable = !isAvailable && nextAvailable?.nextAvailableDate;
+	const showClosestAvailable =
+		!isAvailable && closestAvailable?.closestAvailableDate;
 
 	React.useEffect(() => {
 		// this effect sets the content height across all cards, to make
@@ -231,30 +233,29 @@ const TourItemElements = ({
 		}
 	};
 
-	// Clicking on the non-available tour will set the next available date and time
+	// Clicking on the non-available tour will set the closest available date and time
 	const handleNonAvailableTour = isFlexi => {
-		const { nextAvailableJsDate, nextAvailableJsTime } = nextAvailable;
+		const {
+			closestAvailableJsDate,
+			closestAvailableJsTime,
+		} = closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
-		onNextAvailableClick();
-		if (selectedDate !== nextAvailableJsDate) {
-			setNextAvailableDate({ id, date: nextAvailableJsDate });
-		} else {
-			setNextAvailableTime({
+		onClosestAvailableClick();
+		if (selectedDate !== closestAvailableJsDate) {
+			setClosestAvailableDate({ id, date: closestAvailableJsDate });
+		} else if (setClosestAvailableTime || isFlexi) {
+			setClosestAvailableTime({
 				id,
-				time: isFlexi ? FLEXIBLE_START_TIME : nextAvailableJsTime,
+				time: isFlexi ? FLEXIBLE_START_TIME : closestAvailableJsTime,
 			});
 		}
 	};
 
 	return (
-		<TourItemWrapper
-			isAvailable={isAvailable}
-			showNextAvailable={showNextAvailable}
-			ref={tourItemRef}
-		>
+		<TourItemWrapper isAvailable={isAvailable} ref={tourItemRef}>
 			<CardHead>
 				<TextBlock
 					className='block'
@@ -311,8 +312,8 @@ const TourItemElements = ({
 				</PriceCTAWrapper>
 			</CardHead>
 			<Body ref={contentRef}>
-				<Conditional if={showNextAvailable}>
-					<NextAvailableCTA
+				<Conditional if={showClosestAvailable}>
+					<ClosestAvailableCTA
 						onClick={() => handleNonAvailableTour(isFlexi)}
 					>
 						<InfoIcon />
@@ -322,9 +323,11 @@ const TourItemElements = ({
 							className='block'
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL_HEAVY}
 						>
-							{`${strings.NEXT_AVAILABLE} ${nextAvailable?.nextAvailableDate}`}
+							{hasNextAvailableInventory
+								? `${strings.NEXT_AVAILABLE} ${closestAvailable?.closestAvailableDate}`
+								: `${strings.PREV_AVAILABLE} ${closestAvailable?.closestAvailableDate}`}{' '}
 						</TextBlock>
-					</NextAvailableCTA>
+					</ClosestAvailableCTA>
 				</Conditional>
 				<Conditional if={finalVariantInfo}>
 					<Content>
@@ -347,13 +350,13 @@ TourItemElements.PropTypes = {
 	isAvailable: PropTypes.bool.isRequired,
 	tourId: PropTypes.string.isRequired,
 	variantId: PropTypes.string.isRequired,
-	nextAvailable: PropTypes.object,
+	closestAvailable: PropTypes.object,
 	currency: PropTypes.object.isRequired,
 	onTourItemClick: PropTypes.func.isRequired,
 	selectedDate: PropTypes.string.isRequired,
 	selectedTime: PropTypes.string.isRequired,
-	setNextAvailableTime: PropTypes.func,
-	setNextAvailableDate: PropTypes.func,
+	setClosestAvailableTime: PropTypes.func,
+	setClosestAvailableDate: PropTypes.func,
 	isSelected: PropTypes.bool,
 };
 

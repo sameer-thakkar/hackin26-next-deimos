@@ -137,7 +137,7 @@ class selectPaxScreen extends React.PureComponent {
 			});
 		}
 		this.sendAnalyticsEvent();
-		if(validateAllSelections({booking, pricing}))
+		if (validateAllSelections({ booking, pricing }))
 			onFetchBreakup({ id, booking, pricing });
 	}
 
@@ -257,7 +257,6 @@ class selectPaxScreen extends React.PureComponent {
 		const paxSelectionGuide = getPaxSelectionGuide(breakup);
 		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
-
 		return (
 			<PaxSelectionWrapper>
 				<SlideUpPopup
@@ -307,6 +306,9 @@ class selectPaxScreen extends React.PureComponent {
 					instantCheckout={instantCheckout}
 					error={paxError}
 					drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
+					deactivateNextButton={
+						getCustomerCount({ selectionMap, groupSize }) < 1
+					}
 				/>
 			</PaxSelectionWrapper>
 		);

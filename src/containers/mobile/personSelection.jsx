@@ -26,7 +26,7 @@ import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -467,7 +467,7 @@ class PersonSelectionElements extends React.Component {
 			this.onPickerChange(type, selectionCount);
 		}
 
-		const showPrice = price * (isOverlay ? 1 : selectionCount);
+		const showPrice = price * (isOverlay ? 1 : Math.max(selectionCount, 1));
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (
@@ -480,7 +480,7 @@ class PersonSelectionElements extends React.Component {
 				</div>
 				<NumberPicker
 					value={selectionCount}
-					minValue={minPax}
+					minValue={0}
 					maxValue={maxPax}
 					onChange={value => {
 						this.onPickerChange(type, value);
@@ -489,9 +489,19 @@ class PersonSelectionElements extends React.Component {
 				/>
 				<div className='profile-price'>
 					<p className='list-price'>
-						{' '}
-						{formatPrice(showPrice, currency)}{' '}
-						{isOverlay ? 'each' : ''}
+						<Text
+							typeSetLabel={TYPE_LABELS.TABLE_LARGE_HEAVY}
+							className='block'
+							color={
+								selectionCount
+									? colors.GREY_DS.G2
+									: colors.GREY_DS.G4a
+							}
+						>
+							{' '}
+							{formatPrice(showPrice, currency)}{' '}
+							{isOverlay ? 'each' : ''}
+						</Text>
 					</p>
 				</div>
 			</div>

@@ -2,7 +2,6 @@
 import { isServer } from './envUtils';
 import { getCookie } from './cookieUtils';
 import {
-	ANALYTICS_FLOW_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
 	HSID_COOKIE_NAME,
 	PROFILE_TYPE,
@@ -328,7 +327,7 @@ export const getExperiencePageEventCommonProperties = product => {
 		city: { code },
 		listingPrice,
 	} = product;
-	const { finalPrice, currencyCode } = listingPrice ?? {}; 
+	const { finalPrice, currencyCode } = listingPrice ?? {};
 
 	return {
 		'Tour Group ID': Number(tgid),

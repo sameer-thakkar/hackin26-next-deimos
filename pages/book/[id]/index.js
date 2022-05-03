@@ -10,7 +10,6 @@ import {
 	COMBO_SUBSTEP,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
-	PRICE_FETCH_STATUS,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { fetchCities } from 'Thunks/city';
