@@ -211,11 +211,11 @@ export const validatePaxSelections = ({
 		const { maxPax, minPax } = paxValidation?.[paxType] || {};
 		const { availability, remaining, paxTypes } = paxGroup || {};
 		totalPaxCount += paxSelectionCount;
-
 		if (paxSelectionCount < minPax) {
 			return {
 				isValid: false,
 				invalidPaxDetails: { ...paxValidation[paxType] },
+				insufficientPaxCount: true,
 			};
 		}
 
@@ -265,13 +265,10 @@ export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
 
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		selectionMap = Object.entries(paxValidation).reduce(
-			(acc, [paxType, thisPaxValidation], index) => {
-				const isFirstKey = index === 0;
-				const { minPax } = thisPaxValidation || { minPax: 0 };
+			(acc, [paxType]) => {
 				return {
 					...acc,
-					[paxType?.toUpperCase()]:
-						isFirstKey && minPax === 0 ? 1 : minPax,
+					[paxType?.toUpperCase()]: 0,
 				};
 			},
 			{},

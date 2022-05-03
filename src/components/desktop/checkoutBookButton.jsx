@@ -29,6 +29,7 @@ const CheckoutBookButton = ({
 	showLock,
 	paymentMethod,
 	flowType,
+	deactivated,
 }) => {
 	const router = useRouter();
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
@@ -66,6 +67,9 @@ const CheckoutBookButton = ({
 				}}
 			/>
 		);
+	}
+	if (deactivated) {
+		bgcolor = colors.GREY_DS.G5;
 	}
 
 	return (

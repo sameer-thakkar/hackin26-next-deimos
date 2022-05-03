@@ -6,6 +6,7 @@ import Conditional from 'Components/common/conditional';
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
 
 import { isBroadwayShow } from 'Utils/bookingUtils';
+import { formatPrice } from 'Utils/gen';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
@@ -65,7 +66,9 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 	renderPricingItem() {
 		const {
 			price,
-			cutPrice,
+			originalPrice,
+			hasDiscount,
+			currency,
 			displayName,
 			profileText,
 			minNumber: min,
@@ -73,6 +76,8 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			selectedNumber,
 		} = this.props;
 
+		const totalPrice = price * Math.max(selectedNumber, 1);
+		const totalOrignalPrice = originalPrice * Math.max(selectedNumber, 1);
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
@@ -116,13 +121,17 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 								className='block'
-								color={colors.GREY_DS.G2}
+								color={
+									selectedNumber
+										? colors.GREY_DS.G2
+										: colors.GREY_DS.G4a
+								}
 							>
-								{price}
+								{formatPrice(totalPrice, currency)}
 							</Text>
 						</ContainerItem>
 
-						<Conditional if={cutPrice}>
+						<Conditional if={hasDiscount}>
 							<ContainerItem tailwind='mt-1'>
 								<Text
 									color={colors.GREY_DS.G4}
@@ -130,7 +139,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 									typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 									className='block'
 								>
-									{cutPrice}
+									{formatPrice(totalOrignalPrice, currency)}
 								</Text>
 							</ContainerItem>
 						</Conditional>

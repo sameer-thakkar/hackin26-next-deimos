@@ -10,6 +10,8 @@ import { Container, TextBlock as Text } from '@headout/aer';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
 
 export default class PersonSelection extends PersonSelectionBase {
+	showErrorFlag = false;
+
 	getNonGroupComponents() {
 		const {
 			finalProfilePersons,
@@ -47,13 +49,21 @@ export default class PersonSelection extends PersonSelectionBase {
 					selectedNumber={
 						getSelectedNumberFromMap(type, selectionMap) || 0
 					}
-					minNumber={minPax}
+					minNumber={0}
 					maxNumber={maxPax}
-					price={formatPrice(listingPrice, currency)}
+					price={listingPrice}
+					originalPrice={retailPrice}
+					hasDiscount={hasDiscount}
+					currency={currency}
 					cutPrice={
 						hasDiscount ? formatPrice(retailPrice, currency) : ''
 					}
-					onSelectionChange={this.handleSelectionChange}
+					onSelectionChange={(personType, val) => {
+						if (val >= tour.minPax) {
+							this.showErrorFlag = true;
+						}
+						this.handleSelectionChange(personType, val);
+					}}
 					key={index}
 					id={tourGroupId}
 				/>
@@ -63,10 +73,15 @@ export default class PersonSelection extends PersonSelectionBase {
 
 	render() {
 		const nonGroupComponents = this.getNonGroupComponents();
-		const { minNumber } = this.props;
+		const { minPax: tourMinPax } = this.props.tour;
 		return (
 			<Container direction='column' className='w-full'>
-				<Conditional if={this.getTotalSelections() < minNumber}>
+				<Conditional
+					if={
+						this.getTotalSelections() < tourMinPax &&
+						this.showErrorFlag
+					}
+				>
 					<Text
 						size='2'
 						color='rhapsody'
@@ -75,10 +90,10 @@ export default class PersonSelection extends PersonSelectionBase {
 						style={{ marginTop: -24 }}
 					>
 						<LSpan>
-							{minNumber > 1
+							{tourMinPax > 1
 								? strings.formatString(
 										strings.CP_VALIDATION_TEXT.PLURAL,
-										minNumber,
+										tourMinPax,
 								  )
 								: strings.CP_VALIDATION_TEXT.SINGULAR}
 						</LSpan>

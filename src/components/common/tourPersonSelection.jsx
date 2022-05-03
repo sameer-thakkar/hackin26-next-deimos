@@ -9,7 +9,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourPersonSelectionWrapper = styled.div`
@@ -430,9 +430,19 @@ class TourPersonSelection extends React.Component {
 				/>
 				<div className='profile-price'>
 					<p className='list-price'>
-						{' '}
-						{formatPrice(showPrice, currency)}{' '}
-						{isOverlay ? 'each' : ''}
+						<Text
+							typeSetLabel={TYPE_LABELS.TABLE_LARGE_HEAVY}
+							className='block'
+							color={
+								selectionCount
+									? colors.GREY_DS.G2
+									: colors.GREY_DS.G4a
+							}
+						>
+							{' '}
+							{formatPrice(showPrice, currency)}{' '}
+							{isOverlay ? 'each' : ''}
+						</Text>
 					</p>
 				</div>
 			</div>

@@ -244,7 +244,7 @@ const validateBookingDataOnCheckoutPage = ({
 
 	const maxNumberOfBookingError = () => {
 		const { selectionMap } = booking;
-		const { isValid, invalidPaxDetails } =
+		const { isValid, invalidPaxDetails, insufficientPaxCount } =
 			validatePaxSelections({
 				selectionMap,
 				paxAvailability,
@@ -253,7 +253,7 @@ const validateBookingDataOnCheckoutPage = ({
 				tour,
 			}) ?? {};
 		const { maxPax } = invalidPaxDetails ?? {};
-		return !isCombo && !isValid
+		return !isCombo && !isValid && !insufficientPaxCount
 			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxPax)
 			: '';
 	};

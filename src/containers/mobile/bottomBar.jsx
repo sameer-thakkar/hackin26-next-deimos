@@ -69,7 +69,8 @@ const StyledBottomBar = styled.div`
 `;
 
 const Button = styled.div`
-	background-color: ${colors.PURPS};
+	background-color: ${({ deactivateNextButton }) =>
+		deactivateNextButton ? colors.GREY_DS.G5 : colors.PURPS};
 	display: flex;
 	padding: 1.2rem 5rem;
 	height: fit-content;
@@ -77,7 +78,8 @@ const Button = styled.div`
 	text-align: center;
 	border-radius: 0.8rem;
 	cursor: pointer;
-	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	box-shadow: ${({ deactivateNextButton }) =>
+		deactivateNextButton ? '' : '0px 8px 15px rgba(128, 0, 255, 0.3)'};
 	justify-content: center;
 
 	.button-text {
@@ -97,6 +99,7 @@ const BottomBarElements = ({
 	isDigitalExperienceCity,
 	isDiscountedFutureProduct,
 	instantCheckout,
+	deactivateNextButton,
 	domainConfig,
 }) => {
 	const onClick = () => {
@@ -178,7 +181,10 @@ const BottomBarElements = ({
 					</LSpan>
 				</Conditional>
 			</div>
-			<Button onClick={onClick}>
+			<Button
+				onClick={onClick}
+				deactivateNextButton={deactivateNextButton}
+			>
 				<LSpan className='block button-text'>{strings.NEXT}</LSpan>
 			</Button>
 		</StyledBottomBar>

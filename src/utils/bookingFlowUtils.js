@@ -385,7 +385,7 @@ export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 	const { inventoryMap } = pricing;
 	const availabilities = inventoryMap?.[selectedDate]?.[tourId];
-	if(!availabilities) return Number.MAX_SAFE_INTEGER;
+	if (!availabilities) return Number.MAX_SAFE_INTEGER;
 	const inventory = getInventoryWithMinPrice(availabilities);
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };

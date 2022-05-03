@@ -91,7 +91,12 @@ import {
 } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
-import { formatTime, getCancellationDayAndTime, getDayName, getDurationInHours } from 'Utils/dateUtils';
+import {
+	formatTime,
+	getCancellationDayAndTime,
+	getDayName,
+	getDurationInHours,
+} from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
@@ -284,7 +289,10 @@ class BookingCardCheckout extends React.Component {
 		bookButtonText: PropTypes.string,
 		changeTourId: PropTypes.func.isRequired,
 		changeVariantId: PropTypes.func.isRequired,
+		minNumberofPax: PropTypes.number,
 	};
+
+	showErrorFlag = false;
 
 	componentDidMount() {
 		const {
@@ -362,7 +370,14 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	getBookingCardInfo = () => {
-		const { product, booking, pricing, lang = 'en', flowType } = this.props;
+		const {
+			product,
+			booking,
+			pricing,
+			lang = 'en',
+			flowType,
+			minNumberofPax,
+		} = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
 		const slotDesc = getSlotDescription(booking, pricing, product, lang);
@@ -382,6 +397,9 @@ class BookingCardCheckout extends React.Component {
 						priceProfile,
 				  );
 		const profileType = priceProfile?.priceProfileType;
+		if (pricesWithSelections.length >= minNumberofPax) {
+			this.showErrorFlag = true;
+		}
 		const { reviewCount } = product;
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
@@ -658,13 +676,14 @@ class BookingCardCheckout extends React.Component {
 		const { product, booking } = this.props;
 		const { selectedTourId, selectedDate, selectedTime } = booking ?? {};
 		const { cancellationPolicy } = product;
-		const { cancellable, cancellableUpTo } = cancellationPolicy?.[selectedTourId] ?? {};
+		const { cancellable, cancellableUpTo } =
+			cancellationPolicy?.[selectedTourId] ?? {};
 		const durationInHours = getDurationInHours(cancellableUpTo);
 		const cancellationValidity = getCancellationDayAndTime({
 			durationInHours,
 			selectedDate,
 			selectedTime,
-		})
+		});
 
 		return (
 			<Conditional if={cancellable && cancellationValidity}>
@@ -1074,7 +1093,11 @@ class BookingCardCheckout extends React.Component {
 				</Conditional>
 
 				<Conditional
-					if={pricesWithSelections.length === 0 && !this.isCombo}
+					if={
+						pricesWithSelections.length === 0 &&
+						this.showErrorFlag &&
+						!this.isCombo
+					}
 				>
 					<Text size='2' color='rhapsody' tailwind='mt-3'>
 						<LSpan>{strings.CP_VALIDATION_TEXT.SINGULAR}</LSpan>
@@ -1316,7 +1339,16 @@ class BookingCardCheckout extends React.Component {
 			isOnSelectPage,
 			paymentMethod,
 			flowType,
+			minNumberofPax,
+			hasInvalidComboSelections,
 		} = this.props;
+		let deactivated;
+		if (this.isCombo) {
+			deactivated = hasInvalidComboSelections;
+		} else {
+			const { pricesWithSelections } = this.getBookingCardInfo();
+			deactivated = pricesWithSelections.length < minNumberofPax;
+		}
 
 		return (
 			<Container tailwind='w-full mt-5'>
@@ -1329,6 +1361,7 @@ class BookingCardCheckout extends React.Component {
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
 					flowType={flowType}
+					deactivated={deactivated}
 				/>
 			</Container>
 		);
