@@ -150,7 +150,14 @@ const ProductConfirmWrapper = styled.div`
 
 			.price-right {
 				margin-top: 1.6rem;
+				display: flex;
+				column-gap: 1.6rem;
+				align-items: center;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+				svg {
+					height: 1.6rem;
+					width: 1.6rem;
+				}
 			}
 		}
 	}
