@@ -1726,4 +1726,6 @@ export const EN = {
 	TOURIST_ATTRACTIONS: 'Tourist Attractions',
 	IMPORTANT_INFORMATION: 'Important Information',
 	POPULAR_THINGS_TO_DO: 'Popular Things to Do',
+	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
+	SEE_TICKETS: 'See Tickets',
 };

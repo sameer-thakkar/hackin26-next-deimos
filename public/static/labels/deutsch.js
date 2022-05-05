@@ -1836,4 +1836,6 @@ export const DE = {
 	TOURIST_ATTRACTIONS: 'Touristen-Attraktionen',
 	IMPORTANT_INFORMATION: 'Wichtige Informationen',
 	POPULAR_THINGS_TO_DO: 'Beliebte Erlebnisse',
+	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
+	SEE_TICKETS: 'Tickets anzeigen',
 };

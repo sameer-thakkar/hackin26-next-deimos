@@ -56,6 +56,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
+import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 
 /* Constants */
 import {
@@ -293,6 +294,11 @@ class CitiesPageElements extends React.Component {
 				/>
 				<SpaceBlock />
 				{this.showCategories()}
+				<MustDoThingsSection
+					cityName={cityDisplayName}
+					cityCode={cityCode}
+					lang={paramLang}
+				/>
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}

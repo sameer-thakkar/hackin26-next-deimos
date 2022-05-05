@@ -115,6 +115,7 @@ const colors = {
 	PALE_YELLOW: '#FFF8E5',
 	DARK_YELLOW: '#755A0F',
 	TRANSPARENT: 'rgba(255, 255, 255, 0)',
+	LINK_BLUE: '#0F43BD',
 };
 
 export default colors;

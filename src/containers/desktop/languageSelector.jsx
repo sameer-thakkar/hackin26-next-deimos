@@ -32,8 +32,6 @@ export const UIList = styled.ul`
 `;
 
 export const ListItem = styled.li`
-	padding: 1rem 1.6rem;
-
 	&:hover {
 		background: ${colors.GREY['F8']};
 	}
@@ -41,6 +39,7 @@ export const ListItem = styled.li`
 
 export const Anchor = styled.a`
 	cursor: pointer;
+	padding: 1rem 1.6rem;
 `;
 
 class LanguageSelectorElements extends React.PureComponent {

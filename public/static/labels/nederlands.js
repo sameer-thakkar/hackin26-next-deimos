@@ -1869,4 +1869,6 @@ export const NL = {
 	TOURIST_ATTRACTIONS: 'Toeristische attracties',
 	IMPORTANT_INFORMATION: 'Belangrijke informatie',
 	POPULAR_THINGS_TO_DO: 'Populaire ervaringen',
+	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
+	SEE_TICKETS: 'Zie tickets',
 };

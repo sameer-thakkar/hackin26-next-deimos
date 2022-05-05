@@ -19,7 +19,7 @@ import colors from 'Static/typography/colors';
  */
 
 const TitleText = styled.h1`
-	&.feed-section-header-title{
+	&.feed-section-header-title {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
@@ -45,7 +45,10 @@ const SectionHeader = props => {
 								{title}
 							</TitleText>
 						) : (
-							<TitleText className={computedTitleClassName} as={'h2'}>
+							<TitleText
+								className={computedTitleClassName}
+								as={'h2'}
+							>
 								{title}
 							</TitleText>
 						)}

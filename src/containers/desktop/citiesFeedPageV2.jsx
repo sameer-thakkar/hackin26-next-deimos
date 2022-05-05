@@ -42,6 +42,7 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 
 /* Components/Containers */
+import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
@@ -255,6 +256,11 @@ class CitiesPageElements extends React.Component {
 					/>
 					<SpaceBlock space={7.2} />
 					{this.getExpandedCategories()}
+					<MustDoThingsSection
+						cityName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+					/>
 					<ThingsToDoSection
 						cityDisplayName={cityDisplayName}
 						cityCode={cityCode}

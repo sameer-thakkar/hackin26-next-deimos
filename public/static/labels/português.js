@@ -1868,4 +1868,6 @@ export const PT = {
 	TOURIST_ATTRACTIONS: 'Principais atrações',
 	IMPORTANT_INFORMATION: 'Informações importantes',
 	POPULAR_THINGS_TO_DO: 'Experiências mais populares',
+	MUST_DO_THINGS_IN_CITY: 'Atrações imperdíveis em {0}',
+	SEE_TICKETS: 'Ver ingressos',
 };

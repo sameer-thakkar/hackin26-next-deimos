@@ -842,3 +842,20 @@ export const CollectionsSvg = props => (
 		/>
 	</svg>
 );
+
+export const ChevronRightCitiesPage = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='16'
+		height='16'
+		fill='none'
+		viewBox='0 0 16 16'
+	>
+		<path
+			stroke='#0F43BD'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+			d='M4.667 14.667L11.333 8 4.667 1.333'
+		></path>
+	</svg>
+);
