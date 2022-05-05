@@ -3,6 +3,7 @@ import { pricingActions } from 'Actions/pricing';
 import { ActionTypes } from 'Actions/actions';
 import { toLocalDateTime } from 'Utils/dateUtils';
 import { FIELD_NAME, PRICE_RANGE_DELIMETER } from 'Constants/constants';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 /**
  *  Takes in userFields array and returns new userFields after
@@ -112,6 +113,31 @@ const createSortedInventoryDatesByTour = inventoryMapByTourDate => {
 
 const formatTourData = tours => groupBy(tours, 'id');
 
+const computeInventoryStructure = ({
+	inventoryMap,
+	sortedInventoryDates,
+	tourMap,
+}) => {
+	const dateMultiplicity = sortedInventoryDates.length > 1 ? 'MD' : 'SD';
+	const tourMultiplicity = Object.keys(tourMap).length > 1 ? 'Mt' : 'St';
+	let maxUniqueTimeSlots = 0;
+	for (const tourListMap in inventoryMap) {
+		let maxLengthForTour = 0;
+		for (const item in inventoryMap[tourListMap]) {
+			maxLengthForTour = Math.max(
+				inventoryMap[tourListMap][item].length,
+				maxLengthForTour,
+			);
+		}
+		maxUniqueTimeSlots = Math.max(maxLengthForTour, maxUniqueTimeSlots);
+	}
+	const timeMultiplicity = maxUniqueTimeSlots > 1 ? 'MT' : 'ST';
+	const isDisabledProduct = sortedInventoryDates.length === 0;
+	return isDisabledProduct
+		? 'Unavailable'
+		: `${dateMultiplicity}_${tourMultiplicity}_${timeMultiplicity}`;
+};
+
 const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 	const localDateAvailabilities = apiJSON.availabilities.map(
 		({
@@ -157,7 +183,6 @@ const createPricingFromJson = (
 	variants,
 	currency,
 	currentAvailabilities = [],
-	inventoryStructure,
 ) => {
 	if (!variants?.length) {
 		return null;
@@ -202,6 +227,11 @@ const createPricingFromJson = (
 	);
 	const tourMap = formatTourData(tours);
 
+	const inventoryStructure = computeInventoryStructure({
+		inventoryMap,
+		sortedInventoryDates,
+		tourMap,
+	});
 	return {
 		variants,
 		variantIds,
@@ -251,7 +281,6 @@ export const pricingStore = (state = {}, action) => {
 					inventoryTimeZone,
 					variants,
 					currenciesMap,
-					inventoryStrucutre,
 				},
 			} = action;
 			const { fromDate, toDate } = pricingJSON;
@@ -267,7 +296,6 @@ export const pricingStore = (state = {}, action) => {
 				variants,
 				currenciesMap[finalPricingJson?.currencyCode],
 				currentAvailabilities,
-				inventoryStrucutre,
 			);
 			return {
 				...state,

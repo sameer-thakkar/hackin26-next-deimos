@@ -120,8 +120,8 @@ export const getInventory = (state, productId) => {
 	return getPricing(state, productId)?.availabilities?.[0];
 };
 
-export const getInventoryStructure = (state, productId, tourId) => {
-	return getCalendarInventories(state, productId, tourId)?.inventoryStructure;
+export const getInventoryStructure = (state, productId) => {
+	return getPricing(state, productId)?.inventoryStructure;
 };
 
 export const getBooking = (state, id) => {
