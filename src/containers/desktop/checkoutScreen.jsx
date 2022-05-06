@@ -796,10 +796,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderBookButton = () => {
 		const { selectionMap } = this.getProcessedData();
-		const selectedPaxCount = Object.values(selectionMap).reduce(
-			(people, total) => total + people,
-		);
-
+		let selectedPaxCount;
+		if (!this.isCombo) {
+			selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+				(people, total) => total + people,
+			);
+		}
 		return (
 			<Container tailwind='w-full mt-6 mb-10'>
 				<ContainerItem width='1/2' tailwind='pr-1.5'>
@@ -816,7 +818,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						paymentMethod={this.state.paymentMethod}
 						flowType={this.flowType}
 						deactivated={
-							selectedPaxCount < this.getMinNumberOfTickets()
+							this.isCombo
+								? false
+								: selectedPaxCount <
+								  this.getMinNumberOfTickets()
 						}
 					/>
 				</ContainerItem>
