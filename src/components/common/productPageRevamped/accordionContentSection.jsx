@@ -98,6 +98,9 @@ const HtmlContentWrapper = styled.div`
 			:first-child > strong {
 				margin-top: 0.8rem;
 			}
+			strong {
+				display: inline;
+			}
 		}
 		strong {
 			font-family: ${fonts.HALYARD.DISPLAY};

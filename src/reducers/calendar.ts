@@ -1,4 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
+import { INVENTORY_STRUCTURE } from 'Constants/constants';
 
 const initialState = {
 	byProductId: {},
@@ -6,7 +7,9 @@ const initialState = {
 	isFetching: {},
 };
 
-const getInventoryStructure = ({ multiTour, multiDate, multiTime }) => {
+const getInventoryStructure = ({ multiTour, multiDate, multiTime, isAvailable }) => {
+	if (!isAvailable) return INVENTORY_STRUCTURE.UNAVAILABLE;
+
 	return `${multiDate ? 'MD' : 'SD'}_${multiTour ? 'Mt' : 'St'}_${
 		multiTime ? 'MT' : 'ST'
 	}`;
@@ -42,10 +45,12 @@ export const calendarInvsStore = (state = initialState, action) => {
 				multiTime,
 				flowType,
 			} = payload;
+			const isAvailable = sortedInventoryDates?.length > 0;
 			const inventoryStructure = getInventoryStructure({
 				multiTour,
 				multiDate,
 				multiTime,
+				isAvailable,
 			});
 			const inventoryData = {
 				inventoryMap,
