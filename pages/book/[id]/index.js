@@ -167,7 +167,7 @@ const BookingFlow = props => {
 			dispatch(
 				fetchPricingForRange({
 					productId: id,
-					variantId: variantFromUrl,
+					...(isCombo ? { variantId: variantFromUrl } : null),
 					lang: lang,
 					selectedDate,
 					...dateRange,
