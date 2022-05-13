@@ -407,10 +407,14 @@ class AppElements extends App {
 		} = this.props;
 		if (isExperiencePageUrl(pathname)) {
 			const { pageProps } = this.props;
-			trackPageView({
-				pageType: PAGE_TYPE.EXPERIENCE,
-				...getExperiencePageEventCommonProperties(pageProps.product),
-			});
+			if (pageProps?.product) {
+				trackPageView({
+					pageType: PAGE_TYPE.EXPERIENCE,
+					...getExperiencePageEventCommonProperties(
+						pageProps.product,
+					),
+				});
+			}
 		}
 	};
 

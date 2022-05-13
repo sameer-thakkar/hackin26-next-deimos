@@ -800,6 +800,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (!this.isCombo) {
 			selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
 				(people, total) => total + people,
+				0,
 			);
 		}
 		return (
