@@ -50,11 +50,7 @@ import {
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
-import {
-	sendVariableToDataLayer,
-	trackEvent,
-	trackPageView,
-} from 'Utils/analytics';
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getSmartLookUrl } from './smartLookUtils';
@@ -618,12 +614,10 @@ export const getBookingDetails = ({
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
-	trackEvent({
-		event: 'Clarity playback url',
-		URL: getClarityUrl(),
-	});
 	return {
-		comment: `${getSmartLookUrl() || ''} ${comment}`,
+		comment: `${getSmartLookUrl() || ''} | ${
+			getClarityUrl() || ''
+		} ${comment}`,
 		inventoryDate: selectedDate,
 		tourGroupId: id,
 		inventoryTime,
@@ -683,12 +677,10 @@ export const getBreakupRequest = ({
 	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = getBreakupObject(booking)?.billablePrice?.value;
 
-	trackEvent({
-		event: 'Clarity playback url',
-		URL: getClarityUrl(),
-	});
 	const bookingDetails = {
-		comment: `${getSmartLookUrl() || ''} ${comment}`,
+		comment: `${getSmartLookUrl() || ''} | ${
+			getClarityUrl() || ''
+		} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: time,
 		tourGroupId: id,
@@ -793,12 +785,10 @@ export const getComboBreakupRequest = ({
 		const clientTimezone = getLocalTimezone();
 		const billableValue = booking?.breakup?.billablePrice?.value;
 
-		trackEvent({
-			event: 'Clarity playback url',
-			URL: getClarityUrl(),
-		});
 		return {
-			comment: `${getSmartLookUrl() || ''} ${comment}`,
+			comment: `${getSmartLookUrl() || ''} | ${
+				getClarityUrl() || ''
+			} ${comment}`,
 			inventoryDate: selectedTourDate,
 			inventoryTime: time,
 			tourGroupId: id,
@@ -879,12 +869,11 @@ export const getBookingData = ({
 				booking,
 				tourId,
 			});
-			trackEvent({
-				event: 'Clarity playback url',
-				URL: getClarityUrl(),
-			});
+
 			const bookingDetails = {
-				comment: `${getSmartLookUrl() || ''} ${comment}`,
+				comment: `${getSmartLookUrl() || ''} | ${
+					getClarityUrl() || ''
+				} ${comment}`,
 				inventoryDate: selectedTourDate,
 				inventoryTime: time,
 				tourGroupId: id,
