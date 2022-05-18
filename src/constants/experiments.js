@@ -23,6 +23,6 @@ export const EXPERIMENTS = {
 	PAYMENT_FAILURE_REVAMP: new Experiment(
 		'payment_failure_revamp',
 		[VARIANTS.VISIBLE_PAYMENT_FAILURE, VARIANTS.INVISIBLE_PAYMENT_FAILURE],
-		[10, 90],
+		[50, 50],
 	),
 };
