@@ -3,7 +3,11 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getCurrentCityCode, getOrderList } from 'Utils/stateUtils';
-import { PROFILE_PAGE_TAB, RESERVATION_TYPE } from 'Constants/constants';
+import {
+	PROFILE_PAGE_TAB,
+	RESERVATION_TYPE,
+	SCROLL_DIRECTION,
+} from 'Constants/constants';
 import OrderCard from 'Components/mobile/orderCard';
 import NoBookingsFound from 'Components/common/noBookingsFound';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -15,6 +19,7 @@ import {
 } from 'Assets/svg/mobile/bookingPage';
 import { getSortedOrderList } from 'Utils/orderUtils';
 import Conditional from 'Components/common/conditional';
+import { MyBookingsNavbar, MyBookingsScreen } from '@headout/aqua';
 
 class BookingsPageElements extends React.Component {
 	static propTypes = {
@@ -27,6 +32,53 @@ class BookingsPageElements extends React.Component {
 
 	componentDidMount() {
 		this.props.getOrderList();
+
+		// Hide the main header on scroll
+		const doc = document.documentElement;
+
+		let prevScroll = window.scrollY || doc.scrollTop,
+			curScroll,
+			direction = SCROLL_DIRECTION.INITIAL,
+			prevDirection = SCROLL_DIRECTION.INITIAL;
+
+		const header = document.querySelector('.mobile-header');
+		const profileBackHeader = document.querySelector(
+			'.profile-back-header',
+		);
+
+		// Find direction of scroll
+		const checkScroll = () => {
+			curScroll = window.scrollY || doc.scrollTop;
+			if (curScroll > prevScroll) {
+				// Scrolled up
+				direction = SCROLL_DIRECTION.DOWN;
+			} else if (curScroll < prevScroll) {
+				// Scrolled down
+				direction = SCROLL_DIRECTION.UP;
+			}
+
+			if (direction !== prevDirection) {
+				toggleHeader(direction, curScroll);
+			}
+
+			prevScroll = curScroll;
+		};
+
+		const toggleHeader = (direction, curScroll) => {
+			if (header && profileBackHeader) {
+				if (direction === SCROLL_DIRECTION.DOWN && curScroll > 90) {
+					header.style.opacity = '0';
+					profileBackHeader.style.top = '0';
+					prevDirection = direction;
+				} else if (direction === SCROLL_DIRECTION.UP) {
+					header.style.opacity = '1';
+					profileBackHeader.style.top = '5.6rem';
+					prevDirection = direction;
+				}
+			}
+		};
+
+		window.addEventListener('scroll', checkScroll);
 	}
 
 	onBackClick = () => {
@@ -150,9 +202,37 @@ class BookingsPageElements extends React.Component {
 		getSortedOrderList(this.props.orderList, this.getActiveTab())?.length >
 		0;
 
+	styles = {
+		navbarContainer: {
+			position: 'fixed',
+			top: '5.6rem',
+			left: 0,
+			right: 0,
+			zIndex: 100,
+		},
+		myBookingsScreenContainer: {
+			marginTop: '5.6rem',
+		},
+	};
+
 	render() {
-		const { orderList } = this.props;
+		const { orderList, params } = this.props;
 		const totalOrders = orderList?.total || 0;
+
+		if (!params.itineraryId)
+			return (
+				<>
+					<div
+						className='profile-back-header'
+						style={this.styles.navbarContainer}
+					>
+						<MyBookingsNavbar />
+					</div>
+					<div style={this.styles.myBookingsScreenContainer}>
+						<MyBookingsScreen />
+					</div>
+				</>
+			);
 
 		return (
 			<div className='bookings-page-wrapper'>

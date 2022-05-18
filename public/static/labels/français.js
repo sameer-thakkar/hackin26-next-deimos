@@ -1,4 +1,7 @@
+import { FR as FR_AQUA } from '@headout/aqua/src/constants/labels/français';
+
 export const FR = {
+	...FR_AQUA,
 	OR: 'ou',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Pas dans votre ville ?',

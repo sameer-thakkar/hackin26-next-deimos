@@ -1,4 +1,7 @@
+import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
+
 export const EN = {
+	...EN_AQUA,
 	OR: 'or',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Not in your city?',
@@ -959,7 +962,7 @@ export const EN = {
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'My Reservations',
+		RESERVATIONS: 'My Bookings',
 		CREDITS: 'Credits',
 		SIGN_OUT: 'Sign out',
 		UPCOMING_RESERVATIONS: 'Upcoming Reservations',

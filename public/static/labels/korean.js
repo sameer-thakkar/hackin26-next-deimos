@@ -1,4 +1,7 @@
+import { KO as KO_AQUA } from '@headout/aqua/src/constants/labels/korean';
+
 export const KO = {
+	...KO_AQUA,
 	OR: '아니면',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: '원하는 여행지가 아니신가요?',

@@ -1,4 +1,7 @@
+import { DE as DE_AQUA } from '@headout/aqua/src/constants/labels/deutsch';
+
 export const DE = {
+	...DE_AQUA,
 	OR: 'oder',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Nicht in Ihrer Stadt?',

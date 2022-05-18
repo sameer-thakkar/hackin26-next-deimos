@@ -8,6 +8,12 @@
 				"mode": "optout",
 				"impl": "immutable"
 			}
+		],
+		[
+			"react-native-web",
+			{
+				"commonjs": true
+			}
 		]
 	]
 }

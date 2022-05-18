@@ -1,4 +1,7 @@
+import { ZH_HANS as ZH_HANS_AQUA } from '@headout/aqua/src/constants/labels/simplifiedChinese';
+
 export const ZH_HANS = {
+	...ZH_HANS_AQUA,
 	OR: '或者',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市没有该体验？',

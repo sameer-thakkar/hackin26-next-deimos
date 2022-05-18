@@ -5,7 +5,11 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 });
 const withCSS = require('@zeit/next-css');
 const cssLoaderConfig = require('@zeit/next-css/css-loader-config');
-const withTM = require('next-transpile-modules')(['@headout/aer']); // pass the modules you would like to see transpiled
+const withTM = require('next-transpile-modules')([
+	'@headout/aer',
+	'@headout/aqua',
+	'@headout/fresh-aer',
+]); // pass the modules you would like to see transpiled
 const { withSentryConfig } = require('@sentry/nextjs');
 
 const {
@@ -192,6 +196,41 @@ const moduleExports = withBundleAnalyzer(
 								test: /\.css$/,
 								use: 'raw-loader',
 							});
+
+							// react-native-web
+							config.resolve.alias = {
+								...(config.resolve.alias || {}),
+								// Transform all direct `react-native` imports to `react-native-web`
+								'react-native$': 'react-native-web',
+								'react-native-svg': 'svgs',
+							};
+
+							config.resolve.extensions = [
+								'.web.js',
+								'.web.jsx',
+								'.web.ts',
+								'.web.tsx',
+								...config.resolve.extensions,
+							];
+
+							/**
+							 * Make HMR work in all ./node_modules/@headout/ libraries
+							 * Disabled because we're using next-transpile-modules already
+							 * This is a less-hacky and cleaner solution
+
+							// Don't ignore all node modules.
+							config.watchOptions.ignored = config.watchOptions.ignored.filter(
+								ignore =>
+									!ignore.toString().includes('node_modules'),
+							);
+
+							// Ignore all node modules except those here.
+							config.watchOptions.ignored = [
+								...config.watchOptions.ignored,
+								/node_modules\/(?!@headout\/.+)/,
+								/\@headout\/.+\/node_modules/,
+							];
+							*/
 
 							return config;
 						},

@@ -44,3 +44,9 @@ public/service-worker.js.map
 amp/pageSources
 *.min.css.tmp
 stats.json
+
+# yalc
+.yalc
+yalc.lock
+
+*.code-workspace

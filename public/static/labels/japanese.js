@@ -1,4 +1,7 @@
+import { JA as JA_AQUA } from '@headout/aqua/src/constants/labels/japanese';
+
 export const JA = {
+	...JA_AQUA,
 	OR: '又は',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'ご希望の体験は無い？',

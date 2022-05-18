@@ -1,4 +1,7 @@
+import { ZH_HANT as ZH_HANT_AQUA } from '@headout/aqua/src/constants/labels/traditionalChinese';
+
 export const ZH_HANT = {
+	...ZH_HANT_AQUA,
 	/* ************* City Page *************** */
 	// mobile citiesFeedPage.jsx
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市沒有該體驗？',

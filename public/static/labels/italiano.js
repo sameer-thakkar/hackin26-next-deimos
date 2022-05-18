@@ -1,4 +1,7 @@
+import { IT as IT_AQUA } from '@headout/aqua/src/constants/labels/italiano';
+
 export const IT = {
+	...IT_AQUA,
 	OR: 'o',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Non è disponibile nella tua città?',
@@ -989,7 +992,7 @@ export const IT = {
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Le Mie Prenotazioni',
+		RESERVATIONS: 'Le mie prenotazioni',
 		CREDITS: 'Crediti',
 		SIGN_OUT: 'Esci',
 		UPCOMING_RESERVATIONS: 'Prenotazioni Imminenti',

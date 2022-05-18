@@ -1,4 +1,7 @@
+import { NL as NL_AQUA } from '@headout/aqua/src/constants/labels/nederlands';
+
 export const NL = {
+	...NL_AQUA,
 	OR: 'of',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Niet in jouw stad?',
@@ -957,7 +960,7 @@ export const NL = {
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Mijn Reserveringen',
+		RESERVATIONS: 'Mijn boekingen',
 		CREDITS: 'Credits',
 		SIGN_OUT: 'Uitloggen',
 		UPCOMING_RESERVATIONS: 'Aankomende reserveringen',
