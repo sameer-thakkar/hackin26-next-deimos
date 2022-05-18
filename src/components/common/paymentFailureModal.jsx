@@ -124,7 +124,7 @@ const PaymentFailureModal = ({ bookingStatus, booking, setPaymentError }) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const { paymentError, userFields } = booking;
 	const [eventTriggered, setEventTriggered] = React.useState(false);
-	const [nameObject, phoneObject, emailObject] = userFields?.[0];
+	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
 	const isBookingStatusPending = bookingStatus === BOOKING_STATUS.PENDING;
 
 	const [isPending, setIsPending] = React.useState(isBookingStatusPending);
