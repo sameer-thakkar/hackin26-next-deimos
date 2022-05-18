@@ -1,5 +1,6 @@
 import { isProductionEnvironment } from './envUtils';
 import { PAYMENT_METHOD } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 import { notify } from 'Components/common/notify';
 
 const CHECKOUT_LIBRARY_ID = 'cko_script_tag';
@@ -72,8 +73,9 @@ const getCheckoutToken = (
 	});
 	function checkoutResponseHandler(data) {
 		if (data.type === 'error') {
-			notify.show('Invalid card details', 'error', 3000);
-			afterCheckoutFailureFunction();
+			afterCheckoutFailureFunction(
+				new Error(strings.INVALID_CARD_DETAILS),
+			);
 		} else {
 			const checkoutToken = {
 				token: data.id,

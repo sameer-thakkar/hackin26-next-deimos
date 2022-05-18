@@ -7,6 +7,7 @@ import {
 	setBookingId,
 	setBookingResponseData,
 	setExtraInformation,
+	setPaymentError,
 } from 'Actions/booking';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
@@ -37,6 +38,8 @@ import {
 	getUser,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+import { UNKNOWN } from 'Utils/resolveResponse';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -82,7 +85,7 @@ const createOnBookingError = (
 		paymentToken.failure(err);
 	}
 	const error = new Error((err && err.message) || 'Unknown error');
-	const { id } = bookingRequest;
+	const { id, paymentMethod } = bookingRequest;
 	Object.assign(error, err);
 	if (error.code === 'CAL-0216') {
 		error.message =
@@ -109,7 +112,24 @@ const createOnBookingError = (
 	trackOrderFailure(bookingRequest, err);
 	if (err) {
 		errorfromLogUtils(err);
-		notify.showNetworkError(err);
+
+		if (paymentMethod === PAYMENT_METHOD.CARD) {
+			dispatch(
+				setPaymentError({
+					id,
+					error: { message: err.message || UNKNOWN, code: err.code },
+				}),
+			);
+			// Send Analytics Events in case of API Failure
+			const { message, code } = err;
+			trackEvent({
+				eventName: 'Error Viewed',
+				'Error Code': code,
+				'Error Message': message,
+			});
+		} else {
+			notify.showNetworkError(err);
+		}
 	}
 	return Promise.reject(error);
 };
@@ -214,7 +234,19 @@ const sendBookingRequest = bookingRequest => dispatch => {
 	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
 		return bookWithToken({ token: '' });
 	}
-	return fetchPaymentToken(bookingRequest).then(bookWithToken);
+	return fetchPaymentToken(bookingRequest)
+		.then(bookWithToken)
+		.catch(error => {
+			dispatch(
+				madeBooking({ id: booking.id, status: BOOKING_STATUS.ERROR }),
+			);
+			dispatch(
+				setPaymentError({
+					id: booking.id,
+					error: { message: error.message, code: error.code },
+				}),
+			);
+		});
 };
 
 /**

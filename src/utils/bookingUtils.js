@@ -1373,6 +1373,7 @@ export const initialBookingState = {
 			success: false,
 		},
 	},
+	paymentError: null,
 	paymentCard: null,
 	promoObject: null,
 	seatMapInfo: null,

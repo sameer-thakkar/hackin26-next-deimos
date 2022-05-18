@@ -1826,6 +1826,11 @@ export const DESCRIPTORS_RANKING_LOGIC = [
 	'validity',
 ];
 
+export const MODAL_CLOSE_REASON = {
+	CLICK_OUTSIDE: 'CLICK_OUTSIDE',
+	CLOSE_BUTTON: 'CLOSE_BUTTON',
+};
+
 export const MAX_DESCRIPTORS_DISPLAYED = 6;
 
 export const LOCALE_MAP = {

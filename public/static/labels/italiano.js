@@ -1778,6 +1778,28 @@ export const IT = {
 	TOURIST_ATTRACTIONS: 'Attrazioni turistiche',
 	IMPORTANT_INFORMATION: 'Informazioni importanti',
 	POPULAR_THINGS_TO_DO: 'Le esperienze più popolari',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': `Errore sconosciuto con il gateway di pagamento.`,
+		'PAY-0701': `Carta non trovata, si prega di provare una carta diversa.`,
+		'PAY-0740': `La banca ha rifiutato la transazione. Spese inusuali e acquisti all'estero possono causare questi errori. Chiama la tua banca per inserire la transazione nella lista bianca o usa una carta diversa.`,
+		'PAY-0741': `La carta non è configurata per questa transazione. Chiama la banca per inserire la transazione in lista bianca o usa una carta diversa.`,
+		'PAY-0742': `La tua carta non ha fondi sufficienti. Si prega di utilizzare un'altra carta.`,
+		'PAY-0743': `Il tuo numero CVV non è corretto. Si prega di riprovare con il CVV corretto.`,
+		'PAY-0744': `I dati della tua carta non sono validi. Si prega di riprovare o di utilizzare un'altra carta.`,
+		'PAY-0745': `La tua banca considera superato il limite di prelievo per questa carta. Si prega di provare con un'altra carta.`,
+		'PAY-0746': `La banca ha rifiutato la transazione. Spese inusuali e acquisti all'estero possono causare questi errori. Chiama la tua banca per inserire la transazione nella lista bianca o usa una carta diversa.`,
+		'PAY-0752': `Stai usando una versione dell'app obsoleta. Si prega di aggiornare l'app o di visitare www.headout.com per prenotare i biglietti.`,
+		'PAY-0753': `Pagamento fallito: l'indirizzo e-mail utilizzato per la prenotazione potrebbe essere nella lista nera del nostro gateway di pagamento. Riprova con un altro indirizzo e-mail.`,
+		'PAY-0300': `Valuta non supportata.`,
+	},
+
+	INVALID_CARD_DETAILS: 'I dettagli della carta non sono validi',
+	TRANSACTION_PROCESSING: 'Stiamo elaborando la tua transazione',
+	DO_NOT_REFRESH: 'Ti preghiamo di non chiudere o aggiornare questa pagina.',
+	TRANSACTION_FAILED: 'Transazione non riuscita',
+	RETRY_PAYMENT: 'Riprova il pagamento',
+
 	MUST_DO_THINGS_IN_CITY: 'Esperienze da non perdere a {0}',
 	SEE_TICKETS: 'Visualizza i biglietti',
 };

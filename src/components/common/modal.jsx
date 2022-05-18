@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import { CloseIcon } from 'Assets/svg/checkout';
+import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
 const CloseButton = styled.div`
 	height: 2.4rem;
@@ -12,6 +13,7 @@ const CloseButton = styled.div`
 	top: 2.4rem;
 	right: 1.2rem;
 	margin: 0.8rem;
+	cursor: pointer;
 `;
 
 /**
@@ -71,7 +73,7 @@ class Modal extends React.Component {
 				onClick={e => {
 					e.preventDefault();
 					if (onRequestClose) {
-						onRequestClose(e);
+						onRequestClose(MODAL_CLOSE_REASON.CLICK_OUTSIDE, e);
 					}
 				}}
 			>
@@ -85,7 +87,13 @@ class Modal extends React.Component {
 					style={dimensionsStyle}
 				>
 					<Conditional if={showCloseButton}>
-						<CloseButton onClick={onRequestClose}>
+						<CloseButton
+							onClick={() =>
+								onRequestClose?.(
+									MODAL_CLOSE_REASON.CLOSE_BUTTON,
+								)
+							}
+						>
 							<CloseIcon />
 						</CloseButton>
 					</Conditional>

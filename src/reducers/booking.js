@@ -867,6 +867,24 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				[id]: booking,
 			};
 		}
+
+		case ActionTypes.SET_PAYMENT_ERROR: {
+			const { id, error } = action.payload;
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					paymentError: error,
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.SET_MICROAUTH_DETAILS: {
 			const { id, microauthDetails } = action.payload;
 			let booking = state?.[id];

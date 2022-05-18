@@ -1911,6 +1911,39 @@ export const ES = {
 	TOURIST_ATTRACTIONS: 'Principales atracciones',
 	IMPORTANT_INFORMATION: 'Información importante',
 	POPULAR_THINGS_TO_DO: 'Experiencias más populares',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700':
+			'Se ha producido un error desconocido en la pasarela de pago',
+		'PAY-0701':
+			'No se ha encontrado la tarjeta, por favor prueba con otra tarjeta',
+		'PAY-0740':
+			'Tu banco ha rechazado esta transacción. Esto puede ocurrir cuando viajas o gastas cantidades superiores a las habituales. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+		'PAY-0741':
+			'Tu tarjeta no está configurada para esta transacción. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+		'PAY-0742':
+			'Tu tarjeta no tiene fondos suficientes. Por favor, utiliza otra tarjeta.',
+		'PAY-0743':
+			'El número CVV es incorrecto. Inténtalo de nuevo con el número correcto.',
+		'PAY-0744':
+			'Los datos de tu tarjeta no son válidos. Vuelve a intentarlo o utiliza otra tarjeta.',
+		'PAY-0745':
+			'De acuerdo a tu banco, has superado el límite de retiro de fondos de esta tarjeta. Por favor, inténtalo con otra tarjeta.',
+		'PAY-0746':
+			'Tu banco ha rechazado esta transacción. Esto puede ocurrir cuando viajas o gastas cantidades superiores a las habituales. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+		'PAY-0752':
+			'Estás utilizando una versión antigua de la aplicación. Actualiza la aplicación o visita www.headout.com/es/ para reservar tus entradas.',
+		'PAY-0753':
+			'El pago no ha sido aceptado: la dirección de correo electrónico utilizada para esta reserva puede estar en la lista negra de nuestra pasarela de pago. Inténtalo de nuevo con otro correo electrónico.',
+		'PAY-0300': '',
+	},
+
+	INVALID_CARD_DETAILS: 'Los datos de la tarjeta no son válidos',
+	TRANSACTION_PROCESSING: 'Estamos procesando tu transacción',
+	DO_NOT_REFRESH: 'Por favor, no cierres ni actualices esta página.',
+	TRANSACTION_FAILED: 'La transacción ha fallado',
+	RETRY_PAYMENT: 'Reintentar el pago',
+
 	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
 	SEE_TICKETS: 'Ver entradas',
 };

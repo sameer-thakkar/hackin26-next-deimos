@@ -7,7 +7,12 @@ const initialState = {
 	isFetching: {},
 };
 
-const getInventoryStructure = ({ multiTour, multiDate, multiTime, isAvailable }) => {
+const getInventoryStructure = ({
+	multiTour,
+	multiDate,
+	multiTime,
+	isAvailable,
+}) => {
 	if (!isAvailable) return INVENTORY_STRUCTURE.UNAVAILABLE;
 
 	return `${multiDate ? 'MD' : 'SD'}_${multiTour ? 'Mt' : 'St'}_${

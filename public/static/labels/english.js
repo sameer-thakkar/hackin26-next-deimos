@@ -1726,6 +1726,44 @@ export const EN = {
 	TOURIST_ATTRACTIONS: 'Tourist Attractions',
 	IMPORTANT_INFORMATION: 'Important Information',
 	POPULAR_THINGS_TO_DO: 'Popular Things to Do',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'An unknown error occured with payment gateway',
+		'PAY-0701': 'Card not found, please try a different card',
+		'PAY-0740':
+			'Your bank has declined this transaction. It can happen when you travel or spend higher than usual amounts. Please call your bank to whitelist the transaction or use a different card.',
+		'PAY-0741':
+			'Your card is not configured for this transaction. Please call your bank to whitelist the transaction or use a different card.',
+		'PAY-0742':
+			'Your card does not have sufficient funds. Please use a different card.',
+		'PAY-0743':
+			'Your CVV number was incorrect. Please try again with the correct number.',
+		'PAY-0744':
+			'Your card details are invalid. Please try again or use a different card.',
+		'PAY-0745': `You've exceeded the withdrawal limit for this card as per your bank. Please try with a different card.`,
+		'PAY-0746':
+			'Your bank has declined this transaction. It can happen when you travel or spend higher than usual amounts. Please call your bank to whitelist the transaction or use a different card.',
+		'PAY-0748': 'Payment Capture Failed',
+		'PAY-0749': 'Payment Refund Failed',
+		'PAY-0750': 'Payment Void Not Allowed',
+		'PAY-0751': 'Payment Void Failed',
+		'PAY-0752': `You're using an older version of the app. Please update the app or visit www.headout.com to book your tickets.`,
+		'PAY-0753':
+			'Payment Failed: the email ID used for this booking may be blacklisted by our payment gateway. Please try again with a different email ID.',
+		'PAY-0301': 'Payment Transaction not marked risky.',
+		'PAY-0302': 'Payment Transaction expired.',
+		'PAY-0303': 'Prev MicroAuth active.',
+		'PAY-0304': 'MicroAuth limit for transaction breached.',
+		'PAY-0305': 'MicroAuth Amount Verification Failed.',
+		'PAY-0300': 'Currency not supported.',
+	},
+
+	INVALID_CARD_DETAILS: 'Invalid card details',
+	TRANSACTION_PROCESSING: 'We are processing your transaction!',
+	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
+	TRANSACTION_FAILED: 'Transaction failed',
+	RETRY_PAYMENT: 'Retry Payment',
+
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
 };

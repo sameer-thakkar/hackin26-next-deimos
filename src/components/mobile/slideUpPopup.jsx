@@ -1,10 +1,12 @@
 import { TextBlock } from '@headout/aer';
 import { CloseMin } from 'Assets/svg/selectScreen';
+import Conditional from 'Components/common/conditional';
 import PropTypes from 'prop-types';
 import React from 'react';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
+import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
 const DrawerContainer = styled.div`
 	position: fixed;
@@ -81,15 +83,16 @@ const SlideUpPopup = ({
 	isFullWidthSlider,
 	onClose,
 	headerPaddingBottom,
+	showCloseButton = true,
 }) => {
 	React.useEffect(() => {
 		toggleBodyOverflow(false);
 		return () => toggleBodyOverflow(true);
 	});
 
-	const closeClickEvent = () => {
+	const closeClickEvent = cause => {
 		toggleBodyOverflow(true);
-		if (onClose) onClose();
+		if (onClose) onClose(cause);
 	};
 
 	const toggleBodyOverflow = overflow => {
@@ -101,23 +104,36 @@ const SlideUpPopup = ({
 	};
 
 	return (
-		<DrawerContainer>
-			<Background onClick={closeClickEvent} />
+		<DrawerContainer className='drawer-container'>
+			<Background
+				onClick={() =>
+					closeClickEvent(MODAL_CLOSE_REASON.CLICK_OUTSIDE)
+				}
+			/>
 			<div
 				className={`slideup-popup-content-wrapper ${
 					isFullWidthSlider ? 'full-width' : ''
 				}`}
 			>
-				<Header headerPaddingBottom={headerPaddingBottom}>
+				<Header
+					className='popup-header'
+					headerPaddingBottom={headerPaddingBottom}
+				>
 					<TextBlock
 						className='block'
 						typeSetLabel={TYPE_LABELS.HEADING_SMALL}
 					>
 						{heading}
 					</TextBlock>
-					<div onClick={closeClickEvent}>
-						<CloseMin />
-					</div>
+					<Conditional if={showCloseButton}>
+						<div
+							onClick={() =>
+								closeClickEvent(MODAL_CLOSE_REASON.CLOSE_BUTTON)
+							}
+						>
+							<CloseMin />
+						</div>
+					</Conditional>
 				</Header>
 
 				<div className='slideup-popup-slide-body'>{children}</div>

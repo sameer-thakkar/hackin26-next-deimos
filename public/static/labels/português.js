@@ -1868,6 +1868,38 @@ export const PT = {
 	TOURIST_ATTRACTIONS: 'Principais atrações',
 	IMPORTANT_INFORMATION: 'Informações importantes',
 	POPULAR_THINGS_TO_DO: 'Experiências mais populares',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'Ocorreu um erro desconhecido com o gateway de pagamento.',
+		'PAY-0701':
+			'Cartão não encontrado, por favor tente um cartão diferente.',
+		'PAY-0740':
+			'Seu banco declinou esta transação. Isso pode ocorrer quando você está viajando ou realiza transações com valores mais altos do que o normal. Por favor, entre em contato com o seu banco para autorizar a transação ou use um cartão diferente.',
+		'PAY-0741':
+			'O seu cartão não está configurado para este tipo de transação. Por favor, ligue para seu banco para autorizar a transação ou use um cartão diferente.',
+		'PAY-0742':
+			'O seu cartão não tem fundos suficientes. Por favor, use um cartão diferente.',
+		'PAY-0743':
+			'O número do seu CVV estava incorreto. Por favor, tente novamente com o número correto.',
+		'PAY-0744':
+			'Os detalhes do seu cartão são inválidos. Por favor, tente novamente ou use um cartão diferente.',
+		'PAY-0745':
+			'Você excedeu o limite de retirada para este cartão de acordo com o seu banco. Por favor, tente com um cartão diferente.',
+		'PAY-0746':
+			'O seu banco recusou esta transação. Isso pode acontecer quando você viaja ou gasta valores mais altos do que o normal. Por favor, ligue para seu banco para autorizar a transação ou use um cartão diferente.',
+		'PAY-0752':
+			'Você está usando uma versão mais antiga do aplicativo. Por favor, atualize o aplicativo ou visite www.headout.com para reservar seus ingressos.',
+		'PAY-0753':
+			'Falha no pagamento: o e-mail de identificação usado para esta reserva pode ter sido colocado na lista negra pelo nosso gateway de pagamento. Por favor, tente novamente com um ID de e-mail diferente.',
+		'PAY-0300': '',
+	},
+
+	INVALID_CARD_DETAILS: 'Os dados do cartão são inválidos',
+	TRANSACTION_PROCESSING: 'Estamos processando sua transação!',
+	DO_NOT_REFRESH: 'Não feche ou atualize esta página.',
+	TRANSACTION_FAILED: 'Falha na transação',
+	RETRY_PAYMENT: 'Tentar realizar o pagamento novamente',
+
 	MUST_DO_THINGS_IN_CITY: 'Atrações imperdíveis em {0}',
 	SEE_TICKETS: 'Ver ingressos',
 };

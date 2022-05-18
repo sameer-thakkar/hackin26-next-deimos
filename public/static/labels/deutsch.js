@@ -1836,6 +1836,37 @@ export const DE = {
 	TOURIST_ATTRACTIONS: 'Touristen-Attraktionen',
 	IMPORTANT_INFORMATION: 'Wichtige Informationen',
 	POPULAR_THINGS_TO_DO: 'Beliebte Erlebnisse',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'Ein unbekannter Fehler ist beim Payment Gateway aufgetreten',
+		'PAY-0701': 'Karte nicht gefunden. Bitte eine andere Karte versuchen',
+		'PAY-0740':
+			'Ihre Bank hat diese Transaktion abgelehnt. Das kann passieren, wenn Sie reisen oder höhere Beträge als üblich ausgeben. Kontaktieren Sie bitte Ihre Bank, um die Transaktion zu bestätigen oder eine andere Karte zu verwenden.',
+		'PAY-0741':
+			'Ihre Karte ist für diese Transaktion nicht konfiguriert. Kontaktieren Sie bitte Ihre Bank, um die Transaktion zu bestätigen oder eine andere Karte zu verwenden.',
+		'PAY-0742':
+			'Unzureichende Deckung. Bitte verwenden Sie eine andere Karte.',
+		'PAY-0743':
+			'CVV-Nummer ist falsch. Bitte versuchen Sie es erneut mit der richtigen Nummer.',
+		'PAY-0744':
+			'Ungültige Kartendaten. Bitte versuchen Sie es erneut oder verwenden Sie eine andere Karte.',
+		'PAY-0745':
+			'Sie haben das von Ihrer Bank angegebene Abhebungslimit für diese Karte überschritten. Bitte versuchen Sie es mit einer anderen Karte.',
+		'PAY-0746':
+			'Ihre Bank hat diese Transaktion abgelehnt. Das kann passieren, wenn Sie reisen oder höhere Beträge als üblich ausgeben. Kontaktieren Sie bitte Ihre Bank, um die Transaktion zu bestätigen oder eine andere Karte zu verwenden.',
+		'PAY-0752':
+			'Sie verwenden eine ältere Version der App. Bitte aktualisieren Sie die App oder buchen Sie Ihre Tickets auf www.headout.com/de.',
+		'PAY-0753':
+			'Zahlung fehlgeschlagen: Die verwendete E-Mail-Adresse steht möglicherweise auf der schwarzen Liste unseres Payment Gateways. Bitte versuchen Sie es erneut mit einer anderen E-Mail-Adresse.',
+		'PAY-0300': '',
+	},
+
+	INVALID_CARD_DETAILS: 'Ungültige Kartenangaben',
+	TRANSACTION_PROCESSING: 'Ihre Transaktion wird bearbeitet!',
+	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
+	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
+	RETRY_PAYMENT: 'Erneuter Zahlungsversuch',
+
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',
 };

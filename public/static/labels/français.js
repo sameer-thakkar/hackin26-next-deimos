@@ -1767,6 +1767,33 @@ export const FR = {
 	TOP_EXPERIENCES_IN_CITY: 'Meilleures expériences à {0}',
 	TOURIST_ATTRACTIONS: 'Principales attractions',
 	POPULAR_THINGS_TO_DO: 'Expériences les plus populaires',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': `Une erreur inconnue s'est produite avec la passerelle de paiement.`,
+		'PAY-0701': 'Carte non trouvée, veuillez essayer une autre carte.',
+		'PAY-0740': `Votre banque a refusé cette transaction. Cela peut arriver lorsque vous voyagez ou que vous dépensez des montants plus élevés que d'habitude. Veuillez contacter votre banque pour autoriser la transaction ou utiliser une autre carte.`,
+		'PAY-0741': `Votre carte n'est pas configurée pour cette transaction. Veuillez contacter votre banque pour autoriser cette transaction ou utiliser une autre carte.`,
+		'PAY-0742':
+			'Le solde de votre carte est insuffisant. Veuillez utiliser une autre carte.',
+		'PAY-0743':
+			'Votre numéro CVV est incorrect. Veuillez réessayer avec le bon numéro.',
+		'PAY-0744':
+			'Les détails de votre carte ne sont pas valides. Veuillez réessayer ou utiliser une autre carte.',
+		'PAY-0745':
+			'Vous avez dépassé la limite de prélèvement pour cette carte selon votre banque. Veuillez essayer avec une autre carte.',
+		'PAY-0746': `Votre banque a refusé cette transaction. Cela peut arriver lorsque vous voyagez ou que vous dépensez des montants plus élevés que d'habitude. Veuillez contacter votre banque pour autoriser la transaction ou utiliser une autre carte.`,
+		'PAY-0752': `Vous utilisez une ancienne version de l'application. Veuillez mettre l'application à jour ou consulter le site www.headout.com pour réserver vos billets.`,
+		'PAY-0753': `Échec du paiement : l'adresse e-mail utilisée pour cette réservation figure peut-être sur la liste noire de notre passerelle de paiement. Veuillez réessayer avec une autre adresse e-mail.`,
+		'PAY-0300': `La devise n'est pas acceptée.`,
+	},
+
+	INVALID_CARD_DETAILS: 'Données de la carte non valides’',
+	TRANSACTION_PROCESSING:
+		'Nous sommes en train de traiter votre transaction.',
+	DO_NOT_REFRESH: 'Veuillez ne pas fermer ou rafraîchir cette page.',
+	TRANSACTION_FAILED: 'La transaction a échoué.',
+	RETRY_PAYMENT: 'Réessayer le paiement.',
+
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',
 };

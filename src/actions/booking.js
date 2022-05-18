@@ -355,6 +355,14 @@ export const setBookButtonLock = ({ id, status }) => ({
 	type: ActionTypes.SET_BOOK_BUTTON_LOCK,
 });
 
+export const setPaymentError = ({ id, error }) => ({
+	payload: {
+		id: String(id),
+		error,
+	},
+	type: ActionTypes.SET_PAYMENT_ERROR,
+});
+
 export const setItineraryDetails = ({ id, itineraryDetails }) => ({
 	id: String(id),
 	itineraryDetails,

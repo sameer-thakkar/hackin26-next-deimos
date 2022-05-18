@@ -1869,6 +1869,37 @@ export const NL = {
 	TOURIST_ATTRACTIONS: 'Toeristische attracties',
 	IMPORTANT_INFORMATION: 'Belangrijke informatie',
 	POPULAR_THINGS_TO_DO: 'Populaire ervaringen',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'Er is een onbekende fout opgetreden met de betalingsgateway',
+		'PAY-0701': 'Kaart niet gevonden, probeer een andere kaart',
+		'PAY-0740':
+			'Uw bank heeft deze transactie geweigerd. Dit kan gebeuren wanneer u reist of wanneer u meer uitgeeft dan normaal. Neem contact op met uw bank om de transactie te bevestigen of gebruik een andere kaart.',
+		'PAY-0741':
+			'Uw kaart is niet geconfigureerd voor deze transactie. Bel uw bank om de transactie te bevestigen of gebruik een andere kaart.',
+		'PAY-0742':
+			'Uw kaart heeft niet voldoende saldo. Gebruik een andere kaart.',
+		'PAY-0743':
+			'CVV-nummer was onjuist. Probeer het opnieuw met het juiste nummer.',
+		'PAY-0744':
+			'Uw kaartgegevens zijn ongeldig. Probeer het opnieuw of gebruik een andere kaart.',
+		'PAY-0745':
+			'Volgens uw bank heeft u de opnamelimiet voor deze kaart overschreden. Probeer het met een andere kaart.',
+		'PAY-0746':
+			'Uw bank heeft deze transactie geweigerd. Dit kan gebeuren wanneer u reist of wanneer u meer uitgeeft dan normaal. Neem contact op met uw bank om de transactie te bevestigen of gebruik een andere kaart.',
+		'PAY-0752':
+			'Je gebruikt een oudere versie van de app. Werk de app bij of ga naar www.headout.com om je tickets te boeken.',
+		'PAY-0753':
+			'Betaling mislukt: het emailadres dat voor deze boeking is gebruikt, kan door onze betalingsgateway op de zwarte lijst worden gezet. Probeer het opnieuw met een ander emailadres.',
+		'PAY-0300': 'Valuta niet ondersteund.',
+	},
+
+	INVALID_CARD_DETAILS: 'Ongeldige kaartgegevens',
+	TRANSACTION_PROCESSING: 'We zijn je transactie aan het verwerken.',
+	DO_NOT_REFRESH: 'Sluit of ververs deze pagina a.u.b. niet.',
+	TRANSACTION_FAILED: 'Transactie mislukt',
+	RETRY_PAYMENT: 'Opnieuw betalen',
+
 	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
 	SEE_TICKETS: 'Zie tickets',
 };

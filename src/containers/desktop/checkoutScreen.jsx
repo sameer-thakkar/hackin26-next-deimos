@@ -63,6 +63,7 @@ import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import {
 	getCheckoutInfoBannerType,
 	showPaxSelectionElement,
@@ -892,6 +893,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<BookingFlowHeader />
+				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+					<PaymentFailureModal
+						bookingStatus={this.getBookingStatus()}
+					/>
+				</Conditional>
 				<ProductBookingWrapper className='product-booking-wrapper'>
 					<Container
 						justify='between'
