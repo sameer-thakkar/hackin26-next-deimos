@@ -2,7 +2,6 @@
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
-import classNames from 'classnames';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Head from 'next/head';
@@ -137,9 +136,6 @@ const SectionContainer = styled.div`
 	&.headout-picks {
 		margin: 7.2em auto 0 auto;
 	}
-	&.section-spacer {
-		margin: 6.4em auto 0 auto;
-	}
 	&.section-top-spacer {
 		margin: 1.6rem auto 0;
 	}
@@ -218,9 +214,6 @@ const CollectionsPage = ({
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
-	const SectionContainerClass = classNames({
-		'section-spacer': totalItems || isLoading,
-	});
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
@@ -319,6 +312,35 @@ const CollectionsPage = ({
 						return null;
 					})}
 				</SectionContainer>
+				<Conditional if={totalItems}>
+					<SectionContainer className='section-top-spacer'>
+						<>
+							<FeedSectionHeader
+								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<SpaceBlock />
+						</>
+						<ProductCardGrid
+							isCollectionGrid
+							collectionId={id}
+							listNameInAnalytics={displayName}
+							location={location}
+							productIds={productIds}
+							pageSortingParams={pageSortingParams}
+							nextOffset={nextOffset}
+							isLoading={isLoading}
+							nextPageUrl={nextPageUrl}
+							showCityName={false}
+							cityCode={cityCode}
+							showShowMore={!!nextOffset}
+							showMoreClickCallback={onFetchCollectionsInfoById}
+							setPageSortingParams={setPageSortingParams}
+							totalItems={totalItems}
+						/>
+					</SectionContainer>
+				</Conditional>
 				<Conditional
 					if={
 						picksInfoIds &&
@@ -347,41 +369,6 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
-				<SectionContainer
-					className={
-						pinnedCardsId.length > 0
-							? SectionContainerClass
-							: 'section-top-spacer'
-					}
-				>
-					<Conditional if={totalItems || isLoading}>
-						<>
-							<FeedSectionHeader
-								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<SpaceBlock />
-						</>
-					</Conditional>
-					<ProductCardGrid
-						isCollectionGrid
-						collectionId={id}
-						listNameInAnalytics={displayName}
-						location={location}
-						productIds={productIds}
-						pageSortingParams={pageSortingParams}
-						nextOffset={nextOffset}
-						isLoading={isLoading}
-						nextPageUrl={nextPageUrl}
-						showCityName={false}
-						cityCode={cityCode}
-						showShowMore={!!nextOffset}
-						showMoreClickCallback={onFetchCollectionsInfoById}
-						setPageSortingParams={setPageSortingParams}
-						totalItems={totalItems}
-					/>
-				</SectionContainer>
 				<TopAttractionSection
 					cityName={displayName}
 					lang={lang}
