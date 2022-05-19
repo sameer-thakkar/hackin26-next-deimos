@@ -446,27 +446,40 @@ BookingFlow.getInitialProps = async ctx => {
 		 * Combo Handler for Edge Case where start date of two (or more) tourIds part of combo
 		 * are weeks/months apart (since we only fetch 1st week initially, if other tids are not
 		 * within that range, there wont be any inventory for other tourIds)
+		 * Or When landing directly with weeks apart dates selected for each tour.
 		 */
 		const tourFirstAvailabilityDateMap = getFirstAvailableDateForAllTours(
 			store.getState(),
 		);
-		const comboTourIdsWithNoInventory = [];
 		const { inventoryMapByTourDate, sortedInventoryDates } = pricing;
-		tourIds.forEach(tourId => {
-			const dateInventoryMap = inventoryMapByTourDate?.[tourId];
-			if (Object.keys(dateInventoryMap ?? {})?.length === 0) {
-				// Check if atleast one date exists for a tourId
-				comboTourIdsWithNoInventory.push(tourId);
-			}
-		});
-		if (comboTourIdsWithNoInventory.length > 0) {
-			await Promise.all(
-				comboTourIdsWithNoInventory.map(tourId => {
-					const selectedDate = tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store.
-					const dateRange = getDateWeekRange({
-						selectedDate,
-						sortedInventoryDates,
-					});
+		await Promise.all(
+			tourIds.map(tourId => {
+				const tourDateFromUrl = getTourDateFromUrl(location, tourId);
+				const tourMinInventoryData = getCalendarInventories(
+					store.getState(),
+					id,
+					tourId,
+				);
+				const isValidTourDateInUrl = hasValidTourDate(
+					tourMinInventoryData,
+					tourDateFromUrl,
+				);
+				const selectedDate = isValidTourDateInUrl
+					? tourDateFromUrl
+					: tourFirstAvailabilityDateMap[tourId]; // pick first available date for tourId from calendar store if no date selected.
+				const dateRange = getDateWeekRange({
+					selectedDate,
+					sortedInventoryDates,
+				});
+
+				const dateInventoryMap = inventoryMapByTourDate?.[tourId];
+				const isTourInventoryEmpty =
+					Object.keys(dateInventoryMap ?? {})?.length === 0;
+				const isSelectedDateTourInventoryEmpty =
+					isValidTourDateInUrl &&
+					!inventoryMapByTourDate?.[tourId]?.[tourDateFromUrl]
+						?.length;
+				if (isTourInventoryEmpty || isSelectedDateTourInventoryEmpty) {
 					return store.dispatch(
 						fetchPricingForRange({
 							productId: id,
@@ -476,9 +489,9 @@ BookingFlow.getInitialProps = async ctx => {
 							...dateRange,
 						}),
 					);
-				}),
-			);
-		}
+				}
+			}),
+		);
 
 		tourIds.forEach((tourId, index) => {
 			let tourSelectionQuery = {};
