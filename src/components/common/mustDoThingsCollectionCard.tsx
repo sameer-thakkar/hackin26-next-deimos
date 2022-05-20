@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utils */
-import { getCollectionUrlHref } from 'Utils/collectionsUtils';
+import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 /* Components, Assets */
@@ -64,10 +65,14 @@ const CollectionDetails = styled.div`
 	}
 `;
 
-const CollectionHeader = styled.div`
+const CollectionHeader = styled.h3`
 	display: flex;
 	align-items: center;
 	margin-bottom: 0.8rem;
+
+	&.collection-name {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	}
 
 	.collection-index {
 		width: 2.4rem;
@@ -81,12 +86,8 @@ const CollectionHeader = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 	}
 
-	h1 {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	}
-
 	@media (max-width: 768px) {
-		h1 {
+		&.collection-name {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 		}
 	}
@@ -122,40 +123,57 @@ const MustDoThingsCollectionCard = ({
 	index: number;
 	lang: string;
 }) => {
+	const router = useRouter();
 	const isDesktop = PlatformUtils.isDesktop();
-	const { id, cardImageUrl, heroImageUrl, displayName } = collectionInfo;
-	const collectionUrlHref = getCollectionUrlHref({
-		id,
+	const {
+		cardImageUrl,
+		heroImageUrl,
+		displayName,
+		urlSlugs,
+	} = collectionInfo;
+	const collectionUrlHref = getCollectionUrlAsPath({
+		urlSlugs,
 		lang,
 	});
 	const imageUrl = isDesktop ? cardImageUrl : heroImageUrl || cardImageUrl;
 
+	const handleClick = e => {
+		e.preventDefault();
+		e.stopPropagation();
+		router.push(collectionUrlHref);
+	};
+
 	return (
-		<Link href={collectionUrlHref}>
-			<StyledCard>
-				<ImageContainer>
-					<LazyImage
-						url={imageUrl}
-						width={isDesktop ? 180 : 343}
-						height={isDesktop ? 240 : 218}
-						alt={displayName}
-					/>
-				</ImageContainer>
-				<CollectionDetails>
-					<CollectionHeader>
-						<LSpan className='collection-index'>{index}</LSpan>
-						<h1>{collectionInfo.heading}</h1>
-					</CollectionHeader>
-					<LSpan className='collection-subtext'>
-						{collectionInfo.subtext}
-					</LSpan>
-					<CollectionsLink>
-						<LSpan>{strings.SEE_TICKETS}</LSpan>
-						<ChevronRightCitiesPage />
-					</CollectionsLink>
-				</CollectionDetails>
-			</StyledCard>
-		</Link>
+		<StyledCard onClick={handleClick}>
+			<ImageContainer>
+				<LazyImage
+					url={imageUrl}
+					width={isDesktop ? 180 : 343}
+					height={isDesktop ? 240 : 218}
+					alt={displayName}
+				/>
+			</ImageContainer>
+			<CollectionDetails>
+				<Link href={collectionUrlHref}>
+					<a>
+						<CollectionHeader
+							onClick={handleClick}
+							className='collection-name'
+						>
+							<LSpan className='collection-index'>{index}</LSpan>
+							{collectionInfo.heading}
+						</CollectionHeader>
+					</a>
+				</Link>
+				<LSpan className='collection-subtext'>
+					{collectionInfo.subtext}
+				</LSpan>
+				<CollectionsLink>
+					<LSpan>{strings.SEE_TICKETS}</LSpan>
+					<ChevronRightCitiesPage />
+				</CollectionsLink>
+			</CollectionDetails>
+		</StyledCard>
 	);
 };
 
