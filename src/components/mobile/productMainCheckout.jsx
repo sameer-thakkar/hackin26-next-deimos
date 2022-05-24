@@ -94,7 +94,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		paymentMethod: null,
 		showBookButton: true,
 		userSubscribed: true,
-		initialized: false,
 	};
 
 	componentDidMount() {
@@ -126,8 +125,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
-
-		this.intializeExperiment();
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -268,35 +265,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				paymentMethod,
 				paymentCard,
 			});
-		}
-
-		this.intializeExperiment();
-	}
-
-	intializeExperiment() {
-		const { isBot, hsid, cookies } = this.props;
-
-		// Only proceed if not already initialized.
-		if (this.state.initialized) {
-			return;
-		}
-		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC) {
-			return;
-		}
-		const updatedHsid = hsid || cookies?.[COOKIE.SANDBOX_ID];
-		const experimentName = 'PAYMENT_FAILURE_REVAMP';
-		if (updatedHsid) {
-			this.abTestingVariant =
-				this.abTestingVariant ||
-				getABTestingVariant(experimentName, {
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				});
-			// Only proceed if A/B variant allows
-			if (this.abTestingVariant === 'VISIBLE') {
-				initializeSmartLook();
-				this.setState({ initialized: true });
-			}
 		}
 	}
 
@@ -507,12 +475,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					<Conditional
-						if={
-							paymentMethod === PAYMENT_METHOD.CARD &&
-							this.state.initialized
-						}
-					>
+					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
 						<PaymentFailureModal bookingStatus={bookingStatus} />
 					</Conditional>
 					<BookingSummaryCard
