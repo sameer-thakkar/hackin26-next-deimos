@@ -480,7 +480,7 @@ class PersonSelectionElements extends React.Component {
 				</div>
 				<NumberPicker
 					value={selectionCount}
-					minValue={0}
+					minValue={minPax}
 					maxValue={maxPax}
 					onChange={value => {
 						this.onPickerChange(type, value);

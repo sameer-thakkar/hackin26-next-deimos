@@ -270,11 +270,8 @@ export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
 				const { minPax } = thisPaxValidation || { minPax: 0 };
 				return {
 					...acc,
-					[paxType?.toUpperCase()]: isSeatmap(pricing)
-						? isFirstKey && minPax === 0
-							? 1
-							: minPax
-						: 0,
+					[paxType?.toUpperCase()]:
+						isFirstKey && minPax === 0 ? 1 : minPax,
 				};
 			},
 			{},

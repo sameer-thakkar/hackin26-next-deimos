@@ -49,7 +49,7 @@ export default class PersonSelection extends PersonSelectionBase {
 					selectedNumber={
 						getSelectedNumberFromMap(type, selectionMap) || 0
 					}
-					minNumber={0}
+					minNumber={minPax}
 					maxNumber={maxPax}
 					price={listingPrice}
 					originalPrice={retailPrice}
