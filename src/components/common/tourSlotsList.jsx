@@ -24,7 +24,7 @@ class TourSlotsList extends React.PureComponent {
 		this.sortedTourSlotsProps = this.getSortedTourSlotsProps(this.props);
 	}
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		this.sortedTourSlotsProps = this.getSortedTourSlotsProps(nextProps);
 	}
 

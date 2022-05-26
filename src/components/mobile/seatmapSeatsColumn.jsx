@@ -192,21 +192,6 @@ class SeatmapSeatsColumn extends React.Component {
 		previousSelectedSeats: this.props.selectedSeats,
 	};
 
-	componentWillUpdate(_nextProps) {
-		// NOTE: pausing peek temporarily
-		// if (this.props.lastAddedSeat !== nextProps.lastAddedSeat) {
-		// 	clearTimeout(this.peekTimeout);
-		// 	this.setState({
-		// 		peek: true,
-		// 		peekSeat: nextProps.lastAddedSeat,
-		// 	});
-		// 	this.peekTimeout = setTimeout(() => this.setState({
-		// 		peek: false,
-		// 		peekSeat: null,
-		// 	}), 2000);
-		// }
-	}
-
 	componentDidUpdate(prevProps) {
 		const { isUndoMode, toastMessageShown, selectedSeats } = this.props;
 		if (isUndoMode && !this.state.isSaveState) {
@@ -343,13 +328,8 @@ class SeatmapSeatsColumn extends React.Component {
 
 	closeSeatDetails = () => {
 		const { collapsed } = this.state;
-		const {
-			product,
-			pricing,
-			mbName,
-			selectedSeats,
-			enableUndoMode,
-		} = this.props;
+		const { product, pricing, mbName, selectedSeats, enableUndoMode } =
+			this.props;
 		if (selectedSeats && selectedSeats.length === 0) {
 			this.setState({
 				collapsed: true,
@@ -376,8 +356,6 @@ class SeatmapSeatsColumn extends React.Component {
 	swallowClick = e => {
 		e.stopPropagation();
 	};
-
-	svg = require('Static/svg/feed-page.svg');
 
 	render() {
 		const {

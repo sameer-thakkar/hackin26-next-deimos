@@ -178,19 +178,13 @@ class HorizontalTourDateList extends React.Component {
 
 	constructor(props) {
 		super(props);
-		const {
-			selectedTourDate,
-			inventoryData,
-			id,
-			pricing,
-			tourId,
-		} = this.props;
+		const { selectedTourDate, inventoryData, id, pricing, tourId } =
+			this.props;
 		this.SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
 			: SHOW_MAX_DATES_MWEB;
-		const toStartDate = this.computeToStartDateFromselectedTourDate(
-			selectedTourDate,
-		);
+		const toStartDate =
+			this.computeToStartDateFromselectedTourDate(selectedTourDate);
 		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
@@ -210,13 +204,8 @@ class HorizontalTourDateList extends React.Component {
 	}
 
 	componentDidMount() {
-		const {
-			selectedTourDate,
-			inventoryData,
-			id,
-			tourId,
-			pricing,
-		} = this.props;
+		const { selectedTourDate, inventoryData, id, tourId, pricing } =
+			this.props;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			this.props.selectedTourDate,
 		);
@@ -239,7 +228,7 @@ class HorizontalTourDateList extends React.Component {
 		}
 	}
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		// If the user changed selected date via calendar, we will need to update horizontal list.
 		// In the case, list should start with the date selected => date in booking store.
 		const currselectedTourDate = nextProps.selectedTourDate;
@@ -280,13 +269,8 @@ class HorizontalTourDateList extends React.Component {
 	};
 
 	onDateBlockClick = (date, defaultSelection, changeQuery) => {
-		const {
-			id,
-			pricing,
-			changeTourDate,
-			tourId,
-			inventoryData,
-		} = this.props;
+		const { id, pricing, changeTourDate, tourId, inventoryData } =
+			this.props;
 		const { inventoryMap } = inventoryData;
 		const { tourIds } = pricing;
 		if (inventoryMap?.[date]) {

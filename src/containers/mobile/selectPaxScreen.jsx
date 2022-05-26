@@ -58,6 +58,7 @@ import GroupSelection from 'Containers/mobile/groupSelection';
 import BottomBar from 'Containers/mobile/bottomBar';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { getPaxSelectionGuide } from 'Utils/breakupUtils';
+import { RightArrowSvg } from 'Assets/svg/product';
 import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 
 const PaxSelectionWrapper = styled.div`
@@ -271,7 +272,7 @@ class selectPaxScreen extends React.PureComponent {
 								onSVGClick={this.onPaxSelectionClose}
 								instantCheckout={instantCheckout}
 								className='booking-flow-header'
-								svgSymbolId='rightArrow'
+								icon={<RightArrowSvg />}
 							>
 								<BookingFlowHeader
 									title={headerTitle}
@@ -330,9 +331,8 @@ const mapStateToProps = (state, ownProps) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
 	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
-	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
-		state,
-	);
+	const isSingleTourDiscountedFuture =
+		isSingleTourDiscountedFuturefromStateUtils(state);
 	const host = getHost(state);
 	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
 	const breakup = getBreakup(state, id);

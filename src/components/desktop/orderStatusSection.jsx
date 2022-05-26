@@ -3,14 +3,18 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { ORDER_STATUS_TYPES } from 'Constants/constants';
-import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import ConfirmationPageSvg from 'Static/svg/order-status-section.svg';
 import Conditional from 'Components/common/conditional';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { handleViewTickets } from 'Utils/confirmationScreen';
+import {
+	CrossIconSvg,
+	MailIconSvg,
+	TickIconSvg,
+	WaitIconSvg,
+} from 'Assets/svg/orderStatusSection';
 
 const OrderStatusSectionWrapper = styled.div`
 	padding-bottom: 4.8rem;
@@ -66,23 +70,16 @@ class OrderStatusSection extends React.Component {
 		isCombo: PropTypes.bool,
 	};
 
-	getSvg = svgId => <EmbedSVG path={ConfirmationPageSvg} symbolID={svgId} />;
-
 	getEmail = () => this.props.email || ' . . . ';
 
 	getOrderStatusSection = () => {
-		const {
-			orderStatusText,
-			bookingId,
-			ticketMap,
-			isCombo,
-			itineraryId,
-		} = this.props;
+		const { orderStatusText, bookingId, ticketMap, isCombo, itineraryId } =
+			this.props;
 		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		let statusText;
 		let statusSectionClass;
 		let processSectionClass;
-		let svgId;
+		let OrderStatusIconSvg;
 		let isCancelled = false;
 		let subStatusText;
 		let paymentStatusClass = 'status-section green';
@@ -103,13 +100,13 @@ class OrderStatusSection extends React.Component {
 				);
 				statusSectionClass = 'status-section-completed green';
 				processSectionClass = 'status-section green';
-				svgId = 'mail-icon';
+				OrderStatusIconSvg = MailIconSvg;
 				break;
 			case ORDER_STATUS_TYPES.CANCELLED:
 				statusText = strings.DPBPOC_STATUS.CANCELLED.statusText;
 				subStatusText = strings.DPBPOC_STATUS.CANCELLED.subStatusText;
 				statusSectionClass = 'status-section red';
-				svgId = 'cross-icon';
+				OrderStatusIconSvg = CrossIconSvg;
 				isCancelled = true;
 				break;
 			case ORDER_STATUS_TYPES.UNCAPTURED:
@@ -126,7 +123,7 @@ class OrderStatusSection extends React.Component {
 				);
 				statusSectionClass = 'status-section gray';
 				processSectionClass = 'status-section gray';
-				svgId = 'mail-icon';
+				OrderStatusIconSvg = MailIconSvg;
 				break;
 			default:
 				statusText = strings.formatString(
@@ -138,7 +135,7 @@ class OrderStatusSection extends React.Component {
 				);
 				statusSectionClass = 'status-section gray';
 				processSectionClass = 'status-section yellow';
-				svgId = 'mail-icon';
+				OrderStatusIconSvg = MailIconSvg;
 		}
 
 		return (
@@ -146,7 +143,7 @@ class OrderStatusSection extends React.Component {
 				{!isCancelled ? (
 					<div>
 						<div className={paymentStatusClass}>
-							{this.getSvg('tick-icon')}
+							<TickIconSvg />
 							<div className='status-info'>
 								<LSpan className='status-text'>
 									{paymentStatus}
@@ -158,7 +155,7 @@ class OrderStatusSection extends React.Component {
 						</div>
 						<div className='line gray' />
 						<div className={processSectionClass}>
-							{this.getSvg('wait-icon')}
+							<WaitIconSvg />
 							<div className='status-info'>
 								<LSpan className='status-text'>
 									{
@@ -175,7 +172,7 @@ class OrderStatusSection extends React.Component {
 					</div>
 				) : null}
 				<div className={statusSectionClass}>
-					{this.getSvg(svgId)}
+					<OrderStatusIconSvg />
 					<div className='status-info'>
 						<LSpan className='status-text'>{statusText}</LSpan>
 						<LSpan className='sub-status-text'>
@@ -203,7 +200,7 @@ class OrderStatusSection extends React.Component {
 					<div>
 						<div className='line gray' />
 						<div className='status-section yellow'>
-							{this.getSvg('wait-icon')}
+							<WaitIconSvg />
 							<div className='status-info'>
 								<LSpan className='status-text'>
 									{

@@ -56,7 +56,7 @@ class WishlistModalElements extends React.Component {
 			return;
 		}
 
-		const { isAdding, isRemoving } = wishlistStore?.status;
+		const { isAdding, isRemoving } = wishlistStore?.status || {};
 		if (wishlistIds.length === 1 && !isAdding && !isRemoving) {
 			const wishlistId = wishlistIds?.[0];
 			const wishlist = wishlists?.[wishlistId];
@@ -182,7 +182,7 @@ const mapStateToProps = state => {
 			};
 		}, {});
 	}
-	const { targetProductId, pendingProductId } = wishlistStore?.forModal;
+	const { targetProductId, pendingProductId } = wishlistStore?.forModal || {};
 	if (targetProductId) {
 		productCard =
 			productCards?.[targetProductId.toString()] ||

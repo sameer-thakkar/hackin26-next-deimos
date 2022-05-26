@@ -199,7 +199,7 @@ class SelectScreen extends React.Component {
 		const { availabilities, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
 		if (availabilities.length > 0) {
-			const { tourId } = availabilities?.[0];
+			const { tourId } = availabilities?.[0] ?? {};
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			setBookingVariant({ id, variantId, defaultSelection: true });
@@ -285,27 +285,18 @@ class SelectScreen extends React.Component {
 	};
 
 	render() {
-		const {
-			isCalendarOpen,
-			showLoader,
-			isNextAvailableDateClick,
-		} = this.state;
+		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
+			this.state;
 
-		const {
-			id,
-			children,
-			pricing,
-			product,
-			isPriceFetchInProgress,
-		} = this.props;
+		const { id, children, pricing, product, isPriceFetchInProgress } =
+			this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
 		const { validity } = product;
 
 		const { inventory, inventoryStructure } = pricing;
-		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
-			inventoryStructure,
-		);
+		const isSingleDateProduct =
+			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
@@ -392,12 +383,8 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
-	const {
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectedVariantId,
-	} = getBooking(state, id);
+	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
+		getBooking(state, id);
 
 	return {
 		id,

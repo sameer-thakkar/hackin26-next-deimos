@@ -426,8 +426,7 @@ export const FR = {
 	CP_ANY_AGE: 'Tout âge',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',
-		PLURAL:
-			'Veuillez sélectionner au moins {0} {1} billets pour poursuivre.',
+		PLURAL: 'Veuillez sélectionner au moins {0} {1} billets pour poursuivre.',
 	},
 	CP_USER_DETAILS_FORM: 'Entrez les coordonnées des invités.',
 	CP_SUBTEXT_DETAILS_FORM:
@@ -439,10 +438,8 @@ export const FR = {
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Vous recevrez {0} de crédit',
 	CP_CASHBACK_DESCRIPTION: {
-		line1:
-			"Cette activité est accompagnée d’une offre de crédit d'une valeur de",
-		line2:
-			'Votre crédit sera automatiquement ajouté à votre compte Headout et pourra être utilisé lors de vos prochaines réservations.',
+		line1: "Cette activité est accompagnée d’une offre de crédit d'une valeur de",
+		line2: 'Votre crédit sera automatiquement ajouté à votre compte Headout et pourra être utilisé lors de vos prochaines réservations.',
 		line3: 'Vous devez être connecté(e) pour profiter de cette offre.',
 	},
 	CP_BILLABLE: {
@@ -762,8 +759,7 @@ export const FR = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Partagez et invitez vos amis !',
-			TEXT:
-				"Donnez 10 $ à un ami sur Headout, et recevez 10 $ lorsqu'il réserve avec nous.",
+			TEXT: "Donnez 10 $ à un ami sur Headout, et recevez 10 $ lorsqu'il réserve avec nous.",
 			INVITE_FRIENDS: 'Invtier des amis',
 		},
 		HELP_SECTION: {
@@ -775,8 +771,7 @@ export const FR = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de vos crédits',
-				NOTE:
-					"Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
+				NOTE: "Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
 			},
 			INFO: {
 				TITLE: 'Comment utiliser vos crédits Headout ?',
@@ -843,10 +838,8 @@ export const FR = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Les billets pour cette date sont presque épuisés.',
 		content: {
-			line1:
-				'En raison de la forte demande pour cet événement, veuillez contacter notre centre de contact en utilisant les options ci-dessous',
-			line2:
-				'Notre sympathique équipe sera en mesure de confirmer quels billets sont encore disponibles et de les réserver pour vous.',
+			line1: 'En raison de la forte demande pour cet événement, veuillez contacter notre centre de contact en utilisant les options ci-dessous',
+			line2: 'Notre sympathique équipe sera en mesure de confirmer quels billets sont encore disponibles et de les réserver pour vous.',
 			line3: 'Nous répondons immédiatement à votre appel.',
 		},
 	},
@@ -1051,8 +1044,7 @@ export const FR = {
 			HEADING: 'Vérifier les frais supplémentaires',
 			FAIL_HEADING:
 				"Désolé, le montant des frais de vérification entré n'était pas correct !",
-			TEXT:
-				'Veuillez entrer le montant exact qui a été débité sur votre carte.',
+			TEXT: 'Veuillez entrer le montant exact qui a été débité sur votre carte.',
 			NOTE_TEXT:
 				"Vous devez fournir le montant des frais supplémentaires qui a été facturé sur votre carte pour la vérification et non le paiement original que vous avez effectué pour l'activité.",
 			FAIL_TEXT:
@@ -1254,10 +1246,8 @@ export const FR = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Situation en direct : Principales attractions dans le monde',
 		CONTENT: {
-			TOP:
-				'En plein milieu de la pandémie COVID-19, nous dressons une liste de tous les principaux lieux culturels du monde et de leur état actuel.',
-			MIDDLE:
-				"La majorité de ces sites sont FERMÉS pour l'instant, mais nous sommes impatients de les voir réouvrir leurs portes. Dès leur ouverture, vous pouvez compter sur Headout pour vous aider à en profiter pleinement.",
+			TOP: 'En plein milieu de la pandémie COVID-19, nous dressons une liste de tous les principaux lieux culturels du monde et de leur état actuel.',
+			MIDDLE: "La majorité de ces sites sont FERMÉS pour l'instant, mais nous sommes impatients de les voir réouvrir leurs portes. Dès leur ouverture, vous pouvez compter sur Headout pour vous aider à en profiter pleinement.",
 			END: "D'ici là, soyez prudent et restez en bonne santé.",
 		},
 		OPEN_IN_NEW_TAB: 'Ouvrir dans un nouvel onglet',
@@ -1266,8 +1256,7 @@ export const FR = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Vous vous ennuyez chez vous ?',
-		DESC:
-			'Ne vous en faites plus. Headout a trouvé un moyen de vous faire voyager et découvrir le monde depuis votre canapé.',
+		DESC: 'Ne vous en faites plus. Headout a trouvé un moyen de vous faire voyager et découvrir le monde depuis votre canapé.',
 		CTA: 'ALLONS-Y !',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1369,29 +1358,24 @@ export const FR = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: "Headout, qu'est-ce que c'est ?",
-				ANSWER:
-					"Découvrir le monde dans lequel nous vivons est fondamental pour notre bonheur collectif. Headout est une plateforme en ligne qui vous permet vivre maintes expériences dans le monde. Notre mission est de créer un monde plus heureux en offrant des expériences de haute qualité à des personnes du monde entier et en leur donnant la chance de se divertir et d'être inspirées.",
+				ANSWER: "Découvrir le monde dans lequel nous vivons est fondamental pour notre bonheur collectif. Headout est une plateforme en ligne qui vous permet vivre maintes expériences dans le monde. Notre mission est de créer un monde plus heureux en offrant des expériences de haute qualité à des personnes du monde entier et en leur donnant la chance de se divertir et d'être inspirées.",
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'Comment échanger ou utiliser les crédits ?',
-				ANSWER:
-					"À l'achat de crédits, vous recevrez un e-mail reprenant les instructions à suivre pour les échanger. Vos crédits seront immédiatement ajoutés à votre compte et pourront être utilisés pour commander n'importe quelle expérience, n'importe où et n'importe quand. Sans conditions.",
+				ANSWER: "À l'achat de crédits, vous recevrez un e-mail reprenant les instructions à suivre pour les échanger. Vos crédits seront immédiatement ajoutés à votre compte et pourront être utilisés pour commander n'importe quelle expérience, n'importe où et n'importe quand. Sans conditions.",
 			},
 			SEND_AS_GIFT: {
 				QUESTION:
 					"Si j'envoie les crédits sous forme de cadeau, comment sont-ils livrés ?",
-				ANSWER:
-					"Si vous sélectionnez l'option cadeau, vous pouvez ajouter le nom et l'adresse e-mail de la personne à qui vous souhaitez offrir les crédits. Elle recevra un e-mail de Headout avec les détails du cadeau et les instructions pour les utiliser. Vous recevrez un e-mail confirmant l'achat et la livraison de votre cadeau.",
+				ANSWER: "Si vous sélectionnez l'option cadeau, vous pouvez ajouter le nom et l'adresse e-mail de la personne à qui vous souhaitez offrir les crédits. Elle recevra un e-mail de Headout avec les détails du cadeau et les instructions pour les utiliser. Vous recevrez un e-mail confirmant l'achat et la livraison de votre cadeau.",
 			},
 			EXPIRY: {
 				QUESTION: "Ces crédits ont-ils une date d'expiration ?",
-				ANSWER:
-					"Non, ils n'y a pas de date d'expiration ! Échangez-les et utilisez-les à tout moment.",
+				ANSWER: "Non, ils n'y a pas de date d'expiration ! Échangez-les et utilisez-les à tout moment.",
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'Quelles sont les conditions ?',
-				ANSWER:
-					"Il n'y en a pas. La seule chose dont vous devez tenir compte est que vous pouvez seulement échanger vos crédits à partir de 4 semaines après leur achat.",
+				ANSWER: "Il n'y en a pas. La seule chose dont vous devez tenir compte est que vous pouvez seulement échanger vos crédits à partir de 4 semaines après leur achat.",
 			},
 			CHAT: {
 				QUESTION: "Où puis-je obtenir d'autres réponses ?",
@@ -1435,8 +1419,7 @@ export const FR = {
 	CBB_BOOK_NOW: 'Réserver',
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
-			TITLE:
-				'Laissez-vous tenter par ces expériences exceptionnelles de Headout',
+			TITLE: 'Laissez-vous tenter par ces expériences exceptionnelles de Headout',
 			TITLE_MOBILE: 'Laissez-vous tenter',
 		},
 		CITY_CARDS_SECTION: {
@@ -1474,8 +1457,7 @@ export const FR = {
 		HEADOUT_DESCRIPTION: {
 			TITLE: "Headout, c'est",
 			PITCH_1: {
-				TEXT:
-					'une plateforme {0} utilisée par {1} personnes chaque mois.',
+				TEXT: 'une plateforme {0} utilisée par {1} personnes chaque mois.',
 				SPECIAL_TEXT_0: 'de confiance',
 				SPECIAL_TEXT_1: 'plus de 100 000',
 			},
@@ -1497,8 +1479,7 @@ export const FR = {
 			SECTION_TITLE: 'Regardez ce que les gens pensent de nous',
 			USER_REVIEWS: [
 				{
-					TITLE:
-						'Une expérience incroyable pour un prix exceptionnel',
+					TITLE: 'Une expérience incroyable pour un prix exceptionnel',
 					CONTENT:
 						"Notre chauffeur pour notre excursion dans le désert était super sympa et nous avons appris plein de choses grâce à lui. Dans l'ensemble, nous avons passé un très bon moment et nous recommandons cette expérience à tous ceux qui sont en vacances à Dubaï !",
 				},

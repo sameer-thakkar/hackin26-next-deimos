@@ -235,6 +235,7 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 			</SummaryCardWrapper>
 			<ButtonWrapper hasValidSelections={hasValidSelections}>
 				<NextButton
+					className={'TC_next_button'}
 					disabled={!hasValidSelections}
 					onClick={handleButtonClick}
 				>

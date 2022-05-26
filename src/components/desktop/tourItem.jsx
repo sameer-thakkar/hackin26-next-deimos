@@ -257,10 +257,8 @@ const TourItemElements = ({
 
 	// Clicking on the non-available tour will set the closest available date and time
 	const handleNonAvailableTour = isFlexi => {
-		const {
-			closestAvailableJsDate,
-			closestAvailableJsTime,
-		} = closestAvailable;
+		const { closestAvailableJsDate, closestAvailableJsTime } =
+			closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
@@ -390,9 +388,8 @@ TourItemElements.PropTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
 	const pricing = getPricing(state, ownProps.id);
-	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-		state,
-	);
+	const isDigitalExperienceCity =
+		isDigitalExperienceCityfromStateUtils(state);
 	const tourOrdering = getTourOrdering(state, ownProps.id);
 	return {
 		selectedVariantId,

@@ -212,9 +212,8 @@ const Calendar = ({
 	id,
 	isSvg,
 }) => {
-	const [truncatedInvListsMap, setTruncatedInvListsMap] = React.useState(
-		null,
-	);
+	const [truncatedInvListsMap, setTruncatedInvListsMap] =
+		React.useState(null);
 
 	const getDaysDiv = () => {
 		const dayInitials = moment.weekdaysShort();

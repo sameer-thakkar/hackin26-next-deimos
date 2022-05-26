@@ -165,9 +165,8 @@ const SeatmapSelectScreen = ({
 		return strings.VP_TITLE_SHOWTIME;
 	};
 
-	const isSingleDateProduct = isSingleDateProductFromBookingUtils(
-		inventoryStructure,
-	);
+	const isSingleDateProduct =
+		isSingleDateProductFromBookingUtils(inventoryStructure);
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 

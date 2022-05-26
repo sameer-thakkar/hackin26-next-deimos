@@ -61,6 +61,7 @@ import {
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
+import { RightArrowSvg } from 'Assets/svg/product';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 class BookingFlowData extends React.Component {
@@ -145,13 +146,8 @@ class BookingFlowData extends React.Component {
 	}
 
 	sendAnalyticsEvents = prevBooking => {
-		const {
-			citiesMap,
-			product,
-			pricing,
-			booking,
-			domainConfig,
-		} = this.props;
+		const { citiesMap, product, pricing, booking, domainConfig } =
+			this.props;
 		const {
 			id,
 			selectedDate: date,
@@ -267,7 +263,7 @@ class BookingFlowData extends React.Component {
 			<CustomHeader
 				onSVGClick={() => Router.back()}
 				className='booking-flow-header'
-				svgSymbolId='rightArrow'
+				icon={<RightArrowSvg />}
 			>
 				<BookingFlowHeader
 					title={headerTitle}

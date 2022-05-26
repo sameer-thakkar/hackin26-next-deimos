@@ -28,14 +28,8 @@ export default class ProductMainSelect extends React.Component {
 	};
 
 	componentDidMount() {
-		const {
-			id,
-			product,
-			onTimeChange,
-			pricing,
-			domainConfig,
-			router,
-		} = this.props;
+		const { id, product, onTimeChange, pricing, domainConfig, router } =
+			this.props;
 		const { listingPrice } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
@@ -61,9 +55,8 @@ export default class ProductMainSelect extends React.Component {
 			if (!this.state.pageLoadTracked) {
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
-					[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
-						pricing,
-					),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+						getAnalyticsFlowType(pricing),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
 							? null
@@ -87,9 +80,10 @@ export default class ProductMainSelect extends React.Component {
 		// For page to function, need to set tourId if single tour product
 		if (availabilities.length > 0) {
 			const firstDate = sortedInventoryDates?.[0];
-			const { tourId } = availabilities.filter(
-				inv => inv?.startDate === firstDate,
-			)?.[0];
+			const { tourId } =
+				availabilities.filter(
+					inv => inv?.startDate === firstDate,
+				)?.[0] ?? {};
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
 			onTourChange({ id, tourId, defaultSelection: true });

@@ -45,9 +45,8 @@ class ContentBookButton extends React.Component {
 					'Tour Group ID': id,
 					'Variant ID': selectedVariantId,
 					Position: 'Sidebar',
-					'Flow Type': getAnalyticsFlowTypeFromCalendarInv(
-						inventoryData,
-					),
+					'Flow Type':
+						getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 				});
 			this.goToNextStage();
 		}
@@ -80,13 +79,8 @@ class ContentBookButton extends React.Component {
 	};
 
 	goToNextStage = () => {
-		const {
-			product,
-			booking,
-			openDateCalendar,
-			lang,
-			inventoryData,
-		} = this.props;
+		const { product, booking, openDateCalendar, lang, inventoryData } =
+			this.props;
 		const { selectedDate, selectedVariantId } = booking;
 		const { id } = product;
 		const isMultiVariant = isMultiVariantComboProduct(product);

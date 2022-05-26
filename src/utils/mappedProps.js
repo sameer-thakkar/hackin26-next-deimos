@@ -283,10 +283,11 @@ export const mapStateToProps = (state, ownProps) => {
 		]?.productIdList || [];
 	const paymentCard = state?.paymentCard;
 	const isCardCheckRequired = getCardCheckFlag(state);
-	const hasAssociatedPaymentGateway = hasAssociatedPaymentGatewayfromStateUtils(
-		state,
-		getCardBin(getCardNumber({ paymentCard })),
-	);
+	const hasAssociatedPaymentGateway =
+		hasAssociatedPaymentGatewayfromStateUtils(
+			state,
+			getCardBin(getCardNumber({ paymentCard })),
+		);
 	const paymentGateway = getPaymentGateway(
 		state,
 		getCardBin(getCardNumber({ paymentCard })),
@@ -304,30 +305,24 @@ export const mapStateToProps = (state, ownProps) => {
 		getCurrentCurrency(state) ||
 		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
 	const ticketMap = getTicketMap(state);
-	const isFetchingOrderStatusConfirmation = getIsFetchingOrderStatusConfirmation(
-		state,
-	);
+	const isFetchingOrderStatusConfirmation =
+		getIsFetchingOrderStatusConfirmation(state);
 	const orderStatusConfirmation = getOrderStatusConfirmationStatus(state);
 	const host = getHost(state);
 	const isBot = isBotfromStateUtils(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const geolocationCurrency = getGeolocationCurrency(state);
-	const selectedSeatsValidationDetails = getSelectedSeatsValidationDetails(
-		state,
-	);
+	const selectedSeatsValidationDetails =
+		getSelectedSeatsValidationDetails(state);
 	const productTags = getProductTags(state, id, booking);
-	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
-		productTags,
-	);
-	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
-		productTags,
-	);
-	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
-		state,
-	);
-	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-		product,
-	);
+	const isSelfCreditProduct =
+		isSelfCreditProductfromProductUtils(productTags);
+	const isGiftCreditProduct =
+		isGiftCreditProductfromProductUtils(productTags);
+	const isSingleTourDiscountedFuture =
+		isSingleTourDiscountedFuturefromStateUtils(state);
+	const isDigitalExperienceProduct =
+		isDigitalExperienceProductfromProductUtils(product);
 	const domainConfig = getDomainConfig(state);
 
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);

@@ -58,12 +58,8 @@ class CheckoutWrapper extends React.Component {
 
 	componentDidUpdate(prevProps) {
 		this.triggerStageChange();
-		const {
-			booking,
-			onSetPromoCode,
-			onPromoCodeApply,
-			router,
-		} = this.props;
+		const { booking, onSetPromoCode, onPromoCodeApply, router } =
+			this.props;
 		const { id } = booking;
 		const breakup = getBreakupObject(booking);
 		const { couponCode } = router.query;

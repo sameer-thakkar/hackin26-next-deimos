@@ -5,7 +5,7 @@ import { notify } from 'Components/common/notify';
 import { setDomainConfig } from 'Actions/domainConfig';
 import { CUSTOM_HEADER } from 'Constants/constants';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { isDev } from '../../config/util';
+import { isDevelopmentEnvironment } from 'Utils/envUtils';
 
 export const getDomainConfig = domain => (dispatch, getState) => {
 	const url = `${getApiCDNBaseUrl({
@@ -14,7 +14,7 @@ export const getDomainConfig = domain => (dispatch, getState) => {
 	const customHeaders = new Headers();
 	customHeaders.append(
 		CUSTOM_HEADER.ORIGIN,
-		isDev() ? `https://www.headout.com` : domain,
+		isDevelopmentEnvironment() ? `https://www.headout.com` : domain,
 	);
 	const requestOptions = {
 		headers: customHeaders,

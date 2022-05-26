@@ -319,8 +319,7 @@ export const ZH_HANS = {
 	CP_RECEIVE_CASHBACK: '您将收到{0}现金返还',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: '该体验提供现金返还奖励',
-		line2:
-			'返还的现金将以积分形式自动充值进您的Headout账号,并可以在未来预定时使用。',
+		line2: '返还的现金将以积分形式自动充值进您的Headout账号,并可以在未来预定时使用。',
 		line3: '您必须登入获得积分。',
 	},
 	CP_BILLABLE: {
@@ -577,8 +576,7 @@ export const ZH_HANS = {
 		},
 		INVITE_SECTION: {
 			TITLE: '分享并邀请您的朋友！!',
-			TEXT:
-				'邀请好友加入Headout，您的好友将直接获得$10积分，好友首次预定后您将获取$10积分。',
+			TEXT: '邀请好友加入Headout，您的好友将直接获得$10积分，好友首次预定后您将获取$10积分。',
 			INVITE_FRIENDS: '邀请朋友',
 		},
 		HELP_SECTION: {
@@ -588,8 +586,7 @@ export const ZH_HANS = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: '总积分',
-				NOTE:
-					'您的积分为零。开始在Headout上购买体验并获得积分。非常简单。',
+				NOTE: '您的积分为零。开始在Headout上购买体验并获得积分。非常简单。',
 			},
 			INFO: {
 				TITLE: '如何使用Headout积分？',

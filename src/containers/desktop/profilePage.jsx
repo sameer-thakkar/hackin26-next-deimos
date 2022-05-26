@@ -31,7 +31,6 @@ import {
 	signOut,
 	updateAffiliateDetails,
 } from 'Thunks/user';
-import EmbedSVG from 'Components/common/embedSVG';
 import BookingsPage from './bookingsPage';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 import ResetPassword from 'Components/desktop/resetPassword';
@@ -39,13 +38,20 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
 import CreditsSection from 'Components/common/creditsSection';
 import Conditional from 'Components/common/conditional';
 import { formatPrice } from 'Utils/gen';
 import PageLoader from 'Components/common/pageLoader';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
+import {
+	DefaultUserImageSvg,
+	PriceMarkupSvg,
+	ReservationsSvg,
+	ResetPasswordSvg,
+	SignOutSvg,
+	WalletSvg,
+} from 'Assets/svg/profilePage';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -80,8 +86,6 @@ class ProfilePageElements extends React.Component {
 		Router.replace('/');
 	};
 
-	getSvg = symbolId => <EmbedSVG path={ProfilePageSvg} symbolID={symbolId} />;
-
 	getActiveTab = () =>
 		this.props.params.profileTypePage || PROFILE_PAGE_TAB.BOOKING;
 
@@ -95,7 +99,7 @@ class ProfilePageElements extends React.Component {
 						src={getLargerFacebookImage('320', '320', imageUrl)}
 					/>
 				) : (
-					this.getSvg('defaultUserImage')
+					<DefaultUserImageSvg />
 				)}
 			</div>
 		);
@@ -174,7 +178,7 @@ class ProfilePageElements extends React.Component {
 									}
 								>
 									<div className='svg-icon need-stroke'>
-										{this.getSvg('reservations')}
+										<ReservationsSvg />
 									</div>
 									<div className='text'>
 										<LSpan>
@@ -205,7 +209,7 @@ class ProfilePageElements extends React.Component {
 									}
 								>
 									<div className='svg-icon need-stroke'>
-										{this.getSvg('wallet')}
+										<WalletSvg />
 									</div>
 									<div className='text'>
 										<LSpan>
@@ -237,7 +241,7 @@ class ProfilePageElements extends React.Component {
 									}
 								>
 									<div className='svg-icon'>
-										{this.getSvg('price-markup')}
+										<PriceMarkupSvg />
 									</div>
 									<div className='text'>
 										<span>Price Markup</span>
@@ -266,7 +270,7 @@ class ProfilePageElements extends React.Component {
 									}
 								>
 									<div className='svg-icon'>
-										{this.getSvg('reset-password')}
+										<ResetPasswordSvg />
 									</div>
 									<div className='text'>
 										<span>Reset Password</span>
@@ -282,7 +286,7 @@ class ProfilePageElements extends React.Component {
 								onClick={this.onSignOut}
 							>
 								<div className='svg-icon need-stroke'>
-									{this.getSvg('sign-out')}
+									<SignOutSvg />
 								</div>
 								<div className='text'>
 									<LSpan>{strings.UPP_TABS.SIGN_OUT}</LSpan>

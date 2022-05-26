@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import NukaCarousel from 'nuka-carousel';
+import nukaCarousel from 'nuka-carousel';
 import Image from './image';
 import { CHEVRON_BUTTON } from 'Assets/commonSvgs';
 import OverflowScroll from './overflowScroll';
@@ -49,6 +49,7 @@ export const Description = styled.div`
 `;
 
 const MoreReadsCarousel = ({ cards, isMobile }) => {
+	const NukaCarousel: any = nukaCarousel;
 	const tourCards = cards.map((card, index) => {
 		return (
 			<>

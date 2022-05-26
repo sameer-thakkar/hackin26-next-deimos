@@ -19,7 +19,10 @@ export const getCityUrl = ({ city, paramLang, withBase = false }) => {
 
 export const getCityPageHref = ({ city, paramLang }) => {
 	const cityCode = city?.cityCode.toLowerCase();
-	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
+	const langQueryParam = paramLang ? `&lang=${paramLang}` : '';
+	return `${
+		paramLang ? `/[lang]` : ''
+	}/cities/[city]?city=${cityCode}${langQueryParam}`;
 };
 
 export const getDefaultCurrency = city =>

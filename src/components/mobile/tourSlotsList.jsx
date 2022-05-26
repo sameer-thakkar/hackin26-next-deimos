@@ -142,9 +142,8 @@ class TourSlotsList extends TourSlotsListBase {
 					mbName === 'Headout' ? null : mbName,
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]:
 					highlightedSlot.tour.variantName,
-				[ANALYTICS_PROPERTIES.SEAT.PRICE]: this.getPriceAnalytics(
-					highlightedSlot,
-				),
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]:
+					this.getPriceAnalytics(highlightedSlot),
 			});
 		}
 	}
@@ -236,17 +235,11 @@ class TourSlotsList extends TourSlotsListBase {
 
 	getTourSlotsComponents() {
 		return this.sortedTourSlotsProps.map((tourSlotsProps, index) => {
-			const {
-				id,
-				onStageChange,
-				seatSelection,
-				onTourHover,
-				pricing,
-			} = this.props;
+			const { id, onStageChange, seatSelection, onTourHover, pricing } =
+				this.props;
 			const { tour } = tourSlotsProps;
-			const isAvailable = this.isTourAvailableAtFilteredTime(
-				tourSlotsProps,
-			);
+			const isAvailable =
+				this.isTourAvailableAtFilteredTime(tourSlotsProps);
 
 			return (
 				<TourSlotsComponent

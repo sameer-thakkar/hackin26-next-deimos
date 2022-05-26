@@ -18,7 +18,7 @@ import LazyImage from '../lazyImage';
 import { strings } from 'Constants/strings';
 import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
-import { InstantConfirmationSvg } from 'Assets/svg/product';
+import { InstantConfirmationSvg, TimerClockSvg } from 'Assets/svg/product';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
@@ -318,9 +318,8 @@ class ProductCardComponentElements extends React.Component {
 				productCard,
 				paramLang,
 			});
-		const isDigitalExperienceProductCard = isDigitalExperienceProductCardfromProductUtils(
-			productCard,
-		);
+		const isDigitalExperienceProductCard =
+			isDigitalExperienceProductCardfromProductUtils(productCard);
 		const duration = formatDurationToHoursMinutes(minDuration);
 		if (amp) {
 			productUrl = `${productUrl}?amp=1`;
@@ -363,7 +362,7 @@ class ProductCardComponentElements extends React.Component {
 					>
 						<FloatingRibbon
 							string={duration}
-							iconSymbolID={'timer-clock'}
+							icon={<TimerClockSvg />}
 						/>
 						<FreeCancellationRibbon
 							hasFreeCancellation={hasFreeCancellation}

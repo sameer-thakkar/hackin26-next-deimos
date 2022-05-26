@@ -434,9 +434,9 @@ export const getPriceStoreStatus = state => {
 };
 
 export const getPriceFetchingStatusForDate = ({ status, date, productId }) => {
-	const dateRangeEntries = Object.entries(
-		status?.isFetching ?? {},
-	).filter(([key]) => key?.includes(`${productId}${PRICE_RANGE_DELIMETER}`));
+	const dateRangeEntries = Object.entries(status?.isFetching ?? {}).filter(
+		([key]) => key?.includes(`${productId}${PRICE_RANGE_DELIMETER}`),
+	);
 	let fetchStatus = PRICE_FETCH_STATUS.NOT_FETCHED;
 
 	dateRangeEntries?.forEach(([key, isFetching]) => {

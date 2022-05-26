@@ -9,7 +9,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import ProductCardComp from 'Components/common/productCardComponent';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import HtmlSection from 'Components/common/htmlSection';
+import htmlSection from 'Components/common/htmlSection';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
@@ -155,6 +155,7 @@ const DescriptiveProductCard = ({
 	lang,
 	picksTourInfo,
 }) => {
+	const HtmlSection: any = htmlSection;
 	const tourDetails = picksTourInfo[id];
 	const urlSlug = tourDetails?.urlSlugs[getApiString(lang) || 'EN'];
 	const shortSummary = tourDetails?.shortSummary;

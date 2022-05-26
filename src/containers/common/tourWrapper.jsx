@@ -175,9 +175,8 @@ const TourWrapper = ({
 			prevAvailableDates = [];
 
 		sortedInventoryDates.forEach(date => {
-			const isAvailable = inventoryMap?.[
-				date
-			]?.availableTourIds?.includes(id);
+			const isAvailable =
+				inventoryMap?.[date]?.availableTourIds?.includes(id);
 
 			if (!isAvailable) return;
 
@@ -239,19 +238,15 @@ const TourWrapper = ({
 	};
 
 	const getClosestAvailableInfo = id => {
-		const {
-			closestDatesAvailable,
-			hasNextAvailableInventory,
-		} = getClosestDatesAvailable(Number(id));
+		const { closestDatesAvailable, hasNextAvailableInventory } =
+			getClosestDatesAvailable(Number(id));
 		if (closestDatesAvailable.length > 0) {
 			const closestAvailableInfo = getClosestAvailableTime(
 				closestDatesAvailable,
 				id,
 			);
-			let {
-				closestAvailableDate,
-				closestAvailableTime,
-			} = closestAvailableInfo;
+			let { closestAvailableDate, closestAvailableTime } =
+				closestAvailableInfo;
 			const closestAvailableDateInfo =
 				closestAvailableDate ?? closestDatesAvailable[0];
 			const closestAvailableJsTime = closestAvailableTime;
@@ -261,9 +256,8 @@ const TourWrapper = ({
 				closestAvailableDate = moment(
 					localDateToJsDate(closestAvailableDate),
 				).format('Do MMM');
-				closestAvailableTime = getHumanReadableTime(
-					closestAvailableTime,
-				);
+				closestAvailableTime =
+					getHumanReadableTime(closestAvailableTime);
 				return {
 					closestAvailableDate,
 					closestAvailableTime,

@@ -130,13 +130,8 @@ class SvgTourWrapperElement extends React.Component {
 	};
 
 	onTourItemClick = (tourId, variantId) => {
-		const {
-			booking,
-			pricing,
-			id,
-			onTourClick,
-			onVariantChange,
-		} = this.props;
+		const { booking, pricing, id, onTourClick, onVariantChange } =
+			this.props;
 		const { selectedTime } = booking;
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 		onVariantChange({ id: Number(id), variantId, defaultSelection: false });

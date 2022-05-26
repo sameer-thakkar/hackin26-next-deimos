@@ -102,8 +102,6 @@ const ProductMainSelect = ({
 		onDateChange(date);
 	};
 
-	const svg = require('Static/svg/booking-page.svg');
-
 	const onGoBackClicked = () => {
 		Router.back();
 	};

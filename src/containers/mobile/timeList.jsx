@@ -235,9 +235,8 @@ class VerticalTimeList extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.id;
-	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-		state,
-	);
+	const isDigitalExperienceCity =
+		isDigitalExperienceCityfromStateUtils(state);
 	const booking = getBooking(state, id);
 	const pricing = getPricing(state, id);
 	const { selectedTourId } = booking;

@@ -444,14 +444,8 @@ class ConfirmationPage extends React.Component {
 	}
 
 	onBookingStoreHydration = () => {
-		const {
-			product,
-			booking,
-			pricing,
-			params,
-			location,
-			setBookingStage,
-		} = this.props;
+		const { product, booking, pricing, params, location, setBookingStage } =
+			this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
 		setBookingFlowVariablesInDataLayer(
@@ -578,11 +572,8 @@ class ConfirmationPage extends React.Component {
 
 			if (!selectionState) return null;
 
-			const {
-				bookingId,
-				tourSelectionMap,
-				tourGroupSize,
-			} = selectionState;
+			const { bookingId, tourSelectionMap, tourGroupSize } =
+				selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 
 			return (
@@ -627,9 +618,8 @@ class ConfirmationPage extends React.Component {
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
 			comboSelections?.length > 1;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const timezoneSuffix = isDigitalExperienceProduct
 			? getLocalTimezoneSuffix()
 			: '';
@@ -723,13 +713,8 @@ class ConfirmationPage extends React.Component {
 	};
 
 	sendAnalyticsEvents = () => {
-		const {
-			booking,
-			product,
-			pricing,
-			orderStatusConfirmation,
-			location,
-		} = this.props;
+		const { booking, product, pricing, orderStatusConfirmation, location } =
+			this.props;
 		const { fetchedOrderStatus } = this.state;
 		const {
 			bookingResponse: {
@@ -740,9 +725,8 @@ class ConfirmationPage extends React.Component {
 			},
 		} = booking;
 		const { storeHasData } = this.state;
-		const shouldTrackConversion = getConversionTrackingParameterFromUrl(
-			location,
-		);
+		const shouldTrackConversion =
+			getConversionTrackingParameterFromUrl(location);
 		const orderStatus = getStatusText(
 			orderStatusConfirmation,
 			bookingStatus,

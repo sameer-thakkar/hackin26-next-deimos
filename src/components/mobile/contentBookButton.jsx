@@ -59,7 +59,8 @@ class ContentBookButtonElements extends React.Component {
 		} = this.props;
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isDiscountedFuturesAvailable =
+			this.isDiscountedFuturesAvailable();
 		if (isMultiVariantCombo && !selectedVariantId) {
 			scrollToVariantSection();
 		} else if (isProductAvailable && isDiscountedFuturesAvailable) {
@@ -74,9 +75,8 @@ class ContentBookButtonElements extends React.Component {
 					'Tour Group ID': id,
 					'Variant ID': selectedVariantId,
 					Position: 'Sticky Footer Mobile',
-					'Flow Type': getAnalyticsFlowTypeFromCalendarInv(
-						inventoryData,
-					),
+					'Flow Type':
+						getAnalyticsFlowTypeFromCalendarInv(inventoryData),
 				});
 			this.routeToBookingFlow();
 		}
@@ -92,7 +92,8 @@ class ContentBookButtonElements extends React.Component {
 		const isProductAvailable = this.isProductAvailable();
 		const variantId =
 			isMultiVariantComboProduct(product) && selectedVariantId;
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isDiscountedFuturesAvailable =
+			this.isDiscountedFuturesAvailable();
 		const onlyDiscountedFutures =
 			isDiscountedFuturesAvailable && !isProductAvailable;
 		window.location = getBookingFlowUrl({
@@ -107,7 +108,8 @@ class ContentBookButtonElements extends React.Component {
 		const { product, selectedVariantId } = this.props;
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isDiscountedFuturesAvailable =
+			this.isDiscountedFuturesAvailable();
 		switch (true) {
 			case isMultiVariantCombo && !selectedVariantId:
 				return strings.SELECT_TICKET;
@@ -125,7 +127,8 @@ class ContentBookButtonElements extends React.Component {
 			amp,
 		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isDiscountedFuturesAvailable =
+			this.isDiscountedFuturesAvailable();
 		const onlyDiscountedFutures =
 			isDiscountedFuturesAvailable && !isProductAvailable;
 		const ctaText = this.getCtaText();
@@ -150,7 +153,8 @@ class ContentBookButtonElements extends React.Component {
 			>
 				<a
 					className='book-now-wrapper block'
-					target={amp ? null : '_blank'}
+					target={amp ? '_blank' : null}
+					rel={amp ? 'noreferrer' : null}
 					href={amp ? bookingFlowAmpUrl : null}
 				>
 					<div className='book-now available'>

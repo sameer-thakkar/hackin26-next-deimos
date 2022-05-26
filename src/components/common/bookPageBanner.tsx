@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import Markdown from 'react-markdown';
+import ReactMarkdown from 'react-markdown';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components, Assets */
@@ -95,6 +95,7 @@ const BookPageBanner = ({
 	showPromoBanner = false,
 	shouldClampText = false,
 }) => {
+	const Markdown: any = ReactMarkdown;
 	const [clampText, setClampText] = React.useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = React.useState(false);
 
@@ -125,7 +126,7 @@ const BookPageBanner = ({
 					</LSpan>
 				)}
 				<div className='markdown-wrapper'>
-					<Markdown>{markdown}</Markdown>
+					<Markdown source={markdown} />
 				</div>
 				{clampText && isTextClamped && (
 					<button className='read-more-button' onClick={unClampText}>

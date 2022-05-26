@@ -46,10 +46,8 @@ export class DatePickerBig extends React.Component {
 
 	getAllDates = () => {
 		let allDates = [];
-		const {
-			fromDate: fromDateAsString,
-			toDate: toDateAsString,
-		} = this.props.inventoryData;
+		const { fromDate: fromDateAsString, toDate: toDateAsString } =
+			this.props.inventoryData;
 		// get All Dates from month
 		const firstDayOfMonthInventory = this.getDesiredFullMonthDate(
 			fromDateAsString,

@@ -339,8 +339,7 @@ export const KO = {
 	CP_RECEIVE_CASHBACK: '캐시백으로 {0} 이 지급됩니다',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: '해당 체험은 캐시백이 지급되는 상품입니다',
-		line2:
-			'캐시백은 자동으로 헤드아웃 계정에 적립되며 향후 헤드아웃에서 상품 예약 시 사용 가능합니다.',
+		line2: '캐시백은 자동으로 헤드아웃 계정에 적립되며 향후 헤드아웃에서 상품 예약 시 사용 가능합니다.',
 		line3: '해당 혜택 이용을 위해서 로그인하여 주시기 바랍니다.',
 	},
 	CP_BILLABLE: {
@@ -627,8 +626,7 @@ export const KO = {
 		},
 		INVITE_SECTION: {
 			TITLE: '친구들에게 공유하고 초대하세요!',
-			TEXT:
-				'헤드아웃에 초대된 친구에게 $10를 지원하며, 초대받은 친구가 상품을 예약할 경우 $10를 받으실 수 있습니다.',
+			TEXT: '헤드아웃에 초대된 친구에게 $10를 지원하며, 초대받은 친구가 상품을 예약할 경우 $10를 받으실 수 있습니다.',
 			INVITE_FRIENDS: '친구 초대하기',
 		},
 		HELP_SECTION: {
@@ -640,8 +638,7 @@ export const KO = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: '총 크레딧',
-				NOTE:
-					'현재 보유 크레딧이 없습니다. 상품을 구매하고 헤드아웃 크레딧을 적립하세요. 아주 간단합니다.',
+				NOTE: '현재 보유 크레딧이 없습니다. 상품을 구매하고 헤드아웃 크레딧을 적립하세요. 아주 간단합니다.',
 			},
 			INFO: {
 				TITLE: '헤드아웃 크레딧은 어떻게 사용하나요?',
@@ -702,10 +699,8 @@ export const KO = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: '해당 날짜의 티켓은 거의 매진입니다',
 		content: {
-			line1:
-				'해당 건은 현재 수요가 많은 상품으로 아래 옵션을 참고하여 고객센터로 연락하여 주시기 바랍니다',
-			line2:
-				'고객센터 직원이 현재 가능한 티켓 여부의 안내 및 예약 진행을 친절하게 도와드릴 예정입니다',
+			line1: '해당 건은 현재 수요가 많은 상품으로 아래 옵션을 참고하여 고객센터로 연락하여 주시기 바랍니다',
+			line2: '고객센터 직원이 현재 가능한 티켓 여부의 안내 및 예약 진행을 친절하게 도와드릴 예정입니다',
 			line3: '전화문의 하실 경우 오랜 대기 시간이 소요되지 않습니다',
 		},
 	},
@@ -1077,10 +1072,8 @@ export const KO = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Live Status: Major Attractions Around the World',
 		CONTENT: {
-			TOP:
-				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
-			MIDDLE:
-				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
+			TOP: 'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
+			MIDDLE: 'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
@@ -1089,8 +1082,7 @@ export const KO = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: "Bored inside? Don't be.",
-		DESC:
-			'We have found a way to head out from home and see the world from your couch.',
+		DESC: 'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1192,18 +1184,15 @@ export const KO = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'What is Headout?',
-				ANSWER:
-					'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
+				ANSWER: 'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'How do you redeem or use the credits?',
-				ANSWER:
-					'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
+				ANSWER: 'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION: 'If I send it as a gift, how is it delivered?',
-				ANSWER:
-					'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
+				ANSWER: 'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
 			},
 			EXPIRY: {
 				QUESTION: 'Do these credits expire?',
@@ -1211,8 +1200,7 @@ export const KO = {
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'What are the terms and conditions?',
-				ANSWER:
-					'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
+				ANSWER: 'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
 			},
 			CHAT: {
 				QUESTION: 'Where can I get more answers?',
@@ -1323,26 +1311,22 @@ export const KO = {
 			PARAGRAPH: {
 				WORKING: {
 					QUESTION: 'What is the “Book Now, Go whenever” option?',
-					ANSWER:
-						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
+					ANSWER: 'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
 				},
 				DATE_TIME: {
 					QUESTION:
 						'How can I buy or use the “Book Now, Go whenever” option on Headout.com? Which products are eligible under this option? ',
-					ANSWER:
-						"For eligible products on Headout.com, you can choose the option of “Book Now, Go whenever” on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
+					ANSWER: "For eligible products on Headout.com, you can choose the option of “Book Now, Go whenever” on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
 				},
 				USAGE: {
 					QUESTION:
 						'When can I exercise or use the “Book Now, Go whenever”  bookings?',
-					ANSWER:
-						'You can exercise these bookings by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
+					ANSWER: 'You can exercise these bookings by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
 				},
 				CANCEL: {
 					QUESTION:
 						'What is the cancellation policy for these bookings?',
-					ANSWER:
-						'You can not amend or cancel the bookings made under “Book Now, Go whenever” option.',
+					ANSWER: 'You can not amend or cancel the bookings made under “Book Now, Go whenever” option.',
 				},
 			},
 			BULLETS_POINT: {
@@ -1373,8 +1357,7 @@ export const KO = {
 		LEARN_MORE: 'Learn More',
 		CONFIRMATION_PAGE: {
 			VISIT: 'Visit anytime until {0}.',
-			BANNER:
-				'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
+			BANNER: 'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
 			NEXT_STEPS: 'Next Steps',
 			PITCH: {
 				LINK: {

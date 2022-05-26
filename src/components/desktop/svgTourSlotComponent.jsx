@@ -243,12 +243,8 @@ export default class SvgTourSlotComponent extends React.Component {
 
 	getTourPriceWrapper = () => {
 		const { inventory, currency } = this.props;
-		const {
-			price,
-			originalPrice,
-			discount,
-			discountInPercent,
-		} = getPriceTag(inventory, currency);
+		const { price, originalPrice, discount, discountInPercent } =
+			getPriceTag(inventory, currency);
 
 		return (
 			<div className='tour-card-price-wrapper'>

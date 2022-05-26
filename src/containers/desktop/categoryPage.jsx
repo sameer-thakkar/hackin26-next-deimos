@@ -216,32 +216,24 @@ const CategoryPageElements = props => {
 		cityUrlSlugs = urlSlugs;
 		cityId = id;
 	}
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
 	const productsNotFound = !isLoading && productIds.length === 0;
-	const {
-		breadcrumbsName,
-		breadcrumbsUrlHref,
-		breadcrumbsUrlAsPath,
-	} = getBreadCrumbsForFilterViewPage({
-		pageType,
-		lang,
-		cityDisplayName,
-		cityUrlSlugs,
-		categoryId,
-		cityId,
-		categoryUrlSlugs,
-		categoryDisplayName,
-		cityCode,
-		name: name || nameFromEntityInfo,
-		categoryHeading,
-		heading,
-	});
+	const { breadcrumbsName, breadcrumbsUrlHref, breadcrumbsUrlAsPath } =
+		getBreadCrumbsForFilterViewPage({
+			pageType,
+			lang,
+			cityDisplayName,
+			cityUrlSlugs,
+			categoryId,
+			cityId,
+			categoryUrlSlugs,
+			categoryDisplayName,
+			cityCode,
+			name: name || nameFromEntityInfo,
+			categoryHeading,
+			heading,
+		});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
@@ -385,14 +377,8 @@ const CategoryPageElements = props => {
 };
 
 export const mapStateToProps = (state, ownProps) => {
-	const {
-		location,
-		cityCode,
-		query,
-		categoryId,
-		subCategoryId,
-		pageType,
-	} = ownProps;
+	const { location, cityCode, query, categoryId, subCategoryId, pageType } =
+		ownProps;
 	const { offset, limit, lang } = query;
 	let entityDetails, collectionIds;
 	const categoryDetails = categoryId

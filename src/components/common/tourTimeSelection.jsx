@@ -21,7 +21,7 @@ class TourTimeSelection extends React.Component {
 		seatmapData: [],
 	};
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		if (this.props.date !== nextProps.date) {
 			this.setState({
 				highlightedTourId: 0,

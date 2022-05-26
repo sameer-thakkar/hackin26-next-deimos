@@ -88,11 +88,11 @@ const ReviewSection = ({
 	const ratingBarComps = [];
 
 	const ratingData = {
-		'5': 0,
-		'4': 0,
-		'3': 0,
-		'2': 0,
-		'1': 0,
+		5: 0,
+		4: 0,
+		3: 0,
+		2: 0,
+		1: 0,
 		...ratingsSplit,
 	};
 	Object.keys(ratingData)
@@ -114,9 +114,9 @@ const ReviewSection = ({
 			);
 		});
 
-	const reviewSectionComps = getProcessedReviews(
-		showCount,
-	).map((userReview, index) => <ReviewElement {...userReview} key={index} />);
+	const reviewSectionComps = getProcessedReviews(showCount).map(
+		(userReview, index) => <ReviewElement {...userReview} key={index} />,
+	);
 
 	const totalReviews = totalReviewsCount || userReviews.length;
 
@@ -138,7 +138,9 @@ const ReviewSection = ({
 					averageRating={averageRating}
 				/>
 
-				<RatingsGraph>{ratingBarComps}</RatingsGraph>
+				<RatingsGraph className={'TC_ratings_graph'}>
+					{ratingBarComps}
+				</RatingsGraph>
 			</Ratings>
 			<ReviewElementsWrapper>{reviewSectionComps}</ReviewElementsWrapper>
 			{collapsed ? (

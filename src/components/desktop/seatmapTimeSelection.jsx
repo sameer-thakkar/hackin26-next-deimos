@@ -213,7 +213,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 	}
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		const {
 			filteredTime,
 			date,
@@ -253,10 +253,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	componentDidUpdate(prevProps) {
 		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
 		const { currentSelectedSeats, toastMessageShown } = this.state || {};
-		const {
-			isFetching,
-			isSelectedSeatsValid,
-		} = selectedSeatsValidationDetails;
+		const { isFetching, isSelectedSeatsValid } =
+			selectedSeatsValidationDetails;
 		if (
 			selectedSeatsValidationDetails !==
 			prevProps.selectedSeatsValidationDetails

@@ -417,24 +417,19 @@ class ProductPageElements extends ProductPageBase {
 			hasFreeCancellation,
 			imageUploads = [],
 		} = product;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
-		const {
-			linkTexts,
-			linkUrls,
-			linkTitles,
-			linkTypes,
-		} = getBreadcrumbsForProductPage({
-			product,
-			city: currentCity,
-			lang,
-		});
+		const { linkTexts, linkUrls, linkTitles, linkTypes } =
+			getBreadcrumbsForProductPage({
+				product,
+				city: currentCity,
+				lang,
+			});
 
 		const { shouldFireSectionViewedEvents } = this.state;
 

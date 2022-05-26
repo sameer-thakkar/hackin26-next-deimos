@@ -206,26 +206,18 @@ const SelectScreen = ({
 	clearTimeSelection,
 	isPriceFetchInProgress,
 }) => {
-	const {
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectedVariantId,
-	} = booking;
+	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
+		booking;
 	const { couponCode } = router.query;
 
-	const [isExitIntentPopupOpen, toggleExitIntentPopup] = React.useState(
-		false,
-	);
-	const [showDateChangeBanner, toggleDateChangeBanner] = React.useState(
-		false,
-	);
+	const [isExitIntentPopupOpen, toggleExitIntentPopup] =
+		React.useState(false);
+	const [showDateChangeBanner, toggleDateChangeBanner] =
+		React.useState(false);
 	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
 
-	const [
-		highlightTimeSelection,
-		toggleHighlightTimeSelection,
-	] = React.useState(false);
+	const [highlightTimeSelection, toggleHighlightTimeSelection] =
+		React.useState(false);
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const [dateUpdated, setDateUpdated] = React.useState(false);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
@@ -361,7 +353,7 @@ const SelectScreen = ({
 		const { availabilities, tourMap } = pricing;
 		// For page to function, need to set tourId if single tour products
 		if (availabilities.length > 0) {
-			const { tourId } = availabilities?.[0];
+			const { tourId } = availabilities?.[0] ?? {};
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = Number(tour?.variantId);
 			setBookingVariant({ id, variantId, defaultSelection: true });

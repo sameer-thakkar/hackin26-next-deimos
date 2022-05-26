@@ -266,10 +266,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			seatmapLoaded,
 			toastMessageShown,
 		} = this.state;
-		const {
-			isFetching,
-			isSelectedSeatsValid,
-		} = selectedSeatsValidationDetails;
+		const { isFetching, isSelectedSeatsValid } =
+			selectedSeatsValidationDetails;
 		if (
 			iframeResized &&
 			seatmapLoaded &&
@@ -325,13 +323,11 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = getHeightForContainerInPixels(
-				additionalPopUpNode,
-			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
-					additionalPopUpNode,
-				);
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight

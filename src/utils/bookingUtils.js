@@ -530,8 +530,10 @@ export const getAMCustomerUser = ({ booking }) => {
 
 export const getTourUserDetails = ({ booking, tourId }) => {
 	const keyValueUserDetails = [];
-	const tourUserFields = getTourSelectionState(booking, tourId)
-		?.tourUserFields;
+	const tourUserFields = getTourSelectionState(
+		booking,
+		tourId,
+	)?.tourUserFields;
 	tourUserFields.forEach((user, index) => {
 		const singleUserFields = [];
 		user.forEach(field => {
@@ -556,10 +558,8 @@ export const getTourUserDetails = ({ booking, tourId }) => {
 
 export const updateBookingDateTimezone = bookingDetails => {
 	const { booking, originalTimezone, targetTimezone } = bookingDetails;
-	const {
-		selectedDate: viewSelectedDate,
-		selectedTime: viewSelectedTime,
-	} = booking;
+	const { selectedDate: viewSelectedDate, selectedTime: viewSelectedTime } =
+		booking;
 	const { date: selectedDate, time: selectedTime } = datetimeStrToTimezone({
 		dateStr: viewSelectedDate,
 		timeStr: viewSelectedTime,
@@ -961,10 +961,8 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 			seatsLeft: 0,
 		};
 	const combineAvailability = (combined, cur) => {
-		const {
-			isLimited: isCombinedLimited,
-			seatsLeft: combinedSeatsLeft,
-		} = combined;
+		const { isLimited: isCombinedLimited, seatsLeft: combinedSeatsLeft } =
+			combined;
 		const { isLimited: isCurLimited, seatsLeft: curSeatsLeft } = cur;
 		return {
 			isLimited: isCombinedLimited && isCurLimited,
@@ -1205,9 +1203,8 @@ export const getGiftCreditsUserField = userFields => {
 		userFieldsArray[1],
 		userFieldsArray[0],
 	];
-	const rearrangedUserFieldsArray = userFieldsArray.concat(
-		primaryUserDetails,
-	);
+	const rearrangedUserFieldsArray =
+		userFieldsArray.concat(primaryUserDetails);
 	const emptyArray = [];
 	emptyArray.push(rearrangedUserFieldsArray);
 	return emptyArray;
@@ -1222,13 +1219,8 @@ export const getGiftCreditsUserFieldIndexes = () => {
 
 export const getAddressLine = startPoint => {
 	let { addressLine1: address } = startPoint;
-	const {
-		addressLine2,
-		cityName,
-		postalCode,
-		state,
-		countryCode,
-	} = startPoint;
+	const { addressLine2, cityName, postalCode, state, countryCode } =
+		startPoint;
 	const addressArray = [];
 	addressArray.push(addressLine2, cityName, postalCode, state, countryCode);
 	addressArray.forEach(item => {

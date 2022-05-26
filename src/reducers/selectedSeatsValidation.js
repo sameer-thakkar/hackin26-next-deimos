@@ -22,15 +22,14 @@ export const selectedSeatsValidationDetails = (
 		}
 		case ActionTypes.RECEIVE_VALIDATED_SEAT_SELECTION: {
 			const { validationData } = action;
-			const {
-				seatsSelectionValidationInfo,
-				isSelectedSeatsValid,
-			} = getSeatSelectionValidationData(validationData);
+			const { seatsSelectionValidationInfo, isSelectedSeatsValid } =
+				getSeatSelectionValidationData(validationData);
 			return {
 				...state,
 				isFetching: false,
 				invalidBookableFromSelectedSeats: seatsSelectionValidationInfo,
-				modifiedInvalidBookableFromSelectedSeats: seatsSelectionValidationInfo,
+				modifiedInvalidBookableFromSelectedSeats:
+					seatsSelectionValidationInfo,
 				isSelectedSeatsValid: isSelectedSeatsValid,
 			};
 		}
@@ -44,7 +43,8 @@ export const selectedSeatsValidationDetails = (
 			delete modifiedInvalidBookableFromSelectedSeats[bookableId];
 			return {
 				...state,
-				modifiedInvalidBookableFromSelectedSeats: modifiedInvalidBookableFromSelectedSeats,
+				modifiedInvalidBookableFromSelectedSeats:
+					modifiedInvalidBookableFromSelectedSeats,
 			};
 		}
 		default:

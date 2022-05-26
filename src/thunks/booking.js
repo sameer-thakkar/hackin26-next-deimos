@@ -45,94 +45,97 @@ import { UNKNOWN } from 'Utils/resolveResponse';
  * Returns onBookingSuccess function. See usage
  * @param bookingRequest
  */
-const createOnBookingSuccess = bookingRequest => dispatch => ({
-	json,
-	paymentInfo,
-}) => {
-	const { id } = bookingRequest;
-	dispatch(decrementAPICount());
-	dispatch(setBookButtonLock({ id, status: true }));
-	dispatch(setBookingResponseData({ id, json }));
-	dispatch(setBookingId({ id, json }));
-	if (paymentInfo)
-		sendVariableToDataLayer({
-			name: 'cardCountry',
-			value: paymentInfo?.country,
-		});
-	const performRedirect = json.redirect?.performRedirect;
-	if (performRedirect) {
-		window.location.replace(json.redirect.redirectUrl);
-		return Promise.reject(`Redirect Type: ${json.redirect.redirectType}`);
-	}
-	if (json.risky) {
-		enterMicroauthFlow({ dispatch, json, bookingRequest, id });
-		return Promise.reject(warn('Risky Payment'));
-	}
-	dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
-	return Promise.resolve(json);
-};
+const createOnBookingSuccess =
+	bookingRequest =>
+	dispatch =>
+	({ json, paymentInfo }) => {
+		const { id } = bookingRequest;
+		dispatch(decrementAPICount());
+		dispatch(setBookButtonLock({ id, status: true }));
+		dispatch(setBookingResponseData({ id, json }));
+		dispatch(setBookingId({ id, json }));
+		if (paymentInfo)
+			sendVariableToDataLayer({
+				name: 'cardCountry',
+				value: paymentInfo?.country,
+			});
+		const performRedirect = json.redirect?.performRedirect;
+		if (performRedirect) {
+			window.location.replace(json.redirect.redirectUrl);
+			return Promise.reject(
+				`Redirect Type: ${json.redirect.redirectType}`,
+			);
+		}
+		if (json.risky) {
+			enterMicroauthFlow({ dispatch, json, bookingRequest, id });
+			return Promise.reject(warn('Risky Payment'));
+		}
+		dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
+		return Promise.resolve(json);
+	};
 
 /**
  * Returns onBookingError function. See usage
  * @param bookingRequest
  * @param paymentToken
  */
-const createOnBookingError = (
-	bookingRequest,
-	paymentToken,
-) => dispatch => err => {
-	if (err && paymentToken.failure) {
-		paymentToken.failure(err);
-	}
-	const error = new Error((err && err.message) || 'Unknown error');
-	const { id, paymentMethod } = bookingRequest;
-	Object.assign(error, err);
-	if (error.code === 'CAL-0216') {
-		error.message =
-			'Your Card was declined. Please provide additional information.';
-		dispatch(setExtraInformation(true));
-	} else if (error.code === 'CAL-0120') {
-		dispatch(
-			setThunkErrorByCategory(
-				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-				THUNK_ERROR_CODES.INVENTORY_EXPIRED,
-			),
-		);
-	} else if (!err) {
-		dispatch(
-			setThunkErrorByCategory(
-				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-				THUNK_ERROR_CODES.INVALID_CARD_DETAILS,
-			),
-		);
-	}
-	dispatch(decrementAPICount());
-	dispatch(setBookButtonLock({ id, status: false }));
-	dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
-	trackOrderFailure(bookingRequest, err);
-	if (err) {
-		errorfromLogUtils(err);
-
-		if (paymentMethod === PAYMENT_METHOD.CARD) {
-			dispatch(
-				setPaymentError({
-					id,
-					error: { message: err.message || UNKNOWN, code: err.code },
-				}),
-			);
-			// Send Analytics Events in case of API Failure
-			const { message, code } = err;
-			trackEvent({
-				eventName: 'Error Viewed',
-				'Error Code': code,
-				'Error Message': message,
-			});
-		} else {
-			notify.showNetworkError(err);
+const createOnBookingError =
+	(bookingRequest, paymentToken) => dispatch => err => {
+		if (err && paymentToken.failure) {
+			paymentToken.failure(err);
 		}
-	}
-	return Promise.reject(error);
-};
+		const error = new Error((err && err.message) || 'Unknown error');
+		const { id, paymentMethod } = bookingRequest;
+		Object.assign(error, err);
+		if (error.code === 'CAL-0216') {
+			error.message =
+				'Your Card was declined. Please provide additional information.';
+			dispatch(setExtraInformation(true));
+		} else if (error.code === 'CAL-0120') {
+			dispatch(
+				setThunkErrorByCategory(
+					THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+					THUNK_ERROR_CODES.INVENTORY_EXPIRED,
+				),
+			);
+		} else if (!err) {
+			dispatch(
+				setThunkErrorByCategory(
+					THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+					THUNK_ERROR_CODES.INVALID_CARD_DETAILS,
+				),
+			);
+		}
+		dispatch(decrementAPICount());
+		dispatch(setBookButtonLock({ id, status: false }));
+		dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
+		trackOrderFailure(bookingRequest, err);
+		if (err) {
+			errorfromLogUtils(err);
+
+			if (paymentMethod === PAYMENT_METHOD.CARD) {
+				dispatch(
+					setPaymentError({
+						id,
+						error: {
+							message: err.message || UNKNOWN,
+							code: err.code,
+						},
+					}),
+				);
+				// Send Analytics Events in case of API Failure
+				const { message, code } = err;
+				trackEvent({
+					eventName: 'Error Viewed',
+					'Error Code': code,
+					'Error Message': message,
+				});
+			} else {
+				notify.showNetworkError(err);
+			}
+		}
+		return Promise.reject(error);
+	};
 
 /**
  * Creates bookWithToken function that sends a booking request with the payment token
@@ -140,87 +143,87 @@ const createOnBookingError = (
  * paymentToken = {token, success, failure}
  * @param bookingRequest
  */
-const createBookWithToken = bookingRequest => (
-	dispatch,
-	getState,
-) => paymentToken => {
-	const {
-		pricing,
-		booking,
-		comment,
-		paymentGateway,
-		paymentCard,
-		paymentMethod,
-		externalPaymentSourceInfo,
-		subscriptions,
-	} = bookingRequest;
-	const { cardNumber } = paymentCard;
-	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
-		value: paymentToken.country,
-	});
-	const paymentInfo = {
-		token: paymentToken.token,
-		country: paymentToken.country,
-		cardHolderName: paymentToken.cardHolderName,
-		cardFirst6: cardNumber.substr(0, 6),
-		cardFirst8: cardNumber.substr(0, 8),
-		cardLast4: cardNumber.substr(cardNumber.length - 4),
-	};
-	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-		getState(),
-	);
-	const targetTimezone = getCurrentCityTimeZone(getState());
-	const { id } = booking;
-	const finalPricing = isDigitalExperienceCity
-		? getOriginalPricingObject(getState(), id)
-		: pricing;
-	const finalBooking = isDigitalExperienceCity
-		? updateBookingDateTimezone({
-				booking,
-				targetTimezone,
-		  })
-		: booking;
-
-	const cookies = parseCookies();
-	const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
-	const affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
-	const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
-	let affiliateMetadata = affiliateUTMInfo;
-
-	if (travelPayoutsSubID && affiliateUTMInfo) {
-		affiliateMetadata = affiliateUTMInfo.concat(
-			`&sub_id=${travelPayoutsSubID}`,
+const createBookWithToken =
+	bookingRequest => (dispatch, getState) => paymentToken => {
+		const {
+			pricing,
+			booking,
+			comment,
+			paymentGateway,
+			paymentCard,
+			paymentMethod,
+			externalPaymentSourceInfo,
+			subscriptions,
+		} = bookingRequest;
+		const { cardNumber } = paymentCard;
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
+			value: paymentToken.country,
+		});
+		const paymentInfo = {
+			token: paymentToken.token,
+			country: paymentToken.country,
+			cardHolderName: paymentToken.cardHolderName,
+			cardFirst6: cardNumber.substr(0, 6),
+			cardFirst8: cardNumber.substr(0, 8),
+			cardLast4: cardNumber.substr(cardNumber.length - 4),
+		};
+		const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
+			getState(),
 		);
-	}
+		const targetTimezone = getCurrentCityTimeZone(getState());
+		const { id } = booking;
+		const finalPricing = isDigitalExperienceCity
+			? getOriginalPricingObject(getState(), id)
+			: pricing;
+		const finalBooking = isDigitalExperienceCity
+			? updateBookingDateTimezone({
+					booking,
+					targetTimezone,
+			  })
+			: booking;
 
-	const bookingData = getBookingData({
-		pricing: finalPricing,
-		booking: finalBooking,
-		paymentInfo,
-		comment,
-		affiliateMetadata,
-		paymentGateway,
-		paymentMethod,
-		externalPaymentSourceInfo,
-		subscriptions,
-	});
+		const cookies = parseCookies();
+		const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
+		const affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
+		const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
+		let affiliateMetadata = affiliateUTMInfo;
 
-	const headers = affiliatePublicKey
-		? {
-				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
-		  }
-		: null;
+		if (travelPayoutsSubID && affiliateUTMInfo) {
+			affiliateMetadata = affiliateUTMInfo.concat(
+				`&sub_id=${travelPayoutsSubID}`,
+			);
+		}
 
-	const request = getPostRequest(bookingData, headers);
-	return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
-		.then(response => response.json())
-		.then(json => {
-			if (paymentToken.success) paymentToken.success();
-			return Promise.resolve({ json, paymentInfo });
-		})
-		.catch(dispatch(createOnBookingError(bookingRequest, paymentToken)));
-};
+		const bookingData = getBookingData({
+			pricing: finalPricing,
+			booking: finalBooking,
+			paymentInfo,
+			comment,
+			affiliateMetadata,
+			paymentGateway,
+			paymentMethod,
+			externalPaymentSourceInfo,
+			subscriptions,
+		});
+
+		const headers = affiliatePublicKey
+			? {
+					[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
+			  }
+			: null;
+
+		const request = getPostRequest(bookingData, headers);
+		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
+			.then(response => response.json())
+			.then(json => {
+				if (paymentToken.success) paymentToken.success();
+				return Promise.resolve({ json, paymentInfo });
+			})
+			.catch(
+				dispatch(createOnBookingError(bookingRequest, paymentToken)),
+			);
+	};
 
 /**
  * Sends the booking request to the server
@@ -255,32 +258,30 @@ const sendBookingRequest = bookingRequest => dispatch => {
  * @param successCallback - function that is called on booking success
  * @param failureCallback - function that is called on booking failure
  */
-const commonMakeBooking = (
-	bookingRequest,
-	successCallback,
-	failureCallback,
-) => (dispatch, getState) => {
-	const { id, booking } = bookingRequest;
-	if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
-		return Promise.reject(new Error('Duplicate booking'));
-	}
-	dispatch(makingBooking({ id }));
-	dispatch(incrementAPICount());
-	return dispatch(sendBookingRequest(bookingRequest))
-		.then(dispatch(createOnBookingSuccess(bookingRequest)))
-		.then(successCallback)
-		.catch(e => {
-			if (failureCallback) failureCallback();
-			Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
-				extra: {
-					tgid: id,
-					hsid: getSandboxID(getState()),
-					user: getUser(getState()),
-					exception: JSON.stringify(e),
-				},
+const commonMakeBooking =
+	(bookingRequest, successCallback, failureCallback) =>
+	(dispatch, getState) => {
+		const { id, booking } = bookingRequest;
+		if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
+			return Promise.reject(new Error('Duplicate booking'));
+		}
+		dispatch(makingBooking({ id }));
+		dispatch(incrementAPICount());
+		return dispatch(sendBookingRequest(bookingRequest))
+			.then(dispatch(createOnBookingSuccess(bookingRequest)))
+			.then(successCallback)
+			.catch(e => {
+				if (failureCallback) failureCallback();
+				Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
+					extra: {
+						tgid: id,
+						hsid: getSandboxID(getState()),
+						user: getUser(getState()),
+						exception: JSON.stringify(e),
+					},
+				});
 			});
-		});
-};
+	};
 
 export const makeBooking = (bookingRequest, successCallback, failureCallback) =>
 	commonMakeBooking(bookingRequest, successCallback, failureCallback);

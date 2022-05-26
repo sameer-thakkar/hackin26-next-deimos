@@ -1,16 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import EmbedSvg from '../common/embedSVG';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
-import productPageSvg from 'Static/svg/product.svg';
 import Conditional from 'Components/common/conditional';
 import { ChevronBack } from 'Assets/commonSvgs';
+import { CancelSvg } from 'Assets/svg/product';
 
 class CustomHeader extends React.Component {
 	state = {
@@ -20,9 +19,8 @@ class CustomHeader extends React.Component {
 	componentDidMount() {
 		const elem = this.selfRef.current;
 		const additionalPopUpNode = getNodeFromClassName('webengage-push-down');
-		const additionalPopUpHeight = getHeightForContainerInPixels(
-			additionalPopUpNode,
-		);
+		const additionalPopUpHeight =
+			getHeightForContainerInPixels(additionalPopUpNode);
 		if (elem) {
 			elem.style.top = `${additionalPopUpHeight}px`;
 		}
@@ -82,13 +80,11 @@ class CustomHeader extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = getHeightForContainerInPixels(
-				additionalPopUpNode,
-			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
-					additionalPopUpNode,
-				);
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -110,7 +106,7 @@ class CustomHeader extends React.Component {
 			onSVGClick,
 			children,
 			className,
-			svgSymbolId,
+			icon,
 			experienceLink,
 			instantCheckout,
 		} = this.props;
@@ -129,10 +125,7 @@ class CustomHeader extends React.Component {
 					>
 						{experienceLink ? (
 							<Link href={href} as={as}>
-								<EmbedSvg
-									path={productPageSvg}
-									symbolID={svgSymbolId || 'cancel'}
-								/>
+								{icon ? icon : <CancelSvg />}
 							</Link>
 						) : (
 							<ChevronBack />
@@ -149,7 +142,7 @@ CustomHeader.propTypes = {
 	onSVGClick: PropTypes.func,
 	children: PropTypes.object,
 	className: PropTypes.string,
-	svgSymbolId: PropTypes.string,
+	icon: PropTypes.element,
 	experienceLink: PropTypes.object,
 	instantCheckout: PropTypes.bool,
 };

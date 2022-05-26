@@ -86,9 +86,8 @@ const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
-		state,
-	);
+	const isDiscountedFutureProductType =
+		isDiscountedFutureProductTypefromStateUtils(state);
 	return {
 		id,
 		booking,

@@ -249,13 +249,8 @@ class TimerPopup extends React.PureComponent {
 	);
 
 	getActionSection = () => {
-		const {
-			actionPrimary,
-			type,
-			tnc,
-			actionSecondary,
-			formHint,
-		} = this.props.bannerInfo;
+		const { actionPrimary, type, tnc, actionSecondary, formHint } =
+			this.props.bannerInfo;
 		let actionText;
 		if (actionPrimary) {
 			actionText =
@@ -495,7 +490,7 @@ class TimerPopup extends React.PureComponent {
 		const description = desc || fallBackDescriptionBasedOnType;
 		let dimensionsStyle;
 		if (size) {
-			const [popupWidth, popupHeight] = size?.split('*');
+			const [popupWidth, popupHeight] = size?.split('*') || [];
 			dimensionsStyle = {
 				width: `${popupWidth}px`,
 				height: `${popupHeight}px`,

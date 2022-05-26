@@ -22,8 +22,8 @@ import withCookies from 'HOC/withCookies';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
+const LongFormContent = dynamic(
+	() => import('Components/common/longFormContent'),
 );
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
@@ -172,9 +172,8 @@ const CollectionsPage = ({
 	cookies,
 	isFetching,
 }) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		paginationParams,
-	);
+	const [pageSortingParams, setPageSortingParams] =
+		React.useState(paginationParams);
 	const isAmp = useAmp();
 	const {
 		id,
@@ -197,13 +196,8 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;

@@ -24,7 +24,7 @@ const wrapFilters = Filters =>
 			super(props, ...args);
 			this.latestMetaData = props.metaData;
 		}
-		componentWillReceiveProps(nextProps) {
+		UNSAFE_componentWillReceiveProps(nextProps) {
 			if (nextProps.metaData) this.latestMetaData = nextProps.metaData;
 		}
 		render() {

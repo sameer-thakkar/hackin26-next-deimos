@@ -27,16 +27,12 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	const { lang = 'en' } = params;
 
 	const currentCity = citiesMap?.[code];
-	const {
-		linkTexts,
-		linkUrls,
-		linkTitles,
-		linkTypes,
-	} = getBreadcrumbsForProductPage({
-		product,
-		city: currentCity,
-		lang,
-	});
+	const { linkTexts, linkUrls, linkTitles, linkTypes } =
+		getBreadcrumbsForProductPage({
+			product,
+			city: currentCity,
+			lang,
+		});
 
 	const trackNavigationBreadcrumbsClick = type => {
 		trackEvent({

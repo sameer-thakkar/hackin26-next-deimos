@@ -242,11 +242,11 @@ class CitiesPage extends Component {
 							citySearchIndex
 								.search(cityInputValue)
 								.then(({ hits }) => {
-									const topFiveCitySearchCodeResults = hits.map(
-										({ cityCode }) => cityCode,
-									);
+									const topFiveCitySearchCodeResults =
+										hits.map(({ cityCode }) => cityCode);
 									this.setState({
-										cityCodeSearchResults: topFiveCitySearchCodeResults,
+										cityCodeSearchResults:
+											topFiveCitySearchCodeResults,
 										isFetchingResults: false,
 									});
 								});
@@ -305,17 +305,14 @@ class CitiesPage extends Component {
 				<Conditional if={title}>
 					<ResultSectionHeading>{title}</ResultSectionHeading>
 				</Conditional>
-				<ResultsItem>
+				<ResultsItem className='TC_results_item'>
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
 							const cityDetails = citiesMap && citiesMap?.[code];
 							if (!cityDetails) return null;
-							const {
-								cityCode,
-								displayName,
-								urlSlugs,
-							} = cityDetails;
+							const { cityCode, displayName, urlSlugs } =
+								cityDetails;
 							const { q: searchQuery } = getQueryObject(location);
 							const langPrefix = lang ? `/${lang}` : '';
 							const currentLang = lang

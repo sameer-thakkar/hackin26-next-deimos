@@ -177,7 +177,7 @@ class ToolTip extends React.Component {
 		show: PropTypes.bool,
 	};
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		const { show } = this.props;
 		if (show !== nextProps.show) {
 			if (show) {

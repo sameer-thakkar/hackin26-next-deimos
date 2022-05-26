@@ -149,7 +149,7 @@ const NonAmpAnalytics = ({ host }) => {
 
 const HSID_VAR = 'h-sid';
 const HeadoutSessionIdSetterComponent = () => {
-	const validHsidFromCookie = Cookies?.[HSID_VAR];
+	const validHsidFromCookie = Cookies.get(HSID_VAR);
 	if (validHsidFromCookie) {
 		return null;
 	}
@@ -510,9 +510,8 @@ class AppElements extends App {
 			'buy-gift-credits',
 			location,
 		);
-		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(
-			location,
-		);
+		const showStickyHeaderFooter =
+			this.shouldShowStickyHeaderFooter(location);
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,

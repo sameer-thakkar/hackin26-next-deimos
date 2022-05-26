@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import styled from 'styled-components'
+import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
 import {
@@ -21,7 +21,6 @@ import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-
 const Wrapper = styled.div`
 	text-align: center;
 	padding: 8em 5em;
@@ -35,8 +34,7 @@ const Wrapper = styled.div`
 			}
 		}
 	}
-
-`
+`;
 
 const ProductsNotFoundElements = ({
 	router,
@@ -89,7 +87,7 @@ const ProductsNotFoundElements = ({
 	};
 
 	return (
-		<Wrapper className="products-not-found">
+		<Wrapper className='products-not-found'>
 			<NotfoundSvg />
 			{getMessage()}
 		</Wrapper>

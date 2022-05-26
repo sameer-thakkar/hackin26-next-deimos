@@ -348,10 +348,6 @@ export const CorePersonSelection = styled.div`
 			}
 		}
 	}
-
-	.person-profile :last-child {
-		border-bottom: 1px solid ${colors.GREY_DS.G6};
-	}
 `;
 
 const TourPersonSelectionWrapper = styled.div`
@@ -380,13 +376,8 @@ class PersonSelectionElements extends React.Component {
 	};
 
 	onPickerChange = (type, value) => {
-		const {
-			id,
-			onPeopleChange,
-			selectionMap,
-			pricing,
-			groupSize,
-		} = this.props;
+		const { id, onPeopleChange, selectionMap, pricing, groupSize } =
+			this.props;
 		const updatedSelectionMap = {
 			...selectionMap,
 			[type.toUpperCase()]: value,

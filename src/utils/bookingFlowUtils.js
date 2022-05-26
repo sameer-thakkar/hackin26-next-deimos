@@ -774,12 +774,8 @@ export const getRoutingInfo = (
 	validSelectionInfo = {},
 	inventoryData = null,
 ) => {
-	const {
-		selectedVariantId,
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-	} = booking;
+	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
+		booking;
 	const flowType = inventoryData
 		? getFlowTypeFromCalInv(inventoryData)
 		: getFlowType(pricing);
@@ -884,14 +880,8 @@ export const getCorrectRouteToBookingFlow = (
 	booking,
 	selectionInfoFromUrl,
 ) => {
-	const {
-		variantId,
-		date,
-		time,
-		tourId,
-		pax,
-		location,
-	} = selectionInfoFromUrl;
+	const { variantId, date, time, tourId, pax, location } =
+		selectionInfoFromUrl;
 	const couponCode = getCouponCodeFromUrl(location);
 	const whitelistedQueryparams = QUERY_PARAM_WHITELIST.reduce(
 		(acc, queryParam) => {

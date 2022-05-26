@@ -284,9 +284,8 @@ class CustomFields extends React.Component {
 					'',
 				)}`;
 				newUserFields[customerIndex][index].unFormattedValue = value;
-				newUserFields[customerIndex][
-					index
-				].countryDialCode = countryCode;
+				newUserFields[customerIndex][index].countryDialCode =
+					countryCode;
 			} else {
 				newUserFields[customerIndex][index].value = value;
 				newUserFields[customerIndex][index].edited = true;
@@ -425,11 +424,8 @@ class CustomFields extends React.Component {
 					? errorMessage
 					: null;
 			} else if (name === FIELD_NAME.PHONE) {
-				const {
-					value,
-					countryDialCode,
-					unFormattedValue,
-				} = userFields?.['0']?.['1'];
+				const { value, countryDialCode, unFormattedValue } =
+					userFields?.['0']?.['1'] || {};
 				const isValid = validateFunction({
 					value: unFormattedValue,
 					countryDialCode,
@@ -915,7 +911,8 @@ class CustomFields extends React.Component {
 			userFields = booking?.userFields;
 		}
 		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
-		const remainingCustomerFieldsForm = this.getRemainingCustomerFieldsForm();
+		const remainingCustomerFieldsForm =
+			this.getRemainingCustomerFieldsForm();
 
 		if (!userFields) return null;
 

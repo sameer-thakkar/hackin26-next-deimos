@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import AnimateHeight from 'react-animate-height';
+import animateHeight from 'react-animate-height';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { Chevron } from 'Assets/commonSvgs';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -59,6 +59,7 @@ const Accordion: React.FC<{
 	clickEvent?: (isOpen?: boolean) => void | undefined;
 }> = ({ heading, children, isOpenOverride = false, clickEvent }) => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
+	const AnimateHeight: any = animateHeight;
 
 	React.useEffect(() => {
 		setOpen(isOpenOverride);

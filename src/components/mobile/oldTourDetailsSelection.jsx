@@ -327,7 +327,10 @@ const TourDetailsSelection = ({
 						<DateTime>{getTourSelections()}</DateTime>
 					</TourSelectionDetails>
 				</Conditional>
-				<NextButton onClick={handleNextClick}>
+				<NextButton
+					className={'TC_next_button'}
+					onClick={handleNextClick}
+				>
 					{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}
 				</NextButton>
 			</ButtonWrapper>

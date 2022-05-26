@@ -43,13 +43,11 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					pricing,
 				);
 				if (inventories) {
-					const {
-						selectionMap,
-						groupSize,
-					} = getPeopleSelectionsFromProduct(
-						inventories?.[0],
-						pricing,
-					);
+					const { selectionMap, groupSize } =
+						getPeopleSelectionsFromProduct(
+							inventories?.[0],
+							pricing,
+						);
 					const userFields = getUserFieldsArray({
 						pricing,
 						tourId,
@@ -282,13 +280,11 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						pricing,
 					);
 					if (inventories) {
-						const {
-							selectionMap,
-							groupSize,
-						} = getPeopleSelectionsFromProduct(
-							inventories?.[0],
-							pricing,
-						);
+						const { selectionMap, groupSize } =
+							getPeopleSelectionsFromProduct(
+								inventories?.[0],
+								pricing,
+							);
 						const userFields = getUserFieldsArray({
 							pricing,
 							tourId,
@@ -768,10 +764,8 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			let { selectionMap, groupSize } = action;
 			let booking = state?.[id];
 			if (booking) {
-				const {
-					selectedTourId: tourId,
-					userFields: oldUserFields,
-				} = booking;
+				const { selectedTourId: tourId, userFields: oldUserFields } =
+					booking;
 				selectionMap = selectionMap || {};
 				groupSize = groupSize || 0;
 				const userFields = getUserFieldsArray({

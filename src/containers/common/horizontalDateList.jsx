@@ -336,7 +336,7 @@ class HorizontalDateList extends React.PureComponent {
 		}
 	}
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		// If the user changed selected date via calendar, we will need to update horizontal list.
 		// In the case, list should start with the date selected => date in booking store.
 		const currSelectedDate = nextProps.selectedDate;

@@ -190,9 +190,8 @@ const RegularCalendar = ({
 }) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
-	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = React.useState(
-		false,
-	);
+	const [isSingleMonthCalendar, setIsSingleMonthCalendar] =
+		React.useState(false);
 
 	const onMonthChange = direction => {
 		const months = [...inventoryListsMap.keys()];

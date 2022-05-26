@@ -15,7 +15,7 @@ class Loader extends React.Component {
 		this.updateAndSetState(this.props);
 	}
 
-	componentWillReceiveProps(newProps) {
+	UNSAFE_componentWillReceiveProps(newProps) {
 		if (this.props.fetchingStatus > 0 !== newProps.fetchingStatus > 0) {
 			this.updateAndSetState(newProps);
 		}

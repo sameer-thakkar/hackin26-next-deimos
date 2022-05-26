@@ -10,7 +10,7 @@ ReferralElements.getInitialProps = async ctx => {
 	const { query } = ctx;
 	const { slug } = query;
 
-	const [bookingId, zendeskId] = slug?.split('-');
+	const [bookingId, zendeskId] = slug?.split('-') || [];
 
 	return {
 		bookingId,

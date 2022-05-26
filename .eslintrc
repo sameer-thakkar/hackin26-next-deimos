@@ -3,14 +3,13 @@
 		"eslint:recommended",
 		"plugin:prettier/recommended",
 		"plugin:react/recommended",
-		"plugin:react-hooks/recommended",
-		"plugin:jsx-a11y/recommended"
+		"plugin:jsx-a11y/recommended",
+		"next/core-web-vitals"
 	],
 	"plugins": [
 		"@typescript-eslint",
 		"prettier",
 		"react",
-		"react-hooks",
 		"jsx-a11y"
 	],
 	"rules": {
@@ -24,6 +23,7 @@
 		"react/react-in-jsx-scope": "off",
 		"react/prop-types": "off",
 		"react/display-name": "warn",
+		"react/jsx-no-target-blank": "warn",
 		"jsx-a11y/click-events-have-key-events": "off",
 		"jsx-a11y/no-static-element-interactions": "off",
 		"jsx-a11y/anchor-is-valid": "off",
@@ -42,6 +42,14 @@
 		"jsx-a11y/no-noninteractive-element-interactions": "off",
 		"jsx-a11y/alt-text": "warn"
 	},
+	"overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "rules": {
+        "no-undef": "off"
+      }
+    }
+  ],
 	"parser": "@typescript-eslint/parser",
 	"parserOptions": {
 		"sourceType": "module",

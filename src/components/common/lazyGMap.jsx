@@ -15,7 +15,7 @@ export class GMap extends React.PureComponent {
 			this.fetchGoogleMapsChunk();
 		}
 	}
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		if (!this.props.visible && nextProps.visible) {
 			this.fetchGoogleMapsChunk();
 		}
@@ -32,15 +32,8 @@ export class GMap extends React.PureComponent {
 	};
 	render() {
 		const { gmaps: Gmaps, marker: Marker } = this.state;
-		const {
-			lat,
-			lng,
-			width,
-			height,
-			zoom,
-			loadingMessage,
-			options,
-		} = this.props;
+		const { lat, lng, width, height, zoom, loadingMessage, options } =
+			this.props;
 		if (Gmaps && Marker) {
 			return (
 				<Gmaps

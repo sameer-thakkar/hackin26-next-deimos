@@ -37,29 +37,17 @@ const Descriptor = styled.div`
 	}
 `;
 
-const TourDescriptor = ({ icon, label, onClick, isMobile = true }) => {
-	// This components is available only for mobile
-	if (isMobile) {
-		const DescriptorSVG = descriptorSvg[icon];
-		return (
-			<Conditional if={DescriptorSVG}>
-				<Descriptor onClick={onClick}>
-					<div>
-						<DescriptorSVG />
-					</div>
-					<LSpan className='label'>{label}</LSpan>
-				</Descriptor>
-			</Conditional>
-		);
-	}
-	const productSvg = require('Static/svg/product.svg');
+const TourDescriptor = ({ icon, label, onClick }) => {
+	const DescriptorSVG = descriptorSvg[icon];
 	return (
-		<Descriptor onClick={onClick}>
-			<div className='svg-image'>
-				<EmbedSvg path={productSvg} symbolID={icon} />
-			</div>
-			<LSpan className='label'>{label}</LSpan>
-		</Descriptor>
+		<Conditional if={DescriptorSVG}>
+			<Descriptor onClick={onClick}>
+				<div>
+					<DescriptorSVG />
+				</div>
+				<LSpan className='label'>{label}</LSpan>
+			</Descriptor>
+		</Conditional>
 	);
 };
 

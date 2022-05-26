@@ -26,11 +26,11 @@ import {
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
 import { AmpAnalytics } from 'Components/common/documentHead';
-import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
-import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
-import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
-import desktopCss from '!raw-loader!../public/static/css/desktopStyles.css';
-import mobileCss from '!raw-loader!../public/static/css/mobileStyles.css';
+import ampTourCss from '!!raw-loader!../src/css/amp/tour.min.css';
+import ampCollectionCss from '!!raw-loader!../src/css/amp/collection.min.css';
+import ampCategoryCss from '!!raw-loader!../src/css/amp/category.min.css';
+import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
+import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 import {
 	initCriticalPath,
@@ -116,9 +116,8 @@ class MyDocument extends Document {
 				if (isCriticalEnabledForPath) {
 					if (isCritical) {
 						initCriticalPath(res);
-						const criticalCSSString = getCriticalCSSFileForPath(
-							pathname,
-						);
+						const criticalCSSString =
+							getCriticalCSSFileForPath(pathname);
 						stylesElement = (
 							<>
 								{initialProps.styles}
@@ -167,8 +166,8 @@ class MyDocument extends Document {
 				deviceType,
 				lang: lang || 'en',
 				styles: stylesElement,
-				isCritical: isCritical,
-				isCriticalEnabledForPath: isCriticalEnabledForPath,
+				isCritical,
+				isCriticalEnabledForPath,
 				isAmp,
 				pathname,
 			};
@@ -180,15 +179,17 @@ class MyDocument extends Document {
 	render() {
 		const {
 			host,
-			deviceType,
 			favicon,
 			lang,
-			isCritical,
-			isCriticalEnabledForPath,
 			isAmp,
 			pathname,
+			deviceType,
+			isCritical,
+			isCriticalEnabledForPath,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
+		const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
+
 		return (
 			<Html lang={getSEOLanguageLabel(lang)}>
 				<Head prefix='og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#'>
@@ -207,24 +208,6 @@ class MyDocument extends Document {
 									: CLARITY_PROJECT_ID_2,
 						  )
 						: null}
-					{(() => {
-						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
-							if (this.props.deviceType === DEVICE_TYPE.MOBILE)
-								return (
-									<link
-										rel='stylesheet'
-										href='/static/css/mobileStyles.css'
-									/>
-								);
-							else
-								return (
-									<link
-										rel='stylesheet'
-										href='/static/css/desktopStyles.css'
-									/>
-								);
-						}
-					})()}
 					<link
 						rel='preload'
 						href='https://use.typekit.net/rql1une.css'
@@ -265,6 +248,14 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
+					{!isCritical && isCriticalEnabledForPath && !isAmp ? (
+						<link
+							rel='stylesheet'
+							href={`/static/css/${
+								isMobile ? 'mobileStyles' : 'desktopStyles'
+							}.css`}
+						/>
+					) : null}
 					{isWhitelabelHost ? null : (
 						<meta
 							name='apple-mobile-web-app-title'

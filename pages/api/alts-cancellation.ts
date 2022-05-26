@@ -8,7 +8,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	try {
 		const { query, body } = req;
 		if (req.method == 'GET') {
-			const { bookingId } = query;
+			const { bookingId } = query || {};
 			fetch(
 				`https://script.google.com/macros/s/AKfycbzv0Avj1kQYu6byL-iZZZLDHrXveS1kXLCRilh-o-AMg2xvkpDigHkjg_yzRM3oIFFC/exec?booking_id=${bookingId}`,
 			)

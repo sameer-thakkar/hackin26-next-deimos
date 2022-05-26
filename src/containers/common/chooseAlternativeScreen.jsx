@@ -380,7 +380,11 @@ const ChooseAlternativePage = ({
 			<PageWrapper>
 				{isCombo ? renderComboPage() : renderNonComboPage()}
 				<ButtonWrapper>
-					<NextButton onClick={handleClick} disabled={slotConfirmed}>
+					<NextButton
+						className={'TC_next_button'}
+						onClick={handleClick}
+						disabled={slotConfirmed}
+					>
 						{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}
 					</NextButton>
 				</ButtonWrapper>

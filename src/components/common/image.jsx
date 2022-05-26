@@ -17,7 +17,7 @@ class Image extends React.PureComponent {
 		};
 	}
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		const { render } = this.state;
 		if (!render && nextProps.render) {
 			this.timeout = setTimeout(this.triggerRender, 0);

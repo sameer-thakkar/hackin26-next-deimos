@@ -35,22 +35,16 @@ const StyledRibbon = styled.div`
 	}
 `;
 
-const FloatingRibbon = ({ string, iconSymbolID = false }) => (
+const FloatingRibbon = ({ string, icon = false }) => (
 	<StyledRibbon>
-		<Conditional if={iconSymbolID}>
-			<EmbedSVG
-				path={product}
-				symbolID={iconSymbolID}
-				className='generic-ribbon-icon'
-			/>
-		</Conditional>
+		<Conditional if={icon}>{icon}</Conditional>
 		<LSpan className='block'>{string}</LSpan>
 	</StyledRibbon>
 );
 
 FloatingRibbon.propTypes = {
 	string: PropTypes.string,
-	iconSymbolID: PropTypes.string,
+	icon: PropTypes.element,
 };
 
 export default FloatingRibbon;

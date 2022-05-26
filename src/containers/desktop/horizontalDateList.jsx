@@ -99,16 +99,10 @@ class HorizontalDateList extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		const {
-			id,
-			selectedDate,
-			pricing,
-			onClickMoreDates,
-			inventoryData,
-		} = this.props;
-		const toStartDate = this.computeToStartDateFromSelectedDate(
-			selectedDate,
-		);
+		const { id, selectedDate, pricing, onClickMoreDates, inventoryData } =
+			this.props;
+		const toStartDate =
+			this.computeToStartDateFromSelectedDate(selectedDate);
 		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
@@ -145,13 +139,8 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const {
-			id,
-			selectedDate,
-			pricing,
-			onClickMoreDates,
-			inventoryData,
-		} = this.props;
+		const { id, selectedDate, pricing, onClickMoreDates, inventoryData } =
+			this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			this.props.selectedDate,
 		);
@@ -187,7 +176,7 @@ class HorizontalDateList extends React.PureComponent {
 		}
 	}
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		// If the user changed selected date via calendar, we will need to update horizontal list.
 		// In the case, list should start with the date selected => date in booking store.
 		const currSelectedDate = nextProps.selectedDate;
@@ -211,12 +200,8 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
-		const {
-			id,
-			inventoryData,
-			onDateChange,
-			isComparisonTable,
-		} = this.props;
+		const { id, inventoryData, onDateChange, isComparisonTable } =
+			this.props;
 		const { inventoryMap } = inventoryData;
 		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {

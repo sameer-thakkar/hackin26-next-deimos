@@ -374,8 +374,8 @@ class TimeList extends React.Component {
 			return;
 		}
 		this.computeTimeInventoryMap(this.props);
-		const isFlexiStartTime = this.getTimeItemsToDisplay()
-			.showFlexibleStartBanner;
+		const isFlexiStartTime =
+			this.getTimeItemsToDisplay().showFlexibleStartBanner;
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
 		if (!this.props.booking?.selectedTime || isFlexiStartTime) {
@@ -391,7 +391,7 @@ class TimeList extends React.Component {
 		return timeSlots?.length;
 	};
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		const { booking: thisBooking, disableScroll } = this.props;
 		const { booking: prevBooking } = nextProps;
 		const {
@@ -524,16 +524,11 @@ class TimeList extends React.Component {
 			tours,
 			availabilities,
 		} = this.props.pricing;
-		const {
-			selectedTime,
-			selectedDate,
-			selectedTourId,
-		} = this.props.booking;
+		const { selectedTime, selectedDate, selectedTourId } =
+			this.props.booking;
 		if (!this.timeInventoryMap) return null;
-		const {
-			showFlexibleStartBanner,
-			flexiToursTimeInventoryMap,
-		} = this.getTimeItemsToDisplay();
+		const { showFlexibleStartBanner, flexiToursTimeInventoryMap } =
+			this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);
 		const tour = hasSingleTour
 			? tours?.[0]

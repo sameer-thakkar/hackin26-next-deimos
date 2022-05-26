@@ -45,6 +45,7 @@ import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { RightArrowSvg } from 'Assets/svg/product';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MWEB_DRAWER_TYPES } from 'Constants/constants';
 
@@ -243,7 +244,7 @@ class SvgSelectPaxScreen extends React.Component {
 							<CustomHeader
 								onSVGClick={this.onPaxSelectionClose}
 								className='booking-flow-header'
-								svgSymbolId='rightArrow'
+								icon={<RightArrowSvg />}
 							>
 								<BookingFlowHeader
 									title={headerTitle}

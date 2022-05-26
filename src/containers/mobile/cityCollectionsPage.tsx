@@ -71,13 +71,8 @@ interface Props {
 }
 
 const CityCollectionsPage = (props: Props) => {
-	const {
-		helmetFunctions,
-		collectionIds,
-		cityDisplayName,
-		city,
-		query,
-	} = props;
+	const { helmetFunctions, collectionIds, cityDisplayName, city, query } =
+		props;
 	const { lang } = query;
 	const collectionCards = collectionIds.map(collectionId => (
 		<CollectionCard key={collectionId} id={collectionId} />

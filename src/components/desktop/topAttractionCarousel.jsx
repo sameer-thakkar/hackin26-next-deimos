@@ -21,11 +21,8 @@ import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 class TopAttractionCarouselElement extends React.Component {
 	render() {
-		const {
-			collectionIds,
-			currentCollectionId,
-			isCategoryPage,
-		} = this.props;
+		const { collectionIds, currentCollectionId, isCategoryPage } =
+			this.props;
 		const isCardsArrowsRequired = collectionIds.length > 6;
 		const collectionCards = collectionIds
 			.map((collectionId, index) =>

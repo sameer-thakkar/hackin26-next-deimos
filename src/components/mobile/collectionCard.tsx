@@ -106,13 +106,8 @@ const CollectionCard = ({
 	currenciesMap,
 	collectionNamePrefix,
 }) => {
-	const {
-		displayName,
-		heroImageUrl,
-		startingPrice,
-		urlSlugs,
-		cityCode,
-	} = collectionCardInfo;
+	const { displayName, heroImageUrl, startingPrice, urlSlugs, cityCode } =
+		collectionCardInfo;
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,

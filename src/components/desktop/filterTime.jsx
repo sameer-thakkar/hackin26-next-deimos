@@ -56,7 +56,7 @@ class FilterTime extends React.Component {
 		}
 	}
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		const { filteredTime, autoSelect } = nextProps;
 		if (!filteredTime) {
 			if (autoSelect) {

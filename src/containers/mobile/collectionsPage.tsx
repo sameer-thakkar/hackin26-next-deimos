@@ -18,8 +18,8 @@ import ProductCardGridMobile from 'Components/mobile/productCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
 import ReadMoreBox from 'Components/common/readMoreBox';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
+const LongFormContent = dynamic(
+	() => import('Components/common/longFormContent'),
 );
 import BreadCrumb from 'Components/common/breadCrumb';
 import ProductCard from 'Components/common/productCardComponent';
@@ -177,9 +177,8 @@ const CollectionsPage = ({
 	onFetchCollectionsInfoById,
 	productListInfo,
 }) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		paginationParams,
-	);
+	const [pageSortingParams, setPageSortingParams] =
+		React.useState(paginationParams);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -197,13 +196,8 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
 	React.useEffect(() => {
 		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);

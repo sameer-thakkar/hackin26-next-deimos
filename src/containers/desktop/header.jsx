@@ -546,13 +546,11 @@ class HeaderElements extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = getHeightForContainerInPixels(
-				additionalPopUpNode,
-			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
-					additionalPopUpNode,
-				);
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -1086,9 +1084,8 @@ const mapStateToProps = (state, ownProps) => {
 			currentCityCode,
 		),
 		isBot: isBot(state),
-		showDownloadHeadoutApp: getDomainConfig(state)?.[
-			'showDownloadHeadoutApp'
-		],
+		showDownloadHeadoutApp:
+			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
 	};
 };

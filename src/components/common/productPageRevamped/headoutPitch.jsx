@@ -72,7 +72,7 @@ const Content = styled.div`
 
 const HeadoutPitch = ({ showHeadoutPitch }) => (
 	<Conditional if={showHeadoutPitch}>
-		<Wrapper>
+		<Wrapper className={'TC_headout_pitch'}>
 			<Header>
 				<Title>
 					<LSpan className='why-headout-title'>

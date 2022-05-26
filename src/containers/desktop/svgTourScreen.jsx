@@ -135,9 +135,8 @@ class SvgTourScreen extends React.Component {
 			if (!this.state.pageLoadTracked) {
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
-					[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
-						pricing,
-					),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+						getAnalyticsFlowType(pricing),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
 							? null

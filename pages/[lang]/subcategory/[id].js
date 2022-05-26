@@ -146,12 +146,8 @@ SubCategoryPage.getInitialProps = async ({
 	if (!subCategoryInfo) {
 		return renderError(res, 404);
 	}
-	const {
-		metaTitle,
-		metaDescription,
-		categoryId,
-		urlSlugs,
-	} = subCategoryInfo;
+	const { metaTitle, metaDescription, categoryId, urlSlugs } =
+		subCategoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(res, `${correctUrlSlug}`, 301);

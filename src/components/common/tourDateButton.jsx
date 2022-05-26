@@ -48,7 +48,7 @@ const TourDateButton = ({
 	};
 
 	return (
-		<TourDateButtonContainer>
+		<TourDateButtonContainer className={'TC_tour_date_btn'}>
 			<DateListItem
 				onClick={handleClick}
 				dayName={formatToDay(date)}

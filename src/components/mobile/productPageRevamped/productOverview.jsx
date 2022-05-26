@@ -76,9 +76,8 @@ const ProductOverview = ({
 		normalFinalPrice = finalPrice;
 	}
 	if (discountedFuturesListingPrice) {
-		const {
-			finalPrice: discountedFuturePrice,
-		} = discountedFuturesListingPrice;
+		const { finalPrice: discountedFuturePrice } =
+			discountedFuturesListingPrice;
 
 		if (Number(normalFinalPrice) > Number(discountedFuturePrice)) {
 			filteredListingPrice = discountedFuturesListingPrice;

@@ -207,7 +207,7 @@ const FiltersSection = props => {
 	};
 
 	const onPriceFiltersChanged = filterRange => {
-		const { minPrice, maxPrice } = metaData?.unFilteredMetaData;
+		const { minPrice, maxPrice } = metaData?.unFilteredMetaData || {};
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
 			const newFilters = { ...filters };
 			delete newFilters['filter-price-low'];
@@ -261,7 +261,7 @@ const FiltersSection = props => {
 
 	const getStartDate = () => {
 		if (!metaData) return new Date();
-		const { fromDate } = metaData?.unFilteredMetaData;
+		const { fromDate } = metaData?.unFilteredMetaData || {};
 		return localDateToJsDate(fromDate);
 	};
 

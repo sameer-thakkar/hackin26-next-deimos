@@ -142,10 +142,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			checkoutStarted,
 			paymentMethod,
 		} = this.state;
-		const {
-			booking: prevBooking,
-			paymentCard: prevPaymentCard,
-		} = prevProps;
+		const { booking: prevBooking, paymentCard: prevPaymentCard } =
+			prevProps;
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -154,11 +152,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			paxValidation,
-			paxAvailability,
-			tour,
-		} = this.getProcessedData();
+		const { paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -178,9 +173,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					value: getRetailPriceInUSD(breakup),
 				});
 
-				const headoutDiscountPercentage = getHeadoutDiscountPercentage(
-					booking,
-				);
+				const headoutDiscountPercentage =
+					getHeadoutDiscountPercentage(booking);
 
 				sendVariableToDataLayer({
 					name: 'headoutDiscountPercentage',
@@ -319,12 +313,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { paymentMethod } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			billableCurrency,
-			paxValidation,
-			paxAvailability,
-			tour,
-		} = this.getProcessedData();
+		const { billableCurrency, paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,

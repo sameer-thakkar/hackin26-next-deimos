@@ -273,11 +273,8 @@ export const getSiteMapMetaData = ({
 
 		// Adding AggregateRating as a part of StructuredData
 		if (reviewsDetails) {
-			const {
-				reviewsCount,
-				averageRating,
-				ratingsCount,
-			} = reviewsDetails;
+			const { reviewsCount, averageRating, ratingsCount } =
+				reviewsDetails;
 			if (reviewsCount || averageRating || ratingsCount) {
 				metaData.aggregateRating = {
 					'@type': 'AggregateRating',
@@ -369,13 +366,8 @@ export const getSiteMapMetaData = ({
 };
 export const getLocationSchema = product => {
 	const { startLocation } = product;
-	const {
-		addressLine1,
-		addressLine2,
-		postalCode,
-		state,
-		countryCode,
-	} = startLocation;
+	const { addressLine1, addressLine2, postalCode, state, countryCode } =
+		startLocation;
 
 	return {
 		'@type': 'Place',
@@ -1083,11 +1075,8 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 		displayName: cityDisplayName,
 		cityCode,
 	} = city;
-	const {
-		primaryCategory,
-		primarySubCategory,
-		collectionsFromRoot,
-	} = product;
+	const { primaryCategory, primarySubCategory, collectionsFromRoot } =
+		product;
 	const linkUrl = collection =>
 		`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
 

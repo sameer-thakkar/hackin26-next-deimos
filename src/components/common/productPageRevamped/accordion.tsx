@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactElement } from 'react';
 import styled from 'styled-components';
 
 const CHEVRON = () => (
@@ -118,7 +118,7 @@ const Accordion = ({
 	clickableRegion = 'whole',
 	isAmp = false,
 	classNameForAmpAccordionSection = 'amp-accordion-custom',
-}: IAccordionProps): JSX.Element => {
+}: IAccordionProps): ReactElement => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
 	React.useEffect(() => {

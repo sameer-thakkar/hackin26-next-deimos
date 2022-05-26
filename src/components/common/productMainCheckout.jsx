@@ -341,10 +341,8 @@ export class ProductMainCheckout extends React.Component {
 			selectionMap = {},
 			groupSize = 0,
 		} = booking;
-		const {
-			totalCashback,
-			pricePayableClientCurrencyAmount,
-		} = bookingResponse;
+		const { totalCashback, pricePayableClientCurrencyAmount } =
+			bookingResponse;
 
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);

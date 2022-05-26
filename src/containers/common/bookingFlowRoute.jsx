@@ -12,90 +12,105 @@ const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const OldComboSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/oldComboSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const CheckoutScreenDesktop = dynamic(
 	() => import('Containers/desktop/checkoutWrapper'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SvgSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SvgTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgTourScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SeatmapSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SeatmapTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapTourScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SeatmapCheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapCheckoutScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SvgSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/svgSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SvgTourScreenMobile = dynamic(
 	() => import('Containers/mobile/svgTourScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SeatmapSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapSelectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SeatmapTourScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapTourScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 
@@ -103,6 +118,7 @@ const SelectScreenMobile = dynamic(
 	() => import('Containers/mobile/selectScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 
@@ -110,6 +126,7 @@ const SelectTimeScreenMobile = dynamic(
 	() => import('Containers/mobile/selectTimeScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 
@@ -117,6 +134,7 @@ const SelectPaxScreenMobile = dynamic(
 	() => import('Containers/mobile/selectPaxScreen'),
 	{
 		loading: PageLoader,
+		ssr: false,
 	},
 );
 
@@ -148,11 +166,8 @@ const BookingFlowRouteScreen = ({
 	}`;
 
 	if (calculatedLocationFromQuery) {
-		const {
-			calculatedRoute,
-			calculatedHref,
-			calculatedPagesRoute,
-		} = calculatedLocationFromQuery;
+		const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
+			calculatedLocationFromQuery;
 		const stageAsPerQuery =
 			calculatedHref?.split('/')?.[lang ? 4 : 3] || '';
 		const subStageAsPerQuery =

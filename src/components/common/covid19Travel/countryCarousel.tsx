@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import NukaCarousel from 'nuka-carousel';
+import nukaCarousel from 'nuka-carousel';
 import OverflowScroll from './overflowScroll';
 import { CHEVRON_BUTTON } from 'Assets/commonSvgs';
 
@@ -23,6 +23,7 @@ const CountryCard = styled.a`
 `;
 
 const CountryCarousel = ({ countries, isMobile }) => {
+	const NukaCarousel: any = nukaCarousel;
 	const countryCards = countries.map((country, index) => {
 		let displayCountryName = country.name;
 		if (country.name === 'United Arab Emirates') displayCountryName = 'UAE';

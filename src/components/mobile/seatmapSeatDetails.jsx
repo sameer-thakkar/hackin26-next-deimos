@@ -52,16 +52,8 @@ class SeatmapSeatDetails extends React.Component {
 	};
 
 	handleSeatUndo = () => {
-		const {
-			id,
-			tgid,
-			pricing,
-			mbName,
-			code,
-			section,
-			description,
-			price,
-		} = this.props;
+		const { id, tgid, pricing, mbName, code, section, description, price } =
+			this.props;
 		this.setState({ isRemovedSeat: false });
 		this.props.onCloseClick(id);
 

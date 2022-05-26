@@ -98,7 +98,7 @@ class GroupSelectionElements extends React.Component {
 			booking: { selectionMap },
 		} = this.props;
 		this.setState({ selectedIndex: i });
-		const { people } = finalProfileGroups?.[i];
+		const { people } = finalProfileGroups?.[i] ?? {};
 		this.sendAnalyticsEvent(people);
 		onPeopleChange({
 			id,

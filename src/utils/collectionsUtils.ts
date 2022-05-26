@@ -160,12 +160,8 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const {
-				name,
-				subCategories,
-				urlSlugs,
-				displayName,
-			} = categoryInfoById;
+			const { name, subCategories, urlSlugs, displayName } =
+				categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,

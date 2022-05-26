@@ -58,7 +58,9 @@ const ProductOverview = ({
 	return (
 		<ProductOverviewWrapper className={className}>
 			<ProductNameWrapper>
-				<ProductName>{`${name}${suffixProductName}`}</ProductName>
+				<ProductName
+					className={'TC_product_name'}
+				>{`${name}${suffixProductName}`}</ProductName>
 			</ProductNameWrapper>
 			{ratingsCount > 0 ? (
 				<ProductRating

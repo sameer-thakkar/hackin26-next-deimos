@@ -76,11 +76,8 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	handleCTAClick = () => {
-		const {
-			product,
-			selectedVariantId,
-			scrollToVariantSection,
-		} = this.props;
+		const { product, selectedVariantId, scrollToVariantSection } =
+			this.props;
 		trackEvent({
 			eventName: 'Check Availability Clicked',
 			'Experience Date': null,
@@ -107,7 +104,8 @@ class ContentBookButtonElements extends React.Component {
 		const isProductAvailable = this.isProductAvailable();
 		const variantId =
 			isMultiVariantComboProduct(product) && selectedVariantId;
-		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isDiscountedFuturesAvailable =
+			this.isDiscountedFuturesAvailable();
 		const onlyDiscountedFutures =
 			isDiscountedFuturesAvailable && !isProductAvailable;
 		window.location = getBookingFlowUrl({
@@ -146,7 +144,8 @@ class ContentBookButtonElements extends React.Component {
 			<div className='block' onClick={amp ? null : this.handleCTAClick}>
 				<a
 					className='block'
-					target={amp ? null : '_blank'}
+					target={amp ? '_blank' : null}
+					rel={amp ? 'noreferrer' : null}
 					href={amp ? bookingFlowAmpUrl : null}
 				>
 					<BookNowButton isAvailable>

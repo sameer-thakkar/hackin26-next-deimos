@@ -59,11 +59,8 @@ const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
 
-const {
-	CAL_TYPES,
-	MAX_INVS_IN_DATE_LIST_CAL,
-	TOTAL_WEEK_DAYS,
-} = CALENDAR_CONSTS;
+const { CAL_TYPES, MAX_INVS_IN_DATE_LIST_CAL, TOTAL_WEEK_DAYS } =
+	CALENDAR_CONSTS;
 
 const Calendar = ({
 	id,
@@ -282,10 +279,8 @@ const Calendar = ({
 
 	const getAllDates = () => {
 		let allDates = [];
-		const {
-			fromDate: fromDateAsString,
-			toDate: toDateAsString,
-		} = inventoryData;
+		const { fromDate: fromDateAsString, toDate: toDateAsString } =
+			inventoryData;
 		const firstDayOfMonthInventory = getDesiredFullMonthDate(
 			fromDateAsString,
 			false,

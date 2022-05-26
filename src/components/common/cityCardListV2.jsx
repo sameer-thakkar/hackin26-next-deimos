@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
+import { getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
 import {
 	getCitiesMap,
@@ -65,12 +65,7 @@ class CityCardListElements extends Component {
 				<CityCard
 					city={city}
 					key={index}
-					clickUrl={getCityUrl({
-						city,
-						paramLang,
-						withBase: false,
-					})}
-					pageHref={getCityPageHref({
+					pageHref={getCityUrl({
 						city,
 						paramLang,
 						withBase: false,

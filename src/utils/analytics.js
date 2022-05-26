@@ -142,13 +142,8 @@ export const identifyUser = ({ emailId = '', attributes }) => {
 };
 
 export const setUserAttributes = attributes => {
-	const {
-		name,
-		email,
-		phone,
-		phoneCountryName,
-		countryDialCode,
-	} = attributes;
+	const { name, email, phone, phoneCountryName, countryDialCode } =
+		attributes;
 	const { firstName, lastName } = getFirstLastName(name);
 	const userAttributes = {
 		...(firstName && { we_first_name: firstName }),

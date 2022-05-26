@@ -40,7 +40,7 @@ class SearchListPageElements extends React.Component {
 		onMountDispatch({ query, cityCode });
 	};
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		const { cityCode, query, onUrlChange } = this.props;
 		if (nextProps.cityCode !== cityCode || nextProps.query !== query) {
 			onUrlChange({

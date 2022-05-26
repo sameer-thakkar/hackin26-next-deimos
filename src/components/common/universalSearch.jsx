@@ -492,9 +492,8 @@ class UniversalSelectorElements extends React.Component {
 	handleKeyBoardKeys = event => {
 		const { which } = event;
 		const { hoveredItem } = this.state;
-		const searchDropdownItems = document.querySelectorAll(
-			'.city-link-desktop',
-		);
+		const searchDropdownItems =
+			document.querySelectorAll('.city-link-desktop');
 		let newHoveredItem = hoveredItem;
 		const currentHoveredElement = document.querySelectorAll(
 			'.city-link-desktop.hovered',
@@ -636,7 +635,7 @@ class UniversalSelectorElements extends React.Component {
 				<Conditional if={title}>
 					<ResultSectionHeading>{title}</ResultSectionHeading>
 				</Conditional>
-				<ResultsItem>
+				<ResultsItem className='TC_results_item'>
 					{resultsData &&
 						resultsData.map((result, index) => {
 							if (index >= numberOfResults) return;
@@ -673,7 +672,8 @@ class UniversalSelectorElements extends React.Component {
 										lang ? lang.toUpperCase() : 'EN'
 									];
 								if (searchType === 'city') {
-									recentSearchCityAndCountryName = recentSearchCountryName;
+									recentSearchCityAndCountryName =
+										recentSearchCountryName;
 								} else {
 									recentSearchCityAndCountryName = `${recentSearchDisplayName}, ${recentSearchCountryName}`;
 								}

@@ -119,9 +119,8 @@ const BookingFlow = props => {
 	const {
 		query: { id, time, date, lang },
 	} = location;
-	const { instantCheckout, variantFromUrl } = getSelectionInfoFromUrl(
-		location,
-	);
+	const { instantCheckout, variantFromUrl } =
+		getSelectionInfoFromUrl(location);
 	const { booking, pricing } = useSelector(state => {
 		const booking = getBooking(state, id) ?? {};
 		const pricing = getPricing(state, id) ?? {};
@@ -644,22 +643,23 @@ BookingFlow.getInitialProps = async ctx => {
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
 						// Valid: date, tourId, time, pax
-						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
-							id,
-							pricing,
-							booking,
-							{
-								location,
-								lang,
-								variantId,
-								date: dateFromUrl,
-								tourId: tourIdFromUrl,
-								time,
-								pax: getSanitizedPaxQuery(people),
-							},
-							isServer,
-							res,
-						);
+						calculatedLocationFromQuery =
+							getCorrectRouteToBookingFlow(
+								id,
+								pricing,
+								booking,
+								{
+									location,
+									lang,
+									variantId,
+									date: dateFromUrl,
+									tourId: tourIdFromUrl,
+									time,
+									pax: getSanitizedPaxQuery(people),
+								},
+								isServer,
+								res,
+							);
 						return {
 							helmetFunctions,
 							calculatedLocationFromQuery,
@@ -800,22 +800,23 @@ BookingFlow.getInitialProps = async ctx => {
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
 						// Valid: date, time, tourId, pax
-						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
-							id,
-							pricing,
-							booking,
-							{
-								location,
-								lang,
-								variantId,
-								date: dateFromUrl,
-								time,
-								tourId: tourIdFromUrl,
-								pax: getSanitizedPaxQuery(people),
-							},
-							isServer,
-							res,
-						);
+						calculatedLocationFromQuery =
+							getCorrectRouteToBookingFlow(
+								id,
+								pricing,
+								booking,
+								{
+									location,
+									lang,
+									variantId,
+									date: dateFromUrl,
+									time,
+									tourId: tourIdFromUrl,
+									pax: getSanitizedPaxQuery(people),
+								},
+								isServer,
+								res,
+							);
 						return {
 							helmetFunctions,
 							calculatedLocationFromQuery,

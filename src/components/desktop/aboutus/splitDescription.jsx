@@ -20,10 +20,7 @@ class SplitDescription extends React.PureComponent {
 		};
 		return (
 			<div className='split-component-wrapper' style={divStyle}>
-				<EmbedSvg
-					path={this.aboutUsSvg}
-					symbolID={this.props.symbolID}
-				/>
+				{this.props.icon ?? null}
 				<h4 className='split-component-title'>{this.props.title}</h4>
 				<p className='split-component-content'>{this.props.content}</p>
 			</div>

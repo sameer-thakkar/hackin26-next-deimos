@@ -93,9 +93,9 @@ const DynamicWidthContentCarousel = ({
 
 		element.style.left = '0px';
 
-		const widthsArray = Array.from(
-			Array(childElementCount),
-		).map((_, index) => getChildWidth(element.children[index]));
+		const widthsArray = Array.from(Array(childElementCount)).map(
+			(_, index) => getChildWidth(element.children[index]),
+		);
 		setChildrenWidths(widthsArray);
 	}, []);
 

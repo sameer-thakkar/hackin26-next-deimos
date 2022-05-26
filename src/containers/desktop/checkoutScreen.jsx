@@ -116,12 +116,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			billableCurrency,
-			paxValidation,
-			paxAvailability,
-			tour,
-		} = this.getProcessedData();
+		const { billableCurrency, paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -210,10 +206,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
-		const {
-			booking: prevBooking,
-			paymentCard: prevPaymentCard,
-		} = prevProps;
+		const { booking: prevBooking, paymentCard: prevPaymentCard } =
+			prevProps;
 		const breakup = getBreakupObject(booking);
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
@@ -228,9 +222,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					value: getRetailPriceInUSD(breakup),
 				});
 
-				const headoutDiscountPercentage = getHeadoutDiscountPercentage(
-					booking,
-				);
+				const headoutDiscountPercentage =
+					getHeadoutDiscountPercentage(booking);
 
 				sendVariableToDataLayer({
 					name: 'headoutDiscountPercentage',
@@ -566,11 +559,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserInfoSection = childrenProps => {
 		const { forceValidate } = this.state;
-		const {
-			isGiftCreditProduct,
-			productTags,
-			isSelfCreditProduct,
-		} = childrenProps;
+		const { isGiftCreditProduct, productTags, isSelfCreditProduct } =
+			childrenProps;
 		const { flowType } = this.props;
 		const { profileType } = this.getProcessedData();
 		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
@@ -773,12 +763,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderFootnote = () => {
-		const {
-			host,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
-			productTags,
-		} = this.props;
+		const { host, isGiftCreditProduct, isSelfCreditProduct, productTags } =
+			this.props;
 		return (
 			<CheckoutFootnote
 				onCheckboxToggle={this.onCheckboxToggle}
@@ -866,13 +852,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	render() {
-		const {
-			product,
-			booking,
-			productTags,
-			paymentMethodsInfo,
-			flowType,
-		} = this.props;
+		const { product, booking, productTags, paymentMethodsInfo, flowType } =
+			this.props;
 		const { selectedTourId } = booking;
 		const breakup = getBreakupObject(booking);
 		if (!breakup) {

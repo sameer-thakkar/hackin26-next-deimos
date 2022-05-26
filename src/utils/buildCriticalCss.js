@@ -19,10 +19,13 @@ const applyUncss = (
 		return fetch(url)
 			.then(data => data.text())
 			.then(response => {
-				const newRelicRegex = /<script id="newRelicPerformanceMonitoring" type="text\/javascript">[\s\S]*?<\/script>/g;
-				const gtmRegex = /<script>[\s\S]*googletagmanager[\s\S]*?<\/script>/g;
+				const newRelicRegex =
+					/<script id="newRelicPerformanceMonitoring" type="text\/javascript">[\s\S]*?<\/script>/g;
+				const gtmRegex =
+					/<script>[\s\S]*googletagmanager[\s\S]*?<\/script>/g;
 				const nextChunkRelativePaths = /\"\/_next\//g;
-				const clarityRegex = /<script>[\s\S]*c,l,a,r,i,t,y[\s\S]*?<\/script>/g;
+				const clarityRegex =
+					/<script>[\s\S]*c,l,a,r,i,t,y[\s\S]*?<\/script>/g;
 				let html = response
 					.replace(newRelicRegex, '')
 					.replace(gtmRegex, '')

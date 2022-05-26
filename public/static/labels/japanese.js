@@ -329,8 +329,7 @@ export const JA = {
 	CP_RECEIVE_CASHBACK: '{0}のキャッシュバックを獲得',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: 'この経験にキャッシュバックをオファーする',
-		line2:
-			'キャッシュバックは自動的にHeadoutアカウントに入金され、Headoutで今後の予約に使用できます。',
+		line2: 'キャッシュバックは自動的にHeadoutアカウントに入金され、Headoutで今後の予約に使用できます。',
 		line3: 'キャッシュバックを利用するにはログインする必要があります。',
 	},
 	CP_BILLABLE: {
@@ -607,8 +606,7 @@ export const JA = {
 		},
 		INVITE_SECTION: {
 			TITLE: '友達とシェアーして招待する',
-			TEXT:
-				'Headoutを親友に誘い、親友が$10ポイントを直接獲得する。親友が初めて予約した場合はあなたも$10ポイントを獲得する。',
+			TEXT: 'Headoutを親友に誘い、親友が$10ポイントを直接獲得する。親友が初めて予約した場合はあなたも$10ポイントを獲得する。',
 			INVITE_FRIENDS: '友人を招く',
 		},
 		HELP_SECTION: {
@@ -620,8 +618,7 @@ export const JA = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: '合計ポイント',
-				NOTE:
-					'ポイントはゼロです。 Headoutで体験を予約して、ポイントを取得することは簡単ですよ。',
+				NOTE: 'ポイントはゼロです。 Headoutで体験を予約して、ポイントを取得することは簡単ですよ。',
 			},
 			INFO: {
 				TITLE: 'Headoutポイントの使い方',
@@ -682,10 +679,8 @@ export const JA = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'この日のチケットは売り切れ必至',
 		content: {
-			line1:
-				'この体験は超人気なため，以下のオプションでサポートセンターに連絡してください',
-			line2:
-				'Headoutチームはご利用可能なチケットを確認し、予定をさせて頂きます。',
+			line1: 'この体験は超人気なため，以下のオプションでサポートセンターに連絡してください',
+			line2: 'Headoutチームはご利用可能なチケットを確認し、予定をさせて頂きます。',
 			line3: '電話しても待ち時間はありません。',
 		},
 	},
@@ -1031,10 +1026,8 @@ export const JA = {
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {
-			TOP:
-				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
-			MIDDLE:
-				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
+			TOP: 'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
+			MIDDLE: 'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
@@ -1043,8 +1036,7 @@ export const JA = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: "Bored inside? Don't be.",
-		DESC:
-			'We have found a way to head out from home and see the world from your couch.',
+		DESC: 'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
 	},
 	CITY_DROPDOWN: {

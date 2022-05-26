@@ -126,13 +126,8 @@ class BookButtonCardElements extends React.Component {
 	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
 
 	render() {
-		const {
-			product,
-			cookies,
-			user,
-			host,
-			scrollToVariantSection,
-		} = this.props;
+		const { product, cookies, user, host, scrollToVariantSection } =
+			this.props;
 		const { isCalendarOpen } = this.state;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;

@@ -640,12 +640,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	getDateTime = () => {
-		const {
-			booking,
-			pricing,
-			isDigitalExperienceProduct,
-			isCombo,
-		} = this.props;
+		const { booking, pricing, isDigitalExperienceProduct, isCombo } =
+			this.props;
 		if (isCombo) return '';
 		const constructedDateTimeData = getConstructedDateTimeData(
 			booking,
@@ -1375,12 +1371,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
-		const {
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			instantCheckout,
-		} = booking;
+		const { selectedDate, selectedTime, selectedTourId, instantCheckout } =
+			booking;
 		const getTourInformation = inventoryMapByDateTime?.[selectedDate]?.[
 			selectedTime
 		]
@@ -1548,9 +1540,8 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-		product,
-	);
+	const isDigitalExperienceProduct =
+		isDigitalExperienceProductfromProductUtils(product);
 	const breakup = getBreakup(state, id);
 	const user = getUser(state);
 	const priceProfile = getPriceProfile(pricing, booking);

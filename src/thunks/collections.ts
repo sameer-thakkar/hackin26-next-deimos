@@ -39,172 +39,180 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
 
-export const fetchCollectionsInfoById = ({
-	id,
-	params,
-	lang,
-	limit = NEXT_NEW_PRODUCTS_PAGINATION,
-}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
-	const currencyCode = getCurrentCurrency(getState());
-	const currencyParam = getApiCurrencyParameter(currencyCode);
-	const langParam = getApiLanguageParameter(lang);
-	const limitParam = `&limit=${limit}`;
-	const unavailableTours = '&include-unavailable=true';
-	const sectionCarousel = `&include-carousel-sections=1`;
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}`;
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-	dispatch(requestCollectionById(Number(id)));
-	dispatch(incrementAPICount());
+export const fetchCollectionsInfoById =
+	({
+		id,
+		params,
+		lang,
+		limit = NEXT_NEW_PRODUCTS_PAGINATION,
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const limitParam = `&limit=${limit}`;
+		const unavailableTours = '&include-unavailable=true';
+		const sectionCarousel = `&include-carousel-sections=1`;
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+		dispatch(requestCollectionById(Number(id)));
+		dispatch(incrementAPICount());
 
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(decrementAPICount());
-			const {
-				collection,
-				sections,
-				city: { cityCode },
-			} = json;
-			const { id } = collection;
-			const collectionSections = Object.assign([], sections);
-			delete json.sections;
-			let collectionSectionProductMap = {};
-			let carouselSection = [];
-			collectionSections.forEach(section => {
-				const { name, type, tourGroups: pageData, title } = section;
-				const { items, nextUrl } = pageData;
-				if (type === COLLECTION_PAGE_SECTIONS.COLLECTION) {
-					dispatch(
-						receiveProductList({
-							cityCode,
-							params,
-							response: { pageData },
-							nextPage: nextUrl !== null,
-							url,
-						}),
-					);
-				} else {
-					dispatch(receiveProducts({ productCards: items }));
-				}
-				const tourGroupIds = items.map(({ id }) => id);
-				if (type === COLLECTION_PAGE_SECTIONS.CAROUSAL) {
-					carouselSection.push({
-						name,
-						type,
-						tourGroupIds,
-						title,
-					});
-				} else {
-					collectionSectionProductMap[type] = {
-						name,
-						type,
-						tourGroupIds,
-						title,
-					};
-				}
-			});
-			collectionSectionProductMap[
-				COLLECTION_PAGE_SECTIONS.CAROUSAL
-			] = carouselSection;
-			json.collection.collectionSectionProductMap = collectionSectionProductMap;
-			dispatch(receiveCollectionById(Number(id), collection, url));
-		})
-		.catch(err => {
-			dispatch(decrementAPICount());
-			dispatch(
-				receiveCollectionById(
-					Number(id),
-					{
-						apiError: {
-							statusCode: err.status,
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				const {
+					collection,
+					sections,
+					city: { cityCode },
+				} = json;
+				const { id } = collection;
+				const collectionSections = Object.assign([], sections);
+				delete json.sections;
+				let collectionSectionProductMap = {};
+				let carouselSection = [];
+				collectionSections.forEach(section => {
+					const { name, type, tourGroups: pageData, title } = section;
+					const { items, nextUrl } = pageData;
+					if (type === COLLECTION_PAGE_SECTIONS.COLLECTION) {
+						dispatch(
+							receiveProductList({
+								cityCode,
+								params,
+								response: { pageData },
+								nextPage: nextUrl !== null,
+								url,
+							}),
+						);
+					} else {
+						dispatch(receiveProducts({ productCards: items }));
+					}
+					const tourGroupIds = items.map(({ id }) => id);
+					if (type === COLLECTION_PAGE_SECTIONS.CAROUSAL) {
+						carouselSection.push({
+							name,
+							type,
+							tourGroupIds,
+							title,
+						});
+					} else {
+						collectionSectionProductMap[type] = {
+							name,
+							type,
+							tourGroupIds,
+							title,
+						};
+					}
+				});
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL] =
+					carouselSection;
+				json.collection.collectionSectionProductMap =
+					collectionSectionProductMap;
+				dispatch(receiveCollectionById(Number(id), collection, url));
+			})
+			.catch(err => {
+				dispatch(decrementAPICount());
+				dispatch(
+					receiveCollectionById(
+						Number(id),
+						{
+							apiError: {
+								statusCode: err.status,
+							},
 						},
-					},
-					url,
-				),
-			);
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+						url,
+					),
+				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
 
 /*
 This API can be used to fetch collections using city, 
 categoryId (city param is optional in this case), 
 and subCategoryId (city param is optional in this case)
 */
-export const fetchCollections = ({
-	cityCode = GLOBAL_CITY_CODE,
-	lang = 'en',
-	limit = 20,
-	includeChildCollection = false,
-	categoryId = null,
-	subCategoryId = null,
-}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
-	const cityCodeParam =
-		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
-	const currentCurrencyCode = getCurrentCurrency(getState());
-	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
-	const langParam = getApiLanguageParameter(lang);
-	const limitParam = `&limit=${limit}`;
-	const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
-	const subCategoryParam = subCategoryId
-		? `&subCategoryId=${subCategoryId}`
-		: '';
-	const childCollectionParam = includeChildCollection
-		? `&include-child-collections=1`
-		: '';
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}`;
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+export const fetchCollections =
+	({
+		cityCode = GLOBAL_CITY_CODE,
+		lang = 'en',
+		limit = 20,
+		includeChildCollection = false,
+		categoryId = null,
+		subCategoryId = null,
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const cityCodeParam =
+			cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
+		const currentCurrencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const limitParam = `&limit=${limit}`;
+		const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
+		const subCategoryParam = subCategoryId
+			? `&subCategoryId=${subCategoryId}`
+			: '';
+		const childCollectionParam = includeChildCollection
+			? `&include-child-collections=1`
+			: '';
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${childCollectionParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
-	if (categoryId) {
-		dispatch(requestCollectionByCategoryId(cityCode, categoryId));
-	} else if (subCategoryId) {
-		dispatch(requestCollectionBySubcategoryId(cityCode, subCategoryId));
-	} else {
-		dispatch(requestCollectionByCityCode(cityCode));
-	}
+		if (categoryId) {
+			dispatch(requestCollectionByCategoryId(cityCode, categoryId));
+		} else if (subCategoryId) {
+			dispatch(requestCollectionBySubcategoryId(cityCode, subCategoryId));
+		} else {
+			dispatch(requestCollectionByCityCode(cityCode));
+		}
 
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			const {
-				pageData: { items: collections },
-			} = json;
-			const collectionIds = collections.map(({ id }) => id);
-			collections.forEach(collection => {
-				const { id } = collection;
-				dispatch(receiveCollectionCardById(id, collection));
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				const {
+					pageData: { items: collections },
+				} = json;
+				const collectionIds = collections.map(({ id }) => id);
+				collections.forEach(collection => {
+					const { id } = collection;
+					dispatch(receiveCollectionCardById(id, collection));
+				});
+				if (categoryId) {
+					dispatch(
+						receiveCollectionByCategoryId(
+							cityCode,
+							categoryId,
+							collectionIds,
+						),
+					);
+				} else if (subCategoryId) {
+					dispatch(
+						receiveCollectionBySubcategoryId(
+							cityCode,
+							subCategoryId,
+							collectionIds,
+						),
+					);
+				} else {
+					dispatch(
+						receiveCollectionByCityCode(
+							cityCode,
+							collectionIds,
+							url,
+						),
+					);
+				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
 			});
-			if (categoryId) {
-				dispatch(
-					receiveCollectionByCategoryId(
-						cityCode,
-						categoryId,
-						collectionIds,
-					),
-				);
-			} else if (subCategoryId) {
-				dispatch(
-					receiveCollectionBySubcategoryId(
-						cityCode,
-						subCategoryId,
-						collectionIds,
-					),
-				);
-			} else {
-				dispatch(
-					receiveCollectionByCityCode(cityCode, collectionIds, url),
-				);
-			}
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+	};

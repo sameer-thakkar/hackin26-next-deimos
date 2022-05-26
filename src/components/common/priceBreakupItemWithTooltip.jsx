@@ -113,10 +113,11 @@ const PriceBreakupItemTooltip = ({
 					? 'cursor-pointer'
 					: ' cursor-pointer';
 		} else if (isCursorPointer) {
-			window.document.body.className = window.document.body.className.replace(
-				/(?:\scursor-pointer|cursor-pointer\s|^cursor-pointer)/,
-				'',
-			);
+			window.document.body.className =
+				window.document.body.className.replace(
+					/(?:\scursor-pointer|cursor-pointer\s|^cursor-pointer)/,
+					'',
+				);
 		}
 	};
 

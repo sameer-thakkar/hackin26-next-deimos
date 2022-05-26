@@ -55,12 +55,8 @@ class ReviewsPageElements extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const {
-			id,
-			onMountDispatch,
-			onUrlChange,
-			currentCityCode,
-		} = this.props;
+		const { id, onMountDispatch, onUrlChange, currentCityCode } =
+			this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, PRODUCT_BOOKING_STAGE.CONTENT, currentCityCode);
 			onUrlChange({ id });
@@ -170,10 +166,11 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 			const { city, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code, cookies }));
 			const langPrefix = lang ? `/${lang.toLowerCase()}` : '';
-			const computedUrl = `${langPrefix}${sanitizedUrl}${location.search}`.replace(
-				'/tour/',
-				'/reviews/',
-			);
+			const computedUrl =
+				`${langPrefix}${sanitizedUrl}${location.search}`.replace(
+					'/tour/',
+					'/reviews/',
+				);
 			if (computedUrl === url) {
 				return Promise.resolve();
 			}

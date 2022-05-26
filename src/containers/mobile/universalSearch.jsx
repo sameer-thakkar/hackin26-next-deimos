@@ -495,7 +495,7 @@ class UniversalSearchElements extends Component {
 						{title}
 					</ResultSectionHeading>
 				</Conditional>
-				<ResultsItem>
+				<ResultsItem className='TC_results_item'>
 					{resultsData &&
 						resultsData.map((result, index) => {
 							if (index >= numberOfResults) return;
@@ -531,7 +531,8 @@ class UniversalSearchElements extends Component {
 										lang ? lang.toUpperCase() : 'EN'
 									];
 								if (searchType === 'city') {
-									recentSearchCityAndCountryName = recentSearchCountryName;
+									recentSearchCityAndCountryName =
+										recentSearchCountryName;
 								} else {
 									recentSearchCityAndCountryName = `${recentSearchDisplayName}, ${recentSearchCountryName}`;
 								}

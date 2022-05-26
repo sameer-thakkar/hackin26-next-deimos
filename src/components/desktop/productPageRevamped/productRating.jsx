@@ -69,6 +69,7 @@ const ProductRating = ({
 		<RatingWrapper
 			onClick={onRatingClick}
 			hasReviewsSection={reviewsCount > 0}
+			className={'TC_product_rating'}
 		>
 			<StarIcon />
 			<RatingValue>{avgRating.toFixed(1)}</RatingValue>

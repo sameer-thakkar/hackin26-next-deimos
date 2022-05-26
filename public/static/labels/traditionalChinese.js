@@ -312,8 +312,7 @@ export const ZH_HANT = {
 	CP_RECEIVE_CASHBACK: '您將收到{0}現金返還',
 	CP_CASHBACK_DESCRIPTION: {
 		line1: '該體驗提供現金返還獎勵',
-		line2:
-			'返還的現金將以積分形式自動充值進您的Headout帳號,並可以在未來預定時使用。',
+		line2: '返還的現金將以積分形式自動充值進您的Headout帳號,並可以在未來預定時使用。',
 		line3: '您必須登入獲得積分。',
 	},
 	CP_BILLABLE: {
@@ -564,8 +563,7 @@ export const ZH_HANT = {
 		},
 		INVITE_SECTION: {
 			TITLE: '分享並邀請您的朋友！!',
-			TEXT:
-				'邀請好友加入Headout，您的好友將直接獲得$10積分，好友首次預訂後您將獲取$10積分。',
+			TEXT: '邀請好友加入Headout，您的好友將直接獲得$10積分，好友首次預訂後您將獲取$10積分。',
 			INVITE_FRIENDS: '邀請朋友',
 		},
 		HELP_SECTION: {
@@ -576,8 +574,7 @@ export const ZH_HANT = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: '總積分',
-				NOTE:
-					'您的積分為零。開始在Headout上購買體驗並獲得積分。非常簡單。',
+				NOTE: '您的積分為零。開始在Headout上購買體驗並獲得積分。非常簡單。',
 			},
 			INFO: {
 				TITLE: '如何使用Headout積分？',

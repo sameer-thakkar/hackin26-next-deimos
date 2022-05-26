@@ -26,7 +26,7 @@ class Modal extends React.Component {
 		this.toggleBodyOverflow(this.props.open);
 	}
 
-	componentWillReceiveProps(nextProps) {
+	UNSAFE_componentWillReceiveProps(nextProps) {
 		this.toggleBodyOverflow(nextProps.open);
 	}
 
@@ -46,10 +46,11 @@ class Modal extends React.Component {
 					? 'overflow-hidden'
 					: ' overflow-hidden';
 		} else if (!isOpen) {
-			window.document.body.className = window.document.body.className.replace(
-				/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
-				'',
-			);
+			window.document.body.className =
+				window.document.body.className.replace(
+					/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
+					'',
+				);
 		}
 	};
 

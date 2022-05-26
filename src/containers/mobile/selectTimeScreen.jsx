@@ -162,12 +162,8 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const {
-		selectedDate,
-		selectedTime,
-		selectedTourId,
-		selectedVariantId,
-	} = booking;
+	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
+		booking;
 
 	const timeSlots =
 		pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)];

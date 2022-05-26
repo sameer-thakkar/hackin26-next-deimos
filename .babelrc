@@ -3,13 +3,6 @@
 	"plugins": [
 		"babel-plugin-styled-components",
 		[
-			"extensible-destructuring",
-			{
-				"mode": "optout",
-				"impl": "immutable"
-			}
-		],
-		[
 			"react-native-web",
 			{
 				"commonjs": true

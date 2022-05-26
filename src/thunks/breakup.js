@@ -21,107 +21,108 @@ import {
 } from 'Utils/stateUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 
-export const fetchBreakup = ({
-	id,
-	booking,
-	pricing,
-	applyingPromo = true,
-}) => (dispatch, getState) => {
-	const promoCode = booking?.promoObject?.promoCode;
-	const { selectedVariantId } = booking;
-	const isCombo = isComboVariant(pricing, selectedVariantId);
-	const timestamp = new Date().getTime();
-	dispatch(fetchingBreakup({ id, promoCode, timestamp }));
-	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-		getState(),
-	);
-	const originalTimezone = getCurrentCityTimeZone(getState());
-	const finalBooking = isDigitalExperienceCity
-		? updateBookingDateTimezone({
-				booking,
-				targetTimezone: originalTimezone,
-		  })
-		: booking;
-	const finalPricing = isDigitalExperienceCity
-		? getOriginalPricingObject(getState(), id)
-		: pricing;
-	const getRequestObj = isCombo ? getComboBreakupRequest : getBreakupRequest;
-	const breakupRequest = getRequestObj({
-		booking: finalBooking,
-		pricing: finalPricing,
-		applyingPromo,
-	});
+export const fetchBreakup =
+	({ id, booking, pricing, applyingPromo = true }) =>
+	(dispatch, getState) => {
+		const promoCode = booking?.promoObject?.promoCode;
+		const { selectedVariantId } = booking;
+		const isCombo = isComboVariant(pricing, selectedVariantId);
+		const timestamp = new Date().getTime();
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
+		const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
+			getState(),
+		);
+		const originalTimezone = getCurrentCityTimeZone(getState());
+		const finalBooking = isDigitalExperienceCity
+			? updateBookingDateTimezone({
+					booking,
+					targetTimezone: originalTimezone,
+			  })
+			: booking;
+		const finalPricing = isDigitalExperienceCity
+			? getOriginalPricingObject(getState(), id)
+			: pricing;
+		const getRequestObj = isCombo
+			? getComboBreakupRequest
+			: getBreakupRequest;
+		const breakupRequest = getRequestObj({
+			booking: finalBooking,
+			pricing: finalPricing,
+			applyingPromo,
+		});
 
-	if (!breakupRequest) return Promise.reject('Breakup Object Incomplete');
+		if (!breakupRequest) return Promise.reject('Breakup Object Incomplete');
 
-	const request = getPostRequest(breakupRequest);
-	dispatch(incrementAPICount());
+		const request = getPostRequest(breakupRequest);
+		dispatch(incrementAPICount());
 
-	return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(decrementAPICount());
-			dispatch(
-				fetchedBreakup({
-					id,
-					couponCode: promoCode,
-					json,
-					selectedVariantId,
-					timestamp,
-				}),
-			);
-		})
-		.catch(err => {
-			if (err.code === 'CAL-0120') {
+		return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
 				dispatch(
-					setThunkErrorByCategory(
-						THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-						THUNK_ERROR_CODES.INVENTORY_EXPIRED,
-					),
+					fetchedBreakup({
+						id,
+						couponCode: promoCode,
+						json,
+						selectedVariantId,
+						timestamp,
+					}),
 				);
-			}
-			log(err);
-			notify.showNetworkError(err);
-			dispatch(decrementAPICount());
+			})
+			.catch(err => {
+				if (err.code === 'CAL-0120') {
+					dispatch(
+						setThunkErrorByCategory(
+							THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+							THUNK_ERROR_CODES.INVENTORY_EXPIRED,
+						),
+					);
+				}
+				log(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
+
+export const fetchSeatmapBreakup =
+	({ id, booking, pricing }) =>
+	dispatch => {
+		const promoCode = booking?.promoObject?.promoCode;
+		const timestamp = new Date().getTime();
+
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
+		const { selectedVariantId } = booking;
+		const bookingDetails = getSeatmapBookingDetails({
+			booking,
+			pricing,
+			applyingPromo: true,
 		});
-};
+		const request = getPostRequest(bookingDetails);
 
-export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
-	const promoCode = booking?.promoObject?.promoCode;
-	const timestamp = new Date().getTime();
-
-	dispatch(fetchingBreakup({ id, promoCode, timestamp }));
-	const { selectedVariantId } = booking;
-	const bookingDetails = getSeatmapBookingDetails({
-		booking,
-		pricing,
-		applyingPromo: true,
-	});
-	const request = getPostRequest(bookingDetails);
-
-	dispatch(incrementAPICount());
-	const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
-	return fetch(url, request)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(decrementAPICount());
-			dispatch(
-				fetchedBreakup({
-					id,
-					couponCode: promoCode,
-					json,
-					selectedVariantId,
-					timestamp,
-				}),
-			);
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			log(err);
-			dispatch(decrementAPICount());
-			notify.showNetworkError(err);
-		});
-};
+		dispatch(incrementAPICount());
+		const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
+		return fetch(url, request)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				dispatch(
+					fetchedBreakup({
+						id,
+						couponCode: promoCode,
+						json,
+						selectedVariantId,
+						timestamp,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				log(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
 
 /* Mock API call to get the paxSelectionGuide for combos (mweb).
 This function doesn't handle the case if experience is a `Dex`, in case 
@@ -133,7 +134,7 @@ export const fetchDummyBreakup = ({
 	applyingPromo = true,
 }) => {
 	let comboSelections = {};
-	const tourIds = [...pricing?.tourIds];
+	const tourIds = [...(pricing?.tourIds ?? [])];
 
 	/* creating empty maps, flexible time and default date to ensure `breakupRequest`
 	  object isn't null */

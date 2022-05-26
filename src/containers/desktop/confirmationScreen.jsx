@@ -263,14 +263,8 @@ class ConfirmationPage extends React.Component {
 	}
 
 	onBookingStoreHydration = () => {
-		const {
-			product,
-			booking,
-			pricing,
-			params,
-			location,
-			setBookingStage,
-		} = this.props;
+		const { product, booking, pricing, params, location, setBookingStage } =
+			this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
 		setBookingFlowVariablesInDataLayer(
@@ -333,13 +327,8 @@ class ConfirmationPage extends React.Component {
 	);
 
 	sendAnalyticsEvents = () => {
-		const {
-			booking,
-			product,
-			pricing,
-			orderStatusConfirmation,
-			location,
-		} = this.props;
+		const { booking, product, pricing, orderStatusConfirmation, location } =
+			this.props;
 		const { fetchedOrderStatus } = this.state;
 		const {
 			bookingResponse: {
@@ -350,9 +339,8 @@ class ConfirmationPage extends React.Component {
 			},
 		} = booking;
 		const { storeHasData } = this.state;
-		const shouldTrackConversion = getConversionTrackingParameterFromUrl(
-			location,
-		);
+		const shouldTrackConversion =
+			getConversionTrackingParameterFromUrl(location);
 		const orderStatus = getStatusText(
 			orderStatusConfirmation,
 			bookingStatus,
@@ -430,9 +418,8 @@ class ConfirmationPage extends React.Component {
 			confirmedTicketInfo,
 		} = product;
 		const { bookingLoadedFromApi } = this.state;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {

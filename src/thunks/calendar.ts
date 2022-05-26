@@ -10,43 +10,38 @@ import {
 } from 'Actions/calendar';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-export const fetchCalendarInventories = ({
-	id,
-	fromDate = '',
-	toDate = '',
-	currency,
-	req,
-	tourId,
-}) => (dispatch, getState) => {
-	const currentCurrency = getCurrentCurrency(getState()) || currency;
-	const currentCurrencyParam = getApiCurrencyParameter(currentCurrency);
-	const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
-	const toDateParam = toDate ? `&to-date=${toDate}` : '';
-	const tourIdParam = tourId ? `&tourId=${tourId}` : '';
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v7/tour-groups/${id}/calendar?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}`;
+export const fetchCalendarInventories =
+	({ id, fromDate = '', toDate = '', currency, req, tourId }) =>
+	(dispatch, getState) => {
+		const currentCurrency = getCurrentCurrency(getState()) || currency;
+		const currentCurrencyParam = getApiCurrencyParameter(currentCurrency);
+		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
+		const toDateParam = toDate ? `&to-date=${toDate}` : '';
+		const tourIdParam = tourId ? `&tourId=${tourId}` : '';
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v7/tour-groups/${id}/calendar?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}`;
 
-	dispatch(requestCalendarInventories({ id, tourId }));
+		dispatch(requestCalendarInventories({ id, tourId }));
 
-	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
-	return fetch(url, options)
-		.then(response => response.json())
-		.then(inventoryJson =>
-			dispatch(
-				receiveCalendarInventories({
-					id,
-					tourId,
-					payload: {
-						...inventoryJson,
-					},
-				}),
-			),
-		)
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(inventoryJson =>
+				dispatch(
+					receiveCalendarInventories({
+						id,
+						tourId,
+						payload: {
+							...inventoryJson,
+						},
+					}),
+				),
+			)
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};

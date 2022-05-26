@@ -52,12 +52,8 @@ class LanguageSelectorElements extends React.PureComponent {
 	};
 
 	getAllLanguages() {
-		const {
-			languageMap,
-			paramLang,
-			languageCode,
-			supportedLanguages,
-		} = this.props;
+		const { languageMap, paramLang, languageCode, supportedLanguages } =
+			this.props;
 		const maskedRouteChange = url => Router.push(url);
 
 		return languageMap.map(language => {

@@ -44,10 +44,8 @@ const DatePickerBigElements = ({
 
 	const getAllDates = () => {
 		let allDates = [];
-		const {
-			fromDate: fromDateAsString,
-			toDate: toDateAsString,
-		} = inventoryData;
+		const { fromDate: fromDateAsString, toDate: toDateAsString } =
+			inventoryData;
 		// get All Dates from month
 		const firstDayOfMonthInventory = getDesiredFullMonthDate(
 			fromDateAsString,
@@ -248,8 +246,8 @@ const DatePickerBigElements = ({
 				[ANALYTICS_PROPERTIES.TGID]: product.id,
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-				[ANALYTICS_PROPERTIES.MONTHS_SHOWN]: Object.keys(monthDateMap)
-					.length,
+				[ANALYTICS_PROPERTIES.MONTHS_SHOWN]:
+					Object.keys(monthDateMap).length,
 			});
 			setTrackVisibility(true);
 		}

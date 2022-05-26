@@ -42,30 +42,26 @@ const renderLess = () => {
 
 		const itemLessEntryPoint = `${basePath}/${lessDirectory}/${item.less}`;
 
-		less.render(
-			fs.readFileSync(itemLessEntryPoint).toString(),
-			{
-				filename: itemLessEntryPoint,
-			},
-			function (e, output) {
-				postcss(postCssPlugins)
-					.process(output.css, { from: undefined })
-					.then(result => {
-						fs.writeFileSync(itemCssMinFileTmpPath, result.css);
+		less.render(fs.readFileSync(itemLessEntryPoint).toString(), {
+			filename: itemLessEntryPoint,
+		}).then(function (output) {
+			postcss(postCssPlugins)
+				.process(output.css, { from: undefined })
+				.then(result => {
+					fs.writeFileSync(itemCssMinFileTmpPath, result.css);
 
-						const { size } = fs.statSync(itemCssMinFileTmpPath);
+					const { size } = fs.statSync(itemCssMinFileTmpPath);
 
-						fs.writeFileSync(itemCssMinFilePath, result.css);
-						console.log(
-							consoleBright,
-							`\n${size / 1000}KB`,
-							`- Written ${cssDirectory}/${itemCssMinFileName}`,
-						);
+					fs.writeFileSync(itemCssMinFilePath, result.css);
+					console.log(
+						consoleBright,
+						`\n${size / 1000}KB`,
+						`- Written ${cssDirectory}/${itemCssMinFileName}`,
+					);
 
-						fs.unlinkSync(itemCssMinFileTmpPath);
-					});
-			},
-		);
+					fs.unlinkSync(itemCssMinFileTmpPath);
+				});
+		});
 	});
 };
 

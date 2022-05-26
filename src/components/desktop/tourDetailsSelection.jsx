@@ -104,9 +104,8 @@ const TourDetailsSelection = ({
 		tourId,
 	);
 	const selectionState = getTourSelectionState(booking, tourId);
-	const showLoader = !inventoryMapByTourDate?.[tourId]?.[
-		selectionState?.selectedTourDate
-	];
+	const showLoader =
+		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
 	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
 
 	return (

@@ -34,7 +34,9 @@ const enhanceWithClickOutside = function enhanceWithClickOutside(
 				(!domNode ||
 					(this.isTypeFunction(domNode.contains) &&
 						!domNode.contains(e.target))) &&
-				this.isTypeFunction(this.__wrappedComponent.handleClickOutside) &&
+				this.isTypeFunction(
+					this.__wrappedComponent.handleClickOutside,
+				) &&
 				isWrappedComponentVisible
 			) {
 				this.__wrappedComponent.handleClickOutside(e);
@@ -47,6 +49,7 @@ const enhanceWithClickOutside = function enhanceWithClickOutside(
 					{...this.props}
 					ref={c => {
 						this.__wrappedComponent = c;
+						// eslint-disable-next-line react/no-find-dom-node
 						this.__domNode = findDOMNode(c);
 					}}
 				/>

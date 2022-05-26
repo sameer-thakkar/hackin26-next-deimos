@@ -160,7 +160,7 @@ class SvgTourScreen extends React.Component {
 		if (tours.length > 1 || inventoriesForDate.length > 1) {
 			return;
 		}
-		const { tourId, startTime: time } = inventoriesForDate?.[0];
+		const { tourId, startTime: time } = inventoriesForDate?.[0] ?? {};
 		this.onSlotChange({ time, tourId }, true);
 	};
 

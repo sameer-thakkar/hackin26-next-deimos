@@ -887,8 +887,7 @@ class BookingCardCheckout extends React.Component {
 					<ContainerItem>
 						<Image
 							src={getImgixUrl({
-								url:
-									'https://cdn-s3.headout.com/assets/gif/money.gif',
+								url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 							})}
 							width={3}
 							height={3}

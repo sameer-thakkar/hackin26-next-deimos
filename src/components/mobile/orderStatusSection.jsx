@@ -3,11 +3,15 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { ORDER_STATUS_TYPES } from 'Constants/constants';
-import EmbedSVG from '../common/embedSVG';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { TickIconSvg, WaitIconSvg } from 'Assets/svg/orderStatusSection';
+import {
+	CrossIconSvg,
+	MailIconSvg,
+	TickIconSvg,
+	WaitIconSvg,
+} from 'Assets/svg/orderStatusSection';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
@@ -57,13 +61,11 @@ const OrderPopupStatus = styled.div`
 
 const OrderStatusSection = ({ orderStatusText, className, email }) => {
 	const getEmail = () => email || ' . . . ';
-
-	const confirmationPageSvg = require('Static/svg/order-status-section.svg');
 	let statusText;
 	let subStatusText;
 	let statusSectionClass;
 	let processSectionClass;
-	let svgId;
+	let OrderStatusIconSvg;
 	let bookingProcessStatus;
 	let isCancelled = false;
 	let paymentStatusClass = 'status-section green';
@@ -82,7 +84,7 @@ const OrderStatusSection = ({ orderStatusText, className, email }) => {
 			);
 			statusSectionClass = 'status-section green';
 			processSectionClass = 'status-section green';
-			svgId = 'mail-icon';
+			OrderStatusIconSvg = MailIconSvg;
 			bookingProcessStatus =
 				strings.BPOC_STATUS.COMPLETED.bookingProcessStatus;
 			break;
@@ -92,7 +94,7 @@ const OrderStatusSection = ({ orderStatusText, className, email }) => {
 			statusSectionClass = 'status-section red';
 			processSectionClass = 'status-section yellow';
 			bookingProcessStatus = 'Refunded';
-			svgId = 'cross-icon';
+			OrderStatusIconSvg = CrossIconSvg;
 			isCancelled = true;
 			break;
 		case ORDER_STATUS_TYPES.UNCAPTURED:
@@ -106,7 +108,7 @@ const OrderStatusSection = ({ orderStatusText, className, email }) => {
 			);
 			statusSectionClass = 'status-section gray';
 			processSectionClass = 'status-section gray';
-			svgId = 'mail-icon';
+			OrderStatusIconSvg = MailIconSvg;
 			bookingProcessStatus =
 				strings.BPOC_STATUS.PENDING.bookingProcessStatus;
 			break;
@@ -118,7 +120,7 @@ const OrderStatusSection = ({ orderStatusText, className, email }) => {
 			);
 			statusSectionClass = 'status-section gray';
 			processSectionClass = 'status-section yellow';
-			svgId = 'mail-icon';
+			OrderStatusIconSvg = MailIconSvg;
 			bookingProcessStatus =
 				strings.BPOC_STATUS.PENDING.bookingProcessStatus;
 	}
@@ -155,7 +157,7 @@ const OrderStatusSection = ({ orderStatusText, className, email }) => {
 				</div>
 			) : null}
 			<div className={statusSectionClass}>
-				<EmbedSVG path={confirmationPageSvg} symbolID={svgId} />
+				<OrderStatusIconSvg />
 				<div>
 					<span className='status-text'>{statusText}</span>
 					<LSpan className='status-desc'>{subStatusText}</LSpan>

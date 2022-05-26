@@ -210,7 +210,7 @@ const FiltersSection = props => {
 
 	const getStartDate = () => {
 		if (!metaData) return new Date();
-		const { fromDate } = metaData?.unFilteredMetaData;
+		const { fromDate } = metaData?.unFilteredMetaData || {};
 		return localDateToJsDate(fromDate);
 	};
 

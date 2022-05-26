@@ -125,12 +125,8 @@ const MustDoThingsCollectionCard = ({
 }) => {
 	const router = useRouter();
 	const isDesktop = PlatformUtils.isDesktop();
-	const {
-		cardImageUrl,
-		heroImageUrl,
-		displayName,
-		urlSlugs,
-	} = collectionInfo;
+	const { cardImageUrl, heroImageUrl, displayName, urlSlugs } =
+		collectionInfo;
 	const collectionUrlHref = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,

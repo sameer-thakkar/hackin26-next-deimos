@@ -296,7 +296,7 @@ class TimeSelectorElement extends React.PureComponent {
 
 	state = { isDropdownOpen: false };
 
-	componentDidUpdate(prevProps) {
+	UNSAFE_componentWillUpdate(prevProps) {
 		const { booking, pricing } = this.props;
 		const { selectedDate } = booking ?? {};
 		const { booking: prevBooking, pricing: prevPricing } = prevProps;
