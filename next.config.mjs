@@ -21,7 +21,11 @@ const workboxOpts = {
 	clientsClaim: true,
 	swDest: '../public/service-worker.js',
 	importScripts: ['https://ssl.widgets.webengage.com/js/service-worker.js'],
-	exclude: [/.*src\/css\/generated/],
+	exclude: [
+		/.*src\/css\/generated/,
+		/\.map$/,
+		/.*manifest.*\.js(?:on)?$/,
+	],
 	runtimeCaching: [
 		{
 			urlPattern:
