@@ -256,6 +256,7 @@ const SelectScreen = ({
 			currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
+			id,
 		});
 	}, []);
 
@@ -311,7 +312,7 @@ const SelectScreen = ({
 	}, [selectedDate]);
 
 	React.useEffect(() => {
-		if (!pricing || !product) return; // pageLoader condition.
+		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
 		setPageLoaded(true);
 
 		if (!pageLoadTracked)

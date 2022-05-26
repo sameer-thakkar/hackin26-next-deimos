@@ -31,6 +31,7 @@ import { getFirstLastName } from './stringUtils';
 import { read, remove, write } from './localStorageUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
@@ -90,6 +91,35 @@ export const trackButtonClick = ({ buttonText, intent }) => {
 		eventName: 'ButtonClicked',
 		'Button Text': buttonText,
 		Intent: intent,
+	});
+};
+
+export const trackCheckoutFieldAdded = ({ fieldName, fieldValue }) => {
+	if (!fieldValue?.trim()?.length) return;
+	trackEvent({
+		eventName: 'Checkout Customer Field Added',
+		[ANALYTICS_PROPERTIES.FIELD_NAME]: fieldName,
+		[ANALYTICS_PROPERTIES.FIELD_VALUE]: fieldValue,
+	});
+};
+
+export const trackCheckoutDropdownClicked = ({
+	fieldName,
+	dropdownType,
+	...properties
+}) => {
+	trackEvent({
+		eventName: `${dropdownType} Dropdown Clicked`,
+		...(fieldName && { [ANALYTICS_PROPERTIES.FIELD_NAME]: fieldName }),
+		...properties,
+	});
+};
+
+export const trackPaymentFieldAdded = ({ fieldName, paymentType }) => {
+	trackEvent({
+		eventName: 'Payment Field Added',
+		[ANALYTICS_PROPERTIES.FIELD_NAME]: fieldName,
+		[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: paymentType,
 	});
 };
 
@@ -425,12 +455,22 @@ export const setCustomDimensions = values => {
 		host,
 		path,
 		currentCity,
+		countryDisplayName,
 		currentLanguage = 'en',
 		currencyCode,
 		pageId,
 		lastVisitedCollectionId,
 		lastVisitedCollectionName,
 		experiment,
+		tgid,
+		experienceName,
+		collectionId,
+		collectionName,
+		categoryId,
+		categoryName,
+		subCategoryId,
+		subCategoryName,
+		flowType,
 	} = values;
 	const dimensionsMap = {
 		[CUSTOM_DIMENSIONS_KEYS.PLATFORM_NAME]: platform,
@@ -445,6 +485,16 @@ export const setCustomDimensions = values => {
 		[CUSTOM_DIMENSIONS_KEYS.DOMAIN]: host,
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_URL]: `${host}${path}`,
 		[CUSTOM_DIMENSIONS_KEYS.EXPERIMENT]: experiment,
+		[CUSTOM_DIMENSIONS_KEYS.FLOW_TYPE]: flowType,
+		[CUSTOM_DIMENSIONS_KEYS.TGID]: Number(tgid) ?? null,
+		[CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_NAME]: experienceName,
+		[CUSTOM_DIMENSIONS_KEYS.COUNTRY]: countryDisplayName,
+		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID]: collectionId,
+		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME]: collectionName,
+		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID]: categoryId,
+		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME]: categoryName,
+		[CUSTOM_DIMENSIONS_KEYS.SUB_CATEGORY_ID]: subCategoryId,
+		[CUSTOM_DIMENSIONS_KEYS.SUB_CATEGORY_NAME]: subCategoryName,
 	};
 	Object.keys(dimensionsMap)
 		.filter(k => dimensionsMap[k])

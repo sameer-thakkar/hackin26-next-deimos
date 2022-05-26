@@ -344,7 +344,7 @@ export const validateBookingData = ({
 	return { isValid, error };
 };
 
-export const checkIfUserFieldsUpdated = ({ booking, prevBooking, isCombo }) => {
+export const getUpdatedUserFieldCount = ({ booking, prevBooking, isCombo }) => {
 	let userFields, prevUserFields;
 	if (isCombo) {
 		userFields = getCommonTourUserFields(booking);
@@ -360,8 +360,18 @@ export const checkIfUserFieldsUpdated = ({ booking, prevBooking, isCombo }) => {
 			user.filter(
 				(field, fieldIndex) =>
 					field.value !==
-					jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value,
+						jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value &&
+					field.required,
 			).length,
 	).length;
-	return updatedUserCount > 0;
+	const updatedOptionalFieldsCount = jsUserFields.filter(
+		(user, userIndex) =>
+			user.filter(
+				(field, fieldIndex) =>
+					field.value !==
+						jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value &&
+					!field.required,
+			).length,
+	).length;
+	return { updatedUserCount, updatedOptionalFieldsCount };
 };

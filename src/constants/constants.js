@@ -33,6 +33,12 @@ export const TOUR_TYPE = {
 	ONE_TIME: 'ONE_TIME',
 };
 
+export const DROPDOWN_TYPES = {
+	CUSTOMER_FIELD: 'Customer Field',
+	PAYMENT_OPTIONS: 'Payment Options',
+	PAYMENT_FIELD: 'Payment Field',
+};
+
 export const STORE_ENTITY_TYPE = {
 	CITIES_LIST: 'CITIES_LIST',
 	CURRENT_CITY_CODE: 'CURRENT_CITY_CODE',
@@ -776,6 +782,7 @@ export const MICROAUTH_STATUS = {
 export const MWEB_DRAWER_TYPES = {
 	PAX_DRAWER: 'Pax Drawer',
 	TIME_DRAWER: 'Time Drawer',
+	SEATS_DRAWER: 'Selected Seats Drawer',
 };
 
 export const MICROAUTH_SOURCE = {
@@ -926,6 +933,13 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 	NO_OF_TOUS: 'No of Tours',
 	ITINERARY_ID: 'Itinerary ID',
+	COUNTRY: 'Country',
+	TGID: 'Tour Group ID',
+	EXPERIENCE_NAME: 'Experience Name',
+	CATEGORY_ID: 'Category ID',
+	CATEGORY_NAME: 'Category Name',
+	SUB_CATEGORY_ID: 'Sub-Category ID',
+	SUB_CATEGORY_NAME: 'Sub-Category Name',
 };
 
 export const PERSONA = {

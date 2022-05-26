@@ -1,9 +1,12 @@
 export const ANALYTICS_PROPERTIES = {
 	TGID: 'Tour Group ID',
+	TID: 'Tour ID',
+	VID: 'Variant ID',
 	FLOW_TYPE: 'Flow Type',
 	MB_NAME: 'MB Name',
 	MONTHS_SHOWN: 'Months Shown',
 	MONTH: 'Month',
+	EXPERIENCE_TIME: 'Experience Time',
 	RANKING: 'Ranking',
 	SEAT: {
 		NUMBER: 'Seat Number',
@@ -13,6 +16,17 @@ export const ANALYTICS_PROPERTIES = {
 		PRICE: 'Seat Price',
 		ARRAY: 'Seat Array',
 	},
+	PAYMENT_TYPE: 'Payment Type',
+	NO_OF_PAYMENT_OPTIONS: 'Number Of Payment Options',
+	FIELD_NAME: 'Field Name',
+	FIELD_VALUE: 'Field Value',
+	DISCOUNT: 'Discount',
+	TRIGGERED_BY: 'Triggered By',
+	IS_GROUP: 'Is Group',
+	PAX_TYPE: 'Pax Type',
+	PAX_COUNT: 'Pax Count',
+	NO_OF_TOURS: 'No of Tours',
+	LEAD_TIME_DAYS: 'Lead Time Days',
 };
 
 export const ANALYTICS_EVENTS = {

@@ -43,6 +43,7 @@ import {
 	readTourDateSelection,
 	readTourTimeSelection,
 } from 'Utils/localStorageUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const TourTimeDropdownWrapper = styled.div`
 	.single-time-single-tour-wrapper {
@@ -443,18 +444,21 @@ class TourTimeList extends React.Component {
 		trackEvent({
 			eventName: 'Experience Time Selected',
 			'Experience Time': time,
-			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.length,
-			'Tour Group ID': id,
-			'Tour ID': tourId,
-			Discount: discount,
-			'Flow Type': getAnalyticsFlowType(pricing),
-			'Triggered By': defaultSelection ? 'Automatic' : 'User',
-			'Lead Time Days': computeDaysTillExperienceWithTime({
-				experienceDate: selectedTourDate,
-				experienceTime: time,
-				timeZone,
-			}),
+			[ANALYTICS_PROPERTIES.RANKING]: tourIds.indexOf(Number(tourId)) + 1,
+			[ANALYTICS_PROPERTIES.NO_OF_TOURS]: tourIds?.length,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.TID]: tourId,
+			[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: defaultSelection
+				? 'Automatic'
+				: 'User',
+			[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]:
+				computeDaysTillExperienceWithTime({
+					experienceDate: selectedTourDate,
+					experienceTime: time,
+					timeZone,
+				}),
 		});
 	};
 
@@ -485,11 +489,13 @@ class TourTimeList extends React.Component {
 		this.setState({ isDropdownOpen: true });
 
 		const { pricing, id, tourId } = this.props;
+		const { tourIds } = pricing;
 		trackEvent({
 			eventName: 'Experience Time Dropdown Clicked',
-			'Tour Group ID': Number(id),
-			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.TGID]: Number(id),
+			[ANALYTICS_PROPERTIES.TID]: tourId,
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.RANKING]: tourIds.indexOf(Number(tourId)) + 1,
 		});
 	};
 

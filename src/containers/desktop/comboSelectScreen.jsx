@@ -5,7 +5,13 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
@@ -30,11 +36,7 @@ import { strings } from 'Constants/strings';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
 import { notify } from 'Components/common/notify';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import {
-	trackBookingFlowCTAClick,
-	trackPageLoaded,
-	trackPageView,
-} from 'Utils/analytics';
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoutes,
@@ -92,7 +94,13 @@ const TotalPayable = styled.div`
 	margin-bottom: 4.8rem;
 `;
 
-const ComboSelectScreen = ({ pricing, product, booking, router }) => {
+const ComboSelectScreen = ({
+	pricing,
+	product,
+	booking,
+	router,
+	domainConfig,
+}) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const { couponCode } = router.query;
 
@@ -103,13 +111,6 @@ const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
-	}, []);
-
-	React.useEffect(() => {
-		trackPageView({
-			pageType: PAGE_TYPE.SELECT,
-			flowType: ANALYTICS_FLOW_TYPE.COMBO,
-		});
 	}, []);
 
 	React.useEffect(() => {
@@ -135,12 +136,17 @@ const ComboSelectScreen = ({ pricing, product, booking, router }) => {
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
 		triggerSelectPageEvents({
 			flowType,
 			finalPrice,
 			currencyCode,
 			toursCount,
+			id,
+			hasCurrencyParam: router.query?.currencyCode,
+			mbName,
 		});
 	}, [pricing, product]);
 
@@ -310,6 +316,7 @@ const mapStateToProps = (state, ownProps) => ({
 	product: getProduct(state, ownProps.router.query.id),
 	booking: getBooking(state, ownProps.router.query.id),
 	host: getHost(state),
+	domainConfig: getDomainConfig(state),
 });
 
 const ComboSelectPage = withRouter(connect(mapStateToProps)(ComboSelectScreen));

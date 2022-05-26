@@ -29,6 +29,7 @@ import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackPaymentFieldAdded } from 'Utils/analytics';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
@@ -59,6 +60,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
+		trackPaymentFieldAdded({
+			fieldName: 'Card Holder Name',
+			paymentType: 'CARD',
+		});
+
 		this.cardHolderError =
 			cardHolderName?.length < 1
 				? strings.CPUD_ENTER_CREDIT_CARD_EROR
@@ -77,6 +83,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
+		trackPaymentFieldAdded({
+			fieldName: 'Card Number',
+			paymentType: 'CARD',
+		});
+
 		this.cardError = !isValidCardNo(cardNumber)
 			? strings.CPUD_ENTER_VALID_CARD
 			: null;
@@ -92,6 +103,10 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			this.forceUpdate();
 			return;
 		}
+		trackPaymentFieldAdded({
+			fieldName: 'CVV',
+			paymentType: 'CARD',
+		});
 		this.cardCVVError = cvv?.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
@@ -113,6 +128,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			this.forceUpdate();
 			return;
 		}
+
+		trackPaymentFieldAdded({
+			fieldName: 'Expiry',
+			paymentType: 'CARD',
+		});
 
 		// Valid Current Year
 		if (

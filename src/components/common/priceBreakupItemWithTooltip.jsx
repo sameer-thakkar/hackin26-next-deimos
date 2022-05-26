@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import enhanceWithClickOutside from 'react-click-outside';
 import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from './toolTip';
 import Conditional from './conditional';
@@ -157,6 +156,4 @@ const PriceBreakupItemTooltip = ({
 	);
 };
 
-const BreakupItemTooltip = enhanceWithClickOutside(PriceBreakupItemTooltip);
-
-export default BreakupItemTooltip;
+export default PriceBreakupItemTooltip;

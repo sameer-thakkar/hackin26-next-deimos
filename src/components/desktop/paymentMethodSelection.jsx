@@ -10,9 +10,14 @@ import { strings } from 'Constants/strings';
 import SelectionDropdown from 'Components/common/selectionDropdown';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
-import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
+import { DROPDOWN_TYPES, PAYMENT_METHOD_ICONS } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import {
+	trackCheckoutDropdownClicked,
+	trackPaymentFieldAdded,
+} from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -21,7 +26,6 @@ const PaymentMethodSelection = ({
 	setFieldValue,
 	customFieldValues,
 	forceValidate,
-	sendPaymentOptionSelectionEvent,
 	trackPaymentDetailsAdded,
 }) => {
 	const customFields = paymentMethodsInfo.find(
@@ -49,6 +53,10 @@ const PaymentMethodSelection = ({
 	if (customFields?.length > 0) {
 		customFieldsSection = customFields?.map(({ label, id, options }) => {
 			const onFieldValueChange = value => {
+				trackPaymentFieldAdded({
+					fieldName: label,
+					paymentType: selectedPaymentMethod,
+				});
 				setFieldValue(selectedPaymentMethod, id, value);
 			};
 			const selectedFieldValue =
@@ -73,7 +81,14 @@ const PaymentMethodSelection = ({
 							onChange={onFieldValueChange}
 							options={options}
 							forceValidate={forceValidate}
-							onDropdownOpen={sendPaymentOptionSelectionEvent}
+							onDropdownOpen={() => {
+								trackCheckoutDropdownClicked({
+									dropdownType: DROPDOWN_TYPES.PAYMENT_FIELD,
+									[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
+										paymentMethodsInfo?.length,
+									[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+								});
+							}}
 						/>
 					</ContainerItem>
 				</Container>
@@ -104,9 +119,13 @@ const PaymentMethodSelection = ({
 						onChange={onChange}
 						options={getPaymentOptions(paymentMethodsInfo)}
 						forceValidate={forceValidate}
-						sendPaymentOptionSelectionEvent={
-							sendPaymentOptionSelectionEvent
-						}
+						onDropdownOpen={() => {
+							trackCheckoutDropdownClicked({
+								dropdownType: DROPDOWN_TYPES.PAYMENT_OPTIONS,
+								[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
+									paymentMethodsInfo?.length,
+							});
+						}}
 					/>
 				</ContainerItem>
 				<ContainerItem width='1/2' tailwind='pl-1.5 ml-1 items-center'>

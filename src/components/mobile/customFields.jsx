@@ -18,11 +18,14 @@ import {
 	getCommonTourUserFields,
 	getGiftCreditsUserField,
 	getGiftCreditsUserFieldIndexes,
+	getNameFromUserFields,
+	getPhoneNumberFromUserFields,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
 } from 'Utils/bookingUtils';
 import {
+	DROPDOWN_TYPES,
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
@@ -36,7 +39,12 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
-import { identifyGuestUser, identifyUser } from 'Utils/analytics';
+import {
+	identifyGuestUser,
+	identifyUser,
+	trackCheckoutDropdownClicked,
+	trackCheckoutFieldAdded,
+} from 'Utils/analytics';
 import {
 	showUserDetailsSubtextElement,
 	showUserFieldsPlaceholder,
@@ -110,12 +118,18 @@ class CustomFields extends React.Component {
 		const prevEmail = getUserEmailFromUserFields({
 			userFields: prevUserFields,
 		});
+		const phone = getPhoneNumberFromUserFields({ userFields });
+		const prevPhone = getPhoneNumberFromUserFields({
+			userFields: prevUserFields,
+		});
+		const name = getNameFromUserFields({ userFields });
+		const prevName = getNameFromUserFields({ userFields: prevUserFields });
 		if (user) {
 			this.autofillFields(this.props);
 		} else if (email && email !== prevEmail) {
 			identifyGuestUser({ email });
 		}
-		if (userFields !== prevUserFields) {
+		if (phone !== prevPhone || email !== prevEmail || name !== prevName) {
 			identifyGuestUser({ userFields });
 		}
 	}
@@ -458,6 +472,14 @@ class CustomFields extends React.Component {
 		};
 
 		const blurHandler = inputValue => {
+			trackCheckoutFieldAdded({
+				fieldName: displayNameLabel,
+				fieldValue:
+					name !== FIELD_NAME.PHONE
+						? inputValue
+						: inputValue?.phoneNumber,
+			});
+
 			if (name !== FIELD_NAME.PHONE) {
 				this.handleBlur({
 					index,
@@ -479,6 +501,13 @@ class CustomFields extends React.Component {
 					countryCode: countryDialCode,
 				});
 			}
+		};
+
+		const trackDropdownClick = () => {
+			trackCheckoutDropdownClicked({
+				fieldName: displayNameLabel,
+				dropdownType: DROPDOWN_TYPES.CUSTOMER_FIELD,
+			});
 		};
 
 		const showErrorMessage = checkErrorMessage(value);
@@ -568,6 +597,10 @@ class CustomFields extends React.Component {
 
 			const dropDownChangeHandler = optionObject => {
 				const selectedValue = optionObject.value;
+				trackCheckoutFieldAdded({
+					fieldName: displayNameLabel,
+					fieldValue: selectedValue,
+				});
 				this.handleBlur({
 					index,
 					customerIndex,
@@ -583,6 +616,7 @@ class CustomFields extends React.Component {
 						subtitle={subText}
 						id={customID}
 						error={showErrorMessage}
+						onClick={trackDropdownClick}
 					>
 						<Dropdown
 							className={showErrorMessage ? 'input-error' : ''}

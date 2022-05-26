@@ -20,10 +20,13 @@ import { getPaxSelectionGuideMap } from 'Utils/breakupUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
 	COMBO_SUBSTEP,
+	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
+import { trackPageLoaded } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -44,6 +47,8 @@ const ComboSelectScreen = ({
 	startingStep,
 	startingSubstep,
 }) => {
+
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
 	const [currentSubstep, jumpToSubstep] = React.useState(
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
@@ -55,6 +60,17 @@ const ComboSelectScreen = ({
 	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
+
+	useEffect(() => {
+		if (!pricing || !product || !booking) return; // pageLoader condition.
+		if (!pageLoadTracked) {
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+			setPageLoaded(true);
+		}
+	}, [pageLoadTracked, pricing, product, booking]);
 
 	useEffect(() => {
 		if (!pricing || !product) return;

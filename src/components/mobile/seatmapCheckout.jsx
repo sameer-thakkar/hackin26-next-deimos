@@ -151,7 +151,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const cartValue = getRetailPriceInUSD(breakup);
 		if (userFieldsValidity.isValid) {
 			trackEvent({
-				eventName: 'Checkout Customer Details Added',
+				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,

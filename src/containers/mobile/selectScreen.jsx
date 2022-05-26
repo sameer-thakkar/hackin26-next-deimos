@@ -7,6 +7,7 @@ import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import {
 	getBooking,
+	getDomainConfig,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
@@ -35,6 +36,7 @@ import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
@@ -114,11 +116,13 @@ class SelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { pricing, product, router } = this.props;
+		const { pricing, product, router, domainConfig } = this.props;
 		const { couponCode } = router.query;
 		if (couponCode) this.setState({ showPromoBanner: true });
-		const { listingPrice } = product;
+		const { listingPrice, id } = product;
 		if (!listingPrice) return;
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
 		const { tours } = pricing;
 		const toursCount = tours?.length;
@@ -131,12 +135,14 @@ class SelectScreen extends React.Component {
 			currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
+			id,
+			mbName,
 		});
 	}
 
 	componentDidUpdate() {
-		const { selectedTourId, pricing } = this.props;
-		if (!pricing) return;
+		const { selectedTourId, pricing, isPriceFetchInProgress } = this.props;
+		if (!pricing || isPriceFetchInProgress) return;
 		const { inventoryStructure } = pricing;
 		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
 			this.setDefaultTour();
@@ -262,6 +268,7 @@ class SelectScreen extends React.Component {
 						show={!!selectedTourId}
 						nextRoute={nextRoute}
 						nextUrl={nextUrl}
+						drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -402,6 +409,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedVariantId,
 		selectedTime,
 		isPriceFetchInProgress,
+		domainConfig: getDomainConfig(state),
 	};
 };
 

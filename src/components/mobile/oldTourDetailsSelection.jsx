@@ -265,7 +265,7 @@ const TourDetailsSelection = ({
 					behavior: 'smooth',
 				});
 				trackBookingFlowCTAClick({
-					label: EN.PROCEED_TO_PAYMENT,
+					label: EN.NEXT,
 					tgid: id,
 					drawerType: TOUR_SELECTION_MODAL.PAX,
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,

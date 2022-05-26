@@ -167,10 +167,10 @@ const Calendar = ({
 		if (selectedDateAsString === fullDateAsString) {
 			closeCalendar();
 		} else if (priceTag) {
+			sendDateSelectedEvent(date, type, isFaded, isMinPrice);
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
 			} else {
-				sendDateSelectedEvent(date, type, isFaded, isMinPrice);
 				changeBookingDate({ id, date });
 
 				// clears the tour selection on date change

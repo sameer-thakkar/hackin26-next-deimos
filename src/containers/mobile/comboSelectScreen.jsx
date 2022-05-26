@@ -3,7 +3,13 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/mobile/tourDetailsSelection';
 import {
@@ -85,7 +91,13 @@ const SummaryHeading = styled.div`
 	padding: 0 2.4rem;
 `;
 
-const ComboSelectScreen = ({ pricing, product, booking }) => {
+const ComboSelectScreen = ({
+	pricing,
+	product,
+	booking,
+	router,
+	domainConfig,
+}) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 
 	useEffect(() => {
@@ -102,24 +114,29 @@ const ComboSelectScreen = ({ pricing, product, booking }) => {
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
 		triggerSelectPageEvents({
 			flowType: ANALYTICS_FLOW_TYPE.COMBO,
 			finalPrice,
 			currencyCode,
 			toursCount,
+			id,
+			hasCurrencyParam: router?.query?.currencyCode,
+			mbName,
 		});
 	}, [pricing, product]);
 
 	useEffect(() => {
 		if (!pricing || !product || !booking) return; // pageLoader condition.
-		setPageLoaded(true);
-
-		if (!pageLoadTracked)
+		if (!pageLoadTracked) {
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
 				'Flow Type': getAnalyticsFlowType(pricing),
 			});
+			setPageLoaded(true);
+		}
 	}, [pageLoadTracked, pricing, product, booking]);
 
 	const [hasValidSelections, toggleSelectionValidity] = React.useState(false);
@@ -251,6 +268,7 @@ const mapStateToProps = (state, ownProps) => ({
 	product: getProduct(state, ownProps.router.query.id),
 	booking: getBooking(state, ownProps.router.query.id),
 	host: getHost(state),
+	domainConfig: getDomainConfig(state),
 });
 
 const ComboSelectPage = withRouter(connect(mapStateToProps)(ComboSelectScreen));

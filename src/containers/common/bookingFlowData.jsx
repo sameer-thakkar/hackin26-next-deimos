@@ -195,11 +195,13 @@ class BookingFlowData extends React.Component {
 			});
 			trackEvent({
 				eventName: 'Experience Time Selected',
-				'Tour Group ID': Number(id),
-				'Flow Type': flowType,
-				'Experience Time': time,
-				Discount: discount,
-				'Triggered By': isDefaultTime ? 'Automatic' : 'User',
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+				[ANALYTICS_PROPERTIES.EXPERIENCE_TIME]: time,
+				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isDefaultTime
+					? 'Automatic'
+					: 'User',
 				leadingDays: computeDaysTillExperienceWithTime({
 					experienceDate: date,
 					experienceTime: time,
@@ -212,15 +214,21 @@ class BookingFlowData extends React.Component {
 			(tourId && tourId !== prevTourId) ||
 			(variantId && variantId !== prevVariantId)
 		) {
+			const discount = getSelectedInventoryDiscount({
+				pricing,
+				tourId,
+				date,
+			});
 			trackEvent({
 				eventName: 'Experience Tour Selected',
-				'Tour Group ID': Number(id),
-				'Flow Type': flowType,
-				'Tour ID': Number(tourId),
-				'Variant ID': Number(variantId),
-				'Triggered By':
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
+				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
 					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
 				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
 			});
 		}
 		if (
@@ -235,11 +243,11 @@ class BookingFlowData extends React.Component {
 			if (!updatePaxCount) return;
 			trackEvent({
 				eventName: 'Experience Pax Updated',
-				'Tour Group ID': Number(id),
-				'Flow Type': flowType,
-				'Is Group': !!groupSize,
-				'Pax Type': updatedPaxType,
-				'Pax Count': updatePaxCount,
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+				[ANALYTICS_PROPERTIES.IS_GROUP]: !!groupSize,
+				[ANALYTICS_PROPERTIES.PAX_TYPE]: updatedPaxType,
+				[ANALYTICS_PROPERTIES.PAX_COUNT]: updatePaxCount,
 			});
 		}
 	};

@@ -28,6 +28,7 @@ import {
 } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackPaymentFieldAdded } from 'Utils/analytics';
 
 const PaddingContainer = styled.div`
 	height: 4rem;
@@ -62,6 +63,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			return;
 		}
 
+		trackPaymentFieldAdded({
+			fieldName: 'Card Holder Name',
+			paymentType: 'CARD',
+		});
+
 		this.cardHolderError =
 			cardHolderName.length < 1
 				? strings.CPUD_ENTER_CREDIT_CARD_EROR
@@ -80,6 +86,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			return;
 		}
 
+		trackPaymentFieldAdded({
+			fieldName: 'Card Number',
+			paymentType: 'CARD',
+		});
+
 		this.cardError = !isValidCardNo(cardNumber)
 			? strings.CPUD_ENTER_VALID_CARD
 			: null;
@@ -95,6 +106,12 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			this.forceUpdate();
 			return;
 		}
+
+		trackPaymentFieldAdded({
+			fieldName: 'CVV',
+			paymentType: 'CARD',
+		});
+
 		this.cardCVVError = cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
@@ -113,6 +130,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			this.forceUpdate();
 			return;
 		}
+
+		trackPaymentFieldAdded({
+			fieldName: 'Expiry',
+			paymentType: 'CARD',
+		});
 
 		// Valid Current Year
 		if (

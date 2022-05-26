@@ -10,7 +10,7 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import {
-	checkIfUserFieldsUpdated,
+	getUpdatedUserFieldCount,
 	validateBookingData,
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
@@ -142,8 +142,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			checkoutStarted,
 			paymentMethod,
 		} = this.state;
-		const { booking: prevBooking, paymentCard: prevPaymentCard } =
-			prevProps;
+		const { paymentMethod: prevPaymentMethod } = prevState;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+			customPaymentFieldValues: prevCustomPaymentFieldValues,
+		} = prevProps;
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -212,18 +216,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		);
 		const { id } = booking;
 		const cartValue = getRetailPriceInUSD(breakup);
-		const didUserFieldsUpdate = checkIfUserFieldsUpdated({
+		const { updatedUserCount } = getUpdatedUserFieldCount({
 			booking,
 			prevBooking,
 			isCombo: this.isCombo,
 		});
-		if (userFieldsValidity.isValid && didUserFieldsUpdate) {
+		if (userFieldsValidity.isValid && updatedUserCount > 0) {
 			const { name, email, phone } = getPrimaryUserTraitsFromBooking({
 				booking,
 				isCombo: this.isCombo,
 			});
 			trackEvent({
-				eventName: 'Checkout Customer Details Added',
+				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
@@ -234,7 +238,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				'User Phone': phone,
 			});
 		}
-		const didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
+		let didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
 		if (paymentMethod === PAYMENT_METHOD.CARD) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
@@ -243,6 +247,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			const customFields = paymentMethodsInfo.find(
 				({ paymentMethod: method }) => method === paymentMethod,
 			)?.customFields;
+			didPaymentDetailsUpdate =
+				paymentMethod !== prevPaymentMethod ||
+				prevCustomPaymentFieldValues !== customPaymentFieldValues;
 			paymentDetailsValidity = !(
 				customFields?.length > 0 &&
 				customFields.some(

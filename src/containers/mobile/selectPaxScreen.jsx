@@ -20,6 +20,7 @@ import {
 	getBooking,
 	getBreakup,
 	getDiscountedFutureModalStatus,
+	getDomainConfig,
 	getGroupSize,
 	getHost,
 	getPricing,
@@ -60,6 +61,7 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import { getPaxSelectionGuide } from 'Utils/breakupUtils';
 import { RightArrowSvg } from 'Assets/svg/product';
 import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PaxSelectionWrapper = styled.div`
 	${CorePersonSelection} {
@@ -149,10 +151,20 @@ class selectPaxScreen extends React.PureComponent {
 			onPaxSelectionClose,
 			selectedDate,
 			booking: { instantCheckout },
+			pricing,
+			mbName,
 		} = this.props;
 		if (instantCheckout) {
 			Router.back();
 		}
+		trackMwebDrawer({
+			isOpen: false,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: Number(id),
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
 		onPaxSelectionClose(id);
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		bookingFlowReplace({
@@ -163,17 +175,6 @@ class selectPaxScreen extends React.PureComponent {
 			couponCode,
 		});
 	};
-
-	componentWillUnmount() {
-		const { id, pricing } = this.props;
-
-		trackMwebDrawer({
-			isOpen: false,
-			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			flowType: getAnalyticsFlowType(pricing),
-			tgid: id,
-		});
-	}
 
 	sendAnalyticsEvent = () => {
 		const { id, booking, inventoryStructure, pricing } = this.props;
@@ -336,6 +337,7 @@ const mapStateToProps = (state, ownProps) => {
 	const host = getHost(state);
 	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
 	const breakup = getBreakup(state, id);
+	const { name } = getDomainConfig(state) ?? {};
 	return {
 		id,
 		params: ownProps.router.query,
@@ -361,6 +363,7 @@ const mapStateToProps = (state, ownProps) => {
 		isSingleTourDiscountedFuture,
 		discountedFutureModalStatus,
 		breakup,
+		mbName: name,
 	};
 };
 

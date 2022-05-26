@@ -16,6 +16,7 @@ import { setTourPeople } from 'Actions/booking';
 import TourGroupSelection from 'Components/common/groupSelection';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const TourPeopleSection = ({
 	id,
@@ -63,36 +64,23 @@ const TourPeopleSection = ({
 		groups: finalProfileGroups,
 	} = priceProfile;
 
-	const trackTourPeopleChange = ({
-		tourIds,
-		tourId,
-		id,
-		profileType,
-		selectionMap,
-	}) => {
+	const trackOnPersonChange = ({ paxType, paxCount }) => {
+		const { tourIds } = pricing;
+
 		trackEvent({
 			eventName: 'Experience Pax Updated',
-			profileType,
-			selectionMap: selectionMap,
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
-			'No of Tours': tourIds?.length,
-			'Tour Group ID': id,
-			'Tour ID': tourId,
-			'Flow Type': getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.NO_OF_TOURS]: tourIds?.length,
+			[ANALYTICS_PROPERTIES.TGID]: Number(id),
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+			[ANALYTICS_PROPERTIES.IS_GROUP]: null, // comob's currently dont have groups
+			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxType,
+			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
 		});
 	};
 
 	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		const onPersonSelectionChange = (selectionMap, changeQuery) => {
-			const { tourIds } = pricing;
-			if (changeQuery)
-				trackTourPeopleChange({
-					tourId,
-					tourIds,
-					id,
-					profileType: priceProfileType,
-					selectionMap,
-				});
 			changeTourPeople(
 				{
 					id,
@@ -113,6 +101,7 @@ const TourPeopleSection = ({
 				inventory={inventory}
 				pricing={pricing}
 				onPersonSelectionChange={onPersonSelectionChange}
+				trackOnPersonChange={trackOnPersonChange}
 			/>
 		);
 	}

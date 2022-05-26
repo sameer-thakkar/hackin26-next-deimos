@@ -31,7 +31,7 @@ import {
 	isOnRequest,
 } from 'Utils/bookingUtils';
 import {
-	checkIfUserFieldsUpdated,
+	getUpdatedUserFieldCount,
 	validateBookingData,
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
@@ -195,7 +195,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		});
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate(prevProps, prevState) {
 		const {
 			booking,
 			onFetchBreakup,
@@ -206,8 +206,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
-		const { booking: prevBooking, paymentCard: prevPaymentCard } =
-			prevProps;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+			customPaymentFieldValues: prevCustomPaymentFieldValues,
+		} = prevProps;
+		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
@@ -247,19 +251,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			this.isCombo,
 		);
 
-		const didUserFieldsUpdate = checkIfUserFieldsUpdated({
+		const { updatedUserCount } = getUpdatedUserFieldCount({
 			booking,
 			prevBooking,
 			isCombo: this.isCombo,
 		});
 		const cartValue = getRetailPriceInUSD(breakup);
-		if (userFieldsValidity.isValid && didUserFieldsUpdate) {
+		if (userFieldsValidity.isValid && updatedUserCount > 0) {
 			const { name, email, phone } = getPrimaryUserTraitsFromBooking({
 				booking,
 				isCombo: this.isCombo,
 			});
 			trackEvent({
-				eventName: 'Checkout Customer Details Added',
+				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
@@ -270,12 +274,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				'User Phone': phone,
 			});
 		}
-		const didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
+		let didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
 		if (paymentMethod === PAYMENT_METHOD.CARD) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
+			didPaymentDetailsUpdate =
+				paymentMethod !== prevPaymentMethod ||
+				prevCustomPaymentFieldValues !== customPaymentFieldValues;
 			const customFields = paymentMethodsInfo.find(
 				({ paymentMethod: method }) => method === paymentMethod,
 			)?.customFields;
@@ -662,9 +669,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							forceValidate={forceValidate}
 							trackPaymentDetailsAdded={
 								this.debouncedTrackPaymentDetailsAdded
-							}
-							sendPaymentOptionSelectionEvent={
-								this.sendPaymentOptionSelectionEvent
 							}
 						/>
 					</Conditional>

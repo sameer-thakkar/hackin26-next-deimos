@@ -275,6 +275,7 @@ class SvgSelectPaxScreen extends React.Component {
 					nextUrl={nextUrl}
 					replaceUrl={true}
 					instantCheckout={instantCheckout}
+					drawerType={MWEB_DRAWER_TYPES.SEATS_DRAWER}
 				/>
 			</SVGSelectPaxScreenContainer>
 		);

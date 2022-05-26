@@ -101,6 +101,7 @@ const BottomBarElements = ({
 	instantCheckout,
 	deactivateNextButton,
 	domainConfig,
+	drawerType,
 }) => {
 	const onClick = () => {
 		if (error) {
@@ -119,7 +120,7 @@ const BottomBarElements = ({
 			tgid: id,
 			flowType,
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-			drawerType: 'Selected Seats Drawer',
+			drawerType,
 		});
 	};
 

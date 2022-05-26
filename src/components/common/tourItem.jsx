@@ -6,7 +6,7 @@ import htmlParser from 'react-markdown/plugins/html-parser';
 import { connect } from 'react-redux';
 import TourSchedule from 'Components/desktop/tourSchedule';
 import Conditional from 'Components/common/conditional';
-import { isFlexiStart } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
@@ -17,12 +17,16 @@ import ReactMarkdown from 'react-markdown';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import {
+	getPricing,
 	getSelectedVariantId,
+	getTourOrdering,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import useWindowSize from 'Hooks/useWindowSize';
+import useOnScreen from 'Hooks/useOnScreen';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const TourItemWrapper = styled.div`
 	padding: 1.6rem;
@@ -187,6 +191,8 @@ const TourItemElements = ({
 	hasOtherPrices,
 	scheduleInventory,
 	hasNextAvailableInventory,
+	pricing,
+	tourOrdering,
 }) => {
 	const { variantInfo, variantName: name } = tour;
 	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
@@ -200,6 +206,9 @@ const TourItemElements = ({
 	const isTourSelectable = PlatformUtils.isDesktop();
 	const showClosestAvailable =
 		!isAvailable && closestAvailable?.closestAvailableDate;
+	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+
+	const isOnScreen = useOnScreen({ ref: tourItemRef });
 
 	React.useEffect(() => {
 		// this effect sets the content height across all cards, to make
@@ -221,6 +230,21 @@ const TourItemElements = ({
 			);
 		tourItemRef?.current?.classList?.remove('default-auto-height');
 	}, [contentRef, windowWidth, selectedDate]);
+
+	React.useEffect(() => {
+		if (!isVisibilityTracked && isOnScreen) {
+			trackEvent({
+				eventName: 'Tour Card Visible',
+				[ANALYTICS_PROPERTIES.TID]: tourId,
+				[ANALYTICS_PROPERTIES.VID]: variantId,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.RANKING]:
+					tourOrdering?.indexOf(tourId) + 1,
+			});
+			setTrackVisibility(true);
+		}
+	}, [isOnScreen]);
 
 	const onTourSelect = () => {
 		if (isAvailable) {
@@ -362,9 +386,14 @@ const mapStateToProps = (state, ownProps) => {
 	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
 	const isDigitalExperienceCity =
 		isDigitalExperienceCityfromStateUtils(state);
+	const pricing = getPricing(state, ownProps.id);
+	const tourOrdering = getTourOrdering(state, ownProps.id);
+
 	return {
 		selectedVariantId,
 		isDigitalExperienceCity,
+		pricing,
+		tourOrdering,
 	};
 };
 

@@ -29,9 +29,14 @@ import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 /* Utilities */
 import {
 	getAPIServerError,
+	getCalendarInventories,
+	getCategoryInfo,
+	getCollectionById,
 	getCurrentCurrency,
 	getCurrentPage,
 	getHost,
+	getProduct,
+	getSubCategoryInfo,
 	getUser,
 } from 'Utils/stateUtils';
 import { waitForEventWithTimeout } from 'Utils/eventUtils';
@@ -80,6 +85,7 @@ import {
 	isCriticalPath,
 	loadCSSAsynchronously,
 } from 'Utils/criticalCssUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 
 /* Constants */
 import {
@@ -340,6 +346,60 @@ class AppElements extends App {
 		);
 	}
 
+	getPageSpecificProperties = state => {
+		const { page } = state;
+		const { location } = this.props;
+		const { query } = location;
+		const { currentPage } = page ?? {};
+		const { id } = query ?? {};
+		switch (currentPage) {
+			case PAGE_TYPE.EXPERIENCE:
+			case PAGE_TYPE.CHECKOUT:
+			case PAGE_TYPE.SELECT:
+			case PAGE_TYPE.BOOKING:
+				const product = getProduct(state, id);
+				const minInventory = getCalendarInventories(state, id);
+				const flowType = minInventory
+					? getAnalyticsFlowTypeFromCalendarInv(minInventory)
+					: null;
+				const {
+					name,
+					primaryCollection,
+					primaryCategory,
+					primarySubCategory,
+				} = product ?? {};
+
+				return {
+					tgid: id,
+					experienceName: name,
+					collectionId: primaryCollection?.id,
+					collectionName: primaryCollection?.name,
+					categoryId: primaryCategory?.id,
+					categoryName: primaryCategory?.name,
+					subCategoryId: primarySubCategory?.id,
+					subCategoryName: primarySubCategory?.name,
+					flowType,
+				};
+			case PAGE_TYPE.COLLECTION:
+				return {
+					collectionId: id,
+					collectionName: getCollectionById(state, id)?.name,
+				};
+			case PAGE_TYPE.CATEGORY:
+				return {
+					categoryId: id,
+					categoryName: getCategoryInfo(state, id)?.name,
+				};
+			case PAGE_TYPE.SUB_CATEGORY:
+				return {
+					subCategoryId: id,
+					subCategoryName: getSubCategoryInfo(state, id)?.name,
+				};
+			default:
+				return null;
+		}
+	};
+
 	getCustomProperties = preLoadedState => {
 		if (preLoadedState) {
 			return {
@@ -364,10 +424,16 @@ class AppElements extends App {
 	setCustomDimension = (state = null) => {
 		const {
 			user,
-			city: { currentCityCode },
+			city: { currentCityCode, citiesMap },
 			currentPage,
 			currencyCode,
 		} = this.getCustomProperties(state);
+		const { store } = this.props;
+		const pageSepcificProperties = this.getPageSpecificProperties(
+			state ?? store.getState(),
+		);
+		const country = citiesMap[currentCityCode]?.country;
+		const { displayName: countryDisplayName } = country ?? {};
 		const {
 			location: { query, asPath },
 			host,
@@ -389,7 +455,9 @@ class AppElements extends App {
 			pageId: (query && id) || null,
 			lastVisitedCollectionId: getLastVisitedCollectionId(),
 			lastVisitedCollectionName: getLastVisitedCollectionName(),
-			currencyCode: currencyCode,
+			currencyCode,
+			countryDisplayName,
+			...pageSepcificProperties,
 		});
 	};
 

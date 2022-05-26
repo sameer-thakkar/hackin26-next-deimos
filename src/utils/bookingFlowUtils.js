@@ -522,7 +522,7 @@ export const getSchedule = (tour, inventory) => {
 	return {
 		startTime: null,
 		endTime: null,
-		duration: null,
+		duration: tour?.duration,
 	};
 };
 
@@ -1214,8 +1214,9 @@ export const getUpdatedPaxDetails = (selectionMap, prevSelectionMap) => {
 export const getSelectedInventoryDiscount = ({ pricing, date, tourId }) => {
 	const { inventoryMapByTourDate } = pricing;
 	const inventoryList = inventoryMapByTourDate?.[tourId]?.[date];
-	const { discount } =
+	const selectedInventory =
 		inventoryList?.find?.(inv => inv.tourId === tourId) ?? {};
+	const { discount } = selectedInventory?.priceProfile?.persons?.[0] ?? {};
 	return discount > 0 ? discount : null;
 };
 

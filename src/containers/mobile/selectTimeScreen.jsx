@@ -2,7 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
@@ -27,6 +32,7 @@ import {
 } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackMwebDrawer } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 class SelectTimeScreen extends React.PureComponent {
 	static propTypes = {
@@ -67,25 +73,25 @@ class SelectTimeScreen extends React.PureComponent {
 		}
 	}
 
-	componentWillUnmount() {
-		const { pricing, id } = this.props;
-
-		trackMwebDrawer({
-			isOpen: false,
-			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
-			flowType: getAnalyticsFlowType(pricing),
-			tgid: id,
-		});
-	}
-
 	onTimeListClose = () => {
 		const {
 			id,
 			params: { lang, couponCode },
 			onTimeListClose,
 			selectedDate,
+			pricing,
+			mbName,
 		} = this.props;
 		onTimeListClose(id);
+		trackMwebDrawer({
+			isOpen: false,
+			flowType: getAnalyticsFlowType(pricing),
+			tgid: Number(id),
+			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
+		});
+
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		bookingFlowReplace({
 			id,
@@ -167,6 +173,7 @@ const mapStateToProps = (state, ownProps) => {
 
 	const timeSlots =
 		pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)];
+	const { name } = getDomainConfig(state) ?? {};
 	return {
 		id,
 		params: query,
@@ -179,6 +186,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedVariantId,
 		selectedTime,
 		timeSlots,
+		mbName: name,
 	};
 };
 

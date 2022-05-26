@@ -82,6 +82,7 @@ import {
 } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { getTour } from 'Utils/pricingUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -298,7 +299,7 @@ export class ProductMainCheckout extends React.Component {
 		const { paymentMethod, userSubscribed } = this.state;
 		const flowType = getAnalyticsFlowType(pricing);
 		trackEvent({
-			eventName: 'Book Button Clicked',
+			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
 			'Tour Group ID': id,
 			'Flow Type': flowType,
@@ -309,9 +310,6 @@ export class ProductMainCheckout extends React.Component {
 
 	toggleBookButton = () => {
 		const { showBookButton } = this.state;
-		if (showBookButton) {
-			this.sendPaymentOptionSelectionEvent();
-		}
 		this.setState({ showBookButton: !showBookButton });
 	};
 
@@ -532,9 +530,6 @@ export class ProductMainCheckout extends React.Component {
 						customFieldValues={customPaymentFieldValues}
 						forceValidate={forceValidate}
 						toggleBookButton={this.toggleBookButton}
-						sendPaymentOptionSelectionEvent={
-							this.sendPaymentOptionSelectionEvent
-						}
 					/>
 				</Conditional>
 				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
@@ -595,29 +590,17 @@ export class ProductMainCheckout extends React.Component {
 		});
 	};
 
-	sendPaymentOptionSelectionEvent = () => {
-		const { booking, pricing, paymentMethodsInfo } = this.props;
-		const { id } = booking;
-		trackEvent({
-			eventName: 'Payment Options Dropdown Clicked',
-			'Tour Group ID': id,
-			'Flow Type': getAnalyticsFlowType(pricing),
-			'Number Of Payment Options': paymentMethodsInfo?.length,
-		});
-	};
-
 	sendPaymentSelectedEvent = (selectedPaymentMethod, paymentMethodsInfo) => {
 		const index = paymentMethodsInfo?.findIndex(
 			({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
 		);
-		const { booking, pricing } = this.props;
-		const { id } = booking;
+
 		trackEvent({
 			eventName: 'Payment Option Selected',
-			'Tour Group ID': id,
-			'Flow Type': getAnalyticsFlowType(pricing),
-			'Payment Option Selected': selectedPaymentMethod,
-			Rank: index + 1,
+			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
+				paymentMethodsInfo?.length,
 		});
 	};
 
