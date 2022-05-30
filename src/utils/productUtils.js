@@ -246,12 +246,12 @@ export const getSiteMapMetaData = ({
 		const imageUrl = imgObject?.url;
 		imageUrls.push(
 			`${
-				imageUrl.indexOf('https:') < 0 ? 'https:' : ''
+				!imageUrl.includes('https:') ? 'https:' : ''
 			}${imageUrl}?auto=compress&w=768&h=480&fit=min`,
 		);
 	}
 	const imageUrl = image.length
-		? `https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min`
+		? `${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min`
 		: '';
 	let metaData = null;
 	if (listingPrice) {
