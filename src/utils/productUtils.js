@@ -36,7 +36,7 @@ import {
 	getWebPathString,
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { formatImageUrl, getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllAttractionsAsPath } from './collectionsUtils';
@@ -232,7 +232,7 @@ export const getSiteMapMetaData = ({
 	const {
 		id: sku,
 		name,
-		imageUploads: image,
+		imageUploads,
 		summary: description,
 		collectionsFromRoot,
 		city,
@@ -242,17 +242,10 @@ export const getSiteMapMetaData = ({
 		shortSummary,
 	} = product;
 	const imageUrls = [];
-	for (const imgObject of image) {
+	for (const imgObject of imageUploads) {
 		const imageUrl = imgObject?.url;
-		imageUrls.push(
-			`${
-				!imageUrl.includes('https:') ? 'https:' : ''
-			}${imageUrl}?auto=compress&w=768&h=480&fit=min`,
-		);
+		imageUrls.push(formatImageUrl(imageUrl, 'auto=compress&w=768&h=480&fit=min'));
 	}
-	const imageUrl = image.length
-		? `${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min`
-		: '';
 	let metaData = null;
 	if (listingPrice) {
 		metaData = {
@@ -264,7 +257,7 @@ export const getSiteMapMetaData = ({
 				name: 'Headout',
 			},
 			name,
-			image: imageUrls,
+			image: imageUrls[0],
 			description: shortSummary,
 			sku,
 			productID: sku,
@@ -306,23 +299,21 @@ export const getSiteMapMetaData = ({
 						currentCity?.urlSlugs?.[getApiString(lang)]
 					}`,
 					name: city?.displayName,
-					image: city?.imageUrl,
+					image: formatImageUrl(city?.imageUrl),
 				},
 			},
 		].concat(
-			collectionsFromRoot.map((category, index) => {
-				return {
-					'@type': 'ListItem',
-					position: index + 2, // start from 2 here since cityName is at pos. 1
-					item: {
-						'@id': `${getBaseUrl()}${
-							category?.urlSlugs?.[getApiString(lang)]
-						}`,
-						name: category?.displayName,
-						image: `https:${category?.cardImageUrl}`,
-					},
-				};
-			}),
+			collectionsFromRoot.map((category, index) => ({
+				'@type': 'ListItem',
+				position: index + 2, // start from 2 here since cityName is at pos. 1
+				item: {
+					'@id': `${getBaseUrl()}${
+						category?.urlSlugs?.[getApiString(lang)]
+					}`,
+					name: category?.displayName,
+					image: formatImageUrl(category?.cardImageUrl),
+				},
+			})),
 		),
 	};
 	``;
@@ -335,7 +326,7 @@ export const getSiteMapMetaData = ({
 					name,
 					startDate: `${inv?.startDate}T${inv?.startTime}`,
 					location: getLocationSchema(product),
-					image: imageUrl,
+					image: imageUrls[0],
 					endDate: `${inv?.startDate}T${inv?.endTime}`,
 					description: `Book ${name} tickets for ${getHumanReadableDateTime(
 						inv,
@@ -509,19 +500,20 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 				),
 		);
 	}
-	const { imageUploads: image } = product;
-	if (image.length > 0) {
+	const { imageUploads } = product;
+	if (imageUploads.length > 0) {
+		const defaultImageUrl = formatImageUrl(imageUploads?.[0]?.url, 'auto=compress&w=768&h=480&fit=min');
 		tags = tags.concat([
-			`<meta property="twitter:image" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
-			`<meta property="og:image:url" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
-			`<meta property="og:image:secure_url" content="https:${image?.[0]?.url}?auto=compress&w=768&h=480&fit=min" />`,
+			`<meta property="twitter:image" content="${defaultImageUrl}" />`,
+			`<meta property="og:image:url" content="${defaultImageUrl}" />`,
+			`<meta property="og:image:secure_url" content="${defaultImageUrl}" />`,
 			`<meta property="og:image:type" content="${getURLSlugForEntity({
 				product,
 				isAmp,
 			})}" />`,
 			'<meta property="og:image:width" content="768" />',
 			'<meta property="og:image:height" content="480" />',
-			`<meta property="og:image:alt" content="${image?.[0]?.alt}" />`,
+			`<meta property="og:image:alt" content="${imageUploads?.[0]?.alt}" />`,
 		]);
 	}
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');

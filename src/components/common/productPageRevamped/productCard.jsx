@@ -32,6 +32,7 @@ import LSpan from '../localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
 import WishlistButton from 'Components/desktop/productPageRevamped/wishListButton';
 import PlatformUtils from 'Utils/platformUtils';
+import { formatImageUrl } from 'Utils/imageUtils';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -334,6 +335,7 @@ class ProductCardComponentElements extends React.Component {
 		const hasDescriptors =
 			!!listingPrice && isDescriptorsVariant && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
+		const prefixedImageUrl = formatImageUrl(imageUrl);
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
@@ -351,7 +353,7 @@ class ProductCardComponentElements extends React.Component {
 				<Conditional if={constructStructuralData}>
 					<meta itemProp='url' content={productUrl} />
 					<meta itemProp='name' content={name} />
-					<meta itemProp='image' content={`https:${imageUrl}`} />
+					<meta itemProp='image' content={prefixedImageUrl} />
 				</Conditional>
 				<CardContainer isAmp={amp} className='product-card'>
 					<RenderOneOf

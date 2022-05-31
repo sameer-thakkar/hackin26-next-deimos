@@ -46,6 +46,7 @@ import {
 	ProductRatingContainer,
 	PriceContainer,
 } from 'Components/common/productCardComponent';
+import { formatImageUrl } from 'Utils/imageUtils';
 const PinnedCardWrapper = styled.div`
 	display: grid;
 	background-color: ${colors.GREY['F8']};
@@ -202,6 +203,7 @@ const PinnedCardComponent = (props: Props) => {
 			productCard: productCardInfo,
 			paramLang: lang,
 		});
+	const prefixedImageUrl = formatImageUrl(imageUrl);
 	const cashback = getProductCashback(productCardInfo);
 	const descriptorsList = getDescriptorList(productCardInfo)
 		?.filter(x => x)
@@ -231,7 +233,7 @@ const PinnedCardComponent = (props: Props) => {
 		>
 			<meta itemProp='url' content={productUrl} />
 			<meta itemProp='name' content={name} />
-			<meta itemProp='image' content={`https:${imageUrl}`} />
+			<meta itemProp='image' content={prefixedImageUrl} />
 			<Conditional if={hasFreeCancellation}>
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
 			</Conditional>
