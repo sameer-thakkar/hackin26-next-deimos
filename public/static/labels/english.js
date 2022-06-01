@@ -1715,6 +1715,16 @@ export const EN = {
 	TOP_EXPERIENCES_IN_CITY: 'Top Experiences in {0}',
 	TOURIST_ATTRACTIONS: 'Tourist Attractions',
 	IMPORTANT_INFORMATION: 'Important Information',
+
+	// Growth Experiment 8 - Time urgency banner
+	TIME_URGENCY_BANNER: {
+		BANNER_TEXT: {
+			DESKTOP:
+				'Complete the booking in 15 minutes to get a discount of 5%.',
+			MOBILE: 'Complete the booking in {0} to get 5% off.',
+		},
+	},
+
 	POPULAR_THINGS_TO_DO: 'Popular Things to Do',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {

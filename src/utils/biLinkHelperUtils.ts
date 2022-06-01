@@ -49,7 +49,7 @@ export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
 		bannerInfo.enableGeoLocationDiscount;
 
 export const getBannerInfo = (location, city) => {
-	const bannerInfoRaw = location.query.bi;
+	const bannerInfoRaw = location.query?.bi;
 	const currentCity = city?.currentCityCode;
 	let bannerInfo;
 	if (bannerInfoRaw) {

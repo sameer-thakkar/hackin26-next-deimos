@@ -1750,6 +1750,16 @@ export const FR = {
 	CITY_TOURIST_ATTRACTIONS: 'Principales attractions à {0}',
 	TOP_EXPERIENCES_IN_CITY: 'Meilleures expériences à {0}',
 	TOURIST_ATTRACTIONS: 'Principales attractions',
+
+	// Growth Experiment 8 - Time urgency banner
+	TIME_URGENCY_BANNER: {
+		BANNER_TEXT: {
+			DESKTOP: `Finalisez la réservation dans les 15 minutes pour bénéficier d'une réduction de 5 %.`,
+			MOBILE:
+				'Terminez votre réservation dans {0} pour profiter d’une remise de 5 %.',
+		},
+	},
+
 	POPULAR_THINGS_TO_DO: 'Expériences les plus populaires',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {

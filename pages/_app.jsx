@@ -126,6 +126,12 @@ import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import { changePage } from 'Actions/page';
 
+const TimeUrgencyBanner = dynamic(
+	() => import('Components/common/timeUrgencyBanner'),
+	{
+		ssr: false,
+	},
+);
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -741,6 +747,14 @@ class AppElements extends App {
 				</AlgoliaSearchContextProvider>
 				<Conditional if={typeof window !== 'undefined'}>
 					<HeadoutSessionIdSetterComponent />
+				</Conditional>
+				<Conditional if={isBookingPage}>
+					<TimeUrgencyBanner
+						pageNode={this.selfRef.current}
+						setPaddingForMainContainer={
+							this.setPaddingForMainContainer
+						}
+					/>
 				</Conditional>
 				<div id='modal-root' />
 			</Provider>

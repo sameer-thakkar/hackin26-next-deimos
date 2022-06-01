@@ -839,6 +839,12 @@ export const BANNER_DISPLAY_SIZE = {
 	BOTTOM: 'BOTTOM',
 };
 
+export const BANNER_CLOSE_REASON = {
+	CTA: 'CTA',
+	TIMER: 'TIMER',
+	CLOSE_BUTTON: 'CLOSE_BUTTON',
+};
+
 export const LOGIN_OPTION = {
 	FACEBOOK: 'facebook',
 	GOOGLE: 'google',
@@ -1813,6 +1819,13 @@ export const APPLE_SIGN_IN = {
 };
 
 export const TICKETS_CATEGORY = 'Tickets';
+
+// 🚧 Remove after Growth experiment #8 concludes
+export const GROWTH_EXPERIMENT_8 = {
+	COUPON_EXPIRE_KEY: 'coupon-expire-timestamp',
+	HAS_COUPON_EXPIRED_KEY: 'gexp-coupon-invalidated',
+	COUPON_CODE: 'GIVEME5',
+};
 
 export const CLARITY_PROJECT_ID_BING = '9rreh7u7o5';
 

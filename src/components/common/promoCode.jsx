@@ -16,6 +16,8 @@ import {
 } from 'Utils/promoUtils';
 import { isAffiliate } from 'Utils/conciergeUtils';
 import { trackEvent } from 'Utils/analytics';
+import { read } from 'Utils/localStorageUtils';
+import { GROWTH_EXPERIMENT_8 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	Button,
@@ -168,6 +170,20 @@ class PromoCode extends React.Component {
 			);
 		};
 
+		/**
+		 * 	🚧 Remove after Growth experiment #8 concludes
+		 *
+		 * 	Currently there is no way to invalidate a coupon for a particular user, so we are
+		 * 	handling it on the frontend using localstorage
+		 */
+		const { COUPON_CODE, HAS_COUPON_EXPIRED_KEY, COUPON_EXPIRE_KEY } =
+			GROWTH_EXPERIMENT_8;
+		const promoCode = getPromoCode(booking);
+		const growthExperimentCouponInvalidated =
+			promoCode === COUPON_CODE &&
+			(read(HAS_COUPON_EXPIRED_KEY) === 'timer' ||
+				Date.now() > Number(read(COUPON_EXPIRE_KEY)));
+
 		if (isApplied) {
 			return (
 				<Container tailwind='mt-1'>
@@ -199,16 +215,23 @@ class PromoCode extends React.Component {
 					{couponError?.error?.message}
 				</Text>
 			);
+		} else if (growthExperimentCouponInvalidated) {
+			return (
+				<Text
+					color={colors.WARNING_RED}
+					tailwind='mt-1 w-full block'
+					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+				>
+					This coupon has expired.
+				</Text>
+			);
 		}
 		return null;
 	}
 
 	clearPromoCode = () => {
-		const {
-			booking,
-			onPromoCodeApply,
-			onPromoCodeInputChange,
-		} = this.props;
+		const { booking, onPromoCodeApply, onPromoCodeInputChange } =
+			this.props;
 		onPromoCodeInputChange('');
 		onPromoCodeApply({ id: booking?.id, booking });
 	};

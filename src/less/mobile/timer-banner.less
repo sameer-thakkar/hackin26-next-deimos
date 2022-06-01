@@ -23,11 +23,26 @@
 	&.booking-flow-banner {
 		top: 5rem;
 	}
+
+	.close-banner {
+		width: 10%;
+		height: 1em;
+		left: 1em;
+		top: 1.6em;
+		cursor: pointer;
+
+		svg {
+			width: 100%;
+			height: 100%;
+			stroke: @white;
+			stroke-width: 1px;
+		}
+	}
 }
 
 .timer-description-section {
 	display: flex;
-	width: 100%;
+	width: 90%;
 	align-items: center;
 	padding: 1em 2em;
 
@@ -138,11 +153,18 @@
 
 		&.timer-text {
 			margin-top: 0;
+			margin-left: 1em;
 			width: 70%;
 			color: @white;
 			font-size: 1.4em;
 			line-height: 1.25;
 			justify-content: flex-end;
+		}
+	}
+
+	&.inline-timer {
+		.description.timer-text {
+			width: 100%;
 		}
 	}
 }

@@ -21,6 +21,8 @@ import {
 } from 'Utils/pricingUtils';
 import { error } from 'Utils/logUtils';
 import { customMergeDeep } from 'Utils/gen';
+import { read } from 'Utils/localStorageUtils';
+import { GROWTH_EXPERIMENT_8 } from 'Constants/constants';
 import cloneDeep from 'lodash.clonedeep';
 
 export const bookings = (state = getAllBookingsFromStore(), action) => {
@@ -713,16 +715,36 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 		}
 		case ActionTypes.APPLY_PROMO_CODE: {
 			const { id } = action;
+
+			const { COUPON_CODE, HAS_COUPON_EXPIRED_KEY, COUPON_EXPIRE_KEY } =
+				GROWTH_EXPERIMENT_8;
+			const hasGExpCouponInvalidated =
+				read(HAS_COUPON_EXPIRED_KEY) === 'timer' ||
+				Date.now() > Number(read(COUPON_EXPIRE_KEY));
+
 			let booking = state?.[id];
 			if (booking) {
-				booking = {
-					...booking,
+				/**
+				 * 	🚧 Remove after Growth experiment #8 concludes
+				 *
+				 * 	Currently there is no way to invalidate a coupon for a particular user, so we are
+				 * 	handling it on the frontend using localstorage
+				 */
+				if (
+					!(
+						booking.promoObject.promoCode === COUPON_CODE &&
+						hasGExpCouponInvalidated
+					)
+				) {
+					booking = {
+						...booking,
 
-					promoObject: {
-						...booking['promoObject'],
-						shallApplyPromoCode: true,
-					},
-				};
+						promoObject: {
+							...booking['promoObject'],
+							shallApplyPromoCode: true,
+						},
+					};
+				}
 			} else {
 				throw new Error('Booking object not set');
 			}
