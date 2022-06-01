@@ -19,6 +19,13 @@ const InnerCarouselWrapper = styled.div`
 		props.isSubCategoryCarousel
 			? 'left 280ms ease-in-out'
 			: 'left 500ms ease-in-out'};
+
+	&:hover {
+		${({ showHoverAnimation, leftPosition }) =>
+			showHoverAnimation &&
+			`left: ${leftPosition} !important;
+		transition: left 300ms ease-out;`}
+	}
 `;
 
 const LateralCarousel = ({
@@ -31,11 +38,13 @@ const LateralCarousel = ({
 	elementsToShow,
 	flatArrows,
 	isCardsArrowsRequired,
+	hasEffectOnHover = false,
 }) => {
 	const target = useRef(null);
 
 	const [hidePrev, setHidePrev] = React.useState(true);
 	const [hideNext, setHideNext] = React.useState(false);
+	const [animateOnHover, setAnimateOnHover] = React.useState(true);
 
 	const getChildrenAsArray = useCallback(() => {
 		if (Array.isArray(children)) return children;
@@ -84,6 +93,9 @@ const LateralCarousel = ({
 			childWidth = getChildWidth(),
 			elWidth = element.clientWidth;
 
+		// Disable the hover animation until the user leaves the carousel
+		setAnimateOnHover(false);
+
 		if (element.style.left === '0px') setHidePrev(true);
 		else setHidePrev(false);
 
@@ -118,6 +130,17 @@ const LateralCarousel = ({
 				<InnerCarouselWrapper
 					className={innerWrapperClassName}
 					ref={target}
+					showHoverAnimation={
+						hasEffectOnHover &&
+						(hidePrev || hideNext) &&
+						animateOnHover
+					}
+					onMouseLeave={() => setAnimateOnHover(true)}
+					leftPosition={
+						hidePrev
+							? '-80px'
+							: `${parseFloat(target.current.style.left) + 80}px`
+					}
 				>
 					{children}
 				</InnerCarouselWrapper>
@@ -134,11 +157,13 @@ LateralCarousel.propTypes = {
 	elementsToSlide: PropTypes.number,
 	isSubCategoryCarousel: PropTypes.bool,
 	flatArrows: PropTypes.bool,
+	hasEffectOnHover: PropTypes.bool,
 };
 
 LateralCarousel.defaultProps = {
 	initialIndex: 0,
 	isSubCategoryCarousel: true,
+	hasEffectOnHover: false,
 };
 
 export default LateralCarousel;

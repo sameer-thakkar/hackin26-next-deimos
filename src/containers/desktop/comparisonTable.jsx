@@ -378,10 +378,7 @@ const ComparisonTable = ({
 			<TableRowDivider />
 			<TableRow>
 				<RowHeading className={'row-heading'}>
-					{
-						strings.COLLECTIONS_PAGE.COMPARISON_TABLE
-							.FREE_CANCELLATION.HEADING
-					}
+					{strings.CANCELLATION_POLICY_HEADING}
 				</RowHeading>
 				<TableRowSection>
 					{productCancellationSection({

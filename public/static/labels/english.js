@@ -1756,4 +1756,6 @@ export const EN = {
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
+	PARTNERS_SECTION_HEADING: 'Our Trusted Partners Worldwide',
+	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
 };

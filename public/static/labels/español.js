@@ -1927,4 +1927,7 @@ export const ES = {
 
 	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
 	SEE_TICKETS: 'Ver entradas',
+	PARTNERS_SECTION_HEADING:
+		'Nuestros colaboradores de confianza en todo el mundo',
+	CANCELLATION_POLICY_HEADING: 'Política de cancelación',
 };

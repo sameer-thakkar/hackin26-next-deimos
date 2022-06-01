@@ -1852,4 +1852,6 @@ export const DE = {
 
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',
+	PARTNERS_SECTION_HEADING: 'Unsere weltweiten vertrauten Partner',
+	CANCELLATION_POLICY_HEADING: 'Stornierungsfrist',
 };

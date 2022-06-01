@@ -1780,4 +1780,6 @@ export const FR = {
 
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',
+	PARTNERS_SECTION_HEADING: 'Nos partenaires de confiance à travers le monde',
+	CANCELLATION_POLICY_HEADING: "Politique d'annulation",
 };

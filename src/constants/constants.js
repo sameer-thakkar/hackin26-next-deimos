@@ -1831,3 +1831,6 @@ export const SCROLL_DIRECTION = {
 	DOWN: 'DOWN',
 	UP: 'UP',
 };
+
+export const PARTNERS_IMAGE_FOLDER_LINK =
+	'https://cdn-imgix-open.headout.com/partners';

@@ -15,6 +15,7 @@ import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
+import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
@@ -137,6 +138,7 @@ class HomePage extends React.Component {
 					cityCode={GLOBAL_CITY_CODE}
 					isHomePage
 				/>
+				<PartnersSection />
 				<ThingsToDoSection
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
