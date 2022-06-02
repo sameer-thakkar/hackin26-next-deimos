@@ -40,8 +40,9 @@ const SingleTourDateSectionWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		width: 100%;
+		width: auto;
 		padding: 1.2rem;
+		margin: 0 2.4rem;
 	}
 `;
 
@@ -54,7 +55,8 @@ const SingleTourDateSection = ({
 }) => {
 	const { inventoryMap } = inventoryData;
 	const dateMap = inventoryMap;
-	const date = dateMap?.length === 1 ? Object.keys(dateMap)[0] : null;
+	const date =
+		Object.keys(dateMap)?.length === 1 ? Object.keys(dateMap)[0] : null;
 	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
 	const time =
 		isSingleTime && Object.values(dateMap?.[date])?.[0]?.['startTime'];
