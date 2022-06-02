@@ -81,6 +81,7 @@ export const BOOKING_FLOW_TYPE = {
 	SVG: 'svg',
 	NORMAL: '',
 	COMBO: 'combo',
+	BROADWAY: 'broadway',
 };
 
 export const NORMAL_BOOKING_FLOW = 'NORMAL';
@@ -990,9 +991,40 @@ export const PROFILE_PAGE_MODAL = {
 export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
 
 export const BROADWAY_SHOWS_LISTS = [
-	9403, 9415, 9408, 9943, 9420, 9939, 9933, 9930, 9409, 9937, 11743, 9938,
-	10898, 11742, 10896, 11744, 11747, 11745, 11750, 11746, 11751,
+	507,
+	508,
+	510,
+	516,
+	517,
+	519,
+	740,
+	4552,
+	4654,
+	9416,
+	11339,
+	11519,
+	11521,
+	17162,
+	17163,
+	17164,
+	17165,
+	17166,
+	17167,
+	17168,
+	17169,
+	17170,
+	17173,
+	17177,
 ];
+
+export const BROADWAY_MAX_PAX = 6;
+
+export const BROADWAY_ACCORDION = {
+	DATE: 'Date',
+	TIME: 'Time',
+	PAX: 'Pax',
+	TOUR: 'Tour',
+};
 
 export const UNIT_ABBREVIATIONS = ['K', 'M', 'B', 'T'];
 
@@ -1383,6 +1415,7 @@ export const ANALYTICS_FLOW_TYPE = {
 	LOFI_SEATMAP: 'lofi-seatmap',
 	GIFT_CREDITS: 'gift-credits',
 	COMBO: 'combo',
+	BROADWAY: 'broadway',
 };
 
 export const GIFT_CARD_USER_FIELDS = {
@@ -1839,6 +1872,10 @@ export const CLARITY_PLAYER_URL = 'https://clarity.microsoft.com/player/';
 
 export const MUST_DO_THINGS_CARDS_COUNT = { MIN: 4, MAX: 8 };
 
+export const BOOKING_HEADER_HEIGHT_IN_REM = {
+	DESKTOP: '9',
+	MOBILE: '5.6',
+};
 export const SCROLL_DIRECTION = {
 	INITIAL: 'INITIAL',
 	DOWN: 'DOWN',

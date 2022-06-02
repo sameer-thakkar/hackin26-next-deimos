@@ -316,10 +316,13 @@ export const trackMwebDrawer = ({
 	flowType,
 	tgid,
 	type,
+	eventLabelStart,
 	...otherProps
 }) => {
 	trackEvent({
-		eventName: `Select Page Drawer ${isOpen ? 'Open' : 'Closed'}`,
+		eventName: `${
+			eventLabelStart ? eventLabelStart : 'Select Page Drawer'
+		} ${isOpen ? 'Open' : 'Closed'}`,
 		'Tour Group ID': tgid,
 		'Flow Type': flowType,
 		'Drawer Type': type,

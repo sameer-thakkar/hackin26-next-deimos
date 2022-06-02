@@ -106,6 +106,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			>
 				<div className='seat-time-selector-wrapper'>
 					<TimeSelector
+						id={id}
 						onTimeSlotChange={this.onTimeSlotChange}
 						timeSlots={allTimeSlots}
 						filteredTime={filteredTime}

@@ -26,6 +26,7 @@ import {
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
+	isBroadwayShow,
 	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import PopUpFooter from 'Components/mobile/popUpFooter';
@@ -61,7 +62,6 @@ import {
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
-import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import {
 	getEventDetails,
 	getStatusText,
@@ -835,7 +835,7 @@ class ConfirmationPage extends React.Component {
 		const event = getEventDetails({ product, pricing, booking, citiesMap });
 		const shareUrl = `${getBaseUrl()}/${getApiString(lang)}/e-${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = isBroadwayBTTFProduct(id);
+		const isBroadwayProduct = isBroadwayShow(id);
 		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||

@@ -45,6 +45,8 @@ amp/pageSources
 *.min.css.tmp
 stats.json
 
+newrelic_agent.log
+
 # yalc
 .yalc
 yalc.lock

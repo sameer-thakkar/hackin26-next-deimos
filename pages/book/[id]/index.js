@@ -10,7 +10,6 @@ import {
 	COMBO_SUBSTEP,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
-	PRICE_FETCH_STATUS,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { fetchCities } from 'Thunks/city';
@@ -74,8 +73,10 @@ import {
 	getFirstAvailableTimeInTour,
 	getFirstAvailableTimeInTourDate,
 	getFlowType,
+	getValidBroadwayPax,
 	getValidPax,
 	getValidTourPax,
+	hasAvailabilityForTourUnderTime,
 	hasValidDate,
 	hasValidPax,
 	hasValidTime,
@@ -83,6 +84,7 @@ import {
 	hasValidTour,
 	hasValidTourDate,
 	hasValidTourTime,
+	hasValidTourUnderTime,
 	hasValidVariant,
 	isComboVariant,
 	isComboVariantFromProduct,
@@ -91,7 +93,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import { getTourSelectionState } from 'Utils/bookingUtils';
+import { getTourSelectionState, isBroadwayShow } from 'Utils/bookingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 
 const getSelectionInfoFromUrl = location => ({
@@ -229,7 +231,7 @@ BookingFlow.getInitialProps = async ctx => {
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
-
+	const isBroadwayProduct = isBroadwayShow(id);
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -379,7 +381,7 @@ BookingFlow.getInitialProps = async ctx => {
 		store.dispatch(setBookingTourId({ id, tourId: Number(tourId) }, false));
 	const onPeopleChange = ({ id, pricing, people }) =>
 		store.dispatch(setBookingPeople({ id, pricing, people }, false));
-	const onTourTimePresentInUrl = ({ id, pricing, time, tourId }) =>
+	const onSetBookingSlot = ({ id, pricing, time, tourId }) =>
 		store.dispatch(
 			setBookingSlot({ id, time, pricing, tourId: Number(tourId) }),
 		);
@@ -591,6 +593,152 @@ BookingFlow.getInitialProps = async ctx => {
 		};
 	}
 
+	// Broadway SVG Flow
+	if (isBroadwayProduct && isServer) {
+		const tourMinInventoryData = getCalendarInventories(
+			store.getState(),
+			id,
+		);
+		if (hasValidDate(tourMinInventoryData, dateFromUrl)) {
+			onDateChange({ id, date: dateFromUrl });
+			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
+				const time = getFirstAvailableTimeAcrossTours(
+					pricing,
+					dateFromUrl,
+					timeFromUrl,
+				);
+				onTimeChange({ id, time });
+				const people = getValidBroadwayPax(
+					pricing,
+					dateFromUrl,
+					time,
+					paxFromUrl,
+				);
+				if (hasValidPax(people)) {
+					onPeopleChange({ id, pricing, people });
+					if (
+						hasValidVariant(pricing, variantId) &&
+						hasValidTourUnderTime(
+							pricing,
+							dateFromUrl,
+							time,
+							tourIdFromUrl,
+						)
+					) {
+						onVariantChange({ id, variantId });
+						onTourChange({ id, tourId: tourIdFromUrl });
+						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+							id,
+							pricing,
+							booking,
+							{
+								location,
+								lang: lang,
+								date: dateFromUrl,
+								time,
+								pax: getSanitizedPaxQuery(people),
+								variantId,
+								tourId: tourIdFromUrl,
+							},
+							isServer,
+							res,
+						);
+						return {
+							helmetFunctions,
+							calculatedLocationFromQuery,
+							isServer,
+							isCombo,
+							errorMessageToShow,
+							location,
+						};
+					}
+					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+						id,
+						pricing,
+						booking,
+						{
+							location,
+							lang: lang,
+							date: dateFromUrl,
+							time,
+							pax: getSanitizedPaxQuery(people),
+						},
+						isServer,
+						res,
+					);
+					return {
+						helmetFunctions,
+						calculatedLocationFromQuery,
+						isServer,
+						isCombo,
+						errorMessageToShow,
+						location,
+					};
+				}
+				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+					id,
+					pricing,
+					booking,
+					{
+						location,
+						lang: lang,
+						date: dateFromUrl,
+						time,
+					},
+					isServer,
+					res,
+				);
+				return {
+					helmetFunctions,
+					calculatedLocationFromQuery,
+					isServer,
+					isCombo,
+					errorMessageToShow,
+					location,
+				};
+			}
+			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+				id,
+				pricing,
+				booking,
+				{
+					location,
+					lang: lang,
+					date: dateFromUrl,
+				},
+				isServer,
+				res,
+			);
+			return {
+				helmetFunctions,
+				calculatedLocationFromQuery,
+				isServer,
+				isCombo,
+				errorMessageToShow,
+				location,
+			};
+		}
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				location,
+				lang: lang,
+			},
+			isServer,
+			res,
+		);
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			isCombo,
+			errorMessageToShow,
+			location,
+		};
+	}
+
 	// Mobile Routing
 	if (
 		!PlatformUtils.isDesktop() &&
@@ -625,7 +773,7 @@ BookingFlow.getInitialProps = async ctx => {
 						timeFromUrl,
 					);
 					onTimeChange({ id, time });
-					onTourTimePresentInUrl({
+					onSetBookingSlot({
 						id,
 						pricing,
 						tourId: tourIdFromUrl,
@@ -633,7 +781,6 @@ BookingFlow.getInitialProps = async ctx => {
 					});
 					const people = getValidPax(
 						pricing,
-						cookies,
 						dateFromUrl,
 						time,
 						tourIdFromUrl,
@@ -782,7 +929,7 @@ BookingFlow.getInitialProps = async ctx => {
 				if (
 					hasValidTourTime(pricing, dateFromUrl, time, tourIdFromUrl)
 				) {
-					onTourTimePresentInUrl({
+					onSetBookingSlot({
 						id,
 						pricing,
 						tourId: tourIdFromUrl,
@@ -790,7 +937,6 @@ BookingFlow.getInitialProps = async ctx => {
 					});
 					const people = getValidPax(
 						pricing,
-						cookies,
 						dateFromUrl,
 						time,
 						tourIdFromUrl,

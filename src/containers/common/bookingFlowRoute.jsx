@@ -138,6 +138,15 @@ const SelectPaxScreenMobile = dynamic(
 	},
 );
 
+const BroadwaySelectScreenMobile = dynamic(
+	() => import('Containers/mobile/broadwaySelectScreen'),
+	{ loading: PageLoader, ssr: false },
+);
+const BroadwaySelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/broadwaySelectScreen'),
+	{ loading: PageLoader, ssr: false },
+);
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -146,6 +155,7 @@ import withCookies from 'HOC/withCookies';
 
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { isBroadwayShow } from 'Utils/bookingUtils';
 
 const BookingFlowRouteScreen = ({
 	location: { href, query },
@@ -158,13 +168,12 @@ const BookingFlowRouteScreen = ({
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
-	const { lang } = query;
+	const { id, lang } = query;
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
 	let finalStage = `${stageAsPerUrl}${
 		subStageAsPerUrl ? subStageAsPerUrl : ''
 	}`;
-
 	if (calculatedLocationFromQuery) {
 		const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
 			calculatedLocationFromQuery;
@@ -182,14 +191,37 @@ const BookingFlowRouteScreen = ({
 			return <PageLoader />;
 		}
 	}
-	const isDesktop = PlatformUtils.isDesktop();
-	const desktopSelectStage = isCombo ? (
-		<ComboSelectScreenDesktop startingStep={comboStep} />
-	) : (
-		<SelectScreenDesktop />
-	);
 
-	const mobileSelectStage = isCombo ? (
+	const isDesktop = PlatformUtils.isDesktop();
+	const isBroadway = isBroadwayShow(id);
+	const getDesktopSelectStage = () => {
+		switch (true) {
+			case isCombo:
+				return <ComboSelectScreenDesktop startingStep={comboStep} />;
+			case isBroadway:
+				return <BroadwaySelectScreenDesktop />;
+			default:
+				return <SelectScreenDesktop />;
+		}
+	};
+
+	const getMobileSelectStage = () => {
+		switch (true) {
+			case isCombo:
+				return (
+					<OldComboSelectScreenMobile
+						startingStep={comboStep}
+						startingSubstep={comboSubstep}
+					/>
+				);
+			case isBroadway:
+				return <BroadwaySelectScreenMobile />;
+			default:
+				return <SelectScreenMobile />;
+		}
+	};
+
+	isCombo ? (
 		<OldComboSelectScreenMobile
 			startingStep={comboStep}
 			startingSubstep={comboSubstep}
@@ -197,10 +229,9 @@ const BookingFlowRouteScreen = ({
 	) : (
 		<SelectScreenMobile />
 	);
-
 	switch (finalStage) {
 		case BOOKING_FLOW_STAGE.SELECT:
-			return isDesktop ? desktopSelectStage : mobileSelectStage;
+			return isDesktop ? getDesktopSelectStage() : getMobileSelectStage();
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
 			return isDesktop ? null : (

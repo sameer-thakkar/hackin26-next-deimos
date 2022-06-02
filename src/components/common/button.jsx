@@ -3,7 +3,9 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 
-const ButtonWrapper = styled.button`
+const ButtonWrapper = styled.button.attrs(props => ({
+	disabled: props.disabled,
+}))`
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -53,6 +55,7 @@ const Button = ({
 					onClick(e);
 				}
 			}}
+			disabled={disabled}
 			style={customStyle}
 		>
 			<ButtonTextWrapper className='block'>{children}</ButtonTextWrapper>

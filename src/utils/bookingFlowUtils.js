@@ -21,6 +21,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	BROADWAY_MAX_PAX,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	CURRENCY_CODES,
 	FLEXIBLE_START_TIME,
@@ -40,6 +41,7 @@ import fetch from 'Utils/fetchWrapper';
 import {
 	getAvailableDates,
 	getAvailableInventory,
+	getDistinctTimes,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
 	getTour,
@@ -60,6 +62,7 @@ import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
 import { notify } from 'Components/common/notify';
 import { trackEvent } from 'Utils/analytics';
 import { removeFromCache } from 'Utils/localStorageUtils';
+import { getScheduleInfo, getTimeSlot, isBroadwayShow } from './bookingUtils';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -203,6 +206,7 @@ export const bookingFlowPush = ({
 		date,
 		time,
 		tourId,
+		variantId,
 		pax,
 		trackConversion,
 		source,
@@ -661,12 +665,14 @@ export const getConfirmationStage = () => {
 	return BOOKING_FLOW_STAGE.CONFIRMATION;
 };
 
-export const getFlowType = pricing => {
+export const getFlowType = (pricing, id) => {
 	if (pricing) {
 		if (hasSeatmapEmbeddedUrl(pricing)) {
 			return BOOKING_FLOW_TYPE.SEATMAP;
 		} else if (hasSeatingChart(pricing)) {
-			return BOOKING_FLOW_TYPE.SVG;
+			return isBroadwayShow(id)
+				? BOOKING_FLOW_TYPE.BROADWAY
+				: BOOKING_FLOW_TYPE.SVG;
 		}
 	}
 	return BOOKING_FLOW_TYPE.NORMAL;
@@ -723,7 +729,7 @@ export const getDesktopFlowStage = (flowType, validSelectionInfo, booking) => {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
-		if (flowType) {
+		if (flowType && flowType !== BOOKING_FLOW_TYPE.BROADWAY) {
 			flowStage = `${flowType}-${flowStage}`;
 		}
 	}
@@ -748,7 +754,8 @@ export const getMobileFlowStage = (flowType, validSelectionInfo, booking) => {
 		!(
 			flowType === BOOKING_FLOW_TYPE.SVG &&
 			flowStage === BOOKING_FLOW_STAGE.CHECKOUT
-		)
+		) &&
+		flowType !== BOOKING_FLOW_TYPE.BROADWAY
 	) {
 		flowStage = `${flowType}-${flowStage}`;
 	}
@@ -778,7 +785,7 @@ export const getRoutingInfo = (
 		booking;
 	const flowType = inventoryData
 		? getFlowTypeFromCalInv(inventoryData)
-		: getFlowType(pricing);
+		: getFlowType(pricing, id);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
 		flowStage = getDesktopFlowStage(flowType, validSelectionInfo, booking);
@@ -1019,16 +1026,18 @@ export const hasValidTimeUnderTour = (pricing, date, tour, time) => {
 	return false;
 };
 
-export const hasValidPax = people =>
-	people &&
-	((people.selectionMap && Object.keys(people.selectionMap).length) ||
-		people.groupSize);
+export const hasValidPax = people => {
+	return (
+		people &&
+		((people.selectionMap && Object.keys(people.selectionMap).length) ||
+			people.groupSize)
+	);
+};
 
-export const getValidPax = (pricing, cookies, date, time, tour, pax) => {
+export const getValidPax = (pricing, date, time, tour, pax) => {
 	if (!pax || !Object.entries(pax).length) {
 		return null;
 	}
-
 	if (
 		hasValidTourUnderTime(pricing, date, time, tour) &&
 		hasValidTimeUnderTour(pricing, date, tour, time)
@@ -1084,6 +1093,47 @@ export const getValidPax = (pricing, cookies, date, time, tour, pax) => {
 					return {
 						groupSize: groupSizeSelection,
 						selectionMap: {},
+					};
+				}
+			}
+		}
+	}
+	return null;
+};
+
+export const getValidBroadwayPax = (pricing, date, time, pax) => {
+	if (!pax || !Object.entries(pax).length) {
+		return null;
+	}
+
+	if (hasValidTime(pricing, date, time)) {
+		const inventoryMapByDateTime = pricing?.inventoryMapByDateTime;
+		const defaultInventorySlot =
+			inventoryMapByDateTime?.[date]?.[time]?.[0];
+		if (defaultInventorySlot) {
+			const {
+				priceProfile: { priceProfileType, persons },
+			} = defaultInventorySlot;
+			if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+				const personTypes = persons.map(person => person?.type);
+				const selections = fromEntries(
+					Object.entries(pax)
+						.map(([paxType, paxSelections]) => [
+							paxType.toUpperCase(),
+							Number(paxSelections),
+						])
+						.filter(
+							([paxType, paxSelections]) =>
+								personTypes.includes(paxType) &&
+								paxSelections > 0 &&
+								paxSelections <= BROADWAY_MAX_PAX,
+						),
+				);
+
+				if (selections && Object.keys(selections).length > 0) {
+					return {
+						groupSize: 0,
+						selectionMap: selections,
 					};
 				}
 			}
@@ -1154,6 +1204,22 @@ export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 			};
 		}
 	}
+	return null;
+};
+
+export const getDefaultPaxType = pricing => {
+	const { inventoryMapByDate } = pricing;
+	const firstInventorySlot = Object.values(inventoryMapByDate)?.[0]?.[0];
+
+	if (firstInventorySlot) {
+		const {
+			priceProfile: { priceProfileType, persons },
+		} = firstInventorySlot;
+		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+			return persons?.[0]?.type;
+		}
+	}
+
 	return null;
 };
 
@@ -1274,4 +1340,93 @@ export const handleCachedDateExpiry = (id, date) => {
 		eventName: 'Date Expiry Message Displayed',
 		Date: date,
 	});
+};
+
+export const getSortedTourSlotsProps = ({
+	pricing,
+	date,
+	onSlotChange,
+	filteredTime,
+	showScheduleInfo,
+	highlightedTourId,
+	availableSeatsMap,
+}) => {
+	const { availabilities, tours } = pricing;
+	const toursWithSlotsProps = tours.map(tour => {
+		const tourId = tour?.id;
+		const times = getDistinctTimes(availabilities, {
+			date,
+			tourId,
+		});
+		const timeSlots = times
+			.map(time =>
+				getTimeSlot(pricing, { date, time, tourId }, availableSeatsMap),
+			)
+			.filter(timeSlot => {
+				const { priceTag } = timeSlot;
+				return priceTag;
+			});
+		let scheduleInfo = '';
+		if (times.length > 0) {
+			const selectedTourId = tourId;
+			const selectedDate = date;
+			const selectedTime = times?.[0]; // for schedule info to get the end time
+			scheduleInfo = getScheduleInfo(
+				{ selectedDate, selectedTime, selectedTourId },
+				pricing,
+			);
+		}
+
+		return {
+			tour,
+			scheduleInfo,
+			filteredTime,
+			timeSlots,
+			showTour: tours.length > 1,
+			onSlotChange,
+			showScheduleInfo,
+			isHighlighted: tourId === highlightedTourId,
+		};
+	});
+
+	return toursWithSlotsProps.sort((a, b) => {
+		const getMinPriceForTourSlots = tourSlots =>
+			tourSlots.timeSlots
+				.map(timeSlot => timeSlot?.priceTag?.price)
+				.reduce(
+					(minPrice, curPrice) =>
+						minPrice > curPrice ? curPrice : minPrice,
+					10000000,
+				);
+
+		if (
+			a.timeSlots
+				.map(timeSlot => timeSlot?.time)
+				.filter(time => !filteredTime || filteredTime === time)
+				.length === 0
+		) {
+			return 1;
+		} else if (
+			b.timeSlots
+				.map(timeSlot => timeSlot?.time)
+				.filter(time => !filteredTime || filteredTime === time)
+				.length === 0
+		) {
+			return -1;
+		}
+
+		return getMinPriceForTourSlots(a) - getMinPriceForTourSlots(b);
+	});
+};
+
+export const isTourAvailableAtFilteredTime = tourDetails => {
+	const { filteredTime, timeSlots } = tourDetails;
+	if (filteredTime) {
+		// Not showing flexi if start time not selected
+		return (
+			timeSlots.filter(timeSlot => timeSlot?.time === filteredTime)
+				.length > 0
+		);
+	}
+	return timeSlots.length > 0;
 };

@@ -54,6 +54,7 @@ import {
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
@@ -63,6 +64,11 @@ import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
 import { RightArrowSvg } from 'Assets/svg/product';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	getPriceProfile,
+	getSelectedInventory,
+	isBroadwayShow,
+} from 'Utils/bookingUtils';
 
 class BookingFlowData extends React.Component {
 	state = {
@@ -172,7 +178,10 @@ class BookingFlowData extends React.Component {
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
-		const flowType = getAnalyticsFlowType(pricing);
+		const isBroadway = isBroadwayShow(id);
+		const flowType = isBroadway
+			? ANALYTICS_FLOW_TYPE.BROADWAY
+			: getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
@@ -219,12 +228,29 @@ class BookingFlowData extends React.Component {
 				tourId,
 				date,
 			});
+			const priceProfile = getPriceProfile(pricing, booking);
+			const selectedInventory = getSelectedInventory(pricing, booking);
+			const { listingPrice: price } = priceProfile.persons.filter(
+				person => person.type == 'GENERAL',
+			)[0];
 			trackEvent({
-				eventName: 'Experience Tour Selected',
+				eventName: isBroadway
+					? 'Seatmap Section Selected'
+					: 'Experience Tour Selected',
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
 				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
+				'Seat Section': isBroadway
+					? product.variants.filter(
+							variant => variant.id === variantId,
+					  )[0]?.name
+					: undefined,
+				'Section Price': isBroadway ? price : undefined,
+				'Seats Left': isBroadway
+					? selectedInventory.paxAvailability[0].remaining
+					: undefined,
+				'Other Info': isBroadway ? null : undefined,
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
 					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
 				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,

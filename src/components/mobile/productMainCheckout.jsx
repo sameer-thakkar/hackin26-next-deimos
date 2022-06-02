@@ -31,14 +31,9 @@ import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './customFields';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import {
-	getPeopleSelections,
-	getPrimaryUserTraitsFromBooking,
-	isBroadwayShow,
-} from 'Utils/bookingUtils';
+import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
-	bookingFlowReplace,
 	getAnalyticsFlowType,
 	getBookButtonText,
 } from 'Utils/bookingFlowUtils';
@@ -114,12 +109,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			fetchUserDetails({ cookies });
 		}
 		window.addEventListener('resize', this.handleResize);
-
-		const paxSelections = getPeopleSelections(booking);
-
-		if (isBroadwayShow(id) && paxSelections[0].number % 2 === 1) {
-			bookingFlowReplace({ id });
-		}
 
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,

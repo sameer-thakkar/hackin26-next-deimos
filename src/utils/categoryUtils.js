@@ -66,44 +66,6 @@ export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 	return tags;
 };
 
-export const isBroadwayBTTFProduct = productId =>
-	[
-		4534,
-		661,
-		7704,
-		740,
-		1611,
-		730,
-		2548,
-		8535,
-		5831,
-		7717,
-		519,
-		1293,
-		4531,
-		1701,
-		2370,
-		7706,
-		512,
-		508,
-		4653,
-		734,
-		4654,
-		4552,
-		4473,
-		507,
-		517,
-		5838,
-		7700,
-		516,
-		7907,
-		7707,
-		8775,
-		7909,
-		8808,
-		8776,
-	].includes(productId);
-
 export const getWhitelistedCategoryUrl = ({ host }) => {
 	const whitelistedCategoryIds = getWhitelistedCategoryIds({ host });
 	if (whitelistedCategoryIds) {

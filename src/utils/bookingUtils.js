@@ -178,7 +178,13 @@ export const getScheduleInfoList = (pricing, date) => {
 		.map(booking => getScheduleInfo(booking, pricing));
 };
 
-export const getSlotDescription = (booking, pricing, product, lang = 'en') => {
+export const getSlotDescription = (
+	booking,
+	pricing,
+	product,
+	lang = 'en',
+	displayTime = true,
+) => {
 	const isDigitalExperienceProduct =
 		product && isDigitalExperienceProductfromProductUtils(product);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
@@ -199,9 +205,17 @@ export const getSlotDescription = (booking, pricing, product, lang = 'en') => {
 	}
 	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
-	return isFixedStart
+	return isFixedStart && displayTime
 		? `${date}, ${time}${trailingTextForDE}${timezoneSuffix}`
 		: `${date}`;
+};
+
+export const isFixedStart = tour => {
+	const { inventoryType } = tour;
+	return (
+		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
+		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+	);
 };
 
 /*
@@ -1231,9 +1245,7 @@ export const getAddressLine = startPoint => {
 
 export const isUserFieldsPresent = booking => booking?.userFields;
 
-export const isBroadwayShow = id => {
-	return BROADWAY_SHOWS_LISTS.includes(id);
-};
+export const isBroadwayShow = id => BROADWAY_SHOWS_LISTS.includes(Number(id));
 
 export const UNKNOWN_ERROR =
 	'Oops! Some error occurred. Try reloading the page.';

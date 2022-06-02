@@ -98,6 +98,7 @@ class BookingFlowHeaderElement extends React.Component {
 			showHelpLink,
 			isConfirmationStage,
 			booking: { instantCheckout },
+			headerRef,
 		} = this.props;
 
 		const { showWrapper } = loginConfig ?? {};
@@ -107,6 +108,7 @@ class BookingFlowHeaderElement extends React.Component {
 				id='checkout-header'
 				className='border-b-default border-b border-chalk sticky z-full w-full bg-white min-width-1248'
 				style={{ top: 0, zIndex: 999 }}
+				ref={headerRef}
 			>
 				<Container
 					justify='between'

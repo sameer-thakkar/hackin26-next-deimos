@@ -12,6 +12,7 @@ import FreeTourSection from 'Components/desktop/freeTourSection';
 import {
 	getNameFromUserFields,
 	getUserEmailFromUserFields,
+	isBroadwayShow,
 	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import { getFirstName } from 'Utils/stringUtils';
@@ -29,7 +30,6 @@ import {
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
@@ -440,7 +440,7 @@ class ConfirmationPage extends React.Component {
 			status: bookingStatus,
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = isBroadwayBTTFProduct(id);
+		const isBroadwayProduct = isBroadwayShow(id);
 		const isCombo = isComboVariant(pricing, selectedVariantId);
 
 		if (showNonExperiencesConfirmationPage(productTags)) {

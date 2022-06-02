@@ -43,6 +43,8 @@ import {
 /* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
+import { isBroadwayShow } from 'Utils/bookingUtils';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -87,12 +89,15 @@ const Calendar = ({
 	trackDateSelected,
 	domainConfig: { name },
 	product,
+	isStaticPositioned,
+	allowPageScroll,
+	broadwayClick,
 }) => {
 	let calendarType;
 	const isDesktop = PlatformUtils.isDesktop();
 	const [node, setNode] = React.useState(null);
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
-
+	const isBroadway = isBroadwayShow(id);
 	const closeCalendar = () => {
 		trackEvent({
 			eventName: 'Calendar Closed',
@@ -100,7 +105,7 @@ const Calendar = ({
 			'Tour ID': tourId ? tourId : null,
 			'Calendar Type': calendarType,
 		});
-		onClose();
+		if (onClose) onClose();
 	};
 
 	const handleClose = e => {
@@ -210,6 +215,10 @@ const Calendar = ({
 				inventoryData,
 			);
 		}
+		if (isBroadway) {
+			const { handleDateSelection, nextStep } = broadwayClick;
+			handleDateSelection(nextStep);
+		}
 	};
 
 	const priceOf = inventory => {
@@ -263,6 +272,7 @@ const Calendar = ({
 	};
 
 	const getCalendarType = (totalInvs, maxInvInAMonth) => {
+		if (isBroadway) return CAL_TYPES.REGULAR_CALENDAR;
 		if (totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
 			return CAL_TYPES.DATE_LIST_CALENDAR;
 		if (maxInvInAMonth <= TOTAL_WEEK_DAYS)
@@ -453,7 +463,7 @@ const Calendar = ({
 
 	// remove window scroll when mobile calendar is open
 	React.useEffect(() => {
-		if (!isDesktop && typeof window !== 'undefined') {
+		if (!isDesktop && typeof window !== 'undefined' && !allowPageScroll) {
 			window.document?.body?.classList?.add('no-scroll');
 		}
 		return () => {
@@ -513,8 +523,11 @@ const Calendar = ({
 		sendNextClickedEvent,
 		isSvg,
 		selectedDate: tourId ? selectedTourDate : selectedDate,
+		isStaticPositioned,
 	};
-
+	if (isBroadway) {
+		return <RegularCalendarForBroadway {...propsObj} />;
+	}
 	if (isDesktop) {
 		return getDesktopComponent(calendarType, propsObj);
 	}

@@ -12,7 +12,7 @@ import {
 	getTourSelectionState,
 	getUserFieldIndex,
 	getUserFieldsArray,
-	initialBookingState,
+	initialBookingState, isBroadwayShow,
 } from 'Utils/bookingUtils';
 import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
 import {
@@ -36,6 +36,8 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					selectedDate,
 					selectedTime: bookingTime,
 					selectedTourId: bookingTourId,
+					selectionMap: currentSelectionMap,
+					groupSize: currentGroupSize,
 					userFields: oldUserFields,
 				} = booking;
 				tourId = tourId || bookingTourId;
@@ -45,11 +47,18 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					pricing,
 				);
 				if (inventories) {
-					const { selectionMap, groupSize } =
-						getPeopleSelectionsFromProduct(
-							inventories?.[0],
-							pricing,
-						);
+					let {
+						selectionMap,
+						groupSize,
+					} = getPeopleSelectionsFromProduct(
+						inventories?.[0],
+						pricing,
+					);
+					// retain pax selections on slot change in broadway flow
+					if (isBroadwayShow(id)) {
+						selectionMap = currentSelectionMap;
+						groupSize = currentGroupSize;
+					}
 					const userFields = getUserFieldsArray({
 						pricing,
 						tourId,

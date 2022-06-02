@@ -28,6 +28,7 @@ import {
 import {
 	getPrimaryUserTraitsFromBooking,
 	getSelectedInventory,
+	isBroadwayShow,
 	isOnRequest,
 } from 'Utils/bookingUtils';
 import {
@@ -498,17 +499,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderUserCountSelection = childrenProps => {
-		const { productTags, flowType } = this.props;
+		const { id, productTags, flowType } = this.props;
 		const seatsInfoContent = this.renderSeatsInfo();
 		const { paxSelectionGuide } = childrenProps;
 		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
 		return (
 			<Conditional
 				if={
+					!isBroadwayShow(id) &&
 					showPaxSelectionElement({
 						flowType,
 						productTags,
-					}) && !this.isCombo
+					}) &&
+					!this.isCombo
 				}
 			>
 				<Text
@@ -821,16 +824,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
-	getNormalCheckoutSection = childrenProps => (
-		<>
-			{this.renderUserCountSelection(childrenProps)}
-			{this.renderUserInfoSection(childrenProps)}
-			{this.renderPromoCodeSection(childrenProps)}
-			{this.renderPaymentSection()}
-			{this.renderFootnote(childrenProps)}
-			{this.renderBookButton()}
-		</>
-	);
+	getNormalCheckoutSection = childrenProps => {
+		return (
+			<>
+				{this.renderUserCountSelection(childrenProps)}
+				{this.renderUserInfoSection(childrenProps)}
+				{this.renderPromoCodeSection(childrenProps)}
+				{this.renderPaymentSection()}
+				{this.renderFootnote(childrenProps)}
+				{this.renderBookButton()}
+			</>
+		);
+	};
 
 	getConciergeOnRequestSection = childrenProps => (
 		<div className='product-page-center'>

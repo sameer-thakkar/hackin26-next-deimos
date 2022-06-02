@@ -13,6 +13,7 @@ const BookingCardBooking = ({
 	cta,
 	avgRating,
 	selectedDate,
+	selectedTime,
 }) => {
 	const emptyDetail = '---';
 	const date = selectedDate
@@ -46,7 +47,7 @@ const BookingCardBooking = ({
 							<LSpan>{strings.CARD_BOOKING_TITLE.DATE}</LSpan>
 						</div>
 						<div className='selection-detail-right'>
-							<span>{date}</span>
+							<span>{date ?? emptyDetail}</span>
 						</div>
 					</div>
 					<div className='selection-detail'>
@@ -54,7 +55,7 @@ const BookingCardBooking = ({
 							<LSpan>{strings.CARD_BOOKING_TITLE.TIME}</LSpan>
 						</div>
 						<div className='selection-detail-right'>
-							<span>{emptyDetail}</span>
+							<span>{selectedTime ?? emptyDetail}</span>
 						</div>
 					</div>
 					<div className='selection-detail'>

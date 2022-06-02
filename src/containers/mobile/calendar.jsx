@@ -32,20 +32,26 @@ const {
 } = CALENDAR_CONSTS;
 
 const CalendarWrapperContainer = styled.div`
-	bottom: 0;
-	top: 0;
-	position: fixed;
-	background: rgb(68 68 68 / 50%);
+	${({ isStaticPositioned }) =>
+		!isStaticPositioned &&
+		`position: fixed;
 	z-index: 1001;
+	bottom: 0;
+	top: 0;`}
+	background: rgb(68 68 68 / 50%);
+
 	width: 100%;
 
 	.calendar-wrapper {
-		height: 76vh;
-		width: 100%;
+		${({ isStaticPositioned }) =>
+			!isStaticPositioned &&
+			`height: 76vh;
 		position: fixed;
 		bottom: 0;
 		overflow-y: scroll;
 		overflow-x: hidden;
+		`}
+		width: 100%;
 		background: ${colors.WHITE};
 		border-radius: 0.8rem 0.8rem 0 0;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
@@ -211,6 +217,7 @@ const Calendar = ({
 	sendCalendarOpenedEvent,
 	id,
 	isSvg,
+	isStaticPositioned,
 }) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] =
 		React.useState(null);
@@ -467,7 +474,11 @@ const Calendar = ({
 		);
 
 	return (
-		<CalendarWrapperContainer className={wrapperClass} isSvg={isSvg}>
+		<CalendarWrapperContainer
+			className={wrapperClass}
+			isSvg={isSvg}
+			isStaticPositioned={isStaticPositioned}
+		>
 			<div ref={selfRef} className='calendar-wrapper'>
 				{getCalendarHTML()}
 			</div>

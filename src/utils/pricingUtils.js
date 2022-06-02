@@ -135,7 +135,10 @@ export const filterInventoriesByTourId = (inventories, tourId) => {
 	return inventories.filter(x => x?.tourId === tourId);
 };
 
-export const getInventoriesForTuple = ({ date, time, tourId }, pricing) => {
+export const getInventoriesForTuple = (
+	{ date = null, time = null, tourId = null },
+	pricing,
+) => {
 	let inventories = pricing?.availabilities;
 	inventories =
 		tourId !== null

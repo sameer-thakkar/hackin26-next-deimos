@@ -324,8 +324,14 @@ export const EN = {
 		},
 		EUR_CHILD: { singular: 'EU-Child', plural: 'EU-Children' },
 		EUR_ADULT: { singular: 'EU-Adult', plural: 'EU-Adults' },
-		NON_EUR_CHILD: { singular: 'Non-EU Child', plural: 'Non-EU Children' },
-		NON_EUR_ADULT: { singular: 'Non-EU Adult', plural: 'Non-EU Adults' },
+		NON_EUR_CHILD: {
+			singular: 'Non-EU Child',
+			plural: 'Non-EU Children',
+		},
+		NON_EUR_ADULT: {
+			singular: 'Non-EU Adult',
+			plural: 'Non-EU Adults',
+		},
 		FAMILY: { singular: 'Family', plural: 'Families' },
 		RESIDENT_IN_CATALONIA: {
 			singular: 'Resident in Catalonia',
@@ -1766,6 +1772,23 @@ export const EN = {
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
+
+	/* Broadway Booking Flow Select Page */
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'When do you want to go?',
+			TIME_SELECTION_HEADER: 'What time do you prefer?',
+			PAX_SELECTION_HEADER: `How many tickets?`,
+			SEAT_SELECTION_HEADER: 'Where would you want to sit?',
+		},
+		BUTTON_CONFIRM: 'Confirm',
+		BEST_AVAILABLE: 'Best Available',
+		PROCEED_WITH_SELECTION:
+			'Would you like to proceed with your selection?',
+		SLOT_UNAVAILABLE: 'Unavailable',
+		BEST_SEAT_DISCLAIMER:
+			'You will receive the best available seats for the section and price selected in this step. Tickets purchased together will be seated together.',
+	},
 	PARTNERS_SECTION_HEADING: 'Our Trusted Partners Worldwide',
 	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
 };

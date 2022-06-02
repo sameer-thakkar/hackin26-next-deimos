@@ -16,8 +16,11 @@ const CHEVRON = () => (
 const AccordionWrapper = styled.section<{
 	isOpen: boolean;
 	isWholeAccordionClickable: boolean;
+	addHeaderPadding:boolean;
+	isDisabled:boolean;
 }>`
-	padding-bottom: 2.8rem;
+	${({addHeaderPadding})=>addHeaderPadding?`padding-bottom: 2.8rem;`:``}
+	${({isDisabled})=>isDisabled?`pointer-events:none;`:``}
 	${({ isWholeAccordionClickable }) =>
 		isWholeAccordionClickable && `cursor: pointer`};
 	border-bottom: 1px solid #e2e2e2;
@@ -31,11 +34,13 @@ const AccordionWrapper = styled.section<{
 	}
 `;
 
-const HeaderWrapper = styled.div<{ isAmp: boolean }>`
+const HeaderWrapper = styled.div<{ isAmp: boolean,isDisabled:boolean,isBroadway:boolean }>`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1rem;
 	cursor: pointer;
+	${({isBroadway})=>isBroadway?'padding:0 2.4rem;':''}
+	${({isDisabled})=>isDisabled?`svg{path{stroke:#9F9F9F;}}h2{color:#9F9F9F}`:``}
 	:focus {
 		outline: none;
 	}
@@ -77,6 +82,8 @@ const AmpWrapperHOC = ({
 	onClick,
 	isWholeAccordionClickable,
 	classNameForAmpAccordionSection,
+	addHeaderPadding,
+	isDisabled
 }) =>
 	isAmp ? (
 		<section
@@ -90,12 +97,18 @@ const AmpWrapperHOC = ({
 		<AccordionWrapper
 			isOpen={isOpen}
 			isWholeAccordionClickable={isWholeAccordionClickable}
-			onClick={onClick}
+			onClick={isDisabled?()=>{}:onClick}
+			addHeaderPadding={addHeaderPadding}
+			isDisabled={isDisabled}
 		>
 			{children}
 		</AccordionWrapper>
 	);
 
+interface IOpenHandler {
+	handleSelection:Function;
+	currentStep:string;
+}
 interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
@@ -106,6 +119,10 @@ interface IAccordionProps {
 	clickableRegion?: ClickableRegionTypes;
 	isAmp?: boolean;
 	classNameForAmpAccordionSection?: string;
+	addHeaderPadding?:boolean
+	isDisabled?:boolean;
+	isBroadway?:boolean;
+	openHandler?:IOpenHandler;
 }
 
 const Accordion = ({
@@ -118,6 +135,10 @@ const Accordion = ({
 	clickableRegion = 'whole',
 	isAmp = false,
 	classNameForAmpAccordionSection = 'amp-accordion-custom',
+	addHeaderPadding=true,
+	isDisabled=false,
+	isBroadway=false,
+	openHandler
 }: IAccordionProps): ReactElement => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
@@ -126,11 +147,15 @@ const Accordion = ({
 	}, [isOpenOverride]);
 
 	const handleClick = e => {
-		if (ignoredElementsForClickBubbling.includes(e.target.localName)) {
-			return;
+		if(!isDisabled){
+			if (ignoredElementsForClickBubbling.includes(e.target.localName)) {
+				return;
+			}
+			setOpen(c => !c);
+			clickEvent?.(isOpen);
+			if(openHandler)
+			openHandler.handleSelection(openHandler.currentStep,!isOpen)
 		}
-		setOpen(c => !c);
-		clickEvent?.(isOpen);
 	};
 
 	return (
@@ -140,12 +165,16 @@ const Accordion = ({
 			onClick={clickableRegion === 'whole' ? handleClick : null}
 			isWholeAccordionClickable={clickableRegion === 'whole'}
 			classNameForAmpAccordionSection={classNameForAmpAccordionSection}
+			addHeaderPadding={addHeaderPadding}
+			isDisabled={isDisabled}
 		>
 			<HeaderWrapper
 				role='button'
 				onClick={clickableRegion === 'header' ? handleClick : null}
 				as={isAmp ? 'header' : 'div'}
 				isAmp={isAmp}
+				isDisabled={isDisabled}
+				isBroadway={isBroadway}
 			>
 				{header}
 
