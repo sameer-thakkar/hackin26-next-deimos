@@ -97,7 +97,7 @@ const Calendar = ({
 	const isDesktop = PlatformUtils.isDesktop();
 	const [node, setNode] = React.useState(null);
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
-	const isBroadway = isBroadwayShow(id);
+	const isBroadway = !!broadwayClick;
 	const closeCalendar = () => {
 		trackEvent({
 			eventName: 'Calendar Closed',

@@ -232,7 +232,7 @@ class BookingFlowData extends React.Component {
 			const selectedInventory = getSelectedInventory(pricing, booking);
 			const { listingPrice: price } = priceProfile.persons.filter(
 				person => person.type == 'GENERAL',
-			)[0];
+			)[0] ?? { listingPrice: null };
 			trackEvent({
 				eventName: isBroadway
 					? 'Seatmap Section Selected'

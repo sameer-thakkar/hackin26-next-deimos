@@ -95,6 +95,11 @@ const DiscountedPrice = styled.span`
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
 `;
 
+const SeatingChartWrapper = styled.div`
+	width: 50%;
+	margin: 0 auto;
+`;
+
 const BroadwaySeatmapSelector = ({
 	id,
 	booking,
@@ -126,9 +131,9 @@ const BroadwaySeatmapSelector = ({
 
 	const sortedSlotsProps = getSortedTourSlotsProps({
 		pricing,
-		selectedDate,
+		date: selectedDate,
 		onSlotChange,
-		selectedTime,
+		filteredTime: selectedTime,
 		highlightedTourId: highlightedTourId,
 		availableSeatsMap,
 	});
@@ -263,12 +268,11 @@ const BroadwaySeatmapSelector = ({
 						);
 				})}
 			</SlotsWrapper>
-			<div
-				className='seating-chart-wrapper'
+			<SeatingChartWrapper
 				dangerouslySetInnerHTML={{
 					__html: seatingChartUpload ? seatSVG : null,
 				}}
-			></div>
+			></SeatingChartWrapper>
 		</>
 	);
 };

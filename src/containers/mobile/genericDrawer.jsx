@@ -25,7 +25,7 @@ const GenericDrawerContainer = styled.div`
 	transition: top 0.4s;
 	display: flex;
 	flex-direction: column;
-	justify-content: end;
+	justify-content: flex-end;
 	background-color: rtansparent;
 	&.active {
 		top: 0%;
