@@ -2,8 +2,12 @@ import { isServer } from './envUtils';
 import { getCookie } from './cookieUtils';
 import {
 	CLARITY_PLAYER_URL,
+	CLARITY_PROJECT_ID_1,
+	CLARITY_PROJECT_ID_2,
 	CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
+	COOKIE,
 } from 'Constants/constants';
+import { setCookie } from 'nookies';
 
 export const getClarityUrl = () => {
 	if (isServer()) {
@@ -22,4 +26,13 @@ export const getClarityUrl = () => {
 		clarityProjectId === null
 		? null
 		: `${CLARITY_PLAYER_URL}${clarityProjectId}/${userId}/${sessionId}`;
+};
+
+export const initClarityProjectId = res => {
+	const clarityProjectId =
+		Math.floor(Math.random() * 10) < 5
+			? CLARITY_PROJECT_ID_1
+			: CLARITY_PROJECT_ID_2;
+	setCookie({ res }, COOKIE.CLARITY_PROJECT_ID, clarityProjectId);
+	return clarityProjectId;
 };

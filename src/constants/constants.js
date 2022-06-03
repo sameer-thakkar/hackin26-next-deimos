@@ -350,6 +350,7 @@ export const COOKIE = {
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 	CRITICAL_CSS: 'critical-css-set',
 	TIME_URGENCY_SHOWN: 'time-urgency-shown',
+	CLARITY_PROJECT_ID: 'clarity-pid',
 };
 
 export const CUSTOM_HEADER = {

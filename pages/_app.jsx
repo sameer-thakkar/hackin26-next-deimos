@@ -57,7 +57,12 @@ import {
 	getNodeFromClassName,
 	isErrorStatusCode,
 } from 'Utils/gen';
-import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
+import {
+	isProductionEnvironment,
+	isServer as isServerfromEnvUtils,
+} from 'Utils/envUtils';
+import { initializeClarity } from 'Server/initializeTrackingScripts';
+import { initClarityProjectId } from 'Utils/clarityUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
@@ -157,6 +162,25 @@ const NonAmpAnalytics = ({ host }) => {
 	}
 
 	return <Analytics host={host} />;
+};
+
+const Clarity = ({ cookies }) => {
+	const isAmp = useAmp();
+	const [clarityProjectId, setProjectId] = React.useState(
+		cookies[COOKIE.CLARITY_PROJECT_ID],
+	);
+
+	React.useEffect(() => {
+		if (!clarityProjectId?.length) setProjectId(initClarityProjectId());
+	}, [clarityProjectId, cookies]);
+
+	return (
+		<Conditional
+			if={isProductionEnvironment() && !isAmp && clarityProjectId}
+		>
+			{initializeClarity(clarityProjectId)}
+		</Conditional>
+	);
 };
 
 const HSID_VAR = 'h-sid';
@@ -757,6 +781,7 @@ class AppElements extends App {
 					/>
 				</Conditional>
 				<div id='modal-root' />
+				<Clarity cookies={cookies} />
 			</Provider>
 		);
 	}
