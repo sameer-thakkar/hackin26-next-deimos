@@ -12,7 +12,6 @@ import FreeTourSection from 'Components/desktop/freeTourSection';
 import {
 	getNameFromUserFields,
 	getUserEmailFromUserFields,
-	isBroadwayShow,
 	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import { getFirstName } from 'Utils/stringUtils';
@@ -440,7 +439,6 @@ class ConfirmationPage extends React.Component {
 			status: bookingStatus,
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = isBroadwayShow(id);
 		const isCombo = isComboVariant(pricing, selectedVariantId);
 
 		if (showNonExperiencesConfirmationPage(productTags)) {
@@ -510,24 +508,22 @@ class ConfirmationPage extends React.Component {
 									)}
 								</h2>
 							</Heading>
-							<Conditional if={!isBroadwayProduct}>
-								<div className='desktop-order-status-wrapper in-confirmation-page'>
-									<OrderStatusSection
-										isFetching={
-											isFetchingOrderStatusConfirmation
-										}
-										orderStatusText={getStatusText(
-											orderStatusConfirmation,
-											bookingStatus,
-										)}
-										bookingId={bookingId}
-										email={email}
-										ticketMap={ticketMap}
-										isCombo={isCombo}
-										itineraryId={itineraryId}
-									/>
-								</div>
-							</Conditional>
+							<div className='desktop-order-status-wrapper in-confirmation-page'>
+								<OrderStatusSection
+									isFetching={
+										isFetchingOrderStatusConfirmation
+									}
+									orderStatusText={getStatusText(
+										orderStatusConfirmation,
+										bookingStatus,
+									)}
+									bookingId={bookingId}
+									email={email}
+									ticketMap={ticketMap}
+									isCombo={isCombo}
+									itineraryId={itineraryId}
+								/>
+							</div>
 						</div>
 						<Heading className='confirm-ticket-heading'>
 							<h2>{strings.DPCP_HOW_IT_WORKS}</h2>
@@ -544,7 +540,7 @@ class ConfirmationPage extends React.Component {
 								</div>
 							</div>
 						</Conditional>
-						<Conditional if={!isBroadwayProduct && faq}>
+						<Conditional if={faq}>
 							<ReadMoreBox height={350}>
 								<HtmlSection
 									htmlContent={faq}
@@ -586,7 +582,7 @@ class ConfirmationPage extends React.Component {
 								</Conditional>
 							</div>
 						</Conditional>
-						<Conditional if={!isBroadwayProduct && additionalInfo}>
+						<Conditional if={additionalInfo}>
 							<ReadMoreBox height={200}>
 								<HtmlSection
 									heading={strings.PP_HEADING_ADD_INFO}
@@ -595,7 +591,7 @@ class ConfirmationPage extends React.Component {
 								/>
 							</ReadMoreBox>
 						</Conditional>
-						<Conditional if={!isBroadwayProduct && cancellation}>
+						<Conditional if={cancellation}>
 							<ReadMoreBox height={1000}>
 								<HtmlSection
 									htmlContent={cancellation}

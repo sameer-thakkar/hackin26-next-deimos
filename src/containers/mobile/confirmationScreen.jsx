@@ -26,7 +26,6 @@ import {
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
-	isBroadwayShow,
 	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import PopUpFooter from 'Components/mobile/popUpFooter';
@@ -835,7 +834,6 @@ class ConfirmationPage extends React.Component {
 		const event = getEventDetails({ product, pricing, booking, citiesMap });
 		const shareUrl = `${getBaseUrl()}/${getApiString(lang)}/e-${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = isBroadwayShow(id);
 		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
@@ -890,9 +888,8 @@ class ConfirmationPage extends React.Component {
 						/>
 					</div>
 				</div>
-				{!isBroadwayProduct &&
-				getStatusText(orderStatusConfirmation, bookingStatus) !==
-					ORDER_STATUS_TYPES.COMPLETED ? (
+				{getStatusText(orderStatusConfirmation, bookingStatus) !==
+				ORDER_STATUS_TYPES.COMPLETED ? (
 					<div className='mobile-order-status-wrapper'>
 						<OrderStatusSection
 							orderStatusText={getStatusText(
@@ -920,25 +917,23 @@ class ConfirmationPage extends React.Component {
 							ticketMap={ticketMap}
 							currenciesMap={currenciesMap}
 						/>
-						<Conditional if={!isBroadwayProduct && !isCombo}>
-							{this.getTicketButton(
-								orderStatusConfirmation,
-								ticketUrl,
-								email,
-								bookingStatus,
-								itineraryId,
-							)}
-						</Conditional>
+						{this.getTicketButton(
+							orderStatusConfirmation,
+							ticketUrl,
+							email,
+							bookingStatus,
+							itineraryId,
+						)}
 					</div>
 				</Conditional>
-				{freeTourInfo?.id ? (
+				<Conditional if={freeTourInfo?.id}>
 					<FreeTourSection
 						freeTourInfo={freeTourInfo}
 						currentCity={currentCity}
 						itineraryId={itineraryId}
 					/>
-				) : null}
-				{ticketInfo ? (
+				</Conditional>
+				<Conditional if={ticketInfo}>
 					<div className='ticket-details-section'>
 						<div className='pinned-section-content'>
 							<HtmlSection
@@ -948,8 +943,9 @@ class ConfirmationPage extends React.Component {
 							<br />
 						</div>
 					</div>
-				) : null}
-				{!isBroadwayProduct && faq ? (
+				</Conditional>
+
+				<Conditional if={faq}>
 					<div className='p-lr-20'>
 						<ReadMoreBox height={350}>
 							<HtmlSection
@@ -958,7 +954,7 @@ class ConfirmationPage extends React.Component {
 							/>
 						</ReadMoreBox>
 					</div>
-				) : null}
+				</Conditional>
 				{inclusions || exclusions ? (
 					<div className='incl-excl-wrapper p-lr-20'>
 						{inclusions ? (
@@ -985,7 +981,7 @@ class ConfirmationPage extends React.Component {
 						) : null}
 					</div>
 				) : null}
-				{!isBroadwayProduct && additionalInfo ? (
+				<Conditional if={additionalInfo}>
 					<div className='p-lr-20'>
 						<ReadMoreBox height={200}>
 							<HtmlSection
@@ -995,8 +991,8 @@ class ConfirmationPage extends React.Component {
 							/>
 						</ReadMoreBox>
 					</div>
-				) : null}
-				{!isBroadwayProduct && cancellation ? (
+				</Conditional>
+				<Conditional if={cancellation}>
 					<div className='p-lr-20'>
 						<ReadMoreBox height={1000}>
 							<HtmlSection
@@ -1005,7 +1001,7 @@ class ConfirmationPage extends React.Component {
 							/>
 						</ReadMoreBox>
 					</div>
-				) : null}
+				</Conditional>
 				<div>
 					<CashbackSection
 						product={product}
