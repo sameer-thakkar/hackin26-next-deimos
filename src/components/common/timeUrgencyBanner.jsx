@@ -69,6 +69,7 @@ const TimeUrgencyBanner = ({
 	breakupFetchingStatus,
 }) => {
 	const [showBanner, setShowBanner] = React.useState(false);
+	const [hasTriggeredOnce, setHasTriggeredOnce] = React.useState(false);
 	const [hasViewEventFired, setHasViewEventFired] = React.useState(false);
 
 	const isDesktop = PlatformUtils.isDesktop();
@@ -92,6 +93,7 @@ const TimeUrgencyBanner = ({
 		if (
 			!showBanner &&
 			!hasInvalidated &&
+			!hasTriggeredOnce &&
 			((isUserIdle &&
 				doesCurrentRouteIncludeString('checkout', location)) ||
 				expire)
@@ -104,6 +106,7 @@ const TimeUrgencyBanner = ({
 				setAutoAppliedCoupon({ id, couponCode: COUPON_CODE });
 			}
 			setShowBanner(true);
+			setHasTriggeredOnce(true);
 		}
 	}, [isUserIdle, id, location]);
 

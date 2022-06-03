@@ -772,14 +772,6 @@ class AppElements extends App {
 				<Conditional if={typeof window !== 'undefined'}>
 					<HeadoutSessionIdSetterComponent />
 				</Conditional>
-				<Conditional if={isBookingPage}>
-					<TimeUrgencyBanner
-						pageNode={this.selfRef.current}
-						setPaddingForMainContainer={
-							this.setPaddingForMainContainer
-						}
-					/>
-				</Conditional>
 				<div id='modal-root' />
 				<Clarity cookies={cookies} />
 			</Provider>
