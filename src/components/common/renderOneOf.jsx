@@ -2,7 +2,7 @@
  * Renders first truthy child component based on the @positionalCondition parameter.
  * (default) renders the last child if all @positionalConditions are falsy.
  * @example
- *  <RenderOneOf positionalCondition={[
+ *  <RenderOneOf positionalConditions={[
  *      false,
  *      true,
  *      0

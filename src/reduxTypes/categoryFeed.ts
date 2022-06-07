@@ -6,9 +6,8 @@ interface requestCategoryFeedAction {
 }
 
 interface receiveCategoryFeedAction {
-	type: typeof ActionTypes.RECEIVE_CATEGORY_FEED;
-	categoryMap: object;
-	url: string;
+	type: typeof ActionTypes.RECEIVE_CATEGORY_SECTIONS;
+	payload: object;
 }
 
 export type CategoryFeedActionTypes =

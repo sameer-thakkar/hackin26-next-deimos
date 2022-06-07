@@ -1,6 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
-import PropTypes from 'prop-types';
+import React, { useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
@@ -25,7 +24,7 @@ import {
 } from 'Utils/urlUtils';
 import {
 	getAvailableProductIds,
-	getCategoryIdsByCityCode,
+	getCategoryFeedSections,
 	getCitiesMap,
 	getCurrentCountryCode,
 	getHost,
@@ -40,6 +39,7 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 
 /* Components/Containers */
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
@@ -60,12 +60,14 @@ import DownloadAppSection from 'Components/desktop/downloadAppSection';
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
+import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 
 /* Constants */
 import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
+	SECTION_CONSTRUCTOR_PREFIX,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -81,64 +83,29 @@ const BreadCrumbContainer = styled.div`
 	margin: 8.4rem auto 3.2rem;
 `;
 
-class CitiesPageElements extends React.Component {
-	static propTypes = {
-		location: PropTypes.object,
-		citiesMap: PropTypes.object,
-		cityDisplayName: PropTypes.string,
-		cityCode: PropTypes.string,
-		onMountDispatch: PropTypes.func,
-		expandCategories: PropTypes.func,
-		onCityChange: PropTypes.func,
-		sendUserAttributes: PropTypes.func,
-		cookies: PropTypes.object,
-		host: PropTypes.string,
-		handleSearchBarDropdown: PropTypes.func,
-		searchBarDropdownStatus: PropTypes.string,
-	};
-
-	componentDidMount() {
-		const { cityCode, cookies, onMountDispatch } = this.props;
-		onMountDispatch({ cityCode, cookies });
-		this.sendAnalyticsEvents();
-	}
-
-	UNSAFE_componentWillUpdate(nextProps) {
-		const { cityCode, onCityChange } = this.props;
-		if (cityCode !== nextProps.cityCode) {
-			onCityChange({
-				cityCode: nextProps.cityCode,
-			});
-		}
-	}
-
-	componentDidUpdate(prevProps) {
-		const { recommendedProductIds } = this.props;
-		if (prevProps.recommendedProductIds !== recommendedProductIds) {
-			this.sendAnalyticsEvents();
-		}
-	}
-
-	getExpandedCategories() {
-		const { categoryIds, location, cityCode, cityDisplayName } = this.props;
-		return categoryIds.map(categoryId => (
-			<div className='core-column-container' key={categoryId}>
-				<ExpandedCategoryView
-					location={location}
-					categoryId={categoryId}
-					cityCode={cityCode}
-					cityDisplayName={cityDisplayName}
-				/>
-			</div>
-		));
-	}
-
-	sendAnalyticsEvents() {
-		const {
-			sendUserAttributes,
-			cityDisplayName,
-			availableRecommendedProductIds,
-		} = this.props;
+const CitiesPageElements = ({
+	recommendedProductIds,
+	sendUserAttributes,
+	availableRecommendedProductIds,
+	cookies,
+	cityDisplayName,
+	host,
+	onCityChange,
+	cityCode,
+	location,
+	query,
+	lang,
+	helmetFunctions,
+	isDigitalExperienceCity,
+	setFetchNearbyCities,
+	handleSearchBarDropdown,
+	searchBarDropdownStatus,
+	nearByCityCodes,
+	prismicLongFormContent,
+	sections,
+	onMountDispatch,
+}) => {
+	const sendAnalyticsEvents = useCallback(() => {
 		const top10Products = getTopProductIds(availableRecommendedProductIds);
 		trackPageView({
 			pageType: PAGE_TYPE.CITY,
@@ -147,72 +114,100 @@ class CitiesPageElements extends React.Component {
 		});
 		sendUserAttributes({ lastCityViewed: cityDisplayName });
 		exitIntentDetector(false, getExitIntentConfiguration({}));
-	}
+	}, []);
 
-	componentName = 'cities-page';
+	const getExpandedCategories = () => {
+		return sections.map(section => (
+			<div className='core-column-container' key={section?.title}>
+				<ExpandedCategoryView
+					location={location}
+					cityCode={cityCode}
+					cityDisplayName={cityDisplayName}
+					section={section}
+				/>
+			</div>
+		));
+	};
 
-	render() {
-		const {
-			availableRecommendedProductIds,
-			cookies,
-			cityDisplayName,
-			host,
-			onCityChange,
+	useEffect(() => {
+		onMountDispatch({ cityCode, cookies });
+	}, []);
+
+	useEffect(() => {
+		sendAnalyticsEvents();
+	}, [recommendedProductIds, sendAnalyticsEvents]);
+
+	useDidUpdateEffect(() => {
+		onCityChange({
 			cityCode,
-			location,
-			query,
-			lang,
-			helmetFunctions,
-			isDigitalExperienceCity,
-			setFetchNearbyCities,
-			handleSearchBarDropdown,
-			searchBarDropdownStatus,
-			nearByCityCodes,
-			prismicLongFormContent,
-		} = this.props;
-		const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-			prismicLongFormContent || {};
-		const linkTexts = [
-			strings.BREADCRUMB_HOME,
-			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
-		];
-		const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
-		const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+		});
+	}, [cityCode]);
 
-		return (
-			<div className='feed-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				<div className='feed-page-wrapper'>
-					<BannerCarousel
-						bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
-						cityDisplayName={cityDisplayName}
-					/>
-					<UniversalSearchStrip
-						onCityChange={onCityChange}
-						cookies={cookies}
-						host={host}
-						searchLocation={SEARCH_LOCATION.MID}
-						location={location}
-						query={query}
-						lang={lang}
-						setFetchNearbyCities={setFetchNearbyCities}
-						searchBarDropdownStatus={searchBarDropdownStatus}
-						handleSearchBarDropdown={handleSearchBarDropdown}
-						autoScrollOnFocus
-					/>
-					<SpaceBlock space={4} />
-					{availableRecommendedProductIds &&
-					availableRecommendedProductIds.length > 0 ? (
+	const componentName = 'cities-page';
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
+	const linkTexts = [
+		strings.BREADCRUMB_HOME,
+		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+	];
+	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
+	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+	const sectionTabInfos = sections.map(section => ({
+		type: SECTION_CONSTRUCTOR_PREFIX,
+		tourGroupIds: section?.tourGroups,
+		title: section?.title,
+	}));
+	const feedSectionHeaderTitle = isDigitalExperienceCity
+		? strings.CTP_CFP_BESTSELLERS.title
+		: strings.CTP_CFP_TOP_EXP_IN_CITY.title;
+	const feedSectionHeaderCity = isDigitalExperienceCity
+		? ''
+		: cityDisplayName;
+	const toursHref = `${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
+	const toursLink = `${
+		lang && lang !== 'en' ? `/${lang}` : ''
+	}/tours/${getWebPathString(cityCode)}`;
+	const citiesHref = `${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
+	const citiesUrl = `${lang && lang !== 'en' ? `/${lang}` : ''}/cities`;
+
+	return (
+		<div className='feed-wrapper'>
+			<HelmetUtilities {...helmetFunctions} />
+			<div className='feed-page-wrapper'>
+				<BannerCarousel
+					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
+					cityDisplayName={cityDisplayName}
+				/>
+				<UniversalSearchStrip
+					onCityChange={onCityChange}
+					cookies={cookies}
+					host={host}
+					searchLocation={SEARCH_LOCATION.MID}
+					location={location}
+					query={query}
+					lang={lang}
+					setFetchNearbyCities={setFetchNearbyCities}
+					searchBarDropdownStatus={searchBarDropdownStatus}
+					handleSearchBarDropdown={handleSearchBarDropdown}
+					autoScrollOnFocus
+				/>
+				<div>
+					<Conditional if={sectionTabInfos?.length < 4}>
+						<SpaceBlock space={4} />
+					</Conditional>
+					<Conditional if={sectionTabInfos?.length >= 4}>
+						<SectionsTabCarousel
+							sectionTabInfos={sectionTabInfos}
+						/>
+						<SpaceBlock space={3.2} />
+					</Conditional>
+					{availableRecommendedProductIds?.length > 0 ? (
 						<div className='core-column-container'>
 							<FeedSectionHeader
 								headingType={'h2'}
 								title={strings.formatString(
-									isDigitalExperienceCity
-										? strings.CTP_CFP_BESTSELLERS.title
-										: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									isDigitalExperienceCity
-										? ''
-										: cityDisplayName,
+									feedSectionHeaderTitle,
+									feedSectionHeaderCity,
 								)}
 							>
 								<Conditional
@@ -222,23 +217,15 @@ class CitiesPageElements extends React.Component {
 									}
 								>
 									<ViewAllLink
-										href={`${
-											lang && lang !== 'en'
-												? '/[lang]'
-												: ''
-										}/tours/[city]`}
-										to={`${
-											lang && lang !== 'en'
-												? `/${lang}`
-												: ''
-										}/tours/${getWebPathString(cityCode)}`}
+										href={toursHref}
+										to={toursLink}
 									/>
 								</Conditional>
 							</FeedSectionHeader>
 							<ProductCardList
 								productIds={availableRecommendedProductIds}
 								showCityName={false}
-								className={this.componentName}
+								className={componentName}
 								listNameInAnalytics='Headout Picks'
 								renderImagesInServer={true}
 							/>
@@ -255,69 +242,62 @@ class CitiesPageElements extends React.Component {
 						cityName={cityDisplayName}
 					/>
 					<SpaceBlock space={7.2} />
-					{this.getExpandedCategories()}
-					<MustDoThingsSection
-						cityName={cityDisplayName}
-						cityCode={cityCode}
-						lang={lang}
-					/>
-					<ThingsToDoSection
-						cityDisplayName={cityDisplayName}
-						cityCode={cityCode}
-						lang={lang}
-					/>
-					<SpaceBlock space={6} />
-					<div className='core-column-container'>
-						<FeedSectionHeader
-							headingType={'h2'}
-							title={strings.NEARBY_DESTINATION}
-						>
-							<ViewAllLink
-								href={`${
-									lang && lang !== 'en' ? `/[lang]` : ''
-								}/cities`}
-								to={`${
-									lang && lang !== 'en' ? `/${lang}` : ''
-								}/cities`}
-							/>
-						</FeedSectionHeader>
-						<CityCardList
-							renderImagesInServer={false}
-							paramLang={lang}
-							preCalculatedCityCodes={nearByCityCodes}
-							isNearByCitiesSection
-						/>
-					</div>
-					<Conditional if={slices}>
-						<LongFormContent
-							slices={slices}
-							isAmp={false}
-							lfcSuffixOverride={lfcSuffixOverride}
-							entityDisplayName={cityDisplayName}
-							wrapInFAQSchema={wrapInFAQSchema}
-						/>
-					</Conditional>
-					<BreadCrumbContainer>
-						<BreadCrumb
-							linkTexts={linkTexts}
-							linkUrls={linkUrls}
-							linkHrefs={linkHrefs}
-						/>
-					</BreadCrumbContainer>
-					<DownloadAppSection isMid={true} />
-					<WishlistModal />
+					{getExpandedCategories()}
 				</div>
+				<MustDoThingsSection
+					cityName={cityDisplayName}
+					cityCode={cityCode}
+					lang={lang}
+				/>
+				<ThingsToDoSection
+					cityDisplayName={cityDisplayName}
+					cityCode={cityCode}
+					lang={lang}
+				/>
+				<SpaceBlock space={6} />
+				<div className='core-column-container'>
+					<FeedSectionHeader
+						headingType={'h2'}
+						title={strings.NEARBY_DESTINATION}
+					>
+						<ViewAllLink href={citiesHref} to={citiesUrl} />
+					</FeedSectionHeader>
+					<CityCardList
+						renderImagesInServer={false}
+						paramLang={lang}
+						preCalculatedCityCodes={nearByCityCodes}
+						isNearByCitiesSection
+					/>
+				</div>
+				<Conditional if={slices}>
+					<LongFormContent
+						slices={slices}
+						isAmp={false}
+						lfcSuffixOverride={lfcSuffixOverride}
+						entityDisplayName={cityDisplayName}
+						wrapInFAQSchema={wrapInFAQSchema}
+					/>
+				</Conditional>
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
+					/>
+				</BreadCrumbContainer>
+				<DownloadAppSection isMid={true} />
+				<WishlistModal />
 			</div>
-		);
-	}
-}
+		</div>
+	);
+};
 
 const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const cityCode = getApiString(ownProps.router.query.city);
-	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || [];
+	const sections = getCategoryFeedSections(state, cityCode) || [];
 	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
 	const recommendedProductIds =
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
@@ -327,7 +307,6 @@ const mapStateToProps = (state, ownProps) => {
 		lang,
 		query,
 		citiesMap: getCitiesMap(state),
-		categoryIds,
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
@@ -339,6 +318,7 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		countryCode: getCurrentCountryCode(state),
 		nearByCityCodes: getNearByCityCodes(state),
+		sections,
 	};
 };
 

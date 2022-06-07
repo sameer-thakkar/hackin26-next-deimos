@@ -9,31 +9,17 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
-import {
-	getCategoryInfo,
-	getCategoryProductMap,
-	getCityIdByCityCode,
-} from 'Utils/stateUtils';
-import {
-	getCategoryUrlAsPath,
-	getCategoryUrlHref,
-} from 'Utils/collectionsUtils';
+import { getCityIdByCityCode } from 'Utils/stateUtils';
+import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
+import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 
-const ExpandedCategoryViewElements = props => {
-	const {
-		categoryProductMap,
-		lang,
-		categoryInfo,
-		cityId,
-		cityDisplayName,
-	} = props;
-	if (!categoryInfo && !categoryProductMap) return null;
-	const { productIds } = categoryProductMap;
-	const { displayName, id, urlSlugs } = categoryInfo;
-	if (productIds === null || productIds.length === 0) {
+const ExpandedCategoryViewElements = ({ lang, cityDisplayName, section }) => {
+	const { title, urlSlugs, tourGroups } = section;
+	const productIds = tourGroups.map(({ id }) => id);
+	if (!section || productIds.length === 0) {
 		return null;
 	}
 	const categoryUrlAsPath = getCategoryUrlAsPath({
@@ -41,23 +27,19 @@ const ExpandedCategoryViewElements = props => {
 		lang,
 		isAmp: false,
 	});
-	const categoryUrlHref = getCategoryUrlHref({
-		id,
-		lang,
-		cityId,
-	});
+	const constructorId = `${SECTION_CONSTRUCTOR_PREFIX}_${title.replace(
+		/ /g,
+		'_',
+	)}`;
 	return (
-		<div className='expanded-sub-category'>
+		<div className='expanded-sub-category' id={constructorId}>
 			<FeedSectionHeader
-				title={`${displayName} ${
+				title={`${title} ${
 					cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
 				}`}
 			>
 				<Conditional if={productIds.length > 4}>
-					<ViewAllLink
-						to={categoryUrlAsPath}
-						href={categoryUrlHref}
-					/>
+					<ViewAllLink to={categoryUrlAsPath} />
 				</Conditional>
 			</FeedSectionHeader>
 			<ProductCardList
@@ -74,16 +56,11 @@ const mapStateToProps = (state, ownProps) => {
 		location: {
 			query: { lang },
 		},
-		categoryId,
 		cityCode,
 	} = ownProps;
-	const categoryInfo = getCategoryInfo(state, categoryId);
-	const categoryProductMap = getCategoryProductMap(state, categoryId);
 	const cityId = getCityIdByCityCode(state, cityCode);
 	return {
-		categoryInfo,
 		lang,
-		categoryProductMap,
 		cityId,
 	};
 };

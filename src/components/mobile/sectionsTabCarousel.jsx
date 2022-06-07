@@ -1,21 +1,11 @@
 /* Node Dependencies */
 import React, { useEffect } from 'react';
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-/* Utilities */
-import {
-	getCategoriesAndSubCategoriesInfo,
-	getSubCategoriesInfoByCategoryId,
-} from 'Utils/collectionsUtils';
-
-/* Constants */
-import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -109,8 +99,10 @@ const SubCategoryCardContainer = styled.a`
 	}
 `;
 
-const SectionsTabCarousel = props => {
-	const { carousalSections } = props;
+const SectionsTabCarousel = ({
+	carousalSections,
+	marginBetweenSections = 48,
+}) => {
 	const [activeSection, setActiveSection] = React.useState(0);
 	const selfRef = React.useRef(null);
 	useEffect(() => {
@@ -122,12 +114,12 @@ const SectionsTabCarousel = props => {
 			const tabId = `${type}_${title.replace(/ /g, '_')}_tabs`;
 			const selectionElement = document.getElementById(constructedId);
 			const tabElement = document.getElementById(tabId);
-			const elementDimensionInfo = selectionElement?.getBoundingClientRect();
+			const elementDimensionInfo =
+				selectionElement?.getBoundingClientRect();
 			const tabElementInfo = tabElement?.getBoundingClientRect();
 			if (elementDimensionInfo) {
-				const marginBetweenSection = 48;
 				const { height } = elementDimensionInfo;
-				sectionCarouselHeights.push(height + marginBetweenSection);
+				sectionCarouselHeights.push(height + marginBetweenSections);
 			}
 			if (tabElementInfo) {
 				const { width } = tabElementInfo;
@@ -153,9 +145,9 @@ const SectionsTabCarousel = props => {
 	const setActionSectionTab = (sectionCarouselHeights, tabCarouselWidths) => {
 		const tabsNode = selfRef.current;
 		if (tabsNode?.getBoundingClientRect()?.top <= 57) {
-			tabsNode.classList.add('shadowed-box');
+			tabsNode?.classList.add('shadowed-box');
 		} else {
-			tabsNode.classList.remove('shadowed-box');
+			tabsNode?.classList.remove('shadowed-box');
 		}
 		const { type, title } = carousalSections[0];
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
@@ -167,7 +159,7 @@ const SectionsTabCarousel = props => {
 			if (top <= 136) {
 				let firstElementOffset = 136 - top;
 				let sectionNumber = 0;
-				while (firstElementOffset > 0) {
+				while (firstElementOffset >= 0) {
 					firstElementOffset -= sectionCarouselHeights[sectionNumber];
 					sectionNumber++;
 				}

@@ -5,7 +5,7 @@ const initialState: CategoriesStoreType = {
 	byCityCode: {},
 	categories: {},
 	subCategories: {},
-	categoriesMap: {},
+	sections: {},
 	status: {},
 };
 
@@ -59,13 +59,17 @@ export const categoriesStore = (state = initialState, action) => {
 				},
 			};
 		}
-		case ActionTypes.RECEIVE_CATEGORY_FEED: {
-			const { categoryMap } = action;
+		case ActionTypes.RECEIVE_CATEGORY_SECTIONS: {
+			const { payload } = action;
+			const {
+				sections,
+				city: { cityCode },
+			} = payload;
 			return {
 				...state,
-				categoriesMap: {
-					...state.categoriesMap,
-					...categoryMap,
+				sections: {
+					...state.sections,
+					[cityCode]: sections,
 				},
 			};
 		}

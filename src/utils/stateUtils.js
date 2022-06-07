@@ -561,8 +561,8 @@ export const getSubCategoryInfo = (state, subCategoryId) => {
 	return state?.categoriesStore?.subCategories?.[`${subCategoryId}`];
 };
 
-export const getCategoryProductMap = (state, categoryId) => {
-	return state?.categoriesStore?.categoriesMap?.[`${categoryId}`];
+export const getCategoryFeedSections = (state, cityCode) => {
+	return state?.categoriesStore?.sections?.[cityCode];
 };
 
 export const getCityCodeFromCityId = ({ state, cityId }) => {

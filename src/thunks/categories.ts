@@ -9,7 +9,7 @@ import { notify } from 'Components/common/notify';
 import {
 	requestCategories,
 	receiveCategories,
-	receiveCategoryMap,
+	receiveCategorySections,
 } from 'Actions/categories';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProducts } from 'Actions/product';
@@ -29,7 +29,7 @@ import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 export const fetchCategoriesByCityCode = ({
 	cityCode = GLOBAL_CITY_CODE,
-	lang = 'en'
+	lang = 'en',
 }): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
 	const cityCodeParam =
 		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
@@ -59,19 +59,24 @@ export const fetchCategoryFeed = ({
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const unavailableTours = '&include-unavailable=true';
+	const unavailableTours = '&include-unavailable=1';
 	const cityCodeParam =
-		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
+		cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v2/category/feed?${cityCodeParam}${langParam}${currencyParam}${unavailableTours}`;
+	})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}${unavailableTours}`;
+
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
-			const { products, categoryMap } = json;
-			dispatch(receiveProducts({ productCards: products }));
-			dispatch(receiveCategoryMap(categoryMap, url));
+			const { sections, city } = json;
+			const productCards = sections.reduce(
+				(acc, section) => [...acc, ...section.tourGroups],
+				[],
+			);
+			dispatch(receiveProducts({ productCards }));
+			dispatch(receiveCategorySections(sections, city));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

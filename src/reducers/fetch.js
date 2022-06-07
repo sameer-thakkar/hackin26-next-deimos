@@ -21,7 +21,7 @@ export const fetchStore = (state = {}, action) => {
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_LANGUAGES:
 		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CITY_CODE:
-		case ActionTypes.RECEIVE_CATEGORY_FEED:
+		case ActionTypes.RECEIVE_CATEGORY_SECTIONS:
 		case ActionTypes.RECEIVE_CATEGORIES_AND_SUBCATEGORIES:
 		case ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID:
 			return fetched(action.url);

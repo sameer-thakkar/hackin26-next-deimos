@@ -36,8 +36,8 @@ const ViewAllText = styled.span`
 	}
 `;
 
-const ViewAllLink = ({ to, target, href, text }) => (
-	<Link prefetch={false} href={href} as={to}>
+const ViewAllLink = ({ to, target, text }) => (
+	<Link prefetch={false} href={to}>
 		<a className='view-all-link' rel='noopener noreferrer' target={target}>
 			<ViewAllLinkContainer className='view-all-link-container'>
 				<ViewAllText className='view-all-link-text'>

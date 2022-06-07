@@ -21,5 +21,5 @@ export type CategoriesStoreType = {
 	status: any;
 	categories: any;
 	subCategories: any;
-	categoriesMap: any;
+	sections: any;
 };

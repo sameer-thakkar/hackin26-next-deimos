@@ -44,11 +44,7 @@ import { storeLastVisitedCollection } from 'Utils/analytics';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import {
-	COLLECTION_PAGE_SECTIONS,
-	NEXT_NEW_PRODUCTS_PAGINATION,
-	QUERY_PARAM,
-} from 'Constants/constants';
+import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */

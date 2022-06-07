@@ -18,11 +18,10 @@ export const receiveCategories = (
 	url,
 });
 
-export const receiveCategoryMap = (
-	categoryMap: object,
-	url: string,
+export const receiveCategorySections = (
+	sections: object,
+	city: object,
 ): CategoryFeedActionTypes => ({
-	type: ActionTypes.RECEIVE_CATEGORY_FEED,
-	categoryMap,
-	url,
+	type: ActionTypes.RECEIVE_CATEGORY_SECTIONS,
+	payload: { sections, city },
 });

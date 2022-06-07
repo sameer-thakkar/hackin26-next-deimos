@@ -21,13 +21,18 @@ const NUM_OF_SLIDING_ELEMENT = 3;
 
 /* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
-	max-width: 120em;
+	width: 100%;
 	margin: 0 auto;
 	padding: 4em 0;
 	position: sticky;
 	top: 12.8em;
 	background: ${colors.WHITE};
 	z-index: 99;
+
+	.cities-card-list {
+		width: 120rem;
+		margin: 0 auto;
+	}
 
 	.prev-button-wrapper {
 		left: 0;

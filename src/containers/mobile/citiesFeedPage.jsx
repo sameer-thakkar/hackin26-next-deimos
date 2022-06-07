@@ -1,6 +1,5 @@
 /* Node Modules */
-import React from 'react';
-import PropTypes from 'prop-types';
+import React, { useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
@@ -27,6 +26,7 @@ import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
+	getCategoryFeedSections,
 	getCategoryIdsByCityCode,
 	getCitiesMap,
 	getDiscoverableCityCodes,
@@ -37,6 +37,7 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 
 /* Components/Containers */
 import ProductCardGrid from 'Components/mobile/productCardGrid';
@@ -57,6 +58,7 @@ const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
+import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 
 /* Constants */
 import {
@@ -65,6 +67,7 @@ import {
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
+	SECTION_CONSTRUCTOR_PREFIX,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
@@ -111,19 +114,24 @@ const HeadingSection = styled.div`
 	margin: 2.4em;
 	justify-content: space-between;
 	align-items: center;
+
 	.heading-text {
 		max-width: none !important;
 	}
+
 	.city-page-heading-container {
 		max-width: 70% !important;
 	}
+
 	a {
 		margin-left: 2.4em;
+
 		.show-more-container-mobile {
 			display: flex;
 			justify-content: center;
 			align-items: center;
 		}
+
 		svg {
 			height: 1rem;
 			width: 1rem;
@@ -131,6 +139,7 @@ const HeadingSection = styled.div`
 			margin-left: 0.3em;
 			stroke-width: 0.13rem;
 		}
+
 		.view-all-text {
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 			color: ${colors.GREY['44']};
@@ -147,58 +156,38 @@ const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
 `;
 
-class CitiesPageElements extends React.Component {
-	static propTypes = {
-		citiesMap: PropTypes.object,
-		paramLang: PropTypes.string,
-		cityDisplayName: PropTypes.string,
-		banners: PropTypes.object,
-		cityCode: PropTypes.string.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onCityChange: PropTypes.func.isRequired,
-		cookies: PropTypes.object,
-		host: PropTypes.string,
-		isDigitalExperienceCity: PropTypes.bool,
-	};
-
-	componentDidMount() {
-		const { cityCode, onMountDispatch } = this.props;
-		onMountDispatch({ cityCode });
-		this.sendAnalyticsEvents();
-		window.scrollTo({
-			top: 0,
-			left: 0,
-			behavior: 'smooth',
-		});
-	}
-
-	componentDidUpdate(prevProps) {
-		const { cityCode, onCityChange, recommendedProductIds } = this.props;
-		if (cityCode !== prevProps.cityCode) {
-			onCityChange({ cityCode });
-		}
-		if (prevProps.recommendedProductIds !== recommendedProductIds) {
-			this.sendAnalyticsEvents();
-		}
-	}
-
-	showCategories = () => {
-		const { categoryIds, location, cityCode, cityDisplayName } = this.props;
-		return categoryIds.map(categoryId => (
+const CitiesPageElements = ({
+	citiesMap,
+	paramLang,
+	cityDisplayName,
+	cityCode,
+	banners,
+	availableRecommendedProductIds,
+	helmetFunctions,
+	isDigitalExperienceCity,
+	nearByCityCodes,
+	prismicLongFormContent,
+	sections,
+	location,
+	onMountDispatch,
+	onCityChange,
+	recommendedProductIds,
+}) => {
+	const showCategories = () => {
+		return sections.map(section => (
 			<ExpandedCategoryView
+				key={section?.title}
 				cityCode={cityCode}
 				location={location}
-				categoryId={categoryId}
-				key={categoryId}
 				className='feed-container no-padding-top'
-				gridClassName={this.componentName}
+				gridClassName={componentName}
 				cityDisplayName={cityDisplayName}
+				section={section}
 			/>
 		));
 	};
 
-	sendAnalyticsEvents = () => {
-		const { cityDisplayName, availableRecommendedProductIds } = this.props;
+	const sendAnalyticsEvents = useCallback(() => {
 		const top10Products = getTopProductIds(availableRecommendedProductIds);
 		updateUserAttributes({ lastCityViewed: cityDisplayName });
 		trackPageView({
@@ -206,48 +195,71 @@ class CitiesPageElements extends React.Component {
 			...(Array.isArray(top10Products) &&
 				top10Products.length && { 'Top 10 Products': top10Products }),
 		});
-	};
+	}, []);
 
-	componentName = 'cities-page';
-	render() {
-		const {
-			citiesMap,
-			paramLang,
-			cityDisplayName,
-			cityCode,
-			banners,
-			availableRecommendedProductIds,
-			helmetFunctions,
-			isDigitalExperienceCity,
-			nearByCityCodes,
-			prismicLongFormContent,
-		} = this.props;
-		if (!citiesMap) return null;
+	useEffect(() => {
+		onMountDispatch({ cityCode });
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+	}, []);
 
-		const linkTexts = [
-			strings.BREADCRUMB_HOME,
-			strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
-		];
-		const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
-		const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
-		const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-			prismicLongFormContent || {};
-		return (
-			<CityPageWrapper className='feed-page-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				<BannerCarousel
-					banners={banners}
-					className='main-page-banner'
-					pageType={PAGE_TYPE.CITY}
-					isMobile
-					cityDisplayName={cityDisplayName}
+	useEffect(() => {
+		sendAnalyticsEvents();
+	}, [recommendedProductIds, sendAnalyticsEvents]);
+
+	useDidUpdateEffect(() => {
+		onCityChange({ cityCode });
+	}, [cityCode]);
+
+	const componentName = 'cities-page';
+	if (!citiesMap) return null;
+
+	const linkTexts = [
+		strings.BREADCRUMB_HOME,
+		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+	];
+	const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
+	const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
+	const sectionTabInfos = sections.map(section => ({
+		type: SECTION_CONSTRUCTOR_PREFIX,
+		tourGroupIds: section?.tourGroups,
+		title: section?.title,
+	}));
+	const toursLink = `${
+		paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
+	}/tours/${getWebPathString(cityCode)}`;
+	const toursHref = `${
+		paramLang && paramLang !== 'en' ? '/[lang]' : ''
+	}/tours/[city]`;
+
+	return (
+		<CityPageWrapper>
+			<HelmetUtilities {...helmetFunctions} />
+			<BannerCarousel
+				banners={banners}
+				className='main-page-banner'
+				pageType={PAGE_TYPE.CITY}
+				isMobile
+				cityDisplayName={cityDisplayName}
+			/>
+			<div className='feed-container search-feed-container'>
+				<SearchBox
+					currentPage={PAGE_TYPE.CITY}
+					searchLocation={SEARCH_LOCATION.MID}
 				/>
-				<div className='feed-container search-feed-container'>
-					<SearchBox
-						currentPage={PAGE_TYPE.CITY}
-						searchLocation={SEARCH_LOCATION.MID}
+			</div>
+			<div>
+				<Conditional if={sectionTabInfos?.length >= 4}>
+					<SectionsTabCarousel
+						carousalSections={sectionTabInfos}
+						marginBetweenSections={24}
 					/>
-				</div>
+				</Conditional>
 				<div className='feed-container no-padding-top'>
 					<HeadingSection>
 						<Heading className='city-page-heading-container'>
@@ -260,17 +272,7 @@ class CitiesPageElements extends React.Component {
 								)}
 							</LH2>
 						</Heading>
-						<Link
-							prefetch={false}
-							as={`${
-								paramLang && paramLang !== 'en'
-									? `/${paramLang}`
-									: ''
-							}/tours/${getWebPathString(cityCode)}`}
-							href={`${
-								paramLang && paramLang !== 'en' ? '/[lang]' : ''
-							}/tours/[city]`}
-						>
+						<Link prefetch={false} as={toursLink} href={toursHref}>
 							<a className='show-more'>
 								<div className={'show-more-container-mobile'}>
 									<LSpan className={'view-all-text'}>
@@ -293,55 +295,55 @@ class CitiesPageElements extends React.Component {
 					cityName={cityDisplayName}
 				/>
 				<SpaceBlock />
-				{this.showCategories()}
-				<MustDoThingsSection
-					cityName={cityDisplayName}
-					cityCode={cityCode}
-					lang={paramLang}
+				{showCategories()}
+			</div>
+			<MustDoThingsSection
+				cityName={cityDisplayName}
+				cityCode={cityCode}
+				lang={paramLang}
+			/>
+			<ThingsToDoSection
+				cityDisplayName={cityDisplayName}
+				cityCode={cityCode}
+				lang={paramLang}
+			/>
+			<div className='feed-container no-top-padding margin-bottom'>
+				<Heading className='feed-elements-heading'>
+					<LH2 className={'heading-text'}>
+						{strings.NEARBY_DESTINATION}
+					</LH2>
+				</Heading>
+				<HorizontalCityCardList
+					paramLang={paramLang}
+					cityCodes={nearByCityCodes}
+					citiesMap={citiesMap}
+					imageInView={4}
+					showViewAll={true}
+					showChevron={true}
+					isNearbyCities
 				/>
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={paramLang}
+			</div>
+			<Conditional if={slices}>
+				<LongFormContent
+					slices={slices}
+					isAmp={false}
+					lfcSuffixOverride={lfcSuffixOverride}
+					entityDisplayName={cityDisplayName}
+					wrapInFAQSchema={wrapInFAQSchema}
 				/>
-				<div className='feed-container no-top-padding margin-bottom'>
-					<Heading className='feed-elements-heading'>
-						<LH2 className={'heading-text'}>
-							{strings.NEARBY_DESTINATION}
-						</LH2>
-					</Heading>
-					<HorizontalCityCardList
-						paramLang={paramLang}
-						cityCodes={nearByCityCodes}
-						citiesMap={citiesMap}
-						imageInView={4}
-						showViewAll={true}
-						showChevron={true}
-						isNearbyCities
-					/>
-				</div>
-				<Conditional if={slices}>
-					<LongFormContent
-						slices={slices}
-						isAmp={false}
-						lfcSuffixOverride={lfcSuffixOverride}
-						entityDisplayName={cityDisplayName}
-						wrapInFAQSchema={wrapInFAQSchema}
-					/>
-				</Conditional>
-				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
-					/>
-				</BreadCrumbContainer>
-				<DownloadSection />
-				<WhyHeadoutStrip />
-			</CityPageWrapper>
-		);
-	}
-}
+			</Conditional>
+			<BreadCrumbContainer>
+				<BreadCrumb
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					linkHrefs={linkHrefs}
+				/>
+			</BreadCrumbContainer>
+			<DownloadSection />
+			<WhyHeadoutStrip />
+		</CityPageWrapper>
+	);
+};
 
 const getBanners = (state, params) => {
 	const placeHolderBanners = BANNER_IMAGE_URLS_CITY_PAGE_MOBILE.map(url => ({
@@ -362,6 +364,7 @@ const mapStateToProps = (state, ownProps) => {
 	const recommendedProductIds =
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
 			?.productIdList || [];
+	const sections = getCategoryFeedSections(state, cityCode) || [];
 
 	return {
 		location,
@@ -380,6 +383,7 @@ const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
+		sections,
 	};
 };
 

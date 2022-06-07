@@ -41,7 +41,6 @@ class ProductCardGrid extends React.PureComponent {
 		className: PropTypes.string,
 		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
-		showMoreLinkHref: PropTypes.string,
 		amp: PropTypes.bool,
 		fullWidthCards: PropTypes.bool,
 		showAsVerticalList: PropTypes.bool,
@@ -87,7 +86,6 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreLink,
 			className,
 			showMoreText,
-			showMoreLinkHref,
 			amp,
 			showAsVerticalList,
 			fullWidthCards,
@@ -114,7 +112,7 @@ class ProductCardGrid extends React.PureComponent {
 			));
 		}
 		const viewAllLink = showMoreLink ? (
-			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
+			<Link prefetch={false} href={showMoreLink}>
 				<a className='show-more'>
 					<div className={'show-more-container-mobile'}>
 						<LSpan className={'view-all-text'}>
