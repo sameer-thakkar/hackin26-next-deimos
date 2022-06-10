@@ -95,9 +95,9 @@ class LanguageSelectorElements extends React.PureComponent {
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${location.href}`;
+			return `/${code}${location.asPath}`;
 		}
-		return `${location.href}`.replace(`/${paramLang}/`, `/${code}/`);
+		return `${location.asPath}`.replace(`/${paramLang}/`, `/${code}/`);
 	}
 
 	render() {
