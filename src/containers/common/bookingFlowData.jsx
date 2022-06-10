@@ -229,8 +229,9 @@ class BookingFlowData extends React.Component {
 				date,
 			});
 			const priceProfile = getPriceProfile(pricing, booking);
+
 			const selectedInventory = getSelectedInventory(pricing, booking);
-			const { listingPrice: price } = priceProfile.persons.filter(
+			const { listingPrice: price } = priceProfile?.persons?.filter(
 				person => person.type == 'GENERAL',
 			)[0] ?? { listingPrice: null };
 			trackEvent({
