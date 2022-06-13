@@ -27,7 +27,7 @@ const SectionsTabCarouselContainer = styled.div`
 	position: sticky;
 	top: 12.8em;
 	background: ${colors.WHITE};
-	z-index: 99;
+	z-index: 6;
 
 	.cities-card-list {
 		width: 120rem;
