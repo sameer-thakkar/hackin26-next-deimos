@@ -789,6 +789,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => {
+		const { lang } = this.props;
 		const { selectionMap } = this.getProcessedData();
 		let selectedPaxCount;
 		if (!this.isCombo) {
@@ -801,6 +802,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<Container tailwind='w-full mt-6 mb-10'>
 				<ContainerItem width='1/2' tailwind='pr-1.5'>
 					<CheckoutBookButton
+						lang={lang}
 						className='product-checkout-button'
 						bookingStatus={this.getBookingStatus()}
 						onBookNowClick={this.onBookNowClick}

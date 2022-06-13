@@ -53,9 +53,5 @@ export const checkNoIndex = ({ host, isNoIndex }) =>
 export const showCashbackInfoSection = (cookies, host) =>
 	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
 
-export const getHostDisplayName = host =>
-	host
-		?.split('.')?.[1]
-		?.split('-')
-		?.map(str => capitalizeFirstLetter(str))
-		?.join(' ');
+export const getHostPrimaryDomainName = host =>
+	host?.split('.')?.slice(-2)?.join('.')?.toUpperCase();

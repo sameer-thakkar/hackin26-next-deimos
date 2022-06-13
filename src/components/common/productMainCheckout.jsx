@@ -74,7 +74,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 import PlatformUtils from 'Utils/platformUtils';
 import { error } from 'Utils/logUtils';
-import { getHostDisplayName } from 'Utils/hostUtils';
+import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { confirmPayment, validateApplePayMerchant } from 'Utils/paymentUtils';
 import {
 	getQueryFromURLByName,
@@ -662,7 +662,7 @@ export class ProductMainCheckout extends React.Component {
 		const { id } = product;
 		const tourCountry = getTourCountryCode(product);
 		const { userCountryCode } = userGeoLocation || {};
-		const merchantLabel = getHostDisplayName(host) || 'Headout';
+		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
 		const request = {
 			countryCode:
 				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,

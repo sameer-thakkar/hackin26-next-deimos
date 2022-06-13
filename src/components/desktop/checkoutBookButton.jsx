@@ -1,8 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
 import {
 	Button,
 	Container,
@@ -10,16 +7,20 @@ import {
 	Icon,
 	TextBlock as Text,
 } from '@headout/aer';
+import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
 import lock from 'Static/svg/desktop/lock.svg';
 import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
-import { ApplePaySvg } from 'Assets/svg/payment';
+import ApplePayButton from 'Components/common/applePayButton';
 
 const ButtonSvgWrapper = styled.span`
 	white-space: pre;
 `;
 
 const CheckoutBookButton = ({
+	lang,
 	bookingStatus,
 	onBookNowClick,
 	bookButtonText,
@@ -36,23 +37,10 @@ const CheckoutBookButton = ({
 		bookingButtonText = strings.CPCB_PENDING;
 		isButtonDisabled = true;
 	}
+	let bgcolor = deactivated ? colors.GREY_DS.G5 : colors.PURPS;
 
-	let bgcolor = colors.PURPS;
-	let buttonSvg;
 	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-		bgcolor = colors.BLACK;
-		bookingButtonText = strings.CHECKOUT_PAGE.BOOK_WITH;
-		buttonSvg = (
-			<ApplePaySvg
-				style={{
-					filter: 'invert(1)',
-					width: '48px',
-				}}
-			/>
-		);
-	}
-	if (deactivated) {
-		bgcolor = colors.GREY_DS.G5;
+		return <ApplePayButton lang={lang} />;
 	}
 
 	return (
@@ -80,9 +68,6 @@ const CheckoutBookButton = ({
 					>
 						{bookingButtonText}
 					</Text>
-					<Conditional if={buttonSvg}>
-						<ButtonSvgWrapper>{buttonSvg}</ButtonSvgWrapper>
-					</Conditional>
 				</Container>
 			</Container>
 		</Button>

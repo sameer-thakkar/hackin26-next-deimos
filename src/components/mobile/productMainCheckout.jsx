@@ -1,6 +1,7 @@
 import React from 'react';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import BookingSummaryCard from './bookingSummaryCard';
 import {
@@ -20,7 +21,6 @@ import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_STATUS,
-	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
@@ -42,11 +42,17 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
-import colors from 'Static/typography/colors';
-import { ApplePaySvg } from 'Assets/svg/payment';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import { initializeSmartLook } from 'Utils/smartLookUtils';
+import ApplePayButton from 'Components/common/applePayButton';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+const ButtonContainer = styled.div`
+	display: flex;
+	width: 100%;
+	background: #fff;
+	z-index: 999;
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+`;
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -415,7 +421,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	}
 
 	render() {
-		const { booking, host, onPromoCodeInputChange } = this.props;
+		const { lang, booking, host, onPromoCodeInputChange } = this.props;
 		const {
 			isKeyBoardOpen,
 			isErrorCardShown,
@@ -435,24 +441,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
-
-		let customButtonStyle = {};
-		let buttonSvg;
-		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-			callToAction = strings.CHECKOUT_PAGE.BOOK_WITH;
-			customButtonStyle = {
-				backgroundColor: colors.BLACK,
-			};
-			buttonSvg = (
-				<ApplePaySvg
-					style={{
-						filter: 'invert(1)',
-						width: '48px',
-						transform: 'translateY(2px)',
-					}}
-				/>
-			);
-		}
+		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
 
 		return (
 			<div
@@ -480,24 +469,31 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</Conditional>
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<Conditional if={showBookButton}>
-						<div
+						<ButtonContainer
+							isApplePaySelected={isApplePaySelected}
 							className={`checkout-confirm-container ${
 								isKeyBoardOpen ? '' : 'fixed'
 							}`}
 						>
-							<Button
-								primary
-								disabled={
-									bookingStatus === BOOKING_STATUS.PENDING
-								}
-								styleClassName='checkout-confirm-button'
-								customStyle={customButtonStyle}
-								onClick={onClickCallback}
-								buttonSvg={buttonSvg}
+							<RenderOneOf
+								positionalConditions={[
+									isApplePaySelected,
+									!isApplePaySelected,
+								]}
 							>
-								{callToAction}
-							</Button>
-						</div>
+								<ApplePayButton lang={lang} />
+								<Button
+									primary
+									disabled={
+										bookingStatus === BOOKING_STATUS.PENDING
+									}
+									styleClassName='checkout-confirm-button'
+									onClick={onClickCallback}
+								>
+									{callToAction}
+								</Button>
+							</RenderOneOf>
+						</ButtonContainer>
 					</Conditional>
 					<Conditional
 						if={

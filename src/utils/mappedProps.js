@@ -258,7 +258,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 export const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.router.query;
+	const { id, lang } = ownProps.router.query;
 	const location = getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,
@@ -328,6 +328,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	return {
 		id,
+		lang,
 		location,
 		params,
 		paymentGateway,

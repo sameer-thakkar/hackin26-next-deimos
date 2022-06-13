@@ -27,12 +27,10 @@ const ButtonSvgWrapper = styled.span`
  */
 const Button = ({
 	styleClassName,
-	customStyle,
 	disabledClassName,
 	primary,
 	disabled,
 	borderButton,
-	buttonSvg,
 	onClick,
 	children,
 	...modProps
@@ -56,12 +54,8 @@ const Button = ({
 				}
 			}}
 			disabled={disabled}
-			style={customStyle}
 		>
 			<ButtonTextWrapper className='block'>{children}</ButtonTextWrapper>
-			<Conditional if={buttonSvg}>
-				<ButtonSvgWrapper>{buttonSvg}</ButtonSvgWrapper>
-			</Conditional>
 		</ButtonWrapper>
 	);
 };

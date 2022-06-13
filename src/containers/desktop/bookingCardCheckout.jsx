@@ -1331,6 +1331,7 @@ class BookingCardCheckout extends React.Component {
 
 	renderCheckoutBookButton = () => {
 		const {
+			lang,
 			bookingStatus,
 			onBookNowClick,
 			bookButtonLockStatus,
@@ -1352,6 +1353,7 @@ class BookingCardCheckout extends React.Component {
 		return (
 			<Container tailwind='w-full mt-5'>
 				<CheckoutBookButton
+					lang={lang}
 					className='product-checkout-button'
 					bookingStatus={bookingStatus}
 					onBookNowClick={onBookNowClick}

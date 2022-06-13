@@ -1773,6 +1773,7 @@ export const APPLE_PAY = {
 	},
 	SUPPORTED_NETWORKS: ['visa', 'masterCard', 'amex', 'discover'],
 	MERCHANT_CAPABILITIES: ['supports3DS'],
+	BUTTON_TYPE: 'book',
 };
 
 export const TOUR_SELECTION_MODAL = {
