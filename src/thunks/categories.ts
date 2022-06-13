@@ -27,60 +27,64 @@ import {
 /* Constants */
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
-export const fetchCategoriesByCityCode = ({
-	cityCode = GLOBAL_CITY_CODE,
-	lang = 'en',
-}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
-	const cityCodeParam =
-		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
-	const langParam = getApiLanguageParameter(lang);
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v2/category?${cityCodeParam}${langParam}`;
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-	dispatch(requestCategories(cityCode));
+export const fetchCategoriesByCityCode =
+	({
+		cityCode = GLOBAL_CITY_CODE,
+		lang = 'en',
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const cityCodeParam =
+			cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
+		const langParam = getApiLanguageParameter(lang);
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v2/category?${cityCodeParam}${langParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+		dispatch(requestCategories(cityCode));
 
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(receiveCategories(cityCode, json, url));
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(receiveCategories(cityCode, json, url));
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
 
-export const fetchCategoryFeed = ({
-	cityCode = GLOBAL_CITY_CODE,
-	lang = 'en',
-}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
-	const currencyCode = getCurrentCurrency(getState());
-	const currencyParam = getApiCurrencyParameter(currencyCode);
-	const langParam = getApiLanguageParameter(lang);
-	const unavailableTours = '&include-unavailable=1';
-	const cityCodeParam =
-		cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}${unavailableTours}`;
+export const fetchCategoryFeed =
+	({
+		cityCode = GLOBAL_CITY_CODE,
+		lang = 'en',
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const unavailableTours = '&include-unavailable=1';
+		const cityCodeParam =
+			cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}${unavailableTours}`;
 
-	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			const { sections, city } = json;
-			const productCards = sections.reduce(
-				(acc, section) => [...acc, ...section.tourGroups],
-				[],
-			);
-			dispatch(receiveProducts({ productCards }));
-			dispatch(receiveCategorySections(sections, city));
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				const { sections, city } = json;
+				const productCards = sections.reduce(
+					(acc, section) => [...acc, ...section.tourGroups],
+					[],
+				);
+				dispatch(receiveProducts({ productCards }));
+				dispatch(receiveCategorySections(sections, city));
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};

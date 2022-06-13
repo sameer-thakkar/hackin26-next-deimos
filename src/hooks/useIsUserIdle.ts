@@ -20,7 +20,7 @@ const useIsUserIdle = (
 	const lastTimeoutId = useRef(null);
 
 	useEffect(() => {
-		if (ignoredActivities.includes(lastAction.type)) return;
+		if (isDesktop || ignoredActivities.includes(lastAction.type)) return;
 
 		/**
 		 * If timeout id exits => a timeout is on going -> clear that timeout
@@ -38,6 +38,16 @@ const useIsUserIdle = (
 		lastTimeoutId.current = setTimeout(() => {
 			setIsUserIdle(true);
 		}, timeout);
+
+		return () => {
+			// Do not clear timeout if mounted or ignored activities
+			if (
+				lastAction.type !== ACTIVITY_TYPES.MOUNT &&
+				!ignoredActivities.includes(lastAction.type)
+			) {
+				clearTimeout(lastTimeoutId.current);
+			}
+		};
 	}, [
 		ignoredActivities,
 		isDesktop,
@@ -45,13 +55,6 @@ const useIsUserIdle = (
 		lastAction.type,
 		timeout,
 	]);
-
-	// Clear timeout on unmount
-	useEffect(() => {
-		return () => {
-			clearTimeout(lastTimeoutId.current);
-		};
-	}, []);
 
 	return isUserIdle;
 };

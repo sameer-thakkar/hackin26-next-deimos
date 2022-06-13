@@ -841,12 +841,6 @@ export const BANNER_DISPLAY_SIZE = {
 	BOTTOM: 'BOTTOM',
 };
 
-export const BANNER_CLOSE_REASON = {
-	CTA: 'CTA',
-	TIMER: 'TIMER',
-	CLOSE_BUTTON: 'CLOSE_BUTTON',
-};
-
 export const LOGIN_OPTION = {
 	FACEBOOK: 'facebook',
 	GOOGLE: 'google',
@@ -992,30 +986,8 @@ export const PROFILE_PAGE_MODAL = {
 export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
 
 export const BROADWAY_SHOWS_LISTS = [
-	507,
-	508,
-	510,
-	516,
-	517,
-	519,
-	740,
-	4552,
-	4654,
-	9416,
-	11339,
-	11519,
-	11521,
-	17162,
-	17163,
-	17164,
-	17165,
-	17166,
-	17167,
-	17168,
-	17169,
-	17170,
-	17173,
-	17177,
+	507, 508, 510, 516, 517, 519, 740, 4552, 4654, 9416, 11339, 11519, 11521,
+	17162, 17163, 17164, 17165, 17166, 17167, 17168, 17169, 17170, 17173, 17177,
 ];
 
 export const BROADWAY_MAX_PAX = 6;
@@ -1853,13 +1825,6 @@ export const APPLE_SIGN_IN = {
 };
 
 export const TICKETS_CATEGORY = 'Tickets';
-
-// 🚧 Remove after Growth experiment #8 concludes
-export const GROWTH_EXPERIMENT_8 = {
-	COUPON_EXPIRE_KEY: 'coupon-expire-timestamp',
-	HAS_COUPON_EXPIRED_KEY: 'gexp-coupon-invalidated',
-	COUPON_CODE: 'GIVEME5',
-};
 
 export const CLARITY_PROJECT_ID_BING = '9rreh7u7o5';
 

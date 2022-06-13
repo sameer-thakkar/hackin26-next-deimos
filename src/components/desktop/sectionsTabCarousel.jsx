@@ -116,7 +116,8 @@ class SectionsTabCarousel extends React.Component {
 			const { type, title } = sectionInfo;
 			const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 			const selectionElement = document.getElementById(constructedId);
-			const elementDimensionInfo = selectionElement?.getBoundingClientRect();
+			const elementDimensionInfo =
+				selectionElement?.getBoundingClientRect();
 			if (elementDimensionInfo) {
 				const marginBetweenSection = 48;
 				const { height } = elementDimensionInfo;

@@ -13,7 +13,6 @@ import {
 	BANNER_PLATFORM,
 	BANNER_POSITION,
 	BANNER_TYPES,
-	BANNER_CLOSE_REASON,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -22,7 +21,6 @@ import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { isServer } from 'Utils/envUtils';
-import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 class TimerBanner extends React.Component {
 	static propTypes = {
@@ -32,8 +30,6 @@ class TimerBanner extends React.Component {
 		pageNode: PropTypes.func,
 		headerNode: PropTypes.node,
 		setShowTimerPopUp: PropTypes.func,
-		onTimerBannerClose: PropTypes.func,
-		timerInline: PropTypes.bool,
 	};
 
 	state = {
@@ -92,31 +88,11 @@ class TimerBanner extends React.Component {
 		}
 	};
 
-	/**
-	 *
-	 * @param {BANNER_CLOSE_REASON} cause - The reason the banner was closed.
-	 */
-	onBannerClose = cause => {
+	onBannerClose = () => {
 		this.setState({ showBanner: false });
-		this.props.onTimerBannerClose?.(cause);
+		this.props.onBannerClose?.();
 	};
 
-	getTimerText = time => {
-		if (!time) {
-			return null;
-		}
-		let text = '';
-		const days = makeTwoDigit(time.days());
-		const hours = makeTwoDigit(time.hours());
-		const minutes = makeTwoDigit(time.minutes());
-		const seconds = makeTwoDigit(time.seconds());
-
-		if (Number(days)) text += `${days}:`;
-		if (Number(hours)) text += `${hours}:`;
-		if (Number(minutes)) text += `${minutes}:`;
-		if (Number(seconds) || Number(seconds) === 0) text += `${seconds}`;
-		return text;
-	};
 	getTimerHTML = time => {
 		if (!time) {
 			return null;
@@ -225,20 +201,10 @@ class TimerBanner extends React.Component {
 	};
 
 	getTimeUrgencyStrip = (expiryTime, time, description) => {
-		const {
-			timerInline,
-			bannerInfo: { isValid },
-		} = this.props;
+		const { isValid } = this.props.bannerInfo;
 		if (!isValid) {
 			this.props.callback();
 			return null;
-		}
-		let finalDescription = description.replace(/\r\n/g, '<br>');
-		if (timerInline) {
-			finalDescription = finalDescription.replace(
-				'{0}',
-				expiryTime ? this.getTimerText(time) : '00:00',
-			);
 		}
 		return (
 			<div
@@ -249,28 +215,14 @@ class TimerBanner extends React.Component {
 				}`}
 				onClick={this.handleTimeUrgencyBannerClose}
 			>
-				<div
-					className={`timer-description-section  ${
-						timerInline ? 'inline-timer' : ''
-					}`}
-				>
+				<div className='timer-description-section'>
 					{description ? (
 						<DangerousHTML
 							className='description timer-text'
-							html={finalDescription}
+							html={`${description.replace(/\r\n/g, '<br>')}`}
 						/>
 					) : null}
-					{expiryTime && !timerInline
-						? this.getTimerHTML(time)
-						: null}
-				</div>
-				<div
-					className='close-banner'
-					onClick={() =>
-						this.onBannerClose(BANNER_CLOSE_REASON.CLOSE_BUTTON)
-					}
-				>
-					<CancelIconSvg />
+					{expiryTime ? this.getTimerHTML(time) : null}
 				</div>
 			</div>
 		);
@@ -308,7 +260,7 @@ class TimerBanner extends React.Component {
 			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky && !this.props.stayOpenOnCTAClick)
-					this.onBannerClose(BANNER_CLOSE_REASON.CTA);
+					this.onBannerClose();
 				if (this.props.onPrimaryCTAClicked) {
 					this.props.onPrimaryCTAClicked();
 				}
@@ -316,8 +268,7 @@ class TimerBanner extends React.Component {
 			case BANNER_TYPES.ACTION:
 			default:
 				if (action) Router.push(action);
-				if (!isBannerSticky)
-					this.onBannerClose(BANNER_CLOSE_REASON.CTA);
+				if (!isBannerSticky) this.onBannerClose();
 				break;
 		}
 	};
@@ -330,7 +281,7 @@ class TimerBanner extends React.Component {
 		} catch (e) {
 			log(e);
 		}
-		this.props.setShowTimerPopUp?.(true);
+		this.props.setShowTimerPopUp(true);
 	};
 
 	startTimer = () => {
@@ -344,15 +295,9 @@ class TimerBanner extends React.Component {
 		const timeRemaining = moment.duration(durationLeft);
 		if (durationLeft < 0) {
 			this.clearTimer();
-			this.onBannerClose(BANNER_CLOSE_REASON.TIMER);
-			this.setState(
-				{
-					isNegativeTime: true,
-				},
-				() => {
-					this.props.callback();
-				},
-			);
+			this.setState({
+				isNegativeTime: true,
+			});
 		} else {
 			this.setState({
 				timeRemaining,
@@ -381,16 +326,10 @@ class TimerBanner extends React.Component {
 
 	render() {
 		const {
-			bannerInfo: { c: code, type, d: expiryTime, t: title },
+			bannerInfo: { c: code, type, d: expiryTime },
 		} = this.props;
-		const { timeRemaining: time, showBanner, isNegativeTime } = this.state;
-
-		if (
-			isServer() ||
-			this.shouldHideBanner() ||
-			!showBanner ||
-			(expiryTime && (!time || isNegativeTime))
-		) {
+		const { timeRemaining: time, showBanner } = this.state;
+		if (isServer() || this.shouldHideBanner() || !showBanner) {
 			return null;
 		}
 		let description = '';
@@ -407,12 +346,10 @@ class TimerBanner extends React.Component {
 			}
 			default: {
 				if (code) {
-					description = title
-						? title
-						: `${strings.formatString(
-								strings.CPPC_USE_CODE.withoutTitle,
-								code,
-						  )}. ${strings.CPPC_HURRY_LIMITED_TIME}`;
+					description = `${strings.formatString(
+						strings.CPPC_USE_CODE.withoutTitle,
+						code,
+					)}. ${strings.CPPC_HURRY_LIMITED_TIME}`;
 				}
 				break;
 			}

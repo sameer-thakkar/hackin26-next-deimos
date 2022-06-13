@@ -1848,16 +1848,6 @@ export const NL = {
 	TOP_EXPERIENCES_IN_CITY: 'De beste ervaringen in {0}',
 	TOURIST_ATTRACTIONS: 'Toeristische attracties',
 	IMPORTANT_INFORMATION: 'Belangrijke informatie',
-
-	// Growth Experiment 8 - Time urgency banner
-	TIME_URGENCY_BANNER: {
-		BANNER_TEXT: {
-			DESKTOP:
-				'Voltooi de boeking in 15 minuten om een korting van 5% te krijgen.',
-			MOBILE: 'Voltooi de boeking in {0} om 5% korting te krijgen.',
-		},
-	},
-
 	POPULAR_THINGS_TO_DO: 'Populaire ervaringen',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {

@@ -12,7 +12,6 @@ import {
 	BANNER_PLATFORM,
 	BANNER_POSITION,
 	BANNER_TYPES,
-	BANNER_CLOSE_REASON,
 } from 'Constants/constants';
 import DangerousHTML from '../common/dangerousHTML';
 import { isServer } from 'Utils/envUtils';
@@ -53,14 +52,6 @@ const BannerContainer = styled.div`
 
 const TimerSection = styled.div`
 	margin-left: 8.8em;
-	.box,
-	.desc,
-	.partition {
-		span {
-			color: ${props =>
-				props.lightBanner ? colors.SLATE_BLACK : colors.WHITE};
-		}
-	}
 `;
 
 const DescriptionSection = styled.div`
@@ -150,25 +141,17 @@ class TimerBanner extends React.Component {
 		this.clearTimer();
 	};
 
-	/**
-	 *
-	 * @param {BANNER_CLOSE_REASON} cause - The reason the banner was closed.
-	 */
-	onBannerClose = cause => {
+	onBannerClose = () => {
 		this.setState({
 			isModalOpen: false,
 		});
-
 		if (this.props.onTimerBannerClose) {
-			this.props.onTimerBannerClose(cause);
+			this.props.onTimerBannerClose();
 		}
 	};
 
 	getCloseIconHTML = () => (
-		<div
-			className='close-banner'
-			onClick={() => this.onBannerClose(BANNER_CLOSE_REASON.CLOSE_BUTTON)}
-		>
+		<div className='close-banner' onClick={this.onBannerClose}>
 			<CancelIconSvg />
 		</div>
 	);
@@ -272,10 +255,7 @@ class TimerBanner extends React.Component {
 		const minutes = time && makeTwoDigit(time.minutes());
 		const seconds = time && makeTwoDigit(time.seconds());
 		return (
-			<TimerSection
-				className='time-remaining'
-				lightBanner={this.props.lightBanner}
-			>
+			<TimerSection className='time-remaining'>
 				<div
 					className={
 						time.days() > 0
@@ -350,7 +330,6 @@ class TimerBanner extends React.Component {
 		const timeRemaining = moment.duration(durationLeft);
 		if (durationLeft < 0) {
 			this.clearTimer();
-			this.onBannerClose(BANNER_CLOSE_REASON.TIMER);
 			this.setState({
 				isNegativeTime: true,
 			});
@@ -375,7 +354,7 @@ class TimerBanner extends React.Component {
 			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky && !this.props.stayOpenOnCTAClick)
-					this.onBannerClose(BANNER_CLOSE_REASON.CTA);
+					this.onBannerClose();
 				if (this.props.onPrimaryCTAClicked) {
 					this.props.onPrimaryCTAClicked();
 				}
@@ -383,12 +362,8 @@ class TimerBanner extends React.Component {
 				break;
 			case BANNER_TYPES.ACTION:
 			default:
-				if (this.props.onPrimaryCTAClicked) {
-					this.props.onPrimaryCTAClicked();
-				}
 				if (action) Router.push(action);
-				if (!isBannerSticky && !this.props.stayOpenOnCTAClick)
-					this.onBannerClose(BANNER_CLOSE_REASON.CTA);
+				if (!isBannerSticky) this.onBannerClose();
 				break;
 		}
 	};

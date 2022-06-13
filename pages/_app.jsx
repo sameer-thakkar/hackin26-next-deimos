@@ -131,12 +131,6 @@ import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import { changePage } from 'Actions/page';
 
-const TimeUrgencyBanner = dynamic(
-	() => import('Components/common/timeUrgencyBanner'),
-	{
-		ssr: false,
-	},
-);
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
