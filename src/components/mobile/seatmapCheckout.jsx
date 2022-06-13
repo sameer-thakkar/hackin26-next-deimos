@@ -35,8 +35,10 @@ import RenderOneOf from 'Components/common/renderOneOf';
 const ButtonContainer = styled.div`
 	display: flex;
 	width: 100%;
+	bottom: 0;
 	background: #fff;
 	z-index: 999;
+	padding: 1.2rem 2.4rem;
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 `;
 

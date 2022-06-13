@@ -8,7 +8,6 @@ import Heading from 'Components/common/heading';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
-import FreeTourSection from 'Components/desktop/freeTourSection';
 import {
 	getNameFromUserFields,
 	getUserEmailFromUserFields,
@@ -71,7 +70,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import CashbackSection from 'Components/common/cashbackSection';
 
-const VoucherAndFreeTourWrapper = styled.div`
+const VoucherWrapper = styled.div`
 	position: relative;
 	margin: 3rem 0 2.8rem 4rem;
 `;
@@ -469,7 +468,7 @@ class ConfirmationPage extends React.Component {
 			<ProductBookingWrapper className='product-booking-wrapper'>
 				<div className='product-page-wrapper product-page-confirm-wrapper'>
 					<div className='product-page-right'>
-						<VoucherAndFreeTourWrapper>
+						<VoucherWrapper>
 							<VoucherConfirmation
 								booking={
 									isDigitalExperienceProduct &&
@@ -489,14 +488,7 @@ class ConfirmationPage extends React.Component {
 								ticketMap={ticketMap}
 								currenciesMap={currenciesMap}
 							/>
-							{freeTourInfo?.id ? (
-								<FreeTourSection
-									freeTourInfo={freeTourInfo}
-									currentCity={currentCity}
-									itineraryId={itineraryId}
-								/>
-							) : null}
-						</VoucherAndFreeTourWrapper>
+						</VoucherWrapper>
 					</div>
 					<div className='product-confirm-left'>
 						<div className='payment-confirm'>
