@@ -783,9 +783,11 @@ export const getRoutingInfo = (
 ) => {
 	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
 		booking;
-	const flowType = inventoryData
-		? getFlowTypeFromCalInv(inventoryData)
-		: getFlowType(pricing, id);
+	// TODO: remove isBroadwayShow condition once api starts reporting correct flow type value for broadway
+	const flowType =
+		inventoryData && !isBroadwayShow(id)
+			? getFlowTypeFromCalInv(inventoryData)
+			: getFlowType(pricing, id);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
 		flowStage = getDesktopFlowStage(flowType, validSelectionInfo, booking);
