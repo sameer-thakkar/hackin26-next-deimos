@@ -409,7 +409,13 @@ const TimeListItem = ({
 			}
 		>
 			<div className='time-availability'>
-				<Conditional if={singleTimeSlotMode}>
+				<Conditional
+					if={
+						singleTimeSlotMode &&
+						inventoryType !==
+							INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+					}
+				>
 					<LP className='single-time-slot'>
 						{openCloseTime
 							? strings.VPTLI_ENTER_INFO
