@@ -13,6 +13,7 @@ import {
 	AVAILABILITY_TYPE,
 	FLEXIBLE_START_TIME,
 	INVENTORY_DURATION_TYPE,
+	INVENTORY_TYPE,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import TourSchedule from 'Components/desktop/tourSchedule';
@@ -371,7 +372,12 @@ const TimeListItem = ({
 		? strings.formatString(strings.VPVD_FIXED, duration)
 		: null;
 
-	if (singleTimeSlotMode && openCloseTime && inventory) {
+	if (
+		singleTimeSlotMode &&
+		openCloseTime &&
+		inventory &&
+		inventoryType !== INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+	) {
 		const { startTime, endTime } = inventory;
 		return (
 			<TimeListStrip>
