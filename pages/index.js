@@ -88,7 +88,7 @@ HomePage.getInitialProps = async ({
 	if (cityCode && cityCode !== 'null' && !isBot && isServer()) {
 		return redirectTo(
 			res,
-			`${lang ? `/${lang} ` : ''}/-city-${getWebPathString(cityCode)}/${
+			`${lang ? `/${lang}` : ''}/-city-${getWebPathString(cityCode)}/${
 				location.search
 			}`,
 		);

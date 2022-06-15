@@ -275,6 +275,7 @@ const PRODUCT_VIDEOS = {
 	10208: 'C3GN8YRoTjc',
 	7812: 'tbh6Xpq5Rfs',
 	14126: 'W58Mq-7fVXQ',
+	9796: '9n7yGiDnP64',
 };
 
 export default PRODUCT_VIDEOS;

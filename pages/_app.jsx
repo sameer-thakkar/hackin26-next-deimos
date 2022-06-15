@@ -784,6 +784,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
+	const isRewriteFallbackLang = query.isRWFallbackLang;
 	const languageFromUrl = getLanguageFromUrl(location);
 	const isCritical = isCriticalPath(ctx);
 	const isCriticalEnabled = isCriticalEnabledPath(pathname);
@@ -806,7 +807,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			return redirectTo(res, `/${languageFromUrl}${location.asPath}`);
 		}
 	} else if (paramLang) {
-		if (ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
+		if (
+			!isRewriteFallbackLang &&
+			ACTIVE_LANGUAGE_CODES.includes(paramLang)
+		) {
 			store.dispatch(
 				changeLanguage({
 					code: paramLang,
@@ -826,16 +830,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			);
 			return redirectTo(
 				res,
-				`${location.asPath.replace(`/${paramLang}`, `/${cookieLang}`)}`,
+				`/${cookieLang}${location.asPath.replace(`/${paramLang}`, '')}`,
 			);
 		} else {
-			// redirect if invalid language param (assuming our lang param are at most 5chars)
-			if (paramLang?.length <= 5)
-				return redirectTo(
-					res,
-					`${location.asPath.replace(`/${paramLang}`, '')}`,
-				);
-			else renderError(res, 404);
+			// show 404 if paramLang is invalid.
+			if (!ACTIVE_LANGUAGE_CODES.includes(paramLang))
+				renderError(res, 404);
 		}
 	} else if (
 		cookieLang &&
@@ -892,14 +892,15 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				}),
 			);
 		}
-
+		const cookieCityCode = cookies?.[COOKIE.CURRENT_CITY_CODE];
 		if (
-			cookies[COOKIE.CURRENT_CITY_CODE] &&
-			cookies?.[COOKIE.CURRENT_CITY_CODE] !== 'null'
+			cookieCityCode &&
+			cookieCityCode !== 'undefined' &&
+			cookieCityCode !== 'null'
 		) {
 			store.dispatch(
 				changeCity({
-					cityCode: cookies[COOKIE.CURRENT_CITY_CODE],
+					cityCode: cookieCityCode,
 					context: ctx,
 				}),
 			);

@@ -15,6 +15,7 @@ import { getPageDataFromLocation } from 'Utils/appUtils';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { changeLanguage } from 'Actions/language';
 
 const StyledSpan = styled.span`
 	&.text-element {
@@ -52,9 +53,21 @@ class LanguageSelectorElements extends React.PureComponent {
 	};
 
 	getAllLanguages() {
-		const { languageMap, paramLang, languageCode, supportedLanguages } =
-			this.props;
-		const maskedRouteChange = url => Router.push(url);
+		const {
+			languageMap,
+			paramLang,
+			languageCode,
+			supportedLanguages,
+			onChangeLanguage,
+		} = this.props;
+
+		const onLanguageItemClick = ({ isFallback, languageCode, url }) => {
+			onChangeLanguage({
+				code: languageCode,
+			});
+
+			if (isFallback) Router.push(url);
+		};
 
 		return languageMap.map(language => {
 			const { code, displayName } = language;
@@ -66,8 +79,12 @@ class LanguageSelectorElements extends React.PureComponent {
 			return (
 				<ListItem key={code}>
 					<Anchor
-						onClick={
-							isFallback ? () => maskedRouteChange(url) : null
+						onClick={() =>
+							onLanguageItemClick({
+								isFallback,
+								url,
+								languageCode: code,
+							})
 						}
 						href={isFallback ? null : url}
 						as={isFallback ? 'div' : 'a'}
@@ -118,9 +135,13 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
+const mapDispatchToProps = {
+	onChangeLanguage: changeLanguage,
+};
+
 const LanguageSelector = connect(
 	mapStateToProps,
-	null,
+	mapDispatchToProps,
 )(enhanceWithClickOutside(LanguageSelectorElements));
 
 export default LanguageSelector;

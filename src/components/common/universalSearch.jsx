@@ -396,7 +396,11 @@ class UniversalSelectorElements extends React.Component {
 							productSearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['name'], 2, false),
+									getAlgoliaIndexSetting(
+										['name', 'summary', 'highlights'],
+										2,
+										false,
+									),
 								)
 								.then(({ hits }) => {
 									this.setState({

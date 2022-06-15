@@ -46,14 +46,20 @@ const internalRewrites = [
 		source: '/:lang/bilink-generator/',
 		destination: '/bilink-generator',
 	},
-	{ source: '/:slug/(.*)e-:id(\\d+)/', destination: '/en/tour/:id' },
+	{
+		source: '/:slug/(.*)e-:id(\\d+)/',
+		destination: '/en/tour/:id?isRWFallbackLang=true',
+	},
 	// https://github.com/vercel/next.js/issues/8757
 	// Collection Pages
 	{
 		source: '/:lang/(.*)-c-:id(\\d+)/',
 		destination: '/:lang/collection/:id',
 	},
-	{ source: '/(.*)-c-:id(\\d+)/', destination: '/en/collection/:id' },
+	{
+		source: '/(.*)-c-:id(\\d+)/',
+		destination: '/en/collection/:id?isRWFallbackLang=true',
+	},
 	// Category Pages
 	{
 		source: '/:lang/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
@@ -61,7 +67,7 @@ const internalRewrites = [
 	},
 	{
 		source: '/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
-		destination: '/en/category/:id?cityId=:cityId',
+		destination: '/en/category/:id?cityId=:cityId&isRWFallbackLang=true',
 	},
 	// Sub-Category Pages
 	{
@@ -70,7 +76,7 @@ const internalRewrites = [
 	},
 	{
 		source: '/(.*)-sc-:id(\\d+)~:cityId(\\d+)/',
-		destination: '/en/subcategory/:id?cityId=:cityId',
+		destination: '/en/subcategory/:id?cityId=:cityId&isRWFallbackLang=true',
 	},
 	// Global Category Pages
 	{
@@ -79,7 +85,7 @@ const internalRewrites = [
 	},
 	{
 		source: '/(.*)-glca-:id(\\d+)/',
-		destination: '/en/category/:id',
+		destination: '/en/category/:id?isRWFallbackLang=true',
 	},
 	// Global Sub-Category Pages
 	{
@@ -88,14 +94,17 @@ const internalRewrites = [
 	},
 	{
 		source: '/(.*)-glsc-:id(\\d+)/',
-		destination: '/en/subcategory/:id',
+		destination: '/en/subcategory/:id?isRWFallbackLang=true',
 	},
 	// Reviews pages
 	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
 	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
 	// Cities Pages
 	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
-	{ source: '/(.*)city-:city/', destination: '/en/cities/:city' },
+	{
+		source: '/(.*)city-:city/',
+		destination: '/en/cities/:city?isRWFallbackLang=true',
+	},
 	{
 		source: '/post-covid19-travelling-to-:country/',
 		destination: '/post-covid-attraction-tracker/:country',
@@ -219,8 +228,7 @@ const oldURLToNewURLRedirects = [
 
 const redirects = [
 	{
-		source:
-			'/post-covid19-travelling-to-:redirected_country(france|germany|italy|malaysia|singapore|spain|thailand|turkey|united-kingdom|united-states-of-america|china|mexico|austria|japan|hong-kong|greece|russia|canada|poland|netherlands|saudi-arabia|croatia|india|portugal|ukraine|indonesia|south-korea|vietnam|denmark|ireland|south-africa|switzerland|bulgaria|australia|belgium|egypt|argentina|brazil)/',
+		source: '/post-covid19-travelling-to-:redirected_country(france|germany|italy|malaysia|singapore|spain|thailand|turkey|united-kingdom|united-states-of-america|china|mexico|austria|japan|hong-kong|greece|russia|canada|poland|netherlands|saudi-arabia|croatia|india|portugal|ukraine|indonesia|south-korea|vietnam|denmark|ireland|south-africa|switzerland|bulgaria|australia|belgium|egypt|argentina|brazil)/',
 		destination: '/covid-travel-restrictions/:redirected_country',
 		permanent: true,
 	},
