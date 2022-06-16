@@ -328,7 +328,7 @@ const TourDetailsSelection = ({
 					</TourSelectionDetails>
 				</Conditional>
 				<NextButton
-					className={'TC_next_button'}
+					data-qa-marker='next-buttom'
 					onClick={handleNextClick}
 				>
 					{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}

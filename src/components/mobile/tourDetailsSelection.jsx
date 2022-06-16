@@ -370,7 +370,7 @@ const TourDetailsSelection = ({
 					<TourPeopleSection id={id} tourId={tourId} />
 					<ButtonWrapper>
 						<NextButton
-							className={'TC_next_button'}
+							data-qa-marker='next-button'
 							onClick={() => {
 								closeModal();
 								trackBookingFlowCTAClick({

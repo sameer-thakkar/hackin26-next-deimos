@@ -55,7 +55,7 @@ const RatingBar = ({ rating, count, totalCount }) => {
 
 	return (
 		<RatingBarWrapper>
-			<RatingLabel className={'TC_ratings_bar_label'}>
+			<RatingLabel data-qa-marker='ratings-bar-label'>
 				<LSpan>{strings.RATING_LEVEL[rating]}</LSpan>
 			</RatingLabel>
 			<BarWrapper>

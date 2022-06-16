@@ -282,7 +282,7 @@ const ComboSelectScreen = ({
 							</TotalPayable>
 						</Conditional>
 						<NextButton
-							className={'TC_next_button'}
+							data-qa-marker='next-button'
 							onClick={handleNextClick}
 							deactivated={hasInvalidSelections()}
 						>

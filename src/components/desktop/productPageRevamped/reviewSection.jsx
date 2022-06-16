@@ -138,7 +138,7 @@ const ReviewSection = ({
 					averageRating={averageRating}
 				/>
 
-				<RatingsGraph className={'TC_ratings_graph'}>
+				<RatingsGraph data-qa-marker='ratings-graph'>
 					{ratingBarComps}
 				</RatingsGraph>
 			</Ratings>

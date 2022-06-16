@@ -187,7 +187,7 @@ const SelectionDropdown = ({
 						color={colors.GREY_DS.G2}
 						tailwind='block'
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						className={'TC_current_selection'}
+						data-qa-marker='current-selection'
 					>
 						{selectedLabel ||
 							selectedValue ||

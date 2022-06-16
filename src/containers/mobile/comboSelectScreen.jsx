@@ -252,7 +252,7 @@ const ComboSelectScreen = ({
 			</SummaryCardWrapper>
 			<ButtonWrapper hasValidSelections={hasValidSelections}>
 				<NextButton
-					className={'TC_next_button'}
+					data-qa-marker='next-button'
 					disabled={!hasValidSelections}
 					onClick={handleButtonClick}
 				>

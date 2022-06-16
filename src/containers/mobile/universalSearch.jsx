@@ -495,7 +495,7 @@ class UniversalSearchElements extends Component {
 						{title}
 					</ResultSectionHeading>
 				</Conditional>
-				<ResultsItem className='TC_results_item'>
+				<ResultsItem data-qa-marker='results-item'>
 					{resultsData &&
 						resultsData.map((result, index) => {
 							if (index >= numberOfResults) return;

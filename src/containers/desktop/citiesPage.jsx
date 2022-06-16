@@ -305,7 +305,7 @@ class CitiesPage extends Component {
 				<Conditional if={title}>
 					<ResultSectionHeading>{title}</ResultSectionHeading>
 				</Conditional>
-				<ResultsItem className='TC_results_item'>
+				<ResultsItem data-qa-marker='results-item'>
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;

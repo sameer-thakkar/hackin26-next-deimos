@@ -381,7 +381,7 @@ const ChooseAlternativePage = ({
 				{isCombo ? renderComboPage() : renderNonComboPage()}
 				<ButtonWrapper>
 					<NextButton
-						className={'TC_next_button'}
+						data-qa-marker='next-button'
 						onClick={handleClick}
 						disabled={slotConfirmed}
 					>

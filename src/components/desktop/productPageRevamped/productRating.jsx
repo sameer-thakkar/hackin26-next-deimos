@@ -69,7 +69,7 @@ const ProductRating = ({
 		<RatingWrapper
 			onClick={onRatingClick}
 			hasReviewsSection={reviewsCount > 0}
-			className={'TC_product_rating'}
+			data-qa-marker='product-rating'
 		>
 			<StarIcon />
 			<RatingValue>{avgRating.toFixed(1)}</RatingValue>

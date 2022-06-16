@@ -149,6 +149,8 @@ const moduleExports = withTM(
 				images: {
 					disableStaticImages: true,
 				},
+				// Compression responsibility is offloaded to Cloudfront.
+				compress: false,
 				webpack(config, options) {
 					if (!options.isServer) {
 						config.resolve.fallback = {
