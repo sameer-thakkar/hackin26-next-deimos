@@ -523,7 +523,7 @@ class ProductPageElements extends ProductPageBase {
 									shouldFireSectionViewedEvents={
 										shouldFireSectionViewedEvents
 									}
-									isOpenOverride
+									isAccordionPanelOpen
 								/>
 							) : null}
 							{inclusions || exclusions ? (
@@ -541,7 +541,7 @@ class ProductPageElements extends ProductPageBase {
 											shouldFireSectionViewedEvents={
 												shouldFireSectionViewedEvents
 											}
-											isOpenOverride
+											isAccordionPanelOpen
 										/>
 									) : null}
 									{exclusions ? (
@@ -557,7 +557,7 @@ class ProductPageElements extends ProductPageBase {
 											shouldFireSectionViewedEvents={
 												shouldFireSectionViewedEvents
 											}
-											isOpenOverride
+											isAccordionPanelOpen
 										/>
 									) : null}
 								</>
@@ -570,7 +570,7 @@ class ProductPageElements extends ProductPageBase {
 									shouldFireSectionViewedEvents={
 										shouldFireSectionViewedEvents
 									}
-									isOpenOverride
+									isAccordionPanelOpen
 								/>
 							) : null}
 							{summary ? (
@@ -614,7 +614,7 @@ class ProductPageElements extends ProductPageBase {
 										heading={
 											strings.PPRS_RATINGS_AND_REVIEWS
 										}
-										isOpenOverride
+										isAccordionPanelOpen
 										trackSectionViews={
 											this.trackSectionViews
 										}
@@ -643,7 +643,7 @@ class ProductPageElements extends ProductPageBase {
 							>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_WHERE}
-									isOpenOverride
+									isAccordionPanelOpen
 									trackSectionViews={this.trackSectionViews}
 									shouldFireSectionViewedEvents={
 										shouldFireSectionViewedEvents

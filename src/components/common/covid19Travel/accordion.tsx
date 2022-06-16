@@ -55,15 +55,15 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 
 const Accordion: React.FC<{
 	heading: string;
-	isOpenOverride?: boolean;
+	isAccordionPanelOpen?: boolean;
 	clickEvent?: (isOpen?: boolean) => void | undefined;
-}> = ({ heading, children, isOpenOverride = false, clickEvent }) => {
-	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
+}> = ({ heading, children, isAccordionPanelOpen = false, clickEvent }) => {
+	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 	const AnimateHeight: any = animateHeight;
 
 	React.useEffect(() => {
-		setOpen(isOpenOverride);
-	}, [isOpenOverride]);
+		setOpen(isAccordionPanelOpen);
+	}, [isAccordionPanelOpen]);
 
 	const handleClick = e => {
 		if (e.target.localName === 'button') {

@@ -4,12 +4,16 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
+/* Utils */
+import { getOnTapScrollEvent } from 'Utils/ampUtils';
+
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { AMP_SCROLLTO_POSITIONS } from 'Constants/constants';
 
 /* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
@@ -177,8 +181,7 @@ const SectionsTabCarousel = ({
 		}
 	};
 
-	const onSectionTabClick = ({ type, title }) => {
-		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
+	const onSectionTabClick = ({ constructedId }) => {
 		const selectionElement = document.getElementById(constructedId);
 		window.scrollTo({
 			top: selectionElement.offsetTop - 56 - 80,
@@ -190,6 +193,7 @@ const SectionsTabCarousel = ({
 	const sectionTabCards = carousalSections.map((sectionTab, index) => {
 		const { title, type } = sectionTab;
 		const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
+		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const subCategoryCardClass = classNames({
 			'sub-category-filters-link': true,
 			selected: index + 1 === activeSection,
@@ -199,7 +203,11 @@ const SectionsTabCarousel = ({
 				className={subCategoryCardClass}
 				key={id}
 				id={id}
-				onClick={() => onSectionTabClick({ type, title })}
+				onClick={() => onSectionTabClick({ constructedId })}
+				on={getOnTapScrollEvent(
+					constructedId,
+					AMP_SCROLLTO_POSITIONS.CENTER,
+				)}
 			>
 				<LSpan className={'sub-category-name'}>{title}</LSpan>
 			</SubCategoryCardContainer>

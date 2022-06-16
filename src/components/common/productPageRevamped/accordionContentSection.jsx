@@ -189,7 +189,7 @@ const AccordionContentSection = ({
 	htmlContent,
 	children,
 	heading,
-	isOpenOverride,
+	isAccordionPanelOpen,
 	trackSectionViews,
 	shouldFireSectionViewedEvents = true,
 }) => {
@@ -219,7 +219,10 @@ const AccordionContentSection = ({
 				shouldFireSectionViewedEvents
 			) {
 				hasFiredOnce = true;
-				trackSectionViews?.(extractedHeading, isOpenOverride ?? false);
+				trackSectionViews?.(
+					extractedHeading,
+					isAccordionPanelOpen ?? false,
+				);
 			}
 		});
 		observer.observe(accordianRef.current);
@@ -238,7 +241,7 @@ const AccordionContentSection = ({
 							{extractedHeading?.toLowerCase()}
 						</SectionHeading>
 					}
-					isOpenOverride={isOpenOverride}
+					isAccordionPanelOpen={isAccordionPanelOpen}
 					clickableRegion='header'
 					isAmp={isAmp}
 					clickEvent={trackSectionInteraction}
@@ -262,7 +265,7 @@ AccordionContentSection.propTypes = {
 	heading: PropTypes.string,
 	htmlContent: PropTypes.string,
 	disableTranslate: PropTypes.bool,
-	isOpenOverride: PropTypes.bool,
+	isAccordionPanelOpen: PropTypes.bool,
 };
 
 export default AccordionContentSection;

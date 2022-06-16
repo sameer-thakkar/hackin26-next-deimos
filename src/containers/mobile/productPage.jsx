@@ -506,7 +506,7 @@ class ProductPageElements extends ProductPageBase {
 					shouldFireSectionViewedEvents={
 						shouldFireSectionViewedEvents
 					}
-					isOpenOverride
+					isAccordionPanelOpen
 				>
 					{!latitude ? null : (
 						<div className='map-section'>
@@ -528,7 +528,7 @@ class ProductPageElements extends ProductPageBase {
 				heading={strings.PP_HEADING_WHERE}
 				trackSectionViews={this.trackSectionViews}
 				shouldFireSectionViewedEvents={shouldFireSectionViewedEvents}
-				isOpenOverride
+				isAccordionPanelOpen
 			>
 				<MapSection
 					disableTranslate={disableTranslate}
@@ -760,7 +760,7 @@ class ProductPageElements extends ProductPageBase {
 							shouldFireSectionViewedEvents={
 								shouldFireSectionViewedEvents
 							}
-							isOpenOverride
+							isAccordionPanelOpen
 						/>
 					) : null}
 					{inclusions || exclusions ? (
@@ -774,7 +774,7 @@ class ProductPageElements extends ProductPageBase {
 									shouldFireSectionViewedEvents={
 										shouldFireSectionViewedEvents
 									}
-									isOpenOverride
+									isAccordionPanelOpen
 								/>
 							) : null}
 							{exclusions ? (
@@ -786,7 +786,7 @@ class ProductPageElements extends ProductPageBase {
 									shouldFireSectionViewedEvents={
 										shouldFireSectionViewedEvents
 									}
-									isOpenOverride
+									isAccordionPanelOpen
 								/>
 							) : null}
 						</>
@@ -838,7 +838,7 @@ class ProductPageElements extends ProductPageBase {
 								shouldFireSectionViewedEvents={
 									shouldFireSectionViewedEvents
 								}
-								isOpenOverride
+								isAccordionPanelOpen
 							>
 								<ReviewSection
 									onShowMoreClick={this.showReviewsOverlay}

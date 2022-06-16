@@ -16,11 +16,12 @@ const CHEVRON = () => (
 const AccordionWrapper = styled.section<{
 	isOpen: boolean;
 	isWholeAccordionClickable: boolean;
-	addHeaderPadding:boolean;
-	isDisabled:boolean;
+	addHeaderPadding: boolean;
+	isDisabled: boolean;
 }>`
-	${({addHeaderPadding})=>addHeaderPadding?`padding-bottom: 2.8rem;`:``}
-	${({isDisabled})=>isDisabled?`pointer-events:none;`:``}
+	${({ addHeaderPadding }) =>
+		addHeaderPadding ? `padding-bottom: 2.8rem;` : ``}
+	${({ isDisabled }) => (isDisabled ? `pointer-events:none;` : ``)}
 	${({ isWholeAccordionClickable }) =>
 		isWholeAccordionClickable && `cursor: pointer`};
 	border-bottom: 1px solid #e2e2e2;
@@ -34,13 +35,18 @@ const AccordionWrapper = styled.section<{
 	}
 `;
 
-const HeaderWrapper = styled.div<{ isAmp: boolean,isDisabled:boolean,isBroadway:boolean }>`
+const HeaderWrapper = styled.div<{
+	isAmp: boolean;
+	isDisabled: boolean;
+	isBroadway: boolean;
+}>`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1rem;
 	cursor: pointer;
-	${({isBroadway})=>isBroadway?'padding:0 2.4rem;':''}
-	${({isDisabled})=>isDisabled?`svg{path{stroke:#9F9F9F;}}h2{color:#9F9F9F}`:``}
+	${({ isBroadway }) => (isBroadway ? 'padding:0 2.4rem;' : '')}
+	${({ isDisabled }) =>
+		isDisabled ? `svg{path{stroke:#9F9F9F;}}h2{color:#9F9F9F}` : ``}
 	:focus {
 		outline: none;
 	}
@@ -83,7 +89,7 @@ const AmpWrapperHOC = ({
 	isWholeAccordionClickable,
 	classNameForAmpAccordionSection,
 	addHeaderPadding,
-	isDisabled
+	isDisabled,
 }) =>
 	isAmp ? (
 		<section
@@ -97,7 +103,7 @@ const AmpWrapperHOC = ({
 		<AccordionWrapper
 			isOpen={isOpen}
 			isWholeAccordionClickable={isWholeAccordionClickable}
-			onClick={isDisabled?()=>{}:onClick}
+			onClick={isDisabled ? () => {} : onClick}
 			addHeaderPadding={addHeaderPadding}
 			isDisabled={isDisabled}
 		>
@@ -106,55 +112,55 @@ const AmpWrapperHOC = ({
 	);
 
 interface IOpenHandler {
-	handleSelection:Function;
-	currentStep:string;
+	handleSelection: Function;
+	currentStep: string;
 }
 interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
 	customIcon?: React.ReactNode;
 	clickEvent?: (isOpen: boolean) => void;
-	isOpenOverride?: boolean;
+	isAccordionPanelOpen?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
 	clickableRegion?: ClickableRegionTypes;
 	isAmp?: boolean;
 	classNameForAmpAccordionSection?: string;
-	addHeaderPadding?:boolean
-	isDisabled?:boolean;
-	isBroadway?:boolean;
-	openHandler?:IOpenHandler;
+	addHeaderPadding?: boolean;
+	isDisabled?: boolean;
+	isBroadway?: boolean;
+	openHandler?: IOpenHandler;
 }
 
 const Accordion = ({
 	header,
 	children,
 	customIcon,
-	isOpenOverride,
+	isAccordionPanelOpen,
 	clickEvent,
 	ignoredElementsForClickBubbling = ['a', 'button', 'input', 'iframe'],
 	clickableRegion = 'whole',
 	isAmp = false,
 	classNameForAmpAccordionSection = 'amp-accordion-custom',
-	addHeaderPadding=true,
-	isDisabled=false,
-	isBroadway=false,
-	openHandler
+	addHeaderPadding = true,
+	isDisabled = false,
+	isBroadway = false,
+	openHandler,
 }: IAccordionProps): ReactElement => {
-	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
+	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 
 	React.useEffect(() => {
-		setOpen(isOpenOverride);
-	}, [isOpenOverride]);
+		setOpen(isAccordionPanelOpen);
+	}, [isAccordionPanelOpen]);
 
 	const handleClick = e => {
-		if(!isDisabled){
+		if (!isDisabled) {
 			if (ignoredElementsForClickBubbling.includes(e.target.localName)) {
 				return;
 			}
 			setOpen(c => !c);
 			clickEvent?.(isOpen);
-			if(openHandler)
-			openHandler.handleSelection(openHandler.currentStep,!isOpen)
+			if (openHandler)
+				openHandler.handleSelection(openHandler.currentStep, !isOpen);
 		}
 	};
 

@@ -380,6 +380,7 @@ const CollectionsPage = ({
 						lfcSuffixOverride={lfcSuffixOverride}
 						entityDisplayName={collectionDisplayName}
 						wrapInFAQSchema={wrapInFAQSchema}
+						shouldOpenFirstAccordionPanel
 					/>
 				</Conditional>
 				<BreadCrumbContainer>

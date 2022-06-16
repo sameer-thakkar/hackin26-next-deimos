@@ -11,6 +11,7 @@ import FaqRow from 'Components/common/slices/faqRow';
 
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;
+	const { isNested, isAccordionPanelOpen = false } = props;
 	switch (slice_type) {
 		case 'rich_text':
 		case 'rich_text_only':
@@ -39,7 +40,7 @@ const getSlice = (slice, props = {}) => {
 					accordions={items}
 					heading={primary.heading}
 					useSchema={primary.use_faq_schema}
-					isNested={props?.isNested}
+					isNested={isNested}
 					isTextBlock
 				/>
 			);
@@ -49,6 +50,7 @@ const getSlice = (slice, props = {}) => {
 					useSchema={props?.wrapInFAQSchema}
 					body={items}
 					heading={primary.heading}
+					isAccordionPanelOpen={isAccordionPanelOpen}
 				/>
 			);
 		case 'faq_row':

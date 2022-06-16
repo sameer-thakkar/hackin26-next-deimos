@@ -329,7 +329,9 @@ const BroadwaySelectPage = ({
 			}
 			clickableRegion='header'
 			addHeaderPadding={false}
-			isOpenOverride={activeAccordion.step === BROADWAY_ACCORDION.DATE}
+			isAccordionPanelOpen={
+				activeAccordion.step === BROADWAY_ACCORDION.DATE
+			}
 			useOpenOverrideForOpenStateCalculation={true}
 			openHandler={{
 				handleSelection: handleAccordionToggle,
@@ -375,7 +377,9 @@ const BroadwaySelectPage = ({
 			}
 			clickableRegion='header'
 			addHeaderPadding={false}
-			isOpenOverride={activeAccordion.step === BROADWAY_ACCORDION.TIME}
+			isAccordionPanelOpen={
+				activeAccordion.step === BROADWAY_ACCORDION.TIME
+			}
 			useOpenOverrideForOpenStateCalculation={true}
 			isDisabled={isTimeAccordionDisabled}
 			openHandler={{
@@ -430,7 +434,9 @@ const BroadwaySelectPage = ({
 			}
 			clickableRegion='header'
 			addHeaderPadding={false}
-			isOpenOverride={activeAccordion.step === BROADWAY_ACCORDION.PAX}
+			isAccordionPanelOpen={
+				activeAccordion.step === BROADWAY_ACCORDION.PAX
+			}
 			isDisabled={isPaxAccordionDisabled}
 			useOpenOverrideForOpenStateCalculation={true}
 			openHandler={{
@@ -483,7 +489,9 @@ const BroadwaySelectPage = ({
 			}
 			clickableRegion='header'
 			addHeaderPadding={false}
-			isOpenOverride={activeAccordion.step === BROADWAY_ACCORDION.TOUR}
+			isAccordionPanelOpen={
+				activeAccordion.step === BROADWAY_ACCORDION.TOUR
+			}
 			isDisabled={isTourAccordionDisabled}
 			useOpenOverrideForOpenStateCalculation={true}
 			openHandler={{

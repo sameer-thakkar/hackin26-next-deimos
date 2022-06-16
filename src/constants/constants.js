@@ -1853,3 +1853,9 @@ export const SECTION_CONSTRUCTOR_PREFIX = 'CAROUSEL';
 
 export const PARTNERS_IMAGE_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/partners';
+
+export const AMP_SCROLLTO_POSITIONS = {
+	TOP: 'top',
+	CENTER: 'center',
+	BOTTOM: 'bottom',
+};

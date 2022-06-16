@@ -101,12 +101,12 @@ const ContentBlock = styled.div`
 const Accordion = ({
 	heading,
 	content,
-	isOpenOverride = false,
+	isAccordionPanelOpen = false,
 	clickHandler = null,
 	useSchema = false,
 }) => {
 	const isAmp = useAmp();
-	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
+	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
 	const chevronContainerClass = classNames({
 		'state-icon': true,
 		'with-amp': isAmp,
@@ -115,8 +115,8 @@ const Accordion = ({
 		'accordion-container': isAmp,
 	});
 	useEffect(() => {
-		setOpen(isOpenOverride);
-	}, [isOpenOverride]);
+		setOpen(isAccordionPanelOpen);
+	}, [isAccordionPanelOpen]);
 
 	const accordionComponent = (
 		<StyledAccordion
@@ -185,7 +185,7 @@ const Accordion = ({
 
 Accordion.propsTypes = {
 	clickHandler: PropTypes.function,
-	isOpenOverride: PropTypes.Boolean,
+	isAccordionPanelOpen: PropTypes.Boolean,
 	heading: PropTypes.string,
 	content: PropTypes.any,
 	isAmp: PropTypes.bool,

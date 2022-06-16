@@ -32,6 +32,7 @@ const LongFormContent = ({
 	entityDisplayName = '',
 	lfcSuffixOverride = '',
 	wrapInFAQSchema = false,
+	shouldOpenFirstAccordionPanel = false,
 }) => {
 	const finalSlices = slices.reduce((acc, slice, index) => {
 		if (slice.slice_type.startsWith('rich_text')) {
@@ -73,14 +74,16 @@ const LongFormContent = ({
 		}),
 	};
 
-	const parentProps = {
-		wrapInFAQSchema,
-	};
-
 	return (
 		<LongformWrapper {...dynamicProps}>
 			{finalSlices
-				.map(slice => sliceHandler(slice, parentProps))
+				.map((slice, index) =>
+					sliceHandler(slice, {
+						wrapInFAQSchema,
+						isAccordionPanelOpen:
+							index === 0 && shouldOpenFirstAccordionPanel,
+					}),
+				)
 				.filter(slice => !!slice)}
 		</LongformWrapper>
 	);
