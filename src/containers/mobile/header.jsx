@@ -27,12 +27,10 @@ import {
 	getLanguages,
 } from 'Utils/stateUtils';
 import {
-	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	checkIfClassNameExistsInList,
@@ -341,13 +339,11 @@ class HeaderElements extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = getHeightForContainerInPixels(
-				additionalPopUpNode,
-			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
-					additionalPopUpNode,
-				);
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -447,7 +443,6 @@ class HeaderElements extends React.Component {
 		if (this.shouldHideHeader()) return null;
 		const {
 			currentPage,
-			location,
 			currentCityCode,
 			lang,
 			citiesMap,
@@ -477,15 +472,7 @@ class HeaderElements extends React.Component {
 				ref={this.selfRef}
 			>
 				<div className='left confirmation-header'>
-					<Logo
-						clickUrl={constructCityURL({
-							currentCityCode,
-							lang,
-							citiesMap,
-						})}
-						ampWidth={112.5}
-						ampHeight={18}
-					/>
+					<Logo clickUrl='/' ampWidth={112.5} ampHeight={18} />
 				</div>
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>

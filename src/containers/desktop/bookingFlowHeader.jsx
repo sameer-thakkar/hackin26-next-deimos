@@ -83,9 +83,6 @@ class BookingFlowHeaderElement extends React.Component {
 		if (host.startsWith('book.')) {
 			return `https://${host.replace('book.', 'www.')}`;
 		}
-		if (currentCityCode) {
-			return currentCity?.urlSlugs?.[getApiString(lang)];
-		}
 		return '/';
 	};
 

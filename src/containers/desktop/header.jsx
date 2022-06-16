@@ -43,7 +43,6 @@ import {
 /* Utilities */
 import { error } from 'Utils/logUtils';
 import {
-	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getWebPathString,
 } from 'Utils/urlUtils';
@@ -850,16 +849,7 @@ class HeaderElements extends React.Component {
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						<Logo
-							clickUrl={
-								landingUrl ||
-								constructCityURL({
-									currentCityCode,
-									citiesMap,
-									lang: paramLang,
-								})
-							}
-						/>
+						<Logo clickUrl={landingUrl || '/'} />
 						<Conditional
 							if={
 								showSearch &&
