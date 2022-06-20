@@ -99,13 +99,8 @@ export const getProductListDetails = (
 		productListByCityCode?.[pageSortingParams]?.metaData?.unFilteredMetaData
 			?.totalCount;
 	if (productListInfo) {
-		const {
-			nextUrl,
-			prevUrl,
-			nextOffset,
-			prevOffset,
-			total,
-		} = productListInfo;
+		const { nextUrl, prevUrl, nextOffset, prevOffset, total } =
+			productListInfo;
 		nextPageUrl = nextUrl;
 		prevPageUrl = prevUrl;
 		nextPageOffset = nextOffset;

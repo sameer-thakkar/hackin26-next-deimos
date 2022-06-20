@@ -28,10 +28,13 @@ const BreadCrumbWrapper = styled.div`
 			.breadcrumb-text {
 				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-				cursor: pointer;
 
-				&:hover {
-					text-decoration: underline;
+				&.breadcrumb-link {
+					cursor: pointer;
+
+					&:hover {
+						text-decoration: underline;
+					}
 				}
 			}
 
@@ -99,7 +102,7 @@ const BreadCrumb = props => {
 				<Conditional if={linkHref}>
 					<Link href={linkHref} as={linkAsPath} passHref>
 						<a
-							className={`block breadcrumb-text`}
+							className={`block breadcrumb-text breadcrumb-link`}
 							title={linkTitle ? linkTitle : ''}
 						>
 							{text}

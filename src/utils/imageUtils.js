@@ -76,4 +76,7 @@ export const getLargerFacebookImage = (width, height, imageUrl) => {
 	return imageUrl.replace(regex, subst);
 };
 
-export const formatImageUrl = (url, queryString = '') => `https:${url?.replace('https:', '')}${queryString ? `?${queryString}` : ''}`;
+export const formatImageUrl = (url, queryString = '') =>
+	`https:${url?.replace('https:', '')}${
+		queryString ? `?${queryString}` : ''
+	}`;

@@ -627,22 +627,23 @@ BookingFlow.getInitialProps = async ctx => {
 					) {
 						onVariantChange({ id, variantId });
 						onTourChange({ id, tourId: tourIdFromUrl });
-						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
-							id,
-							pricing,
-							booking,
-							{
-								location,
-								lang: lang,
-								date: dateFromUrl,
-								time,
-								pax: getSanitizedPaxQuery(people),
-								variantId,
-								tourId: tourIdFromUrl,
-							},
-							isServer,
-							res,
-						);
+						calculatedLocationFromQuery =
+							getCorrectRouteToBookingFlow(
+								id,
+								pricing,
+								booking,
+								{
+									location,
+									lang: lang,
+									date: dateFromUrl,
+									time,
+									pax: getSanitizedPaxQuery(people),
+									variantId,
+									tourId: tourIdFromUrl,
+								},
+								isServer,
+								res,
+							);
 						return {
 							helmetFunctions,
 							calculatedLocationFromQuery,

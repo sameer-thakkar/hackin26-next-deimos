@@ -44,7 +44,10 @@ export const getCanonicalURL = ({ product, paramLang }) => {
 export const getSiteMapMetaData = (product, reviews) => {
 	const { name, imageUploads, averageRating, reviewCount } = product;
 	const imageUrl = imageUploads.length
-		? formatImageUrl(imageUploads?.[0]?.url, 'auto=compress&w=768&h=480&fit=min')
+		? formatImageUrl(
+				imageUploads?.[0]?.url,
+				'auto=compress&w=768&h=480&fit=min',
+		  )
 		: '';
 
 	return reviews.map(review => ({

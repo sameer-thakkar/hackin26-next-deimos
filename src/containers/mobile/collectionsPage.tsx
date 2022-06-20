@@ -29,14 +29,12 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/collectionsUtils';
 import {
-	getCity,
-	getCityUrlAsPath,
-	getCityUrlHref,
-	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
-} from 'Utils/cityUtils';
+	getBreadcrumbsForCollectionPage,
+	mapDispatchToProps,
+	mapStateToProps,
+} from 'Utils/collectionsUtils';
+import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 
@@ -87,6 +85,7 @@ const ExploreSectionContainer = styled.div`
 	margin: 0 2.4em;
 	display: flex;
 	flex-direction: column;
+
 	&.explore-collections {
 		margin: 3.2em 2.4em 0 2.4em;
 	}
@@ -106,6 +105,7 @@ const HeadingSection = styled.div`
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
+
 	.collection-desc-container {
 		position: relative;
 		z-index: 10;
@@ -115,6 +115,7 @@ const HeadingSection = styled.div`
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	}
+
 	.core-read-more-container {
 		padding-bottom: 0;
 		margin-top: 1.4em;
@@ -125,6 +126,7 @@ const HeadingSection = styled.div`
 		text-align: start !important;
 		background: ${colors.WHITE};
 	}
+
 	.expanded-read-more-text-content {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
@@ -136,14 +138,17 @@ const CarouselSectionContainer = styled.div`
 	flex-direction: column;
 	width: 100%;
 	margin-top: 3.2em;
+
 	.carousel-sections {
 		display: flex;
 		flex-direction: column;
 		margin-bottom: 4.8em;
+
 		.core-section-text-container {
 			margin: 0 0 2.4em 2.4em;
 		}
 	}
+
 	.product-list-wrapper {
 		width: 100%;
 	}
@@ -152,6 +157,7 @@ const CarouselSectionContainer = styled.div`
 const SpaceBlock = styled.div`
 	width: 100%;
 	height: 2.4em;
+
 	&.pinned-cards {
 		height: 1.6em;
 	}
@@ -183,7 +189,7 @@ const CollectionsPage = ({
 		subtext,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
-	const { displayName, urlSlugs } = city;
+	const { displayName } = city;
 	const dispatch = useDispatch();
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
@@ -201,6 +207,13 @@ const CollectionsPage = ({
 	const ampClassName = classNames({
 		'is-amp': isAmp,
 	});
+	const { linkTexts, linkHrefs, linkUrls } = getBreadcrumbsForCollectionPage({
+		collection: collectionsInfo,
+		city,
+		lang,
+		isAmp,
+	});
+
 	return (
 		<CollectionWrapper className={ampClassName}>
 			<HelmetUtilities {...helmetFunctions} />
@@ -311,24 +324,9 @@ const CollectionsPage = ({
 			</Conditional>
 			<BreadCrumbContainer>
 				<BreadCrumb
-					linkTexts={[
-						strings.BREADCRUMB_HOME,
-						strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
-							displayName,
-						),
-						collectionDisplayName,
-					]}
-					linkUrls={[
-						getGlobalPageUrlAsPath({ lang }),
-						getCityUrlAsPath({ lang, urlSlugs }),
-						'',
-					]}
-					linkHrefs={[
-						getGlobalPageUrlHref({ lang }),
-						getCityUrlHref({ lang, cityCode }),
-						'',
-					]}
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					linkHrefs={linkHrefs}
 				/>
 			</BreadCrumbContainer>
 			<DownloadSection />

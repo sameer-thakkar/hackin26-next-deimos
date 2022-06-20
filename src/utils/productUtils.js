@@ -244,7 +244,9 @@ export const getSiteMapMetaData = ({
 	const imageUrls = [];
 	for (const imgObject of imageUploads) {
 		const imageUrl = imgObject?.url;
-		imageUrls.push(formatImageUrl(imageUrl, 'auto=compress&w=768&h=480&fit=min'));
+		imageUrls.push(
+			formatImageUrl(imageUrl, 'auto=compress&w=768&h=480&fit=min'),
+		);
 	}
 	let metaData = null;
 	if (listingPrice) {
@@ -502,7 +504,10 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 	}
 	const { imageUploads } = product;
 	if (imageUploads.length > 0) {
-		const defaultImageUrl = formatImageUrl(imageUploads?.[0]?.url, 'auto=compress&w=768&h=480&fit=min');
+		const defaultImageUrl = formatImageUrl(
+			imageUploads?.[0]?.url,
+			'auto=compress&w=768&h=480&fit=min',
+		);
 		tags = tags.concat([
 			`<meta property="twitter:image" content="${defaultImageUrl}" />`,
 			`<meta property="og:image:url" content="${defaultImageUrl}" />`,

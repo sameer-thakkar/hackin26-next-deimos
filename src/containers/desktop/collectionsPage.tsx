@@ -30,14 +30,12 @@ import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
 
 /* Utilities */
-import { mapDispatchToProps, mapStateToProps } from 'Utils/collectionsUtils';
 import {
-	getCity,
-	getCityUrlAsPath,
-	getCityUrlHref,
-	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
-} from 'Utils/cityUtils';
+	getBreadcrumbsForCollectionPage,
+	mapDispatchToProps,
+	mapStateToProps,
+} from 'Utils/collectionsUtils';
+import { getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
@@ -184,7 +182,7 @@ const CollectionsPage = ({
 		heroImageUrl,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
-	const { displayName, urlSlugs } = city;
+	const { displayName } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const dispatch = useDispatch();
@@ -208,9 +206,18 @@ const CollectionsPage = ({
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
+
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
+
+	const { linkTexts, linkHrefs, linkUrls } = getBreadcrumbsForCollectionPage({
+		collection: collectionsInfo,
+		city,
+		lang,
+		isAmp,
+	});
+
 	return (
 		<>
 			<Head>
@@ -385,24 +392,9 @@ const CollectionsPage = ({
 				</Conditional>
 				<BreadCrumbContainer>
 					<BreadCrumb
-						linkTexts={[
-							strings.BREADCRUMB_HOME,
-							strings.formatString(
-								strings.THINGS_TO_DO_IN_CITY,
-								displayName,
-							),
-							collectionDisplayName,
-						]}
-						linkUrls={[
-							getGlobalPageUrlAsPath({ lang }),
-							getCityUrlAsPath({ lang, urlSlugs }),
-							'',
-						]}
-						linkHrefs={[
-							getGlobalPageUrlHref({ lang }),
-							getCityUrlHref({ lang, cityCode }),
-							'',
-						]}
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
 					/>
 				</BreadCrumbContainer>
 			</CollectionWrapper>

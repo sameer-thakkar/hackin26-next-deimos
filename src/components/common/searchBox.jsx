@@ -17,7 +17,7 @@ import { trackEvent } from 'Utils/analytics';
 import { SearchBoxIcon } from 'Assets/svg/feedPage';
 
 /* Constants */
-import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */

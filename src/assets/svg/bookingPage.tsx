@@ -105,7 +105,7 @@ export const PencilSvg = props => (
 	</svg>
 );
 
-export const PlaysIcon=props=>(
+export const PlaysIcon = props => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -136,7 +136,7 @@ export const PlaysIcon=props=>(
 	</svg>
 );
 
-export const CalendarIcon=props=>(
+export const CalendarIcon = props => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -175,7 +175,7 @@ export const CalendarIcon=props=>(
 	</svg>
 );
 
-export const ClockIcon=props=>(
+export const ClockIcon = props => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -200,7 +200,7 @@ export const ClockIcon=props=>(
 	</svg>
 );
 
-export const UserIcon=props=>(
+export const UserIcon = props => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -208,7 +208,7 @@ export const UserIcon=props=>(
 		viewBox='0 0 20 20'
 		fill='none'
 	>
-		<g clip-path='url(#clip0_274_3877)'>
+		<g clipPath='url(#clip0_274_3877)'>
 			<path
 				d='M16.6666 17.5V15.8333C16.6666 14.9493 16.3154 14.1014 15.6903 13.4763C15.0652 12.8512 14.2173 12.5 13.3333 12.5L6.66658 12.5C5.78253 12.5 4.93468 12.8512 4.30956 13.4763C3.68444 14.1014 3.33325 14.9493 3.33325 15.8333L3.33325 17.5'
 				stroke='#444444'
@@ -226,17 +226,13 @@ export const UserIcon=props=>(
 		</g>
 		<defs>
 			<clipPath id='clip0_274_3877'>
-				<rect
-					width='20'
-					height='20'
-					fill='white'
-				/>
+				<rect width='20' height='20' fill='white' />
 			</clipPath>
 		</defs>
 	</svg>
 );
 
-export const ChairIcon=props=>(
+export const ChairIcon = props => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -299,6 +295,19 @@ export const ChairIcon=props=>(
 	</svg>
 );
 
-export const TickIcon=props=><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-<path d="M17.5 4.16699L7.1875 15.0003L2.5 10.0761" stroke="#444444" strokeLinecap="round" strokeLinejoin="round"/>
-</svg>;
+export const TickIcon = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='20'
+		height='20'
+		viewBox='0 0 20 20'
+		fill='none'
+	>
+		<path
+			d='M17.5 4.16699L7.1875 15.0003L2.5 10.0761'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

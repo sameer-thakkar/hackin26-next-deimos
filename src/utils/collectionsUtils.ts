@@ -581,3 +581,59 @@ export const getRedirectedExperienceId = collectionInfo => {
 	}
 	return redirectedTourGroupId;
 };
+
+export const getBreadcrumbsForCollectionPage = ({
+	collection,
+	city,
+	lang,
+	isAmp,
+}) => {
+	const { displayName, urlSlugs } = city;
+	const {
+		displayName: collectionDisplayName,
+		cityCode,
+		parentCollections,
+	} = collection;
+	let linkTexts = [
+			strings.BREADCRUMB_HOME,
+			strings.formatString(strings.THINGS_TO_DO_IN_CITY, displayName),
+		],
+		linkUrls = [
+			getGlobalPageUrlAsPath({ lang }),
+			getCityUrlAsPath({ lang, urlSlugs }),
+		],
+		linkHrefs = [
+			getGlobalPageUrlHref({ lang }),
+			getCityUrlHref({ lang, cityCode }),
+		];
+	if (parentCollections?.length > 0) {
+		linkTexts = linkTexts.concat(
+			parentCollections.map(
+				parentCollection => parentCollection?.displayName,
+			),
+		);
+		linkUrls = linkUrls.concat(
+			parentCollections.map(parentCollection =>
+				parentCollection.active
+					? getCollectionUrlAsPath({
+							urlSlugs: parentCollection.urlSlugs,
+							lang,
+							isAmp,
+					  })
+					: '',
+			),
+		);
+		linkHrefs = linkHrefs.concat(
+			parentCollections.map(parentCollection =>
+				parentCollection.active
+					? getCollectionUrlHref({ id: parentCollection.id, lang })
+					: '',
+			),
+		);
+	}
+	linkTexts.push(collectionDisplayName);
+	linkHrefs.push('');
+	linkUrls.push('');
+
+	return { linkTexts, linkHrefs, linkUrls };
+};

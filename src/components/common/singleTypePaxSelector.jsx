@@ -33,7 +33,7 @@ const PaxWrapper = styled.div`
 	width: 4.2rem;
 	height: 4.8rem;
 	`}
-	
+
 	border: ${props => (props.isActive ? 'none' : '1px solid #e2e2e2')};
 	border-radius: 0.4rem;
 	cursor: pointer;

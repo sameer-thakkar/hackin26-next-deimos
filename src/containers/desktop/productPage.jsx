@@ -60,7 +60,6 @@ import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
-	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -104,7 +103,6 @@ const ProductWrapper = styled.div`
 	position: relative;
 	float: left;
 	min-height: 85em;
-
 	margin-right: 1.5rem;
 `;
 
