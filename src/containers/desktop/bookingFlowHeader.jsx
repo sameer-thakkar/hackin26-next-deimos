@@ -2,13 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import {
-	Container,
-	ContainerItem,
-	getFontDetailsByLabel,
-	Link,
-} from '@headout/aer';
-import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getFontDetailsByLabel, Link } from '@headout/aer';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
 	getBooking,
 	getCurrentCity,
@@ -30,6 +25,7 @@ import { HelpIcon } from 'Assets/svg/header';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const HeaderElementSection = styled.div`
 	display: flex;
@@ -73,6 +69,17 @@ const CheckoutHeader = styled.div`
 	}
 `;
 
+const HeaderContainer = styled.div`
+	max-width: 1248px;
+	min-width: 1248px;
+	display: grid;
+	grid-template-columns: max-content auto max-content max-content;
+	grid-gap: 24px;
+	align-items: center;
+	margin: 0 auto;
+	padding: 18px 24px;
+`;
+
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
 		const { currentCityCode, landingUrl, host, currentCity, lang } =
@@ -107,22 +114,14 @@ class BookingFlowHeaderElement extends React.Component {
 				style={{ top: 0, zIndex: 999 }}
 				ref={headerRef}
 			>
-				<Container
-					justify='between'
-					align='center'
-					maxWidth={1248}
-					minWidth={1248}
-					tailwind='py-2.75 ml-auto mr-auto w-full'
-				>
-					<ContainerItem id='header-left-section' width='fit-content'>
-						<ContainerItem id='header-logo-section'>
-							<Logo
-								clickUrl={this.getFeedClickUrl()}
-								whitewash={false}
-							/>
-						</ContainerItem>
-					</ContainerItem>
-					<ContainerItem width='1/2' tailwind='ml-3'>
+				<HeaderContainer>
+					<div>
+						<Logo
+							clickUrl={this.getFeedClickUrl()}
+							whitewash={false}
+						/>
+					</div>
+					<div>
 						<Conditional
 							if={!isConfirmationStage && !instantCheckout}
 						>
@@ -134,52 +133,40 @@ class BookingFlowHeaderElement extends React.Component {
 								urlSlugs={urlSlugs}
 							/>
 						</Conditional>
-					</ContainerItem>
-					<ContainerItem
-						id='header-right-section'
-						width='1/3'
-						tailwind='ml-3'
-					>
-						<Container
-							align='center'
-							justify='end'
-							tailwind='w-full'
-						>
-							<Conditional if={showHelpLink}>
-								<ContainerItem>
-									<Link
-										prefetch={false}
-										href={'/help'}
-										as={'/help'}
-										passHref
-									>
-										<a
-											onClick={() =>
-												trackEvent({
-													eventName:
-														'Help Navbar Button Clicked',
-												})
-											}
-											target='_blank'
-										>
-											<HeaderElementSection>
-												<HelpIcon className='h-2.5 w-2 inline' />
-												<span className='elementText'>
-													{strings.HELP}
-												</span>
-											</HeaderElementSection>
-										</a>
-									</Link>
-								</ContainerItem>
-							</Conditional>
-							<Conditional if={showWrapper}>
-								<ContainerItem>
-									<HeaderLoginBox checkoutFlow={true} />
-								</ContainerItem>
-							</Conditional>
-						</Container>
-					</ContainerItem>
-				</Container>
+					</div>
+					<div>
+						<Conditional if={showHelpLink}>
+							<Link
+								prefetch={false}
+								href={'/help'}
+								as={'/help'}
+								passHref
+							>
+								<a
+									onClick={() =>
+										trackEvent({
+											eventName:
+												'Help Navbar Button Clicked',
+										})
+									}
+									target='_blank'
+								>
+									<HeaderElementSection>
+										<HelpIcon className='h-2.5 w-2 inline' />
+										<LSpan className='elementText'>
+											{strings.HELP}
+										</LSpan>
+									</HeaderElementSection>
+								</a>
+							</Link>
+						</Conditional>
+					</div>
+					<div>
+						<Conditional if={showWrapper}>
+							<HeaderLoginBox checkoutFlow={true} />
+						</Conditional>
+					</div>
+				</HeaderContainer>
 			</CheckoutHeader>
 		);
 	}

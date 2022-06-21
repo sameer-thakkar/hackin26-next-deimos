@@ -895,7 +895,7 @@ export const PT = {
 	CMN_NEW: 'Novo',
 	CMN_LOADING: 'Carregando ... ',
 	CMN_UNAVAILABLE: 'Indisponível',
-	CMN_FROM: 'de',
+	CMN_FROM: 'a partir de',
 	CMN_SAVE_UPTO_PERCENT: 'Economize até {0}%',
 	CMN_MORE: 'Mais',
 	CMN_NOW: 'Agora',
