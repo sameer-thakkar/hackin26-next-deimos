@@ -27,7 +27,10 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 
 const SlotsWrapper = styled.div`
 	width: 100%;
-	padding: 0 2.8rem 2.8rem;
+	padding: 0 2.8rem 2.8rem 0;
+	@media (max-width: 768px) {
+		padding-left: 2.8rem;
+	}
 `;
 
 const TourSlotsWrapper = styled.div`

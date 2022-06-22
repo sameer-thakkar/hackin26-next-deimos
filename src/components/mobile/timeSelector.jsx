@@ -57,7 +57,6 @@ const TimeListWrapper = styled.div`
 		useBroadwayFlowStyling
 			? `
 	height:auto !important;
-	justify-content: space-between;
 	flex-wrap: wrap !important;
 	border:0 none !important;
 	`
@@ -85,12 +84,16 @@ const TimeBubbleWrapper = styled.div`
 	${({ useBroadwayFlowStyling, selected }) =>
 		useBroadwayFlowStyling
 			? `
-	width:48%;
-	padding:0.8rem;
+	display: flex;
+	align-items:center;
+	width:18rem;
+	height: 6.2rem;
+	padding:1.2rem 0 0 1.6rem;
 	border:1px solid #e2e2e2;
 	border-radius:0.6rem;
 	margin-bottom:1rem;
-	${selected ? 'background-color:#F3E9FF;' : ''}
+	margin-right: 2.4rem;
+	${selected ? 'background-color:#F3E9FF; border-color: #F3E9FF' : ''}
 	`
 			: ``}
 `;

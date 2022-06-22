@@ -66,7 +66,7 @@ const AccordionHeading = styled.h2`
 
 const PageWrapper = styled.div`
 	display: flex;
-	margin: 40px auto 0;
+	margin: 40px auto 56px;
 	max-width: 1200px;
 	justify-content: space-between;
 	@media screen and (max-width: 1248px) {

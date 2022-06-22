@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
+import { CloseMin } from 'Assets/svg/selectScreen';
 
 /* Utilities */
 import {
@@ -90,6 +91,11 @@ const BookingBox = styled.div`
 	padding: 2.4rem;
 	display: flex;
 	flex-direction: column;
+	.close-button {
+		position: absolute;
+		right: 0;
+		padding-right: 2.4rem;
+	}
 `;
 
 const BookingBoxHeading = styled.h3`
@@ -559,6 +565,9 @@ const BroadwaySelectPage = ({
 	const getDrawerContent = () => {
 		return (
 			<BookingBox>
+				<span className='close-button'>
+					<CloseMin onClick={ctaClickHandlerReject} />
+				</span>
 				<BookingBoxHeading>
 					{strings.BROADWAY_SELECT.PROCEED_WITH_SELECTION}
 				</BookingBoxHeading>
@@ -625,16 +634,10 @@ const BroadwaySelectPage = ({
 		return (
 			<DrawerCTAContainer>
 				<Button
-					styleClassName='w-2/5 rounded-lg p-3 secondary-button no-shadow'
-					onClick={ctaClickHandlerReject}
-				>
-					{strings.NO}
-				</Button>
-				<Button
-					styleClassName='w-2/5 rounded-lg p-3'
+					styleClassName='w-full rounded-lg p-3'
 					onClick={ctaClickHandlerConfirm}
 				>
-					{strings.BROADWAY_SELECT.BUTTON_CONFIRM}
+					{strings.NEXT}
 				</Button>
 			</DrawerCTAContainer>
 		);

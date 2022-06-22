@@ -131,7 +131,7 @@ const MonthTitle = styled.div`
 
 const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
-	padding: 1.2rem 0 0 1.6rem;
+	padding-top: 1.2rem;
 	margin: 0 4.4rem 1.6rem;
 
 	.calendar-footnote {
@@ -145,16 +145,16 @@ const CalendarBodyWrapper = styled.div`
 `;
 
 const ArrowButton = styled.div`
-	${({ disabled }) =>
-		disabled
-			? `
-	pointer-events:none;
-	`
-			: ``}
+	path {
+		${({ disabled }) =>
+			disabled ? `stroke: ${colors.GREY['LIGHTEST']} !important;` : ''}
+	}
+	${({ disabled }) => (disabled ? `pointer-events:none;` : '')}
+	color: ${colors.GREY['88']};
 `;
 
 const DayWrapper = styled.div`
-	width: ${({ isDesktop }) => (isDesktop ? `` : `5rem`)}; !important;
+	width: ${({ isDesktop }) => (isDesktop ? '' : '5rem')} !important;
 `;
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 

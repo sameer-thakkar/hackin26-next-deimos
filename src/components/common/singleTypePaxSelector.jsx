@@ -25,9 +25,9 @@ const PaxWrapper = styled.div`
 	${({ isDesktop }) =>
 		isDesktop
 			? `
-	width: 8rem;
-	height: 10rem;
-	margin-right:4.625rem;
+	width: 6.4rem;
+	height: 8rem;
+	margin-right:2.4rem;
 	`
 			: `
 	width: 4.2rem;
