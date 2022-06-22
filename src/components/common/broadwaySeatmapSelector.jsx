@@ -227,7 +227,7 @@ const BroadwaySeatmapSelector = ({
 						filteredTime,
 						showTour,
 					} = tourSlotsProps;
-					const { name } = tour;
+					const { variantName } = tour;
 					const isAvailable =
 						isTourAvailableAtFilteredTime(tourSlotsProps);
 					if (hideUnavailableVariants && !isAvailable) return null;
@@ -247,7 +247,7 @@ const BroadwaySeatmapSelector = ({
 											isHighlighted={isHighlighted}
 											isDesktop={isDesktop}
 										>
-											{name}
+											{variantName}
 										</MainContentStyling>
 									</div>
 								</div>

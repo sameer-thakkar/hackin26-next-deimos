@@ -25,6 +25,7 @@ import {
 	getSlotDescription,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
+	isBroadwayShow,
 } from 'Utils/bookingUtils';
 import Sticky from 'Components/common/sticky';
 import {
@@ -491,12 +492,15 @@ class BookingCardCheckout extends React.Component {
 			flowType,
 		} = this.props;
 		let stage;
+
 		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
 				break;
 			case BOOKING_FLOW_TYPE.SVG:
-				stage = BOOKING_FLOW_STAGE.SVG_SELECT;
+				stage = isBroadwayShow(id)
+					? BOOKING_FLOW_STAGE.SELECT
+					: BOOKING_FLOW_STAGE.SVG_SELECT;
 				break;
 			default:
 				stage = BOOKING_FLOW_STAGE.SELECT;
@@ -577,7 +581,9 @@ class BookingCardCheckout extends React.Component {
 				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
 			case BOOKING_FLOW_TYPE.SVG:
-				stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+				stage = isBroadwayShow(id)
+					? BOOKING_FLOW_STAGE.SELECT
+					: BOOKING_FLOW_STAGE.SVG_VARIANT;
 				break;
 			default:
 				stage = BOOKING_FLOW_STAGE.SELECT;
