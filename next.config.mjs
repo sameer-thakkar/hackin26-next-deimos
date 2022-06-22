@@ -21,11 +21,7 @@ const workboxOpts = {
 	clientsClaim: true,
 	swDest: '../public/service-worker.js',
 	importScripts: ['https://ssl.widgets.webengage.com/js/service-worker.js'],
-	exclude: [
-		/.*src\/css\/generated/,
-		/\.map$/,
-		/.*manifest.*\.js(?:on)?$/,
-	],
+	exclude: [/.*src\/css\/generated/, /\.map$/, /.*manifest.*\.js(?:on)?$/],
 	runtimeCaching: [
 		{
 			urlPattern:
@@ -186,20 +182,24 @@ const moduleExports = withTM(
 
 					/**
 					 * Make HMR work in all ./node_modules/@headout/ libraries
-					 * Disabled because we're using next-transpile-modules already
-					 * This is a less-hacky and cleaner solution
-					// Don't ignore all node modules.
-					config.watchOptions.ignored = config.watchOptions.ignored.filter(
-						ignore =>
-							!ignore.toString().includes('node_modules'),
-					);
-					// Ignore all node modules except those here.
-					config.watchOptions.ignored = [
-						...config.watchOptions.ignored,
-						/node_modules\/(?!@headout\/.+)/,
-						/\@headout\/.+\/node_modules/,
-					];
-					*/
+					 * Needed after the next.js 12 upgrade along with transpiling the @headout libraries
+					 */
+					config.snapshot = {
+						...(config.snapshot ?? {}),
+						managedPaths: [
+							/^(.+?[\\/]node_modules[\\/])(?!@headout)/,
+						],
+					};
+
+					// Replace the '**/node_modules/**' with a regex that excludes node_modules except @headout
+					config.watchOptions = {
+						...(config.watchOptions ?? {}),
+						ignored: [
+							'**/.git/**',
+							'**/node_modules/!(@headout)**',
+							'**/.next/**',
+						],
+					};
 
 					return config;
 				},
@@ -207,7 +207,6 @@ const moduleExports = withTM(
 		),
 	),
 );
-
 const SentryWebpackPluginOptions = {
 	include: '.',
 	ignore: ['node_modules', 'next.config.js'],
@@ -215,7 +214,6 @@ const SentryWebpackPluginOptions = {
 	// For all available options, see:
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
-
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
