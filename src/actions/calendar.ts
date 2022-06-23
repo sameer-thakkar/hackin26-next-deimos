@@ -1,5 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 import { CalendarActionTypes } from 'ReduxTypes/calendar';
+import { sortDateArray } from 'Utils/dateUtils';
 
 export const requestCalendarInventories = ({
 	id,
@@ -18,7 +19,7 @@ export const receiveCalendarInventories = ({
 	payload,
 }): CalendarActionTypes => {
 	const { dates: inventoryMap, metadata } = payload;
-	const sortedInventoryDates = Object.keys(inventoryMap);
+	const sortedInventoryDates = sortDateArray(Object.keys(inventoryMap));
 	const {
 		startDate: fromDate,
 		endDate: toDate,
