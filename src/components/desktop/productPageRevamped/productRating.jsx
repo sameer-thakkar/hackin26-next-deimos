@@ -45,23 +45,12 @@ const ProductRating = ({
 	numRatings,
 	reviewsCount,
 	trackRatingsWidgetClicks,
-	toggleShouldFireSectionViewedEvents,
 }) => {
 	const onRatingClick = () => {
 		const reviewSectionNode = document?.querySelector('#reviews-section');
 		trackRatingsWidgetClicks?.();
 		if (reviewSectionNode) {
-			toggleShouldFireSectionViewedEvents?.(false);
-			smoothScroll(
-				reviewSectionNode,
-				200,
-				() => {
-					toggleShouldFireSectionViewedEvents?.(true);
-				},
-				null,
-				false,
-				120,
-			);
+			smoothScroll(reviewSectionNode, 200, () => {}, null, false, 120);
 		}
 	};
 

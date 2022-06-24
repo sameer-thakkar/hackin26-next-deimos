@@ -16,7 +16,6 @@ import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
-	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
@@ -86,6 +85,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -191,7 +191,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
 	}
@@ -223,7 +223,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
-					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					name: ANALYTICS_PROPERTIES.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
 				});
 

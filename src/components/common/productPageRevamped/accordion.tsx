@@ -119,7 +119,7 @@ interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
 	customIcon?: React.ReactNode;
-	clickEvent?: (isOpen: boolean) => void;
+	clickEvent?: ({ accordionState: boolean }) => void;
 	isAccordionPanelOpen?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
 	clickableRegion?: ClickableRegionTypes;
@@ -158,7 +158,7 @@ const Accordion = ({
 				return;
 			}
 			setOpen(c => !c);
-			clickEvent?.(isOpen);
+			clickEvent?.({ accordionState: isOpen });
 			if (openHandler)
 				openHandler.handleSelection(openHandler.currentStep, !isOpen);
 		}

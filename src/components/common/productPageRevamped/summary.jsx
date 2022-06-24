@@ -21,7 +21,6 @@ class Summary extends React.PureComponent {
 		content: PropTypes.string,
 		disableTranslate: PropTypes.bool,
 		trackSectionViews: PropTypes.func,
-		shouldFireSectionViewedEvents: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -70,11 +69,7 @@ class Summary extends React.PureComponent {
 
 	render() {
 		const { preData, data } = this.formattedData;
-		const {
-			disableTranslate,
-			trackSectionViews,
-			shouldFireSectionViewedEvents,
-		} = this.props;
+		const { disableTranslate, trackSectionViews } = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const headings = data?.map(d => d.title?.match(/<h2>(.*?)<\/h2>/)[1]);
 		return (
@@ -94,9 +89,6 @@ class Summary extends React.PureComponent {
 							htmlContent={content}
 							disableTranslate={disableTranslate}
 							trackSectionViews={trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					))}
 				</Conditional>

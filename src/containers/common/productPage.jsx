@@ -11,7 +11,7 @@ import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchProduct } from 'Thunks/product';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { changePage } from 'Actions/page';
-import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -27,6 +27,7 @@ import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -70,7 +71,7 @@ class ProductPageElements extends React.Component {
 			const { finalPrice } = listingPrice;
 			const experiencePrice = formatPrice(finalPrice, currency);
 			sendVariableToDataLayer({
-				name: CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_PRICE,
+				name: ANALYTICS_PROPERTIES.EXPERIENCE_PRICE,
 				value: experiencePrice,
 			});
 		}

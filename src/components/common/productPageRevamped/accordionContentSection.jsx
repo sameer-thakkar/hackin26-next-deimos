@@ -9,6 +9,8 @@ import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
 import { trackEvent } from 'Utils/analytics';
 import useOnScreen from 'Hooks/useOnScreen';
+import { debounce } from 'Utils/gen';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const Container = styled.div`
 	margin-top: 4.4rem;
@@ -191,7 +193,6 @@ const AccordionContentSection = ({
 	heading,
 	isAccordionPanelOpen,
 	trackSectionViews,
-	shouldFireSectionViewedEvents = true,
 }) => {
 	const extractedHeading = heading
 		? heading
@@ -200,11 +201,21 @@ const AccordionContentSection = ({
 	const {
 		query: { lang = 'en' },
 	} = useRouter();
-	const trackSectionInteraction = action => {
+	const getAccordionIndex = ({ target }) => {
+		if (!target) return null;
+		const allAccordions = document.querySelectorAll('.accordion-content');
+
+		return Array.from(allAccordions).findIndex(node =>
+			target.isSameNode(node),
+		);
+	};
+	const trackSectionInteraction = ({ accordionState: action, event }) => {
 		trackEvent({
 			eventName: 'Experience Page Section Clicked',
-			Section: extractedHeading,
-			Action: !action ? 'Open' : 'Close',
+			[ANALYTICS_PROPERTIES.SECTION]: extractedHeading,
+			[ANALYTICS_PROPERTIES.ACTION]: !action ? 'Open' : 'Close',
+			[ANALYTICS_PROPERTIES.RANKING]:
+				getAccordionIndex({ target: accordianRef?.current }) + 1,
 		});
 	};
 
@@ -212,26 +223,26 @@ const AccordionContentSection = ({
 
 	useEffect(() => {
 		let hasFiredOnce = false;
-		const observer = new IntersectionObserver(([entry]) => {
-			if (
-				entry.isIntersecting &&
-				!hasFiredOnce &&
-				shouldFireSectionViewedEvents
-			) {
-				hasFiredOnce = true;
-				trackSectionViews?.(
-					extractedHeading,
-					isAccordionPanelOpen ?? false,
-				);
-			}
-		});
+		const observer = new IntersectionObserver(
+			debounce(([entry]) => {
+				const index = getAccordionIndex({ target: entry.target });
+				if (entry.isIntersecting && !hasFiredOnce) {
+					hasFiredOnce = true;
+					trackSectionViews?.(
+						extractedHeading,
+						isAccordionPanelOpen ?? false,
+						index + 1,
+					);
+				}
+			}, 300),
+		);
 		observer.observe(accordianRef.current);
 
 		return () => observer.disconnect();
-	}, [shouldFireSectionViewedEvents]);
+	}, []);
 
 	return (
-		<Container ref={accordianRef}>
+		<Container ref={accordianRef} className={'accordion-content'}>
 			<AmpAccordionWrapper isAmp={isAmp}>
 				<Accordion
 					header={

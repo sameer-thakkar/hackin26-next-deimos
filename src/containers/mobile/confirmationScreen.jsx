@@ -33,7 +33,6 @@ import ShareExperience from 'Components/mobile/shareExperience';
 import AddToCalendar from 'Components/mobile/addToCalendar';
 import {
 	BOOKING_FLOW_STAGE,
-	CUSTOM_DIMENSIONS_KEYS,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	INSTANT_CHECKOUT_TOUR_IDS,
@@ -107,6 +106,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { getImgixImageUrl } from 'Utils/imageUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductConfirmWrapper = styled.div`
 	padding-bottom: 2.4rem;
@@ -493,7 +493,7 @@ class ConfirmationPage extends React.Component {
 			value: email,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.ITINERARY_ID,
+			name: ANALYTICS_PROPERTIES.ITINERARY_ID,
 			value: itineraryId,
 		});
 	};

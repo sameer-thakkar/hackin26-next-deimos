@@ -15,7 +15,6 @@ import {
 	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
 	COOKIE,
-	CUSTOM_DIMENSIONS_KEYS,
 	CUSTOM_HEADER,
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
@@ -40,6 +39,7 @@ import {
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { UNKNOWN } from 'Utils/resolveResponse';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -157,7 +157,7 @@ const createBookWithToken =
 		} = bookingRequest;
 		const { cardNumber } = paymentCard;
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
+			name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
 			value: paymentToken.country,
 		});
 		const paymentInfo = {

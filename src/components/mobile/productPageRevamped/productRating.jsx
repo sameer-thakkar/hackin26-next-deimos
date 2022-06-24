@@ -40,24 +40,11 @@ const ReviewCount = styled.div`
 
 class ProductRating extends React.PureComponent {
 	onRatingClick = () => {
-		const {
-			trackRatingsWidgetClicks,
-			toggleShouldFireSectionViewedEvents,
-		} = this.props;
+		const { trackRatingsWidgetClicks } = this.props;
 		trackRatingsWidgetClicks?.();
 		const domElement = document.querySelector('#reviews-section');
 		if (domElement) {
-			toggleShouldFireSectionViewedEvents?.(false);
-			smoothScroll(
-				domElement,
-				200,
-				() => {
-					toggleShouldFireSectionViewedEvents?.(true);
-				},
-				null,
-				false,
-				60,
-			);
+			smoothScroll(domElement, 200, () => {}, null, false, 60);
 		}
 	};
 

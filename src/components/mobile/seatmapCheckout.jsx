@@ -5,11 +5,7 @@ import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { notify } from '../common/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
-import {
-	BOOKING_STATUS,
-	CUSTOM_DIMENSIONS_KEYS,
-	PAYMENT_METHOD,
-} from 'Constants/constants';
+import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import {
 	getBreakupObject,
 	getPricePayable,
@@ -31,6 +27,7 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ButtonContainer = styled.div`
 	display: flex;
@@ -124,7 +121,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
-					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					name: ANALYTICS_PROPERTIES.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
 				});
 			}

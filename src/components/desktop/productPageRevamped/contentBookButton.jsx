@@ -75,11 +75,13 @@ const ContentBookButton = ({
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
-		trackEvent({
-			eventName: 'Check Availability Clicked',
-			'Experience Date': selectedDate,
-			...getExperiencePageEventCommonProperties(product),
-		});
+		if (!isMultiVariant)
+			trackEvent({
+				eventName: 'Check Availability Clicked',
+				'Experience Date': selectedDate,
+				...getExperiencePageEventCommonProperties(product),
+			});
+
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
 			scrollToVariantSection();
 		} else {

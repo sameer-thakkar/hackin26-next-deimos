@@ -36,12 +36,7 @@ const ProductName = styled.h1`
 	color: ${colors.GREY['44']};
 `;
 
-const ProductOverview = ({
-	product,
-	disableTranslate,
-	cookies,
-	toggleShouldFireSectionViewedEvents,
-}) => {
+const ProductOverview = ({ product, disableTranslate, cookies }) => {
 	const { id, name, reviewsDetails, allTags } = product;
 
 	const className = disableTranslate ? 'notranslate' : '';
@@ -66,9 +61,6 @@ const ProductOverview = ({
 					numRatings={ratingsCount}
 					avgRating={averageRating}
 					trackRatingsWidgetClicks={trackRatingsWidgetClicks}
-					toggleShouldFireSectionViewedEvents={
-						toggleShouldFireSectionViewedEvents
-					}
 				/>
 			) : null}
 			<ProductPageDescriptors product={product} cookies={cookies} />

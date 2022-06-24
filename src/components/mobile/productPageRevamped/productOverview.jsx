@@ -53,11 +53,7 @@ const CVRBoosters = styled.p`
 	}
 `;
 
-const ProductOverview = ({
-	product,
-	cookies,
-	toggleShouldFireSectionViewedEvents,
-}) => {
+const ProductOverview = ({ product, cookies }) => {
 	const {
 		reviewsDetails,
 		name,
@@ -110,9 +106,6 @@ const ProductOverview = ({
 						numRatings={ratingsCount}
 						avgRating={averageRating}
 						trackRatingsWidgetClicks={trackRatingsWidgetClicks}
-						toggleShouldFireSectionViewedEvents={
-							toggleShouldFireSectionViewedEvents
-						}
 					/>
 				</Conditional>
 			</PriceRatingWrapper>

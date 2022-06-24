@@ -20,7 +20,6 @@ import {
 } from 'Utils/productUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
 import {
-	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -64,6 +63,7 @@ import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -281,7 +281,6 @@ class ProductPageElements extends ProductPageBase {
 		nextStepCTAClicked: false,
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
-		shouldFireSectionViewedEvents: true,
 	};
 
 	componentDidMount() {
@@ -294,6 +293,21 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		this.sendAnalyticsEvents();
+	}
+
+	componentDidUpdate(prevProps) {
+		const { inventoryData } = this.props;
+		const { inventoryData: prevInventoryData } = prevProps;
+		if (
+			inventoryData &&
+			inventoryData?.flowType !== prevInventoryData?.flowType
+		)
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+				value: inventoryData
+					? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
+					: null,
+			});
 	}
 
 	componentWillUnmount() {
@@ -489,7 +503,6 @@ class ProductPageElements extends ProductPageBase {
 
 	showAddress = isDigitalExperienceProduct => {
 		const { amp, product } = this.props;
-		const { shouldFireSectionViewedEvents } = this.state;
 		if (!product) return;
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
@@ -503,9 +516,6 @@ class ProductPageElements extends ProductPageBase {
 				<AccordionContentSection
 					heading={strings.PP_HEADING_WHERE}
 					trackSectionViews={this.trackSectionViews}
-					shouldFireSectionViewedEvents={
-						shouldFireSectionViewedEvents
-					}
 					isAccordionPanelOpen
 				>
 					{!latitude ? null : (
@@ -527,7 +537,6 @@ class ProductPageElements extends ProductPageBase {
 			<AccordionContentSection
 				heading={strings.PP_HEADING_WHERE}
 				trackSectionViews={this.trackSectionViews}
-				shouldFireSectionViewedEvents={shouldFireSectionViewedEvents}
 				isAccordionPanelOpen
 			>
 				<MapSection
@@ -543,7 +552,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		const { product, currentCity } = this.props;
+		const { product, currentCity, inventoryData } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product || !currentCity) {
 			return;
@@ -553,16 +562,22 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+			value: inventoryData
+				? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
+				: null,
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',
@@ -616,19 +631,13 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	trackSectionViews = (sectionName, expanded) => {
-		if (this.state.shouldFireSectionViewedEvents) {
-			trackEvent({
-				eventName: 'Experience Page Section Viewed',
-				Section: sectionName,
-				Expanded: expanded,
-				...getExperiencePageEventCommonProperties(this.props.product),
-			});
-		}
-	};
-	toggleShouldFireSectionViewedEvents = value => {
-		this.setState({
-			shouldFireSectionViewedEvents: value,
+	trackSectionViews = (sectionName, expanded, index) => {
+		trackEvent({
+			eventName: 'Experience Page Section Viewed',
+			Section: sectionName,
+			Expanded: expanded,
+			Ranking: index,
+			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};
 
@@ -651,7 +660,6 @@ class ProductPageElements extends ProductPageBase {
 			overlayBody,
 			overlayFooter,
 			showLoaderView,
-			shouldFireSectionViewedEvents,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -710,9 +718,6 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						disableTranslate={true}
 						cookies={cookies}
-						toggleShouldFireSectionViewedEvents={
-							this.toggleShouldFireSectionViewedEvents
-						}
 					/>
 					{shortSummary ? (
 						<HtmlSection
@@ -757,9 +762,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={highlights}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 							isAccordionPanelOpen
 						/>
 					) : null}
@@ -771,9 +773,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={inclusions}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 									isAccordionPanelOpen
 								/>
 							) : null}
@@ -783,9 +782,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={exclusions}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 									isAccordionPanelOpen
 								/>
 							) : null}
@@ -796,9 +792,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={cancellation}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					) : null}
 					{summary ? (
@@ -814,9 +807,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={faq}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					) : null}
 					{ticketInfo ? (
@@ -825,9 +815,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={ticketInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					) : null}
 					{topUserReviews.length > 0 ? (
@@ -835,9 +822,6 @@ class ProductPageElements extends ProductPageBase {
 							<AccordionContentSection
 								heading={strings.PPRS_RATINGS_AND_REVIEWS}
 								trackSectionViews={this.trackSectionViews}
-								shouldFireSectionViewedEvents={
-									shouldFireSectionViewedEvents
-								}
 								isAccordionPanelOpen
 							>
 								<ReviewSection
@@ -865,9 +849,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={additionalInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					) : null}
 					{adhoc ? (
@@ -875,9 +856,6 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={adhoc}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
-							shouldFireSectionViewedEvents={
-								shouldFireSectionViewedEvents
-							}
 						/>
 					) : null}
 

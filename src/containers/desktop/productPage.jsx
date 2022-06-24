@@ -57,17 +57,14 @@ import { smoothScroll } from 'Utils/scrollUtils';
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
 import PRODUCT_VIDEOS from 'Constants/productVideos';
-import {
-	ALERT_TYPE,
-	CUSTOM_DIMENSIONS_KEYS,
-	QUERY_PARAM,
-} from 'Constants/constants';
+import { ALERT_TYPE, QUERY_PARAM } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -138,7 +135,7 @@ const VariantListHeading = styled.h2`
 `;
 
 class ProductPageElements extends ProductPageBase {
-	state = { isCalendarOpen: false, shouldFireSectionViewedEvents: true };
+	state = { isCalendarOpen: false };
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -156,8 +153,17 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { product } = this.props;
 		super.componentDidUpdate(prevProps, prevState);
+		const { product, inventoryData } = this.props;
+		const { inventoryData: prevInventoryData } = prevProps;
+		if (
+			inventoryData &&
+			inventoryData?.flowType !== prevInventoryData?.flowType
+		)
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+				value: getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+			});
 		if (product) {
 			this.preCalculate();
 		}
@@ -205,7 +211,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		const { product, currentCity } = this.props;
+		const { product, currentCity, inventoryData } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product || !currentCity) {
 			return;
@@ -215,15 +221,15 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
 		trackEvent({
@@ -254,14 +260,12 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	handleVariantBarClick = () => {
-		const { inventoryData, booking, lang } = this.props;
-		const { id, selectedVariantId } = booking;
+		const { inventoryData, booking, lang, product } = this.props;
+		const { id, selectedVariantId, selectedDate } = booking;
 		trackEvent({
-			eventName: 'Lets Go CTA Clicked',
-			'Tour Group ID': id,
-			'Variant ID': selectedVariantId,
-			Position: 'Sticky Footer',
-			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+			eventName: 'Check Availability Clicked',
+			[ANALYTICS_PROPERTIES.SELECTED_DATE]: selectedDate,
+			...getExperiencePageEventCommonProperties(product),
 		});
 		routeToBookingFlow(
 			id,
@@ -357,19 +361,13 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	trackSectionViews = (sectionName, expanded) => {
-		if (this.state.shouldFireSectionViewedEvents) {
-			trackEvent({
-				eventName: 'Experience Page Section Viewed',
-				Section: sectionName,
-				Expanded: expanded,
-				...getExperiencePageEventCommonProperties(this.props.product),
-			});
-		}
-	};
-	toggleShouldFireSectionViewedEvents = value => {
-		this.setState({
-			shouldFireSectionViewedEvents: value,
+	trackSectionViews = (sectionName, expanded, index) => {
+		trackEvent({
+			eventName: 'Experience Page Section Viewed',
+			Section: sectionName,
+			Expanded: expanded,
+			Ranking: index,
+			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};
 
@@ -429,8 +427,6 @@ class ProductPageElements extends ProductPageBase {
 				lang,
 			});
 
-		const { shouldFireSectionViewedEvents } = this.state;
-
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -466,9 +462,6 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
-								toggleShouldFireSectionViewedEvents={
-									this.toggleShouldFireSectionViewedEvents
-								}
 							/>
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
@@ -518,9 +511,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={highlights}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 									isAccordionPanelOpen
 								/>
 							) : null}
@@ -536,9 +526,6 @@ class ProductPageElements extends ProductPageBase {
 											trackSectionViews={
 												this.trackSectionViews
 											}
-											shouldFireSectionViewedEvents={
-												shouldFireSectionViewedEvents
-											}
 											isAccordionPanelOpen
 										/>
 									) : null}
@@ -552,9 +539,6 @@ class ProductPageElements extends ProductPageBase {
 											trackSectionViews={
 												this.trackSectionViews
 											}
-											shouldFireSectionViewedEvents={
-												shouldFireSectionViewedEvents
-											}
 											isAccordionPanelOpen
 										/>
 									) : null}
@@ -565,9 +549,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={cancellation}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 									isAccordionPanelOpen
 								/>
 							) : null}
@@ -577,9 +558,6 @@ class ProductPageElements extends ProductPageBase {
 									disableTranslate={disableTranslate}
 									sectionMaxHeights={350}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								/>
 							) : null}
 
@@ -588,9 +566,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={faq}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								/>
 							) : null}
 
@@ -600,9 +575,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={ticketInfo}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								/>
 							) : null}
 
@@ -615,9 +587,6 @@ class ProductPageElements extends ProductPageBase {
 										isAccordionPanelOpen
 										trackSectionViews={
 											this.trackSectionViews
-										}
-										shouldFireSectionViewedEvents={
-											shouldFireSectionViewedEvents
 										}
 									>
 										<ReviewSection
@@ -643,9 +612,6 @@ class ProductPageElements extends ProductPageBase {
 									heading={strings.PP_HEADING_WHERE}
 									isAccordionPanelOpen
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								>
 									<MapSection
 										address={this.address}
@@ -662,9 +628,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={additionalInfo}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								/>
 							) : null}
 
@@ -673,9 +636,6 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={adhoc}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
-									shouldFireSectionViewedEvents={
-										shouldFireSectionViewedEvents
-									}
 								/>
 							) : null}
 

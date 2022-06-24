@@ -3,7 +3,6 @@ import { isServer } from './envUtils';
 import { getCookie } from './cookieUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
-	CUSTOM_DIMENSIONS_KEYS,
 	HSID_COOKIE_NAME,
 	PROFILE_TYPE,
 } from 'Constants/constants';
@@ -356,22 +355,23 @@ export const getExperiencePageEventCommonProperties = product => {
 		city: { code },
 		listingPrice,
 	} = product;
-	const { finalPrice, currencyCode } = listingPrice ?? {};
+	const { finalPrice, currencyCode, originalPrice } = listingPrice ?? {};
 
 	return {
-		'Tour Group ID': Number(tgid),
-		City: code,
-		'Display Price': finalPrice,
-		'Display Currency': currencyCode,
+		[ANALYTICS_PROPERTIES.TGID]: Number(tgid),
+		[ANALYTICS_PROPERTIES.CITY]: code,
+		[ANALYTICS_PROPERTIES.DISPLAY_PRICE]: finalPrice,
+		[ANALYTICS_PROPERTIES.DISPLAY_CURRENCY]: currencyCode,
+		[ANALYTICS_PROPERTIES.DISCOUNT]: finalPrice < originalPrice,
 		Language: lang,
 	};
 };
 
 export const clearLastVisitedCollectionId = () =>
-	remove(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID);
+	remove(ANALYTICS_PROPERTIES.COLLECTION_ID);
 
 export const clearLastVisitedCollectionValue = () =>
-	remove(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME);
+	remove(ANALYTICS_PROPERTIES.COLLECTION_NAME);
 
 export const trackConversion = ({
 	product,
@@ -429,23 +429,23 @@ export const setBookingFlowVariablesInDataLayer = (
 	const primaryCollectionName = getPrimaryCollectionName(product);
 	const primaryCollectionId = getPrimaryCollectionId(product);
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
+		name: ANALYTICS_PROPERTIES.CURRENCY,
 		value: currencyCode,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.PRODUCT_NAME,
+		name: ANALYTICS_PROPERTIES.PRODUCT_NAME,
 		value: productName,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
+		name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 		value: primaryCollectionName,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
+		name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_ID,
 		value: primaryCollectionId,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.FLOW_TYPE,
+		name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 		value: getAnalyticsFlowType(pricing),
 	});
 };
@@ -474,30 +474,34 @@ export const setCustomDimensions = values => {
 		subCategoryId,
 		subCategoryName,
 		flowType,
+		averageRating,
+		reviewCount,
 	} = values;
 	const dimensionsMap = {
-		[CUSTOM_DIMENSIONS_KEYS.PLATFORM_NAME]: platform,
-		[CUSTOM_DIMENSIONS_KEYS.SIGNED_IN]: isSignedIn,
-		[CUSTOM_DIMENSIONS_KEYS.HSID]: hsId,
-		[CUSTOM_DIMENSIONS_KEYS.CITY]: currentCity,
-		[CUSTOM_DIMENSIONS_KEYS.LANGUAGE]: currentLanguage.toLowerCase(),
-		[CUSTOM_DIMENSIONS_KEYS.CURRENCY]: currencyCode || null,
-		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID]: lastVisitedCollectionId,
-		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME]: lastVisitedCollectionName,
-		[CUSTOM_DIMENSIONS_KEYS.PAGE_ID]: pageId,
-		[CUSTOM_DIMENSIONS_KEYS.DOMAIN]: host,
-		[CUSTOM_DIMENSIONS_KEYS.PAGE_URL]: `${host}${path}`,
-		[CUSTOM_DIMENSIONS_KEYS.EXPERIMENT]: experiment,
-		[CUSTOM_DIMENSIONS_KEYS.FLOW_TYPE]: flowType,
-		[CUSTOM_DIMENSIONS_KEYS.TGID]: Number(tgid) ?? null,
-		[CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_NAME]: experienceName,
-		[CUSTOM_DIMENSIONS_KEYS.COUNTRY]: countryDisplayName,
-		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID]: collectionId,
-		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME]: collectionName,
-		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID]: categoryId,
-		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME]: categoryName,
-		[CUSTOM_DIMENSIONS_KEYS.SUB_CATEGORY_ID]: subCategoryId,
-		[CUSTOM_DIMENSIONS_KEYS.SUB_CATEGORY_NAME]: subCategoryName,
+		[ANALYTICS_PROPERTIES.PLATFORM_NAME]: platform,
+		[ANALYTICS_PROPERTIES.SIGNED_IN]: isSignedIn,
+		[ANALYTICS_PROPERTIES.HSID]: hsId,
+		[ANALYTICS_PROPERTIES.CITY]: currentCity,
+		[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage.toLowerCase(),
+		[ANALYTICS_PROPERTIES.CURRENCY]: currencyCode || null,
+		[ANALYTICS_PROPERTIES.COLLECTION_ID]: lastVisitedCollectionId,
+		[ANALYTICS_PROPERTIES.COLLECTION_NAME]: lastVisitedCollectionName,
+		[ANALYTICS_PROPERTIES.PAGE_ID]: pageId,
+		[ANALYTICS_PROPERTIES.DOMAIN]: host,
+		[ANALYTICS_PROPERTIES.PAGE_URL]: `${host}${path}`,
+		[ANALYTICS_PROPERTIES.EXPERIMENT]: experiment,
+		[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+		[ANALYTICS_PROPERTIES.TGID]: Number(tgid) ?? null,
+		[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: experienceName,
+		[ANALYTICS_PROPERTIES.COUNTRY]: countryDisplayName,
+		[ANALYTICS_PROPERTIES.COLLECTION_ID]: collectionId,
+		[ANALYTICS_PROPERTIES.COLLECTION_NAME]: collectionName,
+		[ANALYTICS_PROPERTIES.CATEGORY_ID]: categoryId,
+		[ANALYTICS_PROPERTIES.CATEGORY_NAME]: categoryName,
+		[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: subCategoryId,
+		[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: subCategoryName,
+		[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+		[ANALYTICS_PROPERTIES.NO_OF_REVIEWS]: reviewCount,
 	};
 	Object.keys(dimensionsMap)
 		.filter(k => dimensionsMap[k])
@@ -512,23 +516,23 @@ export const setCustomDimensions = values => {
 // Updating Custom Dimension by saving it to local Storage  : Last Visited Category
 export const storeLastVisitedCollection = collection => {
 	const { displayName, id } = collection;
-	write(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID, id);
+	write(ANALYTICS_PROPERTIES.COLLECTION_ID, id);
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID,
+		name: ANALYTICS_PROPERTIES.COLLECTION_ID,
 		value: id,
 	});
-	write(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME, displayName);
+	write(ANALYTICS_PROPERTIES.COLLECTION_NAME, displayName);
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME,
+		name: ANALYTICS_PROPERTIES.COLLECTION_NAME,
 		value: displayName,
 	});
 };
 
 export const getLastVisitedCollectionId = () =>
-	read(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID);
+	read(ANALYTICS_PROPERTIES.COLLECTION_ID);
 
 export const getLastVisitedCollectionName = () =>
-	read(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME);
+	read(ANALYTICS_PROPERTIES.COLLECTION_NAME);
 
 export const getTopProductIds = productIds => {
 	if (productIds) {

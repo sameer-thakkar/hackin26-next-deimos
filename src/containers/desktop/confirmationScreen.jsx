@@ -31,7 +31,6 @@ import {
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
-	CUSTOM_DIMENSIONS_KEYS,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
@@ -69,6 +68,7 @@ import { read, write } from 'Utils/localStorageUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import CashbackSection from 'Components/common/cashbackSection';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const VoucherWrapper = styled.div`
 	position: relative;
@@ -311,7 +311,7 @@ class ConfirmationPage extends React.Component {
 			value: email,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.ITINERARY_ID,
+			name: ANALYTICS_PROPERTIES.ITINERARY_ID,
 			value: itineraryId,
 		});
 	};

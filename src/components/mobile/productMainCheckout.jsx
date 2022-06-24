@@ -21,7 +21,6 @@ import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_STATUS,
-	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
@@ -45,6 +44,7 @@ import { debounce } from 'Utils/gen';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ButtonContainer = styled.div`
 	display: flex;
@@ -119,7 +119,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		window.addEventListener('resize', this.handleResize);
 
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
 			value: hasComboVariants(product),
 		});
 	}
@@ -170,7 +170,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
-					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					name: ANALYTICS_PROPERTIES.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
 				});
 

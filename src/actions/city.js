@@ -1,13 +1,13 @@
 import Cookies from 'nookies';
 import {
 	COOKIE,
-	CUSTOM_DIMENSIONS_KEYS,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	RECENTLY_VIEWED_CITIES_KEY,
 } from 'Constants/constants';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { saveCityToLocalStorage } from 'Utils/cityUtils';
 import { ActionTypes } from 'Actions/actions';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 export const cityActions = {
 	// using v2 actions to prevent collisions with previous reducer
@@ -33,7 +33,7 @@ export const changeCity = ({ cityCode, context = {} }) => {
 
 	// Updating the custom dimension: City
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CITY,
+		name: ANALYTICS_PROPERTIES.CITY,
 		value: cityCode,
 	});
 	return {

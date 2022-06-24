@@ -391,6 +391,8 @@ class AppElements extends App {
 					primaryCollection,
 					primaryCategory,
 					primarySubCategory,
+					averageRating,
+					reviewCount,
 				} = product ?? {};
 
 				return {
@@ -403,6 +405,8 @@ class AppElements extends App {
 					subCategoryId: primarySubCategory?.id,
 					subCategoryName: primarySubCategory?.name,
 					flowType,
+					averageRating,
+					reviewCount,
 				};
 			case PAGE_TYPE.COLLECTION:
 				return {
@@ -457,13 +461,14 @@ class AppElements extends App {
 			state ?? store.getState(),
 		);
 		const country = citiesMap[currentCityCode]?.country;
-		const { displayName: countryDisplayName } = country ?? {};
+		const { displayName: countryDisplayName, currency } = country ?? {};
 		const {
 			location: { query, asPath },
 			host,
 			cookies: serverCookies,
 		} = this.props;
 		const { lang, id } = query;
+		const { code: defaultCityCurrencyCode } = currency ?? {};
 		const cookies = isServerfromEnvUtils() ? serverCookies : Cookies.get();
 		setCustomDimensions({
 			platform: PlatformUtils.isDesktop()
@@ -479,7 +484,7 @@ class AppElements extends App {
 			pageId: (query && id) || null,
 			lastVisitedCollectionId: getLastVisitedCollectionId(),
 			lastVisitedCollectionName: getLastVisitedCollectionName(),
-			currencyCode,
+			currencyCode: currencyCode ?? defaultCityCurrencyCode,
 			countryDisplayName,
 			...pageSepcificProperties,
 		});

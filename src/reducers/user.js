@@ -1,4 +1,4 @@
-import { CUSTOM_DIMENSIONS_KEYS, UserProfileTypes } from 'Constants/constants';
+import { UserProfileTypes } from 'Constants/constants';
 import {
 	identifyUser,
 	sendVariableToDataLayer,
@@ -6,6 +6,7 @@ import {
 } from 'Utils/analytics';
 import { formatPrice } from 'Utils/gen';
 import { ActionTypes } from 'Actions/actions';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const initialStateReducer = {
 	attributes: {},
@@ -48,7 +49,7 @@ const onReceiveUser = (state, action) => {
 	const userProfile = user?.userProfileType;
 	if (userProfile !== UserProfileTypes.ANONYMOUS) {
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
+			name: ANALYTICS_PROPERTIES.SIGNED_IN,
 			value: true,
 		});
 	}
@@ -58,7 +59,7 @@ const onReceiveUser = (state, action) => {
 			user?.walletCurrency,
 		);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.USER_WALLET_CREDITS,
+			name: ANALYTICS_PROPERTIES.USER_WALLET_CREDITS,
 			value: userWalletPrice,
 		});
 	}
@@ -86,7 +87,7 @@ const onReceiveAffiliateResetPassword = (state, action) => {
 
 const onDeleteUser = () => {
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
+		name: ANALYTICS_PROPERTIES.SIGNED_IN,
 		value: false,
 	});
 	trackUserLogout();

@@ -2,7 +2,6 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BROADWAY_SHOWS_LISTS,
-	CUSTOM_DIMENSIONS_KEYS,
 	DAY_DATE_MONTH_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -1278,7 +1277,7 @@ export const triggerSelectPageEvents = ({
 }) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
+			name: ANALYTICS_PROPERTIES.CURRENCY,
 			value: currencyCode,
 		});
 	}
@@ -1292,18 +1291,18 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
-			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
-			[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
+			[ANALYTICS_PROPERTIES.FB_PIXEL_VALUE]: price,
+			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
+			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
 		});
 	} else {
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
 			'Flow Type': flowType,
-			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
-			[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
-			[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
+			[ANALYTICS_PROPERTIES.FB_PIXEL_VALUE]: price,
+			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
+			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
 		});
 	}
 };

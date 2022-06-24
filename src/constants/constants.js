@@ -809,8 +809,8 @@ export const TOUR_FLOW_TYPE = {
 };
 
 export const ANALYTICS_PLATFORM = {
-	DESKTOP: 'desktop',
-	MOBILE: 'mobile',
+	DESKTOP: 'Desktop',
+	MOBILE: 'Mobile',
 };
 
 export const BANNER_POSITION = {
@@ -906,43 +906,6 @@ export const USER_STATUS_WHILE_BOOKING = {
 export const MAX_LENGTH_FOR_PHONE_NUMBER = 18;
 
 export const HEADOUT_SUPPORT_LINE = '+1 347-897-0100';
-
-export const CUSTOM_DIMENSIONS_KEYS = {
-	PLATFORM_NAME: 'Platform Name',
-	SIGNED_IN: 'Signed In',
-	HSID: 'HSID',
-	CITY: 'City',
-	LANGUAGE: 'Language',
-	DOMAIN: 'Domain',
-	PAGE_URL: 'Page Url',
-	COLLECTION_ID: 'Collection ID',
-	COLLECTION_NAME: 'Collection Name',
-	PRIMARY_COLLECTION_ID: 'Primary Collection ID',
-	PRIMARY_COLLECTION_NAME: 'Primary Collection Name',
-	PAGE_TYPE: 'Page Type',
-	PAGE_ID: 'Page ID',
-	CURRENCY: 'Currency',
-	PRODUCT_NAME: 'Product Name',
-	USER_WALLET_CREDITS: 'User Wallet Credits',
-	CART_VALUE: 'Cart Value',
-	EXPERIENCE_PRICE: 'Experience Price',
-	TRAFFIC_ORIGIN_COUNTRY: 'Traffic Origin Country',
-	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
-	FLOW_TYPE: 'Flow Type',
-	EXPERIMENT: 'experiment',
-	FB_PIXEL_VALUE: 'FB Pixel Value',
-	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
-	HAS_COMBO_VARIANTS: 'Has Combo Variants',
-	NO_OF_TOUS: 'No of Tours',
-	ITINERARY_ID: 'Itinerary ID',
-	COUNTRY: 'Country',
-	TGID: 'Tour Group ID',
-	EXPERIENCE_NAME: 'Experience Name',
-	CATEGORY_ID: 'Category ID',
-	CATEGORY_NAME: 'Category Name',
-	SUB_CATEGORY_ID: 'Sub-Category ID',
-	SUB_CATEGORY_NAME: 'Sub-Category Name',
-};
 
 export const PERSONA = {
 	TOURIST: 'tourist',
