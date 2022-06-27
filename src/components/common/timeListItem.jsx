@@ -344,7 +344,12 @@ const TimeListItem = ({
 }) => {
 	const getBooster = ({ isSingleTour, inventory }) => {
 		if (isSingleTour && !!inventory) {
-			const { availability, remaining } = inventory;
+			const remaining = inventory?.paxAvailability?.reduce(
+				(accSum, paxGroup) => paxGroup?.remaining + accSum,
+				0,
+			);
+			const availability = inventory?.paxAvailability?.[0]?.availability;
+
 			if (
 				availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
