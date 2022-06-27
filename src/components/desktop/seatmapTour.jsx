@@ -204,6 +204,15 @@ class SeatmapTour extends SeatmapTourBase {
 		bookingFlowPush({ id, stage });
 	};
 
+	getFeedClickUrl = () => {
+		const { host } = this.props;
+
+		if (host.startsWith('book.')) {
+			return `https://${host.replace('book.', 'www.')}`;
+		}
+		return '/';
+	};
+
 	render() {
 		const {
 			product,
@@ -225,7 +234,10 @@ class SeatmapTour extends SeatmapTourBase {
 				<BookingPageHeader className='booking-page-header'>
 					<div className='booking-slot'>
 						<div className='booking-slot-left'>
-							<Logo forceFullyWhitewash clickUrl='/' />
+							<Logo
+								forceFullyWhitewash
+								clickUrl={this.getFeedClickUrl()}
+							/>
 							<div className='product-name-date-wrapper'>
 								<div
 									className='product-name-wrapper'

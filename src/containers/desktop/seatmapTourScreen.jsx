@@ -93,6 +93,7 @@ function propsGetterWrapper(WrappedComponent) {
 				onDeleteSeatFromSelectedSeatsValidationDetails={
 					this.props.onDeleteSeatFromSelectedSeatsValidationDetails
 				}
+				host={this.props.host}
 			/>
 		);
 
