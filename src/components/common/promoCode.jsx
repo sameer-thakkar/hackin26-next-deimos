@@ -32,10 +32,14 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import PageLoader from 'Components/common/pageLoader';
+import { getBreakupFetchingStatus } from 'Utils/stateUtils';
+import { connect } from 'react-redux';
+import Conditional from 'Components/common/conditional';
 
 const PromocodeContainer = styled.div`
 	display: grid;
-	grid-template-columns: auto auto;
+	grid-template-columns: auto auto auto;
 	grid-column-gap: 1.2rem;
 	justify-content: left;
 	margin-top: 1.2rem;
@@ -67,7 +71,7 @@ const PromocodeContainer = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		grid-template-columns: auto 9.8rem;
+		grid-template-columns: auto auto auto;
 		justify-content: unset;
 		input {
 			min-width: unset;
@@ -88,6 +92,12 @@ const PromoCodeText = styled.div`
 			}
 		}
 	}
+`;
+
+const LoaderWrapper = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
 `;
 
 class PromoCode extends React.Component {
@@ -168,7 +178,7 @@ class PromoCode extends React.Component {
 			);
 		};
 
-		if (isApplied) {
+		if (isApplied && discount) {
 			return (
 				<Container tailwind='mt-1'>
 					<ContainerItem>
@@ -204,11 +214,8 @@ class PromoCode extends React.Component {
 	}
 
 	clearPromoCode = () => {
-		const {
-			booking,
-			onPromoCodeApply,
-			onPromoCodeInputChange,
-		} = this.props;
+		const { booking, onPromoCodeApply, onPromoCodeInputChange } =
+			this.props;
 		onPromoCodeInputChange('');
 		onPromoCodeApply({ id: booking?.id, booking });
 	};
@@ -260,7 +267,8 @@ class PromoCode extends React.Component {
 	};
 
 	showPromoInputBox = () => {
-		const { booking, onPromoCodeInputChange } = this.props;
+		const { booking, onPromoCodeInputChange, breakupFetchingStatus } =
+			this.props;
 		const promoCode = getPromoCode(booking);
 		const isApplied = getIsApplied(booking);
 		const breakup = getBreakupObject(booking);
@@ -297,6 +305,11 @@ class PromoCode extends React.Component {
 						{strings.CPPC_APPLY?.toLowerCase()}
 					</Text>
 				</Button>
+				<Conditional if={breakupFetchingStatus}>
+					<LoaderWrapper>
+						<PageLoader height={'100%'} isPromoCodeLoader />
+					</LoaderWrapper>
+				</Conditional>
 			</PromocodeContainer>
 		);
 	};
@@ -391,4 +404,12 @@ class PromoCode extends React.Component {
 	}
 }
 
-export default withCookies(PromoCode);
+const mapStateToProps = (state, ownProps) => {
+	const { booking } = ownProps;
+	const { id } = booking;
+	return {
+		breakupFetchingStatus: getBreakupFetchingStatus(state, id),
+	};
+};
+
+export default withCookies(connect(mapStateToProps, null)(PromoCode));

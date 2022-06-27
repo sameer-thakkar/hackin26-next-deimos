@@ -6,6 +6,8 @@ import classNames from 'classnames';
 
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
+import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
 
 const PageLoaderContainer = styled.div`
 	width: 100%;
@@ -55,21 +57,32 @@ const SpinAnimation = keyframes`
 `;
 
 const Spinner = styled.div`
-	width: 4.8rem;
-	height: 4.8rem;
 	position: relative;
-
+	${({ isPromoCodeLoader }) =>
+		isPromoCodeLoader
+			? `width: 4rem;
+			height: 4rem;
+			display: flex;
+			justify-content: center;
+			align-items: center;`
+			: `width: 4.8rem;
+			height: 4.8rem;`}
 	&:after,
 	&:before {
 		content: '';
 		position: absolute;
-		top: -0.6rem;
-		left: -0.6rem;
-		width: 4.8rem;
-		height: 4.8rem;
 		border-radius: 100%;
 		border: 0.6rem solid transparent;
-		border-top-color: #8000ff;
+		${({ isPromoCodeLoader }) =>
+			isPromoCodeLoader
+				? `width: 4rem;
+			height: 4rem;
+			border-top-color: ${colors.GREY_DS.G2};`
+				: `width: 4.8rem;
+			height: 4.8rem; 
+			top: -0.6rem;
+			left: -0.6rem; 
+			border-top-color: ${colors.PURPS};`}
 	}
 
 	&:before {
@@ -78,7 +91,7 @@ const Spinner = styled.div`
 	}
 
 	&:after {
-		border: 0.6rem solid #e7e7e7;
+		border: 0.6rem solid ${colors.GREY_DS.G8};
 	}
 
 	@media (max-width: 768px) {
@@ -105,6 +118,7 @@ const PageLoader = ({
 	textToDisplay,
 	shouldOverlay = false,
 	height = null,
+	isPromoCodeLoader = false,
 }) => (
 	<PageLoaderContainer
 		className={classNames({
@@ -115,10 +129,12 @@ const PageLoader = ({
 		height={height}
 	>
 		<PageLoaderWrapper>
-			<Spinner />
-			<LoadingText>
-				{textToDisplay ? textToDisplay : strings.LOADING}
-			</LoadingText>
+			<Spinner isPromoCodeLoader={isPromoCodeLoader} />
+			<Conditional if={!isPromoCodeLoader}>
+				<LoadingText>
+					{textToDisplay ? textToDisplay : strings.LOADING}
+				</LoadingText>
+			</Conditional>
 		</PageLoaderWrapper>
 	</PageLoaderContainer>
 );
