@@ -41,7 +41,7 @@ app.prepare().then(() => {
 	});
 
 	// Embed Redirects
-	server.get('/privacy-policy/', (req, res, next) => {
+	server.get('/privacy-policy', (req, res, next) => {
 		if (
 			req.query.source === 'ios_app' ||
 			req.query.source === 'android_app'
@@ -52,7 +52,7 @@ app.prepare().then(() => {
 		}
 	});
 
-	server.get('/terms-of-use/', (req, res, next) => {
+	server.get('/terms-of-use', (req, res, next) => {
 		if (
 			req.query.source === 'ios_app' ||
 			req.query.source === 'android_app'
@@ -78,11 +78,16 @@ app.prepare().then(() => {
 	});
 
 	// Careers
-	server.get('/careers/', (req, res) => {
+	server.get('/careers', (req, res) => {
 		res.redirect(
 			301,
 			'https://www.notion.so/headouthub/Why-join-Headout-9da5d0e68b0240c680705356b6227dc6',
 		);
+	});
+
+	// Hub
+	server.get('/join', (req, res) => {
+		res.redirect(301, 'https://hub.headout.com');
 	});
 
 	// Health Check
