@@ -357,6 +357,7 @@ const TourItemElements = ({
 							escapeHtml={false}
 							astPlugins={[htmlParser()]}
 							source={finalVariantInfo}
+							linkTarget='_blank'
 						/>
 					</Content>
 				</Conditional>

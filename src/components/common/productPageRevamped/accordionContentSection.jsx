@@ -163,14 +163,20 @@ const HtmlContent = ({
 	htmlContent,
 	removeFirstHeading = true,
 }) => {
+	const contentWrapperRef = useRef(null);
 	const className = disableTranslate ? 'notranslate' : 'translate';
 	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
 	const finalHtml = removeFirstHeading
 		? whiteSpaceStrippedContent.replace(/<h[1-6]>([^<]*)<\/h[1-6]>/, '')
 		: whiteSpaceStrippedContent;
-
+	useEffect(() => {
+		if (!contentWrapperRef?.current) return;
+		contentWrapperRef.current
+			.querySelectorAll('.content-html a')
+			.forEach(el => el.setAttribute('target', '_blank'));
+	}, [contentWrapperRef.current]);
 	return (
-		<HtmlContentWrapper>
+		<HtmlContentWrapper ref={contentWrapperRef}>
 			<DangerousHTML
 				html={finalHtml}
 				className={`content-html ${className}`}
