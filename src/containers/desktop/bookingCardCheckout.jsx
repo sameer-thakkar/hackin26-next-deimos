@@ -6,13 +6,7 @@ import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
-import {
-	Container,
-	ContainerItem,
-	getFontDetailsByLabel,
-	Image,
-	TextBlock as Text,
-} from '@headout/aer';
+import { getFontDetailsByLabel, Image, TextBlock as Text } from '@headout/aer';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
@@ -32,8 +26,8 @@ import {
 	getBillableCurrency,
 	getBillablePrice,
 	getBookingPriceBreakupByPaxType,
-	getBookingPriceBreakupList,
 	getBreakupObject,
+	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCurrency,
@@ -55,7 +49,6 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
-	getFlowType,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
@@ -101,6 +94,7 @@ import {
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
+import { CrossSvg } from 'Assets/svg/product';
 import {
 	getBooking,
 	getBreakup,
@@ -112,7 +106,6 @@ import {
 	getSelectedDate,
 	getSelectedTime,
 	getUser,
-	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
 } from 'Utils/stateUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
@@ -268,6 +261,40 @@ const CVRBoosterContainer = styled.div`
 	margin: 2rem 0;
 `;
 
+const StyledContainer = styled.div`
+	display: flex;
+
+	&.justify-content-between {
+		justify-content: space-between;
+	}
+
+	&.align-items-center {
+		align-items: center;
+	}
+
+	&.full-width {
+		width: 100%;
+	}
+
+	${({ marginTop }) => marginTop && `margin-top: ${marginTop}rem;`}
+`;
+
+const StyledContainerItem = styled.div`
+	display: flex;
+
+	&.flex-column {
+		flex-direction: column;
+	}
+
+	&.align-items-center {
+		align-items: center;
+	}
+
+	${({ itemWidth }) => itemWidth && `width: ${itemWidth * 100}%;`}
+
+	${({ marginLeft }) => marginLeft && `margin-left: ${marginLeft}rem;`}
+`;
+
 class BookingCardCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
@@ -345,11 +372,11 @@ class BookingCardCheckout extends React.Component {
 	}
 
 	helpIcon = (
-		<Container align='center'>
-			<ContainerItem tailwind='ml-1'>
+		<StyledContainer className='align-items-center'>
+			<StyledContainerItem marginLeft={1}>
 				<HelpBlackSvg className='cursor-pointer w-2 h-2' />
-			</ContainerItem>
-		</Container>
+			</StyledContainerItem>
+		</StyledContainer>
 	);
 
 	getTicketDescription = () =>
@@ -450,18 +477,18 @@ class BookingCardCheckout extends React.Component {
 		// If no image, text occupies full width
 		if (!imageUrl) {
 			return (
-				<ContainerItem tailwind='ml-1/2 flex-col'>
+				<StyledContainerItem marginLeft={1 / 2} className='flex-column'>
 					<Title name={name} />
-				</ContainerItem>
+				</StyledContainerItem>
 			);
 		}
 
 		return (
-			<Container justify='between'>
-				<ContainerItem width='2/3' tailwind={'flex-col'}>
+			<StyledContainer className='justify-content-between'>
+				<StyledContainerItem itemWidth={2 / 3} className='flex-column'>
 					<Title name={name} />
-				</ContainerItem>
-				<ContainerItem width='1/3' tailwind='ml-2'>
+				</StyledContainerItem>
+				<StyledContainerItem itemWidth={1 / 3} marginLeft={2}>
 					<Image
 						src={getImgixUrl({
 							url: imageUrl,
@@ -475,8 +502,8 @@ class BookingCardCheckout extends React.Component {
 						}}
 						fit='cover'
 					/>
-				</ContainerItem>
-			</Container>
+				</StyledContainerItem>
+			</StyledContainer>
 		);
 	};
 
@@ -523,8 +550,11 @@ class BookingCardCheckout extends React.Component {
 					!instantCheckout
 				}
 			>
-				<Container tailwind='mt-3 align items-center justify-between'>
-					<ContainerItem tailwind='flex items-center'>
+				<StyledContainer
+					className='align-items-center justify-content-between'
+					marginTop={2.4}
+				>
+					<StyledContainerItem className='align-items-center'>
 						<CalendarSvg
 							style={{ minWidth: '1.4rem' }}
 							className='w-2 h-2 mt-.25'
@@ -536,8 +566,8 @@ class BookingCardCheckout extends React.Component {
 						>
 							{capitalizeOnlyFirstLetter(slotDesc)}
 						</Text>
-					</ContainerItem>
-					<ContainerItem>
+					</StyledContainerItem>
+					<StyledContainerItem>
 						<Link
 							prefetch={false}
 							as={dateEditURL}
@@ -552,8 +582,8 @@ class BookingCardCheckout extends React.Component {
 								{strings.CMN_EDIT}
 							</EditLink>
 						</Link>
-					</ContainerItem>
-				</Container>
+					</StyledContainerItem>
+				</StyledContainer>
 			</Conditional>
 		);
 	};
@@ -605,8 +635,11 @@ class BookingCardCheckout extends React.Component {
 
 		return (
 			<Conditional if={showTourInfoOnBookingSummary(productTags)}>
-				<Container tailwind='mt-2 align items-center justify-between'>
-					<ContainerItem tailwind='items-center'>
+				<StyledContainer
+					className='align-items-center justify-content-between'
+					marginTop={2}
+				>
+					<StyledContainerItem className='align-items-center'>
 						<TicketSvg
 							style={{ minWidth: '1.4rem' }}
 							className='w-2 h-2'
@@ -618,8 +651,8 @@ class BookingCardCheckout extends React.Component {
 						>
 							{ticketDesc}
 						</Text>
-					</ContainerItem>
-					<ContainerItem>
+					</StyledContainerItem>
+					<StyledContainerItem>
 						<Conditional
 							if={
 								!isSingleTourDiscountedFuture &&
@@ -639,8 +672,8 @@ class BookingCardCheckout extends React.Component {
 								</EditLink>
 							</Link>
 						</Conditional>
-					</ContainerItem>
-				</Container>
+					</StyledContainerItem>
+				</StyledContainer>
 			</Conditional>
 		);
 	};
@@ -656,11 +689,11 @@ class BookingCardCheckout extends React.Component {
 		const { reviewCount, avgRating } = this.getBookingCardInfo();
 		return (
 			<Conditional if={reviewCount > 20}>
-				<Container align='center'>
-					<ContainerItem>
+				<StyledContainer className='align-items-center'>
+					<StyledContainerItem>
 						<StarSvg className='w-2 h-2' />
-					</ContainerItem>
-					<ContainerItem tailwind='ml-1'>
+					</StyledContainerItem>
+					<StyledContainerItem marginLeft={1}>
 						<Text
 							color={colors.GREY['44']}
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
@@ -672,18 +705,18 @@ class BookingCardCheckout extends React.Component {
 								reviewCount,
 							)}
 						</Text>
-					</ContainerItem>
-				</Container>
+					</StyledContainerItem>
+				</StyledContainer>
 			</Conditional>
 		);
 	};
 
 	renderCancellationInfo = () => {
-		const { product, booking } = this.props;
+		const { booking, breakup } = this.props;
 		const { selectedTourId, selectedDate, selectedTime } = booking ?? {};
-		const { cancellationPolicy } = product;
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
 		const { cancellable, cancellableUpTo } =
-			cancellationPolicy?.[selectedTourId] ?? {};
+			cancellationPolicyMap?.[selectedTourId] ?? {};
 		const durationInHours = getDurationInHours(cancellableUpTo);
 		const cancellationValidity = getCancellationDayAndTime({
 			durationInHours,
@@ -692,22 +725,27 @@ class BookingCardCheckout extends React.Component {
 		});
 
 		return (
-			<Conditional if={cancellable && cancellationValidity}>
-				<Container align='center' family='ui'>
-					<ContainerItem>
+			<StyledContainer className='align-items-center'>
+				<StyledContainerItem>
+					{cancellable && cancellationValidity ? (
 						<TickSvg className='w-2 h-2' />
-					</ContainerItem>
-					<ContainerItem tailwind='ml-1'>
-						<Text
-							color={colors.GREY['44']}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-							className='block'
-						>
-							{strings.PPD_FREE_CANCEL}
-						</Text>
-					</ContainerItem>
-				</Container>
-			</Conditional>
+					) : (
+						<CrossSvg fill={colors.WARNING_RED} width={14} />
+					)}
+				</StyledContainerItem>
+				<StyledContainerItem marginLeft={1}>
+					<Text
+						color={colors.GREY['44']}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						className='block'
+					>
+						{cancellable && cancellationValidity
+							? strings.PPD_FREE_CANCEL
+							: strings.CANCELLATION_POLICY
+									.NON_REFUNDABLE_TICKETS}
+					</Text>
+				</StyledContainerItem>
+			</StyledContainer>
 		);
 	};
 
@@ -722,13 +760,12 @@ class BookingCardCheckout extends React.Component {
 			valueTypeSetLabel = TYPE_LABELS.TABLE_MEDIUM,
 		} = paramsObject;
 		return (
-			<Container
-				tailwind={`mt-${topMargin}`}
-				align='center'
-				justify='between'
+			<StyledContainer
+				className='align-items-center justify-content-between'
+				marginTop={topMargin - 0.5}
 				key={index}
 			>
-				<ContainerItem>
+				<StyledContainerItem>
 					<Text
 						color={textColor || colors.GREY['44']}
 						typeSetLabel={labelTypeSetLabel}
@@ -736,8 +773,8 @@ class BookingCardCheckout extends React.Component {
 					>
 						{label}
 					</Text>
-				</ContainerItem>
-				<ContainerItem>
+				</StyledContainerItem>
+				<StyledContainerItem>
 					<Text
 						color={textColor || colors.GREY['44']}
 						typeSetLabel={valueTypeSetLabel}
@@ -745,8 +782,8 @@ class BookingCardCheckout extends React.Component {
 					>
 						{price}
 					</Text>
-				</ContainerItem>
-			</Container>
+				</StyledContainerItem>
+			</StyledContainer>
 		);
 	};
 
@@ -767,7 +804,10 @@ class BookingCardCheckout extends React.Component {
 			if (name === 'Fees') {
 				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
 				tooltip = (
-					<ContainerItem key={itemName} tailwind='items-center'>
+					<StyledContainerItem
+						key={itemName}
+						className='align-items-center'
+					>
 						<BreakupItemTooltip
 							tooltipHTML={
 								<LP className='block'>
@@ -783,17 +823,16 @@ class BookingCardCheckout extends React.Component {
 						>
 							{this.helpIcon}
 						</BreakupItemTooltip>
-					</ContainerItem>
+					</StyledContainerItem>
 				);
 			}
 			return (
-				<Container
+				<StyledContainer
 					key={itemName}
-					tailwind='mt-1.5'
-					align='center'
-					justify='between'
+					className='align-items-center justify-content-between'
+					marginTop={1.5}
 				>
-					<ContainerItem>
+					<StyledContainerItem>
 						<Text
 							color={colors.GREY['44']}
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
@@ -802,8 +841,8 @@ class BookingCardCheckout extends React.Component {
 							{itemName}
 						</Text>
 						{tooltip}
-					</ContainerItem>
-					<ContainerItem>
+					</StyledContainerItem>
+					<StyledContainerItem>
 						<Text
 							color={colors.GREY['44']}
 							typeSetLabel={TYPE_LABELS.TABLE_MEDIUM}
@@ -811,8 +850,8 @@ class BookingCardCheckout extends React.Component {
 						>
 							{valueAsString}
 						</Text>
-					</ContainerItem>
-				</Container>
+					</StyledContainerItem>
+				</StyledContainer>
 			);
 		});
 	};
@@ -823,15 +862,15 @@ class BookingCardCheckout extends React.Component {
 		if (extraChargesList?.length > 0) return null;
 
 		return (
-			<Container align='center' family='ui'>
-				<ContainerItem>
+			<StyledContainer className='align-items-center'>
+				<StyledContainerItem>
 					<SavedMoneySvg
 						height='16px'
 						width='16px'
 						className='saved-money'
 					/>{' '}
-				</ContainerItem>
-				<ContainerItem tailwind='ml-1'>
+				</StyledContainerItem>
+				<StyledContainerItem marginLeft={1}>
 					<Text
 						color={colors.GREY['44']}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
@@ -839,8 +878,8 @@ class BookingCardCheckout extends React.Component {
 					>
 						{strings.CVRB.NO_ADDITIONAL_FEE}
 					</Text>
-				</ContainerItem>
-			</Container>
+				</StyledContainerItem>
+			</StyledContainer>
 		);
 	};
 
@@ -889,23 +928,24 @@ class BookingCardCheckout extends React.Component {
 
 		return (
 			<Conditional if={cashbackAsString}>
-				<Container tailwind='mt-2' align='center'>
-					<ContainerItem>
+				<StyledContainer marginTop={2} className='align-items-center'>
+					<StyledContainerItem>
 						<Image
+							alt='cashback'
 							src={getImgixUrl({
 								url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 							})}
 							width={3}
 							height={3}
 						/>
-					</ContainerItem>
+					</StyledContainerItem>
 					<BreakupItemTooltip
 						tooltipHTML={loginPromptSection}
 						disableToolTipIcon={false}
 						tooltipType='cashback'
 					>
-						<Container>
-							<ContainerItem tailwind='ml-1'>
+						<StyledContainer>
+							<StyledContainerItem marginLeft={1}>
 								<Text
 									typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 									className='block'
@@ -923,13 +963,13 @@ class BookingCardCheckout extends React.Component {
 												cashbackAsString,
 										  )}
 								</Text>
-							</ContainerItem>
-							<ContainerItem tailwind='items-center flex'>
+							</StyledContainerItem>
+							<StyledContainerItem className='align-items-center'>
 								{this.helpIcon}
-							</ContainerItem>
-						</Container>
+							</StyledContainerItem>
+						</StyledContainer>
 					</BreakupItemTooltip>
-				</Container>
+				</StyledContainer>
 			</Conditional>
 		);
 	};
@@ -981,8 +1021,6 @@ class BookingCardCheckout extends React.Component {
 			cashbackAmount,
 			walletCreditsUsed,
 			walletCreditsAsString,
-			cashbackAsString,
-			creditAndPurchaseDiscount,
 			billablePriceAsString,
 		} = this.getBreakupInfo();
 		const { pricesWithSelections } = this.getBookingCardInfo();
@@ -1056,8 +1094,11 @@ class BookingCardCheckout extends React.Component {
 					...(showTwoSeparators && { topMargin: 2.5 }),
 				})}
 				<Conditional if={billableCurrency?.code !== currency?.code}>
-					<Container tailwind='mt-2' align='center'>
-						<ContainerItem>
+					<StyledContainer
+						marginTop={2}
+						className='align-items-center'
+					>
+						<StyledContainerItem>
 							<Text
 								color={colors.GREY['44']}
 								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
@@ -1070,9 +1111,9 @@ class BookingCardCheckout extends React.Component {
 									  )
 									: null}
 							</Text>
-						</ContainerItem>
+						</StyledContainerItem>
 
-						<ContainerItem>
+						<StyledContainerItem>
 							<BreakupItemTooltip
 								tooltipHTML={
 									<LP className='block'>
@@ -1093,8 +1134,8 @@ class BookingCardCheckout extends React.Component {
 							>
 								{this.helpIcon}
 							</BreakupItemTooltip>
-						</ContainerItem>
-					</Container>
+						</StyledContainerItem>
+					</StyledContainer>
 				</Conditional>
 
 				<Conditional
@@ -1357,7 +1398,7 @@ class BookingCardCheckout extends React.Component {
 		}
 
 		return (
-			<Container tailwind='w-full mt-5'>
+			<StyledContainer className='full-width' marginTop={5}>
 				<CheckoutBookButton
 					lang={lang}
 					className='product-checkout-button'
@@ -1370,7 +1411,7 @@ class BookingCardCheckout extends React.Component {
 					flowType={flowType}
 					deactivated={deactivated}
 				/>
-			</Container>
+			</StyledContainer>
 		);
 	};
 

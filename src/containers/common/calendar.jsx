@@ -43,8 +43,6 @@ import {
 /* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
-import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
-import { isBroadwayShow } from 'Utils/bookingUtils';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -60,6 +58,7 @@ const MobileCalendar = dynamic(() => import('Containers/mobile/calendar'));
 const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
+import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
 
 const { CAL_TYPES, MAX_INVS_IN_DATE_LIST_CAL, TOTAL_WEEK_DAYS } =
 	CALENDAR_CONSTS;

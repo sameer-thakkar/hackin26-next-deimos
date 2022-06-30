@@ -21,12 +21,8 @@ import {
 import FreeTourSection from 'Components/mobile/freeTourSection';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
-	getConstructedDateTimeData,
-	getPeopleDisplayDescription,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 	getUserEmailFromUserFields,
-	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import PopUpFooter from 'Components/mobile/popUpFooter';
 import ShareExperience from 'Components/mobile/shareExperience';
@@ -41,6 +37,7 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 	SORT_TYPE,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
@@ -52,12 +49,11 @@ import {
 	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
-	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import {
+	getCancellationPolicyContent,
 	getTourCityCode,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
 import {
@@ -78,20 +74,11 @@ import {
 	trackOrderCompletion,
 	trackPageView,
 } from 'Utils/analytics';
-import {
-	getPeopleDescription,
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
-} from 'Utils/seatmapUtils';
 import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import {
-	formatTime,
-	getDayName,
-	getLocalTimezone,
-	getLocalTimezoneSuffix,
-} from 'Utils/dateUtils';
+import { addDay, formatTime, getDayName } from 'Utils/dateUtils';
 
 import {
 	CalendarSvgNew,
@@ -99,6 +86,7 @@ import {
 	PinIconSvg,
 	RightArrowIconSvg,
 } from 'Assets/svg/product';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 import { read, write } from 'Utils/localStorageUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
@@ -106,6 +94,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { getImgixImageUrl } from 'Utils/imageUtils';
+import { format } from 'Utils/dateUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductConfirmWrapper = styled.div`
@@ -312,6 +301,18 @@ const TicketButton = styled.div`
 		text-transform: capitalize;
 		color: ${colors.PURPS};
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	}
+`;
+
+const TourValidityDetails = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	color: ${colors.GREY['44']};
+	display: flex;
+	align-items: center;
+	margin-bottom: 1.2rem;
+
+	svg {
+		margin-right: 1.2rem;
 	}
 `;
 
@@ -549,10 +550,50 @@ class ConfirmationPage extends React.Component {
 			.join(', ');
 	};
 
+	getValidityDetails = ({ ticketValidity, selectedDate }) => {
+		const {
+			ticketValidityType: validityType,
+			ticketValidityUntilDate: validUptoDate,
+			ticketValidityUntilDaysFromPurchase,
+		} = ticketValidity;
+		const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
+
+		return (
+			<Conditional
+				if={
+					validityType === VALIDITY_TYPES.UNTIL_DATE ||
+					validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+				}
+			>
+				<TourValidityDetails>
+					<TicketClockSvg />
+					<span className='description'>
+						{strings.formatString(
+							strings.VALIDITY.VALID_UNTIL,
+							validityType === VALIDITY_TYPES.UNTIL_DATE
+								? format(validUptoDate, 'd mmmm, yyyy')
+								: format(
+										addDay(selectedDate, validUptoDays),
+										'd mmmm, yyyy',
+								  ),
+						)}
+					</span>
+				</TourValidityDetails>
+			</Conditional>
+		);
+	};
+
 	getTourDetailsSection = () => {
 		const { booking, pricing, product, ticketMap } = this.props;
-		const { selectedVariantId, comboSelections, bookingResponse } = booking;
+		const {
+			selectedVariantId,
+			comboSelections,
+			bookingResponse,
+			itineraryDetails,
+		} = booking;
 		const { id: itineraryId } = bookingResponse;
+		const { ticketValidity: ticketValidityMap } =
+			itineraryDetails ?? bookingResponse;
 		const { variants } = product;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
@@ -571,9 +612,14 @@ class ConfirmationPage extends React.Component {
 
 			if (!selectionState) return null;
 
-			const { bookingId, tourSelectionMap, tourGroupSize } =
-				selectionState;
+			const {
+				bookingId,
+				tourSelectionMap,
+				tourGroupSize,
+				selectedTourDate,
+			} = selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
+			const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 
 			return (
 				<TourSegment key={id}>
@@ -585,6 +631,10 @@ class ConfirmationPage extends React.Component {
 						<CalendarSvgNew />
 						{this.getTourSlotDetails(selectionState)}
 					</TourSlotDetails>
+					{this.getValidityDetails({
+						ticketValidity,
+						selectedDate: selectedTourDate,
+					})}
 					<TourPax>
 						<PaxSvgNew />
 						{this.getTourPax(tourSelectionMap, tourGroupSize)}
@@ -605,8 +655,7 @@ class ConfirmationPage extends React.Component {
 	};
 
 	getTopContent = () => {
-		const { booking, pricing, product } = this.props;
-		const { bookingLoadedFromApi } = this.state;
+		const { booking, pricing } = this.props;
 		const {
 			bookingId,
 			bookingResponse,
@@ -617,21 +666,6 @@ class ConfirmationPage extends React.Component {
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
 			comboSelections?.length > 1;
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
-		const timezoneSuffix = isDigitalExperienceProduct
-			? getLocalTimezoneSuffix()
-			: '';
-		const targetTimezone = getLocalTimezone();
-		const finalBooking =
-			isDigitalExperienceProduct && bookingLoadedFromApi
-				? updateBookingDateTimezone({
-						booking,
-						targetTimezone,
-				  })
-				: booking;
-		const constructedDateTimeData =
-			!isCombo && getConstructedDateTimeData(finalBooking, pricing);
 
 		return (
 			<TopContent className='top-content'>
@@ -673,20 +707,13 @@ class ConfirmationPage extends React.Component {
 		);
 
 	getTicketDetailsSection = () => {
-		const { product, pricing, booking } = this.props;
+		const { product, booking } = this.props;
 		const { name: productName, currency } = product;
 		const { bookingResponse } = booking;
 		const {
 			pricePayableClientCurrencyAmount,
 			pricePayableClientCurrencySymbol,
 		} = bookingResponse;
-		const isSeatmapProduct = isSeatmap(pricing);
-		const ticketDesc = isSeatmapProduct
-			? getTicketDescriptionfromSeatmapUtils(booking, pricing)
-			: getTicketDescriptionfromBookingUtils(booking, pricing);
-		const peopleDisplayDesc = isSeatmapProduct
-			? getPeopleDescription(booking)
-			: getPeopleDisplayDescription(booking);
 		const breakup = getBreakupObject(booking);
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
@@ -803,7 +830,6 @@ class ConfirmationPage extends React.Component {
 		} = this.props;
 		const {
 			faq,
-			cancellation,
 			ticketDeliveryInfo,
 			inclusions,
 			exclusions,
@@ -821,7 +847,14 @@ class ConfirmationPage extends React.Component {
 			stage,
 			selectedVariantId,
 			comboSelections,
+			itineraryDetails,
 		} = booking;
+		const {
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity: ticketValidityMap,
+		} = itineraryDetails ?? bookingResponse;
+		const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 		const emailIndex = userFields?.[0].findIndex(
 			field => field?.name === FIELD_NAME.EMAIL,
 		);
@@ -866,6 +899,13 @@ class ConfirmationPage extends React.Component {
 
 		const productImage = productImages[0].url;
 		const imageUrl = getImgixImageUrl(productImage);
+		const cancellationPolicyContent = getCancellationPolicyContent({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+			isPostBookingFlow: true,
+			booking,
+		});
 
 		return (
 			<ProductConfirmWrapper className=' product-confirm-wrapper'>
@@ -992,11 +1032,11 @@ class ConfirmationPage extends React.Component {
 						</ReadMoreBox>
 					</div>
 				</Conditional>
-				<Conditional if={cancellation}>
+				<Conditional if={cancellationPolicyContent}>
 					<div className='p-lr-20'>
 						<ReadMoreBox height={1000}>
 							<HtmlSection
-								htmlContent={cancellation}
+								htmlContent={cancellationPolicyContent}
 								disableTranslate={disableTranslate}
 							/>
 						</ReadMoreBox>

@@ -134,20 +134,20 @@ export const getPrefixedTourName = tour => {
 };
 
 export const getCancellationPolicy = ({
-	selectedTourCancellationPolicy,
+	cancellationPolicy,
 	selectedDate,
 	selectedTime,
 	type = INFORMATION_BANNER_TYPE.CANCELLATION_INFO,
 }) => {
 	if (
-		!selectedTourCancellationPolicy &&
+		!cancellationPolicy &&
 		type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
 	) {
 		return null;
 	}
 	let durationInHours;
-	if (selectedTourCancellationPolicy) {
-		const { cancellableUpTo, cancellable } = selectedTourCancellationPolicy;
+	if (cancellationPolicy) {
+		const { cancellableUpTo, cancellable } = cancellationPolicy;
 		if (
 			!cancellable &&
 			type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
@@ -179,7 +179,7 @@ export const getCancellationPolicy = ({
 							time,
 							date,
 							month,
-							year,
+							`${year}.`,
 					  );
 		}
 		return cancellationTypeContent;

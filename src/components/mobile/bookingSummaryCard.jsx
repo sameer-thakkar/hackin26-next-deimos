@@ -23,7 +23,6 @@ import {
 	getPeopleDescription,
 	getPeopleSelections,
 	getPriceProfile,
-	getSelectedInventory,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 } from 'Utils/bookingUtils';
@@ -45,6 +44,7 @@ import {
 	getBookingPriceBreakupByPaxType,
 	getBookingPriceBreakupList,
 	getBreakupObject,
+	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCouponCashbackAmount,
@@ -114,6 +114,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
+import { CrossSvg } from 'Assets/svg/product';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
 
@@ -1360,19 +1361,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 		} = this.props;
 		const isLimitedSeats = false;
 		const priceBreakup = getPriceBreakup(breakup);
-
-		const {
-			name,
-			reviewCount,
-			averageRating,
-			media = {},
-			cancellationPolicy,
-		} = product;
+		const { name, reviewCount, averageRating, media = {} } = product;
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId, instantCheckout } =
 			booking;
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const cancellationPolicy = cancellationPolicyMap
+			? cancellationPolicyMap?.[selectedTourId]
+			: null;
 		const getTourInformation = inventoryMapByDateTime?.[selectedDate]?.[
 			selectedTime
 		]
@@ -1387,22 +1385,18 @@ class BookingSummaryCardElements extends React.PureComponent {
 			0,
 		);
 		const availability = paxAvailability?.[0]?.availability;
-
-		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
-				? cancellationPolicy?.[`${selectedTourId}`]
-				: null;
 		const cancellationPolicyString = getCancellationPolicy({
 			selectedDate,
 			selectedTime,
-			selectedTourCancellationPolicy,
+			cancellationPolicy,
 		});
+		const { cancellable } = cancellationPolicy ?? {};
 
 		const extraChargesList = getExtraChargesList(breakup);
 
 		const hasCVRBooster =
 			reviewCount > 20 ||
-			cancellationPolicyString ||
+			true ||
 			!(extraChargesList && extraChargesList.length > 0) ||
 			(availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
@@ -1448,6 +1442,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 									style={{ maxHeight: 62 }}
 									fit='cover'
 									tailwind='rounded '
+									alt='product-image'
 								/>
 							</div>
 						</Conditional>
@@ -1489,14 +1484,19 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Conditional if={cancellationPolicyString}>
-								<Booster>
+							<Booster>
+								{cancellable ? (
 									<GreenCheck />
-									<LSpan className='block'>
-										{cancellationPolicyString}
-									</LSpan>
-								</Booster>
-							</Conditional>
+								) : (
+									<CrossSvg fill={colors.WARNING_RED} />
+								)}
+								<LSpan className='block'>
+									{cancellable
+										? cancellationPolicyString
+										: strings.CANCELLATION_POLICY
+												.NON_REFUNDABLE_TICKETS}
+								</LSpan>
+							</Booster>
 							{!(
 								extraChargesList && extraChargesList.length > 0
 							) && !isOnSelectPage ? (

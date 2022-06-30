@@ -61,7 +61,10 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	getTicketValidityString,
+} from 'Utils/productUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -339,7 +342,8 @@ const SelectScreen = ({
 	const hasSingleTour = isSingleTourProduct(inventoryStructure);
 	const firstTour = tours?.[0];
 	const { isFlexiHomo } = isFlexiTourInfo(tourMap);
-	const { validity } = product;
+	const { ticketValidity } = product;
+	const validityString = getTicketValidityString({ ticketValidity });
 	let isMultiTourSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);
@@ -476,8 +480,11 @@ const SelectScreen = ({
 							? strings.VP_TITLE_DATE
 							: strings.VP_TITLE_SELECT_DATE}
 					</TextBlock>
-					<Conditional if={validity}>
-						<ValidityStrip validity={validity} isSelectScreen />
+					<Conditional if={validityString}>
+						<ValidityStrip
+							validity={validityString}
+							isSelectScreen
+						/>
 					</Conditional>
 					<DateListWrapper inventoryData={inventoryData} id={id} />
 				</Section>

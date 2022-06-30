@@ -14,6 +14,7 @@ import {
 	DESCRIPTORS_RANKING_LOGIC,
 	MAX_DESCRIPTORS_DISPLAYED,
 	TICKETS_CATEGORY,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 /* Constants */
 import { EN } from 'Static/labels/english';
@@ -21,7 +22,11 @@ import { formatPrice, getFirstOccurringDate } from './gen';
 import {
 	format,
 	formatDurationToHoursMinutes,
+	formatTimeToTwentyFourHoursFormat,
+	getCancellationDayAndTime,
+	getDurationInHours,
 	getHumanReadableDateTime,
+	isDateValid,
 	localDateToJsDate,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
@@ -1137,4 +1142,164 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 	}
 
 	return { linkUrls, linkTexts, linkTitles, linkTypes };
+};
+
+export const getCancellationPolicyString = ({
+	cancellationPolicy = {},
+	reschedulePolicy = {},
+	ticketValidity = {},
+	isPostBookingFlow,
+	booking,
+}) => {
+	const { cancellable, cancellableUpTo: cancellableUptoMinutes } =
+		cancellationPolicy;
+	const { reschedulable, reschedulableUpTo: reschedulableUptoMinutes } =
+		reschedulePolicy;
+	const {
+		ticketValidityType: validityType,
+		ticketValidityUntilDate: validUptoDate,
+		ticketValidityUntilDaysFromPurchase: validUptoDays,
+	} = ticketValidity;
+
+	const isValidUptoMonths = validUptoDays >= 60; // show validity in months if n(months) >= 2
+	const validUptoMonths = isValidUptoMonths
+		? parseInt(validUptoDays / 30)
+		: 0;
+	const cancellableUptoHours = getDurationInHours(cancellableUptoMinutes);
+	const reschedulableUptoHours = getDurationInHours(reschedulableUptoMinutes);
+	const formattedValidUptoDate = isDateValid(validUptoDate)
+		? format(validUptoDate, 'd mmmm, yyyy')
+		: null;
+
+	let amendableTime, amendableDate;
+	if (booking) {
+		const { selectedDate, selectedTime } = booking;
+		const { time, date, month, year } = getCancellationDayAndTime({
+			selectedDate,
+			selectedTime,
+			durationInHours: cancellable
+				? cancellableUptoHours
+				: reschedulableUptoHours,
+			considerBeforeTime: false,
+		});
+		amendableTime = time;
+		amendableDate = `${date} ${month}, ${year}`;
+	}
+
+	if (!cancellable && !reschedulable) {
+		switch (validityType) {
+			case VALIDITY_TYPES.UNTIL_DATE:
+				return strings.formatString(
+					strings.CANCELLATION_POLICY.VALID_UNTIL_DATE,
+					formattedValidUptoDate,
+				);
+			case VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE:
+				return isValidUptoMonths
+					? strings.formatString(
+							strings.CANCELLATION_POLICY
+								.VALID_WITHIN_NEXT_MONTHS,
+							validUptoMonths,
+					  )
+					: strings.formatString(
+							strings.CANCELLATION_POLICY.VALID_WITHIN_NEXT_DAYS,
+							validUptoDays,
+					  );
+			case VALIDITY_TYPES.EXTENDABLE_BUT_UNKNOWN:
+				return strings.CANCELLATION_POLICY
+					.EXTENDED_BUT_UNKNOWN_VALIDITY;
+			default:
+				return strings.CANCELLATION_POLICY
+					.NON_CANCELLABLE_NON_RESCHEDULABLE;
+		}
+	} else if (!cancellable && reschedulable) {
+		return !isPostBookingFlow
+			? strings.formatString(
+					strings.CANCELLATION_POLICY
+						.NON_CANCELLABLE_BUT_RESCHEDULABLE,
+					reschedulableUptoHours,
+			  )
+			: strings.formatString(
+					strings.CANCELLATION_POLICY
+						.NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME,
+					amendableTime,
+					amendableDate,
+			  );
+	} else {
+		return !isPostBookingFlow
+			? strings.formatString(
+					strings.CANCELLATION_POLICY.CANCELLABLE,
+					cancellableUptoHours,
+			  )
+			: strings.formatString(
+					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
+					amendableTime,
+					amendableDate,
+			  );
+	}
+};
+
+export const getCancellationPolicyContent = ({
+	cancellationPolicy,
+	reschedulePolicy,
+	ticketValidity,
+	isPostBookingFlow = false,
+	booking = {},
+}) => `
+	<h2>${strings.CANCELLATION_POLICY_HEADING}</h2>
+	<p>${getCancellationPolicyString({
+		cancellationPolicy,
+		reschedulePolicy,
+		ticketValidity,
+		isPostBookingFlow,
+		booking,
+	})}</p>`;
+
+export const getTicketValidityString = ({ ticketValidity = {} }) => {
+	const {
+		ticketValidityType: validityType,
+		ticketValidityUntilDate: validUptoDate,
+		ticketValidityUntilDaysFromPurchase: validUptoDays,
+	} = ticketValidity;
+
+	if (!validityType || validityType === VALIDITY_TYPES.NOT_EXTENDABLE)
+		return '';
+
+	const isValidUptoMonths = validUptoDays >= 60; // Show validity in months if n(months) >= 2
+	const validUptoMonths = isValidUptoMonths
+		? parseInt(validUptoDays / 30)
+		: 0;
+	const formattedValidUptoDate = isDateValid(validUptoDate)
+		? format(validUptoDate, 'd mmmm, yyyy')
+		: null;
+
+	switch (validityType) {
+		case VALIDITY_TYPES.UNTIL_DATE:
+			return strings.formatString(
+				strings.VALIDITY.UNTIL_DATE,
+				formattedValidUptoDate,
+			);
+		case VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE:
+			return isValidUptoMonths
+				? strings.formatString(
+						strings.VALIDITY.UNTIL_MONTHS_FROM_PURCHASE,
+						validUptoMonths,
+				  )
+				: strings.formatString(
+						strings.VALIDITY.UNTIL_DAYS_FROM_PURCHASE,
+						validUptoDays,
+				  );
+		default:
+			return strings.VALIDITY.EXTENDED_BUT_UNKNOWN_VALIDITY;
+	}
+};
+
+export const getTicketValidityContent = ({ ticketValidity = {} }) => {
+	const { ticketValidityType: validityType } = ticketValidity;
+
+	if (!validityType || validityType === VALIDITY_TYPES.NOT_EXTENDABLE)
+		return null;
+
+	return `
+	<h2>${strings.VALIDITY.HEADING}</h2>
+	<p>${getTicketValidityString({ ticketValidity })}</p>`;
 };

@@ -252,3 +252,8 @@ export const getPaxSelectionGuideMap = breakup => {
 	}
 	return paxSelectionMap;
 };
+
+export const getCancellationPolicyMap = breakup => {
+	if (!breakup) return null;
+	return breakup?.breakupMetaData?.cancellationPolicy;
+};

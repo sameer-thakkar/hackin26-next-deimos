@@ -37,6 +37,7 @@ import {
 } from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
+	getCancellationPolicyMap,
 	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
@@ -863,7 +864,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	render() {
-		const { product, booking, productTags, paymentMethodsInfo, flowType } =
+		const { booking, productTags, paymentMethodsInfo, flowType } =
 			this.props;
 		const { selectedTourId } = booking;
 		const breakup = getBreakupObject(booking);
@@ -871,11 +872,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			return <PageLoader />;
 		}
 		const { paymentMethod, userSubscribed } = this.state;
-		const { cancellationPolicy } = product;
-		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
-				? cancellationPolicy?.[`${selectedTourId}`]
-				: null;
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const cancellationPolicy = cancellationPolicyMap
+			? cancellationPolicyMap?.[selectedTourId]
+			: null;
 		const childrenProps = this.getChildrenProps();
 		const bookButtonText = getBookButtonText(
 			paymentMethodsInfo,
@@ -901,9 +901,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						<ContainerItem width='2/3'>
 							<Container direction='col' tailwind='w-full'>
 								<CheckoutInformationalBanner
-									selectedTourCancellationPolicy={
-										selectedTourCancellationPolicy
-									}
+									cancellationPolicy={cancellationPolicy}
 									type={getCheckoutInfoBannerType({
 										productTags,
 									})}

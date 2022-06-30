@@ -41,6 +41,7 @@ import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { getTourSelectionState } from 'Utils/bookingUtils';
+import { getTicketValidityString } from 'Utils/productUtils';
 
 const PageWrapper = styled.div`
 	display: grid;
@@ -325,7 +326,8 @@ const ChooseAlternativePage = ({
 
 	const renderNonComboPage = () => {
 		const { selectedTourId: tourId } = booking;
-		const { validity } = product;
+		const { ticketValidity } = product;
+		const validityString = getTicketValidityString({ ticketValidity });
 		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 		const isSingleTime = doesTourHaveSingleTimeSlot(
 			inventoryMapByTourDate,
@@ -345,8 +347,11 @@ const ChooseAlternativePage = ({
 							? strings.VP_TITLE_DATE
 							: strings.VP_TITLE_SELECT_DATE}
 					</TextBlock>
-					<Conditional if={validity}>
-						<ValidityStrip validity={validity} isSelectScreen />
+					<Conditional if={validityString}>
+						<ValidityStrip
+							validity={validityString}
+							isSelectScreen
+						/>
 					</Conditional>
 					<DateList
 						inventoryData={inventoryData}

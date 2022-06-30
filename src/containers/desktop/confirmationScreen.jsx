@@ -39,6 +39,7 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import {
+	getCancellationPolicyContent,
 	getTourCityCode,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
@@ -408,7 +409,6 @@ class ConfirmationPage extends React.Component {
 		} = this.props;
 		const {
 			faq,
-			cancellation,
 			ticketDeliveryInfo,
 			inclusions,
 			exclusions,
@@ -421,24 +421,33 @@ class ConfirmationPage extends React.Component {
 		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {
-			id,
 			bookingId,
 			userFields,
 			bookingResponse,
 			stage,
 			selectedVariantId,
+			itineraryDetails,
 		} = booking;
+		const {
+			cancellationPolicy = {},
+			reschedulePolicy = {},
+			ticketValidity: ticketValidityMap = {},
+		} = itineraryDetails ?? bookingResponse;
+		const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 		const name = getNameFromUserFields({ userFields });
 		const userName = getFirstName(name);
 		const email = getUserEmailFromUserFields({ userFields });
 		const imageNumber = 1;
-		const {
-			id: itineraryId,
-			freeTourInfo,
-			status: bookingStatus,
-		} = bookingResponse;
+		const { id: itineraryId, status: bookingStatus } = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isCombo = isComboVariant(pricing, selectedVariantId);
+		const cancellationPolicyContent = getCancellationPolicyContent({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+			isPostBookingFlow: true,
+			booking,
+		});
 
 		if (showNonExperiencesConfirmationPage(productTags)) {
 			if (user) {
@@ -583,10 +592,10 @@ class ConfirmationPage extends React.Component {
 								/>
 							</ReadMoreBox>
 						</Conditional>
-						<Conditional if={cancellation}>
+						<Conditional if={cancellationPolicyContent}>
 							<ReadMoreBox height={1000}>
 								<HtmlSection
-									htmlContent={cancellation}
+									htmlContent={cancellationPolicyContent}
 									disableTranslate={disableTranslate}
 								/>
 							</ReadMoreBox>

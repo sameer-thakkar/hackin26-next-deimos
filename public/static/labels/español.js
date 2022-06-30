@@ -1930,4 +1930,42 @@ export const ES = {
 	PARTNERS_SECTION_HEADING:
 		'Nuestros colaboradores de confianza en todo el mundo',
 	CANCELLATION_POLICY_HEADING: 'Política de cancelación',
+	CANCELLATION_POLICY: {
+		HEADING: 'Política de modificaciones',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Estas entradas no se pueden cancelar ni reprogramar.',
+		VALID_UNTIL_DATE:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento hasta el {0}.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento dentro de los siguientes {0} días.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento dentro de los próximos {0} meses.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estas entradas no se pueden cancelar. Sin embargo, son válidas durante un periodo de tiempo prolongado.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar hasta {0} horas antes del comienzo de la experiencia.',
+		CANCELLABLE:
+			'Puedes cancelar estas entradas hasta {0} horas antes del comienzo de la experiencia y recibir un reembolso completo.',
+		CANCELLABLE_UNTIL_DATE: 'Puedes cancelar gratis hasta las {0} del {1}.',
+		NON_REFUNDABLE_TICKETS: 'Entradas no reembolsables',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar antes de las {0} local del {1}.',
+		CANCELLABLE_UNTIL_TIME:
+			'Puedes cancelar gratis hasta las {0} local del {1}.',
+	},
+	VALIDITY: {
+		HEADING: 'Validez de la entrada',
+		UNTIL_DATE: 'Estas entradas son válidas hasta el {0}.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Estas entradas son válidas durante {0} días a partir de la fecha de compra.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Estas entradas son válidas durante {0} meses a partir de la fecha de compra.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estas entradas son válidas durante un periodo de tiempo prolongado. Los detalles exactos se mencionarán en la entrada.',
+		NO_EXTENDED_VALIDITY:
+			'Estas entradas son válidas solo para la fecha y hora seleccionadas.',
+		VALID_UNTIL: 'Válida hasta: {0}',
+		VALID_FOR_MONTHS: 'Válida por: {0} meses',
+		VALID_FOR_DAYS: 'Válida por: {0} días',
+	},
 };

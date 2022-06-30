@@ -1888,4 +1888,43 @@ export const PT = {
 	SEE_TICKETS: 'Ver ingressos',
 	PARTNERS_SECTION_HEADING: 'Nossos parceiros de confiança ao redor do mundo',
 	CANCELLATION_POLICY_HEADING: 'Política de cancelamento',
+	CANCELLATION_POLICY: {
+		HEADING: 'Política de alteração',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Estes ingressos não podem ser cancelados ou alterados.',
+		VALID_UNTIL_DATE:
+			'Estes ingressos não podem ser cancelados. No entanto, você pode utilizá-los a qualquer momento até {0}.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Estes ingressos não podem ser cancelados. No entanto, você pode utilizá-los a qualquer momento dentro dos próximos {0} dias.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Estes ingressos não podem ser cancelados. No entanto, você pode utilizá-los a qualquer momento dentro dos próximos {0} meses.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estes ingressos não podem ser cancelados. No entanto, eles são válidos por um período estendido.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Estes ingressos não podem ser cancelados. No entanto, eles podem ser alterados até {0} horas antes do início da experiência.',
+		CANCELLABLE:
+			'Você pode cancelar estes ingressos até {0} horas antes do início da experiência para obter um reembolso total.',
+		CANCELLABLE_UNTIL_DATE:
+			'Você pode cancelar gratuitamente até as {0} do dia {1}.',
+		NON_REFUNDABLE_TICKETS: 'Estes ingressos não são reembolsáveis',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Estes ingressos não podem ser cancelados. No entanto, eles podem ser alterados até as {0} do dia {1}.',
+		CANCELLABLE_UNTIL_TIME:
+			'Você pode cancelar gratuitamente ente ingresso até as {0} do dia {1}.',
+	},
+	VALIDITY: {
+		HEADING: 'Validade do ingresso',
+		UNTIL_DATE: 'Estes ingressos são válidos até o dia {0}.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Estes ingressos são válidos por {0} dias a partir da data da compra.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Estes ingressos são válidos por {0} meses a partir da data da compra.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estes ingressos são válidos por uma duração estendida. Os detalhes exatos serão informados no ingresso.',
+		NO_EXTENDED_VALIDITY:
+			'Estes ingressos são válidos somente para a data e hora selecionadas.',
+		VALID_UNTIL: 'Válido até: {0}',
+		VALID_FOR_MONTHS: 'Válido por: {0} meses',
+		VALID_FOR_DAYS: 'Válido por: {0} dias',
+	},
 };

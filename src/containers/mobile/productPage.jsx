@@ -12,8 +12,10 @@ import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
+	getCancellationPolicyContent,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getTicketValidityContent,
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
@@ -670,7 +672,6 @@ class ProductPageElements extends ProductPageBase {
 			shortSummary,
 			highlights,
 			faq,
-			cancellation,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -683,6 +684,9 @@ class ProductPageElements extends ProductPageBase {
 			vendorSanitaryInfo,
 			vendorSanitaryImages,
 			topReviews,
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
 		} = product;
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
@@ -690,6 +694,15 @@ class ProductPageElements extends ProductPageBase {
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
+		const cancellationPolicyContent = getCancellationPolicyContent({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+		});
+		const ticketValidityContent = getTicketValidityContent({
+			ticketValidity,
+		});
+
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -787,13 +800,20 @@ class ProductPageElements extends ProductPageBase {
 							) : null}
 						</>
 					) : null}
-					{cancellation ? (
+					<Conditional if={cancellationPolicyContent}>
 						<AccordionContentSection
-							htmlContent={cancellation}
+							htmlContent={cancellationPolicyContent}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
+					</Conditional>
+					<Conditional if={ticketValidityContent}>
+						<AccordionContentSection
+							htmlContent={ticketValidityContent}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
 					{summary ? (
 						<Summary
 							content={summary}

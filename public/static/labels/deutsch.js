@@ -1854,4 +1854,43 @@ export const DE = {
 	SEE_TICKETS: 'Tickets anzeigen',
 	PARTNERS_SECTION_HEADING: 'Unsere weltweiten vertrauten Partner',
 	CANCELLATION_POLICY_HEADING: 'Stornierungsfrist',
+	CANCELLATION_POLICY: {
+		HEADING: 'Änderungsrichtlinie',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Diese Tickets können nicht storniert oder verschoben werden.',
+		VALID_UNTIL_DATE:
+			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zum {0} verwendet werden.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Diese Tickets können nicht storniert werden. Sie können jedoch jederzeit innerhalb der nächsten {0} Tage verwendet werden.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Diese Tickets können nicht storniert werden. Sie können jedoch jederzeit innerhalb der nächsten {0} Monate verwendet werden.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Diese Tickets können nicht storniert werden. Sie sind jedoch für einen längeren Zeitraum gültig.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zu {0} Stunden vor Erlebnisbeginn verschoben werden.',
+		CANCELLABLE:
+			'Sie können diese Tickets bis zu {0} Stunden vor Erlebnisbeginn stornieren, um eine vollständige Rückerstattung zu erhalten.',
+		CANCELLABLE_UNTIL_DATE:
+			'Kostenlose Stornierung bis zum {0} um {1} möglich.',
+		NON_REFUNDABLE_TICKETS: 'Nicht erstattungsfähige Tickets',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zum {0} um {1} Ortszeit verschoben werden.',
+		CANCELLABLE_UNTIL_TIME:
+			'Diese Tickets können bis zum {0} um {1} Ortszeit kostenlos storniert werden.',
+	},
+	VALIDITY: {
+		HEADING: 'Ticketgültigkeit',
+		UNTIL_DATE: 'Diese Tickets sind bis zum {0} gültig.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Diese Tickets sind ab dem Kaufdatum {0} Tage gültig.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Diese Tickets sind ab dem Kaufdatum {0} Monate gültig.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Diese Tickets sind für einen längeren Zeitraum gültig. Genaue Angaben befinden sich auf dem Ticket.',
+		NO_EXTENDED_VALIDITY:
+			'Diese Tickets sind nur am gebuchten Datum und zur gebuchten Uhrzeit gültig.',
+		VALID_UNTIL: 'Gültig bis: {0}',
+		VALID_FOR_MONTHS: 'Gültig für {0} Monate',
+		VALID_FOR_DAYS: 'Gültig für {0} Tage',
+	},
 };

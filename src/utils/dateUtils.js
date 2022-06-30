@@ -216,6 +216,7 @@ export const getCancellationDayAndTime = ({
 	selectedDate,
 	selectedTime,
 	durationInHours,
+	considerBeforeTime = true,
 }) => {
 	const cancellationDateTimeObj = localDateTimetoMomentDate(
 		selectedDate,
@@ -223,7 +224,7 @@ export const getCancellationDayAndTime = ({
 	).subtract({
 		hours: durationInHours,
 	});
-	return cancellationDateTimeObj.isBefore(moment())
+	return cancellationDateTimeObj.isBefore(moment()) && considerBeforeTime
 		? null
 		: {
 				date: cancellationDateTimeObj.format('D'),
@@ -281,3 +282,8 @@ export const checkIfDateInBetweenDateRange = ({ date, startDate, endDate }) => {
 
 export const sortDateArray = dates =>
 	dates.sort((a, b) => new Date(a) - new Date(b));
+
+export const formatTimeToTwentyFourHoursFormat = time =>
+	moment(time, 'h:mm A').format('HH:mm');
+
+export const isDateValid = date => moment(date).isValid();

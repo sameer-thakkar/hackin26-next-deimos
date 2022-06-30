@@ -1762,7 +1762,6 @@ export const EN = {
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
-
 	/* Broadway Booking Flow Select Page */
 	BROADWAY_SELECT: {
 		HEADERS: {
@@ -1781,4 +1780,42 @@ export const EN = {
 	},
 	PARTNERS_SECTION_HEADING: 'Our Trusted Partners Worldwide',
 	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
+	CANCELLATION_POLICY: {
+		HEADING: 'Amendment Policy',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			"These tickets can't be cancelled or rescheduled.",
+		VALID_UNTIL_DATE:
+			"These tickets can't be cancelled. However, you can use them any time until {0}.",
+		VALID_WITHIN_NEXT_DAYS:
+			'These tickets can’t be cancelled. However, you can use them any time within the next {0} days.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'These tickets can’t be cancelled. However, you can use them any time within the next {0} months.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'These tickets can’t be cancelled. However, they are valid for an extended period of time.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			"These tickets can't be cancelled. However, they can be rescheduled up to {0} hours before the experience begins.",
+		CANCELLABLE:
+			'You can cancel these tickets up to {0} hours before the experience begins and get a full refund.',
+		CANCELLABLE_UNTIL_DATE: 'You can cancel for free until {0} on {1}.',
+		NON_REFUNDABLE_TICKETS: 'Non-refundable tickets',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			"These tickets can't be cancelled. However, they can be rescheduled before {0} local time on {1}.",
+		CANCELLABLE_UNTIL_TIME:
+			'You can cancel for free until {0} local time on {1}.',
+	},
+	VALIDITY: {
+		HEADING: 'Ticket Validity',
+		UNTIL_DATE: 'These tickets are valid until {0}.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'These tickets are valid for {0} days from the date of purchase.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'These tickets are valid for {0} months from the date of purchase.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'These tickets are valid for an extended duration. The exact details will be present on the ticket.',
+		NO_EXTENDED_VALIDITY:
+			'These tickets are only valid for the selected date and time.',
+		VALID_UNTIL: 'Valid until: {0}',
+		VALID_FOR_MONTHS: 'Valid for: {0} Months',
+		VALID_FOR_DAYS: 'Valid for: {0} Days',
+	},
 };

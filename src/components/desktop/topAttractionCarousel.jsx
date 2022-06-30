@@ -25,15 +25,14 @@ class TopAttractionCarouselElement extends React.Component {
 			this.props;
 		const isCardsArrowsRequired = collectionIds.length > 6;
 		const collectionCards = collectionIds
-			.map((collectionId, index) =>
-				currentCollectionId !== collectionId ? (
-					<CollectionCard
-						key={collectionId}
-						collectionNamePrefix={isCategoryPage ? index + 1 : null}
-						id={collectionId}
-					/>
-				) : null,
-			)
+			.filter(collectionId => currentCollectionId !== collectionId)
+			.map((collectionId, index) => (
+				<CollectionCard
+					key={collectionId}
+					collectionNamePrefix={isCategoryPage ? index + 1 : null}
+					id={collectionId}
+				/>
+			))
 			.splice(0, TOP_ATTRACTIONS_COUNT);
 		const settings = {
 			className: 'cities-card-list',

@@ -1885,4 +1885,42 @@ export const NL = {
 	SEE_TICKETS: 'Zie tickets',
 	PARTNERS_SECTION_HEADING: 'Onze vertrouwde partners wereldwijd',
 	CANCELLATION_POLICY_HEADING: 'Annuleringsbeleid',
+	CANCELLATION_POLICY: {
+		HEADING: 'Wijzigingsbeleid',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Deze tickets kunnen niet geannuleerd of verschoven worden.',
+		VALID_UNTIL_DATE:
+			'Deze tickets kunnen niet geannuleerd worden. Je kunt ze echter op elk moment gebruiken tot {0}.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Deze tickets kunnen niet geannuleerd worden. Je kunt ze echter op elk moment binnen de komende {0} dagen gebruiken.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Deze tickets kunnen niet geannuleerd worden. Je kunt ze echter op elk moment binnen de komende {0} maanden gebruiken.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Deze tickets kunnen niet geannuleerd worden. Ze zijn echter voor een langere periode geldig.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Deze tickets kunnen niet geannuleerd worden. Ze kunnen echter verschoven worden tot {0} uur voor de belevenis begint.',
+		CANCELLABLE:
+			'Je annuleert deze tickets tot {0} uur voor de belevenis begint en krijgt een volledige terugbetaling.',
+		CANCELLABLE_UNTIL_DATE: 'Je kunt gratis annuleren tot {0} op {1}.',
+		NON_REFUNDABLE_TICKETS: 'Onherroepbare tickets.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Deze tickets kunnen niet geannuleerd worden. Ze kunnen echter verplaatst worden vóór {0} plaatselijke tijd op {1}.',
+		CANCELLABLE_UNTIL_TIME:
+			'Je kunt gratis opzeggen tot {0} plaatselijke tijd op {1}.',
+	},
+	VALIDITY: {
+		HEADING: 'Geldigheid ticket',
+		UNTIL_DATE: 'Deze tickets zijn geldig tot {0}.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Deze tickets zijn geldig gedurende {0} dagen vanaf de datum van aankoop.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Deze tickets zijn geldig voor {0} maanden vanaf de datum van aankoop.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Deze tickets zijn geldig voor een langere duur. De precieze details staan op het ticket.',
+		NO_EXTENDED_VALIDITY:
+			'Deze tickets zijn uitsluitend geldig voor de gekozen datum en tijd.',
+		VALID_UNTIL: 'Geldig tot: {0}',
+		VALID_FOR_MONTHS: 'Geldig voor: {0} maanden',
+		VALID_FOR_DAYS: 'Geldig voor: {0} dagen',
+	},
 };

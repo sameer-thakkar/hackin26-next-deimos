@@ -8,6 +8,7 @@ import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import {
 	getBreakupObject,
+	getCancellationPolicyMap,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
@@ -317,19 +318,17 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	render() {
 		const { isKeyBoardOpen, paymentMethod } = this.state;
-		const { lang, booking, host, product, onPromoCodeInputChange } =
-			this.props;
+		const { lang, booking, host, onPromoCodeInputChange } = this.props;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const { selectedTourId } = booking;
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
-		const { cancellationPolicy } = product;
-		const selectedTourCancellationPolicy =
-			cancellationPolicy && cancellationPolicy?.[`${selectedTourId}`]
-				? cancellationPolicy?.[`${selectedTourId}`]
-				: null;
+		const breakup = getBreakupObject(booking);
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const cancellationPolicy =
+			cancellationPolicyMap?.[selectedTourId] ?? {};
 
 		return (
 			<div
@@ -339,9 +338,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			>
 				<div className='seatmap-checkout-page-container'>
 					<CheckoutInformationalBanner
-						selectedTourCancellationPolicy={
-							selectedTourCancellationPolicy
-						}
+						cancellationPolicy={cancellationPolicy}
 						booking={booking}
 					/>
 					<BookingSummarySeatmapCard

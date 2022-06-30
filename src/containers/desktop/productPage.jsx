@@ -40,8 +40,10 @@ import {
 import {
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
+	getCancellationPolicyContent,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getTicketValidityContent,
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
@@ -399,7 +401,6 @@ class ProductPageElements extends ProductPageBase {
 			shortSummary,
 			highlights,
 			faq,
-			cancellation,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -412,6 +413,9 @@ class ProductPageElements extends ProductPageBase {
 			topReviews,
 			hasFreeCancellation,
 			imageUploads = [],
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
 		} = product;
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
@@ -426,6 +430,14 @@ class ProductPageElements extends ProductPageBase {
 				city: currentCity,
 				lang,
 			});
+		const cancellationPolicyContent = getCancellationPolicyContent({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+		});
+		const ticketValidityContent = getTicketValidityContent({
+			ticketValidity,
+		});
 
 		return (
 			<div>
@@ -544,14 +556,21 @@ class ProductPageElements extends ProductPageBase {
 									) : null}
 								</>
 							) : null}
-							{cancellation ? (
+							<Conditional if={cancellationPolicyContent}>
 								<AccordionContentSection
-									htmlContent={cancellation}
+									htmlContent={cancellationPolicyContent}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
 									isAccordionPanelOpen
 								/>
-							) : null}
+							</Conditional>
+							<Conditional if={ticketValidityContent}>
+								<AccordionContentSection
+									htmlContent={ticketValidityContent}
+									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+								/>
+							</Conditional>
 							{summary ? (
 								<Summary
 									content={summary}

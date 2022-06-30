@@ -1790,4 +1790,43 @@ export const IT = {
 	SEE_TICKETS: 'Visualizza i biglietti',
 	PARTNERS_SECTION_HEADING: 'I nostri partner di fiducia in tutto il mondo',
 	CANCELLATION_POLICY_HEADING: 'Polizza di cancellazione',
+	CANCELLATION_POLICY: {
+		HEADING: 'Polizza di modifica dei biglietti',
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Questi biglietti non possono essere cancellati o riprogrammati.',
+		VALID_UNTIL_DATE:
+			'Questi biglietti non possono essere cancellati, ma puoi usarli in qualsiasi momento fino alla seguente data: {0}.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Questi biglietti non possono essere cancellati, ma puoi usarli in qualsiasi momento entro i prossimi {0} giorni.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Questi biglietti non possono essere cancellati, ma puoi usarli in qualsiasi momento entro i prossimi {0} mesi.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Questi biglietti non possono essere cancellati. Tuttavia, i biglietti sono validi per un periodo di tempo prolungato.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			"Questi biglietti non possono essere cancellati. Tuttavia, i biglietti possono essere riprogrammati fino a {0} ore prima dell'inizio dell'esperienza.",
+		CANCELLABLE:
+			"Puoi cancellare questi biglietti fino a {0} ore prima dell'inizio dell'esperienza e ottenere un rimborso completo.",
+		CANCELLABLE_UNTIL_DATE:
+			'Puoi cancellare gratuitamente fino alle ore {0} del giorno {1}.',
+		NON_REFUNDABLE_TICKETS: 'Biglietti non rimborsabili',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			"Questi biglietti non possono essere cancellati. Tuttavia, possono essere riprogrammati prima dell'ora locale {0} del giorno {1}.",
+		CANCELLABLE_UNTIL_TIME:
+			"Puoi cancellare gratuitamente fino all'ora locale {0} del giorno {1}.",
+	},
+	VALIDITY: {
+		HEADING: 'Validità dei biglietti',
+		UNTIL_DATE: 'Questi biglietti sono validi fino al giorno {0}.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Questi biglietti sono validi per {0} giorni a partire dalla data di acquisto.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Questi biglietti sono validi per {0} mesi a partire dalla data di acquisto.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Questi biglietti offrono una durata estesa. I dettagli saranno riportati sul biglietto.',
+		NO_EXTENDED_VALIDITY:
+			"Questi biglietti sono validi solo per la data e l'ora selezionate.",
+		VALID_UNTIL: 'Valido fino a: {0}',
+		VALID_FOR_MONTHS: 'Valido per: {0} mesi',
+		VALID_FOR_DAYS: 'Valido per: {0} giorni',
+	},
 };

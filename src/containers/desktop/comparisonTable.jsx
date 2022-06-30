@@ -25,11 +25,9 @@ import { ChevronRight } from 'Assets/svg/productCard';
 /* Utilities */
 import { getProductCard } from 'Utils/stateUtils';
 import { trackButtonClick } from 'Utils/analytics';
-import {
-	formatDurationToHoursMinutes,
-	getDurationInHours,
-} from 'Utils/dateUtils';
+import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import { getApiString } from 'Utils/urlUtils';
+import { getCancellationPolicyString } from 'Utils/productUtils';
 
 /* Redux Store */
 import { fetchCalendarInventories } from 'Thunks/calendar';
@@ -245,46 +243,41 @@ const productCancellationSection = ({ picksInfoIds, picksTourInfo }) =>
 		const elementClassName = classNames({
 			'no-margin-right': index === picksInfoIds.length - 1,
 		});
-		const cancellationPolicyInfo = picksTourInfo[id].cancellationPolicy;
-		let cancellationPolicy;
-		let cancellationTime;
-		if (cancellationPolicyInfo) {
-			const { cancellableUpTo, cancellable } = cancellationPolicyInfo;
+		const { cancellationPolicy, reschedulePolicy, ticketValidity } =
+			picksTourInfo[id];
+		let cancellationPolicyNature;
+		if (cancellationPolicy) {
+			const { cancellableUpTo, cancellable } = cancellationPolicy;
 			if (cancellable) {
-				cancellationPolicy = cancellableUpTo === 0 ? 'FULL' : 'PARTIAL';
-				cancellationTime = getDurationInHours(cancellableUpTo);
+				cancellationPolicyNature =
+					cancellableUpTo === 0
+						? CANCELLATION_POLICY.FULL
+						: CANCELLATION_POLICY.PARTIAL;
 			} else {
-				cancellationPolicy = 'NONE';
+				cancellationPolicyNature = 'NONE';
 			}
 		}
 		let cancellationSvg;
-		let cancellationInfoText;
-		switch (cancellationPolicy) {
+		const cancellationInfoText = getCancellationPolicyString({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+		});
+		switch (cancellationPolicyNature) {
 			case CANCELLATION_POLICY.FULL: {
 				cancellationSvg = (
 					<TickCircleSvg className={'cancellation-icon'} />
 				);
-				cancellationInfoText =
-					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
-						.FULL_CANCELLATION;
 				break;
 			}
 			case CANCELLATION_POLICY.PARTIAL: {
 				cancellationSvg = <ClockSvg className={'cancellation-icon'} />;
-				cancellationInfoText = strings.formatString(
-					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
-						.PARTIAL_CANCELLATION,
-					cancellationTime,
-				);
 				break;
 			}
 			default:
 				cancellationSvg = (
 					<CrossCircleSvg className={'cancellation-icon'} />
 				);
-				cancellationInfoText =
-					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
-						.NO_CANCELLATION;
 				break;
 		}
 		return (

@@ -44,7 +44,10 @@ import Conditional from 'Components/common/conditional';
 import ValidityStrip from 'Components/common/validityStrip';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	getTicketValidityString,
+} from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
@@ -299,8 +302,8 @@ class SelectScreen extends React.Component {
 			this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
-		const { validity } = product;
-
+		const { ticketValidity } = product;
+		const validityString = getTicketValidityString({ ticketValidity });
 		const { inventory, inventoryStructure } = pricing;
 		const isSingleDateProduct =
 			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
@@ -348,9 +351,12 @@ class SelectScreen extends React.Component {
 						<SingleDateBlock id={id} />
 					)}
 				</Section>
-				<Conditional if={validity}>
+				<Conditional if={validityString}>
 					<ValidityContainer className='p-lr-20'>
-						<ValidityStrip validity={validity} isSelectScreen />
+						<ValidityStrip
+							validity={validityString}
+							isSelectScreen
+						/>
 					</ValidityContainer>
 				</Conditional>
 				<Section>

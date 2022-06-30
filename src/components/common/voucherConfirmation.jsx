@@ -33,15 +33,21 @@ import {
 	ScheduleSvg,
 	TicketSvg,
 } from 'Assets/svg/product';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 import PlatformUtils from 'Utils/platformUtils';
-import { formatTime, getDayName } from 'Utils/dateUtils';
-import { FIELD_NAME, FLEXIBLE_START_TIME } from 'Constants/constants';
+import { addDay, formatTime, getDayName } from 'Utils/dateUtils';
+import {
+	FIELD_NAME,
+	FLEXIBLE_START_TIME,
+	VALIDITY_TYPES,
+} from 'Constants/constants';
 import { handleViewTickets } from 'Utils/confirmationScreen';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { trackEvent } from 'Utils/analytics';
+import { format } from 'Utils/dateUtils';
 
 const DesktopVoucherWrapper = styled.div`
 	.voucher-wrapper {
@@ -140,19 +146,28 @@ const DesktopVoucherWrapper = styled.div`
 			.people-desc,
 			.address-info,
 			.schedule-info,
-			.ticket-info {
+			.ticket-info,
+			.validity-details {
 				display: flex;
 				justify-content: flex-start;
-				align-content: center;
+				align-items: center;
 				margin-bottom: 1.2rem;
-				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 
 				svg {
 					height: 1.6rem;
 					width: 1.6rem;
-					padding: 0.4rem 1.2rem 0 0;
+					margin-right: 1.2rem;
 					box-sizing: content-box;
 				}
+
+				div,
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+				}
+			}
+
+			.validity-details span {
+				width: 100%;
 			}
 
 			.view-booking {
@@ -244,7 +259,8 @@ const MobileVoucherWrapper = styled.div`
 			.address-info,
 			.schedule-info,
 			.ticket-info,
-			.info-item {
+			.info-item,
+			.validity-details {
 				display: flex;
 				align-content: center;
 				margin-top: 1.2rem;
@@ -257,11 +273,16 @@ const MobileVoucherWrapper = styled.div`
 
 			.people-desc-text,
 			.ticket-info-text,
-			.info-item span {
+			.info-item span,
+			.validity-details span {
 				margin-left: 1.2rem;
 				margin-top: -0.4rem;
 				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+			}
+
+			.validity-details span {
+				width: 100%;
 			}
 		}
 	}
@@ -362,6 +383,8 @@ const VoucherConfirmation = ({
 		instantCheckout,
 		selectedVariantId,
 		comboSelections,
+		itineraryDetails,
+		selectedDate,
 	} = booking;
 	const { instantCheckout: instantCheckoutParam } = params;
 	const {
@@ -402,6 +425,40 @@ const VoucherConfirmation = ({
 		? currency
 		: currenciesMap?.[pricePayableClientCurrencyCode] || {};
 	const imageUrl = getImgixImageUrl(productImages?.[0]?.url);
+
+	const getValidityDetails = ({ ticketValidity, selectedDate }) => {
+		const {
+			ticketValidityType: validityType,
+			ticketValidityUntilDate: validUptoDate,
+			ticketValidityUntilDaysFromPurchase,
+		} = ticketValidity;
+		const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
+
+		if (
+			!(
+				validityType === VALIDITY_TYPES.UNTIL_DATE ||
+				validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+			)
+		)
+			return null;
+
+		return (
+			<div className='validity-details'>
+				<TicketClockSvg />
+				<span className='description'>
+					{strings.formatString(
+						strings.VALIDITY.VALID_UNTIL,
+						validityType === VALIDITY_TYPES.UNTIL_DATE
+							? format(validUptoDate, 'd mmmm, yyyy')
+							: format(
+									addDay(selectedDate, validUptoDays),
+									'd mmmm, yyyy',
+							  ),
+					)}
+				</span>
+			</div>
+		);
+	};
 
 	const getTourSlotDetails = selectionState => {
 		let editSectionText = '';
@@ -453,9 +510,14 @@ const VoucherConfirmation = ({
 
 			if (!selectionState) return null;
 
-			const { bookingId, tourSelectionMap, tourGroupSize } =
-				selectionState;
+			const {
+				bookingId,
+				tourSelectionMap,
+				tourGroupSize,
+				selectedTourDate,
+			} = selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
+			const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 
 			return (
 				<TourSegment key={id}>
@@ -471,6 +533,10 @@ const VoucherConfirmation = ({
 						<PaxSvgNew />
 						{getTourPax(tourSelectionMap, tourGroupSize)}
 					</TourPax>
+					{getValidityDetails({
+						ticketValidity,
+						selectedDate: selectedTourDate,
+					})}
 					<Conditional if={ticketUrl}>
 						<TicketButton
 							className='combo-ticket-button'
@@ -491,6 +557,10 @@ const VoucherConfirmation = ({
 			eventName: 'View Reservation Button Clicked',
 			'Itinerary ID': itineraryId,
 		});
+
+	const { ticketValidity: ticketValidityMap } =
+		itineraryDetails ?? bookingResponse;
+	const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 
 	return (
 		<VoucherOuterWrapper isCombo={isCombo}>
@@ -564,6 +634,10 @@ const VoucherConfirmation = ({
 								</div>
 							</div>
 						</Conditional>
+						{getValidityDetails({
+							ticketValidity,
+							selectedDate,
+						})}
 						<Conditional if={ticketDesc}>
 							{isSeatmapProduct ? (
 								<div className='info-item'>

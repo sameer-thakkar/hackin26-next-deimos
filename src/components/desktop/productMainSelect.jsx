@@ -57,7 +57,7 @@ const ProductMainSelect = ({
 	React.useEffect(() => {
 		const { listingPrice } = product;
 
-		const { finalPrice, currencyCode } = listingPrice;
+		const { finalPrice, currencyCode } = listingPrice ?? {};
 		const flowType = getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;

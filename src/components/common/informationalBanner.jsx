@@ -28,16 +28,12 @@ const InfoBanner = styled.div`
 	}
 `;
 
-const InformationalBanner = ({
-	selectedTourCancellationPolicy,
-	type,
-	booking,
-}) => {
+const InformationalBanner = ({ cancellationPolicy, type, booking }) => {
 	const { selectedDate, selectedTime } = booking;
 	const bannerContent = getCancellationPolicy({
 		selectedDate,
 		selectedTime,
-		selectedTourCancellationPolicy,
+		cancellationPolicy,
 		type,
 	});
 	if (!bannerContent) return null;
@@ -54,7 +50,7 @@ const InformationalBanner = ({
 };
 
 InformationalBanner.propTypes = {
-	selectedTourCancellationPolicy: PropTypes.object,
+	cancellationPolicy: PropTypes.object,
 	type: PropTypes.string,
 	onOpenDiscountedFuturesModal: PropTypes.func,
 	isSingleVariantDiscountedFuture: PropTypes.bool,

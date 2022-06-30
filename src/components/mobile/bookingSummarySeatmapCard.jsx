@@ -30,6 +30,7 @@ import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
+	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCouponCashbackAmount,
@@ -61,6 +62,7 @@ import {
 	SavedMoneySvg,
 	TicketSvg,
 } from 'Assets/svg/checkout';
+import { CrossSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
@@ -625,14 +627,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 	render() {
 		const { product, breakup, booking, pricing, lang } = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
-		const {
-			id,
-			cancellationPolicy,
-			name,
-			averageRating,
-			reviewCount,
-			media,
-		} = product;
+		const { id, name, averageRating, reviewCount, media } = product;
 		const { priceSavedAmount, priceSavedAsString } =
 			this.getBreakupInfo() ?? {};
 		const extraChargesList = getExtraChargesList(breakup);
@@ -654,20 +649,18 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			0,
 		);
 		const ticketDescription = this.getTicketDescription();
-		const selectedTourCancellationPolicy = cancellationPolicy?.[
-			`${selectedTourId}`
-		]
-			? cancellationPolicy?.[`${selectedTourId}`]
-			: null;
-
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const cancellationPolicy =
+			cancellationPolicyMap?.[selectedTourId] ?? {};
+		const { cancellable } = cancellationPolicy ?? {};
 		const cancellationPolicyString = getCancellationPolicy({
 			selectedDate,
 			selectedTime,
-			selectedTourCancellationPolicy,
+			cancellationPolicy,
 		});
 		const hasCVRBooster =
 			reviewCount > 20 ||
-			cancellationPolicyString ||
+			true ||
 			!(extraChargesList?.length > 0) ||
 			(availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
@@ -722,6 +715,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 								style={{ maxHeight: 62 }}
 								fit='cover'
 								tailwind='rounded '
+								alt='product-image'
 							/>
 						</div>
 					</Conditional>
@@ -766,14 +760,19 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							</LSpan>
 						</Booster>
 					</Conditional>
-					<Conditional if={cancellationPolicyString}>
-						<Booster>
+					<Booster>
+						{cancellable ? (
 							<GreenCheck />
-							<LSpan className='block'>
-								{cancellationPolicyString}
-							</LSpan>
-						</Booster>
-					</Conditional>
+						) : (
+							<CrossSvg fill={colors.WARNING_RED} />
+						)}
+						<LSpan className='block'>
+							{cancellable
+								? cancellationPolicyString
+								: strings.CANCELLATION_POLICY
+										.NON_REFUNDABLE_TICKETS}{' '}
+						</LSpan>
+					</Booster>
 					<Conditional if={!extraChargesList?.length > 0}>
 						<Booster className='cvr-boosters no-additional-fee'>
 							<SavedMoneySvg />
