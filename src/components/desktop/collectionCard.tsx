@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 
@@ -157,12 +157,12 @@ const CollectionCard = ({
 			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
 				<CollectionCardContainer>
 					<ImageContainer>
-						<LazyImage
-							url={cardImageUrl || heroImageUrl}
+						<Image
+							src={cardImageUrl || heroImageUrl}
 							width={180}
 							height={240}
 							alt={displayName}
-							render={false}
+							priority={false}
 						/>
 					</ImageContainer>
 					<Conditional if={collectionNamePrefix}>

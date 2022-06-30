@@ -11,6 +11,7 @@ import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
 import {
+	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
 	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
@@ -97,3 +98,8 @@ export const getLocalizedPercentage = (value, lang) => {
 
 	return shouldFormat ? `${value}\u00A0%` : `${value}%`;
 };
+
+export const getFirstValidLocale = (localeCodesArray = []) =>
+	localeCodesArray
+		.filter(locale => ACTIVE_LANGUAGE_CODES.includes(locale))
+		.at(0);

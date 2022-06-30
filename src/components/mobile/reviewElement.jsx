@@ -1,7 +1,7 @@
 import React from 'react';
-import Rating from '../common/rating';
-import ReviewElementBase from '../common/reviewElement';
-import LazyImage from '../common/lazyImage';
+import Rating from 'Components/common/rating';
+import ReviewElementBase from 'Components/common/reviewElement';
+import Image from 'Components/common/image';
 import { format } from 'Utils/dateUtils';
 
 export default class ReviewElement extends ReviewElementBase {
@@ -12,13 +12,12 @@ export default class ReviewElement extends ReviewElementBase {
 			<div className='review-element'>
 				<div className='review-element-top'>
 					<div className='review-element-left'>
-						<LazyImage
+						<Image
 							className='reviewer-image'
-							url={this.props.reviewerImageUrl}
+							src={this.props.reviewerImageUrl}
 							width={45}
 							height={45}
 							alt={this.props.nonCustomerName}
-							render={false}
 						/>
 					</div>
 					<div className='review-element-center'>

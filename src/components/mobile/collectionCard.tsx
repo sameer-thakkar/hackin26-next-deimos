@@ -7,7 +7,7 @@ import { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 
@@ -144,12 +144,12 @@ const CollectionCard = ({
 			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>
-						<LazyImage
-							url={heroImageUrl}
+						<Image
+							src={heroImageUrl}
 							width={150}
 							height={200}
 							alt={displayName}
-							render={false}
+							layout={'responsive'}
 						/>
 					</ImageContainer>
 					<Conditional if={collectionNamePrefix}>

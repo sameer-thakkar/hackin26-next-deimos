@@ -46,12 +46,12 @@ import {
 	ProductRatingContainer,
 	PriceContainer,
 } from 'Components/common/productCardComponent';
-import { formatImageUrl } from 'Utils/imageUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 const PinnedCardWrapper = styled.div`
 	display: grid;
 	background-color: ${colors.GREY['F8']};
 	height: 24em;
-	border-radius: 1.6em;
+	border-radius: 1.6rem;
 	width: 100%;
 	position: relative;
 	grid-template-areas:
@@ -92,8 +92,8 @@ const ProductImage = styled.div`
 	height: 24em;
 	width: 38.4em;
 	img {
-		border-top-left-radius: 1.6em;
-		border-bottom-left-radius: 1.6em;
+		border-top-left-radius: 1.6rem;
+		border-bottom-left-radius: 1.6rem;
 	}
 `;
 
@@ -203,7 +203,7 @@ const PinnedCardComponent = (props: Props) => {
 			productCard: productCardInfo,
 			paramLang: lang,
 		});
-	const prefixedImageUrl = formatImageUrl(imageUrl);
+	const prefixedImageUrl = sanitiseURLProtocol(imageUrl);
 	const cashback = getProductCashback(productCardInfo);
 	const descriptorsList = getDescriptorList(productCardInfo)
 		?.filter(x => x)
@@ -241,10 +241,10 @@ const PinnedCardComponent = (props: Props) => {
 				<Image
 					className='product-image'
 					alt={name}
-					url={imageUrl}
+					src={imageUrl}
 					width={384}
 					height={240}
-					render={true}
+					priority
 				/>
 			</ProductImage>
 			<ProductContentSection>

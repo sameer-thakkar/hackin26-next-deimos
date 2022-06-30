@@ -36,7 +36,7 @@ import {
 	getWebPathString,
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { formatImageUrl, getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { sanitiseURLProtocol, getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllAttractionsAsPath } from './collectionsUtils';
@@ -245,7 +245,7 @@ export const getSiteMapMetaData = ({
 	for (const imgObject of imageUploads) {
 		const imageUrl = imgObject?.url;
 		imageUrls.push(
-			formatImageUrl(imageUrl, 'auto=compress&w=768&h=480&fit=min'),
+			sanitiseURLProtocol(imageUrl, 'auto=compress&w=768&h=480&fit=min'),
 		);
 	}
 	let metaData = null;
@@ -301,7 +301,7 @@ export const getSiteMapMetaData = ({
 						currentCity?.urlSlugs?.[getApiString(lang)]
 					}`,
 					name: city?.displayName,
-					image: formatImageUrl(city?.imageUrl),
+					image: sanitiseURLProtocol(city?.imageUrl),
 				},
 			},
 		].concat(
@@ -313,7 +313,7 @@ export const getSiteMapMetaData = ({
 						category?.urlSlugs?.[getApiString(lang)]
 					}`,
 					name: category?.displayName,
-					image: formatImageUrl(category?.cardImageUrl),
+					image: sanitiseURLProtocol(category?.cardImageUrl),
 				},
 			})),
 		),
@@ -504,7 +504,7 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 	}
 	const { imageUploads } = product;
 	if (imageUploads.length > 0) {
-		const defaultImageUrl = formatImageUrl(
+		const defaultImageUrl = sanitiseURLProtocol(
 			imageUploads?.[0]?.url,
 			'auto=compress&w=768&h=480&fit=min',
 		);

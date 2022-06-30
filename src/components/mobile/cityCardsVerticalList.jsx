@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 /* Utilities */
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 /* Typography */
@@ -87,12 +87,11 @@ const renderVerticalCityCard = ({
 				<CityCardLink
 					onClick={() => onCityClick(cityDetails, onCitySelected)}
 				>
-					<LazyImage
-						url={imageURL}
+					<Image
+						src={imageURL}
 						width={50}
 						height={50}
 						alt={displayName}
-						render={false}
 					/>
 					<div className='city-description'>
 						<h3 className='city-name'>{displayName}</h3>

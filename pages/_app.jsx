@@ -42,6 +42,7 @@ import {
 import { waitForEventWithTimeout } from 'Utils/eventUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
+	getFirstValidLocale,
 	getLocalizationLabels,
 	initGlobalLocale,
 } from 'Utils/localizationUtils';
@@ -926,8 +927,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		);
 
 		const domainConfig = getDomainConfig(`https://${host}`);
-		await store.dispatch(domainConfig);
 		await Promise.all([
+			store.dispatch(domainConfig),
 			store.dispatch(fetchCities()),
 			store.dispatch(fetchCurrencies()),
 			store.dispatch(fetchLanguages()),
@@ -936,14 +937,19 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	// lang set in url slug takes precedence over cookie value
 	// as cookie gets set *after* the user has manually changed language
 	// which happens via url slug
-	const lang = paramLang || cookieLang || 'en';
+	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
+
+	// if status already non-200 calling `Page.getInitialProps` is redundant.
+	const isInitSvStatusOk = isServer ? res?.statusCode === 200 : true;
+
 	const localizedStrings = await getLocalizationLabels({ lang });
-	const pageProps = Component.getInitialProps
-		? await Component.getInitialProps({
-				...ctx,
-				localizedStrings,
-		  })
-		: {} || {};
+	const pageProps =
+		Component.getInitialProps && isInitSvStatusOk
+			? await Component.getInitialProps({
+					...ctx,
+					localizedStrings,
+			  })
+			: {} || {};
 	const pageStatusCode = res ? res.statusCode : null;
 
 	const url = req ? req.url : window?.location.href;

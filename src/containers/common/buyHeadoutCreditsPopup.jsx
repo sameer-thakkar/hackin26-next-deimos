@@ -12,7 +12,7 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { read, write } from 'Utils/localStorageUtils';
 import Modal from 'Components/common/modal';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -120,9 +120,9 @@ class BuyHeadoutCredits extends React.Component {
 							<CancelIconSvg />
 						</div>
 						<div className='headout-from-home-image'>
-							<LazyImage
+							<Image
 								alt='headout-from-home'
-								url={
+								src={
 									PURCHASE_AND_GIFT_CREDITS_IMAGES.BUY_CREDITS
 								}
 								width={580}

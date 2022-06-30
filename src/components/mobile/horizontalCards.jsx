@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components */
-import Image from '../common/lazyImage';
+import Image from 'Components/common/image';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -66,11 +66,11 @@ const HorizontalCards = ({
 			<HorizontalCardWrapper>
 				<Image
 					className='city-image'
-					url={imageURL}
+					src={imageURL}
 					width={130}
 					height={130}
 					alt={moreText || title}
-					render={renderImageInServer}
+					priority={renderImageInServer}
 				/>
 				<ContentDescription>
 					<CityName>

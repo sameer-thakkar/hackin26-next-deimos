@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Carousel from './carousel';
 import YT from 'Constants/youtube';
-import Image from '../common/image';
-import PageLoader from '../common/pageLoader';
+import Image from 'Components/common/image';
+import PageLoader from 'Components/common/pageLoader';
 
 /**
  * this carousel handles the full banner
@@ -88,12 +88,12 @@ class VideoCarousel extends React.Component {
 			<Image
 				key={i}
 				className='core-carousel-image'
-				url={image?.url}
+				src={image?.url}
 				width={width}
 				height={height}
 				alt={image?.alt}
 				title={image?.title}
-				render={loadedIndexes.includes(i) || activeIndex >= i}
+				priority={loadedIndexes.includes(i) || activeIndex >= i}
 			/>
 		));
 		return (

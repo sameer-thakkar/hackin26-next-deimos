@@ -18,7 +18,7 @@ import { getImgixImageUrl } from 'Utils/imageUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import { getAddressAsString } from 'Utils/productUtils';
 import { isComboVariant, isSeatmap } from 'Utils/bookingFlowUtils';
 import {
@@ -453,11 +453,8 @@ const VoucherConfirmation = ({
 
 			if (!selectionState) return null;
 
-			const {
-				bookingId,
-				tourSelectionMap,
-				tourGroupSize,
-			} = selectionState;
+			const { bookingId, tourSelectionMap, tourGroupSize } =
+				selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 
 			return (
@@ -527,8 +524,8 @@ const VoucherConfirmation = ({
 							</div>
 							<Conditional if={imageUrl}>
 								<div className='product-image'>
-									<LazyImage
-										url={imageUrl}
+									<Image
+										src={imageUrl}
 										width={104}
 										height={66}
 										alt={productName}

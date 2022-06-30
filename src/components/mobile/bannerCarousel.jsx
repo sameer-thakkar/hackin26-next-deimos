@@ -43,10 +43,10 @@ const SliderWrapper = styled.div`
 		background-size: cover;
 		background-position: center;
 		position: relative;
+		height: 40rem;
+		width: ${slideWidth}rem;
 
 		img {
-			height: 40rem;
-			width: ${slideWidth}rem;
 			border-radius: 1.2rem;
 			object-fit: cover;
 		}
@@ -105,6 +105,7 @@ const BannerCarouselSection = ({
 				pageType={pageType}
 				isMobile={isMobile}
 				cityDisplayName={cityDisplayName}
+				bannerIndex={i}
 			/>
 		));
 	};
@@ -135,10 +136,11 @@ const BannerCarouselSection = ({
 		return banners.map((banner, i) => (
 			<Image
 				key={i}
-				url={banner?.imageUrl}
+				src={banner?.imageUrl}
 				width={400}
 				height={250}
 				role='presentation'
+				alt={banner?.alt}
 				layout='fill'
 			/>
 		));

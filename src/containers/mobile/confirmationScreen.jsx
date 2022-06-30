@@ -6,7 +6,7 @@ import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import moment from 'moment';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { formatPrice } from 'Utils/gen';
@@ -880,9 +880,9 @@ class ConfirmationPage extends React.Component {
 						{this.getTicketDetailsSection()}
 					</div>
 					<div className='product-image-wrapper'>
-						<LazyImage
+						<Image
 							alt={productName}
-							url={imageUrl}
+							src={imageUrl}
 							height={62}
 							width={98}
 						/>

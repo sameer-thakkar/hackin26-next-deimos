@@ -148,7 +148,7 @@ const Branding = styled.div`
 		.main-logo-wrapper {
 			height: 1.6em;
 
-			img {
+			img:not(.whitelabel-logo) {
 				height: 100%;
 			}
 		}
@@ -318,15 +318,6 @@ const FooterElements = props => {
 						ampWidth={153}
 						ampHeight={22.39}
 					/>
-					<Conditional if={showLogo && showPoweredLogo}>
-						<PoweredByLogo>
-							<img
-								src={POWERED_BY_HEADOUT}
-								className='powered-by-logo-image'
-								alt='Powered By Headout'
-							/>
-						</PoweredByLogo>
-					</Conditional>
 					<BrandingPara className='headout-description'>
 						<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
 					</BrandingPara>

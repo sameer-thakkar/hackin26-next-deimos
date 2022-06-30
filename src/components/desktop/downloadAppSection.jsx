@@ -1,11 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import Image from '../common/lazyImage';
-import LSpan from '../common/localizedTags/localizedSpan';
+import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Constants */
 import { strings } from 'Constants/strings';
+import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -79,7 +80,9 @@ class DownloadAppSection extends React.Component {
 				<Image
 					alt='iphone'
 					className='image'
-					src='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=400&w=640&crop=faces&fit=min'
+					src={IPHONE_MOCKUP_IMAGE_URL}
+					height={400}
+					width={640}
 				/>
 			</div>
 		</div>
@@ -94,8 +97,9 @@ class DownloadAppSection extends React.Component {
 			>
 				<Image
 					alt='Download iPhone app'
-					url='https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg'
+					src={APP_VENDOR_ICONS.APPSTORE}
 					height={64}
+					width={120}
 				/>
 			</a>
 			<a
@@ -106,7 +110,8 @@ class DownloadAppSection extends React.Component {
 			>
 				<Image
 					alt='Download Android app'
-					url='https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg'
+					src={APP_VENDOR_ICONS.PLAYSTORE}
+					width={120}
 					height={64}
 				/>
 			</a>

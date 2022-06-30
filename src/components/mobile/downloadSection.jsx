@@ -1,8 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import Image from '../common/lazyImage';
-import LSpan from '../common/localizedTags/localizedSpan';
+import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -63,7 +64,7 @@ class DownloadSection extends React.Component {
 			>
 				<Image
 					alt='Download iPhone app'
-					url='https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg'
+					src={APP_VENDOR_ICONS.APPSTORE}
 					height={40}
 					width={120}
 				/>
@@ -76,7 +77,7 @@ class DownloadSection extends React.Component {
 			>
 				<Image
 					alt='Download Android app'
-					url='https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg'
+					src={APP_VENDOR_ICONS.PLAYSTORE}
 					height={40}
 					width={136}
 				/>
@@ -103,7 +104,8 @@ class DownloadSection extends React.Component {
 				<Image
 					alt='iphone'
 					className='image'
-					url='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=388&w=446&crop=faces&fit=min'
+					src={IPHONE_MOCKUP_IMAGE_URL}
+					density={1.5}
 					height={244}
 					width={286}
 					layout='responsive'

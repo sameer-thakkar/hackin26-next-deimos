@@ -96,37 +96,40 @@ HomePage.getInitialProps = async ({
 		await store.dispatch(changeCity({ cityCode: null }));
 	}
 	/* PreRender Server Functions */
-	await store.dispatch(changePage());
-	await store.dispatch(fetchCities());
-	await store.dispatch(
-		fetchCollections({
-			cityCode: GLOBAL_CITY_CODE,
-			lang,
-			limit: 20,
-		}),
-	);
-	await store.dispatch(
-		fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
-	);
-	await store.dispatch(
-		fetchProductListByTag({
-			cityCode: GLOBAL_CITY_CODE,
-			params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
-			lang,
-			req,
-			tag: GLOBAL_HEADOUT_PICKS_TAG,
-		}),
-	);
-	await store.dispatch(
-		fetchBanners({
-			cityCode: BANNER_NON_CITY_KEY,
-			params: `platform=${
-				PlatformUtils.isDesktop()
-					? BANNERS_PLATFORM.DESKTOP
-					: BANNERS_PLATFORM.MOBILE
-			}`,
-		}),
-	);
+	await Promise.all([
+		store.dispatch(changePage()),
+		store.dispatch(fetchCities()),
+
+		store.dispatch(
+			fetchCollections({
+				cityCode: GLOBAL_CITY_CODE,
+				lang,
+				limit: 20,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
+		),
+		store.dispatch(
+			fetchProductListByTag({
+				cityCode: GLOBAL_CITY_CODE,
+				params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
+				lang,
+				req,
+				tag: GLOBAL_HEADOUT_PICKS_TAG,
+			}),
+		),
+		store.dispatch(
+			fetchBanners({
+				cityCode: BANNER_NON_CITY_KEY,
+				params: `platform=${
+					PlatformUtils.isDesktop()
+						? BANNERS_PLATFORM.DESKTOP
+						: BANNERS_PLATFORM.MOBILE
+				}`,
+			}),
+		),
+	]);
 
 	if (localizedStrings) {
 		strings.setContent({

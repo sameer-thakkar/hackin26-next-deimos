@@ -14,7 +14,7 @@ import {
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 } from 'Utils/productUtils';
 import { getCity, getProductCard } from 'Utils/stateUtils';
-import LazyImage from '../lazyImage';
+import Image from 'Components/common/image';
 import { strings } from 'Constants/strings';
 import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
@@ -32,7 +32,7 @@ import LSpan from '../localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
 import WishlistButton from 'Components/desktop/productPageRevamped/wishListButton';
 import PlatformUtils from 'Utils/platformUtils';
-import { formatImageUrl } from 'Utils/imageUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -335,7 +335,7 @@ class ProductCardComponentElements extends React.Component {
 		const hasDescriptors =
 			!!listingPrice && isDescriptorsVariant && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
-		const prefixedImageUrl = formatImageUrl(imageUrl);
+		const prefixedImageUrl = sanitiseURLProtocol(imageUrl);
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
@@ -372,13 +372,12 @@ class ProductCardComponentElements extends React.Component {
 					</RenderOneOf>
 
 					<ProductImage>
-						<LazyImage
+						<Image
 							className='product-image'
 							alt={name}
-							url={imageUrl}
+							src={imageUrl}
 							width={336}
 							height={210}
-							render={false}
 							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>

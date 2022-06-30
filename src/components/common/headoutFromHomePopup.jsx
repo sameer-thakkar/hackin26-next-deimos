@@ -9,7 +9,7 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { read, write } from 'Utils/localStorageUtils';
 import Modal from 'Components/common/modal';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -116,9 +116,9 @@ class HeadoutFromHome extends React.Component {
 							<CancelIconSvg />
 						</div>
 						<div className='headout-from-home-image'>
-							<LazyImage
+							<Image
 								alt='headout-from-home'
-								url={HEADOUT_FROM_HOME.IMAGE}
+								src={HEADOUT_FROM_HOME.IMAGE}
 								width={580}
 								height={387}
 							/>

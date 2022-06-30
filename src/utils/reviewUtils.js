@@ -4,7 +4,7 @@ import {
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from './productUtils';
 import { DEFAULT_REVIEWER_DP } from 'Constants/constants';
-import { formatImageUrl } from 'Utils/imageUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 export const getReviewsWithImageUrls = (tgId, reviews) => {
 	if (!reviews) return null;
@@ -44,7 +44,7 @@ export const getCanonicalURL = ({ product, paramLang }) => {
 export const getSiteMapMetaData = (product, reviews) => {
 	const { name, imageUploads, averageRating, reviewCount } = product;
 	const imageUrl = imageUploads.length
-		? formatImageUrl(
+		? sanitiseURLProtocol(
 				imageUploads?.[0]?.url,
 				'auto=compress&w=768&h=480&fit=min',
 		  )

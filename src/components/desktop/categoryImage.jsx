@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Image from '../common/image';
+import Image from 'Components/common/image';
 
 const CategoryImage = props => {
 	const { categories, currentHoveredItemId } = props;
@@ -21,11 +21,11 @@ const CategoryImage = props => {
 		<div className='right-image'>
 			<Image
 				className='image-div'
-				url={currentImageUrl}
+				src={currentImageUrl}
 				alt={displayName}
 				width={250}
 				height={130}
-				render={Boolean(currentHoveredItemId)}
+				priority={Boolean(currentHoveredItemId)}
 			/>
 			<div className='display-name-div'>{displayName}</div>
 		</div>

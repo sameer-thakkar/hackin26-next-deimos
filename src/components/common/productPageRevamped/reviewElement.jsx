@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment-timezone';
 
-import Image from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/productPageRevamped/rating';
 
@@ -139,7 +139,7 @@ export default function ReviewElement({
 					<Image
 						className='reviewer-image'
 						alt={nonCustomerName}
-						url={imageUrl}
+						src={imageUrl}
 						width={48}
 						height={48}
 					/>

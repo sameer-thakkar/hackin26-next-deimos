@@ -5,7 +5,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import PlatformUtils from 'Utils/platformUtils';
 
 /* Components */
-import Image from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LateralCarousel from 'Components/common/lateralCarousel';
 
@@ -110,7 +110,7 @@ const PartnersSection = () => {
 			<div className='partner-image-container' key={index}>
 				<Image
 					alt="partner's-logo"
-					url={partners[index]}
+					src={partners[index]}
 					height={imageHeight}
 					width={imageWidth}
 				/>

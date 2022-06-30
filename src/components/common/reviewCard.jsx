@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Rating from './rating';
+import Rating from 'Components/common/rating';
 import { getFirstName } from 'Utils/stringUtils';
-import LazyImage from './lazyImage';
+import Image from 'Components/common/image';
 import { strings } from 'Constants/strings';
-import LSpan from './localizedTags/localizedSpan';
-import LP from './localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 
 class ReviewCard extends React.PureComponent {
 	static propTypes = {
@@ -50,10 +50,10 @@ class ReviewCard extends React.PureComponent {
 		return (
 			<div className={`review-card ${className}`.trim()}>
 				<div className='review-card-left'>
-					<LazyImage
+					<Image
 						className='reviewer-image'
 						alt={nonCustomerName}
-						url={reviewerImageUrl}
+						src={reviewerImageUrl}
 						width={45}
 						height={45}
 					/>

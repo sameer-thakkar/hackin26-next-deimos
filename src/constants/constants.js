@@ -1238,6 +1238,10 @@ export const COVID_PAGES_MORE_READS = [
 	},
 ];
 
+export const SENTRY_ERROR_MESSAGES = {
+	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
+};
+
 export const AIRTABLE_BASE_LINK =
 	'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
 
@@ -1290,6 +1294,16 @@ export const HEADOUT_FROM_HOME = {
 	LINK: 'https://www.headout.com/blog/virtual-tour-world/',
 	LOCAL_STORE_KEY: 'headout_from_home_popup_closed',
 	WAIT_TIME: 25000,
+};
+
+export const IPHONE_MOCKUP_IMAGE_URL =
+	'https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png';
+
+export const APP_VENDOR_ICONS = {
+	PLAYSTORE:
+		'https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg',
+	APPSTORE:
+		'https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg',
 };
 
 export const NON_BOOKING_FLOW_REGEX =

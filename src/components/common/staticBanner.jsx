@@ -38,6 +38,7 @@ const BannerTextContainer = styled.div`
 	top: ${({ isMobile }) => (isMobile ? '4.8rem' : '21rem')};
 	left: ${({ isMobile }) => (isMobile ? 'unset' : '8rem')};
 	width: 100%;
+	z-index: 1;
 	${({ isMobile }) => isMobile && `align-items: center;`}
 `;
 
@@ -62,46 +63,45 @@ const BannerSubHeading = styled.h2`
 	max-width: 30em;
 `;
 
+const SliderImageWrapper = styled.div`
+	display: flex;
+	height: 100%;
+	width: 100%;
+`;
+
 const StaticBanner = ({ banner, renderImage, pageType }) => {
 	const { redirectUrl, imageUrl } = banner;
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const height = getBannerDimensions(pageType, isMobile).height;
-	const width = getBannerDimensions(pageType, isMobile).width;
+	const { height, width } = getBannerDimensions(pageType, isMobile) ?? {};
 
 	return (
 		<StaticBannerStyled isMobile={isMobile}>
-			{redirectUrl ? (
-				<a href={redirectUrl} rel='noreferrer noopener' target='_blank'>
-					<Image
-						url={imageUrl}
-						height={height}
-						width={width}
-						render={renderImage}
-						role='presentation'
-					/>
-				</a>
-			) : (
-				<div>
-					<BannerTextContainer isMobile={isMobile}>
-						<BannerHeading isMobile={isMobile}>
-							{strings.BANNER.HEADING}
-						</BannerHeading>
-						<Conditional if={!isMobile}>
-							<BannerSubHeading>
-								{strings.BANNER.SUBHEADING}
-							</BannerSubHeading>
-						</Conditional>
-					</BannerTextContainer>
-					<Image
-						url={imageUrl}
-						height={height}
-						width={width}
-						render={renderImage}
-						role='presentation'
-					/>
-				</div>
-			)}
+			<SliderImageWrapper
+				as={redirectUrl ? 'a' : 'div'}
+				href={redirectUrl ? redirectUrl : null}
+				rel={redirectUrl ? 'noreferrer noopener' : null}
+				target={redirectUrl ? '_blank' : null}
+			>
+				<BannerTextContainer isMobile={isMobile}>
+					<BannerHeading isMobile={isMobile}>
+						{strings.BANNER.HEADING}
+					</BannerHeading>
+					<Conditional if={!isMobile}>
+						<BannerSubHeading>
+							{strings.BANNER.SUBHEADING}
+						</BannerSubHeading>
+					</Conditional>
+				</BannerTextContainer>
+				<Image
+					src={imageUrl}
+					height={height}
+					width={width}
+					priority={renderImage}
+					alt={strings.BANNER.HEADING}
+					layout={'fill'}
+				/>
+			</SliderImageWrapper>
 		</StaticBannerStyled>
 	);
 };

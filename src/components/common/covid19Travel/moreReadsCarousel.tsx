@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import nukaCarousel from 'nuka-carousel';
-import Image from './image';
+import Image from 'Components/common/image';
 import { CHEVRON_BUTTON } from 'Assets/commonSvgs';
 import OverflowScroll from './overflowScroll';
 
@@ -60,7 +60,7 @@ const MoreReadsCarousel = ({ cards, isMobile }) => {
 					as='a'
 				>
 					<Image
-						url={card.imageUrl}
+						src={card.imageUrl}
 						alt={'alt'}
 						width={180}
 						height={225}

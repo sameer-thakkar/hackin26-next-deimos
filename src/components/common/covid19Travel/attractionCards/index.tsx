@@ -1,6 +1,6 @@
 import React from 'react';
 import AttractionContent from './attractionContent';
-import Image from '../image';
+import Image from 'Components/common/image';
 import {
 	Card,
 	CardBG,
@@ -43,7 +43,7 @@ const CardRow: React.FC<{ data: any[] }> = ({ data }) => {
 								</span>
 							)}
 							<Image
-								url={imageUrl}
+								src={imageUrl}
 								alt={card.fields.Attractions}
 								height={206}
 							/>

@@ -162,11 +162,13 @@ const BannerCarouselSection = ({
 		return banners.map((banner, i) => (
 			<Image
 				key={i}
-				url={banner?.imageUrl}
+				src={banner?.imageUrl}
 				width={400}
 				height={250}
 				role='presentation'
-				layout='fill'
+				alt={banner.alt}
+				priority={i === 0}
+				layout={'responsive'}
 			/>
 		));
 	};

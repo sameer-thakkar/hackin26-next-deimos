@@ -22,7 +22,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
 
 /* Components/Containers */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import L1Booster from 'Components/common/l1Booster';
 import PageLoader from 'Components/common/pageLoader';
 import PriceBlock from 'Components/common/priceBlock';
@@ -121,19 +121,21 @@ const ProductImage = styled.div`
 		border-bottom-left-radius: 0;
   	`}
 
+	min-height: ${({ isComparisonTable }) =>
+		isComparisonTable ? '24rem' : '17.6rem'};
+	width: 100%;
+	position: relative;
+
 	img {
 		background: linear-gradient(
 			249.08deg,
 			#e6e5e5 25.57%,
 			rgba(249, 247, 247, 0.55) 97.08%
 		);
-		min-height: 17.6rem;
-		height: 100%;
-		width: 100%;
+	}
 
-		@media (max-width: 768px) {
-			min-height: 16.8rem;
-		}
+	@media (max-width: 768px) {
+		min-height: 16.8rem;
 	}
 `;
 
@@ -459,15 +461,17 @@ class ProductCardComponentElements extends React.Component {
 					<Conditional if={l1Booster}>
 						<L1Booster boosterText={l1Booster} />
 					</Conditional>
-					<ProductImage isTopPicks={isTopPicks}>
-						<LazyImage
+					<ProductImage
+						isTopPicks={isTopPicks}
+						isComparisonTable={isComparisonTable}
+					>
+						<Image
 							className='product-image'
 							alt={name}
-							url={imageUrl}
+							src={imageUrl}
 							width={336}
 							height={210}
-							render={false}
-							layout={amp ? 'responsive' : null}
+							layout={'responsive'}
 						/>
 					</ProductImage>
 					<ProductContent

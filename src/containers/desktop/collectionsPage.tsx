@@ -113,10 +113,14 @@ const HeadingSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 		margin-right: 24px;
 	}
-	.collection-image {
-		justify-self: end;
+`;
+
+const ImageWrapper = styled.div`
+	grid-area: collection-image;
+	justify-self: end;
+	display: flex;
+	img {
 		border-radius: 0.4em;
-		grid-area: collection-image;
 	}
 `;
 
@@ -257,18 +261,17 @@ const CollectionsPage = ({
 							{collectionDisplayName}
 						</LH1>
 						<LSpan className={'collection-desc'}>{subtext}</LSpan>
-						<Image
-							alt={collectionDisplayName}
-							className='collection-image'
-							src={getImgixUrl({
-								url: heroImageUrl,
-								height: 302,
-								width: 484,
-							})}
-							width={484}
-							height={302}
-							render={true}
-						/>
+						<ImageWrapper>
+							<Image
+								alt={collectionDisplayName}
+								src={heroImageUrl}
+								layout={'intrinsic'}
+								width={484}
+								height={302}
+								density={1}
+								priority
+							/>
+						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>

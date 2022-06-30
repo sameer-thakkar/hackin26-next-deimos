@@ -4,7 +4,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import DangerousHTML from 'Components/common/dangerousHTML';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 
 import { PAGE_TYPE } from 'Constants/constants';
 import { getBannerDimensions } from 'Utils/gen';
@@ -22,17 +22,7 @@ const BannerImage = styled.div`
 		transition: transform 0.5s;
 
 		${props => props.isVisible && `opacity: 1;`}
-		${props =>
-			props.heightOverride && `height: calc(100vw / 1.6);`}
-
-        img {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
+		${props => props.heightOverride && `height: calc(100vw / 1.6);`}
 	}
 
 	.banner-content {
@@ -88,12 +78,11 @@ const getBannerHtml = ({ banner, pageType, style, swipeOnly, isMobile }) => {
 			isVisible={swipeOnly}
 			style={style}
 		>
-			<LazyImage
-				url={imageUrl}
+			<Image
+				src={imageUrl}
 				alt={alt || imageUrl}
 				width={width}
 				height={height}
-				render={false}
 				role='presentation'
 			/>
 			{getImageHtml(imageHtml)}

@@ -1,4 +1,8 @@
-import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
+import {
+	CDN_IMGIX_BASE_SERVER,
+	CDN_IMGIX_OPEN_BASE_SERVER,
+	IMGIX_BLURHASH_PATH,
+} from 'Constants/constants';
 
 // Some Imgix URls being called have prefxied Query Params. Remove them.
 export const getSanitizedImgixUrl = url => {
@@ -76,7 +80,64 @@ export const getLargerFacebookImage = (width, height, imageUrl) => {
 	return imageUrl.replace(regex, subst);
 };
 
-export const formatImageUrl = (url, queryString = '') =>
-	`https:${url?.replace('https:', '')}${
+export const makeIMGIXUrl = ({
+	url,
+	width,
+	height,
+	density = 1.5,
+	fm = null,
+	quality = null,
+}) => {
+	const query = new URLSearchParams();
+	const format = url?.includes('.svg') ? 'svg' : fm;
+	if (width) query.set('w', width * density);
+	if (height) query.set('h', height * density);
+	if (quality) query.set('q', quality);
+	if (format) query.set('fm', format);
+
+	query.set('auto', 'compress, format');
+	query.set('crop', 'faces');
+	query.set('fit', 'min');
+
+	return `${url}?${query.toString()}`;
+};
+
+export const sanitiseURLProtocol = (url, queryString = '') =>
+	`https:${url?.replace(/http(s)?\:/g, '')}${
 		queryString ? `?${queryString}` : ''
 	}`;
+
+export const sanitiseImageUrl = ({ url }) => {
+	let updatedUrl = url;
+	updatedUrl = updatedUrl?.replace(
+		's3.amazonaws.com/tourlandish',
+		CDN_IMGIX_BASE_SERVER,
+	);
+	updatedUrl = updatedUrl?.replace(
+		's3.amazonaws.com/headout-open',
+		CDN_IMGIX_OPEN_BASE_SERVER,
+	);
+	updatedUrl = updatedUrl?.replace(
+		'cdn-s3-open.headout.com',
+		CDN_IMGIX_OPEN_BASE_SERVER,
+	);
+
+	updatedUrl = sanitiseURLProtocol(updatedUrl);
+
+	return updatedUrl;
+};
+
+export const imgixLoader = ({ src, width, quality = null }) => {
+	const url = new URL(src);
+	const params = url.searchParams;
+
+	params.set('auto', params.get('auto') || 'format');
+	params.set('fit', params.get('fit') || 'max');
+	params.set('w', params.get('w') || width.toString());
+
+	if (quality) {
+		params.set('q', quality.toString());
+	}
+
+	return url.href;
+};

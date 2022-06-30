@@ -715,11 +715,11 @@ class UniversalSelectorElements extends React.Component {
 									searchTypeIcon = imageUrl ? (
 										<Image
 											className='city-image'
-											url={imageUrl}
+											src={imageUrl}
 											width={44}
 											height={44}
 											alt={displayName || name}
-											render={true}
+											priority
 										/>
 									) : (
 										<ImagePlaceholderBlock />

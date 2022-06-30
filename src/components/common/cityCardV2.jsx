@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -48,13 +48,12 @@ class CityCard extends React.PureComponent {
 					<div className={`city-card-v2-wrapper ${className || ''}`}>
 						<div className='city-card'>
 							<div className='city-image-wrapper'>
-								<LazyImage
+								<Image
 									className='city-image'
-									url={imageURL}
+									src={imageURL}
 									width={180}
 									height={180}
 									alt={displayName}
-									render={false}
 								/>
 							</div>
 							<div className='city-bottom-wrapper'>

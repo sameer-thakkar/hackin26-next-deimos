@@ -1,10 +1,10 @@
 import React from 'react';
-import Rating from '../common/rating';
-import ReviewElementBase from '../common/reviewElement';
-import Image from '../common/lazyImage';
+import Rating from 'Components/common/rating';
+import ReviewElementBase from 'Components/common/reviewElement';
+import Image from 'Components/common/image';
 import { format } from 'Utils/dateUtils';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 export default class ReviewElement extends ReviewElementBase {
 	getReviewTime = () => format(this.props.reviewTime, 'mmmm, yyyy');
@@ -16,7 +16,7 @@ export default class ReviewElement extends ReviewElementBase {
 					<Image
 						className='reviewer-image'
 						alt={this.props.nonCustomerName}
-						url={this.props.reviewerImageUrl}
+						src={this.props.reviewerImageUrl}
 						width={48}
 						height={48}
 					/>

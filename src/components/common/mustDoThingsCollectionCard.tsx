@@ -8,7 +8,7 @@ import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 /* Components, Assets */
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
@@ -142,8 +142,8 @@ const MustDoThingsCollectionCard = ({
 	return (
 		<StyledCard onClick={handleClick}>
 			<ImageContainer>
-				<LazyImage
-					url={imageUrl}
+				<Image
+					src={imageUrl}
 					width={isDesktop ? 180 : 343}
 					height={isDesktop ? 240 : 218}
 					alt={displayName}

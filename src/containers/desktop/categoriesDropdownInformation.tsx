@@ -10,7 +10,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 
 /* Utilities */
 import {
@@ -239,14 +239,8 @@ const CollectionCard = ({
 	index,
 }) => {
 	if (index >= MAX_COLLECTION_CARDS_IN_HEADER) return null;
-	const {
-		displayName,
-		cardImageUrl,
-		id,
-		urlSlugs,
-		startingPrice,
-		cityCode,
-	} = collectionInfo;
+	const { displayName, cardImageUrl, id, urlSlugs, startingPrice, cityCode } =
+		collectionInfo;
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
@@ -273,12 +267,11 @@ const CollectionCard = ({
 	return (
 		<Link as={collectionUrlAsPath} href={collectionUrlHref} passHref>
 			<CollectionCardWrapper className={'collection-card'} as={'a'}>
-				<LazyImage
-					url={cardImageUrl}
+				<Image
+					src={cardImageUrl}
 					width={48}
 					height={48}
 					alt={displayName}
-					render={false}
 				/>
 				<CollectionContentInfo>
 					<LSpan className={'collection-name'}>{displayName}</LSpan>
@@ -290,9 +283,8 @@ const CollectionCard = ({
 };
 
 const CategoriesDropdownInformation = (props: Props) => {
-	const [selectedCategoryId, setSelectedCategoryId] = React.useState(
-		ALL_COLLECTIONS,
-	);
+	const [selectedCategoryId, setSelectedCategoryId] =
+		React.useState(ALL_COLLECTIONS);
 	const {
 		lang,
 		cityCode,

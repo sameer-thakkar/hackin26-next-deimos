@@ -119,11 +119,10 @@ const MobileHeader = styled.div`
 					display: flex;
 					align-items: center;
 					height: 5.6rem;
+					width: 11.25em;
+					height: 1.8em;
 
 					img {
-						width: 11.25em;
-						height: 1.8em;
-
 						&.whitewash {
 							filter: brightness(0) invert(1);
 						}

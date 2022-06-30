@@ -144,6 +144,11 @@ const moduleExports = withTM(
 				},
 				images: {
 					disableStaticImages: true,
+					domains: [
+						'cdn-imgix-open.headout.com',
+						'cdn-imgix.headout.com',
+						'images.prismic.io',
+					],
 				},
 				// Compression responsibility is offloaded to Cloudfront.
 				compress: false,

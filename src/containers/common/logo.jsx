@@ -13,6 +13,7 @@ import { isWhitelabel } from 'Utils/hostUtils';
 
 import LinkWrapper from 'Components/common/linkWrapper';
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
 
 import { PoweredByHeadout } from 'Assets/svg/header';
 
@@ -21,9 +22,12 @@ const LogoWrapper = styled.div`
 	column-gap: 1rem;
 	align-items: center;
 
+	picture {
+		display: flex;
+		width: max-content;
+	}
 	img {
 		width: 15.3rem;
-
 		&.whitewash {
 			filter: brightness(0) invert(1);
 		}
@@ -73,8 +77,6 @@ const LogoSection = ({
 
 	if (!showLogo || !logoUrl) return null;
 
-	const optimizedLogoURI = `${logoUrl}?w=300&h=50&fit=fill`;
-
 	const logoClassNames = classNames('logo-image-wrapper', {
 		whitewash:
 			whitewashLogo ||
@@ -92,20 +94,15 @@ const LogoSection = ({
 			linkProps={linkProps}
 		>
 			<LogoWrapper className='main-logo-wrapper'>
-				{amp ? (
-					<amp-img
-						src={optimizedLogoURI}
-						width={ampWidth}
-						height={ampHeight}
-						layout={layout}
-					/>
-				) : (
-					<img
-						src={optimizedLogoURI}
-						className={logoClassNames}
-						alt='logo'
-					/>
-				)}
+				<Image
+					src={logoUrl}
+					alt='logo'
+					className={logoClassNames}
+					useImg
+					height={amp ? ampHeight : 50}
+					width={amp ? ampWidth : 300}
+					priority
+				/>
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />
 				</Conditional>

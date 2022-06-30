@@ -7,7 +7,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import DangerousHTML from 'Components/common/dangerousHTML';
-import LazyImage from 'Components/common/lazyImage';
+import Image from 'Components/common/image';
 
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
@@ -28,6 +28,7 @@ const BannerTextContainer = styled.div`
 	top: 3.2rem;
 	left: 3.2em;
 	right: 3.2rem;
+	z-index: 1;
 `;
 
 const BannerHeading = styled.h1`
@@ -42,6 +43,7 @@ class BannerComp extends React.Component {
 		style: PropTypes.object,
 		renderImage: PropTypes.bool,
 		pageType: PropTypes.string,
+		bannerIndex: PropTypes.number,
 	};
 
 	getBannerHtml = () => {
@@ -52,6 +54,7 @@ class BannerComp extends React.Component {
 			pageType,
 			isMobile,
 			cityDisplayName,
+			bannerIndex,
 		} = this.props;
 		const height = getBannerDimensions(pageType, isMobile).height;
 		const width = getBannerDimensions(pageType, isMobile).width;
@@ -74,12 +77,12 @@ class BannerComp extends React.Component {
 						</BannerHeading>
 					</BannerTextContainer>
 				</Conditional>
-				<LazyImage
-					url={imageUrl}
+				<Image
+					src={imageUrl}
 					alt={alt || imageUrl}
 					width={width}
 					height={height}
-					render={false}
+					priority={bannerIndex === 0}
 					role='presentation'
 				/>
 				{this.getImageHtml(imageHtml)}

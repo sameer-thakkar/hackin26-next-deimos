@@ -25,6 +25,7 @@ const BannerTextContainer = styled.div`
 	position: absolute;
 	top: 16.6rem;
 	left: 7.8rem;
+	z-index: 1;
 `;
 
 const BannerHeading = styled.h1`
@@ -39,6 +40,8 @@ const BannerSubHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	max-width: 30em;
 `;
+
+const SliderImageWrapper = styled.div``;
 
 class Banner extends React.PureComponent {
 	static propTypes = {
@@ -67,25 +70,13 @@ class Banner extends React.PureComponent {
 		const height = getBannerDimensions(pageType).height;
 		const width = getBannerDimensions(pageType).width;
 
-		return redirectUrl ? (
-			<a
-				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
+		return (
+			<SliderImageWrapper
 				style={style}
-				href={redirectUrl}
-				rel='noreferrer noopener'
-				target='_blank'
-			>
-				<Image
-					url={imageUrl}
-					height={height}
-					width={width}
-					render={renderImage}
-					role='presentation'
-				/>
-			</a>
-		) : (
-			<div
-				style={style}
+				as={redirectUrl ? 'a' : 'div'}
+				href={redirectUrl ? redirectUrl : null}
+				rel={redirectUrl ? 'noreferrer noopener' : null}
+				target={redirectUrl ? '_blank' : null}
 				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
 			>
 				<Conditional if={pageType === PAGE_TYPE.CITY}>
@@ -105,13 +96,17 @@ class Banner extends React.PureComponent {
 					</BannerTextContainer>
 				</Conditional>
 				<Image
-					url={imageUrl}
+					src={imageUrl}
 					height={height}
 					width={width}
-					render={renderImage}
-					role='presentation'
+					layout={'responsive'}
+					priority={renderImage}
+					alt={strings.formatString(
+						strings.BANNER_CITY.SUB_HEADING,
+						cityDisplayName,
+					)}
 				/>
-			</div>
+			</SliderImageWrapper>
 		);
 	}
 }

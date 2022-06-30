@@ -44,10 +44,9 @@ const FeedPageBanner = styled.div`
 		margin: 0 ${marginX}rem;
 		width: ${slideWidth}rem;
 		position: relative;
+		height: 50rem;
 
 		img {
-			height: 50rem;
-			width: ${slideWidth}rem;
 			border-radius: 1.2rem;
 			object-fit: cover;
 		}
@@ -106,10 +105,10 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 
 	// to calculate dots position according to the size of the viewport
 	const setPagerPosition = debounce(() => {
-		const slickListWidth = document.querySelector('.slick-list')
-				?.offsetWidth,
-			centerSlideWidth = document.querySelector('.slick-center')
-				?.offsetWidth;
+		const slickListWidth =
+				document.querySelector('.slick-list')?.offsetWidth,
+			centerSlideWidth =
+				document.querySelector('.slick-center')?.offsetWidth;
 		const position = (slickListWidth - centerSlideWidth) / 2;
 		setDotsPosition(position);
 	}, 200);
@@ -135,7 +134,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 			<StaticBanner
 				pageType={currentPage}
 				banner={BANNER_HOMEPAGE}
-				renderImage={true}
+				renderImage
 			/>
 		);
 	}
