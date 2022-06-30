@@ -31,6 +31,7 @@ import { read, remove, write } from './localStorageUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { jsonEquals } from './gen';
 
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
@@ -60,8 +61,16 @@ export const sendVariableToDataLayer = ({ name, value }) => {
 		window.dataLayer[
 			window.dataLayer.map(prop => Object.keys(prop)[0]).lastIndexOf(name)
 		];
-	if (lastVariableEntry && Object.values(lastVariableEntry)[0] === value)
-		return;
+
+	if (lastVariableEntry) {
+		const prevValue = Object.values(lastVariableEntry)[0];
+		const isEqual =
+			typeof prevValue === 'string'
+				? prevValue === value
+				: jsonEquals(prevValue, value);
+		if (isEqual) return;
+	}
+
 	window.dataLayer.push({
 		[name]: value,
 	});
@@ -504,11 +513,14 @@ export const setCustomDimensions = values => {
 		[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: subCategoryName,
 		[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
 		[ANALYTICS_PROPERTIES.NO_OF_REVIEWS]: reviewCount,
-		[ANALYTICS_PROPERTIES.DRM_CUSTOM_PARAMS]: {
+		[ANALYTICS_PROPERTIES.GOOGLE_REMARKETING.DRM_CUSTOM_PARAMS]: {
 			[ANALYTICS_PROPERTIES.CITY]: currentCity,
 			[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
 			[ANALYTICS_PROPERTIES.CURRENCY]: currencyCode || null,
 			[ANALYTICS_PROPERTIES.PAGE_TYPE]: currentPageType,
+			[ANALYTICS_PROPERTIES.SIGNED_IN]: isSignedIn,
+			[ANALYTICS_PROPERTIES.GOOGLE_REMARKETING.GOOGLE_BUSINESS_VERTICAL]:
+				'custom',
 		},
 	};
 	Object.keys(dimensionsMap)

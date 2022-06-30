@@ -43,7 +43,10 @@ const Image = ({
 	...otherProps
 }: CustomImageProps) => {
 	const isAmp = useAmp();
-	const isKnownSource = /imgix|images\.prismic/.test(src);
+	const sanitsedUrl = sanitiseImageUrl({ url: src });
+	let [finalUrl] = sanitsedUrl?.split('?') ?? [];
+	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density });
+	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);
 
 	React.useEffect(() => {
 		if (!isKnownSource) {
@@ -51,17 +54,13 @@ const Image = ({
 				extra: {
 					pageUrl: window.location.href,
 					src,
+					finalUrl,
 				},
 			});
 		}
 	}, []);
 
-	if (!src) return null;
-
-	const sanitsedUrl = sanitiseImageUrl({ url: src });
-
-	let [finalUrl] = sanitsedUrl?.split('?') ?? [];
-	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density });
+	if (!finalUrl) return null;
 
 	if (isAmp) {
 		return (

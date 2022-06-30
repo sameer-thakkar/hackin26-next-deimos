@@ -66,7 +66,10 @@ export const ANALYTICS_PROPERTIES = {
 	SELECTED_DATE: 'Selected Date',
 	SECTION: 'Section',
 	ACTION: 'Action',
-	DRM_CUSTOM_PARAMS: 'DRM Custom Params',
+	GOOGLE_REMARKETING: {
+		DRM_CUSTOM_PARAMS: 'DRM Custom Params',
+		GOOGLE_BUSINESS_VERTICAL: 'google_business_vertical',
+	},
 };
 
 export const ANALYTICS_EVENTS = {
