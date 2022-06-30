@@ -92,6 +92,10 @@ const CollectionName = styled.div`
 	.collection-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
 	}
 `;
 

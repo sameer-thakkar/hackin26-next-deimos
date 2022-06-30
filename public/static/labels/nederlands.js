@@ -1823,9 +1823,9 @@ export const NL = {
 			'Vind uitzonderlijke real-life ervaringen samengesteld door experts. Krijg last minute kortingen, bespaar geld met cashback en nog veel meer.',
 	},
 	BANNER_CITY: {
-		HEADING: '{0}’s geweldige ervaringen wachten op jou.',
+		HEADING: 'De beste ervaringen in {0}',
 		SUB_HEADING:
-			'Ontdek de beste aanbiedingen van {0} - samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
+			'Ontdek de beste ervarngen in {0}, samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
 	},
 
 	COMBO_OF: 'Combinatie van {0}',

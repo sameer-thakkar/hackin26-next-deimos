@@ -63,10 +63,13 @@ const CollectionWrapper = styled.div`
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-start;
+	margin-bottom: 7.2rem;
+
 	.feed-section-header-title {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
+
 	.dummy-box {
 		min-width: 100em;
 		max-width: 120em;
@@ -92,7 +95,7 @@ const HeadingSection = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 4.8em auto 0 auto;
+	margin: 2.4rem auto 0 auto;
 	grid-row-gap: 1.6em;
 
 	.collection-name {
@@ -121,7 +124,7 @@ const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 7.2em auto;
+	margin: 3.2rem auto 0;
 `;
 
 const SectionContainer = styled.div`
@@ -131,15 +134,19 @@ const SectionContainer = styled.div`
 	margin: 0 auto;
 	flex-direction: column;
 	width: 100%;
+
 	&.headout-picks {
 		margin: 7.2em auto 0 auto;
 	}
+
 	&.section-top-spacer {
 		margin: 1.6rem auto 0;
 	}
+
 	&.pinned-cards {
 		margin: 4.8em auto 0 auto;
 	}
+
 	&.carousel-sections {
 		margin: 0 auto 4.8em auto;
 	}
@@ -230,6 +237,13 @@ const CollectionsPage = ({
 			</Head>
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
+					/>
+				</BreadCrumbContainer>
 				<Conditional if={!subtext}>
 					<HeadingSection>
 						<LH1 className={'collection-name'}>
@@ -390,13 +404,6 @@ const CollectionsPage = ({
 						shouldOpenFirstAccordionPanel
 					/>
 				</Conditional>
-				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
-					/>
-				</BreadCrumbContainer>
 			</CollectionWrapper>
 			<DownloadAppSection isMid={true} />
 		</>

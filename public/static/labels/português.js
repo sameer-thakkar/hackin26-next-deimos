@@ -1826,7 +1826,7 @@ export const PT = {
 			'Encontre experiências incríveis selecionadas por especialistas. Consiga descontos de última hora, economize com cashback e muito mais.',
 	},
 	BANNER_CITY: {
-		HEADING: 'As melhores experiências em {0} estão esperando por você.',
+		HEADING: 'As melhores coisas para fazer em {0}.',
 		SUB_HEADING:
 			'Encontre o que de melhor {0} tem para oferecer em uma seleção feita por especialistas. Ofertas de última hora, ingressos imediatos, cashback e muito mais.',
 	},

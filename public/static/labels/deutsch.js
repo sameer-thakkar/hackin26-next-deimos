@@ -1793,9 +1793,9 @@ export const DE = {
 			'Finden Sie außergewöhnliche Erlebnisse – von Experten empfohlen und mit Last-Minute-Rabatten, Cashback uvm.',
 	},
 	BANNER_CITY: {
-		HEADING: '{0}s beste Erlebnisse warten auf Sie.',
+		HEADING: 'Die besten Erlebnisse in {0}',
 		SUB_HEADING:
-			'Finden Sie {0}s beste Angebote – von Experten empfohlen und mit Last-Minute-Rabatten, Soforttickets, Cashback und noch so viel mehr.',
+			'Finden Sie die besten Angebote in {0} – von Experten empfohlen und mit Last-Minute-Rabatten, Soforttickets, Cashback und noch so viel mehr.',
 	},
 	COMBO_OF: '{0}er Kombi',
 	PLAN_YOUR_COMBO: 'Planen Sie Ihr Kombi-Erlebnis',

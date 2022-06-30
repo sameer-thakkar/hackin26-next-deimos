@@ -2,17 +2,16 @@
 import React, { useMemo, useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
+import withCookies from 'HOC/withCookies';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import ProductsNotFound from 'Components/desktop/productsNotFound';
-import WishlistModal from 'Components/desktop/wishlistModal';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
@@ -66,7 +65,7 @@ import colors from 'Static/typography/colors';
 /* Styled Components */
 const CategoryPageWrapper = styled.div`
 	&.tourlist-wrapper {
-		padding: 4.8rem 0 0;
+		padding: 3.2rem 0 0;
 	}
 
 	&.full-width .main-content-wrapper {
@@ -121,6 +120,7 @@ const ProductCountContainer = styled.div`
 	&.tour-list-page {
 		margin-top: 2.4em;
 	}
+
 	.product-count-text {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -137,30 +137,34 @@ const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 6rem auto 4rem;
+	margin: 0 auto 2.4rem;
 `;
 
-const CategoryPageElements = props => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
-		props.pageSortingParams,
-	);
+const SpaceBlock = styled.div`
+	width: 100%;
+	height: ${({ space }) => `${space}rem`};
+`;
 
-	const {
-		location,
-		city,
-		pageType,
-		helmetFunctions,
-		onFetchProductList,
-		lang,
-		categoryId,
-		productListInfo,
-		entityDetails,
-		isSubCategoryPage,
-		subCategoryId,
-		categoryDetails,
-		prismicLongFormContent,
-		collectionIds,
-	} = props;
+const CategoryPageElements = ({
+	location,
+	city,
+	pageType,
+	helmetFunctions,
+	onFetchProductList,
+	lang,
+	categoryId,
+	productListInfo,
+	entityDetails,
+	isSubCategoryPage,
+	subCategoryId,
+	categoryDetails,
+	prismicLongFormContent,
+	collectionIds,
+	pageSortingParams: pageSortingParamsProp,
+}) => {
+	const [pageSortingParams, setPageSortingParams] = React.useState(
+		pageSortingParamsProp,
+	);
 
 	const sendPageViewEvent = () => {
 		trackPageView({
@@ -259,6 +263,13 @@ const CategoryPageElements = props => {
 					pageNo={inferredPageNo}
 				/>
 
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={breadcrumbsName}
+						linkUrls={breadcrumbsUrlAsPath}
+						linkHrefs={breadcrumbsUrlHref}
+					/>
+				</BreadCrumbContainer>
 				<div className='pane-wrapper'>
 					<div className='main-content-wrapper'>
 						<CategoryNameContainer>
@@ -348,7 +359,6 @@ const CategoryPageElements = props => {
 						{!productsNotFound && <Divider />}
 					</div>
 				</div>
-				<WishlistModal />
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
@@ -363,13 +373,7 @@ const CategoryPageElements = props => {
 						wrapInFAQSchema={wrapInFAQSchema}
 					/>
 				</Conditional>
-				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={breadcrumbsName}
-						linkUrls={breadcrumbsUrlAsPath}
-						linkHrefs={breadcrumbsUrlHref}
-					/>
-				</BreadCrumbContainer>
+				<SpaceBlock space={7.2} />
 				<DownloadAppSection isMid={true} />
 			</CategoryPageWrapper>
 		</>

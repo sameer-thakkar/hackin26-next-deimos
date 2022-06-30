@@ -1737,7 +1737,7 @@ export const IT = {
 			'Scopri esperienze uniche selezionate da esperti. Non perdere gli sconti last minute, risparmia alla grande riscattando Cashback e tanto altro ancora!',
 	},
 	BANNER_CITY: {
-		HEADING: 'Le migliori esperienze di {0} aspettano solo te.',
+		HEADING: 'Le migliori cose da fare a {0}',
 		SUB_HEADING:
 			'Scopri le migliori offerte per {0} grazie ai consigli dei nostri esperti. Approfitta di sconti last minute, biglietti istantanei, Cashback e molto altro ancora.',
 	},

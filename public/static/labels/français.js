@@ -1724,7 +1724,7 @@ export const FR = {
 			'Trouvez des expériences exceptionnelles, triées sur le volet. Profitez de réductions de dernière minute, faites des économies avec du cashback et bien plus encore.',
 	},
 	BANNER_CITY: {
-		HEADING: 'Les meilleures expériences de {0} vous attendent.',
+		HEADING: 'Meilleures expériences à faire à {0}',
 		SUB_HEADING:
 			'Découvrez ce que {0} a de mieux à offrir, selon des spécialistes. Profitez de réductions de dernière minute, de cashback, recevez vos billets immédiatement et bien plus.',
 	},
