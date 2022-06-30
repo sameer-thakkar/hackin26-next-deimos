@@ -49,7 +49,7 @@ const Image = ({
 		if (!isKnownSource) {
 			captureMessage(SENTRY_ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
 				extra: {
-					location: window.location,
+					pageUrl: window.location.href,
 					src,
 				},
 			});

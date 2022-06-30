@@ -33,10 +33,15 @@ const LogoWrapper = styled.div`
 		}
 	}
 
-	.whitelabel-logo {
+	.whitelabel-logo:not(.with-powered-by) {
+		width: 15.3rem;
+	}
+
+	.whitelabel-logo.with-powered-by {
 		height: 3.2rem;
 		width: auto;
 	}
+
 	.powered-by-headout {
 		height: 3.2rem;
 		width: auto;
@@ -84,6 +89,7 @@ const LogoSection = ({
 			confirmationPageLogo ||
 			invertLogo,
 		'whitelabel-logo': isWhitelabelHost,
+		'with-powered-by': showPoweredLogo,
 	});
 
 	return (

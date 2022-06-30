@@ -66,6 +66,7 @@ export const ANALYTICS_PROPERTIES = {
 	SELECTED_DATE: 'Selected Date',
 	SECTION: 'Section',
 	ACTION: 'Action',
+	DRM_CUSTOM_PARAMS: 'DRM Custom Params',
 };
 
 export const ANALYTICS_EVENTS = {

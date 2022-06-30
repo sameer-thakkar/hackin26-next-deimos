@@ -459,7 +459,7 @@ export const setCustomDimensions = values => {
 		path,
 		currentCity,
 		countryDisplayName,
-		currentLanguage = 'en',
+		currentLanguage = 'EN',
 		currencyCode,
 		pageId,
 		lastVisitedCollectionId,
@@ -476,13 +476,15 @@ export const setCustomDimensions = values => {
 		flowType,
 		averageRating,
 		reviewCount,
+		currentPageType,
 	} = values;
 	const dimensionsMap = {
 		[ANALYTICS_PROPERTIES.PLATFORM_NAME]: platform,
 		[ANALYTICS_PROPERTIES.SIGNED_IN]: isSignedIn,
 		[ANALYTICS_PROPERTIES.HSID]: hsId,
 		[ANALYTICS_PROPERTIES.CITY]: currentCity,
-		[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage.toLowerCase(),
+		[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
+		[ANALYTICS_PROPERTIES.PAGE_TYPE]: currentPageType,
 		[ANALYTICS_PROPERTIES.CURRENCY]: currencyCode || null,
 		[ANALYTICS_PROPERTIES.COLLECTION_ID]: lastVisitedCollectionId,
 		[ANALYTICS_PROPERTIES.COLLECTION_NAME]: lastVisitedCollectionName,
@@ -502,6 +504,12 @@ export const setCustomDimensions = values => {
 		[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: subCategoryName,
 		[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
 		[ANALYTICS_PROPERTIES.NO_OF_REVIEWS]: reviewCount,
+		[ANALYTICS_PROPERTIES.DRM_CUSTOM_PARAMS]: {
+			[ANALYTICS_PROPERTIES.CITY]: currentCity,
+			[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
+			[ANALYTICS_PROPERTIES.CURRENCY]: currencyCode || null,
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: currentPageType,
+		},
 	};
 	Object.keys(dimensionsMap)
 		.filter(k => dimensionsMap[k])

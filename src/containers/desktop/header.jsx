@@ -140,16 +140,9 @@ const HeaderWrapperStyled = styled.div`
 					height: 24px;
 
 					img {
-						height: 100%;
-						width: 15.3rem;
-
 						&.whitewash {
 							filter: brightness(0) invert(1);
 						}
-					}
-
-					img.whitelabel-logo {
-						width: auto;
 					}
 				}
 			}
