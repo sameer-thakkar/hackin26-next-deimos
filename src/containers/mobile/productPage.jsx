@@ -684,7 +684,7 @@ class ProductPageElements extends ProductPageBase {
 			vendorSanitaryInfo,
 			vendorSanitaryImages,
 			topReviews,
-			cancellationPolicy,
+			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
 		} = product;

@@ -10,7 +10,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Utilities */
 import { truncateNumber } from 'Utils/gen';
 import {
-	getDescriptorByType,
 	getDescriptorList,
 	getProductCardClickUrl,
 	getProductCashback,
@@ -29,7 +28,7 @@ import L1Booster from 'Components/common/l1Booster';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { DESCRIPTORS, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 
 /* Assets */
@@ -61,30 +60,6 @@ const PinnedCardWrapper = styled.div`
 		'image price descriptors';
 	grid-template-columns: 38.3em 1.8936170213fr 1fr;
 	margin-top: 2.4em;
-`;
-
-const PeopleChoiceSection = styled.div`
-	position: absolute;
-	display: flex;
-	height: 2.8em;
-	padding: 0.6em 0.8em;
-	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
-	border-radius: 0.2em;
-	background-color: ${colors.WHITE};
-	top: 2em;
-	left: 2em;
-	z-index: 99;
-	justify-content: center;
-	align-items: center;
-	svg {
-		width: 1.2em;
-		height: 1.2em;
-		margin-right: 0.4em;
-	}
-	.text {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		color: ${colors.GREY['44']};
-	}
 `;
 
 const ProductImage = styled.div`

@@ -413,7 +413,7 @@ class ProductPageElements extends ProductPageBase {
 			topReviews,
 			hasFreeCancellation,
 			imageUploads = [],
-			cancellationPolicy,
+			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
 		} = product;
