@@ -190,8 +190,6 @@ const BookingFlowRouteScreen = ({
 		} else if (calculatedHref?.includes('/tour')) {
 			Router.replace(calculatedPagesRoute, calculatedRoute);
 			return <PageLoader />;
-		} else if (href !== calculatedHref) {
-			Router.replace(calculatedPagesRoute, calculatedRoute);
 		}
 	}
 
