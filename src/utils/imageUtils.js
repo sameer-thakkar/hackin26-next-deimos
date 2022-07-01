@@ -1,6 +1,7 @@
 import {
 	CDN_IMGIX_BASE_SERVER,
 	CDN_IMGIX_OPEN_BASE_SERVER,
+	CDN_IMGIX_PRISMIC,
 	IMGIX_BLURHASH_PATH,
 } from 'Constants/constants';
 
@@ -120,6 +121,10 @@ export const sanitiseImageUrl = ({ url }) => {
 	updatedUrl = updatedUrl?.replace(
 		'cdn-s3-open.headout.com',
 		CDN_IMGIX_OPEN_BASE_SERVER,
+	);
+	updatedUrl = updatedUrl?.replace(
+		'prismic-io.s3.amazonaws.com',
+		CDN_IMGIX_PRISMIC,
 	);
 
 	updatedUrl = sanitiseURLProtocol(updatedUrl);

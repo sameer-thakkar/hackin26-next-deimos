@@ -198,6 +198,8 @@ export const CDN_IMGIX_BASE_SERVER = 'cdn-imgix.headout.com';
 
 export const CDN_IMGIX_OPEN_BASE_SERVER = 'cdn-imgix-open.headout.com';
 
+export const CDN_IMGIX_PRISMIC = 'images.prismic.io';
+
 export const INVENTORY_TYPE = {
 	FIXED_START_FIXED_DURATION: 'FIXED_START_FIXED_DURATION',
 	FIXED_START_FLEXIBLE_DURATION: 'FIXED_START_FLEXIBLE_DURATION',
