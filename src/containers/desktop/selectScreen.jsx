@@ -600,8 +600,6 @@ const SelectScreen = ({
 				/>
 			</SelectScreenWrapper>
 
-			{/* Whitespace for footer */}
-			<PaddingDiv space={10} />
 			<ImageModal
 				onClose={() => {
 					toggleExitIntentPopup(false);

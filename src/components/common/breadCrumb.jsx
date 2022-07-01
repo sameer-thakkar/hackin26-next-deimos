@@ -52,9 +52,11 @@ const BreadCrumbWrapper = styled.div`
 
 		@media (max-width: 768px) {
 			overflow-x: auto;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
 
 			&::-webkit-scrollbar {
-				width: 0;
+				display: none;
 			}
 
 			.breadcrumb-text {
