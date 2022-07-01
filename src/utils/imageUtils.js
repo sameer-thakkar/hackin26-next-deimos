@@ -96,7 +96,7 @@ export const makeIMGIXUrl = ({
 	if (quality) query.set('q', quality);
 	if (format) query.set('fm', format);
 
-	query.set('auto', 'compress, format');
+	query.set('auto', 'compress,format');
 	query.set('crop', 'faces');
 	query.set('fit', 'min');
 
