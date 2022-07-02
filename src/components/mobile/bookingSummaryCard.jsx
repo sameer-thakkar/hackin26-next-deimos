@@ -117,6 +117,8 @@ import { CashWings } from 'Assets/commonSvgs';
 import { CrossSvg } from 'Assets/svg/product';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -531,10 +533,22 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, breakup, cookies } = this.props;
+		const { selectedTourId } = booking;
 		this.isSeatmapProduct = isSeatmap(pricing);
 		this.fetchBreakup({ booking, pricing });
 		window.addEventListener('scroll', this.setPageScrollStatus);
+
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const { cancellable } = cancellationPolicyMap?.[selectedTourId] ?? {};
+		this.shouldShowStrictCancellationPolicy = false;
+		if (!cancellable) {
+			this.shouldShowStrictCancellationPolicy =
+				getABTestingVariant(
+					EXPERIMENT_NAMES.STRICT_CANCELLATION_CHECKOUT_PAGE,
+					cookies,
+				) === VARIANTS.SHOW_STRICT_CANCELLATION_ON_CHECKOUT_PAGE;
+		}
 	}
 
 	componentDidUpdate(prevProps) {
@@ -1484,19 +1498,30 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Booster>
-								{cancellable ? (
+							<Conditional if={cancellable}>
+								<Booster>
 									<GreenCheck />
-								) : (
+									<LSpan className='block'>
+										{cancellationPolicyString}
+									</LSpan>
+								</Booster>
+							</Conditional>
+							<Conditional
+								if={
+									!cancellable &&
+									this.shouldShowStrictCancellationPolicy
+								}
+							>
+								<Booster>
 									<CrossSvg fill={colors.WARNING_RED} />
-								)}
-								<LSpan className='block'>
-									{cancellable
-										? cancellationPolicyString
-										: strings.CANCELLATION_POLICY
-												.NON_REFUNDABLE_TICKETS}
-								</LSpan>
-							</Booster>
+									<LSpan className='block'>
+										{
+											strings.CANCELLATION_POLICY
+												.NON_REFUNDABLE_TICKETS
+										}
+									</LSpan>
+								</Booster>
+							</Conditional>
 							{!(
 								extraChargesList && extraChargesList.length > 0
 							) && !isOnSelectPage ? (

@@ -112,6 +112,8 @@ import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -330,14 +332,27 @@ class BookingCardCheckout extends React.Component {
 			onFetchBreakup,
 			onFetchSeatmapBreakup,
 			flowType,
+			breakup,
+			cookies,
 		} = this.props;
-		const { id, selectedVariantId } = booking;
+		const { id, selectedVariantId, selectedTourId } = booking;
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (!fetchingStatus) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
+		}
+
+		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
+		const { cancellable } = cancellationPolicyMap?.[selectedTourId] ?? {};
+		this.shouldShowStrictCancellationPolicy = false;
+		if (!cancellable) {
+			this.shouldShowStrictCancellationPolicy =
+				getABTestingVariant(
+					EXPERIMENT_NAMES.STRICT_CANCELLATION_CHECKOUT_PAGE,
+					cookies,
+				) === VARIANTS.SHOW_STRICT_CANCELLATION_ON_CHECKOUT_PAGE;
 		}
 	}
 
@@ -725,27 +740,45 @@ class BookingCardCheckout extends React.Component {
 		});
 
 		return (
-			<StyledContainer className='align-items-center'>
-				<StyledContainerItem>
-					{cancellable && cancellationValidity ? (
-						<TickSvg className='w-2 h-2' />
-					) : (
-						<CrossSvg fill={colors.WARNING_RED} width={14} />
-					)}
-				</StyledContainerItem>
-				<StyledContainerItem marginLeft={1}>
-					<Text
-						color={colors.GREY['44']}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						className='block'
-					>
-						{cancellable && cancellationValidity
-							? strings.PPD_FREE_CANCEL
-							: strings.CANCELLATION_POLICY
-									.NON_REFUNDABLE_TICKETS}
-					</Text>
-				</StyledContainerItem>
-			</StyledContainer>
+			<>
+				<Conditional if={cancellable && cancellationValidity}>
+					<StyledContainer className='align-items-center'>
+						<StyledContainerItem>
+							<TickSvg className='w-2 h-2' />
+						</StyledContainerItem>
+						<StyledContainerItem marginLeft={1}>
+							<Text
+								color={colors.GREY['44']}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+								className='block'
+							>
+								{strings.PPD_FREE_CANCEL}
+							</Text>
+						</StyledContainerItem>
+					</StyledContainer>
+				</Conditional>
+				<Conditional
+					if={!cancellable && this.shouldShowStrictCancellationPolicy}
+				>
+					<StyledContainer className='align-items-center'>
+						<StyledContainerItem>
+							<CrossSvg fill={colors.WARNING_RED} width={14} />
+						</StyledContainerItem>
+						<StyledContainerItem marginLeft={1}>
+							<Text
+								color={colors.GREY['44']}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+								className='block'
+							>
+								{
+									strings.CANCELLATION_POLICY
+										.NON_REFUNDABLE_TICKETS
+								}
+							</Text>
+						</StyledContainerItem>
+					</StyledContainer>
+				</Conditional>
+			</>
 		);
 	};
 
