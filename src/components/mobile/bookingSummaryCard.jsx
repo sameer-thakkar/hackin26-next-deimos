@@ -297,7 +297,7 @@ const BookingDetails = styled.div`
 		top: 5.6rem;
 		background-color: ${colors.WHITE};
 		z-index: 101;
-		border-bottom: 1px solid ${colors.GREY['E2']};
+		padding-bottom: 1.5rem;
 	`};
 `;
 
