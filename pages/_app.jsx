@@ -823,6 +823,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 					context: ctx,
 				}),
 			);
+			if (paramLang === 'en') {
+				return redirectTo(
+					res,
+					`${location.asPath.replace(`/${paramLang}`, '')}`,
+				);
+			}
 		} else if (
 			cookieLang &&
 			ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
