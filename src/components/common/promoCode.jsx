@@ -32,7 +32,7 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import PageLoader from 'Components/common/pageLoader';
+import { InlineLoader } from 'Components/common/pageLoader';
 import { getBreakupFetchingStatus } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import Conditional from 'Components/common/conditional';
@@ -98,6 +98,20 @@ const LoaderWrapper = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	position: relative;
+
+	${InlineLoader} {
+		width: 4rem;
+		height: 4rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+
+		&:before {
+			border-top-color: ${colors.GREY_DS.G2};
+		}
+	}
 `;
 
 class PromoCode extends React.Component {
@@ -307,7 +321,7 @@ class PromoCode extends React.Component {
 				</Button>
 				<Conditional if={breakupFetchingStatus}>
 					<LoaderWrapper>
-						<PageLoader height={'100%'} isPromoCodeLoader />
+						<InlineLoader />
 					</LoaderWrapper>
 				</Conditional>
 			</PromocodeContainer>

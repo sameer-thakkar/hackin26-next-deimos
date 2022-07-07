@@ -669,7 +669,7 @@ class AppElements extends App {
 							!(pageLoaded && hsidReady)
 						}
 					>
-						<PageLoader shouldOverlay={!hsidReady} />
+						<PageLoader />
 					</Conditional>
 					<Notifications key='notifications' />
 					<Conditional if={pageLoaded}>

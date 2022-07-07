@@ -171,7 +171,7 @@ const TourDetailsSelection = ({
 	};
 
 	if (showLoader) {
-		return <PageLoader height={500} />;
+		return <PageLoader />;
 	}
 
 	const handleNextClick = () => {

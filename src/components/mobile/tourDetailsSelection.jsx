@@ -196,7 +196,7 @@ const TourDetailsSelection = ({
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
 
 	if (showLoader) {
-		return <PageLoader height={500} />;
+		return <PageLoader />;
 	}
 
 	const isSingleTime = doesTourHaveSingleTimeSlot(

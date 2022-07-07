@@ -6,25 +6,17 @@ import classNames from 'classnames';
 
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 
 const PageLoaderContainer = styled.div`
 	width: 100%;
-	height: ${({ height }) =>
-		height
-			? typeof height === 'number'
-				? `${height}px`
-				: height
-			: '100vh'};
+	height: 100vh;
 	text-align: center;
-	position: relative;
+	position: fixed;
+	z-index: 100; // Header is 99
+	top: 0;
+	left: 0;
 	background-color: #fff;
-
-	&.overlay {
-		position: fixed;
-		z-index: 99;
-	}
 
 	@media (max-width: 768px) {
 		&.more-date-loader {
@@ -56,42 +48,26 @@ const SpinAnimation = keyframes`
 	}
 `;
 
-const Spinner = styled.div`
+export const InlineLoader = styled.div`
 	position: relative;
-	${({ isPromoCodeLoader }) =>
-		isPromoCodeLoader
-			? `width: 4rem;
-			height: 4rem;
-			display: flex;
-			justify-content: center;
-			align-items: center;`
-			: `width: 4.8rem;
-			height: 4.8rem;`}
+	width: 4.8rem;
+	height: 4.8rem;
+	display: flex;
+
 	&:after,
 	&:before {
 		content: '';
 		position: absolute;
 		border-radius: 100%;
-		border: 0.6rem solid transparent;
-		${({ isPromoCodeLoader }) =>
-			isPromoCodeLoader
-				? `width: 4rem;
-			height: 4rem;
-			border-top-color: ${colors.GREY_DS.G2};`
-				: `width: 4.8rem;
-			height: 4.8rem; 
-			top: -0.6rem;
-			left: -0.6rem; 
-			border-top-color: ${colors.PURPS};`}
+		border: 0.6rem solid ${colors.GREY_DS.G8};
+		width: 100%;
+		height: 100%;
 	}
 
 	&:before {
-		z-index: 100;
+		border-top-color: ${colors.PURPS};
+		z-index: 1;
 		animation: ${SpinAnimation} 1s infinite;
-	}
-
-	&:after {
-		border: 0.6rem solid ${colors.GREY_DS.G8};
 	}
 
 	@media (max-width: 768px) {
@@ -100,8 +76,6 @@ const Spinner = styled.div`
 
 		&:after,
 		&:before {
-			top: -0.4rem;
-			left: -0.4rem;
 			width: 3.6rem;
 			height: 3.6rem;
 			border-width: 0.4rem;
@@ -110,31 +84,34 @@ const Spinner = styled.div`
 `;
 
 const LoadingText = styled.div`
+	margin-top: 0.6rem;
+	margin-left: 0.6rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	}
 `;
 
-const PageLoader = ({
-	className,
-	textToDisplay,
-	shouldOverlay = false,
-	height = null,
-	isPromoCodeLoader = false,
-}) => (
+/**
+ * Use this component if you wish to cover entire screen with a loader. (it will overlay on top of components)
+ * for inline usages, use the Named Import `InlineLoader` from this file instead.
+ *
+ * @param props.textToDisplay pass this if you wish to override the defauly loading text (default: 'Loading...')
+ * @returns Markup for Full Page Overlay with a centered Loader Animation.
+ */
+const PageLoader = ({ className, textToDisplay }) => (
 	<PageLoaderContainer
 		className={classNames({
 			'page-loader': true,
 			[className]: !!className,
-			overlay: shouldOverlay,
 		})}
-		height={height}
 	>
 		<PageLoaderWrapper>
-			<Spinner isPromoCodeLoader={isPromoCodeLoader} />
-			<Conditional if={!isPromoCodeLoader}>
-				<LoadingText>
-					{textToDisplay ? textToDisplay : strings.LOADING}
-				</LoadingText>
-			</Conditional>
+			<InlineLoader />
+			<LoadingText>
+				{textToDisplay ? textToDisplay : strings.LOADING}
+			</LoadingText>
 		</PageLoaderWrapper>
 	</PageLoaderContainer>
 );
@@ -142,7 +119,6 @@ const PageLoader = ({
 PageLoader.propTypes = {
 	className: PropTypes.string,
 	textToDisplay: PropTypes.string,
-	shouldOverlay: PropTypes.bool,
 };
 
 export default PageLoader;

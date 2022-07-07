@@ -545,7 +545,7 @@ const SelectScreen = ({
 				</Conditional>
 
 				<Conditional if={isPriceFetchInProgress}>
-					<PageLoader shouldOverlay />
+					<PageLoader />
 				</Conditional>
 
 				<Conditional

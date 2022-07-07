@@ -147,7 +147,7 @@ const TourDetailsSelection = ({
 				</Block>
 			</TourSectionContent>
 			<Conditional if={showLoader}>
-				<PageLoader height={500} />
+				<PageLoader />
 			</Conditional>
 		</TourDetailsWrapper>
 	);
