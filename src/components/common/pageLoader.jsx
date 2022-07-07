@@ -19,6 +19,7 @@ const PageLoaderContainer = styled.div`
 	background-color: #fff;
 
 	@media (max-width: 768px) {
+		height: 100%;
 		&.more-date-loader {
 			position: fixed;
 			top: 0;
