@@ -826,7 +826,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			if (paramLang === 'en') {
 				return redirectTo(
 					res,
-					`${location.asPath.replace(`/${paramLang}`, '')}`,
+					`${location.asPath.replace(`/${paramLang}/`, '')}`,
 				);
 			}
 		} else if (

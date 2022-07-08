@@ -36,7 +36,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		}
 	};
 
-	onTimeSlotChange = (time, defaultSelection) => {
+	onTimeSlotChange = ({ time, defaultSelection }) => {
 		this.props.onTimeChange(time, defaultSelection);
 	};
 
