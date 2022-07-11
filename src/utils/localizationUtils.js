@@ -100,6 +100,6 @@ export const getLocalizedPercentage = (value, lang) => {
 };
 
 export const getFirstValidLocale = (localeCodesArray = []) =>
-	localeCodesArray
-		.filter(locale => ACTIVE_LANGUAGE_CODES.includes(locale))
-		.at(0);
+	localeCodesArray.filter(locale =>
+		ACTIVE_LANGUAGE_CODES.includes(locale),
+	)[0];
