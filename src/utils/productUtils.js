@@ -899,14 +899,6 @@ export const getDescriptorByType = ({ descriptorType, descriptors = [] }) =>
 
 export const getDescriptorObject = descriptor => {
 	const DESCRIPTOR_MAP = getDescriptorsMap();
-	if (descriptor.includes(VARIABLE_DESCRIPTORS.GROUP_SIZE)) {
-		const count = /\d+/.exec(descriptor);
-		const { label, icon } = DESCRIPTOR_MAP[VARIABLE_DESCRIPTORS.GROUP_SIZE];
-		return {
-			label: strings.formatString(label, count),
-			icon,
-		};
-	}
 	return DESCRIPTOR_MAP[descriptor];
 };
 

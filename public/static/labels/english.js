@@ -134,6 +134,7 @@ export const EN = {
 	PPD_RETURN_TRANSFERS: 'Return Transfers',
 	PPD_MEALS_INCLUDED: 'Meals Included',
 	PPD_VALIDITY: 'Extended Validity',
+	PPD_GROUP_SIZE: 'Group Size {0}',
 	GET_CASHBACK: 'Get {0} Cashback',
 
 	// productPage.jsx, PP

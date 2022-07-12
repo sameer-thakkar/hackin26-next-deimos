@@ -137,6 +137,7 @@ export const IT = {
 	PPD_RETURN_TRANSFERS: 'Trasferimenti inclusi',
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
 	PPD_VALIDITY: 'Validità estesa',
+	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',
 	GET_CASHBACK: 'Ricevi {0} in Cashback',
 
 	// productPage.jsx, PP
