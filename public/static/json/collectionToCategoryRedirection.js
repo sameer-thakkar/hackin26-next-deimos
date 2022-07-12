@@ -455,24 +455,7 @@ export const redirectionInfo = [
 		targetPage: 'SubCategory',
 		id: 406,
 	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
-		id: 408,
-	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
-		id: 409,
-	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
-		id: 410,
-	},
+
 	{
 		cityId: 6,
 		targetId: 1073,
@@ -485,12 +468,7 @@ export const redirectionInfo = [
 		targetPage: 'SubCategory',
 		id: 412,
 	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
-		id: 413,
-	},
+
 	{
 		cityId: 6,
 		targetId: 1073,
