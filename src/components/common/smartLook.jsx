@@ -65,9 +65,13 @@ class SmartLook extends React.Component {
 		if (updatedHsid) {
 			this.abTestingVariant =
 				this.abTestingVariant ||
-				getABTestingVariant(experimentName, {
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				});
+				getABTestingVariant(
+					experimentName,
+					{
+						[COOKIE.SANDBOX_ID]: updatedHsid,
+					},
+					true,
+				);
 			// Only proceed if A/B variant allows
 			if (this.abTestingVariant === 'LOAD') {
 				this.initialize();
