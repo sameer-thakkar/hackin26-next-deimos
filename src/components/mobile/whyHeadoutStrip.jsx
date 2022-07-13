@@ -16,6 +16,11 @@ import {
 
 const WhyHeadoutContainer = styled.div`
 	margin: 4.8rem 2.4rem;
+
+	&.is-collections-page {
+		margin-top: 0;
+	}
+
 	.payment-section-wrapper + & {
 		margin: 0 2.4rem 4.8rem;
 	}
@@ -55,7 +60,7 @@ const WhyHeadoutContainer = styled.div`
 	}
 `;
 
-const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
+const WhyHeadoutStrip = ({ showWhyHeadoutBlock, className = '' }) => {
 	if (!showWhyHeadoutBlock) {
 		return null;
 	}
@@ -79,7 +84,7 @@ const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	);
 
 	return (
-		<WhyHeadoutContainer>
+		<WhyHeadoutContainer className={className}>
 			<span className='title'>{strings.GWHS_TITLE_DESKTOP}</span>
 			<div className='content'>
 				{getWhyBlock(

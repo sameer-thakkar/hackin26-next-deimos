@@ -1779,7 +1779,7 @@ export const EN = {
 		BEST_SEAT_DISCLAIMER:
 			'You will receive the best available seats for the section and price selected in this step. Tickets purchased together will be seated together.',
 	},
-	PARTNERS_SECTION_HEADING: 'Our Trusted Partners Worldwide',
+	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',
 	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
 	CANCELLATION_POLICY: {
 		HEADING: 'Amendment Policy',

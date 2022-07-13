@@ -25,6 +25,7 @@ import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
+import { changePage } from 'Actions/page';
 
 /* Utilities */
 import {
@@ -129,8 +130,6 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
-import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import { changePage } from 'Actions/page';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -553,10 +552,6 @@ class AppElements extends App {
 		}
 	};
 
-	shouldShowBreadcrumbs = () =>
-		!PlatformUtils.isDesktop() &&
-		doesCurrentRouteIncludeString('e-', this.props.location);
-
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
 		getSourceFromUrl(location) !== 'android_app';
@@ -735,13 +730,6 @@ class AppElements extends App {
 					<HasOffers key='has-offers' />
 					<Conditional if={pageLoaded}>
 						<WhyHeadoutStrip key='whyHeadoutStrip' />
-						<Conditional if={this.shouldShowBreadcrumbs()}>
-							<BreadCrumbs
-								params={query}
-								location={location}
-								currentPage={currentPage}
-							/>
-						</Conditional>
 						<Footer />
 					</Conditional>
 					<SmartLook cookies={cookies} />

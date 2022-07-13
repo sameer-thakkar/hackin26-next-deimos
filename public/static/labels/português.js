@@ -1887,7 +1887,7 @@ export const PT = {
 
 	MUST_DO_THINGS_IN_CITY: 'Atrações imperdíveis em {0}',
 	SEE_TICKETS: 'Ver ingressos',
-	PARTNERS_SECTION_HEADING: 'Nossos parceiros de confiança ao redor do mundo',
+	PARTNERS_SECTION_HEADING: 'Colaboramos com os melhores parceiros',
 	CANCELLATION_POLICY_HEADING: 'Política de cancelamento',
 	CANCELLATION_POLICY: {
 		HEADING: 'Política de alteração',

@@ -1884,7 +1884,7 @@ export const NL = {
 
 	MUST_DO_THINGS_IN_CITY: 'Niet te missen in {0}',
 	SEE_TICKETS: 'Zie tickets',
-	PARTNERS_SECTION_HEADING: 'Onze vertrouwde partners wereldwijd',
+	PARTNERS_SECTION_HEADING: 'We werken samen met de beste partners',
 	CANCELLATION_POLICY_HEADING: 'Annuleringsbeleid',
 	CANCELLATION_POLICY: {
 		HEADING: 'Wijzigingsbeleid',

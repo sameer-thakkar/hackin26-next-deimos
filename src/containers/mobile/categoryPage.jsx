@@ -272,7 +272,11 @@ const Divider = styled.div`
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 5.2em 2.4em;
+	margin: 0.8rem 0 0;
+
+	.bread-crumb-wrapper {
+		padding: 0 2.4rem;
+	}
 `;
 
 const CategoryPageElements = props => {
@@ -519,6 +523,13 @@ const CategoryPageElements = props => {
 					pageSortingParams={pageSortingParams}
 					pageNo={inferredPageNo}
 				/>
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={breadcrumbsName}
+						linkUrls={breadcrumbsUrlAsPath}
+						linkHrefs={breadcrumbsUrlHref}
+					/>
+				</BreadCrumbContainer>
 				<CategoryNameContainer
 					onClick={isAmp ? null : onShowCategoriesModalClick}
 					on={
@@ -664,13 +675,6 @@ const CategoryPageElements = props => {
 						wrapInFAQSchema={wrapInFAQSchema}
 					/>
 				</Conditional>
-				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={breadcrumbsName}
-						linkUrls={breadcrumbsUrlAsPath}
-						linkHrefs={breadcrumbsUrlHref}
-					/>
-				</BreadCrumbContainer>
 				<Conditional if={totalExperiencesWithoutFilters > 0}>
 					<FloatingButton
 						clickCallback={onFilterFabClick}

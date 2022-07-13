@@ -17,6 +17,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getCitiesMap,
+	getCurrentPage,
 	getHost,
 	getSandboxID,
 	getSelectedVariantId,
@@ -122,6 +123,7 @@ const mapStateToProps = (state, ownProps) => {
 	const currentCityCode = state?.city?.currentCityCode;
 	const similarProductIds =
 		state?.similarProductStore?.[String(id)]?.productIdList || [];
+	const currentPage = getCurrentPage(state);
 	return {
 		id,
 		query,
@@ -139,6 +141,7 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: ownProps.cookies,
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
+		currentPage,
 	};
 };
 

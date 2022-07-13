@@ -66,6 +66,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -654,6 +655,9 @@ class ProductPageElements extends ProductPageBase {
 			amp,
 			selectVariantId,
 			variantId,
+			currentPage,
+			query,
+			location,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -706,6 +710,11 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
+				<BreadCrumbs
+					params={query}
+					location={location}
+					currentPage={currentPage}
+				/>
 				{imageUploads.length > 0 ? (
 					<BannerContainer>
 						<RenderOneOf

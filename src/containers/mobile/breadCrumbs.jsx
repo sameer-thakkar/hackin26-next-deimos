@@ -15,7 +15,11 @@ import {
 import BreadCrumb from 'Components/common/breadCrumb';
 
 const BreadCrumbWrapper = styled.div`
-	padding: 0 2.4em 2.4em 2.4em;
+	margin: 0.8rem 0;
+
+	.bread-crumb-wrapper {
+		padding: 0 2.4rem;
+	}
 `;
 
 const BreadCrumbs = ({ params, product, citiesMap }) => {

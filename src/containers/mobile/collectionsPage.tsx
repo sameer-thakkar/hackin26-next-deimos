@@ -164,7 +164,11 @@ const SpaceBlock = styled.div`
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 1.2rem 2.4rem 3.2rem;
+	margin: 0.8rem 0 0;
+
+	.bread-crumb-wrapper {
+		padding: 0 2.4rem;
+	}
 `;
 
 const CollectionsPage = ({
@@ -217,6 +221,13 @@ const CollectionsPage = ({
 	return (
 		<CollectionWrapper className={ampClassName}>
 			<HelmetUtilities {...helmetFunctions} />
+			<BreadCrumbContainer>
+				<BreadCrumb
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					linkHrefs={linkHrefs}
+				/>
+			</BreadCrumbContainer>
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 				<Conditional if={subtext}>
@@ -272,36 +283,38 @@ const CollectionsPage = ({
 					return null;
 				})}
 			</CarouselSectionContainer>
-			<ExploreSectionContainer className='explore-collections'>
-				<Conditional if={totalItems || isLoading}>
-					<>
-						<FeedSectionHeader
-							title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-						<SpaceBlock />
-					</>
-				</Conditional>
-				<ProductCardGrid
-					isCollectionGrid
-					collectionId={id}
-					listNameInAnalytics={displayName}
-					location={location}
-					productIds={productIds}
-					pageSortingParams={pageSortingParams}
-					nextOffset={nextOffset}
-					isLoading={isLoading}
-					nextPageUrl={nextPageUrl}
-					showCityName={false}
-					cityCode={cityCode}
-					showShowMore={!!nextOffset}
-					showMoreClickCallback={onFetchCollectionsInfoById}
-					setPageSortingParams={setPageSortingParams}
-					totalItems={totalItems}
-					isMobile
-				/>
-			</ExploreSectionContainer>
+			<Conditional if={productIds.length}>
+				<ExploreSectionContainer className='explore-collections'>
+					<Conditional if={totalItems || isLoading}>
+						<>
+							<FeedSectionHeader
+								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<SpaceBlock />
+						</>
+					</Conditional>
+					<ProductCardGrid
+						isCollectionGrid
+						collectionId={id}
+						listNameInAnalytics={displayName}
+						location={location}
+						productIds={productIds}
+						pageSortingParams={pageSortingParams}
+						nextOffset={nextOffset}
+						isLoading={isLoading}
+						nextPageUrl={nextPageUrl}
+						showCityName={false}
+						cityCode={cityCode}
+						showShowMore={!!nextOffset}
+						showMoreClickCallback={onFetchCollectionsInfoById}
+						setPageSortingParams={setPageSortingParams}
+						totalItems={totalItems}
+						isMobile
+					/>
+				</ExploreSectionContainer>
+			</Conditional>
 			<TopAttractionSection
 				cityName={displayName}
 				lang={lang}
@@ -322,15 +335,8 @@ const CollectionsPage = ({
 					wrapInFAQSchema={wrapInFAQSchema}
 				/>
 			</Conditional>
-			<BreadCrumbContainer>
-				<BreadCrumb
-					linkTexts={linkTexts}
-					linkUrls={linkUrls}
-					linkHrefs={linkHrefs}
-				/>
-			</BreadCrumbContainer>
 			<DownloadSection />
-			<WhyHeadoutStrip />
+			<WhyHeadoutStrip className='is-collections-page' />
 		</CollectionWrapper>
 	);
 };
