@@ -33,9 +33,13 @@ NEXT_PUBLIC_CDN_BASE_URL = 'https://assets-web.headout.com'
 NEXT_PUBLIC_NODE_ENV = 'development'
 ALT_CANCEL_SLACK_BOT_TOKEN = ''
 ZENDESK_API_TOKEN = ''
+NEXT_PUBLIC_DEV_H_AT_TOKEN = ''
 ```
 
-Note: Take `ALT_CANCEL_SLACK_BOT_TOKEN` and `ZENDESK_API_TOKEN` from #passwords slack channel.
+Note:
+
+1. Take `ALT_CANCEL_SLACK_BOT_TOKEN` and `ZENDESK_API_TOKEN` from #passwords slack channel.
+2. `NEXT_PUBLIC_DEV_H_AT_TOKEN` set tokens, currently used in aqua for development.
 
 NPM `build` and `dev` targets are auto set to configure environment variables depending on the `APP_ENV` env variable provided. It generates a new `.env.local` locally that is hard-linked to the relevant env file.
 Mapping of `.env.local` to target env files:
@@ -53,10 +57,7 @@ Sets `APP_ENV=development` and `NODE_ENV=development`.
 $ yarn dev
 ```
 
-
 > _⚠️ Do `yarn build` before running `yarn dev` for the first time, as required css files are generated on build._
-
-
 
 ## Local build testing
 

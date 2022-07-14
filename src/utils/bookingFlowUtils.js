@@ -327,7 +327,8 @@ export const hideMobileStickyFooter = ({ currentPage, location }) =>
 	doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 	doesCurrentRouteIncludeString('supply-partner', location) ||
 	(isBookingFlowPage({ currentPage, location }) &&
-		hideFooterOnMobileBookingFlow({ location }));
+		hideFooterOnMobileBookingFlow({ location })) ||
+	doesCurrentRouteIncludeString('/profile/booking', location);
 
 export const isConfirmationPage = ({ location }) =>
 	location.pathname.includes('confirmation');

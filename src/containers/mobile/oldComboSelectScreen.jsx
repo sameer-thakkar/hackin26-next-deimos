@@ -47,7 +47,6 @@ const ComboSelectScreen = ({
 	startingStep,
 	startingSubstep,
 }) => {
-
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
 	const [currentSubstep, jumpToSubstep] = React.useState(

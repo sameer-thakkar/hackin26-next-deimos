@@ -86,7 +86,8 @@ const PaymentMethodSelection = ({
 									dropdownType: DROPDOWN_TYPES.PAYMENT_FIELD,
 									[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 										paymentMethodsInfo?.length,
-									[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+									[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
+										selectedPaymentMethod,
 								});
 							}}
 						/>

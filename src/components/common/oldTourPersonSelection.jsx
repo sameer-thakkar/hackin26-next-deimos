@@ -355,11 +355,8 @@ class TourPersonSelection extends React.Component {
 		this.props.selectionMap.reduce((people, total) => total + people);
 
 	handleSelectionChange = (personType, val, changeQuery) => {
-		const {
-			onPersonSelectionChange,
-			selectionMap,
-			trackOnPersonChange,
-		} = this.props;
+		const { onPersonSelectionChange, selectionMap, trackOnPersonChange } =
+			this.props;
 		if (trackOnPersonChange)
 			trackOnPersonChange({ paxType: personType, paxCount: val });
 		const updatedSelectionMap = {
