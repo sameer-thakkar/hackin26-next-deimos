@@ -111,7 +111,7 @@ export const PT = {
 	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: 'Plataforma utilizada por mais de 100 mil pessoas todo mês',
 	PPHP_PITCH_2: 'Os menores preços e disponibilidades de última hora',
-	PPHP_PITCH_3: 'Descubra e aproveite mais de 10 mil experiências',
+	PPHP_PITCH_3: 'Descubra e aproveite mais de 15 mil experiências',
 	PPHP_PITCH_4: 'Confira as avaliações e fotos profissionais',
 
 	// productRating.jsx, PPPR,
@@ -681,13 +681,13 @@ export const PT = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Por que escolher a Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 10 milhões de viajantes e estamos aqui para ajudar',
+		'Já servimos mais de 15 milhões de viajantes e estamos aqui para ajudar',
 	GWHS_TITLE_MOBILE: 'Por que confiar na Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mais de 10 milhões',
+			title: 'Mais de 15 milhões',
 			description:
-				'de clientes satisfeitos com mais de 10 mil experiências',
+				'de clientes satisfeitos com mais de 15 mil experiências',
 		},
 		{
 			title: '',
@@ -706,9 +706,9 @@ export const PT = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Mais de 10 milhões',
+			title: 'Mais de 15 milhões',
 			description:
-				'de clientes satisfeitos com mais de 10 mil experiências',
+				'de clientes satisfeitos com mais de 15 mil experiências',
 		},
 		{
 			title: '',
@@ -1557,7 +1557,7 @@ export const PT = {
 				END: 'já usaram nossos serviços',
 			},
 			EXPERIENCES: {
-				START: 'Mais de 10 mil',
+				START: 'Mais de 15 mil',
 				END: 'experiências para explorar',
 			},
 		},
@@ -1579,7 +1579,7 @@ export const PT = {
 			PITCH_4: {
 				TEXT: 'A maneira de {0} mais de {1} experiências.',
 				SPECIAL_TEXT_0: 'descobrir',
-				SPECIAL_TEXT_1: '10 mil',
+				SPECIAL_TEXT_1: '15 mil',
 			},
 		},
 		HEADOUT_REVIEW: {
