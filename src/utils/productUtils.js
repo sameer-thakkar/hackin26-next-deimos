@@ -45,6 +45,7 @@ import { sanitiseURLProtocol, getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllAttractionsAsPath } from './collectionsUtils';
+import moment from 'moment';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1160,7 +1161,7 @@ export const getCancellationPolicyString = ({
 	const cancellableUptoHours = getDurationInHours(cancellableUptoMinutes);
 	const reschedulableUptoHours = getDurationInHours(reschedulableUptoMinutes);
 	const formattedValidUptoDate = isDateValid(validUptoDate)
-		? format(validUptoDate, 'd mmmm, yyyy')
+		? moment(validUptoDate).format('D MMM, YYYY')
 		: null;
 
 	let amendableTime, amendableDate;
@@ -1261,7 +1262,7 @@ export const getTicketValidityString = ({ ticketValidity = {} }) => {
 		? parseInt(validUptoDays / 30)
 		: 0;
 	const formattedValidUptoDate = isDateValid(validUptoDate)
-		? format(validUptoDate, 'd mmmm, yyyy')
+		? moment(validUptoDate).format('D MMM, YYYY')
 		: null;
 
 	switch (validityType) {

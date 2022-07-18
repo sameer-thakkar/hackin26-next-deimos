@@ -449,7 +449,7 @@ const VoucherConfirmation = ({
 					{strings.formatString(
 						strings.VALIDITY.VALID_UNTIL,
 						validityType === VALIDITY_TYPES.UNTIL_DATE
-							? format(validUptoDate, 'd mmmm, yyyy')
+							? moment(validUptoDate).format('D MMM, YYYY')
 							: format(
 									addDay(selectedDate, validUptoDays),
 									'd mmmm, yyyy',
