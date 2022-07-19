@@ -77,15 +77,17 @@ class LanguageSelectorElements extends React.PureComponent {
 			const url = this.getLanguageUrl(paramLang, code);
 			if (code === languageCode) return null;
 			return (
-				<ListItem key={code}>
+				<ListItem
+					onClick={() =>
+						onLanguageItemClick({
+							isFallback,
+							url,
+							languageCode: code,
+						})
+					}
+					key={code}
+				>
 					<Anchor
-						onClick={() =>
-							onLanguageItemClick({
-								isFallback,
-								url,
-								languageCode: code,
-							})
-						}
 						href={isFallback ? null : url}
 						as={isFallback ? 'div' : 'a'}
 						className='block core-language-link'
