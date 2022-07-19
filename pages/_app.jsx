@@ -933,17 +933,13 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	// which happens via url slug
 	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
 
-	// if status already non-200 calling `Page.getInitialProps` is redundant.
-	const isInitSvStatusOk = isServer ? res?.statusCode === 200 : true;
-
 	const localizedStrings = await getLocalizationLabels({ lang });
-	const pageProps =
-		Component.getInitialProps && isInitSvStatusOk
-			? await Component.getInitialProps({
-					...ctx,
-					localizedStrings,
-			  })
-			: {} || {};
+	const pageProps = Component.getInitialProps
+		? await Component.getInitialProps({
+				...ctx,
+				localizedStrings,
+		  })
+		: {} || {};
 	const pageStatusCode = res ? res.statusCode : null;
 
 	const url = req ? req.url : window?.location.href;
