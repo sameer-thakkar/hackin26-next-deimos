@@ -2,6 +2,7 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import Head from 'next/head';
+import { captureException } from '@sentry/nextjs';
 
 /* Components/Containers */
 import MobileNotFound from 'Containers/mobile/notFound';
@@ -20,16 +21,22 @@ import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
 
 /* Constants */
-import { PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE, SENTRY_TAGS } from 'Constants/constants';
 
 const Error = props => {
-	const { statusCode } = props;
+	const { statusCode, err } = props;
 	const [searchBarDropdownStatus, setSearchStatus] = React.useState(null);
 	const dispatch = useDispatch();
 
 	React.useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));
-	}, []);
+		if (statusCode !== 404)
+			captureException(err, {
+				tags: {
+					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+				},
+			});
+	}, [err, statusCode]);
 
 	const handleSearchBarDropdown = val => {
 		trackEvent({
@@ -87,7 +94,7 @@ Error.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	await store.dispatch(changePage(PAGE_TYPE.ERROR));
 	await store.dispatch(fetchCities());
-	return { location };
+	return { location, err };
 };
 
 export default Error;

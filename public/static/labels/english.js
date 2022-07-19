@@ -1125,7 +1125,7 @@ export const EN = {
 	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: 'Your seats will be together with unrestricted view',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-	YOU_SAVED: 'You Saved',
+	YOU_SAVED: 'You saved',
 	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Select date and time',
 	//singleDate.jsx

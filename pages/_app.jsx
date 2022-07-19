@@ -568,6 +568,7 @@ class AppElements extends App {
 			host,
 			serverStatusCode,
 			isBot,
+			err,
 		} = this.props;
 		const showComponent = !serverStatusCode;
 		const {
@@ -715,6 +716,7 @@ class AppElements extends App {
 							statusCode={serverStatusCode}
 							location={location}
 							query={location.query}
+							err={err}
 						/>
 					</Conditional>
 					<Conditional if={!isBiLinkGeneratorPage}>
@@ -978,6 +980,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		isBot: isUABot,
 		isCritical: isCritical,
 		isCriticalEnabled: isCriticalEnabled,
+		err: ctx.err,
 	};
 };
 

@@ -351,7 +351,7 @@ const FooterElements = props => {
 
 							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
 								item
-							]?.cityCode.toLowerCase()}&lang=${currentLang}`;
+							]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
 
 							return (
 								<Link href={pagesHref} as={url} key={index}>
