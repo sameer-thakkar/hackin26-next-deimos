@@ -248,7 +248,7 @@ export const trackOrderCompletion = ({ booking, pricing, product }) => {
 	const orderValue = pricePayable + discount;
 	const itineraryId = response.id;
 	const priceProfile = getPriceProfile(pricing, booking);
-	const { type: profileType } = priceProfile;
+	const { priceProfileType: profileType } = priceProfile ?? {};
 	const primaryCollectionId = getPrimaryCollectionId(product);
 	const primaryCollectionName = getPrimaryCollectionName(product);
 	const primaryCategoryId = getPrimaryCategoryId(product);

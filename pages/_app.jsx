@@ -160,21 +160,19 @@ const NonAmpAnalytics = ({ host }) => {
 
 const Clarity = ({ cookies }) => {
 	const isAmp = useAmp();
-	const [clarityProjectId, setProjectId] = React.useState(
-		cookies[COOKIE.CLARITY_PROJECT_ID],
-	);
 
 	React.useEffect(() => {
-		if (!clarityProjectId?.length) setProjectId(initClarityProjectId());
-	}, [clarityProjectId, cookies]);
+		let clarityProjectId = cookies[COOKIE.CLARITY_PROJECT_ID];
+		if (!clarityProjectId?.length) {
+			clarityProjectId = initClarityProjectId();
+		}
 
-	return (
-		<Conditional
-			if={isProductionEnvironment() && !isAmp && clarityProjectId}
-		>
-			{initializeClarity(clarityProjectId)}
-		</Conditional>
-	);
+		if (!isAmp && isProductionEnvironment()) {
+			initializeClarity(clarityProjectId);
+		}
+	}, [cookies, isAmp]);
+
+	return null;
 };
 
 const HSID_VAR = 'h-sid';
