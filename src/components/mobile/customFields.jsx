@@ -747,9 +747,8 @@ class CustomFields extends React.Component {
 			if (!validateFunction(this.state.verifyEmail.value)) {
 				this.verifyEmailError = customErrorMessage;
 			} else if (
-				this.state.verifyEmail.value &&
-				this.state.verifyEmail.value.toLowerCase() !==
-					this.state.email.value.toLowerCase()
+				this.state.verifyEmail.value?.toLowerCase() !==
+				this.state.email.value?.toLowerCase()
 			) {
 				this.verifyEmailError = strings.PMPCMN_VERIFY_EMAIL_ERROR;
 			}

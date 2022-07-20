@@ -1,7 +1,7 @@
 import { SALES_TRACKER_ID } from 'Constants/constants';
 import { loadChat } from './chatUtils';
 
-export default (id, amount, isMobile) => {
+const liveChatSalesTracker = (id, amount, isMobile) => {
 	/* eslint-disable */
 	try {
 		const customVariables = [
@@ -22,7 +22,8 @@ export default (id, amount, isMobile) => {
 			);
 		}
 	} catch (error) {
-		error('LiveChat sales tracker error:', error);
+		console.error('LiveChat sales tracker error:', error);
 	}
 	/* eslint-enable */
 };
+export default liveChatSalesTracker;

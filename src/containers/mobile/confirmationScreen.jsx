@@ -404,9 +404,10 @@ class ConfirmationPage extends React.Component {
 			ticketMap,
 			fetchTickets,
 			currentCityCode,
+			product,
 		} = this.props;
 
-		if (!booking) return;
+		if (!booking || !product) return;
 
 		const { storeHasData, fetchedTickets } = this.state;
 		const {

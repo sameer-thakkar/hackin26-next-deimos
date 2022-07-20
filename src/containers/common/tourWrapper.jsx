@@ -203,7 +203,7 @@ const TourWrapper = ({
 		let closestAvailableTime = '';
 		let isClosestAvailableTime = false;
 		closestDatesAvailable.some(date => {
-			const availableTimeSlots = inventoryMap?.[date]?.[id].length;
+			const availableTimeSlots = inventoryMap?.[date]?.[id]?.length ?? 0;
 			[...Array(availableTimeSlots)].some((_, i) => {
 				const availableTime =
 					inventoryMap?.[date]?.[id]?.[i]?.startTime;

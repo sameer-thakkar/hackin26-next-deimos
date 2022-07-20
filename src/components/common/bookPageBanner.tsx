@@ -110,7 +110,7 @@ const BookPageBanner = ({
 	}, []);
 
 	const isSingleItem = markdown
-		? markdown.replaceAll(' ', '').indexOf('\n-') === -1
+		? markdown.replace(/ /g, '')?.indexOf('\n-') === -1
 		: false;
 	return (
 		<StyledBanner
