@@ -132,7 +132,7 @@ export const NL = {
 	PPD_DURATION: 'Duur: {0}',
 	PPD_AUDIO_GUIDE: 'Audiogids',
 	PPD_GUIDED_TOUR: 'Rondleiding',
-	PPD_RETURN_TRANSFERS: 'Retour transfers',
+	PPD_RETURN_TRANSFERS: 'Transfers',
 	PPD_MEALS_INCLUDED: 'Inclusief maaltijden',
 	PPD_VALIDITY: 'Verlengde geldigheid',
 	PPD_GROUP_SIZE: 'Groepsgrootte {0}',

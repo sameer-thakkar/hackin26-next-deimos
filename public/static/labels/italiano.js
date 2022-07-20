@@ -134,7 +134,7 @@ export const IT = {
 	PPD_DURATION: 'Durata: {0}',
 	PPD_AUDIO_GUIDE: 'Audio-guida',
 	PPD_GUIDED_TOUR: 'Tour guidato',
-	PPD_RETURN_TRANSFERS: 'Trasferimenti inclusi',
+	PPD_RETURN_TRANSFERS: 'Trasferimenti',
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
 	PPD_VALIDITY: 'Validità estesa',
 	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',

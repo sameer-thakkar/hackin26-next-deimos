@@ -1180,7 +1180,7 @@ export const getDescriptorsMap = () => ({
 		icon: 'validity',
 		label: strings.PPD_VALIDITY,
 	},
-	RETURN_TRANSFERS: {
+	TRANSFERS: {
 		icon: 'transfer',
 		label: strings.PPD_RETURN_TRANSFERS,
 	},
@@ -1774,17 +1774,16 @@ export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
 export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
 
 export const DESCRIPTORS_RANKING_LOGIC = [
-	'mobile',
+	'cancel',
+	'validity',
 	'instant',
+	'mobile',
 	'clock',
 	'headphones',
-	'cancel',
-	'skip',
 	'guide',
 	'transfer',
 	'taxi',
 	'food',
-	'validity',
 ];
 
 export const MODAL_CLOSE_REASON = {

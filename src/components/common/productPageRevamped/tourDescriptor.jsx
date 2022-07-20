@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 import Conditional from 'Components/common/conditional';

@@ -10,7 +10,6 @@ import {
 	SORT_TYPE,
 	SUFFIX_PRODUCT_NAME,
 	TOUR_TYPE,
-	VARIABLE_DESCRIPTORS,
 	DESCRIPTORS_RANKING_LOGIC,
 	MAX_DESCRIPTORS_DISPLAYED,
 	TICKETS_CATEGORY,
@@ -22,7 +21,6 @@ import { formatPrice, getFirstOccurringDate } from './gen';
 import {
 	format,
 	formatDurationToHoursMinutes,
-	formatTimeToTwentyFourHoursFormat,
 	getCancellationDayAndTime,
 	getDurationInHours,
 	getHumanReadableDateTime,
