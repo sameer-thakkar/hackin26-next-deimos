@@ -1265,10 +1265,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		);
 	};
 
-	clearTourSelection = () => {
-		const { id, changeTourId, changeVariantId } = this.props;
-		changeTourId({ id, tourId: null });
-		changeVariantId({ id, variantId: null });
+	trackEditTour = () => {
 		this.sendAnalyticsEvent('Tour');
 	};
 
@@ -1349,10 +1346,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 				<TicketSvg />
 				<LSpan className='block'>{this.getTicketDescription()}</LSpan>
 				<Link href={lastStageRoute} as={lastStageUrl}>
-					<EditLink
-						onClick={this.clearTourSelection}
-						className='block'
-					>
+					<EditLink onClick={this.trackEditTour} className='block'>
 						{strings.CMN_EDIT}
 					</EditLink>
 				</Link>

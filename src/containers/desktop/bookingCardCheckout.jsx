@@ -681,7 +681,7 @@ class BookingCardCheckout extends React.Component {
 							>
 								<EditLink
 									className='edit-text block'
-									onClick={this.clearTourSelection}
+									onClick={this.trackEditTour}
 								>
 									{strings.CMN_EDIT}
 								</EditLink>
@@ -693,10 +693,7 @@ class BookingCardCheckout extends React.Component {
 		);
 	};
 
-	clearTourSelection = () => {
-		const { id, changeTourId, changeVariantId } = this.props;
-		changeTourId({ id, tourId: null });
-		changeVariantId({ id, variantId: null });
+	trackEditTour = () => {
 		this.sendAnalyticsEvent('Tour');
 	};
 
