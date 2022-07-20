@@ -205,6 +205,8 @@ const CollectionsPage = ({
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
 	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+	const genericSection =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const isDistributionPartner =
@@ -334,7 +336,10 @@ const CollectionsPage = ({
 					<SectionContainer className='section-top-spacer'>
 						<>
 							<FeedSectionHeader
-								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+								title={
+									genericSection.title ??
+									strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
+								}
 								headingType={'h2'}
 								newDesignSystem
 							/>
