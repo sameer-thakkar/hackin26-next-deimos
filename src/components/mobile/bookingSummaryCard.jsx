@@ -114,7 +114,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
-import { CrossSvg } from 'Assets/svg/product';
+import { CrossedFingers } from 'Assets/svg/selectScreen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
@@ -1507,7 +1507,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 								}
 							>
 								<Booster>
-									<CrossSvg fill={colors.WARNING_RED} />
+									<CrossedFingers width={16} />
 									<LSpan className='block'>
 										{
 											strings.CANCELLATION_POLICY

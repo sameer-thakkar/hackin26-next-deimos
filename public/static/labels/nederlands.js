@@ -1907,7 +1907,7 @@ export const NL = {
 		CANCELLABLE:
 			'Je annuleert deze tickets tot {0} uur voor de belevenis begint en krijgt een volledige terugbetaling.',
 		CANCELLABLE_UNTIL_DATE: 'Je kunt gratis annuleren tot {0} op {1}.',
-		NON_REFUNDABLE_TICKETS: 'Onherroepbare tickets.',
+		NON_REFUNDABLE_TICKETS: 'Strikte annulering',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Deze tickets kunnen niet geannuleerd worden. Ze kunnen echter verplaatst worden vóór {0} plaatselijke tijd op {1}.',
 		CANCELLABLE_UNTIL_TIME:

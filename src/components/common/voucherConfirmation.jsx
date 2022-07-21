@@ -450,10 +450,9 @@ const VoucherConfirmation = ({
 						strings.VALIDITY.VALID_UNTIL,
 						validityType === VALIDITY_TYPES.UNTIL_DATE
 							? moment(validUptoDate).format('D MMM, YYYY')
-							: format(
+							: moment(
 									addDay(selectedDate, validUptoDays),
-									'd mmmm, yyyy',
-							  ),
+							  ).format('D MMM, YYYY'),
 					)}
 				</span>
 			</div>

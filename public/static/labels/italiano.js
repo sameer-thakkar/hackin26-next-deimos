@@ -1813,7 +1813,7 @@ export const IT = {
 			"Puoi cancellare questi biglietti fino a {0} ore prima dell'inizio dell'esperienza e ottenere un rimborso completo.",
 		CANCELLABLE_UNTIL_DATE:
 			'Puoi cancellare gratuitamente fino alle ore {0} del giorno {1}.',
-		NON_REFUNDABLE_TICKETS: 'Biglietti non rimborsabili',
+		NON_REFUNDABLE_TICKETS: 'Cancellazione rigorosa',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			"Questi biglietti non possono essere cancellati. Tuttavia, possono essere riprogrammati prima dell'ora locale {0} del giorno {1}.",
 		CANCELLABLE_UNTIL_TIME:

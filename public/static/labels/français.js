@@ -1805,7 +1805,7 @@ export const FR = {
 		CANCELLABLE:
 			'Vous pouvez annuler ces billets jusqu’à {0} heures avant le début de l’expérience et bénéficiez d’un remboursement complet.',
 		CANCELLABLE_UNTIL_DATE: 'L’annulation est gratuite jusqu’à {0} le {1}.',
-		NON_REFUNDABLE_TICKETS: 'Billets non remboursables',
+		NON_REFUNDABLE_TICKETS: 'annulation stricte',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Ces billets ne peuvent pas être annulés. Toutefois, ils peuvent être reportés jusqu’à {0} le {1}.',
 		CANCELLABLE_UNTIL_TIME:

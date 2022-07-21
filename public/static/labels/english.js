@@ -1802,7 +1802,7 @@ export const EN = {
 		CANCELLABLE:
 			'You can cancel these tickets up to {0} hours before the experience begins and get a full refund.',
 		CANCELLABLE_UNTIL_DATE: 'You can cancel for free until {0} on {1}.',
-		NON_REFUNDABLE_TICKETS: 'Non-refundable tickets',
+		NON_REFUNDABLE_TICKETS: 'Strict Cancellation',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			"These tickets can't be cancelled. However, they can be rescheduled before {0} local time on {1}.",
 		CANCELLABLE_UNTIL_TIME:

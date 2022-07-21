@@ -1877,7 +1877,7 @@ export const DE = {
 			'Sie können diese Tickets bis zu {0} Stunden vor Erlebnisbeginn stornieren, um eine vollständige Rückerstattung zu erhalten.',
 		CANCELLABLE_UNTIL_DATE:
 			'Kostenlose Stornierung bis zum {0} um {1} möglich.',
-		NON_REFUNDABLE_TICKETS: 'Nicht erstattungsfähige Tickets',
+		NON_REFUNDABLE_TICKETS: 'Strenge Annullierung',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zum {0} um {1} Ortszeit verschoben werden.',
 		CANCELLABLE_UNTIL_TIME:

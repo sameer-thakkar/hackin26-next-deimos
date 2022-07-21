@@ -1911,7 +1911,7 @@ export const PT = {
 			'Você pode cancelar estes ingressos até {0} horas antes do início da experiência para obter um reembolso total.',
 		CANCELLABLE_UNTIL_DATE:
 			'Você pode cancelar gratuitamente até as {0} do dia {1}.',
-		NON_REFUNDABLE_TICKETS: 'Estes ingressos não são reembolsáveis',
+		NON_REFUNDABLE_TICKETS: 'Cancelamento Rigoroso',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Estes ingressos não podem ser cancelados. No entanto, eles podem ser alterados até as {0} do dia {1}.',
 		CANCELLABLE_UNTIL_TIME:

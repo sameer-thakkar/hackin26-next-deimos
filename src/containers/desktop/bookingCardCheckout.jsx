@@ -94,7 +94,6 @@ import {
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
-import { CrossSvg } from 'Assets/svg/product';
 import {
 	getBooking,
 	getBreakup,
@@ -114,6 +113,7 @@ import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { CrossedFingers } from 'Assets/svg/selectScreen';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -759,7 +759,7 @@ class BookingCardCheckout extends React.Component {
 				>
 					<StyledContainer className='align-items-center'>
 						<StyledContainerItem>
-							<CrossSvg fill={colors.WARNING_RED} width={14} />
+							<CrossedFingers width={16} />
 						</StyledContainerItem>
 						<StyledContainerItem marginLeft={1}>
 							<Text

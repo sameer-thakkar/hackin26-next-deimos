@@ -62,7 +62,6 @@ import {
 	SavedMoneySvg,
 	TicketSvg,
 } from 'Assets/svg/checkout';
-import { CrossSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
@@ -70,6 +69,7 @@ import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { CrossedFingers } from 'Assets/svg/selectScreen';
 
 const BookingSummaryWrapper = styled.div``;
 
@@ -789,7 +789,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 						}
 					>
 						<Booster>
-							<CrossSvg fill={colors.WARNING_RED} />
+							<CrossedFingers />
 							<LSpan className='block'>
 								{
 									strings.CANCELLATION_POLICY
