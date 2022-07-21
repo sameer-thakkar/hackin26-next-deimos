@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import {
 	Button,
 	Container,
@@ -14,10 +13,6 @@ import lock from 'Static/svg/desktop/lock.svg';
 import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
 import ApplePayButton from 'Components/common/applePayButton';
-
-const ButtonSvgWrapper = styled.span`
-	white-space: pre;
-`;
 
 const CheckoutBookButton = ({
 	lang,
@@ -40,7 +35,7 @@ const CheckoutBookButton = ({
 	let bgcolor = deactivated ? colors.GREY_DS.G5 : colors.PURPS;
 
 	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-		return <ApplePayButton lang={lang} />;
+		return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
 	}
 
 	return (

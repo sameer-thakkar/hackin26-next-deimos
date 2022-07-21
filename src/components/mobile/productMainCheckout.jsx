@@ -483,7 +483,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									!isApplePaySelected,
 								]}
 							>
-								<ApplePayButton lang={lang} />
+								<ApplePayButton
+									lang={lang}
+									onClick={onClickCallback}
+								/>
 								<Button
 									primary
 									disabled={

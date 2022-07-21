@@ -364,7 +364,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 								!isApplePaySelected,
 							]}
 						>
-							<ApplePayButton lang={lang} />
+							<ApplePayButton
+								lang={lang}
+								onClick={onClickCallback}
+							/>
 							<Button
 								primary
 								disabled={

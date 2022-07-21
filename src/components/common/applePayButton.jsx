@@ -7,9 +7,10 @@ const Button = styled.button`
 	height: 4.2rem;
 `;
 
-const ApplePayButton = ({ lang = 'en' }) => (
+const ApplePayButton = ({ lang = 'en', onClick }) => (
 	<Button
 		lang={lang}
+		onClick={onClick}
 		style={{
 			'-webkit-appearance': '-apple-pay-button',
 			'-apple-pay-button-type': APPLE_PAY.BUTTON_TYPE,
