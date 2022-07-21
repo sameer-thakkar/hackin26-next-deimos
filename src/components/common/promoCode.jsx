@@ -36,6 +36,9 @@ import { InlineLoader } from 'Components/common/pageLoader';
 import { getBreakupFetchingStatus } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import Conditional from 'Components/common/conditional';
+import { openLoginModal } from 'Actions/user';
+
+const ShowInputPromoCodeWrapper = styled.div``;
 
 const PromocodeContainer = styled.div`
 	display: grid;
@@ -81,6 +84,13 @@ const PromocodeContainer = styled.div`
 `;
 
 const PromoCodeText = styled.div`
+	&& .error-msg {
+		text-decoration: none;
+	}
+	.error-msg span {
+		text-decoration: underline;
+		font-size: 15px;
+	}
 	@media (max-width: 768px) {
 		svg {
 			display: none;
@@ -124,6 +134,7 @@ class PromoCode extends React.Component {
 		onSetPromoCode: PropTypes.func,
 		user: PropTypes.object,
 		cookies: PropTypes.object,
+		openModal: PropTypes.object,
 	};
 
 	state = { showPromoInput: false, autoApplyAttempted: false };
@@ -287,44 +298,49 @@ class PromoCode extends React.Component {
 		const isApplied = getIsApplied(booking);
 		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
-		return (
-			<PromocodeContainer>
-				<Input
-					size='full'
-					value={promoCode}
-					placeholder={strings.CPPC_ENTER_PROMO}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-					handleChange={onPromoCodeInputChange}
-					maxLength='15'
-					handleReturnFun={this.onPromoCodeApply}
-					id='promo-code-input'
-					icon={promoCode ? Close : null}
-					onIconClick={this.clearPromoCode}
-					tailwind={couponError ? 'border-rhapsody h-full ' : ''}
-					disabled={isApplied}
-				/>
 
-				<Button
-					// bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
-					handleClick={this.onPromoCodeApply}
-					width='full'
-					id='apply-promo'
-					tailwind={`pl-3 pr-3 capitalize rounded-ds-sm`}
-					typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
-				>
-					<Text
-						className='block'
+		return (
+			<ShowInputPromoCodeWrapper>
+				<PromocodeContainer>
+					<Input
+						size='full'
+						value={promoCode}
+						placeholder={strings.CPPC_ENTER_PROMO}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						handleChange={onPromoCodeInputChange}
+						maxLength='15'
+						handleReturnFun={this.onPromoCodeApply}
+						id='promo-code-input'
+						icon={promoCode ? Close : null}
+						onIconClick={this.clearPromoCode}
+						tailwind={couponError ? 'border-rhapsody h-full ' : ''}
+						disabled={isApplied}
+					/>
+
+					<Button
+						// bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
+						handleClick={this.onPromoCodeApply}
+						width='full'
+						id='apply-promo'
+						tailwind={`pl-3 pr-3 capitalize rounded-ds-sm`}
 						typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 					>
-						{strings.CPPC_APPLY?.toLowerCase()}
-					</Text>
-				</Button>
-				<Conditional if={breakupFetchingStatus}>
-					<LoaderWrapper>
-						<InlineLoader />
-					</LoaderWrapper>
-				</Conditional>
-			</PromocodeContainer>
+						<Text
+							className='block'
+							typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
+						>
+							{strings.CPPC_APPLY?.toLowerCase()}
+						</Text>
+					</Button>
+					<Conditional if={breakupFetchingStatus}>
+						<LoaderWrapper>
+							<InlineLoader />
+						</LoaderWrapper>
+					</Conditional>
+				</PromocodeContainer>
+				{couponError?.code === 'CAL-0408' &&
+					this.showPromoCodeSignInError()}
+			</ShowInputPromoCodeWrapper>
 		);
 	};
 
@@ -344,6 +360,39 @@ class PromoCode extends React.Component {
 						className='block'
 					>
 						{strings.CPPC_HAVE_COUPON}
+					</Text>
+				</ContainerItem>
+			</PromoCodeText>
+		</Container>
+	);
+
+	handleSignInButtonClick = () => {
+		const { openModal } = this.props;
+		trackEvent({
+			eventName: 'Sign In Clicked Step1',
+		});
+		openModal();
+	};
+
+	showPromoCodeSignInError = () => (
+		<Container tailwind='mt-3' align='center'>
+			<PromoCodeText
+				onClick={this.handleSignInButtonClick}
+				style={{
+					cursor: 'pointer',
+					display: 'flex',
+				}}
+			>
+				<ContainerItem tailwind='ml-1 promo-label'>
+					<Text
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						color={colors.GREEN_3}
+						className='block error-msg'
+					>
+						{strings.formatString(
+							strings.SIGN_IN_TO_APPLY.message,
+							<span>{strings.SIGN_IN_TO_APPLY.sign_in}</span>,
+						)}
 					</Text>
 				</ContainerItem>
 			</PromoCodeText>
@@ -426,4 +475,10 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-export default withCookies(connect(mapStateToProps, null)(PromoCode));
+const mapDispatchToProps = {
+	openModal: openLoginModal,
+};
+
+export default withCookies(
+	connect(mapStateToProps, mapDispatchToProps)(PromoCode),
+);

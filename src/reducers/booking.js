@@ -681,14 +681,8 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				};
 				booking = {
 					...booking,
-					promoObject: promoObject,
-				};
-				booking = {
-					...booking,
 					breakup: finalBreakupObject,
-				};
-				booking = {
-					...booking,
+					promoObject: promoObject,
 					fetchingBreakup: false,
 				};
 			} else {
@@ -1051,6 +1045,29 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			return {
 				...state,
 				[id]: booking,
+			};
+		}
+		case ActionTypes.SET_PROMO_CODE_ERROR: {
+			const {
+				payload: { id, variantBreakup, variantId },
+			} = action;
+			let booking = state?.[id];
+			if (!booking) {
+				throw new Error('Booking object not set-');
+			}
+			return {
+				...state,
+				[id]: {
+					...booking,
+					breakup: {
+						...booking.breakup,
+						[variantId]: {
+							...booking.breakup[variantId],
+							...variantBreakup,
+						},
+					},
+					fetchingBreakup: false,
+				},
 			};
 		}
 		default:

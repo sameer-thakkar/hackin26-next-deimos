@@ -531,6 +531,10 @@ export const EN = {
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'This card is expired, please try another',
 	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
+	SIGN_IN_TO_APPLY: {
+		message: 'You need to {0} to apply this coupon.',
+		sign_in: 'sign in',
+	},
 
 	// CARD VALIDATION
 	CPUD_CARD_ERROR_NAME: 'Please enter a valid card holder name',

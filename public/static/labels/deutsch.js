@@ -542,6 +542,10 @@ export const DE = {
 	CPUD_CARD_ERROR_MONTH: 'Ungültiger Monat',
 	CPUD_CARD_ERROR_YEAR: 'Ungültiges Jahr',
 	CPUD_CARD_ERROR_CVV: 'Ungültiger CVV-Code',
+	SIGN_IN_TO_APPLY: {
+		message: 'Jetzt {0}, um den Code einzulösen.',
+		sign_in: 'anmelden',
+	},
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {

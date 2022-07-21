@@ -538,6 +538,10 @@ export const PT = {
 	CPUD_CARD_ERROR_MONTH: 'Mês inválido',
 	CPUD_CARD_ERROR_YEAR: 'Ano inválido',
 	CPUD_CARD_ERROR_CVV: 'CVV inválido',
+	SIGN_IN_TO_APPLY: {
+		message: 'Faça o {0} na sua conta para usar o código de desconto.',
+		sign_in: 'login',
+	},
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {

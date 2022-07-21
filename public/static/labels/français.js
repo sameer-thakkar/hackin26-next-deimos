@@ -550,6 +550,10 @@ export const FR = {
 	CPUD_CARD_ERROR_MONTH: 'Mois non valide',
 	CPUD_CARD_ERROR_YEAR: 'Année non valide',
 	CPUD_CARD_ERROR_CVV: 'CVV non valide',
+	SIGN_IN_TO_APPLY: {
+		message: 'Vous devez {0} pour appliquer ce code.',
+		sign_in: 'vous connecter',
+	},
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {

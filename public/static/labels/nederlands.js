@@ -530,6 +530,10 @@ export const NL = {
 	CPUD_CARD_ERROR_MONTH: 'Ongeldige maand',
 	CPUD_CARD_ERROR_YEAR: 'Ongeldig jaar',
 	CPUD_CARD_ERROR_CVV: 'Ongeldige CVV',
+	SIGN_IN_TO_APPLY: {
+		message: '{0} aan om deze kortingscode te gebruiken.',
+		sign_in: 'Meld je',
+	},
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {

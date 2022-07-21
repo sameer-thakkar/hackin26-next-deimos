@@ -20,3 +20,13 @@ export const fetchedBreakup = ({
 	type: ActionTypes.FETCHED_BREAKUP,
 	timestamp,
 });
+export const setPromoCodeError = ({ err, id, variantId }) => ({
+	type: ActionTypes.SET_PROMO_CODE_ERROR,
+	payload: {
+		variantBreakup: {
+			couponError: err,
+		},
+		id,
+		variantId,
+	},
+});

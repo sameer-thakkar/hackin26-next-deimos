@@ -11,7 +11,11 @@ import {
 } from 'Utils/bookingUtils';
 import { notify } from 'Components/common/notify';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
-import { fetchedBreakup, fetchingBreakup } from 'Actions/breakup';
+import {
+	fetchedBreakup,
+	fetchingBreakup,
+	setPromoCodeError,
+} from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
@@ -77,6 +81,15 @@ export const fetchBreakup =
 							THUNK_ERROR_TYPES.CHECKOUT_PAGE,
 							THUNK_ERROR_CODES.INVENTORY_EXPIRED,
 						),
+					);
+				}
+				if (err?.title === 'Coupon Error') {
+					dispatch(
+						setPromoCodeError({
+							err,
+							id,
+							variantId: selectedVariantId,
+						}),
 					);
 				}
 				log(err);

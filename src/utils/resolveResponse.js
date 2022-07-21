@@ -1,12 +1,13 @@
 export const UNKNOWN = 'An unknown error occurred';
 const REQUEST_TIMED_OUT = 'Request took too long. Try again in some time.';
 
-const makeError = (response, message, code = null) => {
+const makeError = ({ response, message, code = null, title }) => {
 	const error = new Error(message);
 	error.url = response.url;
 	error.status = response.status;
 	error.code = code || `STATUS-${response.status}`;
 	error.message = message;
+	error.title = title;
 	return error;
 };
 
@@ -21,24 +22,30 @@ const resolveResponse = response => {
 		response.url.includes('book.')
 	) {
 		if (status === 404) {
-			return Promise.reject(makeError(response, 'Not Found'));
+			return Promise.reject(
+				makeError({ response, message: 'Not Found' }),
+			);
 		} else if (status === 504) {
-			return Promise.reject(makeError(response, REQUEST_TIMED_OUT));
+			return Promise.reject(
+				makeError({ response, message: REQUEST_TIMED_OUT }),
+			);
 		}
 		return response
 			.json()
-			.catch(() => Promise.reject(makeError(response, UNKNOWN)))
+			.catch(() =>
+				Promise.reject(makeError({ response, message: UNKNOWN })),
+			)
 			.then(errJson => {
 				const { error } = errJson;
-				if (error && error.code !== 'CAL-0000') {
-					return Promise.reject(
-						makeError(response, error.message, error.code),
-					);
+				if (error && error.code.startsWith('CAL-')) {
+					return Promise.reject(makeError({ response, ...error }));
 				}
-				return Promise.reject(makeError(response, UNKNOWN));
+				return Promise.reject(
+					makeError({ response, message: UNKNOWN }),
+				);
 			});
 	}
-	return Promise.reject(makeError(response, UNKNOWN));
+	return Promise.reject(makeError({ response, message: UNKNOWN }));
 };
 
 export default resolveResponse;

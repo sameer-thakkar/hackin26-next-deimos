@@ -532,6 +532,10 @@ export const IT = {
 	CPUD_CARD_ERROR_MONTH: 'Mese non valido.',
 	CPUD_CARD_ERROR_YEAR: 'Anno non valido.',
 	CPUD_CARD_ERROR_CVV: 'CVV non valido.',
+	SIGN_IN_TO_APPLY: {
+		message: '{0} al tuo account per applicare il codice promozionale.',
+		sign_in: 'Accedi',
+	},
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
