@@ -180,9 +180,7 @@ const PinnedCardComponent = (props: Props) => {
 		});
 	const prefixedImageUrl = sanitiseURLProtocol(imageUrl);
 	const cashback = getProductCashback(productCardInfo);
-	const descriptorsList = getDescriptorList(productCardInfo)
-		?.filter(x => x)
-		?.slice(0, 3);
+	const descriptorsList = getDescriptorList(productCardInfo)?.filter(x => x);
 	const paxAvailabilityOnNextDate =
 		listingAvailability?.['nextAvailableDate']?.['availability'];
 	const paxRemainingOnNextDate =

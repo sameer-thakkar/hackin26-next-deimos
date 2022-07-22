@@ -425,6 +425,8 @@ export const getProductMetaDescription = product => {
 	);
 };
 
+export const htmlEscapeQuoates = str => str.replace(/\"/g, '&quot;');
+
 export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 	if (!product) return null;
 	const { listingPrice, name, displayTags, supportedLanguages } = product;
@@ -435,17 +437,17 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 			product,
 			isAmp,
 		})}" />`,
-		`<meta property="og:description" content="${getProductMetaDescription(
-			product,
+		`<meta property="og:description" content="${htmlEscapeQuoates(
+			getProductMetaDescription(product),
 		)}" />`,
-		`<meta name="twitter:description" content="${getProductMetaDescription(
-			product,
+		`<meta name="twitter:description" content="${htmlEscapeQuoates(
+			getProductMetaDescription(product),
 		)}" />`,
-		`<meta property="og:title" content="${getProductPageTitle(
-			product,
+		`<meta property="og:title" content="${htmlEscapeQuoates(
+			getProductPageTitle(product),
 		)}" />`,
-		`<meta property="twitter:title" content="${getProductPageTitle(
-			product,
+		`<meta property="twitter:title" content="${htmlEscapeQuoates(
+			getProductPageTitle(product),
 		)}" />`,
 		'<meta name="twitter:card" content="summary_large_image" />',
 		'<meta name="twitter:site" content="@headout" />',
@@ -467,9 +469,9 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 		`<meta property="product:price:currency" content="${product?.currency?.code}" />`,
 		`<meta name="keywords" content="${displayTags.join(
 			', ',
-		)} ${getCityDisplayName(
-			product,
-		)}, ${name}, tickets, discount, best price, top-rated, reviews" />`,
+		)} ${getCityDisplayName(product)}, ${htmlEscapeQuoates(
+			name,
+		)}, tickets, discount, best price, top-rated, reviews" />`,
 	];
 	if (
 		isProductSupportedInCurrentLanguage({

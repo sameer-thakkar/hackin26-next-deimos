@@ -1288,6 +1288,8 @@ export const LSCACHE_PARAM = {
 	TIME: 'time',
 };
 
+export const UNKNOWN_ERROR = 'Unknown Error';
+
 export const CANONICAL_QUERY_WHITELIST = [
 	QUERY_PARAM.LIMIT,
 	QUERY_PARAM.OFFSET,

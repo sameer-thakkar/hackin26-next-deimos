@@ -360,6 +360,7 @@ class ConfirmationPage extends React.Component {
 			params: { lang, piid, instantCheckout },
 			fetchItineraryDetails,
 			setInstantCheckoutType,
+			product,
 		} = this.props;
 		window.scrollTo(0, 0);
 		if (booking) {
@@ -385,7 +386,6 @@ class ConfirmationPage extends React.Component {
 					setInstantCheckoutType({ id });
 				}
 			}
-			this.setState({ storeHasData: true }, this.onPageLoad);
 		} else {
 			this.setState({ bookingLoadedFromApi: true }, () => {
 				fetchItineraryDetails({
@@ -394,6 +394,10 @@ class ConfirmationPage extends React.Component {
 					callback: this.onBookingStoreHydration,
 				});
 			});
+		}
+
+		if (booking && product) {
+			this.setState({ storeHasData: true }, this.onPageLoad);
 		}
 	}
 

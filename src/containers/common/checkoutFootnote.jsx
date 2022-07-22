@@ -13,6 +13,7 @@ import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { isWhatsAppUser } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};
@@ -43,6 +44,7 @@ const CheckoutFootnote = ({
 		</Conditional>
 		<Conditional
 			if={
+				!(isBookingCard && PlatformUtils.isDesktop()) &&
 				showUserSubscriptionCheckbox &&
 				showSubscriptionSectionOnBookingSummary(productTags)
 			}
@@ -89,8 +91,8 @@ CheckoutFootnote.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	showUserSubscriptionCheckbox: getDomainConfig(state)?.userSubscriptionBox
-		?.show,
+	showUserSubscriptionCheckbox:
+		getDomainConfig(state)?.userSubscriptionBox?.show,
 	showTermsSection: getDomainConfig(state)?.termsOfUsage?.show,
 	domainLabel: getDomainConfig(state)?.domainLabel,
 	userCountryCode: getUserGeoLocation(state)?.userCountryCode,

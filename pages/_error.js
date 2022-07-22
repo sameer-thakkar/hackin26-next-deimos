@@ -21,7 +21,7 @@ import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
 
 /* Constants */
-import { PAGE_TYPE, SENTRY_TAGS } from 'Constants/constants';
+import { PAGE_TYPE, SENTRY_TAGS, UNKNOWN_ERROR } from 'Constants/constants';
 
 const Error = props => {
 	const { statusCode, err } = props;
@@ -31,7 +31,7 @@ const Error = props => {
 	React.useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));
 		if (statusCode !== 404)
-			captureException(err, {
+			captureException(err ?? new Error(UNKNOWN_ERROR), {
 				tags: {
 					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
 				},
