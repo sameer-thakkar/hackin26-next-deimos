@@ -1482,10 +1482,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.6.10":
-  version "1.6.10"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.6.10/8910785002e5a9f96549a1d9b043229c9c6bd4b9796c2a9b8d10f25f46915122#cb222c12959d08808f3a92add46e1068fc92449a"
-  integrity sha512-us2YWvPNewbPbNt07DMyystKSfH+2BskaePGpLGiJpXo3nPM0m1/Q7TtxLa6VY2JV8MN9xowA/8onS/825RLNA==
+"@headout/aqua@1.6.15":
+  version "1.6.15"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.6.15/8c6bb0f82e015161c19fbaf5ce99a8696649e69a4312c0c54f5476bda51e5db8#94d0ce251d6137554d83c79a1b906b60533a3645"
+  integrity sha512-UlKv5Byuo/cx4eAOqLKtqlh3kD7sQyNTtbRCsLP0jqnQ0RR0fwj6huIVb7fZY18idDbmXj7cKrjdbt4L4lEP5A==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     axios "^0.26.1"
