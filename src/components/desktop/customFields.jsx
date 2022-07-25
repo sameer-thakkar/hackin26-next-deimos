@@ -510,6 +510,7 @@ class CustomFields extends React.Component {
 							handleBlur={blurHandler}
 							defaultValue={value}
 							id={'full-name'}
+							data-clarity-mask='True'
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -555,6 +556,7 @@ class CustomFields extends React.Component {
 							defaultCountry={defaultCountry}
 							preferredCountries={trimmedPreferredCountries}
 							handleBlur={phoneBlurHandler}
+							data-clarity-mask='True'
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -772,6 +774,7 @@ class CustomFields extends React.Component {
 							}
 							id={'primary-email'}
 							handleBlur={setEmail}
+							data-clarity-mask='True'
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -797,6 +800,7 @@ class CustomFields extends React.Component {
 							}
 							id={`verify-${uniqueIdForLabel}`}
 							handleBlur={verifyEmail}
+							data-clarity-mask='True'
 						/>
 					</FormElement>
 				</ContainerItem>

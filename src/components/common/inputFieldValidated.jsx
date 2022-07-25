@@ -20,6 +20,7 @@ class InputFieldValidated extends React.Component {
 		onBlur: PropTypes.func,
 		placeholder: PropTypes.string,
 		prefix: PropTypes.string,
+		clarityMask: PropTypes.bool,
 	};
 
 	state = {
@@ -70,6 +71,7 @@ class InputFieldValidated extends React.Component {
 			prefix,
 			errorText,
 			forceValidate,
+			clarityMask,
 		} = this.props;
 		const { isEdited, isFocused } = this.state;
 		const hasToShake = isEdited && !this.isValid() && !isFocused;
@@ -101,6 +103,7 @@ class InputFieldValidated extends React.Component {
 					autoComplete={autoComplete}
 					placeholder={placeholder}
 					prefix={prefix}
+					clarityMask={clarityMask}
 				/>
 				{errorMessage ? (
 					<span className={`error-feedback ${inputStateClass}`}>

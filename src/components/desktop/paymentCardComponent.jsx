@@ -202,6 +202,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 													: ''
 											}`}
 											autoComplete='cc-number'
+											data-clarity-mask='True'
 										/>
 									</ContainerItem>
 									<Conditional
@@ -261,6 +262,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										handleChange={this.onExpiryChange}
 										handleBlur={this.validateCardExpiry}
 										autoComplete='cc-exp'
+										data-clarity-mask='True'
 									/>
 								</FormElement>
 							</ContainerItem>
@@ -291,6 +293,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										}`}
 										icon={creditCVV}
 										autoComplete='cc-csc'
+										data-clarity-mask='True'
 									/>
 								</FormElement>
 							</ContainerItem>
@@ -330,6 +333,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											}`}
 											autoComplete='cc-name'
 											noSubtitle
+											data-clarity-mask='True'
 										/>
 									</ContainerItem>
 								</Container>

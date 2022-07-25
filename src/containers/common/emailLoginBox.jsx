@@ -149,6 +149,7 @@ class EmailLoginBoxSection extends React.Component {
 					forceValidate={false}
 					validationFunc={checkEmail}
 					type='email'
+					clarityMask
 				/>
 				<button
 					className={`send-email-button ${

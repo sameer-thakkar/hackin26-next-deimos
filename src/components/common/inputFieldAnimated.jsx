@@ -18,6 +18,7 @@ class InputFieldAnimated extends React.Component {
 		onFocus: PropTypes.func,
 		prefix: PropTypes.string,
 		placeholder: PropTypes.string,
+		clarityMask: PropTypes.bool,
 	};
 
 	onChange = e => {
@@ -63,6 +64,7 @@ class InputFieldAnimated extends React.Component {
 			autoComplete,
 			prefix,
 			placeholder,
+			clarityMask,
 		} = this.props;
 		return (
 			<div className='input-field-animated-wrapper'>
@@ -85,6 +87,7 @@ class InputFieldAnimated extends React.Component {
 						autoFocus={autoFocus}
 						autoComplete={autoComplete || 'off'}
 						placeholder={placeholder}
+						data-clarity-mask={clarityMask ? 'True' : 'False'}
 					/>
 					<label htmlFor={className}>{label}</label>
 				</div>
