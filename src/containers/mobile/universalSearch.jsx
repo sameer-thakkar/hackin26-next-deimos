@@ -597,12 +597,12 @@ class UniversalSearchElements extends Component {
 									: 'EN';
 								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 									displayName || recentSearchDisplayName,
-								)}&lang=${lang ? lang : 'en'}`;
+								)}&lang=${lang ? lang : 'EN'}`;
 							}
 							if (isTopCollections) {
 								searchTypeIcon = <CollectionsSvg />;
 								pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
-									lang ? lang : 'en'
+									lang ? lang : 'EN'
 								}`;
 								pageLinkAs =
 									urlSlugs && urlSlugs?.lang
