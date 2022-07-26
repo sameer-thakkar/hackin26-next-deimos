@@ -43,7 +43,11 @@ import { isBlogSupportedLang } from 'Utils/gen';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
-import { COLLECTION_PAGE_SECTIONS } from 'Constants/constants';
+import {
+	BROADWAY_COLLECTION_ID,
+	COLLECTION_PAGE_SECTIONS,
+	LTD_COLLECTION_ID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -228,6 +232,10 @@ const CollectionsPage = ({
 		lang,
 		isAmp,
 	});
+	const shouldShowBlogsSection =
+		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
+			? blogPosts.length >= 3
+			: blogPosts.length >= 1;
 
 	useEffect(() => {
 		onFetchBlogPosts({ id });
@@ -339,7 +347,9 @@ const CollectionsPage = ({
 				cityCode={cityCode}
 				currentCollectionId={id}
 			/>
-			<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+			<Conditional
+				if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
+			>
 				<BlogsSection
 					posts={blogPosts}
 					pageType={pageType}

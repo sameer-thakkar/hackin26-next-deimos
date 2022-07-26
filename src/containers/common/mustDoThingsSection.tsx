@@ -37,7 +37,7 @@ const SectionContainer = styled.div`
 `;
 
 const CollectionsWrapper = styled.div`
-	margin-top: 4rem;
+	margin-top: 3.2rem;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	grid-row-gap: 7.2rem;

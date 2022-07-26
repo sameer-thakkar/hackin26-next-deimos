@@ -119,7 +119,7 @@ const BlogImage = styled.div<TStyledComponentsPropTypes>`
 `;
 
 const BlogName = styled.h3<TStyledComponentsPropTypes>`
-	margin-top: 1.6rem;
+	margin-top: 0.8rem;
 	color: ${colors.GREY_DS.G2};
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -129,7 +129,7 @@ const BlogName = styled.h3<TStyledComponentsPropTypes>`
 	${({ isFullWidth }) =>
 		isFullWidth
 			? `
-	margin-bottom: 1.6rem;
+	margin: 1.6rem 0;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 
 	@media (min-width: 768px) {
@@ -137,7 +137,7 @@ const BlogName = styled.h3<TStyledComponentsPropTypes>`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}`
 			: `
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};`}
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};`}
 
 	${({ isCityOrBroadwayLtdType }) =>
 		isCityOrBroadwayLtdType &&

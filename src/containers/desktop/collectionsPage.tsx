@@ -48,8 +48,10 @@ import { changeCity } from 'Actions/city';
 
 /* Constants */
 import {
+	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	LTD_COLLECTION_ID,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -250,6 +252,10 @@ const CollectionsPage = ({
 		lang,
 		isAmp,
 	});
+	const shouldShowBlogsSection =
+		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
+			? blogPosts.length >= 3
+			: blogPosts.length >= 1;
 
 	return (
 		<>
@@ -416,7 +422,9 @@ const CollectionsPage = ({
 					cityCode={cityCode}
 					currentCollectionId={id}
 				/>
-				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+				<Conditional
+					if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
+				>
 					<SectionContainer className='blogs-section'>
 						<BlogsSection
 							posts={blogPosts}

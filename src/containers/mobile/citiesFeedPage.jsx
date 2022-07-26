@@ -310,7 +310,7 @@ const CitiesPageElements = ({
 				lang={paramLang}
 			/>
 			<Conditional
-				if={blogPosts.length && isBlogSupportedLang(paramLang)}
+				if={blogPosts.length >= 3 && isBlogSupportedLang(paramLang)}
 			>
 				<>
 					<BlogsSection

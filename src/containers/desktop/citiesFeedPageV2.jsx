@@ -262,7 +262,9 @@ const CitiesPageElements = ({
 					cityCode={cityCode}
 					lang={lang}
 				/>
-				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+				<Conditional
+					if={blogPosts.length >= 3 && isBlogSupportedLang(lang)}
+				>
 					<SectionContainer>
 						<BlogsSection
 							city={cityDisplayName}

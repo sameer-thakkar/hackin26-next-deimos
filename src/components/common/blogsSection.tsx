@@ -47,7 +47,7 @@ export const SectionHeading = styled.h1`
 
 	@media (min-width: 768px) {
 		margin-left: 0;
-		margin-bottom: 2.8rem;
+		margin-bottom: 2rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
