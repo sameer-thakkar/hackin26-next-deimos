@@ -36,6 +36,7 @@ import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Constants */
 import {
@@ -215,6 +216,7 @@ CollectionsPage.getInitialProps = async ({
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 20 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
+		store.dispatch(fetchBlogPosts({ collectionId: id })),
 	]);
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),

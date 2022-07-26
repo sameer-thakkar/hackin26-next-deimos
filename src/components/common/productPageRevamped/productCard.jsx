@@ -89,7 +89,7 @@ const CardContainer = styled.div`
 
 const ProductImage = styled.div`
 	overflow: hidden;
-	border-radius: 0.4em;
+	border-radius: 0.4rem;
 
 	img {
 		background: linear-gradient(

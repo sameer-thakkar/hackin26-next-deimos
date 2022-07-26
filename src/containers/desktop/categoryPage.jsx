@@ -15,6 +15,7 @@ import ProductsNotFound from 'Components/desktop/productsNotFound';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
+import BlogsSection from 'Components/common/blogsSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -30,6 +31,7 @@ import {
 	fetchProductListByCategoryId,
 	fetchProductList,
 } from 'Thunks/productList';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -42,10 +44,13 @@ import {
 	getCollectionCardIdsBySubcategoryId,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
+	getBlogsByCategoryId,
+	getBlogsBySubCategoryId,
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -127,12 +132,6 @@ const ProductCountContainer = styled.div`
 	}
 `;
 
-const Divider = styled.hr`
-	width: 100%;
-	margin-top: 7.2rem;
-	border-color: ${colors.GREY_DS.G6};
-`;
-
 const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120em;
@@ -161,6 +160,8 @@ const CategoryPageElements = ({
 	prismicLongFormContent,
 	collectionIds,
 	pageSortingParams: pageSortingParamsProp,
+	blogPosts,
+	onFetchBlogPosts,
 }) => {
 	const [pageSortingParams, setPageSortingParams] = React.useState(
 		pageSortingParamsProp,
@@ -245,6 +246,12 @@ const CategoryPageElements = ({
 		'full-width': productsNotFound,
 	});
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
+
+	useEffect(() => {
+		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			onFetchBlogPosts({ categoryId, subCategoryId, cityCode });
+		}
+	}, [categoryId, cityCode, onFetchBlogPosts, subCategoryId]);
 
 	return (
 		<>
@@ -356,9 +363,11 @@ const CategoryPageElements = ({
 								/>
 							)}
 						</div>
-						{!productsNotFound && <Divider />}
 					</div>
 				</div>
+				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+					<BlogsSection posts={blogPosts} pageType={pageType} />
+				</Conditional>
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
@@ -384,7 +393,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const { location, cityCode, query, categoryId, subCategoryId, pageType } =
 		ownProps;
 	const { offset, limit, lang } = query;
-	let entityDetails, collectionIds;
+	let entityDetails, collectionIds, blogPosts;
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
 		: null;
@@ -392,6 +401,11 @@ export const mapStateToProps = (state, ownProps) => {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			entityDetails = categoryDetails;
 			collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+			blogPosts = getBlogsByCategoryId({
+				state,
+				categoryId,
+				city: cityCode,
+			});
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			entityDetails = getSubCategoriesInfoById(
@@ -403,6 +417,11 @@ export const mapStateToProps = (state, ownProps) => {
 				state,
 				subCategoryId,
 			);
+			blogPosts = getBlogsBySubCategoryId({
+				state,
+				subCategoryId,
+				city: cityCode,
+			});
 			break;
 		default:
 			entityDetails = {
@@ -430,6 +449,7 @@ export const mapStateToProps = (state, ownProps) => {
 		limit,
 		categoryDetails,
 		collectionIds,
+		blogPosts,
 	};
 };
 
@@ -459,6 +479,11 @@ export const mapDispatchToProps = (dispatch, ownProps) => {
 					limit: NEXT_NEW_PRODUCTS_PAGINATION,
 					lang,
 				}),
+			);
+		},
+		onFetchBlogPosts({ cityCode, categoryId, subCategoryId }) {
+			dispatch(
+				fetchBlogPosts({ categoryId, subCategoryId, city: cityCode }),
 			);
 		},
 	};

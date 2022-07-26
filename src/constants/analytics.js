@@ -70,6 +70,7 @@ export const ANALYTICS_PROPERTIES = {
 		DRM_CUSTOM_PARAMS: 'DRM Custom Params',
 		GOOGLE_BUSINESS_VERTICAL: 'google_business_vertical',
 	},
+	CARD_TITLE: 'Card Title',
 };
 
 export const ANALYTICS_EVENTS = {

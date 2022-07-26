@@ -94,7 +94,9 @@ import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtil
 import { isNormalUser } from 'Utils/userUtils';
 import {
 	formatTime,
+	getCancellationDayAndTime,
 	getDayName,
+	getDurationInHours,
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
 import {
@@ -1398,7 +1400,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 			selectedTime,
 			cancellationPolicy,
 		});
-		const { cancellable } = cancellationPolicy ?? {};
+		const { cancellable, cancellableUpTo } = cancellationPolicy ?? {};
+		const durationInHours = getDurationInHours(cancellableUpTo);
+		const cancellationValidity = getCancellationDayAndTime({
+			durationInHours,
+			selectedDate,
+			selectedTime,
+		});
 
 		const extraChargesList = getExtraChargesList(breakup);
 
@@ -1492,7 +1500,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Conditional if={cancellable}>
+							<Conditional
+								if={cancellable && cancellationValidity}
+							>
 								<Booster>
 									<GreenCheck />
 									<LSpan className='block'>

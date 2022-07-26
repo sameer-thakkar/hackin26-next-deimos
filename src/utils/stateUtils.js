@@ -599,3 +599,21 @@ export const getFirstAvailableDateForAllTours = state => {
 export const getProductVariants = ({ state, productId }) => {
 	return getProduct(state, productId)?.variants;
 };
+
+export const getBlogsByCityCode = ({ state, cityCode }) => {
+	return state?.blogPostsStore?.byCityCode[cityCode] ?? [];
+};
+
+export const getBlogsByCategoryId = ({ state, categoryId, city }) => {
+	return state?.blogPostsStore?.byCategoryId[`${city}-${categoryId}`] ?? [];
+};
+
+export const getBlogsBySubCategoryId = ({ state, subCategoryId, city }) => {
+	return (
+		state?.blogPostsStore?.bySubCategoryId[`${city}-${subCategoryId}`] ?? []
+	);
+};
+
+export const getBlogsByCollectionId = ({ state, collectionId }) => {
+	return state?.blogPostsStore?.byCollectionId[collectionId] ?? [];
+};

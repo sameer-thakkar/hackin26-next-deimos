@@ -10,6 +10,7 @@ import {
 	STORE_JS_VERSION,
 	UNIT_ABBREVIATIONS,
 	COUNTRY_CODES,
+	BLOGS_SUPPORTED_LANG,
 } from 'Constants/constants';
 import { clear, read, write } from './localStorageUtils';
 import {
@@ -66,9 +67,8 @@ export const formatPrice = (
 
 	// check to show currency before / after the amount
 	const lang = Router?.router?.query?.lang || 'en';
-	const showCurrencySymbolAfterAmount = TRAILING_CURRENCY_SYMBOLS_LANGS.includes(
-		lang,
-	);
+	const showCurrencySymbolAfterAmount =
+		TRAILING_CURRENCY_SYMBOLS_LANGS.includes(lang);
 
 	const leadingSymbol = showCurrencySymbolAfterAmount ? '' : localSymbol;
 	const trailingSymbol = showCurrencySymbolAfterAmount
@@ -398,7 +398,6 @@ export function debounce(func, wait, immediate) {
 export const isWhatsAppUser = userCountryCode =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
 
-
 export const isErrorStatusCode = statusCode => /[45][\d]{2}/.test(statusCode);
 
 export const checkIfErrorPage = pageType =>
@@ -423,3 +422,5 @@ export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
 		});
 };
 
+export const isBlogSupportedLang = currentLanguage =>
+	BLOGS_SUPPORTED_LANG.some(lang => lang === currentLanguage);

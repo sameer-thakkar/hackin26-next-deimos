@@ -14,6 +14,7 @@ import { fetchBanners } from 'Thunks/banner';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import {
@@ -24,9 +25,11 @@ import {
 } from 'Utils/urlUtils';
 import {
 	getAvailableProductIds,
+	getBlogsByCityCode,
 	getCategoryFeedSections,
 	getCitiesMap,
 	getCurrentCountryCode,
+	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
@@ -40,6 +43,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Components/Containers */
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
@@ -61,6 +65,7 @@ const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
+import BlogsSection from 'Components/common/blogsSection';
 
 /* Constants */
 import {
@@ -81,6 +86,12 @@ const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120rem;
 	margin: 8.4rem auto 3.2rem;
+`;
+
+const SectionContainer = styled.div`
+	width: 100%;
+	max-width: 120rem;
+	margin: 0 auto;
 `;
 
 const CitiesPageElements = ({
@@ -104,6 +115,8 @@ const CitiesPageElements = ({
 	prismicLongFormContent,
 	sections,
 	onMountDispatch,
+	pageType,
+	blogPosts,
 }) => {
 	const sendAnalyticsEvents = useCallback(() => {
 		const top10Products = getTopProductIds(availableRecommendedProductIds);
@@ -249,6 +262,15 @@ const CitiesPageElements = ({
 					cityCode={cityCode}
 					lang={lang}
 				/>
+				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+					<SectionContainer>
+						<BlogsSection
+							city={cityDisplayName}
+							pageType={pageType}
+							posts={blogPosts}
+						/>
+					</SectionContainer>
+				</Conditional>
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
@@ -302,6 +324,8 @@ const mapStateToProps = (state, ownProps) => {
 	const recommendedProductIds =
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
 			?.productIdList || [];
+	const blogPosts = getBlogsByCityCode({ state, cityCode: cityCode });
+	const pageType = getCurrentPage(state);
 	return {
 		location,
 		lang,
@@ -319,6 +343,8 @@ const mapStateToProps = (state, ownProps) => {
 		countryCode: getCurrentCountryCode(state),
 		nearByCityCodes: getNearByCityCodes(state),
 		sections,
+		blogPosts,
+		pageType,
 	};
 };
 
@@ -343,6 +369,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
+			}),
+		);
+		dispatch(
+			fetchBlogPosts({
+				city: cityCode,
 			}),
 		);
 	},

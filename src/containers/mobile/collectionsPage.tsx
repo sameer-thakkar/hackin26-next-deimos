@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
@@ -37,6 +37,7 @@ import {
 import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -48,6 +49,7 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import BlogsSection from 'Components/common/blogsSection';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -78,6 +80,10 @@ const CollectionWrapper = styled.div`
 		.product-list-wrapper {
 			margin-right: 1.6em;
 		}
+	}
+
+	.blogs-carousel-container {
+		margin-bottom: -4.8rem;
 	}
 `;
 
@@ -182,6 +188,9 @@ const CollectionsPage = ({
 	paginationParams,
 	onFetchCollectionsInfoById,
 	productListInfo,
+	pageType,
+	blogPosts,
+	onFetchBlogPosts,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -219,6 +228,10 @@ const CollectionsPage = ({
 		lang,
 		isAmp,
 	});
+
+	useEffect(() => {
+		onFetchBlogPosts({ id });
+	}, [id, onFetchBlogPosts]);
 
 	return (
 		<CollectionWrapper className={ampClassName}>
@@ -326,6 +339,13 @@ const CollectionsPage = ({
 				cityCode={cityCode}
 				currentCollectionId={id}
 			/>
+			<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+				<BlogsSection
+					posts={blogPosts}
+					pageType={pageType}
+					collectionId={id}
+				/>
+			</Conditional>
 			<ThingsToDoSection
 				cityDisplayName={displayName}
 				cityCode={cityCode}

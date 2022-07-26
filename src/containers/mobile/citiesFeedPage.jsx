@@ -15,6 +15,7 @@ import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import {
@@ -26,9 +27,11 @@ import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
+	getBlogsByCityCode,
 	getCategoryFeedSections,
 	getCategoryIdsByCityCode,
 	getCitiesMap,
+	getCurrentPage,
 	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
@@ -38,6 +41,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Components/Containers */
 import ProductCardGrid from 'Components/mobile/productCardGrid';
@@ -59,6 +63,7 @@ const LongFormContent = dynamic(() =>
 );
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
+import BlogsSection from 'Components/common/blogsSection';
 
 /* Constants */
 import {
@@ -149,7 +154,7 @@ const HeadingSection = styled.div`
 
 const SpaceBlock = styled.div`
 	width: 100%;
-	height: 2.4em;
+	height: ${({ spaceHeight }) => `${spaceHeight}rem`};
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -172,6 +177,8 @@ const CitiesPageElements = ({
 	onMountDispatch,
 	onCityChange,
 	recommendedProductIds,
+	pageType,
+	blogPosts,
 }) => {
 	const showCategories = () => {
 		return sections.map(section => (
@@ -294,7 +301,7 @@ const CitiesPageElements = ({
 					cityCode={cityCode}
 					cityName={cityDisplayName}
 				/>
-				<SpaceBlock />
+				<SpaceBlock spaceHeight={2.4} />
 				{showCategories()}
 			</div>
 			<MustDoThingsSection
@@ -302,6 +309,18 @@ const CitiesPageElements = ({
 				cityCode={cityCode}
 				lang={paramLang}
 			/>
+			<Conditional
+				if={blogPosts.length && isBlogSupportedLang(paramLang)}
+			>
+				<>
+					<BlogsSection
+						city={cityDisplayName}
+						pageType={pageType}
+						posts={blogPosts}
+					/>
+					<SpaceBlock spaceHeight={4.8} />
+				</>
+			</Conditional>
 			<ThingsToDoSection
 				cityDisplayName={cityDisplayName}
 				cityCode={cityCode}
@@ -365,6 +384,8 @@ const mapStateToProps = (state, ownProps) => {
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
 			?.productIdList || [];
 	const sections = getCategoryFeedSections(state, cityCode) || [];
+	const pageType = getCurrentPage(state);
+	const blogPosts = getBlogsByCityCode({ state, cityCode });
 
 	return {
 		location,
@@ -384,6 +405,8 @@ const mapStateToProps = (state, ownProps) => {
 		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
 		sections,
+		pageType,
+		blogPosts,
 	};
 };
 
@@ -408,6 +431,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
+			}),
+		);
+		dispatch(
+			fetchBlogPosts({
+				city: cityCode,
 			}),
 		);
 	},

@@ -10,7 +10,6 @@ import {
 	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
 	FILTER_AND_SORT_KEYS,
-	FILTER_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
 	PRODUCT_BOOKING_STAGE,
@@ -679,3 +678,17 @@ export const getWhitelistedCanonicalQueryParams = queryStr => {
 
 export const getLowerCaseLangCodes = code =>
 	code?.map(lang => lang.toLowerCase());
+
+export const addQueryParamsToUrl = (url, params) => {
+	if (url) {
+		let theURL = new URL(url);
+		if (Object.keys(params).length > 0) {
+			for (const property in params) {
+				const key = property;
+				const value = params[property];
+				theURL.searchParams.set(key, value);
+			}
+		}
+		return theURL.toString();
+	}
+};

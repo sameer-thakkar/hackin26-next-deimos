@@ -11,6 +11,8 @@ import {
 	getCurrenciesMap,
 	getCityIdByCityCode,
 	getFetchingStatus,
+	getBlogsByCollectionId,
+	getCurrentPage,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -28,6 +30,7 @@ import {
 
 /* Redux */
 import { fetchCollectionsInfoById } from 'Thunks/collections';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Constants */
 import {
@@ -58,6 +61,8 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	citiesMap: getCitiesMap(state),
 	productListInfo: getProductListByCityCode(state, ownProps.cityCode),
 	isFetching: getFetchingStatus(state),
+	pageType: getCurrentPage(state),
+	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 });
 
 export const mapDispatchToProps = dispatch => {
@@ -84,6 +89,10 @@ export const mapDispatchToProps = dispatch => {
 						limit: NEXT_NEW_PRODUCTS_PAGINATION,
 					}),
 				);
+		},
+
+		onFetchBlogPosts({ id }) {
+			dispatch(fetchBlogPosts({ collectionId: id }));
 		},
 	};
 };

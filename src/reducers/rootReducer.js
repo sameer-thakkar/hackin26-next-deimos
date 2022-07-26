@@ -39,6 +39,7 @@ import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { collectionsStore } from 'Reducers/collections';
 import { categoriesStore } from 'Reducers/categories';
 import { calendarInvsStore } from 'Reducers/calendar';
+import { blogPostsStore } from 'Reducers/blogs';
 
 const rootReducer = combineReducers({
 	city,
@@ -82,6 +83,7 @@ const rootReducer = combineReducers({
 	collectionsStore,
 	categoriesStore,
 	calendarInvsStore,
+	blogPostsStore,
 });
 
 export default rootReducer;

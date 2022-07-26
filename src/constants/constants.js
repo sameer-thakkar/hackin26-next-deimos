@@ -1851,3 +1851,27 @@ export const AMP_SCROLLTO_POSITIONS = {
 	CENTER: 'center',
 	BOTTOM: 'bottom',
 };
+
+export const BLOG_POSTS_TYPE = {
+	GENERAL: 'GENERAL',
+	LTD_BROADWAY_GUIDE: 'GUIDE',
+	CITY_GUIDE: 'TRAVEL_GUIDE',
+	LTD_AND_BROADWAY: ['SHOWS', 'CHEAP_TICKET', 'SEATING', 'RESTAURANTS'],
+	CITY: ['ITINERARIES', 'BEST_TIME_TO_VISIT', 'DAY_TRIPS', 'TIPS'],
+};
+
+export const BLOG_PAGE_TYPE = {
+	NORMAL: 'NORMAL',
+	CITY: 'CITY',
+	BROADWAY: 'BROADWAY',
+	LTD: 'LTD',
+};
+
+export const BLOGS_SUPPORTED_LANG = ['en'];
+
+export const BLOG_FALLBACK_IMAGE =
+	'https://cdn-imgix-open.headout.com/blog/media/images/Blog.png';
+
+export const LTD_COLLECTION_ID = 167;
+
+export const BROADWAY_COLLECTION_ID = 24;

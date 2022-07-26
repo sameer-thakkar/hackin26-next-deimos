@@ -32,6 +32,7 @@ import {
 } from 'Containers/mobile/categoriesPage';
 import SortOrders from 'Components/mobile/sortOrders';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
+import BlogsSection from 'Components/common/blogsSection';
 
 /* Constants */
 import {
@@ -50,6 +51,7 @@ import {
 	fetchProductListByCategoryId,
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -61,6 +63,8 @@ import {
 	replacePageQuery,
 } from 'Utils/urlUtils';
 import {
+	getBlogsByCategoryId,
+	getBlogsBySubCategoryId,
 	getCategoriesInfoById,
 	getCity,
 	getCollectionCardIdsByCategoryId,
@@ -76,6 +80,7 @@ import {
 	getCategoryUrlAsPath,
 } from 'Utils/collectionsUtils';
 import { getStructuredFilters } from 'Utils/productUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Assets */
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
@@ -88,7 +93,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Styled Components */
-
 const GlobalStyle = createGlobalStyle`
   body {
     overflow: ${({ showModal }) => (showModal ? 'hidden' : 'visible')};
@@ -298,6 +302,8 @@ const CategoryPageElements = props => {
 		isAmp,
 		prismicLongFormContent,
 		collectionIds,
+		blogPosts,
+		onFetchBlogPosts,
 	} = props;
 	const [filters, setFilters] = React.useState(getFilters(location) || {});
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
@@ -509,6 +515,13 @@ const CategoryPageElements = props => {
 			  )}?${QUERY_PARAM.OPEN_CATEGORIES_TRAY}=1`;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
+	useEffect(() => {
+		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			onFetchBlogPosts({ categoryId, subCategoryId, cityCode });
+		}
+	}, [categoryId, cityCode, onFetchBlogPosts, subCategoryId]);
+
 	return (
 		<>
 			<CategoryPageWrapper
@@ -661,6 +674,9 @@ const CategoryPageElements = props => {
 						</>
 					)}
 				</div>
+				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+					<BlogsSection posts={blogPosts} pageType={pageType} />
+				</Conditional>
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
@@ -724,11 +740,16 @@ const mapStateToProps = (state, ownProps) => {
 			? getCity(state, cityCode)
 			: null;
 	const productListInfo = getProductListByCityCode(state, cityCode);
-	let entityDetails, collectionIds;
+	let entityDetails, collectionIds, blogPosts;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			entityDetails = getCategoriesInfoById(state, categoryId, cityCode);
 			collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
+			blogPosts = getBlogsByCategoryId({
+				state,
+				categoryId,
+				city: cityCode,
+			});
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			entityDetails = getSubCategoriesInfoById(
@@ -740,6 +761,11 @@ const mapStateToProps = (state, ownProps) => {
 				state,
 				subCategoryId,
 			);
+			blogPosts = getBlogsBySubCategoryId({
+				state,
+				subCategoryId,
+				city: cityCode,
+			});
 			break;
 		default:
 			entityDetails = {
@@ -772,6 +798,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoriesAndSubCategoriesInfoWorldWide,
 		categoryDetails,
 		collectionIds,
+		blogPosts,
 	};
 };
 
@@ -801,6 +828,11 @@ const mapDispatchToProps = (dispatch, ownProps) => {
 					limit: NEXT_NEW_PRODUCTS_PAGINATION,
 					lang,
 				}),
+			);
+		},
+		onFetchBlogPosts({ cityCode, categoryId, subCategoryId }) {
+			dispatch(
+				fetchBlogPosts({ categoryId, subCategoryId, city: cityCode }),
 			);
 		},
 	};

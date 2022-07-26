@@ -1,19 +1,34 @@
 import React, { useEffect } from 'react';
 
-export default function useOnScreen({ ref }) {
-	const [isIntersecting, setIntersecting] = React.useState(false);
+interface OptionsTypes {
+	root?: Element;
+	rootMargin?: string;
+	threshold: number;
+}
 
-	const observer = new IntersectionObserver(([entry]) => {
-		setIntersecting(entry.isIntersecting);
-	});
+export default function useOnScreen({
+	ref,
+	options,
+}: {
+	ref: React.MutableRefObject<any>;
+	options?: OptionsTypes;
+}) {
+	const [isIntersecting, setIntersecting] = React.useState(false);
+	let observer: IntersectionObserver;
+
+	if (typeof window !== 'undefined') {
+		observer = new IntersectionObserver(([entry]) => {
+			setIntersecting(entry.isIntersecting);
+		}, options);
+	}
 
 	useEffect(() => {
-		if (ref?.current) observer.observe(ref.current);
+		if (ref?.current && observer) observer.observe(ref.current);
 
 		return () => {
-			observer.disconnect();
+			observer?.disconnect();
 		};
-	}, []);
+	}, [observer, ref]);
 
 	return isIntersecting;
 }

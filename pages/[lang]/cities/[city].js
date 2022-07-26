@@ -49,6 +49,7 @@ import {
 	fetchCategoryFeed,
 } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
+import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -176,6 +177,7 @@ CityPage.getInitialProps = async ({
 				}`,
 			}),
 		),
+		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
 	]);
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const {

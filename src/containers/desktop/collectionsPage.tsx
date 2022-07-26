@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -28,6 +28,7 @@ const LongFormContent = dynamic(
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
+import BlogsSection from 'Components/common/blogsSection';
 
 /* Utilities */
 import {
@@ -40,7 +41,7 @@ import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
-import { getImgixUrl } from 'Utils/imageUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -81,6 +82,12 @@ const CollectionWrapper = styled.div`
 		justify-content: center;
 		align-items: center;
 		font-size: 10px;
+	}
+
+	@media (min-width: 768px) {
+		.blogs-section-container {
+			margin: 7.2rem 0;
+		}
 	}
 `;
 
@@ -154,7 +161,12 @@ const SectionContainer = styled.div`
 	&.carousel-sections {
 		margin: 0 auto 4.8em auto;
 	}
+
+	&.blogs-section {
+		margin: 0 auto -7.2rem;
+	}
 `;
+
 const BigSpaceBlock = styled.div`
 	width: 100%;
 	height: 4em;
@@ -180,6 +192,9 @@ const CollectionsPage = ({
 	onMountDispatch,
 	cookies,
 	isFetching,
+	blogPosts,
+	pageType,
+	onFetchBlogPosts,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -212,13 +227,18 @@ const CollectionsPage = ({
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
-	React.useEffect(() => {
+
+	useEffect(() => {
 		const query = location?.query;
 		dispatch(changeCity({ cityCode }));
 
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
+
+	useEffect(() => {
+		onFetchBlogPosts({ id });
+	}, [id, onFetchBlogPosts]);
 
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
@@ -334,17 +354,15 @@ const CollectionsPage = ({
 				</SectionContainer>
 				<Conditional if={totalItems}>
 					<SectionContainer className='section-top-spacer'>
-						<>
-							<FeedSectionHeader
-								title={
-									genericSection.title ??
-									strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
-								}
-								headingType={'h2'}
-								newDesignSystem
-							/>
-							<SpaceBlock />
-						</>
+						<FeedSectionHeader
+							title={
+								genericSection.title ??
+								strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
+							}
+							headingType={'h2'}
+							newDesignSystem
+						/>
+						<SpaceBlock />
 						<ProductCardGrid
 							isCollectionGrid
 							collectionId={id}
@@ -398,6 +416,15 @@ const CollectionsPage = ({
 					cityCode={cityCode}
 					currentCollectionId={id}
 				/>
+				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
+					<SectionContainer className='blogs-section'>
+						<BlogsSection
+							posts={blogPosts}
+							pageType={pageType}
+							collectionId={id}
+						/>
+					</SectionContainer>
+				</Conditional>
 				<ThingsToDoSection
 					cityDisplayName={displayName}
 					cityCode={cityCode}

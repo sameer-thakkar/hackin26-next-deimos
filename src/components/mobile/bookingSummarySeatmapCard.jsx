@@ -68,6 +68,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { getCancellationDayAndTime, getDurationInHours } from 'Utils/dateUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { CrossedFingers } from 'Assets/svg/selectScreen';
 
@@ -666,12 +667,19 @@ class BookingSummarySeatmapCardElements extends React.Component {
 		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
 		const cancellationPolicy =
 			cancellationPolicyMap?.[selectedTourId] ?? {};
-		const { cancellable } = cancellationPolicy ?? {};
+		const { cancellable, cancellableUpTo } = cancellationPolicy ?? {};
 		const cancellationPolicyString = getCancellationPolicy({
 			selectedDate,
 			selectedTime,
 			cancellationPolicy,
 		});
+		const durationInHours = getDurationInHours(cancellableUpTo);
+		const cancellationValidity = getCancellationDayAndTime({
+			durationInHours,
+			selectedDate,
+			selectedTime,
+		});
+
 		const hasCVRBooster =
 			reviewCount > 20 ||
 			true ||
@@ -774,7 +782,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							</LSpan>
 						</Booster>
 					</Conditional>
-					<Conditional if={cancellable}>
+					<Conditional if={cancellable && cancellationValidity}>
 						<Booster>
 							<GreenCheck />
 							<LSpan className='block'>

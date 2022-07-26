@@ -1,0 +1,18 @@
+import styled from 'styled-components';
+
+export const MobileCarouselContainer = styled.div`
+	display: flex;
+	padding: 0 1.2rem;
+	overflow-x: auto;
+
+	&::-webkit-scrollbar {
+		display: none;
+		height: 0;
+	}
+`;
+
+const MobileCarousel = ({ children }) => {
+	return <MobileCarouselContainer>{children}</MobileCarouselContainer>;
+};
+
+export default MobileCarousel;

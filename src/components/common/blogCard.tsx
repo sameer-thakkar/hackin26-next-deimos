@@ -1,0 +1,379 @@
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Utils */
+import { trackEvent } from 'Utils/analytics';
+import useOnScreen from 'Hooks/useOnScreen';
+import useExtractStringFromHTML from 'Hooks/useExtractStringFromHTML';
+
+/* Components */
+import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { TBlogPostType } from 'Components/common/blogsSection';
+import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
+
+/* Constants */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import { strings } from 'Constants/strings';
+import { BLOG_PAGE_TYPE, BLOG_FALLBACK_IMAGE } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+interface TStyledComponentsPropTypes {
+	isFullWidth?: boolean;
+	isCityOrBroadwayLtdType?: boolean;
+}
+
+const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
+	flex-shrink: 0;
+	cursor: pointer;
+
+	${({ isFullWidth }) =>
+		isFullWidth
+			? `
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	padding: 0 2.4rem 2.4rem;
+	
+	@media (min-width: 768px) {
+		flex-direction: row;
+		justify-content: flex-start;
+		background: ${colors.GREY_DS.G8};
+		border-radius: 1.6rem;
+		padding: 0;
+	}
+	`
+			: `	
+	margin: 0 1.2rem;
+	width: 28.2rem;
+	
+	@media (min-width: 768px) {
+		margin-top: 1.2rem;
+
+		&:hover {
+			transform: translateY(-0.3em);
+			transition: all 0.2s ease-in-out 0s;
+		}
+	}`}
+
+	${({ isCityOrBroadwayLtdType }) =>
+		isCityOrBroadwayLtdType &&
+		`
+		border-radius: 0.4rem;
+		background: ${colors.GREY.FLOATING};
+		padding: 0;
+		margin: 0 2.4rem;
+
+		@media (min-width: 768px) {
+			margin: auto 0;
+			background: ${colors.GREY.FLOATING};
+			flex-direction: row-reverse;
+			justify-content: space-between;
+		}
+	`}
+`;
+
+const BlogImage = styled.div<TStyledComponentsPropTypes>`
+	overflow: hidden;
+	border-radius: 0.4rem;
+	width: 28.2rem;
+	height: 17.6rem;
+
+	img {
+		height: 100%;
+		width: 100%;
+		object-fit: cover;
+	}
+
+	${({ isFullWidth }) =>
+		isFullWidth &&
+		`
+	width: 100%;
+	height: 100%;
+
+	@media (min-width: 768px) {
+		width: 38.4rem;
+		height: 24rem;
+		border-radius: 1.6rem 0 0 1.6rem;
+		margin-right: 2.4rem;
+		flex-shrink: 0;
+	}
+	`}
+
+	${({ isCityOrBroadwayLtdType }) =>
+		isCityOrBroadwayLtdType &&
+		`
+	border-radius: 0.4rem 0.4rem 0 0;
+
+	@media (min-width: 768px) {
+		margin-right: 0;
+		border-radius: 0 1.6rem 1.6rem 0;
+		width: 66rem;
+		height: 34.6rem;
+	}
+	`}
+`;
+
+const BlogName = styled.h3<TStyledComponentsPropTypes>`
+	margin-top: 1.6rem;
+	color: ${colors.GREY_DS.G2};
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+
+	${({ isFullWidth }) =>
+		isFullWidth
+			? `
+	margin-bottom: 1.6rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+
+	@media (min-width: 768px) {
+		margin-top: 2.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	}`
+			: `
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};`}
+
+	${({ isCityOrBroadwayLtdType }) =>
+		isCityOrBroadwayLtdType &&
+		`
+	margin: 1.6rem 0 0.8rem 1.6rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
+
+	@media (min-width: 768px) {
+		margin: 6rem 0 1.6rem 4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	}
+	`}
+`;
+
+const BlogDescription = styled.p<TStyledComponentsPropTypes>`
+	&.blog-description {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+
+		${({ isCityOrBroadwayLtdType }) =>
+			isCityOrBroadwayLtdType
+				? `
+			margin: 0 1.6rem 2.4rem 1.6rem;`
+				: `margin-bottom: 1.6rem;`}
+
+		@media (min-width: 768px) {
+			width: 88%;
+
+			${({ isCityOrBroadwayLtdType }) =>
+				isCityOrBroadwayLtdType
+					? `
+			margin-left: 4rem;
+			margin-bottom: 3.2rem;
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};`
+					: `
+			margin-bottom: 2.4rem;
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};`}
+		}
+	}
+`;
+
+const SeeMoreLink = styled.a`
+	display: flex;
+	align-items: center;
+
+	.action-link {
+		color: ${colors.LINK_BLUE};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+	}
+
+	svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-left: 0.8rem;
+	}
+
+	&:hover {
+		span {
+			text-decoration: underline;
+		}
+	}
+`;
+
+const ActionButton = styled.a`
+	padding: 1.1rem 1.6rem 1.3rem;
+	margin: 0 0 1.6rem 1.6rem;
+	border: 1px solid ${colors.PURPS};
+	border-radius: 0.8rem;
+	display: flex;
+	width: fit-content;
+	color: ${colors.PURPS};
+
+	.action-text {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	}
+
+	@media (min-width: 768px) {
+		margin-left: 4rem;
+	}
+`;
+
+interface TBlogCardPropTypes {
+	post: TBlogPostType;
+	blogPageType: string;
+	isFullWidth?: boolean;
+	city?: string;
+	rank?: number;
+}
+
+const BlogCard = ({
+	post,
+	blogPageType,
+	isFullWidth = false,
+	city,
+	rank,
+}: TBlogCardPropTypes): JSX.Element => {
+	const { title, url, imageUrl, summary } = post;
+
+	const blogCardRef = useRef(null);
+	const [isVisibilityTracked, setIsVisibilityTracked] = React.useState(false);
+	const isOnScreen = useOnScreen({ ref: blogCardRef });
+	const extractedSummary = useExtractStringFromHTML(summary).slice(0, -5);
+	const extractedTitle = useExtractStringFromHTML(title);
+
+	const handleClick = e => {
+		e.preventDefault();
+		e.stopPropagation();
+		trackEvent({
+			eventName: 'Blog Card Clicked',
+			[ANALYTICS_PROPERTIES.RANKING]: rank,
+			[ANALYTICS_PROPERTIES.CARD_TITLE]: post.title,
+		});
+		window.open(url);
+	};
+
+	useEffect(() => {
+		if (!isVisibilityTracked && isOnScreen) {
+			trackEvent({
+				eventName: 'Blog Card Viewed',
+				[ANALYTICS_PROPERTIES.RANKING]: rank,
+				[ANALYTICS_PROPERTIES.CARD_TITLE]: extractedTitle,
+			});
+			setIsVisibilityTracked(true);
+		}
+	}, [isOnScreen]);
+
+	if (isFullWidth) {
+		const isCity = blogPageType === BLOG_PAGE_TYPE.CITY;
+		const isBroadwayOrLtdCollection =
+			blogPageType === BLOG_PAGE_TYPE.BROADWAY ||
+			blogPageType === BLOG_PAGE_TYPE.LTD;
+		const isCityOrBroadwayLtdType = isCity || isBroadwayOrLtdCollection;
+
+		const getBlogDetails = isHeading => {
+			let content = '';
+
+			switch (blogPageType) {
+				case BLOG_PAGE_TYPE.CITY:
+					content = isHeading
+						? strings.formatString(strings.BLOG.CITY_HEADING, city)
+						: strings.BLOG.CITY_DESCRIPTION;
+					break;
+				case BLOG_PAGE_TYPE.BROADWAY:
+					content = isHeading
+						? strings.BLOG.BROADWAY_HEADING
+						: strings.BLOG.BROADWAY_DESCRIPTION;
+					break;
+				case BLOG_PAGE_TYPE.LTD:
+					content = isHeading
+						? strings.BLOG.LTD_HEADING
+						: strings.BLOG.LTD_DESCRIPTION;
+					break;
+				default:
+					content = isHeading ? extractedTitle : extractedSummary;
+					break;
+			}
+
+			return content;
+		};
+
+		return (
+			<StyledBlogCard
+				ref={blogCardRef}
+				onClick={handleClick}
+				isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
+				isFullWidth
+			>
+				<BlogImage
+					isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
+					isFullWidth
+				>
+					<Image
+						src={imageUrl || BLOG_FALLBACK_IMAGE}
+						width={384}
+						height={240}
+						layout={'responsive'}
+						alt={extractedTitle}
+					/>
+				</BlogImage>
+				<div>
+					<BlogName
+						isFullWidth
+						isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
+					>
+						{getBlogDetails(true)}
+					</BlogName>
+					<BlogDescription
+						isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
+						className='blog-description'
+					>
+						{getBlogDetails(false)}
+					</BlogDescription>
+					<Link href={url}>
+						<RenderOneOf
+							positionalConditions={[
+								!isCityOrBroadwayLtdType,
+								isCityOrBroadwayLtdType,
+							]}
+							noDefault={false}
+						>
+							<SeeMoreLink target='_blank'>
+								<LSpan className='action-link'>
+									{strings.READ_MORE}
+								</LSpan>
+								<ChevronRightCitiesPage />
+							</SeeMoreLink>
+							<ActionButton target='_blank'>
+								<LSpan className='action-text'>
+									{strings.GET_INSPIRED}
+								</LSpan>
+							</ActionButton>
+						</RenderOneOf>
+					</Link>
+				</div>
+			</StyledBlogCard>
+		);
+	}
+
+	return (
+		<StyledBlogCard ref={blogCardRef} onClick={handleClick}>
+			<BlogImage>
+				<Image
+					src={imageUrl || BLOG_FALLBACK_IMAGE}
+					width={282}
+					height={176}
+					layout={'responsive'}
+					alt={extractedTitle}
+				/>
+			</BlogImage>
+			<Link href={url}>
+				<a target='_blank'>
+					<BlogName>{extractedTitle}</BlogName>
+				</a>
+			</Link>
+		</StyledBlogCard>
+	);
+};
+
+export default BlogCard;

@@ -36,6 +36,7 @@ import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
+import { fetchBlogPosts } from 'Thunks/blogs';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
@@ -112,7 +113,12 @@ SubCategoryPage.getInitialProps = async ({
 		...addFilterAndSortingKeys(query),
 	});
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-		await store.dispatch(changeCity({ cityCode }));
+		await Promise.all([
+			store.dispatch(changeCity({ cityCode })),
+			store.dispatch(
+				fetchBlogPosts({ subCategoryId: id, city: cityCode }),
+			),
+		]);
 	}
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.SUB_CATEGORY)),

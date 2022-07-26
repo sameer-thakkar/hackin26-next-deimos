@@ -130,7 +130,7 @@ export const DE = {
 	PPD_DURATION: 'Dauer: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',
 	PPD_GUIDED_TOUR: 'Geführte Tour',
-	PPD_RETURN_TRANSFERS: 'Überweisungen',
+	PPD_RETURN_TRANSFERS: 'Transfer inklusive',
 	PPD_MEALS_INCLUDED: 'Inkl. Mahlzeit',
 	PPD_VALIDITY: 'Verlängerte Gültigkeit',
 	PPD_GROUP_SIZE: 'Gruppengröße {0}',
