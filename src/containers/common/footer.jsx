@@ -257,7 +257,7 @@ const FooterElements = props => {
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang } = query;
+	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
 
 	const getShowMoreText = () => {
 		const citiesCount = props.cityCodes.length - 7;
@@ -269,8 +269,7 @@ const FooterElements = props => {
 		const isMobile = !PlatformUtils.isDesktop();
 		const isMobileProfilePage =
 			isMobile && doesCurrentRouteIncludeString('profile', location);
-		const isMobileBookingPage =
-			isMobile && doesCurrentRouteIncludeString('/book/', location);
+		const isMobileBookingPage = isMobile && isBookingFlow;
 		const isTourSelectionPage =
 			doesCurrentRouteIncludeString('svg-tours', location) ||
 			doesCurrentRouteIncludeString('seatmap-tours', location);
@@ -355,7 +354,9 @@ const FooterElements = props => {
 
 							return (
 								<Link href={pagesHref} as={url} key={index}>
-									<a>{citiesMap?.[item]?.displayName}</a>
+									<a target={isBookingFlow ? '_blank' : null}>
+										{citiesMap?.[item]?.displayName}
+									</a>
 								</Link>
 							);
 						})}
@@ -367,7 +368,9 @@ const FooterElements = props => {
 								languageCode !== 'en' ? `/[lang]` : ''
 							}/cities`}
 						>
-							<a>{getShowMoreText()}</a>
+							<a target={isBookingFlow ? '_blank' : null}>
+								{getShowMoreText()}
+							</a>
 						</Link>
 					</FooterColumn>
 				</Conditional>
