@@ -427,6 +427,7 @@ export const mapStateToProps = (state, ownProps) => {
 			entityDetails = {
 				displayName: strings.CATEGORY_PAGE.ALL_CATEGORIES,
 			};
+			blogPosts = [];
 			break;
 	}
 	const filters = getFilters(location);

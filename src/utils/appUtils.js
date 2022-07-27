@@ -1,13 +1,13 @@
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 import {
-	getCategoryInfo,
+	getCategoriesInfoById,
 	getCity,
 	getCityCodeFromCityId,
 	getCollectionById,
 	getProduct,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
+import { getCityFromLocationObject } from 'Utils/categoryUtils';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 
 export const getAppMetaTags = () => {
@@ -42,19 +42,26 @@ export const getAppMetaTags = () => {
 
 export const getPageDataFromLocation = (state, location) => {
 	switch (location.pathname) {
-		case NEXT_LOCATION_PAGE_PATH.CATEGORY_PAGE:
-			return getCategoryInfo(state, getCategoryId({ location }));
-		case NEXT_LOCATION_PAGE_PATH.CITY_PAGE:
+		case NEXT_LOCATION_PAGE_PATH.CATEGORY_PAGE: {
+			const { id: categoryId, cityId } = location?.query ?? {};
+			const cityCode = getCityCodeFromCityId({ state, cityId });
+			return getCategoriesInfoById(state, categoryId, cityCode);
+		}
+		case NEXT_LOCATION_PAGE_PATH.CITY_PAGE: {
 			return getCity(state, getCityFromLocationObject(location));
-		case NEXT_LOCATION_PAGE_PATH.EXPERIENCE_PAGE:
+		}
+		case NEXT_LOCATION_PAGE_PATH.EXPERIENCE_PAGE: {
 			return getProduct(state, getProductIdFromLocation(location));
-		case NEXT_LOCATION_PAGE_PATH.COLLECTION_PAGE:
+		}
+		case NEXT_LOCATION_PAGE_PATH.COLLECTION_PAGE: {
 			const { id: collectionId } = location?.query ?? {};
 			return getCollectionById(state, collectionId);
-		case NEXT_LOCATION_PAGE_PATH.SUB_CATEGORY_PAGE:
+		}
+		case NEXT_LOCATION_PAGE_PATH.SUB_CATEGORY_PAGE: {
 			const { id: subCategoryId, cityId } = location?.query ?? {};
 			const cityCode = getCityCodeFromCityId({ state, cityId });
 			return getSubCategoriesInfoById(state, subCategoryId, cityCode);
+		}
 	}
 	return null;
 };

@@ -140,7 +140,7 @@ SubCategoryPage.getInitialProps = async ({
 				lang,
 				cityCode,
 				subCategoryId: id,
-				limit: 8,
+				limit: 10,
 			}),
 		),
 	]);

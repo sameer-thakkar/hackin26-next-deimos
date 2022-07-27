@@ -136,7 +136,7 @@ CategoryPage.getInitialProps = async ({
 				lang,
 				cityCode,
 				categoryId: id,
-				limit: 8,
+				limit: 10,
 			}),
 		),
 	]);
