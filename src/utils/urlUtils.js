@@ -681,14 +681,14 @@ export const getLowerCaseLangCodes = code =>
 
 export const addQueryParamsToUrl = (url, params) => {
 	if (url) {
-		let theURL = new URL(url);
+		const searchParamsObject = new URLSearchParams(url.split('?')[1] ?? '');
 		if (Object.keys(params).length > 0) {
 			for (const property in params) {
 				const key = property;
 				const value = params[property];
-				theURL.searchParams.set(key, value);
+				searchParamsObject.set(key, value);
 			}
 		}
-		return theURL.toString();
+		return `${url}?${searchParamsObject.toString()}`;
 	}
 };
