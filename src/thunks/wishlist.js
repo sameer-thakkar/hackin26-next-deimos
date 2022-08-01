@@ -85,7 +85,9 @@ export const fetchUserWishlists = userId => dispatch => {
 				(acc, w) => acc.concat(w.tourGroupIds),
 				[],
 			);
-			return dispatch(fetchProductCards({ productIds }));
+			return dispatch(
+				fetchProductCards({ productIds, useSeatmapPrices: true }),
+			);
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
@@ -121,36 +123,37 @@ export const addProductsToWishlist = (wishlistId, productIds) => dispatch => {
 		});
 };
 
-export const removeProductsFromWishlist = (
-	wishlistId,
-	productIds,
-) => dispatch => {
-	dispatch(incrementAPICount());
+export const removeProductsFromWishlist =
+	(wishlistId, productIds) => dispatch => {
+		dispatch(incrementAPICount());
 
-	dispatch(requestRemoveProductsFromWishlist({ wishlistId, productIds }));
+		dispatch(requestRemoveProductsFromWishlist({ wishlistId, productIds }));
 
-	const opts = {
-		method: 'post',
-		headers: {
-			Accept: 'application/json',
-			'Content-Type': 'application/json',
-		},
-		body: JSON.stringify(productIds),
+		const opts = {
+			method: 'post',
+			headers: {
+				Accept: 'application/json',
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify(productIds),
+		};
+		const url = `${getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/remove`;
+		return fetch(url, opts)
+			.then(() => {
+				dispatch(
+					receiveRemoveProductsFromWishlist({
+						wishlistId,
+						productIds,
+					}),
+				);
+				dispatch(decrementAPICount());
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
 	};
-	const url = `${getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/remove`;
-	return fetch(url, opts)
-		.then(() => {
-			dispatch(
-				receiveRemoveProductsFromWishlist({ wishlistId, productIds }),
-			);
-			dispatch(decrementAPICount());
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
 
 export const createAndAddToWishlist = (userId, title, productIds) => dispatch =>
 	dispatch(createWishlist(userId, title)).then(json => {
@@ -158,45 +161,44 @@ export const createAndAddToWishlist = (userId, title, productIds) => dispatch =>
 		return json;
 	});
 
-export const requestWishlist = (productId, isWishlisted) => (
-	dispatch,
-	getState,
-) => {
-	const state = getState();
-	const { wishlistStore } = state;
-	const user = getUser(state);
-	if (user) {
-		const userId = user?.customerId.toString();
-		const userWishlistIds = wishlistStore?.byUserId?.[userId]?.ids || [];
-		if (userWishlistIds.length === 1) {
-			const wishlistId = userWishlistIds?.[0];
-			if (isWishlisted) {
-				dispatch(
-					removeProductsFromWishlist(wishlistId, [productId]),
-				).then(json => {
-					notify.show(
-						strings.WISHLIST_TOAST_REMOVED_FROM_LIST,
-						'success',
-						3000,
-					);
-					return json;
-				});
-			} else {
-				dispatch(addProductsToWishlist(wishlistId, [productId])).then(
-					json => {
+export const requestWishlist =
+	(productId, isWishlisted) => (dispatch, getState) => {
+		const state = getState();
+		const { wishlistStore } = state;
+		const user = getUser(state);
+		if (user) {
+			const userId = user?.customerId.toString();
+			const userWishlistIds =
+				wishlistStore?.byUserId?.[userId]?.ids || [];
+			if (userWishlistIds.length === 1) {
+				const wishlistId = userWishlistIds?.[0];
+				if (isWishlisted) {
+					dispatch(
+						removeProductsFromWishlist(wishlistId, [productId]),
+					).then(json => {
+						notify.show(
+							strings.WISHLIST_TOAST_REMOVED_FROM_LIST,
+							'success',
+							3000,
+						);
+						return json;
+					});
+				} else {
+					dispatch(
+						addProductsToWishlist(wishlistId, [productId]),
+					).then(json => {
 						notify.show(
 							strings.WISHLIST_TOAST_ADDED_TO_LIST,
 							'success',
 							3000,
 						);
 						return json;
-					},
-				);
+					});
+				}
+			} else {
+				dispatch(showWishlistModal({ productId }));
 			}
 		} else {
 			dispatch(showWishlistModal({ productId }));
 		}
-	} else {
-		dispatch(showWishlistModal({ productId }));
-	}
-};
+	};

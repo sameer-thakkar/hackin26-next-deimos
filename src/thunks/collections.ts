@@ -53,9 +53,10 @@ export const fetchCollectionsInfoById =
 		const limitParam = `&limit=${limit}`;
 		const unavailableTours = '&include-unavailable=true';
 		const sectionCarousel = `&include-carousel-sections=1`;
+		const useSeatMap = `&use-seatmap-prices=1`;
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}`;
+		})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
