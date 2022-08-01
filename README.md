@@ -124,3 +124,9 @@ Types include and are limited to:
 Before commits are made, pre-commit hooks run `eslint` & `commitlint` to ensure code consistency.
 
 In case of issues, please report on [JIRA](https://headout.atlassian.net).
+
+### Editing .less files
+
+When updating .less files, it is required to generate and commit critical CSS files as well.
+Run command `yarn buildCss:critical` to generate critical CSS files.
+This will generate .css files in `public/static/css/critical/` folder. Commit the .css files along with the .less file updates

@@ -5,7 +5,7 @@
 	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "yarn setupEnvLocal && NODE_OPTIONS=--max-old-space-size=10240 NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
-		"build": "yarn setupEnvLocal && yarn buildCss:nonAmp && yarn buildCss:critical && NODE_OPTIONS=--max-old-space-size=4096 next build",
+		"build": "yarn setupEnvLocal && yarn buildCss:nonAmp && NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
 		"start": "NODE_OPTIONS=--max-old-space-size=10240 node server.js",
 		"analyze": "cross-env ANALYZE=true yarn build",

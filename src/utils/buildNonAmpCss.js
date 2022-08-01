@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 const fs = require('fs-extra');
+const { readdirSync, rmSync } = require('fs');
 const less = require('less');
 const path = require('path');
 const postcss = require('postcss');
@@ -30,10 +31,11 @@ const config = [
 const renderLess = () => {
 	const cssDirectoryPath = `${basePath}/${cssDirectory}`;
 
-	if (fs.existsSync(cssDirectoryPath))
-		fs.rmdirSync(cssDirectoryPath, { recursive: true });
-
-	fs.mkdirSync(cssDirectoryPath);
+	if (fs.existsSync(cssDirectoryPath)) {
+		readdirSync(cssDirectoryPath).forEach(f => {
+			if (f !== 'critical') rmSync(`${cssDirectoryPath}/${f}`);
+		});
+	}
 
 	config.forEach(item => {
 		const itemCssMinFileName = `${item.type}.css`;

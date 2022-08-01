@@ -23,7 +23,8 @@ node_modules
 yarn-error.log
 
 # Generated CSS files
-public/static/css
+public/static/css/*
+!public/static/css/critical
 src/css/generated/*
 
 # Downloaded HTML files
