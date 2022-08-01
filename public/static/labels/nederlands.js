@@ -811,7 +811,7 @@ export const NL = {
 	// checkoutBookButton.jsx
 	CPCB_ON_REQUEST: 'OP VERZOEK',
 	CPCB_PENDING: 'IN AFWACHTING',
-	CPCB_CONFIRM_N_PAY: 'Bevestig & Betaal',
+	CPCB_CONFIRM_N_PAY: 'Bevestig & betaal',
 	PMPCMN_BUY_CREDITS_SAME_EMAIL: `Het e-mailadres voor de ontvanger en de afzender kunnen niet hetzelfde zijn.`,
 	CPCB_COMPLETE_MY_BOOKING: 'VOLTOOI MIJN RESERVERING',
 	// conceirgeOnRequest.jsx
@@ -1123,7 +1123,7 @@ export const NL = {
 	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Kies een datum en tijdstip',
 	//singleDate.jsx
-	NOT_AVAILABLE: 'Niet Beschikbaar',
+	NOT_AVAILABLE: 'Niet beschikbaar',
 
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {

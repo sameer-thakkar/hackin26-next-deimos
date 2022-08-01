@@ -1853,7 +1853,7 @@ export const DE = {
 	TRANSACTION_PROCESSING: 'Ihre Transaktion wird bearbeitet!',
 	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',
-	RETRY_PAYMENT: 'Erneuter Zahlungsversuch',
+	RETRY_PAYMENT: 'Erneuter zahlungsversuch',
 
 	MUST_DO_THINGS_IN_CITY: 'Top-Erlebnisse in {0}',
 	SEE_TICKETS: 'Tickets anzeigen',

@@ -844,7 +844,7 @@ export const IT = {
 	// checkoutBookButton.jsx
 	CPCB_ON_REQUEST: 'SU RICHIESTA',
 	CPCB_PENDING: 'IN ATTESA DI CONFERMA',
-	CPCB_CONFIRM_N_PAY: 'Conferma & Paga',
+	CPCB_CONFIRM_N_PAY: 'Conferma & paga',
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETA LA MIA PRENOTAZIONE',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -1433,7 +1433,7 @@ export const IT = {
 		BASE_CURRENCY: 'Il valore è di ',
 		VALIDITY: 'I tuoi Crediti sono validi per sempre.',
 	},
-	CBB_BOOK_NOW: 'Prenota Ora',
+	CBB_BOOK_NOW: 'Prenota ora',
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
 			TITLE: 'Lasciati ispirare da queste fantastiche esperienze Headout',

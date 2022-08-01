@@ -102,8 +102,8 @@ export const EN = {
 	},
 
 	// contentBookButton.jsx
-	CBB_CHECK_AVAIL: 'Check Availability',
-	CBB_BOOK_NOW: 'Book Now',
+	CBB_CHECK_AVAIL: 'Check availability',
+	CBB_BOOK_NOW: 'Book now',
 	CBB_CTA: "Let's Go",
 
 	// supportcard.jsx, PPSC , pp-> Product page
@@ -821,7 +821,7 @@ export const EN = {
 	// checkoutBookButton.jsx
 	CPCB_ON_REQUEST: 'ON REQUEST',
 	CPCB_PENDING: 'PENDING',
-	CPCB_CONFIRM_N_PAY: 'Confirm & Pay',
+	CPCB_CONFIRM_N_PAY: 'Confirm & pay',
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETE MY BOOKING',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -1133,7 +1133,7 @@ export const EN = {
 	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Select date and time',
 	//singleDate.jsx
-	NOT_AVAILABLE: 'Not Available',
+	NOT_AVAILABLE: 'Not available',
 
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
@@ -1763,7 +1763,7 @@ export const EN = {
 	TRANSACTION_PROCESSING: 'We are processing your transaction!',
 	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
 	TRANSACTION_FAILED: 'Transaction failed',
-	RETRY_PAYMENT: 'Retry Payment',
+	RETRY_PAYMENT: 'Retry payment',
 
 	MUST_DO_THINGS_IN_CITY: 'Must do things in {0}',
 	SEE_TICKETS: 'See Tickets',
