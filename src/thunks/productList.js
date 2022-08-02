@@ -117,7 +117,6 @@ export const fetchProductListBySubCategoryId =
 		params,
 		nextPageUrl = null,
 		limit = 12,
-		useSeatmapPrices = false,
 		lang = 'en',
 		req,
 	}) =>
@@ -130,13 +129,14 @@ export const fetchProductListBySubCategoryId =
 			cityCode && cityCode !== GLOBAL_CITY_CODE
 				? `&city=${cityCode}`
 				: '';
+		const useSeatMap = `&use-seatmap-prices=1`;
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}${unavailableTours}${useSeatMap}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 		dispatch(requestProductList({ cityCode, params }));
