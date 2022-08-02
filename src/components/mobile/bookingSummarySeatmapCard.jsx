@@ -67,10 +67,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { getCancellationDayAndTime, getDurationInHours } from 'Utils/dateUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { CrossedFingers } from 'Assets/svg/selectScreen';
 
 const BookingSummaryWrapper = styled.div``;
 
@@ -329,21 +326,9 @@ class BookingSummarySeatmapCardElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { booking, pricing, onFetchSeatmapBreakup, breakup, cookies } =
-			this.props;
-		const { id, selectedTourId } = booking;
+		const { booking, pricing, onFetchSeatmapBreakup } = this.props;
+		const { id } = booking;
 		onFetchSeatmapBreakup({ id, booking, pricing });
-
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const { cancellable } = cancellationPolicyMap?.[selectedTourId] ?? {};
-		this.shouldShowStrictCancellationPolicy = false;
-		if (!cancellable) {
-			this.shouldShowStrictCancellationPolicy =
-				getABTestingVariant(
-					EXPERIMENT_NAMES.STRICT_CANCELLATION_CHECKOUT_PAGE,
-					cookies,
-				) === VARIANTS.SHOW_STRICT_CANCELLATION_ON_CHECKOUT_PAGE;
-		}
 	}
 
 	componentDidUpdate(prevProps) {
@@ -787,22 +772,6 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							<GreenCheck />
 							<LSpan className='block'>
 								{cancellationPolicyString}
-							</LSpan>
-						</Booster>
-					</Conditional>
-					<Conditional
-						if={
-							!cancellable &&
-							this.shouldShowStrictCancellationPolicy
-						}
-					>
-						<Booster>
-							<CrossedFingers />
-							<LSpan className='block'>
-								{
-									strings.CANCELLATION_POLICY
-										.NON_REFUNDABLE_TICKETS
-								}
 							</LSpan>
 						</Booster>
 					</Conditional>

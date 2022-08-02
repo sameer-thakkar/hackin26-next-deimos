@@ -116,11 +116,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
-import { CrossedFingers } from 'Assets/svg/selectScreen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -535,22 +532,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { booking, pricing, breakup, cookies } = this.props;
-		const { selectedTourId } = booking;
+		const { booking, pricing } = this.props;
 		this.isSeatmapProduct = isSeatmap(pricing);
 		this.fetchBreakup({ booking, pricing });
 		window.addEventListener('scroll', this.setPageScrollStatus);
-
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const { cancellable } = cancellationPolicyMap?.[selectedTourId] ?? {};
-		this.shouldShowStrictCancellationPolicy = false;
-		if (!cancellable) {
-			this.shouldShowStrictCancellationPolicy =
-				getABTestingVariant(
-					EXPERIMENT_NAMES.STRICT_CANCELLATION_CHECKOUT_PAGE,
-					cookies,
-				) === VARIANTS.SHOW_STRICT_CANCELLATION_ON_CHECKOUT_PAGE;
-		}
 	}
 
 	componentDidUpdate(prevProps) {
@@ -1507,22 +1492,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 									<GreenCheck />
 									<LSpan className='block'>
 										{cancellationPolicyString}
-									</LSpan>
-								</Booster>
-							</Conditional>
-							<Conditional
-								if={
-									!cancellable &&
-									this.shouldShowStrictCancellationPolicy
-								}
-							>
-								<Booster>
-									<CrossedFingers width={16} />
-									<LSpan className='block'>
-										{
-											strings.CANCELLATION_POLICY
-												.NON_REFUNDABLE_TICKETS
-										}
 									</LSpan>
 								</Booster>
 							</Conditional>
