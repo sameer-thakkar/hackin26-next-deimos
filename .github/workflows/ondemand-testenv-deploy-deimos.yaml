@@ -18,12 +18,9 @@ jobs:
       dockerImageTag: ${{ steps.docker_meta.outputs.version }}
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v2
         with:
-          repository: 'headout/next-deimos'
-          ref: '{{ inputs.next_deimos_branch }}'
-          token: ${{ secrets.HEADOUT_CI_PACKAGE_PAT }}
-
+          persist-credentials: false
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v1
         with:
