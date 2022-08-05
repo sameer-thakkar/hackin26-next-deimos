@@ -2,6 +2,10 @@ export const isDevelopmentEnvironment = () => {
 	return process.env.NEXT_PUBLIC_NODE_ENV === 'development';
 };
 
+export const isOnDemandEnv = () => {
+	return process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand';
+};
+
 export const isTestingEnvironment = () => {
 	return (
 		process.env.NEXT_PUBLIC_NODE_ENV === 'test' ||
