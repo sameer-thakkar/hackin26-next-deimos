@@ -19,7 +19,11 @@ import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
-import { BLOG_PAGE_TYPE, BLOG_FALLBACK_IMAGE } from 'Constants/constants';
+import {
+	BLOG_PAGE_TYPE,
+	BLOG_FALLBACK_IMAGE,
+	BLOG_POSTS_TYPE,
+} from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 interface TStyledComponentsPropTypes {
@@ -248,7 +252,12 @@ const BlogCard = ({
 		trackEvent({
 			eventName: 'Blog Card Clicked',
 			[ANALYTICS_PROPERTIES.RANKING]: rank,
-			[ANALYTICS_PROPERTIES.CARD_TITLE]: post.title,
+			[ANALYTICS_PROPERTIES.CARD_TITLE]: extractedTitle,
+			[ANALYTICS_PROPERTIES.BLOG_CARD_TYPE]:
+				post.type === BLOG_POSTS_TYPE.CITY_GUIDE ||
+				post.type === BLOG_POSTS_TYPE.LTD_BROADWAY_GUIDE
+					? 'Guide'
+					: 'General',
 		});
 		window.open(url);
 	};
@@ -259,6 +268,11 @@ const BlogCard = ({
 				eventName: 'Blog Card Viewed',
 				[ANALYTICS_PROPERTIES.RANKING]: rank,
 				[ANALYTICS_PROPERTIES.CARD_TITLE]: extractedTitle,
+				[ANALYTICS_PROPERTIES.BLOG_CARD_TYPE]:
+					post.type === BLOG_POSTS_TYPE.CITY_GUIDE ||
+					post.type === BLOG_POSTS_TYPE.LTD_BROADWAY_GUIDE
+						? 'Guide'
+						: 'General',
 			});
 			setIsVisibilityTracked(true);
 		}

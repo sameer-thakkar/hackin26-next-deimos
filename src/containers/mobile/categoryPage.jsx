@@ -526,7 +526,7 @@ const CategoryPageElements = props => {
 		<>
 			<CategoryPageWrapper
 				className={categoryPageWrapperClass}
-				hasCollections={collectionIds?.length}
+				hasCollections={collectionIds?.length >= 3}
 			>
 				<GlobalStyle
 					showModal={isCategoryModalOpen || isFilterModalOpen}
@@ -604,7 +604,7 @@ const CategoryPageElements = props => {
 						subCategoryId={subCategoryId}
 					/>
 				</Conditional>
-				<Conditional if={collectionIds?.length > 0}>
+				<Conditional if={collectionIds?.length >= 3}>
 					<TopAttractionsWrapper>
 						<LH1 className='top-attractions-heading'>
 							{strings.POPULAR_THINGS_TO_DO}

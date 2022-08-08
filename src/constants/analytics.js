@@ -71,6 +71,7 @@ export const ANALYTICS_PROPERTIES = {
 		GOOGLE_BUSINESS_VERTICAL: 'google_business_vertical',
 	},
 	CARD_TITLE: 'Card Title',
+	BLOG_CARD_TYPE: 'Blog Card Type',
 };
 
 export const ANALYTICS_EVENTS = {

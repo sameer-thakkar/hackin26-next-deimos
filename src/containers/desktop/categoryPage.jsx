@@ -292,7 +292,7 @@ const CategoryPageElements = ({
 								subCategoryId={subCategoryId}
 							/>
 						</Conditional>
-						<Conditional if={collectionIds?.length > 0}>
+						<Conditional if={collectionIds?.length >= 3}>
 							<TopAttractionsWrapper>
 								<LH1 className='top-attractions-heading'>
 									{strings.POPULAR_THINGS_TO_DO}
