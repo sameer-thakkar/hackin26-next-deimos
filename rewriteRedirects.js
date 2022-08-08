@@ -148,7 +148,7 @@ const externalRewrites = [
 		destination: 'https://headout.app.link/32Zz99pJMmb',
 	},
 	{
-		source: '/themeparkguys-recommend/',
+		source: '/themeparkexplorers-recommend/',
 		destination: 'https://themeparkguys.framer.website/',
 	},
 ];
