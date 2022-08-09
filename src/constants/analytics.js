@@ -86,4 +86,16 @@ export const ANALYTICS_EVENTS = {
 		SEAT_UNSELECTED: 'Seatmap Select Seat Unselected',
 		SELECT_UNDO_CLICK: 'Seatmap Select Undo Clicked',
 	},
+	PROFILE_PAGE: {
+		CITY: 'City',
+		SIGN_OUT: 'Sign Out',
+		CHAT_WITH_US: 'Chat with us',
+		FAQS: 'FAQs',
+		PRIVACY_POLICY: 'Privacy Policy',
+		TERMS_OF_USAGE: 'Terms of Usage',
+		PRICE_MARKUP: 'Price Markup',
+		CURRENCY: 'Currency',
+		LANGUAGE: 'Language',
+		MY_BOOKINGS: 'My Bookings',
+	},
 };

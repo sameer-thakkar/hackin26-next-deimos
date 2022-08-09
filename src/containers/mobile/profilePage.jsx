@@ -48,6 +48,8 @@ import { DefaultUserImageSvg, GiftSvg } from 'Assets/svg/profilePage';
 import { RightNoTailArrow } from 'Assets/svg/profilePage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { trackAccountPageOptionClicked } from '@headout/aqua';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const ProfilePageWrapper = styled.div`
 	margin-bottom: 5em;
@@ -323,12 +325,8 @@ class ProfilePageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const {
-			onFetchUserDetails,
-			onMountDispatch,
-			cookies,
-			location,
-		} = this.props;
+		const { onFetchUserDetails, onMountDispatch, cookies, location } =
+			this.props;
 		onMountDispatch({ cookies });
 		onFetchUserDetails({ cookies });
 		trackPageView({
@@ -457,7 +455,14 @@ class ProfilePageElements extends React.Component {
 			? currentCity?.displayName
 			: strings.SEARCH_BAR.SELECT;
 		return (
-			<div className='profile-page-item city'>
+			<div
+				className='profile-page-item city'
+				onClick={() =>
+					trackAccountPageOptionClicked(
+						ANALYTICS_EVENTS.PROFILE_PAGE.CITY,
+					)
+				}
+			>
 				<div className='left-side'>
 					<span>{strings.PROFILE_PAGE.CITY}</span>
 				</div>
@@ -476,9 +481,16 @@ class ProfilePageElements extends React.Component {
 		);
 	}
 
-	getSimpleLink(className, displayName, url, href, showRightArrow = false) {
+	getSimpleLink(
+		className,
+		displayName,
+		url,
+		href,
+		showRightArrow = false,
+		onPress,
+	) {
 		return (
-			<div className={`profile-page-item ${className}`}>
+			<div className={`profile-page-item ${className}`} onClick={onPress}>
 				<Link prefetch={false} href={href} as={url}>
 					<a className='simple-link' key={displayName}>
 						<div className={'left-side'}>
@@ -501,7 +513,14 @@ class ProfilePageElements extends React.Component {
 			<Conditional if={user}>
 				<div className='profile-page-item sign-out'>
 					<div className='left-side'>
-						<LSpan onClick={() => onSignOut({ cookies })}>
+						<LSpan
+							onClick={() => {
+								trackAccountPageOptionClicked(
+									ANALYTICS_EVENTS.PROFILE_PAGE.SIGN_OUT,
+								);
+								onSignOut({ cookies });
+							}}
+						>
 							{strings.UPP_TABS.SIGN_OUT}
 						</LSpan>
 					</div>
@@ -513,7 +532,14 @@ class ProfilePageElements extends React.Component {
 	getHelpSection = () => (
 		<div className='help-section'>
 			<LSpan className='section-header'>{strings.CMN_CONTACT.help}</LSpan>
-			<div className='profile-page-item'>
+			<div
+				className='profile-page-item'
+				onClick={() =>
+					trackAccountPageOptionClicked(
+						ANALYTICS_EVENTS.PROFILE_PAGE.CHAT_WITH_US,
+					)
+				}
+			>
 				<a
 					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
 					target='_blank'
@@ -528,8 +554,15 @@ class ProfilePageElements extends React.Component {
 					</div>
 				</a>
 			</div>
-			<div className='profile-page-item'>
-				<a href='/help' className='left-side'>
+			<Link href='/help' className='left-side'>
+				<a
+					className='profile-page-item'
+					onClick={() =>
+						trackAccountPageOptionClicked(
+							ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
+						)
+					}
+				>
 					<div className='left-side'>
 						<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
 					</div>
@@ -537,7 +570,7 @@ class ProfilePageElements extends React.Component {
 						<RightNoTailArrow className='down-arrow' />
 					</div>
 				</a>
-			</div>
+			</Link>
 		</div>
 	);
 
@@ -550,6 +583,10 @@ class ProfilePageElements extends React.Component {
 				`${lang ? `/${lang}` : ''}/privacy-policy`,
 				`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
 				true,
+				() =>
+					trackAccountPageOptionClicked(
+						ANALYTICS_EVENTS.PROFILE_PAGE.PRIVACY_POLICY,
+					),
 			)}
 			{this.getSimpleLink(
 				'',
@@ -557,6 +594,10 @@ class ProfilePageElements extends React.Component {
 				`${lang ? `/${lang}` : ''}/terms-of-use`,
 				`${lang ? '/[lang]' : ''}/terms-of-use`,
 				true,
+				() =>
+					trackAccountPageOptionClicked(
+						ANALYTICS_EVENTS.PROFILE_PAGE.TERMS_OF_USAGE,
+					),
 			)}
 		</div>
 	);
@@ -638,7 +679,14 @@ class ProfilePageElements extends React.Component {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
 				return (
-					<div className='profile-page-item'>
+					<div
+						className='profile-page-item'
+						onClick={() =>
+							trackAccountPageOptionClicked(
+								ANALYTICS_EVENTS.PROFILE_PAGE.PRICE_MARKUP,
+							)
+						}
+					>
 						<div className='left-side'>
 							<span onClick={this.priceMarkupOnClick}>
 								Price Markup
@@ -706,9 +754,11 @@ class ProfilePageElements extends React.Component {
 	};
 
 	changeCurrencyOnClick = () => {
+		trackAccountPageOptionClicked(ANALYTICS_EVENTS.PROFILE_PAGE.CURRENCY);
 		changePageQuery(
 			{
-				[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
+				[QUERY_PARAM.SELECTOR]:
+					PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
 			},
 			false,
 			false,
@@ -718,9 +768,11 @@ class ProfilePageElements extends React.Component {
 	};
 
 	changeLanguageOnClick = () => {
+		trackAccountPageOptionClicked(ANALYTICS_EVENTS.PROFILE_PAGE.LANGUAGE);
 		changePageQuery(
 			{
-				[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
+				[QUERY_PARAM.SELECTOR]:
+					PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
 			},
 			false,
 			false,
@@ -741,7 +793,8 @@ class ProfilePageElements extends React.Component {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
 				changePageQuery({
-					[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.MARKUP.toLowerCase(),
+					[QUERY_PARAM.SELECTOR]:
+						PROFILE_PAGE_MODAL.MARKUP.toLowerCase(),
 				});
 				this.setState({
 					activeModal: PROFILE_PAGE_MODAL.MARKUP,
@@ -778,6 +831,11 @@ class ProfilePageElements extends React.Component {
 									lang ? '/[lang]' : ''
 								}/profile/[profileTypePage]`,
 								true,
+								() =>
+									trackAccountPageOptionClicked(
+										ANALYTICS_EVENTS.PROFILE_PAGE
+											.MY_BOOKINGS,
+									),
 						  )
 						: null}
 					{this.getCityInfo()}
