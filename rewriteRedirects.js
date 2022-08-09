@@ -151,6 +151,10 @@ const externalRewrites = [
 		source: '/themeparkexplorers-recommend/',
 		destination: 'https://themeparkguys.framer.website/',
 	},
+	{
+		source: '/northsouthtravels-recommend/',
+		destination: 'https://own-system-563968.framer.app/',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
