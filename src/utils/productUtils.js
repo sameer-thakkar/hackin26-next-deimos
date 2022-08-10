@@ -1143,6 +1143,7 @@ export const getCancellationPolicyString = ({
 	ticketValidity = {},
 	isPostBookingFlow,
 	booking,
+	bookingId,
 }) => {
 	const { cancellable, cancellableUpTo: cancellableUptoMinutes } =
 		cancellationPolicy;
@@ -1166,10 +1167,21 @@ export const getCancellationPolicyString = ({
 
 	let amendableTime, amendableDate;
 	if (booking) {
+		const isCombos = bookingId && booking?.comboSelections;
 		const { selectedDate, selectedTime } = booking;
+		let selectedTourDate, selectedTourTime;
+
+		// Select the bookingId with the strictest policy for combos for showing date & time
+		if (isCombos) {
+			({ selectedTourDate, selectedTourTime } =
+				Object.values(booking?.comboSelections).filter(
+					booking => booking.bookingId === Number(bookingId),
+				)?.[0] ?? {});
+		}
+
 		const { time, date, month, year } = getCancellationDayAndTime({
-			selectedDate,
-			selectedTime,
+			selectedDate: isCombos ? selectedTourDate : selectedDate,
+			selectedTime: isCombos ? selectedTourTime : selectedTime,
 			durationInHours: cancellable
 				? cancellableUptoHours
 				: reschedulableUptoHours,
@@ -1237,6 +1249,7 @@ export const getCancellationPolicyContent = ({
 	ticketValidity,
 	isPostBookingFlow = false,
 	booking = {},
+	bookingId = null,
 }) => `
 	<h2>${strings.CANCELLATION_POLICY_HEADING}</h2>
 	<p>${getCancellationPolicyString({
@@ -1245,6 +1258,7 @@ export const getCancellationPolicyContent = ({
 		ticketValidity,
 		isPostBookingFlow,
 		booking,
+		bookingId,
 	})}</p>`;
 
 export const getTicketValidityString = ({ ticketValidity = {} }) => {

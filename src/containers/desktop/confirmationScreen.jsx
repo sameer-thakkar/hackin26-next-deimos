@@ -44,7 +44,10 @@ import {
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
 import {
+	getCorrectBookingIdForPolicyContent,
 	getStatusText,
+	getStrictestPolicy,
+	getStrictestTicketValidity,
 	handleBookingStage,
 	mapDispatchToProps,
 	mapStateToProps,
@@ -159,8 +162,6 @@ class ConfirmationPage extends React.Component {
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 		isDiscountedFutureProduct: PropTypes.bool,
 		logoConfig: PropTypes.object,
 		originalTimezone: PropTypes.string,
@@ -436,11 +437,23 @@ class ConfirmationPage extends React.Component {
 			itineraryDetails,
 		} = booking;
 		const {
-			cancellationPolicy = {},
-			reschedulePolicy = {},
+			cancellationPolicy: cancellationPolicyMap = {},
+			reschedulePolicy: reschedulePolicyMap = {},
 			ticketValidity: ticketValidityMap = {},
 		} = itineraryDetails ?? bookingResponse;
-		const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
+		const [ticketValidityBookingId, ticketValidity] =
+			getStrictestTicketValidity({
+				ticketValidityMap,
+			});
+		const [cancellationPolicyBookingId, cancellationPolicy] =
+			getStrictestPolicy({
+				policyMap: cancellationPolicyMap,
+				isCancellationPolicy: true,
+			});
+		const [reschedulePolicyBookingId, reschedulePolicy] =
+			getStrictestPolicy({
+				policyMap: reschedulePolicyMap,
+			});
 		const name = getNameFromUserFields({ userFields });
 		const userName = getFirstName(name);
 		const email = getUserEmailFromUserFields({ userFields });
@@ -448,12 +461,20 @@ class ConfirmationPage extends React.Component {
 		const { id: itineraryId, status: bookingStatus } = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isCombo = isComboVariant(pricing, selectedVariantId);
+		const bookingIdForPolicyContent = getCorrectBookingIdForPolicyContent({
+			cancellationPolicyBookingId,
+			reschedulePolicyBookingId,
+			ticketValidityBookingId,
+			cancellationPolicy,
+			reschedulePolicy,
+		});
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
 			isPostBookingFlow: true,
 			booking,
+			bookingId: bookingIdForPolicyContent,
 		});
 
 		if (showNonExperiencesConfirmationPage(productTags)) {

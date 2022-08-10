@@ -2,9 +2,7 @@ import Router from 'next/router';
 import {
 	getTourCityCode,
 	isDiscountedFuturesProduct,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-} from './productUtils';
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -40,6 +38,7 @@ import {
 	PRODUCT_BOOKING_STAGE,
 	PRODUCT_TAG_TYPE,
 	SORT_TYPE,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { getTour } from './pricingUtils';
 import { getPricePayableUsd } from './breakupUtils';
@@ -127,10 +126,8 @@ export const handleBookingStage = (
 ) => {
 	const { id } = booking;
 	const { lang, piid } = params;
-	const {
-		id: microauthTransactionId,
-		status: microauthStatus,
-	} = getMicroauthDetails(booking);
+	const { id: microauthTransactionId, status: microauthStatus } =
+		getMicroauthDetails(booking);
 
 	if (
 		microauthTransactionId &&
@@ -185,12 +182,6 @@ export const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const currentCityCode = state?.city?.currentCityCode;
 	const productTags = getProductTags(state, id, booking);
-	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
-		productTags,
-	);
-	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
-		productTags,
-	);
 	const originalTimezone = getCurrentCityTimeZone(state);
 	const isDiscountedFutureProduct = isDiscountedFuturesProduct(productTags);
 
@@ -200,8 +191,6 @@ export const mapStateToProps = (state, ownProps) => {
 		location,
 		currentCityCode,
 		productTags,
-		isSelfCreditProduct,
-		isGiftCreditProduct,
 		isDiscountedFutureProduct,
 		booking,
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
@@ -215,14 +204,136 @@ export const mapStateToProps = (state, ownProps) => {
 				`sort-type=${SORT_TYPE.TRENDING}`
 			]?.productIdList || [],
 		ticketMap: getTicketMap(state),
-		isFetchingOrderStatusConfirmation: getIsFetchingOrderStatusConfirmation(
-			state,
-		),
+		isFetchingOrderStatusConfirmation:
+			getIsFetchingOrderStatusConfirmation(state),
 		orderStatusConfirmation: getOrderStatusConfirmationStatus(state),
 		host: getHost(state),
 		logoConfig: getDomainLogoConfig(state),
 		originalTimezone,
 	};
+};
+
+export const getStrictestPolicy = ({
+	policyMap,
+	isCancellationPolicy = false,
+}) => {
+	const isFlexibleKey = isCancellationPolicy
+		? 'cancellable'
+		: 'reschedulable';
+	const flexibleUpToKey = isCancellationPolicy
+		? 'cancellableUpTo'
+		: 'reschedulableUpTo';
+
+	let policyArray = Object.entries(policyMap);
+	const firstNonFlexiblePolicy = policyArray.find(
+		arr => !arr[1][isFlexibleKey],
+	);
+
+	// if cancellable/reschedule is false, that's the strictest policy
+	if (firstNonFlexiblePolicy) return firstNonFlexiblePolicy;
+
+	policyArray = policyArray
+		.filter(arr => arr[1][isFlexibleKey])
+		.sort((a, b) => a[1][flexibleUpToKey] - b[1][flexibleUpToKey]);
+
+	return policyArray?.[0];
+};
+
+const getTicketValidityByType = ({
+	vaildityType = VALIDITY_TYPES.NOT_EXTENDABLE,
+	untilDate = null,
+	untilDays = null,
+}) => ({
+	ticketValidityType: vaildityType,
+	ticketValidityUntilDate: untilDate,
+	ticketValidityUntilDaysFromPurchase: untilDays,
+});
+
+const strictestExtendUntilDate = ticketValidities => {
+	let validities = [...ticketValidities];
+	validities = validities
+		.filter(
+			validity =>
+				validity.ticketValidityType === VALIDITY_TYPES.UNTIL_DATE,
+		)
+		.sort(
+			(a, b) =>
+				new Date(a.ticketValidityUntilDate).getTime() -
+				new Date(b.ticketValidityUntilDate).getTime(),
+		);
+	return validities[0];
+};
+
+const strictestExtendUntilDays = ticketValidities => {
+	let validities = [...ticketValidities];
+	validities = validities
+		.filter(
+			validity =>
+				validity.ticketValidityType ===
+				VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE,
+		)
+		.sort(
+			(a, b) =>
+				Number(a.ticketValidityUntilDaysFromPurchase) -
+				Number(b.ticketValidityUntilDaysFromPurchase),
+		);
+	return validities[0];
+};
+
+export const getStrictestTicketValidity = ({ ticketValidityMap }) => {
+	/* choosing any bookingId, as booking date and time
+	doesn't matter for the policy in this case */
+	let [ticketValidityBookingId] = Object.keys(ticketValidityMap);
+	let ticketValidities = Object.values(ticketValidityMap);
+	const hasAnyNonExtendableValidity = ticketValidities.some(
+		validity =>
+			validity.ticketValidityType === VALIDITY_TYPES.NOT_EXTENDABLE,
+	);
+	const hasEveryUntilDateValidity = ticketValidities.every(
+		validity => validity.ticketValidityType === VALIDITY_TYPES.UNTIL_DATE,
+	);
+	const hasEveryUntilDaysValidity = ticketValidities.every(
+		validity =>
+			validity.ticketValidityType ===
+			VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE,
+	);
+	let strictestPolicy;
+
+	switch (true) {
+		case hasAnyNonExtendableValidity:
+			strictestPolicy = getTicketValidityByType({});
+			break;
+		case hasEveryUntilDateValidity:
+			strictestPolicy = strictestExtendUntilDate(ticketValidities);
+			break;
+		case hasEveryUntilDaysValidity:
+			strictestPolicy = strictestExtendUntilDays(ticketValidities);
+			break;
+		default:
+			strictestPolicy = getTicketValidityByType({
+				vaildityType: VALIDITY_TYPES.EXTENDABLE_BUT_UNKNOWN,
+			});
+			break;
+	}
+
+	return [ticketValidityBookingId, strictestPolicy];
+};
+
+export const getCorrectBookingIdForPolicyContent = ({
+	cancellationPolicyBookingId,
+	reschedulePolicyBookingId,
+	ticketValidityBookingId,
+	cancellationPolicy,
+	reschedulePolicy,
+}) => {
+	switch (true) {
+		case cancellationPolicy.cancellable:
+			return cancellationPolicyBookingId;
+		case reschedulePolicy.reschedulable:
+			return reschedulePolicyBookingId;
+		default:
+			return ticketValidityBookingId;
+	}
 };
 
 export const mapDispatchToProps = {

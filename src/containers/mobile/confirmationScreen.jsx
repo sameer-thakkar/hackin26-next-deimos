@@ -57,8 +57,11 @@ import {
 } from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
 import {
+	getCorrectBookingIdForPolicyContent,
 	getEventDetails,
 	getStatusText,
+	getStrictestPolicy,
+	getStrictestTicketValidity,
 	handleBookingStage,
 	handleViewTickets,
 	mapDispatchToProps,
@@ -339,8 +342,6 @@ class ConfirmationPage extends React.Component {
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
@@ -855,11 +856,23 @@ class ConfirmationPage extends React.Component {
 			itineraryDetails,
 		} = booking;
 		const {
-			cancellationPolicy,
-			reschedulePolicy,
+			cancellationPolicy: cancellationPolicyMap = {},
+			reschedulePolicy: reschedulePolicyMap = {},
 			ticketValidity: ticketValidityMap,
 		} = itineraryDetails ?? bookingResponse;
-		const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
+		const [ticketValidityBookingId, ticketValidity] =
+			getStrictestTicketValidity({
+				ticketValidityMap,
+			});
+		const [cancellationPolicyBookingId, cancellationPolicy] =
+			getStrictestPolicy({
+				policyMap: cancellationPolicyMap,
+				isCancellationPolicy: true,
+			});
+		const [reschedulePolicyBookingId, reschedulePolicy] =
+			getStrictestPolicy({
+				policyMap: reschedulePolicyMap,
+			});
 		const emailIndex = userFields?.[0].findIndex(
 			field => field?.name === FIELD_NAME.EMAIL,
 		);
@@ -904,12 +917,20 @@ class ConfirmationPage extends React.Component {
 
 		const productImage = productImages[0].url;
 		const imageUrl = getImgixImageUrl(productImage);
+		const bookingIdForPolicyContent = getCorrectBookingIdForPolicyContent({
+			cancellationPolicyBookingId,
+			reschedulePolicyBookingId,
+			ticketValidityBookingId,
+			cancellationPolicy,
+			reschedulePolicy,
+		});
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
 			isPostBookingFlow: true,
 			booking,
+			bookingId: bookingIdForPolicyContent,
 		});
 
 		return (
