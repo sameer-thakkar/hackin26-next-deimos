@@ -167,6 +167,14 @@ const HelpStrip = () => {
 			<LH2>{strings.HELP_PAGE.STILL_NEED_HELP}</LH2>
 			<div className='need-help-btn-wrapper'>
 				<a
+					target='_blank'
+					href='https://wa.me/18592512464?text='
+					onClick={() => sendAnalyticsEvent('whatsapp')}
+					rel='noreferrer'
+				>
+					{strings.CMN_CONTACT.whatsapp}
+				</a>
+				<a
 					href='mailto:support@headout.com'
 					onClick={() => sendAnalyticsEvent('email support')}
 				>
@@ -178,7 +186,7 @@ const HelpStrip = () => {
 					rel='noopener noreferrer'
 					onClick={() => sendAnalyticsEvent('chat support')}
 				>
-					{strings.CMN_CONTACT.chatWithUs}
+					{strings.CMN_CONTACT.chat}
 				</a>
 				<a onClick={onCallUsClick}>{strings.CMN_CONTACT.callUs}</a>
 			</div>

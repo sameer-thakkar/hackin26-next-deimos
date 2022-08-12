@@ -917,6 +917,7 @@ export const NL = {
 		email: 'Email',
 		emailUs: 'Email ons',
 		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	CMN_NEW: 'Nieuw',
 	HELP: 'Help',

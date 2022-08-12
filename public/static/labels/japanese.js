@@ -766,6 +766,7 @@ export const JA = {
 		email: 'メール',
 		emailUs: 'メールでお問い合わせする',
 		facebookMessenger: 'facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: 'ヘルプ',
 	CMN_CLOSE: '閉じる',

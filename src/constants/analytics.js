@@ -97,5 +97,6 @@ export const ANALYTICS_EVENTS = {
 		CURRENCY: 'Currency',
 		LANGUAGE: 'Language',
 		MY_BOOKINGS: 'My Bookings',
+		WHATSAPP: 'Whatsapp',
 	},
 };

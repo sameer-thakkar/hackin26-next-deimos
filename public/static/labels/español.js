@@ -959,6 +959,7 @@ export const ES = {
 		email: 'Por correo electrónico',
 		emailUs: 'Escríbenos a',
 		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: 'Ayuda',
 	CMN_CLOSE: 'Cerrar',

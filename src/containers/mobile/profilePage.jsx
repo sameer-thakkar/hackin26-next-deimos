@@ -547,7 +547,27 @@ class ProfilePageElements extends React.Component {
 					className='left-side'
 				>
 					<div className='left-side'>
-						<LSpan>{strings.CMN_CONTACT.chatWithUs}</LSpan>
+						<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
+					</div>
+					<div className='right-side'>
+						<RightNoTailArrow className='down-arrow' />
+					</div>
+				</a>
+			</div>
+			<div className='profile-page-item'>
+				<a
+					href='https://wa.me/18592512464?text='
+					target='_blank'
+					rel='noopener noreferrer'
+					className='left-side'
+					onClick={() =>
+						trackAccountPageOptionClicked(
+							ANALYTICS_EVENTS.PROFILE_PAGE.WHATSAPP,
+						)
+					}
+				>
+					<div className='left-side'>
+						<LSpan>{strings.CMN_CONTACT.whatsapp}</LSpan>
 					</div>
 					<div className='right-side'>
 						<RightNoTailArrow className='down-arrow' />

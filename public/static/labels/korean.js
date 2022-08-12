@@ -787,6 +787,7 @@ export const KO = {
 		email: '이메일',
 		emailUs: '이메일 보내기',
 		facebookMessenger: '페이스북 메신저',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: '도움말',
 	CMN_CLOSE: '종료',

@@ -941,6 +941,7 @@ export const FR = {
 		email: 'E-mail',
 		emailUs: 'Écrivez-nous',
 		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: 'Aide',
 	CMN_CLOSE: 'Fermer',

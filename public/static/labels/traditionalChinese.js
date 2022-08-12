@@ -720,6 +720,7 @@ export const ZH_HANT = {
 		email: '電子郵件',
 		emailUs: '通過電子郵件聯繫我們',
 		facebookMessenger: '臉書 Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: '幫助',
 	CMN_CLOSE: '關閉',

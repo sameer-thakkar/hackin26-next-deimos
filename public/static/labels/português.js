@@ -926,6 +926,7 @@ export const PT = {
 		email: 'E-mail',
 		emailUs: 'Envie-nos um e-mail',
 		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: 'Ajuda',
 	CMN_CLOSE: 'Fechar',

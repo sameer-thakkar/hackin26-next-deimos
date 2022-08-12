@@ -949,6 +949,7 @@ export const IT = {
 		email: 'E-mail',
 		emailUs: 'Contattaci via E-mail',
 		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: 'Aiuto',
 	CMN_CLOSE: 'Chiudi',

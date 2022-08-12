@@ -732,6 +732,7 @@ export const ZH_HANS = {
 		email: '电子邮件',
 		emailUs: '通过电子邮件联系我们',
 		facebookMessenger: '脸书 Messenger',
+		whatsapp: 'WhatsApp',
 	},
 	HELP: '帮助',
 	CMN_CLOSE: '关闭',
