@@ -141,6 +141,7 @@ class BookingFlowHeaderElement extends React.Component {
 								href={'/help'}
 								as={'/help'}
 								passHref
+								target='_blank'
 							>
 								<a
 									onClick={() =>
@@ -149,7 +150,6 @@ class BookingFlowHeaderElement extends React.Component {
 												'Help Navbar Button Clicked',
 										})
 									}
-									target='_blank'
 								>
 									<HeaderElementSection>
 										<HelpIcon className='h-2.5 w-2 inline' />
