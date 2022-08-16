@@ -191,6 +191,7 @@ const SideBarAlert = ({
 		if (user) {
 			const { email: userEmail } = user;
 			sendData(userEmail);
+			setTransistioning(true);
 		} else if (checkEmail(email)) {
 			setEmail(email);
 			setHasShake(false);
