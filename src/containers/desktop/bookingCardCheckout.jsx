@@ -1379,13 +1379,18 @@ class BookingCardCheckout extends React.Component {
 			flowType,
 			minNumberofPax,
 			hasInvalidComboSelections,
+			booking,
 		} = this.props;
 		let deactivated;
 		if (this.isCombo) {
 			deactivated = hasInvalidComboSelections;
 		} else {
-			const { pricesWithSelections } = this.getBookingCardInfo();
-			deactivated = pricesWithSelections.length < minNumberofPax;
+			const { selectionMap } = booking;
+			const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+				(people, total) => total + people,
+				0,
+			);
+			deactivated = selectedPaxCount < minNumberofPax;
 		}
 
 		return (
