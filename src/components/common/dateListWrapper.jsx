@@ -16,6 +16,7 @@ const DateListWrapper = ({
 	isComparisonTable,
 	comparisonTableProductInfo,
 	hidePrice,
+	isAltFlow = false,
 }) => {
 	const [isCalendarOpen, toggleCalendar] = React.useState(false);
 	const { inventoryStructure } = inventoryData;
@@ -46,6 +47,7 @@ const DateListWrapper = ({
 					lang={lang}
 					comparisonTableProductInfo={comparisonTableProductInfo}
 					hidePrice={hidePrice}
+					isAltFlow={isAltFlow}
 				/>
 			)}
 		</div>

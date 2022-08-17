@@ -358,6 +358,7 @@ const ChooseAlternativePage = ({
 						id={id}
 						lang={lang}
 						hidePrice
+						isAltFlow
 					/>
 				</Section>
 				<Conditional if={!(isSingleDate && isSingleTime)}>

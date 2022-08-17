@@ -81,6 +81,7 @@ const Calendar = ({
 	hidePrice,
 	isSeatmap,
 	isSvg,
+	isAltFlow,
 	changeTourDate,
 	tourId,
 	selectedTourDate,
@@ -181,7 +182,8 @@ const Calendar = ({
 				if (
 					!isSingleTourProduct(inventoryStructure) &&
 					!isSeatmap &&
-					!isSvg
+					!isSvg &&
+					!isAltFlow
 				) {
 					onTourChange({ id, tourId: null, defaultSelection: true });
 					onVariantChange({

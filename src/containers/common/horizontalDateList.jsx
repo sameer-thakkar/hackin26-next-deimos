@@ -367,6 +367,7 @@ class HorizontalDateList extends React.PureComponent {
 			onVariantChange,
 			isSeatMap,
 			onSeatMapDateChange,
+			isAltFlow,
 		} = this.props;
 		const { inventoryMap, inventoryStructure } = inventoryData;
 		const inventory = inventoryMap?.[selectedDateKey];
@@ -385,8 +386,13 @@ class HorizontalDateList extends React.PureComponent {
 			});
 		}
 
-		// Clear Tour Selection on Date Change.
-		if (!isSingleTourProduct(inventoryStructure) && !isSeatMap) {
+		// Clear Tour Selection on Date Change
+		// isAltFlow - Alternate flow doesn't allow variants to be changed
+		if (
+			!isSingleTourProduct(inventoryStructure) &&
+			!isSeatMap &&
+			!isAltFlow
+		) {
 			onTourChange({ id, defaultSelection: true });
 			onVariantChange({ id, defaultSelection: true });
 		}
@@ -607,6 +613,7 @@ class HorizontalDateList extends React.PureComponent {
 			onClose,
 			hidePrice,
 			isSeatMap,
+			isAltFlow,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -635,6 +642,7 @@ class HorizontalDateList extends React.PureComponent {
 						]}
 						hidePrice={hidePrice}
 						isSeatmap={isSeatMap}
+						isAltFlow={isAltFlow}
 					/>
 				</Conditional>
 			</DateListWrapper>
