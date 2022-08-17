@@ -3,7 +3,7 @@
  */
 import { strings } from './strings';
 import { CardSvg, IDealSvg, PayPalSvg } from 'Assets/svg/payment';
-import { ApplePaySvg } from 'Assets/svg/checkout';
+import { ApplePaySvg, GooglePaySvg } from 'Assets/svg/checkout';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when
@@ -655,6 +655,7 @@ export const PAYMENT_GATEWAY_TYPE = {
 export const PAYMENT_METHOD = {
 	CARD: 'CARD',
 	APPLE_PAY: 'APPLEPAY_CHECKOUT',
+	GOOGLE_PAY: 'GOOGLEPAY_CHECKOUT',
 	PAYPAL: 'PAYPAL_CHECKOUT',
 	IDEAL: 'IDEAL_CHECKOUT',
 };
@@ -666,6 +667,7 @@ export const SENTRY_TAGS = {
 export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.CARD]: CardSvg,
 	[PAYMENT_METHOD.APPLE_PAY]: ApplePaySvg,
+	[PAYMENT_METHOD.GOOGLE_PAY]: GooglePaySvg,
 	[PAYMENT_METHOD.PAYPAL]: PayPalSvg,
 	[PAYMENT_METHOD.IDEAL]: IDealSvg,
 };
@@ -1759,6 +1761,45 @@ export const APPLE_PAY = {
 	SUPPORTED_NETWORKS: ['visa', 'masterCard', 'amex', 'discover'],
 	MERCHANT_CAPABILITIES: ['supports3DS'],
 	BUTTON_TYPE: 'book',
+};
+
+export const GOOGLE_PAY = {
+	API_VERSION: 2,
+	API_VERSION_MINOR: 0,
+	tokenizationSpecifications: {
+		type: 'PAYMENT_GATEWAY',
+		gateway: 'checkoutltd',
+	},
+	CARD_PAYMENT_METHOD: {
+		type: 'CARD',
+		parameters: {
+			allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+			allowedCardNetworks: [
+				'AMEX',
+				'DISCOVER',
+				'INTERAC',
+				'JCB',
+				'MASTERCARD',
+				'MIR',
+				'VISA',
+			],
+		},
+	},
+	SUPPORT_TYPE: {
+		PASSIVE: 'PASSIVE',
+		ACTIVE: 'ACTIVE',
+		NOT_SUPPORTED: 'NOT_SUPPORTED',
+	},
+	GOOGLE_MERCHANT_ID: {
+		TEST: '12345678901234567890',
+	},
+	ENVIRONMENT: {
+		TEST: 'TEST',
+		PRODUCTION: 'PRODUCTION',
+	},
+	HEADOUT_ACQUIRER_BANK_COUNTRY_CODE: 'DE',
+	MERCHANT_NAME: 'Headout, Inc.',
+	IOS_SUPPORT_TYPE_COOKIE: 'iosGpaySupportType'
 };
 
 export const TOUR_SELECTION_MODAL = {

@@ -30,6 +30,8 @@ import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
+	getGooglePayMerchantId,
+	getGooglePaySignedJwt,
 	getDomainConfig,
 	getGeolocationCurrency,
 	getHost,
@@ -298,6 +300,8 @@ export const mapStateToProps = (state, ownProps) => {
 	const paymentGatewayKey = getPaymentGatewayKey(state);
 	const paymentMethodsInfo = getPaymentMethodsInfo(state);
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
+	const googlePayMerchantId = getGooglePayMerchantId(state);
+	const googlePaySignedJwt = getGooglePaySignedJwt(state);
 	const seatSVG = state?.seatSVGs?.[String(id)]?.svg;
 	const user = getUser(state);
 	const currencies = state?.currencies;
@@ -336,6 +340,8 @@ export const mapStateToProps = (state, ownProps) => {
 		paymentGatewayKey,
 		paymentMethodsInfo,
 		customPaymentFieldValues,
+		googlePayMerchantId,
+		googlePaySignedJwt,
 		isCardCheckRequired,
 		isSelfCreditProduct,
 		isGiftCreditProduct,

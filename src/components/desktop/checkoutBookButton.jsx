@@ -12,6 +12,7 @@ import { strings } from 'Constants/strings';
 import lock from 'Static/svg/desktop/lock.svg';
 import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
+import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 
 const CheckoutBookButton = ({
@@ -36,6 +37,9 @@ const CheckoutBookButton = ({
 
 	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
 		return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
+	}
+	if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+		return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
 	}
 
 	return (

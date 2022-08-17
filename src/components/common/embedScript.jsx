@@ -6,6 +6,7 @@ const EmbedScript = ({
 	type,
 	isServer,
 	callback,
+	onError,
 }) => {
 	if (!isServer) {
 		const script = document.createElement('script');
@@ -24,6 +25,9 @@ const EmbedScript = ({
 		document.body.appendChild(script);
 		script.onload = () => {
 			if (typeof callback !== 'undefined') callback();
+		};
+		script.onerror = error => {
+			if (typeof onError !== 'undefined') onError(error);
 		};
 		return script;
 	}

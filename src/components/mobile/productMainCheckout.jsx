@@ -42,6 +42,7 @@ import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -144,8 +145,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
+			paymentMethodsInfo: prevPaymentMethodsInfo,
 		} = prevProps;
-		if (!paymentMethod && paymentMethodsInfo) {
+		if (
+			(!paymentMethod && paymentMethodsInfo) ||
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+		) {
 			this.setState({
 				paymentMethod:
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
@@ -241,7 +246,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
-			const customFields = paymentMethodsInfo.find(
+			const customFields = paymentMethodsInfo?.find(
 				({ paymentMethod: method }) => method === paymentMethod,
 			)?.customFields;
 			didPaymentDetailsUpdate =
@@ -317,8 +322,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { paymentMethod } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { billableCurrency, paxValidation, paxAvailability, tour } =
-			this.getProcessedData();
+		const {
+			billableCurrency,
+			paxValidation,
+			paxAvailability,
+			tour,
+			billablePrice,
+		} = this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -348,6 +358,20 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							},
 							onFailure,
 							applePayInfo,
+						),
+				});
+			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+				this.makeGooglePayBooking({
+					totalAmount: billablePrice,
+					currencyCode: code,
+					callback: (onSuccess, onFailure, gPayInfo) =>
+						this.makeBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							gPayInfo,
 						),
 				});
 			} else {
@@ -431,6 +455,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showBookButton,
 			forceValidate,
 		} = this.state;
+
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 
 		if (
@@ -444,7 +469,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
-
+		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
+		const isCardSelected = paymentMethod === PAYMENT_METHOD.CARD;
 		return (
 			<div
 				className={`product-page-wrapper ${
@@ -452,7 +478,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+					<Conditional if={isCardSelected || isGooglePaySelected}>
 						<PaymentFailureModal bookingStatus={bookingStatus} />
 					</Conditional>
 					<BookingSummaryCard
@@ -480,12 +506,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							<RenderOneOf
 								positionalConditions={[
 									isApplePaySelected,
-									!isApplePaySelected,
+									isGooglePaySelected,
+									true,
 								]}
 							>
 								<ApplePayButton
 									lang={lang}
 									onClick={onClickCallback}
+								/>
+								<GooglePayButton
+									onClick={onClickCallback}
+									lang={lang}
 								/>
 								<Button
 									primary

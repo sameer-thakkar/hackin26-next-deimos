@@ -362,6 +362,12 @@ export const getPaymentMethodsInfo = state =>
 export const getCustomPaymentFieldValues = state =>
 	state?.paymentGatewayDetails?.customPaymentFieldValues;
 
+export const getGooglePayMerchantId = state =>
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.googlePayMerchantID;
+
+export const getGooglePaySignedJwt = state =>
+	state?.paymentGatewayDetails?.paymentGatewayDetails?.googlePaySignedJwt;
+
 export const getWishlistStore = state => {
 	return state?.wishlistStore;
 };

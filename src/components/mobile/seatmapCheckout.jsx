@@ -26,6 +26,7 @@ import CheckoutInformationalBanner from '../common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -96,8 +97,14 @@ class SeatmapCheckout extends ProductMainCheckout {
 			isBookingDetailsError,
 			paymentMethod,
 		} = this.state;
-		const { booking: prevBooking } = prevProps;
-		if (!paymentMethod && paymentMethodsInfo) {
+		const {
+			booking: prevBooking,
+			paymentMethodsInfo: prevPaymentMethodsInfo,
+		} = prevProps;
+		if (
+			(!paymentMethod && paymentMethodsInfo) ||
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+		) {
 			this.setState({
 				paymentMethod:
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
@@ -228,8 +235,13 @@ class SeatmapCheckout extends ProductMainCheckout {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { billableCurrency, paxAvailability, paxValidation, tour } =
-			this.getProcessedData();
+		const {
+			billableCurrency,
+			paxAvailability,
+			paxValidation,
+			tour,
+			billablePrice,
+		} = this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -259,6 +271,20 @@ class SeatmapCheckout extends ProductMainCheckout {
 							},
 							onFailure,
 							applePayInfo,
+						),
+				});
+			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+				this.makeGooglePayBooking({
+					totalAmount: billablePrice,
+					currencyCode: code,
+					callback: (onSuccess, onFailure, gPayInfo) =>
+						this.makeSeatmapBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							gPayInfo,
 						),
 				});
 			} else {
@@ -325,6 +351,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const { selectedTourId } = booking;
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
+		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		const breakup = getBreakupObject(booking);
 		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
 		const cancellationPolicy =
@@ -361,12 +388,17 @@ class SeatmapCheckout extends ProductMainCheckout {
 						<RenderOneOf
 							positionalConditions={[
 								isApplePaySelected,
-								!isApplePaySelected,
+								isGooglePaySelected,
+								true,
 							]}
 						>
 							<ApplePayButton
 								lang={lang}
 								onClick={onClickCallback}
+							/>
+							<GooglePayButton
+								onClick={onClickCallback}
+								lang={lang}
 							/>
 							<Button
 								primary

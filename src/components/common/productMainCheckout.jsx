@@ -57,6 +57,7 @@ import {
 	QUERY_PARAM,
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
+	GOOGLE_PAY,
 } from 'Constants/constants';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
@@ -74,8 +75,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 import BreakupItemTooltip from './priceBreakupItemWithTooltip';
 import PlatformUtils from 'Utils/platformUtils';
 import { error } from 'Utils/logUtils';
+import {
+	confirmPayment,
+	validateApplePayMerchant,
+	getGooglePayClient,
+	getGooglePayTokenizationSpecifications,
+} from 'Utils/paymentUtils';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
-import { confirmPayment, validateApplePayMerchant } from 'Utils/paymentUtils';
 import {
 	getQueryFromURLByName,
 	removeMultiplePageQueries,
@@ -176,13 +182,16 @@ export class ProductMainCheckout extends React.Component {
 			location,
 			flowType,
 		} = this.props;
+
 		const { paymentMethod } = this.state;
+
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
 			'Flow Type': analyticsFlowType,
 		});
+
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -322,7 +331,6 @@ export class ProductMainCheckout extends React.Component {
 			isSelfCreditProduct,
 			isGiftCreditProduct,
 			availableSeatsMap,
-			cookies,
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const {
@@ -655,6 +663,67 @@ export class ProductMainCheckout extends React.Component {
 	handlePromoCodeApply = promoObject => {
 		const { onPromoCodeApply } = this.props;
 		onPromoCodeApply(promoObject);
+	};
+
+	makeGooglePayBooking = async ({ totalAmount, currencyCode, callback }) => {
+		const {
+			host,
+			paymentGatewayKey,
+			googlePayMerchantId,
+			googlePaySignedJwt,
+		} = this.props;
+		const {
+			API_VERSION,
+			API_VERSION_MINOR,
+			CARD_PAYMENT_METHOD: GPAY_CARD_PAYMENT_METHOD,
+			HEADOUT_ACQUIRER_BANK_COUNTRY_CODE: COUNTRY_CODE,
+			MERCHANT_NAME,
+		} = GOOGLE_PAY;
+		const merchantOrigin = host;
+
+		const gPayPaymentRequest = {
+			apiVersion: API_VERSION,
+			apiVersionMinor: API_VERSION_MINOR,
+			allowedPaymentMethods: [
+				{
+					...GPAY_CARD_PAYMENT_METHOD,
+					tokenizationSpecification:
+						getGooglePayTokenizationSpecifications(
+							paymentGatewayKey,
+						),
+				},
+			],
+			transactionInfo: {
+				totalPriceStatus: 'FINAL',
+				totalPrice: totalAmount.toString(),
+				currencyCode,
+				countryCode: COUNTRY_CODE, // This is the aquirer bank country code and not the users country code
+			},
+			merchantInfo: {
+				merchantName: MERCHANT_NAME,
+				merchantId: googlePayMerchantId,
+				authJwt: googlePaySignedJwt,
+				merchantOrigin,
+			},
+		};
+		const googlePayClient = getGooglePayClient();
+		try {
+			const gPayResponse = await googlePayClient.loadPaymentData(
+				gPayPaymentRequest,
+			);
+			const gPayInfo = JSON.parse(
+				gPayResponse.paymentMethodData.tokenizationData.token,
+			);
+
+			// TODO: Add gpay success/failure events
+			callback(
+				() => {},
+				() => {},
+				gPayInfo,
+			);
+		} catch (err) {
+			error(err);
+		}
 	};
 
 	makeApplePayBooking = ({ totalAmount, currencyCode, callback }) => {

@@ -54,7 +54,6 @@ import {
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
-	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
@@ -69,6 +68,7 @@ import {
 	getSelectedInventory,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
+import embedScript from 'Components/common/embedScript';
 
 class BookingFlowData extends React.Component {
 	state = {
@@ -88,6 +88,16 @@ class BookingFlowData extends React.Component {
 			onSetBookingLang,
 			hasCalendarData,
 		} = this.props;
+		if (!window.google) {
+			embedScript({
+				id: 'google-pay-script',
+				type: 'text/javascript',
+				scriptAsync: true,
+				scriptSrc: 'https://pay.google.com/gp/p/js/pay.js',
+				isServer: typeof window === 'undefined',
+				callback: this.postProductFetch,
+			});
+		}
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 		requestUserGeoLocation();
@@ -418,6 +428,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchPaymentGateway({
 				tourCountry: country,
 				lang: ownProps.router.query.lang,
+				cookies: ownProps.cookies,
 			}),
 		);
 	},

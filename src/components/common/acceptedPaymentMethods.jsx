@@ -2,6 +2,7 @@ import React from 'react';
 import {
 	AmexSvg,
 	ApplePaySvg,
+	GooglePaySvg,
 	CirrusSvg,
 	DinersSvg,
 	DiscoverSvg,
@@ -22,6 +23,7 @@ const AcceptedPaymentMethods = () => (
 		<DiscoverSvg />
 		<DinersSvg />
 		<ApplePaySvg />
+		<GooglePaySvg />
 	</div>
 );
 

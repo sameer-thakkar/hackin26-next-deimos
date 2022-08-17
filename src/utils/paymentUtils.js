@@ -10,15 +10,18 @@ import {
 } from './checkoutUtils';
 import {
 	APPLE_PAY,
+	GOOGLE_PAY,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD_ICONS,
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
-import { isServer } from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { notify } from 'Components/common/notify';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
+import { setCookie } from 'nookies';
+import PlatformUtils from 'Utils/platformUtils';
 
 export const fetchPaymentToken = bookingRequest => {
 	const { paymentGatewayType } = bookingRequest;
@@ -197,4 +200,74 @@ export const validateApplePayMerchant = async ({
 		.catch(err => {
 			error('Error fetching merchant session', err);
 		});
+};
+
+export const getGooglePayClient = () => {
+	const {
+		ENVIRONMENT: { TEST, PRODUCTION },
+	} = GOOGLE_PAY;
+
+	const googleSdk = window.google;
+	if (googleSdk) {
+		const googlePayClient = new googleSdk.payments.api.PaymentsClient({
+			environment: isProductionEnvironment() ? PRODUCTION : TEST,
+		});
+
+		return googlePayClient;
+	}
+
+	return null;
+};
+
+export const getGooglePaySupportType = async cookies => {
+	const {
+		API_VERSION,
+		API_VERSION_MINOR,
+		CARD_PAYMENT_METHOD: GPAY_CARD_PAYMENT_METHOD,
+		SUPPORT_TYPE: { ACTIVE, PASSIVE, NOT_SUPPORTED },
+		IOS_SUPPORT_TYPE_COOKIE,
+	} = GOOGLE_PAY;
+
+	if (cookies[IOS_SUPPORT_TYPE_COOKIE] && PlatformUtils.isIPhone()) {
+		return cookies[IOS_SUPPORT_TYPE_COOKIE];
+	}
+
+	const googlePayClient = getGooglePayClient();
+
+	if (!googlePayClient) return null;
+
+	const isReadyToPayResponse = await googlePayClient?.isReadyToPay({
+		apiVersion: API_VERSION,
+		apiVersionMinor: API_VERSION_MINOR,
+		allowedPaymentMethods: [GPAY_CARD_PAYMENT_METHOD],
+		existingPaymentMethodRequired: true,
+	});
+	const { result: hasGpaySupport, paymentMethodPresent } =
+		isReadyToPayResponse || {};
+
+	if (hasGpaySupport) {
+		const supportType = paymentMethodPresent ? ACTIVE : PASSIVE;
+
+		if (PlatformUtils.isIPhone()) {
+			setCookie(null, IOS_SUPPORT_TYPE_COOKIE, supportType);
+		}
+		return supportType;
+	}
+	if (PlatformUtils.isIPhone()) {
+		setCookie(null, IOS_SUPPORT_TYPE_COOKIE, NOT_SUPPORTED);
+	}
+	return NOT_SUPPORTED;
+};
+
+export const getGooglePayTokenizationSpecifications = paymentGatewayKey => {
+	const {
+		tokenizationSpecifications: { type, gateway },
+	} = GOOGLE_PAY;
+	return {
+		type,
+		parameters: {
+			gateway,
+			gatewayMerchantId: paymentGatewayKey,
+		},
+	};
 };

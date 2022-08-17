@@ -118,8 +118,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const { billableCurrency, paxValidation, paxAvailability, tour } =
-			this.getProcessedData();
+		const {
+			billableCurrency,
+			paxValidation,
+			paxAvailability,
+			tour,
+			billablePrice,
+		} = this.getProcessedData();
 		const { code } = billableCurrency;
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -156,6 +161,20 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							},
 							onFailure,
 							applePayInfo,
+						),
+				});
+			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+				this.makeGooglePayBooking({
+					totalAmount: billablePrice,
+					currencyCode: code,
+					callback: (onSuccess, onFailure, gPayInfo) =>
+						makeBooking(
+							() => {
+								onSuccess();
+								onStageChange();
+							},
+							onFailure,
+							gPayInfo,
 						),
 				});
 			} else {
@@ -212,10 +231,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
+			paymentMethodsInfo: prevPaymentMethodsInfo,
 		} = prevProps;
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
-		if (!paymentMethod && paymentMethodsInfo) {
+		if (
+			(!paymentMethod && paymentMethodsInfo) ||
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+		) {
 			this.setState({
 				paymentMethod:
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
@@ -285,7 +308,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			didPaymentDetailsUpdate =
 				paymentMethod !== prevPaymentMethod ||
 				prevCustomPaymentFieldValues !== customPaymentFieldValues;
-			const customFields = paymentMethodsInfo.find(
+			const customFields = paymentMethodsInfo?.find(
 				({ paymentMethod: method }) => method === paymentMethod,
 			)?.customFields;
 			paymentDetailsValidity = !(
@@ -300,6 +323,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			this.debouncedTrackPaymentDetailsAdded({
 				paymentMethod,
 				paymentCard,
+			});
+		}
+
+		const { pricePayable } = this.getProcessedData();
+		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
+		if (pricePayable === 0 && paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+			this.setState({
+				paymentMethod: PAYMENT_METHOD.CARD,
 			});
 		}
 	}
@@ -792,6 +823,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderBookButton = () => {
 		const { lang } = this.props;
 		const { selectionMap } = this.getProcessedData();
+
 		let selectedPaxCount;
 		if (!this.isCombo) {
 			selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
@@ -885,7 +917,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<BookingFlowHeader />
-				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+				<Conditional
+					if={[
+						PAYMENT_METHOD.CARD,
+						PAYMENT_METHOD.GOOGLE_PAY,
+					].includes(paymentMethod)}
+				>
 					<PaymentFailureModal
 						bookingStatus={this.getBookingStatus()}
 					/>
