@@ -105,25 +105,35 @@ const Content = styled.div`
 	margin-top: -0.4rem;
 	padding-top: 1.2rem;
 	color: ${colors.GREY_DS.G3};
+
 	ul {
 		list-style: square;
 		margin-left: 1.6rem;
+
 		li {
 			margin-bottom: 1rem;
+
 			::marker {
 				font-size: 10px;
 				color: ${colors.GREY_DS.G2};
 			}
+		}
+
+		li,
+		p {
 			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 		}
+
 		li:last-child {
 			margin-bottom: 0;
 		}
 	}
+
 	&& > *,
 	&& a {
 		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 	}
+
 	&& a {
 		text-decoration: underline;
 	}
