@@ -5,19 +5,15 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import LateralCarousel from 'Components/common/lateralCarousel';
+import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
 import { debounce } from 'Utils/gen';
 
-/* Constants */
-
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-
-const NUM_OF_SLIDING_ELEMENT = 3;
 
 /* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
@@ -109,6 +105,7 @@ class SectionsTabCarousel extends React.Component {
 		activeSection: 0,
 		initialSectionTopOffset: 0,
 	};
+
 	componentDidMount() {
 		const { sectionTabInfos } = this.props;
 		let sectionCarouselHeights = [];
@@ -156,6 +153,8 @@ class SectionsTabCarousel extends React.Component {
 						activeSection: sectionNumber,
 					});
 				}
+			} else {
+				this.setState({ activeSection: 0 });
 			}
 		}
 	};
@@ -202,8 +201,6 @@ class SectionsTabCarousel extends React.Component {
 		const settings = {
 			className: 'cities-card-list',
 			innerWrapperClassName: 'sub-category-carousel-wrapper',
-			elementsToSlide: NUM_OF_SLIDING_ELEMENT,
-			elementsToShow: 7,
 			isSubCategoryCarousel: true,
 			isCardsArrowsRequired: isCardsArrowsRequired,
 		};
@@ -215,9 +212,9 @@ class SectionsTabCarousel extends React.Component {
 		});
 		return (
 			<SectionsTabCarouselContainer className={containerClass}>
-				<LateralCarousel {...settings}>
+				<DynamicWidthContentCarousel {...settings}>
 					{sectionTabCards}
-				</LateralCarousel>
+				</DynamicWidthContentCarousel>
 			</SectionsTabCarouselContainer>
 		);
 	}
