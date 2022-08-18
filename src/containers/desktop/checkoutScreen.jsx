@@ -917,12 +917,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<BookingFlowHeader />
-				<Conditional
-					if={[
-						PAYMENT_METHOD.CARD,
-						PAYMENT_METHOD.GOOGLE_PAY,
-					].includes(paymentMethod)}
-				>
+				<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
 					<PaymentFailureModal
 						bookingStatus={this.getBookingStatus()}
 					/>

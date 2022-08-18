@@ -470,7 +470,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
-		const isCardSelected = paymentMethod === PAYMENT_METHOD.CARD;
 		return (
 			<div
 				className={`product-page-wrapper ${
@@ -478,7 +477,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					<Conditional if={isCardSelected || isGooglePaySelected}>
+					<Conditional if={!isApplePaySelected}>
 						<PaymentFailureModal bookingStatus={bookingStatus} />
 					</Conditional>
 					<BookingSummaryCard

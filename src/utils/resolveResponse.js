@@ -1,12 +1,19 @@
 export const UNKNOWN = 'An unknown error occurred';
 const REQUEST_TIMED_OUT = 'Request took too long. Try again in some time.';
 
-const makeError = ({ response, message, code = null, title }) => {
+const makeError = ({
+	response,
+	message,
+	code = null,
+	title,
+	localisedMessage,
+}) => {
 	const error = new Error(message);
 	error.url = response.url;
 	error.status = response.status;
 	error.code = code || `STATUS-${response.status}`;
-	error.message = message;
+	error.message = message || UNKNOWN;
+	error.localisedMessage = localisedMessage;
 	error.title = title;
 	return error;
 };
@@ -37,12 +44,7 @@ const resolveResponse = response => {
 			)
 			.then(errJson => {
 				const { error } = errJson;
-				if (error && error.code.startsWith('CAL-')) {
-					return Promise.reject(makeError({ response, ...error }));
-				}
-				return Promise.reject(
-					makeError({ response, message: UNKNOWN }),
-				);
+				return Promise.reject(makeError({ response, ...error }));
 			});
 	}
 	return Promise.reject(makeError({ response, message: UNKNOWN }));

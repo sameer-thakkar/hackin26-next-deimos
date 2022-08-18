@@ -104,8 +104,9 @@ const showNetworkError = err => {
 	if (isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
 	sendAnalyticsEvent(err);
-	if (err.status && err.message) show(err.message, 'error');
-	if (!err.message) show(UNKNOWN, 'error');
+	if (err.status && (err.localisedMessage || err.message))
+		show(err.localisedMessage || err.message, 'error');
+	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
 };
 
 const showConfirmation = (msg, timeout) => {

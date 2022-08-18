@@ -113,12 +113,13 @@ const createOnBookingError =
 		if (err) {
 			errorfromLogUtils(err);
 
-			if (paymentMethod === PAYMENT_METHOD.CARD) {
+			if (paymentMethod !== PAYMENT_METHOD.APPLE_PAY) {
 				dispatch(
 					setPaymentError({
 						id,
 						error: {
-							message: err.message || UNKNOWN,
+							message:
+								err.localisedMessage || err.message || UNKNOWN,
 							code: err.code,
 						},
 					}),
@@ -246,7 +247,10 @@ const sendBookingRequest = bookingRequest => dispatch => {
 			dispatch(
 				setPaymentError({
 					id: booking.id,
-					error: { message: error.message, code: error.code },
+					error: {
+						message: error.localisedMessage || error.message,
+						code: error.code,
+					},
 				}),
 			);
 		});

@@ -7,6 +7,7 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 
 const FETCH_PARAMS = {
 	credentials: 'include',
+	referrerPolicy: 'no-referrer-when-downgrade',
 };
 
 const fetchWrapper = (source, options = {}) => {
