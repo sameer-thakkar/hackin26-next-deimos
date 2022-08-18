@@ -267,6 +267,7 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	handle3DSFailureRedirection = location => {
+		const { setPaymentError, id } = this.props;
 		const redirectType = getQueryFromURLByName(
 			location,
 			QUERY_PARAM.REDIRECT,
@@ -283,7 +284,13 @@ export class ProductMainCheckout extends React.Component {
 		) {
 			const status = 'fail';
 			confirmPayment({ secureId, sessionId: ckoSessionId, status });
-			notify.show(strings.PAYMENT_VERIFICATION_FAILED, 'error', 8000);
+			setPaymentError({
+				id,
+				error: {
+					message: strings.PAYMENT_VERIFICATION_FAILED,
+					code: 8000,
+				},
+			});
 		}
 		removeMultiplePageQueries([
 			QUERY_PARAM.REDIRECT,

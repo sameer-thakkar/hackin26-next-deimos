@@ -19,6 +19,7 @@ import {
 	setPromoCode,
 	setUserDetails,
 	setUserNameComplete,
+	setPaymentError,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -189,6 +190,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	makeBooking(bookingRequest, successCallback, failureCallback) {
 		dispatch(makeBooking(bookingRequest, successCallback, failureCallback));
+	},
+	setPaymentError({ id, error }) {
+		dispatch(setPaymentError({ id, error }));
 	},
 	makeSeatmapBooking(bookingRequest, successCallback, failureCallback) {
 		dispatch(
