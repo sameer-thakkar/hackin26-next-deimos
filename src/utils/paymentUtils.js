@@ -238,7 +238,7 @@ export const getGooglePaySupportType = async cookies => {
 			name: 'Is Google Pay Setup',
 			value: supportType === ACTIVE,
 		});
-		return;
+		return supportType;
 	}
 
 	const googlePayClient = getGooglePayClient();
