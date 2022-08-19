@@ -62,6 +62,7 @@ const MobileCarousel = styled.div`
 	display: flex;
 	margin-top: 2.4rem;
 	overflow-x: auto;
+	overflow-y: hidden;
 	padding: 0 1.2rem;
 	-webkit-overflow-scrolling: touch;
 	-ms-overflow-style: none; /* Internet Explorer 10+ */
