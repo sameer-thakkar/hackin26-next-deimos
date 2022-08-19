@@ -1808,7 +1808,7 @@ export const DE = {
 	WHO_ALL: 'Wer kommt mit?',
 	WHAT_TIME: 'Ihre gewünschte Uhrzeit?',
 	COMBO_SUMMARY: 'Your Combo Summary',
-	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
+	PAYMENT_VERIFICATION_FAILED: 'Zahlungsprüfung fehlgeschlagen.',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

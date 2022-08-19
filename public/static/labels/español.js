@@ -1882,7 +1882,7 @@ export const ES = {
 	WHO_ALL: '¿Cuántas personas vienen?',
 	WHAT_TIME: '¿Qué horario prefieres?',
 	COMBO_SUMMARY: 'Your Combo Summary',
-	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
+	PAYMENT_VERIFICATION_FAILED: 'La verificación del pago ha fallado.',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

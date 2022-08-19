@@ -1740,7 +1740,7 @@ export const FR = {
 	WHO_ALL: 'Pour combien de personnes ?',
 	WHAT_TIME: 'Quelle heure préférez-vous ?',
 	COMBO_SUMMARY: 'Your Combo Summary',
-	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
+	PAYMENT_VERIFICATION_FAILED: 'Échec de la vérification du paiement.',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

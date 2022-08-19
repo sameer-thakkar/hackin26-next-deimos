@@ -1753,7 +1753,7 @@ export const IT = {
 	WHO_ALL: 'Quanti partecipanti?',
 	WHAT_TIME: 'Quale orario preferisci?',
 	COMBO_SUMMARY: 'Your Combo Summary',
-	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
+	PAYMENT_VERIFICATION_FAILED: 'Verifica del pagamento non riuscita.',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:
