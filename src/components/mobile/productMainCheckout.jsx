@@ -147,6 +147,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
 			paymentMethodsInfo: prevPaymentMethodsInfo,
 		} = prevProps;
+		const { pricePayable, promoCodeDiscount } = this.getProcessedData();
+		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
+		if (
+			pricePayable === 0 &&
+			promoCodeDiscount !== 0 &&
+			paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
+		) {
+			this.setState({
+				paymentMethod: PAYMENT_METHOD.CARD,
+			});
+		}
 		if (
 			(!paymentMethod && paymentMethodsInfo) ||
 			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length

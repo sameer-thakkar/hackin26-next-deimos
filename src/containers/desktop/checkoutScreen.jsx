@@ -227,6 +227,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
+		const { pricePayable, promoCodeDiscount } = this.getProcessedData();
 		const {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
@@ -235,6 +236,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = prevProps;
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
+		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
+		if (
+			pricePayable === 0 &&
+			promoCodeDiscount !== 0 &&
+			paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
+		) {
+			this.setState({
+				paymentMethod: PAYMENT_METHOD.CARD,
+			});
+		}
+
 		if (
 			(!paymentMethod && paymentMethodsInfo) ||
 			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
@@ -323,14 +335,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			this.debouncedTrackPaymentDetailsAdded({
 				paymentMethod,
 				paymentCard,
-			});
-		}
-
-		const { pricePayable } = this.getProcessedData();
-		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
-		if (pricePayable === 0 && paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-			this.setState({
-				paymentMethod: PAYMENT_METHOD.CARD,
 			});
 		}
 	}

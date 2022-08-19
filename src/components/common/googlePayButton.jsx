@@ -11,7 +11,7 @@ const GooglePayButton = ({ onClick, lang }) => {
 	const googlePayClient = getGooglePayClient();
 	const button = googlePayClient?.createButton({
 		buttonColor: 'black',
-		buttonType: 'book',
+		buttonType: 'pay',
 		buttonLocale: lang ?? 'en',
 		buttonSizeMode: 'fill',
 		onClick,

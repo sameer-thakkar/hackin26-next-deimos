@@ -204,13 +204,13 @@ export const validateApplePayMerchant = async ({
 
 export const getGooglePayClient = () => {
 	const {
-		ENVIRONMENT: { TEST, PRODUCTION },
+		ENVIRONMENT: { PRODUCTION },
 	} = GOOGLE_PAY;
 
 	const googleSdk = window.google;
 	if (googleSdk) {
 		const googlePayClient = new googleSdk.payments.api.PaymentsClient({
-			environment: isProductionEnvironment() ? PRODUCTION : TEST,
+			environment: PRODUCTION,
 		});
 
 		return googlePayClient;
@@ -229,7 +229,16 @@ export const getGooglePaySupportType = async cookies => {
 	} = GOOGLE_PAY;
 
 	if (cookies[IOS_SUPPORT_TYPE_COOKIE] && PlatformUtils.isIPhone()) {
-		return cookies[IOS_SUPPORT_TYPE_COOKIE];
+		const supportType = cookies[IOS_SUPPORT_TYPE_COOKIE];
+		sendVariableToDataLayer({
+			name: 'Is Ready For Google Pay',
+			value: supportType !== NOT_SUPPORTED,
+		});
+		sendVariableToDataLayer({
+			name: 'Is Google Pay Setup',
+			value: supportType === ACTIVE,
+		});
+		return;
 	}
 
 	const googlePayClient = getGooglePayClient();
@@ -245,8 +254,17 @@ export const getGooglePaySupportType = async cookies => {
 	const { result: hasGpaySupport, paymentMethodPresent } =
 		isReadyToPayResponse || {};
 
+	sendVariableToDataLayer({
+		name: 'Is Ready For Google Pay',
+		value: hasGpaySupport,
+	});
+
 	if (hasGpaySupport) {
 		const supportType = paymentMethodPresent ? ACTIVE : PASSIVE;
+		sendVariableToDataLayer({
+			name: 'Is Google Pay Setup',
+			value: supportType === ACTIVE,
+		});
 
 		if (PlatformUtils.isIPhone()) {
 			setCookie(null, IOS_SUPPORT_TYPE_COOKIE, supportType);
