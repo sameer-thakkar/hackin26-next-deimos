@@ -11,6 +11,7 @@ import Image from 'Components/common/image';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { strings } from 'Constants/strings';
 
 const CityDisplayName = styled.h3`
 	&.city-display-name {
@@ -61,7 +62,10 @@ class CityCard extends React.PureComponent {
 									<CityDisplayName
 										className={'city-display-name'}
 									>
-										{displayName}
+										{strings.formatString(
+											strings.THINGS_TO_DO_IN_CITY,
+											displayName,
+										)}
 									</CityDisplayName>
 								</div>
 								<div className='city-tag-line'>

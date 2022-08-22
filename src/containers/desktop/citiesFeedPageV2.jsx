@@ -282,7 +282,7 @@ const CitiesPageElements = ({
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						headingType={'h2'}
-						title={strings.NEARBY_DESTINATION}
+						title={strings.NEARBY_CITIES_TO_EXPLORE}
 					>
 						<ViewAllLink href={citiesHref} to={citiesUrl} />
 					</FeedSectionHeader>

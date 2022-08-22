@@ -35,13 +35,32 @@ const ThingsToDoSectionWrapper = styled.div`
 	}
 `;
 
-interface Props {
-	cityDisplayName: string;
-	categoriesAndSubCategoriesInfo: Array<string>;
+interface TEntityTypes {
+	isCategory: boolean;
+	id?: number;
+	categoryId?: number;
 }
 
-const ThingsToDoSection = (props: Props) => {
-	const { categoriesAndSubCategoriesInfo } = props;
+export interface TThingsToDoSectionProps {
+	cityDisplayName: string;
+	categoryId: Number;
+	categoriesAndSubCategoriesInfo: Array<TEntityTypes>;
+}
+
+const ThingsToDoSection = ({
+	categoriesAndSubCategoriesInfo,
+	categoryId,
+}: TThingsToDoSectionProps) => {
+	let entitiesInfo = [...categoriesAndSubCategoriesInfo];
+	// filter out the category and subcategories in case of ca/sc page
+	if (categoryId) {
+		entitiesInfo = entitiesInfo.filter(entity =>
+			entity.isCategory
+				? entity.id !== categoryId
+				: entity.categoryId !== categoryId,
+		);
+	}
+
 	return (
 		<ThingsToDoSectionWrapper>
 			<FeedSectionHeader
@@ -51,7 +70,7 @@ const ThingsToDoSection = (props: Props) => {
 			/>
 			<HorizontalTabs
 				className={'horizontalTabSection'}
-				categories={categoriesAndSubCategoriesInfo}
+				categories={entitiesInfo}
 			/>
 		</ThingsToDoSectionWrapper>
 	);

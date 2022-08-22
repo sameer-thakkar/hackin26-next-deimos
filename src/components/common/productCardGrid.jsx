@@ -41,9 +41,8 @@ const ProductCardGrid = props => {
 		totalItems,
 		isFilterPage,
 	} = props;
-	const [stateProductIds, setStateProductIds] = React.useState(
-		inputProductIds,
-	);
+	const [stateProductIds, setStateProductIds] =
+		React.useState(inputProductIds);
 	React.useEffect(() => {
 		setStateProductIds(
 			inputProductIds.length === 0 ? stateProductIds : inputProductIds,

@@ -1827,4 +1827,5 @@ export const FR = {
 		VALID_FOR_MONTHS: 'Valable pendant : {0} mois',
 		VALID_FOR_DAYS: 'Valable pendant : {0} jours',
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Villes proches à découvrir',
 };

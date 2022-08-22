@@ -1,9 +1,9 @@
 // @ts-nocheck
 /* Node Dependencies */
 import React from 'react';
-import classNames from 'classnames';
+import Router from 'next/router';
 import { connect } from 'react-redux';
-import Link from 'next/link';
+import classNames from 'classnames';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -16,7 +16,6 @@ import Image from 'Components/common/image';
 import {
 	categoryDropdownProps,
 	getCollectionUrlAsPath,
-	getCollectionUrlHref,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
 import { getCityDisplayName } from 'Utils/cityUtils';
@@ -191,27 +190,24 @@ const CategoryNamesSection = ({
 	onHoverCategory,
 	selectedCategoryId,
 }) => {
-	const { name, as, href, isCategory, id } = category;
+	const { name, as, isCategory, id } = category;
 	const categoryClassName = classNames({
 		'category-link': true,
 		selected: selectedCategoryId === id,
 	});
 	return isCategory && id !== ALL_COLLECTIONS ? (
-		<Link as={as} href={href} passHref>
-			<CategoryContainer
-				onMouseEnter={() => onHoverCategory(id)}
-				className={categoryClassName}
-				as={'a'}
-			>
-				<LSpan className={'category-name'}>{name}</LSpan>
-				<ChevronRight />
-			</CategoryContainer>
-		</Link>
+		<CategoryContainer
+			onMouseEnter={() => onHoverCategory(id)}
+			className={categoryClassName}
+			onClick={() => Router.push(as)}
+		>
+			<LSpan className={'category-name'}>{name}</LSpan>
+			<ChevronRight />
+		</CategoryContainer>
 	) : isCategory && id === ALL_COLLECTIONS ? (
 		<CategoryContainer
 			onMouseEnter={() => onHoverCategory(id)}
 			className={categoryClassName}
-			as={'a'}
 		>
 			<LSpan className={'category-name'}>{name}</LSpan>
 			<ChevronRight />
@@ -220,13 +216,14 @@ const CategoryNamesSection = ({
 };
 
 const SubCategoryNamesSection = ({ category }) => {
-	const { name, as, href } = category;
+	const { name, as } = category;
 	return (
-		<Link as={as} href={href} passHref>
-			<CategoryContainer className={'subcategory-section'} as={'a'}>
-				<LSpan className={'subCategory-name'}>{name}</LSpan>
-			</CategoryContainer>
-		</Link>
+		<CategoryContainer
+			className={'subcategory-section'}
+			onClick={() => Router.push(as)}
+		>
+			<LSpan className={'subCategory-name'}>{name}</LSpan>
+		</CategoryContainer>
 	);
 };
 
@@ -239,15 +236,10 @@ const CollectionCard = ({
 	index,
 }) => {
 	if (index >= MAX_COLLECTION_CARDS_IN_HEADER) return null;
-	const { displayName, cardImageUrl, id, urlSlugs, startingPrice, cityCode } =
+	const { displayName, cardImageUrl, urlSlugs, startingPrice, cityCode } =
 		collectionInfo;
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
-		lang,
-		isAmp: false,
-	});
-	const collectionUrlHref = getCollectionUrlHref({
-		id,
 		lang,
 		isAmp: false,
 	});
@@ -265,20 +257,21 @@ const CollectionCard = ({
 			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 	return (
-		<Link as={collectionUrlAsPath} href={collectionUrlHref} passHref>
-			<CollectionCardWrapper className={'collection-card'} as={'a'}>
-				<Image
-					src={cardImageUrl}
-					width={48}
-					height={48}
-					alt={displayName}
-				/>
-				<CollectionContentInfo>
-					<LSpan className={'collection-name'}>{displayName}</LSpan>
-					<LSpan className={'collection-price'}>{subHeading}</LSpan>
-				</CollectionContentInfo>
-			</CollectionCardWrapper>
-		</Link>
+		<CollectionCardWrapper
+			className={'collection-card'}
+			onClick={() => Router.push(collectionUrlAsPath)}
+		>
+			<Image
+				src={cardImageUrl}
+				width={48}
+				height={48}
+				alt={displayName}
+			/>
+			<CollectionContentInfo>
+				<LSpan className={'collection-name'}>{displayName}</LSpan>
+				<LSpan className={'collection-price'}>{subHeading}</LSpan>
+			</CollectionContentInfo>
+		</CollectionCardWrapper>
 	);
 };
 
@@ -316,8 +309,11 @@ const CategoriesDropdownInformation = (props: Props) => {
 				</CategoryNamesContainer>
 				<SubCategoriesContainer>
 					<Conditional if={subCategoriesInfo}>
-						{subCategoriesInfo.map(subCategory => (
-							<SubCategoryNamesSection category={subCategory} />
+						{subCategoriesInfo.map((subCategory, index) => (
+							<SubCategoryNamesSection
+								key={index}
+								category={subCategory}
+							/>
 						))}
 					</Conditional>
 					<Conditional if={selectedCategoryId === ALL_COLLECTIONS}>

@@ -1899,4 +1899,5 @@ export const DE = {
 		VALID_FOR_MONTHS: 'Gültig für {0} Monate',
 		VALID_FOR_DAYS: 'Gültig für {0} Tage',
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Städte in der Nähe erkunden',
 };

@@ -681,6 +681,7 @@ const CategoryPageElements = props => {
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
 					lang={lang}
+					categoryId={Number(categoryId)}
 				/>
 				<Conditional if={slices}>
 					<LongFormContent

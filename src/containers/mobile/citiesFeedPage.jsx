@@ -329,7 +329,7 @@ const CitiesPageElements = ({
 			<div className='feed-container no-top-padding margin-bottom'>
 				<Heading className='feed-elements-heading'>
 					<LH2 className={'heading-text'}>
-						{strings.NEARBY_DESTINATION}
+						{strings.NEARBY_CITIES_TO_EXPLORE}
 					</LH2>
 				</Heading>
 				<HorizontalCityCardList

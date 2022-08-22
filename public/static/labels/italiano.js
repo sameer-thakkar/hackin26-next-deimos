@@ -1835,4 +1835,5 @@ export const IT = {
 		VALID_FOR_MONTHS: 'Valido per: {0} mesi',
 		VALID_FOR_DAYS: 'Valido per: {0} giorni',
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Città vicine da esplorare',
 };

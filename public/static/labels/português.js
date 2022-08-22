@@ -1933,4 +1933,5 @@ export const PT = {
 		VALID_FOR_MONTHS: 'Válido por: {0} meses',
 		VALID_FOR_DAYS: 'Válido por: {0} dias',
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Cidades próximas',
 };

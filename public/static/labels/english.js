@@ -1857,4 +1857,5 @@ export const EN = {
 			RESTAURANTS: '30 best restaurants on West End District',
 		},
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Nearby Cities to Explore',
 };

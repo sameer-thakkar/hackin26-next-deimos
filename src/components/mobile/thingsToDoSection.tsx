@@ -8,6 +8,9 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HorizontalTabs from 'Components/desktop/horizontalTabs';
 
+/* Types */
+import { TThingsToDoSectionProps } from 'Components/desktop/thingsToDoSection';
+
 /* Constants */
 import { strings } from 'Constants/strings';
 
@@ -34,13 +37,20 @@ const ThingsToDoSectionWrapper = styled.div`
 	}
 `;
 
-interface Props {
-	cityDisplayName: string;
-	categoriesAndSubCategoriesInfo: Array<string>;
-}
+const ThingsToDoSection = ({
+	categoriesAndSubCategoriesInfo,
+	categoryId,
+}: TThingsToDoSectionProps) => {
+	let entitiesInfo = [...categoriesAndSubCategoriesInfo];
+	// filter out the category and subcategories in case of ca/sc page
+	if (categoryId) {
+		entitiesInfo = entitiesInfo.filter(entity =>
+			entity.isCategory
+				? entity.id !== categoryId
+				: entity.categoryId !== categoryId,
+		);
+	}
 
-const ThingsToDoSection = (props: Props) => {
-	const { categoriesAndSubCategoriesInfo } = props;
 	return (
 		<ThingsToDoSectionWrapper className='things-to-do-section'>
 			<FeedSectionHeader
@@ -50,7 +60,7 @@ const ThingsToDoSection = (props: Props) => {
 			/>
 			<HorizontalTabs
 				className={'horizontalTabSection'}
-				categories={categoriesAndSubCategoriesInfo}
+				categories={entitiesInfo}
 				isMobile
 			/>
 		</ThingsToDoSectionWrapper>

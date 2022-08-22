@@ -34,11 +34,14 @@ const BannerHeading = styled.h1`
 	max-width: 15.5em;
 `;
 
-const BannerSubHeading = styled.h2`
+const BannerSubHeading = styled.p`
 	margin-top: 0.8rem;
 	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	max-width: 30em;
+
+	&.subheading {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	}
 `;
 
 const SliderImageWrapper = styled.div``;
@@ -87,7 +90,7 @@ class Banner extends React.PureComponent {
 								cityDisplayName,
 							)}
 						</BannerHeading>
-						<BannerSubHeading>
+						<BannerSubHeading className='subheading'>
 							{strings.formatString(
 								strings.BANNER_CITY.SUB_HEADING,
 								cityDisplayName,

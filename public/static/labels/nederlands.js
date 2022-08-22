@@ -1929,4 +1929,5 @@ export const NL = {
 		VALID_FOR_MONTHS: 'Geldig voor: {0} maanden',
 		VALID_FOR_DAYS: 'Geldig voor: {0} dagen',
 	},
+	NEARBY_CITIES_TO_EXPLORE: 'Steden in de buurt om te verkennen',
 };
