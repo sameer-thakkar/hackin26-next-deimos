@@ -21,20 +21,14 @@ import {
 	getUser,
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
-import {
-	COOKIE,
-	PURCHASE_AND_GIFT_CREDITS_GIFS,
-	SORT_TYPE,
-} from 'Constants/constants';
+import { COOKIE, SORT_TYPE } from 'Constants/constants';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchProductList } from 'Thunks/productList';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
 import ProductCardGrid from '../mobile/productCardGrid';
-import { Image } from '@headout/aer';
-import { getImgixUrl } from 'Utils/imageUtils';
-
+import CoinSVG from '../../assets/svg/Coin';
 class CreditsSectionElements extends React.Component {
 	state = {
 		isMobile: !PlatformUtils.isDesktop(),
@@ -92,13 +86,8 @@ class CreditsSectionElements extends React.Component {
 	retryCount = 0;
 
 	render() {
-		const {
-			user,
-			params,
-			citiesMap,
-			cityCodes,
-			bestSellerProductIds,
-		} = this.props;
+		const { user, params, citiesMap, cityCodes, bestSellerProductIds } =
+			this.props;
 		const { hasUpdatedUserInfo, isMobile } = this.state;
 
 		if (!user || !hasUpdatedUserInfo) return <PageLoader />;
@@ -125,9 +114,26 @@ class CreditsSectionElements extends React.Component {
 					</div>
 				</Conditional>
 				<div className='credits-subsection'>
-					<div className='credits-value'>
-						<span>
+					<div
+						style={{
+							backgroundColor: '#F8F6FF',
+							borderRadius: 16,
+							padding: '0px 24px',
+						}}
+						className='credits-value'
+					>
+						<span
+							style={{
+								display: 'flex',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								fontSize: '72px',
+								color: '#8000FF',
+								LineHeight: '99px',
+							}}
+						>
 							{formatPrice(walletCredits, walletCurrency)}
+							<CoinSVG />
 						</span>
 					</div>
 					<Conditional
@@ -148,22 +154,15 @@ class CreditsSectionElements extends React.Component {
 					</Conditional>
 					{walletCredits > 0 ? (
 						<div className='total-credits-note'>
-							<Image
-								src={getImgixUrl({
-									url: PURCHASE_AND_GIFT_CREDITS_GIFS.HEART,
-								})}
-							/>
-							<LSpan>
-								{strings.WALLET_PAGE_BUY_CREDITS.VALIDITY}
+							<LSpan style={{ color: '#444444' }}>
+								Your Credits are valid forever.{' '}
 							</LSpan>
 						</div>
 					) : (
 						<div className='empty-credits-note'>
-							<LSpan>
-								{
-									strings.PROFILE_PAGE.CREDITS_SECTION
-										.EMPTY_CREDITS.NOTE
-								}
+							<LSpan style={{ color: '#8000FF' }}>
+								Book your next experience to start earning
+								credits.{' '}
 							</LSpan>
 						</div>
 					)}

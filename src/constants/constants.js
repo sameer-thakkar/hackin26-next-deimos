@@ -1799,7 +1799,7 @@ export const GOOGLE_PAY = {
 	},
 	HEADOUT_ACQUIRER_BANK_COUNTRY_CODE: 'DE',
 	MERCHANT_NAME: 'Headout, Inc.',
-	IOS_SUPPORT_TYPE_COOKIE: 'iosGpaySupportType'
+	IOS_SUPPORT_TYPE_COOKIE: 'iosGpaySupportType',
 };
 
 export const TOUR_SELECTION_MODAL = {

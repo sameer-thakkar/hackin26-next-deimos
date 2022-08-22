@@ -5,7 +5,12 @@
 
 .profile-page-desktop-wrapper {
 	width: 100%;
-	background: @white-fa;
+	background: @white;
+}
+
+.center-booking-screen {
+	display: flex;
+	justify-content: center;
 }
 
 // Banner Section
@@ -56,22 +61,7 @@
 }
 
 .profile-content-wrapper {
-	width: @desktop-general-width + 8em;
-	margin: 0 auto;
-	padding-bottom: 5em;
-	display: flex;
-
-	&.credits-section-wrapper {
-		.profile-middle-section {
-			margin: 0 @middle-section-margin;
-			width: @desktop-general-width - @navigation-section-width - 2 *
-				@middle-section-margin;
-		}
-
-		.profile-right-section {
-			display: none;
-		}
-	}
+	margin: 0 120px 0 120px;
 }
 
 // Left navigation section

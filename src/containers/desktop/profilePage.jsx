@@ -31,7 +31,6 @@ import {
 	signOut,
 	updateAffiliateDetails,
 } from 'Thunks/user';
-import BookingsPage from './bookingsPage';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 import ResetPassword from 'Components/desktop/resetPassword';
 import WishlistModal from 'Components/desktop/wishlistModal';
@@ -40,19 +39,10 @@ import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HelmetUtilities from 'Utils/helmetUtils';
 import CreditsSection from 'Components/common/creditsSection';
-import Conditional from 'Components/common/conditional';
-import { formatPrice } from 'Utils/gen';
 import PageLoader from 'Components/common/pageLoader';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
-import {
-	DefaultUserImageSvg,
-	PriceMarkupSvg,
-	ReservationsSvg,
-	ResetPasswordSvg,
-	SignOutSvg,
-	WalletSvg,
-} from 'Assets/svg/profilePage';
-
+import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
+import { MyBookingsScreen } from '@headout/aqua';
 class ProfilePageElements extends React.Component {
 	static propTypes = {
 		onMountDispatch: PropTypes.func,
@@ -80,12 +70,6 @@ class ProfilePageElements extends React.Component {
 		}
 	}
 
-	onSignOut = () => {
-		const { onSignOut, cookies } = this.props;
-		onSignOut({ cookies });
-		Router.replace('/');
-	};
-
 	getActiveTab = () =>
 		this.props.params.profileTypePage || PROFILE_PAGE_TAB.BOOKING;
 
@@ -94,6 +78,7 @@ class ProfilePageElements extends React.Component {
 		return (
 			<div className='user-image'>
 				{imageUrl ? (
+					// eslint-disable-next-line @next/next/no-img-element
 					<img
 						alt={name}
 						src={getLargerFacebookImage('320', '320', imageUrl)}
@@ -105,204 +90,10 @@ class ProfilePageElements extends React.Component {
 		);
 	};
 
-	getBannerSection = () => {
-		const {
-			user: { name, email, walletCredits, walletCurrency },
-		} = this.props;
-		return (
-			<div className='banner-section-wrapper'>
-				<div className='horizontal-content'>
-					<div className='user-info'>
-						<div className='upper-text'>
-							<span>{name}</span>
-						</div>
-						<div className='bottom-text'>
-							<span>{email}</span>
-						</div>
-					</div>
-					<Conditional
-						if={this.getActiveTab() !== PROFILE_PAGE_TAB.CREDITS}
-					>
-						<div className='horizontal-items-section'>
-							<div className='item wallet'>
-								<div className='upper-text'>
-									<span>
-										{formatPrice(
-											walletCredits,
-											walletCurrency,
-										)}
-									</span>
-								</div>
-								<div className='bottom-text'>
-									<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
-								</div>
-							</div>
-						</div>
-					</Conditional>
-				</div>
-			</div>
-		);
-	};
-
-	getLeftNavigationSection = () => {
-		const activeTab = this.getActiveTab();
-		const { location, user } = this.props;
-		const { query } = location;
-		const { lang } = query;
-		const { affiliateDetails, userProfileType } = user;
-		return (
-			<div className='profile-left-navigation'>
-				<div className='content-wrapper'>
-					{this.getUserImage()}
-					<div className='navigation-links-wrapper'>
-						<div className='nav-links'>
-							<Link
-								href={{
-									pathname: `${
-										lang ? '/[lang]' : ''
-									}/profile/[profileTypePage]`,
-									query,
-								}}
-								as={{
-									pathname: `${
-										lang ? `/${lang}` : ''
-									}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
-									query,
-								}}
-							>
-								<div
-									className={
-										activeTab === PROFILE_PAGE_TAB.BOOKING
-											? 'one-tab active'
-											: 'one-tab'
-									}
-								>
-									<div className='svg-icon need-stroke'>
-										<ReservationsSvg />
-									</div>
-									<div className='text'>
-										<LSpan>
-											{strings.UPP_TABS.RESERVATIONS}
-										</LSpan>
-									</div>
-								</div>
-							</Link>
-							<Link
-								href={{
-									pathname: `${
-										lang ? '/[lang]' : ''
-									}/profile/[profileTypePage]`,
-									query,
-								}}
-								as={{
-									pathname: `${
-										lang ? `/${lang}` : ''
-									}/profile/${PROFILE_PAGE_TAB.CREDITS}`,
-									query,
-								}}
-							>
-								<div
-									className={
-										activeTab === PROFILE_PAGE_TAB.CREDITS
-											? 'one-tab active'
-											: 'one-tab'
-									}
-								>
-									<div className='svg-icon need-stroke'>
-										<WalletSvg />
-									</div>
-									<div className='text'>
-										<LSpan>
-											{strings.UPP_TABS.CREDITS}
-										</LSpan>
-									</div>
-								</div>
-							</Link>
-							{userProfileType === 'DISTRIBUTION_PARTNER' &&
-							affiliateDetails?.markUpEnabled === true ? (
-								<div
-									className={
-										activeTab ===
-										PROFILE_PAGE_TAB.PRICE_MARKUP
-											? 'one-tab active'
-											: 'one-tab'
-									}
-									onClick={() =>
-										Router.replace(
-											`${
-												lang ? '/[lang]' : ''
-											}/profile/[profileTypePage]`,
-											`${
-												lang ? `/${lang}` : ''
-											}/profile/${
-												PROFILE_PAGE_TAB.PRICE_MARKUP
-											}`,
-										)
-									}
-								>
-									<div className='svg-icon'>
-										<PriceMarkupSvg />
-									</div>
-									<div className='text'>
-										<span>Price Markup</span>
-									</div>
-								</div>
-							) : null}
-							{userProfileType === 'DISTRIBUTION_PARTNER' ? (
-								<div
-									className={
-										activeTab ===
-										PROFILE_PAGE_TAB.RESET_PASSWORD
-											? 'one-tab active'
-											: 'one-tab'
-									}
-									onClick={() =>
-										Router.replace(
-											`${
-												lang ? '/[lang]' : ''
-											}/profile/[profileTypePage]`,
-											`${
-												lang ? `/${lang}` : ''
-											}/profile/${
-												PROFILE_PAGE_TAB.RESET_PASSWORD
-											}`,
-										)
-									}
-								>
-									<div className='svg-icon'>
-										<ResetPasswordSvg />
-									</div>
-									<div className='text'>
-										<span>Reset Password</span>
-									</div>
-								</div>
-							) : null}
-							<div
-								className={
-									activeTab === PROFILE_PAGE_TAB.SIGN_OUT
-										? 'one-tab active'
-										: 'one-tab'
-								}
-								onClick={this.onSignOut}
-							>
-								<div className='svg-icon need-stroke'>
-									<SignOutSvg />
-								</div>
-								<div className='text'>
-									<LSpan>{strings.UPP_TABS.SIGN_OUT}</LSpan>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		);
-	};
-
 	getMiddleContentSection = () => {
 		const {
-			location,
-			currentCityCode,
+			// location,
+			// currentCityCode,
 			user,
 			onUpdateAffiliateDetails,
 			currenciesMap,
@@ -312,12 +103,7 @@ class ProfilePageElements extends React.Component {
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
 			case PROFILE_PAGE_TAB.BOOKING: {
-				return (
-					<BookingsPage
-						location={location}
-						currentCityCode={currentCityCode}
-					/>
-				);
+				return <MyBookingsScreen />;
 			}
 			case PROFILE_PAGE_TAB.CREDITS: {
 				return <CreditsSection />;
@@ -343,7 +129,7 @@ class ProfilePageElements extends React.Component {
 				);
 			}
 			default:
-				return <BookingsPage location={location} />;
+				return <MyBookingsScreen />;
 		}
 	};
 
@@ -410,25 +196,14 @@ class ProfilePageElements extends React.Component {
 	};
 
 	render() {
-		const { user, helmetFunctions } = this.props;
+		const { helmetFunctions, user } = this.props;
 		if (!user) return <PageLoader />;
 		return (
 			<div className='profile-page-desktop-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<div>
-					{this.getBannerSection()}
-					<div
-						className={`profile-content-wrapper ${
-							this.getActiveTab() === PROFILE_PAGE_TAB.CREDITS
-								? 'credits-section-wrapper'
-								: ''
-						}`}
-					>
-						{this.getLeftNavigationSection()}
-						<div className='profile-middle-section'>
-							{this.getMiddleContentSection()}
-						</div>
-						{this.getRightSection()}
+				<div className='profile-content-wrapper'>
+					<div>
+						<div className=''>{this.getMiddleContentSection()}</div>
 					</div>
 				</div>
 				<WishlistModal />
