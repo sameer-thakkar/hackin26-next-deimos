@@ -1916,3 +1916,12 @@ export const BLOG_FALLBACK_IMAGE =
 export const LTD_COLLECTION_ID = 167;
 
 export const BROADWAY_COLLECTION_ID = 24;
+
+// To be removed after LIS experiment
+export const DUBAI_THEME_PARKS_COLLECTIONS = [
+	388, 384, 381, 293, 396, 393, 378, 397,
+];
+
+export const TICKETS_SUBCATEGORY_ID = 1001;
+
+export const DUBAI_CITY_ID = 6;

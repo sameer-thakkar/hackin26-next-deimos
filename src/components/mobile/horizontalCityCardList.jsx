@@ -68,7 +68,10 @@ const HorizontalCityCardList = ({
 				if (isNearbyCities && index > NEAR_BY_CITIES_COUNT - 1) return;
 				return (
 					<HorizontalCards
-						title={getCityDisplayName(citiesMap, cityCode)}
+						title={strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							getCityDisplayName(citiesMap, cityCode),
+						)}
 						countryName={getCityCountryName(citiesMap, cityCode)}
 						imageURL={getCityImage(citiesMap, cityCode)}
 						key={index}

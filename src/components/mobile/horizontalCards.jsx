@@ -38,6 +38,7 @@ const CityName = styled.div`
 
 	.city-name {
 		color: ${colors.GREY['44']};
+		white-space: normal;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 	}
 `;
