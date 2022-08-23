@@ -71,11 +71,12 @@ class VerticalTimeList extends React.Component {
 				selectedTourId: prevSelTourId,
 			},
 		} = prevProps;
-		const shouldAutoSelectAgain =
-			currSelDate !== prevSelDate || currSelTourId !== prevSelTourId;
+		const timeSlots = this.getTimeSlots();
+		const shouldAutoSelectAgain = timeSlots.length === 1;
 		if (currSelDate !== prevSelDate) {
 			this.sendAnalyticsEvent();
 		}
+
 		if (shouldAutoSelectAgain && currSelTourId && currSelDate) {
 			this.selectFirstAvailableTimeSlot(curSelectedTime);
 		}

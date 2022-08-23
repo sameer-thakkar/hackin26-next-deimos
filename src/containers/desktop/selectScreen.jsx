@@ -44,7 +44,7 @@ import {
 } from 'Actions/booking';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
-import { getAvailableInventory } from 'Utils/pricingUtils';
+import { doesTourDateHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -218,6 +218,7 @@ const SelectScreen = ({
 	const [showDateChangeBanner, toggleDateChangeBanner] =
 		React.useState(false);
 	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = React.useState(false);
 
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		React.useState(false);
@@ -276,6 +277,25 @@ const SelectScreen = ({
 			clearTimeSelection({ id, time: null });
 	}, [clearTimeSelection, id, selectedDate, pricing]);
 
+	useDidUpdateEffect(() => {
+		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
+		const { inventoryMapByTourDate } = pricing;
+		if (
+			selectedTourId &&
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.length > 1
+		) {
+			clearTimeSelection({ id, time: null });
+		}
+		toggleAutoScrollTimeEl(false);
+		setIsTimeDropdownOpen(true);
+	}, [selectedDate, selectedTourId, selectedVariantId]);
+	useDidUpdateEffect(() => {
+		if (selectedTime) {
+			setIsTimeDropdownOpen(false);
+			toggleAutoScrollTimeEl(true);
+		}
+	}, [selectedTime]);
+
 	React.useEffect(() => {
 		setDateUpdated(true);
 		if (typeof window !== 'undefined' && pillRef?.current) {
@@ -289,23 +309,6 @@ const SelectScreen = ({
 					pillEl.classList.remove('nudge');
 				}, 1500);
 				dataset.animationTimeout = timeout;
-			}
-		}
-
-		if (pricing) {
-			const { inventoryStructure } = pricing;
-			if (
-				!selectedTime &&
-				(isSingleDateProduct(inventoryStructure) ||
-					isSingleTourProduct(inventoryStructure))
-			) {
-				const defaultInventory = getAvailableInventory(
-					{ date: selectedDate },
-					pricing,
-				);
-				if (defaultInventory) {
-					setDefaultTime(id, pricing, defaultInventory);
-				}
 			}
 		}
 	}, [selectedDate, pricing]);
@@ -571,6 +574,7 @@ const SelectScreen = ({
 							}
 							shouldAutoScroll={autoScrollTimeEl}
 							highlight={highlightTimeSelection}
+							isTimeDropdownOpen={isTimeDropdownOpen}
 						/>
 					</Section>
 				</Conditional>

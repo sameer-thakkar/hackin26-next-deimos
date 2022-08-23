@@ -412,9 +412,9 @@ export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
 
 export const doesTourDateHaveSingleTimeSlot = (invMap, tourId, tourDate) =>
 	tourDate
-		? Object.values(invMap?.[tourId]?.[tourDate])?.every(
-				invList => invList.length === 1,
-		  )
+		? Object.values(invMap?.[tourId]?.[tourDate])?.every(invList => {
+				return invList.length === 1;
+		  })
 		: false;
 
 export const getClientCurrency = pricing => pricing?.currency?.code;

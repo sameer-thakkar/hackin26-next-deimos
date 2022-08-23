@@ -23,6 +23,7 @@ import {
 	getFlexiTours,
 	getInventoryType,
 	getSchedule,
+	isFlexiTour,
 	isSingleTimeProduct,
 	isSingleTourProduct,
 	validateTimeSelection,
@@ -356,7 +357,6 @@ class TimeList extends React.Component {
 			disableScroll,
 		} = this.props;
 		const { inventoryStructure, tours } = pricing;
-
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		if (!isSingleTour && !selectedTourId) {
 			return;
@@ -408,12 +408,26 @@ class TimeList extends React.Component {
 		if (shouldUpdate) {
 			if (!disableScroll) this.scrollToCenter();
 			this.computeTimeInventoryMap(nextProps);
-			this.selectFirstAvailableTimeSlot();
 		}
 	}
 
 	componentDidUpdate(prevProps) {
 		const { isDropdownOpen } = this.state;
+		const {
+			isTimeDropdownOpen,
+			booking: { selectedTime },
+		} = this.props;
+		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
+		if (isTimeDropdownOpen && !selectedTime && !isDropdownOpen) {
+			this.setState({ isDropdownOpen: true });
+		} else if (
+			!isTimeDropdownOpen &&
+			prevIsTimeDropdownOpen &&
+			isDropdownOpen
+		) {
+			this.setState({ isDropdownOpen: false });
+		}
+
 		if (isDropdownOpen) {
 			try {
 				const containerEl = this.containerRef.current;
@@ -730,6 +744,7 @@ class TimeList extends React.Component {
 		const {
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
+			selectedTime: prevSelectedTime,
 		} = prevBooking ?? {};
 		const { selectedDate, selectedTourId, selectedTime } = booking ?? {};
 
@@ -739,17 +754,15 @@ class TimeList extends React.Component {
 		)
 			return;
 
-		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
+		// If the current tour has flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
 		const { tourMap } = pricing;
-		const flexiToursMap = getFlexiTours(tourMap);
-		if (Object.keys(flexiToursMap).length > 0) {
+		if (isFlexiTour(tourMap, selectedTourId)) {
 			this.onTimeSlotClick({
 				selectedTimeKey: FLEXIBLE_START_TIME,
 				defaultSelection: true,
 			});
 			return;
 		}
-
 		const isSingleTime = this.timeSlotsItemsLength === 1;
 
 		if (
@@ -761,7 +774,13 @@ class TimeList extends React.Component {
 				selectedTimeKey: firstTimeSlot,
 				defaultSelection: true,
 			});
+			return;
 		}
+
+		this.onTimeSlotClick({
+			selectedTimeKey: selectedTime,
+			defaultSelection: true,
+		});
 	}
 
 	/*

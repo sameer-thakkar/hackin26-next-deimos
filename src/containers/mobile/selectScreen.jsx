@@ -143,14 +143,24 @@ class SelectScreen extends React.Component {
 		});
 	}
 
-	componentDidUpdate() {
-		const { selectedTourId, pricing, isPriceFetchInProgress } = this.props;
+	componentDidUpdate(prevProps) {
+		const {
+			id,
+			selectedTourId,
+			selectedDate,
+			pricing,
+			isPriceFetchInProgress,
+			clearBookingTime,
+		} = this.props;
+		const { selectedDate: prevSelectedDate } = prevProps;
 		if (!pricing || isPriceFetchInProgress) return;
 		const { inventoryStructure } = pricing;
 		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
 			this.setDefaultTour();
 		}
-
+		if (prevSelectedDate !== selectedDate) {
+			clearBookingTime(id);
+		}
 		if (!this.state.isPageLoadTracked)
 			this.setState(
 				{
@@ -240,6 +250,7 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
+		const timeError = !selectedTime ? strings.SELECT_PREFERRED_TIME : '';
 		const nextRoute = getBookingFlowRoute({
 			lang,
 			stage,
@@ -272,6 +283,7 @@ class SelectScreen extends React.Component {
 						nextRoute={nextRoute}
 						nextUrl={nextUrl}
 						drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+						error={timeError}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -450,6 +462,9 @@ const mapDispatchToProps = dispatch => ({
 				defaultSelection,
 			}),
 		);
+	},
+	clearBookingTime(id) {
+		dispatch(setBookingTime({ id, time: null }));
 	},
 });
 

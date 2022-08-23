@@ -114,6 +114,7 @@ class SelectTimeScreen extends React.PureComponent {
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
+		const timeError = !selectedTime ? strings.SELECT_PREFERRED_TIME : '';
 		const nextRoute = getBookingFlowRoute({
 			lang,
 			stage,
@@ -150,6 +151,7 @@ class SelectTimeScreen extends React.PureComponent {
 				</SlideUpPopup>
 				<BottomBar
 					id={id}
+					error={timeError}
 					show={!!selectedTourId}
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}

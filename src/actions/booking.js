@@ -4,6 +4,7 @@ import {
 	changePageQuery,
 	getSanitizedPaxQuery,
 	getSanitizedTourPaxQuery,
+	removePageQuery,
 } from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
 import {
@@ -67,6 +68,8 @@ export const setBookingTime = (
 	if (!defaultSelection) storeTimeSelection(id, time);
 	if (changeQuery && time && !isComparisonTable) {
 		changePageQuery({ [QUERY_PARAM.TIME]: time }, false);
+	} else if (!time) {
+		removePageQuery(QUERY_PARAM.TIME);
 	}
 	return {
 		id: String(id),
