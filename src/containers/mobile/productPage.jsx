@@ -82,6 +82,10 @@ const ProductPageWrapper = styled.div`
 		padding-bottom: 2.4rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
 	}
+
+	.bread-crumb-container {
+		margin: 0 0 2.4rem;
+	}
 `;
 
 const BannerContainer = styled.div`
@@ -710,11 +714,6 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
-				<BreadCrumbs
-					params={query}
-					location={location}
-					currentPage={currentPage}
-				/>
 				{imageUploads.length > 0 ? (
 					<BannerContainer>
 						<RenderOneOf
@@ -911,6 +910,11 @@ class ProductPageElements extends ProductPageBase {
 						</SimilarProductsContainer>
 					) : null}
 				</ProductWrapper>
+				<BreadCrumbs
+					params={query}
+					location={location}
+					currentPage={currentPage}
+				/>
 				<DownloadSection />
 				<WhyHeadoutStrip />
 				<BookNowCTA>
