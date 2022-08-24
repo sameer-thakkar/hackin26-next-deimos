@@ -23,7 +23,7 @@
 	},
 	"dependencies": {
 		"@headout/aer": "headout/aer#2a9ffddf48826544074a8fb2268edffcb6514571",
-		"@headout/aqua": "1.8.2",
+		"@headout/aqua": "1.8.3",
 		"@headout/fresh-aer": "0.4.2",
 		"@next/bundle-analyzer": "^12.1.0",
 		"@sentry/integrations": "^6.19.2",
