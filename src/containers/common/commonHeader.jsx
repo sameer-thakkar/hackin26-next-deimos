@@ -21,7 +21,8 @@ import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 
 const shouldShowStickyHeaderFooter = location =>
 	getSourceFromUrl(location) !== 'ios_app' &&
-	getSourceFromUrl(location) !== 'android_app';
+	getSourceFromUrl(location) !== 'android_app' &&
+	!doesCurrentRouteIncludeString('/profile/booking', location);
 
 const shouldHideDesktopHeader = ({ currentPage, location }) =>
 	(isBookingFlowPage({ currentPage, location }) &&
