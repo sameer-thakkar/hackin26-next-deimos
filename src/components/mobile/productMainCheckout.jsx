@@ -44,6 +44,7 @@ import { debounce } from 'Utils/gen';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
+import PayPalButton from 'Components/common/payPalButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -480,6 +481,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
+		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		return (
 			<div
@@ -516,6 +518,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							<RenderOneOf
 								positionalConditions={[
 									isApplePaySelected,
+									isPayPalSelected,
 									isGooglePaySelected,
 									true,
 								]}
@@ -523,6 +526,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								<ApplePayButton
 									lang={lang}
 									onClick={onClickCallback}
+								/>
+								<PayPalButton
+									onClick={onClickCallback}
+									lang={lang}
 								/>
 								<GooglePayButton
 									onClick={onClickCallback}

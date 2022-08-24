@@ -30,6 +30,7 @@ import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import PayPalButton from 'Components/common/payPalButton';
 
 const ButtonContainer = styled.div`
 	display: flex;
@@ -351,6 +352,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const { selectedTourId } = booking;
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
+		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		const breakup = getBreakupObject(booking);
 		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
@@ -388,6 +390,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 						<RenderOneOf
 							positionalConditions={[
 								isApplePaySelected,
+								isPayPalSelected,
 								isGooglePaySelected,
 								true,
 							]}
@@ -395,6 +398,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 							<ApplePayButton
 								lang={lang}
 								onClick={onClickCallback}
+							/>
+							<PayPalButton
+								onClick={onClickCallback}
+								lang={lang}
 							/>
 							<GooglePayButton
 								onClick={onClickCallback}

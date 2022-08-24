@@ -14,6 +14,7 @@ import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
+import PayPalButton from 'Components/common/payPalButton';
 
 const CheckoutBookButton = ({
 	lang,
@@ -40,6 +41,9 @@ const CheckoutBookButton = ({
 	}
 	if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
 		return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
+	}
+	if (paymentMethod === PAYMENT_METHOD.PAYPAL) {
+		return <PayPalButton lang={lang} onClick={onBookNowClick} />;
 	}
 
 	return (

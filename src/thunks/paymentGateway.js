@@ -20,6 +20,9 @@ export const fetchPaymentGateway =
 			getABTestingVariant(EXPERIMENT_NAMES.GOOGLE_PAY, cookies) ===
 				VARIANTS.ENABLE_GOOGLE_PAY ||
 			cookies['show-gpay-ck'] === 'true';
+		const enablePayPal =
+			getABTestingVariant(EXPERIMENT_NAMES.PAYPAL, cookies) ===
+				VARIANTS.ENABLE_PAYPAL || cookies['show-pp-ck'] === 'true';
 
 		const state = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v2/payment-gateway/`;
@@ -42,7 +45,14 @@ export const fetchPaymentGateway =
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())
 			.then(json => {
-				dispatch(setPaymentGatewayDetails(json, cardBin));
+				const filtered = {
+					...json,
+					paymentMethodsInfo: json?.paymentMethodsInfo?.filter(
+						({ paymentMethod }) =>
+							enablePayPal || paymentMethod !== 'PAYPAL_CHECKOUT',
+					),
+				};
+				dispatch(setPaymentGatewayDetails(filtered, cardBin));
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
