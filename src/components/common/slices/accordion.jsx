@@ -1,41 +1,36 @@
-import React, { useEffect } from 'react';
-import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import Chevron from '../chevron';
+import React, { useRef } from 'react';
 import { useAmp } from 'next/amp';
+import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import { Chevron } from 'Assets/svg/productPage';
+import colors from 'Static/typography/colors';
 
-const StyledAccordion = styled.div`
+const StyledAccordion = styled.details`
 	margin-right: 2.4em;
 	border-top: 1px solid ${colors.GREY.E2};
 	width: 100%;
 	display: grid;
 
-	grid-row-gap: ${({ isOpen }) => (isOpen ? '2.4em' : '')};
-	.state-icon {
-		display: flex;
-		margin-top: 0.6rem;
-		align-self: start;
+	.chevron-icon {
+		transition: transform 0.1s ease;
+	}
+
+	&[open] {
+		.chevron-icon {
+			transform: rotate(180deg);
+		}
+
+		.heading {
+			margin-bottom: 2.4rem;
+		}
 	}
 
 	@media (max-width: 768px) {
 		margin-right: 0;
-		&.accordion-container[expanded] header .chevron-icon {
-			&::before {
-				-webkit-transform: rotate(-45deg);
-				transform: rotate(-45deg);
-			}
-			&::after {
-				-webkit-transform: rotate(45deg);
-				transform: rotate(45deg);
-			}
-		}
 	}
 `;
 
-const Title = styled.div`
+const Title = styled.summary`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1.5em;
@@ -44,6 +39,9 @@ const Title = styled.div`
 	color: ${colors.GREY[44]};
 	padding: 3.2rem 0 0 0;
 	position: relative;
+	margin-bottom: 0;
+	transition: margin-bottom 0.1s ease;
+
 	.heading-text:after {
 		height: 2.4rem;
 		display: block;
@@ -57,33 +55,28 @@ const Title = styled.div`
 		cursor: pointer;
 	}
 
-	.with-amp {
-		position: absolute;
-		top: 0;
-		right: 0;
-	}
-
 	@media (max-width: 768px) {
 		.heading-text:after {
 			display: none;
 		}
+
 		${({ isAmp }) => {
-			return isAmp
-				? `
+			return (
+				isAmp &&
+				`
 			background-color: transparent;
 			outline: none;
 			border: none;
 			margin: 0;
 		`
-				: '';
+			);
 		}}
 	}
 `;
 
 const ContentBlock = styled.div`
-	display: ${({ isOpen }) => (isOpen ? 'grid' : 'none')};
+	display: grid;
 	grid-row-gap: 1em;
-	font-family: ${fonts.AVENIR};
 
 	p {
 		margin: 0;
@@ -104,26 +97,25 @@ const Accordion = ({
 	isAccordionPanelOpen = false,
 	clickHandler = null,
 	useSchema = false,
+	renderAsChildren = false,
+	trackClickEvent,
 }) => {
 	const isAmp = useAmp();
-	const [isOpen, setOpen] = React.useState(false || isAccordionPanelOpen);
-	const chevronContainerClass = classNames({
-		'state-icon': true,
-		'with-amp': isAmp,
-	});
-	const accordionContainerClass = classNames({
-		'accordion-container': isAmp,
-	});
-	useEffect(() => {
-		setOpen(isAccordionPanelOpen);
-	}, [isAccordionPanelOpen]);
+	const accordionRef = useRef(null);
+
+	const handleClick = () => {
+		clickHandler?.();
+
+		if (trackClickEvent) {
+			const isOpen = accordionRef.current.hasAttribute('open');
+			trackClickEvent({ accordionState: isOpen });
+		}
+	};
 
 	const accordionComponent = (
 		<StyledAccordion
-			as={isAmp ? 'section' : 'div'}
-			isAmp={isAmp}
-			isOpen={isOpen}
-			className={accordionContainerClass}
+			ref={accordionRef}
+			open={isAccordionPanelOpen}
 			{...(useSchema && {
 				itemProp: 'mainEntity',
 				itemType: 'https://schema.org/Question',
@@ -134,11 +126,8 @@ const Accordion = ({
 				role='button'
 				tabIndex={0}
 				className='heading'
-				as={isAmp ? 'header' : 'div'}
 				isAmp={isAmp}
-				onClick={() => {
-					clickHandler ? clickHandler() : setOpen(!isOpen);
-				}}
+				onClick={handleClick}
 			>
 				<div
 					className='heading-text'
@@ -148,12 +137,8 @@ const Accordion = ({
 				>
 					{heading}
 				</div>
-				<div className={chevronContainerClass}>
-					<Chevron
-						isActive={isOpen}
-						activeCursor={false}
-						className={'chevron-icon'}
-					/>
+				<div>
+					<Chevron className={'chevron-icon'} />
 				</div>
 			</Title>
 			<ContentBlock
@@ -163,15 +148,18 @@ const Accordion = ({
 					itemType: 'https://schema.org/Answer',
 					itemScope: true,
 				})}
-				isOpen={isOpen}
 			>
-				<span
-					{...(useSchema && {
-						itemProp: 'text',
-					})}
-				>
-					{content}
-				</span>
+				{renderAsChildren ? (
+					content
+				) : (
+					<span
+						{...(useSchema && {
+							itemProp: 'text',
+						})}
+					>
+						{content}
+					</span>
+				)}
 			</ContentBlock>
 		</StyledAccordion>
 	);
@@ -189,7 +177,6 @@ Accordion.propsTypes = {
 	heading: PropTypes.string,
 	content: PropTypes.any,
 	isAmp: PropTypes.bool,
-	questionIndex: PropTypes.string,
 };
 
 export default Accordion;

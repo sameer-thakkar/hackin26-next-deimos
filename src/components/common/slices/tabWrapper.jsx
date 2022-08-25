@@ -118,6 +118,10 @@ const AmpSelectorContainer = styled.div`
 			display: block;
 		}
 	}
+
+	.tab-heading {
+		color: ${colors.GREY_DS.G2};
+	}
 `;
 
 const TabWrapper = props => {

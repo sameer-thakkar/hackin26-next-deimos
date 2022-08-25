@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useAmp } from 'next/amp';
 import { getFontDetailsByLabel } from '@headout/aer';
 import RichContent, { TitleTextCombo } from './richContent';
 import Accordion from './accordion';

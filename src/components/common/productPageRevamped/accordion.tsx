@@ -1,17 +1,6 @@
 import React, { ReactElement } from 'react';
 import styled from 'styled-components';
-
-const CHEVRON = () => (
-	<svg
-		width='16'
-		height='11'
-		viewBox='0 0 20 11'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-	>
-		<path d='M1 1L10.3333 9L19 1' stroke='#444' strokeWidth='2' />
-	</svg>
-);
+import { Chevron } from 'Assets/svg/productPage';
 
 const AccordionWrapper = styled.section<{
 	isOpen: boolean;
@@ -185,7 +174,7 @@ const Accordion = ({
 				{header}
 
 				<IconWrapper isOpen={isOpen} isAmp={isAmp}>
-					{customIcon ? customIcon : <CHEVRON />}
+					{customIcon ? customIcon : <Chevron />}
 				</IconWrapper>
 			</HeaderWrapper>
 
