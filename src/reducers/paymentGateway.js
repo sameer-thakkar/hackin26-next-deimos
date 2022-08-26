@@ -4,11 +4,8 @@ export const paymentGatewayStore = (state = {}, action) => {
 	switch (action.type) {
 		case ActionTypes.SET_PAYMENT_GATEWAY_DETAILS: {
 			const { paymentGatewayInfo, cardBin = 'default' } = action.payload;
-			const {
-				cardCheckRequired,
-				paymentGateway,
-				...otherInfo
-			} = paymentGatewayInfo;
+			const { cardCheckRequired, paymentGateway, ...otherInfo } =
+				paymentGatewayInfo;
 			let paymentGatewayDetails = otherInfo;
 			if (cardBin === 'default') {
 				paymentGatewayDetails = {
@@ -38,6 +35,23 @@ export const paymentGatewayStore = (state = {}, action) => {
 						...state?.['customPaymentFieldValues']?.[paymentMethod],
 						[customFieldId]: value,
 					},
+				},
+			};
+		}
+		case ActionTypes.DISABLE_PAYMENT_METHOD: {
+			const { paymentMethod: paymentMethodToBeDisabled } = action.payload;
+			const {
+				paymentGatewayDetails: { paymentMethodsInfo },
+			} = state;
+			return {
+				...state,
+				paymentGatewayDetails: {
+					...state?.paymentGatewayDetails,
+
+					paymentMethodsInfo: paymentMethodsInfo.filter(
+						({ paymentMethod }) =>
+							paymentMethod !== paymentMethodToBeDisabled,
+					),
 				},
 			};
 		}

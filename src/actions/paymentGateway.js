@@ -20,3 +20,10 @@ export const setCustomPaymentFieldValue = (
 		value,
 	},
 });
+
+export const disablePaymentMethod = paymentMethod => ({
+	type: ActionTypes.DISABLE_PAYMENT_METHOD,
+	payload: {
+		paymentMethod,
+	},
+});
