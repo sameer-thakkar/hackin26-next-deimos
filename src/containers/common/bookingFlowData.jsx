@@ -322,8 +322,8 @@ class BookingFlowData extends React.Component {
 	};
 
 	postProductFetch = () => {
-		const { product, onFetchPaymentGateway } = this.props;
-		onFetchPaymentGateway(getTourCountryCode(product));
+		const { product, onFetchPaymentGateway, id } = this.props;
+		onFetchPaymentGateway(getTourCountryCode(product), id);
 	};
 
 	hydrateBookingStore = () => {
@@ -423,12 +423,13 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onFetchCalendarInventories({ id, tourId }) {
 		dispatch(fetchCalendarInventories({ id, tourId }));
 	},
-	onFetchPaymentGateway(country) {
+	onFetchPaymentGateway(country, id) {
 		dispatch(
 			fetchPaymentGateway({
 				tourCountry: country,
 				lang: ownProps.router.query.lang,
 				cookies: ownProps.cookies,
+				id,
 			}),
 		);
 	},

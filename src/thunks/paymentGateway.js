@@ -14,15 +14,15 @@ import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const fetchPaymentGateway =
-	({ tourCountry, lang = 'en', cardBin, cookies }) =>
+	({ tourCountry, lang = 'en', cardBin, cookies, id }) =>
 	async (dispatch, getState) => {
 		const enableGooglePay =
 			getABTestingVariant(EXPERIMENT_NAMES.GOOGLE_PAY, cookies) ===
 				VARIANTS.ENABLE_GOOGLE_PAY ||
 			cookies['show-gpay-ck'] === 'true';
-		const enablePayPal =
-			getABTestingVariant(EXPERIMENT_NAMES.PAYPAL, cookies) ===
-				VARIANTS.ENABLE_PAYPAL || cookies['show-pp-ck'] === 'true';
+
+		// Blocking these TGIDs because they are prone to frauds
+		const enablePayPal = !['10209', '10338', '3394'].includes(id);
 
 		const state = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v2/payment-gateway/`;
@@ -48,8 +48,12 @@ export const fetchPaymentGateway =
 				const filtered = {
 					...json,
 					paymentMethodsInfo: json?.paymentMethodsInfo?.filter(
-						({ paymentMethod }) =>
-							enablePayPal || paymentMethod !== 'PAYPAL_CHECKOUT',
+						({ paymentMethod }) => {
+							return (
+								enablePayPal ||
+								paymentMethod !== 'PAYPAL_CHECKOUT'
+							);
+						},
 					),
 				};
 				dispatch(setPaymentGatewayDetails(filtered, cardBin));
