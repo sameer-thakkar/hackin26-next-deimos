@@ -391,7 +391,9 @@ const ChooseAlternativePage = ({
 						onClick={handleClick}
 						disabled={slotConfirmed}
 					>
-						{capitalizeFirstLetter(strings.CMN_NEXT?.toLowerCase())}
+						{capitalizeFirstLetter(
+							strings.BROADWAY_SELECT.BUTTON_CONFIRM?.toLowerCase(),
+						)}
 					</NextButton>
 				</ButtonWrapper>
 			</PageWrapper>

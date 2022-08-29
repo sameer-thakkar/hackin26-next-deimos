@@ -155,6 +155,10 @@ const externalRewrites = [
 		source: '/northsouthtravels-recommend/',
 		destination: 'https://own-system-563968.framer.app/',
 	},
+	{
+		source: '/ivelina-recommend/',
+		destination: 'https://input-fence-066519.framer.app/',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
