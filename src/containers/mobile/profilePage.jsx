@@ -541,7 +541,7 @@ class ProfilePageElements extends React.Component {
 				}
 			>
 				<a
-					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
+					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=2'
 					target='_blank'
 					rel='noopener noreferrer'
 					className='left-side'

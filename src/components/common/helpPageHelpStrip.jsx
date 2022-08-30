@@ -1,11 +1,19 @@
 import React from 'react';
 import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
-import { trackEvent } from 'Utils/analytics';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
+
 import { strings } from 'Constants/strings';
+
+import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
+import { WhatsappSvg } from 'Assets/svg/whatsapp';
+import { EmailSvg } from 'Assets/svg/email';
+import { ChatSvg } from 'Assets/svg/mobile/chat';
+import { CallUsSvg } from 'Assets/svg/mobile/callUs';
 
 const HelpStripWrapper = styled.div`
 	display: flex;
@@ -26,7 +34,10 @@ const HelpStripWrapper = styled.div`
 			border-radius: 4px;
 			border: solid 1px ${colors.GREY.EB};
 			background-color: ${colors.WHITE};
-			display: grid;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
 			place-items: center;
 			font-family: ${fonts.GRAPHIK};
 			font-size: 1.56rem;
@@ -34,6 +45,10 @@ const HelpStripWrapper = styled.div`
 			color: ${colors.CHARCOAL};
 			cursor: pointer;
 			text-transform: uppercase;
+		}
+
+		span {
+			margin-left: 0.8rem;
 		}
 	}
 
@@ -94,6 +109,14 @@ const HelpStripWrapper = styled.div`
 			a {
 				width: 100%;
 				text-decoration: none;
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				align-items: center;
+			}
+
+			span {
+				margin-left: 0.8rem;
 			}
 		}
 
@@ -166,29 +189,37 @@ const HelpStrip = () => {
 		<HelpStripWrapper>
 			<LH2>{strings.HELP_PAGE.STILL_NEED_HELP}</LH2>
 			<div className='need-help-btn-wrapper'>
-				<a
-					target='_blank'
-					href='https://wa.me/18592512464?text='
-					onClick={() => sendAnalyticsEvent('whatsapp')}
-					rel='noreferrer'
-				>
-					{strings.CMN_CONTACT.whatsapp}
-				</a>
+				{!PlatformUtils.isDesktop() && (
+					<a
+						target='_blank'
+						href='https://wa.me/18592512464?text='
+						onClick={() => sendAnalyticsEvent('whatsapp')}
+						rel='noreferrer'
+					>
+						<WhatsappSvg />
+						<span>{strings.CMN_CONTACT.whatsapp}</span>
+					</a>
+				)}
 				<a
 					href='mailto:support@headout.com'
 					onClick={() => sendAnalyticsEvent('email support')}
 				>
-					{strings.CMN_CONTACT.emailUs}
+					<EmailSvg />
+					<span>{strings.CMN_CONTACT.emailUs}</span>
 				</a>
 				<a
-					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
+					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=2'
 					target='_blank'
 					rel='noopener noreferrer'
 					onClick={() => sendAnalyticsEvent('chat support')}
 				>
-					{strings.CMN_CONTACT.chat}
+					<ChatSvg />
+					<span>{strings.CMN_CONTACT.chat}</span>
 				</a>
-				<a onClick={onCallUsClick}>{strings.CMN_CONTACT.callUs}</a>
+				<a onClick={onCallUsClick}>
+					<CallUsSvg />
+					<span>{strings.CMN_CONTACT.callUs}</span>
+				</a>
 			</div>
 			<Conditional if={isSidePopupActive}>
 				<div className='help-popup-wrapper'>
