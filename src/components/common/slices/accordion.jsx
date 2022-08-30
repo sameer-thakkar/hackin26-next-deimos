@@ -41,6 +41,11 @@ const Title = styled.summary`
 	position: relative;
 	margin-bottom: 0;
 	transition: margin-bottom 0.1s ease;
+	list-style: none;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
 
 	.heading-text:after {
 		height: 2.4rem;

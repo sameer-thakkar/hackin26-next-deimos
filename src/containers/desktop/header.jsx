@@ -149,6 +149,7 @@ const HeaderWrapperStyled = styled.div`
 
 			.header-element-section-wrapper {
 				display: flex;
+				align-items: center;
 			}
 
 			.sign-out-link {
