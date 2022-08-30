@@ -218,7 +218,7 @@ class AppElements extends App {
 		const { cookies, isBot, store } = props;
 		const state = store.getState();
 		this.setCustomDimension(state);
-		this.trackPageViewdEvents();
+		this.trackPageViewedEvents();
 		const hsidReady = !!cookies[COOKIE.SANDBOX_ID] || isBot;
 		this.state = {
 			...this.state,
@@ -243,6 +243,7 @@ class AppElements extends App {
 		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });
 	}
+
 	componentMountedRouteStartHandler = () => {
 		window.scrollTo({
 			top: 0,
@@ -298,7 +299,7 @@ class AppElements extends App {
 			lang,
 			cookies,
 		});
-		const onMessageRecieved = e => {
+		const onMessageReceived = e => {
 			const { origin, data } = e;
 			if (origin !== process.env.NEXT_PUBLIC_BASE_URL) {
 				return;
@@ -344,7 +345,7 @@ class AppElements extends App {
 				eventName: EVENTS.WINDOW.MESSAGE,
 				timeout: 5000,
 				validatorFn: validateMessage,
-			}).then(onMessageRecieved, onMessageTimeout);
+			}).then(onMessageReceived, onMessageTimeout);
 	}
 
 	componentDidUpdate() {
@@ -455,7 +456,7 @@ class AppElements extends App {
 			currencyCode,
 		} = this.getCustomProperties(state);
 		const { store } = this.props;
-		const pageSepcificProperties = this.getPageSpecificProperties(
+		const pageSpecificProperties = this.getPageSpecificProperties(
 			state ?? store.getState(),
 		);
 		const country = citiesMap[currentCityCode]?.country;
@@ -484,7 +485,7 @@ class AppElements extends App {
 			lastVisitedCollectionName: getLastVisitedCollectionName(),
 			currencyCode: currencyCode ?? defaultCityCurrencyCode,
 			countryDisplayName,
-			...pageSepcificProperties,
+			...pageSpecificProperties,
 		});
 	};
 
@@ -496,7 +497,7 @@ class AppElements extends App {
 		});
 	};
 
-	trackPageViewdEvents = () => {
+	trackPageViewedEvents = () => {
 		const {
 			location: { pathname },
 		} = this.props;

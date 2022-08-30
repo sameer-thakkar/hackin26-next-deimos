@@ -128,12 +128,23 @@ class TimerBanner extends React.Component {
 		timeRemaining: false,
 		isNegativeTime: true,
 		isModalOpen: true,
+		increasedPadding: false,
 	};
 
 	componentDidMount() {
 		const { isValid, d } = this.props.bannerInfo;
 		if (isValid && d) {
 			this.startTimer();
+		}
+	}
+
+	componentDidUpdate() {
+		const mainPage = document?.querySelector('.content-main');
+		if (mainPage && !this.state.increasedPadding) {
+			this.setState(
+				{ increasedPadding: true },
+				() => (mainPage.style.paddingBottom = '8em'),
+			);
 		}
 	}
 
