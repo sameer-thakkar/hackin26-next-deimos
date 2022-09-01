@@ -270,6 +270,7 @@ export const IT = {
 	VPVD_FLEXI_FLEXI: 'Durata: per tutto il tempo che vuoi',
 	VPVS_STARTS: 'Orario di apertura: {0}',
 	STARTS_AT: 'Comincia alle {0}',
+	OPENS_AT: 'Apre alle: {0}',
 	VPVS_CLOSES: 'Orario di chiusura: {0}',
 	VPVS_CLOSES_AT: 'Chiude alle: {0}',
 	VPVS_OPERATING_HOURS: 'Orari di servizio:\n{0} - {1}',

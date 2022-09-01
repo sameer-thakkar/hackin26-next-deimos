@@ -263,6 +263,7 @@ export const DE = {
 	VPVD_FLEXI_FLEXI: 'Dauer: beliebig',
 	VPVS_STARTS: 'Öffnungszeit: {0}',
 	STARTS_AT: 'Beginn: {0}',
+	OPENS_AT: 'Öffnungszeit: {0}',
 	VPVS_CLOSES: 'Schließzeit: {0}',
 	VPVS_CLOSES_AT: 'Schließt um: {0}',
 	VPVS_OPERATING_HOURS: 'Betriebszeiten:\n{0}–{1}',
@@ -1794,12 +1795,12 @@ export const DE = {
 	PAGE_NO_UI: ' — Seite {0}',
 	PAGE_NO_META: ' (Seite {0})',
 	BANNER: {
-		HEADING: 'Die weltweit besten Erlebnisse warten auf Sie.',
+		HEADING: 'Die weltweit besten Erlebnisse \n' + 'warten auf Sie.',
 		SUBHEADING:
 			'Finden Sie außergewöhnliche Erlebnisse – von Experten empfohlen und mit Last-Minute-Rabatten, Cashback uvm.',
 	},
 	BANNER_CITY: {
-		HEADING: 'Die besten Erlebnisse in {0}',
+		HEADING: 'Die besten Erlebnisse in {0} warten auf Sie',
 		SUB_HEADING:
 			'Finden Sie die besten Angebote in {0} – von Experten empfohlen und mit Last-Minute-Rabatten, Soforttickets, Cashback und noch so viel mehr.',
 	},

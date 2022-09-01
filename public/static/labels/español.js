@@ -112,7 +112,7 @@ export const ES = {
 
 	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1:
-		'Somos una plataforma confiable, con reservas de más de 100.000 usuarios al mes',
+		'Somos una plataforma contrastada, con reservas de más de 100.000 usuarios al mes',
 	PPHP_PITCH_2:
 		'Obtienes los mejores precios y la mejor disponibilidad en todo momento',
 	PPHP_PITCH_3:
@@ -275,6 +275,7 @@ export const ES = {
 	VPVD_FLEXI_FLEXI: 'Duración: todo el tiempo que desees',
 	VPVS_STARTS: 'Hora de apertura: {0}',
 	STARTS_AT: 'Hora de inicio: {0}',
+	OPENS_AT: 'Abre a las: {0}',
 	VPVS_CLOSES: 'Hora de cierre: {0}',
 	VPVS_CLOSES_AT: 'Cierra a las: {0}',
 	VPVS_OPERATING_HOURS: 'Horario de operación:\n{0} - {1}',

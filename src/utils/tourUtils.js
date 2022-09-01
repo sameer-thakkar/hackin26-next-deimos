@@ -44,9 +44,9 @@ export const getOpenCloseTime = (startTime, endTime, inventoryType) => {
 				endTime,
 			);
 		} else if (startTime) {
-			return strings.formatString(strings.VPVS_STARTS, startTime);
+			return strings.formatString(strings.OPENS_AT, startTime);
 		} else if (endTime) {
-			return strings.formatString(strings.VPVS_CLOSES, endTime);
+			return strings.formatString(strings.VPVS_CLOSES_AT, endTime);
 		}
 	}
 	return null;

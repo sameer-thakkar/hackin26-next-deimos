@@ -50,12 +50,12 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 			);
 		} else if (startTime) {
 			openCloseTimeText = strings.formatString(
-				strings.VPVS_STARTS,
+				strings.OPENS_AT,
 				startTime,
 			);
 		} else if (endTime) {
 			openCloseTimeText = strings.formatString(
-				strings.VPVS_CLOSES,
+				strings.VPVS_CLOSES_AT,
 				endTime,
 			);
 		}
@@ -73,7 +73,10 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 						color={colors.GREY_DS.G3}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
-						{strings.formatString(strings.STARTS_AT, startTime)}
+						{inventoryType ===
+						INVENTORY_TYPE.FIXED_START_FIXED_DURATION
+							? strings.formatString(strings.STARTS_AT, startTime)
+							: strings.formatString(strings.OPENS_AT, startTime)}
 					</TextBlock>
 				</Booster>
 			</Conditional>

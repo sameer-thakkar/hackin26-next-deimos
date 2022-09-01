@@ -263,6 +263,7 @@ export const NL = {
 	VPVD_FLEXI_FLEXI: 'Duur: zolang als je wilt',
 	VPVS_STARTS: 'Opent: {0}',
 	STARTS_AT: 'Begint om: {0}',
+	OPENS_AT: 'Opent om: {0}',
 	VPVS_CLOSES: 'Sluit: {0}',
 	VPVS_CLOSES_AT: 'Sluit om: {0}',
 	VPVS_OPERATING_HOURS: 'openingstijden:\n{0} - {1}',
@@ -1829,9 +1830,9 @@ export const NL = {
 			'Vind uitzonderlijke real-life ervaringen samengesteld door experts. Krijg last minute kortingen, bespaar geld met cashback en nog veel meer.',
 	},
 	BANNER_CITY: {
-		HEADING: 'De beste ervaringen in {0}',
+		HEADING: 'De beste ervaringen in {0} wachten op jou',
 		SUB_HEADING:
-			'Ontdek de beste ervarngen in {0}, samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
+			'Ontdek de beste aanbiedingen in {0}, samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
 	},
 
 	COMBO_OF: 'Combinatie van {0}',
