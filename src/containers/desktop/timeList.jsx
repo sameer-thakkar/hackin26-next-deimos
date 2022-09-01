@@ -418,7 +418,7 @@ class TimeList extends React.Component {
 			booking: { selectedTime },
 		} = this.props;
 		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
-		if (isTimeDropdownOpen && !selectedTime && !isDropdownOpen) {
+		if (isTimeDropdownOpen && !isDropdownOpen) {
 			this.setState({ isDropdownOpen: true });
 		} else if (
 			!isTimeDropdownOpen &&
@@ -744,7 +744,6 @@ class TimeList extends React.Component {
 		const {
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
-			selectedTime: prevSelectedTime,
 		} = prevBooking ?? {};
 		const { selectedDate, selectedTourId, selectedTime } = booking ?? {};
 
@@ -764,12 +763,12 @@ class TimeList extends React.Component {
 			return;
 		}
 		const isSingleTime = this.timeSlotsItemsLength === 1;
+		const firstTimeSlot = this.getFirstAvailableTimeKey();
 
 		if (
 			isSingleTime &&
 			!validateTimeSelection(pricing, selectedDate, selectedTime)
 		) {
-			const firstTimeSlot = this.getFirstAvailableTimeKey();
 			this.onTimeSlotClick({
 				selectedTimeKey: firstTimeSlot,
 				defaultSelection: true,
@@ -777,8 +776,9 @@ class TimeList extends React.Component {
 			return;
 		}
 
+		// On first render, i.e when `prevSelectedDate` is undefined, select the first timeslot
 		this.onTimeSlotClick({
-			selectedTimeKey: selectedTime,
+			selectedTimeKey: prevSelectedDate ? selectedTime : firstTimeSlot,
 			defaultSelection: true,
 		});
 	}

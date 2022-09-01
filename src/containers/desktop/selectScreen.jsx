@@ -219,6 +219,7 @@ const SelectScreen = ({
 		React.useState(false);
 	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = React.useState(false);
+	const [isFirstRender, setIsFirstRender] = React.useState(true);
 
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		React.useState(false);
@@ -282,9 +283,16 @@ const SelectScreen = ({
 		const { inventoryMapByTourDate } = pricing;
 		if (
 			selectedTourId &&
-			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.length > 1
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.length >
+				1 &&
+			!isFirstRender
 		) {
 			clearTimeSelection({ id, time: null });
+		}
+
+		// TimeSlot dropdown is only rendered when date and variant have been selected
+		if (selectedDate && selectedVariantId) {
+			setIsFirstRender(false);
 		}
 		toggleAutoScrollTimeEl(false);
 		setIsTimeDropdownOpen(true);
