@@ -1828,4 +1828,7 @@ export const FR = {
 		VALID_FOR_DAYS: 'Valable pendant : {0} jours',
 	},
 	NEARBY_CITIES_TO_EXPLORE: 'Villes proches à découvrir',
+	PAYPAL: {
+		PAY_WITH: 'Payer avec',
+	},
 };

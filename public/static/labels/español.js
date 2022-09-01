@@ -1974,4 +1974,7 @@ export const ES = {
 		VALID_FOR_DAYS: 'Válida por: {0} días',
 	},
 	NEARBY_CITIES_TO_EXPLORE: 'Ciudades cercanas para explorar',
+	PAYPAL: {
+		PAY_WITH: 'Pagar con',
+	},
 };

@@ -1858,4 +1858,7 @@ export const EN = {
 		},
 	},
 	NEARBY_CITIES_TO_EXPLORE: 'Nearby Cities to Explore',
+	PAYPAL: {
+		PAY_WITH: 'Pay with',
+	},
 };

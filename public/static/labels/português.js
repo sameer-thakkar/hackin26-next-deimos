@@ -1934,4 +1934,7 @@ export const PT = {
 		VALID_FOR_DAYS: 'Válido por: {0} dias',
 	},
 	NEARBY_CITIES_TO_EXPLORE: 'Cidades próximas',
+	PAYPAL: {
+		PAY_WITH: 'Pagar com',
+	},
 };
