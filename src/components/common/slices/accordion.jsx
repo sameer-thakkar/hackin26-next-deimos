@@ -117,7 +117,7 @@ const Accordion = ({
 		}
 	};
 
-	const accordionComponent = (
+	return (
 		<StyledAccordion
 			ref={accordionRef}
 			open={isAccordionPanelOpen}
@@ -167,12 +167,6 @@ const Accordion = ({
 				)}
 			</ContentBlock>
 		</StyledAccordion>
-	);
-
-	return isAmp ? (
-		<amp-accordion animate=''>{accordionComponent}</amp-accordion>
-	) : (
-		accordionComponent
 	);
 };
 

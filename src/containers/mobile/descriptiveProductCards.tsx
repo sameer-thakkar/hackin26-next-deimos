@@ -1,33 +1,34 @@
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import ProductCardComp from 'Components/common/productCardComponent';
+import ProductCardComp, {
+	Descriptor,
+} from 'Components/common/productCardComponent';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import htmlSection from 'Components/common/htmlSection';
 import Conditional from 'Components/common/conditional';
+import { InstantConfirmationSvg } from 'Assets/svg/product';
 
 /* Utilities */
 import { getProductCard } from 'Utils/stateUtils';
 import { trackButtonClick } from 'Utils/analytics';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getApiString } from 'Utils/urlUtils';
+import { getDescriptorByType } from 'Utils/productUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import { EN } from 'Static/labels/english';
 
-/* Assets */
-import { ChevronRight } from 'Assets/svg/productCard';
-
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { DESCRIPTORS } from 'Constants/constants';
 
 /* Styled Components */
 const DescriptiveProductCardWrapper = styled.div`
@@ -40,15 +41,17 @@ const DescriptiveProductCardWrapper = styled.div`
 `;
 
 const NextAvailabilityDate = styled.div`
-	margin: 2.4em 1.6em 0 1.6em;
+	margin: 0.4em 1.2rem 0 1.2rem;
+
 	.next-date {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_MEDIUM)};
+		color: ${colors.BEACH};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	}
 `;
 
 const ShortSummarySection = styled.div`
-	margin: 2.4em 1.6em 0 1.6em;
+	margin: 2.4em 1.2rem 0 1.2rem;
+
 	#short-summary-section .html-content p {
 		margin-top: 0;
 		color: ${colors.GREY['44']};
@@ -56,18 +59,23 @@ const ShortSummarySection = styled.div`
 	}
 `;
 
+const Descriptors = styled.div`
+	margin: 1.6rem 1.2rem 0;
+`;
+
 const BookNowButton = styled.a`
-	margin: 2.4em 1.6em 0 1.6em;
+	margin: 2.4rem 1.2rem 0 1.2rem;
 
 	&.link-wrapper {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		height: 4.8em;
-		width: calc(100% - 3.2em);
+		height: 4.4rem;
+		width: calc(100% - 2.4rem);
 		background: ${colors.PURPS};
-		border-radius: 0.8em;
-		font-size: 10px;
+		border-radius: 0.8rem;
+		padding: 1.1rem 0 1.3rem;
+
 		span.link-text {
 			color: ${colors.WHITE};
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
@@ -75,43 +83,22 @@ const BookNowButton = styled.a`
 	}
 `;
 
-const TableText = styled.span`
-	&.table-text {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-	}
-	&.more-details {
-		margin-right: 0.5714285714em;
-	}
-`;
-
-const SectionContainer = styled.div`
-	max-width: 120em;
-	min-width: 100em;
-	margin: 7.2em auto 0 auto;
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-`;
-
-const MoreDetailsLinkWrapper = styled.a`
-	&.more-link-wrapper {
-		font-size: 10px;
-		line-height: 1em;
-	}
-`;
+const MoreDetailsLinkWrapper = styled.a``;
 
 const MoreDetailsSection = styled.div`
 	display: flex;
-	margin: 2em 0 2.4em 0;
+	margin: 0.8rem 1.2rem 1.2rem;
+	padding: 1.1rem 0 1.3rem;
+	border-radius: 0.8rem;
+	background: ${colors.PURPS_LEVEL_10};
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;
-`;
 
-const SvgContainer = styled.div`
-	width: 1.6em;
-	height: 1.6em;
+	span {
+		color: ${colors.PURPS};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	}
 `;
 
 const BookNowLink = ({ lang, id }) => {
@@ -136,14 +123,11 @@ const BookNowLink = ({ lang, id }) => {
 
 const MoreDetailsLink = ({ urlSlug }) => {
 	return (
-		<MoreDetailsLinkWrapper href={urlSlug} className={'more-link-wrapper'}>
+		<MoreDetailsLinkWrapper href={urlSlug}>
 			<MoreDetailsSection>
-				<TableText className={'table-text more-details'}>
+				<LSpan>
 					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
-				</TableText>
-				<SvgContainer>
-					<ChevronRight className={'tick-icon'} />
-				</SvgContainer>
+				</LSpan>
 			</MoreDetailsSection>
 		</MoreDetailsLinkWrapper>
 	);
@@ -159,7 +143,16 @@ const DescriptiveProductCard = ({
 	const tourDetails = picksTourInfo[id];
 	const urlSlug = tourDetails?.urlSlugs[getApiString(lang) || 'EN'];
 	const shortSummary = tourDetails?.shortSummary;
-	const nextAvailableDate = tourDetails?.nextAvailableDate;
+	const { descriptors, listingAvailability } = tourDetails;
+	// const nextAvailableDate = listingAvailability?.nextAvailableDateObject?.date;
+	const nextAvailableDate = null; // To be reverted when pinned cards experiment is ended.
+	const hasInstantConfirmation =
+		getDescriptorByType({
+			descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
+			descriptors,
+		}) || false;
+	const hasDescriptors = hasInstantConfirmation;
+
 	return (
 		<DescriptiveProductCardWrapper>
 			<ProductCardComp
@@ -185,16 +178,22 @@ const DescriptiveProductCard = ({
 					/>
 				) : null}
 			</ShortSummarySection>
+			<Conditional if={hasDescriptors}>
+				<Descriptors>
+					<Conditional if={hasInstantConfirmation}>
+						<Descriptor key={'instant-confirmation'}>
+							<InstantConfirmationSvg />
+							<LSpan className='descriptor-text'>
+								{strings.PPD_INSTANT_CONFIRMATION}
+							</LSpan>
+						</Descriptor>
+					</Conditional>
+				</Descriptors>
+			</Conditional>
 			<BookNowLink lang={lang} id={id} />
 			<MoreDetailsLink urlSlug={urlSlug} />
 		</DescriptiveProductCardWrapper>
 	);
-};
-
-DescriptiveProductCard.propTypes = {
-	id: PropTypes.string,
-	fullWidthCards: PropTypes.bool,
-	lang: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => {

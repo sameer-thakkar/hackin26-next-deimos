@@ -28,7 +28,7 @@ const LongFormContent = dynamic(
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
-import BlogsSection from 'Components/common/blogsSection';
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 
 /* Utilities */
 import {
@@ -389,11 +389,7 @@ const CollectionsPage = ({
 					</SectionContainer>
 				</Conditional>
 				<Conditional
-					if={
-						picksInfoIds &&
-						picksInfoIds.length >= 1 &&
-						picksInfoIds.length <= 3
-					}
+					if={picksInfoIds?.length >= 1 && picksInfoIds.length <= 3}
 				>
 					<Conditional
 						if={

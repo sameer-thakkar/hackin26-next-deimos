@@ -3146,7 +3146,10 @@ export const SuitableSvg = props => {
 	);
 };
 
-export const InstantConfirmationSvg = ({ strokeColor, otherProps }) => (
+export const InstantConfirmationSvg = ({
+	strokeColor = '#666666',
+	otherProps = {},
+}) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='14'

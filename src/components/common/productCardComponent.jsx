@@ -152,7 +152,7 @@ const ProductContent = styled.div`
 	${({ isTopPicks }) =>
 		isTopPicks &&
 		`
-		padding: 0 1.6em;
+		padding: 0 1.2rem;
   	`}
 `;
 
@@ -245,7 +245,7 @@ const Descriptors = styled.div`
 	margin: 0.4em 0 0.1em 0;
 `;
 
-const Descriptor = styled.div`
+export const Descriptor = styled.div`
 	display: grid;
 	grid-template-columns: 1.6em auto;
 	grid-column-gap: 0.4rem;
@@ -494,7 +494,7 @@ class ProductCardComponentElements extends React.Component {
 								{name}
 							</ProductTitle>
 						</Link>
-						<Conditional if={hasDescriptors}>
+						<Conditional if={hasDescriptors && !isTopPicks}>
 							<Descriptors>
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>

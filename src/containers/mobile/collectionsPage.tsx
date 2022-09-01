@@ -26,6 +26,10 @@ import ProductCard from 'Components/common/productCardComponent';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const DescriptiveProductCards = dynamic(
+	() => import('Containers/mobile/descriptiveProductCards'),
+);
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -53,7 +57,6 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import BlogsSection from 'Components/common/blogsSection';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -173,6 +176,12 @@ const SpaceBlock = styled.div`
 	}
 `;
 
+const StyledDivider = styled.div`
+	margin: 0 auto 4.8rem;
+	width: calc(100% - 4.8rem);
+	border-top: 1px solid ${colors.GREY_DS.G6};
+`;
+
 const BreadCrumbContainer = styled.div`
 	margin: 0.8rem 0 0;
 
@@ -217,12 +226,17 @@ const CollectionsPage = ({
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
+	const comparisonTableInfo =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
+	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
-	React.useEffect(() => {
+
+	useEffect(() => {
 		dispatch(changeCity({ cityCode }));
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
+
 	const ampClassName = classNames({
 		'is-amp': isAmp,
 	});
@@ -339,6 +353,41 @@ const CollectionsPage = ({
 						totalItems={totalItems}
 						isMobile
 					/>
+				</ExploreSectionContainer>
+			</Conditional>
+			<Conditional
+				if={
+					picksInfoIds?.length >= 1 &&
+					picksInfoIds?.length <= 3 &&
+					!productIds.length &&
+					!carousalSections.length
+				}
+			>
+				<Conditional
+					if={
+						(carousalSections.length >= 1 &&
+							productIds.length >= 1) ||
+						isLoading
+					}
+				>
+					<StyledDivider />
+				</Conditional>
+				<ExploreSectionContainer>
+					<FeedSectionHeader
+						title={strings.CTP_CFP_HEADOUT_PICKS.title}
+						headingType={'h2'}
+						newDesignSystem
+					/>
+					<SpaceBlock />
+					{picksInfoIds.map(id => (
+						<DescriptiveProductCards
+							id={id}
+							key={id}
+							fullWidthCards
+							lang={lang}
+							comparisonTableInfo={comparisonTableInfo}
+						/>
+					))}
 				</ExploreSectionContainer>
 			</Conditional>
 			<TopAttractionSection
