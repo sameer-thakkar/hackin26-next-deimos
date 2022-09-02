@@ -154,7 +154,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (
 			pricePayable === 0 &&
 			promoCodeDiscount !== 0 &&
-			paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
+			(paymentMethod === PAYMENT_METHOD.GOOGLE_PAY || !paymentMethod)
 		) {
 			this.setState({
 				paymentMethod: PAYMENT_METHOD.CARD,
@@ -360,7 +360,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
-		if (!paymentMethod) {
+		if (!paymentMethod && finalPrice > 0) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			return;
 		}
