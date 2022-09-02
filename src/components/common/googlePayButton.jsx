@@ -8,7 +8,7 @@ import { disablePaymentMethod } from 'Actions/paymentGateway';
 
 const GooglePayButtonWrapper = styled.div`
 	width: 100%;
-	height: 4rem;
+	height: 4.8rem;
 `;
 
 const GPayButton = ({ onClick, lang, disableGpay }) => {

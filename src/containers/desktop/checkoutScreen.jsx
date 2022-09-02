@@ -17,6 +17,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	PAYMENT_METHOD,
+	EXPRESS_CHECKOUT_OPTIONS,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import {
@@ -71,7 +72,7 @@ import {
 	showPromoCodeSection,
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
-import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
+import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
@@ -87,6 +88,7 @@ import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -142,6 +144,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
+		if (!paymentMethod) {
+			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			return;
+		}
 		if (bookingDataValidity.isValid) {
 			if (!user) {
 				identifyGuestUser(booking);
@@ -248,12 +254,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		if (
-			(!paymentMethod && paymentMethodsInfo) ||
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+			paymentMethodsInfo &&
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			EXPRESS_CHECKOUT_OPTIONS.includes(
+				paymentMethodsInfo[0]?.paymentMethod,
+			)
 		) {
 			this.setState({
-				paymentMethod:
-					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
 			});
 		}
 		if (breakup) {
@@ -627,7 +635,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				>
 					{isGiftCreditProduct
 						? strings.GIFT_CREDIT_SECTION.USER_DETAILS.HEADING
-						: strings.PMPCMN_ENTER_DETAILS}
+						: strings.CPUD_ENTER_DETAILS}
 				</Text>
 				<Conditional if={showUserDetailsSubtextElement(productTags)}>
 					<Text
@@ -665,7 +673,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
-		const { forceValidate, paymentMethod } = this.state;
+		const { forceValidate, paymentMethod, showMultiPayments } = this.state;
 		const {
 			pricePayableAsString,
 			pricePayable,
@@ -678,41 +686,63 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<Conditional if={pricePayable > 0}>
-					<Text
-						tailwind='mt-8'
-						typeSetLabel={TYPE_LABELS.HEADING_LARGE}
-						color={colors.GREY['44']}
-						className='block'
-					>
-						<LSpan className='block'>
-							{' '}
-							{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
-						</LSpan>
-					</Text>
 					<Conditional if={paymentMethodsInfo?.length > 1}>
-						<PaymentMethodSelection
-							selectedPaymentMethod={paymentMethod}
-							onChange={paymentMethod => {
-								this.setState({
-									paymentMethod,
-									forceValidate: false,
-								});
-								this.sendPaymentSelectedEvent(
-									paymentMethod,
-									paymentMethodsInfo,
-								);
-							}}
-							paymentMethodsInfo={paymentMethodsInfo}
-							setFieldValue={onSettingCustomPaymentFieldValue}
-							customFieldValues={customPaymentFieldValues}
-							forceValidate={forceValidate}
-							trackPaymentDetailsAdded={
-								this.debouncedTrackPaymentDetailsAdded
-							}
-						/>
-					</Conditional>
-					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
-						{this.renderSecurePaymentInfo()}
+						{showMultiPayments ? (
+							<MultiPaymentMethodSelection
+								selectedPaymentMethod={paymentMethod}
+								onChange={paymentMethod => {
+									this.setState({
+										paymentMethod,
+										forceValidate: false,
+									});
+									this.sendPaymentSelectedEvent(
+										paymentMethod,
+										paymentMethodsInfo,
+									);
+								}}
+								paymentMethodsInfo={paymentMethodsInfo}
+								setFieldValue={onSettingCustomPaymentFieldValue}
+								customFieldValues={customPaymentFieldValues}
+								forceValidate={forceValidate}
+								trackPaymentDetailsAdded={
+									this.debouncedTrackPaymentDetailsAdded
+								}
+								renderCardDetails={this.renderSecurePaymentInfo}
+							/>
+						) : (
+							<div>
+								<PaymentMethodSelection
+									selectedPaymentMethod={paymentMethod}
+									onChange={paymentMethod => {
+										this.setState({
+											paymentMethod,
+											forceValidate: false,
+										});
+										this.sendPaymentSelectedEvent(
+											paymentMethod,
+											paymentMethodsInfo,
+										);
+									}}
+									paymentMethodsInfo={paymentMethodsInfo}
+									setFieldValue={
+										onSettingCustomPaymentFieldValue
+									}
+									customFieldValues={customPaymentFieldValues}
+									forceValidate={forceValidate}
+									trackPaymentDetailsAdded={
+										this.debouncedTrackPaymentDetailsAdded
+									}
+									renderCardDetails={
+										this.renderSecurePaymentInfo
+									}
+								/>
+								<Conditional
+									if={paymentMethod === PAYMENT_METHOD.CARD}
+								>
+									{this.renderSecurePaymentInfo()}
+								</Conditional>
+							</div>
+						)}
 					</Conditional>
 				</Conditional>
 

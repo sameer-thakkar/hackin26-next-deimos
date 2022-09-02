@@ -5,7 +5,11 @@ import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { notify } from '../common/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
-import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
+import {
+	BOOKING_STATUS,
+	PAYMENT_METHOD,
+	EXPRESS_CHECKOUT_OPTIONS,
+} from 'Constants/constants';
 import {
 	getBreakupObject,
 	getCancellationPolicyMap,
@@ -103,12 +107,14 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethodsInfo: prevPaymentMethodsInfo,
 		} = prevProps;
 		if (
-			(!paymentMethod && paymentMethodsInfo) ||
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+			paymentMethodsInfo &&
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			EXPRESS_CHECKOUT_OPTIONS.includes(
+				paymentMethodsInfo[0]?.paymentMethod,
+			)
 		) {
 			this.setState({
-				paymentMethod:
-					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
 			});
 		}
 		const breakup = getBreakupObject(booking);

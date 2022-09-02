@@ -169,137 +169,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		const expiryText = this.getExpiryText();
 		return (
 			<>
-				<Container direction='col' tailwind='mt-5'>
-					<ContainerItem>
-						<FormElement
-							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
-							error={this.cardError}
-							noSubtitle
-						>
-							<Container tailwind='w-full' direction='col'>
-								<Container>
-									<ContainerItem
-										width='1/2'
-										tailwind='relative pr-1.5'
-									>
-										<Input
-											placeholder={
-												CARD_NUMBER_PLACEHOLDER
-											}
-											size='full'
-											id='credit-card-number'
-											handleBlur={this.validateCardNo}
-											handleChange={
-												this.handleCardNumberChange
-											}
-											value={this.getCardNumberText()}
-											maxLength={19}
-											icon={this.icon}
-											tailwind={`fs-block ${
-												this.cardError
-													? 'border-rhapsody focus:border-rhapsody'
-													: ''
-											}`}
-											autoComplete='cc-number'
-											data-clarity-mask='True'
-										/>
-									</ContainerItem>
-									<Conditional
-										if={paymentMethodsInfo?.length <= 1}
-									>
-										<ContainerItem
-											width='1/2'
-											tailwind='pl-1.5 items-center'
-										>
-											<AcceptedPaymentMethods />
-										</ContainerItem>
-									</Conditional>
-								</Container>
-							</Container>
-						</FormElement>
-					</ContainerItem>
-
-					<ContainerItem
-						tailwind={
-							this.cardError ||
-							this.cardExpiryError ||
-							this.cardCVVError
-								? 'mt-4 mb-2.5'
-								: 'mt-4 mb-1'
-						}
-					>
-						<Container
-							size='full'
-							tailwind='w-full 2 mb-2 fs-block'
-							align='end'
-						>
-							<ContainerItem
-								width='1/4'
-								tailwind='relative pr-1.5'
-							>
-								<FormElement
-									size='full'
-									title={strings.DCPPD_CARD_EXPIRY}
-									error={this.cardExpiryError}
-									tailwind='relative-payment-card-component'
-									noSubtitle
-								>
-									<Input
-										placeholder={
-											strings.PMP_CARD_EXPIRY.hint
-										}
-										size='full'
-										label={strings.DCPPD_CARD_EXPIRY}
-										maxLength={5}
-										id='credit-card-expiry'
-										value={expiryText}
-										tailwind={`fs-block ${
-											this.cardExpiryError
-												? 'border-rhapsody'
-												: ''
-										}`}
-										handleChange={this.onExpiryChange}
-										handleBlur={this.validateCardExpiry}
-										autoComplete='cc-exp'
-										data-clarity-mask='True'
-									/>
-								</FormElement>
-							</ContainerItem>
-
-							<ContainerItem
-								width='1/4'
-								tailwind='relative pl-1.5 pr-1.5'
-							>
-								<FormElement
-									size='full'
-									title={strings.PMP_CARD_CVV.title}
-									error={this.cardCVVError}
-									noSubtitle
-								>
-									<Input
-										placeholder=''
-										size='full'
-										id='credit-card-cvv'
-										label={strings.PMP_CARD_CVV.title}
-										handleChange={this.onCVVChange}
-										value={cvv}
-										handleBlur={this.validateCardCVV}
-										maxLength={4}
-										tailwind={`fs-block ${
-											this.cardCVVError
-												? 'border-rhapsody'
-												: ''
-										}`}
-										icon={creditCVV}
-										autoComplete='cc-csc'
-										data-clarity-mask='True'
-									/>
-								</FormElement>
-							</ContainerItem>
-						</Container>
-					</ContainerItem>
-
+				<Container direction='col' tailwind='mt-4'>
 					<ContainerItem
 						tailwind={this.cardHolderError ? 'mb-2.5' : ''}
 					>
@@ -313,7 +183,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 								<Container>
 									<ContainerItem
 										width='1/2'
-										tailwind='relative pr-1.5'
+										tailwind='relative pr-3'
 									>
 										<Input
 											size='full'
@@ -340,6 +210,136 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							</Container>
 						</FormElement>
 					</ContainerItem>
+
+					<Container direction='row' tailwind='mt-5 w-100'>
+						<ContainerItem width='1/2'>
+							<FormElement
+								size='full'
+								title={strings.PMP_CARD_NUMBER.title}
+								error={this.cardError}
+								noSubtitle
+							>
+								<Container tailwind='w-full' direction='col'>
+									<Container>
+										<ContainerItem tailwind='relative mr-3 w-full'>
+											<Input
+												placeholder={
+													CARD_NUMBER_PLACEHOLDER
+												}
+												size='full'
+												id='credit-card-number'
+												handleBlur={this.validateCardNo}
+												handleChange={
+													this.handleCardNumberChange
+												}
+												value={this.getCardNumberText()}
+												maxLength={19}
+												icon={this.icon}
+												tailwind={`fs-block ${
+													this.cardError
+														? 'border-rhapsody focus:border-rhapsody'
+														: ''
+												}`}
+												autoComplete='cc-number'
+												data-clarity-mask='True'
+											/>
+										</ContainerItem>
+										<Conditional
+											if={paymentMethodsInfo?.length <= 1}
+										>
+											<ContainerItem
+												width='1/2'
+												tailwind='pl-1.5 items-center'
+											>
+												<AcceptedPaymentMethods />
+											</ContainerItem>
+										</Conditional>
+									</Container>
+								</Container>
+							</FormElement>
+						</ContainerItem>
+
+						<ContainerItem
+							tailwind={
+								this.cardError ||
+								this.cardExpiryError ||
+								this.cardCVVError
+									? 'mb-2.5'
+									: ''
+							}
+							width='1/2'
+						>
+							<Container
+								size='full'
+								tailwind='w-full 2 fs-block'
+								align='end'
+							>
+								<ContainerItem
+									tailwind='relative pr-1.5'
+									width='1/2'
+								>
+									<FormElement
+										size='full'
+										title={strings.DCPPD_CARD_EXPIRY}
+										error={this.cardExpiryError}
+										tailwind='relative-payment-card-component'
+										noSubtitle
+									>
+										<Input
+											placeholder={
+												strings.PMP_CARD_EXPIRY.hint
+											}
+											size='full'
+											label={strings.DCPPD_CARD_EXPIRY}
+											maxLength={5}
+											id='credit-card-expiry'
+											value={expiryText}
+											tailwind={`fs-block ${
+												this.cardExpiryError
+													? 'border-rhapsody'
+													: ''
+											}`}
+											handleChange={this.onExpiryChange}
+											handleBlur={this.validateCardExpiry}
+											autoComplete='cc-exp'
+											data-clarity-mask='True'
+										/>
+									</FormElement>
+								</ContainerItem>
+
+								<ContainerItem
+									tailwind='relative pl-1.5 pr-1.5'
+									width='1/2'
+								>
+									<FormElement
+										size='full'
+										title={strings.PMP_CARD_CVV.title}
+										error={this.cardCVVError}
+										noSubtitle
+									>
+										<Input
+											placeholder=''
+											size='full'
+											id='credit-card-cvv'
+											label={strings.PMP_CARD_CVV.title}
+											handleChange={this.onCVVChange}
+											value={cvv}
+											handleBlur={this.validateCardCVV}
+											maxLength={4}
+											tailwind={`fs-block ${
+												this.cardCVVError
+													? 'border-rhapsody'
+													: ''
+											}`}
+											icon={creditCVV}
+											autoComplete='cc-csc'
+											data-clarity-mask='True'
+										/>
+									</FormElement>
+								</ContainerItem>
+							</Container>
+						</ContainerItem>
+					</Container>
 
 					<ContainerItem tailwind='mt-4'>
 						<Text

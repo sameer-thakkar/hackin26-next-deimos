@@ -1840,4 +1840,6 @@ export const IT = {
 	PAYPAL: {
 		PAY_WITH: 'Paga con',
 	},
+	SELECT_PAYMENT_METHOD:
+		'Si prega di selezionare un metodo di pagamento prima di procedere.',
 };

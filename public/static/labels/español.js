@@ -1978,4 +1978,5 @@ export const ES = {
 	PAYPAL: {
 		PAY_WITH: 'Pagar con',
 	},
+	SELECT_PAYMENT_METHOD: 'Selecciona un método de pago para proceder.',
 };

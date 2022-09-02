@@ -91,15 +91,12 @@ const PromoCodeText = styled.div`
 		text-decoration: underline;
 		font-size: 15px;
 	}
-	@media (max-width: 768px) {
-		svg {
-			display: none;
-		}
-		.promo-label {
-			margin: 0 !important;
-			p {
-				text-decoration: underline;
-			}
+	svg {
+		display: none;
+	}
+	.promo-label {
+		p {
+			text-decoration: underline;
 		}
 	}
 `;
@@ -345,7 +342,7 @@ class PromoCode extends React.Component {
 	};
 
 	showPromoInputText = () => (
-		<Container tailwind='mt-3' align='center'>
+		<Container tailwind='mt-4 mb-1' align='center'>
 			<PromoCodeText
 				onClick={this.showPromoCode}
 				style={{ cursor: 'pointer', display: 'flex' }}
@@ -353,9 +350,9 @@ class PromoCode extends React.Component {
 				<ContainerItem style={{ marginTop: 3 }}>
 					<PromoSvg className='w-2 h-2 mb-.25' />
 				</ContainerItem>
-				<ContainerItem tailwind='ml-1 promo-label'>
+				<ContainerItem tailwind='promo-label'>
 					<Text
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 						color={colors.GREEN_3}
 						className='block'
 					>
@@ -375,7 +372,7 @@ class PromoCode extends React.Component {
 	};
 
 	showPromoCodeSignInError = () => (
-		<Container tailwind='mt-3' align='center'>
+		<Container tailwind='mt-4 mb-1' align='center'>
 			<PromoCodeText
 				onClick={this.handleSignInButtonClick}
 				style={{
@@ -383,9 +380,9 @@ class PromoCode extends React.Component {
 					display: 'flex',
 				}}
 			>
-				<ContainerItem tailwind='ml-1 promo-label'>
+				<ContainerItem tailwind='promo-label'>
 					<Text
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 						color={colors.GREEN_3}
 						className='block error-msg'
 					>

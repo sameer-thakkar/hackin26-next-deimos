@@ -296,7 +296,8 @@ const BookingDetails = styled.div`
 		top: 5.6rem;
 		background-color: ${colors.WHITE};
 		z-index: 101;
-		padding-bottom: 1.5rem;
+		padding: 1rem 0;
+		border-bottom: ${pageHasScrolled ? `1px solid ${colors.GREY['E2']}` : 'none'};
 	`};
 `;
 
@@ -1527,6 +1528,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 						</BookingSummaryContainer>
 					</Conditional>
 				</div>
+				{priceBreakup && <Separator />}
 				{priceBreakup ? this.renderPriceSummary() : null}
 			</BookingSummaryWrapper>
 		);

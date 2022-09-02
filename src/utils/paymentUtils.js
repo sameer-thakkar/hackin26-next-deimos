@@ -125,13 +125,14 @@ export const confirmPayment = ({ secureId, sessionId, status }) => {
 };
 
 export const getPaymentOptions = paymentMethodsInfo =>
-	paymentMethodsInfo?.map(({ paymentMethod, displayName }) => ({
+	paymentMethodsInfo?.map(({ paymentMethod, displayName, subtext }) => ({
 		value: paymentMethod,
 		label:
 			strings.PAYMENT_METHOD[paymentMethod] ||
 			displayName ||
 			capitalizeFirstLetter(String(paymentMethod).split('_').join(' ')),
 		Icon: PAYMENT_METHOD_ICONS[paymentMethod],
+		subtext,
 	}));
 
 export const getPaymentMethodDisplayName = (paymentMethodsInfo, method) =>

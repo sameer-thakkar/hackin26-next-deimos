@@ -1862,4 +1862,5 @@ export const EN = {
 	PAYPAL: {
 		PAY_WITH: 'Pay with',
 	},
+	SELECT_PAYMENT_METHOD: 'Please select a payment method to proceed.',
 };

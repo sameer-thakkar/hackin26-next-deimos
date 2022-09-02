@@ -22,6 +22,7 @@ import { strings } from 'Constants/strings';
 import {
 	BOOKING_STATUS,
 	PAYMENT_METHOD,
+	EXPRESS_CHECKOUT_OPTIONS,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
@@ -160,12 +161,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			});
 		}
 		if (
-			(!paymentMethod && paymentMethodsInfo) ||
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length
+			paymentMethodsInfo &&
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			EXPRESS_CHECKOUT_OPTIONS.includes(
+				paymentMethodsInfo[0]?.paymentMethod,
+			)
 		) {
 			this.setState({
-				paymentMethod:
-					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
 			});
 		}
 		const breakup = getBreakupObject(booking);
@@ -357,6 +360,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
+		if (!paymentMethod) {
+			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			return;
+		}
 		if (bookingDataValidity.isValid) {
 			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
 				this.makeApplePayBooking({

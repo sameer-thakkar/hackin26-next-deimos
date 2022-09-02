@@ -653,12 +653,12 @@ export const GooglePaySvg = props => (
 		version='1.1'
 		id='G_Pay_Acceptance_Mark'
 		xmlns='http://www.w3.org/2000/svg'
-		xmlnsxlink='http://www.w3.org/1999/xlink'
+		xmlnsXlink='http://www.w3.org/1999/xlink'
 		x='0px'
 		y='0px'
 		viewBox='170.70001220703125 170 752 400'
-		enablebackground='new 0 0 1094 742'
-		xmlspace='preserve'
+		enableBackground='new 0 0 1094 742'
+		xmlSpace='preserve'
 		{...props}
 	>
 		<path

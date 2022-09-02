@@ -55,7 +55,7 @@ const Button = styled.button`
 			line-height: 1.2rem;
 		}
 		.paypal-button.paypal-button-color-gold {
-			min-height: 3.5rem;
+			min-height: 5rem;
 		}
 	}
 	.paypal-button-text.tagline {

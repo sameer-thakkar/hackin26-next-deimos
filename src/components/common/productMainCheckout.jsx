@@ -53,6 +53,7 @@ import {
 	COUNTRY_CODES,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
+	EXPRESS_CHECKOUT_OPTIONS,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	SURVEY,
@@ -62,7 +63,7 @@ import {
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
+import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import {
@@ -89,6 +90,9 @@ import {
 import { notify } from 'Components/common/notify';
 import { getTour } from 'Utils/pricingUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -171,6 +175,7 @@ export class ProductMainCheckout extends React.Component {
 		checkoutStarted: false,
 		paymentMethod: null,
 		showBookButton: true,
+		showMultiPayments: false,
 	};
 
 	componentDidMount() {
@@ -181,7 +186,24 @@ export class ProductMainCheckout extends React.Component {
 			product: { id },
 			location,
 			flowType,
+			cookies,
 		} = this.props;
+		let multiPaymentsVariant = getABTestingVariant(
+			EXPERIMENT_NAMES.MULTI_PAYMENTS,
+			cookies,
+			false,
+		);
+		// Force multi payments ui
+		if (cookies['show-mp-ck'] === 'true') {
+			multiPaymentsVariant = VARIANTS.SHOW_MULTI_PAYMENTS;
+		}
+		if (multiPaymentsVariant === VARIANTS.SHOW_MULTI_PAYMENTS) {
+			this.setState({ showMultiPayments: true });
+		}
+		sendVariableToDataLayer({
+			name: 'Payment UI Shown',
+			value: multiPaymentsVariant,
+		});
 
 		const { paymentMethod } = this.state;
 
@@ -192,10 +214,25 @@ export class ProductMainCheckout extends React.Component {
 			'Flow Type': analyticsFlowType,
 		});
 
-		if (!paymentMethod && paymentMethodsInfo) {
+		if (
+			!paymentMethod &&
+			paymentMethodsInfo &&
+			EXPRESS_CHECKOUT_OPTIONS.includes(
+				paymentMethodsInfo[0]?.paymentMethod,
+			) &&
+			multiPaymentsVariant === VARIANTS.SHOW_MULTI_PAYMENTS
+		) {
+			this.setState({
+				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+			});
+		} else if (
+			!paymentMethod &&
+			multiPaymentsVariant === VARIANTS.SHOW_DROPDOWN_PAYMENTS
+		) {
 			this.setState({
 				paymentMethod:
-					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+					paymentMethodsInfo?.[0]?.paymentMethod ||
+					PAYMENT_METHOD.CARD,
 			});
 		}
 
@@ -519,36 +556,71 @@ export class ProductMainCheckout extends React.Component {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
-		const { forceValidate, paymentMethod, userSubscribed } = this.state;
+		const {
+			forceValidate,
+			paymentMethod,
+			userSubscribed,
+			showMultiPayments,
+		} = this.state;
 		return (
 			<div className='payment-section-wrapper'>
-				<HeadingBlock>
-					<SectionHeading id='payment-details-title'>
-						{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
-					</SectionHeading>
-				</HeadingBlock>
 				<Conditional if={paymentMethodsInfo?.length > 1}>
-					<PaymentMethodSelection
-						selectedPaymentMethod={paymentMethod}
-						onChange={paymentMethod => {
-							this.setState({
-								paymentMethod,
-								forceValidate: false,
-							});
-							this.sendPaymentSelectedEvent(
-								paymentMethod,
-								paymentMethodsInfo,
-							);
-						}}
-						paymentMethodsInfo={paymentMethodsInfo}
-						setFieldValue={onSettingCustomPaymentFieldValue}
-						customFieldValues={customPaymentFieldValues}
-						forceValidate={forceValidate}
-						toggleBookButton={this.toggleBookButton}
-					/>
-				</Conditional>
-				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
-					<BookingPaymentDetails forceValidate={forceValidate} />
+					{showMultiPayments ? (
+						<MultiPaymentMethodSelection
+							selectedPaymentMethod={paymentMethod}
+							onChange={paymentMethod => {
+								this.setState({
+									paymentMethod,
+									forceValidate: false,
+								});
+								this.sendPaymentSelectedEvent(
+									paymentMethod,
+									paymentMethodsInfo,
+								);
+							}}
+							paymentMethodsInfo={paymentMethodsInfo}
+							setFieldValue={onSettingCustomPaymentFieldValue}
+							customFieldValues={customPaymentFieldValues}
+							forceValidate={forceValidate}
+							renderCardDetails={() => (
+								<BookingPaymentDetails
+									forceValidate={forceValidate}
+								/>
+							)}
+						/>
+					) : (
+						<div>
+							<PaymentMethodSelection
+								selectedPaymentMethod={paymentMethod}
+								onChange={paymentMethod => {
+									this.setState({
+										paymentMethod,
+										forceValidate: false,
+									});
+									this.sendPaymentSelectedEvent(
+										paymentMethod,
+										paymentMethodsInfo,
+									);
+								}}
+								paymentMethodsInfo={paymentMethodsInfo}
+								setFieldValue={onSettingCustomPaymentFieldValue}
+								customFieldValues={customPaymentFieldValues}
+								forceValidate={forceValidate}
+								renderCardDetails={() => (
+									<BookingPaymentDetails
+										forceValidate={forceValidate}
+									/>
+								)}
+							/>
+							<Conditional
+								if={paymentMethod === PAYMENT_METHOD.CARD}
+							>
+								<BookingPaymentDetails
+									forceValidate={forceValidate}
+								/>
+							</Conditional>
+						</div>
+					)}
 				</Conditional>
 
 				{this.renderTotalPayableSection()}
