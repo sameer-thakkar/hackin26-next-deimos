@@ -12,11 +12,17 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorByType,
+	getNextAvailableDateInHumanReadableFormat,
 	getProductCardClickUrl,
 	getProductCashback,
 	productCardBoosterOrder,
 } from 'Utils/productUtils';
-import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
+import {
+	getCity,
+	getCurrentLanguageCode,
+	getCurrentPage,
+	getProductCard,
+} from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
@@ -38,6 +44,7 @@ import {
 	PRODUCT_CARD_TYPE,
 	PRODUCT_CARD_TYPES,
 } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -148,6 +155,7 @@ const ProductContent = styled.div`
 		'tour-name tour-name'
 		${({ hasDescriptors }) =>
 			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
+		'next-available-date next-available-date'
 		'tour-price tour-price';
 	${({ isTopPicks }) =>
 		isTopPicks &&
@@ -265,6 +273,16 @@ export const Descriptor = styled.div`
 	}
 `;
 
+const NextAvailableDateContainer = styled.div`
+	margin-top: 0.4rem;
+	grid-area: next-available-date;
+
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+		color: ${colors.BEACH};
+	}
+`;
+
 class ProductCardComponentElements extends React.Component {
 	state = {
 		showLoaderView: false,
@@ -332,6 +350,8 @@ class ProductCardComponentElements extends React.Component {
 			isProductPage,
 			pageType,
 			router,
+			lang,
+			nextAvailableDateExpVariant,
 		} = this.props;
 		const {
 			name,
@@ -361,6 +381,7 @@ class ProductCardComponentElements extends React.Component {
 			listingAvailability?.['nextAvailableDate']?.['availability'];
 		const numPaxAvailabilityOnNextDate =
 			listingAvailability?.['nextAvailableDate']?.['remaining'];
+		const nextAvailableDate = listingAvailability?.nextAvailableDate?.date;
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy?.['cancellable']
 			: false;
@@ -506,6 +527,24 @@ class ProductCardComponentElements extends React.Component {
 								</Conditional>
 							</Descriptors>
 						</Conditional>
+						<Conditional
+							if={
+								fullWidthCards &&
+								nextAvailableDate &&
+								nextAvailableDateExpVariant ===
+									VARIANTS.SHOW_NEXT_AVAILABLE_DATE
+							}
+						>
+							<NextAvailableDateContainer>
+								<LSpan>{`${
+									strings.COLLECTIONS_PAGE.COMPARISON_TABLE
+										.NEXT_AVAILABLE
+								}: ${getNextAvailableDateInHumanReadableFormat({
+									nextAvailableDate,
+									lang,
+								})}`}</LSpan>
+							</NextAvailableDateContainer>
+						</Conditional>
 						<ProductRatingContainer className='product-review-wrapper'>
 							<Conditional
 								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
@@ -574,12 +613,14 @@ const mapStateToProps = (state, ownProps) => {
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
 	const pageType = getCurrentPage(state);
+	const lang = getCurrentLanguageCode(state);
 	return {
 		productCard,
 		city,
 		paramLang,
 		pageType,
 		cardType: PRODUCT_CARD_TYPES.REGULAR,
+		lang,
 	};
 };
 

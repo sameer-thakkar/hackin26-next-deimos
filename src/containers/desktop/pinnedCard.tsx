@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -11,12 +11,15 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorList,
+	getNextAvailableDateInHumanReadableFormat,
 	getProductCardClickUrl,
 	getProductCashback,
 } from 'Utils/productUtils';
 import { getCity, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getMomentLocaleAndHumanReadableDate } from 'Utils/dateUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import withCookies from 'HOC/withCookies';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Components/Containers */
 import Image from 'Components/common/image';
@@ -30,6 +33,7 @@ import L1Booster from 'Components/common/l1Booster';
 import { strings } from 'Constants/strings';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -45,7 +49,7 @@ import {
 	ProductRatingContainer,
 	PriceContainer,
 } from 'Components/common/productCardComponent';
-import { sanitiseURLProtocol } from 'Utils/imageUtils';
+
 const PinnedCardWrapper = styled.div`
 	display: grid;
 	background-color: ${colors.GREY['F8']};
@@ -137,7 +141,7 @@ interface Props {
 }
 
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo, lang } = props;
+	const { productCardInfo, lang, cookies } = props;
 	const {
 		id,
 		name,
@@ -149,6 +153,16 @@ const PinnedCardComponent = (props: Props) => {
 		listingAvailability,
 		cancellationPolicy,
 	} = productCardInfo;
+	const nextAvailableDateExpVariant = useRef(null);
+
+	useEffect(() => {
+		const variant = getABTestingVariant(
+			EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
+			cookies,
+		);
+		nextAvailableDateExpVariant.current = variant;
+	}, []);
+
 	const handleClick = e => {
 		e.stopPropagation();
 		e.preventDefault();
@@ -185,7 +199,7 @@ const PinnedCardComponent = (props: Props) => {
 		listingAvailability?.['nextAvailableDate']?.['availability'];
 	const paxRemainingOnNextDate =
 		listingAvailability?.['nextAvailableDate']?.['remaining'];
-	const nextAvailableDate = null;
+	const nextAvailableDate = listingAvailability?.nextAvailableDate?.date;
 	const hasSellingOutFastBooster =
 		paxAvailabilityOnNextDate === 'LIMITED'
 			? paxRemainingOnNextDate && paxRemainingOnNextDate < 9
@@ -193,6 +207,7 @@ const PinnedCardComponent = (props: Props) => {
 	const hasFreeCancellation = cancellationPolicy
 		? cancellationPolicy?.['cancellable']
 		: false;
+
 	return (
 		<PinnedCardWrapper
 			{...(constructStructuralData && {
@@ -282,21 +297,32 @@ const PinnedCardComponent = (props: Props) => {
 						</LSpan>
 					</Conditional>
 					<Conditional
-						if={hasSellingOutFastBooster && nextAvailableDate}
+						if={
+							hasSellingOutFastBooster &&
+							nextAvailableDate &&
+							nextAvailableDateExpVariant.current ===
+								VARIANTS.SHOW_NEXT_AVAILABLE_DATE
+						}
 					>
 						<LSpan className={'l3-boosters'}>
 							&nbsp;&#9679;&nbsp;
 						</LSpan>
 					</Conditional>
-					<Conditional if={nextAvailableDate}>
+					<Conditional
+						if={
+							nextAvailableDate &&
+							nextAvailableDateExpVariant.current ===
+								VARIANTS.SHOW_NEXT_AVAILABLE_DATE
+						}
+					>
 						<LSpan className={'l3-boosters'}>
 							{`${
 								strings.COLLECTIONS_PAGE.COMPARISON_TABLE
 									.NEXT_AVAILABLE
-							}: ${getMomentLocaleAndHumanReadableDate(
+							}: ${getNextAvailableDateInHumanReadableFormat({
 								nextAvailableDate,
 								lang,
-							)}`}
+							})}`}
 						</LSpan>
 					</Conditional>
 				</ProductBoostersL3>
@@ -346,6 +372,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const PinnedCard = withRouter(connect(mapStateToProps)(PinnedCardComponent));
+const PinnedCard = withCookies(
+	withRouter(connect(mapStateToProps)(PinnedCardComponent)),
+);
 
 export default PinnedCard;

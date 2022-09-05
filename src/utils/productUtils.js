@@ -24,6 +24,7 @@ import {
 	getCancellationDayAndTime,
 	getDurationInHours,
 	getHumanReadableDateTime,
+	getMomentLocaleAndHumanReadableDate,
 	isDateValid,
 	localDateToJsDate,
 } from './dateUtils';
@@ -1309,4 +1310,21 @@ export const getTicketValidityContent = ({ ticketValidity = {} }) => {
 	return `
 	<h2>${strings.VALIDITY.HEADING}</h2>
 	<p>${getTicketValidityString({ ticketValidity })}</p>`;
+};
+
+export const getNextAvailableDateInHumanReadableFormat = ({
+	nextAvailableDate,
+	lang,
+}) => {
+	const today = moment().format('YYYY-MM-DD');
+	const tomorrow = moment().add(1, 'days').format('YYYY-MM-DD');
+
+	switch (true) {
+		case nextAvailableDate === today:
+			return strings.VPDB_TODAY;
+		case nextAvailableDate === tomorrow:
+			return strings.VPDB_TOM;
+		default:
+			return getMomentLocaleAndHumanReadableDate(nextAvailableDate, lang);
+	}
 };

@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
@@ -42,6 +42,8 @@ import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { isBlogSupportedLang } from 'Utils/gen';
+import withCookies from 'HOC/withCookies';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -53,6 +55,7 @@ import {
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -204,9 +207,11 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	onFetchBlogPosts,
+	cookies,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
+	const nextAvailableDateExpVariant = useRef(null);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -255,6 +260,16 @@ const CollectionsPage = ({
 		onFetchBlogPosts({ id });
 	}, [id, onFetchBlogPosts]);
 
+	useEffect(() => {
+		if (pinnedCardsId && pinnedCardsId.length === 1) {
+			const variant = getABTestingVariant(
+				EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
+				cookies,
+			);
+			nextAvailableDateExpVariant.current = variant;
+		}
+	}, []);
+
 	return (
 		<CollectionWrapper className={ampClassName}>
 			<HelmetUtilities {...helmetFunctions} />
@@ -287,6 +302,9 @@ const CollectionsPage = ({
 						fullWidthCards
 						renderImageInServer
 						isMobile
+						nextAvailableDateExpVariant={
+							nextAvailableDateExpVariant.current
+						}
 					/>
 				</PinnedSection>
 			</Conditional>
@@ -425,4 +443,6 @@ const CollectionsPage = ({
 	);
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(CollectionsPage);
+export default withCookies(
+	connect(mapStateToProps, mapDispatchToProps)(CollectionsPage),
+);
