@@ -31,7 +31,7 @@ import L1Booster from 'Components/common/l1Booster';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { COOKIE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
@@ -156,12 +156,16 @@ const PinnedCardComponent = (props: Props) => {
 	const nextAvailableDateExpVariant = useRef(null);
 
 	useEffect(() => {
-		const variant = getABTestingVariant(
-			EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
-			cookies,
-		);
-		nextAvailableDateExpVariant.current = variant;
-	}, []);
+		const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
+
+		if (sandboxId && !nextAvailableDateExpVariant.current) {
+			const variant = getABTestingVariant(
+				EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
+				cookies,
+			);
+			nextAvailableDateExpVariant.current = variant;
+		}
+	}, [cookies]);
 
 	const handleClick = e => {
 		e.stopPropagation();

@@ -52,6 +52,7 @@ import { changeCity } from 'Actions/city';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
+	COOKIE,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -261,14 +262,19 @@ const CollectionsPage = ({
 	}, [id, onFetchBlogPosts]);
 
 	useEffect(() => {
-		if (pinnedCardsId && pinnedCardsId.length === 1) {
+		const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
+		if (
+			pinnedCardsId?.length &&
+			sandboxId &&
+			!nextAvailableDateExpVariant.current
+		) {
 			const variant = getABTestingVariant(
 				EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
 				cookies,
 			);
 			nextAvailableDateExpVariant.current = variant;
 		}
-	}, []);
+	}, [cookies, pinnedCardsId?.length]);
 
 	return (
 		<CollectionWrapper className={ampClassName}>
