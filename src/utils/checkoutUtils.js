@@ -1,7 +1,6 @@
 import { isProductionEnvironment } from './envUtils';
 import { PAYMENT_METHOD } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { notify } from 'Components/common/notify';
 
 const CHECKOUT_LIBRARY_ID = 'cko_script_tag';
 let checkoutLoaded = false;

@@ -19,6 +19,7 @@ import {
 import { EN } from 'Static/labels/english';
 import { formatPrice, getFirstOccurringDate } from './gen';
 import {
+	addDay,
 	format,
 	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
@@ -1310,6 +1311,22 @@ export const getTicketValidityContent = ({ ticketValidity = {} }) => {
 	return `
 	<h2>${strings.VALIDITY.HEADING}</h2>
 	<p>${getTicketValidityString({ ticketValidity })}</p>`;
+};
+
+export const getFormattedValidUntilDate = ({
+	ticketValidity,
+	creationDateTime,
+}) => {
+	const {
+		ticketValidityType: validityType,
+		ticketValidityUntilDate: validUptoDate,
+		ticketValidityUntilDaysFromPurchase,
+	} = ticketValidity;
+	const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
+
+	return validityType === VALIDITY_TYPES.UNTIL_DATE
+		? moment(validUptoDate).format('D MMM, YYYY')
+		: moment(addDay(creationDateTime, validUptoDays)).format('D MMM, YYYY');
 };
 
 export const getNextAvailableDateInHumanReadableFormat = ({

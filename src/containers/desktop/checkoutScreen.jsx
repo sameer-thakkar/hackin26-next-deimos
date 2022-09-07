@@ -38,7 +38,6 @@ import {
 } from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
-	getCancellationPolicyMap,
 	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
@@ -88,6 +87,10 @@ import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	getCancellationPolicyByTourId,
+	getPaxSelectionDataByTourId,
+} from 'Utils/checkoutMetadata';
 import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 
 const ProductBookingWrapper = styled.div`
@@ -388,7 +391,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paxValidation,
 			paxAvailability,
 			tour,
-			paxSelectionGuide,
 		} = this.getProcessedData();
 		const { flowType } = this.props;
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
@@ -440,7 +442,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			bookingEditSectionProps,
 			personSelectionProps,
 			groupSelectionProps,
-			paxSelectionGuide,
 		};
 	}
 
@@ -543,10 +544,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderUserCountSelection = childrenProps => {
-		const { id, productTags, flowType } = this.props;
+		const {
+			id,
+			productTags,
+			flowType,
+			checkoutMetadata,
+			booking: { selectedTourId },
+		} = this.props;
 		const seatsInfoContent = this.renderSeatsInfo();
-		const { paxSelectionGuide } = childrenProps;
-		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
+		const paxSelectionInfo = getPaxSelectionDataByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		return (
 			<Conditional
 				if={
@@ -930,18 +939,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	render() {
-		const { booking, productTags, paymentMethodsInfo, flowType } =
-			this.props;
+		const {
+			booking,
+			productTags,
+			paymentMethodsInfo,
+			flowType,
+			checkoutMetadata,
+		} = this.props;
 		const { selectedTourId } = booking;
 		const breakup = getBreakupObject(booking);
 		if (!breakup) {
 			return <PageLoader />;
 		}
 		const { paymentMethod, userSubscribed } = this.state;
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const cancellationPolicy = cancellationPolicyMap
-			? cancellationPolicyMap?.[selectedTourId]
-			: null;
+		const cancellationPolicy = getCancellationPolicyByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		const childrenProps = this.getChildrenProps();
 		const bookButtonText = getBookButtonText(
 			paymentMethodsInfo,

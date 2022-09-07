@@ -8,11 +8,14 @@ import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
 	DISNEY_SHOWS_PRODUCT_IDS,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	getBooking,
 	getBreakup,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -30,7 +33,6 @@ import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
-	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCouponCashbackAmount,
@@ -45,6 +47,7 @@ import {
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import { fetchSeatmapBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import PromoCode from 'Components/common/promoCode';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import styled from 'styled-components';
@@ -62,12 +65,19 @@ import {
 	SavedMoneySvg,
 	TicketSvg,
 } from 'Assets/svg/checkout';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getCancellationDayAndTime, getDurationInHours } from 'Utils/dateUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import {
+	getCancellationPolicyByTourId,
+	getTicketValidityByTourId,
+} from 'Utils/checkoutMetadata';
+import { getFormattedValidUntilDate } from 'Utils/productUtils';
+import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 
 const BookingSummaryWrapper = styled.div``;
 
@@ -326,9 +336,19 @@ class BookingSummarySeatmapCardElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { booking, pricing, onFetchSeatmapBreakup } = this.props;
+		const {
+			booking,
+			pricing,
+			onFetchSeatmapBreakup,
+			onFetchCheckoutMetadata,
+		} = this.props;
 		const { id } = booking;
 		onFetchSeatmapBreakup({ id, booking, pricing });
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 	}
 
 	componentDidUpdate(prevProps) {
@@ -625,7 +645,15 @@ class BookingSummarySeatmapCardElements extends React.Component {
 	};
 
 	render() {
-		const { product, breakup, booking, pricing, lang } = this.props;
+		const {
+			product,
+			breakup,
+			booking,
+			pricing,
+			lang,
+			checkoutMetadata,
+			experienceTimezone,
+		} = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
 		const { id, name, averageRating, reviewCount, media } = product;
 		const { priceSavedAmount, priceSavedAsString } =
@@ -649,20 +677,24 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			0,
 		);
 		const ticketDescription = this.getTicketDescription();
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const cancellationPolicy =
-			cancellationPolicyMap?.[selectedTourId] ?? {};
-		const { cancellable, cancellableUpTo } = cancellationPolicy ?? {};
+		const cancellationPolicy = getCancellationPolicyByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
+		const { cancellable } = cancellationPolicy;
 		const cancellationPolicyString = getCancellationPolicy({
 			selectedDate,
 			selectedTime,
 			cancellationPolicy,
 		});
-		const durationInHours = getDurationInHours(cancellableUpTo);
-		const cancellationValidity = getCancellationDayAndTime({
-			durationInHours,
-			selectedDate,
-			selectedTime,
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
+		const { ticketValidityType: validityType } = ticketValidity;
+		const validUntilDate = getFormattedValidUntilDate({
+			ticketValidity,
+			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
 		});
 
 		const hasCVRBooster =
@@ -767,11 +799,28 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							</LSpan>
 						</Booster>
 					</Conditional>
-					<Conditional if={cancellable && cancellationValidity}>
+					<Conditional if={cancellable}>
 						<Booster>
 							<GreenCheck />
 							<LSpan className='block'>
 								{cancellationPolicyString}
+							</LSpan>
+						</Booster>
+					</Conditional>
+					<Conditional
+						if={
+							validityType === VALIDITY_TYPES.UNTIL_DATE ||
+							validityType ===
+								VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+						}
+					>
+						<Booster>
+							<TicketClockSvg />
+							<LSpan className='block'>
+								{strings.formatString(
+									strings.VALIDITY.VALID_UNTIL,
+									validUntilDate,
+								)}
 							</LSpan>
 						</Booster>
 					</Conditional>
@@ -810,6 +859,8 @@ const mapStateToProps = (state, ownProps) => {
 		user: getUser(state),
 		host: getHost(state),
 		showCashbackInfo: getDomainConfig(state)?.['showCashbackInfo'],
+		checkoutMetadata: getCheckoutMetadataById({ state, id }),
+		experienceTimezone: getCurrentCityTimeZone(state),
 	};
 };
 
@@ -819,6 +870,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onSetPromoCode(promoCode) {
 		dispatch(setPromoCode({ id: ownProps.router.query.id, promoCode }));
+	},
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		fetchCheckoutMetadata({ id, requestArray });
 	},
 });
 

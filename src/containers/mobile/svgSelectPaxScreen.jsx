@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { fetchBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
@@ -14,6 +15,7 @@ import { getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getBreakup,
+	getCheckoutMetadataById,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -38,7 +40,8 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import { getPaxSelectionGuide } from 'Utils/breakupUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
@@ -121,14 +124,26 @@ class SvgSelectPaxScreen extends React.Component {
 		if (isServer()) {
 			return;
 		}
-		const { id, booking, pricing, params } = this.props;
+		const {
+			id,
+			booking,
+			pricing,
+			params,
+			fetchBreakup,
+			onFetchCheckoutMetadata,
+		} = this.props;
 		const lang = params && params.lang;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			resetBookingFlow({ id, lang, pricing });
 		}
 		this.sendAnalyticsEvent();
-		this.props.fetchBreakup({ id, booking, pricing });
+		fetchBreakup({ id, booking, pricing });
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 	}
 
 	onPaxSelectionClose = () => {
@@ -203,7 +218,7 @@ class SvgSelectPaxScreen extends React.Component {
 			pricing,
 			booking,
 			host,
-			breakup,
+			checkoutMetadata,
 		} = this.props;
 		const { name: headerTitle } = product;
 		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
@@ -226,8 +241,10 @@ class SvgSelectPaxScreen extends React.Component {
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 		});
-		const paxSelectionGuide = getPaxSelectionGuide(breakup);
-		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
+		const paxSelectionInfo = getPaxSelectionDataByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
 
 		return (
@@ -308,6 +325,8 @@ const mapStateToProps = (state, ownProps) => {
 	const host = getHost(state);
 	const breakup = getBreakup(state, id);
 	const { name } = getDomainConfig(state);
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+
 	return {
 		id,
 		params,
@@ -328,6 +347,7 @@ const mapStateToProps = (state, ownProps) => {
 		host,
 		breakup,
 		mbName: name,
+		checkoutMetadata,
 	};
 };
 
@@ -342,6 +362,9 @@ const mapDispatchToProps = dispatch => ({
 	},
 	fetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing, applyingPromo: false }));
+	},
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
 });
 

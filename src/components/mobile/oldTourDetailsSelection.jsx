@@ -122,7 +122,7 @@ const TourDetailsSelection = ({
 	jumpToStep,
 	currentSubstep,
 	jumpToSubstep,
-	paxSelectionGuide,
+	paxSelectionInfo,
 }) => {
 	const activeTab = React.useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
@@ -280,8 +280,6 @@ const TourDetailsSelection = ({
 			}
 		}
 	};
-
-	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
 
 	return (
 		<TourDetailsWrapper ref={activeTab}>

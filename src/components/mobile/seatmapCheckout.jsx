@@ -12,7 +12,6 @@ import {
 } from 'Constants/constants';
 import {
 	getBreakupObject,
-	getCancellationPolicyMap,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
@@ -34,6 +33,8 @@ import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import { getCancellationPolicyByTourId } from 'Utils/checkoutMetadata';
 import PayPalButton from 'Components/common/payPalButton';
 
 const ButtonContainer = styled.div`
@@ -81,9 +82,19 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { booking, pricing, onFetchSeatmapBreakup } = this.props;
+		const {
+			booking,
+			pricing,
+			onFetchSeatmapBreakup,
+			onFetchCheckoutMetadata,
+		} = this.props;
 		const { id } = booking;
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
 		onFetchSeatmapBreakup({ id, booking, pricing });
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		window.addEventListener('resize', this.handleResize);
 	}
 
@@ -351,7 +362,13 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	render() {
 		const { isKeyBoardOpen, paymentMethod } = this.state;
-		const { lang, booking, host, onPromoCodeInputChange } = this.props;
+		const {
+			lang,
+			booking,
+			host,
+			onPromoCodeInputChange,
+			checkoutMetadata,
+		} = this.props;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
@@ -360,10 +377,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
-		const breakup = getBreakupObject(booking);
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const cancellationPolicy =
-			cancellationPolicyMap?.[selectedTourId] ?? {};
+		const cancellationPolicy = getCancellationPolicyByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 
 		return (
 			<div

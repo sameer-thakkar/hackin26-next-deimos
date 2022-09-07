@@ -10,7 +10,6 @@ import {
 	getItineraryProductId,
 	getPriceFetchingStatus,
 	getPricing,
-	getProduct,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { confirmAlternateSlot, fetchItineraryDetails } from 'Thunks/itinerary';
@@ -25,7 +24,6 @@ import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import ValidityStrip from 'Components/common/validityStrip';
 import DateList from 'Components/common/dateListWrapper';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import TimeListWrapper from 'Containers/common/tourTimeList';
@@ -41,7 +39,6 @@ import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { getTourSelectionState } from 'Utils/bookingUtils';
-import { getTicketValidityString } from 'Utils/productUtils';
 
 const PageWrapper = styled.div`
 	display: grid;
@@ -131,7 +128,6 @@ const NextButton = styled.button`
 
 const ChooseAlternativePage = ({
 	id,
-	product,
 	booking,
 	pricing,
 	inventoryData,
@@ -326,8 +322,6 @@ const ChooseAlternativePage = ({
 
 	const renderNonComboPage = () => {
 		const { selectedTourId: tourId } = booking;
-		const { ticketValidity } = product;
-		const validityString = getTicketValidityString({ ticketValidity });
 		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 		const isSingleTime = doesTourHaveSingleTimeSlot(
 			inventoryMapByTourDate,
@@ -347,12 +341,6 @@ const ChooseAlternativePage = ({
 							? strings.VP_TITLE_DATE
 							: strings.VP_TITLE_SELECT_DATE}
 					</TextBlock>
-					<Conditional if={validityString}>
-						<ValidityStrip
-							validity={validityString}
-							isSelectScreen
-						/>
-					</Conditional>
 					<DateList
 						inventoryData={inventoryData}
 						id={id}
@@ -410,7 +398,6 @@ export const mapStateToProps = (state, ownProps) => {
 		params: query,
 		location: getLocationObjectFromRouter(query, pathname, asPath),
 		booking: getBooking(state, id),
-		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		inventoryData: getCalendarInventories(state, id),
 		isPriceFetchInProgress: getPriceFetchingStatus(state, id),

@@ -623,3 +623,7 @@ export const getBlogsBySubCategoryId = ({ state, subCategoryId, city }) => {
 export const getBlogsByCollectionId = ({ state, collectionId }) => {
 	return state?.blogPostsStore?.byCollectionId[collectionId] ?? [];
 };
+
+export const getCheckoutMetadataById = ({ state, id }) => {
+	return state?.checkoutMetadataStore?.byId?.[id] ?? {};
+};

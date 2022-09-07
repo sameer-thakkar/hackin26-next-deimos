@@ -10,6 +10,8 @@ import 'Utils/envUtils';
 import {
 	getBooking,
 	getBreakup,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -44,7 +46,6 @@ import {
 	getBookingPriceBreakupByPaxType,
 	getBookingPriceBreakupList,
 	getBreakupObject,
-	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCouponCashbackAmount,
@@ -70,6 +71,7 @@ import {
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -90,13 +92,15 @@ import {
 	showPromoCodeSection,
 	showTourInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
+import {
+	getFormattedValidUntilDate,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+} from 'Utils/productUtils';
 import { isNormalUser } from 'Utils/userUtils';
 import {
 	formatTime,
-	getCancellationDayAndTime,
+	getCurrentDateInTimezone,
 	getDayName,
-	getDurationInHours,
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
 import {
@@ -116,8 +120,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
+import {
+	getCancellationPolicyByTourId,
+	getTicketValidityByTourId,
+} from 'Utils/checkoutMetadata';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -1354,6 +1363,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 			priceSavedAmount,
 			priceSavedAsString,
 			isStickyVariant,
+			checkoutMetadata,
+			experienceTimezone,
 		} = this.props;
 		const isLimitedSeats = false;
 		const priceBreakup = getPriceBreakup(breakup);
@@ -1363,10 +1374,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId, instantCheckout } =
 			booking;
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const cancellationPolicy = cancellationPolicyMap
-			? cancellationPolicyMap?.[selectedTourId]
-			: null;
+		const cancellationPolicy = getCancellationPolicyByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		const getTourInformation = inventoryMapByDateTime?.[selectedDate]?.[
 			selectedTime
 		]
@@ -1386,14 +1397,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			selectedTime,
 			cancellationPolicy,
 		});
-		const { cancellable, cancellableUpTo } = cancellationPolicy ?? {};
-		const durationInHours = getDurationInHours(cancellableUpTo);
-		const cancellationValidity = getCancellationDayAndTime({
-			durationInHours,
-			selectedDate,
-			selectedTime,
+		const { cancellable } = cancellationPolicy ?? {};
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
 		});
-
+		const { ticketValidityType: validityType } = ticketValidity;
+		const validUntilDate = getFormattedValidUntilDate({
+			ticketValidity,
+			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
+		});
 		const extraChargesList = getExtraChargesList(breakup);
 
 		const hasCVRBooster =
@@ -1486,13 +1499,29 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Conditional
-								if={cancellable && cancellationValidity}
-							>
+							<Conditional if={cancellable}>
 								<Booster>
 									<GreenCheck />
 									<LSpan className='block'>
 										{cancellationPolicyString}
+									</LSpan>
+								</Booster>
+							</Conditional>
+							<Conditional
+								if={
+									validityType ===
+										VALIDITY_TYPES.UNTIL_DATE ||
+									validityType ===
+										VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+								}
+							>
+								<Booster>
+									<TicketClockSvg />
+									<LSpan className='block'>
+										{strings.formatString(
+											strings.VALIDITY.VALID_UNTIL,
+											validUntilDate,
+										)}
 									</LSpan>
 								</Booster>
 							</Conditional>
@@ -1552,6 +1581,9 @@ const mapStateToProps = (state, ownProps) => {
 	const productTags = getProductTags(state, id, booking);
 	const showCashbackInfo = getDomainConfig(state)?.['showCashbackInfo'];
 	const flowType = getFlowType(pricing);
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+	const experienceTimezone = getCurrentCityTimeZone(state);
+
 	return {
 		id,
 		product,
@@ -1569,6 +1601,8 @@ const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceProduct,
 		flowType,
 		lang,
+		checkoutMetadata,
+		experienceTimezone,
 	};
 };
 

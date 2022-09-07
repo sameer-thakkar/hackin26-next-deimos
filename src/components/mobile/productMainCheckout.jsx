@@ -42,6 +42,7 @@ import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
@@ -110,12 +111,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			cookies,
 			user,
 			onFetchBreakup,
+			onFetchCheckoutMetadata,
 			fetchUserDetails,
 			product,
 		} = this.props;
 		const { id } = booking;
 
 		onFetchBreakup({ id, booking, pricing });
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		if (!user) {
 			fetchUserDetails({ cookies });
 		}

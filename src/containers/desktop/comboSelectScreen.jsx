@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Router, { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
@@ -7,6 +7,7 @@ import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import {
 	getBooking,
+	getCheckoutMetadataById,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -46,7 +47,6 @@ import colors from 'Static/typography/colors';
 import {
 	getBreakupObject,
 	getCurrency,
-	getPaxSelectionGuideMap,
 	getPricePayable,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
@@ -54,6 +54,9 @@ import fonts from 'Static/typography/fonts';
 import Conditional from 'Components/common/conditional';
 import { EN } from 'Static/labels/english';
 import { getBookPageInstructions } from 'Utils/productUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -100,6 +103,8 @@ const ComboSelectScreen = ({
 	booking,
 	router,
 	domainConfig,
+	checkoutMetadata,
+	onFetchCheckoutMetadata,
 }) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const { couponCode } = router.query;
@@ -109,11 +114,19 @@ const ComboSelectScreen = ({
 		setShowPromoBanner(false);
 	};
 
-	React.useEffect(() => {
+	useEffect(() => {
+		const checkoutMetadatRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadatRequestObject });
+	}, [booking, onFetchCheckoutMetadata, pricing]);
+
+	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product || !booking) return;
 
 		setPageLoaded(true);
@@ -125,7 +138,7 @@ const ComboSelectScreen = ({
 			});
 	}, [pricing, product, booking, pageLoadTracked]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !product) return;
 
 		const { listingPrice } = product;
@@ -162,14 +175,12 @@ const ComboSelectScreen = ({
 		return <PageLoader />;
 
 	const breakup = getBreakupObject(booking);
-	let totalPayable,
-		paxSelectionGuideMap = {};
+	let totalPayable;
 	if (breakup) {
 		totalPayable = formatPrice(
 			getPricePayable(breakup),
 			getCurrency(breakup),
 		);
-		paxSelectionGuideMap = getPaxSelectionGuideMap(breakup);
 	}
 	const hasInvalidSelections = () => {
 		return tourIds.some(tourId => {
@@ -247,7 +258,10 @@ const ComboSelectScreen = ({
 			pricing={pricing}
 			index={index}
 			booking={booking}
-			paxSelectionGuide={paxSelectionGuideMap[tourId]}
+			paxSelectionInfo={getPaxSelectionDataByTourId({
+				checkoutMetadata,
+				tourId,
+			})}
 		/>
 	));
 
@@ -311,14 +325,27 @@ ComboSelectScreen.propTypes = {
 	host: PropTypes.string.isRequired,
 };
 
-const mapStateToProps = (state, ownProps) => ({
-	pricing: getPricing(state, ownProps.router.query.id),
-	product: getProduct(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-	host: getHost(state),
-	domainConfig: getDomainConfig(state),
-});
+const mapDispatchToProps = {
+	onFetchCheckoutMetadata: fetchCheckoutMetadata,
+};
 
-const ComboSelectPage = withRouter(connect(mapStateToProps)(ComboSelectScreen));
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.router.query;
+	return {
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		host: getHost(state),
+		domainConfig: getDomainConfig(state),
+		checkoutMetadata: getCheckoutMetadataById({
+			state,
+			id,
+		}),
+	};
+};
+
+const ComboSelectPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(ComboSelectScreen),
+);
 
 export default ComboSelectPage;

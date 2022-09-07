@@ -235,25 +235,3 @@ export const getHeadoutDiscountPercentage = booking => {
 		  )
 		: 0;
 };
-
-export const getPaxSelectionGuide = breakup => {
-	if (!breakup) return null;
-	return breakup?.breakupMetaData?.paxSelectionGuide;
-};
-
-export const getPaxSelectionGuideMap = breakup => {
-	if (!breakup) return null;
-	const paxSelectionGuide = getPaxSelectionGuide(breakup);
-	const paxSelectionMap = {};
-	if (paxSelectionGuide) {
-		paxSelectionGuide.forEach(
-			metadata => (paxSelectionMap[metadata.tourId] = metadata),
-		);
-	}
-	return paxSelectionMap;
-};
-
-export const getCancellationPolicyMap = breakup => {
-	if (!breakup) return null;
-	return breakup?.breakupMetaData?.cancellationPolicy;
-};

@@ -1,9 +1,11 @@
 import {
 	BOOKING_FLOW_TYPE,
 	CHECKOUT_SECTIONS,
+	FLEXIBLE_START_TIME,
 	INFORMATION_BANNER_TYPE,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
+import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { ifIntersectionBetweenArraysExists } from './gen';
 import {
 	isDiscountedFuturesProduct as isDiscountedFuturesProductfromProductUtils,
@@ -64,15 +66,12 @@ const EXCLUDED_PRODUCT_TAGS = {
 	],
 };
 export const getCheckoutInfoBannerType = ({ productTags }) => {
-	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
-		productTags,
-	);
-	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
-		productTags,
-	);
-	const isDiscountedFuturesProduct = isDiscountedFuturesProductfromProductUtils(
-		productTags,
-	);
+	const isSelfCreditProduct =
+		isSelfCreditProductfromProductUtils(productTags);
+	const isGiftCreditProduct =
+		isGiftCreditProductfromProductUtils(productTags);
+	const isDiscountedFuturesProduct =
+		isDiscountedFuturesProductfromProductUtils(productTags);
 
 	let type = INFORMATION_BANNER_TYPE.CANCELLATION_INFO;
 	if (isSelfCreditProduct) {
@@ -182,3 +181,57 @@ export const showCashbackOnBookingSummary = productTags =>
 			CHECKOUT_SECTIONS.BOOKING_SUMMARY_CARD.CASHBACK_SECTION,
 		),
 	);
+
+export const getTourTimeFromInventory = ({
+	pricing,
+	tourId,
+	selectedTourDate,
+	selectedTourTime,
+}) => {
+	return selectedTourTime === FLEXIBLE_START_TIME
+		? pricing?.inventoryMapByTourDate?.[tourId]?.[selectedTourDate]?.[0]
+				?.startTime
+		: selectedTourTime;
+};
+
+export const getCheckoutMetadataRequestObject = ({ booking, pricing }) => {
+	const {
+		id,
+		selectedTourId,
+		selectedVariantId,
+		selectedTime,
+		selectedDate,
+	} = booking;
+	const comboSelections = booking?.comboSelections ?? {};
+	const requestArray = [];
+
+	if (isComboVariant(pricing, selectedVariantId)) {
+		Object.keys(comboSelections).forEach(tourId => {
+			const { selectedTourDate, selectedTourTime } =
+				comboSelections?.[tourId] ?? {};
+			requestArray.push({
+				tourId: Number(tourId),
+				date: selectedTourDate,
+				time: getTourTimeFromInventory({
+					pricing,
+					tourId,
+					selectedTourDate,
+					selectedTourTime,
+				}),
+			});
+		});
+	} else {
+		requestArray.push({
+			tourId: Number(selectedTourId),
+			date: selectedDate,
+			time: getTourTimeFromInventory({
+				pricing,
+				tourId: selectedTourId,
+				selectedTourDate: selectedDate,
+				selectedTourTime: selectedTime,
+			}),
+		});
+	}
+
+	return { id, requestArray };
+};

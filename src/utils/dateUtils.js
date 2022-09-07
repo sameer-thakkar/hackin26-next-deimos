@@ -287,3 +287,6 @@ export const formatTimeToTwentyFourHoursFormat = time =>
 	moment(time, 'h:mm A').format('HH:mm');
 
 export const isDateValid = date => moment(date).isValid();
+
+export const getCurrentDateInTimezone = targetTimezone =>
+	moment().tz(targetTimezone);

@@ -41,14 +41,9 @@ import {
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import Conditional from 'Components/common/conditional';
-import ValidityStrip from 'Components/common/validityStrip';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import {
-	getBookPageInstructions,
-	getTicketValidityString,
-} from 'Utils/productUtils';
-import colors from 'Static/typography/colors';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TourWrapperSection from 'Containers/common/tourWrapper';
@@ -76,12 +71,6 @@ const Section = styled.div`
 	& > p {
 		margin-left: 2.4rem;
 	}
-`;
-
-const ValidityContainer = styled.div`
-	padding-top: 1rem;
-	padding-bottom: 1.2rem;
-	border-bottom: 0.1em solid ${colors.GREY['EC']};
 `;
 
 const SingleTourTimeList = styled.div`
@@ -314,8 +303,6 @@ class SelectScreen extends React.Component {
 			this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
-		const { ticketValidity } = product;
-		const validityString = getTicketValidityString({ ticketValidity });
 		const { inventory, inventoryStructure } = pricing;
 		const isSingleDateProduct =
 			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
@@ -363,14 +350,6 @@ class SelectScreen extends React.Component {
 						<SingleDateBlock id={id} />
 					)}
 				</Section>
-				<Conditional if={validityString}>
-					<ValidityContainer className='p-lr-20'>
-						<ValidityStrip
-							validity={validityString}
-							isSelectScreen
-						/>
-					</ValidityContainer>
-				</Conditional>
 				<Section>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock

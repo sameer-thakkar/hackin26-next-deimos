@@ -4,7 +4,13 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
-import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCheckoutMetadataById,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import {
 	getTourSelectionState,
@@ -15,11 +21,10 @@ import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import { removePageQuery } from 'Utils/urlUtils';
-import { fetchDummyBreakup } from 'Thunks/breakup';
-import { getPaxSelectionGuideMap } from 'Utils/breakupUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
 	COMBO_SUBSTEP,
+	FLEXIBLE_START_TIME,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -27,6 +32,9 @@ import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { trackPageLoaded } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getTourTimeFromInventory } from 'Utils/checkoutScreenUtils';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -46,6 +54,8 @@ const ComboSelectScreen = ({
 	booking,
 	startingStep,
 	startingSubstep,
+	onFetchCheckoutMetadata,
+	checkoutMetadata,
 }) => {
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
@@ -54,7 +64,6 @@ const ComboSelectScreen = ({
 	);
 	const { couponCode } = Router.query;
 	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
-	const [dummyBreakUpData, setDummyBreakUpData] = React.useState(null);
 
 	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
@@ -90,24 +99,37 @@ const ComboSelectScreen = ({
 		});
 	}, [pricing, product]);
 
-	const getDummyBreakupData = async () => {
-		const metadata = await fetchDummyBreakup({
-			id,
-			booking,
-			pricing,
-		});
-		setDummyBreakUpData(metadata);
-	};
-
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
 	};
 
 	useEffect(() => {
-		if (!dummyBreakUpData) {
-			getDummyBreakupData();
-		}
-	}, [booking, dummyBreakUpData]);
+		/* Dummy logic because we don't have the complete booking
+		object at this step */
+		const checkoutMetadataRequestArray = [];
+		const { tourIds = [] } = pricing;
+		tourIds.forEach(tourId => {
+			const firstDate = Object.keys({
+				...pricing.inventoryMapByTourDate[tourId],
+			})?.[0];
+			const startTime = getTourTimeFromInventory({
+				pricing,
+				tourId,
+				selectedTourDate: firstDate,
+				selectedTourTime: FLEXIBLE_START_TIME,
+			});
+			const tourSelections = {
+				tourId: Number(tourId),
+				date: firstDate,
+				time: startTime,
+			};
+			checkoutMetadataRequestArray.push(tourSelections);
+		});
+		onFetchCheckoutMetadata({
+			id,
+			requestArray: checkoutMetadataRequestArray,
+		});
+	}, [pricing]);
 
 	if (!pricing || !product || !booking) {
 		return <PageLoader />;
@@ -123,11 +145,6 @@ const ComboSelectScreen = ({
 	const tourId = tourIds?.[currentStep - 1];
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
-	let paxSelectionGuideMap = {};
-
-	if (dummyBreakUpData) {
-		paxSelectionGuideMap = getPaxSelectionGuideMap(dummyBreakUpData);
-	}
 
 	return (
 		<ComboSelectScreenWrapper>
@@ -164,7 +181,10 @@ const ComboSelectScreen = ({
 					jumpToStep={jumpToStep}
 					currentSubstep={currentSubstep}
 					jumpToSubstep={jumpToSubstep}
-					paxSelectionGuide={paxSelectionGuideMap[tourId]}
+					paxSelectionInfo={getPaxSelectionDataByTourId({
+						checkoutMetadata,
+						tourId,
+					})}
 				/>
 			</TourSelections>
 		</ComboSelectScreenWrapper>
@@ -181,13 +201,24 @@ ComboSelectScreen.propTypes = {
 	startingSubstep: PropTypes.string,
 };
 
-const mapStateToProps = (state, ownProps) => ({
-	pricing: getPricing(state, ownProps.router.query.id),
-	product: getProduct(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-	host: getHost(state),
-});
+const mapDispatchToProps = {
+	onFetchCheckoutMetadata: fetchCheckoutMetadata,
+};
 
-const ComboSelectPage = withRouter(connect(mapStateToProps)(ComboSelectScreen));
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.router.query;
+
+	return {
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		host: getHost(state),
+		checkoutMetadata: getCheckoutMetadataById({ state, id }),
+	};
+};
+
+const ComboSelectPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(ComboSelectScreen),
+);
 
 export default ComboSelectPage;

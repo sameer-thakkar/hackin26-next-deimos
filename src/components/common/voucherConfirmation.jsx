@@ -19,7 +19,10 @@ import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 import Image from 'Components/common/image';
-import { getAddressAsString } from 'Utils/productUtils';
+import {
+	getAddressAsString,
+	getFormattedValidUntilDate,
+} from 'Utils/productUtils';
 import { isComboVariant, isSeatmap } from 'Utils/bookingFlowUtils';
 import {
 	getPeopleDescription,
@@ -38,7 +41,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 import PlatformUtils from 'Utils/platformUtils';
-import { addDay, formatTime, getDayName } from 'Utils/dateUtils';
+import { formatTime, getDayName } from 'Utils/dateUtils';
 import {
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
@@ -47,7 +50,6 @@ import {
 import { handleViewTickets } from 'Utils/confirmationScreen';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { trackEvent } from 'Utils/analytics';
-import { format } from 'Utils/dateUtils';
 
 const DesktopVoucherWrapper = styled.div`
 	.voucher-wrapper {
@@ -384,7 +386,6 @@ const VoucherConfirmation = ({
 		selectedVariantId,
 		comboSelections,
 		itineraryDetails,
-		selectedDate,
 	} = booking;
 	const { instantCheckout: instantCheckoutParam } = params;
 	const {
@@ -393,6 +394,8 @@ const VoucherConfirmation = ({
 		pricePayableClientCurrencyAmount,
 		pricePayableClientCurrencyCode,
 	} = bookingResponse;
+	const { bookings } = itineraryDetails ?? bookingResponse;
+	const { creationDateTime } = bookings?.[0] ?? {};
 	const isCombo =
 		isComboVariant(pricing, selectedVariantId) ||
 		comboSelections?.length > 1;
@@ -426,18 +429,14 @@ const VoucherConfirmation = ({
 		: currenciesMap?.[pricePayableClientCurrencyCode] || {};
 	const imageUrl = getImgixImageUrl(productImages?.[0]?.url);
 
-	const getValidityDetails = ({ ticketValidity, selectedDate }) => {
-		const {
-			ticketValidityType: validityType,
-			ticketValidityUntilDate: validUptoDate,
-			ticketValidityUntilDaysFromPurchase,
-		} = ticketValidity;
-		const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
+	const getValidityDetails = ({ ticketValidity }) => {
+		const { ticketValidityType: validityType } = ticketValidity;
 
 		if (
 			!(
 				validityType === VALIDITY_TYPES.UNTIL_DATE ||
-				validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+				(validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE &&
+					creationDateTime)
 			)
 		)
 			return null;
@@ -448,11 +447,10 @@ const VoucherConfirmation = ({
 				<span className='description'>
 					{strings.formatString(
 						strings.VALIDITY.VALID_UNTIL,
-						validityType === VALIDITY_TYPES.UNTIL_DATE
-							? moment(validUptoDate).format('D MMM, YYYY')
-							: moment(
-									addDay(selectedDate, validUptoDays),
-							  ).format('D MMM, YYYY'),
+						getFormattedValidUntilDate({
+							ticketValidity,
+							creationDateTime,
+						}),
 					)}
 				</span>
 			</div>
@@ -534,7 +532,6 @@ const VoucherConfirmation = ({
 					</TourPax>
 					{getValidityDetails({
 						ticketValidity,
-						selectedDate: selectedTourDate,
 					})}
 					<Conditional if={ticketUrl}>
 						<TicketButton
@@ -635,7 +632,6 @@ const VoucherConfirmation = ({
 						</Conditional>
 						{getValidityDetails({
 							ticketValidity,
-							selectedDate,
 						})}
 						<Conditional if={ticketDesc}>
 							{isSeatmapProduct ? (

@@ -27,6 +27,7 @@ import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import {
 	getBooking,
 	getCardCheckFlag,
+	getCheckoutMetadataById,
 	getCitiesMap,
 	getCurrentCity,
 	getCurrentCurrency,
@@ -78,6 +79,7 @@ import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { fetchPricingForRange } from 'Thunks/pricing';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {
@@ -261,6 +263,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 			}),
 		);
 	},
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		dispatch(fetchCheckoutMetadata({ id, requestArray }));
+	},
 });
 
 export const mapStateToProps = (state, ownProps) => {
@@ -332,8 +337,9 @@ export const mapStateToProps = (state, ownProps) => {
 	const isDigitalExperienceProduct =
 		isDigitalExperienceProductfromProductUtils(product);
 	const domainConfig = getDomainConfig(state);
-
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+
 	return {
 		id,
 		lang,
@@ -377,6 +383,7 @@ export const mapStateToProps = (state, ownProps) => {
 		geolocationCurrency,
 		domainConfig,
 		isPriceFetchInProgress,
+		checkoutMetadata,
 	};
 };
 

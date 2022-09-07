@@ -27,7 +27,6 @@ import {
 	getBillablePrice,
 	getBookingPriceBreakupByPaxType,
 	getBreakupObject,
-	getCancellationPolicyMap,
 	getCashbackAmount,
 	getConversionString,
 	getCurrency,
@@ -40,7 +39,10 @@ import {
 	getPriceSaved,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { getAddressAsString } from 'Utils/productUtils';
+import {
+	getAddressAsString,
+	getFormattedValidUntilDate,
+} from 'Utils/productUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import Conditional from 'Components/common/conditional';
@@ -59,6 +61,7 @@ import {
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import {
@@ -83,13 +86,13 @@ import {
 	TicketSvg,
 	TickSvg,
 } from 'Assets/svg/desktop/checkoutPage';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import {
 	formatTime,
-	getCancellationDayAndTime,
+	getCurrentDateInTimezone,
 	getDayName,
-	getDurationInHours,
 } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -98,6 +101,8 @@ import {
 	getBooking,
 	getBreakup,
 	getBreakupFetchingStatus,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -111,6 +116,10 @@ import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
+import {
+	getCancellationPolicyByTourId,
+	getTicketValidityByTourId,
+} from 'Utils/checkoutMetadata';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -708,20 +717,15 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderCancellationInfo = () => {
-		const { booking, breakup } = this.props;
-		const { selectedTourId, selectedDate, selectedTime } = booking ?? {};
-		const cancellationPolicyMap = getCancellationPolicyMap(breakup);
-		const { cancellable, cancellableUpTo } =
-			cancellationPolicyMap?.[selectedTourId] ?? {};
-		const durationInHours = getDurationInHours(cancellableUpTo);
-		const cancellationValidity = getCancellationDayAndTime({
-			durationInHours,
-			selectedDate,
-			selectedTime,
+		const { booking, checkoutMetadata } = this.props;
+		const { selectedTourId } = booking ?? {};
+		const { cancellable } = getCancellationPolicyByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
 		});
 
 		return (
-			<Conditional if={cancellable && cancellationValidity}>
+			<Conditional if={cancellable}>
 				<StyledContainer className='align-items-center'>
 					<StyledContainerItem>
 						<TickSvg className='w-2 h-2' />
@@ -874,7 +878,52 @@ class BookingCardCheckout extends React.Component {
 		);
 	};
 
+	getValidityDetails = ({ ticketValidity }) => {
+		const { experienceTimeZone } = this.props;
+		const { ticketValidityType: validityType } = ticketValidity;
+
+		return (
+			<Conditional
+				if={
+					validityType === VALIDITY_TYPES.UNTIL_DATE ||
+					validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+				}
+			>
+				<StyledContainer className='align-items-center'>
+					<StyledContainerItem>
+						<TicketClockSvg />
+					</StyledContainerItem>
+					<StyledContainerItem marginLeft={1}>
+						<Text
+							color={colors.GREY['44']}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+							className='block'
+						>
+							{strings.formatString(
+								strings.VALIDITY.VALID_UNTIL,
+								getFormattedValidUntilDate({
+									ticketValidity,
+									creationDateTime:
+										getCurrentDateInTimezone(
+											experienceTimeZone,
+										),
+								}),
+							)}
+						</Text>
+					</StyledContainerItem>
+				</StyledContainer>
+			</Conditional>
+		);
+	};
+
 	renderSidebarBoosterInfo = () => {
+		const { checkoutMetadata, booking } = this.props;
+		const { selectedTourId } = booking;
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
+		const { ticketValidityType: validityType } = ticketValidity;
 		const { reviewCount, hasFreeCancellation } = this.getBookingCardInfo();
 		const noFeesBooster = this.renderNoFeesBooster();
 		return (
@@ -882,13 +931,17 @@ class BookingCardCheckout extends React.Component {
 				if={
 					(reviewCount > 20 ||
 						hasFreeCancellation ||
-						noFeesBooster) &&
+						noFeesBooster ||
+						validityType === VALIDITY_TYPES.UNTIL_DATE ||
+						validityType ===
+							VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE) &&
 					showBoosterOnBookingSummary(this.props.productTags)
 				}
 			>
 				<CVRBoosterContainer>
 					{this.renderRatingInfo()}
 					{this.renderCancellationInfo()}
+					{this.getValidityDetails({ ticketValidity })}
 					{noFeesBooster}
 				</CVRBoosterContainer>
 				<Separator className='mt-2.5' />
@@ -1611,6 +1664,8 @@ const mapStateToProps = (state, ownProps) => {
 	const fetchingStatus = getBreakupFetchingStatus(state, id);
 	const host = getHost(state);
 	const showCashbackInfo = getDomainConfig(state)?.['showCashbackInfo'];
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+	const experienceTimeZone = getCurrentCityTimeZone(state);
 
 	return {
 		id,
@@ -1625,6 +1680,8 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		host,
 		showCashbackInfo,
+		checkoutMetadata,
+		experienceTimeZone,
 	};
 };
 

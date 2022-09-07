@@ -87,7 +87,7 @@ const TourDetailsSelection = ({
 	pricing,
 	index,
 	booking,
-	paxSelectionGuide,
+	paxSelectionInfo,
 }) => {
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const { tourMinInventoryData } = useSelector(state => {
@@ -106,7 +106,6 @@ const TourDetailsSelection = ({
 	const selectionState = getTourSelectionState(booking, tourId);
 	const showLoader =
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
-	const paxSelectionInfo = paxSelectionGuide?.paxSelectionInfo;
 
 	return (
 		<TourDetailsWrapper>

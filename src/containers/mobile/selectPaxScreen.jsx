@@ -9,6 +9,7 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 import { fetchBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	BOOKING_FLOW_STAGE,
 	MWEB_DRAWER_TYPES,
@@ -19,6 +20,7 @@ import { getPriceProfile } from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getBreakup,
+	getCheckoutMetadataById,
 	getDiscountedFutureModalStatus,
 	getDomainConfig,
 	getGroupSize,
@@ -44,6 +46,8 @@ import {
 	getCurrentBookingStage,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
@@ -58,7 +62,6 @@ import PersonSelection, {
 import GroupSelection from 'Containers/mobile/groupSelection';
 import BottomBar from 'Containers/mobile/bottomBar';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { getPaxSelectionGuide } from 'Utils/breakupUtils';
 import { RightArrowSvg } from 'Assets/svg/product';
 import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -128,6 +131,7 @@ class selectPaxScreen extends React.PureComponent {
 			booking,
 			pricing,
 			onFetchBreakup,
+			onFetchCheckoutMetadata,
 			params: { lang },
 		} = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -140,6 +144,11 @@ class selectPaxScreen extends React.PureComponent {
 			});
 		}
 		this.sendAnalyticsEvent();
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		if (validateAllSelections({ booking, pricing }))
 			onFetchBreakup({ id, booking, pricing });
 	}
@@ -219,7 +228,7 @@ class selectPaxScreen extends React.PureComponent {
 			host,
 			location,
 			discountedFutureModalStatus,
-			breakup,
+			checkoutMetadata,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { name: headerTitle } = product;
@@ -256,8 +265,10 @@ class selectPaxScreen extends React.PureComponent {
 		if (getCustomerCount({ selectionMap, groupSize }) < 1) {
 			paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
 		}
-		const paxSelectionGuide = getPaxSelectionGuide(breakup);
-		const paxSelectionInfo = paxSelectionGuide?.[0]?.paxSelectionInfo;
+		const paxSelectionInfo = getPaxSelectionDataByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
 		return (
 			<PaxSelectionWrapper>
@@ -338,6 +349,8 @@ const mapStateToProps = (state, ownProps) => {
 	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
 	const breakup = getBreakup(state, id);
 	const { name } = getDomainConfig(state) ?? {};
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+
 	return {
 		id,
 		params: ownProps.router.query,
@@ -364,6 +377,7 @@ const mapStateToProps = (state, ownProps) => {
 		discountedFutureModalStatus,
 		breakup,
 		mbName: name,
+		checkoutMetadata,
 	};
 };
 
@@ -378,6 +392,9 @@ const mapDispatchToProps = dispatch => ({
 	},
 	onFetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing, applyingPromo: false }));
+	},
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
 });
 

@@ -13,6 +13,7 @@ import PageLoader from 'Components/common/pageLoader';
 import CheckoutScreen from './checkoutScreen';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getIsApplied } from 'Utils/promoUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 
 class CheckoutWrapper extends React.Component {
 	static propTypes = {
@@ -53,10 +54,16 @@ class CheckoutWrapper extends React.Component {
 	state = { autoApplied: false };
 
 	componentDidMount() {
+		const { pricing, booking, onFetchCheckoutMetadata } = this.props;
 		this.triggerStageChange();
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate() {
 		this.triggerStageChange();
 		const { booking, onSetPromoCode, onPromoCodeApply, router } =
 			this.props;

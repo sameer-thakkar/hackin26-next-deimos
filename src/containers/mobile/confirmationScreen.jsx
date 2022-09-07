@@ -53,6 +53,7 @@ import {
 import Conditional from 'Components/common/conditional';
 import {
 	getCancellationPolicyContent,
+	getFormattedValidUntilDate,
 	getTourCityCode,
 } from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
@@ -81,7 +82,7 @@ import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import { addDay, formatTime, getDayName } from 'Utils/dateUtils';
+import { formatTime, getDayName } from 'Utils/dateUtils';
 
 import {
 	CalendarSvgNew,
@@ -97,7 +98,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { getImgixImageUrl } from 'Utils/imageUtils';
-import { format } from 'Utils/dateUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ProductConfirmWrapper = styled.div`
@@ -556,19 +556,15 @@ class ConfirmationPage extends React.Component {
 			.join(', ');
 	};
 
-	getValidityDetails = ({ ticketValidity, selectedDate }) => {
-		const {
-			ticketValidityType: validityType,
-			ticketValidityUntilDate: validUptoDate,
-			ticketValidityUntilDaysFromPurchase,
-		} = ticketValidity;
-		const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
+	getValidityDetails = ({ ticketValidity, creationDateTime }) => {
+		const { ticketValidityType: validityType } = ticketValidity;
 
 		return (
 			<Conditional
 				if={
 					validityType === VALIDITY_TYPES.UNTIL_DATE ||
-					validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+					(validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE &&
+						creationDateTime)
 				}
 			>
 				<TourValidityDetails>
@@ -576,12 +572,10 @@ class ConfirmationPage extends React.Component {
 					<span className='description'>
 						{strings.formatString(
 							strings.VALIDITY.VALID_UNTIL,
-							validityType === VALIDITY_TYPES.UNTIL_DATE
-								? moment(validUptoDate).format('D MMM, YYYY')
-								: format(
-										addDay(selectedDate, validUptoDays),
-										'd mmmm, yyyy',
-								  ),
+							getFormattedValidUntilDate({
+								ticketValidity,
+								creationDateTime,
+							}),
 						)}
 					</span>
 				</TourValidityDetails>
@@ -600,6 +594,8 @@ class ConfirmationPage extends React.Component {
 		const { id: itineraryId } = bookingResponse;
 		const { ticketValidity: ticketValidityMap } =
 			itineraryDetails ?? bookingResponse;
+		const { bookings } = itineraryDetails ?? bookingResponse;
+		const { creationDateTime } = bookings?.[0] ?? {};
 		const { variants } = product;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
@@ -618,12 +614,8 @@ class ConfirmationPage extends React.Component {
 
 			if (!selectionState) return null;
 
-			const {
-				bookingId,
-				tourSelectionMap,
-				tourGroupSize,
-				selectedTourDate,
-			} = selectionState;
+			const { bookingId, tourSelectionMap, tourGroupSize } =
+				selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 			const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 
@@ -639,7 +631,7 @@ class ConfirmationPage extends React.Component {
 					</TourSlotDetails>
 					{this.getValidityDetails({
 						ticketValidity,
-						selectedDate: selectedTourDate,
+						creationDateTime,
 					})}
 					<TourPax>
 						<PaxSvgNew />
