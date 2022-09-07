@@ -695,7 +695,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<Conditional if={pricePayable > 0}>
-					<Conditional if={paymentMethodsInfo?.length > 1}>
+					<Conditional if={paymentMethodsInfo?.length >= 1}>
 						{showMultiPayments ? (
 							<MultiPaymentMethodSelection
 								selectedPaymentMethod={paymentMethod}
