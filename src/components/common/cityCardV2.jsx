@@ -26,6 +26,13 @@ const CityCountryName = styled.span`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
+const CityCardLink = styled.a`
+	&.city-card-link-wrapper {
+		width: 18em;
+		height: 26em;
+		margin: 1em 2.4em 2.4em 0;
+	}
+`;
 
 class CityCard extends React.PureComponent {
 	static propTypes = {
@@ -45,7 +52,7 @@ class CityCard extends React.PureComponent {
 		} = city;
 		return (
 			<Link prefetch={false} href={pageHref} passHref>
-				<a className='city-card-link-wrapper block'>
+				<CityCardLink className='city-card-link-wrapper block'>
 					<div className={`city-card-v2-wrapper ${className || ''}`}>
 						<div className='city-card'>
 							<div className='city-image-wrapper'>
@@ -78,7 +85,7 @@ class CityCard extends React.PureComponent {
 							</div>
 						</div>
 					</div>
-				</a>
+				</CityCardLink>
 			</Link>
 		);
 	}
