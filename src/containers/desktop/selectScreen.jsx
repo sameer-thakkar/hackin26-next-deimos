@@ -26,6 +26,7 @@ import {
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
+	getCurrentBookingStage,
 	getFirstSlotForSelectedTour,
 	isFlexiTourInfo,
 	isSingleDateProduct,
@@ -43,7 +44,11 @@ import {
 } from 'Actions/booking';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
-import { doesTourDateHaveSingleTimeSlot } from 'Utils/pricingUtils';
+import {
+	getAvailableInventory,
+	getListingPriceFromPriceProfile,
+	doesTourDateHaveSingleTimeSlot,
+} from 'Utils/pricingUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -60,7 +65,11 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	getTicketValidityString,
+} from 'Utils/productUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -200,6 +209,7 @@ const SelectScreen = ({
 	setSlot,
 	clearTimeSelection,
 	isPriceFetchInProgress,
+	preSelectFirstAvailableTour,
 }) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
@@ -311,6 +321,24 @@ const SelectScreen = ({
 				dataset.animationTimeout = timeout;
 			}
 		}
+
+		if (pricing) {
+			const { inventoryStructure } = pricing;
+			if (preSelectFirstAvailableTour) preSelectChoices();
+			if (
+				!selectedTime &&
+				(isSingleDateProduct(inventoryStructure) ||
+					isSingleTourProduct(inventoryStructure))
+			) {
+				const defaultInventory = getAvailableInventory(
+					{ date: selectedDate },
+					pricing,
+				);
+				if (defaultInventory) {
+					setDefaultTime(id, pricing, defaultInventory);
+				}
+			}
+		}
 	}, [selectedDate, pricing]);
 
 	React.useEffect(() => {
@@ -320,7 +348,7 @@ const SelectScreen = ({
 	React.useEffect(() => {
 		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
 		setPageLoaded(true);
-
+		if (preSelectFirstAvailableTour) preSelectChoices();
 		if (!pageLoadTracked)
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
@@ -336,6 +364,45 @@ const SelectScreen = ({
 
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
+	};
+
+	const preSelectChoices = () => {
+		const firstAvailableTour = getFirstAvailableTour();
+		if (firstAvailableTour) {
+			const {
+				id: tourId,
+				tour: { variantId },
+				scheduleInventory: { startTime },
+			} = firstAvailableTour;
+			setBookingTour({ id: id, tourId: Number(tourId) });
+			setBookingVariant({
+				id: id,
+				variantId: variantId,
+				defaultSelection: true,
+			});
+			const { inventoryStructure } = pricing;
+			const isSingleTimeSlot =
+				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
+					selectedDate
+				]?.length === 1;
+			if (
+				!(
+					isSingleDateProduct(inventoryStructure) ||
+					isSingleTourProduct(inventoryStructure) ||
+					isSingleTimeProduct(inventoryStructure) ||
+					isSingleTimeSlot
+				)
+			) {
+				clearTimeSelection({ id: id });
+			} else {
+				setSlot({
+					id: id,
+					tourId: Number(tourId),
+					time: startTime,
+					pricing: pricing,
+				});
+			}
+		}
 	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
@@ -382,7 +449,13 @@ const SelectScreen = ({
 	};
 
 	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {
-		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+		const { query, pathname, asPath } = router;
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const currentStage = getCurrentBookingStage(location);
+		const stage =
+			currentStage === BOOKING_FLOW_STAGE.SEATMAP_SELECT
+				? BOOKING_FLOW_STAGE.SEATMAP_VARIANT
+				: BOOKING_FLOW_STAGE.CHECKOUT;
 		if (
 			!selectedTime ||
 			!validateTimeSelection(pricing, selectedDate, selectedTime)
@@ -450,7 +523,32 @@ const SelectScreen = ({
 	};
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
+	const getFirstAvailableTour = () => {
+		const { inventoryMap, tourMap } = pricing;
+		let firstAvailableTour;
+		if (selectedDate) {
+			const inventoryByDate = inventoryMap?.[selectedDate];
+			Object.keys(inventoryByDate || {}).every(tourIdStr => {
+				const tourId = String(tourIdStr);
+				const inv = inventoryByDate[tourId];
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
+				const firstSlot = inv?.[0];
 
+				firstAvailableTour = {
+					id: tourId,
+					variantId,
+					isAvailable: true,
+					tour,
+					scheduleInventory: firstSlot,
+				};
+				return false;
+			});
+		} else {
+			return null;
+		}
+		return firstAvailableTour ?? {};
+	};
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
@@ -503,39 +601,46 @@ const SelectScreen = ({
 								/>
 							</InfoBanner>
 						</Conditional>
-						<TitlePillWrapper>
-							<TextBlock
-								as='div'
-								color={colors.GREY_DS.G2}
-								className='block'
-								typeSetLabel={TYPE_LABELS.HEADING_SMALL}
-							>
-								{strings.VP_TITLE_SELECT_PREFERENCE}
-							</TextBlock>
-							<Conditional if={dateUpdated}>
-								<Pill ref={pillRef} className='pointing-finger'>
-									<PointFinger />
-									<TextBlock
-										as='div'
-										color={colors.GREY_DS.G2}
-										className='block'
-										typeSetLabel={
-											TYPE_LABELS.UI_LABEL_REGULAR_HEAVY
-										}
+						<Conditional if={!preSelectFirstAvailableTour}>
+							<TitlePillWrapper>
+								<TextBlock
+									as='div'
+									color={colors.GREY_DS.G2}
+									className='block'
+									typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+								>
+									{strings.VP_TITLE_SELECT_PREFERENCE}
+								</TextBlock>
+								<Conditional if={dateUpdated}>
+									<Pill
+										ref={pillRef}
+										className='pointing-finger'
 									>
-										{strings.HERE}
-									</TextBlock>
-								</Pill>
-							</Conditional>
-						</TitlePillWrapper>
-						<TourWrapper
-							id={id}
-							onClosestAvailableClick={onClosestAvailableClick}
-							onTourItemClick={onTourItemClick}
-							isDiscountedFutureProduct={
-								isDiscountedFutureProduct
-							}
-						/>
+										<PointFinger />
+										<TextBlock
+											as='div'
+											color={colors.GREY_DS.G2}
+											className='block'
+											typeSetLabel={
+												TYPE_LABELS.UI_LABEL_REGULAR_HEAVY
+											}
+										>
+											{strings.HERE}
+										</TextBlock>
+									</Pill>
+								</Conditional>
+							</TitlePillWrapper>
+							<TourWrapper
+								id={id}
+								onClosestAvailableClick={
+									onClosestAvailableClick
+								}
+								onTourItemClick={onTourItemClick}
+								isDiscountedFutureProduct={
+									isDiscountedFutureProduct
+								}
+							/>
+						</Conditional>
 					</Section>
 				</Conditional>
 
@@ -545,7 +650,9 @@ const SelectScreen = ({
 
 				<Conditional
 					if={
-						(isSingleDate || hasSingleTour || selectedVariantId) &&
+						(isSingleDate ||
+							hasSingleTour ||
+							!!selectedVariantId) &&
 						!(isSingleTime && isSingleDate)
 					}
 				>
