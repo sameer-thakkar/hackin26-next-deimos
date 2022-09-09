@@ -278,10 +278,11 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SEATMAP_SELECT:
 			return isDesktop ? (
-				<SelectScreenDesktop preSelectFirstAvailableTour />
+				<SeatmapSelectScreenDesktop />
 			) : (
 				<SeatmapSelectScreenMobile />
 			);
+
 		case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
 			return isDesktop ? (
 				<SeatmapTourScreenDesktop />
