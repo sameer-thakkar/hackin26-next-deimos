@@ -311,6 +311,7 @@ const CollectionsPage = ({
 						nextAvailableDateExpVariant={
 							nextAvailableDateExpVariant.current
 						}
+						isPinnedCard
 					/>
 				</PinnedSection>
 			</Conditional>

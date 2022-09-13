@@ -320,6 +320,7 @@ class ProductCardComponentElements extends React.Component {
 			productCard: { id },
 			cardIndex,
 			isComparisonTable,
+			isPinnedCard,
 		} = this.props;
 		trackEvent({
 			eventName: 'Experience Card Clicked',
@@ -327,6 +328,8 @@ class ProductCardComponentElements extends React.Component {
 			Position: cardIndex,
 			'Card Type': isComparisonTable
 				? PRODUCT_CARD_TYPE.COMPARISON
+				: isPinnedCard
+				? PRODUCT_CARD_TYPE.PINNED
 				: PRODUCT_CARD_TYPE.STANDARD,
 		});
 	};
