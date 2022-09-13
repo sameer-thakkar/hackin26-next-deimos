@@ -179,7 +179,7 @@ class BookButtonCardElements extends React.Component {
 				trackDateSelected={this.trackDateSelected}
 				onClose={showDateSelector}
 				isGetTicketsClicked={isGetTicketsClicked}
-				useGetTicketsClicked={true}
+				useGetTicketsClicked
 				changeQueryOnSelection={false}
 				excludedClassesForClosingCalendar={[
 					'date-selection-wrapper',
