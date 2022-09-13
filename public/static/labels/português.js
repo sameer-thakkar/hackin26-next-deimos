@@ -1938,4 +1938,6 @@ export const PT = {
 	PAYPAL: {
 		PAY_WITH: 'Pagar com',
 	},
+	SELECT_PAYMENT_METHOD: 'Selecione um meio de pagamento para prosseguir.',
+	NUMBER_OF_PAYMENT_METHODS: '{0} opções disponíveis ',
 };

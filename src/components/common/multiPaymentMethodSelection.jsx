@@ -171,7 +171,7 @@ const MultiPaymentMethodSelection = ({
 }) => {
 	const availablePaymentMethods = getPaymentOptions(paymentMethodsInfo);
 
-	const customFields = paymentMethodsInfo.find(
+	const customFields = paymentMethodsInfo?.find(
 		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
 	React.useEffect(() => {
@@ -260,7 +260,10 @@ const MultiPaymentMethodSelection = ({
 				typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 				className='block number-of-methods'
 			>
-				{availablePaymentMethods?.length} options available
+				{strings.formatString(
+					strings.NUMBER_OF_PAYMENT_METHODS,
+					availablePaymentMethods?.length ?? 0,
+				)}
 			</Text>
 
 			<StyledPaymentMethodsCardsWrapper>

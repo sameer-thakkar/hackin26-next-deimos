@@ -1842,4 +1842,5 @@ export const IT = {
 	},
 	SELECT_PAYMENT_METHOD:
 		'Si prega di selezionare un metodo di pagamento prima di procedere.',
+	NUMBER_OF_PAYMENT_METHODS: '{0} opzioni disponibili',
 };

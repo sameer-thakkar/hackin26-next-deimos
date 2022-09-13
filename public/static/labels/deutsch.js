@@ -1905,4 +1905,6 @@ export const DE = {
 		PAY: 'Mit',
 		WITH: 'zahlen',
 	},
+	SELECT_PAYMENT_METHOD: 'Zum Fortfahren bitte eine Zahlungsmethode wählen.',
+	NUMBER_OF_PAYMENT_METHODS: '{0} Optionen verfügbar',
 };
