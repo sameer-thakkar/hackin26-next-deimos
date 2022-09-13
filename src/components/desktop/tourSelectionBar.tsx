@@ -14,6 +14,7 @@ import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import { useRouter } from 'next/router';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { EN } from 'Static/labels/english';
+import Conditional from 'Components/common/conditional';
 
 const TourSelectionBarWrapper = styled.div`
 	width: 100%;
@@ -79,6 +80,8 @@ const TourSelectionBarElements = ({
 	isSingleTour,
 	flowType,
 	isSingleTime,
+	displaySelection = true,
+	selectedDateFormat,
 }) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
@@ -123,18 +126,20 @@ const TourSelectionBarElements = ({
 		<TourSelectionBarWrapper ref={containerRef}>
 			<BarContent>
 				<SelectionDetails>
-					<TextBlock
-						typeSetLabel={TYPE_LABELS.SUBHEADING_LARGE}
-						className='block tour-name'
-					>
-						{isSingleTour ? tourGroupName : tourName}
-					</TextBlock>
+					<Conditional if={displaySelection}>
+						<TextBlock
+							typeSetLabel={TYPE_LABELS.SUBHEADING_LARGE}
+							className='block tour-name'
+						>
+							{isSingleTour ? tourGroupName : tourName}
+						</TextBlock>
+					</Conditional>
 					<TextBlock
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 						className='block date-time'
 					>
 						{momentDate.isValid()
-							? momentDate.format('MMM DD')
+							? momentDate.format(selectedDateFormat ?? 'MMM DD')
 							: null}
 						{momentTime.isValid()
 							? momentTime.format(', hh:mm A')
