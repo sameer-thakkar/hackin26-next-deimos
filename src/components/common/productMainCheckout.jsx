@@ -561,9 +561,32 @@ export class ProductMainCheckout extends React.Component {
 		} = this.state;
 		return (
 			<div className='payment-section-wrapper'>
-				<Conditional if={paymentMethodsInfo?.length > 1}>
-					{showMultiPayments ? (
-						<MultiPaymentMethodSelection
+				{showMultiPayments ? (
+					<MultiPaymentMethodSelection
+						selectedPaymentMethod={paymentMethod}
+						onChange={paymentMethod => {
+							this.setState({
+								paymentMethod,
+								forceValidate: false,
+							});
+							this.sendPaymentSelectedEvent(
+								paymentMethod,
+								paymentMethodsInfo,
+							);
+						}}
+						paymentMethodsInfo={paymentMethodsInfo}
+						setFieldValue={onSettingCustomPaymentFieldValue}
+						customFieldValues={customPaymentFieldValues}
+						forceValidate={forceValidate}
+						renderCardDetails={() => (
+							<BookingPaymentDetails
+								forceValidate={forceValidate}
+							/>
+						)}
+					/>
+				) : (
+					<div>
+						<PaymentMethodSelection
 							selectedPaymentMethod={paymentMethod}
 							onChange={paymentMethod => {
 								this.setState({
@@ -585,41 +608,13 @@ export class ProductMainCheckout extends React.Component {
 								/>
 							)}
 						/>
-					) : (
-						<div>
-							<PaymentMethodSelection
-								selectedPaymentMethod={paymentMethod}
-								onChange={paymentMethod => {
-									this.setState({
-										paymentMethod,
-										forceValidate: false,
-									});
-									this.sendPaymentSelectedEvent(
-										paymentMethod,
-										paymentMethodsInfo,
-									);
-								}}
-								paymentMethodsInfo={paymentMethodsInfo}
-								setFieldValue={onSettingCustomPaymentFieldValue}
-								customFieldValues={customPaymentFieldValues}
+						<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+							<BookingPaymentDetails
 								forceValidate={forceValidate}
-								renderCardDetails={() => (
-									<BookingPaymentDetails
-										forceValidate={forceValidate}
-									/>
-								)}
 							/>
-							<Conditional
-								if={paymentMethod === PAYMENT_METHOD.CARD}
-							>
-								<BookingPaymentDetails
-									forceValidate={forceValidate}
-								/>
-							</Conditional>
-						</div>
-					)}
-				</Conditional>
-
+						</Conditional>
+					</div>
+				)}
 				{this.renderTotalPayableSection()}
 				<CheckoutFootnote
 					onCheckboxToggle={this.onCheckboxToggle}

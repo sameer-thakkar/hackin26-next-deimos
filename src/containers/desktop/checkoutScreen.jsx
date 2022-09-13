@@ -695,9 +695,31 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<Conditional if={pricePayable > 0}>
-					<Conditional if={paymentMethodsInfo?.length >= 1}>
-						{showMultiPayments ? (
-							<MultiPaymentMethodSelection
+					{showMultiPayments ? (
+						<MultiPaymentMethodSelection
+							selectedPaymentMethod={paymentMethod}
+							onChange={paymentMethod => {
+								this.setState({
+									paymentMethod,
+									forceValidate: false,
+								});
+								this.sendPaymentSelectedEvent(
+									paymentMethod,
+									paymentMethodsInfo,
+								);
+							}}
+							paymentMethodsInfo={paymentMethodsInfo}
+							setFieldValue={onSettingCustomPaymentFieldValue}
+							customFieldValues={customPaymentFieldValues}
+							forceValidate={forceValidate}
+							trackPaymentDetailsAdded={
+								this.debouncedTrackPaymentDetailsAdded
+							}
+							renderCardDetails={this.renderSecurePaymentInfo}
+						/>
+					) : (
+						<div>
+							<PaymentMethodSelection
 								selectedPaymentMethod={paymentMethod}
 								onChange={paymentMethod => {
 									this.setState({
@@ -718,41 +740,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								}
 								renderCardDetails={this.renderSecurePaymentInfo}
 							/>
-						) : (
-							<div>
-								<PaymentMethodSelection
-									selectedPaymentMethod={paymentMethod}
-									onChange={paymentMethod => {
-										this.setState({
-											paymentMethod,
-											forceValidate: false,
-										});
-										this.sendPaymentSelectedEvent(
-											paymentMethod,
-											paymentMethodsInfo,
-										);
-									}}
-									paymentMethodsInfo={paymentMethodsInfo}
-									setFieldValue={
-										onSettingCustomPaymentFieldValue
-									}
-									customFieldValues={customPaymentFieldValues}
-									forceValidate={forceValidate}
-									trackPaymentDetailsAdded={
-										this.debouncedTrackPaymentDetailsAdded
-									}
-									renderCardDetails={
-										this.renderSecurePaymentInfo
-									}
-								/>
-								<Conditional
-									if={paymentMethod === PAYMENT_METHOD.CARD}
-								>
-									{this.renderSecurePaymentInfo()}
-								</Conditional>
-							</div>
-						)}
-					</Conditional>
+							<Conditional
+								if={paymentMethod === PAYMENT_METHOD.CARD}
+							>
+								{this.renderSecurePaymentInfo()}
+							</Conditional>
+						</div>
+					)}
 				</Conditional>
 
 				<hr className='border-chalk mt-3' />

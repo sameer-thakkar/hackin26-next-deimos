@@ -250,7 +250,7 @@ const MultiPaymentMethodSelection = ({
 		<StyledPaymentMethodsWrapper>
 			<Text
 				color={colors.GREY_DS.G2}
-				typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				className='block'
 			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}

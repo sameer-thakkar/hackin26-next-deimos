@@ -213,7 +213,6 @@ export const getGooglePayClient = () => {
 		const googlePayClient = new googleSdk.payments.api.PaymentsClient({
 			environment: PRODUCTION,
 		});
-
 		return googlePayClient;
 	}
 

@@ -91,7 +91,7 @@ const PaymentMethodSelection = ({
 		<Container direction='col' tailwind='w-full mt-2'>
 			<Text
 				color={colors.GREY['44']}
-				typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+				typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 				className='block'
 			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
