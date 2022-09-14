@@ -269,21 +269,14 @@ const TourItemElements = ({
 
 	// Clicking on the non-available tour will set the closest available date and time
 	const handleNonAvailableTour = isFlexi => {
-		const { closestAvailableJsDate, closestAvailableJsTime } =
-			closestAvailable;
+		const { closestAvailableJsDate } = closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
 		onClosestAvailableClick();
-		if (selectedDate !== closestAvailableJsDate) {
+		if (selectedDate !== closestAvailableJsDate)
 			setClosestAvailableDate({ id, date: closestAvailableJsDate });
-		} else if (setClosestAvailableTime || isFlexi) {
-			setClosestAvailableTime({
-				id,
-				time: isFlexi ? FLEXIBLE_START_TIME : closestAvailableJsTime,
-			});
-		}
 	};
 
 	return (

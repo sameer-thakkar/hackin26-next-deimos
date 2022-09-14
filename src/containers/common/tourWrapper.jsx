@@ -197,41 +197,6 @@ const TourWrapper = ({
 		};
 	};
 
-	const getClosestAvailableTime = (closestDatesAvailable, id) => {
-		const { inventoryMap } = pricing;
-		let closestAvailableDate = '';
-		let closestAvailableTime = '';
-		let isClosestAvailableTime = false;
-		closestDatesAvailable.some(date => {
-			const availableTimeSlots = inventoryMap?.[date]?.[id]?.length ?? 0;
-			[...Array(availableTimeSlots)].some((_, i) => {
-				const availableTime =
-					inventoryMap?.[date]?.[id]?.[i]?.startTime;
-				closestAvailableTime = availableTime;
-				if (
-					compareTime(availableTime, selectedTime, selectedDate) ||
-					date !== selectedDate ||
-					selectedTime === FLEXIBLE_START_TIME
-				) {
-					isClosestAvailableTime = true;
-					return true;
-				}
-				return false;
-			});
-			closestAvailableDate = date;
-			return isClosestAvailableTime;
-		});
-		if (
-			closestAvailableDate === selectedDate &&
-			!compareTime(closestAvailableTime, selectedTime, selectedDate) &&
-			selectedTime !== FLEXIBLE_START_TIME
-		) {
-			closestAvailableTime = '';
-			closestAvailableDate = '';
-		}
-		return { closestAvailableDate, closestAvailableTime };
-	};
-
 	const getClosestAvailableInventory = (closestAvailableDate, id) => {
 		const { inventoryMap } = pricing;
 		return inventoryMap?.[closestAvailableDate]?.[id]?.[0];
@@ -241,31 +206,21 @@ const TourWrapper = ({
 		const { closestDatesAvailable, hasNextAvailableInventory } =
 			getClosestDatesAvailable(Number(id));
 		if (closestDatesAvailable.length > 0) {
-			const closestAvailableInfo = getClosestAvailableTime(
-				closestDatesAvailable,
-				id,
-			);
-			let { closestAvailableDate, closestAvailableTime } =
-				closestAvailableInfo;
-			const closestAvailableDateInfo =
-				closestAvailableDate ?? closestDatesAvailable[0];
-			const closestAvailableJsTime = closestAvailableTime;
-			const closestAvailableJsDate =
-				closestAvailableDate ?? closestDatesAvailable[0];
+			let closestAvailableDate =
+				closestDatesAvailable.length > 0
+					? closestDatesAvailable[0]
+					: null;
+			const closestAvailableJsDate = closestAvailableDate;
 			if (closestAvailableDate) {
 				closestAvailableDate = moment(
 					localDateToJsDate(closestAvailableDate),
 				).format('Do MMM');
-				closestAvailableTime =
-					getHumanReadableTime(closestAvailableTime);
 				return {
 					closestAvailableDate,
-					closestAvailableTime,
 					closestAvailableInventory: getClosestAvailableInventory(
-						closestAvailableDateInfo,
+						closestAvailableDate,
 						id,
 					),
-					closestAvailableJsTime,
 					closestAvailableJsDate,
 					hasNextAvailableInventory,
 				};
@@ -333,12 +288,6 @@ const TourWrapper = ({
 						closestAvailable: {
 							closestAvailableDate: closestInfo
 								? closestInfo.closestAvailableDate
-								: null,
-							closestAvailableTime: closestInfo
-								? closestInfo?.closestAvailableTime
-								: null,
-							closestAvailableJsTime: closestInfo
-								? closestInfo?.closestAvailableJsTime
 								: null,
 							closestAvailableJsDate: closestInfo
 								? closestInfo.closestAvailableJsDate
