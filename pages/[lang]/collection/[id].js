@@ -14,7 +14,7 @@ import {
 	getLowerCaseLangCodes,
 } from 'Utils/urlUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { trackPageView } from 'Utils/analytics';
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import { renderError } from 'Server/errors';
 import {
 	getCollectionCanonicalUrl,
@@ -46,6 +46,7 @@ import {
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -67,6 +68,8 @@ const CollectionsMobilePage = dynamic(
 const CollectionsPage = props => {
 	const { collectionInfo, id, query = {} } = props;
 	const { lang = 'en' } = query;
+	const isDesktop = PlatformUtils.isDesktop();
+
 	React.useEffect(() => {
 		if (id && collectionInfo) {
 			const {
@@ -105,6 +108,29 @@ const CollectionsPage = props => {
 					COLLECTION_PAGE_SECTIONS.COLLECTION
 				];
 			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
+			const carousalSections =
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+			const pinnedCardsInfo =
+				collectionSectionProductMap[
+					COLLECTION_PAGE_SECTIONS.PINNED_CARDS
+				];
+			const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
+
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
+				value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
+			});
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.IS_COMPARISON_CARD_PRESENT,
+				value: isDesktop
+					? !!(picksInfoIds?.length >= 1 && picksInfoIds.length <= 3)
+					: !!(
+							picksInfoIds?.length >= 1 &&
+							picksInfoIds?.length <= 3 &&
+							!sectionTourGroupIds.length &&
+							!carousalSections.length
+					  ),
+			});
 
 			trackPageView({
 				pageType: PAGE_TYPE.COLLECTION,
@@ -117,7 +143,7 @@ const CollectionsPage = props => {
 
 	if (props.error) return <Error statusCode={props.statusCode} />;
 
-	return PlatformUtils.isDesktop() ? (
+	return isDesktop ? (
 		<CollectionsDesktopPage {...props} />
 	) : (
 		<CollectionsMobilePage {...props} />

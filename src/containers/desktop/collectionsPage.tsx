@@ -59,6 +59,7 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`

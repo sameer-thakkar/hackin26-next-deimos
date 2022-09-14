@@ -61,6 +61,7 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
