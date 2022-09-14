@@ -232,6 +232,70 @@ const SelectScreen = ({
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
 	const pillRef = React.createRef(null);
 	const bookingFlowType = getFlowType(pricing, id);
+	const getFirstAvailableTour = () => {
+		const { inventoryMap, tourMap } = pricing;
+		let firstAvailableTour;
+		if (selectedDate) {
+			const inventoryByDate = inventoryMap?.[selectedDate];
+			Object.keys(inventoryByDate || {}).every(tourIdStr => {
+				const tourId = String(tourIdStr);
+				const inv = inventoryByDate[tourId];
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
+				const firstSlot = inv?.[0];
+
+				firstAvailableTour = {
+					id: tourId,
+					variantId,
+					isAvailable: true,
+					tour,
+					scheduleInventory: firstSlot,
+				};
+				return false;
+			});
+		} else {
+			return null;
+		}
+		return firstAvailableTour ?? null;
+	};
+	const preSelectChoices = () => {
+		const firstAvailableTour = getFirstAvailableTour();
+		if (firstAvailableTour) {
+			const {
+				id: tourId,
+				tour: { variantId },
+				scheduleInventory: { startTime },
+			} = firstAvailableTour;
+			setBookingTour({ id: id, tourId: Number(tourId) });
+			setBookingVariant({
+				id: id,
+				variantId: variantId,
+				defaultSelection: true,
+			});
+			const { inventoryStructure } = pricing;
+			const isSingleTimeSlot =
+				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
+					selectedDate
+				]?.length === 1;
+			if (
+				!(
+					isSingleDateProduct(inventoryStructure) ||
+					isSingleTourProduct(inventoryStructure) ||
+					isSingleTimeProduct(inventoryStructure) ||
+					isSingleTimeSlot
+				)
+			) {
+				clearTimeSelection({ id: id });
+			} else {
+				setSlot({
+					id: id,
+					tourId: Number(tourId),
+					time: startTime,
+					pricing: pricing,
+				});
+			}
+		}
+	};
 	React.useEffect(() => {
 		toggleHighlightTimeSelection(false);
 	}, [selectedTime]);
@@ -368,45 +432,6 @@ const SelectScreen = ({
 		setShowPromoBanner(false);
 	};
 
-	const preSelectChoices = () => {
-		const firstAvailableTour = getFirstAvailableTour();
-		if (firstAvailableTour) {
-			const {
-				id: tourId,
-				tour: { variantId },
-				scheduleInventory: { startTime },
-			} = firstAvailableTour;
-			setBookingTour({ id: id, tourId: Number(tourId) });
-			setBookingVariant({
-				id: id,
-				variantId: variantId,
-				defaultSelection: true,
-			});
-			const { inventoryStructure } = pricing;
-			const isSingleTimeSlot =
-				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
-					selectedDate
-				]?.length === 1;
-			if (
-				!(
-					isSingleDateProduct(inventoryStructure) ||
-					isSingleTourProduct(inventoryStructure) ||
-					isSingleTimeProduct(inventoryStructure) ||
-					isSingleTimeSlot
-				)
-			) {
-				clearTimeSelection({ id: id });
-			} else {
-				setSlot({
-					id: id,
-					tourId: Number(tourId),
-					time: startTime,
-					pricing: pricing,
-				});
-			}
-		}
-	};
-
 	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryStructure, tourMap, tours } = pricing;
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
@@ -525,32 +550,6 @@ const SelectScreen = ({
 	};
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
-	const getFirstAvailableTour = () => {
-		const { inventoryMap, tourMap } = pricing;
-		let firstAvailableTour;
-		if (selectedDate) {
-			const inventoryByDate = inventoryMap?.[selectedDate];
-			Object.keys(inventoryByDate || {}).every(tourIdStr => {
-				const tourId = String(tourIdStr);
-				const inv = inventoryByDate[tourId];
-				const tour = tourMap?.[String(tourId)]?.[0];
-				const variantId = tour?.variantId;
-				const firstSlot = inv?.[0];
-
-				firstAvailableTour = {
-					id: tourId,
-					variantId,
-					isAvailable: true,
-					tour,
-					scheduleInventory: firstSlot,
-				};
-				return false;
-			});
-		} else {
-			return null;
-		}
-		return firstAvailableTour ?? {};
-	};
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
