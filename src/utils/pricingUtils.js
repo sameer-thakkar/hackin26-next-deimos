@@ -408,6 +408,7 @@ export const getPaxPriceDetails = (selectionMap, finalPriceProfile) => {
 };
 
 export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
+	invMap?.[tourId] &&
 	Object.values(invMap?.[tourId])?.every(invList => invList.length === 1);
 
 export const doesTourDateHaveSingleTimeSlot = (invMap, tourId, tourDate) =>
