@@ -353,6 +353,7 @@ export const COOKIE = {
 	CRITICAL_CSS: 'critical-css-set',
 	TIME_URGENCY_SHOWN: 'time-urgency-shown',
 	CLARITY_PROJECT_ID: 'clarity-pid',
+	LOGIN_SUCCESS_TRACKER: 'magic-signin-success',
 };
 
 export const CUSTOM_HEADER = {
@@ -1930,3 +1931,10 @@ export const DUBAI_THEME_PARKS_COLLECTIONS = [
 export const TICKETS_SUBCATEGORY_ID = 1001;
 
 export const DUBAI_CITY_ID = 6;
+
+export const CASHBACK_EFFICACY_EXPERIMENT_DOMAINS = [
+	'https://wildwadi.headout.com',
+	'https://museumofthefuture.headout.com',
+	'https://book.malaysia-tickets.com',
+	'https://book.singapore-tickets.com',
+];

@@ -28,6 +28,7 @@ function handler(req, res) {
 		});
 		res.cookie(COOKIE.IS_SIGNED_IN, 'true');
 		res.cookie(COOKIE.USER_PROFILE_TYPE, 'CUSTOMER');
+		res.cookie(COOKIE.LOGIN_SUCCESS_TRACKER, 'true');
 
 		// If redirect url is not present, redirect to root url
 		res.redirect(redirectUrl || '/');

@@ -13,6 +13,8 @@ export const VARIANTS = {
 	SHOW_NEXT_AVAILABLE_DATE: 'Show Next Available Date',
 	SHOW_MULTI_PAYMENTS: 'Multi-Payment UI',
 	SHOW_DROPDOWN_PAYMENTS: 'Dropdown UI',
+	SHOW_CASHBACK: 'Show Cashback',
+	HIDE_CASHBACK: 'Hide Cashback',
 };
 
 export const EXPERIMENT_NAMES = {
@@ -21,6 +23,7 @@ export const EXPERIMENT_NAMES = {
 	NEXT_AVAILABLE_DATE_EXPERIMENT:
 		'Next Available Date Experiment - Pinned Cards',
 	MULTI_PAYMENTS: 'Payment UI',
+	CASHBACK_EFFICACY: 'Cashback Experiment',
 };
 
 export const EXPERIMENTS = {
@@ -45,6 +48,11 @@ export const EXPERIMENTS = {
 	[EXPERIMENT_NAMES.MULTI_PAYMENTS]: new Experiment(
 		EXPERIMENT_NAMES.MULTI_PAYMENTS,
 		[VARIANTS.SHOW_MULTI_PAYMENTS, VARIANTS.SHOW_DROPDOWN_PAYMENTS],
+		[50, 50],
+	),
+	[EXPERIMENT_NAMES.CASHBACK_EFFICACY]: new Experiment(
+		EXPERIMENT_NAMES.CASHBACK_EFFICACY,
+		[VARIANTS.SHOW_CASHBACK, VARIANTS.HIDE_CASHBACK],
 		[50, 50],
 	),
 };

@@ -14,6 +14,7 @@ import {
 	getDomainConfig,
 	getHost,
 	getPricing,
+	getSandboxID,
 	getUser,
 } from 'Utils/stateUtils';
 import { strings } from 'Constants/strings';
@@ -30,6 +31,7 @@ import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import { CashbackBlock } from 'Components/common/productPageRevamped/cashbackBlock';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { shouldShowCashback } from 'Utils/experiments/experimentUtils';
 
 const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
@@ -234,20 +236,25 @@ class BookButtonCardElements extends React.Component {
 			host,
 			scrollToVariantSection,
 			isCalendarOpen,
+			showCashbackInfo,
 		} = this.props;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
 		const { cashbackValue } = listingPrice || {};
 		return (
 			<BookNowCard>
-				<CashbackBlock
-					product={product}
-					cookies={cookies}
-					host={host}
-					user={user}
-					isProductPage
-				/>
-				<Conditional if={cashbackValue && cashbackValue > 0}>
+				<Conditional if={showCashbackInfo}>
+					<CashbackBlock
+						product={product}
+						cookies={cookies}
+						host={host}
+						user={user}
+						isProductPage
+					/>
+				</Conditional>
+				<Conditional
+					if={cashbackValue && cashbackValue > 0 && showCashbackInfo}
+				>
 					<Divider />
 				</Conditional>
 				<BookerBottomWrapper>
@@ -276,6 +283,12 @@ class BookButtonCardElements extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	const { name } = getDomainConfig(state);
+	const hsid = getSandboxID(state);
+	const showCashbackInfo = shouldShowCashback({
+		hsid,
+		domainConfig: getDomainConfig(state),
+	});
+
 	return {
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
@@ -283,6 +296,7 @@ const mapStateToProps = (state, ownProps) => {
 		user: getUser(state),
 		host: getHost(state),
 		mbName: name,
+		showCashbackInfo,
 	};
 };
 

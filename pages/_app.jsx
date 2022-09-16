@@ -4,7 +4,7 @@ import App from 'next/app';
 import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import Head from 'next/head';
-import cookie, { setCookie } from 'nookies';
+import cookie, { destroyCookie, setCookie } from 'nookies';
 import Cookies from 'js-cookie';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
@@ -35,6 +35,7 @@ import {
 	getCollectionById,
 	getCurrentCurrency,
 	getCurrentPage,
+	getDomainConfig as getDomainConfigFromStore,
 	getHost,
 	getProduct,
 	getSubCategoryInfo,
@@ -104,6 +105,8 @@ import {
 	COOKIE,
 	CURRENCY_CODES,
 	EVENTS,
+	LOGIN_EVENT,
+	LOGIN_OPTION,
 	PAGE_TYPE,
 	QUERY_PARAM,
 	SEARCH_LOCATION,
@@ -130,6 +133,11 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
+import {
+	checkIfNonExperimentGroup,
+	getABTestingVariantBySandboxId,
+} from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -239,6 +247,17 @@ class AppElements extends App {
 		if (hsid) {
 			const state = store.getState();
 			this.setCustomDimension(state);
+			const domainConfig = getDomainConfigFromStore(state);
+			const isExperimentGroup = checkIfNonExperimentGroup(
+				domainConfig?.host,
+			);
+			// track cashback efficacy.
+			if (isExperimentGroup) {
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.CASHBACK_EFFICACY,
+					hsid,
+				);
+			}
 		}
 		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });
@@ -281,6 +300,17 @@ class AppElements extends App {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 			this.onHSIDReady({ hsid: cookieHSID });
 		}
+
+		// Track Success Login for Magic Link.
+		if (cookies[COOKIE.LOGIN_SUCCESS_TRACKER]?.length) {
+			trackEvent({
+				eventName: LOGIN_EVENT.SUCCESSFUL,
+				source: LOGIN_OPTION.EMAIL,
+			});
+			// destroy cookie once tracked.
+			Cookies.remove(COOKIE.LOGIN_SUCCESS_TRACKER);
+		}
+
 		this.setState({ pageLoaded: true });
 		Router.events.on(
 			'routeChangeStart',
