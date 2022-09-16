@@ -69,7 +69,6 @@ import {
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
 import embedScript from 'Components/common/embedScript';
-
 class BookingFlowData extends React.Component {
 	state = {
 		isDataLoaded: false,
@@ -88,7 +87,7 @@ class BookingFlowData extends React.Component {
 			onSetBookingLang,
 			hasCalendarData,
 		} = this.props;
-		if (!window.google) {
+		if (!window.google?.payments) {
 			embedScript({
 				id: 'google-pay-script',
 				type: 'text/javascript',
@@ -144,9 +143,15 @@ class BookingFlowData extends React.Component {
 		const { isDataLoaded } = this.state;
 		if (prevProps.pricing !== pricing) {
 			if (pricing && product && !isDataLoaded) {
-				this.setState({
-					isDataLoaded: true,
-				});
+				this.setState(
+					{
+						isDataLoaded: true,
+					},
+					() => {
+						this.postProductFetch();
+						this.hydrateBookingStore();
+					},
+				);
 			}
 		}
 		if (product && pricing && citiesMap) {

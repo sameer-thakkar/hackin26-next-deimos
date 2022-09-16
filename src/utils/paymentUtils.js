@@ -209,7 +209,7 @@ export const getGooglePayClient = () => {
 	} = GOOGLE_PAY;
 
 	const googleSdk = window.google;
-	if (googleSdk) {
+	if (googleSdk && googleSdk.payments) {
 		const googlePayClient = new googleSdk.payments.api.PaymentsClient({
 			environment: PRODUCTION,
 		});
@@ -220,61 +220,65 @@ export const getGooglePayClient = () => {
 };
 
 export const getGooglePaySupportType = async cookies => {
-	const {
-		API_VERSION,
-		API_VERSION_MINOR,
-		CARD_PAYMENT_METHOD: GPAY_CARD_PAYMENT_METHOD,
-		SUPPORT_TYPE: { ACTIVE, PASSIVE, NOT_SUPPORTED },
-		IOS_SUPPORT_TYPE_COOKIE,
-	} = GOOGLE_PAY;
+	try {
+		const {
+			API_VERSION,
+			API_VERSION_MINOR,
+			CARD_PAYMENT_METHOD: GPAY_CARD_PAYMENT_METHOD,
+			SUPPORT_TYPE: { ACTIVE, PASSIVE, NOT_SUPPORTED },
+			IOS_SUPPORT_TYPE_COOKIE,
+		} = GOOGLE_PAY;
 
-	if (cookies[IOS_SUPPORT_TYPE_COOKIE] && PlatformUtils.isIPhone()) {
-		const supportType = cookies[IOS_SUPPORT_TYPE_COOKIE];
+		if (cookies[IOS_SUPPORT_TYPE_COOKIE] && PlatformUtils.isIPhone()) {
+			const supportType = cookies[IOS_SUPPORT_TYPE_COOKIE];
+			sendVariableToDataLayer({
+				name: 'Is Ready For Google Pay',
+				value: supportType !== NOT_SUPPORTED,
+			});
+			sendVariableToDataLayer({
+				name: 'Is Google Pay Setup',
+				value: supportType === ACTIVE,
+			});
+			return supportType;
+		}
+
+		const googlePayClient = getGooglePayClient();
+
+		if (!googlePayClient) return null;
+
+		const isReadyToPayResponse = await googlePayClient?.isReadyToPay({
+			apiVersion: API_VERSION,
+			apiVersionMinor: API_VERSION_MINOR,
+			allowedPaymentMethods: [GPAY_CARD_PAYMENT_METHOD],
+			existingPaymentMethodRequired: true,
+		});
+		const { result: hasGpaySupport, paymentMethodPresent } =
+			isReadyToPayResponse || {};
+
 		sendVariableToDataLayer({
 			name: 'Is Ready For Google Pay',
-			value: supportType !== NOT_SUPPORTED,
-		});
-		sendVariableToDataLayer({
-			name: 'Is Google Pay Setup',
-			value: supportType === ACTIVE,
-		});
-		return supportType;
-	}
-
-	const googlePayClient = getGooglePayClient();
-
-	if (!googlePayClient) return null;
-
-	const isReadyToPayResponse = await googlePayClient?.isReadyToPay({
-		apiVersion: API_VERSION,
-		apiVersionMinor: API_VERSION_MINOR,
-		allowedPaymentMethods: [GPAY_CARD_PAYMENT_METHOD],
-		existingPaymentMethodRequired: true,
-	});
-	const { result: hasGpaySupport, paymentMethodPresent } =
-		isReadyToPayResponse || {};
-
-	sendVariableToDataLayer({
-		name: 'Is Ready For Google Pay',
-		value: hasGpaySupport,
-	});
-
-	if (hasGpaySupport) {
-		const supportType = paymentMethodPresent ? ACTIVE : PASSIVE;
-		sendVariableToDataLayer({
-			name: 'Is Google Pay Setup',
-			value: supportType === ACTIVE,
+			value: hasGpaySupport,
 		});
 
-		if (PlatformUtils.isIPhone()) {
-			setCookie(null, IOS_SUPPORT_TYPE_COOKIE, supportType);
+		if (hasGpaySupport) {
+			const supportType = paymentMethodPresent ? ACTIVE : PASSIVE;
+			sendVariableToDataLayer({
+				name: 'Is Google Pay Setup',
+				value: supportType === ACTIVE,
+			});
+
+			if (PlatformUtils.isIPhone()) {
+				setCookie(null, IOS_SUPPORT_TYPE_COOKIE, supportType);
+			}
+			return supportType;
 		}
-		return supportType;
+		if (PlatformUtils.isIPhone()) {
+			setCookie(null, IOS_SUPPORT_TYPE_COOKIE, NOT_SUPPORTED);
+		}
+		return NOT_SUPPORTED;
+	} catch (error) {
+		Promise.reject(error);
 	}
-	if (PlatformUtils.isIPhone()) {
-		setCookie(null, IOS_SUPPORT_TYPE_COOKIE, NOT_SUPPORTED);
-	}
-	return NOT_SUPPORTED;
 };
 
 export const getGooglePayTokenizationSpecifications = paymentGatewayKey => {
