@@ -31,7 +31,8 @@ const TopAttractionCarouselWrapper = styled.div`
 	overflow: scroll;
 	${({ isCategoriesPage }) =>
 		isCategoriesPage ? `margin-bottom: 2.4em;` : `margin-bottom: 2em;`};
-	padding: 0 1.6em;
+	padding: 0 1.6rem;
+
 	&::-webkit-scrollbar {
 		display: none;
 		height: 0;
@@ -44,6 +45,7 @@ const TopAttractionCarouselElement = ({
 	isCategoryPage,
 	subCategoryId,
 	city,
+	showPrice = true,
 	...props
 }) => {
 	let { collectionIds } = props;
@@ -61,13 +63,17 @@ const TopAttractionCarouselElement = ({
 					collectionNamePrefix={isCategoryPage ? index + 1 : null}
 					key={collectionId}
 					id={collectionId}
+					showPrice={showPrice}
 				/>
 			) : null,
 		)
 
 		.splice(0, TOP_ATTRACTIONS_COUNT);
 	return (
-		<TopAttractionCarouselWrapper isCategoriesPage={isCategoriesPage}>
+		<TopAttractionCarouselWrapper
+			className={'top-attractions-carousel-wrapper'}
+			isCategoriesPage={isCategoriesPage}
+		>
 			{collectionCards}
 		</TopAttractionCarouselWrapper>
 	);

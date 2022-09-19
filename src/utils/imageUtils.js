@@ -2,7 +2,7 @@ import {
 	CDN_IMGIX_BASE_SERVER,
 	CDN_IMGIX_OPEN_BASE_SERVER,
 	CDN_IMGIX_PRISMIC,
-	IMGIX_BLURHASH_PATH,
+	ENTITY_ICONS_FOLDER_LINK,
 } from 'Constants/constants';
 
 // Some Imgix URls being called have prefxied Query Params. Remove them.
@@ -146,3 +146,6 @@ export const imgixLoader = ({ src, width, quality = null }) => {
 
 	return url.href;
 };
+
+export const getCategoryIconUrl = ({ categoryName }) =>
+	`${ENTITY_ICONS_FOLDER_LINK}/${categoryName}.svg`;

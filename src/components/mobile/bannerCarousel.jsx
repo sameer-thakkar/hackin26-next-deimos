@@ -1,13 +1,15 @@
 import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Slider from 'react-slick';
+import dynamic from 'next/dynamic';
 import BannerComp from 'Components/mobile/banner';
 import withAmp from 'HOC/withAmp';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import StaticBanner from 'Components/common/staticBanner';
 import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
+
+const Slider = dynamic(() => import('react-slick'));
 
 const slideWidth = 34.3,
 	paddingX = 0.4;

@@ -6,9 +6,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utils */
 import { getOnTapScrollEvent } from 'Utils/ampUtils';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -19,14 +21,15 @@ import { AMP_SCROLLTO_POSITIONS } from 'Constants/constants';
 const SectionsTabCarouselContainer = styled.div`
 	display: flex;
 	overflow-x: scroll;
-	padding: 1.8rem;
+	margin: 0.6rem 0;
+	padding: 1.2rem 2rem;
 	position: sticky;
 	top: 5.6em;
 	z-index: 100000;
 	background: ${colors.WHITE};
 
 	&.shadowed-box {
-		box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
 	}
 
 	&::-webkit-scrollbar {
@@ -75,22 +78,24 @@ const SubCategoryCardContainer = styled.a`
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.8em 1.2em;
+	padding: 0.7rem 1.1rem;
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
-	margin: 0 0.6em;
+	margin: 0 0.4rem;
 	cursor: pointer;
 
-	&.sub-category-filters-link {
-		font-size: 10px;
-		line-height: 1em;
-		text-decoration: none;
+	.sub-category-name {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		white-space: nowrap;
 	}
 
-	.sub-category-name {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		white-space: nowrap;
+	.sub-category-icon-wrapper {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
 
 	&.selected {
@@ -100,12 +105,17 @@ const SubCategoryCardContainer = styled.a`
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
+
+		.sub-category-icon-wrapper {
+			background-color: ${colors.PURPS};
+		}
 	}
 `;
 
 const SectionsTabCarousel = ({
 	carousalSections,
 	marginBetweenSections = 48,
+	isOnCollectionsPage = false,
 }) => {
 	const [activeSection, setActiveSection] = React.useState(0);
 	const selfRef = React.useRef(null);
@@ -177,6 +187,8 @@ const SectionsTabCarousel = ({
 				if (tabCarouselWidths[sectionNumber - 1] < windowWidth) {
 					tabsNode.scrollLeft = 0;
 				}
+			} else {
+				setActiveSection(0);
 			}
 		}
 	};
@@ -195,7 +207,6 @@ const SectionsTabCarousel = ({
 		const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const subCategoryCardClass = classNames({
-			'sub-category-filters-link': true,
 			selected: index + 1 === activeSection,
 		});
 		return (
@@ -208,7 +219,11 @@ const SectionsTabCarousel = ({
 					constructedId,
 					AMP_SCROLLTO_POSITIONS.CENTER,
 				)}
+				svgUrl={getCategoryIconUrl({ categoryName: title })}
 			>
+				<Conditional if={!isOnCollectionsPage}>
+					<div className='sub-category-icon-wrapper' />
+				</Conditional>
 				<LSpan className={'sub-category-name'}>{title}</LSpan>
 			</SubCategoryCardContainer>
 		);

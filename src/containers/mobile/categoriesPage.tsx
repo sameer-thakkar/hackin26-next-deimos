@@ -10,7 +10,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import Conditional from 'Components/common/conditional';
-
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 /* Constants */
@@ -20,6 +19,7 @@ import { GLOBAL_CITY_CODE } from 'Constants/constants';
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -39,19 +39,23 @@ const SpaceBlock = styled.div`
 `;
 
 export const CategoryBlock = styled.div`
-	width: calc(50vw - 3.2em);
-	height: 4.4em;
+	width: calc(50vw - 3.2rem);
+	height: 4.4rem;
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 0.4em;
+	border-radius: 0.4rem;
 	padding: 1.4rem 1.2rem;
-	margin: 1.2em 0.8em 0 0.8em;
+	margin: 1.2rem 0.8rem 0 0.8rem;
 	background: ${colors.WHITE};
 
-	&.category-block {
-		font-size: 10px;
+	.category-icon-wrapper {
+		width: 1.4rem;
+		height: 1.4rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
 
 	.category-name {
@@ -96,20 +100,21 @@ const CategoriesPage = (props: Props) => {
 		cityCode && cityCode !== GLOBAL_CITY_CODE
 			? categoriesAndSubCategoriesInfoByCityCode?.map(
 					categoryAndSubCategoryInfo => {
-						const {
-							name,
-							isCategory,
-							href,
-							as,
-							id,
-						} = categoryAndSubCategoryInfo;
+						const { name, isCategory, href, as, id } =
+							categoryAndSubCategoryInfo;
 						return (
 							isCategory && (
 								<Link href={href} as={as} key={id} passHref>
 									<CategoryBlock
 										className={'category-block'}
 										as={'a'}
+										svgUrl={getCategoryIconUrl({
+											categoryName: name,
+										})}
 									>
+										<div
+											className={'category-icon-wrapper'}
+										/>
 										<LSpan className={'category-name'}>
 											{name}
 										</LSpan>
@@ -122,17 +127,19 @@ const CategoriesPage = (props: Props) => {
 			: null;
 	const categoriesGridWorldWide = categoriesAndSubCategoriesInfoWorldWide.map(
 		categoryAndSubCategoryInfo => {
-			const {
-				name,
-				isCategory,
-				href,
-				as,
-				id,
-			} = categoryAndSubCategoryInfo;
+			const { name, isCategory, href, as, id } =
+				categoryAndSubCategoryInfo;
 			return (
 				isCategory && (
 					<Link href={href} as={as} key={id} passHref>
-						<CategoryBlock className={'category-block'} as={'a'}>
+						<CategoryBlock
+							className={'category-block'}
+							as={'a'}
+							svgUrl={getCategoryIconUrl({
+								categoryName: name,
+							})}
+						>
+							<div className={'category-icon-wrapper'} />
 							<LSpan className={'category-name'}>{name}</LSpan>
 						</CategoryBlock>
 					</Link>
@@ -184,14 +191,10 @@ const mapStateToProps = (state, ownProps) => {
 	const cityDisplayName = cityCode
 		? state?.city?.citiesMap?.[cityCode]?.displayName
 		: '';
-	const categoriesAndSubCategoriesInfoByCityCode = getCategoriesAndSubCategoriesInfo(
-		state,
-		ownProps,
-	);
-	const categoriesAndSubCategoriesInfoWorldWide = getCategoriesAndSubCategoriesInfo(
-		state,
-		{ lang },
-	);
+	const categoriesAndSubCategoriesInfoByCityCode =
+		getCategoriesAndSubCategoriesInfo(state, ownProps);
+	const categoriesAndSubCategoriesInfoWorldWide =
+		getCategoriesAndSubCategoriesInfo(state, { lang });
 	return {
 		categoriesAndSubCategoriesInfoByCityCode,
 		categoriesAndSubCategoriesInfoWorldWide,

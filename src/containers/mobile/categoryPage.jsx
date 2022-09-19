@@ -9,7 +9,7 @@ import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import withAmp from 'HOC/withAmp';
-import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import FloatingButton from 'Components/common/floatingButton';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -33,6 +33,9 @@ import {
 import SortOrders from 'Components/mobile/sortOrders';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import BlogsSection from 'Components/common/blogsSection';
+const HorizontalCityCardList = dynamic(() =>
+	import('Components/mobile/horizontalCityCardList'),
+);
 
 /* Constants */
 import {
@@ -66,9 +69,11 @@ import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
 	getCategoriesInfoById,
+	getCitiesMap,
 	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
+	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
@@ -283,28 +288,44 @@ const BreadCrumbContainer = styled.div`
 	}
 `;
 
-const CategoryPageElements = props => {
-	const {
-		categoryId,
-		pageType,
-		lang,
-		city,
-		helmetFunctions,
-		location,
-		productListInfo,
-		onFetchProductList,
-		entityDetails,
-		categoriesAndSubCategoriesInfoByCityCode,
-		categoriesAndSubCategoriesInfoWorldWide,
-		isSubCategoryPage,
-		subCategoryId,
-		categoryDetails,
-		isAmp,
-		prismicLongFormContent,
-		collectionIds,
-		blogPosts,
-		onFetchBlogPosts,
-	} = props;
+const FeedSectionContainer = styled.div`
+	margin: 4.8rem 0;
+	position: relative;
+
+	> .view-all .nearby-cities-see-all {
+		top: 0.4rem;
+	}
+`;
+
+const FeedSectionHeader = styled.div`
+	margin: 0 2.4rem 2.4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+`;
+
+const CategoryPageElements = ({
+	categoryId,
+	pageType,
+	lang,
+	city,
+	helmetFunctions,
+	location,
+	productListInfo,
+	onFetchProductList,
+	entityDetails,
+	categoriesAndSubCategoriesInfoByCityCode,
+	categoriesAndSubCategoriesInfoWorldWide,
+	isSubCategoryPage,
+	subCategoryId,
+	categoryDetails,
+	isAmp,
+	prismicLongFormContent,
+	collectionIds,
+	blogPosts,
+	onFetchBlogPosts,
+	nearByCityCodes,
+	citiesMap,
+	...props
+}) => {
 	const [filters, setFilters] = React.useState(getFilters(location) || {});
 	const [isFilterModalOpen, toggleFilterModal] = React.useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
@@ -522,6 +543,10 @@ const CategoryPageElements = props => {
 		}
 	}, [categoryId, cityCode, onFetchBlogPosts, subCategoryId]);
 
+	const showNearbyCities =
+		nearByCityCodes?.length &&
+		city &&
+		pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 	return (
 		<>
 			<CategoryPageWrapper
@@ -692,6 +717,21 @@ const CategoryPageElements = props => {
 						wrapInFAQSchema={wrapInFAQSchema}
 					/>
 				</Conditional>
+				<Conditional if={showNearbyCities}>
+					<FeedSectionContainer>
+						<FeedSectionHeader>
+							{strings.NEARBY_CITIES_TO_EXPLORE}
+						</FeedSectionHeader>
+						<HorizontalCityCardList
+							paramLang={lang}
+							cityCodes={nearByCityCodes}
+							citiesMap={citiesMap}
+							isNearbyCities
+							showViewAll
+							showChevron
+						/>
+					</FeedSectionContainer>
+				</Conditional>
 				<Conditional if={totalExperiencesWithoutFilters > 0}>
 					<FloatingButton
 						clickCallback={onFilterFabClick}
@@ -785,6 +825,9 @@ const mapStateToProps = (state, ownProps) => {
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
 		: null;
+	const citiesMap = getCitiesMap(state);
+	const nearByCityCodes = getNearByCityCodes(state);
+
 	return {
 		cityCode,
 		location,
@@ -801,6 +844,8 @@ const mapStateToProps = (state, ownProps) => {
 		categoryDetails,
 		collectionIds,
 		blogPosts,
+		citiesMap,
+		nearByCityCodes,
 	};
 };
 

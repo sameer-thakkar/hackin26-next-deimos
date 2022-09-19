@@ -13,6 +13,7 @@ import {
 	getFetchingStatus,
 	getBlogsByCollectionId,
 	getCurrentPage,
+	getNearByCityCodes,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -54,6 +55,8 @@ type OwnPropsType = {
 	isFilters?: boolean;
 	subCategoryCarousel?: boolean;
 	lang?: string;
+	isExperiencePage?: boolean;
+	primaryCategory?: string | number;
 };
 
 export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
@@ -63,6 +66,7 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	isFetching: getFetchingStatus(state),
 	pageType: getCurrentPage(state),
 	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
+	nearByCityCodes: getNearByCityCodes(state),
 });
 
 export const mapDispatchToProps = dispatch => {
@@ -138,10 +142,21 @@ export const getCategoriesAndSubCategoriesInfo = (
 		isFilters,
 		subCategoryCarousel,
 		lang,
+		primaryCategory,
+		isExperiencePage,
 	} = ownProps;
-	const categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
+	let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
 	const cityId = getCityIdByCityCode(state, cityCode);
 	let categoriesAndSubCategoriesInfo = [];
+
+	if (isExperiencePage && primaryCategory) {
+		const primaryCategoryIndex =
+			categoriesByCityCode?.indexOf(primaryCategory);
+		categoriesByCityCode.splice(primaryCategoryIndex, 1);
+		categoriesByCityCode.unshift(primaryCategory);
+		categoriesByCityCode = categoriesByCityCode.slice(0, 6);
+	}
+
 	if (isHeaderDropdown) {
 		categoriesAndSubCategoriesInfo.push({
 			name:
@@ -169,7 +184,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const { name, subCategories, urlSlugs, displayName } =
+			const { name, subCategories, urlSlugs, displayName, heading } =
 				categoryInfoById;
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
@@ -188,6 +203,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 				href: categoryUrlHref,
 				as: categoryUrlAsPath,
 				subCategories,
+				heading,
 			});
 			if (subCategoryCarousel) {
 				categoriesAndSubCategoriesInfo.push({
@@ -205,7 +221,8 @@ export const getCategoriesAndSubCategoriesInfo = (
 					subCategory,
 					cityCode,
 				);
-				const { name, urlSlugs, displayName } = subCategoryInfoById;
+				const { name, urlSlugs, displayName, heading } =
+					subCategoryInfoById;
 				const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
 					urlSlugs,
 					lang,
@@ -223,6 +240,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 					href: subCategoryUrlHref,
 					as: subCategoryUrlAsPath,
 					categoryId: id,
+					heading,
 				});
 			});
 		});

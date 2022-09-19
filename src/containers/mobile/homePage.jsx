@@ -15,7 +15,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
-import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 

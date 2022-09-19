@@ -20,7 +20,7 @@ import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import withCookies from 'HOC/withCookies';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -29,6 +29,8 @@ import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 
 /* Utilities */
 import {
@@ -42,6 +44,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
+import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -168,6 +171,14 @@ const SectionContainer = styled.div`
 	&.blogs-section {
 		margin: 0 auto -7.2rem;
 	}
+
+	&.nearby-cities-section {
+		margin: 7.2rem auto 0;
+
+		.cities-list-v2-scroll-wrapper {
+			margin-bottom: 0;
+		}
+	}
 `;
 
 const BigSpaceBlock = styled.div`
@@ -198,6 +209,7 @@ const CollectionsPage = ({
 	blogPosts,
 	pageType,
 	onFetchBlogPosts,
+	nearByCityCodes,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -322,6 +334,7 @@ const CollectionsPage = ({
 						if={carousalSections && carousalSections.length >= 4}
 					>
 						<SectionsTabCarousel
+							isOnCollectionsPage
 							sectionTabInfos={carousalSections}
 						/>
 					</Conditional>
@@ -443,6 +456,24 @@ const CollectionsPage = ({
 						wrapInFAQSchema={wrapInFAQSchema}
 						shouldOpenFirstAccordionPanel
 					/>
+				</Conditional>
+				<Conditional if={nearByCityCodes?.length}>
+					<SectionContainer className='nearby-cities-section'>
+						<FeedSectionHeader
+							headingType={'h2'}
+							title={strings.NEARBY_CITIES_TO_EXPLORE}
+						>
+							<ViewAllLink
+								href={getCitiesHref(lang)}
+								to={getCitiesUrl(lang)}
+							/>
+						</FeedSectionHeader>
+						<CityCardList
+							paramLang={lang}
+							preCalculatedCityCodes={nearByCityCodes}
+							isNearByCitiesSection
+						/>
+					</SectionContainer>
 				</Conditional>
 			</CollectionWrapper>
 			<DownloadAppSection isMid={true} />

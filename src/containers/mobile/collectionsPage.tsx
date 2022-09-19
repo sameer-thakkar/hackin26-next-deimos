@@ -16,7 +16,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
 import ProductCardGridMobile from 'Components/mobile/productCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import ReadMoreBox from 'Components/common/readMoreBox';
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -29,6 +29,9 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const DescriptiveProductCards = dynamic(
 	() => import('Containers/mobile/descriptiveProductCards'),
+);
+const HorizontalCityCardList = dynamic(
+	() => import('Components/mobile/horizontalCityCardList'),
 );
 
 /* Utilities */
@@ -61,7 +64,6 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -195,6 +197,19 @@ const BreadCrumbContainer = styled.div`
 	}
 `;
 
+const FeedSectionContainer = styled.div`
+	margin: 0 0 4.8rem;
+	position: relative;
+
+	.core-section-header {
+		margin: 0 2.4rem 2.4rem;
+	}
+
+	> .view-all .nearby-cities-see-all {
+		top: 0.4rem;
+	}
+`;
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -209,6 +224,7 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	onFetchBlogPosts,
+	nearByCityCodes,
 	cookies,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
@@ -320,7 +336,10 @@ const CollectionsPage = ({
 				<Conditional
 					if={carousalSections && carousalSections.length >= 4}
 				>
-					<SectionsTabCarousel carousalSections={carousalSections} />
+					<SectionsTabCarousel
+						isOnCollectionsPage
+						carousalSections={carousalSections}
+					/>
 				</Conditional>
 				{carousalSections.map(section => {
 					const { title, tourGroupIds, type } = section;
@@ -444,6 +463,22 @@ const CollectionsPage = ({
 					entityDisplayName={collectionDisplayName}
 					wrapInFAQSchema={wrapInFAQSchema}
 				/>
+			</Conditional>
+			<Conditional if={nearByCityCodes?.length}>
+				<FeedSectionContainer>
+					<FeedSectionHeader
+						headingType='h2'
+						title={strings.NEARBY_CITIES_TO_EXPLORE}
+					/>
+					<HorizontalCityCardList
+						paramLang={lang}
+						cityCodes={nearByCityCodes}
+						citiesMap={citiesMap}
+						isNearbyCities
+						showViewAll
+						showChevron
+					/>
+				</FeedSectionContainer>
 			</Conditional>
 			<DownloadSection />
 			<WhyHeadoutStrip className='is-collections-page' />

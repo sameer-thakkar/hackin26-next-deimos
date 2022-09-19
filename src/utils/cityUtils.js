@@ -136,3 +136,9 @@ export const getGlobalPageUrlHref = ({ lang }) =>
 
 export const getGlobalPageUrlAsPath = ({ lang }) =>
 	`${lang && lang !== 'en' ? `/${lang}` : '/'}`;
+
+export const getCitiesUrl = lang =>
+	`${lang && lang !== 'en' ? `/${lang}` : ''}/cities`;
+
+export const getCitiesHref = lang =>
+	`${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;

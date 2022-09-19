@@ -16,7 +16,7 @@ import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
-import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Constants */

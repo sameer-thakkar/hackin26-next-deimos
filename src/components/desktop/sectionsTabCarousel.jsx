@@ -7,9 +7,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import { debounce } from 'Utils/gen';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -18,8 +20,8 @@ import colors from 'Static/typography/colors';
 /* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
 	width: 100%;
-	margin: 0 auto;
-	padding: 4em 0;
+	margin: 3.2rem auto 2.4rem;
+	padding: 1.6rem 0;
 	position: sticky;
 	top: 12.8em;
 	background: ${colors.WHITE};
@@ -32,7 +34,7 @@ const SectionsTabCarouselContainer = styled.div`
 
 	.prev-button-wrapper {
 		left: 0;
-		top: 1.8em;
+		top: 2.2rem;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
@@ -40,7 +42,7 @@ const SectionsTabCarouselContainer = styled.div`
 
 	.next-button-wrapper {
 		right: 0;
-		top: 1.8em;
+		top: 2.2rem;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
@@ -53,6 +55,7 @@ const SectionsTabCarouselContainer = styled.div`
 		justify-content: center;
 		align-items: center;
 		margin-top: -1.6em;
+
 		svg {
 			width: 1.2em;
 			height: 1.2em;
@@ -70,22 +73,28 @@ const SectionsCardCarousel = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.8rem 1.2rem;
+	padding: 1.1rem 1.5rem;
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
-	margin: 0 0.6em;
+	margin-right: 1.2rem;
 	cursor: pointer;
 
-	&.sub-category-filters-link {
-		font-size: 10px;
-		line-height: 1em;
-		text-decoration: none;
+	&:last-child {
+		margin-right: 0;
+	}
+
+	.sub-category-icon-wrapper {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
 
 	.sub-category-name {
-		color: ${colors.GREY['44']};
+		color: ${colors.GREY_DS.G2};
 		white-space: nowrap;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 	}
 
 	&:hover,
@@ -95,6 +104,10 @@ const SectionsCardCarousel = styled.div`
 
 		.sub-category-name {
 			color: ${colors.PURPS};
+		}
+
+		.sub-category-icon-wrapper {
+			background-color: ${colors.PURPS};
 		}
 	}
 `;
@@ -178,13 +191,12 @@ class SectionsTabCarousel extends React.Component {
 
 	render() {
 		const { innerWrapperWidth, activeSection } = this.state;
-		const { sectionTabInfos } = this.props;
+		const { sectionTabInfos, isOnCollectionsPage } = this.props;
 		const isCardsArrowsRequired = innerWrapperWidth > 1200;
 		const sectionTabCards = sectionTabInfos.map((sectionTab, index) => {
 			const { title, type } = sectionTab;
 			const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
 			const subCategoryCardClass = classNames({
-				'sub-category-filters-link': true,
 				selected: index + 1 === activeSection,
 			});
 			return (
@@ -193,7 +205,12 @@ class SectionsTabCarousel extends React.Component {
 					key={id}
 					id={id}
 					onClick={() => this.onSectionTabClick({ type, title })}
+					categoryName={title}
+					svgUrl={getCategoryIconUrl({ categoryName: title })}
 				>
+					<Conditional if={!isOnCollectionsPage}>
+						<div className={'sub-category-icon-wrapper'} />
+					</Conditional>
 					<LSpan className={'sub-category-name'}>{title}</LSpan>
 				</SectionsCardCarousel>
 			);

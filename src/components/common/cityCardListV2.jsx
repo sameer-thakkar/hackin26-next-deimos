@@ -29,7 +29,6 @@ class CityCardListElements extends Component {
 		paramLang: PropTypes.string,
 		currentCityCode: PropTypes.string,
 		requestCities: PropTypes.func,
-		renderImagesInServer: PropTypes.bool,
 	};
 
 	componentDidMount() {
@@ -128,7 +127,6 @@ const CityCardList = connect(
 )(CityCardListElements);
 
 CityCardList.propTypes = {
-	renderImagesInServer: PropTypes.bool,
 	showAllCards: PropTypes.bool,
 	preCalculatedCityCodes: PropTypes.array,
 	noOfCards: PropTypes.number,
@@ -136,7 +134,6 @@ CityCardList.propTypes = {
 };
 
 CityCardList.defaultProps = {
-	renderImagesInServer: false,
 	showAllCards: false,
 };
 

@@ -13,6 +13,7 @@ import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
+	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
 	getTicketValidityContent,
@@ -36,6 +37,10 @@ import Summary from 'Components/common/productPageRevamped/summary';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -66,7 +71,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -111,6 +115,20 @@ const ProductWrapper = styled.div`
 	position: relative;
 	bottom: 1.6rem;
 	background-color: white;
+
+	.top-attractions-carousel-wrapper,
+	.circular-categories-container {
+		margin: 0 -2.4rem;
+
+		.view-all-link-wrapper {
+			right: 0;
+			top: 0.4rem;
+		}
+	}
+
+	.circular-categories-container {
+		margin-top: 2.4rem;
+	}
 `;
 
 const ContentOverlay = styled.div`
@@ -155,17 +173,14 @@ const ReviewOverlayWrapper = styled.div`
 	background-color: white;
 `;
 
-const SimilarProductsContainer = styled.div`
-	margin-top: 4rem;
-	margin-bottom: 2.4rem;
+const FeedSectionContainer = styled.div`
+	margin-top: 4.8rem;
+	position: relative;
 `;
 
-const FeedSectionHeader = styled.div`
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-size: 2.4rem;
-	font-weight: 500;
-	letter-spacing: 0.08rem;
-	margin-bottom: 1.4rem;
+const FeedSectionHeader = styled.h2`
+	margin-bottom: 1.2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
 const BookNowCTA = styled.div`
@@ -662,6 +677,11 @@ class ProductPageElements extends ProductPageBase {
 			currentPage,
 			query,
 			location,
+			collectionIds,
+			currentCity,
+			nearByCityCodes,
+			citiesMap,
+			categoriesAndSubCategoriesInfo,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -710,6 +730,9 @@ class ProductPageElements extends ProductPageBase {
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
+		const primaryCollectionId = getPrimaryCollectionId(product);
+		const primaryCategoryId = getPrimaryCategoryId(product);
+		const { cityCode, displayName: cityDisplayName } = currentCity;
 
 		return (
 			<ProductPageWrapper key='content-page'>
@@ -894,10 +917,10 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					) : null}
 
-					{similarProductIds.length > 0 && lang === 'en' ? (
-						<SimilarProductsContainer>
+					<Conditional if={similarProductIds?.length > 0}>
+						<FeedSectionContainer>
 							<FeedSectionHeader>
-								Similar Experiences
+								{strings.SIMILAR_EXPERIENCES}
 							</FeedSectionHeader>
 							<ProductCardGrid
 								productIds={similarProductIds}
@@ -907,8 +930,46 @@ class ProductPageElements extends ProductPageBase {
 								shoeMoreLinkHref=''
 								horizontal={true}
 							/>
-						</SimilarProductsContainer>
-					) : null}
+						</FeedSectionContainer>
+					</Conditional>
+					<Conditional if={collectionIds?.length}>
+						<FeedSectionContainer>
+							<FeedSectionHeader>
+								{strings.formatString(
+									strings.TOP_ATTRACTION.CITY,
+									cityDisplayName,
+								)}
+							</FeedSectionHeader>
+							<TopAttractionCarousel
+								lang={lang}
+								cityCode={cityCode}
+								currentCollectionId={primaryCollectionId}
+								showPrice={false}
+							/>
+						</FeedSectionContainer>
+					</Conditional>
+					<Conditional if={categoriesAndSubCategoriesInfo?.length}>
+						<ThingsToDoSection
+							cityDisplayName={cityDisplayName}
+							cityCode={cityCode}
+							lang={lang}
+							primaryCategory={primaryCategoryId}
+							isOnExperiencePage
+						/>
+					</Conditional>
+					<FeedSectionContainer>
+						<FeedSectionHeader>
+							{strings.NEARBY_CITIES_TO_EXPLORE}
+						</FeedSectionHeader>
+						<HorizontalCityCardList
+							paramLang={lang}
+							cityCodes={nearByCityCodes}
+							citiesMap={citiesMap}
+							isNearbyCities
+							showViewAll
+							showChevron
+						/>
+					</FeedSectionContainer>
 				</ProductWrapper>
 				<BreadCrumbs
 					params={query}
@@ -926,7 +987,7 @@ class ProductPageElements extends ProductPageBase {
 						scrollToVariantSection={this.scrollToVariantSection}
 					/>
 				</BookNowCTA>
-				{overlayVisible && (
+				<Conditional if={overlayVisible}>
 					<ContentOverlay>
 						<ContentOverlayWrapper>
 							<CustomHeader
@@ -943,7 +1004,7 @@ class ProductPageElements extends ProductPageBase {
 							</OverlayFooterContainer>
 						</ContentOverlayWrapper>
 					</ContentOverlay>
-				)}
+				</Conditional>
 			</ProductPageWrapper>
 		);
 	}

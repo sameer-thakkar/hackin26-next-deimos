@@ -33,7 +33,6 @@ import { PAGE_TYPE } from 'Constants/constants';
 import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 
 /* Typography */
-import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

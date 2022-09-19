@@ -40,7 +40,10 @@ const ImageContainer = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		height: auto;
+
+		img {
+			width: calc(100vw - 4.8rem) !important;
+		}
 	}
 `;
 

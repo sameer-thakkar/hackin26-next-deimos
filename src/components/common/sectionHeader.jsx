@@ -40,18 +40,12 @@ const SectionHeader = props => {
 			<div className='core-section-header-main-content'>
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
-						{headingType === 'h1' ? (
-							<TitleText className={computedTitleClassName}>
-								{title}
-							</TitleText>
-						) : (
-							<TitleText
-								className={computedTitleClassName}
-								as={'h2'}
-							>
-								{title}
-							</TitleText>
-						)}
+						<TitleText
+							className={computedTitleClassName}
+							as={headingType || 'h2'}
+						>
+							{title}
+						</TitleText>
 					</Conditional>
 					<Conditional if={subtitle}>
 						<p className='block core-text core-section-text'>

@@ -16,6 +16,7 @@ import {
 	getCategoriesAndSubCategoriesInfo,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Constants */
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
@@ -30,7 +31,7 @@ const SubCategoryCarouselContainer = styled.div`
 
 	.prev-button-wrapper {
 		left: 0;
-		top: 1.8em;
+		top: 2.2rem;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
@@ -38,7 +39,7 @@ const SubCategoryCarouselContainer = styled.div`
 
 	.next-button-wrapper {
 		right: 0;
-		top: 1.8em;
+		top: 2.2rem;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
@@ -78,21 +79,24 @@ const SubCategoryCardContainer = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.8rem 1.2rem;
-	border-radius: 0.4em;
+	padding: 1.1rem 1.5rem;
+	border-radius: 0.4rem;
 	background: ${colors.WHITE};
-	margin: 0 0.6em;
+	margin-right: 1.2rem;
 	cursor: pointer;
-
-	&.sub-category-filters-link {
-		font-size: 10px;
-		line-height: 1em;
-	}
 
 	.sub-category-name {
 		color: ${colors.GREY['44']};
 		white-space: nowrap;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+	}
+
+	.sub-category-icon-wrapper {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
 
 	&:hover,
@@ -103,6 +107,14 @@ const SubCategoryCardContainer = styled.div`
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
+
+		.sub-category-icon-wrapper {
+			background-color: ${colors.PURPS};
+		}
+	}
+
+	&:last-child {
+		margin-right: 0;
 	}
 `;
 
@@ -158,7 +170,11 @@ class SubCategoryCarouselElement extends React.Component {
 					as={'a'}
 					href={as}
 					key={id}
+					svgUrl={getCategoryIconUrl({ categoryName: name })}
 				>
+					{id !== ALL_SUB_CATEGORIES && (
+						<div className={'sub-category-icon-wrapper'} />
+					)}
 					<LSpan className={'sub-category-name'}>{name}</LSpan>
 				</SubCategoryCardContainer>
 			);

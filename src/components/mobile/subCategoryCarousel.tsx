@@ -7,12 +7,14 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import {
 	getCategoriesAndSubCategoriesInfo,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Constants */
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
@@ -31,66 +33,34 @@ const SubCategoryCarouselContainer = styled.div`
 		width: 0;
 		height: 0;
 	}
-
-	.prev-button-wrapper {
-		left: 0;
-		top: 1.5em;
-		height: 4em;
-		width: 3.4em;
-		background: ${colors.WHITE};
-	}
-
-	.next-button-wrapper {
-		right: 0;
-		top: 1.5em;
-		height: 4em;
-		width: 3.4em;
-		background: ${colors.WHITE};
-	}
-
-	.arrow-button {
-		width: 3.4em;
-		height: 3.4em;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		margin-top: -1.5em;
-
-		svg {
-			width: 1.2em;
-			height: 1.2em;
-		}
-	}
-
-	.arrow-button-list {
-		width: 100%;
-		transform: none;
-	}
 `;
 
-const SubCategoryCardContainer = styled.a`
+const SubCategoryCardContainer = styled.a<{ svgUrl: string }>`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.8em 1.2em;
-	border-radius: 0.4em;
+	padding: 0.7rem 1.1rem;
+	border-radius: 0.4rem;
 	background: ${colors.WHITE};
-	margin: 0 0.6em;
+	margin-right: 0.8rem;
 	cursor: pointer;
 
-	&.sub-category-filters-link {
-		font-size: 10px;
-		line-height: 1em;
-		text-decoration: none;
+	.sub-category-icon-wrapper {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: 0.8rem;
+		background-color: ${colors.GREY_DS.G2};
+		mask: ${({ svgUrl }) => `url("${svgUrl}") no-repeat center / contain`};
 	}
 
 	.sub-category-name {
 		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		white-space: nowrap;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 
+	&:active,
 	&.selected {
 		background: ${colors.PURPS_LEVEL_10};
 		border: 1px solid ${colors.PURPS_LEVEL_10};
@@ -98,6 +68,14 @@ const SubCategoryCardContainer = styled.a`
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
+
+		.sub-category-icon-wrapper {
+			background: ${colors.PURPS};
+		}
+	}
+
+	&:last-child {
+		margin-right: 0;
 	}
 `;
 
@@ -124,7 +102,6 @@ const SubCategoryCarouselElement = (props: Props) => {
 	const subCollectionCards = subCategoriesInfo.map(subCategory => {
 		const { name, as, id } = subCategory;
 		const subCategoryCardClass = classNames({
-			'sub-category-filters-link': true,
 			selected: isSubCategoryPage
 				? Number(id) === Number(subCategoryId)
 				: id === ALL_SUB_CATEGORIES,
@@ -135,7 +112,11 @@ const SubCategoryCarouselElement = (props: Props) => {
 				as={'a'}
 				href={as}
 				key={id}
+				svgUrl={getCategoryIconUrl({ categoryName: name })}
 			>
+				<Conditional if={id !== ALL_SUB_CATEGORIES}>
+					<div className='sub-category-icon-wrapper' />
+				</Conditional>
 				<LSpan className={'sub-category-name'}>{name}</LSpan>
 			</SubCategoryCardContainer>
 		);

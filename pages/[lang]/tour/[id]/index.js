@@ -44,8 +44,10 @@ import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchSlots } from 'Thunks/slots';
 import { fetchReviewsByTgid } from 'Thunks/review';
-import { fetchCities } from 'Thunks/city';
+import { fetchCities, fetchNearByCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
+import { fetchCollections } from 'Thunks/collections';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
 import {
@@ -182,13 +184,15 @@ ProductPageElements.getInitialProps = async ctx => {
 	}
 	/* PreRender Server Functions */
 
-	await store.dispatch(fetchCities());
-	await store.dispatch(changePage(PAGE_TYPE.EXPERIENCE));
-	await store.dispatch(resetBookingStore({ id }));
-	await store.dispatch(fetchProduct({ id, lang, req }));
-	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
-	await store.dispatch(fetchSlots({ id, forDays: 10 }));
-	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 500 }));
+	await Promise.all([
+		store.dispatch(fetchCities()),
+		store.dispatch(changePage(PAGE_TYPE.EXPERIENCE)),
+		store.dispatch(resetBookingStore({ id })),
+		store.dispatch(fetchProduct({ id, lang, req })),
+		store.dispatch(fetchSimilarProducts({ id, lang, req })),
+		store.dispatch(fetchSlots({ id, forDays: 10 })),
+		store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 500 })),
+	]);
 
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
@@ -228,10 +232,10 @@ ProductPageElements.getInitialProps = async ctx => {
 		});
 	const state = store.getState();
 	const currentCityCode = state?.city?.currentCityCode;
+	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	const getMetaScript = ({ params }) => {
 		const product = getProduct(state, params.id);
 		const slots = getSlots(state, params.id);
-		const currentCity = state?.city?.citiesMap?.[currentCityCode];
 		if (!product || !currentCity) {
 			return null;
 		}
@@ -242,9 +246,31 @@ ProductPageElements.getInitialProps = async ctx => {
 			slots,
 		});
 	};
-
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
+	const cityLatitude = currentCity?.latitude;
+	const cityLongitude = currentCity?.longitude;
+
+	await Promise.all([
+		store.dispatch(
+			fetchCollections({
+				cityCode: currentCityCode,
+				lang,
+				limit: 10,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
+		),
+		store.dispatch(
+			fetchNearByCities({
+				cityLatitude,
+				cityLongitude,
+				cityCode: currentCityCode,
+			}),
+		),
+	]);
+
 	return {
 		id,
 		isAmp,

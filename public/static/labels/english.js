@@ -1863,5 +1863,6 @@ export const EN = {
 		PAY_WITH: 'Pay with',
 	},
 	SELECT_PAYMENT_METHOD: 'Please select a payment method to proceed.',
+	SIMILAR_EXPERIENCES: "Similar experiences you'd love",
 	NUMBER_OF_PAYMENT_METHODS: '{0} options available.',
 };

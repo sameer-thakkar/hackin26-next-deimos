@@ -51,6 +51,7 @@ const CollectionContainerWrapper = styled.div`
 		transition: top 0.2s ease-in-out 0s;
 	}
 `;
+
 const CollectionCardContainer = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -116,6 +117,7 @@ const CollectionCard = ({
 	currentCityCode,
 	currenciesMap,
 	collectionNamePrefix,
+	showPrice = true,
 }) => {
 	const {
 		displayName,
@@ -147,6 +149,7 @@ const CollectionCard = ({
 		collectionStartingPrice
 			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
+
 	return (
 		<Link
 			as={collectionUrlAsPath}
@@ -173,9 +176,13 @@ const CollectionCard = ({
 					<CollectionName>
 						<LSpan className='collection-name'>{displayName}</LSpan>
 					</CollectionName>
-					<CollectionPrice>
-						<LSpan className='collection-price'>{subHeading}</LSpan>
-					</CollectionPrice>
+					<Conditional if={showPrice}>
+						<CollectionPrice>
+							<LSpan className='collection-price'>
+								{subHeading}
+							</LSpan>
+						</CollectionPrice>
+					</Conditional>
 				</CollectionCardContainer>
 			</CollectionContainerWrapper>
 		</Link>

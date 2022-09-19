@@ -47,7 +47,7 @@ import { isBlogSupportedLang } from 'Utils/gen';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import SearchBox from 'Components/common/searchBox';
 import Heading from 'Components/common/heading';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';

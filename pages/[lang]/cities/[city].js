@@ -56,7 +56,7 @@ import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
 
 const CitiesFeedPageDesktop = dynamic(
-	() => import('Containers/desktop/citiesFeedPageV2'),
+	() => import('Containers/desktop/citiesFeedPage'),
 	{
 		loading: () => <PageLoader />,
 	},

@@ -23,6 +23,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
+import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import {
 	getAvailableProductIds,
 	getBlogsByCityCode,
@@ -57,7 +58,7 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import Conditional from 'Components/common/conditional';
 import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import CityCardList from 'Components/common/cityCardListV2';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
@@ -180,8 +181,6 @@ const CitiesPageElements = ({
 	const toursLink = `${
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
-	const citiesHref = `${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
-	const citiesUrl = `${lang && lang !== 'en' ? `/${lang}` : ''}/cities`;
 
 	return (
 		<div className='feed-wrapper'>
@@ -284,10 +283,12 @@ const CitiesPageElements = ({
 						headingType={'h2'}
 						title={strings.NEARBY_CITIES_TO_EXPLORE}
 					>
-						<ViewAllLink href={citiesHref} to={citiesUrl} />
+						<ViewAllLink
+							href={getCitiesHref(lang)}
+							to={getCitiesUrl(lang)}
+						/>
 					</FeedSectionHeader>
 					<CityCardList
-						renderImagesInServer={false}
 						paramLang={lang}
 						preCalculatedCityCodes={nearByCityCodes}
 						isNearByCitiesSection

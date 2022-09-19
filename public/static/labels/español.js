@@ -1979,5 +1979,6 @@ export const ES = {
 		PAY_WITH: 'Pagar con',
 	},
 	SELECT_PAYMENT_METHOD: 'Selecciona un método de pago para proceder.',
+	SIMILAR_EXPERIENCES: 'Experiencias similares que te encantarán',
 	NUMBER_OF_PAYMENT_METHODS: '{0} opciones disponibles',
 };

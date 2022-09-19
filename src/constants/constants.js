@@ -1938,3 +1938,6 @@ export const CASHBACK_EFFICACY_EXPERIMENT_DOMAINS = [
 	'https://book.malaysia-tickets.com',
 	'https://book.singapore-tickets.com',
 ];
+
+export const ENTITY_ICONS_FOLDER_LINK =
+	'https://cdn-imgix-open.headout.com/categories';

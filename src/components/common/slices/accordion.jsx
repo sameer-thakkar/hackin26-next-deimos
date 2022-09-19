@@ -103,7 +103,7 @@ const Accordion = ({
 	clickHandler = null,
 	useSchema = false,
 	renderAsChildren = false,
-	trackClickEvent,
+	trackClickEvent = null,
 }) => {
 	const isAmp = useAmp();
 	const accordionRef = useRef(null);

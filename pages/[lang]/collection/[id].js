@@ -37,6 +37,7 @@ import { changeCity } from 'Actions/city';
 import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchBlogPosts } from 'Thunks/blogs';
+import { fetchNearByCities } from 'Thunks/city';
 
 /* Constants */
 import {
@@ -220,6 +221,9 @@ CollectionsPage.getInitialProps = async ({
 		noIndex,
 		supportedLanguages: unFormattedSupportedLanguages,
 	} = collectionInfo;
+	const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
+	const cityLatitude = currentCity?.latitude;
+	const cityLongitude = currentCity?.longitude;
 	const supportedLanguages = getLowerCaseLangCodes(
 		unFormattedSupportedLanguages,
 	);
@@ -243,6 +247,13 @@ CollectionsPage.getInitialProps = async ({
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 20 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(fetchBlogPosts({ collectionId: id })),
+		store.dispatch(
+			fetchNearByCities({
+				cityLatitude,
+				cityLongitude,
+				cityCode,
+			}),
+		),
 	]);
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),

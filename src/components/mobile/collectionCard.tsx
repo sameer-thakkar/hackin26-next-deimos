@@ -109,6 +109,7 @@ const CollectionCard = ({
 	currentCityCode,
 	currenciesMap,
 	collectionNamePrefix,
+	showPrice = true,
 }) => {
 	const { displayName, heroImageUrl, startingPrice, urlSlugs, cityCode } =
 		collectionCardInfo;
@@ -160,9 +161,13 @@ const CollectionCard = ({
 					<CollectionName>
 						<LSpan className='collection-name'>{displayName}</LSpan>
 					</CollectionName>
-					<CollectionPrice>
-						<LSpan className='collection-price'>{subHeading}</LSpan>
-					</CollectionPrice>
+					<Conditional if={showPrice}>
+						<CollectionPrice>
+							<LSpan className='collection-price'>
+								{subHeading}
+							</LSpan>
+						</CollectionPrice>
+					</Conditional>
 				</CollectionCardContainer>
 			</CollectionContainerWrapper>
 		</Link>

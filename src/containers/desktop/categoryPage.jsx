@@ -16,7 +16,7 @@ import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
@@ -24,6 +24,9 @@ const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 
 /* Redux Store */
 import {
@@ -36,6 +39,7 @@ import { fetchBlogPosts } from 'Thunks/blogs';
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getFilters } from 'Utils/urlUtils';
+import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import {
 	getCategoriesInfoById,
@@ -46,6 +50,7 @@ import {
 	getSubCategoriesInfoById,
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
+	getNearByCityCodes,
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -144,6 +149,10 @@ const SpaceBlock = styled.div`
 	height: ${({ space }) => `${space}rem`};
 `;
 
+const FeedSectionContainer = styled.div`
+	margin: 7.2rem 0 0;
+`;
+
 const CategoryPageElements = ({
 	location,
 	city,
@@ -162,6 +171,7 @@ const CategoryPageElements = ({
 	pageSortingParams: pageSortingParamsProp,
 	blogPosts,
 	onFetchBlogPosts,
+	nearByCityCodes,
 }) => {
 	const [pageSortingParams, setPageSortingParams] = React.useState(
 		pageSortingParamsProp,
@@ -246,6 +256,7 @@ const CategoryPageElements = ({
 		'full-width': productsNotFound,
 	});
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
+	const showNearbyCities = nearByCityCodes?.length && city && !isTourListPage;
 
 	useEffect(() => {
 		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
@@ -383,7 +394,25 @@ const CategoryPageElements = ({
 						wrapInFAQSchema={wrapInFAQSchema}
 					/>
 				</Conditional>
-				<SpaceBlock space={7.2} />
+				<Conditional if={showNearbyCities}>
+					<FeedSectionContainer>
+						<FeedSectionHeader
+							headingType={'h2'}
+							title={strings.NEARBY_CITIES_TO_EXPLORE}
+						>
+							<ViewAllLink
+								href={getCitiesHref(lang)}
+								to={getCitiesUrl(lang)}
+							/>
+						</FeedSectionHeader>
+						<CityCardList
+							paramLang={lang}
+							preCalculatedCityCodes={nearByCityCodes}
+							isNearByCitiesSection
+						/>
+					</FeedSectionContainer>
+				</Conditional>
+				<SpaceBlock space={3.8} />
 				<DownloadAppSection isMid={true} />
 			</CategoryPageWrapper>
 		</>
@@ -437,6 +466,8 @@ export const mapStateToProps = (state, ownProps) => {
 			? getCity(state, cityCode)
 			: null;
 	const productListInfo = getProductListByCityCode(state, cityCode);
+	const nearByCityCodes = getNearByCityCodes(state);
+
 	return {
 		productListInfo,
 		query,
@@ -452,6 +483,7 @@ export const mapStateToProps = (state, ownProps) => {
 		categoryDetails,
 		collectionIds,
 		blogPosts,
+		nearByCityCodes,
 	};
 };
 

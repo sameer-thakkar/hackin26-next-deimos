@@ -303,8 +303,6 @@ class HeaderUserBox extends React.Component {
 	render() {
 		const {
 			user,
-			wishlistCount,
-			showWishlist,
 			loginConfig: { showWrapper },
 			router: {
 				query: { lang },

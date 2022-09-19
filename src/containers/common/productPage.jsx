@@ -12,13 +12,19 @@ import { fetchProduct } from 'Thunks/product';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { changePage } from 'Actions/page';
 import { PAGE_TYPE } from 'Constants/constants';
-import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
+import {
+	getPrimaryCategoryId,
+	getProductPageTitle,
+	getTourCityCode,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
 	getCitiesMap,
+	getCollectionCardIdsByCityCode,
 	getCurrentPage,
 	getHost,
+	getNearByCityCodes,
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
@@ -27,6 +33,7 @@ import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -119,11 +126,27 @@ class ProductPageElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id, lang, query } = ownProps;
+	const { id, lang, query, product } = ownProps;
 	const currentCityCode = state?.city?.currentCityCode;
 	const similarProductIds =
 		state?.similarProductStore?.[String(id)]?.productIdList || [];
 	const currentPage = getCurrentPage(state);
+	const collectionIds = getCollectionCardIdsByCityCode(
+		state,
+		currentCityCode,
+	);
+	const nearByCityCodes = getNearByCityCodes(state);
+	const primaryCategory = getPrimaryCategoryId(product);
+	const categoriesAndSubCategoriesInfo = getCategoriesAndSubCategoriesInfo(
+		state,
+		{
+			cityCode: currentCityCode,
+			isExperiencePage: true,
+			lang,
+			primaryCategory,
+		},
+	);
+
 	return {
 		id,
 		query,
@@ -142,6 +165,9 @@ const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
 		currentPage,
+		collectionIds,
+		nearByCityCodes,
+		categoriesAndSubCategoriesInfo,
 	};
 };
 

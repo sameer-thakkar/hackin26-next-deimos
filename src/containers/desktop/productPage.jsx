@@ -2,6 +2,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -16,7 +17,6 @@ import AccordionContentSection from 'Components/common/productPageRevamped/accor
 import Summary from 'Components/common/productPageRevamped/summary';
 import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
 import MapSection from 'Components/common/productPageRevamped/mapSection';
-import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
 import Alert from 'Components/common/productPageRevamped/alert';
@@ -30,6 +30,13 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+const TopAttractionCarousel = dynamic(() =>
+	import('Components/desktop/topAttractionCarousel'),
+);
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+import CityCardList from 'Components/common/cityCardListV2';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
 
 /* Utilities */
 import {
@@ -41,6 +48,7 @@ import {
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
 	getCancellationPolicyContent,
+	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
 	getTicketValidityContent,
@@ -54,6 +62,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
+import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 
 /* Constants */
@@ -114,20 +123,12 @@ const StickyWrapper = styled.div`
 	top: 15rem;
 `;
 
-const SimilarProductsContainer = styled.div`
-	margin: 7.2rem 0;
-`;
-
 const SimilarProductsListWrapper = styled.div`
 	width: 120rem;
 `;
 
-const FeedSectionHeader = styled.div`
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-size: 2.4rem;
-	font-weight: 500;
-	letter-spacing: 0.08rem;
-	color: ${colors.GREY['44']};
+const FeedSectionContainer = styled.div`
+	margin: 7.2rem 0;
 `;
 
 const VariantListHeading = styled.h2`
@@ -213,7 +214,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		const { product, currentCity, inventoryData } = this.props;
+		const { product, currentCity } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product || !currentCity) {
 			return;
@@ -391,7 +392,11 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			selectVariantId,
 			variantId,
+			collectionIds,
+			nearByCityCodes,
+			categoriesAndSubCategoriesInfo,
 		} = this.props;
+
 		if (!product || !currentCity) {
 			return <PageLoader />;
 		}
@@ -417,6 +422,9 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 		} = product;
+		const { cityCode, displayName: cityDisplayName } = currentCity;
+		const primaryCollectionId = getPrimaryCollectionId(product);
+		const primaryCategoryId = getPrimaryCategoryId(product);
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
 		const { longitude, latitude } = startLocation;
@@ -669,16 +677,13 @@ class ProductPageElements extends ProductPageBase {
 							{this.getSidebarSection(product)}
 						</RightColumnWrapper>
 					</ProductWrapperTop>
-					{similarProductIds.length ? (
-						<SimilarProductsContainer>
+					<Conditional if={similarProductIds?.length}>
+						<FeedSectionContainer>
 							<SimilarProductsListWrapper>
-								<FeedSectionHeader>
-									{strings.formatString(
-										strings.PP_HEADING_SIMILAR_PROD,
-										name,
-									)}
-								</FeedSectionHeader>
-
+								<FeedSectionHeader
+									headingType='h2'
+									title={strings.SIMILAR_EXPERIENCES}
+								/>
 								<ProductCardList
 									productIds={similarProductIds}
 									showCityName={false}
@@ -687,10 +692,51 @@ class ProductPageElements extends ProductPageBase {
 									elementsToSlide={2}
 								/>
 							</SimilarProductsListWrapper>
-						</SimilarProductsContainer>
-					) : null}
+						</FeedSectionContainer>
+					</Conditional>
+					<Conditional if={collectionIds?.length}>
+						<FeedSectionContainer>
+							<FeedSectionHeader
+								headingType='h2'
+								title={strings.formatString(
+									strings.TOP_ATTRACTION.CITY,
+									cityDisplayName,
+								)}
+							/>
+							<TopAttractionCarousel
+								lang={lang}
+								cityCode={cityCode}
+								currentCollectionId={primaryCollectionId}
+								showPrice={false}
+							/>
+						</FeedSectionContainer>
+					</Conditional>
+					<Conditional if={categoriesAndSubCategoriesInfo?.length}>
+						<ThingsToDoSection
+							cityDisplayName={cityDisplayName}
+							cityCode={cityCode}
+							lang={lang}
+							primaryCategory={primaryCategoryId}
+							isExperiencePage
+						/>
+					</Conditional>
+					<FeedSectionContainer>
+						<FeedSectionHeader
+							headingType={'h2'}
+							title={strings.NEARBY_CITIES_TO_EXPLORE}
+						>
+							<ViewAllLink
+								href={getCitiesHref(lang)}
+								to={getCitiesUrl(lang)}
+							/>
+						</FeedSectionHeader>
+						<CityCardList
+							paramLang={lang}
+							preCalculatedCityCodes={nearByCityCodes}
+							isNearByCitiesSection
+						/>
+					</FeedSectionContainer>
 				</ProductPageWrapper>
-				<WishlistModal />
 				<Conditional if={variantId}>
 					<SelectedVariantBar
 						selectedVariantId={variantId}

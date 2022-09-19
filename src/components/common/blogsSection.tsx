@@ -39,7 +39,7 @@ const BlogsContainer = styled.div<{ hasGreyBackground: boolean }>`
 	}
 `;
 
-export const SectionHeading = styled.h1`
+export const SectionHeading = styled.h2`
 	margin-bottom: 2.4rem;
 	margin-left: 2.4rem;
 	color: ${colors.GREY_DS.G2};

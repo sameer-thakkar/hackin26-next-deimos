@@ -26,56 +26,60 @@ import {
 	TOP_ATTRACTIONS_COUNT,
 } from 'Constants/constants';
 
-class TopAttractionCarouselElement extends React.Component {
-	render() {
-		const { currentCollectionId, isCategoryPage, subCategoryId, city } =
-			this.props;
-		let { collectionIds } = this.props;
-		if (
-			isCategoryPage &&
-			Number(subCategoryId) === TICKETS_SUBCATEGORY_ID &&
-			city?.id === DUBAI_CITY_ID
-		) {
-			collectionIds = sortCollectionIdsForDubaiThemeParks(collectionIds);
-		}
-		const isCardsArrowsRequired = collectionIds.length > 6;
-		const collectionCards = collectionIds
-			.filter(collectionId => currentCollectionId !== collectionId)
-			.map((collectionId, index) => (
-				<CollectionCard
-					key={collectionId}
-					collectionNamePrefix={isCategoryPage ? index + 1 : null}
-					id={collectionId}
-				/>
-			))
-			.splice(0, TOP_ATTRACTIONS_COUNT);
-		const settings = {
-			className: 'cities-card-list',
-			elementsToSlide: 5,
-			elementsToShow: 6,
-		};
-		const containerClass = classNames({
-			'horizontal-scroll-wrapper': true,
-			'cities-list-v2-scroll-wrapper': true,
-			'no-arrow-button-city-search': !isCardsArrowsRequired,
-		});
-
-		return (
-			<div className={containerClass}>
-				<Conditional if={isCardsArrowsRequired}>
-					<LateralCarousel isCollectionCarousel {...settings}>
-						{collectionCards}
-					</LateralCarousel>
-				</Conditional>
-				<Conditional if={!isCardsArrowsRequired}>
-					<LateralCarousel {...settings}>
-						{collectionCards}
-					</LateralCarousel>
-				</Conditional>
-			</div>
-		);
+const TopAttractionCarouselElement = ({
+	currentCollectionId,
+	isCategoryPage,
+	subCategoryId,
+	city,
+	showPrice,
+	...props
+}) => {
+	let { collectionIds } = props;
+	if (
+		isCategoryPage &&
+		Number(subCategoryId) === TICKETS_SUBCATEGORY_ID &&
+		city?.id === DUBAI_CITY_ID
+	) {
+		collectionIds = sortCollectionIdsForDubaiThemeParks(collectionIds);
 	}
-}
+	const isCardsArrowsRequired = collectionIds.length > 6;
+	const collectionCards = collectionIds
+		.filter(collectionId => currentCollectionId !== collectionId)
+		.map((collectionId, index) => (
+			<CollectionCard
+				key={collectionId}
+				collectionNamePrefix={isCategoryPage ? index + 1 : null}
+				id={collectionId}
+				showPrice={showPrice}
+			/>
+		))
+		.splice(0, TOP_ATTRACTIONS_COUNT);
+	const settings = {
+		className: 'cities-card-list',
+		elementsToSlide: 5,
+		elementsToShow: 6,
+	};
+	const containerClass = classNames({
+		'horizontal-scroll-wrapper': true,
+		'cities-list-v2-scroll-wrapper': true,
+		'no-arrow-button-city-search': !isCardsArrowsRequired,
+	});
+
+	return (
+		<div className={containerClass}>
+			<Conditional if={isCardsArrowsRequired}>
+				<LateralCarousel isCollectionCarousel {...settings}>
+					{collectionCards}
+				</LateralCarousel>
+			</Conditional>
+			<Conditional if={!isCardsArrowsRequired}>
+				<LateralCarousel {...settings}>
+					{collectionCards}
+				</LateralCarousel>
+			</Conditional>
+		</div>
+	);
+};
 
 const mapStateToProps = (state, ownProps) => {
 	const { categoryId, subCategoryId, cityCode } = ownProps;
@@ -111,6 +115,7 @@ TopAttractionCarousel.propTypes = {
 TopAttractionCarousel.defaultProps = {
 	renderImagesInServer: false,
 	showAllCards: false,
+	showPrice: true,
 };
 
 export default TopAttractionCarousel;

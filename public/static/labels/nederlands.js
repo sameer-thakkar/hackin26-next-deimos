@@ -1934,4 +1934,5 @@ export const NL = {
 	PAYPAL: {
 		PAY_WITH: 'Betaal met',
 	},
+	SIMILAR_EXPERIENCES: 'Soortgelijke ervaringen die je leuk zou vinden',
 };

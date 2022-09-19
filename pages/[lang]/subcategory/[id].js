@@ -37,6 +37,7 @@ import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchBlogPosts } from 'Thunks/blogs';
+import { fetchNearByCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
 
 /* Constants */
@@ -113,10 +114,21 @@ SubCategoryPage.getInitialProps = async ({
 		...addFilterAndSortingKeys(query),
 	});
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
+		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
+		const cityLatitude = currentCity?.latitude;
+		const cityLongitude = currentCity?.longitude;
+
 		await Promise.all([
 			store.dispatch(changeCity({ cityCode })),
 			store.dispatch(
 				fetchBlogPosts({ subCategoryId: id, city: cityCode }),
+			),
+			store.dispatch(
+				fetchNearByCities({
+					cityLatitude,
+					cityLongitude,
+					cityCode,
+				}),
 			),
 		]);
 	}

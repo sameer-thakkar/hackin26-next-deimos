@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import Slider from 'react-slick';
+import dynamic from 'next/dynamic';
 import BannerComp from './banner';
 import StaticBanner from 'Components/common/staticBanner';
 import Conditional from 'Components/common/conditional';
@@ -17,6 +17,8 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 } from 'Constants/constants';
 import { debounce } from 'Utils/gen';
+
+const Slider = dynamic(() => import('react-slick'));
 
 const slideWidth = 120,
 	marginX = 1.2;

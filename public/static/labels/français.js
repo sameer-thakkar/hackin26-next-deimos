@@ -1832,6 +1832,7 @@ export const FR = {
 	PAYPAL: {
 		PAY_WITH: 'Payer avec',
 	},
+	SIMILAR_EXPERIENCES: 'Expériences similaires qui pourraient vous plaire',
 	SELECT_PAYMENT_METHOD:
 		'Veuillez sélectionner un mode de paiement pour poursuivre.',
 	NUMBER_OF_PAYMENT_METHODS: '{0} options disponibles',
