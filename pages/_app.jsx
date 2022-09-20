@@ -134,7 +134,7 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import {
-	checkIfNonExperimentGroup,
+	checkIfExperimentGroup,
 	getABTestingVariantBySandboxId,
 } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -243,13 +243,18 @@ class AppElements extends App {
 	};
 
 	onHSIDReady({ hsid }) {
-		const { store } = this.props;
+		const { store, location } = this.props;
+		const { query } = location ?? {};
+		const { id } = query ?? {};
 		if (hsid) {
 			const state = store.getState();
 			this.setCustomDimension(state);
 			const domainConfig = getDomainConfigFromStore(state);
-			const isExperimentGroup = checkIfNonExperimentGroup(
+			const cookies = Cookies.get();
+			const isExperimentGroup = checkIfExperimentGroup(
 				domainConfig?.host,
+				id,
+				cookies,
 			);
 			// track cashback efficacy.
 			if (isExperimentGroup) {

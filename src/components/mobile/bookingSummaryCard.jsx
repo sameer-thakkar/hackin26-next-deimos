@@ -1588,6 +1588,8 @@ const mapStateToProps = (state, ownProps) => {
 	const showCashbackInfo = shouldShowCashback({
 		hsid,
 		domainConfig: getDomainConfig(state),
+		id,
+		cookies: ownProps.cookies,
 	});
 
 	return {
