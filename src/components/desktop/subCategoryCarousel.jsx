@@ -170,7 +170,7 @@ class SubCategoryCarouselElement extends React.Component {
 					as={'a'}
 					href={as}
 					key={id}
-					svgUrl={getCategoryIconUrl({ categoryName: name })}
+					svgUrl={getCategoryIconUrl({ entityId: id })}
 				>
 					{id !== ALL_SUB_CATEGORIES && (
 						<div className={'sub-category-icon-wrapper'} />

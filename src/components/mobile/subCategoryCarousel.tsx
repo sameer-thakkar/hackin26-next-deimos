@@ -112,7 +112,7 @@ const SubCategoryCarouselElement = (props: Props) => {
 				as={'a'}
 				href={as}
 				key={id}
-				svgUrl={getCategoryIconUrl({ categoryName: name })}
+				svgUrl={getCategoryIconUrl({ entityId: id })}
 			>
 				<Conditional if={id !== ALL_SUB_CATEGORIES}>
 					<div className='sub-category-icon-wrapper' />

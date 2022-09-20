@@ -147,5 +147,7 @@ export const imgixLoader = ({ src, width, quality = null }) => {
 	return url.href;
 };
 
-export const getCategoryIconUrl = ({ categoryName }) =>
-	`${ENTITY_ICONS_FOLDER_LINK}/${categoryName}.svg`;
+export const getCategoryIconUrl = ({ entityId, isCategory = false }) => {
+	const filePrefix = isCategory ? 'cat_' : 'sub_';
+	return `${ENTITY_ICONS_FOLDER_LINK}/${filePrefix}${entityId}.svg`;
+};

@@ -83,6 +83,8 @@ interface TProps {
 	categoryUrl: string;
 	shouldHighlightCategory?: boolean;
 	isSelected?: boolean;
+	entityId: string;
+	isCategory: boolean;
 }
 
 const CategoryTab = ({
@@ -91,13 +93,15 @@ const CategoryTab = ({
 	categoryUrl,
 	shouldHighlightCategory = false,
 	isSelected = false,
+	entityId,
+	isCategory,
 }: TProps) => (
 	<Link href={categoryUrl} passHref>
 		<TabContainer
 			as={'a'}
 			title={categoryHeading}
 			$shouldHighlightCategory={shouldHighlightCategory}
-			svgUrl={getCategoryIconUrl({ categoryName })}
+			svgUrl={getCategoryIconUrl({ entityId, isCategory })}
 			className={classNames({ selected: isSelected })}
 		>
 			<div className={'category-icon-wrapper'} />

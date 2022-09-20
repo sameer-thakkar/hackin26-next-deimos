@@ -109,7 +109,8 @@ const CategoriesPage = (props: Props) => {
 										className={'category-block'}
 										as={'a'}
 										svgUrl={getCategoryIconUrl({
-											categoryName: name,
+											entityId: id,
+											isCategory,
 										})}
 									>
 										<div
@@ -136,7 +137,8 @@ const CategoriesPage = (props: Props) => {
 							className={'category-block'}
 							as={'a'}
 							svgUrl={getCategoryIconUrl({
-								categoryName: name,
+								entityId: id,
+								isCategory,
 							})}
 						>
 							<div className={'category-icon-wrapper'} />

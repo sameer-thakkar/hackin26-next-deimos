@@ -203,7 +203,7 @@ const SectionsTabCarousel = ({
 	};
 
 	const sectionTabCards = carousalSections.map((sectionTab, index) => {
-		const { title, type } = sectionTab;
+		const { title, type, entityId, isCategory } = sectionTab;
 		const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const subCategoryCardClass = classNames({
@@ -219,7 +219,7 @@ const SectionsTabCarousel = ({
 					constructedId,
 					AMP_SCROLLTO_POSITIONS.CENTER,
 				)}
-				svgUrl={getCategoryIconUrl({ categoryName: title })}
+				svgUrl={getCategoryIconUrl({ entityId, isCategory })}
 			>
 				<Conditional if={!isOnCollectionsPage}>
 					<div className='sub-category-icon-wrapper' />

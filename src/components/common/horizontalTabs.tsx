@@ -19,7 +19,7 @@ interface Props {
 const HorizontalTabs = ({ categories, className }: Props) => (
 	<HorizontalTabSection className={className}>
 		{categories.map((category, index) => {
-			const { name, isCategory, as, heading } = category;
+			const { name, isCategory, as, heading, id } = category;
 			return (
 				<CategoryTab
 					key={index}
@@ -27,6 +27,8 @@ const HorizontalTabs = ({ categories, className }: Props) => (
 					categoryUrl={as}
 					categoryHeading={heading}
 					shouldHighlightCategory={isCategory}
+					entityId={id}
+					isCategory={isCategory}
 				/>
 			);
 		})}

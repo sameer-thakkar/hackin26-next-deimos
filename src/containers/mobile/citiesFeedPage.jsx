@@ -232,11 +232,25 @@ const CitiesPageElements = ({
 	const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-	const sectionTabInfos = sections.map(section => ({
-		type: SECTION_CONSTRUCTOR_PREFIX,
-		tourGroupIds: section?.tourGroups,
-		title: section?.title,
-	}));
+	const sectionTabInfos = sections.map(section => {
+		const title = section?.title;
+		const tourGroupIds = section?.tourGroups;
+		const [firstTourGroup] = tourGroupIds ?? [];
+		const { primaryCategory = {}, primarySubCategory = {} } =
+			firstTourGroup ?? {};
+		const isCategory = primaryCategory?.displayName === title;
+		const entityId = isCategory
+			? primaryCategory?.id
+			: primarySubCategory?.id;
+
+		return {
+			type: SECTION_CONSTRUCTOR_PREFIX,
+			tourGroupIds,
+			title,
+			entityId,
+			isCategory,
+		};
+	});
 	const toursLink = `${
 		paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;

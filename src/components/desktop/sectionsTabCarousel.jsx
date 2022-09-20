@@ -194,7 +194,7 @@ class SectionsTabCarousel extends React.Component {
 		const { sectionTabInfos, isOnCollectionsPage } = this.props;
 		const isCardsArrowsRequired = innerWrapperWidth > 1200;
 		const sectionTabCards = sectionTabInfos.map((sectionTab, index) => {
-			const { title, type } = sectionTab;
+			const { title, type, entityId, isCategory } = sectionTab;
 			const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
 			const subCategoryCardClass = classNames({
 				selected: index + 1 === activeSection,
@@ -206,7 +206,7 @@ class SectionsTabCarousel extends React.Component {
 					id={id}
 					onClick={() => this.onSectionTabClick({ type, title })}
 					categoryName={title}
-					svgUrl={getCategoryIconUrl({ categoryName: title })}
+					svgUrl={getCategoryIconUrl({ entityId, isCategory })}
 				>
 					<Conditional if={!isOnCollectionsPage}>
 						<div className={'sub-category-icon-wrapper'} />

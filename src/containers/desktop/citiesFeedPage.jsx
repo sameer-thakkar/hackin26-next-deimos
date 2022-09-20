@@ -166,11 +166,25 @@ const CitiesPageElements = ({
 	];
 	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
 	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
-	const sectionTabInfos = sections.map(section => ({
-		type: SECTION_CONSTRUCTOR_PREFIX,
-		tourGroupIds: section?.tourGroups,
-		title: section?.title,
-	}));
+	const sectionTabInfos = sections.map(section => {
+		const title = section?.title;
+		const tourGroupIds = section?.tourGroups;
+		const [firstTourGroup] = tourGroupIds ?? [];
+		const { primaryCategory = {}, primarySubCategory = {} } =
+			firstTourGroup ?? {};
+		const isCategory = primaryCategory?.displayName === title;
+		const entityId = isCategory
+			? primaryCategory?.id
+			: primarySubCategory?.id;
+
+		return {
+			type: SECTION_CONSTRUCTOR_PREFIX,
+			tourGroupIds,
+			title,
+			entityId,
+			isCategory,
+		};
+	});
 	const feedSectionHeaderTitle = isDigitalExperienceCity
 		? strings.CTP_CFP_BESTSELLERS.title
 		: strings.CTP_CFP_TOP_EXP_IN_CITY.title;
