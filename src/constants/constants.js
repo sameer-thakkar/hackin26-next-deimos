@@ -81,7 +81,7 @@ export const BOOKING_FLOW_TYPE = {
 	SVG: 'svg',
 	NORMAL: '',
 	COMBO: 'combo',
-	RESERVATION: 'RESERVE',
+	BROADWAY: 'broadway',
 };
 
 export const NORMAL_BOOKING_FLOW = 'NORMAL';
@@ -970,16 +970,12 @@ export const BROADWAY_SHOWS_LISTS = [
 
 export const BROADWAY_MAX_PAX = 6;
 
-export const BROADWAY_TIMER_DEFAULT = 480000;
-
 export const BROADWAY_ACCORDION = {
 	DATE: 'Date',
 	TIME: 'Time',
 	PAX: 'Pax',
 	TOUR: 'Tour',
 };
-
-export const RESERVATION_SESSION_STORAGE_KEY = 'reservationSessions';
 
 export const UNIT_ABBREVIATIONS = ['K', 'M', 'B', 'T'];
 
@@ -1386,7 +1382,7 @@ export const ANALYTICS_FLOW_TYPE = {
 	LOFI_SEATMAP: 'lofi-seatmap',
 	GIFT_CREDITS: 'gift-credits',
 	COMBO: 'combo',
-	RESERVE: 'reserve',
+	BROADWAY: 'broadway',
 };
 
 export const GIFT_CARD_USER_FIELDS = {
@@ -1936,15 +1932,6 @@ export const DUBAI_THEME_PARKS_COLLECTIONS = [
 export const TICKETS_SUBCATEGORY_ID = 1001;
 
 export const DUBAI_CITY_ID = 6;
-
-export const REM_VALUES = {
-	DESKTOP: {
-		1440: 10,
-		1280: 9,
-		1024: 8,
-	},
-	MOBILE: 10,
-};
 
 export const CASHBACK_EFFICACY_EXPERIMENT_DOMAINS = [
 	'https://book.malaysia-tickets.com',

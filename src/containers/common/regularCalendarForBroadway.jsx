@@ -29,7 +29,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from 'Components/common/conditional';
 import PlatformUtils from 'Utils/platformUtils';
-import { getRemValueForAllScreenSizes } from 'Utils/stylingUtils';
 
 const ModalWrapper = styled.div``;
 
@@ -37,30 +36,13 @@ const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
 	border-radius: 0.8rem;
 	border: 1px solid ${colors.GREY['EB']};
-
-	${({ isDesktop }) =>
-		isDesktop
-			? 'display: inline-block;'
-			: 'width:calc(100% - 16px);margin:0 auto;display:block;'}
+	display: inline-block;
+	margin-bottom: 2.4rem;
+	${({ isDesktop }) => (isDesktop ? '' : 'width:calc(100% - 16px);')}
 `;
+
 const CalendarContainer = styled.div`
 	display: flex;
-	${({ isDesktop }) => {
-		const remVal = getRemValueForAllScreenSizes(24, isDesktop);
-		if (typeof remVal === 'number') return `margin-bottom:${remVal}rem;`;
-		else {
-			let style = '';
-			Object.keys(remVal).map((minResolution, index) => {
-				if (index == 0) {
-					style += `margin-bottom:${remVal[minResolution]}rem;`;
-				}
-				style += `@media (min-width: ${minResolution}px){
-					margin-bottom:${remVal[minResolution]}rem;
-				}`;
-			});
-			return style;
-		}
-	}};
 `;
 
 const TopBar = styled.div`
@@ -68,8 +50,7 @@ const TopBar = styled.div`
 	flex-direction: column;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	padding-top: 1.6rem;
-	${({ isDesktop }) =>
-		!isDesktop && `background-color: ${colors.GREY_DS.G8};`}
+
 	.day-list-container-dual-month {
 		margin: ${({ isDesktop }) =>
 			isDesktop
@@ -94,7 +75,6 @@ const TopBar = styled.div`
 const MonthWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	width: 100%;
 
 	.calendar-body-wrapper {
 		display: flex;
@@ -129,8 +109,7 @@ const MonthTitle = styled.div`
 		text-transform: capitalize;
 		margin-left: 3.6rem;
 		&.first {
-			${({ isDesktop }) =>
-				isDesktop ? 'margin-left: 6rem;' : 'margin: 0 auto;'}
+			margin-left: 6rem;
 		}
 	}
 
@@ -256,7 +235,7 @@ const RegularCalendarForBroadway = ({
 			</ArrowButton>
 		);
 		return (
-			<MonthTitle isSecondMonth={isSecondMonth} isDesktop={isDesktop}>
+			<MonthTitle isSecondMonth={isSecondMonth}>
 				{leftButton}
 				{!isSecondMonth ? (
 					<span className='monthName first'>{currVisibleMonth}</span>

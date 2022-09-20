@@ -3,7 +3,6 @@ import styled from 'styled-components';
 import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 const PaxSelectorWrapper = styled.div`
 	display: flex;
@@ -12,33 +11,29 @@ const PaxSelectorWrapper = styled.div`
 	${({ isDesktop }) =>
 		isDesktop
 			? `
+	padding: 0 0 2.8rem;
 	justify-content: start;
 	`
 			: `
-	flex-wrap:wrap;
+	padding: 0 2.8rem 2.8rem;
+	justify-content: space-between;
 	`}
 `;
 
 const PaxWrapper = styled.div`
 	padding: 1.3rem;
-	${({ isDesktop, addBottomMargin }) =>
-		getRemValuesForStyling(
-			{
-				width: isDesktop ? 64 : 89,
-				height: isDesktop ? 80 : 56,
-				'margin-right': isDesktop ? 24 : 16,
-				'margin-bottom': addBottomMargin && !isDesktop ? 12 : 0,
-			},
-			isDesktop,
-		)}
 	${({ isDesktop }) =>
-		!isDesktop &&
-		`
-		&:nth-child(3n){
-			margin-right:0;
-		}
+		isDesktop
+			? `
+	width: 6.4rem;
+	height: 8rem;
+	margin-right:2.4rem;
+	`
+			: `
+	width: 4.2rem;
+	height: 4.8rem;
 	`}
-	
+
 	border: ${props => (props.isActive ? 'none' : '1px solid #e2e2e2')};
 	border-radius: 0.4rem;
 	cursor: pointer;
@@ -53,7 +48,7 @@ const PaxWrapper = styled.div`
 		${({ isDesktop }) =>
 			isDesktop
 				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
-				: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+				: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
 `;
 
@@ -94,9 +89,6 @@ const SingleTypePaxSelector = ({
 					onClick={() => handleClick(num + 1)}
 					isActive={selectedPax === num + 1}
 					isDesktop={isDesktop}
-					addBottomMargin={
-						!isDesktop && [...Array(maxPax).keys()].length - num > 3
-					}
 				>
 					<span className='block'>{num + 1}</span>
 				</PaxWrapper>

@@ -1039,22 +1039,3 @@ export const Chevron = props => (
 		<path d='M1 1L10.3333 9L19 1' stroke='#444' strokeWidth='2' />
 	</svg>
 );
-
-export const ChevronWithBoundingBox = props => (
-	<svg
-		width='16'
-		height='16'
-		viewBox='0 0 16 16'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		{...props}
-	>
-		<path
-			d='M1.33366 4.6665L8.00032 11.3332L14.667 4.6665'
-			stroke='#666666'
-			strokeWidth='2'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-	</svg>
-);

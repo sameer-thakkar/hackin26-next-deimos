@@ -124,7 +124,6 @@ import { CashWings } from 'Assets/commonSvgs';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
-import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
@@ -301,11 +300,11 @@ const BookingSummaryWrapper = styled.div`
 `;
 
 const BookingDetails = styled.div`
-	${({ isStickyVariant, pageHasScrolled, isReservationFlowType }) =>
+	${({ isStickyVariant, pageHasScrolled }) =>
 		isStickyVariant &&
 		`
 		position: ${pageHasScrolled ? 'fixed' : 'static'};
-		top: ${isReservationFlowType ? `9rem` : `5.6rem`};
+		top: 5.6rem;
 		background-color: ${colors.WHITE};
 		z-index: 101;
 		padding: 1rem 0;
@@ -1419,7 +1418,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			(availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
 				remaining > 0);
-		const isReservationFlowType = isReservationFlow(product);
+
 		return (
 			<BookingSummaryWrapper
 				isStickyVariant={isStickyVariant}
@@ -1429,7 +1428,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 				<BookingDetails
 					isStickyVariant={isStickyVariant}
 					pageHasScrolled={this.state.pageHasScrolled}
-					isReservationFlowType={isReservationFlowType}
 					ref={this.bookingDetailsRef}
 				>
 					<ProductSummary
@@ -1583,7 +1581,7 @@ const mapStateToProps = (state, ownProps) => {
 	const currency = product?.currency;
 	const host = getHost(state);
 	const productTags = getProductTags(state, id, booking);
-	const flowType = getFlowType(pricing, product);
+	const flowType = getFlowType(pricing);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimezone = getCurrentCityTimeZone(state);
 	const hsid = getSandboxID(state);

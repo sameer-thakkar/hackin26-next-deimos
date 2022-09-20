@@ -288,27 +288,5 @@ export const formatTimeToTwentyFourHoursFormat = time =>
 
 export const isDateValid = date => moment(date).isValid();
 
-const getPaddedNumber = value => (value < 10 ? `0${value}` : value);
-
-export const getHumanReadableDuration = durationInMilliseconds => {
-	const durationInSeconds = Math.floor(durationInMilliseconds / 1000);
-	const hours = Math.floor(durationInSeconds / 3600);
-	const minutes = Math.floor(durationInSeconds / 60) % 60;
-	const seconds = durationInSeconds % 60;
-	return durationInSeconds > 3600
-		? `${getPaddedNumber(hours)}:${getPaddedNumber(
-				minutes,
-		  )}:${getPaddedNumber(seconds)}`
-		: `${getPaddedNumber(minutes)}:${getPaddedNumber(seconds)}`;
-};
-
-export const calculateTimeLeft = expiryTimeDateObject => {
-	let currentTime = new Date();
-	return (
-		Math.floor(
-			(expiryTimeDateObject.valueOf() - currentTime.valueOf()) / 1000,
-		) * 1000
-	);
-};
 export const getCurrentDateInTimezone = targetTimezone =>
 	moment().tz(targetTimezone);

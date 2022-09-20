@@ -1,4 +1,3 @@
-/* Packages */
 import React from 'react';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
@@ -9,38 +8,10 @@ import {
 	ContainerItem,
 	Icon,
 	TextBlock as Text,
-	getFontDetailsByLabel,
 } from '@headout/aer';
-
-/* Components & Container */
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
-import { notify } from 'Components/common/notify';
-import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
-import GroupSelection from 'Components/common/groupSelection';
-import PersonSelection from 'Components/desktop/personSelection';
-import PromoCode from 'Components/common/promoCode';
-import BookingEditSection from 'Components/common/bookingEditSection';
-import ImageModal from 'Components/desktop/imageModal';
-import CustomFieldsContainer from 'Components/desktop/customFields';
-import PageLoader from 'Components/common/pageLoader';
-import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
-import Conditional from 'Components/common/conditional';
-import CheckoutFootnote from 'Containers/common/checkoutFootnote';
-import CheckoutInformationalBanner from 'Components/common/informationalBanner';
-import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import Timer from 'Components/common/timer';
-import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
-import SlimModal from 'Components/desktop/genericSlimModal';
-
-/* Constants */
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
@@ -49,13 +20,6 @@ import {
 	EXPRESS_CHECKOUT_OPTIONS,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { RESERVATION_SESSION_STORAGE_KEY } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
-/* Utils */
 import {
 	identifyGuestUser,
 	sendVariableToDataLayer,
@@ -64,6 +28,7 @@ import {
 import {
 	getPrimaryUserTraitsFromBooking,
 	getSelectedInventory,
+	isBroadwayShow,
 	isOnRequest,
 } from 'Utils/bookingUtils';
 import {
@@ -77,40 +42,56 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
+import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
+import { notify } from 'Components/common/notify';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
+import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
+import GroupSelection from 'Components/common/groupSelection';
+import PersonSelection from 'Components/desktop/personSelection';
+import PromoCode from 'Components/common/promoCode';
+import BookingEditSection from 'Components/common/bookingEditSection';
+import ImageModal from 'Components/desktop/imageModal';
+import CustomFieldsContainer from 'Components/desktop/customFields';
+import PageLoader from 'Components/common/pageLoader';
+import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Lightning from 'Static/svg/desktop/lightning.svg';
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import CheckoutFootnote from 'Containers/common/checkoutFootnote';
+import CheckoutInformationalBanner from 'Components/common/informationalBanner';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import {
 	getCheckoutInfoBannerType,
 	showPaxSelectionElement,
 	showPromoCodeSection,
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
+import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import BookPageBanner from 'Components/common/bookPageBanner';
+import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
-import { read, remove } from 'Utils/sessionStoreUtil';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	getCancellationPolicyByTourId,
 	getPaxSelectionDataByTourId,
 } from 'Utils/checkoutMetadata';
-import {
-	getSelectPageURL,
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-/* Assets */
-import Lightning from 'Static/svg/desktop/lightning.svg';
-import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
+import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -125,49 +106,6 @@ const ProductBookingWrapper = styled.div`
 	}
 `;
 
-const ReleaseModalWrapper = styled.div`
-	${getRemValuesForStyling({ padding: 24, 'margin-bottom': 24 }, true)}
-`;
-
-const ModalCTASectionWrapper = styled.div`
-	display: flex;
-	justify-content: space-between;
-	${getRemValuesForStyling(
-		{
-			'padding-left': 24,
-			'padding-right': 24,
-			'padding-bottom': 24,
-		},
-		true,
-	)}
-`;
-
-const ModalCTAWrapper = styled.div`
-	width: 48%;
-	max-width: 168px;
-	&:only-child {
-		width: 100%;
-		max-width: none;
-	}
-`;
-
-const Button = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	${({ isDesktop }) =>
-		getRemValuesForStyling(
-			{
-				'padding-top': 11,
-				'padding-bottom': 13,
-			},
-			isDesktop,
-		)}
-	background-color:${({ isSecondary }) =>
-		isSecondary ? colors.PURPS_LEVEL_10 : colors.PURPS};
-	color: ${({ isSecondary }) => (isSecondary ? colors.PURPS : colors.WHITE)};
-	border-radius: 8px;
-	width: 100%;
-	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
-`;
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
 		const { forceValidate, paymentMethod } = this.state;
@@ -275,12 +213,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		isSeatmap
 			? onFetchSeatmapBreakup({ id, booking, pricing })
 			: onFetchBreakup({ id, booking, pricing });
-		this.setState({
-			isBroadwaySessionExpired: isReservedSessionExpired({
-				product,
-				booking,
-			}),
-		});
+
 		if (!user) {
 			fetchUserDetails({ cookies });
 		}
@@ -334,7 +267,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
 			});
 		}
-
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
@@ -357,8 +289,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			}
 		}
 		if (
-			(selectionMap !== prevBooking?.selectionMap &&
-				Object.keys(selectionMap).length > 0) ||
+			selectionMap !== prevBooking?.selectionMap ||
 			groupSize !== prevBooking?.groupSize
 		) {
 			onFetchBreakup({ id, booking, pricing });
@@ -619,7 +550,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			flowType,
 			checkoutMetadata,
 			booking: { selectedTourId },
-			product,
 		} = this.props;
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
@@ -629,7 +559,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<Conditional
 				if={
-					!isReservationFlow(product) &&
+					!isBroadwayShow(id) &&
 					showPaxSelectionElement({
 						flowType,
 						productTags,
@@ -694,10 +624,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const { forceValidate } = this.state;
 		const { isGiftCreditProduct, productTags, isSelfCreditProduct } =
 			childrenProps;
-		const { flowType, product } = this.props;
+		const { flowType } = this.props;
 		const { profileType } = this.getProcessedData();
 		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
-		const isReservationFlowType = isReservationFlow(product);
 		const showPaxSelectionElem =
 			showPaxSelectionElement({
 				flowType,
@@ -707,11 +636,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<>
 				<Text
 					tailwind={
-						isNotSeatmap &&
-						!isReservationFlowType &&
-						showPaxSelectionElem
-							? 'mt-5'
-							: ''
+						isNotSeatmap && showPaxSelectionElem ? 'mt-5' : ''
 					}
 					className='block'
 					color={colors.GREY['44']}
@@ -1009,27 +934,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	render() {
 		const {
-			product,
 			booking,
 			productTags,
 			paymentMethodsInfo,
 			flowType,
-			router,
-			onDateChange,
-			onTimeChange,
-			onPeopleChange,
-			onTourChange,
-			onVariantChange,
 			checkoutMetadata,
 		} = this.props;
-		const { id } = product;
-		const { selectedTourId, selectedVariantId } = booking;
+		const { selectedTourId } = booking;
 		const breakup = getBreakupObject(booking);
 		if (!breakup) {
 			return <PageLoader />;
 		}
-		const { paymentMethod, userSubscribed, isBroadwaySessionExpired } =
-			this.state;
+		const { paymentMethod, userSubscribed } = this.state;
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
 			tourId: selectedTourId,
@@ -1039,78 +955,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethodsInfo,
 			paymentMethod,
 		);
-		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
-		const dismissTimeoutModal = () => {
-			remove(RESERVATION_SESSION_STORAGE_KEY);
-			onDateChange(null);
-			onTimeChange({ id, time: null, defaultSelection: true }, true);
-			onPeopleChange({
-				selectionMap: null,
-				groupSize: null,
-				defaultSelection: true,
-			});
-			onTourChange({
-				id,
-				tourId: null,
-				defaultSelection: true,
-			});
-			onVariantChange({
-				id,
-				variantId: null,
-				defaultSelection: true,
-			});
-			router.push(getSelectPageURL(id));
-		};
-		const isReservationFlowType = isReservationFlow(product);
+
 		return (
 			<>
 				<BookingFlowHeader />
-				<Conditional
-					if={
-						isReservationFlowType &&
-						!!savedSessions &&
-						isBroadwaySessionExpired === false
-					}
-				>
-					<Timer
-						expiryTime={
-							new Date(
-								savedSessions?.[id][
-									selectedVariantId
-								].reserveSessionExpiry,
-							)
-						}
-						text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
-						onTimeOver={() => {
-							this.setState({
-								isBroadwaySessionExpired: true,
-							});
-						}}
-						isDesktop
-					></Timer>
-				</Conditional>
-				<Conditional
-					if={isReservationFlowType && isBroadwaySessionExpired}
-				>
-					<SlimModal onDismiss={dismissTimeoutModal}>
-						<ReleaseModalWrapper isDesktop>
-							<h3 className='modal-content-heading'>
-								{strings.BROADWAY_SELECT.TIMEOUT_HEADING}
-							</h3>
-							<p className='modal-content-text'>
-								{strings.BROADWAY_SELECT.TIMEOUT_TEXT}
-							</p>
-						</ReleaseModalWrapper>
-						<ModalCTASectionWrapper>
-							<ModalCTAWrapper>
-								<Button onClick={dismissTimeoutModal} isDesktop>
-									{strings.BROADWAY_SELECT.TIMEOUT_CTA_TEXT}
-								</Button>
-							</ModalCTAWrapper>
-						</ModalCTASectionWrapper>
-					</SlimModal>
-				</Conditional>
-
 				<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
 					<PaymentFailureModal
 						bookingStatus={this.getBookingStatus()}

@@ -2,7 +2,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 
 /* Components/Containers */
@@ -138,20 +138,24 @@ const SelectPaxScreenMobile = dynamic(
 	},
 );
 
-const ReservationSelectScreen = dynamic(
-	() => import('Containers/common/reservationSelectScreen'),
+const BroadwaySelectScreenMobile = dynamic(
+	() => import('Containers/mobile/broadwaySelectScreen'),
+	{ loading: PageLoader, ssr: false },
+);
+const BroadwaySelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/broadwaySelectScreen'),
 	{ loading: PageLoader, ssr: false },
 );
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getProduct, getSandboxID } from 'Utils/stateUtils';
+import { getSandboxID } from 'Utils/stateUtils';
 import withCookies from 'HOC/withCookies';
 
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
-import { isReservationFlow } from 'Utils/reserveUtils';
+import { isBroadwayShow } from 'Utils/bookingUtils';
 
 const BookingFlowRouteScreen = ({
 	location: { href, query },
@@ -165,7 +169,6 @@ const BookingFlowRouteScreen = ({
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
 	const { id, lang } = query;
-	const product = useSelector(state => getProduct(state, id) ?? {});
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
 	let finalStage = `${stageAsPerUrl}${
@@ -191,13 +194,13 @@ const BookingFlowRouteScreen = ({
 	}
 
 	const isDesktop = PlatformUtils.isDesktop();
-	const isBroadway = isReservationFlow(product);
+	const isBroadway = isBroadwayShow(id);
 	const getDesktopSelectStage = () => {
 		switch (true) {
 			case isCombo:
 				return <ComboSelectScreenDesktop startingStep={comboStep} />;
 			case isBroadway:
-				return <ReservationSelectScreen isDesktop />;
+				return <BroadwaySelectScreenDesktop />;
 			default:
 				return <SelectScreenDesktop />;
 		}
@@ -213,7 +216,7 @@ const BookingFlowRouteScreen = ({
 					/>
 				);
 			case isBroadway:
-				return <ReservationSelectScreen isDesktop={false} />;
+				return <BroadwaySelectScreenMobile />;
 			default:
 				return <SelectScreenMobile />;
 		}

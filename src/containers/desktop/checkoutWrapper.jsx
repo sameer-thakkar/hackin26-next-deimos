@@ -128,12 +128,13 @@ class CheckoutWrapper extends React.Component {
 	};
 
 	render() {
-		const { booking, pricing, product } = this.props;
+		const { booking, pricing } = this.props;
 
 		if (!booking || this.hasStageChanged(booking)) {
 			return <PageLoader />;
 		}
-		const flowType = getFlowType(pricing, product);
+		const flowType = getFlowType(pricing);
+
 		return (
 			<>
 				<CheckoutScreen

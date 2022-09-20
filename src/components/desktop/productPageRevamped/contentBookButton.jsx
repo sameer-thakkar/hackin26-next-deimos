@@ -117,7 +117,6 @@ const ContentBookButton = ({
 					},
 					true,
 					inventoryData,
-					product,
 				);
 			} else {
 				openDateCalendar();

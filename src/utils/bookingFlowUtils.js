@@ -62,8 +62,7 @@ import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
 import { notify } from 'Components/common/notify';
 import { trackEvent } from 'Utils/analytics';
 import { removeFromCache } from 'Utils/localStorageUtils';
-import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
+import { getScheduleInfo, getTimeSlot, isBroadwayShow } from './bookingUtils';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -667,31 +666,29 @@ export const getConfirmationStage = () => {
 	return BOOKING_FLOW_STAGE.CONFIRMATION;
 };
 
-export const getFlowType = (pricing, product) => {
+export const getFlowType = (pricing, id) => {
 	if (pricing) {
 		if (hasSeatmapEmbeddedUrl(pricing)) {
 			return BOOKING_FLOW_TYPE.SEATMAP;
 		} else if (hasSeatingChart(pricing)) {
-			return product && isReservationFlow(product)
-				? BOOKING_FLOW_TYPE.RESERVATION
+			return isBroadwayShow(id)
+				? BOOKING_FLOW_TYPE.BROADWAY
 				: BOOKING_FLOW_TYPE.SVG;
 		}
 	}
 	return BOOKING_FLOW_TYPE.NORMAL;
 };
 
-export const getAnalyticsFlowType = (pricing, product) => {
+export const getAnalyticsFlowType = pricing => {
 	const { inventoryStructure } = pricing;
 	if (hasComboVariantsInPricing(pricing)) return ANALYTICS_FLOW_TYPE.COMBO;
 
-	const flowType = getFlowType(pricing, product);
+	const flowType = getFlowType(pricing);
 	switch (flowType) {
 		case BOOKING_FLOW_TYPE.SEATMAP:
 			return ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 		case BOOKING_FLOW_TYPE.SVG:
 			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
-		case BOOKING_FLOW_TYPE.RESERVATION:
-			return ANALYTICS_FLOW_TYPE.RESERVE;
 		default:
 			return !isSingleTourProduct(inventoryStructure)
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR
@@ -733,7 +730,7 @@ export const getDesktopFlowStage = (flowType, validSelectionInfo, booking) => {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
-		if (flowType && flowType !== BOOKING_FLOW_TYPE.RESERVATION) {
+		if (flowType && flowType !== BOOKING_FLOW_TYPE.BROADWAY) {
 			flowStage = `${flowType}-${flowStage}`;
 		}
 	}
@@ -759,7 +756,7 @@ export const getMobileFlowStage = (flowType, validSelectionInfo, booking) => {
 			flowType === BOOKING_FLOW_TYPE.SVG &&
 			flowStage === BOOKING_FLOW_STAGE.CHECKOUT
 		) &&
-		flowType !== BOOKING_FLOW_TYPE.RESERVATION
+		flowType !== BOOKING_FLOW_TYPE.BROADWAY
 	) {
 		flowStage = `${flowType}-${flowStage}`;
 	}
@@ -784,14 +781,14 @@ export const getRoutingInfo = (
 	booking,
 	validSelectionInfo = {},
 	inventoryData = null,
-	product,
 ) => {
 	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
 		booking;
+	// TODO: remove isBroadwayShow condition once api starts reporting correct flow type value for broadway
 	const flowType =
-		inventoryData && !isReservationFlow(product)
+		inventoryData && !isBroadwayShow(id)
 			? getFlowTypeFromCalInv(inventoryData)
-			: getFlowType(pricing, product);
+			: getFlowType(pricing, id);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
 		flowStage = getDesktopFlowStage(flowType, validSelectionInfo, booking);
@@ -824,20 +821,12 @@ export const routeToBookingFlow = (
 	selectionInfo,
 	reload,
 	inventoryData = null,
-	product,
 ) => {
 	const { lang } = selectionInfo;
 	const { route, pathname, query } = !inventoryData
-		? getRoutingInfo(
-				id,
-				pricing,
-				booking,
-				{
-					lang,
-				},
-				null,
-				product,
-		  )
+		? getRoutingInfo(id, pricing, booking, {
+				lang,
+		  })
 		: getRoutingInfo(
 				id,
 				{},
@@ -846,7 +835,6 @@ export const routeToBookingFlow = (
 					lang,
 				},
 				inventoryData,
-				product,
 		  );
 	const sanitizedQuery = fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
@@ -901,7 +889,6 @@ export const getCorrectRouteToBookingFlow = (
 	pricing,
 	booking,
 	selectionInfoFromUrl,
-	product,
 ) => {
 	const { variantId, date, time, tourId, pax, location } =
 		selectionInfoFromUrl;
@@ -922,8 +909,6 @@ export const getCorrectRouteToBookingFlow = (
 		pricing,
 		booking,
 		selectionInfoFromUrl,
-		null,
-		product,
 	);
 	const selectionState = getSelectionStateQuery({
 		variantId,

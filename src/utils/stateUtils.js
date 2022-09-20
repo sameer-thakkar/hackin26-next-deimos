@@ -417,18 +417,6 @@ export const getSelectedSeatsValidationDetails = state => {
 	return state?.selectedSeatsValidationDetails;
 };
 
-export const getReservationKeyFetchingStatus = (
-	state,
-	productId,
-	variantId,
-) => {
-	return (
-		state?.bookings?.[productId]?.reserveSessions?.isFetching?.[
-			productId
-		]?.[variantId] ?? true
-	);
-};
-
 export const getPriceFetchingStatus = (state, productId) => {
 	return state?.pricingStore?.status?.isFetching?.[productId];
 };

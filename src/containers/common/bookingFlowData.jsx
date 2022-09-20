@@ -63,8 +63,11 @@ import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
 import { RightArrowSvg } from 'Assets/svg/product';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
+import {
+	getPriceProfile,
+	getSelectedInventory,
+	isBroadwayShow,
+} from 'Utils/bookingUtils';
 import embedScript from 'Components/common/embedScript';
 class BookingFlowData extends React.Component {
 	state = {
@@ -190,9 +193,9 @@ class BookingFlowData extends React.Component {
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
-		const isBroadway = isReservationFlow(product);
+		const isBroadway = isBroadwayShow(id);
 		const flowType = isBroadway
-			? ANALYTICS_FLOW_TYPE.RESERVE
+			? ANALYTICS_FLOW_TYPE.BROADWAY
 			: getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;

@@ -43,7 +43,6 @@ import {
 /* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
-import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -59,6 +58,7 @@ const MobileCalendar = dynamic(() => import('Containers/mobile/calendar'));
 const CalendarLoader = dynamic(() =>
 	import('Components/common/calendarLoader'),
 );
+import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
 
 const { CAL_TYPES, MAX_INVS_IN_DATE_LIST_CAL, TOTAL_WEEK_DAYS } =
 	CALENDAR_CONSTS;
@@ -99,13 +99,12 @@ const Calendar = ({
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
 	const isBroadway = !!broadwayClick;
 	const closeCalendar = () => {
-		if (!isBroadway)
-			trackEvent({
-				eventName: 'Calendar Closed',
-				'Tour Group ID': Number(id),
-				'Tour ID': tourId ? tourId : null,
-				'Calendar Type': calendarType,
-			});
+		trackEvent({
+			eventName: 'Calendar Closed',
+			'Tour Group ID': Number(id),
+			'Tour ID': tourId ? tourId : null,
+			'Calendar Type': calendarType,
+		});
 		if (onClose) onClose();
 	};
 
@@ -215,18 +214,11 @@ const Calendar = ({
 				},
 				true,
 				inventoryData,
-				product,
 			);
 		}
 		if (isBroadway) {
 			const { handleDateSelection, nextStep } = broadwayClick;
 			handleDateSelection(nextStep);
-			trackEvent({
-				eventName: 'Calendar Closed',
-				'Tour Group ID': Number(id),
-				'Tour ID': tourId ? tourId : null,
-				'Calendar Type': calendarType,
-			});
 		}
 	};
 
@@ -496,10 +488,7 @@ const Calendar = ({
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_VIEWED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
-					pricing,
-					product,
-				),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 				[ANALYTICS_PROPERTIES.MB_NAME]:
 					name === 'Headout' ? null : name,
 				[ANALYTICS_PROPERTIES.MONTHS_SHOWN]: inventoryListsMap.size,

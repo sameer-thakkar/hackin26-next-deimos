@@ -424,31 +424,3 @@ export const scrollElementToBelowDesktopHeader = (elementRef, offset = 0) => {
 
 export const isBlogSupportedLang = currentLanguage =>
 	BLOGS_SUPPORTED_LANG.some(lang => lang === currentLanguage);
-export const requestInterval = (fn, delay) => {
-	let stop = false;
-	let requestAnimFrame = (() => {
-			return (
-				window.requestAnimationFrame ||
-				function (callback) {
-					window.setTimeout(callback, 1000 / 60);
-				}
-			);
-		})(),
-		start = new Date().getTime(),
-		handle = {
-			stop: () => {
-				stop = true;
-			},
-		};
-	function loop() {
-		if (!stop) handle.value = requestAnimFrame(loop);
-		let current = new Date().getTime(),
-			delta = current - start;
-		if (delta >= delay) {
-			fn();
-			start = new Date().getTime();
-		}
-	}
-	handle.value = requestAnimFrame(loop);
-	return handle;
-};
