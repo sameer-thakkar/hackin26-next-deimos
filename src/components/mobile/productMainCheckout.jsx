@@ -1,9 +1,29 @@
+/* Packages */
 import React from 'react';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components */
 import BookingSummaryCard from './bookingSummaryCard';
+import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
+import PageLoader from 'Components/common/pageLoader';
+import { notify } from 'Components/common/notify';
+import ContextualErrorCard from './contextualErrorCard';
+import BookingUserDetails from './customFields';
+import Button from 'Components/common/button';
+import WhyHeadoutStrip from './whyHeadoutStrip';
+import Conditional from 'Components/common/conditional';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import GooglePayButton from 'Components/common/googlePayButton';
+import ApplePayButton from 'Components/common/applePayButton';
+import PayPalButton from 'Components/common/payPalButton';
+import RenderOneOf from 'Components/common/renderOneOf';
+import Timer from 'Components/common/timer';
+
+/* Utils */
 import {
 	getBreakupObject,
 	getHeadoutDiscountPercentage,
@@ -15,40 +35,45 @@ import {
 	validateBookingData,
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
-import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import PageLoader from '../common/pageLoader';
-import { notify } from '../common/notify';
-import { strings } from 'Constants/strings';
-import {
-	BOOKING_STATUS,
-	PAYMENT_METHOD,
-	EXPRESS_CHECKOUT_OPTIONS,
-	THUNK_ERROR_CODES,
-	THUNK_ERROR_TYPES,
-} from 'Constants/constants';
-import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
-import ContextualErrorCard from './contextualErrorCard';
-import BookingUserDetails from './customFields';
-import Button from '../common/button';
-import WhyHeadoutStrip from './whyHeadoutStrip';
 import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 } from 'Utils/bookingFlowUtils';
-import Conditional from 'Components/common/conditional';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import { identifyCardProvider } from 'Utils/paymentUtils';
 import { debounce } from 'Utils/gen';
 import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
-import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import GooglePayButton from 'Components/common/googlePayButton';
-import ApplePayButton from 'Components/common/applePayButton';
-import PayPalButton from 'Components/common/payPalButton';
-import RenderOneOf from 'Components/common/renderOneOf';
+import { read, remove } from 'Utils/sessionStoreUtil';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import {
+	BOOKING_STATUS,
+	CUSTOM_DIMENSIONS_KEYS,
+	PAYMENT_METHOD,
+	THUNK_ERROR_CODES,
+	THUNK_ERROR_TYPES,
+	RESERVATION_SESSION_STORAGE_KEY,
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	EXPRESS_CHECKOUT_OPTIONS,
+} from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+/* Higher Order Components */
+import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
+import {
+	getSelectPageURL,
+	isReservationFlow,
+	isReservedSessionExpired,
+} from 'Utils/reserveUtils';
+import GenericDrawer from 'Containers/mobile/genericDrawer';
+import colors from 'Static/typography/colors';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 const ButtonContainer = styled.div`
 	display: flex;
@@ -60,6 +85,55 @@ const ButtonContainer = styled.div`
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 `;
 
+const ReleaseModalWrapper = styled.div`
+	padding: 2.4rem;
+	h3 {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		margin-bottom: 0.8rem;
+		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+	p {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+`;
+
+const ModalCTASectionWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+`;
+
+const ModalCTAWrapper = styled.div`
+	width: 48%;
+	max-width: 168px;
+	&:only-child {
+		width: 100%;
+		max-width: none;
+	}
+`;
+
+const ModalConfirmButton = styled.button`
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	${({ isDesktop }) =>
+		getRemValuesForStyling(
+			{
+				'padding-top': 11,
+				'padding-bottom': 13,
+			},
+			isDesktop,
+		)}
+	background-color:${({ isSecondary }) =>
+		isSecondary ? colors.PURPS_LEVEL_10 : colors.PURPS};
+	color: ${({ isSecondary }) => (isSecondary ? colors.PURPS : colors.WHITE)};
+	border-radius: 8px;
+	width: 100%;
+	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
+`;
+
+const TimerWrapper = styled.div`
+	position: sticky;
+	top: 56px;
+	z-index: 99;
+`;
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
 		product: PropTypes.object,
@@ -125,6 +199,24 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		if (!user) {
 			fetchUserDetails({ cookies });
+		}
+		if (
+			isReservedSessionExpired({
+				product,
+				booking,
+			})
+		) {
+			this.setState({
+				isReserveSessionExpired: true,
+				showBookButton: false,
+			});
+		} else {
+			this.setState({
+				isReserveSessionExpired: isReservedSessionExpired({
+					product,
+					booking,
+				}),
+			});
 		}
 		window.addEventListener('resize', this.handleResize);
 
@@ -471,19 +563,60 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	componentWillUnmount() {
 		window.removeEventListener('resize', this.handleResize);
 	}
-
+	dismissTimeoutModal = () => {
+		const {
+			onDateChange,
+			onTimeChange,
+			onPeopleChange,
+			onTourChange,
+			onVariantChange,
+			router,
+			product,
+		} = this.props;
+		const { id } = product;
+		remove(RESERVATION_SESSION_STORAGE_KEY);
+		onDateChange({ id, date: null });
+		onTimeChange({ id, time: null, defaultSelection: true }, true);
+		onPeopleChange({
+			selectionMap: null,
+			groupSize: null,
+			defaultSelection: true,
+		});
+		onTourChange({
+			id,
+			tourId: null,
+			defaultSelection: true,
+		});
+		onVariantChange({
+			id,
+			variantId: null,
+			defaultSelection: true,
+		});
+		router.push(getSelectPageURL(id));
+	};
 	render() {
-		const { lang, booking, host, onPromoCodeInputChange } = this.props;
+		const {
+			lang,
+			booking,
+			host,
+			product,
+			onPromoCodeInputChange,
+			domainConfig,
+		} = this.props;
+		const { id } = product;
+		const { selectedVariantId } = booking;
 		const {
 			isKeyBoardOpen,
 			isErrorCardShown,
 			paymentMethod,
 			showBookButton,
 			forceValidate,
+			isReserveSessionExpired,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		if (
 			!this.isCombo &&
 			(!selectedDate || !selectedTime || !selectedTourId)
@@ -495,6 +628,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
+		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		return (
@@ -504,6 +638,82 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
+					<Conditional
+						if={
+							isReservationFlow(product) &&
+							!!savedSessions &&
+							!isReserveSessionExpired
+						}
+					>
+						<TimerWrapper>
+							<Timer
+								expiryTime={
+									new Date(
+										savedSessions?.[id][
+											selectedVariantId
+										].reserveSessionExpiry,
+									)
+								}
+								text={
+									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
+								}
+								onTimeOver={() => {
+									this.setState({
+										isReserveSessionExpired: true,
+										showBookButton: false,
+									});
+								}}
+							></Timer>
+						</TimerWrapper>
+					</Conditional>
+					<Conditional
+						if={
+							isReservationFlow(product) &&
+							isReserveSessionExpired
+						}
+					>
+						<GenericDrawer
+							content={
+								<>
+									<ReleaseModalWrapper isDesktop>
+										<h3 className='modal-content-heading'>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_HEADING
+											}
+										</h3>
+										<p className='modal-content-text'>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_TEXT
+											}
+										</p>
+									</ReleaseModalWrapper>
+								</>
+							}
+							cta={
+								<ModalCTASectionWrapper>
+									<ModalCTAWrapper>
+										<ModalConfirmButton
+											onClick={this.dismissTimeoutModal}
+										>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_CTA_TEXT
+											}
+										</ModalConfirmButton>
+									</ModalCTAWrapper>
+								</ModalCTASectionWrapper>
+							}
+							analytics={{
+								flowType: ANALYTICS_FLOW_TYPE.RESERVE,
+								tgid: product.id,
+								type: 'Broadway Confirm Selection Drawer',
+								[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+							}}
+							onDismiss={this.dismissTimeoutModal}
+						/>
+					</Conditional>
 					<Conditional if={!isApplePaySelected}>
 						<PaymentFailureModal bookingStatus={bookingStatus} />
 					</Conditional>

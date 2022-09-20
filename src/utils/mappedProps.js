@@ -47,6 +47,7 @@ import {
 	getPricing,
 	getProduct,
 	getProductTags,
+	getReservationKeyFetchingStatus,
 	getSelectedSeatsValidationDetails,
 	getTicketMap,
 	getUser,
@@ -79,6 +80,7 @@ import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { fetchPricingForRange } from 'Thunks/pricing';
+import { fetchReserveSessionKey } from 'Thunks/reserve';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
@@ -263,6 +265,25 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 			}),
 		);
 	},
+	onFetchReserveSessionKey({
+		id,
+		selectedDate,
+		selectedTime,
+		selectedPax,
+		selectedVariantId,
+		selectedTourId,
+	}) {
+		return dispatch(
+			fetchReserveSessionKey({
+				id,
+				selectedDate,
+				selectedTime,
+				selectedPax,
+				selectedVariantId,
+				selectedTourId,
+			}),
+		);
+  },
 	onFetchCheckoutMetadata({ id, requestArray }) {
 		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
@@ -277,6 +298,7 @@ export const mapStateToProps = (state, ownProps) => {
 	);
 	const params = ownProps.router.query;
 	const booking = getBooking(state, id);
+	const { selectedVariantId } = booking;
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCityPhoneNumber = getCurrentCity(state)
 		? getCurrentCity(state)?.phoneNumber
@@ -337,6 +359,11 @@ export const mapStateToProps = (state, ownProps) => {
 	const isDigitalExperienceProduct =
 		isDigitalExperienceProductfromProductUtils(product);
 	const domainConfig = getDomainConfig(state);
+	const isReservationKeyFetchInProgress = getReservationKeyFetchingStatus(
+		state,
+		id,
+		selectedVariantId,
+	);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 
@@ -383,6 +410,7 @@ export const mapStateToProps = (state, ownProps) => {
 		geolocationCurrency,
 		domainConfig,
 		isPriceFetchInProgress,
+		isReservationKeyFetchInProgress,
 		checkoutMetadata,
 	};
 };

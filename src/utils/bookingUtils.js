@@ -1,7 +1,8 @@
 import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
-	BROADWAY_SHOWS_LISTS,
+	BOOKING_FLOW_TYPE,
+	CUSTOM_DIMENSIONS_KEYS,
 	DAY_DATE_MONTH_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -14,6 +15,7 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
+	BROADWAY_SHOWS_LISTS,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -1244,7 +1246,11 @@ export const getAddressLine = startPoint => {
 
 export const isUserFieldsPresent = booking => booking?.userFields;
 
-export const isBroadwayShow = id => BROADWAY_SHOWS_LISTS.includes(Number(id));
+export const isBroadwayShow = product => {
+	const { flowType } = product;
+	if (flowType) return flowType === BOOKING_FLOW_TYPE.RESERVATION;
+	else return false;
+};
 
 export const UNKNOWN_ERROR =
 	'Oops! Some error occurred. Try reloading the page.';

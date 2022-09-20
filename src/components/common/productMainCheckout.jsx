@@ -174,6 +174,7 @@ export class ProductMainCheckout extends React.Component {
 		checkoutStarted: false,
 		paymentMethod: null,
 		showBookButton: true,
+		isBroadwaySessionExpired: true,
 		showMultiPayments: false,
 	};
 
