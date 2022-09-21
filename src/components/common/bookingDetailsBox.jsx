@@ -31,6 +31,7 @@ import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 /* Components */
 import Conditional from 'Components/common/conditional';
+import { getListingPriceFromPriceProfile } from '../../utils/pricingUtils';
 
 const BookingBox = styled.div`
 	position: sticky;
@@ -195,21 +196,20 @@ const BookingDetailsBoxComponent = ({
 		selectedTourId,
 		selectedVariantId,
 	} = booking;
-	const { variants } = pricing;
+	const { inventoryMapByDateTime, currency } = pricing;
 	const numPax = getSelectedNumberFromMap(
 		getDefaultPaxType(pricing),
 		selectionMap,
 	);
-	const getSelectedVariantObject = () =>
-		variants.find(
-			variant => Number(variant.id) === Number(selectedVariantId),
-		);
 	const getVariantPrice = () => {
-		const selectedVariant = getSelectedVariantObject();
-		return `${
-			currencies.currenciesMap[selectedVariant.listingPrice.currencyCode]
-				.localSymbol
-		}${(numPax * selectedVariant.listingPrice.finalPrice).toFixed(2)}`;
+		const selectedTour = inventoryMapByDateTime[selectedDate][
+			selectedTime
+		].find(tour => tour.tourId === selectedTourId);
+		if (!selectedTour) return null;
+		const price = getListingPriceFromPriceProfile(
+			selectedTour.priceProfile,
+		);
+		return `${currency.localSymbol}${(numPax * price).toFixed(2)}`;
 	};
 	const getVariantName = () =>
 		product.variants.filter(variant => variant.id === selectedVariantId)[0]
