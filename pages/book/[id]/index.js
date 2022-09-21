@@ -93,8 +93,9 @@ import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import { getTourSelectionState, isBroadwayShow } from 'Utils/bookingUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
 import { read, write } from 'Utils/localStorageUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -231,7 +232,6 @@ BookingFlow.getInitialProps = async ctx => {
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
-	const isBroadwayProduct = isBroadwayShow(id);
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -253,7 +253,7 @@ BookingFlow.getInitialProps = async ctx => {
 		paxFromUrl,
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
-	let pricing;
+	let pricing, product, isBroadwayProduct;
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(fetchProduct({ id, lang, req })),
@@ -261,17 +261,18 @@ BookingFlow.getInitialProps = async ctx => {
 			store.dispatch(changePage(PAGE_TYPE.BOOKING)),
 			store.dispatch(fetchCities()),
 		]).then(() => {
+			product = getProduct(store.getState(), id);
 			store.dispatch(
 				changeCity({
-					cityCode: getProduct(store.getState(), id)?.city?.code,
+					cityCode: product?.city?.code,
 				}),
 			);
+			isBroadwayProduct = isReservationFlow(product);
 		});
 
 		/**
 		 * Calendar Data Fetch.
 		 */
-		const product = getProduct(store.getState(), id);
 		let variantId = Number(variantFromUrl);
 		const isMultiVariant = isMultiVariantComboProduct(product);
 		if (!isMultiVariant && hasComboVariants(product)) {
@@ -308,7 +309,6 @@ BookingFlow.getInitialProps = async ctx => {
 			store.getState(),
 		);
 		if (!isDigitalExperienceCity) {
-			const product = getProduct(store.getState(), id);
 			const isVariantFromUrlValid = checkVariantIdValidity(
 				product,
 				variantFromUrl,
@@ -335,8 +335,6 @@ BookingFlow.getInitialProps = async ctx => {
 			pricing = getPricing(store.getState(), id);
 		}
 	}
-
-	const product = getProduct(store.getState(), id);
 
 	if (!isServer && !product) {
 		await store.dispatch(fetchProduct({ id, lang, req }));
@@ -641,8 +639,7 @@ BookingFlow.getInitialProps = async ctx => {
 									variantId,
 									tourId: tourIdFromUrl,
 								},
-								isServer,
-								res,
+								product,
 							);
 						return {
 							helmetFunctions,
@@ -664,8 +661,7 @@ BookingFlow.getInitialProps = async ctx => {
 							time,
 							pax: getSanitizedPaxQuery(people),
 						},
-						isServer,
-						res,
+						product,
 					);
 					return {
 						helmetFunctions,
@@ -686,8 +682,7 @@ BookingFlow.getInitialProps = async ctx => {
 						date: dateFromUrl,
 						time,
 					},
-					isServer,
-					res,
+					product,
 				);
 				return {
 					helmetFunctions,
@@ -707,8 +702,7 @@ BookingFlow.getInitialProps = async ctx => {
 					lang: lang,
 					date: dateFromUrl,
 				},
-				isServer,
-				res,
+				product,
 			);
 			return {
 				helmetFunctions,
@@ -727,8 +721,7 @@ BookingFlow.getInitialProps = async ctx => {
 				location,
 				lang: lang,
 			},
-			isServer,
-			res,
+			product,
 		);
 		return {
 			helmetFunctions,

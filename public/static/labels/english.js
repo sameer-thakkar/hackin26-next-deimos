@@ -1778,12 +1778,30 @@ export const EN = {
 			SEAT_SELECTION_HEADER: 'Where would you want to sit?',
 		},
 		BUTTON_CONFIRM: 'Confirm',
+		BUTTON_CANCEL: 'Cancel',
 		BEST_AVAILABLE: 'Best Available',
 		PROCEED_WITH_SELECTION:
 			'Would you like to proceed with your selection?',
 		SLOT_UNAVAILABLE: 'Unavailable',
 		BEST_SEAT_DISCLAIMER:
 			'You will receive the best available seats for the section and price selected in this step. Tickets purchased together will be seated together.',
+		COUNTDOWN_TIMER_TEXT: "We're holding your seats for",
+		YOUR_SEATS: 'Your Seats',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Release Seats?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Modifying your order will release the seats you are currently holding. These seats will be made availble to other customers.',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Release',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Keep',
+		TIMEOUT_HEADING: "Time's Up!",
+		TIMEOUT_TEXT:
+			'The timer on your held seats has expired and your seats have been release. Please select a date and section again to continue to checkout.',
+		TIMEOUT_CTA_TEXT: 'Okay',
+		SOLDOUT_HEADING: 'Sold Out',
+		SOLDOUT_TEXT:
+			'Your selected section is sold out, please select a different date or section and proceed. ',
+		SOLDOUT_CTA_TEXT: 'Okay',
+		LOADER_HEADING: 'Selecting the best seats!',
+		LOADER_TEXT: 'Please do not close or refresh this page.',
 	},
 	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',
 	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',

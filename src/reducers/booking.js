@@ -1070,6 +1070,71 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				},
 			};
 		}
+		case ActionTypes.REQUEST_RESERVE_SESSION_KEY:
+			const { id, selectedVariantId } = action;
+			let booking = state?.[id];
+			if (booking) {
+				const fetchingStateForId =
+					booking.reserveSessions?.isFetching?.[String(id)];
+				booking = {
+					...booking,
+					reserveSessions: {
+						isFetching: {
+							...booking.reserveSessions?.isFetching,
+							[String(id)]: selectedVariantId
+								? {
+										...fetchingStateForId,
+										[String(selectedVariantId)]: true,
+								  }
+								: true,
+						},
+					},
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		case ActionTypes.RECEIVE_RESERVE_SESSION_KEY: {
+			const { id, selectedVariantId, payload } = action;
+			const { sessionId, sessionExpiry, seats } = payload;
+			let booking = state?.[id];
+			if (booking) {
+				const fetchingStateForId =
+					booking.reserveSessions?.isFetching?.[String(id)];
+				booking = {
+					...booking,
+					reserveSessions: {
+						isFetching: {
+							...booking.reserveSessions?.isFetching,
+							[String(id)]: selectedVariantId
+								? {
+										...fetchingStateForId,
+										[String(selectedVariantId)]: false,
+								  }
+								: false,
+						},
+						sessions: {
+							[String(id)]: {
+								[String(selectedVariantId)]: {
+									sessionId,
+									sessionExpiry,
+									seats,
+								},
+							},
+						},
+					},
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
 		default:
 			return state;
 	}

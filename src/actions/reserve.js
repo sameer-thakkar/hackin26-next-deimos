@@ -1,0 +1,50 @@
+import { ActionTypes } from 'Actions/actions';
+import { read, write } from 'Utils/sessionStoreUtil';
+
+export const reserveSeats = ({
+	id,
+	selectedDate,
+	selectedTime,
+	selectedPax,
+	selectedVariantId,
+}) => ({
+	id: String(id),
+	type: ActionTypes.REQUEST_RESERVE_SESSION_KEY,
+	selectedDate,
+	selectedTime,
+	selectedPax,
+	selectedVariantId,
+});
+
+export const receiveSessionKey = ({
+	id,
+	selectedVariantId,
+	payload,
+	error,
+}) => {
+	let savedSessions = JSON.parse(read('reservationSessions') ?? null);
+	if (error) return null;
+	if (savedSessions) {
+		const existingSessions = savedSessions[id];
+		savedSessions = {
+			...savedSessions,
+			[String(id)]: {
+				...existingSessions,
+				[String(selectedVariantId)]: payload,
+			},
+		};
+	} else {
+		savedSessions = {
+			[String(id)]: {
+				[String(selectedVariantId)]: payload,
+			},
+		};
+	}
+	write('reservationSessions', JSON.stringify(savedSessions));
+	return {
+		id,
+		selectedVariantId,
+		type: ActionTypes.RECEIVE_RESERVE_SESSION_KEY,
+		payload,
+	};
+};

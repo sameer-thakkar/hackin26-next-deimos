@@ -63,6 +63,7 @@ const getCheckoutToken = (
 	email,
 	afterCheckoutSuccessFunction,
 	afterCheckoutFailureFunction,
+	product,
 ) => {
 	const { cardHolderName, cardNumber, cvv, month, year } = cardDetails;
 	// eslint-disable-next-line no-undef
@@ -113,6 +114,7 @@ export const fetchCheckoutToken = bookingRequest => {
 		paymentCard,
 		customerEmail: email,
 		paymentGatewayKey,
+		product,
 	} = bookingRequest;
 	if (paymentMethod !== PAYMENT_METHOD.CARD)
 		return Promise.reject(
@@ -129,6 +131,7 @@ export const fetchCheckoutToken = bookingRequest => {
 			email,
 			successCB,
 			errorCB,
+			product,
 		);
 	});
 };

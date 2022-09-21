@@ -1,0 +1,120 @@
+/* Packages */
+import React, { useEffect, useRef, useState } from 'react';
+import { getFontDetailsByLabel } from '@headout/aer';
+import styled from 'styled-components';
+
+/* Constants */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+/* Components */
+import Conditional from 'Components/common/conditional';
+
+/* Utils */
+import { requestInterval } from 'Utils/gen';
+import { calculateTimeLeft, getHumanReadableDuration } from 'Utils/dateUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+type CommonStyleProps = {
+	isDesktop: boolean;
+	isModal: boolean;
+};
+
+const TimerWrapper = styled.div<CommonStyleProps>`
+	background-color: ${colors.FADED_PALE};
+	${({ isDesktop }) =>
+		getRemValuesForStyling(
+			{ 'padding-left': 24, 'padding-right': 24 },
+			isDesktop,
+		)}
+	display: flex;
+	${({ isDesktop, isModal }) =>
+		!isDesktop &&
+		!isModal &&
+		getRemValuesForStyling({ 'margin-bottom': 16 }, isDesktop)}
+	${({ isModal }) =>
+		isModal
+			? `justify-content:space-between;`
+			: `justify-content:center;align-items:center;`}
+`;
+
+const TextWrapper = styled.div<CommonStyleProps>`
+	color: ${colors.PEACHY_ORANGE};
+	${({ isDesktop, isModal }) => {
+		let style = '';
+		style += getRemValuesForStyling(
+			{
+				'padding-top': isModal ? 8 : 10,
+				'padding-bottom': isModal ? 8 : 10,
+			},
+			isDesktop,
+		);
+		style += isModal
+			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)
+			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR);
+		return style;
+	}}
+`;
+
+const TimeWrapper = styled.div<CommonStyleProps>`
+	color: ${colors.PEACHY_ORANGE};
+	${({ isDesktop, isModal }) =>
+		getRemValuesForStyling(
+			{
+				'padding-top': isModal ? 6 : 8,
+				'padding-bottom': isModal ? 6 : 8,
+			},
+			isDesktop,
+		)}
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+	${({ isModal }) => (isModal ? `` : `margin-left:4px;`)}
+`;
+
+interface Interval {
+	stop: Function;
+	value?: any;
+}
+
+const Timer = ({
+	expiryTime,
+	text = null,
+	onTimeOver = null,
+	isDesktop,
+	isModal,
+}: {
+	expiryTime: Date;
+	text: String;
+	onTimeOver: Function;
+	isDesktop: boolean;
+	isModal: boolean;
+}) => {
+	const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(expiryTime));
+	let intervalRef = useRef<Interval>();
+	const tick = () => {
+		setTimeLeft(calculateTimeLeft(expiryTime));
+		if (timeLeft <= 0) intervalRef.current.stop(intervalRef.current.value);
+	};
+	useEffect(() => {
+		intervalRef.current = requestInterval(tick, 1000);
+	}, []);
+	useEffect(() => {
+		if (timeLeft <= 0) {
+			onTimeOver && onTimeOver();
+		}
+	}, [timeLeft]);
+
+	return (
+		<Conditional if={expiryTime && text && timeLeft > 0}>
+			<TimerWrapper isDesktop={isDesktop} isModal={isModal}>
+				<TextWrapper isDesktop={isDesktop} isModal={isModal}>
+					{text}
+				</TextWrapper>
+				<TimeWrapper isDesktop={isDesktop} isModal={isModal}>
+					{getHumanReadableDuration(timeLeft)}
+				</TimeWrapper>
+			</TimerWrapper>
+		</Conditional>
+	);
+};
+
+export default Timer;

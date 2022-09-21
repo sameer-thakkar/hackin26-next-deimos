@@ -280,6 +280,7 @@ class ProductPageElements extends ProductPageBase {
 			},
 			true,
 			inventoryData,
+			product,
 		);
 	};
 

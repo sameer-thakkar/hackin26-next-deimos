@@ -1,7 +1,8 @@
 import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
-	BROADWAY_SHOWS_LISTS,
+	BOOKING_FLOW_TYPE,
+	CUSTOM_DIMENSIONS_KEYS,
 	DAY_DATE_MONTH_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -14,6 +15,8 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
+	BROADWAY_SHOWS_LISTS,
+	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -54,6 +57,11 @@ import { isWhatsAppUser } from 'Utils/gen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getSmartLookUrl } from './smartLookUtils';
 import { getClarityUrl } from './clarityUtils';
+import {
+	isReservationFlow,
+	isReservedSessionExpired,
+} from 'Utils/reserveUtils';
+import { read } from 'Utils/sessionStoreUtil';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;
@@ -591,6 +599,7 @@ export const getBookingDetails = ({
 	booking,
 	applyingPromo = true,
 	comment,
+	reserveSessionId,
 }) => {
 	const {
 		id,
@@ -643,6 +652,7 @@ export const getBookingDetails = ({
 		billableValue,
 		itineraryComment,
 		clientTimezone,
+		reserveSessionId,
 	};
 };
 
@@ -839,6 +849,7 @@ export const getBookingData = ({
 	paymentMethod,
 	externalPaymentSourceInfo,
 	subscriptions,
+	product,
 }) => {
 	const {
 		id,
@@ -910,12 +921,32 @@ export const getBookingData = ({
 		const getDetails = isSeatmap(pricing)
 			? getSeatmapBookingDetails
 			: getBookingDetails;
-		const bookingDetails = getDetails({
+		const bookingDetailsArgument = {
 			pricing,
 			booking,
 			comment,
 			applyingPromo: true,
-		});
+		};
+		if (isReservationFlow(product)) {
+			const { selectedVariantId } = booking;
+			const savedSessions = JSON.parse(
+				read(RESERVATION_SESSION_STORAGE_KEY),
+			);
+			const isBroadwaySessionExpired = isReservedSessionExpired({
+				product,
+				booking,
+			});
+			if (
+				!!savedSessions &&
+				!!savedSessions[id] &&
+				!!savedSessions[id][selectedVariantId] &&
+				isBroadwaySessionExpired === false
+			) {
+				bookingDetailsArgument.reserveSessionId =
+					savedSessions[id][selectedVariantId].reserveSessionId;
+			}
+		}
+		const bookingDetails = getDetails(bookingDetailsArgument);
 		const listBookingUserFields = getAMCustomerUser({
 			booking,
 		});
@@ -1244,7 +1275,11 @@ export const getAddressLine = startPoint => {
 
 export const isUserFieldsPresent = booking => booking?.userFields;
 
-export const isBroadwayShow = id => BROADWAY_SHOWS_LISTS.includes(Number(id));
+export const isBroadwayShow = product => {
+	const { flowType } = product;
+	if (flowType) return flowType === BOOKING_FLOW_TYPE.RESERVATION;
+	else return false;
+};
 
 export const UNKNOWN_ERROR =
 	'Oops! Some error occurred. Try reloading the page.';

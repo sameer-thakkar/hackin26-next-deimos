@@ -4,12 +4,11 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
-import { formatTime, getHumanReadableTime } from 'Utils/dateUtils';
-import { notify } from '../common/notify';
-import { strings } from 'Constants/strings';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { formatTime } from 'Utils/dateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 const StyledTimeButton = styled.div`
 	padding: 0.8rem;
@@ -27,6 +26,7 @@ const StyledTimeButton = styled.div`
 	cursor:pointer;
 	padding:0;
 	height:3.4rem;
+	margin-right:0;
 	${
 		isDesktop
 			? getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)
@@ -43,14 +43,7 @@ const StyledTimeButton = styled.div`
 			useBroadwayFlowStyling ? '#8000ff' : colors.PURPS};
 	}
 `;
-const TimeSelectorWrapper = styled.div`
-	${({ useBroadwayFlowStyling, isDesktop }) =>
-		useBroadwayFlowStyling
-			? isDesktop
-				? 'padding: 0 0 2.8rem;'
-				: 'padding: 0 2.8rem 2.8rem;'
-			: ''}
-`;
+const TimeSelectorWrapper = styled.div``;
 const TimeListWrapper = styled.div`
 	display: flex;
 	${({ useBroadwayFlowStyling }) =>
@@ -59,20 +52,14 @@ const TimeListWrapper = styled.div`
 	height:auto !important;
 	flex-wrap: wrap !important;
 	border:0 none !important;
+	padding: 0 !important;
 	`
 			: ``}
 `;
 
-const TimeButton = ({
-	selected,
-	time,
-	onClick,
-	useBroadwayFlowStyling,
-	isDesktop,
-}) => (
+const TimeButton = ({ selected, time, useBroadwayFlowStyling, isDesktop }) => (
 	<StyledTimeButton
 		className={selected ? 'selected' : ''}
-		onClick={() => onClick(time, false)}
 		useBroadwayFlowStyling={useBroadwayFlowStyling}
 		isDesktop={isDesktop}
 	>
@@ -81,19 +68,36 @@ const TimeButton = ({
 );
 
 const TimeBubbleWrapper = styled.div`
-	${({ useBroadwayFlowStyling, selected }) =>
+	${({ useBroadwayFlowStyling, selected, isDesktop, addBottomMargin }) =>
 		useBroadwayFlowStyling
 			? `
 	display: flex;
-	align-items:center;
-	width:18rem;
-	height: 6.2rem;
-	padding:1.2rem 0 0 1.6rem;
+	${getRemValuesForStyling(
+		{
+			width: isDesktop ? 180 : 141,
+			height: isDesktop ? 62 : 48,
+			'padding-top': isDesktop ? 12 : 8,
+			'padding-bottom': isDesktop ? 12 : 8,
+			'padding-left': isDesktop ? 16 : 12,
+			'padding-right': isDesktop ? 16 : 12,
+			'margin-right': isDesktop ? 24 : 16,
+		},
+		isDesktop,
+	)}
+	${
+		addBottomMargin
+			? getRemValuesForStyling(
+					{ 'margin-bottom': isDesktop ? 16 : 12 },
+					isDesktop,
+			  )
+			: ''
+	}
 	border:1px solid #e2e2e2;
 	border-radius:0.6rem;
-	margin-bottom:1rem;
-	margin-right: 2.4rem;
+	align-items:start !important;
+	cursor:pointer;
 	${selected ? 'background-color:#F3E9FF; border-color: #F3E9FF' : ''}
+	${!isDesktop && `&:nth-child(even){margin-right:0;}`}
 	`
 			: ``}
 `;
@@ -156,11 +160,15 @@ class TimeSelector extends React.Component {
 				ref={node => (this.timeBubbles[time] = node)}
 				useBroadwayFlowStyling={useBroadwayFlowStyling}
 				selected={time === selectedTimeSlot}
+				isDesktop={isDesktop}
+				onClick={() => this.onTimeSlotChange(time, false)}
+				addBottomMargin={
+					useBroadwayFlowStyling && times.length - index > 3
+				}
 			>
 				<TimeButton
 					selected={time === selectedTimeSlot}
 					time={time}
-					onClick={this.onTimeSlotChange}
 					useBroadwayFlowStyling={useBroadwayFlowStyling}
 					isDesktop={isDesktop}
 				/>

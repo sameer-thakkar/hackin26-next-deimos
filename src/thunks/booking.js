@@ -155,6 +155,7 @@ const createBookWithToken =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
+			product,
 		} = bookingRequest;
 		const { cardNumber } = paymentCard;
 		sendVariableToDataLayer({
@@ -206,6 +207,7 @@ const createBookWithToken =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
+			product,
 		});
 
 		const headers = affiliatePublicKey

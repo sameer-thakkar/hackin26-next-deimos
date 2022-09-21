@@ -1,5 +1,5 @@
+import Conditional from 'Components/common/conditional';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 import React from 'react';
 import styled from 'styled-components';
 import { trackMwebDrawer } from 'Utils/analytics';
@@ -17,7 +17,7 @@ const GenericDrawerWrapper = styled.div`
 	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
 const GenericDrawerContainer = styled.div`
-	position: absolute;
+	position: fixed;
 	height: 100%;
 	width: 100%;
 	top: 100%;
@@ -27,6 +27,7 @@ const GenericDrawerContainer = styled.div`
 	flex-direction: column;
 	justify-content: flex-end;
 	background-color: rtansparent;
+	z-index: 103;
 	&.active {
 		top: 0%;
 	}
@@ -34,6 +35,7 @@ const GenericDrawerContainer = styled.div`
 const ContentWrapper = styled.div`
 	background-color: #ffffff;
 	border-radius: 20px 20px 0px 0px;
+	overflow: hidden;
 `;
 const CTAWrapper = styled.div`
 	background-color: #ffffff;
@@ -59,17 +61,20 @@ const GenericDrawer = ({
 		});
 	}, [isVisible]);
 	return (
-		<GenericDrawerWrapper
-			visible={visible}
-			onClick={() =>
-				setIsVisible ? setIsVisible(false) : setVisible(false)
-			}
-		>
+		<>
+			<GenericDrawerWrapper
+				visible={visible}
+				onClick={() =>
+					setIsVisible ? setIsVisible(false) : setVisible(false)
+				}
+			></GenericDrawerWrapper>
 			<GenericDrawerContainer className={visible ? 'active' : ''}>
 				<ContentWrapper>{content}</ContentWrapper>
-				<CTAWrapper>{cta}</CTAWrapper>
+				<Conditional if={cta}>
+					<CTAWrapper>{cta}</CTAWrapper>
+				</Conditional>
 			</GenericDrawerContainer>
-		</GenericDrawerWrapper>
+		</>
 	);
 };
 
