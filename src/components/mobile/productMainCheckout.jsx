@@ -249,11 +249,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
 			paymentMethodsInfo: prevPaymentMethodsInfo,
 		} = prevProps;
-		const { pricePayable, promoCodeDiscount } = this.getProcessedData();
+		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
+			this.getProcessedData();
 		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
 		if (
 			pricePayable === 0 &&
-			promoCodeDiscount !== 0 &&
+			(promoCodeDiscount !== 0 || walletCreditsUsed > 0) &&
 			(paymentMethod === PAYMENT_METHOD.GOOGLE_PAY || !paymentMethod)
 		) {
 			this.setState({
