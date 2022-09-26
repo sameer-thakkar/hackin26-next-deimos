@@ -11,37 +11,20 @@ import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import {
-	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
-import { sortCollectionIdsForDubaiThemeParks } from 'Utils/categoryUtils';
 
 /* Constants */
-import {
-	DUBAI_CITY_ID,
-	GLOBAL_CITY_CODE,
-	TICKETS_SUBCATEGORY_ID,
-	TOP_ATTRACTIONS_COUNT,
-} from 'Constants/constants';
+import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 const TopAttractionCarouselElement = ({
 	currentCollectionId,
 	isCategoryPage,
-	subCategoryId,
-	city,
 	showPrice,
-	...props
+	collectionIds,
 }) => {
-	let { collectionIds } = props;
-	if (
-		isCategoryPage &&
-		Number(subCategoryId) === TICKETS_SUBCATEGORY_ID &&
-		city?.id === DUBAI_CITY_ID
-	) {
-		collectionIds = sortCollectionIdsForDubaiThemeParks(collectionIds);
-	}
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	const collectionCards = collectionIds
 		.filter(collectionId => currentCollectionId !== collectionId)
@@ -83,10 +66,6 @@ const TopAttractionCarouselElement = ({
 
 const mapStateToProps = (state, ownProps) => {
 	const { categoryId, subCategoryId, cityCode } = ownProps;
-	const city =
-		cityCode && cityCode !== GLOBAL_CITY_CODE
-			? getCity(state, cityCode)
-			: null;
 	let collectionIds;
 
 	if (subCategoryId)
@@ -98,7 +77,7 @@ const mapStateToProps = (state, ownProps) => {
 		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
 	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
 
-	return { collectionIds, city, subCategoryId };
+	return { collectionIds };
 };
 
 const TopAttractionCarousel = connect(mapStateToProps)(

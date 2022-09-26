@@ -1,6 +1,5 @@
 import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
-import { DUBAI_THEME_PARKS_COLLECTIONS } from 'Constants/constants';
 
 export const getParams = category => {
 	if (!category) return ``;
@@ -120,26 +119,4 @@ export const getProductListDetails = (
 		nextOffset: nextPageOffset,
 		prevOffset: prevPageOffset,
 	};
-};
-
-export const sortCollectionIdsForDubaiThemeParks = collectionIds => {
-	const sortedCollectionIds = [...collectionIds];
-
-	sortedCollectionIds.sort((a, b) => {
-		const firstCollectionIndex = DUBAI_THEME_PARKS_COLLECTIONS.indexOf(a);
-		const secondCollectionIndex = DUBAI_THEME_PARKS_COLLECTIONS.indexOf(b);
-
-		switch (true) {
-			case firstCollectionIndex === -1 && secondCollectionIndex === -1:
-				return 0;
-			case firstCollectionIndex === -1:
-				return 1;
-			case secondCollectionIndex === -1:
-				return -1;
-			default:
-				return firstCollectionIndex - secondCollectionIndex;
-		}
-	});
-
-	return sortedCollectionIds;
 };
