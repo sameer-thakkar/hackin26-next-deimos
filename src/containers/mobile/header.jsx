@@ -64,7 +64,8 @@ const MobileHeader = styled.div`
 		width: 100%;
 		height: 5.6rem;
 		background-color: ${colors.WHITE};
-		z-index: 100001;
+		z-index: ${({ currentPage }) =>
+			currentPage === PAGE_TYPE.SEARCH_LIST ? `100` : `100001`};
 		padding: 0 2.4em;
 		border-bottom: ${({ currentPage }) =>
 			currentPage === PAGE_TYPE.HOME || currentPage === PAGE_TYPE.CITY
