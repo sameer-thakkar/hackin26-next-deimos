@@ -130,7 +130,7 @@ export const FR = {
 	PPD_INSTANT_CONFIRMATION: 'Confirmation immédiate',
 	PPD_SKIP_LINE: 'Coupe-file',
 	PPD_FLEXI_DATE: 'Dates flexibles',
-	PPD_FLEXI_HOURS: 'Horaires flexibles',
+	FLEXIBLE_DURATION: 'Durée flexible',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
 	PPD_DURATION: 'Durée : {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',

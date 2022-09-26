@@ -918,7 +918,7 @@ export const getDescriptorList = product => {
 	const { minDuration, maxDuration, descriptors } = product;
 	let durationText;
 	if (!minDuration || !maxDuration) {
-		durationText = strings.PPD_FLEXI_HOURS;
+		durationText = strings.FLEXIBLE_DURATION;
 	} else {
 		const durationMin = formatDurationToHoursMinutes(minDuration);
 		const durationMax = formatDurationToHoursMinutes(maxDuration);

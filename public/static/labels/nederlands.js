@@ -127,7 +127,7 @@ export const NL = {
 	PPD_INSTANT_CONFIRMATION: 'Directe bevestiging',
 	PPD_SKIP_LINE: 'Sla de rij over en bespaar tijd',
 	PPD_FLEXI_DATE: 'Flexibele data',
-	PPD_FLEXI_HOURS: 'Flexibele uren',
+	FLEXIBLE_DURATION: 'Flexibele duur',
 	PPD_FREE_CANCEL: 'Gratis annulering',
 	PPD_DURATION: 'Duur: {0}',
 	PPD_AUDIO_GUIDE: 'Audiogids',

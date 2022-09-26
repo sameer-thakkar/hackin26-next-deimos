@@ -130,7 +130,7 @@ export const ES = {
 	PPD_INSTANT_CONFIRMATION: 'Confirmación instantánea',
 	PPD_SKIP_LINE: 'Acceso sin colas',
 	PPD_FLEXI_DATE: 'Fechas flexibles',
-	PPD_FLEXI_HOURS: 'Horarios flexibles',
+	FLEXIBLE_DURATION: 'Duración flexible',
 	PPD_FREE_CANCEL: 'Cancelación gratuita',
 	PPD_DURATION: 'Duración: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguía',

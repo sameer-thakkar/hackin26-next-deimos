@@ -125,7 +125,7 @@ export const DE = {
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
 	PPD_SKIP_LINE: 'Zeitsparender Schnelleinlass',
 	PPD_FLEXI_DATE: 'Flexible Termine',
-	PPD_FLEXI_HOURS: 'Flexible Zeiten',
+	FLEXIBLE_DURATION: 'Flexible Dauer',
 	PPD_FREE_CANCEL: 'Kostenfreie Stornierung',
 	PPD_DURATION: 'Dauer: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',

@@ -126,7 +126,7 @@ export const EN = {
 	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
 	PPD_SKIP_LINE: 'Skip the Line',
 	PPD_FLEXI_DATE: 'Flexible Dates',
-	PPD_FLEXI_HOURS: 'Flexible Hours',
+	FLEXIBLE_DURATION: 'Flexible Duration',
 	PPD_FREE_CANCEL: 'Free Cancellation',
 	PPD_DURATION: 'Duration: {0}',
 	PPD_AUDIO_GUIDE: 'Audio Guide',

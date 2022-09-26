@@ -113,7 +113,7 @@ export const KO = {
 	PPD_INSTANT_CONFIRMATION: '즉시 확정',
 	PPD_SKIP_LINE: '기다림 없이 시간을 절약하세요',
 	PPD_FLEXI_DATE: 'Flexible Dates',
-	PPD_FLEXI_HOURS: 'Flexible Hours',
+	FLEXIBLE_DURATION: 'Flexible Hours',
 	PPD_FREE_CANCEL: '무료 취소',
 	GET_CASHBACK: '최대 {0} 캐시백',
 

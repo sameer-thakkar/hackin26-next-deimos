@@ -115,7 +115,7 @@ export const ZH_HANS = {
 	PPD_INSTANT_CONFIRMATION: '即刻确认',
 	PPD_SKIP_LINE: '免排队并节省时间',
 	PPD_FLEXI_DATE: '弹性出行日期',
-	PPD_FLEXI_HOURS: '弹性参观时间',
+	FLEXIBLE_DURATION: '弹性参观时间',
 	PPD_FREE_CANCEL: '免费取消',
 	GET_CASHBACK: '多达{0}现金返还',
 

@@ -119,7 +119,7 @@ export const JA = {
 	PPD_INSTANT_CONFIRMATION: '即予約確定',
 	PPD_SKIP_LINE: '列を作らず、時間を節約する',
 	PPD_FLEXI_DATE: 'フレキシブル旅行日程',
-	PPD_FLEXI_HOURS: 'フレキシブル訪問時間',
+	FLEXIBLE_DURATION: 'フレキシブル訪問時間',
 	PPD_FREE_CANCEL: 'キャンセル無料',
 	GET_CASHBACK: '最大{0}キャッシュバック',
 

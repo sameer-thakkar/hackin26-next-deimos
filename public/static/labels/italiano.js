@@ -129,7 +129,7 @@ export const IT = {
 	PPD_INSTANT_CONFIRMATION: 'Conferma istantanea',
 	PPD_SKIP_LINE: 'Salta la coda',
 	PPD_FLEXI_DATE: 'Date flessibili',
-	PPD_FLEXI_HOURS: 'Orari flessibili',
+	FLEXIBLE_DURATION: 'Durata flessibile',
 	PPD_FREE_CANCEL: 'Cancellazione gratuita',
 	PPD_DURATION: 'Durata: {0}',
 	PPD_AUDIO_GUIDE: 'Audio-guida',

@@ -124,7 +124,7 @@ export const PT = {
 	PPD_INSTANT_CONFIRMATION: 'Confirmação instantânea',
 	PPD_SKIP_LINE: 'Sem filas',
 	PPD_FLEXI_DATE: 'Datas flexíveis',
-	PPD_FLEXI_HOURS: 'Horários flexíveis',
+	FLEXIBLE_DURATION: 'Duração flexível',
 	PPD_FREE_CANCEL: 'Cancelamento gratuito',
 	PPD_DURATION: 'Duração: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguia',

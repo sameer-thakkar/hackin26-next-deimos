@@ -108,7 +108,7 @@ export const ZH_HANT = {
 	PPD_INSTANT_CONFIRMATION: '即刻確認',
 	PPD_SKIP_LINE: '免排隊並節省時間',
 	PPD_FLEXI_DATE: '彈性出行日期',
-	PPD_FLEXI_HOURS: '彈性參觀時間',
+	FLEXIBLE_DURATION: '彈性參觀時間',
 	PPD_FREE_CANCEL: '免費取消',
 	GET_CASHBACK: '多達{0}現金返還',
 
