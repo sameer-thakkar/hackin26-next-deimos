@@ -257,6 +257,7 @@ const CategoryPageElements = ({
 	});
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 	const showNearbyCities = nearByCityCodes?.length && city && !isTourListPage;
+	const isNoIndex = inferredPageNo ? true : helmetFunctions?.isNoIndex;
 
 	useEffect(() => {
 		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
@@ -279,6 +280,8 @@ const CategoryPageElements = ({
 					{...helmetFunctions}
 					pageSortingParams={pageSortingParams}
 					pageNo={inferredPageNo}
+					isNoIndex={isNoIndex}
+					isNoIndexFollow={!!inferredPageNo}
 				/>
 
 				<BreadCrumbContainer>

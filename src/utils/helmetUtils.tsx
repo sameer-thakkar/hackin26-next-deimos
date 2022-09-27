@@ -29,15 +29,15 @@ const HelmetUtilities = props => {
 		removeCanonical = false,
 		pageNo,
 		pageSortingParams,
+		isNoIndexFollow = false,
 	} = props;
 
 	const canonicalUrl = React.useMemo(() => {
 		// this updates canonical URL on client side route change (usually for filters/sort/pagination)
-		const queryParams = getWhitelistedCanonicalQueryParams(
-			pageSortingParams,
-		);
+		const queryParams =
+			getWhitelistedCanonicalQueryParams(pageSortingParams);
 		if (queryParams) {
-			const [url] = canonicalUrlFromServer?.split?.('?');
+			const [url] = canonicalUrlFromServer?.split?.('?') ?? [];
 			return `${url}${queryParams}`;
 		}
 
@@ -53,6 +53,18 @@ const HelmetUtilities = props => {
 				pageNo,
 		  )}`
 		: tempMetaDescription;
+
+	const getMetaRobotsContent = () => {
+		const isPageNoIndexed = checkNoIndex({ host, isNoIndex });
+		switch (true) {
+			case isPageNoIndexed && isNoIndexFollow:
+				return 'noindex, follow';
+			case isPageNoIndexed:
+				return 'noindex';
+			default:
+				return 'index, follow';
+		}
+	};
 
 	return (
 		<Head>
@@ -76,16 +88,7 @@ const HelmetUtilities = props => {
 			{metaDescription ? (
 				<meta name='description' content={metaDescription} />
 			) : null}
-			{
-				<meta
-					name='robots'
-					content={
-						checkNoIndex({ host, isNoIndex })
-							? 'noindex'
-							: 'index, follow'
-					}
-				/>
-			}
+			{<meta name='robots' content={getMetaRobotsContent()} />}
 			{metaTags
 				? metaTags.map((item, index) => {
 						/* Workaround to prevent `&` in query params encoded to `&amp;` */

@@ -547,6 +547,8 @@ const CategoryPageElements = ({
 		nearByCityCodes?.length &&
 		city &&
 		pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
+	const isNoIndex = inferredPageNo ? true : helmetFunctions?.isNoIndex;
+
 	return (
 		<>
 			<CategoryPageWrapper
@@ -560,6 +562,8 @@ const CategoryPageElements = ({
 					{...helmetFunctions}
 					pageSortingParams={pageSortingParams}
 					pageNo={inferredPageNo}
+					isNoIndex={isNoIndex}
+					isNoIndexFollow={!!inferredPageNo}
 				/>
 				<BreadCrumbContainer>
 					<BreadCrumb
