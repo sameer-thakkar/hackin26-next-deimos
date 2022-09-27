@@ -1940,17 +1940,9 @@ export const REM_VALUES = {
 	MOBILE: 10,
 };
 
-export const CASHBACK_EFFICACY_EXPERIMENT_DOMAINS = [
-	'https://book.malaysia-tickets.com',
-	'https://book.singapore-tickets.com',
-	'https://www.headout.com',
-	'https://wildwadi.headout.com',
+export const CASHBACK_EFFICACY_EXPERIMENT_TGIDS = [
+	18346, 12421, 12424, 17637, 17292, 1875, 14126, 1868, 4445,
 ];
-
-export const CASHBACK_EXPERIMENT_DOMAIN_TGID_MAP = {
-	'https://www.headout.com': [14126],
-	'https://wildwadi.headout.com': [1875],
-};
 
 export const ENTITY_ICONS_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/categories';

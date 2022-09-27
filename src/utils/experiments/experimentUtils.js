@@ -1,6 +1,5 @@
 import {
-	CASHBACK_EFFICACY_EXPERIMENT_DOMAINS,
-	CASHBACK_EXPERIMENT_DOMAIN_TGID_MAP,
+	CASHBACK_EFFICACY_EXPERIMENT_TGIDS,
 	COOKIE,
 } from 'Constants/constants';
 import { error } from '../logUtils';
@@ -56,15 +55,12 @@ export const getExperimentVariables = experimentName =>
 
 export const checkIfExperimentGroup = (hostUrl = '', tgid, cookies) => {
 	if (hostUrl?.includes('headout.com'))
-		return (
-			CASHBACK_EFFICACY_EXPERIMENT_DOMAINS.includes(hostUrl) &&
-			CASHBACK_EXPERIMENT_DOMAIN_TGID_MAP[hostUrl]?.includes(Number(tgid))
-		);
+		return CASHBACK_EFFICACY_EXPERIMENT_TGIDS.includes(Number(tgid));
 
-	// If Landing from Acive Experiment MB
+	// If Landing from Acive Experiment MB check if experiment viewed cookie exists
 	return (
 		cookies?.[COOKIE.CASHBACK_EXP_VIEWED]?.length &&
-		CASHBACK_EFFICACY_EXPERIMENT_DOMAINS.includes(hostUrl)
+		CASHBACK_EFFICACY_EXPERIMENT_TGIDS.includes(Number(tgid))
 	);
 };
 
