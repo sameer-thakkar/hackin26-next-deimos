@@ -1644,11 +1644,14 @@ export const REWRITE_NORMALISED_HREF_MAP = {
 };
 
 export const NEXT_LOCATION_PAGE_PATH = {
+	HOME_PAGE: '/',
 	CITY_PAGE: '/[lang]/cities/[city]',
 	CATEGORY_PAGE: '/[lang]/category/[id]',
 	EXPERIENCE_PAGE: '/[lang]/tour/[id]',
 	COLLECTION_PAGE: '/[lang]/collection/[id]',
 	SUB_CATEGORY_PAGE: '/[lang]/subcategory/[id]',
+	BOOK_PAGE: '/[lang]/book/[id]/[...slug]',
+	CONFIRMATION_PAGE: '/[lang]/confirmation/[piid]',
 };
 
 export const COLLECTION_PAGE_SECTIONS = {

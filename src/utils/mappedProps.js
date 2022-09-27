@@ -283,7 +283,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 				selectedTourId,
 			}),
 		);
-  },
+	},
 	onFetchCheckoutMetadata({ id, requestArray }) {
 		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
