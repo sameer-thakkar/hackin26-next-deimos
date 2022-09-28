@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
@@ -45,8 +45,6 @@ import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { isBlogSupportedLang } from 'Utils/gen';
-import withCookies from 'HOC/withCookies';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -55,11 +53,9 @@ import { changeCity } from 'Actions/city';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
-	COOKIE,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -225,11 +221,9 @@ const CollectionsPage = ({
 	blogPosts,
 	onFetchBlogPosts,
 	nearByCityCodes,
-	cookies,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const nextAvailableDateExpVariant = useRef(null);
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -278,21 +272,6 @@ const CollectionsPage = ({
 		onFetchBlogPosts({ id });
 	}, [id, onFetchBlogPosts]);
 
-	useEffect(() => {
-		const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
-		if (
-			pinnedCardsId?.length &&
-			sandboxId &&
-			!nextAvailableDateExpVariant.current
-		) {
-			const variant = getABTestingVariant(
-				EXPERIMENT_NAMES.NEXT_AVAILABLE_DATE_EXPERIMENT,
-				cookies,
-			);
-			nextAvailableDateExpVariant.current = variant;
-		}
-	}, [cookies, pinnedCardsId?.length]);
-
 	return (
 		<CollectionWrapper className={ampClassName}>
 			<HelmetUtilities {...helmetFunctions} />
@@ -325,9 +304,6 @@ const CollectionsPage = ({
 						fullWidthCards
 						renderImageInServer
 						isMobile
-						nextAvailableDateExpVariant={
-							nextAvailableDateExpVariant.current
-						}
 						isPinnedCard
 					/>
 				</PinnedSection>
@@ -486,6 +462,4 @@ const CollectionsPage = ({
 	);
 };
 
-export default withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(CollectionsPage),
-);
+export default connect(mapStateToProps, mapDispatchToProps)(CollectionsPage);
