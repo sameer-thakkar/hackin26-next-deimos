@@ -758,7 +758,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
-		const { forceValidate, paymentMethod, showMultiPayments } = this.state;
+		const { forceValidate, paymentMethod } = this.state;
 		const {
 			pricePayableAsString,
 			pricePayable,
@@ -771,58 +771,27 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<>
 				<Conditional if={pricePayable > 0}>
-					{showMultiPayments ? (
-						<MultiPaymentMethodSelection
-							selectedPaymentMethod={paymentMethod}
-							onChange={paymentMethod => {
-								this.setState({
-									paymentMethod,
-									forceValidate: false,
-								});
-								this.sendPaymentSelectedEvent(
-									paymentMethod,
-									paymentMethodsInfo,
-								);
-							}}
-							paymentMethodsInfo={paymentMethodsInfo}
-							setFieldValue={onSettingCustomPaymentFieldValue}
-							customFieldValues={customPaymentFieldValues}
-							forceValidate={forceValidate}
-							trackPaymentDetailsAdded={
-								this.debouncedTrackPaymentDetailsAdded
-							}
-							renderCardDetails={this.renderSecurePaymentInfo}
-						/>
-					) : (
-						<div>
-							<PaymentMethodSelection
-								selectedPaymentMethod={paymentMethod}
-								onChange={paymentMethod => {
-									this.setState({
-										paymentMethod,
-										forceValidate: false,
-									});
-									this.sendPaymentSelectedEvent(
-										paymentMethod,
-										paymentMethodsInfo,
-									);
-								}}
-								paymentMethodsInfo={paymentMethodsInfo}
-								setFieldValue={onSettingCustomPaymentFieldValue}
-								customFieldValues={customPaymentFieldValues}
-								forceValidate={forceValidate}
-								trackPaymentDetailsAdded={
-									this.debouncedTrackPaymentDetailsAdded
-								}
-								renderCardDetails={this.renderSecurePaymentInfo}
-							/>
-							<Conditional
-								if={paymentMethod === PAYMENT_METHOD.CARD}
-							>
-								{this.renderSecurePaymentInfo()}
-							</Conditional>
-						</div>
-					)}
+					<MultiPaymentMethodSelection
+						selectedPaymentMethod={paymentMethod}
+						onChange={paymentMethod => {
+							this.setState({
+								paymentMethod,
+								forceValidate: false,
+							});
+							this.sendPaymentSelectedEvent(
+								paymentMethod,
+								paymentMethodsInfo,
+							);
+						}}
+						paymentMethodsInfo={paymentMethodsInfo}
+						setFieldValue={onSettingCustomPaymentFieldValue}
+						customFieldValues={customPaymentFieldValues}
+						forceValidate={forceValidate}
+						trackPaymentDetailsAdded={
+							this.debouncedTrackPaymentDetailsAdded
+						}
+						renderCardDetails={this.renderSecurePaymentInfo}
+					/>
 				</Conditional>
 
 				<hr className='border-chalk mt-3' />
