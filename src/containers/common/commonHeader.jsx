@@ -33,7 +33,8 @@ const shouldHideDesktopHeader = ({ currentPage, location }) =>
 		'global-travel-reopening-tracker',
 		location,
 	) ||
-	doesCurrentRouteIncludeString('supply-partner', location);
+	doesCurrentRouteIncludeString('supply-partner', location) ||
+	doesCurrentRouteIncludeString('/payment/payment-proof', location);
 
 const CommonHeader = props => {
 	const {

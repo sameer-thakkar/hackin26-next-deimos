@@ -638,8 +638,18 @@ class AppElements extends App {
 			'buy-gift-credits',
 			location,
 		);
+
+		const hideDesktopFooter = doesCurrentRouteIncludeString(
+			'/payment/payment-proof',
+			location,
+		);
+
 		const showStickyHeaderFooter =
 			this.shouldShowStickyHeaderFooter(location);
+		const isPaymentProofPage = doesCurrentRouteIncludeString(
+			'/payment/payment-proof',
+			location,
+		);
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
@@ -649,7 +659,7 @@ class AppElements extends App {
 			location,
 		);
 		const headerClassDesktop = classNames({
-			'content-main': true,
+			'content-main': !isPaymentProofPage,
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
 				isBookingPage ||
@@ -758,7 +768,7 @@ class AppElements extends App {
 					{/* <FacebookSDK key='fb-sdk' /> */}
 
 					<HasOffers key='has-offers' />
-					<Conditional if={pageLoaded}>
+					<Conditional if={pageLoaded && !hideDesktopFooter}>
 						<WhyHeadoutStrip key='whyHeadoutStrip' />
 						<Footer />
 					</Conditional>
