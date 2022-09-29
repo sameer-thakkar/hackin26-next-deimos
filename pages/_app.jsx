@@ -692,13 +692,7 @@ class AppElements extends App {
 					<Conditional if={!isSignedIn(cookies)}>
 						<GoogleOneTapSignin />
 					</Conditional>
-					<Conditional
-						if={
-							(!this.props.isCriticalEnabled ||
-								!this.props.isCritical) &&
-							!(pageLoaded && hsidReady)
-						}
-					>
+					<Conditional if={!pageLoaded}>
 						<PageLoader />
 					</Conditional>
 					<Notifications key='notifications' />

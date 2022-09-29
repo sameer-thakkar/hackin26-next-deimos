@@ -6,12 +6,12 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
  * Hook to get A/B Testing variant for `EXPERIMENT_TYPE` _(see - src/constants/experiments.js)_
  */
 
-const useABTesting = (
+const useABTesting = ({
 	shouldResolveVariant = false,
-	EXPERIMENT_TYPE: string,
+	EXPERIMENT_TYPE,
 	sandboxId,
 	noTrack = false,
-) => {
+}) => {
 	const [variant, setVariant] = React.useState<string>(null);
 
 	useEffect(() => {

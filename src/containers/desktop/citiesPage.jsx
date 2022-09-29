@@ -366,8 +366,7 @@ class CitiesPage extends Component {
 		} = this.state;
 		const showCloseByCities =
 			closeByCityCodes && closeByCityCodes.length > 0 && !cityInputValue;
-		const showTopDestinations =
-			closeByCityCodes?.length > 0;
+		const showTopDestinations = closeByCityCodes?.length > 0;
 		const recentCitySearches = getRecentCitiesFromLocalStore(5);
 		const showRecentSearches =
 			recentCitySearches &&
