@@ -1880,7 +1880,7 @@ export const EN = {
 	PAYMENT_PROOF_LEAD_GUEST: 'Lead Guest',
 	PAYMENT_PROOF_DATE: 'Date',
 	PAYMENT_PROOF_BOOKING_ID: 'Booking ID',
-	PAYMENT_PROOF_ITENARY_ID: 'Itinerary ID',
+	PAYMENT_PROOF_ITINERARY_ID: 'Itinerary ID',
 	PAYMENT_PROOF_HEADING: 'Proof of Payment',
 	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Total Amount Paid',
 	PAYMENT_PROOF_PAYMENT_RECIVED: 'We have received the payment of',

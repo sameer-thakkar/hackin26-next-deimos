@@ -287,7 +287,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 						<div>
 							<SubHeading>
 								{isCombo
-									? strings.PAYMENT_PROOF_itinerary_ID
+									? strings.PAYMENT_PROOF_ITINERARY_ID
 									: strings.PAYMENT_PROOF_BOOKING_ID}
 							</SubHeading>
 							<SubInfo>{`${isCombo ? 'H' : ''}${
