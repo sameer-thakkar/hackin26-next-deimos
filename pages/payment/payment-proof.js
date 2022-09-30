@@ -7,17 +7,17 @@ const PaymentProof = props => {
 };
 
 PaymentProof.getInitialProps = async ({ query, store }) => {
-	const { itineraryId, secureitineraryId } = query;
+	const { itineraryId, secureItineraryId } = query;
 	await store.dispatch(
 		fetchItineraryDetails({
 			lang: 'en',
-			piid: secureitineraryId,
+			piid: secureItineraryId,
 			callback: () => {},
 			microauthDetailsRequired: false,
 		}),
 	);
 	return {
-		secureitineraryId: secureitineraryId,
+		secureItineraryId: secureItineraryId,
 		itineraryId: itineraryId,
 	};
 };

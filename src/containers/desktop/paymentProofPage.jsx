@@ -392,7 +392,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 }
 
 export const mapStateToProps = (state, ownProps) => {
-	const id = getItineraryProductId(state, ownProps.secureitineraryId);
+	const id = getItineraryProductId(state, ownProps.secureItineraryId);
 	return {
 		itineraryId: ownProps.itineraryId,
 		booking: getBooking(state, id),
