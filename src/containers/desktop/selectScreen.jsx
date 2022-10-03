@@ -433,12 +433,11 @@ const SelectScreen = ({
 	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
-	const { inventoryStructure, tourMap, tours } = pricing;
+	const { inventoryStructure, tours } = pricing;
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
 	const isSingleDate = isSingleDateProduct(inventoryStructure);
 	const hasSingleTour = isSingleTourProduct(inventoryStructure);
 	const firstTour = tours?.[0];
-	const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 	let isMultiTourSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
 		const variantList = getVariantList(pricing, selectedDate, selectedTime);
@@ -657,15 +656,7 @@ const SelectScreen = ({
 						!(isSingleTime && isSingleDate)
 					}
 				>
-					<Section
-						className={
-							isFlexiHomo &&
-							!hasSingleTour &&
-							!isMultiTourSingleAvailability
-								? 'hidden-element'
-								: ''
-						}
-					>
+					<Section>
 						<TimeListWrapper
 							id={id}
 							tourId={selectedTourId}
