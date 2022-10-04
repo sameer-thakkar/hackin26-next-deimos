@@ -511,6 +511,7 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 		);
 	}
 	const { imageUploads } = product;
+	const cleanedImageAlt = imageUploads?.[0]?.alt?.replaceAll('"', "'");
 	if (imageUploads.length > 0) {
 		const defaultImageUrl = sanitiseURLProtocol(
 			imageUploads?.[0]?.url,
@@ -526,7 +527,7 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 			})}" />`,
 			'<meta property="og:image:width" content="768" />',
 			'<meta property="og:image:height" content="480" />',
-			`<meta property="og:image:alt" content="${imageUploads?.[0]?.alt}" />`,
+			`<meta property="og:image:alt" content="${cleanedImageAlt}" />`,
 		]);
 	}
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
