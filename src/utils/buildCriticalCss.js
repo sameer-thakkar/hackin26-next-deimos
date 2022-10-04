@@ -16,7 +16,11 @@ const applyUncss = (
 	criticalCSSDirectory,
 ) => {
 	const files = urls.map((url, index) => {
-		return fetch(url)
+		return fetch(url, {
+			headers: {
+				'User-Agent': options.userAgent,
+			},
+		})
 			.then(data => data.text())
 			.then(response => {
 				const newRelicRegex =
