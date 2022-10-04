@@ -809,7 +809,7 @@ export const EN = {
 	//productMainConfirmation.jsx
 
 	DPCP_ALL_SET: "{0}, you're all set!",
-	DPCP_HOW_IT_WORKS: "Here's how it works?",
+	DPCP_HOW_IT_WORKS: "Here's How It Works?",
 	DPCP_HANDPICK_ACTIVIY: {
 		title: 'Other experiences handpicked for you',
 		description: 'Because one of anything is never enough.',
