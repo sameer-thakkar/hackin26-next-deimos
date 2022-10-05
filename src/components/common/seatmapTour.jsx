@@ -4,8 +4,14 @@ import { getPrimaryImageUrl } from 'Utils/productUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { trackPageView } from 'Utils/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 export default class SeatmapTour extends React.Component {
+	state = {
+		isPageViewTracked: false,
+	};
+
 	static propTypes = {
 		product: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
@@ -21,10 +27,29 @@ export default class SeatmapTour extends React.Component {
 		availableSeatsMap: PropTypes.object,
 	};
 
-	componentDidMount() {
-		trackPageView({
-			pageType: PAGE_TYPE.TOURS,
-		});
+	componentDidUpdate() {
+		const { isPageViewTracked } = this.state;
+
+		const {
+			pricing,
+			mbName,
+			product: { id },
+		} = this.props;
+		const analyticsFlowType = getAnalyticsFlowType(pricing);
+
+		if (!isPageViewTracked) {
+			trackPageView({
+				pageType: PAGE_TYPE.SEATS,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
+			});
+
+			this.setState({
+				isPageViewTracked: true,
+			});
+		}
 	}
 
 	onDateChange = date => {

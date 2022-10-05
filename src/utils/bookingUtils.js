@@ -1334,7 +1334,7 @@ export const triggerSelectPageEvents = ({
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
-			'Flow Type': flowType,
+			[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 			[ANALYTICS_PROPERTIES.FB_PIXEL_VALUE]: price,
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,

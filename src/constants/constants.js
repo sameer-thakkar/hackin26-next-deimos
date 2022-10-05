@@ -172,6 +172,7 @@ export const PAGE_TYPE = {
 	ERROR: 'Error Page',
 	NOT_FOUND: 'Page Not Found',
 	ATTRACTIONS: 'Attractions Page',
+	SEATS: 'Seats Page',
 };
 
 export const COLLECTION_TYPE = {

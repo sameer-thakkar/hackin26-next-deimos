@@ -67,8 +67,13 @@ class SeatmapTour extends SeatmapTourBase {
 	}
 }
 
+const mapStateToProps = state => {
+	const { name } = getDomainConfig(state);
+	return { mbName: name };
+};
+
 const mapDispatchToProps = {
 	onVariantChange: setBookingVariantId,
 };
 
-export default connect(null, mapDispatchToProps)(SeatmapTour);
+export default connect(mapStateToProps, mapDispatchToProps)(SeatmapTour);
