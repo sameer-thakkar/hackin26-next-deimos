@@ -12,7 +12,11 @@ import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import { useRouter } from 'next/router';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	isFlexiDuration,
+	isFlexiStart,
+} from 'Utils/bookingFlowUtils';
 import { EN } from 'Static/labels/english';
 import Conditional from 'Components/common/conditional';
 
@@ -82,10 +86,10 @@ const TourSelectionBarElements = ({
 	isSingleTime,
 	displaySelection = true,
 	selectedDateFormat,
+	isFlexi,
 }) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
-
 	const scrollToCenter = React.useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl) return;
@@ -141,7 +145,7 @@ const TourSelectionBarElements = ({
 						{momentDate.isValid()
 							? momentDate.format(selectedDateFormat ?? 'MMM DD')
 							: null}
-						{momentTime.isValid()
+						{momentTime.isValid() && !isFlexi
 							? momentTime.format(', hh:mm A')
 							: null}
 					</TextBlock>
@@ -159,6 +163,7 @@ TourSelectionBarElements.propTypes = {
 	tourName: PropTypes.string,
 	product: PropTypes.object,
 	onClick: PropTypes.func,
+	isFlexi: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -168,7 +173,11 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;
-	const tourName = tourMap?.[String(selectedTourId)]?.[0]?.variantName;
+	const selectedTour = tourMap?.[String(selectedTourId)]?.[0];
+	const tourName = selectedTour?.variantName;
+	const isFlexi = selectedTourId
+		? isFlexiStart(selectedTour) && isFlexiDuration(selectedTour)
+		: false;
 	const isSelectionValid =
 		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
 			?.length;
@@ -177,6 +186,7 @@ const mapStateToProps = (state, ownProps) => {
 		tourGroupName,
 		isSelectionValid,
 		flowType,
+		isFlexi,
 	};
 };
 

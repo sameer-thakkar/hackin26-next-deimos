@@ -25,6 +25,7 @@ import {
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	CURRENCY_CODES,
 	FLEXIBLE_START_TIME,
+	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
 	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
@@ -563,6 +564,11 @@ export const getInventoryType = tour => tour?.inventoryType;
 export const isFlexiStart = tour => {
 	const inventoryType = tour?.inventoryType;
 	return inventoryType.startsWith(INVENTORY_START_TYPE.FLEXIBLE_START);
+};
+
+export const isFlexiDuration = tour => {
+	const inventoryType = tour?.inventoryType;
+	return inventoryType.endsWith(INVENTORY_DURATION_TYPE.FLEXIBLE_DURATION);
 };
 
 export const isSingleDateProduct = inventoryStructure =>
