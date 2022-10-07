@@ -449,14 +449,8 @@ const CategoryPageElements = ({
 		cityUrlSlugs = urlSlugs;
 		cityId = id;
 	}
-	const {
-		isLoading,
-		nextPageUrl,
-		productIds,
-		nextOffset,
-		totalItems,
-		totalExperiencesWithoutFilters,
-	} = getProductListDetails(productListInfo, pageSortingParams);
+	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
+		getProductListDetails(productListInfo, pageSortingParams);
 	const doesCategoryHaveProducts = !isLoading && productIds.length > 0;
 	const categoriesGridByCityCode =
 		cityCode &&
@@ -736,7 +730,7 @@ const CategoryPageElements = ({
 						/>
 					</FeedSectionContainer>
 				</Conditional>
-				<Conditional if={totalExperiencesWithoutFilters > 0}>
+				<Conditional if={totalItems > 1}>
 					<FloatingButton
 						clickCallback={onFilterFabClick}
 						ampClickUrl={categoryUrlWithFiltersOpen}

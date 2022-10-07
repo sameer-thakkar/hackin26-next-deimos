@@ -343,16 +343,20 @@ const CategoryPageElements = ({
 										  )}
 								</span>
 							</ProductCountContainer>
-							<SortOrders
-								cityCode={cityCode}
-								categoryId={categoryId}
-								productIds={productIds}
-								location={location}
-								onFetchProductList={onFetchProductListCallback}
-								subCategoryId={subCategoryId}
-								pageSortingParams={pageSortingParams}
-								setPageSortingParams={setPageSortingParams}
-							/>
+							<Conditional if={totalItems > 1}>
+								<SortOrders
+									cityCode={cityCode}
+									categoryId={categoryId}
+									productIds={productIds}
+									location={location}
+									onFetchProductList={
+										onFetchProductListCallback
+									}
+									subCategoryId={subCategoryId}
+									pageSortingParams={pageSortingParams}
+									setPageSortingParams={setPageSortingParams}
+								/>
+							</Conditional>
 						</ProductCountAndSortingContainer>
 						<div className='products-wrapper'>
 							{productsNotFound ? (
