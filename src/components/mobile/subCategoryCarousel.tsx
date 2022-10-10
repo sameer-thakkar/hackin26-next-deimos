@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import Link from 'next/link';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -107,18 +108,18 @@ const SubCategoryCarouselElement = (props: Props) => {
 				: id === ALL_SUB_CATEGORIES,
 		});
 		return (
-			<SubCategoryCardContainer
-				className={subCategoryCardClass}
-				as={'a'}
-				href={as}
-				key={id}
-				svgUrl={getCategoryIconUrl({ entityId: id })}
-			>
-				<Conditional if={id !== ALL_SUB_CATEGORIES}>
-					<div className='sub-category-icon-wrapper' />
-				</Conditional>
-				<LSpan className={'sub-category-name'}>{name}</LSpan>
-			</SubCategoryCardContainer>
+			<Link href={as} key={id} passHref>
+				<SubCategoryCardContainer
+					className={subCategoryCardClass}
+					as={'a'}
+					svgUrl={getCategoryIconUrl({ entityId: id })}
+				>
+					<Conditional if={id !== ALL_SUB_CATEGORIES}>
+						<div className='sub-category-icon-wrapper' />
+					</Conditional>
+					<LSpan className={'sub-category-name'}>{name}</LSpan>
+				</SubCategoryCardContainer>
+			</Link>
 		);
 	});
 	return (

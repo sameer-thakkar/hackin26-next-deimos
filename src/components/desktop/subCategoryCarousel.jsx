@@ -5,10 +5,10 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import Link from 'next/link';
 
 /* Components/Containers */
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
-import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
@@ -128,19 +128,6 @@ class SubCategoryCarouselElement extends React.Component {
 				'.sub-category-carousel-wrapper',
 			).offsetWidth,
 		});
-		const subCategoryCarouselDom = document.querySelectorAll(
-			'.sub-category-filters-link',
-		);
-		let initialOffset = 0;
-		if (subCategoryCarouselDom) {
-			initialOffset += subCategoryCarouselDom[0].offsetWidth;
-			initialOffset += subCategoryCarouselDom[1].offsetWidth;
-			initialOffset += 24;
-			initialOffset -= 32;
-		}
-		this.setState({
-			initialOffset,
-		});
 	}
 
 	render() {
@@ -165,18 +152,18 @@ class SubCategoryCarouselElement extends React.Component {
 					: id === ALL_SUB_CATEGORIES,
 			});
 			return (
-				<SubCategoryCardContainer
-					className={subCategoryCardClass}
-					as={'a'}
-					href={as}
-					key={id}
-					svgUrl={getCategoryIconUrl({ entityId: id })}
-				>
-					{id !== ALL_SUB_CATEGORIES && (
-						<div className={'sub-category-icon-wrapper'} />
-					)}
-					<LSpan className={'sub-category-name'}>{name}</LSpan>
-				</SubCategoryCardContainer>
+				<Link href={as} key={id} passHref>
+					<SubCategoryCardContainer
+						className={subCategoryCardClass}
+						as={'a'}
+						svgUrl={getCategoryIconUrl({ entityId: id })}
+					>
+						{id !== ALL_SUB_CATEGORIES && (
+							<div className={'sub-category-icon-wrapper'} />
+						)}
+						<LSpan className={'sub-category-name'}>{name}</LSpan>
+					</SubCategoryCardContainer>
+				</Link>
 			);
 		});
 		const settings = {
@@ -191,16 +178,9 @@ class SubCategoryCarouselElement extends React.Component {
 		});
 		return (
 			<SubCategoryCarouselContainer className={containerClass}>
-				<Conditional if={isCardsArrowsRequired}>
-					<DynamicWidthContentCarousel {...settings}>
-						{subCollectionCards}
-					</DynamicWidthContentCarousel>
-				</Conditional>
-				<Conditional if={!isCardsArrowsRequired}>
-					<DynamicWidthContentCarousel {...settings}>
-						{subCollectionCards}
-					</DynamicWidthContentCarousel>
-				</Conditional>
+				<DynamicWidthContentCarousel {...settings}>
+					{subCollectionCards}
+				</DynamicWidthContentCarousel>
 			</SubCategoryCarouselContainer>
 		);
 	}
