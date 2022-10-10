@@ -63,6 +63,7 @@ class Banner extends React.PureComponent {
 			singleBannerStyles,
 			pageType,
 			cityDisplayName,
+			bannerIndex,
 		} = this.props;
 		const { imageUrl, redirectUrl } = banner;
 		const style = {
@@ -82,7 +83,9 @@ class Banner extends React.PureComponent {
 				target={redirectUrl ? '_blank' : null}
 				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
 			>
-				<Conditional if={pageType === PAGE_TYPE.CITY}>
+				<Conditional
+					if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
+				>
 					<BannerTextContainer>
 						<BannerHeading>
 							{strings.formatString(

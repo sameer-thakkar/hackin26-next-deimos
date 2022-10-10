@@ -67,7 +67,9 @@ class BannerComp extends React.Component {
 				}`}
 				style={style}
 			>
-				<Conditional if={pageType === PAGE_TYPE.CITY}>
+				<Conditional
+					if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
+				>
 					<BannerTextContainer>
 						<BannerHeading>
 							{strings.formatString(

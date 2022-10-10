@@ -179,6 +179,7 @@ const BannerCarouselSection = ({
 					pageType={pageType}
 					isMobile={isMobile}
 					cityDisplayName={cityDisplayName}
+					bannerIndex={0}
 				/>
 			</SliderWrapper>
 		);

@@ -151,6 +151,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 					renderImage={true}
 					singleBannerStyles={singleBannerStyles}
 					cityDisplayName={cityDisplayName}
+					bannerIndex={0}
 				/>
 			</FeedPageBanner>
 		);
@@ -172,6 +173,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 						banner={banner}
 						renderImage={true}
 						cityDisplayName={cityDisplayName}
+						bannerIndex={i}
 					/>
 				))}
 			</Slider>
