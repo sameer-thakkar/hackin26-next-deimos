@@ -3,16 +3,15 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 /* Components */
-import HorizontalCards from './horizontalCards';
-import Conditional from '../common/conditional';
-import LSpan from '../common/localizedTags/localizedSpan';
+import HorizontalCard from 'Components/mobile/horizontalCard';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Utils */
 import {
 	getCity,
 	getCityCountryName,
 	getCityDisplayName,
 	getCityImage,
-	getCityPageHref,
 	getCityUrl,
 } from 'Utils/cityUtils';
 /* Constants */
@@ -67,7 +66,7 @@ const HorizontalCityCardList = ({
 				if (isHomePage && index > TOP_DESTINATIONS_COUNT - 1) return;
 				if (isNearbyCities && index > NEAR_BY_CITIES_COUNT - 1) return;
 				return (
-					<HorizontalCards
+					<HorizontalCard
 						title={strings.formatString(
 							strings.THINGS_TO_DO_IN_CITY,
 							getCityDisplayName(citiesMap, cityCode),
@@ -75,11 +74,7 @@ const HorizontalCityCardList = ({
 						countryName={getCityCountryName(citiesMap, cityCode)}
 						imageURL={getCityImage(citiesMap, cityCode)}
 						key={index}
-						clickUrl={getCityUrl({
-							city: getCity(citiesMap, cityCode),
-							paramLang,
-						})}
-						hrefPage={getCityPageHref({
+						href={getCityUrl({
 							city: getCity(citiesMap, cityCode),
 							paramLang,
 						})}

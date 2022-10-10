@@ -53,16 +53,15 @@ const CountryName = styled.div`
 	}
 `;
 
-const HorizontalCards = ({
+const HorizontalCard = ({
 	moreText,
 	title,
-	clickUrl,
+	href,
 	imageURL,
 	renderImageInServer,
-	hrefPage,
 	countryName,
 }) => (
-	<Link prefetch={false} as={clickUrl} href={hrefPage}>
+	<Link prefetch={false} href={href}>
 		<a>
 			<HorizontalCardWrapper>
 				<Image
@@ -86,7 +85,7 @@ const HorizontalCards = ({
 	</Link>
 );
 
-HorizontalCards.propTypes = {
+HorizontalCard.propTypes = {
 	title: PropTypes.string,
 	imageURL: PropTypes.string,
 	className: PropTypes.string,
@@ -95,8 +94,8 @@ HorizontalCards.propTypes = {
 	renderImageInServer: PropTypes.bool,
 };
 
-HorizontalCards.defaultProps = {
+HorizontalCard.defaultProps = {
 	showCityName: true,
 };
 
-export default HorizontalCards;
+export default HorizontalCard;
