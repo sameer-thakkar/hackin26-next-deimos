@@ -19,6 +19,7 @@ import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { EN } from 'Static/labels/english';
+import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
 
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
@@ -30,6 +31,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	seatmapListener = {
 		iframeInitCompleted: () => {
 			const iframeWindow = this.seatmapIframe.contentWindow;
+			this.seatmapIframe.height = iframeWindow.outerHeight;
+			this.seatmapIframe.width = iframeWindow.outerWidth;
+
 			const {
 				product: { currency },
 				date,
@@ -354,11 +358,21 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	};
 
 	onIframeResized = () => {
-		this.refreshTime = Date.now();
-		this.forceUpdate();
-		this.setState({
-			iframeResized: true,
-		});
+		const iframeWindow = this.seatmapIframe.contentWindow;
+		const newHeight = iframeWindow.outerHeight;
+		const newWidth = iframeWindow.outerWidth;
+		if (
+			Math.abs(newHeight - this.seatmapIframe.height) >
+				SEATMAP_RESIZE_THRESHOLD ||
+			Math.abs(newWidth - this.seatmapIframe.width) >
+				SEATMAP_RESIZE_THRESHOLD
+		) {
+			this.refreshTime = Date.now();
+			this.forceUpdate();
+			this.setState({
+				iframeResized: true,
+			});
+		}
 	};
 
 	removedSeatWithId = id => {

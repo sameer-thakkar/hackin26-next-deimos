@@ -1221,6 +1221,8 @@ export const PROFILE_PAGE_TAB = {
 	RESET_PASSWORD: 'reset',
 };
 
+export const SEATMAP_RESIZE_THRESHOLD = 100;
+
 export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 	DESKTOP:
 		'https://airtable.com/embed/shrxPunRNi4o7WOoD?backgroundColor=gray&viewControls=on',
