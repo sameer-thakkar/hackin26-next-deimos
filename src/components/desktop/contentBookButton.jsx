@@ -98,7 +98,7 @@ class ContentBookButton extends React.Component {
 						lang,
 						variantId: selectedVariantId,
 					},
-					true,
+					false,
 					inventoryData,
 				);
 			} else {

@@ -213,7 +213,7 @@ const Calendar = ({
 				{
 					lang,
 				},
-				true,
+				false,
 				inventoryData,
 				product,
 			);

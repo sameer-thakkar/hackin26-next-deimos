@@ -67,6 +67,7 @@ class SvgTourScreen extends React.Component {
 		const {
 			selectedDate,
 			selectedVariantId: variantId,
+			selectedTime,
 			language: lang,
 		} = booking;
 		const { fromDate, toDate } = getDateWeekRange({ selectedDate });
@@ -81,6 +82,7 @@ class SvgTourScreen extends React.Component {
 		trackPageView({
 			pageType: PAGE_TYPE.TOURS,
 		});
+		if (!selectedTime) this.tryAutoSelect();
 		requestFullScreen();
 		// scroll to the top to make sure book instructions banner is visible
 		window.scroll(0, 0);
@@ -151,17 +153,15 @@ class SvgTourScreen extends React.Component {
 	tryAutoSelect = () => {
 		const { pricing, booking } = this.props;
 		const { selectedDate } = booking;
+		if (!selectedDate) return;
 
-		const { tours, availabilities } = pricing;
-		const inventoriesForDate = filterInventoriesByDate(
-			availabilities,
-			selectedDate,
-		);
-		if (tours.length > 1 || inventoriesForDate.length > 1) {
-			return;
-		}
-		const { tourId, startTime: time } = inventoriesForDate?.[0] ?? {};
-		this.onSlotChange({ time, tourId }, true);
+		const { inventoryMapByDateTime } = pricing;
+		const availableTimeSlots =
+			Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {}) ?? [];
+
+		// auto select time if tour is single time.
+		if (availableTimeSlots.length === 1)
+			this.onTimeChange(availableTimeSlots[0], true);
 	};
 
 	hasSingleTour = () => this.props.pricing?.tours.length === 1;
