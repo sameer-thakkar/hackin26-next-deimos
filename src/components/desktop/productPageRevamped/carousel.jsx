@@ -125,7 +125,7 @@ class Carousel extends React.PureComponent {
 	onPreviousClick = () => {
 		const length = this.props.children.length || this.props.children.length;
 		const prevIndex = (this.state.activeIndex - 1) % length;
-		this.changeActiveIndex(prevIndex < 0 ? prevIndex + 5 : prevIndex, true);
+		this.changeActiveIndex(prevIndex < 0 ? length - 1 : prevIndex, true);
 	};
 
 	onNextClick = () => {
