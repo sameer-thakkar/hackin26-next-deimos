@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
@@ -122,46 +123,52 @@ const HelpStripWrapper = styled.div`
 
 		.help-popup-wrapper {
 			position: fixed;
-			grid-template-rows: repeat(5, 5em);
+			grid-template-rows: repeat(7, 7em);
 			place-items: center;
-			grid-row-gap: 2.5em;
+			grid-row-gap: 0rem;
 			border-radius: 1px;
 			grid-template-columns: max-content;
 			box-shadow: none;
 			border: none;
-			width: 100vw;
-			height: 100vh;
-			top: 0;
+			width: 90vw;
+			left: 2rem;
+			height: 80vh;
+			top: 2rem;
 			background: ${colors.WHITE};
-			padding-top: 15rem;
+			padding-top: 3rem;
 
 			h2 {
 				display: block;
+				font-size: 20px;
 			}
 
 			.pop-up-cancel-cta {
 				position: absolute;
 				filter: invert(1);
-				top: 7rem;
-				right: 1.67rem;
+				top: 2rem;
+				right: 3rem;
 				cursor: pointer;
 
 				img {
-					width: 2rem;
-					height: 2rem;
+					width: 1.5rem;
+					height: 1.5rem;
 				}
 			}
 
 			a {
 				width: 100%;
-				height: 100%;
+				height: 60%;
 				display: inherit;
 				place-items: center;
 				border-radius: 1px;
 				border: solid 0.5px ${colors.GREY.EB};
-				padding: 0 2rem;
+				padding: 0 1rem;
 				text-decoration: none;
 				color: ${colors.GREY_DS.G2};
+
+				&:first-of-type {
+					padding-top: 0rem;
+				}
 
 				img {
 					width: 100%;
@@ -227,24 +234,53 @@ const HelpStrip = () => {
 						className='pop-up-cancel-cta'
 						onClick={() => setSidePopupState(false)}
 					>
-						<img src='https://cdn-imgix-open.headout.com/Home%20Page/noun-cancel-1580467@3x.png' />
+						<img
+							alt='cancel'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/noun-cancel-1580467@3x.png'
+						/>
 					</div>
 					<LH2>{strings.CMN_CONTACT.callOurHelpline}</LH2>
 					<a href='tel:+1 347 897 0100'>
-						<img src='https://cdn-imgix-open.headout.com/Home%20Page/ea-96390-badabde-0-fcca-95-c-181-f-4-c-40-fe@3x.png' />
+						<img
+							alt='flag-usa'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/ea-96390-badabde-0-fcca-95-c-181-f-4-c-40-fe@3x.png'
+						/>
 						<span>+1 347 897 0100</span>
 					</a>
 					<a href='tel:+44 117 325 5305'>
-						<img src='https://cdn-imgix-open.headout.com/Home%20Page/1280-px-flag-of-the-united-kingdom-svg@3x.png' />
+						<img
+							alt='flag-uk'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/1280-px-flag-of-the-united-kingdom-svg@3x.png'
+						/>
 						<span>+44 117 325 5305</span>
 					</a>
 					<a href='tel:+971 8 000 321171'>
-						<img src='https://cdn-imgix-open.headout.com/Home%20Page/uae.png' />
+						<img
+							alt='flag-uae'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/uae.png'
+						/>
 						<span>+971 8 000 321171</span>
 					</a>
 					<a href='tel:+61 3 7066 3969'>
-						<img src='https://cdn-imgix-open.headout.com/Home%20Page/aus.png?auto=compress&w=255&fit=min' />
+						<img
+							alt='flag-aus'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/aus.png?auto=compress&w=255&fit=min'
+						/>
 						<span>+61 3 7066 3969</span>
+					</a>
+					<a href='tel:+34518890338'>
+						<img
+							alt='flag-es'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/spain.png'
+						/>
+						<span>+34518890338</span>
+					</a>
+					<a href='tel:+33644632370'>
+						<img
+							alt='flag-fr'
+							src='https://cdn-imgix-open.headout.com/Home%20Page/france.png'
+						/>
+						<span>+33644632370</span>
 					</a>
 				</div>
 			</Conditional>
