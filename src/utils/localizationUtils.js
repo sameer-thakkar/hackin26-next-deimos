@@ -72,7 +72,12 @@ export const getLocalizationLabels = async ({ lang }) => {
 };
 
 export const getLocalizedMetaTags = (lang, labelKey) => {
-	if (!lang || SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) lang = 'en';
+	if (
+		!lang ||
+		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang) ||
+		!localizedMetaDataLabels[lang]
+	)
+		lang = 'en';
 	return labelKey
 		.split('.')
 		.reduce(
