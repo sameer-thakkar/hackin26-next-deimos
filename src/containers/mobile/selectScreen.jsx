@@ -18,6 +18,7 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
+	isSingleTimeProduct,
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
@@ -236,6 +237,7 @@ class SelectScreen extends React.Component {
 			selectedTourId,
 			selectedVariantId,
 			params: { lang, couponCode },
+			pricing,
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
@@ -261,11 +263,20 @@ class SelectScreen extends React.Component {
 			variantId: selectedVariantId,
 			couponCode,
 		});
+		const { inventoryMapByTourDate } = pricing;
+		const inventoryTimeSlots =
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
+		const shouldAutoScroll = isSingleTime ? true : false;
 
 		return (
 			<Conditional if={!!selectedTourId}>
 				<SingleTourTimeList>
-					<TimeList id={id} tourId={selectedTourId} />
+					<TimeList
+						id={id}
+						tourId={selectedTourId}
+						shouldAutoScroll={shouldAutoScroll}
+					/>
 					<BottomBar
 						id={id}
 						show={!!selectedTourId}
@@ -301,12 +312,17 @@ class SelectScreen extends React.Component {
 
 		const { id, children, pricing, product, isPriceFetchInProgress } =
 			this.props;
+		const { selectedDate, selectedTourId } = this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
-		const { inventory, inventoryStructure } = pricing;
+		const { inventory, inventoryStructure, inventoryMapByTourDate } =
+			pricing;
 		const isSingleDateProduct =
 			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const inventoryTimeSlots =
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
@@ -368,7 +384,12 @@ class SelectScreen extends React.Component {
 							}
 						/>
 					</Conditional>
-					<Conditional if={isSingleTour}>
+					<Conditional
+						if={
+							isSingleTour ||
+							(isSingleTime && selectedDate && selectedTourId)
+						}
+					>
 						{this.getTimeSectionHTML()}
 					</Conditional>
 				</Section>

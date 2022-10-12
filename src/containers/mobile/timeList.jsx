@@ -1,4 +1,5 @@
 import React from 'react';
+import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
@@ -48,12 +49,34 @@ class VerticalTimeList extends React.Component {
 		isDigitalExperienceCity: PropTypes.bool,
 	};
 
+	constructor(props) {
+		super(props);
+		this.containerRef = React.createRef();
+	}
+
+	scrollToCenter = () => {
+		const containerEl = this.containerRef.current;
+		const { shouldAutoScroll } = this.props;
+		if (!containerEl || !shouldAutoScroll) return;
+		const containerRect = containerEl.getBoundingClientRect();
+		const offset = 0;
+		const scrollTopDistance = window?.scrollY + containerRect.top;
+		const screenCenterDistance = window?.innerHeight / 2;
+		const elementHeight = containerRect.height + offset;
+		const scrollPosition =
+			scrollTopDistance - screenCenterDistance + elementHeight;
+
+		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
+	};
+
 	componentDidMount() {
 		const {
 			booking: { selectedTime },
+			shouldAutoScroll,
 		} = this.props;
 		this.sendAnalyticsEvent();
 		this.selectFirstAvailableTimeSlot(selectedTime);
+		if (shouldAutoScroll) this.scrollToCenter();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -219,7 +242,7 @@ class VerticalTimeList extends React.Component {
 			: '';
 
 		return (
-			<TimeListContainer className='time-list'>
+			<TimeListContainer ref={this.containerRef} className='time-list'>
 				<Conditional if={isDigitalExperienceCity}>
 					<LSpan className='timezone-info'>
 						{strings.formatString(

@@ -137,6 +137,7 @@ const TourWrapper = ({
 		onVariantChange({ id, variantId, defaultSelection });
 		if (parentOnTourItemClick) parentOnTourItemClick();
 		const { inventoryStructure } = pricing;
+		const isSingleTime = isSingleTimeProduct(inventoryStructure);
 		const isSingleTimeSlot =
 			pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[selectedDate]
 				?.length === 1;
@@ -152,9 +153,13 @@ const TourWrapper = ({
 		} else {
 			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
 		}
-		const stage = BOOKING_FLOW_STAGE.SELECT;
-		const subStage = BOOKING_FLOW_SUBSTAGE.TIME;
+
 		if (!PlatformUtils.isDesktop()) {
+			const stage = BOOKING_FLOW_STAGE.SELECT;
+			const subStage =
+				!isSingleTimeSlot &&
+				!isSingleTime &&
+				BOOKING_FLOW_SUBSTAGE.TIME;
 			bookingFlowPush({
 				id,
 				lang,
@@ -164,6 +169,7 @@ const TourWrapper = ({
 				tourId,
 				variantId,
 				couponCode,
+				...(isSingleTimeSlot && { time: selectedTimeFromCard }),
 			});
 		}
 	};

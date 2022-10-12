@@ -67,10 +67,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import {
-	getBookPageInstructions,
-	getTicketValidityString,
-} from 'Utils/productUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
@@ -216,7 +213,6 @@ const SelectScreen = ({
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
 	const { couponCode } = router.query;
-
 	const [isExitIntentPopupOpen, toggleExitIntentPopup] =
 		React.useState(false);
 	const [showDateChangeBanner, toggleDateChangeBanner] =

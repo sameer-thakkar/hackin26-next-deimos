@@ -8,7 +8,6 @@ import TourSchedule from 'Components/desktop/tourSchedule';
 import Conditional from 'Components/common/conditional';
 import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
 import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 import PriceBlock from 'Components/common/priceBlock';
@@ -23,7 +22,6 @@ import {
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import useWindowSize from 'Hooks/useWindowSize';
 import useOnScreen from 'Hooks/useOnScreen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -91,11 +89,6 @@ const Button = styled.button`
 		display: ${props => (props.selected ? 'initial' : 'none')};
 		path {
 			stroke: ${colors.PURPS};
-		}
-	}
-	@media (max-width: 768px) {
-		svg.tick-svg {
-			display: none;
 		}
 	}
 `;
@@ -213,7 +206,6 @@ const TourItemElements = ({
 	const tourItemRef = React.useRef(null);
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
-	const isTourSelectable = PlatformUtils.isDesktop();
 	const showClosestAvailable =
 		!isAvailable && closestAvailable?.closestAvailableDate;
 	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
@@ -321,14 +313,14 @@ const TourItemElements = ({
 					</PriceWrapper>
 
 					<Button
-						selected={isTourSelectable && isAvailable && isSelected}
+						selected={isAvailable && isSelected}
 						disabled={!isAvailable}
 						onClick={isAvailable ? onTourSelect : null}
 					>
 						<TickSvg className='tick-svg' />
 						<span className='select-text'>
 							{isAvailable
-								? isTourSelectable && isSelected
+								? isSelected
 									? strings.SELECTED
 									: strings.CMN_SELECT?.toLowerCase()
 								: strings.NOT_AVAILABLE}
