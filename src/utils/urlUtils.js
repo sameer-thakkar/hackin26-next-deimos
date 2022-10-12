@@ -52,6 +52,9 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
+	if (isServer()) {
+		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
+	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
