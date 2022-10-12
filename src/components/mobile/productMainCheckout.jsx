@@ -251,11 +251,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		} = prevProps;
 		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
 			this.getProcessedData();
-		// Avoid sending request to Gpay for 0$ payments and switch to the default CTA
+		// Avoid sending request to other payment methods for 0$ payments and switch to the default CTA
 		if (
+			paymentMethod !== PAYMENT_METHOD.CARD &&
 			pricePayable === 0 &&
-			(promoCodeDiscount !== 0 || walletCreditsUsed > 0) &&
-			(paymentMethod === PAYMENT_METHOD.GOOGLE_PAY || !paymentMethod)
+			(promoCodeDiscount !== 0 || walletCreditsUsed > 0)
 		) {
 			this.setState({
 				paymentMethod: PAYMENT_METHOD.CARD,
