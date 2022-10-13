@@ -24,16 +24,14 @@ import PersonSelection from 'Components/desktop/personSelection';
 import PromoCode from 'Components/common/promoCode';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import ImageModal from 'Components/desktop/imageModal';
-import CustomFieldsContainer from 'Components/desktop/customFields';
+import CustomFieldsContainer from 'Containers/desktop/customFields';
 import PageLoader from 'Components/common/pageLoader';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import Conditional from 'Components/common/conditional';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Timer from 'Components/common/timer';
@@ -125,6 +123,13 @@ const ProductBookingWrapper = styled.div`
 	}
 `;
 
+const BookingCardCheckoutWrapper = styled.div`
+	margin-left: 24px;
+	width: 33.33%;
+	max-width: 384px;
+	margin-bottom: 64px;
+`;
+
 const ReleaseModalWrapper = styled.div`
 	${getRemValuesForStyling({ padding: 24, 'margin-bottom': 24 }, true)}
 `;
@@ -168,6 +173,12 @@ const Button = styled.button`
 	width: 100%;
 	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
 `;
+
+const CheckoutBookButtonWrapper = styled.div`
+	width: 50%;
+	padding-right: 12px;
+`;
+
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
 		const { forceValidate, paymentMethod } = this.state;
@@ -915,7 +926,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 		return (
 			<Container tailwind='w-full mt-6 mb-10'>
-				<ContainerItem width='1/2' tailwind='pr-1.5'>
+				<CheckoutBookButtonWrapper>
 					<CheckoutBookButton
 						lang={lang}
 						className='product-checkout-button'
@@ -936,7 +947,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								  this.getMinNumberOfTickets()
 						}
 					/>
-				</ContainerItem>
+				</CheckoutBookButtonWrapper>
 			</Container>
 		);
 	};
@@ -1107,11 +1118,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							</Container>
 						</ContainerItem>
 
-						<ContainerItem
-							width='1/3'
-							tailwind='ml-3 items-start mb-8'
-							style={{ maxWidth: 384 }}
-						>
+						<BookingCardCheckoutWrapper>
 							<BookingCardCheckout
 								productTags={productTags}
 								onBookNowClick={this.onBookNowClick}
@@ -1124,7 +1131,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								flowType={flowType}
 								minNumberofPax={this.getMinNumberOfTickets()}
 							/>
-						</ContainerItem>
+						</BookingCardCheckoutWrapper>
 					</Container>
 
 					<ImageModal {...getExitIntentPopupProps(this)} />

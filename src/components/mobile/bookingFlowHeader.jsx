@@ -75,7 +75,10 @@ const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 					<Link
 						passHref
 						prefetch={false}
-						href={urlSlugs?.[getApiString(lang)]}
+						href={
+							urlSlugs?.[getApiString(lang)] ||
+							urlSlugs?.[getApiString('en')]
+						}
 					>
 						<a>
 							<HeaderTitle>{getTitle()}</HeaderTitle>

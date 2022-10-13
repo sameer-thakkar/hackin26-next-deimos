@@ -20,7 +20,7 @@ import {
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
 import Button from '../common/button';
-import BookingUserDetails from './customFields';
+import BookingUserDetails from 'Containers/mobile/customFields';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import { ProductMainCheckout } from '../common/productMainCheckout';

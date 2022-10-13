@@ -34,6 +34,11 @@ const PaddingContainer = styled.div`
 	height: 4rem;
 `;
 
+const CVVFieldWrapper = styled.div`
+	width: 50%;
+	padding-left: 12px;
+`;
+
 class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 	icon = creditFront;
 
@@ -217,7 +222,9 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							noSubtitle
 						>
 							<Input
-								className={this.cardError ? 'input-error' : ''}
+								className={`card-number-field ${
+									this.cardError ? 'input-error' : ''
+								}`}
 								placeholder={CARD_NUMBER_PLACEHOLDER}
 								size='full'
 								id='credit-card-number'
@@ -259,11 +266,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 									noSubtitle
 								>
 									<Input
-										className={
+										className={`card-expiry-field ${
 											this.cardExpiryError
 												? 'input-error'
 												: ''
-										}
+										}`}
 										placeholder='MM/YY'
 										type='tel'
 										size='full'
@@ -283,10 +290,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 								</FormElement>
 							</ContainerItem>
 
-							<ContainerItem
-								width='1/2'
-								tailwind='relative pl-1.5'
-							>
+							<CVVFieldWrapper>
 								<FormElement
 									size='full'
 									title={strings.PMP_CARD_CVV.title}
@@ -294,11 +298,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 									noSubtitle
 								>
 									<Input
-										className={
+										className={`card-cvv-field ${
 											this.cardCVVError
 												? 'input-error'
 												: ''
-										}
+										}`}
 										placeholder=''
 										size='full'
 										type='tel'
@@ -317,7 +321,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 										autoComplete='cc-csc'
 									/>
 								</FormElement>
-							</ContainerItem>
+							</CVVFieldWrapper>
 						</Container>
 					</ContainerItem>
 

@@ -305,6 +305,12 @@ const StyledContainerItem = styled.div`
 	${({ marginLeft }) => marginLeft && `margin-left: ${marginLeft}rem;`}
 `;
 
+const SlotDescription = styled.div`
+	margin-left: 8px;
+	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+`;
+
 class BookingCardCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
@@ -569,13 +575,9 @@ class BookingCardCheckout extends React.Component {
 							style={{ minWidth: '1.4rem' }}
 							className='w-2 h-2 mt-.25'
 						/>
-						<Text
-							className='block ml-1'
-							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-							color={colors.GREY['44']}
-						>
+						<SlotDescription className='block'>
 							{capitalizeOnlyFirstLetter(slotDesc)}
-						</Text>
+						</SlotDescription>
 					</StyledContainerItem>
 					<StyledContainerItem>
 						<Link

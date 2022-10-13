@@ -17,8 +17,6 @@ import { strings } from 'Constants/strings';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
 	getCommonTourUserFields,
-	getGiftCreditsUserField,
-	getGiftCreditsUserFieldIndexes,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
 	getTourSelectionState,
@@ -68,6 +66,11 @@ const CustomTourFieldsContainer = styled.div`
 	flex-wrap: wrap;
 	justify-content: space-between;
 	margin-bottom: 2rem;
+`;
+
+const PhoneInputWrapper = styled.div`
+	width: calc(50% - 12px);
+	margin-top: 40px;
 `;
 
 class CustomFields extends React.Component {
@@ -537,11 +540,7 @@ class CustomFields extends React.Component {
 				blurHandler(phoneNoObject);
 			};
 			return (
-				<ContainerItem
-					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-5`}
-					key={index}
-				>
+				<PhoneInputWrapper key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -559,7 +558,7 @@ class CustomFields extends React.Component {
 							data-clarity-mask='True'
 						/>
 					</FormElement>
-				</ContainerItem>
+				</PhoneInputWrapper>
 			);
 		} else if (dataType === 'ENUM') {
 			const values = field?.tourUserCustomFieldEnumValues;
@@ -766,6 +765,7 @@ class CustomFields extends React.Component {
 					>
 						<Input
 							key={index}
+							className='email-field'
 							size='full'
 							defaultValue={value}
 							type='email'
@@ -792,6 +792,7 @@ class CustomFields extends React.Component {
 					>
 						<Input
 							key={index}
+							className='email-field'
 							size='full'
 							defaultValue={value}
 							type='email'
@@ -809,7 +810,7 @@ class CustomFields extends React.Component {
 	};
 
 	getPrimaryCustomerFieldsForm = () => {
-		const { booking, isGiftCreditProduct } = this.props;
+		const { booking } = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -817,19 +818,10 @@ class CustomFields extends React.Component {
 			userFields = booking?.userFields;
 		}
 		const requiresMultipleGuestDetails = userFields.length > 1;
-		userFields = isGiftCreditProduct
-			? getGiftCreditsUserField(userFields)
-			: userFields;
-		const giftCardUserDetailsIndex = isGiftCreditProduct
-			? getGiftCreditsUserFieldIndexes(userFields)
-			: null;
 		const primaryCustomerFormData = userFields?.[0].map((field, index) =>
-			this.getFieldHTML(
-				field,
-				isGiftCreditProduct ? giftCardUserDetailsIndex[index] : index,
-				0,
-			),
+			this.getFieldHTML(field, index, 0),
 		);
+
 		return (
 			<>
 				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
@@ -903,13 +895,6 @@ class CustomFields extends React.Component {
 			return allCustomerForm;
 		}
 		return null;
-	};
-
-	getIncorrectHTML = name => {
-		if (name === FIELD_NAME.EMAIL || name === FIELD_NAME.PHONE) {
-			return strings.INPUT_SECTION.INVALID;
-		}
-		return <CardErrorSvg />;
 	};
 
 	getDisplayName = displayName => {

@@ -542,7 +542,11 @@ class HorizontalDateList extends React.PureComponent {
 					: this.SHOW_MAX_DATES,
 			),
 		].map((_, i) =>
-			firstDateInView.clone().add(i, 'days').format('YYYY-MM-DD'),
+			firstDateInView
+				.clone()
+				.add(i, 'days')
+				.locale('en')
+				.format('YYYY-MM-DD'),
 		);
 
 		return datesToDisplay;

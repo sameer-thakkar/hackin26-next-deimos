@@ -99,6 +99,7 @@ import colors from 'Static/typography/colors';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { getImgixImageUrl } from 'Utils/imageUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import fonts from 'Static/typography/fonts';
 
 const ProductConfirmWrapper = styled.div`
 	padding-bottom: 2.4rem;
@@ -145,6 +146,7 @@ const ProductConfirmWrapper = styled.div`
 				column-gap: 1.6rem;
 				align-items: center;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+
 				svg {
 					height: 1.6rem;
 					width: 1.6rem;
@@ -224,6 +226,305 @@ const ProductConfirmWrapper = styled.div`
 
 	.combo-tour-details-section {
 		margin-bottom: 2.4rem;
+	}
+
+	.product-confirm-wrapper {
+		background: white;
+		padding-bottom: 6em;
+
+		.product-confirm-top {
+			margin-bottom: 0.4rem;
+			position: relative;
+
+			.dots-one {
+				width: 100%;
+				height: 100%;
+				position: absolute;
+				top: 0;
+				pointer-events: none;
+			}
+
+			.top-data {
+				display: flex;
+				align-items: center;
+				padding: 0 2.4rem;
+			}
+
+			.top-content {
+				.ticket-details-heading {
+					display: flex;
+					align-items: center;
+					margin-top: 1.8em;
+
+					.ticket-icon {
+						width: 5.3em;
+						position: relative;
+						height: 6.25em;
+
+						svg {
+							width: 100%;
+							height: 100%;
+						}
+
+						.date-month-info {
+							position: absolute;
+							bottom: 0;
+							height: 4.2em;
+							text-align: center;
+							width: 100%;
+
+							.date {
+								font-weight: 900;
+								line-height: 1;
+								color: ${colors.GREY_DS.G2};
+
+								span {
+									font-size: 2.5em;
+									line-height: 1;
+								}
+							}
+
+							.month {
+								font-weight: 900;
+								letter-spacing: 0.5px;
+								text-align: center;
+								color: ${colors.CHARCOAL};
+								text-transform: uppercase;
+
+								span {
+									font-size: 1.1em;
+									line-height: 1.09;
+								}
+							}
+						}
+					}
+
+					.full-date-time {
+						padding-left: 2em;
+
+						.full-date {
+							span {
+								font-size: 1.3em;
+								font-weight: 500;
+								line-height: 1.46;
+								color: ${colors.WHITE};
+							}
+						}
+
+						.time {
+							margin-top: 0.3em;
+
+							span {
+								font-size: 2.2em;
+								font-weight: 900;
+								line-height: 1;
+								color: ${colors.WHITE};
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.link-to-booking {
+			font-size: 1em;
+			text-decoration: none;
+		}
+
+		.ticket-details {
+			margin: 0 2.4rem;
+			padding: 0 0 3.2rem;
+		}
+
+		.mobile-order-status-wrapper {
+			padding: 3.2rem 0 0;
+		}
+
+		.pinned-section {
+			display: flex;
+			padding: 1em 2em 2em 2em;
+
+			svg {
+				width: 4em;
+				margin-right: 1em;
+				height: 2em;
+			}
+
+			.pinned-section-content {
+				span {
+					font-size: 1.4rem;
+					line-height: 1.4;
+					margin-bottom: 0;
+					font-weight: 300;
+				}
+
+				.email {
+					font-weight: 500;
+				}
+			}
+		}
+
+		.view-tickets-button {
+			height: 4.8rem;
+			margin: 2em;
+			border: 1px solid @purps;
+			background-color: @white;
+			justify-content: center;
+			display: flex;
+			align-items: center;
+			cursor: pointer;
+			text-decoration: none;
+
+			span {
+				color: ${colors.PURPS};
+				font-family: ${fonts.HALYARD.TEXT};
+				font-size: 1.6rem;
+				font-weight: 500;
+				line-height: 22px;
+			}
+		}
+
+		.tickets-link-border {
+			border-bottom: 1px solid ${colors.GREY_DS.G6};
+		}
+
+		.ticket-details-section {
+			display: flex;
+			margin: 0 2.4rem 2rem;
+
+			svg {
+				width: 2em;
+				margin-right: 1.3em;
+				height: 2em;
+				flex-shrink: 0;
+			}
+
+			.pinned-section-content {
+				.title-ticket {
+					font-size: 1.4em;
+					font-weight: 600;
+				}
+
+				span {
+					.html-content {
+						p {
+							font-size: 1.4rem;
+							line-height: 1.4;
+							margin-bottom: 0;
+							font-weight: 300;
+							margin-top: 0.2em;
+						}
+					}
+				}
+			}
+		}
+
+		.emoji-svg {
+			width: 2rem;
+			height: 2rem;
+			margin: 0.05em 0 0 0.4em;
+			position: absolute;
+		}
+
+		.payment-confirm {
+			display: flex;
+			justify-content: flex-start;
+			padding: 3em 1em 0 2em;
+
+			.cashback-svg,
+			.payment-svg {
+				margin-right: 1em;
+				width: 2.8em;
+				height: 2.8em;
+
+				svg {
+					width: 2.8rem;
+					height: 2.8rem;
+				}
+			}
+
+			.confirm-text {
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 1.6em;
+				font-weight: 600;
+				color: #545454;
+			}
+		}
+
+		.confirm-page-heading {
+			.heading {
+				font-weight: 600;
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 2.4em !important;
+
+				.heading-spacing {
+					display: none;
+				}
+			}
+
+			.heading-desc {
+				font-size: 1.6em;
+				margin: 0;
+				font-weight: 300;
+				line-height: 1.6em;
+			}
+		}
+
+		.confirm-ticket-heading {
+			margin-top: 0;
+			display: inline-block;
+			vertical-align: top;
+
+			.heading {
+				margin: 0;
+				font-weight: 600;
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 2.4em;
+				line-height: 1.5em;
+
+				.heading-spacing {
+					display: none;
+				}
+			}
+
+			.heading-desc {
+				font-size: 1.6em;
+				margin: 0;
+				font-weight: 300;
+				line-height: 1em;
+			}
+		}
+
+		.feed-container {
+			margin-top: 1.5em;
+
+			.heading-container {
+				display: flex;
+				padding: 0 2rem;
+
+				.heading {
+					margin: 0 0 0.3em;
+				}
+
+				svg {
+					margin: 0.9em 1.2em 0 0;
+					width: 2.8em;
+					height: 2.8em;
+				}
+			}
+
+			.product-list-wrapper {
+				margin-top: 2em;
+			}
+
+			.product-card-wrapper {
+				border-radius: 4px;
+
+				.product-image {
+					border-radius: 4px 4px 0 0 !important;
+				}
+			}
+		}
 	}
 `;
 

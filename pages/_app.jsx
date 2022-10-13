@@ -10,6 +10,10 @@ import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
+import { StyleSheetManager } from 'styled-components';
+import rtlPlugin from 'stylis-plugin-rtl';
+
+/* Pages */
 import Error from './_error';
 
 /* Redux Store/Thunks */
@@ -109,6 +113,7 @@ import {
 	LOGIN_OPTION,
 	PAGE_TYPE,
 	QUERY_PARAM,
+	RTL_LANGUAGE_CODES,
 	SEARCH_LOCATION,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TIME,
@@ -138,6 +143,7 @@ import {
 	getABTestingVariantBySandboxId,
 } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -590,6 +596,15 @@ class AppElements extends App {
 		getSourceFromUrl(location) !== 'ios_app' &&
 		getSourceFromUrl(location) !== 'android_app';
 
+	getLanguageBasedGlobalStyling = lang => {
+		switch (lang) {
+			case 'ar':
+				return <ArabicGlobalStyle />;
+			default:
+				return null;
+		}
+	};
+
 	render() {
 		const {
 			currentPage,
@@ -681,62 +696,40 @@ class AppElements extends App {
 			'bg-white': isHelpPage,
 		});
 		return (
-			<Provider store={store}>
-				<Head>
-					{PlatformUtils.isDesktop() ? null : (
-						<meta
-							name='viewport'
-							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
-						/>
-					)}
-					<NonAmpAnalytics host={host} />
-				</Head>
-				<AlgoliaSearchContextProvider
-					isBookingPage={isBookingPage}
-					searchIndexes={ALGOLIA_SEARCH_INDEXES}
-					lang={lang}
-				>
-					<Conditional if={hsidReady}>
-						<SiftAnalytics cookies={cookies} />
-					</Conditional>
-					<Conditional if={!isSignedIn(cookies)}>
-						<GoogleOneTapSignin />
-					</Conditional>
-					<Conditional if={!pageLoaded}>
-						<PageLoader />
-					</Conditional>
-					<Notifications key='notifications' />
-					<Conditional if={pageLoaded}>
-						<CommonHeader
-							currentPage={currentPage}
-							setFetchNearbyCities={() =>
-								this.setFetchNearbyCities()
-							}
-							searchBarDropdownStatus={searchBarDropdownStatus}
-							handleSearchBarDropdown={
-								this.handleSearchBarDropdown
-							}
-						/>
-					</Conditional>
-					<Conditional
-						if={!isPostCovid19Page && !isSupplyPartnerPage}
+			<StyleSheetManager
+				stylisPlugins={
+					RTL_LANGUAGE_CODES.includes(lang) ? [rtlPlugin] : []
+				}
+			>
+				<Provider store={store}>
+					{this.getLanguageBasedGlobalStyling(lang)}
+					<Head>
+						{PlatformUtils.isDesktop() ? null : (
+							<meta
+								name='viewport'
+								content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
+							/>
+						)}
+						<NonAmpAnalytics host={host} />
+					</Head>
+					<AlgoliaSearchContextProvider
+						isBookingPage={isBookingPage}
+						searchIndexes={ALGOLIA_SEARCH_INDEXES}
+						lang={lang}
 					>
-						<LiveChat isBot={isBot} location={location} />
-					</Conditional>
-					<StickyBanner location={location} />
-					<Conditional if={showComponent && pageLoaded}>
-						<div
-							key='content-main'
-							className={
-								PlatformUtils.isDesktop()
-									? headerClassDesktop
-									: headerClassMobile
-							}
-							ref={this.selfRef}
-						>
-							<Component
-								{...pageProps}
-								deviceType={deviceType}
+						<Conditional if={hsidReady}>
+							<SiftAnalytics cookies={cookies} />
+						</Conditional>
+						<Conditional if={!isSignedIn(cookies)}>
+							<GoogleOneTapSignin />
+						</Conditional>
+						<Conditional if={!pageLoaded}>
+							<PageLoader />
+						</Conditional>
+						<Notifications key='notifications' />
+						<Conditional if={pageLoaded}>
+							<CommonHeader
+								currentPage={currentPage}
 								setFetchNearbyCities={() =>
 									this.setFetchNearbyCities()
 								}
@@ -747,62 +740,95 @@ class AppElements extends App {
 									this.handleSearchBarDropdown
 								}
 							/>
-						</div>
-					</Conditional>
-					<Conditional if={!showComponent && serverStatusCode}>
-						<Error
-							statusCode={serverStatusCode}
-							location={location}
-							query={location.query}
-							err={err}
-						/>
-					</Conditional>
-					<Conditional if={!isBiLinkGeneratorPage}>
-						<BiLinkPopup
-							showTimerPopUp={showTimerPopUp}
-							setShowTimerPopUp={this.setShowTimerPopUp}
-							location={location}
-							currentPage={currentPage}
-						/>
-					</Conditional>
-					{/* <FacebookSDK key='fb-sdk' /> */}
-
-					<HasOffers key='has-offers' />
-					<Conditional if={pageLoaded && !hideDesktopFooter}>
-						<WhyHeadoutStrip key='whyHeadoutStrip' />
-						<Footer />
-					</Conditional>
-					<SmartLook cookies={cookies} />
-					<ServiceWorker key='service-worker' />
-					<Conditional if={!isBiLinkGeneratorPage}>
-						<BiLinkBanner
-							callback={() => this.setPaddingForMainContainer()}
-							pageNode={this.selfRef.current}
-							setShowTimerPopUp={this.setShowTimerPopUp}
-							location={location}
-							currentPage={currentPage}
-						/>
-					</Conditional>
-					<LoginModal location={location} />
-					<AlgoliaSearchContext.Consumer>
-						{algoliaSearchIndexes => (
-							<CloseByCities
-								{...algoliaSearchIndexes}
-								fetchNearbyCities={
-									fetchNearbyCities ||
-									currentPage === PAGE_TYPE.CITIES ||
-									currentPage === PAGE_TYPE.SEARCH_LIST
+						</Conditional>
+						<Conditional
+							if={!isPostCovid19Page && !isSupplyPartnerPage}
+						>
+							<LiveChat isBot={isBot} location={location} />
+						</Conditional>
+						<StickyBanner location={location} />
+						<Conditional if={showComponent && pageLoaded}>
+							<div
+								key='content-main'
+								className={
+									PlatformUtils.isDesktop()
+										? headerClassDesktop
+										: headerClassMobile
 								}
+								ref={this.selfRef}
+							>
+								<Component
+									{...pageProps}
+									deviceType={deviceType}
+									setFetchNearbyCities={() =>
+										this.setFetchNearbyCities()
+									}
+									searchBarDropdownStatus={
+										searchBarDropdownStatus
+									}
+									handleSearchBarDropdown={
+										this.handleSearchBarDropdown
+									}
+								/>
+							</div>
+						</Conditional>
+						<Conditional if={!showComponent && serverStatusCode}>
+							<Error
+								statusCode={serverStatusCode}
+								location={location}
+								query={location.query}
+								err={err}
 							/>
-						)}
-					</AlgoliaSearchContext.Consumer>
-				</AlgoliaSearchContextProvider>
-				<Conditional if={typeof window !== 'undefined'}>
-					<HeadoutSessionIdSetterComponent />
-				</Conditional>
-				<div id='modal-root' />
-				<Clarity cookies={cookies} />
-			</Provider>
+						</Conditional>
+						<Conditional if={!isBiLinkGeneratorPage}>
+							<BiLinkPopup
+								showTimerPopUp={showTimerPopUp}
+								setShowTimerPopUp={this.setShowTimerPopUp}
+								location={location}
+								currentPage={currentPage}
+							/>
+						</Conditional>
+						{/* <FacebookSDK key='fb-sdk' /> */}
+
+						<HasOffers key='has-offers' />
+						<Conditional if={pageLoaded && !hideDesktopFooter}>
+							<WhyHeadoutStrip key='whyHeadoutStrip' />
+							<Footer />
+						</Conditional>
+						<SmartLook cookies={cookies} />
+						<ServiceWorker key='service-worker' />
+						<Conditional if={!isBiLinkGeneratorPage}>
+							<BiLinkBanner
+								callback={() =>
+									this.setPaddingForMainContainer()
+								}
+								pageNode={this.selfRef.current}
+								setShowTimerPopUp={this.setShowTimerPopUp}
+								location={location}
+								currentPage={currentPage}
+							/>
+						</Conditional>
+						<LoginModal location={location} />
+						<AlgoliaSearchContext.Consumer>
+							{algoliaSearchIndexes => (
+								<CloseByCities
+									{...algoliaSearchIndexes}
+									fetchNearbyCities={
+										fetchNearbyCities ||
+										currentPage === PAGE_TYPE.CITIES ||
+										currentPage === PAGE_TYPE.SEARCH_LIST
+									}
+								/>
+							)}
+						</AlgoliaSearchContext.Consumer>
+					</AlgoliaSearchContextProvider>
+					<Conditional if={typeof window !== 'undefined'}>
+						<HeadoutSessionIdSetterComponent />
+					</Conditional>
+					<div id='modal-root' />
+					<Clarity cookies={cookies} />
+				</Provider>
+			</StyleSheetManager>
 		);
 	}
 }

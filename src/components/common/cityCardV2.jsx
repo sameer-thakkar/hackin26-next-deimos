@@ -51,7 +51,7 @@ class CityCard extends React.PureComponent {
 			country: { displayName: countryDisplayName },
 		} = city;
 		return (
-			<Link prefetch={false} href={pageHref} passHref>
+			<Link prefetch={false} href={pageHref ?? ''} passHref>
 				<CityCardLink className='city-card-link-wrapper block'>
 					<div className={`city-card-v2-wrapper ${className || ''}`}>
 						<div className='city-card'>

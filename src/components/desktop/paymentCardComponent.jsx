@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
@@ -25,11 +26,16 @@ import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
+import AcceptedCreditCards from 'Components/common/acceptedCreditCards';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackPaymentFieldAdded } from 'Utils/analytics';
+
+const FieldWrapper = styled.div`
+	width: ${props => props.$width || '100%'};
+	padding-right: 24px;
+`;
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
@@ -181,10 +187,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						>
 							<Container tailwind='w-full' direction='col'>
 								<Container>
-									<ContainerItem
-										width='1/2'
-										tailwind='relative pr-3'
-									>
+									<FieldWrapper $width={'50%'}>
 										<Input
 											size='full'
 											id='credit-card-name'
@@ -205,7 +208,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											noSubtitle
 											data-clarity-mask='True'
 										/>
-									</ContainerItem>
+									</FieldWrapper>
 								</Container>
 							</Container>
 						</FormElement>
@@ -221,13 +224,14 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							>
 								<Container tailwind='w-full' direction='col'>
 									<Container>
-										<ContainerItem tailwind='relative mr-3 w-full'>
+										<FieldWrapper>
 											<Input
 												placeholder={
 													CARD_NUMBER_PLACEHOLDER
 												}
 												size='full'
 												id='credit-card-number'
+												className='card-number-field'
 												handleBlur={this.validateCardNo}
 												handleChange={
 													this.handleCardNumberChange
@@ -243,17 +247,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 												autoComplete='cc-number'
 												data-clarity-mask='True'
 											/>
-										</ContainerItem>
-										<Conditional
-											if={paymentMethodsInfo?.length <= 1}
-										>
-											<ContainerItem
-												width='1/2'
-												tailwind='pl-1.5 items-center'
-											>
-												<AcceptedPaymentMethods />
-											</ContainerItem>
-										</Conditional>
+										</FieldWrapper>
 									</Container>
 								</Container>
 							</FormElement>
@@ -274,10 +268,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 								tailwind='w-full 2 fs-block'
 								align='end'
 							>
-								<ContainerItem
-									tailwind='relative pr-1.5'
-									width='1/2'
-								>
+								<FieldWrapper>
 									<FormElement
 										size='full'
 										title={strings.DCPPD_CARD_EXPIRY}
@@ -293,6 +284,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											label={strings.DCPPD_CARD_EXPIRY}
 											maxLength={5}
 											id='credit-card-expiry'
+											className='card-expiry-field'
 											value={expiryText}
 											tailwind={`fs-block ${
 												this.cardExpiryError
@@ -305,12 +297,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											data-clarity-mask='True'
 										/>
 									</FormElement>
-								</ContainerItem>
+								</FieldWrapper>
 
-								<ContainerItem
-									tailwind='relative pl-1.5 pr-1.5'
-									width='1/2'
-								>
+								<FieldWrapper>
 									<FormElement
 										size='full'
 										title={strings.PMP_CARD_CVV.title}
@@ -321,6 +310,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											placeholder=''
 											size='full'
 											id='credit-card-cvv'
+											className='card-cvv-field'
 											label={strings.PMP_CARD_CVV.title}
 											handleChange={this.onCVVChange}
 											value={cvv}
@@ -336,10 +326,16 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											data-clarity-mask='True'
 										/>
 									</FormElement>
-								</ContainerItem>
+								</FieldWrapper>
 							</Container>
 						</ContainerItem>
 					</Container>
+
+					<Conditional if={paymentMethodsInfo?.length <= 1}>
+						<ContainerItem tailwind='mt-4'>
+							<AcceptedCreditCards />
+						</ContainerItem>
+					</Conditional>
 
 					<ContainerItem tailwind='mt-4'>
 						<Text

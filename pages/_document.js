@@ -6,6 +6,7 @@ import {
 	APP_DEEP_LINKS,
 	DEVICE_TYPE,
 	NEWRELIC_RUM_CONFIG,
+	RTL_LANGUAGE_CODES,
 } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -30,13 +31,14 @@ import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
 import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 import {
+	getCriticalCSSFileForPath,
 	initCriticalPath,
 	isCriticalEnabledPath,
-	getCriticalCSSFileForPath,
 	isCriticalPath,
 } from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
+import Conditional from 'Components/common/conditional';
 
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console
@@ -187,9 +189,10 @@ class MyDocument extends Document {
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
+		const textDirection = RTL_LANGUAGE_CODES.includes(lang) ? 'rtl' : 'ltr';
 
 		return (
-			<Html lang={getSEOLanguageLabel(lang)}>
+			<Html dir={textDirection} lang={getSEOLanguageLabel(lang)}>
 				<Head prefix='og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#'>
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
@@ -314,6 +317,21 @@ class MyDocument extends Document {
 							__html: JSON.stringify(getSchemaMetaData(pathname)),
 						}}
 					/>
+					<Conditional if={lang === 'ar'}>
+						<link
+							rel='preconnect'
+							href='https://fonts.googleapis.com'
+						/>
+						<link
+							rel='preconnect'
+							href='https://fonts.gstatic.com'
+							crossOrigin
+						/>
+						<link
+							href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&display=swap'
+							rel='stylesheet'
+						/>
+					</Conditional>
 				</Head>
 				<body>
 					<AmpAnalytics host={host} />

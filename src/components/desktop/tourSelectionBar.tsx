@@ -49,7 +49,6 @@ const SelectionDetails = styled.div`
 	grid-row-gap: 0.4rem;
 	justify-self: end;
 	align-self: center;
-	padding: 0 2rem 0 0;
 	max-width: 40rem;
 
 	.tour-name {

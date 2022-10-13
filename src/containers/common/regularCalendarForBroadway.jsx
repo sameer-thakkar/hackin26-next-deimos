@@ -127,7 +127,8 @@ const MonthTitle = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
-		margin-left: 3.6rem;
+		margin: 0 4rem 0 3.6rem;
+
 		&.first {
 			${({ isDesktop }) =>
 				isDesktop ? 'margin-left: 6rem;' : 'margin: 0 auto;'}

@@ -97,7 +97,7 @@ const CheckoutFlowStageDisplay = ({
 	let productLink = referrer || urlSlugs?.[getApiString(lang)];
 	let experienceName = truncateToWord(productName, 34);
 	let productLinkSearchParams = new URLSearchParams(
-		productLink.split('?')[1],
+		productLink?.split('?')[1],
 	);
 	if (isCombo)
 		productLinkSearchParams.set(QUERY_PARAM.VARIANT_ID, 'UNSELECTED');

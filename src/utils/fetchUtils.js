@@ -45,9 +45,10 @@ export const getApiLanguageParameter = currentLanguageCode => {
 	)
 		? languageFromUrl
 		: currentLanguageCode;
-	const validatedLanguageCode = ACTIVE_LANGUAGE_CODES.includes(languageCode)
-		? languageCode
-		: '';
+	const validatedLanguageCode =
+		ACTIVE_LANGUAGE_CODES.includes(languageCode) && languageCode !== 'ar'
+			? languageCode
+			: '';
 	return validatedLanguageCode ? `&language=${validatedLanguageCode}` : '';
 };
 

@@ -1,5 +1,5 @@
 import { PrismicClient } from '../../config/prismic-config';
-import { PRISMIC_CUSTOM_TYPES, PRISMIC_LANG_MAP } from 'Constants/constants';
+import { PRISMIC_CUSTOM_TYPES, PRISMIC_LOCALE_MAP } from 'Constants/constants';
 
 class Stack extends Array {
 	peek() {
@@ -188,7 +188,7 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
 	(await PrismicClient(req)
 		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
-			lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
+			lang: PRISMIC_LOCALE_MAP[lang || 'en'] || PRISMIC_LOCALE_MAP.en,
 		})
 		.then(async prismicDoc => {
 			if (!prismicDoc) return;

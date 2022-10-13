@@ -10,6 +10,7 @@ import 'moment/locale/ja';
 import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
+import 'moment/locale/ar';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
@@ -47,6 +48,7 @@ const langExportNameMap = {
 	ko: 'KO',
 	'zh-hans': 'ZH_HANS',
 	'zh-hant': 'ZH_HANT',
+	ar: 'AR',
 };
 
 const langStrings = {
@@ -61,6 +63,7 @@ const langStrings = {
 	ko: () => import(`Static/labels/korean`),
 	'zh-hans': () => import(`Static/labels/simplifiedChinese`),
 	'zh-hant': () => import(`Static/labels/traditionalChinese`),
+	ar: () => import(`Static/labels/arabic`),
 };
 
 export const getLocalizationLabels = async ({ lang }) => {

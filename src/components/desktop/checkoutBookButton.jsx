@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import {
 	Button,
 	Container,
@@ -15,6 +16,10 @@ import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import PayPalButton from 'Components/common/payPalButton';
+
+const TextWrapper = styled.div`
+	margin-left: 8px;
+`;
 
 const CheckoutBookButton = ({
 	lang,
@@ -36,45 +41,47 @@ const CheckoutBookButton = ({
 	}
 	let bgcolor = deactivated ? colors.GREY_DS.G5 : colors.PURPS;
 
-	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-		return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
-	}
-	if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-		return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
-	}
-	if (paymentMethod === PAYMENT_METHOD.PAYPAL) {
-		return <PayPalButton lang={lang} onClick={onBookNowClick} />;
-	}
+	switch (paymentMethod) {
+		case PAYMENT_METHOD.APPLE_PAY:
+			return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
 
-	return (
-		<Button
-			width='full'
-			tailwind='rounded-lg p-1.5'
-			handleClick={onBookNowClick}
-			id='checkout-book-button'
-			bgcolor={bgcolor}
-			disabled={isButtonDisabled}
-		>
-			<Container justify='center' align='center'>
-				<Conditional if={showLock}>
-					<ContainerItem>
-						<Icon src={lock} height={2} />
-					</ContainerItem>
-				</Conditional>
-				<Container tailwind='ml-1' align='end'>
-					<Text
-						typeSetLabel={TYPE_LABELS.BUTTON_BIG}
-						className='block'
-						color='white'
-						weight='bold'
-						style={{ whiteSpace: 'pre' }}
-					>
-						{bookingButtonText}
-					</Text>
-				</Container>
-			</Container>
-		</Button>
-	);
+		case PAYMENT_METHOD.GOOGLE_PAY:
+			return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
+
+		case PAYMENT_METHOD.PAYPAL:
+			return <PayPalButton lang={lang} onClick={onBookNowClick} />;
+
+		default:
+			return (
+				<Button
+					width='full'
+					tailwind='rounded-lg p-1.5'
+					handleClick={onBookNowClick}
+					id='checkout-book-button'
+					bgcolor={bgcolor}
+					disabled={isButtonDisabled}
+				>
+					<Container justify='center' align='center'>
+						<Conditional if={showLock}>
+							<ContainerItem>
+								<Icon src={lock} height={2} />
+							</ContainerItem>
+						</Conditional>
+						<TextWrapper>
+							<Text
+								typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+								className='block'
+								color='white'
+								weight='bold'
+								style={{ whiteSpace: 'pre' }}
+							>
+								{bookingButtonText}
+							</Text>
+						</TextWrapper>
+					</Container>
+				</Button>
+			);
+	}
 };
 
 export default CheckoutBookButton;

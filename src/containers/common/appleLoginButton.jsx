@@ -58,7 +58,7 @@ const AppleLoginButtonElements = ({
 	React.useEffect(() => {
 		if (!showAppleLogin) return;
 
-		const locale = LOCALE_MAP[lang.toLowerCase()];
+		const locale = LOCALE_MAP[lang.toLowerCase()] || LOCALE_MAP['en'];
 		embedScript({
 			id: 'apple-auth-script',
 			type: 'text/javascript',

@@ -16,8 +16,6 @@ import {
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
 	getCommonTourUserFields,
-	getGiftCreditsUserField,
-	getGiftCreditsUserFieldIndexes,
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
 	getTourSelectionState,
@@ -768,9 +766,9 @@ class CustomFields extends React.Component {
 						}
 					>
 						<Input
-							className={
+							className={`email-field ${
 								this.emailErrorMessage ? 'input-error' : ''
-							}
+							}`}
 							key={index}
 							size='full'
 							defaultValue={value}
@@ -792,9 +790,9 @@ class CustomFields extends React.Component {
 						error={this.verifyEmailError}
 					>
 						<Input
-							className={
+							className={`email-field ${
 								this.verifyEmailError ? 'input-error' : ''
-							}
+							}`}
 							key={index}
 							size='full'
 							defaultValue={value}
@@ -820,18 +818,8 @@ class CustomFields extends React.Component {
 			userFields = booking?.userFields;
 		}
 		const requiresMultipleGuestDetails = userFields.length > 1;
-		userFields = isGiftCreditProduct
-			? getGiftCreditsUserField(userFields)
-			: userFields;
-		const giftCardUserDetailsIndex = isGiftCreditProduct
-			? getGiftCreditsUserFieldIndexes(userFields)
-			: null;
 		const primaryCustomerFormData = userFields?.[0].map((field, index) =>
-			this.getFieldHTML(
-				field,
-				isGiftCreditProduct ? giftCardUserDetailsIndex[index] : index,
-				0,
-			),
+			this.getFieldHTML(field, index, 0),
 		);
 		return (
 			<CustomFieldsWrapper>
@@ -912,13 +900,6 @@ class CustomFields extends React.Component {
 			return <CustomFieldsWrapper>{allCustomerForm}</CustomFieldsWrapper>;
 		}
 		return null;
-	};
-
-	getIncorrectHTML = name => {
-		if (name === FIELD_NAME.EMAIL || name === FIELD_NAME.PHONE) {
-			return strings.INPUT_SECTION.INVALID;
-		}
-		return <CardErrorSvg />;
 	};
 
 	getDisplayName = displayName => {

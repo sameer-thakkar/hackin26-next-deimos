@@ -12,7 +12,7 @@ import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/commo
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
 import ContextualErrorCard from './contextualErrorCard';
-import BookingUserDetails from './customFields';
+import BookingUserDetails from 'Containers/mobile/customFields';
 import Button from 'Components/common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';

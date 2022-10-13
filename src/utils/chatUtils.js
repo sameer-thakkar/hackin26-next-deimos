@@ -8,6 +8,7 @@ const openChatPopUp = () => {
 const trackLiveChatSales = customVariables => {
 	window.LC_API.trigger_sales_tracker(SALES_TRACKER_ID, customVariables);
 };
+
 export const openChat = () => {
 	if (window.LC_API && window.LC_API.open_chat_window) {
 		openChatPopUp();
@@ -22,9 +23,8 @@ export const openChatWithCustomMessage = _msg => {
 
 export const openChatWithCustomVariables = customVariables => {
 	if (window && window.LC_API && window.LC_API.set_custom_variables) {
-		window.LC_API.params = window.LC_API.set_custom_variables(
-			customVariables,
-		);
+		window.LC_API.params =
+			window.LC_API.set_custom_variables(customVariables);
 		window.LC_API.params = customVariables;
 		openChatPopUp();
 	}

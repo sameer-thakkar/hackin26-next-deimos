@@ -105,8 +105,8 @@ export const getDateWeekRange = ({
 	if (!distinctFromDate.isValid() || !distinctToDate.isValid()) return {};
 
 	return {
-		fromDate: distinctFromDate?.format('YYYY-MM-DD'),
-		toDate: distinctToDate?.format('YYYY-MM-DD'),
+		fromDate: distinctFromDate?.locale('en')?.format('YYYY-MM-DD'),
+		toDate: distinctToDate?.locale('en')?.format('YYYY-MM-DD'),
 	};
 };
 

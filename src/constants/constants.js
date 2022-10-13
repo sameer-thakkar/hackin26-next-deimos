@@ -721,6 +721,7 @@ export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	'ko',
 	'zh-hans',
 	'zh-hant',
+	'ar',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
@@ -1502,7 +1503,7 @@ export const PRISMIC_CUSTOM_TYPES = {
 	HO_CATEGORY_CONTENT: 'ho_category_content',
 };
 
-export const PRISMIC_LANG_MAP = {
+export const PRISMIC_LOCALE_MAP = {
 	en: 'en-us',
 	es: 'es-es',
 	it: 'it-it',
@@ -1513,6 +1514,7 @@ export const PRISMIC_LANG_MAP = {
 	ja: 'ja-jp',
 	'zh-hans': 'zh-cn',
 	'zh-hant': 'zh-tw',
+	ar: 'ar-ae',
 };
 
 export const GMAPS_AMP_IFRAME_SRC_URL =
@@ -1933,6 +1935,8 @@ export const BLOG_FALLBACK_IMAGE =
 export const LTD_COLLECTION_ID = 167;
 
 export const BROADWAY_COLLECTION_ID = 24;
+
+export const RTL_LANGUAGE_CODES = ['ar'];
 
 export const REM_VALUES = {
 	DESKTOP: {

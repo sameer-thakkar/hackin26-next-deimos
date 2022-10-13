@@ -2,21 +2,18 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
-	CUSTOM_DIMENSIONS_KEYS,
 	DAY_DATE_MONTH_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
 	FIELD_LEVEL,
 	FIELD_NAME,
-	GIFT_CARD_USER_FIELDS,
 	INVENTORY_TYPE,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	QUERY_PARAM,
-	THREE_DS_REDIRECT_TYPE,
-	BROADWAY_SHOWS_LISTS,
 	RESERVATION_SESSION_STORAGE_KEY,
+	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -1200,13 +1197,6 @@ export const getPhoneNumberFromUserFields = ({ userFields }) => {
 	return phoneIndex !== -1 ? userFields?.[0]?.[phoneIndex]?.value : null;
 };
 
-export const getGifteeEmailFromUserFields = ({ userFields }) => {
-	const emailIndex = userFields?.[0].findIndex(
-		field => field?.displayName === GIFT_CARD_USER_FIELDS.EMAIL,
-	);
-	return emailIndex !== -1 ? userFields?.[0]?.[emailIndex]?.value : null;
-};
-
 export const getCustomerEmail = (user, booking) => {
 	if (user) {
 		const { email } = user;
@@ -1240,27 +1230,6 @@ export const getBookingStage = booking => {
 	return booking?.stage;
 };
 
-export const getGiftCreditsUserField = userFields => {
-	const userFieldsArray = userFields?.[0];
-	const primaryUserDetails = userFieldsArray.splice(0, 3);
-	[userFieldsArray[0], userFieldsArray[1]] = [
-		userFieldsArray[1],
-		userFieldsArray[0],
-	];
-	const rearrangedUserFieldsArray =
-		userFieldsArray.concat(primaryUserDetails);
-	const emptyArray = [];
-	emptyArray.push(rearrangedUserFieldsArray);
-	return emptyArray;
-};
-
-export const getGiftCreditsUserFieldIndexes = () => {
-	const indexArray = [...Array(6).keys()];
-	const primaryUserDetailsIndex = indexArray.splice(0, 3);
-	[indexArray[0], indexArray[1]] = [indexArray[1], indexArray[0]];
-	return indexArray.concat(primaryUserDetailsIndex);
-};
-
 export const getAddressLine = startPoint => {
 	let { addressLine1: address } = startPoint;
 	const { addressLine2, cityName, postalCode, state, countryCode } =
@@ -1273,16 +1242,11 @@ export const getAddressLine = startPoint => {
 	return address;
 };
 
-export const isUserFieldsPresent = booking => booking?.userFields;
-
 export const isBroadwayShow = product => {
 	const { flowType } = product;
 	if (flowType) return flowType === BOOKING_FLOW_TYPE.RESERVATION;
 	else return false;
 };
-
-export const UNKNOWN_ERROR =
-	'Oops! Some error occurred. Try reloading the page.';
 
 export const getTourSelectionState = (booking, tourId) =>
 	booking?.comboSelections?.[String(tourId)];

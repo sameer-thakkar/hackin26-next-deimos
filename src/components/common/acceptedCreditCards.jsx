@@ -12,7 +12,7 @@ import {
 } from 'Assets/svg/checkout';
 import { IDealSvg, PayPalSvg } from 'Assets/svg/payment';
 
-const AcceptedPaymentMethods = () => (
+const AcceptedCreditCards = () => (
 	<div className='accepted-payment-methods'>
 		<VisaSvg />
 		<MastercardSvg />
@@ -22,10 +22,10 @@ const AcceptedPaymentMethods = () => (
 		<IDealSvg />
 		<DiscoverSvg />
 		<DinersSvg />
-		<ApplePaySvg />
-		<GooglePaySvg />
-		<PayPalSvg />
+		{/*<ApplePaySvg />*/}
+		{/*<GooglePaySvg />*/}
+		{/*<PayPalSvg />*/}
 	</div>
 );
 
-export default AcceptedPaymentMethods;
+export default AcceptedCreditCards;

@@ -73,6 +73,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import CashbackSection from 'Components/common/cashbackSection';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import fonts from 'Static/typography/fonts';
 
 const VoucherWrapper = styled.div`
 	position: relative;
@@ -129,6 +130,384 @@ const ProductBookingWrapper = styled.div`
 				text-transform: capitalize;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 			}
+		}
+	}
+
+	.product-page-confirm-wrapper {
+		width: 120rem;
+
+		.emoji-svg {
+			width: 2rem;
+			height: 2rem;
+			margin-left: 0.4em;
+		}
+
+		.product-page-right {
+			float: right;
+			position: relative;
+			width: 39em;
+			min-height: 28em;
+
+			a {
+				text-decoration: none;
+			}
+
+			.gift-wrapper {
+				width: 100%;
+				height: 100%;
+			}
+
+			.biLink {
+				width: 100%;
+			}
+		}
+
+		.product-confirm-left {
+			overflow: hidden;
+			min-height: 25em;
+
+			.payment-confirm {
+				p {
+					font-size: 1.6em !important;
+					margin: 1em 0;
+					line-height: 1.5em;
+				}
+
+				.chat-with-us {
+					cursor: pointer;
+					color: ${colors.LIGHT_BLUE};
+
+					&:hover {
+						text-decoration: underline;
+					}
+				}
+			}
+
+			.ticket-details-section {
+				margin-bottom: 2em;
+			}
+
+			.html-section {
+				.html-content {
+					ul {
+						li {
+							font-size: 1.7rem;
+						}
+					}
+				}
+			}
+		}
+
+		.cashback-confirm,
+		.payment-confirm {
+			padding: 3em 1em 0;
+
+			.cashback-svg,
+			.payment-svg {
+				margin-right: 2em;
+				width: 3.6em;
+				height: 3.6em;
+				display: inline-block;
+
+				svg {
+					width: 3.6rem;
+					height: 3.6rem;
+				}
+			}
+
+			.confirm-text {
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 1.6em;
+				font-weight: 600;
+				color: #545454;
+			}
+		}
+
+		.cashback-confirm {
+			padding-top: 1em;
+			display: flex;
+			align-items: center;
+			margin-bottom: 3em;
+		}
+
+		.confirm-page-heading {
+			margin-top: 0;
+			display: inline-block;
+			vertical-align: top;
+
+			.heading {
+				margin: 0;
+
+				h2,
+				span {
+					font-weight: 600;
+					font-family: ${fonts.HALYARD.DISPLAY};
+					font-size: 1.5em;
+					line-height: 1.5em;
+				}
+
+				.heading-spacing {
+					display: none;
+				}
+			}
+
+			.heading-desc {
+				font-size: 1.6em;
+				margin: 0;
+				font-weight: 300;
+				line-height: 1em;
+			}
+		}
+
+		.confirm-ticket-heading {
+			margin-top: 0;
+			display: inline-block;
+			vertical-align: top;
+
+			.heading {
+				margin: 0;
+
+				h2,
+				span {
+					font-weight: 600;
+					font-family: ${fonts.HALYARD.DISPLAY};
+					font-size: 2em;
+					line-height: 1.5em;
+				}
+
+				.heading-spacing {
+					display: none;
+				}
+			}
+
+			.heading-desc {
+				font-size: 1.6em;
+				margin: 0;
+				font-weight: 300;
+				line-height: 1em;
+			}
+		}
+
+		.desktop-order-status-wrapper {
+			margin: 3.2em -3.6em 4.8rem;
+		}
+
+		.ticket-details-section {
+			.pinned-section-content {
+				.title-ticket {
+					font-size: 2.4em;
+					font-weight: 500;
+				}
+			}
+		}
+
+		.feed-container {
+			margin: 0;
+			margin-top: 3em;
+			padding-top: 0;
+
+			.heading-container {
+				display: flex;
+				align-items: center;
+
+				.heading {
+					margin: 0 0 0.3em;
+				}
+
+				svg {
+					margin: 0.5em 1.2em 0 0;
+					width: 2.8em;
+					height: 2.8em;
+				}
+			}
+
+			.product-card-list-wrapper {
+				margin-top: 2em;
+				width: 100%;
+			}
+		}
+	}
+
+	.credits-share-wrapper {
+		height: 11.5em;
+		background: @purps;
+		border-radius: 3px;
+
+		.credits-share {
+			color: white;
+
+			.credits-share-text-wrapper {
+				float: left;
+				padding-left: 3em;
+			}
+
+			.credits-share-heading {
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 1.8em;
+				font-weight: 600;
+				padding-top: 3.1rem;
+				margin-right: 1.2rem;
+			}
+
+			.credits-share-text {
+				font-family: ${fonts.HALYARD.TEXT};
+				font-size: 1.6em;
+				font-weight: 300;
+				margin: 0.6rem auto 0.5rem auto;
+			}
+
+			.fb-login-wrapper {
+				float: right;
+				margin-top: 4em;
+				margin-right: 3em;
+
+				.fb-login-button {
+					background: white;
+					padding: 1em 1.2em;
+
+					svg {
+						fill: #3c5a99;
+					}
+
+					span {
+						color: #3c5a99;
+						margin-left: 1em;
+						line-height: 1em;
+					}
+				}
+			}
+		}
+	}
+
+	.credits-more-wrapper {
+		padding: 1.5rem 0.3rem;
+		margin: 4em auto 0;
+
+		.credits-more-wrapper-1 {
+			float: left;
+			padding-top: 2.5rem;
+		}
+
+		.credits-more-wrapper-2 {
+			float: right;
+		}
+
+		.credits-more-wrapper-3 {
+			float: left;
+			width: 60em;
+			padding-bottom: 2em;
+		}
+
+		.fb-login-wrapper {
+			float: right;
+			margin-top: 3em;
+
+			.fb-login-button {
+				border: solid 1px #3c5a99;
+				border-radius: 2px;
+				background: white;
+				padding: 1.2em;
+
+				svg {
+					fill: #3c5a99;
+				}
+
+				span {
+					color: #3c5a99;
+					margin-left: 1em;
+					line-height: 1em;
+				}
+			}
+		}
+
+		.credits-more {
+			padding: 4rem 4rem 2rem 4rem;
+			border-radius: 5px;
+			background-color: #ffffff;
+			box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+			color: @charcoal;
+
+			.credits-more-heading {
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 2.4em;
+				font-weight: 600;
+			}
+
+			.credits-more-desc {
+				font-family: ${fonts.HALYARD.TEXT};
+				font-size: 1.6em;
+				font-weight: 300;
+				margin: 1em auto 0;
+			}
+
+			.credits-more-social {
+				margin: auto;
+				display: flex;
+				justify-content: center;
+
+				.credits-more-email,
+				.credits-more-text,
+				.credits-more-twitter {
+					width: 8em;
+					margin: 0 1em;
+
+					.svg {
+						height: 4.8em;
+						width: 4.8em;
+						object-fit: contain;
+						background-image: linear-gradient(
+							135deg,
+							#5cdbfd,
+							#4fc3f7
+						);
+						border-radius: 10em;
+						margin: auto;
+
+						svg {
+							width: 100%;
+							height: 100%;
+						}
+					}
+
+					.text {
+						text-align: center;
+						padding: 1em;
+						font-size: 1.4em;
+					}
+				}
+			}
+
+			.share-link-wrapper {
+				margin-top: 1em;
+				box-shadow: none;
+
+				.share-link-header {
+					display: none;
+				}
+
+				.share-link-container {
+					.link-button {
+						background: #5cdbfd;
+						background: -webkit-linear-gradient(
+							24deg,
+							#5cdbfd,
+							#4fc3f7
+						);
+						background: -o-linear-gradient(24deg, #5cdbfd, #4fc3f7);
+						background: linear-gradient(114deg, #5cdbfd, #4fc3f7);
+					}
+				}
+			}
+		}
+	}
+
+	.logo-container-confirmation {
+		display: flex;
+
+		.separator-logo {
+			width: 2px;
+			margin-right: 30px;
+			background-color: ${colors.WHITE};
 		}
 	}
 `;
