@@ -33,6 +33,10 @@ const TooltipContainer = styled.div`
 	z-index: 2;
 `;
 
+const LoginInfoContainer = styled.div`
+	margin-bottom: 1.6em;
+`;
+
 export const CashbackBlock = props => {
 	const { product, cookies, host, user, isProductPage } = props;
 	const cashbackText = (
@@ -53,12 +57,14 @@ export const CashbackBlock = props => {
 		</>
 	) : (
 		<>
-			<LSpan>
-				{strings.formatString(
-					strings.BBC_LOGIN_INFO,
-					cashbackAmount || '',
-				)}
-			</LSpan>
+			<LoginInfoContainer>
+				<LSpan className='block'>
+					{strings.formatString(
+						strings.BBC_LOGIN_INFO,
+						cashbackAmount || '',
+					)}
+				</LSpan>
+			</LoginInfoContainer>
 			<LoginWrapper user={user} />
 		</>
 	);
