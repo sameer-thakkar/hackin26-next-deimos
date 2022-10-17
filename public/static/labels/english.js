@@ -1778,6 +1778,8 @@ export const EN = {
 			SEAT_SELECTION_HEADER: 'Where would you want to sit?',
 		},
 		BUTTON_CONFIRM: 'Confirm',
+		BUTTON_PROCEED_TO_PAYMENT: 'Proceed to payment',
+		BUTTON_GET_SEATS: 'Get Seats',
 		BUTTON_CANCEL: 'Cancel',
 		BEST_AVAILABLE: 'Best Available',
 		PROCEED_WITH_SELECTION:

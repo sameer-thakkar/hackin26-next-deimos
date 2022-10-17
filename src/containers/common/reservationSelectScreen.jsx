@@ -173,6 +173,8 @@ const ButtonWrapper = styled.div`
 
 const ModalCTASectionWrapper = styled.div`
 	display: flex;
+	flex-direction: column;
+	gap: 1rem;
 	justify-content: space-between;
 	${({ isDesktop, addPadding }) =>
 		addPadding && isDesktop
@@ -188,8 +190,6 @@ const ModalCTASectionWrapper = styled.div`
 `;
 
 const ModalCTAWrapper = styled.div`
-	width: ${({ isDesktop }) => (isDesktop ? '168px' : '48%')};
-	max-width: 168px;
 	&:only-child {
 		width: 100%;
 		max-width: none;
@@ -915,6 +915,25 @@ const BroadwaySelectPage = ({
 				ctaContent = (
 					<>
 						<ModalCTASectionWrapper>
+							<ModalCTAWrapper>
+								<Button
+									onClick={() => {
+										trackEvent({
+											eventName:
+												'Select Page CTA Clicked',
+											Label: 'Confirm',
+											'Drawer Type': 'confirmation',
+										});
+										navigateToCheckout();
+									}}
+									isDesktop={isDesktop}
+								>
+									{
+										strings.BROADWAY_SELECT
+											.BUTTON_PROCEED_TO_PAYMENT
+									}
+								</Button>
+							</ModalCTAWrapper>
 							<ModalCTAWrapper isDesktop={isDesktop}>
 								<Button
 									onClick={() => {
@@ -938,22 +957,6 @@ const BroadwaySelectPage = ({
 									isSecondary
 								>
 									{strings.BROADWAY_SELECT.BUTTON_CANCEL}
-								</Button>
-							</ModalCTAWrapper>
-							<ModalCTAWrapper>
-								<Button
-									onClick={() => {
-										trackEvent({
-											eventName:
-												'Select Page CTA Clicked',
-											Label: 'Confirm',
-											'Drawer Type': 'confirmation',
-										});
-										navigateToCheckout();
-									}}
-									isDesktop={isDesktop}
-								>
-									{strings.BROADWAY_SELECT.BUTTON_CONFIRM}
 								</Button>
 							</ModalCTAWrapper>
 						</ModalCTASectionWrapper>
@@ -1263,7 +1266,7 @@ const BroadwaySelectPage = ({
 							isHalfWidth={isDesktop}
 						>
 							{isDesktop
-								? strings.BROADWAY_SELECT.BUTTON_CONFIRM
+								? strings.BROADWAY_SELECT.BUTTON_GET_SEATS
 								: strings.NEXT}
 						</Button>
 					</ButtonWrapper>
@@ -1276,7 +1279,7 @@ const BroadwaySelectPage = ({
 									disabled={!ctaEnabled}
 									onClick={ctaClickHandler}
 								>
-									{strings.BROADWAY_SELECT.BUTTON_CONFIRM}
+									{strings.BROADWAY_SELECT.BUTTON_GET_SEATS}
 								</Button>
 							}
 							disclaimerText={
