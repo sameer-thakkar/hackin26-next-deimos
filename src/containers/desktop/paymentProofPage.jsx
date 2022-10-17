@@ -258,7 +258,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 		),
 		currency: booking.bookingResponse.pricePayableClientCurrencySymbol,
 		bookings: booking.bookingResponse.bookings,
-		totalPrice: booking.bookingResponse.priceConverted,
+		totalPrice: booking.bookingResponse.pricePayable,
 	};
 
 	return (
@@ -314,7 +314,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 						tourName,
 						inventoryLocalDate,
 						guestNumbers,
-						price,
+						pricePayable,
 					} = bookingValue;
 
 					return (
@@ -332,7 +332,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 									)}`}</BookingInfoNoMargin>
 								</div>
 								<SelfAlignStart>
-									<AmountText>{price}</AmountText>
+									<AmountText>{pricePayable}</AmountText>
 								</SelfAlignStart>
 							</RowContainer>
 							<DashedDivider />
