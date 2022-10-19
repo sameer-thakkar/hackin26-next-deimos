@@ -1,67 +1,193 @@
 import React from 'react';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utils */
-import { trackEvent } from 'Utils/analytics';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
+import {
+	bookingFlowPush,
+	getAnalyticsFlowType,
+	isSingleTimeProduct,
+} from 'Utils/bookingFlowUtils';
 
 /* Components */
-import ProductMainBookingBase from 'Components/common/productMainSelect';
 import Calendar from 'Containers/common/calendar';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Constants */
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	PAGE_TYPE,
+} from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import DynamicTimeList from 'Containers/mobile/dynamicTimeList';
+import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-class ProductMainSelect extends ProductMainBookingBase {
-	state = {
-		pageLoadTracked: false,
-	};
+const SelectContainer = styled.div`
+	.calendar-main-wrapper {
+		z-index: 998;
+	}
+	.slideup-popup-content-wrapper {
+		height: max-content;
+		padding-bottom: 0;
+	}
+`;
 
-	componentDidMount() {
-		super.componentDidMount();
-		this.sendAnalyticsEvent();
+const TimeSelectorContainer = styled.div`
+	display: grid;
+	padding-bottom: 6rem;
+`;
+
+const ButtonWrapper = styled.div`
+	padding: 1.6rem 2.4rem 2rem;
+	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+`;
+
+const Button = styled.button`
+	background-color: ${colors.PURPS};
+	display: block;
+	width: 100%;
+	padding: 1.2rem 5rem;
+	border-radius: 0.8rem;
+	cursor: pointer;
+	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	&:disabled {
+		box-shadow: none;
+		background-color: ${colors.GREY_DS.G5};
 	}
 
-	sendAnalyticsEvent = () => {
-		const { id } = this.props;
-		trackEvent({
-			eventName: 'Calendar Viewed',
-			'Tour Group ID': id,
-			'Calendar Type': 'flow',
-			'Flow Type': BOOKING_FLOW_TYPE.SVG,
-		});
-	};
+	.button-text {
+		color: ${colors.WHITE};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	}
+`;
 
-	goToNextStage = date => {
+const ProductMainSelect = props => {
+	const [pageLoadTracked, setPageLoadTracked] = React.useState();
+
+	const { id, booking, pricing, onTimeChange, onDateChange } = props;
+	const { selectedDate, selectedTime } = booking;
+	const { inventoryStructure } = pricing;
+	const isSingleTime = isSingleTimeProduct(inventoryStructure);
+
+	React.useEffect(() => {
+		const { id, product, pricing, domainConfig, router } = props;
+		const { listingPrice } = product;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		triggerSelectPageEvents({
+			flowType,
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+			mbName,
+		});
+		if (product) {
+			onTimeChange(null);
+		}
+		if (product && pricing) {
+			if (!pricing || !product) return; // pageLoader condition.
+			setPageLoadTracked(true);
+			if (!pageLoadTracked) {
+				trackPageLoaded({
+					[ANALYTICS_PROPERTIES.TGID]: Number(id),
+					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+						getAnalyticsFlowType(pricing),
+					[ANALYTICS_PROPERTIES.MB_NAME]:
+						domainConfig.name === 'Headout'
+							? null
+							: domainConfig.name,
+					pageType: PAGE_TYPE.SELECT,
+				});
+				trackEvent({
+					eventName: 'Calendar Viewed',
+					'Tour Group ID': id,
+					'Calendar Type': 'flow',
+					'Flow Type': BOOKING_FLOW_TYPE.SVG,
+				});
+			}
+		}
+	}, []);
+
+	const goToNextStage = () => {
 		const {
 			product: { id },
 			params: { lang },
-			booking: { selectedTourId, selectedVariantId },
-		} = this.props;
+			booking: {
+				selectedTourId,
+				selectedVariantId,
+				selectedTime,
+				selectedDate,
+			},
+		} = props;
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
 		bookingFlowPush({
 			id,
 			lang,
 			stage,
-			date,
+			date: selectedDate,
+			time: selectedTime,
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		});
 	};
 
-	render() {
-		const { id } = this.props;
-		return (
-			<div className='product-page-wrapper product-booking-wrapper'>
-				<Calendar
-					id={id}
-					isSvg
-					onClose={() => {}} // empty function, as the calendar takes the complete viewport
-					useGetTicketsClicked
-					isGetTicketsClicked
-				/>
-			</div>
-		);
-	}
-}
+	return (
+		<SelectContainer className='product-page-wrapper product-booking-wrapper'>
+			<Calendar
+				id={id}
+				isSvg
+				onClose={() => {}} // empty function, as the calendar takes the complete viewport
+				useGetTicketsClicked={isSingleTime}
+				isGetTicketsClicked
+			/>
+
+			<Conditional if={selectedDate && !isSingleTime}>
+				<SlideUpPopup
+					onClose={() => {
+						onDateChange(null);
+						onTimeChange(null);
+					}}
+					heading={strings.SELECT_TIME}
+				>
+					<TimeSelectorContainer>
+						<DynamicTimeList
+							id={id}
+							onTimeChange={({ time }) => {
+								goToNextStage({ date: selectedDate, time });
+							}}
+						/>
+						<ButtonWrapper>
+							<Button
+								onClick={goToNextStage}
+								disabled={!selectedTime}
+							>
+								<LSpan className='block button-text'>
+									{strings.NEXT}
+								</LSpan>
+							</Button>
+						</ButtonWrapper>
+					</TimeSelectorContainer>
+				</SlideUpPopup>
+			</Conditional>
+		</SelectContainer>
+	);
+};
 
 export default ProductMainSelect;

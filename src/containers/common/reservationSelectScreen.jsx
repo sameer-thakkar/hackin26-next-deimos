@@ -50,6 +50,7 @@ import {
 	BROADWAY_TIMER_DEFAULT,
 	RESERVATION_SESSION_STORAGE_KEY,
 	ANALYTICS_FLOW_TYPE,
+	CALENDAR_CONSTS,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -666,10 +667,15 @@ const BroadwaySelectPage = ({
 				useGetTicketsClicked={false}
 				isGetTicketsClicked
 				isStaticPositioned={true}
-				broadwayClick={{
-					handleDateSelection: stageChangeHandler,
-					nextStep: { step: BROADWAY_ACCORDION.TIME, isOpen: true },
+				onDateChange={() => {
+					stageChangeHandler({
+						step: BROADWAY_ACCORDION.TIME,
+						isOpen: true,
+					});
 				}}
+				calendarTypeOverride={
+					CALENDAR_CONSTS.CAL_TYPES.REGULAR_CALENDAR
+				}
 				allowPageScroll
 			/>
 		</Accordion>

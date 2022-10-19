@@ -51,6 +51,7 @@ export const ANALYTICS_PROPERTIES = {
 	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
 	EXPERIMENT: 'experiment',
 	FB_PIXEL_VALUE: 'FB Pixel Value',
+	TYPE: 'Type',
 	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 	NO_OF_TOUS: 'No of Tours',

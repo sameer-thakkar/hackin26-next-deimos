@@ -63,22 +63,27 @@ class SvgTourScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, onFetchPricingForDateRange, booking } = this.props;
+		const { id, onFetchPricingForDateRange, booking, pricing } = this.props;
 		const {
 			selectedDate,
 			selectedVariantId: variantId,
 			selectedTime,
 			language: lang,
 		} = booking;
-		const { fromDate, toDate } = getDateWeekRange({ selectedDate });
-		onFetchPricingForDateRange({
-			productId: id,
-			fromDate,
-			toDate,
-			selectedDate,
-			variantId,
-			lang,
-		});
+		const { inventoryMapByDate } = pricing ?? {};
+		let isInventoryDataAvailable = inventoryMapByDate?.[selectedDate];
+
+		if (!isInventoryDataAvailable) {
+			const { fromDate, toDate } = getDateWeekRange({ selectedDate });
+			onFetchPricingForDateRange({
+				productId: id,
+				fromDate,
+				toDate,
+				selectedDate,
+				variantId,
+				lang,
+			});
+		}
 		trackPageView({
 			pageType: PAGE_TYPE.TOURS,
 		});
@@ -208,6 +213,7 @@ class SvgTourScreen extends React.Component {
 							onStageChange={this.onStageChange}
 							onSlotChange={this.onSlotChange}
 							availableSeatsMap={availableSeatsMap}
+							onDateChange={this.onDateChange}
 						/>
 					)}
 				</div>

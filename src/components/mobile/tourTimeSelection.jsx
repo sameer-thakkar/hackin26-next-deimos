@@ -1,14 +1,66 @@
 import React from 'react';
+import Link from 'next/link';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
-import { getDistinctTimes } from 'Utils/pricingUtils';
-import SeatingChart from '../common/seatingChart';
-import TourSlotsList from './tourSlotsList';
-import TourTimeSelectionBase from '../common/tourTimeSelection';
-import TimeSelector from './timeSelector';
-import { getScheduleInfoList } from 'Utils/bookingUtils';
+import SeatingChart from 'Components/common/seatingChart';
+import TourSlotsList from 'Components/mobile/tourSlotsList';
+import TourTimeSelectionBase from 'Components/common/tourTimeSelection';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	getConstructedDateTimeData,
+	getScheduleInfoList,
+} from 'Utils/bookingUtils';
 import { trackEvent } from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	bookingFlowReplace,
+	getBookingFlowUrl,
+	isSingleTimeProduct,
+} from 'Utils/bookingFlowUtils';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
+import { CalendarIcon } from 'Assets/svg/bookingPage';
+import colors from 'Static/typography/colors';
+import { strings } from 'Constants/strings';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+const SelectionSummary = styled.div`
+	display: grid;
+	grid-template-columns: 1fr auto;
+	justify-content: space-between;
+	padding: 1.6rem 2.4rem;
+	border-bottom: 0.01rem solid ${colors.GREY_DS.G6};
+`;
+
+const IconTextWrapper = styled.div`
+	display: grid;
+	grid-template-columns: auto auto ${({ $threeColumn }) =>
+			$threeColumn && '1fr'};
+	justify-content: left;
+	column-gap: 0.8rem;
+	align-items: center;
+
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	}
+
+	svg {
+		height: 2rem;
+		width: 2rem;
+	}
+`;
+
+const EditLink = styled.a`
+	align-self: start;
+	text-align: right;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
+
+	&& {
+		color: ${colors.BEACH};
+	}
+`;
 
 class TourTimeSelection extends TourTimeSelectionBase {
 	static propTypes = {
@@ -24,6 +76,30 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	};
 
 	componentDidMount() {
+		const { booking, id, pricing } = this.props;
+		const { selectedTime, language: lang, selectedDate } = booking;
+		const { inventoryStructure, inventoryMapByDateTime } = pricing;
+		const isSingleTime = isSingleTimeProduct(inventoryStructure);
+
+		if (isSingleTime) {
+			const [firstAvailableTime] =
+				Object.keys(inventoryMapByDateTime?.[selectedDate]) ?? [];
+			this.onTimeSlotChange({
+				defaultSelection: true,
+				time: firstAvailableTime,
+			});
+		}
+
+		if (!selectedTime && !isSingleTime) {
+			bookingFlowReplace({
+				id,
+				lang,
+				stage: BOOKING_FLOW_STAGE.SVG_SELECT,
+				...(selectedDate && { date: selectedDate }),
+			});
+			return;
+		}
+
 		this.sendAnalyticsEvent();
 	}
 
@@ -69,8 +145,16 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			onSlotChange,
 			onStageChange,
 			filteredTime,
+			booking,
+			onDateChange,
 		} = this.props;
+		const { language: lang } = booking;
 		const { highlightedTourId, clickedTourId, seatmapData } = this.state;
+		const dateEditURL = getBookingFlowUrl({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.SVG_SELECT,
+		});
 		const { tours } = pricing;
 		const scheduleInfoList = getScheduleInfoList(pricing, date);
 		const uniqueScheduleInfos = scheduleInfoList.reduce((list, cur) => {
@@ -80,9 +164,6 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			return list;
 		}, []);
 		const showScheduleInfo = uniqueScheduleInfos.length === 1;
-		const allTimeSlots = getDistinctTimes(pricing?.availabilities, {
-			date,
-		});
 
 		const tourSlotsListProps = {
 			pricing,
@@ -98,6 +179,25 @@ class TourTimeSelection extends TourTimeSelectionBase {
 
 		const tourIds = tours.map(tour => tour?.id);
 
+		const getSelectedDateTime = () => {
+			const constructedDateTimeData = getConstructedDateTimeData(
+				booking,
+				pricing,
+			);
+
+			return constructedDateTimeData.timeWithoutSeconds
+				? `${constructedDateTimeData.timeWithoutSeconds}, ${constructedDateTimeData.expandedDate}`
+				: `${constructedDateTimeData.expandedDate}`;
+		};
+
+		const trackEditButtonClick = type => {
+			trackEvent({
+				eventName: 'SVG Summary Edit Button Clicked',
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.TYPE]: type,
+			});
+		};
+
 		return (
 			<div
 				className={`tour-time-selection-wrapper  time-list${
@@ -105,12 +205,23 @@ class TourTimeSelection extends TourTimeSelectionBase {
 				}`}
 			>
 				<div className='seat-time-selector-wrapper'>
-					<TimeSelector
-						id={id}
-						onTimeSlotChange={this.onTimeSlotChange}
-						timeSlots={allTimeSlots}
-						filteredTime={filteredTime}
-					/>
+					<SelectionSummary>
+						<IconTextWrapper $threeColumn>
+							<CalendarIcon />
+							<LSpan>{getSelectedDateTime()}</LSpan>
+							<Link href={dateEditURL} passHref>
+								<EditLink
+									onClick={() => {
+										onDateChange(null);
+										trackEditButtonClick('Datetime');
+									}}
+									className='block'
+								>
+									{strings.CMN_EDIT}
+								</EditLink>
+							</Link>
+						</IconTextWrapper>
+					</SelectionSummary>
 					{seatSVG ? (
 						<SeatingChart
 							svg={seatSVG}

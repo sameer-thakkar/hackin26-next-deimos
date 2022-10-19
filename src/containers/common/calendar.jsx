@@ -91,15 +91,16 @@ const Calendar = ({
 	product,
 	isStaticPositioned,
 	allowPageScroll,
-	broadwayClick,
+	onDateChange,
+	calendarTypeOverride = null,
 }) => {
 	let calendarType;
 	const isDesktop = PlatformUtils.isDesktop();
 	const [node, setNode] = React.useState(null);
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
-	const isBroadway = !!broadwayClick;
+	const hasCustomDateChange = !!onDateChange;
 	const closeCalendar = () => {
-		if (!isBroadway)
+		if (!hasCustomDateChange)
 			trackEvent({
 				eventName: 'Calendar Closed',
 				'Tour Group ID': Number(id),
@@ -212,15 +213,15 @@ const Calendar = ({
 				},
 				{
 					lang,
+					date,
 				},
 				false,
 				inventoryData,
 				product,
 			);
 		}
-		if (isBroadway) {
-			const { handleDateSelection, nextStep } = broadwayClick;
-			handleDateSelection(nextStep);
+		if (hasCustomDateChange) {
+			onDateChange();
 			trackEvent({
 				eventName: 'Calendar Closed',
 				'Tour Group ID': Number(id),
@@ -281,7 +282,7 @@ const Calendar = ({
 	};
 
 	const getCalendarType = (totalInvs, maxInvInAMonth) => {
-		if (isBroadway) return CAL_TYPES.REGULAR_CALENDAR;
+		if (calendarTypeOverride) return calendarTypeOverride;
 		if (totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
 			return CAL_TYPES.DATE_LIST_CALENDAR;
 		if (maxInvInAMonth <= TOTAL_WEEK_DAYS)
@@ -537,7 +538,7 @@ const Calendar = ({
 		selectedDate: tourId ? selectedTourDate : selectedDate,
 		isStaticPositioned,
 	};
-	if (isBroadway) {
+	if (hasCustomDateChange) {
 		return <RegularCalendarForBroadway {...propsObj} />;
 	}
 	if (isDesktop) {
