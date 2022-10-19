@@ -630,10 +630,6 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
-		const isCitySearchPage = doesCurrentRouteIncludeString(
-			'/cities',
-			location,
-		);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'/confirmation',

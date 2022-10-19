@@ -128,6 +128,7 @@ const moduleExports = withTM(
 						},
 					];
 				},
+				optimizeFonts: false,
 				trailingSlash: true,
 				productionBrowserSourceMaps: true,
 				generateInDevMode: false, // Generate service worker in dev mode
