@@ -273,6 +273,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paxValidation,
 			tour,
 		});
+		if (!paymentMethod && finalPrice > 0) {
+			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			return;
+		}
 		if (bookingDataValidity.isValid) {
 			this.sendBookButtonClickedEvent({
 				isValid: bookingDataValidity.isValid,
