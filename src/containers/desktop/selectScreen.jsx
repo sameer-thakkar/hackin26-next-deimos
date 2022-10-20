@@ -29,7 +29,6 @@ import {
 	getCurrentBookingStage,
 	getFirstSlotForSelectedTour,
 	getFlowType,
-	isFlexiTourInfo,
 	isSingleDateProduct,
 	isSingleTimeProduct,
 	isSingleTourProduct,
@@ -45,11 +44,7 @@ import {
 } from 'Actions/booking';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
-import {
-	getAvailableInventory,
-	getListingPriceFromPriceProfile,
-	doesTourDateHaveSingleTimeSlot,
-} from 'Utils/pricingUtils';
+import { getAvailableInventory } from 'Utils/pricingUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -268,7 +263,7 @@ const SelectScreen = ({
 				variantId: variantId,
 				defaultSelection: true,
 			});
-			const { inventoryStructure } = pricing;
+			const { inventoryStructure } = inventoryData;
 			const isSingleTimeSlot =
 				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
 					selectedDate
@@ -308,7 +303,8 @@ const SelectScreen = ({
 
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
-		const { inventoryStructure, tours } = pricing;
+		const { inventoryStructure } = inventoryData;
+		const { tours } = pricing;
 		const toursCount = tours?.length;
 
 		if (
@@ -331,7 +327,7 @@ const SelectScreen = ({
 
 	useDidUpdateEffect(() => {
 		// Reset time selection on date change.
-		const { inventoryStructure } = pricing;
+		const { inventoryStructure } = inventoryData;
 		if (
 			!(
 				isSingleDateProduct(inventoryStructure) ||
@@ -340,7 +336,7 @@ const SelectScreen = ({
 			)
 		)
 			clearTimeSelection({ id, time: null });
-	}, [clearTimeSelection, id, selectedDate, pricing]);
+	}, [clearTimeSelection, id, selectedDate, inventoryData]);
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
@@ -385,7 +381,7 @@ const SelectScreen = ({
 		}
 
 		if (pricing) {
-			const { inventoryStructure } = pricing;
+			const { inventoryStructure } = inventoryData;
 			if (preSelectFirstAvailableTour) preSelectChoices();
 			if (
 				!selectedTime &&
@@ -429,7 +425,8 @@ const SelectScreen = ({
 	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
-	const { inventoryStructure, tours } = pricing;
+	const { inventoryStructure } = inventoryData;
+	const { tours } = pricing;
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
 	const isSingleDate = isSingleDateProduct(inventoryStructure);
 	const hasSingleTour = isSingleTourProduct(inventoryStructure);
