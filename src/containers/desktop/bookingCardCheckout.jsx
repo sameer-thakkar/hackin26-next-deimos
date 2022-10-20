@@ -107,7 +107,6 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getUser,
@@ -121,7 +120,6 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { shouldShowCashback } from 'Utils/experiments/experimentUtils';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -1669,13 +1667,7 @@ const mapStateToProps = (state, ownProps) => {
 	const host = getHost(state);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimeZone = getCurrentCityTimeZone(state);
-	const hsid = getSandboxID(state);
-	const showCashbackInfo = shouldShowCashback({
-		hsid,
-		domainConfig: getDomainConfig(state),
-		id,
-		cookies: ownProps.cookies,
-	});
+	const { showCashbackInfo } = getDomainConfig(state);
 
 	return {
 		id,

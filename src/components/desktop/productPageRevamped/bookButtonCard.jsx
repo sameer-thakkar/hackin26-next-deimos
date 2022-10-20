@@ -31,7 +31,6 @@ import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import { CashbackBlock } from 'Components/common/productPageRevamped/cashbackBlock';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { shouldShowCashback } from 'Utils/experiments/experimentUtils';
 
 const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};
@@ -282,14 +281,7 @@ class BookButtonCardElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
-	const { name } = getDomainConfig(state);
-	const hsid = getSandboxID(state);
-	const showCashbackInfo = shouldShowCashback({
-		hsid,
-		domainConfig: getDomainConfig(state),
-		id,
-		cookies: ownProps.cookies,
-	});
+	const { name, showCashbackInfo } = getDomainConfig(state);
 
 	return {
 		booking: getBooking(state, id),

@@ -4,7 +4,7 @@ import App from 'next/app';
 import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import Head from 'next/head';
-import cookie, { destroyCookie, setCookie } from 'nookies';
+import cookie, { setCookie } from 'nookies';
 import Cookies from 'js-cookie';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
@@ -39,7 +39,6 @@ import {
 	getCollectionById,
 	getCurrentCurrency,
 	getCurrentPage,
-	getDomainConfig as getDomainConfigFromStore,
 	getHost,
 	getProduct,
 	getSubCategoryInfo,
@@ -138,11 +137,6 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
-import {
-	checkIfExperimentGroup,
-	getABTestingVariantBySandboxId,
-} from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
@@ -249,26 +243,10 @@ class AppElements extends App {
 	};
 
 	onHSIDReady({ hsid }) {
-		const { store, location } = this.props;
-		const { query } = location ?? {};
-		const { id } = query ?? {};
+		const { store } = this.props;
 		if (hsid) {
 			const state = store.getState();
 			this.setCustomDimension(state);
-			const domainConfig = getDomainConfigFromStore(state);
-			const cookies = Cookies.get();
-			const isExperimentGroup = checkIfExperimentGroup(
-				domainConfig?.host,
-				id,
-				cookies,
-			);
-			// track cashback efficacy.
-			if (isExperimentGroup) {
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.CASHBACK_EFFICACY,
-					hsid,
-				);
-			}
 		}
 		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });

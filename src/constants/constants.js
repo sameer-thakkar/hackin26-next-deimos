@@ -1947,9 +1947,5 @@ export const REM_VALUES = {
 	MOBILE: 10,
 };
 
-export const CASHBACK_EFFICACY_EXPERIMENT_TGIDS = [
-	18346, 12421, 12424, 17637, 17292, 1875, 14126, 1868, 4445,
-];
-
 export const ENTITY_ICONS_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/categories';

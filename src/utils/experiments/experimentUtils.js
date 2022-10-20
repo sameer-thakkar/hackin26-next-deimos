@@ -1,10 +1,7 @@
-import {
-	CASHBACK_EFFICACY_EXPERIMENT_TGIDS,
-	COOKIE,
-} from 'Constants/constants';
+import { COOKIE } from 'Constants/constants';
 import { error } from '../logUtils';
 import UniqueId from '../uniqueId';
-import { EXPERIMENTS, EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENTS } from 'Constants/experiments';
 import { trackEvent } from '../analytics';
 
 export const resolveBucket = (experiment, cookies) => {
@@ -52,33 +49,3 @@ export const getABTestingVariantBySandboxId = (
 
 export const getExperimentVariables = experimentName =>
 	(window && window.experiments && window.experiments[experimentName]) || {};
-
-export const checkIfExperimentGroup = (hostUrl = '', tgid, cookies) => {
-	if (hostUrl?.includes('headout.com'))
-		return CASHBACK_EFFICACY_EXPERIMENT_TGIDS.includes(Number(tgid));
-
-	// If Landing from Acive Experiment MB check if experiment viewed cookie exists
-	return (
-		cookies?.[COOKIE.CASHBACK_EXP_VIEWED]?.length &&
-		CASHBACK_EFFICACY_EXPERIMENT_TGIDS.includes(Number(tgid))
-	);
-};
-
-export const shouldShowCashback = ({ hsid, domainConfig, id, cookies }) => {
-	if (!hsid || !domainConfig.showCashbackInfo) return false;
-
-	// If not Experiment Active domain and domainConfig Allows showing Cashback
-	if (
-		!checkIfExperimentGroup(domainConfig?.host, id, cookies) &&
-		domainConfig.showCashbackInfo
-	)
-		return true;
-
-	const variant = getABTestingVariantBySandboxId(
-		EXPERIMENT_NAMES.CASHBACK_EFFICACY,
-		hsid,
-		true,
-	);
-
-	return variant === VARIANTS.SHOW_CASHBACK && domainConfig.showCashbackInfo;
-};

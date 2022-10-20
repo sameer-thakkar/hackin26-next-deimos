@@ -129,7 +129,6 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { shouldShowCashback } from 'Utils/experiments/experimentUtils';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -1586,13 +1585,7 @@ const mapStateToProps = (state, ownProps) => {
 	const flowType = getFlowType(pricing, product);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimezone = getCurrentCityTimeZone(state);
-	const hsid = getSandboxID(state);
-	const showCashbackInfo = shouldShowCashback({
-		hsid,
-		domainConfig: getDomainConfig(state),
-		id,
-		cookies: ownProps.cookies,
-	});
+	const { showCashbackInfo } = getDomainConfig(state);
 
 	return {
 		id,
