@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import { isServer } from 'Utils/envUtils';
+import { ALL_COLLECTIONS } from 'Constants/constants';
 
 class HoverLink extends React.Component {
 	state = { showPopup: false, style: {} };
@@ -10,6 +10,7 @@ class HoverLink extends React.Component {
 		const { showPopup } = this.state;
 		showPopup ? this.hidePopupBox() : this.showPopupBox();
 	};
+
 	componentDidMount() {
 		const { isHeaderDropdown } = this.props;
 		if (isHeaderDropdown && typeof window !== 'undefined') {
@@ -22,6 +23,7 @@ class HoverLink extends React.Component {
 			});
 		}
 	}
+
 	getLinkTextElement = () => {
 		const { to, className, text, children, isLink, href } = this.props;
 		const { showPopup } = this.state;
@@ -91,7 +93,9 @@ class HoverLink extends React.Component {
 	};
 
 	hidePopupBox = () => {
+		const { changeCategory } = this.props;
 		this.timer = setTimeout(() => {
+			if (changeCategory) changeCategory(ALL_COLLECTIONS);
 			this.setState({ showPopup: false });
 		}, 10);
 	};
@@ -109,6 +113,7 @@ HoverLink.propTypes = {
 	children: PropTypes.node,
 	isLink: PropTypes.bool,
 	isHeaderDropdown: PropTypes.bool,
+	changeCategory: PropTypes.func,
 };
 
 export default HoverLink;

@@ -183,6 +183,8 @@ interface Props {
 	isHeaderDropdown: boolean;
 	citiesMap: object;
 	currenciesMap: object;
+	selectedCategoryId: string;
+	setSelectedCategoryId: (category: string) => void;
 }
 
 const CategoryNamesSection = ({
@@ -276,8 +278,6 @@ const CollectionCard = ({
 };
 
 const CategoriesDropdownInformation = (props: Props) => {
-	const [selectedCategoryId, setSelectedCategoryId] =
-		React.useState(ALL_COLLECTIONS);
 	const {
 		lang,
 		cityCode,
@@ -285,6 +285,8 @@ const CategoriesDropdownInformation = (props: Props) => {
 		collectionInfoByCardIds,
 		citiesMap,
 		currenciesMap,
+		selectedCategoryId,
+		setSelectedCategoryId,
 	} = props;
 	const subCategoriesInfo = getSubCategoriesInfoByCategoryId(
 		categoriesAndSubCategoriesInfo,

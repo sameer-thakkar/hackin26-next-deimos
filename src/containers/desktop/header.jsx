@@ -33,6 +33,7 @@ import { fetchCollections } from 'Thunks/collections';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	ALL_COLLECTIONS,
 	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
@@ -447,6 +448,7 @@ class HeaderElements extends React.Component {
 		showCurrencyDropdown: false,
 		showMoreElementsDropdown: false,
 		showAppDownloadDropdown: false,
+		selectedCategoryId: ALL_COLLECTIONS,
 	};
 
 	componentDidMount() {
@@ -662,6 +664,10 @@ class HeaderElements extends React.Component {
 
 	getHeaderLeftItems = () => {
 		const { currentCityCode, host, currentPage, paramLang } = this.props;
+		const { selectedCategoryId } = this.state;
+		const changeCategory = category => {
+			this.setState({ selectedCategoryId: category });
+		};
 		if (!showCategories({ host })) return null;
 		const text = (
 			<div className='categories-dropdown-header'>
@@ -680,6 +686,7 @@ class HeaderElements extends React.Component {
 				className={`header-element-wrapper headout-picks-popup-div browse-by-categories-popup ${
 					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
 				}`}
+				changeCategory={changeCategory}
 				text={text}
 				isLink={false}
 				key='headout-picks'
@@ -688,6 +695,8 @@ class HeaderElements extends React.Component {
 				<CategoriesDropdownInformation
 					lang={paramLang}
 					cityCode={currentCityCode || GLOBAL_CITY_CODE}
+					selectedCategoryId={selectedCategoryId}
+					setSelectedCategoryId={changeCategory}
 					isHeaderDropdown
 				/>
 			</HoverLink>
