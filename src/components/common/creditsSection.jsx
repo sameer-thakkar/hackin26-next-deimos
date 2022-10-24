@@ -29,6 +29,22 @@ import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
 import ProductCardGrid from '../mobile/productCardGrid';
 import CoinSVG from '../../assets/svg/Coin';
+import styled from 'styled-components';
+
+const isDesktop = PlatformUtils.isDesktop();
+
+/* Styled Components */
+const CreditText = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-family: halyard-display;
+	font-size: ${isDesktop ? '7.2rem' : '4.8rem'};
+	font-weight: 500;
+	color: #8000ff;
+	line-height: ${isDesktop ? '99px' : '54px'};
+	letter-spacing: 0.6px;
+`;
 class CreditsSectionElements extends React.Component {
 	state = {
 		isMobile: !PlatformUtils.isDesktop(),
@@ -102,9 +118,15 @@ class CreditsSectionElements extends React.Component {
 		const { code } = walletCurrency;
 		const { code: baseCurrencyCode } = baseCurrency;
 		return (
-			<div className='credits-section'>
-				<Conditional if={isMobile}>
-					<div className='credits-subsection'>
+			<div
+				style={{ padding: `${isMobile ? '0' : '0 36px'}` }}
+				className='credits-section'
+			>
+				<Conditional if={!isMobile}>
+					<div
+						style={{ marginTop: '23px' }}
+						className='credits-subsection'
+					>
 						<LH1>
 							{
 								strings.PROFILE_PAGE.CREDITS_SECTION
@@ -113,7 +135,10 @@ class CreditsSectionElements extends React.Component {
 						</LH1>
 					</div>
 				</Conditional>
-				<div className='credits-subsection'>
+				<div
+					style={{ marginTop: `${isMobile ? '5em' : '16px'}` }}
+					className='credits-subsection'
+				>
 					<div
 						style={{
 							backgroundColor: '#F8F6FF',
@@ -122,19 +147,10 @@ class CreditsSectionElements extends React.Component {
 						}}
 						className='credits-value'
 					>
-						<span
-							style={{
-								display: 'flex',
-								alignItems: 'center',
-								justifyContent: 'space-between',
-								fontSize: '72px',
-								color: '#8000FF',
-								LineHeight: '99px',
-							}}
-						>
+						<CreditText>
 							{formatPrice(walletCredits, walletCurrency)}
 							<CoinSVG />
-						</span>
+						</CreditText>
 					</div>
 					<Conditional
 						if={walletCredits > 0 && code !== baseCurrencyCode}
@@ -155,14 +171,19 @@ class CreditsSectionElements extends React.Component {
 					{walletCredits > 0 ? (
 						<div className='total-credits-note'>
 							<LSpan style={{ color: '#444444' }}>
-								Your Credits are valid forever.{' '}
+								{
+									strings.PROFILE_PAGE.CREDITS_SECTION.INFO
+										.MESSAGE
+								}
 							</LSpan>
 						</div>
 					) : (
 						<div className='empty-credits-note'>
-							<LSpan style={{ color: '#8000FF' }}>
-								Book your next experience to start earning
-								credits.{' '}
+							<LSpan style={{ color: '#6600CC' }}>
+								{
+									strings.PROFILE_PAGE.CREDITS_SECTION
+										.EMPTY_CREDITS.MESSAGE
+								}
 							</LSpan>
 						</div>
 					)}

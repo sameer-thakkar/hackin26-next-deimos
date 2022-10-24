@@ -767,12 +767,15 @@ export const DE = {
 			EMPTY_CREDITS: {
 				TITLE: 'Credits insgesamt',
 				NOTE: 'Sie haben keine Credits. Buchen Sie Erlebnisse mit Headout, um Credits zu erhalten – ganz einfach.',
+				MESSAGE:
+					'Buchen Sie Ihr nächstes Erlebnis, um Credits zu verdienen.',
 			},
 			INFO: {
 				TITLE: 'Wie funktionieren Credits von Headout?',
 				DESC:
 					'Mit Credits können Sie bei Headout jedes Erlebnis auf der ganzen Welt buchen und Geld sparen. ' +
 					'Credits werden bei der Buchung automatisch angewendet. Also – worauf warten Sie noch?',
+				MESSAGE: 'Ihre Credits sind für immer gültig.',
 			},
 			EXPLORE: 'Die besten Städte entdecken',
 			BROWSE: 'Headout Tipps ansehen',

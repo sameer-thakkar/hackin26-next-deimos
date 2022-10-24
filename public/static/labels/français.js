@@ -778,12 +778,15 @@ export const FR = {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de vos crédits',
 				NOTE: "Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
+				MESSAGE:
+					'Réservez votre prochaine expérience pour commencer à gagner des crédits.',
 			},
 			INFO: {
 				TITLE: 'Comment utiliser vos crédits Headout ?',
 				DESC:
 					"Vous pouvez utiliser ces crédits pour acheter tout type d'expérience sur Headout partout dans le monde et économiser de l'argent." +
 					"Ils seront automatiquement utilisés au moment du paiement. N'attendez plus !",
+				MESSAGE: 'Vos crédits sont valables à vie.',
 			},
 			EXPLORE: 'Explorez nos meilleures destinations',
 			BROWSE: 'Parcourez la sélection de Headout',

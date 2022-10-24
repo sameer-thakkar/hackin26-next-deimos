@@ -763,12 +763,14 @@ export const EN = {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
 				NOTE: 'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
+				MESSAGE: 'Book your next experience to start earning credits.',
 			},
 			INFO: {
 				TITLE: 'How do Headout Credits work?',
 				DESC:
 					'You can use these credits to buy any experience on Headout anywhere in the world and save money. ' +
 					"They'll be automatically applied on check out. So what are you waiting for?",
+				MESSAGE: 'Your Credits are valid forever.',
 			},
 			EXPLORE: 'Explore Top Cities',
 			BROWSE: 'Browse Headout Picks',

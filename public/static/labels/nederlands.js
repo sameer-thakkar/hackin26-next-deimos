@@ -753,12 +753,15 @@ export const NL = {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
 				NOTE: 'Je hebt nul credits. Begin met het kopen van ervaringen op Headout en ontvang credits. Zo simpel is het!',
+				MESSAGE:
+					'Boek je volgende ervaring om te beginnen met het verdienen van credits.',
 			},
 			INFO: {
 				TITLE: 'Hoe werken Headout-credits?',
 				DESC:
 					'Je kunt deze credits gebruiken om elke ervaring op Headout overal ter wereld te kopen en geld te besparen. ' +
 					'Ze worden automatisch toegepast bij het uitchecken. Dus waar wacht je op?',
+				MESSAGE: 'Je credits zijn voor altijd geldig.',
 			},
 			EXPLORE: 'Verken Topsteden',
 			BROWSE: 'Verken Headouts Tips',

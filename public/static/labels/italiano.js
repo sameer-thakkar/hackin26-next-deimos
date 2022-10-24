@@ -762,12 +762,15 @@ export const IT = {
 			EMPTY_CREDITS: {
 				TITLE: 'Crediti Totali',
 				NOTE: 'Hai zero crediti nel tuo Wallet. Acquistando esperienze con Headout otterrai crediti che verranno aggiunti direttamente al tuo Wallet.',
+				MESSAGE:
+					'Prenota la tua prossima esperienza per iniziare a guadagnare Crediti.',
 			},
 			INFO: {
 				TITLE: 'Come funzionano i Crediti Headout?',
 				DESC:
 					'Puoi usare questi crediti accumulati nel tuo Wallet per acquistare esperienze Headout in ogni angolo del mondo e risparmiare denaro. ' +
 					'I crediti verranno aggiunti automaticamente al tuo Wallet dopo aver effettuato una prenotazione per esperienze che garantiscono un Cashback. Cosa aspetti? Prova subito!',
+				MESSAGE: 'I tuoi Crediti sono validi per sempre.',
 			},
 			EXPLORE: 'Esplora le Città Più Importanti',
 			BROWSE: 'Sfoglia Le Scelte dello Staff di Headout',

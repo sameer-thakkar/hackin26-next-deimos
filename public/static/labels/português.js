@@ -763,12 +763,15 @@ export const PT = {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de Créditos',
 				NOTE: 'Você não tem créditos ainda. Reserve experiências com a Headout e receba créditos. Simples assim.',
+				MESSAGE:
+					'Reserve a sua próxima experiência para começar a ganhar créditos.',
 			},
 			INFO: {
 				TITLE: 'Como funcionam os Créditos da Headout?',
 				DESC:
 					'Você pode usar os créditos para adquirir qualquer experiência da Headout em qualquer parte do mundo e economizar. ' +
 					'Os créditos serão automaticamente adicionados no pagamento. O que está esperando?',
+				MESSAGE: 'Seus créditos são válidos para sempre.',
 			},
 			EXPLORE: 'Explore as cidades mais populares',
 			BROWSE: 'Navegue pelas Seleções da Headout',

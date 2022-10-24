@@ -793,12 +793,15 @@ export const ES = {
 			EMPTY_CREDITS: {
 				TITLE: 'Total de Créditos Headout',
 				NOTE: 'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
+				MESSAGE:
+					'Reserva tu próxima experiencia y empieza a ganar créditos.',
 			},
 			INFO: {
 				TITLE: '¿Cómo funcionan los Créditos Headout?',
 				DESC:
 					'Puedes usar tus Créditos Headout para comprar cualquier experiencia con nosotros, en cualquier parte del mundo y ahorrar dinero. ' +
 					'Se aplicarán automáticamente en el último paso de tu reserva. Así de simple, ¿qué estás esperando?',
+				MESSAGE: 'Tus créditos tienen validez indefinida.',
 			},
 			EXPLORE: 'Explora los mejores destinos',
 			BROWSE: 'Consulta la mejor selección de Headout',
