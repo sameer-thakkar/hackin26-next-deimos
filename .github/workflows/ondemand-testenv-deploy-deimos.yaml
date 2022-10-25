@@ -99,10 +99,8 @@ jobs:
           DEPLOY_NAMESPACE: ${{ inputs.environment }}
           ENV: ${{ inputs.env }}
           NEXT_DEIMOS_V: ${{ needs.next-deimos-build.outputs.dockerImageTag }}
-          DEPLOY_CHART_PATH: "headout/next-deimos"
           HELM_REPOSITORY: "oci://999499138329.dkr.ecr.ap-south-1.amazonaws.com"
-          CLUSTER_NAME: "helm-test-cluster"
-          CLUSTER_ROLE_ARN: "arn:aws:iam::999499138329:role/headout-env-test-cluster-20220615230718923700000002"
+          CLUSTER_NAME: "headout-env-test-ondemand"
           AWS_REGION: "ap-south-1"
         run: |
           ./ci/scripts/on-demand-deploy.sh
