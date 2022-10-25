@@ -56,7 +56,6 @@ const LogoSection = ({
 	linkProps,
 	ampWidth,
 	ampHeight,
-	layout,
 	whitewash = true,
 	forceFullyWhitewash = false,
 	confirmationPageLogo = false,
@@ -92,6 +91,15 @@ const LogoSection = ({
 		'with-powered-by': showPoweredLogo,
 	});
 
+	const conditionalProps = amp
+		? {
+				height: ampHeight,
+				width: ampWidth,
+		  }
+		: {
+				layout: 'fill',
+		  };
+
 	return (
 		<LinkWrapper
 			className='logo-wrapper'
@@ -105,9 +113,8 @@ const LogoSection = ({
 					alt='logo'
 					className={logoClassNames}
 					useImg
-					height={amp ? ampHeight : 50}
-					width={amp ? ampWidth : 300}
 					priority
+					{...conditionalProps}
 				/>
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />
