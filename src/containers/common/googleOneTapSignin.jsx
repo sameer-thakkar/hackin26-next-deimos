@@ -75,6 +75,7 @@ class GoogleOneTapSigninHandler extends React.Component {
 		window.google.accounts.id.initialize({
 			client_id: getGoogleAppClientId(),
 			callback,
+			itp_support: false,
 			cancel_on_tap_outside: false,
 		});
 		window.google.accounts.id.prompt(this.trackPrompt);
