@@ -54,6 +54,10 @@ const SliderWrapper = styled.div`
 		}
 	}
 
+	.slick-list {
+		overflow: hidden !important;
+	}
+
 	.paginator-wrapper {
 		list-style: none;
 		text-align: center;
