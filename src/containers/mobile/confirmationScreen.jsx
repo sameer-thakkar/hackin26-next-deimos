@@ -91,7 +91,6 @@ import {
 	RightArrowIconSvg,
 } from 'Assets/svg/product';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 import { read, write } from 'Utils/localStorageUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -143,6 +142,7 @@ const ProductConfirmWrapper = styled.div`
 			.price-right {
 				margin-top: 1.6rem;
 				display: flex;
+				margin-bottom: 1.6rem;
 				column-gap: 1.6rem;
 				align-items: center;
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
@@ -189,6 +189,8 @@ const ProductConfirmWrapper = styled.div`
 		margin: 2rem 0 0;
 		border-radius: 0.8rem;
 		background-color: ${colors.PURPS};
+		display: flex;
+		justify-content: center;
 
 		span {
 			text-transform: capitalize;
@@ -217,6 +219,7 @@ const ProductConfirmWrapper = styled.div`
 		.heading h2 {
 			text-transform: capitalize;
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			margin-bottom: 1.6rem;
 		}
 	}
 
@@ -524,6 +527,19 @@ const ProductConfirmWrapper = styled.div`
 					border-radius: 4px 4px 0 0 !important;
 				}
 			}
+		}
+	}
+	.pinned-section-content {
+		.html-content {
+			margin: 0 2rem;
+		}
+	}
+	.confirm-ticket-heading .heading h2{
+			margin: 0 2rem;
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+			font-size: 2.4rem !important;
+			margin-top: 1.2rem;
 		}
 	}
 `;
@@ -1231,7 +1247,6 @@ class ConfirmationPage extends React.Component {
 				<div className='product-confirm-top'>
 					<div>
 						<div>
-							<DotsIllustrationOneSvg className='dots-one' />
 							<div className='top-data'>
 								{this.getTopContent()}
 							</div>
@@ -1247,6 +1262,27 @@ class ConfirmationPage extends React.Component {
 						/>
 					</div>
 				</div>
+
+				<Conditional if={isCombo}>
+					<div className='combo-tour-details-section'>
+						{this.getTourDetailsSection()}
+					</div>
+				</Conditional>
+
+				<Conditional if={!isCombo}>
+					<div className='reservation-details-section'>
+						<VoucherConfirmation
+							booking={booking}
+							product={product}
+							pricing={pricing}
+							showViewBooking={false}
+							params={params}
+							ticketMap={ticketMap}
+							currenciesMap={currenciesMap}
+						/>
+					</div>
+				</Conditional>
+
 				{getStatusText(orderStatusConfirmation, bookingStatus) !==
 				ORDER_STATUS_TYPES.COMPLETED ? (
 					<div className='mobile-order-status-wrapper'>
@@ -1260,31 +1296,7 @@ class ConfirmationPage extends React.Component {
 						/>
 					</div>
 				) : null}
-				<Conditional if={isCombo}>
-					<div className='combo-tour-details-section'>
-						{this.getTourDetailsSection()}
-					</div>
-				</Conditional>
-				<Conditional if={!isCombo}>
-					<div className='reservation-details-section'>
-						<VoucherConfirmation
-							booking={booking}
-							product={product}
-							pricing={pricing}
-							showViewBooking={false}
-							params={params}
-							ticketMap={ticketMap}
-							currenciesMap={currenciesMap}
-						/>
-						{this.getTicketButton(
-							orderStatusConfirmation,
-							ticketUrl,
-							email,
-							bookingStatus,
-							itineraryId,
-						)}
-					</div>
-				</Conditional>
+
 				<Conditional if={freeTourInfo?.id}>
 					<FreeTourSection
 						freeTourInfo={freeTourInfo}
@@ -1292,6 +1304,9 @@ class ConfirmationPage extends React.Component {
 						itineraryId={itineraryId}
 					/>
 				</Conditional>
+				<Heading className='confirm-ticket-heading'>
+					<h2>{strings.DPCP_HOW_IT_WORKS}</h2>
+				</Heading>
 				<Conditional if={ticketInfo}>
 					<div className='ticket-details-section'>
 						<div className='pinned-section-content'>
