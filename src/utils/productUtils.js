@@ -1233,11 +1233,15 @@ export const getCancellationPolicyString = ({
 					amendableDate,
 			  );
 	} else {
+		const preBookingCancellationString =
+			cancellableUptoHours === 0
+				? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
+				: strings.formatString(
+						strings.CANCELLATION_POLICY.CANCELLABLE,
+						cancellableUptoHours,
+				  );
 		return !isPostBookingFlow
-			? strings.formatString(
-					strings.CANCELLATION_POLICY.CANCELLABLE,
-					cancellableUptoHours,
-			  )
+			? preBookingCancellationString
 			: strings.formatString(
 					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
 					amendableTime,
