@@ -1076,7 +1076,7 @@ export const JA = {
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Select a Date',
 			DURATION: 'Duration',
-			MORE_DETAILS: 'More Details',
+			MORE_DETAILS: 'More details',
 			INCLUSIONS: 'Inclusions',
 			FREE_CANCELLATION: {
 				HEADING: 'Free Cancellation',

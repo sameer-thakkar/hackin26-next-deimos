@@ -133,7 +133,7 @@ export const PT = {
 	PPD_MEALS_INCLUDED: 'Refeição incluída',
 	PPD_VALIDITY: 'Validade prolongada',
 	PPD_GROUP_SIZE: 'Tamanho do grupo: {0}',
-	GET_CASHBACK: 'Receba {0} em Cashback',
+	GET_CASHBACK: 'Receba {0} em cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Destaques',

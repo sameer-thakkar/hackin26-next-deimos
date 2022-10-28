@@ -138,7 +138,7 @@ export const IT = {
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
 	PPD_VALIDITY: 'Validità estesa',
 	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',
-	GET_CASHBACK: 'Ricevi {0} in Cashback',
+	GET_CASHBACK: 'Ricevi {0} in cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',
@@ -1614,7 +1614,7 @@ export const IT = {
 		GLOBAL: 'Le migliori cose da fare in tutto il mondo',
 		CITY: 'Le migliori cose da fare a {0}',
 		FROM: 'Da',
-		ALL: 'Tutte le Attrazioni a {0}',
+		ALL: 'Tutte le attrazioni a {0}',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Scegli una categoria',

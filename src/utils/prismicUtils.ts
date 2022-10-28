@@ -178,7 +178,7 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 
 /*
 	UUID - `identifier-id-cityID`
-	City Page - `city-LONDON`
+	City Page - `city-london`
 	Category Page(City) - `ca-1-666`
 	Sub Category Page(City) - `sc-1001-666`
 	Category Page(Global) - `glca-1`
@@ -187,7 +187,7 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
  */
 export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
 	(await PrismicClient(req)
-		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
+		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id?.toLowerCase(), {
 			lang: PRISMIC_LOCALE_MAP[lang || 'en'] || PRISMIC_LOCALE_MAP.en,
 		})
 		.then(async prismicDoc => {

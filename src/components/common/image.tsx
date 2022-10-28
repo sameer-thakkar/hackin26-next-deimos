@@ -49,7 +49,8 @@ const Image = ({
 	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);
 
 	React.useEffect(() => {
-		if (!isKnownSource) {
+		const isAcceptableUnkownSource = /blog\/wp-content/.test(finalUrl);
+		if (!isKnownSource && !isAcceptableUnkownSource) {
 			captureMessage(SENTRY_ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
 				extra: {
 					pageUrl: window.location.href,

@@ -123,7 +123,7 @@ export const sanitiseImageUrl = ({ url }) => {
 		CDN_IMGIX_OPEN_BASE_SERVER,
 	);
 	updatedUrl = updatedUrl?.replace(
-		'prismic-io.s3.amazonaws.com',
+		/prismic-io.s3.amazonaws.com|mystique.cdn.prismic.io/,
 		CDN_IMGIX_PRISMIC,
 	);
 

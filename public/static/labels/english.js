@@ -121,21 +121,21 @@ export const EN = {
 	RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_MOBILE_TICKET: 'Mobile Ticket',
-	PPD_HOTEL_PICKUP: 'Hotel Pickup',
-	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
-	PPD_SKIP_LINE: 'Skip the Line',
-	PPD_FLEXI_DATE: 'Flexible Dates',
-	FLEXIBLE_DURATION: 'Flexible Duration',
-	PPD_FREE_CANCEL: 'Free Cancellation',
+	PPD_MOBILE_TICKET: 'Mobile ticket',
+	PPD_HOTEL_PICKUP: 'Hotel pickup',
+	PPD_INSTANT_CONFIRMATION: 'Instant confirmation',
+	PPD_SKIP_LINE: 'Skip the line',
+	PPD_FLEXI_DATE: 'Flexible dates',
+	FLEXIBLE_DURATION: 'Flexible duration',
+	PPD_FREE_CANCEL: 'Free cancellation',
 	PPD_DURATION: 'Duration: {0}',
-	PPD_AUDIO_GUIDE: 'Audio Guide',
-	PPD_GUIDED_TOUR: 'Guided Tour',
-	PPD_RETURN_TRANSFERS: 'Transfers Included',
-	PPD_MEALS_INCLUDED: 'Meals Included',
-	PPD_VALIDITY: 'Extended Validity',
-	PPD_GROUP_SIZE: 'Group Size {0}',
-	GET_CASHBACK: 'Get {0} Cashback',
+	PPD_AUDIO_GUIDE: 'Audio guide',
+	PPD_GUIDED_TOUR: 'Guided tour',
+	PPD_RETURN_TRANSFERS: 'Transfers ticluded',
+	PPD_MEALS_INCLUDED: 'Meals included',
+	PPD_VALIDITY: 'Extended validity',
+	PPD_GROUP_SIZE: 'Group size {0}',
+	GET_CASHBACK: 'Get {0} cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -1117,7 +1117,7 @@ export const EN = {
 	FI_TRY: 'Facing any issues? Feel free to contact us.',
 	// World Wide Search
 	SEARCH_LIST_PAGE: {
-		SHOW_MORE: 'Show More',
+		SHOW_MORE: 'Show more',
 		WORLD_COLLECTION: 'World Wide Collections',
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
@@ -1559,7 +1559,7 @@ export const EN = {
 			DURATION: 'Duration',
 			FLEXIBLE_DURATION: 'Flexible',
 			INCLUSIONS: 'Inclusions',
-			MORE_DETAILS: 'More Details',
+			MORE_DETAILS: 'More details',
 			FREE_CANCELLATION: {
 				HEADING: 'Free Cancellation',
 				NO_CANCELLATION:
@@ -1574,10 +1574,10 @@ export const EN = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Top Things To Do Worldwide',
-		CITY: 'Top Things To Do In {0}',
+		GLOBAL: 'Top things to do Worldwide',
+		CITY: 'Top things to do in {0}',
 		FROM: 'From',
-		ALL: 'All Attractions in {0}',
+		ALL: 'All attractions in {0}',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Browse By Themes',
@@ -1597,7 +1597,7 @@ export const EN = {
 		MIN_PRICE: 'Min Price',
 		MAX_PRICE: 'Max Price',
 	},
-	SHOW_MORE: 'Show More',
+	SHOW_MORE: 'Show more',
 	BREADCRUMB_HOME: 'Home',
 	WORLDWIDE: 'WorldWide',
 	NEARBY_DESTINATION: 'Nearby Destinations',
@@ -1632,7 +1632,7 @@ export const EN = {
 	//collection page/footer
 	PLUS_MORE: '+{0} more',
 
-	SELECT_TICKET: 'Select Ticket',
+	SELECT_TICKET: 'Select ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
 	SINGLE_TIME: 'Time',

@@ -23,7 +23,7 @@ import { fetchCities } from 'Thunks/city';
 /* Constants */
 import { PAGE_TYPE, SENTRY_TAGS, UNKNOWN_ERROR } from 'Constants/constants';
 
-const Error = props => {
+const ErrorPage = props => {
 	const { statusCode, err } = props;
 	const [searchBarDropdownStatus, setSearchStatus] = React.useState(null);
 	const dispatch = useDispatch();
@@ -31,7 +31,7 @@ const Error = props => {
 	React.useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));
 		if (statusCode !== 404)
-			captureException(err ?? new Error(UNKNOWN_ERROR), {
+			captureException(err?.stack ? err : new Error(UNKNOWN_ERROR), {
 				tags: {
 					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
 				},
@@ -72,7 +72,7 @@ const Error = props => {
 	);
 };
 
-Error.getInitialProps = async ({
+ErrorPage.getInitialProps = async ({
 	store,
 	query,
 	pathname,
@@ -97,4 +97,4 @@ Error.getInitialProps = async ({
 	return { location, err };
 };
 
-export default Error;
+export default ErrorPage;

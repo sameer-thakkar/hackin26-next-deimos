@@ -215,7 +215,7 @@ class AppElements extends App {
 					Path: asPath,
 					'Error Message': err.message,
 					'File Name': err.filename,
-					'Error Stack': err.error.stack + '',
+					'Error Stack': err.error?.stack + '',
 				});
 				return false;
 			});

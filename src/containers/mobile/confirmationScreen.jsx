@@ -679,6 +679,7 @@ class ConfirmationPage extends React.Component {
 			fetchItineraryDetails,
 			setInstantCheckoutType,
 			product,
+			pricing,
 		} = this.props;
 		window.scrollTo(0, 0);
 		if (booking) {
@@ -714,7 +715,7 @@ class ConfirmationPage extends React.Component {
 			});
 		}
 
-		if (booking && product) {
+		if (booking && product && pricing) {
 			this.setState({ storeHasData: true }, this.onPageLoad);
 		}
 	}
@@ -727,9 +728,10 @@ class ConfirmationPage extends React.Component {
 			fetchTickets,
 			currentCityCode,
 			product,
+			pricing,
 		} = this.props;
 
-		if (!booking || !product) return;
+		if (!booking || !product || !pricing) return;
 
 		const { storeHasData, fetchedTickets } = this.state;
 		const {

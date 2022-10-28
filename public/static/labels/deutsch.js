@@ -120,19 +120,19 @@ export const DE = {
 	RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_MOBILE_TICKET: 'Digitale Tickets',
+	PPD_MOBILE_TICKET: 'Digitale tickets',
 	PPD_HOTEL_PICKUP: 'Hotel-Abholung',
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
-	PPD_SKIP_LINE: 'Zeitsparender Schnelleinlass',
-	PPD_FLEXI_DATE: 'Flexible Termine',
-	FLEXIBLE_DURATION: 'Flexible Dauer',
-	PPD_FREE_CANCEL: 'Kostenfreie Stornierung',
+	PPD_SKIP_LINE: 'Zeitsparender schnelleinlass',
+	PPD_FLEXI_DATE: 'Flexible termine',
+	FLEXIBLE_DURATION: 'Flexible dauer',
+	PPD_FREE_CANCEL: 'Kostenfreie stornierung',
 	PPD_DURATION: 'Dauer: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',
-	PPD_GUIDED_TOUR: 'Geführte Tour',
+	PPD_GUIDED_TOUR: 'Geführte tour',
 	PPD_RETURN_TRANSFERS: 'Transfer inklusive',
-	PPD_MEALS_INCLUDED: 'Inkl. Mahlzeit',
-	PPD_VALIDITY: 'Verlängerte Gültigkeit',
+	PPD_MEALS_INCLUDED: 'Inkl. mahlzeit',
+	PPD_VALIDITY: 'Verlängerte gültigkeit',
 	PPD_GROUP_SIZE: 'Gruppengröße {0}',
 	GET_CASHBACK: '{0} Cashback sichern',
 
@@ -1655,7 +1655,7 @@ export const DE = {
 			DURATION: 'Dauer',
 			FLEXIBLE_DURATION: 'Flexibel',
 			INCLUSIONS: 'Inklusive',
-			MORE_DETAILS: 'Weitere Infos',
+			MORE_DETAILS: 'Weitere infos',
 			FREE_CANCELLATION: {
 				HEADING: 'Kostenlose Stornierung',
 				NO_CANCELLATION:
@@ -1674,7 +1674,7 @@ export const DE = {
 		GLOBAL: 'Top-Erlebnisse weltweit',
 		CITY: 'Top-Erlebnisse in {0}',
 		FROM: 'Ab',
-		ALL: 'Alle Attraktionen in {0}',
+		ALL: 'Alle attraktionen in {0}',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Kategorien durchstöbern',

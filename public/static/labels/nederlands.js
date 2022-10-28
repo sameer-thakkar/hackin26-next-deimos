@@ -136,7 +136,7 @@ export const NL = {
 	PPD_MEALS_INCLUDED: 'Inclusief maaltijden',
 	PPD_VALIDITY: 'Verlengde geldigheid',
 	PPD_GROUP_SIZE: 'Groepsgrootte {0}',
-	GET_CASHBACK: 'Ontvang {0} Cashback',
+	GET_CASHBACK: 'Ontvang {0} cashback',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',
@@ -1703,7 +1703,7 @@ export const NL = {
 		GLOBAL: 'Top attracties en bezienswaardigheden',
 		CITY: 'Top dingen om te doen in de {0}',
 		FROM: 'Vanaf',
-		ALL: 'Alle Attracties in {0}',
+		ALL: 'Alle attracties in {0}',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Zoek op thema',
