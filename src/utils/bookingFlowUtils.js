@@ -695,9 +695,8 @@ export const getAnalyticsFlowType = (pricing, product) => {
 		case BOOKING_FLOW_TYPE.SEATMAP:
 			return ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 		case BOOKING_FLOW_TYPE.SVG:
-			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 		case BOOKING_FLOW_TYPE.RESERVATION:
-			return ANALYTICS_FLOW_TYPE.RESERVE;
+			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 		default:
 			return !isSingleTourProduct(inventoryStructure)
 				? ANALYTICS_FLOW_TYPE.MULTI_TOUR

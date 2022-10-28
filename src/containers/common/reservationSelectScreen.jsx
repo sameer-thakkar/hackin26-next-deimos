@@ -313,7 +313,7 @@ const BroadwaySelectPage = ({
 	const timeSelectorRef = React.createRef();
 	const paxSelectorRef = React.createRef();
 	const seatmapSelectorRef = React.createRef();
-	const flowType = ANALYTICS_FLOW_TYPE.RESERVE;
+	const flowType = ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 	const mbName = domainConfig.name === 'Headout' ? null : domainConfig.name;
 	if (!pageViewed) {
 		setPageViewed(true);
@@ -1243,7 +1243,7 @@ const BroadwaySelectPage = ({
 				}
 				cta={ctaContent}
 				analytics={{
-					flowType: ANALYTICS_FLOW_TYPE.RESERVE,
+					flowType: ANALYTICS_FLOW_TYPE.LOFI_SEATMAP,
 					tgid: product.id,
 					type: 'Broadway Confirm Selection Drawer',
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
