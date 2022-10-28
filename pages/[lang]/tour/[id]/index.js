@@ -36,6 +36,11 @@ import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import {
+	trackPageView,
+	getExperiencePageEventCommonProperties,
+	sendVariableToDataLayer,
+} from 'Utils/analytics';
 
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
@@ -55,6 +60,8 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	TOUR_TYPE,
 } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import PRODUCT_VIDEOS from 'Constants/productVideos';
 
 /* Components/Containers */
 import embedStructuredData from 'Components/common/embedStructuredData';
@@ -80,6 +87,16 @@ class ProductPageElements extends ProductPageBase {
 		if (error) return;
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
+		if (PlatformUtils.isDesktop()) {
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
+				value: id && !!PRODUCT_VIDEOS[id],
+			});
+		}
+		trackPageView({
+			pageType: PAGE_TYPE.EXPERIENCE,
+			...getExperiencePageEventCommonProperties(product),
+		});
 		const recentlyViewedProductObj = {
 			id,
 			pageAsPath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],

@@ -77,7 +77,6 @@ import {
 	getSourceFromUrl,
 	removeMultiplePageQueries,
 	saveAffiliateParamsToCookies,
-	isExperiencePageUrl,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -85,8 +84,6 @@ import {
 	getLastVisitedCollectionName,
 	setCustomDimensions,
 	trackEvent,
-	trackPageView,
-	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import { ErrorCode, renderError } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
@@ -226,7 +223,6 @@ class AppElements extends App {
 		const { cookies, isBot, store } = props;
 		const state = store.getState();
 		this.setCustomDimension(state);
-		this.trackPageViewedEvents();
 		const hsidReady = !!cookies[COOKIE.SANDBOX_ID] || isBot;
 		this.state = {
 			...this.state,
@@ -514,23 +510,6 @@ class AppElements extends App {
 		this.setState({
 			showTimerPopUp: value,
 		});
-	};
-
-	trackPageViewedEvents = () => {
-		const {
-			location: { pathname },
-		} = this.props;
-		if (isExperiencePageUrl(pathname)) {
-			const { pageProps } = this.props;
-			if (pageProps?.product) {
-				trackPageView({
-					pageType: PAGE_TYPE.EXPERIENCE,
-					...getExperiencePageEventCommonProperties(
-						pageProps.product,
-					),
-				});
-			}
-		}
 	};
 
 	setFetchNearbyCities = () => {

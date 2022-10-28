@@ -75,6 +75,7 @@ export const ANALYTICS_PROPERTIES = {
 	BLOG_CARD_TYPE: 'Blog Card Type',
 	IS_PINNED_CARD_PRESENT: 'Is Pinned Card Present',
 	IS_COMPARISON_CARD_PRESENT: 'Is Comparison Card Present',
+	IS_VIDEO_PRESENT: 'Is Video Present',
 };
 
 export const ANALYTICS_EVENTS = {
