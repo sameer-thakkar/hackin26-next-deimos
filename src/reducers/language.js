@@ -1,12 +1,12 @@
 import { ActionTypes } from 'Actions/actions';
 
-export const languageReducer = (
-	state = {
-		code: 'en',
-		isFetching: false,
-	},
-	action,
-) => {
+const initialState = {
+	code: 'en',
+	isFetching: false,
+	languages: [],
+};
+
+export const languageReducer = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.CHANGE_LANGUAGE: {
 			return {
