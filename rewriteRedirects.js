@@ -109,6 +109,11 @@ const internalRewrites = [
 		source: '/post-covid19-travelling-to-:country/',
 		destination: '/post-covid-attraction-tracker/:country',
 	},
+	// Tours Pages
+	{
+		source: '/tours/:city',
+		destination: '/en/tours/:city?isRWFallbackLang=true',
+	},
 ];
 
 // Add in server.js too

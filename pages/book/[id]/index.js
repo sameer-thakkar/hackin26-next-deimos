@@ -1,6 +1,5 @@
 import React from 'react';
 import { strings } from 'Constants/strings';
-import cookie from 'nookies';
 import { useDispatch, useSelector } from 'react-redux';
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
@@ -76,7 +75,6 @@ import {
 	getValidBroadwayPax,
 	getValidPax,
 	getValidTourPax,
-	hasAvailabilityForTourUnderTime,
 	hasValidDate,
 	hasValidPax,
 	hasValidTime,
@@ -226,7 +224,6 @@ const BookingFlow = props => {
 BookingFlow.getInitialProps = async ctx => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
-	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isServer = !!req;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	if (!isNumericProductId(id)) {
