@@ -27,7 +27,7 @@
 		"@headout/fresh-aer": "0.4.2",
 		"@next/bundle-analyzer": "^12.1.0",
 		"@sentry/integrations": "^6.19.2",
-		"@sentry/nextjs": "^7.17.2",
+		"@sentry/nextjs": "7.14.2",
 		"@zeit/next-css": "^1.0.1",
 		"algoliasearch": "^4.13.0",
 		"babel-plugin-extensible-destructuring": "^4.2.0",
