@@ -174,7 +174,7 @@ interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
 	customIcon?: React.ReactNode;
-	clickEvent?: ({ accordionState: boolean }) => void;
+	clickEvent?: (x: { accordionState: boolean }) => void;
 	isAccordionPanelOpen?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
 	clickableRegion?: ClickableRegionTypes;
