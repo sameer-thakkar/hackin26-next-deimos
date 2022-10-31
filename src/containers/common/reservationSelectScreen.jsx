@@ -129,7 +129,7 @@ const PageWrapper = styled.div`
 	${({ isDesktop }) =>
 		isDesktop
 			? `
-			margin: 40px auto 0;
+			margin: 40px auto;
 			@media screen and (max-width: 1248px) {
 				padding: 0 2.4rem;
 			}`
