@@ -55,6 +55,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 import CustomTourFields from 'Components/common/customTourFields';
 import cloneDeep from 'lodash.clonedeep';
 
+/*
+found this chromium issue about not respecting autocomplete="off"
+https://bugs.chromium.org/p/chromium/issues/detail?id=587466
+
+hence putting arbitrary value in autoComplete attr of each input field, so chrome will not have any suggestions to show for that value.
+*/
+const RANDOM_STR = 'disable-autocomplete';
+
 const GuestTitle = styled.div`
 	margin-top: 4rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
@@ -514,6 +522,7 @@ class CustomFields extends React.Component {
 							defaultValue={value}
 							id={'full-name'}
 							data-clarity-mask='True'
+							autoComplete={RANDOM_STR}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -660,6 +669,7 @@ class CustomFields extends React.Component {
 						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 						handleBlur={blurHandler}
 						id={customID}
+						autoComplete={RANDOM_STR}
 					/>
 				</FormElement>
 			</ContainerItem>
@@ -772,6 +782,7 @@ class CustomFields extends React.Component {
 							tailwind={
 								this.emailErrorMessage ? 'border-rhapsody' : ''
 							}
+							autoComplete={RANDOM_STR}
 							id={'primary-email'}
 							handleBlur={setEmail}
 							data-clarity-mask='True'
@@ -802,6 +813,7 @@ class CustomFields extends React.Component {
 							id={`verify-${uniqueIdForLabel}`}
 							handleBlur={verifyEmail}
 							data-clarity-mask='True'
+							autoComplete={RANDOM_STR}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -923,7 +935,7 @@ class CustomFields extends React.Component {
 
 		return (
 			<div>
-				<form>
+				<form autoComplete={'off'}>
 					<div className='user-details-wrapper'>
 						{primaryCustomerFieldsForm}
 					</div>
