@@ -48,7 +48,8 @@ const SingleTourDateSection = ({
 }) => {
 	const { inventoryMapByTourDate } = pricing;
 	const dateMap = inventoryMapByTourDate?.[tourId];
-	const date = dateMap?.length === 1 ? Object.keys(dateMap)?.[0] : null;
+	const date =
+		Object.keys(dateMap)?.length === 1 ? Object.keys(dateMap)?.[0] : null;
 	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
 	const time = isSingleTime && dateMap?.[date]?.[0]?.startTime;
 
