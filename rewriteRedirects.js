@@ -39,74 +39,77 @@ const internalRewrites = [
 	// Weird bug with nextJS. asPath with nested url is not accurate.
 	// This is causing infinite redirection. Accurate query lang is not present in ctx object :/.
 	{
-		source: '/:lang/:slug/(.*)e-:id(\\d+)/',
+		source: '/:lang/:slug/(.*)e-:id(\\d+)',
 		destination: '/:lang/tour/:id',
 	},
 	{
-		source: '/:lang/bilink-generator/',
+		source: '/:lang/bilink-generator',
 		destination: '/bilink-generator',
 	},
 	{
-		source: '/:slug/(.*)e-:id(\\d+)/',
+		source: '/:slug/(.*)e-:id(\\d+)',
 		destination: '/en/tour/:id?isRWFallbackLang=true',
 	},
 	// https://github.com/vercel/next.js/issues/8757
 	// Collection Pages
 	{
-		source: '/:lang/(.*)-c-:id(\\d+)/',
+		source: '/:lang/(.*)-c-:id(\\d+)',
 		destination: '/:lang/collection/:id',
 	},
 	{
-		source: '/(.*)-c-:id(\\d+)/',
+		source: '/(.*)-c-:id(\\d+)',
 		destination: '/en/collection/:id?isRWFallbackLang=true',
 	},
 	// Category Pages
 	{
-		source: '/:lang/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
+		source: '/:lang/(.*)-ca-:id(\\d+)~:cityId(\\d+)',
 		destination: '/:lang/category/:id?cityId=:cityId',
 	},
 	{
-		source: '/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
+		source: '/(.*)-ca-:id(\\d+)~:cityId(\\d+)',
 		destination: '/en/category/:id?cityId=:cityId&isRWFallbackLang=true',
 	},
 	// Sub-Category Pages
 	{
-		source: '/:lang/(.*)-sc-:id(\\d+)~:cityId(\\d+)/',
+		source: '/:lang/(.*)-sc-:id(\\d+)~:cityId(\\d+)',
 		destination: '/:lang/subcategory/:id?cityId=:cityId',
 	},
 	{
-		source: '/(.*)-sc-:id(\\d+)~:cityId(\\d+)/',
+		source: '/(.*)-sc-:id(\\d+)~:cityId(\\d+)',
 		destination: '/en/subcategory/:id?cityId=:cityId&isRWFallbackLang=true',
 	},
 	// Global Category Pages
 	{
-		source: '/:lang/(.*)-glca-:id(\\d+)/',
+		source: '/:lang/(.*)-glca-:id(\\d+)',
 		destination: '/:lang/category/:id',
 	},
 	{
-		source: '/(.*)-glca-:id(\\d+)/',
+		source: '/(.*)-glca-:id(\\d+)',
 		destination: '/en/category/:id?isRWFallbackLang=true',
 	},
 	// Global Sub-Category Pages
 	{
-		source: '/:lang/(.*)-glsc-:id(\\d+)/',
+		source: '/:lang/(.*)-glsc-:id(\\d+)',
 		destination: '/:lang/subcategory/:id',
 	},
 	{
-		source: '/(.*)-glsc-:id(\\d+)/',
+		source: '/(.*)-glsc-:id(\\d+)',
 		destination: '/en/subcategory/:id?isRWFallbackLang=true',
 	},
 	// Reviews pages
 	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
 	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
 	// Cities Pages
-	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
 	{
-		source: '/(.*)city-:city/',
+		source: '/:lang/(.*)city-:city(\\D+)',
+		destination: '/:lang/cities/:city',
+	},
+	{
+		source: '/(.*)-city-:city(\\D+)',
 		destination: '/en/cities/:city?isRWFallbackLang=true',
 	},
 	{
-		source: '/post-covid19-travelling-to-:country/',
+		source: '/post-covid19-travelling-to-:country',
 		destination: '/post-covid-attraction-tracker/:country',
 	},
 	// Tours Pages

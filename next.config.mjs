@@ -141,7 +141,7 @@ const moduleExports = withTM(
 					ignoreDuringBuilds: true,
 				},
 				experimental: {
-					esmExternals: false,
+					esmExternals: false
 				},
 				images: {
 					disableStaticImages: true,

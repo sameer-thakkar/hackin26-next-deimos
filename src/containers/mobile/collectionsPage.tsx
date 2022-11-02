@@ -248,6 +248,7 @@ const CollectionsPage = ({
 	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
+	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
 
 	useEffect(() => {
 		dispatch(changeCity({ cityCode }));
@@ -290,7 +291,7 @@ const CollectionsPage = ({
 					</ReadMoreBox>
 				</Conditional>
 			</HeadingSection>
-			<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
+			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
 					<FeedSectionHeader
 						title={strings.CTP_CFP_BESTSELLERS.title}
@@ -305,6 +306,7 @@ const CollectionsPage = ({
 						renderImageInServer
 						isMobile
 						isPinnedCard
+						priority
 					/>
 				</PinnedSection>
 			</Conditional>
@@ -373,6 +375,7 @@ const CollectionsPage = ({
 						setPageSortingParams={setPageSortingParams}
 						totalItems={totalItems}
 						isMobile
+						eagerLoadFirstImage={!hasPinnedCards}
 					/>
 				</ExploreSectionContainer>
 			</Conditional>

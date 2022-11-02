@@ -692,6 +692,7 @@ const CategoryPageElements = ({
 								setPageSortingParams={setPageSortingParams}
 								isMobile
 								isFilterPage
+								eagerLoadFirstImage
 							/>
 							<Divider />
 						</>

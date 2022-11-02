@@ -135,6 +135,7 @@ const BannerCarouselSection = ({
 				style={style}
 				pageType={pageType}
 				isMobile={isMobile}
+				priority={i === 0}
 			/>
 		));
 	};

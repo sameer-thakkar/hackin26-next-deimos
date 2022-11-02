@@ -322,7 +322,10 @@ const CollectionsPage = ({
 							headingType={'h2'}
 							newDesignSystem
 						/>
-						<PinnedCard id={pinnedCardsId[0]} />
+						<PinnedCard
+							id={pinnedCardsId[0]}
+							eagerLoadImage={!subtext}
+						/>
 					</SectionContainer>
 				</Conditional>
 				<SectionContainer

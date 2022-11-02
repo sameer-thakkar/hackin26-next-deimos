@@ -325,6 +325,7 @@ class ProductCardComponentElements extends React.Component {
 		const {
 			city,
 			productCard,
+			priority = false,
 			paramLang,
 			className = '',
 			amp,
@@ -476,6 +477,7 @@ class ProductCardComponentElements extends React.Component {
 							width={336}
 							height={210}
 							layout={'responsive'}
+							priority={priority}
 						/>
 					</ProductImage>
 					<ProductContent

@@ -261,18 +261,30 @@ class AppElements extends App {
 		this.setState({ pageLoaded: true });
 	};
 
+	onWindowLoadCallback = () => {
+		loadCSSAsynchronously(
+			PlatformUtils.isDesktop()
+				? '/static/css/desktopStyles.css'
+				: '/static/css/mobileStyles.css',
+			document.getElementById('critical-style'),
+		);
+		initCriticalPath(this.props, true);
+	};
+
 	loadCriticalCSS() {
-		if (this.props.isCriticalEnabled && this.props.isCritical) {
-			window.addEventListener('load', () => {
-				loadCSSAsynchronously(
-					PlatformUtils.isDesktop()
-						? '/static/css/desktopStyles.css'
-						: '/static/css/mobileStyles.css',
-					document.getElementById('critical-style'),
-				);
-				initCriticalPath(this.props, true);
-			});
+		const { isCriticalEnabled, isCritical } = this.props;
+
+		if (!isCritical || !isCriticalEnabled) {
+			return;
 		}
+
+		if (document.readyState === 'complete') {
+			this.onWindowLoadCallback();
+
+			return;
+		}
+
+		window.addEventListener('load', this.onWindowLoadCallback);
 	}
 
 	componentDidMount() {

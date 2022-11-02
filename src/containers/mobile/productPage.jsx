@@ -357,22 +357,6 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	routeToBookingFlow = () => {
-		const {
-			product: { id },
-			router: {
-				query: { lang },
-			},
-		} = this.props;
-		if (typeof window !== 'undefined') {
-			const { protocol, hostname } = window.location;
-			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-				id,
-				lang,
-			})}`;
-		}
-	};
-
 	handleNextStepModalClick = val => {
 		this.setState({
 			openNextStepModal: val,

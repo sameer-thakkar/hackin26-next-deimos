@@ -149,6 +149,7 @@ const PinnedCardComponent = (props: Props) => {
 		productURL,
 		listingAvailability,
 		cancellationPolicy,
+		eagerLoadImage = false,
 	} = productCardInfo;
 
 	const handleClick = e => {
@@ -219,7 +220,7 @@ const PinnedCardComponent = (props: Props) => {
 					src={imageUrl}
 					width={384}
 					height={240}
-					priority
+					priority={eagerLoadImage}
 				/>
 			</ProductImage>
 			<ProductContentSection>

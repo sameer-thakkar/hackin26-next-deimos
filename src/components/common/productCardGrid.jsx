@@ -40,6 +40,7 @@ const ProductCardGrid = props => {
 		isCollectionGrid,
 		totalItems,
 		isFilterPage,
+		eagerLoadFirstImage = false,
 	} = props;
 	const [stateProductIds, setStateProductIds] =
 		React.useState(inputProductIds);
@@ -59,6 +60,7 @@ const ProductCardGrid = props => {
 				<ProductCard
 					key={productId}
 					cardIndex={i}
+					priority={eagerLoadFirstImage && i === 0}
 					{...props}
 					fullWidthCards={isMobile}
 					renderImageInServer={false}
