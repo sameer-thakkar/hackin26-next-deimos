@@ -29,6 +29,7 @@ import {
 } from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { fetchCalendarInventories } from 'Thunks/calendar';
+import embedStructuredData from 'Components/common/embedStructuredData';
 
 class ReviewsPageElements extends React.Component {
 	static propTypes = {
@@ -115,11 +116,10 @@ const mapDispatchToProps = dispatch => ({
 // To be called from client end
 ReviewsPageElements.getMetaScript = ({ product, reviews, isServer }) => {
 	const schemaMetaData = getSiteMapMetaData(product, reviews);
-	return embedScript({
+	return embedStructuredData({
 		id: 'reviewsPageSchemaScript',
 		type: 'application/ld+json',
 		scriptAsString: JSON.stringify(schemaMetaData),
-		isServer,
 	});
 };
 
