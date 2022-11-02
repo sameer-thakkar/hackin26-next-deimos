@@ -2,7 +2,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
-	DAY_DATE_MONTH_FORMAT,
+	DAY_MONTH_DATE_YEAR_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
 	FIELD_LEVEL,
@@ -194,7 +194,7 @@ export const getSlotDescription = (
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoMomentDate(selectedDate, selectedTime);
 
-	const date = formatUsingMoment(dateTime, DAY_DATE_MONTH_FORMAT);
+	const date = formatUsingMoment(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
 	const time = formatUsingMoment(dateTime, 'LT');
 	const timezoneSuffix = isDigitalExperienceProduct
 		? getLocalTimezoneSuffix()

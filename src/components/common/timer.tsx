@@ -32,10 +32,10 @@ const TimerWrapper = styled.div<CommonStyleProps>`
 		!isDesktop &&
 		!isModal &&
 		getRemValuesForStyling({ 'margin-bottom': 16 }, isDesktop)}
-	${({ isModal }) =>
-		isModal
+	${({ isDesktop, isModal }) =>
+		isModal && isDesktop
 			? `justify-content:space-between;`
-			: `justify-content:center;align-items:center;`}
+			: `justify-content:center; align-items:center; gap: 0.4rem`}
 `;
 
 const TextWrapper = styled.div<CommonStyleProps>`
@@ -44,8 +44,8 @@ const TextWrapper = styled.div<CommonStyleProps>`
 		let style = '';
 		style += getRemValuesForStyling(
 			{
-				'padding-top': isModal ? 8 : 10,
-				'padding-bottom': isModal ? 8 : 10,
+				'padding-top': isModal ? (isModal && isDesktop ? 8 : 9) : 10,
+				'padding-bottom': isModal ? (isModal && isDesktop ? 8 : 9) : 10,
 			},
 			isDesktop,
 		);
@@ -53,7 +53,7 @@ const TextWrapper = styled.div<CommonStyleProps>`
 			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR);
 		return style;
-	}}
+	}};
 `;
 
 const TimeWrapper = styled.div<CommonStyleProps>`
@@ -61,13 +61,12 @@ const TimeWrapper = styled.div<CommonStyleProps>`
 	${({ isDesktop, isModal }) =>
 		getRemValuesForStyling(
 			{
-				'padding-top': isModal ? 6 : 8,
-				'padding-bottom': isModal ? 6 : 8,
+				'padding-top': isModal ? (isModal && isDesktop ? 6 : 7) : 8,
+				'padding-bottom': isModal ? (isModal && isDesktop ? 6 : 7) : 8,
 			},
 			isDesktop,
 		)}
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-	${({ isModal }) => (isModal ? `` : `margin-left:4px;`)}
 `;
 
 interface Interval {

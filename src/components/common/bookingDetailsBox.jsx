@@ -29,6 +29,9 @@ import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
+/* Constants */
+import { TICKET, TICKETS } from 'Constants/constants';
+
 /* Components */
 import Conditional from 'Components/common/conditional';
 import { getListingPriceFromPriceProfile } from '../../utils/pricingUtils';
@@ -94,7 +97,7 @@ const IconTextWrapper = styled.span`
 	svg {
 		margin-right: 8px;
 	}
-	span {
+	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 	}
 `;
@@ -113,6 +116,68 @@ const BookingBoxDisclaimer = styled.div`
 		)}
 	background-color: ${colors.GREY.F8};
 	border-radius: 1.2rem;
+`;
+
+const SeatDetailsContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 1.2rem;
+	position: relative;
+`;
+
+const TicketTearPoint = styled.div`
+	display: flex;
+	align-items: center;
+	position: absolute;
+	width: 100%;
+	top: 6.2rem;
+`;
+
+const Ellipse = styled.div`
+	width: 1.6rem;
+	height: 1.6rem;
+	border-radius: 50%;
+	background: white;
+	position: absolute;
+	left: ${({ $left }) => $left};
+`;
+
+const DashedBorder = styled.div`
+	border-bottom: 1px dashed ${colors.GREY.E2};
+	width: 100%;
+`;
+
+const SeatBoxWrapper = styled.div`
+	width: ${({ isDesktop }) => (isDesktop ? '35.2rem' : '32.7rem')};
+	background-color: ${colors.GREY.F8};
+	border-radius: 0.8rem;
+	padding: 1.2rem;
+
+	.seatbox-disclaimer {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		color: ${colors.GREY_DS.G4a};
+	}
+
+	.seatbox-section-title {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		color: ${colors.GREY_DS.G4};
+		padding-bottom: ${({ paddingBottom }) => paddingBottom};
+	}
+
+	.seat-number {
+		${({ isDesktop }) =>
+			isDesktop
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		padding: 0.4rem 0;
+	}
+
+	.seat-variant {
+		${({ isDesktop }) =>
+			isDesktop
+				? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)
+				: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
 `;
 
 const DisclaimerBoxDetail = styled.div`
@@ -160,13 +225,8 @@ const EditLink = styled.span`
 const PayableWrapper = styled.div`
 	border-top: 1px solid ${colors.GREY.E2};
 	display: flex;
-	${({ isDesktop }) =>
-		getRemValuesForStyling({ 'padding-top': 24 }, isDesktop)}
-	${({ isDesktop, $displayBorder }) =>
-		getRemValuesForStyling(
-			{ 'margin-bottom': isDesktop ? ($displayBorder ? 32 : 61) : 40 },
-			isDesktop,
-		)};
+	padding-top: ${({ isDesktop }) => (isDesktop ? '2.4rem' : '1.6rem')};
+	padding-bottom: ${({ isDesktop }) => (isDesktop ? '3.6rem' : '1.2rem')};
 	justify-content: space-between;
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -177,12 +237,12 @@ const BookingDetailsBoxComponent = ({
 	product,
 	booking,
 	pricing,
-	currencies,
 	ctaSection = null,
 	disclaimerText = null,
 	disclaimerHeading = null,
 	disclaimerTick = null,
 	displayBorder = false,
+	seatNumbers = null,
 	customDisclaimerHeadingFontStyling = null,
 	addPadding = false,
 	editClickHandler = [],
@@ -211,27 +271,25 @@ const BookingDetailsBoxComponent = ({
 		);
 		return `${currency.localSymbol}${(numPax * price).toFixed(2)}`;
 	};
-	const getVariantName = () =>
+	const getSeatVariantName = () =>
 		product.variants.filter(variant => variant.id === selectedVariantId)[0]
 			?.name;
+
+	const seatNumbersArr = seatNumbers?.trim().split(', ');
+	const isSingleTicket = seatNumbersArr?.length === 1;
+
 	return (
 		<BookingBox
 			$displayBorder={displayBorder}
 			$addPadding={addPadding}
 			isDesktop={isDesktop}
 		>
-			<BookingBoxHeading
-				customDisclaimerHeadingFontStyling={
-					customDisclaimerHeadingFontStyling
-				}
-			>
-				{productName}
-			</BookingBoxHeading>
+			<BookingBoxHeading>{productName}</BookingBoxHeading>
 			<BookingBoxDetails isDesktop={isDesktop}>
 				<BoxDetail isDesktop={isDesktop} className='block'>
 					<IconTextWrapper>
 						<CalendarIcon />
-						<span className='block'>
+						<p className='block'>
 							{selectedDate
 								? getSlotDescription(
 										booking,
@@ -241,7 +299,7 @@ const BookingDetailsBoxComponent = ({
 										false,
 								  )
 								: '-'}
-						</span>
+						</p>
 					</IconTextWrapper>
 					<Conditional
 						if={selectedDate && editClickHandler.length >= 1}
@@ -257,11 +315,11 @@ const BookingDetailsBoxComponent = ({
 				<BoxDetail isDesktop={isDesktop} className='block'>
 					<IconTextWrapper>
 						<ClockIcon />
-						<span className='block'>
+						<p className='block'>
 							{selectedTime
 								? getHumanReadableTime(selectedTime)
 								: '-'}
-						</span>
+						</p>
 					</IconTextWrapper>
 					<Conditional
 						if={selectedTime && editClickHandler.length >= 2}
@@ -277,14 +335,15 @@ const BookingDetailsBoxComponent = ({
 				<BoxDetail isDesktop={isDesktop} className='block'>
 					<IconTextWrapper>
 						<UserIcon />
-						<span className='block'>
+						<p className='block'>
 							{(!!selectionMap &&
 								Object.values(selectionMap)?.some(
 									paxNum => Number(paxNum) > 0,
 								) &&
-								numPax) ||
+								`${numPax} 
+								${numPax === 1 ? TICKET : TICKETS}`) ||
 								'-'}
-						</span>
+						</p>
 					</IconTextWrapper>
 					<Conditional
 						if={
@@ -304,29 +363,67 @@ const BookingDetailsBoxComponent = ({
 						</EditLink>
 					</Conditional>
 				</BoxDetail>
-				<BoxDetail
-					isDesktop={isDesktop}
-					isLast
-					$displayBorder={displayBorder}
-					className='block'
-				>
-					<IconTextWrapper>
-						<ChairIcon />
-						<span className='block'>
-							{selectedTourId ? getVariantName() : '-'}
-						</span>
-					</IconTextWrapper>
-					<Conditional
-						if={selectedTourId && editClickHandler.length >= 4}
+
+				<Conditional if={!seatNumbers}>
+					<BoxDetail
+						isDesktop={isDesktop}
+						isLast
+						$displayBorder={displayBorder}
+						className='block'
 					>
-						<EditLink
-							className='block'
-							onClick={editClickHandler[3]}
+						<IconTextWrapper>
+							<ChairIcon />
+							<span className='block'>
+								{selectedTourId ? getSeatVariantName() : '-'}
+							</span>
+						</IconTextWrapper>
+						<Conditional
+							if={selectedTourId && editClickHandler.length >= 4}
 						>
-							{strings.CMN_EDIT}
-						</EditLink>
-					</Conditional>
-				</BoxDetail>
+							<EditLink
+								className='block'
+								onClick={editClickHandler[3]}
+							>
+								{strings.CMN_EDIT}
+							</EditLink>
+						</Conditional>
+					</BoxDetail>
+				</Conditional>
+
+				<Conditional if={seatNumbers}>
+					<SeatDetailsContainer>
+						<SeatBoxWrapper
+							paddingBottom={'0.2rem'}
+							isDesktop={isDesktop}
+						>
+							<p className='seatbox-section-title'>Section</p>
+							<p className='seat-variant'>
+								{getSeatVariantName()}
+							</p>
+						</SeatBoxWrapper>
+
+						<TicketTearPoint>
+							<Ellipse $left={'-0.8rem'}></Ellipse>
+							<DashedBorder></DashedBorder>
+							<Ellipse
+								$left={isDesktop ? '34.4rem' : '31.9rem'}
+							></Ellipse>
+						</TicketTearPoint>
+
+						<SeatBoxWrapper isDesktop={isDesktop}>
+							<p className='seatbox-section-title'>
+								{strings.BROADWAY_SELECT.YOUR_SEATS}
+							</p>
+							<p className='seat-number'>{seatNumbers}</p>
+							<Conditional if={!isSingleTicket}>
+								<p className='seatbox-disclaimer'>
+									Your seats are together
+								</p>
+							</Conditional>
+						</SeatBoxWrapper>
+					</SeatDetailsContainer>
+				</Conditional>
+
 				<Conditional if={disclaimerText || disclaimerHeading}>
 					<BookingBoxDisclaimer
 						isDesktop={isDesktop}

@@ -175,7 +175,7 @@ const ButtonWrapper = styled.div`
 const ModalCTASectionWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: ${({ gap }) => gap ?? '1rem'};
 	justify-content: space-between;
 	${({ isDesktop, addPadding }) =>
 		addPadding && isDesktop
@@ -195,6 +195,10 @@ const ModalCTAWrapper = styled.div`
 		width: 100%;
 		max-width: none;
 	}
+`;
+
+const ModalCTAButtonWrapper = styled.div`
+	width: 100%;
 `;
 
 const ReleaseModalWrapper = styled.div`
@@ -241,7 +245,7 @@ const LoaderTextWrapper = styled.div`
 `;
 
 const Button = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	${({ isDesktop }) =>
 		getRemValuesForStyling(
 			{
@@ -261,6 +265,7 @@ const Button = styled.button`
 	border-radius: 8px;
 	width: 100%;
 	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
+	margin-bottom: ${({ marginBottom }) => marginBottom}
 `;
 
 const BroadwaySelectPage = ({
@@ -920,9 +925,10 @@ const BroadwaySelectPage = ({
 			case 'confirmation':
 				ctaContent = (
 					<>
-						<ModalCTASectionWrapper>
-							<ModalCTAWrapper>
+						<ModalCTASectionWrapper gap='0rem'>
+							<ModalCTAButtonWrapper isDesktop={isDesktop}>
 								<Button
+									marginBottom='1.2rem'
 									onClick={() => {
 										trackEvent({
 											eventName:
@@ -939,8 +945,8 @@ const BroadwaySelectPage = ({
 											.BUTTON_PROCEED_TO_PAYMENT
 									}
 								</Button>
-							</ModalCTAWrapper>
-							<ModalCTAWrapper isDesktop={isDesktop}>
+							</ModalCTAButtonWrapper>
+							<ModalCTAButtonWrapper isDesktop={isDesktop}>
 								<Button
 									onClick={() => {
 										trackEvent({
@@ -964,20 +970,19 @@ const BroadwaySelectPage = ({
 								>
 									{strings.BROADWAY_SELECT.BUTTON_CANCEL}
 								</Button>
-							</ModalCTAWrapper>
+							</ModalCTAButtonWrapper>
 						</ModalCTASectionWrapper>
 					</>
 				);
 				modalContent = (
 					<BookingDetailsBox
 						ctaSection={isDesktop ? ctaContent : null}
-						displaySeats={true}
+						displaySeats={false}
 						displayBorder={false}
-						disclaimerHeading={`${
-							strings.BROADWAY_SELECT.YOUR_SEATS
-						} -${savedSessions?.[id][selectedVariantId].seats.map(
-							({ row, seatNumbers }) =>
-								seatNumbers.map(seatNum => ` ${row}${seatNum}`),
+						seatNumbers={`${savedSessions?.[id][
+							selectedVariantId
+						].seats.map(({ row, seatNumbers }) =>
+							seatNumbers.map(seatNum => ` ${row}${seatNum}`),
 						)}`}
 						customDisclaimerHeadingFontStyling={
 							isDesktop

@@ -39,7 +39,7 @@ const ContentWrapper = styled.div`
 `;
 const CTAWrapper = styled.div`
 	background-color: #ffffff;
-	padding: 1.6rem 1.6rem;
+	padding: 1.2rem 2.4rem 2.4rem 2.4rem;
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 `;
 const GenericDrawer = ({

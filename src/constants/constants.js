@@ -1734,6 +1734,7 @@ export const PAPERTRAIL_CONFIG = {
 };
 
 export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
+export const DAY_MONTH_DATE_YEAR_FORMAT = 'ddd, MMM D, YYYY';
 
 export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];
 
@@ -1870,6 +1871,8 @@ export const APPLE_SIGN_IN = {
 };
 
 export const TICKETS_CATEGORY = 'Tickets';
+export const TICKETS = 'Tickets';
+export const TICKET = 'Ticket';
 
 export const CLARITY_PROJECT_ID_BING = '9rreh7u7o5';
 
