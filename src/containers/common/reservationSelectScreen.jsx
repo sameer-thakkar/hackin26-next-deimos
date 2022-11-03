@@ -350,7 +350,7 @@ const BroadwaySelectPage = ({
 	if (!booking || !pricing || isPriceFetchInProgress) return <PageLoader />;
 	const getTimeSlots = () => {
 		return Object.keys(
-			selectedDate ? pricing?.inventoryMapByDateTime?.[selectedDate] : [],
+			selectedDate ? pricing.inventoryMapByDateTime[selectedDate] : [],
 		);
 	};
 	const getVariantName = () => {

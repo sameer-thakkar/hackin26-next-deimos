@@ -29,7 +29,11 @@ import {
 	getSelectedVariantId,
 	getTourOrdering,
 } from 'Utils/stateUtils';
-import { localDateToJsDate } from 'Utils/dateUtils';
+import {
+	compareTime,
+	getHumanReadableTime,
+	localDateToJsDate,
+} from 'Utils/dateUtils';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -85,6 +89,7 @@ const TourWrapper = ({
 	params,
 	pricing,
 	selectedDate,
+	selectedTime,
 	onTourClick,
 	saveTourSortingOrder,
 	tourOrdering,
@@ -96,7 +101,6 @@ const TourWrapper = ({
 	onSlotSelect,
 	onTourItemClick: parentOnTourItemClick,
 	inventoryData,
-	selectedVariantId,
 }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -171,7 +175,7 @@ const TourWrapper = ({
 	};
 
 	const getClosestDatesAvailable = id => {
-		const { sortedInventoryDates, inventoryMap } = inventoryData ?? {};
+		const { sortedInventoryDates, inventoryMap } = inventoryData;
 		let hasNextAvailableInventory = true;
 		let nextAvailableDates = [],
 			prevAvailableDates = [];
@@ -200,7 +204,7 @@ const TourWrapper = ({
 	};
 
 	const getClosestAvailableInventory = (closestAvailableDate, id) => {
-		const { inventoryMap } = pricing ?? {};
+		const { inventoryMap } = pricing;
 		return inventoryMap?.[closestAvailableDate]?.[id]?.[0];
 	};
 
@@ -232,7 +236,7 @@ const TourWrapper = ({
 	};
 
 	const getTourList = (pricing, selectedDate) => {
-		const { inventoryMap, tourMap } = pricing ?? {};
+		const { inventoryMap, tourMap } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const availableTours = [];
 		let unavailableTours = [];

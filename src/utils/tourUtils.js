@@ -54,11 +54,7 @@ export const getOpenCloseTime = (startTime, endTime, inventoryType) => {
 
 export const getVariantList = (pricing, selectedDate, selectedTime) => {
 	// Todo: Fix this. This function can be simplified now since we no longer need to sort these.
-	const {
-		inventoryMap,
-		inventoryMapByDateTime,
-		tourMap = {},
-	} = pricing ?? {};
+	const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
 	const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 	const availableVariants = [];
 	let unavailableVariants = [];

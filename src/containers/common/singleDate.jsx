@@ -53,14 +53,13 @@ const SingleTourDateSection = ({
 	changeDate,
 	changeTime,
 }) => {
-	const { inventoryMap } = inventoryData ?? {};
+	const { inventoryMap } = inventoryData;
+	const dateMap = inventoryMap;
 	const date =
-		Object.keys(inventoryMap)?.length === 1
-			? Object.keys(inventoryMap)[0]
-			: null;
-	const isSingleTime = !!date && inventoryMap?.[date]?.length === 1;
+		Object.keys(dateMap)?.length === 1 ? Object.keys(dateMap)[0] : null;
+	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
 	const time =
-		isSingleTime && Object.values(inventoryMap?.[date])?.[0]?.['startTime'];
+		isSingleTime && Object.values(dateMap?.[date])?.[0]?.['startTime'];
 
 	React.useEffect(() => {
 		if (date) changeDate({ id, date }, false);

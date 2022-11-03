@@ -301,7 +301,7 @@ export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 export const validateAllSelections = ({ booking, pricing }) => {
 	const { comboSelections, selectedDate, selectedTime, selectedTourId } =
 		booking;
-	const { inventoryMapByTourDate } = pricing ?? {};
+	const { inventoryMapByTourDate } = pricing;
 	const isCombo = Object.keys(comboSelections || {}).length;
 
 	if (isCombo) {

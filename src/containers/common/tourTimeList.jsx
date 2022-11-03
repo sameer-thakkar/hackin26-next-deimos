@@ -512,11 +512,8 @@ class TourTimeList extends React.Component {
 	getTimeSlotHTMLVerticalMode = () => {
 		const { selectedTourDate, selectedTourTime, pricing, tourId } =
 			this.props;
-		const {
-			inventoryMapByTourDate,
-			currency,
-			inventoryStructure = '',
-		} = pricing ?? {};
+		const { inventoryMapByTourDate, currency, inventoryStructure } =
+			pricing;
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const tour = getTour(pricing, tourId);
 		const invSlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];

@@ -1373,7 +1373,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const { name, reviewCount, averageRating, media = {} } = product;
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
-		const { inventoryMapByDateTime } = pricing ?? {};
+		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId, instantCheckout } =
 			booking;
 		const cancellationPolicy = getCancellationPolicyByTourId({

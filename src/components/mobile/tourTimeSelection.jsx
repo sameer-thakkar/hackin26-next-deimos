@@ -78,8 +78,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	componentDidMount() {
 		const { booking, id, pricing } = this.props;
 		const { selectedTime, language: lang, selectedDate } = booking;
-		const { inventoryStructure = '', inventoryMapByDateTime } =
-			pricing ?? {};
+		const { inventoryStructure, inventoryMapByDateTime } = pricing;
 		const isSingleTime = isSingleTimeProduct(inventoryStructure);
 
 		if (isSingleTime) {
@@ -120,7 +119,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 	sendAnalyticsEvent = () => {
 		const { id, booking, pricing } = this.props;
 		const { selectedDate, selectedTourId } = booking;
-		const { inventoryMapByDateTime } = pricing ?? {};
+		const { inventoryMapByDateTime } = pricing;
 		if (selectedDate) {
 			const allTimeSlots = Object.keys(
 				inventoryMapByDateTime?.[selectedDate],

@@ -18,6 +18,7 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
+	isSingleTimeProduct,
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
@@ -262,7 +263,7 @@ class SelectScreen extends React.Component {
 			variantId: selectedVariantId,
 			couponCode,
 		});
-		const { inventoryMapByTourDate } = pricing ?? {};
+		const { inventoryMapByTourDate } = pricing;
 		const inventoryTimeSlots =
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
@@ -314,11 +315,8 @@ class SelectScreen extends React.Component {
 		const { selectedDate, selectedTourId } = this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
-		const {
-			inventory,
-			inventoryStructure = '',
-			inventoryMapByTourDate,
-		} = pricing ?? {};
+		const { inventory, inventoryStructure, inventoryMapByTourDate } =
+			pricing;
 		const isSingleDateProduct =
 			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
 		const isSingleTour = isSingleTourProduct(inventoryStructure);

@@ -237,7 +237,7 @@ const Calendar = ({
 	};
 
 	const computeMinInventoryMap = React.useCallback(() => {
-		let { inventoryMap } = inventoryData ?? {};
+		let { inventoryMap } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		setMinInventoryMap(minInventoryMap);
 	}, [inventoryData]);

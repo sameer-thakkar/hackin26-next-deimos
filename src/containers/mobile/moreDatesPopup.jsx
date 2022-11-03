@@ -146,7 +146,7 @@ const mapStateToProps = (state, ownProps) => {
 	const pricing = getPricing(state, id);
 	const selectedDate = getSelectedDate(state, ownProps.id);
 
-	const { inventoryMap } = pricing ?? {};
+	const { inventoryMap } = pricing;
 	return {
 		pricing,
 		booking,

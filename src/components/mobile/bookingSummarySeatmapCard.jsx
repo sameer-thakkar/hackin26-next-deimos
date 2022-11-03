@@ -661,7 +661,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 		const extraChargesList = getExtraChargesList(breakup);
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
-		const { inventoryMapByDateTime } = pricing ?? {};
+		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const getToursInformation = inventoryMapByDateTime?.[selectedDate]?.[
 			selectedTime
