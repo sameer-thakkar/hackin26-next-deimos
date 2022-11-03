@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
@@ -18,7 +18,10 @@ import {
 } from 'Constants/constants';
 import { debounce } from 'Utils/gen';
 
-const Slider = dynamic(() => import('react-slick'));
+const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
+const Slider = forwardRef(function Slider(props, ref) {
+	return <SlickSlider {...props} sliderRef={ref} />;
+});
 
 const slideWidth = 120,
 	marginX = 1.2;
@@ -61,7 +64,7 @@ const FeedPageBanner = styled.div`
 	#pager {
 		padding: 0;
 		position: absolute;
-		z-index: 10;
+		z-index: 12;
 		bottom: 1.6rem;
 		right: ${({ dotsPosition }) => `calc(${dotsPosition}px + 2.8rem)`};
 

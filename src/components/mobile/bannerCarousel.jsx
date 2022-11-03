@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import dynamic from 'next/dynamic';
@@ -9,7 +9,10 @@ import Image from 'Components/common/image';
 import StaticBanner from 'Components/common/staticBanner';
 import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
 
-const Slider = dynamic(() => import('react-slick'));
+const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
+const Slider = forwardRef(function Slider(props, ref) {
+	return <SlickSlider {...props} sliderRef={ref} />;
+});
 
 const slideWidth = 34.3,
 	paddingX = 0.4;
