@@ -182,14 +182,14 @@ const TourDetailsSelection = ({
 	selectionState,
 }) => {
 	const [activeModal, changeActiveModal] = React.useState(null);
-	const { inventoryMapByTourDate } = pricing;
+	const { inventoryMapByTourDate } = pricing ?? {};
 	const { tourMinInventoryData } = useSelector(state => {
 		return {
 			tourMinInventoryData:
 				getCalendarInventories(state, id, tourId) ?? {},
 		};
 	});
-	const { sortedInventoryDates } = tourMinInventoryData;
+	const { sortedInventoryDates } = tourMinInventoryData ?? {};
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const showLoader =
 		selectionState?.selectedTourDate &&

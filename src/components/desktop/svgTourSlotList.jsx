@@ -124,7 +124,7 @@ class SvgTourSlotList extends React.Component {
 
 	getNextDatesAvailable = id => {
 		const { selectedDate, pricing } = this.props;
-		const { sortedInventoryDates, inventoryMap } = pricing;
+		const { sortedInventoryDates = [], inventoryMap } = pricing ?? {};
 		let nextDatesAvailable = [];
 		sortedInventoryDates.forEach(date => {
 			if (date >= selectedDate && inventoryMap?.[date]?.[id]) {

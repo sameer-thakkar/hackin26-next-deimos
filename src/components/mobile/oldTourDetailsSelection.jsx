@@ -125,14 +125,14 @@ const TourDetailsSelection = ({
 	paxSelectionInfo,
 }) => {
 	const activeTab = React.useRef(null);
-	const { inventoryMapByTourDate, tourMap } = pricing;
+	const { inventoryMapByTourDate, tourMap } = pricing ?? {};
 	const { tourMinInventoryData } = useSelector(state => {
 		return {
 			tourMinInventoryData:
 				getCalendarInventories(state, id, tourId) ?? {},
 		};
 	});
-	const { sortedInventoryDates } = tourMinInventoryData;
+	const { sortedInventoryDates } = tourMinInventoryData ?? {};
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,

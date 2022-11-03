@@ -109,7 +109,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -151,7 +151,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -202,7 +202,7 @@ class HorizontalDateList extends React.PureComponent {
 	onDateBlockClick = ({ selectedDateKey, defaultSelection }) => {
 		const { id, inventoryData, onDateChange, isComparisonTable } =
 			this.props;
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const invList = inventoryMap?.[selectedDateKey];
 		if (!invList) {
 			return;
@@ -261,7 +261,7 @@ class HorizontalDateList extends React.PureComponent {
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay;
 		datesToDisplay.forEach((dateStr, i) => {
-			const { inventoryMap, currency } = inventoryData;
+			const { inventoryMap, currency } = inventoryData ?? {};
 			const inventory = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],

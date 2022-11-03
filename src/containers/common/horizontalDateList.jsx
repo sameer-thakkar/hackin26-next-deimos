@@ -285,7 +285,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -309,7 +309,7 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { selectedDate, inventoryData, id, pricing } = this.props;
+		const { selectedDate, inventoryData, id } = this.props;
 		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
 
 		// Calculate dates that actually should be displayed in horizontal date list
@@ -318,7 +318,7 @@ class HorizontalDateList extends React.PureComponent {
 		// Compute is each date sold out or not to avoid computation
 		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
 		// Auto Select First date if available, but only if no date selected
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const cachedDate = readDateSelection(id);
 		const validCachedDate = validateDateSelection(
 			inventoryData,
@@ -447,7 +447,7 @@ class HorizontalDateList extends React.PureComponent {
 		} = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay;
-		const { inventoryMap, currency } = inventoryData;
+		const { inventoryMap, currency } = inventoryData ?? {};
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 
 		datesToDisplay.forEach((dateStr, i) => {

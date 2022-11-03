@@ -712,7 +712,12 @@ export const getStructuredFilters = filters => {
 };
 
 export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
-	const { inventoryMap, inventoryMapByDateTime, tourMap, currency } = pricing;
+	const {
+		inventoryMap,
+		inventoryMapByDateTime,
+		tourMap = {},
+		currency,
+	} = pricing ?? {};
 	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate && selectedTime) {
@@ -775,7 +780,7 @@ export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 };
 
 export const getStructuredTourListMobile = (selectedDate, pricing) => {
-	const { inventoryMap, tourMap, currency } = pricing;
+	const { inventoryMap, tourMap, currency } = pricing ?? {};
 	const allKeys = Object.keys(tourMap);
 	const toursList = [];
 	if (selectedDate) {

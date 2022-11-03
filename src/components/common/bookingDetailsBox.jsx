@@ -256,15 +256,15 @@ const BookingDetailsBoxComponent = ({
 		selectedTourId,
 		selectedVariantId,
 	} = booking;
-	const { inventoryMapByDateTime, currency } = pricing;
+	const { inventoryMapByDateTime, currency } = pricing ?? {};
 	const numPax = getSelectedNumberFromMap(
 		getDefaultPaxType(pricing),
 		selectionMap,
 	);
 	const getVariantPrice = () => {
-		const selectedTour = inventoryMapByDateTime[selectedDate][
+		const selectedTour = inventoryMapByDateTime?.[selectedDate]?.[
 			selectedTime
-		].find(tour => tour.tourId === selectedTourId);
+		]?.find(tour => tour.tourId === selectedTourId);
 		if (!selectedTour) return null;
 		const price = getListingPriceFromPriceProfile(
 			selectedTour.priceProfile,

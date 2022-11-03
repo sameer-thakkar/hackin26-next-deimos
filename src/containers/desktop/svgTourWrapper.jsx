@@ -212,7 +212,7 @@ class SvgTourWrapperElement extends React.Component {
 	getHoveredItemData(tourId) {
 		const { booking, pricing } = this.props;
 		const { selectedDate, selectedTime } = booking;
-		const { inventoryMapByDateTime } = pricing;
+		const { inventoryMapByDateTime } = pricing ?? {};
 		const inventoryListForParticularDateTime =
 			inventoryMapByDateTime?.[selectedDate]?.[selectedTime];
 		const index = inventoryListForParticularDateTime.findIndex(

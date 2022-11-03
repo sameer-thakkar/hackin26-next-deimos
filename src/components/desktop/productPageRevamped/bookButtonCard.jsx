@@ -198,7 +198,7 @@ class BookButtonCardElements extends React.Component {
 			isDisabled = false;
 
 		if (pricing) {
-			const { inventoryMap } = pricing;
+			const { inventoryMap } = pricing ?? {};
 			isDisabled = inventoryMap
 				? Object.keys(inventoryMap).length
 					? false

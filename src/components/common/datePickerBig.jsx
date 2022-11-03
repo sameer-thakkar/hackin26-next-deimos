@@ -209,7 +209,7 @@ export class DatePickerBig extends React.Component {
 
 	computeMinInventoryMap = () => {
 		const { inventoryData } = this.props;
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 		this.setState({ minInventoryMap });
 		this.minInventoryMap = minInventoryMap;

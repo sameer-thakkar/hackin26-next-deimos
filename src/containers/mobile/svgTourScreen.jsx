@@ -160,7 +160,7 @@ class SvgTourScreen extends React.Component {
 		const { selectedDate } = booking;
 		if (!selectedDate) return;
 
-		const { inventoryMapByDateTime } = pricing;
+		const { inventoryMapByDateTime } = pricing ?? {};
 		const availableTimeSlots =
 			Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {}) ?? [];
 

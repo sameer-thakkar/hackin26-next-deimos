@@ -89,14 +89,14 @@ const TourDetailsSelection = ({
 	booking,
 	paxSelectionInfo,
 }) => {
-	const { inventoryMapByTourDate, tourMap } = pricing;
+	const { inventoryMapByTourDate, tourMap } = pricing ?? {};
 	const { tourMinInventoryData } = useSelector(state => {
 		return {
 			tourMinInventoryData:
 				getCalendarInventories(state, id, tourId) ?? {},
 		};
 	});
-	const { sortedInventoryDates } = tourMinInventoryData;
+	const { sortedInventoryDates } = tourMinInventoryData ?? {};
 	const tour = tourMap?.[String(tourId)]?.[0];
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(

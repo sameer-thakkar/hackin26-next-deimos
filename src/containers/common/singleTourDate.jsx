@@ -46,7 +46,7 @@ const SingleTourDateSection = ({
 	changeTourDate,
 	changeTourTime,
 }) => {
-	const { inventoryMapByTourDate } = pricing;
+	const { inventoryMapByTourDate } = pricing ?? {};
 	const dateMap = inventoryMapByTourDate?.[tourId];
 	const date =
 		Object.keys(dateMap)?.length === 1 ? Object.keys(dateMap)?.[0] : null;

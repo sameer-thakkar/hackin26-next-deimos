@@ -224,7 +224,7 @@ const SelectScreen = ({
 	const pillRef = React.createRef(null);
 	const bookingFlowType = getFlowType(pricing, id);
 	const getFirstAvailableTour = () => {
-		const { inventoryMap, tourMap } = pricing;
+		const { inventoryMap, tourMap } = pricing ?? {};
 		let firstAvailableTour;
 		if (selectedDate) {
 			const inventoryByDate = inventoryMap?.[selectedDate];
@@ -340,7 +340,7 @@ const SelectScreen = ({
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
-		const { inventoryMapByTourDate } = pricing;
+		const { inventoryMapByTourDate } = pricing ?? {};
 		if (
 			selectedTourId &&
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.length >

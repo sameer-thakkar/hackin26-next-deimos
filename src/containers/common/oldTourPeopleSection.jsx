@@ -29,7 +29,7 @@ const TourPeopleSection = ({
 	product,
 	changeTourPeople,
 }) => {
-	const { inventoryMapByTourDate } = pricing;
+	const { inventoryMapByTourDate } = pricing ?? {};
 	const { currency } = product;
 	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
 	let inventory;

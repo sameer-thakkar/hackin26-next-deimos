@@ -40,7 +40,7 @@ const LoaderContainer = styled.div`
 
 const DynamicTimeListElements = props => {
 	const { booking, pricing, tour, isPriceFetchInProgress } = props;
-	const { selectedDate, selectedTime, selectedTourId } = booking;
+	const { selectedDate, selectedTourId } = booking;
 
 	const selectFirstAvailableTimeSlot = selectedTime => {
 		const { id, pricing } = props;
@@ -206,12 +206,12 @@ const mapStateToProps = (state, ownProps) => {
 	const booking = getBooking(state, id);
 	const pricing = getPricing(state, id);
 	const { selectedTourId, selectedDate } = booking;
-	const { tours, inventoryMapByDate } = pricing;
+	const { tours, inventoryMapByDate } = pricing ?? {};
 
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	let tour = tours?.[0] ?? {};
 	if (selectedDate && !selectedTourId) {
-		const selectedDateTour = inventoryMapByDate[selectedDate]?.[0];
+		const selectedDateTour = inventoryMapByDate?.[selectedDate]?.[0];
 		tour = tours.find(tour => Number(selectedDateTour?.tourId) === tour.id);
 	}
 	if (selectedTourId) {
@@ -225,7 +225,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
+const mapDispatchToProps = dispatch => ({
 	onSelectTimeSlot({ id, time, pricing, tourId, defaultSelection }) {
 		dispatch(setBookingTime({ id, time, defaultSelection }));
 		dispatch(setBookingSlot({ id, time, pricing, tourId }));

@@ -128,7 +128,7 @@ const ContentBookButton = ({
 	let isDisabled = false;
 
 	if (inventoryData) {
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		isDisabled = inventoryMap
 			? Object.keys(inventoryMap).length
 				? false

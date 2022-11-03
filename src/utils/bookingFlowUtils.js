@@ -390,7 +390,7 @@ export const getMetaDescription = ({ store, params }) => {
 
 export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
-	const { inventoryMap } = pricing;
+	const { inventoryMap } = pricing ?? {};
 	const availabilities = inventoryMap?.[selectedDate]?.[tourId];
 	if (!availabilities) return Number.MAX_SAFE_INTEGER;
 	const inventory = getInventoryWithMinPrice(availabilities);
@@ -460,7 +460,7 @@ export const getDiscountedFuturesTours = tourMap =>
 	});
 
 export const getTourList = (pricing, selectedDate) => {
-	const { inventoryMap, tourMap } = pricing;
+	const { inventoryMap, tourMap } = pricing ?? {};
 	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 	let availableKeys;
 	let unavailableKeys;
@@ -978,7 +978,7 @@ export const validateDateSelection = (inventoryData, date) =>
 	hasValidDate(inventoryData, date) ? date : null;
 
 export const hasValidTourDate = (tourMinInventoryData, date) => {
-	const { sortedInventoryDates } = tourMinInventoryData;
+	const { sortedInventoryDates } = tourMinInventoryData ?? {};
 	return sortedInventoryDates?.includes(date);
 };
 

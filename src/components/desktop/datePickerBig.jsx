@@ -215,7 +215,7 @@ const DatePickerBigElements = ({
 		});
 
 	const computeMinInventoryMap = () => {
-		const { inventoryMap } = inventoryData;
+		const { inventoryMap } = inventoryData ?? {};
 		const minInventoryMapData = new Map(Object.entries(inventoryMap));
 		setMinInventoryMap(minInventoryMapData);
 	};
