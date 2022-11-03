@@ -131,7 +131,7 @@ export const EN = {
 	PPD_DURATION: 'Duration: {0}',
 	PPD_AUDIO_GUIDE: 'Audio guide',
 	PPD_GUIDED_TOUR: 'Guided tour',
-	PPD_RETURN_TRANSFERS: 'Transfers ticluded',
+	PPD_RETURN_TRANSFERS: 'Transfers included',
 	PPD_MEALS_INCLUDED: 'Meals included',
 	PPD_VALIDITY: 'Extended validity',
 	PPD_GROUP_SIZE: 'Group size {0}',
