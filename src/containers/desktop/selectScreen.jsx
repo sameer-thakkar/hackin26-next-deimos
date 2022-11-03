@@ -665,9 +665,7 @@ const SelectScreen = ({
 				<TourSelectionBar
 					id={id}
 					selectedTourId={
-						isSingleDate || hasSingleTour
-							? firstTour?.id
-							: selectedTourId
+						hasSingleTour ? firstTour?.id : selectedTourId
 					}
 					selectedDate={selectedDate}
 					isSingleTour={hasSingleTour}
@@ -679,10 +677,8 @@ const SelectScreen = ({
 					selectedDateFormat={'ddd, MMM DD'}
 					onClick={() =>
 						onCheckoutClick(
-							isSingleDate || hasSingleTour
-								? firstTour?.id
-								: selectedTourId,
-							isSingleDate || hasSingleTour
+							hasSingleTour ? firstTour?.id : selectedTourId,
+							hasSingleTour
 								? firstTour?.variantId
 								: selectedVariantId,
 							selectedTime,
