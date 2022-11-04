@@ -31,6 +31,7 @@ import {
 	getMetaDescription,
 	getMetaTags,
 	getTitle,
+	getMetaTagString,
 } from 'Utils/citiesFeedPage';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
@@ -201,6 +202,7 @@ CityPage.getInitialProps = async ({
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
 			metaDescription: getMetaDescription({ store, lang }),
+			metaTagString: getMetaTagString({ store, lang }),
 			metaTags: getMetaTags({ store }),
 			currentUrl,
 			isNoIndex: !discoverableCityCodes.includes(currentCityCode),
