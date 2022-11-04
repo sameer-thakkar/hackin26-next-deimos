@@ -9,20 +9,15 @@ import {
 	getApplePaySupportType,
 	getGooglePaySupportType,
 } from 'Utils/paymentUtils';
-import { CUSTOM_HEADER } from 'Constants/constants';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { CUSTOM_HEADER, PAYPAL_FRAUD_PRONE_IDS } from 'Constants/constants';
 
 export const fetchPaymentGateway =
-	({ tourCountry, lang = 'en', cardBin, cookies, id }) =>
+	({ tourCountry, userCountryCode, lang = 'en', cardBin, cookies, id }) =>
 	async (dispatch, getState) => {
-		const enableGooglePay =
-			getABTestingVariant(EXPERIMENT_NAMES.GOOGLE_PAY, cookies) ===
-				VARIANTS.ENABLE_GOOGLE_PAY ||
-			cookies['show-gpay-ck'] === 'true';
+		const enableGooglePay = userCountryCode !== 'IN'; // Disable Gpay for Indian Users
 
 		// Blocking these TGIDs because they are prone to frauds
-		const enablePayPal = !['10209', '10338', '3394'].includes(id);
+		const enablePayPal = !PAYPAL_FRAUD_PRONE_IDS.includes(id);
 
 		const state = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v2/payment-gateway/`;

@@ -1952,3 +1952,5 @@ export const REM_VALUES = {
 
 export const ENTITY_ICONS_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/categories';
+
+export const PAYPAL_FRAUD_PRONE_IDS = ['10209', '10338', '3394'];
