@@ -70,7 +70,7 @@ import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
 const AccordionHeading = styled.div`
 	${({ isDesktop, isFirst }) => {
 		const paddingTop = getRemValueForAllScreenSizes(32, isDesktop),
-			paddingBottom = getRemValueForAllScreenSizes(24, isDesktop);
+			paddingBottom = getRemValueForAllScreenSizes(20, isDesktop);
 		if (typeof paddingTop === 'number') {
 			return `padding:${
 				isFirst ? 0 : paddingTop

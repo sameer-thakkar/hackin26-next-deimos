@@ -40,8 +40,8 @@ const CalendarWrapper = styled.div`
 
 	${({ isDesktop }) =>
 		isDesktop
-			? 'display: inline-block;'
-			: 'width:calc(100% - 16px);margin:0 auto;display:block;'}
+			? 'display: inline-block;width: 50.8rem;'
+			: 'width:calc(100% - 13px);margin:0 auto;display:block;'}
 `;
 const CalendarContainer = styled.div`
 	display: flex;
@@ -67,22 +67,19 @@ const TopBar = styled.div`
 	display: flex;
 	flex-direction: column;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
-	padding-top: 1.6rem;
+	padding-top: ${({ isDesktop }) => (isDesktop ? `1.6rem` : `2.473rem`)};
 	${({ isDesktop }) =>
 		!isDesktop && `background-color: ${colors.GREY_DS.G8};`}
 	.day-list-container-dual-month {
 		margin: ${({ isDesktop }) =>
-			isDesktop
-				? `1.2rem 2rem 1.2rem 4.4rem`
-				: `1.2rem
-			0 1.2rem 0`};
+			isDesktop ? `1.2rem 4.4rem` : `1.649rem 1.2rem 1.244rem`};
 
 		.day-list {
 			display: flex;
 
 			.day-wrapper span {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-				width: 6rem;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+				width: ${({ isDesktop }) => (isDesktop ? `6rem` : `4.8rem`)};
 				display: inline-flex;
 				justify-content: center;
 				color: ${colors.GREY_DS.G4};
@@ -99,6 +96,7 @@ const MonthWrapper = styled.div`
 	.calendar-body-wrapper {
 		display: flex;
 		height: 100%;
+		margin-top: ${({ isDesktop }) => (isDesktop ? `2.4rem` : `0.8rem`)};
 	}
 `;
 
@@ -124,7 +122,10 @@ const MonthTitle = styled.div`
 	position: relative;
 
 	.monthName {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${({ isDesktop }) =>
+			isDesktop
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G2};
 		text-transform: capitalize;
 		margin: 0 4rem 0 3.6rem;
@@ -138,7 +139,6 @@ const MonthTitle = styled.div`
 	.chevron-icon {
 		position: absolute;
 		cursor: pointer;
-		top: 0.8rem;
 
 		&.scroll-left {
 			left: 1.6rem;
@@ -146,7 +146,7 @@ const MonthTitle = styled.div`
 		}
 
 		&.scroll-right {
-			right: 1.6rem;
+			right: ${({ isDesktop }) => (isDesktop ? `1.6rem` : `2.683rem`)};
 		}
 	}
 `;
@@ -175,9 +175,6 @@ const ArrowButton = styled.div`
 	color: ${colors.GREY['88']};
 `;
 
-const DayWrapper = styled.div`
-	width: ${({ isDesktop }) => (isDesktop ? '' : '5rem')} !important;
-`;
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 const RegularCalendarForBroadway = ({
@@ -219,13 +216,9 @@ const RegularCalendarForBroadway = ({
 	const getDaysDiv = () => {
 		const dayInitials = moment.weekdaysShort();
 		const divArray = dayInitials.map((day, index) => (
-			<DayWrapper
-				className='day-wrapper'
-				key={index}
-				isDesktop={isDesktop}
-			>
+			<div className='day-wrapper' key={index} isDesktop={isDesktop}>
 				<LSpan>{day}</LSpan>
-			</DayWrapper>
+			</div>
 		));
 		return (
 			<div className='day-list-container-dual-month'>

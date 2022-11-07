@@ -49,6 +49,7 @@ export const DateBigWrapper = styled.div`
 
 	.date-label {
 		margin-top: 1.3rem;
+		margin-bottom: 0.2rem;
 	}
 
 	.date-label span {
@@ -146,7 +147,7 @@ export const DateBigWrapper = styled.div`
 
 const PriceWrapper = styled.div`
 	width: 100%;
-
+	margin-bottom: 1.3rem;
 	.sold-out {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 		color: ${colors.GREY_DS.G4a};
@@ -181,6 +182,7 @@ const Price = styled.div`
 			color: ${colors.GREEN_3};
 			background: ${colors.SOOTHING_GREEN};
 			border-radius: 0.2rem;
+			padding: 0.1rem;
 		}
 	}
 
