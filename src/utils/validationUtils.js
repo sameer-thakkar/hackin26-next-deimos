@@ -59,9 +59,17 @@ export const checkFullName = fullName => {
 };
 
 export const checkEmail = email => {
-	const regex =
-		/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-	return email && regex.test(email) && !email.endsWith('.con');
+	const structureRegex =
+		/^\w+([~!$%^&*_=+\}\{'?\.-]*\w+)*@\w+([\.-]?\w+)*(\.\w+)+$/;
+	const zendeskValidityRegex =
+		// eslint-disable-next-line no-misleading-character-class
+		/^[^\s\¡\¢\£\¤\¥\¦\§\¨\©\ª\«\¬\\®\¯\°\±\²\³\´\µ\¶\·\¸\¹\º\»\¼\½\¾\¿\À\Á\Â\Ã\Ä\Å\Æ\Ç\È\É\Ë\Ì\Í\Î\Ï\Ð\Ñ\Ò\Ó\Ô\Õ\Ö\×\Ø\Ù\Ú\Û\Ü\Ý\Þ\ß\à\á\â\ã\ä\å\æ\ç\è\é\ê\ë\ì\í\î\ï\ð\ñ\ò\ó\ô\õ\ö\÷\ø\ù\ú\û\ü\ý\þ\ÿ\ƒ\Α\Β\Γ\Δ\Ε\Ζ\Η\Θ\Ι\Κ\Λ\Μ\Ν\Ξ\Ο\Π\Ρ\Σ\Τ\Υ\Φ\Χ\Ψ\Ω\α\β\γ\δ\ε\ζ\η\θ\ι\κ\λ\μ\ν\ξ\ο\π\ρ\ς\σ\τ\υ\φ\χ\ψ\ω\ϑ\ϒ\ϖ\•\…\′\″\‾\⁄\℘\ℑ\ℜ\™\ℵ\←\↑\→\↓\↔\↵\⇐\⇑\⇒\⇓\⇔\∀\∂\∃\∅\∇\∈\∉\∋\∏\∑\−\∗\√\∝\∞\∠\∧\∨\∩\∪\∫\∴\∼\≅\≈\≠\≡\≤\≥\⊂\⊃\⊄\⊆\⊇\⊕\⊗\⊥\⋅\⌈\⌉\⌊\⌋\⟨\⟩\◊\♠\♣\♥\♦\"\&\<\>\Œ\œ\Š\š\Ÿ\ˆ\˜\‌\‍\‎\‏\–\—\“\”\„\†\‡\‰\‹\›\€]+$/;
+	const isValidEmail =
+		email &&
+		zendeskValidityRegex.test(email) &&
+		structureRegex.test(email) &&
+		!email.endsWith('.con');
+	return isValidEmail;
 };
 
 export const checkPhone = phone => {
