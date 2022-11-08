@@ -1003,8 +1003,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 							? strings.CP_PERSON_TYPES[paxType]?.plural
 							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
 						displayName;
-					const price =
-						priceBreakupByPaxType?.[paxType]?.listingPrice;
+					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
 					if (!price || !name) return null;
 					const paxSelectionText = `${paxNum} ${name}`;
 					const priceText = formatPrice(price, currency);

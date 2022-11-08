@@ -9,7 +9,13 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+import {
+	Container,
+	ContainerItem,
+	getFontDetailsByLabel,
+	TextBlock as Text,
+} from '@headout/aer';
+import Conditional from 'Components/common/conditional';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourPersonSelectionWrapper = styled.div`
@@ -351,6 +357,26 @@ const CorePersonSelection = styled.div`
 	}
 `;
 
+const PriceWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: end;
+
+	.scratch-price {
+		color: ${colors.GREY_DS.G4};
+		margin-top: 0.4rem;
+		text-decoration: line-through;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
+
+	.original-price {
+		color: ${({ selectionCount }) =>
+			selectionCount ? colors.GREY_DS.G2 : colors.GREY_DS.G4a};
+		${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)};
+	}
+`;
+
 class TourPersonSelection extends React.Component {
 	static propTypes = {
 		tourGroupId: PropTypes.number.isRequired,
@@ -386,7 +412,9 @@ class TourPersonSelection extends React.Component {
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 		const tour = getTour(pricing, tourId);
 
-		const { type, listingPrice } = profile;
+		const { type, listingPrice, retailPrice } = profile;
+		const hasDiscount = retailPrice > listingPrice;
+
 		const { displayName, ageFrom, ageTo, description } =
 			paxValidation?.[type] || {};
 
@@ -409,6 +437,9 @@ class TourPersonSelection extends React.Component {
 
 		const showPrice =
 			listingPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
+		const orignalPrice =
+			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
+
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (
@@ -429,21 +460,20 @@ class TourPersonSelection extends React.Component {
 					step={isBroadwayShow ? 2 : 1}
 				/>
 				<div className='profile-price'>
-					<p className='list-price'>
-						<Text
-							typeSetLabel={TYPE_LABELS.TABLE_LARGE_HEAVY}
-							className='block'
-							color={
-								selectionCount
-									? colors.GREY_DS.G2
-									: colors.GREY_DS.G4a
-							}
-						>
-							{' '}
-							{formatPrice(showPrice, currency)}{' '}
-							{isOverlay ? 'each' : ''}
-						</Text>
-					</p>
+					<PriceWrapper selectionCount={selectionCount}>
+						<p className='list-price'>
+							<span className='original-price'>
+								{' '}
+								{formatPrice(showPrice, currency)}{' '}
+								{isOverlay ? strings.EACH : ''}
+							</span>
+						</p>
+						<Conditional if={hasDiscount}>
+							<span className='scratch-price'>
+								{formatPrice(orignalPrice, currency)}
+							</span>
+						</Conditional>
+					</PriceWrapper>
 				</div>
 			</div>
 		);

@@ -1271,8 +1271,7 @@ class BookingCardCheckout extends React.Component {
 							? strings.CP_PERSON_TYPES[paxType]?.plural
 							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
 						displayName;
-					const price =
-						priceBreakupByPaxType?.[paxType]?.listingPrice;
+					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
 					if (!price) return null;
 					const paxSelectionText = `${paxNum} ${name}`;
 					const priceText = formatPrice(price, currency);
