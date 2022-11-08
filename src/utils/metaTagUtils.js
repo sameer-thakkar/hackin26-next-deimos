@@ -1,5 +1,10 @@
+import { RichText } from 'prismic-reactjs';
+
 /* Constants */
-import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
+import {
+	FILTER_VIEW_PAGE_TYPE,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
 import { ORGANIZATION, WEBSITE } from 'Constants/schema';
 
 /* Utils */
@@ -8,7 +13,14 @@ import {
 	getSEOLanguageLabel,
 	getApiString,
 	isHomePageUrl,
+	getHostName,
 } from 'Utils/urlUtils';
+import { getCategoryInfo, getProductCard } from 'Utils/stateUtils';
+import {
+	getBreadcrumbsForCollectionPage,
+	getBreadCrumbsForFilterViewPage,
+} from 'Utils/collectionsUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 /* Components */
 import embedStructuredData from 'Components/common/embedStructuredData';
@@ -72,10 +84,11 @@ export const getSchemaMetaData = pathname => {
 	return [website];
 };
 
-export const getListPageScriptMeta = async ({
+export const getListPageScriptMeta = ({
 	store,
 	lang = 'en',
 	listPageInfo,
+	pageType,
 }) => {
 	let state = store.getState();
 	const cities = state.productList;
@@ -93,10 +106,7 @@ export const getListPageScriptMeta = async ({
 				itemList.itemListElement.push({
 					'@type': 'ListItem',
 					position: index + 1,
-					url:
-						state.productStore.byCardId[productId].urlSlugs[
-							apiLang
-						],
+					url: getProductCard(state, productId).urlSlugs[apiLang],
 				});
 			});
 		});
@@ -108,32 +118,60 @@ export const getListPageScriptMeta = async ({
 		'@type': 'BreadcrumbList',
 	};
 	if (currentCityCode) {
+		let breadcrumbs = {};
 		const currentCity = city.citiesMap[currentCityCode];
-		breadcrumbData.itemListElement = [
-			{
-				'@type': 'ListItem',
-				position: 1,
-				item: {
-					'@id': `${getBaseUrl()}${
-						currentCity.urlSlugs[getApiString(lang)]
-					}`,
-					name: currentCity.displayName,
-					image: currentCity.imageUrl,
-				},
-			},
-		];
-		if (listPageInfo)
-			breadcrumbData.itemListElement.push({
-				'@type': 'ListItem',
-				position: 2,
-				item: {
-					'@id': `${getBaseUrl()}${
-						listPageInfo.urlSlugs[getApiString(lang)]
-					}`,
-					name: listPageInfo.displayName,
-					image: listPageInfo.heroImageUrl,
-				},
-			});
+		const {
+			id: cityId,
+			displayName: cityDisplayName,
+			urlSlugs: cityUrlSlugs,
+			cityCode,
+		} = currentCity;
+		switch (pageType) {
+			case FILTER_VIEW_PAGE_TYPE.CATEGORY:
+			case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE: {
+				const { categoryId, name, heading } = listPageInfo ?? {};
+				const {
+					displayName: categoryDisplayName,
+					urlSlugs: categoryUrlSlugs,
+					heading: categoryHeading,
+				} = categoryId ? getCategoryInfo(state, categoryId) : {};
+				breadcrumbs = getBreadCrumbsForFilterViewPage({
+					lang,
+					pageType,
+					cityDisplayName,
+					cityUrlSlugs,
+					categoryId,
+					cityId,
+					categoryUrlSlugs,
+					categoryDisplayName,
+					cityCode,
+					name,
+					categoryHeading,
+					heading,
+				});
+				break;
+			}
+			default: {
+				breadcrumbs = getBreadcrumbsForCollectionPage({
+					collection: listPageInfo,
+					city: currentCity,
+					lang,
+				});
+				break;
+			}
+		}
+		const { linkTexts = [], linkUrls = [] } = breadcrumbs ?? {};
+		breadcrumbData.itemListElement = linkTexts.map((_, index) => ({
+			'@type': 'ListItem',
+			name: linkTexts[index],
+			position: index + 1,
+			...(linkUrls[index] && {
+				item: getHostName(linkUrls[index])
+					? linkUrls[index]
+					: `${getBaseUrl()}${linkUrls[index]}`,
+			}),
+		}));
 	}
 	const jsonLDData = [itemList];
 	if (currentCityCode) jsonLDData.push(breadcrumbData);
@@ -141,5 +179,64 @@ export const getListPageScriptMeta = async ({
 		id: 'productListPageSchemaScript',
 		type: 'application/ld+json',
 		scriptAsString: JSON.stringify(jsonLDData),
+	});
+};
+
+export const getCollectionRatingsScriptMeta = ({ collection }) => {
+	const {
+		id,
+		displayName,
+		heroImageUrl,
+		cardImageUrl,
+		metaDescription,
+		ratingsInfo,
+	} = collection;
+	const { ratingsCount, averageRating } = ratingsInfo ?? {};
+	const itemList = {
+		'@context': 'https://schema.org/',
+		'@type': 'Product',
+		name: displayName,
+		image: [
+			sanitiseURLProtocol(heroImageUrl) ||
+				sanitiseURLProtocol(cardImageUrl),
+		],
+		description: metaDescription,
+		sku: String(id),
+		productID: String(id),
+		aggregateRating: {
+			'@type': 'AggregateRating',
+			ratingValue: averageRating,
+			bestRating: 5,
+			ratingCount: ratingsCount,
+		},
+	};
+	return embedStructuredData({
+		id: 'collectionRatingsSchemaScript',
+		type: 'application/ld+json',
+		scriptAsString: JSON.stringify(itemList),
+	});
+};
+
+export const getFaqSlicesScriptMeta = ({ slices }) => {
+	const faqItems = slices.reduce(
+		(acc, slice) => acc.concat(slice?.items ?? []),
+		[],
+	);
+	const itemList = {
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faqItems.map(item => ({
+			'@type': 'Question',
+			name: item?.question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: RichText.asText(item?.answer),
+			},
+		})),
+	};
+	return embedStructuredData({
+		id: 'faqSlicesMetadataScript',
+		type: 'application/ld+json',
+		scriptAsString: JSON.stringify(itemList),
 	});
 };

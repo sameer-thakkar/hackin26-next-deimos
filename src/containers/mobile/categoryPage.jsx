@@ -489,21 +489,20 @@ const CategoryPageElements = ({
 			);
 		},
 	);
-	const { breadcrumbsName, breadcrumbsUrlHref, breadcrumbsUrlAsPath } =
-		getBreadCrumbsForFilterViewPage({
-			pageType,
-			lang,
-			cityDisplayName,
-			cityUrlSlugs,
-			categoryId,
-			cityId,
-			categoryUrlSlugs,
-			categoryDisplayName,
-			cityCode,
-			name: name || nameFromEntityInfo,
-			categoryHeading,
-			heading,
-		});
+	const { linkTexts, linkUrls, linkHrefs } = getBreadCrumbsForFilterViewPage({
+		pageType,
+		lang,
+		cityDisplayName,
+		cityUrlSlugs,
+		categoryId,
+		cityId,
+		categoryUrlSlugs,
+		categoryDisplayName,
+		cityCode,
+		name: name || nameFromEntityInfo,
+		categoryHeading,
+		heading,
+	});
 	const categoryPageWrapperClass = classNames({
 		'is-amp': isAmp,
 		'tourlist-wrapper': true,
@@ -561,9 +560,9 @@ const CategoryPageElements = ({
 				/>
 				<BreadCrumbContainer>
 					<BreadCrumb
-						linkTexts={breadcrumbsName}
-						linkUrls={breadcrumbsUrlAsPath}
-						linkHrefs={breadcrumbsUrlHref}
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
 					/>
 				</BreadCrumbContainer>
 				<CategoryNameContainer

@@ -37,6 +37,7 @@ import { getExtraChargesList } from './breakupUtils';
 import {
 	getApiString,
 	getBaseUrl,
+	getHostName,
 	getSEOLanguageLabel,
 	getWebPathString,
 } from './urlUtils';
@@ -239,9 +240,6 @@ export const getSiteMapMetaData = ({
 		id: sku,
 		name,
 		imageUploads,
-		summary: description,
-		collectionsFromRoot,
-		city,
 		listingPrice,
 		reviewsDetails,
 		topReviews,
@@ -295,36 +293,25 @@ export const getSiteMapMetaData = ({
 			});
 		}
 	}
+	const { linkUrls, linkTitles } = getBreadcrumbsForProductPage({
+		product,
+		city: currentCity,
+		lang,
+	});
 	const breadcrumbData = {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
-		itemListElement: [
-			{
-				'@type': 'ListItem',
-				position: 1,
-				item: {
-					'@id': `${getBaseUrl()}${
-						currentCity?.urlSlugs?.[getApiString(lang)]
-					}`,
-					name: city?.displayName,
-					image: sanitiseURLProtocol(city?.imageUrl),
-				},
-			},
-		].concat(
-			collectionsFromRoot.map((category, index) => ({
-				'@type': 'ListItem',
-				position: index + 2, // start from 2 here since cityName is at pos. 1
-				item: {
-					'@id': `${getBaseUrl()}${
-						category?.urlSlugs?.[getApiString(lang)]
-					}`,
-					name: category?.displayName,
-					image: sanitiseURLProtocol(category?.cardImageUrl),
-				},
-			})),
-		),
+		itemListElement: linkTitles.map((_, index) => ({
+			'@type': 'ListItem',
+			name: linkTitles[index],
+			position: index + 1,
+			...(linkUrls[index] && {
+				item: getHostName(linkUrls[index])
+					? linkUrls[index]
+					: `${getBaseUrl()}${linkUrls[index]}`,
+			}),
+		})),
 	};
-	``;
 
 	const eventData =
 		slots?.slots && slots?.slots?.length

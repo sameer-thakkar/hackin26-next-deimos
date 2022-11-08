@@ -8,15 +8,17 @@ import LegacyAccordion from 'Components/common/slices/legacyAccordion';
 import RichTextBox from 'Components/common/slices/richTextBox';
 import AccordionSection from 'Components/common/slices/accordionSection';
 import FaqRow from 'Components/common/slices/faqRow';
+// Constants
+import { LFC_SLICE_TYPES } from 'Constants/constants';
 
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;
 	const { isNested, isAccordionPanelOpen = false } = props;
 	switch (slice_type) {
-		case 'rich_text':
-		case 'rich_text_only':
+		case LFC_SLICE_TYPES.RICH_TEXT:
+		case LFC_SLICE_TYPES.RICH_TEXT_ONLY:
 			return <RichTextBox items={items} {...primary} />;
-		case 'tab_wrapper':
+		case LFC_SLICE_TYPES.TAB_WRAPPER:
 			return (
 				<TabWrapper
 					slices={slices}
@@ -25,7 +27,7 @@ const getSlice = (slice, props = {}) => {
 					description={primary.description}
 				/>
 			);
-		case 'tab':
+		case LFC_SLICE_TYPES.TAB:
 			return (
 				<Tab
 					slices={slices}
@@ -34,7 +36,7 @@ const getSlice = (slice, props = {}) => {
 					sliceProps={props}
 				/>
 			);
-		case 'accordion':
+		case LFC_SLICE_TYPES.ACCORDION:
 			return (
 				<LegacyAccordion
 					accordions={items}
@@ -44,7 +46,7 @@ const getSlice = (slice, props = {}) => {
 					isTextBlock
 				/>
 			);
-		case 'accordion_row':
+		case LFC_SLICE_TYPES.ACCORDION_ROW:
 			return (
 				<AccordionSection
 					useSchema={props?.wrapInFAQSchema}
@@ -53,7 +55,7 @@ const getSlice = (slice, props = {}) => {
 					isAccordionPanelOpen={isAccordionPanelOpen}
 				/>
 			);
-		case 'faq_row':
+		case LFC_SLICE_TYPES.FAQ_ROW:
 			return <FaqRow items={items} heading={primary.heading} />;
 		default:
 			return null;

@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import {
 	BANNERS_PLATFORM,
 	DIGITAL_EXPERIENCE_CITY_CODE,
+	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE,
@@ -38,6 +39,7 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
@@ -188,6 +190,11 @@ CityPage.getInitialProps = async ({
 		lfcSuffixOverride,
 		wrapInFAQSchema,
 	} = await getPrismicSlicesForEntity({ id: `city-${cityCode}`, lang, req });
+	const faqSlices = slices?.length
+		? slices.filter(
+				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
+		  )
+		: [];
 	return {
 		params: query,
 		cityCode,
@@ -206,6 +213,11 @@ CityPage.getInitialProps = async ({
 			metaTags: getMetaTags({ store }),
 			currentUrl,
 			isNoIndex: !discoverableCityCodes.includes(currentCityCode),
+			scripts: [
+				...(faqSlices.length
+					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+					: []),
+			],
 		},
 	};
 };

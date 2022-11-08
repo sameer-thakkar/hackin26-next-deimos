@@ -32,18 +32,22 @@ const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 
+/* Assets */
+import { StarSvg } from 'Assets/svg/feedPage';
+
 /* Utilities */
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
 	mapStateToProps,
+	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
 import { getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 
 /* Redux Store */
@@ -62,7 +66,6 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -104,12 +107,12 @@ const SpaceBlock = styled.div`
 
 const HeadingSection = styled.div`
 	display: grid;
-	grid-template-areas: 'heading collection-image' 'subheading collection-image';
+	grid-template-areas: 'heading collection-image' 'ratings collection-image' 'subheading collection-image';
+	grid-template-rows: 1fr auto 1fr;
 	width: 100%;
-	max-width: 120em;
-	min-width: 100em;
+	max-width: 120rem;
+	min-width: 100rem;
 	margin: 2.4rem auto 0 auto;
-	grid-row-gap: 1.6em;
 
 	.collection-name {
 		grid-area: heading;
@@ -118,13 +121,31 @@ const HeadingSection = styled.div`
 		justify-self: start;
 		align-self: end;
 	}
+
+	.collection-ratings {
+		grid-area: ratings;
+		display: flex;
+		align-items: center;
+		column-gap: 0.4rem;
+		margin: 1.2rem 0;
+
+		.average-rating {
+			color: ${colors.CANDY_PINK};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		}
+
+		.ratings-count {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+		}
+	}
+
 	.collection-desc {
+		grid-area: subheading;
 		justify-self: start;
 		align-self: start;
-		grid-area: subheading;
-		color: ${colors.GREY['44']};
+		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-		margin-right: 24px;
+		margin: 1.2rem 2.4rem 0 0;
 	}
 `;
 
@@ -221,6 +242,7 @@ const CollectionsPage = ({
 		cityCode,
 		subtext,
 		heroImageUrl,
+		ratingsInfo,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
@@ -242,6 +264,10 @@ const CollectionsPage = ({
 	const isDistributionPartner =
 		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
 		UserProfileTypes.DISTRIBUTION_PARTNER;
+	const {
+		averageRating,
+		ratingsCount,
+	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
 	useEffect(() => {
 		const query = location?.query;
@@ -270,6 +296,18 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
+	const getCollectionRating = () => (
+		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
+			<p className={'collection-ratings'}>
+				<StarSvg width={16} height={16} />
+				<LSpan className={'average-rating'}>{averageRating}</LSpan>
+				<LSpan className={'ratings-count'}>
+					({truncateNumber(ratingsCount)} {strings.REVIEWS})
+				</LSpan>
+			</p>
+		</Conditional>
+	);
+
 	return (
 		<>
 			<Head>
@@ -294,6 +332,7 @@ const CollectionsPage = ({
 						<LH1 className={'collection-name'}>
 							{collectionDisplayName}
 						</LH1>
+						{getCollectionRating()}
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={subtext}>
@@ -301,6 +340,7 @@ const CollectionsPage = ({
 						<LH1 className={'collection-name'}>
 							{collectionDisplayName}
 						</LH1>
+						{getCollectionRating()}
 						<LSpan className={'collection-desc'}>{subtext}</LSpan>
 						<ImageWrapper>
 							<Image

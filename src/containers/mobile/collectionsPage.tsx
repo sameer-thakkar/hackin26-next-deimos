@@ -26,6 +26,7 @@ import ProductCard from 'Components/common/productCardComponent';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const DescriptiveProductCards = dynamic(
 	() => import('Containers/mobile/descriptiveProductCards'),
@@ -34,17 +35,21 @@ const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
 );
 
+/* Assets */
+import { StarSvg } from 'Assets/svg/feedPage';
+
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
 	mapStateToProps,
+	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
 import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -122,6 +127,22 @@ const HeadingSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
+	.collection-ratings {
+		display: flex;
+		align-items: baseline;
+		margin-top: 1.2rem;
+
+		.average-rating {
+			color: ${colors.CANDY_PINK};
+			margin: 0 0.4rem 0 0.2rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		}
+
+		.ratings-count {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		}
+	}
+
 	.collection-desc-container {
 		position: relative;
 		z-index: 10;
@@ -134,7 +155,7 @@ const HeadingSection = styled.div`
 
 	.core-read-more-container {
 		padding-bottom: 0;
-		margin-top: 1.4em;
+		margin-top: 1.6rem;
 	}
 
 	.core-read-more-text {
@@ -230,6 +251,7 @@ const CollectionsPage = ({
 		collectionSectionProductMap,
 		cityCode,
 		subtext,
+		ratingsInfo,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
@@ -249,6 +271,10 @@ const CollectionsPage = ({
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
+	const {
+		averageRating,
+		ratingsCount,
+	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
 	useEffect(() => {
 		dispatch(changeCity({ cityCode }));
@@ -273,6 +299,16 @@ const CollectionsPage = ({
 		onFetchBlogPosts({ id });
 	}, [id, onFetchBlogPosts]);
 
+	const getCollectionRating = () => (
+		<p className={'collection-ratings'}>
+			<StarSvg />
+			<LSpan className={'average-rating'}>{averageRating}</LSpan>
+			<LSpan className={'ratings-count'}>
+				({truncateNumber(ratingsCount)} {strings.REVIEWS})
+			</LSpan>
+		</p>
+	);
+
 	return (
 		<CollectionWrapper className={ampClassName}>
 			<HelmetUtilities {...helmetFunctions} />
@@ -285,6 +321,9 @@ const CollectionsPage = ({
 			</BreadCrumbContainer>
 			<HeadingSection>
 				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
+				<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
+					{getCollectionRating()}
+				</Conditional>
 				<Conditional if={subtext}>
 					<ReadMoreBox height={68} readMoreHeight={48}>
 						<LH2 className={'collection-desc'}>{subtext}</LH2>

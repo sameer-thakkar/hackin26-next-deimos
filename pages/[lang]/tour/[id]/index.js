@@ -305,7 +305,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			metaTagString: getMetaTags({ store, params: query, isAmp }),
 			isNoIndex: isNoIndex({ store, params: query, isCityDiscoverable }),
 			ampUrl: getExperienceUrl({ store, params: query, isAmp: true }),
-			scripts: getMetaScript({ store, params: query }),
+			scripts: [getMetaScript({ store, params: query })],
 			currentUrl,
 		},
 		isBot,

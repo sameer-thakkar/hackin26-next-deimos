@@ -1953,4 +1953,14 @@ export const REM_VALUES = {
 export const ENTITY_ICONS_FOLDER_LINK =
 	'https://cdn-imgix-open.headout.com/categories';
 
+export const LFC_SLICE_TYPES = {
+	RICH_TEXT: 'rich_text',
+	RICH_TEXT_ONLY: 'rich_text_only',
+	TAB_WRAPPER: 'tab_wrapper',
+	TAB: 'tab',
+	ACCORDION: 'accordion',
+	ACCORDION_ROW: 'accordion_row',
+	FAQ_ROW: 'faq_row',
+};
+
 export const PAYPAL_FRAUD_PRONE_IDS = ['10209', '10338', '3394'];

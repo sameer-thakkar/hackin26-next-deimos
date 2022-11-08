@@ -20,7 +20,7 @@ const HelmetUtilities = props => {
 		title: tempTitle,
 		metaTags,
 		canonicalUrl: canonicalUrlFromServer,
-		scripts,
+		scripts = [],
 		currentUrl = '',
 		host,
 		metaDescriptionTags,
@@ -105,7 +105,8 @@ const HelmetUtilities = props => {
 						return <link key={index} {...item} />;
 				  })
 				: null}
-			{scripts ? <script {...scripts} /> : null}
+			{scripts?.length &&
+				scripts.map(script => <script key={script?.id} {...script} />)}
 			{metaTagString ? stringToReactElement(metaTagString) : null}
 			{children}
 		</Head>

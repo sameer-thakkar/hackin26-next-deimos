@@ -128,10 +128,13 @@ CategoryPage.getInitialProps = async ({
 			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,
-			scripts: await getListPageScriptMeta({
-				store,
-				params: query,
-			}),
+			scripts: [
+				getListPageScriptMeta({
+					store,
+					params: query,
+					pageType: FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE,
+				}),
+			],
 		},
 	};
 };

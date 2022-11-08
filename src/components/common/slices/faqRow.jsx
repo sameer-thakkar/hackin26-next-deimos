@@ -34,22 +34,13 @@ const FaqRow = ({ items, heading }) => {
 				) : null
 			}
 			content={
-				<Wrapper itemType='https://schema.org/FAQPage' itemScope={true}>
+				<Wrapper>
 					{items?.map((faqItem, index) => {
 						return (
-							<FaqItemWrapper
-								key={index}
-								itemProp='mainEntity'
-								itemType='https://schema.org/Question'
-								itemScope
-							>
-								<h3 itemProp='name'>{faqItem.question}</h3>
-								<div
-									itemProp='acceptedAnswer'
-									itemType='https://schema.org/Answer'
-									itemScope
-								>
-									<span itemProp='text'>
+							<FaqItemWrapper key={index}>
+								<h3>{faqItem.question}</h3>
+								<div>
+									<span>
 										<RichContent render={faqItem.answer} />
 									</span>
 								</div>

@@ -30,7 +30,10 @@ import {
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { getListPageScriptMeta } from 'Utils/metaTagUtils';
+import {
+	getFaqSlicesScriptMeta,
+	getListPageScriptMeta,
+} from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
@@ -44,6 +47,7 @@ import { changeCity } from 'Actions/city';
 import {
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
+	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
@@ -185,6 +189,11 @@ SubCategoryPage.getInitialProps = async ({
 		lfcSuffixOverride,
 		wrapInFAQSchema,
 	} = await getPrismicSlicesForEntity({ id: longFormContentId, lang, req });
+	const faqSlices = slices?.length
+		? slices.filter(
+				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
+		  )
+		: [];
 	return {
 		categoryId,
 		location,
@@ -224,11 +233,17 @@ SubCategoryPage.getInitialProps = async ({
 				queryParamsString,
 			}),
 			currentUrl,
-			scripts: await getListPageScriptMeta({
-				store,
-				params: query,
-				listPageInfo: subCategoryInfo,
-			}),
+			scripts: [
+				getListPageScriptMeta({
+					store,
+					params: query,
+					listPageInfo: subCategoryInfo,
+					pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
+				}),
+				...(faqSlices.length
+					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+					: []),
+			],
 		},
 	};
 };

@@ -449,9 +449,9 @@ export const getBreadCrumbsForFilterViewPage = ({
 	categoryHeading,
 	heading,
 }) => {
-	let breadcrumbsName;
-	let breadcrumbsUrlHref;
-	let breadcrumbsUrlAsPath;
+	let linkTexts;
+	let linkHrefs;
+	let linkUrls;
 	const globalPageHref = getGlobalPageUrlHref({ lang });
 	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
 	const cityUrlHref = cityDisplayName
@@ -478,7 +478,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 		: null;
 	switch (pageType) {
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
-			breadcrumbsName = cityDisplayName
+			linkTexts = cityDisplayName
 				? [
 						strings.BREADCRUMB_HOME,
 						strings.formatString(
@@ -488,15 +488,15 @@ export const getBreadCrumbsForFilterViewPage = ({
 						name,
 				  ]
 				: [strings.BREADCRUMB_HOME, name];
-			breadcrumbsUrlHref = cityDisplayName
+			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];
-			breadcrumbsUrlAsPath = cityDisplayName
+			linkUrls = cityDisplayName
 				? [globalPageAsPath, cityUrlAsPath, '']
 				: [globalPageAsPath, ''];
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
-			breadcrumbsName = cityDisplayName
+			linkTexts = cityDisplayName
 				? [
 						strings.BREADCRUMB_HOME,
 						strings.formatString(
@@ -507,15 +507,15 @@ export const getBreadCrumbsForFilterViewPage = ({
 						heading,
 				  ]
 				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
-			breadcrumbsUrlHref = cityDisplayName
+			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, categoryUrlHref, '']
 				: [globalPageHref, categoryUrlHref, ''];
-			breadcrumbsUrlAsPath = cityDisplayName
+			linkUrls = cityDisplayName
 				? [globalPageAsPath, cityUrlAsPath, categoryUrlAsPath, '']
 				: [globalPageAsPath, categoryUrlAsPath, ''];
 			break;
 		case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE:
-			breadcrumbsName = cityDisplayName
+			linkTexts = cityDisplayName
 				? [
 						strings.BREADCRUMB_HOME,
 						strings.formatString(
@@ -528,23 +528,23 @@ export const getBreadCrumbsForFilterViewPage = ({
 						),
 				  ]
 				: [strings.BREADCRUMB_HOME, ''];
-			breadcrumbsUrlHref = cityDisplayName
+			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];
-			breadcrumbsUrlAsPath = cityDisplayName
+			linkUrls = cityDisplayName
 				? [globalPageAsPath, cityUrlAsPath, '']
 				: [globalPageAsPath, ''];
 			break;
 		default:
-			breadcrumbsName = [];
-			breadcrumbsUrlHref = [];
-			breadcrumbsUrlAsPath = [];
+			linkTexts = [];
+			linkHrefs = [];
+			linkUrls = [];
 			break;
 	}
 	return {
-		breadcrumbsName,
-		breadcrumbsUrlAsPath,
-		breadcrumbsUrlHref,
+		linkTexts,
+		linkUrls,
+		linkHrefs,
 	};
 };
 
@@ -663,4 +663,12 @@ export const getBreadcrumbsForCollectionPage = ({
 	linkUrls.push('');
 
 	return { linkTexts, linkHrefs, linkUrls };
+};
+
+export const shouldShowCollectionRating = (ratingsInfo: {
+	averageRating: number;
+	ratingsCount: number;
+}) => {
+	const { averageRating, ratingsCount } = ratingsInfo;
+	return averageRating >= 4 && ratingsCount >= 100;
 };

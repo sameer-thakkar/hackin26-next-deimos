@@ -26,10 +26,15 @@ import {
 	isNoIndex,
 	isOldQueryParameter,
 	removeCategoryDefaultParamsKeys,
+	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getListPageScriptMeta } from 'Utils/metaTagUtils';
+import {
+	getCollectionRatingsScriptMeta,
+	getFaqSlicesScriptMeta,
+	getListPageScriptMeta,
+} from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { changePage } from 'Actions/page';
@@ -43,6 +48,7 @@ import { fetchNearByCities } from 'Thunks/city';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
+	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
@@ -220,6 +226,7 @@ CollectionsPage.getInitialProps = async ({
 		urlSlugs: urlSlugsMutable,
 		noIndex,
 		supportedLanguages: unFormattedSupportedLanguages,
+		ratingsInfo,
 	} = collectionInfo;
 	const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
 	const cityLatitude = currentCity?.latitude;
@@ -265,6 +272,11 @@ CollectionsPage.getInitialProps = async ({
 		lfcSuffixOverride,
 		wrapInFAQSchema,
 	} = await getPrismicSlicesForEntity({ id: `c-${id}`, lang, req });
+	const faqSlices = slices?.length
+		? slices.filter(
+				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
+		  )
+		: [];
 	return {
 		id,
 		location,
@@ -303,11 +315,24 @@ CollectionsPage.getInitialProps = async ({
 				supportedLanguages,
 			}),
 			currentUrl,
-			scripts: await getListPageScriptMeta({
-				store,
-				params: query,
-				listPageInfo: collectionInfo,
-			}),
+			scripts: [
+				getListPageScriptMeta({
+					store,
+					params: query,
+					listPageInfo: collectionInfo,
+					pageType: PAGE_TYPE.COLLECTION,
+				}),
+				...(shouldShowCollectionRating(ratingsInfo)
+					? [
+							getCollectionRatingsScriptMeta({
+								collection: collectionInfo,
+							}),
+					  ]
+					: []),
+				...(faqSlices.length
+					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+					: []),
+			],
 		},
 	};
 };

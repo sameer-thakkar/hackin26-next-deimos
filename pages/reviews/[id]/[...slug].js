@@ -59,12 +59,7 @@ ReviewsPageElements.getInitialProps = async ({
 }) => {
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const {
-		getTitle,
-		getCanonicalUrl,
-		getMetaScript,
-		getMetaDescription,
-	} = serverFunctions;
+	const { getTitle, getMetaScript, getMetaDescription } = serverFunctions;
 	/* PrePush Server Functions */
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
@@ -80,10 +75,11 @@ ReviewsPageElements.getInitialProps = async ({
 			store.dispatch(changeCity({ cityCode: city.code }));
 			const langPrefix =
 				lang && lang !== 'EN' ? `/${lang.toLowerCase()}` : '';
-			const computedUrl = `${langPrefix}${sanitizedUrl}/${location.search}`.replace(
-				'/tour/',
-				'/reviews/',
-			);
+			const computedUrl =
+				`${langPrefix}${sanitizedUrl}/${location.search}`.replace(
+					'/tour/',
+					'/reviews/',
+				);
 			if (computedUrl !== url) {
 				return redirectTo(res, computedUrl);
 			}
@@ -118,7 +114,7 @@ ReviewsPageElements.getInitialProps = async ({
 			removeCanonical: true,
 			metaDescription: getMetaDescription({ store, params: query }),
 			isNoIndex: true,
-			scripts: getMetaScript({ store, params: query }),
+			scripts: [getMetaScript({ store, params: query })],
 			currentUrl,
 		},
 	};

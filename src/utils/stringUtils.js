@@ -95,7 +95,7 @@ export const replaceDotByComma = string => string.replace(/\./, ',');
 export const joinScripts = scripts =>
 	scripts.reduce((script, allScripts) => `${allScripts} \n ${script}`, '');
 
-export const joinStyles = scripts =>
-	scripts.reduce((script, allScripts) => `${allScripts} \n ${script}`, '');
+export const joinStyles = styles =>
+	styles.reduce((style, allStyles) => `${allStyles} \n ${style}`, '');
 
 export const isAlphabeticString = str => /^[a-z]*$/gi.test(str);

@@ -234,21 +234,20 @@ const CategoryPageElements = ({
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const productsNotFound = !isLoading && productIds.length === 0;
-	const { breadcrumbsName, breadcrumbsUrlHref, breadcrumbsUrlAsPath } =
-		getBreadCrumbsForFilterViewPage({
-			pageType,
-			lang,
-			cityDisplayName,
-			cityUrlSlugs,
-			categoryId,
-			cityId,
-			categoryUrlSlugs,
-			categoryDisplayName,
-			cityCode,
-			name: name || nameFromEntityInfo,
-			categoryHeading,
-			heading,
-		});
+	const { linkTexts, linkUrls, linkHrefs } = getBreadCrumbsForFilterViewPage({
+		pageType,
+		lang,
+		cityDisplayName,
+		cityUrlSlugs,
+		categoryId,
+		cityId,
+		categoryUrlSlugs,
+		categoryDisplayName,
+		cityCode,
+		name: name || nameFromEntityInfo,
+		categoryHeading,
+		heading,
+	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
@@ -286,9 +285,9 @@ const CategoryPageElements = ({
 
 				<BreadCrumbContainer>
 					<BreadCrumb
-						linkTexts={breadcrumbsName}
-						linkUrls={breadcrumbsUrlAsPath}
-						linkHrefs={breadcrumbsUrlHref}
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
 					/>
 				</BreadCrumbContainer>
 				<div className='pane-wrapper'>
