@@ -190,8 +190,10 @@ export const getCollectionRatingsScriptMeta = ({ collection }) => {
 		cardImageUrl,
 		metaDescription,
 		ratingsInfo,
+		startingPrice,
 	} = collection;
 	const { ratingsCount, averageRating } = ratingsInfo ?? {};
+	const { listingPrice, currency } = startingPrice ?? {};
 	const itemList = {
 		'@context': 'https://schema.org/',
 		'@type': 'Product',
@@ -208,6 +210,12 @@ export const getCollectionRatingsScriptMeta = ({ collection }) => {
 			ratingValue: averageRating,
 			bestRating: 5,
 			ratingCount: ratingsCount,
+		},
+		offers: {
+			'@type': 'AggregateOffer',
+			availability: 'https://schema.org/InStock',
+			lowPrice: String(listingPrice),
+			priceCurrency: currency,
 		},
 	};
 	return embedStructuredData({
