@@ -129,8 +129,12 @@ const HeadingSection = styled.div`
 
 	.collection-ratings {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		margin-top: 1.2rem;
+
+		.rating-star {
+			margin-top: 0.1rem;
+		}
 
 		.average-rating {
 			color: ${colors.CANDY_PINK};
@@ -301,7 +305,7 @@ const CollectionsPage = ({
 
 	const getCollectionRating = () => (
 		<p className={'collection-ratings'}>
-			<StarSvg />
+			<StarSvg className={'rating-star'} />
 			<LSpan className={'average-rating'}>{averageRating}</LSpan>
 			<LSpan className={'ratings-count'}>
 				({truncateNumber(ratingsCount)} {strings.REVIEWS})
