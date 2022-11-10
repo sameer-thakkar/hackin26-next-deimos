@@ -57,7 +57,6 @@ import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
-	DISNEY_SHOWS_PRODUCT_IDS,
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -1544,9 +1543,6 @@ class BookingCardCheckout extends React.Component {
 			  })
 			: null;
 	};
-
-	showFaceValue = () =>
-		DISNEY_SHOWS_PRODUCT_IDS.indexOf(this.props.product?.id) >= 0;
 
 	hasUserChanged = prevProps => this.props.user !== prevProps.user;
 

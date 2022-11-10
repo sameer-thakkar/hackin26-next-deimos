@@ -7,7 +7,6 @@ import PropTypes from 'prop-types';
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
-	DISNEY_SHOWS_PRODUCT_IDS,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -471,11 +470,6 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			: null;
 	};
 
-	getLtdFaceValue = price => Math.ceil((price / 1.2) * 4) / 4;
-
-	showFaceValue = () =>
-		DISNEY_SHOWS_PRODUCT_IDS.indexOf(this.props.product?.id) >= 0;
-
 	renderPriceSummary = () => {
 		const {
 			product,
@@ -535,18 +529,6 @@ class BookingSummarySeatmapCardElements extends React.Component {
 								{formatPrice(number * price, currency)}
 							</BreakupValue>
 						</BreakupRow>
-						{this.showFaceValue() ? (
-							<BreakupRow>
-								<BreakupLabel className='block face-value'>
-									Face Value{' '}
-									{formatPrice(
-										this.getLtdFaceValue(price),
-										currency,
-									)}{' '}
-									(Per Ticket)
-								</BreakupLabel>
-							</BreakupRow>
-						) : null}
 					</div>
 				))}
 
