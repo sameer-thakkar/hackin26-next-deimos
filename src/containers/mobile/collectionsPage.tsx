@@ -308,7 +308,7 @@ const CollectionsPage = ({
 			<StarSvg className={'rating-star'} />
 			<LSpan className={'average-rating'}>{averageRating}</LSpan>
 			<LSpan className={'ratings-count'}>
-				({truncateNumber(ratingsCount)} {strings.REVIEWS})
+				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
 			</LSpan>
 		</p>
 	);
