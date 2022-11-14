@@ -9,21 +9,8 @@
 @blue_s: #4a90e2;
 
 .seat-details-wrapper {
-	padding: 1.2em 0.8em;
-	background-color: white;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-	display: inline-table;
-	position: relative;
-	margin-bottom: 1.8em;
-
 	.seat-details {
-		display: flex;
-
 		.seat-details-section {
-			display: flex;
-			flex-direction: column;
-			flex: 1;
-
 			.addInfo {
 				font-family: @font-family;
 				opacity: 0.6;
@@ -50,16 +37,6 @@
 					color: @black_s;
 				}
 			}
-		}
-
-		.start {
-			justify-content: center;
-			align-items: flex-start;
-		}
-
-		.end {
-			justify-content: center;
-			align-items: flex-end;
 		}
 
 		.seat-details-price {
@@ -102,42 +79,6 @@
 					}
 				}
 			}
-		}
-	}
-
-	.seat-description {
-		text-align: initial;
-
-		.invalid-seat {
-			color: @core-red;
-		}
-	}
-
-	.seat-details-close {
-		position: absolute;
-		width: 2.25em;
-		height: 2.25em;
-		padding-top: 0.5em;
-		.-border-radius(3em);
-		.-box-shadow(0px 0px 15px rgba(0, 0, 0, 0.15));
-		top: -1.25em;
-		right: -1.25em;
-		background-color: white;
-		cursor: pointer;
-		.-transition();
-
-		svg {
-			display: inline-block;
-			width: 0.75em;
-			height: 0.75em;
-			stroke: black;
-			stroke-width: 2px;
-			vertical-align: baseline !important;
-		}
-
-		&:hover {
-			.-box-shadow(0px 0px 15px rgba(0, 0, 0, 0.15));
-			background-color: @lightgray_s;
 		}
 	}
 }

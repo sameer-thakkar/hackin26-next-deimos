@@ -1,17 +1,10 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+import { SvgMapDisplayWrapper } from 'Components/desktop/svgMapDisplay/style';
+import { ISvgMapDisplay } from 'Components/desktop/svgMapDisplay/interface';
 
-export default class SvgMapDisplay extends React.Component {
-	static propTypes = {
-		svg: PropTypes.string,
-		className: PropTypes.string,
-		onRefreshCallback: PropTypes.func,
-		onSvgClick: PropTypes.func,
-		onSvgHover: PropTypes.func,
-		selectedTourId: PropTypes.number,
-		tourIds: PropTypes.array,
-		hoveredItemData: PropTypes.object,
-	};
+export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
+	private svgSeatingChartContainer: any;
+	private seatingChartWrapper: HTMLDivElement;
 
 	componentDidMount() {
 		this.refreshSvg();
@@ -24,8 +17,8 @@ export default class SvgMapDisplay extends React.Component {
 	getLinearGradientOnHover = svgDocument => {
 		if (svgDocument) {
 			const defsElm = this.createLinearGradientCode(svgDocument);
-			const elmToInsertBefore = svgDocument.querySelector('svg')
-				.firstElementChild;
+			const elmToInsertBefore =
+				svgDocument.querySelector('svg').firstElementChild;
 			const parentElm = elmToInsertBefore.parentNode;
 			parentElm.insertBefore(defsElm, elmToInsertBefore);
 			this.svgSeatingChartContainer.innerHTML = parentElm.outerHTML;
@@ -42,11 +35,6 @@ export default class SvgMapDisplay extends React.Component {
 			);
 		}
 		return null;
-	}
-
-	setSvgMaxHeight() {
-		const svgElement = this.seatingChartWrapper.firstChild.firstChild;
-		svgElement.style.maxHeight = this.seatingChartWrapper.offsetHeight;
 	}
 
 	createLinearGradientCode = svgDocument => {
@@ -72,13 +60,8 @@ export default class SvgMapDisplay extends React.Component {
 	};
 
 	refreshSvg() {
-		const {
-			hoveredItemData,
-			svg,
-			className,
-			selectedTourId,
-			tourIds,
-		} = this.props;
+		const { hoveredItemData, svg, className, selectedTourId, tourIds } =
+			this.props;
 		this.svgSeatingChartContainer.innerHTML = svg;
 		this.getLinearGradientOnHover(this.svgSeatingChartContainer);
 		const availableSeatsDiv = document.getElementById('availableSeats');
@@ -131,7 +114,7 @@ export default class SvgMapDisplay extends React.Component {
 	render() {
 		const hoverCardData = this.getHoverCardData();
 		return (
-			<div
+			<SvgMapDisplayWrapper
 				className='svg-map-display-wrapper'
 				ref={node => {
 					this.seatingChartWrapper = node;
@@ -149,7 +132,7 @@ export default class SvgMapDisplay extends React.Component {
 				<div id='availableSeats'>
 					<div className='content-inside'>{hoverCardData}</div>
 				</div>
-			</div>
+			</SvgMapDisplayWrapper>
 		);
 	}
 }

@@ -308,6 +308,23 @@ const SlotDescription = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 `;
 
+const StickyElementContainer = styled.div`
+	padding: 20px;
+	border-width: 1px;
+
+	.mt-2\\.5 {
+		margin-top: 20px !important;
+	}
+
+	.h-3 {
+		height: 24px !important;
+	}
+
+	.w-3 {
+		height: 24px !important;
+	}
+`;
+
 class BookingCardCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
@@ -1636,13 +1653,13 @@ class BookingCardCheckout extends React.Component {
 		return (
 			<>
 				<Sticky buffer={-32}>
-					<div className='w-full p-2.5 border-default border border-chalk rounded-lg'>
+					<StickyElementContainer className='w-full p-2.5 border-default border border-chalk rounded-lg'>
 						{this.renderTopSection()}
 						{this.renderMiddleSection()}
 						{this.renderPricingBlock()}
 						{this.renderFootnote()}
 						{this.renderCheckoutBookButton()}
-					</div>
+					</StickyElementContainer>
 				</Sticky>
 			</>
 		);

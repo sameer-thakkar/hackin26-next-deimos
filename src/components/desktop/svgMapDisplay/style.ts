@@ -1,11 +1,8 @@
-@import 'common.less';
+import styled from 'styled-components';
+import colors from 'Static/typography/colors';
 
-.svg-map-display-wrapper {
+export const SvgMapDisplayWrapper = styled.div`
 	.seating-chart-svg {
-		// TODO: use global level colors, these have diff. values that those
-		@gray-light: #f3f3f3;
-		@gray: #cfcfcf;
-
 		svg {
 			circle,
 			ellipse,
@@ -23,20 +20,19 @@
 				.-transition;
 
 				&.selected {
-					fill: @purps;
-					stroke: @light-slate-grey;
+					fill: ${colors.PURPS};
+					stroke: #8090a0;
 				}
 
 				&.stage {
-					@yell: #fdac00;
-					fill: lighten(@yellow, 37%);
-					stroke: lighten(@yellow, 30%);
+					fill: rgb(255, 187, 88, 37%);
+					stroke: rgb(255, 187, 88, 30%);
 				}
 			}
 
 			text {
 				font-family: 'gotham', 'avenir', 'san francisco',
-					'helvetica neue', 'roboto', 'serif';
+				'helvetica neue', 'roboto', 'serif';
 				fill: #444;
 			}
 		}
@@ -44,7 +40,7 @@
 
 	#availableSeats {
 		.content-inside {
-			background: @white;
+			background: ${colors.WHITE};
 			max-width: 20em;
 			z-index: 2;
 			display: none;
@@ -55,7 +51,8 @@
 			border-radius: 2px;
 			overflow-wrap: break-word;
 			padding: 2em 3em;
-			.-box-shadow-rgba(0, 1, 3px, 0, 0, 0, 0.15);
 		}
 	}
 }
+
+`;

@@ -17,6 +17,7 @@ const applyUncss = (
 ) => {
 	const files = urls.map((url, index) => {
 		return fetch(url, {
+			redirect: 'follow',
 			headers: {
 				'User-Agent': options.userAgent,
 			},
@@ -101,8 +102,58 @@ const applyUncss = (
 	});
 };
 
-const main = () => {
-	const allCriticalCssPromises = criticalCSSConfig.urls.reduce((acc, url) => {
+const getBookingPageUrlSet = async () => {
+	const { bookingPageUrlSet } = criticalCSSConfig;
+
+	for (let index = 0; index < bookingPageUrlSet.paths.length; index++) {
+		const urlElement = bookingPageUrlSet.paths[index],
+			tourId = urlElement.bookingId;
+
+		let calendarResponse, calendarResponseMeta, earliestAvailableDate;
+
+		if (!urlElement.dateQueryRequired) {
+			bookingPageUrlSet.paths[index] = urlElement.path;
+			continue;
+		}
+
+		try {
+			calendarResponse = await fetch(
+				`https://api.headout.com/api/v7/tour-groups/${tourId}/calendar`,
+			);
+			calendarResponseMeta = await calendarResponse.json();
+			earliestAvailableDate = Object.keys(calendarResponseMeta.dates)[0];
+		} catch (err) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'Critical CSS Generation failed for one or more booking flow routes, Please re-run the build.',
+			);
+
+			// eslint-disable-next-line no-console
+			console.error(err);
+
+			return [];
+		}
+
+		let requiredUrl = urlElement.path,
+			parameterString = (
+				requiredUrl.indexOf('?') !== -1 ? '&' : '?'
+			).concat('date=', earliestAvailableDate);
+
+		requiredUrl = requiredUrl.concat(parameterString);
+
+		bookingPageUrlSet.paths[index] = requiredUrl;
+	}
+
+	return bookingPageUrlSet;
+};
+
+const main = async () => {
+	const bookingPageUrlSet = await getBookingPageUrlSet();
+
+	const allCriticalCssPromises = [
+		bookingPageUrlSet,
+		...criticalCSSConfig.urls,
+	].reduce((acc, url) => {
 		return [
 			...acc,
 			applyUncss(
@@ -125,6 +176,7 @@ const main = () => {
 			),
 		];
 	}, []);
+
 	Promise.allSettled(allCriticalCssPromises).then(cCSSPromises => {
 		const isCriticalCSSGenRejected = cCSSPromises.some(
 			promise => promise.status === 'rejected',
@@ -140,4 +192,4 @@ const main = () => {
 	});
 };
 
-module.exports = main();
+main();
