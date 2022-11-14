@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
@@ -267,7 +267,7 @@ const MultiPaymentMethodSelection = ({
 			</Text>
 
 			<StyledPaymentMethodsCardsWrapper>
-				{availablePaymentMethods?.map(
+				{availablePaymentMethods.map(
 					({ Icon, value: paymentMethod, subtext }, index) => {
 						const isSelected =
 							paymentMethod === selectedPaymentMethod;

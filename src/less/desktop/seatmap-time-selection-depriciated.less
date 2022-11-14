@@ -50,12 +50,73 @@
 					text-align: center;
 					overflow: hidden;
 
+					&.has-seats {
+						.no-seats-wrapper {
+							height: 6em;
+							overflow: hidden;
+						}
+
+						.seats-wrapper {
+							height: ~'calc(100% - 14.4rem)';
+						}
+					}
+
+					.no-seats-wrapper {
+						height: 8em;
+						.-transition();
+						padding: 1.6rem 2em 1rem;
+					}
+
 					.seats-wrapper {
+						padding: 1.2rem 0;
+						height: ~'calc(100% - 16.4rem)';
+						overflow-y: auto;
+						.-transition();
+
 						.seat-details-wrapper {
 							user-select: none;
 							margin-bottom: 1.5em;
 						}
 					}
+
+					.spinning-loader {
+						transform: translateY(-50%);
+						width: 2.5em;
+						height: 2.5em;
+						margin: auto;
+					}
+
+					.spinning-loader:before,
+					.spinning-loader:after {
+						content: '';
+						position: absolute;
+						top: 10px;
+						left: -4px;
+						width: 100%;
+						height: 100%;
+						border-radius: 100%;
+						border: 2.5px solid transparent;
+						border-top-color: @purps;
+					}
+
+					.spinning-loader:before {
+						z-index: 100;
+						animation: spin 1s infinite;
+					}
+
+					.spinning-loader:after {
+						border: 2.5px solid @gray-lighter;
+					}
+
+					.core-keyframes(
+						spin,
+						{0%{-webkit-transform: rotate(0deg) ; -ms-transform: rotate(
+								0deg
+							) ; -o-transform: rotate(0deg) ; transform:
+							rotate(0deg) ;} 100%{-webkit-transform:
+							rotate(360deg) ; -ms-transform: rotate(360deg) ; -o-transform:
+							rotate(360deg) ; transform: rotate(360deg) ;}}
+					);
 
 					.next-button {
 						display: flex;

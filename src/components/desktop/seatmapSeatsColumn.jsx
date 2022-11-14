@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import SeatmapSeatDetails from './seatmapSeatDetails';
 import { strings } from 'Constants/strings';
@@ -11,53 +11,7 @@ import {
 	getSeatSelectionInfo,
 } from 'Utils/seatmapUtils';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const spinningAnimation = keyframes`
-    0% {
-    	-webkit-transform: rotate(0deg);
-    	-ms-transform: rotate(0deg);
-    	-o-transform: rotate(0deg);
-    	transform: rotate(0deg);
-    }
-    
-    100% {
-    	-webkit-transform: rotate(360deg);
-    	-ms-transform: rotate(360deg);
-    	-o-transform: rotate(360deg);
-    	transform: rotate(360deg);
-    }
-`;
-
-const SpinningLoader = styled.div`
-	transform: translateY(-50%);
-	width: 2.5em;
-	height: 2.5em;
-	margin: auto;
-
-	&:before,
-	&:after {
-		content: '';
-		position: absolute;
-		top: 10px;
-		left: -4px;
-		width: 100%;
-		height: 100%;
-		border-radius: 100%;
-		border: 2.5px solid transparent;
-		border-top-color: ${colors.PURPS};
-	}
-
-	&:before {
-		z-index: 100;
-		animation: ${spinningAnimation} 1s infinite;
-	}
-
-	&:after {
-		border: 2.5px solid ${colors.GREY.E7};
-	}
-`;
 
 const StyledSeatmapSeatsColumn = styled.div`
 	background-color: ${colors.GREY_DS.G7};
@@ -67,36 +21,9 @@ const StyledSeatmapSeatsColumn = styled.div`
 	}
 
 	.seat-details-wrapper {
+		padding: 0.8rem;
 		width: calc(100% - 3.6rem);
 		border-radius: 0.4rem;
-		user-select: none;
-		padding: 1.2em 0.8em;
-		background-color: white;
-		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
-			0px 2px 8px rgba(0, 0, 0, 0.1);
-		display: inline-table;
-		position: relative;
-		margin-bottom: 1.8em;
-
-		.seat-details {
-			display: flex;
-		}
-
-		.seat-details-section {
-			display: flex;
-			flex-direction: column;
-			flex: 1;
-		}
-
-		.start {
-			justify-content: center;
-			align-items: flex-start;
-		}
-
-		.end {
-			justify-content: center;
-			align-items: flex-end;
-		}
 
 		.seat-heading-wrapper {
 			display: flex;
@@ -114,32 +41,20 @@ const StyledSeatmapSeatsColumn = styled.div`
 
 		.seat-details-close {
 			background: ${colors.GREY_DS.G6};
+			width: 2rem;
+			height: 2rem;
+			top: -1rem;
+			right: -1rem;
+			box-shadow: none;
 			padding: 0;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			position: absolute;
-			width: 2.25em;
-			height: 2.25em;
-			border-radius: 3em;
-			box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
-			top: -1.25em;
-			right: -1.25em;
-			background-color: white;
-			cursor: pointer;
-			transition: all 0.2s ease;
 
 			svg {
-				display: inline-block;
-				width: 0.75em;
-				height: 0.75em;
-				stroke: black;
-				stroke-width: 2px;
-				vertical-align: baseline !important;
-			}
-
-			&:hover {
-				box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
+				width: 0.667rem;
+				height: 0.667rem;
+				stroke: ${colors.GREY_DS.G2};
 			}
 		}
 	}
@@ -160,47 +75,24 @@ const StyledSeatmapSeatsColumn = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 
-	.seat-description {
-		text-align: initial;
-
-		.invalid-seat {
-			color: ${colors.DS_WARNING_RED};
-		}
-
-		span {
-			margin-top: 0.4rem;
-			color: ${colors.GREY_DS.G3};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-		}
+	.seat-description span {
+		margin-top: 0.4rem;
+		color: ${colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 	}
 
 	.next-button {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		bottom: 0;
-		width: ~'calc(100% - 2rem)';
-		background-color: ${colors.CHARCOAL};
-		margin: 1.6em;
 		color: ${colors.WHITE};
 		padding: 1.1rem 0 1.3rem;
 		border-radius: 0.8rem;
 		background: ${colors.GREY_DS.G5};
 		text-transform: capitalize;
-		transition: all 0.2s ease-out;
 
 		span {
-			font-size: 1.5em;
-			line-height: 1.12;
-			font-family: ${fonts.HALYARD.DISPLAY};
-			font-weight: 600;
-			color: white;
-			letter-spacing: 0.03em;
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 		}
 
 		&.selectable {
-			background: ${colors.PURPS};
 			opacity: 1;
 			cursor: pointer;
 
@@ -323,7 +215,7 @@ class SeatmapSeatsColumn extends React.Component {
 					onClick={onNextClick}
 				>
 					{nextButtonClicked ? (
-						<SpinningLoader className='spinning-loader' />
+						<div className='spinning-loader' />
 					) : (
 						<span>
 							{totalPrice === '' ? '' : `${totalPrice} | `}{' '}

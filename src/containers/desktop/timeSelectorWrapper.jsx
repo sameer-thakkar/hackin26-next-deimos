@@ -29,10 +29,6 @@ const TimeListDropdown = styled.div`
 	padding: 0;
 	display: grid;
 
-	.core-dropdown-wrapper {
-		width: 100%;
-	}
-
 	.core-dropdown {
 		width: 40rem;
 		height: unset;
@@ -64,7 +60,7 @@ const TimeListDropdown = styled.div`
 
 		.list {
 			position: absolute;
-			top: 9.75rem;
+			top: 5.75rem;
 			margin-bottom: 5rem;
 			width: 100%;
 			max-height: 40rem;
@@ -77,7 +73,6 @@ const TimeListDropdown = styled.div`
 			border-radius: 8px;
 			overflow: auto;
 			box-sizing: border-box;
-			left: 0;
 
 			.list-item {
 				position: relative;
@@ -118,12 +113,6 @@ const TimeListDropdown = styled.div`
 		}
 
 		.selected-list-item {
-			display: flex;
-			align-items: center;
-			width: 100%;
-			height: 100%;
-			cursor: pointer;
-
 			.price-block {
 				display: none;
 			}

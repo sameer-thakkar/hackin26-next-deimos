@@ -835,7 +835,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							>
 								{strings.formatString(
 									strings.CP_YOU_PAY,
-									billablePriceAsString || '',
+									billablePriceAsString,
 								)}
 							</Text>
 						</ContainerItem>
@@ -1005,6 +1005,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
+		const breakup = getBreakupObject(booking);
+		if (!breakup) {
+			return <PageLoader />;
+		}
 		const { paymentMethod, userSubscribed, isBroadwaySessionExpired } =
 			this.state;
 		const cancellationPolicy = getCancellationPolicyByTourId({

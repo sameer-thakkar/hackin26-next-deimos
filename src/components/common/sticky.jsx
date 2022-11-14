@@ -1,10 +1,7 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
-import { CoreStickyWrapper } from './style';
-
-class Sticky extends React.Component<{ buffer: number }> {
-	private scrollY: number;
-
+class Sticky extends React.Component {
 	componentDidMount = () => {
 		this.initializeEventListener();
 		this.scrollY = 0;
@@ -14,8 +11,8 @@ class Sticky extends React.Component<{ buffer: number }> {
 		this.deinitializeSticky();
 	};
 
-	stickyWrapper = React.createRef<HTMLDivElement>();
-	stickyElement = React.createRef<HTMLDivElement>();
+	stickyWrapper = React.createRef();
+	stickyElement = React.createRef();
 
 	initializeEventListener = () => {
 		if (!document || !window) return;
@@ -25,12 +22,11 @@ class Sticky extends React.Component<{ buffer: number }> {
 
 	stickyScrollHandler = () => {
 		const w = this.stickyWrapper.current; // wrapper
-		// @ts-ignore
-		let p: HTMLElement = document
+		let p = document
 			? document.getElementsByClassName('core-sticky-parent')[0]
 			: null; // parent
 
-		const coreStickyElement = document.querySelector<HTMLDivElement>(
+		const coreStickyElement = document.querySelector(
 			'.core-sticky-element',
 		);
 		if (!coreStickyElement) {
@@ -166,10 +162,7 @@ class Sticky extends React.Component<{ buffer: number }> {
 	hasClass = (el, c) => el.className.indexOf(c) > -1;
 
 	deinitializeSticky = () => {
-		if (!document) {
-			return;
-		}
-
+		if (!document) return;
 		document.removeEventListener('scroll', this.stickyScrollHandler);
 		const w = this.stickyWrapper.current;
 		if (w) {
@@ -179,17 +172,23 @@ class Sticky extends React.Component<{ buffer: number }> {
 
 	render() {
 		return (
-			<CoreStickyWrapper
-				className='core-sticky-wrapper'
-				ref={this.stickyWrapper}
-			>
+			<div className='core-sticky-wrapper' ref={this.stickyWrapper}>
 				<div className='core-sticky-element' ref={this.stickyElement}>
 					{this.props.children}
 					<div />
 				</div>
-			</CoreStickyWrapper>
+			</div>
 		);
 	}
 }
+
+Sticky.propTypes = {
+	children: PropTypes.node,
+	buffer: PropTypes.number,
+};
+
+Sticky.defaultProps = {
+	buffer: 0,
+};
 
 export default Sticky;

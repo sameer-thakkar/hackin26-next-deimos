@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -30,51 +29,6 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import DateBig from 'Containers/common/dateBig';
 import DatePickerBigMonth from './datePickerBigMonth';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
-import colors from 'Static/typography/colors';
-
-const dateItemWidth = 8,
-	dateItemMargin = 2,
-	dateListWidth = 7 * (dateItemWidth + dateItemMargin),
-	dayMargin = 0.3;
-
-const DatePickerBigStyled = styled.div`
-	.day-list {
-		width: ${dateListWidth}em;
-		margin: 2em 0;
-
-		.day-wrapper {
-			display: inline-block;
-			width: ${dateItemMargin + dateItemWidth - dayMargin}em;
-			text-align: center;
-			margin-left: ${dayMargin}em;
-
-			span {
-				font-size: 1.3em;
-				color: ${colors.GREY['9A']};
-			}
-		}
-	}
-
-	.month-list {
-		.month-wrapper {
-			.month-title {
-				text-align: left;
-				margin: 1em;
-
-				span {
-					text-transform: uppercase;
-					font-size: 1.3em;
-				}
-			}
-
-			.date-list {
-				display: flex;
-				flex-flow: row wrap;
-				width: ${dateListWidth}em;
-			}
-		}
-	}
-`;
 
 const DatePickerBigElements = ({
 	product,
@@ -311,10 +265,10 @@ const DatePickerBigElements = ({
 	const monthDivs = getMonthDivs(monthDateMap);
 
 	return (
-		<DatePickerBigStyled className='date-picker-big'>
+		<div className='date-picker-big'>
 			{daysDiv}
 			<div className='month-list'>{monthDivs}</div>
-		</DatePickerBigStyled>
+		</div>
 	);
 };
 

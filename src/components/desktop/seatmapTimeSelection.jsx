@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
@@ -15,86 +14,6 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { EN } from 'Static/labels/english';
 import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
-
-const SeatmapTimesWrapper = styled.div`
-	.seatmap-wrapper {
-		float: left;
-		left: 0;
-		flex: 4 !important;
-		transition: all 0.2s ease-in-out;
-		width: 100%;
-		height: 92.5vh;
-		position: relative;
-
-		iframe {
-			width: 100%;
-			height: 100%;
-			border: none;
-			position: absolute;
-
-			body {
-				margin: 0;
-			}
-		}
-	}
-
-	.seats-column-wrapper {
-		display: flex;
-		flex-direction: column;
-		flex: 1 !important;
-		overflow: hidden;
-		position: relative;
-
-		.seats-text-wrapper {
-			border-bottom: 1px solid ${colors.GREY.EB};
-			padding: 3em 0 1em 1.9em;
-
-			span {
-				font-family: ${fonts.HALYARD.DISPLAY};
-				font-size: 1.8em;
-				font-weight: 500;
-				color: ${colors.CHARCOAL};
-			}
-		}
-
-		.seats-wrapper {
-			padding: 1em 0;
-			height: 100%;
-			overflow-y: auto;
-		}
-
-		float: right;
-		right: 0;
-		width: 30em;
-		text-align: center;
-
-		&.has-seats {
-			.no-seats-wrapper {
-				height: 6em;
-				overflow: hidden;
-			}
-
-			.seats-wrapper {
-				height: calc(100% - 14.4rem);
-			}
-		}
-
-		.no-seats-wrapper {
-			height: 8em;
-			transition: all 0.2s ease-out;
-			padding: 1.6rem 2em 1rem;
-		}
-
-		.seats-wrapper {
-			padding: 1.2rem 0;
-			height: calc(100% - 14.4rem);
-			overflow-y: auto;
-			transition: all 0.2s ease-out;
-		}
-	}
-`;
 
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	seatmapListener = {
@@ -476,7 +395,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		return (
 			<div className={'seatmap-time-selection-wrapper has-seats-column'}>
 				{!seatmapLoaded ? <PageLoader /> : null}
-				<SeatmapTimesWrapper className='seatmap-times-wrapper'>
+				<div className='seatmap-times-wrapper'>
 					{filteredTime ? (
 						/* have date & filtered-time as a key to force re-render on change of date or time */
 						<div className='seatmap-wrapper'>
@@ -513,7 +432,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					) : (
 						<div className='seats-column-wrapper' />
 					)}
-				</SeatmapTimesWrapper>
+				</div>
 			</div>
 		);
 	}

@@ -13,8 +13,6 @@ import mobileHomepageCriticalCSS from '!!raw-loader!../../public/static/css/crit
 import desktopHomepageCriticalCSS from '!!raw-loader!../../public/static/css/critical/homepage-desktop-critical-styles.css';
 import mobileExperienceCriticalCSS from '!!raw-loader!../../public/static/css/critical/experience-mobile-critical-styles.css';
 import desktopExperienceCriticalCSS from '!!raw-loader!../../public/static/css/critical/experience-desktop-critical-styles.css';
-import mobileBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-mobile-critical-styles.css';
-import desktopBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-desktop-critical-styles.css';
 
 const criticalCSSEnabledPaths = [
 	'/[lang]/collection/[id]',
@@ -23,7 +21,6 @@ const criticalCSSEnabledPaths = [
 	'/[lang]/subcategory/[id]',
 	'/',
 	'/[lang]/tour/[id]',
-	'/book/[id]/[...slug]',
 ];
 
 export const loadCSSAsynchronously = (url, appendAfter) => {
@@ -94,12 +91,6 @@ export const getCriticalCSSFileForPath = pathname => {
 			criticalCSSString = {
 				mobile: mobileExperienceCriticalCSS,
 				desktop: desktopExperienceCriticalCSS,
-			};
-			break;
-		case '/book/[id]/[...slug]':
-			criticalCSSString = {
-				mobile: mobileBookingCriticalCSS,
-				desktop: desktopBookingCriticalCSS,
 			};
 			break;
 		default:

@@ -109,39 +109,3 @@ module.exports = {
 			'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36',
 	},
 };
-
-const bookingPageUrlSet = {
-	displayName: 'BOOKING PAGE',
-	paths: [
-		{
-			path: 'https://www.headout.com/book/11665/select/',
-			bookingId: 11665,
-			dateQueryRequired: true,
-		},
-		{
-			path: 'https://www.headout.com/book/8541/checkout/?pax.adult=1&pax.child=0&time=FLEXIBLE_START_TIME&tourId=15250&variantId=15250',
-			bookingId: 8541,
-			dateQueryRequired: true,
-		},
-		{
-			path: 'https://www.headout.com/book/7658/svg-variant/',
-			bookingId: 7658,
-			dateQueryRequired: true,
-		},
-		{
-			path: 'https://www.headout.com/book/3023/seatmap-variant/?variantId=4700',
-			bookingId: 3023,
-			dateQueryRequired: true,
-		},
-		{
-			path: 'https://www.headout.com/book/7658/svg-select/',
-			bookingId: 7658,
-		},
-	],
-	outputPath: {
-		mobile: `${criticalCSSDirectory}/booking-mobile-critical-styles.css`,
-		desktop: `${criticalCSSDirectory}/booking-desktop-critical-styles.css`,
-	},
-};
-
-module.exports.bookingPageUrlSet = bookingPageUrlSet;
