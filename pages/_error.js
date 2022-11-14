@@ -82,14 +82,22 @@ ErrorPage.getInitialProps = async ({
 	err,
 }) => {
 	if (req && res && isProductionEnvironment()) {
-		const Papertrail = await import('Server/papertrail');
-		Papertrail.default.logError(
-			`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
-				Object.keys(query).length !== 0 ? JSON.stringify(query) : ''
-			}`,
-			err?.message ?? '',
-			err?.stack ?? '',
-		);
+		if (res.statusCode !== 404) {
+			captureException(err?.stack ? err : new Error(UNKNOWN_ERROR), {
+				tags: {
+					exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+				},
+			});
+		} else {
+			const Papertrail = await import('Server/papertrail');
+			Papertrail.default.logError(
+				`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
+					Object.keys(query).length !== 0 ? JSON.stringify(query) : ''
+				}`,
+				err?.message ?? '',
+				err?.stack ?? '',
+			);
+		}
 	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	await store.dispatch(changePage(PAGE_TYPE.ERROR));

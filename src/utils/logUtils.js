@@ -3,6 +3,8 @@ import {
 	isProductionEnvironment,
 	isServer,
 } from './envUtils';
+import { getPostRequest } from './fetchUtils';
+import { debounce } from './gen';
 
 export const log = (...printStatement) => {
 	if (isLogEnabled() && isDevelopmentEnvironment()) {
@@ -38,3 +40,30 @@ export const error = (...err) => {
 export const isLogEnabled = () => {
 	return process.env.LOG === 'enable';
 };
+
+/*
+Util method to log to papertrail from client
+From server you can directly log with papertrail lib
+but for client side error you have to go with api route
+Added buffer support, so it doesn't call api as soon as it receives
+Experimental: use it with caution
+*/
+export const logToPaperTrailFromBrowser = (() => {
+	let errQueue = [];
+	async function captureException(errQueue) {
+		try {
+			const request = getPostRequest(errQueue);
+			await fetch(`/feapi/capture-exception/`, request);
+			return true;
+		} catch (e) {
+			return false;
+		} finally {
+			errQueue = [];
+		}
+	}
+	const debouncedCaptureException = debounce(captureException, 1000);
+	return async (title, err) => {
+		errQueue.push({ title, err });
+		debouncedCaptureException([...errQueue]);
+	};
+})();

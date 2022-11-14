@@ -4,6 +4,7 @@ import resolveResponse from './resolveResponse';
 
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
+import { logToPaperTrailFromBrowser } from './logUtils';
 
 const FETCH_PARAMS = {
 	credentials: 'include',
@@ -23,7 +24,17 @@ const fetchWrapper = (source, options = {}) => {
 				Papertrail.default.logError(
 					`[API REQUEST FAILED] [${
 						response.status
-					}] - ${source} - ${JSON.stringify(options)}`,
+					}] - [server error] - ${source} - ${JSON.stringify(
+						options,
+					)}`,
+				);
+			} else if (response.status >= 400 && isProductionEnvironment()) {
+				logToPaperTrailFromBrowser(
+					`[API REQUEST FAILED] [${
+						response.status
+					}] - [client error] -${source} - ${JSON.stringify(
+						options,
+					)}`,
 				);
 			}
 			return resolveResponse(response);

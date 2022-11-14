@@ -8,4 +8,10 @@ Sentry.init({
 	environment: process.env.NEXT_PUBLIC_NODE_ENV,
 	autoSessionTracking: false,
 	ignoreUrls: [/https?:\/\/(www\.)?(localhost|next-deimos)\.com/],
+	beforeBreadcrumb(breadcrumb, hint) {
+		return breadcrumb.type === 'http' &&
+			(hint?.response?.url ?? '').includes('newrelic.com/agent_listener')
+			? null
+			: breadcrumb;
+	},
 });

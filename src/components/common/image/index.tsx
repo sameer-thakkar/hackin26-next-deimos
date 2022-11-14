@@ -11,6 +11,7 @@ import {
 	getShimmerStringSVGMarkup,
 	toBase64,
 } from './util';
+import { logToPaperTrailFromBrowser } from 'Utils/logUtils';
 
 const Image: React.FC<CustomImageProps> = ({
 	height,
@@ -36,13 +37,16 @@ const Image: React.FC<CustomImageProps> = ({
 	React.useEffect(() => {
 		const isAcceptableUnkownSource = /blog\/wp-content/.test(finalUrl);
 		if (!isKnownSource && !isAcceptableUnkownSource) {
-			captureMessage(SENTRY_ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
-				extra: {
-					pageUrl: window.location.href,
-					src,
-					finalUrl,
+			logToPaperTrailFromBrowser(
+				SENTRY_ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED,
+				{
+					extra: {
+						pageUrl: window.location.href,
+						src,
+						finalUrl,
+					},
 				},
-			});
+			);
 		}
 	}, []);
 

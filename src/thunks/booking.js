@@ -21,7 +21,11 @@ import {
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import { error as errorfromLogUtils, warn } from 'Utils/logUtils';
+import {
+	error as errorfromLogUtils,
+	logToPaperTrailFromBrowser,
+	warn,
+} from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackOrderFailure } from 'Utils/analytics';
@@ -278,13 +282,11 @@ const commonMakeBooking =
 			.then(successCallback)
 			.catch(e => {
 				if (failureCallback) failureCallback();
-				Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
-					extra: {
-						tgid: id,
-						hsid: getSandboxID(getState()),
-						user: getUser(getState()),
-						exception: JSON.stringify(e),
-					},
+				logToPaperTrailFromBrowser(BOOKING_API_FLOW_EVENTS.FAILURE, {
+					tgid: id,
+					hsid: getSandboxID(getState()),
+					user: getUser(getState()),
+					exception: JSON.stringify(e),
 				});
 			});
 	};

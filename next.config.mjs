@@ -220,6 +220,7 @@ const SentryWebpackPluginOptions = {
 	// For all available options, see:
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
-export default process.env.NEXT_PUBLIC_NODE_ENV === 'development'
+export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
