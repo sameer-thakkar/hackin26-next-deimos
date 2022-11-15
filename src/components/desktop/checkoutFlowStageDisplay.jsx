@@ -91,9 +91,10 @@ const CheckoutFlowStageDisplay = ({
 		});
 	};
 
-	const documentReferrer = document
-		? document?.referrer || `https://${host?.replace('book.', 'www.')}`
-		: null;
+	const documentReferrer =
+		typeof document !== 'undefined'
+			? document?.referrer || `https://${host?.replace('book.', 'www.')}`
+			: null;
 	const referrer = host?.includes('book.') ? documentReferrer : null;
 	let productLink = referrer || urlSlugs?.[getApiString(lang)];
 	let experienceName = truncateToWord(productName, 34);
