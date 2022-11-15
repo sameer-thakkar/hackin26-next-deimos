@@ -382,7 +382,7 @@ const handleDataFetchError = err => dispatch => {
 		error(err);
 		notify.showNetworkError('Unable to fetch Itinerary Details');
 	}
-	return Promise.reject();
+	return Promise.reject(err);
 };
 
 /**
