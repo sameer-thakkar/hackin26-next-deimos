@@ -54,6 +54,10 @@ const TimeListDropdown = styled.div`
 	padding: 0;
 	display: grid;
 
+	.core-dropdown-wrapper {
+		width: 100%;
+	}
+
 	.core-dropdown {
 		width: 40rem;
 		height: unset;
@@ -66,6 +70,7 @@ const TimeListDropdown = styled.div`
 			${({ highlight }) =>
 				highlight ? colors.DS_WARNING_RED.LIGHT_TONE1 : colors.GREY.E2};
 		background-clip: padding-box;
+		position: relative;
 
 		&:hover {
 			box-shadow: 0 3px 4px ${colors.GREY.F3};
@@ -98,6 +103,7 @@ const TimeListDropdown = styled.div`
 			border-radius: 8px;
 			overflow: auto;
 			box-sizing: border-box;
+			left: 0;
 
 			.list-item {
 				position: relative;
@@ -125,6 +131,12 @@ const TimeListDropdown = styled.div`
 		}
 
 		.selected-list-item {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			height: 100%;
+			cursor: pointer;
+
 			.price-block {
 				display: none;
 			}

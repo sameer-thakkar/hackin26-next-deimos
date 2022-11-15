@@ -22,7 +22,7 @@
 		"lint": "next lint"
 	},
 	"dependencies": {
-		"@headout/aer": "headout/aer#051b4f7a55dc04150c2e64f8fc97da5c121f3a31",
+		"@headout/aer": "headout/aer#aa4ac04a779bc78cc8d9515b7c002733c33b7228",
 		"@headout/aqua": "1.8.3",
 		"@headout/fresh-aer": "0.4.2",
 		"@next/bundle-analyzer": "^12.1.0",

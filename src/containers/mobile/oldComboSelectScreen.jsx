@@ -62,10 +62,12 @@ const ComboSelectScreen = ({
 	const [currentSubstep, jumpToSubstep] = React.useState(
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
 	);
-	const { couponCode } = Router.query;
-	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	const [showPromoBanner, setShowPromoBanner] = React.useState(false);
 
 	useEffect(() => {
+		const { couponCode } = Router.query;
+
+		setShowPromoBanner(!!couponCode);
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
 

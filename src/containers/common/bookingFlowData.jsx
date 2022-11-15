@@ -68,7 +68,7 @@ import { isReservationFlow } from 'Utils/reserveUtils';
 import embedScript from 'Components/common/embedScript';
 class BookingFlowData extends React.Component {
 	state = {
-		isDataLoaded: false,
+		isDataLoaded: typeof window === 'undefined',
 	};
 
 	componentDidMount() {
@@ -294,9 +294,7 @@ class BookingFlowData extends React.Component {
 		document.title = getProductPageTitle(product) || document.title;
 	};
 
-	onPaymentGatewayLoaded = () => {
-		const { paymentGatewayType } = this.props;
-	};
+	onPaymentGatewayLoaded = () => {};
 
 	getMobileBookingFlowHeader = () => {
 		const { product, pricing, booking, host, location } = this.props;
