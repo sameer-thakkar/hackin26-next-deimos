@@ -161,6 +161,7 @@ const CategoryPageWrapper = styled.div`
 		flex-direction: column;
 		padding: 0 1.6em;
 		align-items: center;
+		overflow-x: hidden;
 	}
 
 	&.is-amp {

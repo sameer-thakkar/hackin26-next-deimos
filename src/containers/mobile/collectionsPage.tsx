@@ -76,6 +76,7 @@ const CollectionWrapper = styled.div`
 	.mobile-grid-wrapper {
 		flex-direction: column;
 		padding: 0 1.6rem 1.6rem 0;
+		overflow-x: hidden;
 	}
 
 	.mobile-list-wrapper {
