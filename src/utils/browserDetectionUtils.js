@@ -12,7 +12,7 @@ export const checkIfIE = cookies => {
 		return null;
 	}
 
-	if (window && window.navigator) {
+	if (typeof window !== 'undefined' && window.navigator) {
 		const ua = window.navigator.userAgent;
 		/* MSIE used to detect old browsers and Trident used to newer ones*/
 		const is_ie = ua.indexOf('MSIE ') > -1 || ua.indexOf('Trident/') > -1;

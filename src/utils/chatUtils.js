@@ -22,7 +22,11 @@ export const openChatWithCustomMessage = _msg => {
 };
 
 export const openChatWithCustomVariables = customVariables => {
-	if (window && window.LC_API && window.LC_API.set_custom_variables) {
+	if (
+		typeof window !== 'undefined' &&
+		window.LC_API &&
+		window.LC_API.set_custom_variables
+	) {
 		window.LC_API.params =
 			window.LC_API.set_custom_variables(customVariables);
 		window.LC_API.params = customVariables;

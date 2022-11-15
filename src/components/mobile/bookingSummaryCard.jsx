@@ -534,7 +534,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 
 	state = {
 		bookingDetailsHeight: this.bookingDetailsRef?.current?.clientHeight,
-		pageHasScrolled: window.scrollY > 10,
+		pageHasScrolled:
+			typeof window === 'undefined' ? false : window.scrollY > 10,
 	};
 
 	setPageScrollStatus = () => {
