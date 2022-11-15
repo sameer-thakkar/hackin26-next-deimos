@@ -996,6 +996,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		},
 	);
 
+	initGlobalLocale({ lang, cookies });
+
 	return {
 		lang,
 		pageProps: transformedPageProps,
