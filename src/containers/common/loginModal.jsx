@@ -107,13 +107,16 @@ const LoginModalWrapper = styled.div`
 	&.expanded-modal {
 		.core-modal-content {
 			width: 100%;
-			height: 100%;
+			height: 85%;
 			padding: 1.5em;
+			bottom: 0;
+			position: fixed;
 
 			.login-modal {
 				width: 100%;
 				height: 100%;
 				display: block;
+				overflow-y: hidden;
 
 				.login-modal-exit {
 					display: flex;
@@ -123,9 +126,9 @@ const LoginModalWrapper = styled.div`
 				.email-login-box-wrapper {
 					display: grid;
 					grid-template-areas: 'title' 'subtitle' 'field' 'cta';
-					grid-template-rows: repeat(3, min-content) auto;
+					grid-template-rows: repeat(4, min-content);
 					height: 100%;
-					padding: 5em 0 2em;
+					padding: 0 0 2em;
 
 					h3 {
 						grid-area: title;
@@ -206,22 +209,17 @@ class LoginModal extends React.Component {
 
 	onSend = email => this.setState({ email });
 
-	getLoginModalContent = user =>
-		this.state.isMobile ? (
+	getLoginModalContent = user => (
+		<>
+			<LH2 className='login-modal-title'>{strings.LOGIN_MODAL.TITLE}</LH2>
+			<LP className='login-modal-subtitle'>
+				{strings.LOGIN_MODAL.SUBTITLE}
+			</LP>
+			<LoginWrapper user={user} hideEmailButton={true} />
+			<LP className='login-modal-divider'>{strings.OR}</LP>
 			<EmailLoginBox onSend={this.onSend} />
-		) : (
-			<>
-				<LH2 className='login-modal-title'>
-					{strings.LOGIN_MODAL.TITLE}
-				</LH2>
-				<LP className='login-modal-subtitle'>
-					{strings.LOGIN_MODAL.SUBTITLE}
-				</LP>
-				<LoginWrapper user={user} hideEmailButton={true} />
-				<LP className='login-modal-divider'>{strings.OR}</LP>
-				<EmailLoginBox onSend={this.onSend} />
-			</>
-		);
+		</>
+	);
 
 	triggerClose = () => {
 		this.setState({ email: '' }, this.props.onClose);
