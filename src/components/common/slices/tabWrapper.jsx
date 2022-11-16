@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import { useAmp } from 'next/amp';
 import { getFontDetailsByLabel } from '@headout/aer';
 import sliceHandler from './sliceHandler';
 import { RichText } from 'prismic-reactjs';
@@ -90,40 +89,6 @@ const StyledTab = styled.div`
 	}}
 `;
 
-const AmpSelectorContainer = styled.div`
-	width: calc(100vw - 40px);
-	amp-selector [role='tab'] {
-		cursor: pointer;
-		padding-bottom: 1.6rem;
-		display: block;
-		width: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	}
-
-	amp-selector [role='tab'][selected] {
-		color: ${colors.BRAND_COLORS.PURPS};
-		border-bottom: 0.1rem solid;
-		outline: none;
-	}
-
-	amp-selector [role='tabpanel'] {
-		display: none;
-	}
-
-	amp-selector [role='tabpanel'][selected] {
-		outline: none;
-		display: block;
-		margin-top: 2.4em;
-		.tab-item-amp {
-			display: block;
-		}
-	}
-
-	.tab-heading {
-		color: ${colors.GREY_DS.G2};
-	}
-`;
-
 const TabWrapper = props => {
 	const {
 		heading,
@@ -131,7 +96,6 @@ const TabWrapper = props => {
 		sliceProps: parentSliceProps,
 		description,
 	} = props;
-	const isAmp = useAmp();
 	const defaultTab = slices.findIndex(
 		slice => slice.primary.is_default === 'Yes',
 	);
@@ -156,74 +120,28 @@ const TabWrapper = props => {
 			<Conditional if={heading || hasDescription}>
 				{hasDescription ? <RichContent render={description} /> : null}
 			</Conditional>
-			{isAmp ? (
-				<AmpSelectorContainer>
-					<amp-selector
-						className='tabs-with-selector tabs'
-						role='tablist'
-						on='select:tabWrapperPanel.toggle(index=event.targetOption, value=true)'
-						keyboard-select-mode='focus'
-					>
-						{modifiedSlices.map((slice, index) => {
-							return (
-								<div
-									key={index}
-									role='tab'
-									className='tab-heading'
-									option={`${index}`}
-									selected={index === 0}
-								>
-									{slice.primary.title}
-								</div>
-							);
-						})}
-					</amp-selector>
-					<amp-selector id='tabWrapperPanel'>
-						<div className='tab-content-wrap'>
-							{modifiedSlices.map((slice, keyIndex) => {
-								return (
-									<div
-										key={keyIndex}
-										role='tabpanel'
-										option={`${keyIndex}`}
-										selected={keyIndex === 0}
-									>
-										{sliceHandler(slice, {
-											...sliceProps,
-											isActive: keyIndex === activeTabId,
-										})}
-									</div>
-								);
-							})}
-						</div>
-					</amp-selector>
-				</AmpSelectorContainer>
-			) : (
-				<>
-					<div className='tabs'>
-						{slices.map((slice, index) => {
-							return (
-								<StyledTab
-									as='h3'
-									key={index}
-									isActive={activeTabId === index}
-									onClick={() => setActiveTab(index)}
-								>
-									{slice.primary.title}
-								</StyledTab>
-							);
-						})}
-					</div>
-					<div className='tab-content-wrap'>
-						{slices.map((slice, tabIndex) => {
-							return sliceHandler(slice, {
-								...sliceProps,
-								isActive: tabIndex === activeTabId,
-							});
-						})}
-					</div>
-				</>
-			)}
+			<div className='tabs'>
+				{slices.map((slice, index) => {
+					return (
+						<StyledTab
+							as='h3'
+							key={index}
+							isActive={activeTabId === index}
+							onClick={() => setActiveTab(index)}
+						>
+							{slice.primary.title}
+						</StyledTab>
+					);
+				})}
+			</div>
+			<div className='tab-content-wrap'>
+				{slices.map((slice, tabIndex) => {
+					return sliceHandler(slice, {
+						...sliceProps,
+						isActive: tabIndex === activeTabId,
+					});
+				})}
+			</div>
 		</StyledTabWrapper>
 	);
 

@@ -1292,7 +1292,6 @@ export const QUERY_PARAM = {
 	CREDIT_CASHBACK: 'creditCashback',
 	LIMIT: 'limit',
 	OFFSET: 'offset',
-	AMP: 'amp',
 	REDIRECT: 'redirect',
 	SECURE_ID: 'secureId',
 	CKO_SESSION_ID: 'cko-session-id',

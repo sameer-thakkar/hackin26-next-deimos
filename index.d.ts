@@ -3,8 +3,4 @@ declare module '*.svg' {
 	export default ReactComponent;
 }
 
-declare namespace JSX {
-	interface IntrinsicElements {
-		'amp-img': any;
-	}
-}
+declare namespace JSX {}

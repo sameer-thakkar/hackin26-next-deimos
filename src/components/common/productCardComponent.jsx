@@ -27,7 +27,6 @@ import L1Booster from 'Components/common/l1Booster';
 import PageLoader from 'Components/common/pageLoader';
 import PriceBlock from 'Components/common/priceBlock';
 import Conditional from 'Components/common/conditional';
-import withAmp from 'HOC/withAmp';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Constants */
@@ -51,10 +50,8 @@ import fonts from 'Static/typography/fonts';
 export const ProductCard = styled.div`
 	position: relative;
 	display: flex;
-	width: ${({ isAmp, isComparisonTable, fullWidthCards, isTopPicks }) =>
-		isAmp
-			? '100%'
-			: fullWidthCards && isTopPicks
+	width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
+		fullWidthCards && isTopPicks
 			? 'calc(100vw - 3.4em)'
 			: fullWidthCards
 			? 'calc(100vw - 4em)'
@@ -72,10 +69,8 @@ export const ProductCard = styled.div`
 
 	@media (max-width: 768px) {
 		margin: ${props => (props.isProductPage ? '0 1.6rem 0 0' : 0)};
-		width: ${({ isAmp, isComparisonTable, fullWidthCards, isTopPicks }) =>
-			isAmp
-				? '100%'
-				: fullWidthCards && isTopPicks
+		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
+			fullWidthCards && isTopPicks
 				? 'calc(100vw - 5em)'
 				: fullWidthCards
 				? 'calc(100vw - 4.8em)'
@@ -328,7 +323,6 @@ class ProductCardComponentElements extends React.Component {
 			priority = false,
 			paramLang,
 			className = '',
-			amp,
 			cardType,
 			isComparisonTable,
 			fullWidthCards,
@@ -431,9 +425,6 @@ class ProductCardComponentElements extends React.Component {
 				productCard,
 				paramLang,
 			});
-		if (amp) {
-			productUrl = `${productUrl}?amp=1`;
-		}
 		const hasInstantConfirmation =
 			getDescriptorByType({
 				descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
@@ -446,11 +437,9 @@ class ProductCardComponentElements extends React.Component {
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
-				onClick={amp ? null : this.handleClick}
-				on={amp ? `tap:AMP.navigateTo(url="${productUrl}")` : null}
+				onClick={this.handleClick}
 				role={'button'}
 				tabIndex={0}
-				isAmp={amp}
 				isComparisonTable={isComparisonTable}
 				fullWidthCards={fullWidthCards}
 				isTopPicks={isTopPicks}
@@ -458,7 +447,6 @@ class ProductCardComponentElements extends React.Component {
 				isProductPage={isProductPage}
 			>
 				<CardContainer
-					isAmp={amp}
 					className='product-card'
 					fullWidthCards={fullWidthCards}
 					isComparisonTable={isComparisonTable}
@@ -561,7 +549,6 @@ ProductCardComponentElements.propTypes = {
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,
 	cookies: PropTypes.object,
-	amp: PropTypes.bool,
 	isComparisonTable: PropTypes.bool,
 	fullWidthCards: PropTypes.bool,
 	isTopPicks: PropTypes.bool,
@@ -589,10 +576,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ProductCardComponent = withAmp(
-	withCookies(
-		withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
-	),
+const ProductCardComponent = withCookies(
+	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
 );
 
 export default ProductCardComponent;

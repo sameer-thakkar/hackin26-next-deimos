@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utils */
-import { getOnTapScrollEvent } from 'Utils/ampUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 /* Components/Containers */
@@ -15,7 +14,6 @@ import Conditional from 'Components/common/conditional';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { AMP_SCROLLTO_POSITIONS } from 'Constants/constants';
 
 /* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
@@ -215,10 +213,6 @@ const SectionsTabCarousel = ({
 				key={id}
 				id={id}
 				onClick={() => onSectionTabClick({ constructedId })}
-				on={getOnTapScrollEvent(
-					constructedId,
-					AMP_SCROLLTO_POSITIONS.CENTER,
-				)}
 				svgUrl={getCategoryIconUrl({ entityId, isCategory })}
 			>
 				<Conditional if={!isOnCollectionsPage}>

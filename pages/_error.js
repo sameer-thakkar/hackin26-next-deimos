@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import Head from 'next/head';
 import { captureException } from '@sentry/nextjs';
 
 /* Components/Containers */
@@ -62,14 +61,7 @@ const ErrorPage = props => {
 		) : (
 			<MobileError {...props} />
 		);
-	return (
-		<>
-			<Head>
-				<link rel='amphtml' />
-			</Head>
-			{PlatformUtils.isDesktop() ? desktopError : mobileError};
-		</>
-	);
+	return PlatformUtils.isDesktop() ? desktopError : mobileError;
 };
 
 ErrorPage.getInitialProps = async ({

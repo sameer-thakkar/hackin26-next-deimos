@@ -7,7 +7,6 @@ import { getReviewsPageUrl } from 'Utils/productUtils';
 import Conditional from '../common/conditional';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
-import withAmp from 'HOC/withAmp';
 /* Constants */
 import { strings } from 'Constants/strings';
 
@@ -21,7 +20,6 @@ class ReviewSection extends React.PureComponent {
 		ratingsCount: PropTypes.number,
 		ratingsSplit: PropTypes.object,
 		product: PropTypes.object,
-		amp: PropTypes.bool,
 	};
 
 	state = {
@@ -48,7 +46,7 @@ class ReviewSection extends React.PureComponent {
 			: this.props.userReviews.length;
 
 	render() {
-		const { amp, product, onShowMoreClick, collapsed, params } = this.props;
+		const { product, onShowMoreClick, collapsed, params } = this.props;
 		const reviewsPageUrl = getReviewsPageUrl({
 			product,
 			paramLang: params && params.lang,
@@ -60,11 +58,11 @@ class ReviewSection extends React.PureComponent {
 		const ratingBarComps = [];
 		const ratingData = {
 			...{
-				'5': 0,
-				'4': 0,
-				'3': 0,
-				'2': 0,
-				'1': 0,
+				5: 0,
+				4: 0,
+				3: 0,
+				2: 0,
+				1: 0,
 			},
 			...this.props.ratingsSplit,
 		};
@@ -89,10 +87,7 @@ class ReviewSection extends React.PureComponent {
 			});
 
 		return (
-			<div
-				id={amp ? 'reviews-section' : null}
-				className='reviews-section'
-			>
+			<div className='reviews-section'>
 				<Conditional if={collapsed}>
 					<div className='sub-header'>
 						<LSpan>{strings.PPRS_RATINGS_AND_REVIEWS}</LSpan>
@@ -121,14 +116,7 @@ class ReviewSection extends React.PureComponent {
 					{collapsed ? (
 						<div
 							className='show-more-button'
-							onClick={amp ? null : onShowMoreClick}
-							on={
-								amp
-									? `tap:AMP.navigateTo(url="${reviewsPageUrl}", target="_blank")`
-									: null
-							}
-							role={amp ? 'button' : null}
-							tabIndex={amp ? '0' : null}
+							onClick={onShowMoreClick}
 						>
 							<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
 						</div>
@@ -155,4 +143,4 @@ class ReviewSection extends React.PureComponent {
 	}
 }
 
-export default withAmp(ReviewSection);
+export default ReviewSection;

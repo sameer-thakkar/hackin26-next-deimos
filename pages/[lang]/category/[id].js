@@ -16,7 +16,6 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
-	isAmpUrl,
 } from 'Utils/urlUtils';
 import {
 	getCategoryCanonicalUrl,
@@ -92,7 +91,6 @@ CategoryPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId } = query;
-	const isAmp = isAmpUrl(query);
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -193,7 +191,6 @@ CategoryPage.getInitialProps = async ({
 		pageSortingParams,
 		cityCode,
 		isCategoryPage: true,
-		isAmp,
 		pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
 		prismicLongFormContent: {
 			slices,
@@ -219,7 +216,6 @@ CategoryPage.getInitialProps = async ({
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
-				isAmp,
 				queryParamsString,
 			}),
 			currentUrl,
@@ -239,7 +235,5 @@ CategoryPage.getInitialProps = async ({
 };
 
 CategoryPage.displayName = 'CategoryPage';
-
-export const config = { amp: 'hybrid' };
 
 export default CategoryPage;

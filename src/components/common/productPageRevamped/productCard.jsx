@@ -26,7 +26,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import PriceBlock from './priceBlock';
 import Conditional from '../conditional';
 import colors from 'Static/typography/colors';
-import withAmp from 'HOC/withAmp';
 import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from '../localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
@@ -37,7 +36,7 @@ import { sanitiseURLProtocol } from 'Utils/imageUtils';
 export const ProductCard = styled.div`
 	position: relative;
 	display: flex;
-	width: ${({ isAmp }) => (isAmp ? '100%' : '28.3em')};
+	width: 28.3rem;
 	cursor: pointer;
 	outline: none;
 	margin: 1.15em;
@@ -51,7 +50,7 @@ export const ProductCard = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: ${({ isAmp }) => (isAmp ? '0' : '0 1.2rem 0 0')};
+		margin: 0 1.2rem 0 0;
 		:hover {
 			transform: none;
 		}
@@ -285,7 +284,6 @@ class ProductCardComponentElements extends React.Component {
 			productCard,
 			paramLang,
 			className = '',
-			amp,
 			cardType,
 			fullWidthCard,
 		} = this.props;
@@ -322,9 +320,6 @@ class ProductCardComponentElements extends React.Component {
 		const isDigitalExperienceProductCard =
 			isDigitalExperienceProductCardfromProductUtils(productCard);
 		const duration = formatDurationToHoursMinutes(minDuration);
-		if (amp) {
-			productUrl = `${productUrl}?amp=1`;
-		}
 		const hasInstantConfirmation =
 			getDescriptorByType({
 				descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
@@ -344,18 +339,16 @@ class ProductCardComponentElements extends React.Component {
 					itemScope: true,
 					itemType: 'https://schema.org/Product',
 				})}
-				onClick={amp ? null : this.handleClick}
-				on={amp ? `tap:AMP.navigateTo(url="${productUrl}")` : null}
+				onClick={this.handleClick}
 				role={'button'}
 				tabIndex={0}
-				isAmp={amp}
 			>
 				<Conditional if={constructStructuralData}>
 					<meta itemProp='url' content={productUrl} />
 					<meta itemProp='name' content={name} />
 					<meta itemProp='image' content={prefixedImageUrl} />
 				</Conditional>
-				<CardContainer isAmp={amp} className='product-card'>
+				<CardContainer className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
 							isDigitalExperienceProductCard && duration,
@@ -378,7 +371,6 @@ class ProductCardComponentElements extends React.Component {
 							src={imageUrl}
 							width={336}
 							height={210}
-							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>
 					<ProductContent hasDescriptors={hasDescriptors}>
@@ -516,7 +508,6 @@ ProductCardComponentElements.propTypes = {
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,
 	cookies: PropTypes.object,
-	amp: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -540,10 +531,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ProductCardComponent = withAmp(
-	withCookies(
-		withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
-	),
+const ProductCardComponent = withCookies(
+	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
 );
 
 export default ProductCardComponent;

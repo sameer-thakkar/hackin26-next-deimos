@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { useAmp } from 'next/amp';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { Chevron } from 'Assets/svg/productPage';
@@ -64,18 +63,6 @@ const Title = styled.summary`
 		.heading-text:after {
 			display: none;
 		}
-
-		${({ isAmp }) => {
-			return (
-				isAmp &&
-				`
-			background-color: transparent;
-			outline: none;
-			border: none;
-			margin: 0;
-		`
-			);
-		}}
 	}
 `;
 
@@ -105,7 +92,6 @@ const Accordion = ({
 	renderAsChildren = false,
 	trackClickEvent = null,
 }) => {
-	const isAmp = useAmp();
 	const accordionRef = useRef(null);
 
 	const handleClick = () => {
@@ -131,7 +117,6 @@ const Accordion = ({
 				role='button'
 				tabIndex={0}
 				className='heading'
-				isAmp={isAmp}
 				onClick={handleClick}
 			>
 				<div
@@ -175,7 +160,6 @@ Accordion.propsTypes = {
 	isAccordionPanelOpen: PropTypes.Boolean,
 	heading: PropTypes.string,
 	content: PropTypes.any,
-	isAmp: PropTypes.bool,
 };
 
 export default Accordion;

@@ -4,9 +4,7 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
-import Head from 'next/head';
 import dynamic from 'next/dynamic';
-import { useAmp } from 'next/amp';
 
 /* Components/Containers */
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -46,7 +44,6 @@ import { getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
-import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 
@@ -234,7 +231,6 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const isAmp = useAmp();
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -289,7 +285,6 @@ const CollectionsPage = ({
 		collection: collectionsInfo,
 		city,
 		lang,
-		isAmp,
 	});
 	const shouldShowBlogsSection =
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
@@ -310,14 +305,6 @@ const CollectionsPage = ({
 
 	return (
 		<>
-			<Head>
-				{!isAmp && (
-					<link
-						rel='amphtml'
-						href={getPaginatedPageAmpUrl(location)}
-					/>
-				)}
-			</Head>
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 				<BreadCrumbContainer>

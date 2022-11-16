@@ -7,33 +7,7 @@ import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import withAmp from 'HOC/withAmp';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
-
-const ProductCardCarouselAmp = styled.div`
-	display: flex;
-	overflow-x: auto;
-	padding: 0 2.4rem 2.4rem;
-	scrollbar-width: none;
-	margin-bottom: 2rem;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
-
-	.amp-product-card-wrapper {
-		margin-right: 1.6rem;
-
-		&:last-child {
-			margin-right: 0;
-		}
-
-		> .product-card {
-			width: 27rem;
-		}
-	}
-`;
-
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
 		showMoreText: PropTypes.string,
@@ -41,7 +15,6 @@ class ProductCardGrid extends React.PureComponent {
 		className: PropTypes.string,
 		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
-		amp: PropTypes.bool,
 		fullWidthCards: PropTypes.bool,
 		showAsVerticalList: PropTypes.bool,
 	};
@@ -86,18 +59,15 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreLink,
 			className,
 			showMoreText,
-			amp,
 			showAsVerticalList,
 			fullWidthCards,
 			showViewAllLink = true,
 		} = this.props;
-		const ProductCard = amp ? ProductCardComp : this.ProductCard;
 		let productCardComps = productIds
 			.map(this.mapProductIdToProps)
 			.map(props => (
-				<ProductCard
+				<this.ProductCard
 					className={classNames({
-						'amp-product-card-wrapper': amp,
 						'full-width-mobile-card': fullWidthCards,
 					})}
 					key={props.id}
@@ -126,12 +96,8 @@ class ProductCardGrid extends React.PureComponent {
 			''
 		);
 
-		const productCardAmp = (
-			<ProductCardCarouselAmp>{productCardComps}</ProductCardCarouselAmp>
-		);
 		const productGripWrapperClass = classNames({
-			'amp-product-grid-wrapper': amp,
-			'product-grid-wrapper': !amp,
+			'product-grid-wrapper': true,
 			'vertical-list': showAsVerticalList,
 		});
 
@@ -143,7 +109,7 @@ class ProductCardGrid extends React.PureComponent {
 					}}
 					className={productGripWrapperClass}
 				>
-					{amp ? productCardAmp : productCardComps}
+					{productCardComps}
 				</div>
 				{productCardComps.length > 1 && showViewAllLink
 					? viewAllLink
@@ -153,4 +119,4 @@ class ProductCardGrid extends React.PureComponent {
 	}
 }
 
-export default withAmp(ProductCardGrid);
+export default ProductCardGrid;

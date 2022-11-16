@@ -6,7 +6,6 @@ import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
 import Rating from 'Components/common/productPageRevamped/rating';
-import withAmp from 'HOC/withAmp';
 import { truncateNumber } from 'Utils/gen';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
@@ -49,23 +48,14 @@ class ProductRating extends React.PureComponent {
 	};
 
 	render() {
-		const { avgRating, numRatings, amp } = this.props;
+		const { avgRating, numRatings } = this.props;
 		return (
 			<RatingWrapper>
 				<span className='product-rating-value'>
 					{avgRating.toFixed(1)}
 				</span>
 				<Rating value={avgRating} isMobile={true} />
-				<ReviewCount
-					onClick={!amp ? this.onRatingClick : null}
-					on={
-						amp
-							? 'tap:AMP.scrollTo(id="reviews-section", position="center")'
-							: null
-					}
-					role={amp ? 'button' : null}
-					tabIndex={amp ? '0' : null}
-				>
+				<ReviewCount onClick={this.onRatingClick}>
 					<LSpan className='product-review'>
 						({truncateNumber(numRatings).toLowerCase()})
 					</LSpan>
@@ -79,7 +69,6 @@ ProductRating.propTypes = {
 	avgRating: PropTypes.number,
 	numRatings: PropTypes.number,
 	reviewSectionRef: PropTypes.any,
-	amp: PropTypes.bool,
 };
 
-export default withAmp(ProductRating);
+export default ProductRating;

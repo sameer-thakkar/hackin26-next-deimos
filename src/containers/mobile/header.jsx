@@ -419,7 +419,7 @@ class HeaderElements extends React.Component {
 	}
 
 	getLanguageSelectorModal() {
-		const { citiesMap, currentCityCode, isAMP } = this.props;
+		const { citiesMap, currentCityCode } = this.props;
 
 		return (
 			<PopUpSlide
@@ -450,7 +450,6 @@ class HeaderElements extends React.Component {
 			languageMap,
 			languageCode,
 			currenciesMap,
-			isAMP,
 		} = this.props;
 		if (!languageMap) return;
 		const currency =
@@ -472,7 +471,7 @@ class HeaderElements extends React.Component {
 				ref={this.selfRef}
 			>
 				<div className='left confirmation-header'>
-					<Logo clickUrl='/' ampWidth={112.5} ampHeight={18} />
+					<Logo clickUrl='/' />
 				</div>
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>
@@ -496,12 +495,8 @@ class HeaderElements extends React.Component {
 						</Conditional>
 					</HeaderElementSection>
 				</div>
-				<Conditional if={!isAMP}>
-					<>
-						{!isErrorPage ? this.getLanguageSelectorModal() : null}
-						{this.getCurrencySelectorModal()}
-					</>
-				</Conditional>
+				{!isErrorPage ? this.getLanguageSelectorModal() : null}
+				{this.getCurrencySelectorModal()}
 			</MobileHeader>
 		);
 	}

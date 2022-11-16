@@ -8,7 +8,6 @@ import cookie, { setCookie } from 'nookies';
 import Cookies from 'js-cookie';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
-import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { StyleSheetManager } from 'styled-components';
 import rtlPlugin from 'stylis-plugin-rtl';
@@ -154,28 +153,17 @@ const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
 
-const NonAmpAnalytics = ({ host }) => {
-	const isAmp = useAmp();
-	if (isAmp) {
-		return null;
-	}
-
-	return <Analytics host={host} />;
-};
-
 const Clarity = ({ cookies }) => {
-	const isAmp = useAmp();
-
 	React.useEffect(() => {
 		let clarityProjectId = cookies[COOKIE.CLARITY_PROJECT_ID];
 		if (!clarityProjectId?.length) {
 			clarityProjectId = initClarityProjectId();
 		}
 
-		if (!isAmp && isProductionEnvironment()) {
+		if (isProductionEnvironment()) {
 			initializeClarity(clarityProjectId);
 		}
-	}, [cookies, isAmp]);
+	}, [cookies]);
 
 	return null;
 };
@@ -675,7 +663,7 @@ class AppElements extends App {
 								content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
 							/>
 						)}
-						<NonAmpAnalytics host={host} />
+						<Analytics host={host} />
 					</Head>
 					<AlgoliaSearchContextProvider
 						isBookingPage={isBookingPage}
@@ -813,6 +801,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const languageFromUrl = getLanguageFromUrl(location);
 	const isCritical = isCriticalPath(ctx);
 	const isCriticalEnabled = isCriticalEnabledPath(pathname);
+
+	if (query?.amp) {
+		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
+	}
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({

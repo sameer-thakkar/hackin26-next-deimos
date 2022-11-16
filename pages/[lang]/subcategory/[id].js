@@ -17,7 +17,6 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
-	isAmpUrl,
 } from 'Utils/urlUtils';
 import {
 	getLangAlternateTags,
@@ -94,7 +93,6 @@ SubCategoryPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId } = query;
-	const isAmp = isAmpUrl(query);
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -201,7 +199,6 @@ SubCategoryPage.getInitialProps = async ({
 		lang,
 		pageSortingParams,
 		cityCode,
-		isAmp,
 		isSubCategoryPage: true,
 		pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 		subCategoryId: id,
@@ -229,7 +226,6 @@ SubCategoryPage.getInitialProps = async ({
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
-				isAmp,
 				queryParamsString,
 			}),
 			currentUrl,
@@ -249,7 +245,5 @@ SubCategoryPage.getInitialProps = async ({
 };
 
 SubCategoryPage.displayName = 'SubCategoryPage';
-
-export const config = { amp: 'hybrid' };
 
 export default SubCategoryPage;

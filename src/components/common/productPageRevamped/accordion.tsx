@@ -46,7 +46,6 @@ const AccordionWrapper = styled.section<{
 `;
 
 const HeaderWrapper = styled.div<{
-	isAmp: boolean;
 	isDisabled: boolean;
 	isBroadway: boolean;
 	isDesktop: boolean;
@@ -66,17 +65,10 @@ const HeaderWrapper = styled.div<{
 	:focus {
 		outline: none;
 	}
-	${({ isAmp }) =>
-		isAmp &&
-		`background-color: white; 
-		border: none; 
-		padding-right: 0; 
-		`}
 `;
 
 const IconWrapper = styled.div<{
 	isOpen: boolean;
-	isAmp: boolean;
 	isBroadway: boolean;
 	isDesktop: boolean;
 	isFirst: boolean;
@@ -94,11 +86,6 @@ const IconWrapper = styled.div<{
 		return style;
 	}}
 	transition: transform 0.1s ease !important;
-
-	${({ isAmp }) =>
-		isAmp &&
-		`margin-bottom: 1rem; transform: none;
-	`}
 `;
 
 const ContentBlock = styled.div<{
@@ -132,40 +119,6 @@ const ContentBlock = styled.div<{
 
 type ClickableRegionTypes = 'header' | 'whole';
 
-const AmpWrapperHOC = ({
-	isAmp,
-	children,
-	isOpen,
-	onClick,
-	isWholeAccordionClickable,
-	classNameForAmpAccordionSection,
-	addHeaderPadding,
-	isDisabled,
-	isDesktop,
-	isBroadway,
-}) =>
-	isAmp ? (
-		<section
-			className={classNameForAmpAccordionSection}
-			// @ts-ignore
-			expanded={isOpen ? '' : undefined}
-		>
-			{children}
-		</section>
-	) : (
-		<AccordionWrapper
-			isOpen={isOpen}
-			isWholeAccordionClickable={isWholeAccordionClickable}
-			onClick={isDisabled ? () => {} : onClick}
-			addHeaderPadding={addHeaderPadding}
-			isDisabled={isDisabled}
-			isDesktop={isDesktop}
-			isBroadway={isBroadway}
-		>
-			{children}
-		</AccordionWrapper>
-	);
-
 interface IOpenHandler {
 	handleSelection: Function;
 	currentStep: string;
@@ -178,8 +131,6 @@ interface IAccordionProps {
 	isAccordionPanelOpen?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
 	clickableRegion?: ClickableRegionTypes;
-	isAmp?: boolean;
-	classNameForAmpAccordionSection?: string;
 	addHeaderPadding?: boolean;
 	isDisabled?: boolean;
 	isBroadway?: boolean;
@@ -197,8 +148,6 @@ const Accordion = ({
 	clickEvent,
 	ignoredElementsForClickBubbling = ['a', 'button', 'input', 'iframe'],
 	clickableRegion = 'whole',
-	isAmp = false,
-	classNameForAmpAccordionSection = 'amp-accordion-custom',
 	addHeaderPadding = true,
 	isDisabled = false,
 	isBroadway = false,
@@ -226,22 +175,24 @@ const Accordion = ({
 		}
 	};
 	return (
-		<AmpWrapperHOC
+		<AccordionWrapper
 			isOpen={isOpen}
-			isAmp={isAmp}
-			onClick={clickableRegion === 'whole' ? handleClick : null}
 			isWholeAccordionClickable={clickableRegion === 'whole'}
-			classNameForAmpAccordionSection={classNameForAmpAccordionSection}
+			onClick={
+				isDisabled
+					? () => {}
+					: clickableRegion === 'whole'
+					? handleClick
+					: null
+			}
 			addHeaderPadding={addHeaderPadding}
 			isDisabled={isDisabled}
-			isBroadway={isBroadway}
 			isDesktop={isDesktop}
+			isBroadway={isBroadway}
 		>
 			<HeaderWrapper
 				role='button'
 				onClick={clickableRegion === 'header' ? handleClick : null}
-				as={isAmp ? 'header' : 'div'}
-				isAmp={isAmp}
 				isDisabled={isDisabled}
 				isBroadway={isBroadway}
 				isDesktop={isDesktop}
@@ -251,7 +202,6 @@ const Accordion = ({
 				<Conditional if={(isBroadway && !isDisabled) || !isBroadway}>
 					<IconWrapper
 						isOpen={isOpen}
-						isAmp={isAmp}
 						isBroadway={isBroadway}
 						isDesktop={isDesktop}
 						isFirst={isFirst}
@@ -270,7 +220,7 @@ const Accordion = ({
 			>
 				{children}
 			</ContentBlock>
-		</AmpWrapperHOC>
+		</AccordionWrapper>
 	);
 };
 

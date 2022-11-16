@@ -311,7 +311,6 @@ const CitiesPageElements = ({
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}
-						isAmp={false}
 						lfcSuffixOverride={lfcSuffixOverride}
 						entityDisplayName={cityDisplayName}
 						wrapInFAQSchema={wrapInFAQSchema}

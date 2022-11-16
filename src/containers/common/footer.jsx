@@ -314,8 +314,6 @@ const FooterElements = props => {
 							'/'
 						}
 						whitewash={false}
-						ampWidth={153}
-						ampHeight={22.39}
 					/>
 					<BrandingPara className='headout-description'>
 						<span>{strings.FT_HEADOUT_EXPERIENCE}</span>

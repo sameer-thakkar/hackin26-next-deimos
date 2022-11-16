@@ -30,7 +30,6 @@ const ExpandedCategoryViewElements = ({
 	const categoryUrlAsPath = getCategoryUrlAsPath({
 		urlSlugs,
 		lang,
-		isAmp: false,
 	});
 	const constructorId = `${SECTION_CONSTRUCTOR_PREFIX}_${title.replace(
 		/ /g,

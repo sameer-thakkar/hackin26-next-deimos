@@ -3,9 +3,6 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import BannerComp from 'Components/mobile/banner';
-import withAmp from 'HOC/withAmp';
-import Conditional from 'Components/common/conditional';
-import Image from 'Components/common/image';
 import StaticBanner from 'Components/common/staticBanner';
 import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
 
@@ -98,7 +95,6 @@ const BannerCarouselSection = ({
 	pageType,
 	isMobile,
 	className,
-	amp,
 	cityDisplayName,
 }) => {
 	const slider = useRef(null);
@@ -141,20 +137,6 @@ const BannerCarouselSection = ({
 		return <ul className='paginator-wrapper'>{paginator}</ul>;
 	};
 
-	const getBannersAmp = () => {
-		return banners.map((banner, i) => (
-			<Image
-				key={i}
-				src={banner?.imageUrl}
-				width={400}
-				height={250}
-				role='presentation'
-				alt={banner?.alt}
-				layout='fill'
-			/>
-		));
-	};
-
 	const sliderSettings = {
 		infinite: true,
 		slidesToShow: 1,
@@ -194,29 +176,15 @@ const BannerCarouselSection = ({
 
 	return (
 		<SliderWrapper noOfSlides={banners.length}>
-			<Conditional if={amp}>
-				<amp-carousel
-					width='400'
-					height='250'
-					layout='responsive'
-					type='slides'
-					autoplay=''
-					delay='1500'
-				>
-					{getBannersAmp()}
-				</amp-carousel>
-			</Conditional>
-			<Conditional if={!amp}>
-				<Slider
-					className={className}
-					onClick={onClick}
-					ref={slider}
-					{...sliderSettings}
-				>
-					{getBannerComponents()}
-				</Slider>
-			</Conditional>
-			<Conditional if={!amp}>{createPagination()}</Conditional>
+			<Slider
+				className={className}
+				onClick={onClick}
+				ref={slider}
+				{...sliderSettings}
+			>
+				{getBannerComponents()}
+			</Slider>
+			{createPagination()}
 		</SliderWrapper>
 	);
 };
@@ -226,9 +194,8 @@ BannerCarouselSection.propTypes = {
 	className: PropTypes.string,
 	onClick: PropTypes.func,
 	pageType: PropTypes.string,
-	amp: PropTypes.bool,
 };
 
-const BannerCarousel = withAmp(BannerCarouselSection);
+const BannerCarousel = BannerCarouselSection;
 
 export default BannerCarousel;

@@ -2,8 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import BannerComp from './banner';
-import withAmp from 'HOC/withAmp';
-import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import colors from 'Static/typography/colors';
 
@@ -52,7 +50,6 @@ const BannerCarouselSection = ({
 	pageType,
 	isMobile,
 	className,
-	amp,
 	isOverlay,
 	onSwipe,
 }) => {
@@ -159,39 +156,10 @@ const BannerCarouselSection = ({
 		);
 	};
 
-	const getBannersAmp = () => {
-		return banners.map((banner, i) => (
-			<Image
-				key={i}
-				src={banner?.imageUrl}
-				width={400}
-				height={250}
-				role='presentation'
-				alt={banner.alt}
-				priority={i === 0}
-				layout={'responsive'}
-			/>
-		));
-	};
-
 	return (
 		<BannerWrapper className={className} onClick={onClick} ref={bannerRef}>
-			<Conditional if={amp}>
-				<amp-carousel
-					width='400'
-					height='250'
-					layout='responsive'
-					type='slides'
-					autoplay=''
-					delay='1500'
-				>
-					{getBannersAmp()}
-				</amp-carousel>
-			</Conditional>
-			<Conditional if={!amp}>
-				{getBannerComponents()}
-				{createPagination()}
-			</Conditional>
+			{getBannerComponents()}
+			{createPagination()}
 		</BannerWrapper>
 	);
 };
@@ -201,10 +169,9 @@ BannerCarouselSection.propTypes = {
 	className: PropTypes.string,
 	onClick: PropTypes.func,
 	pageType: PropTypes.string,
-	amp: PropTypes.bool,
 	isOverlay: PropTypes.bool,
 };
 
-const BannerCarousel = withAmp(BannerCarouselSection);
+const BannerCarousel = BannerCarouselSection;
 
 export default BannerCarousel;

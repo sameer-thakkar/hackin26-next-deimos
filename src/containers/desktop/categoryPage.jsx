@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import withCookies from 'HOC/withCookies';
@@ -54,7 +53,6 @@ import {
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Constants */
@@ -250,7 +248,6 @@ const CategoryPageElements = ({
 	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-	const paginatedPageAmpUrl = getPaginatedPageAmpUrl(location);
 	const wrapperClassNames = classNames('tourlist-wrapper', {
 		'full-width': productsNotFound,
 	});
@@ -266,11 +263,6 @@ const CategoryPageElements = ({
 
 	return (
 		<>
-			<Head>
-				{!!paginatedPageAmpUrl && (
-					<link rel='amphtml' href={paginatedPageAmpUrl} />
-				)}
-			</Head>
 			<CategoryPageWrapper
 				isTourListPage={isTourListPage}
 				className={wrapperClassNames}
@@ -394,7 +386,6 @@ const CategoryPageElements = ({
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}
-						isAmp={false}
 						lfcSuffixOverride={lfcSuffixOverride}
 						entityDisplayName={nameFromEntityInfo}
 						wrapInFAQSchema={wrapInFAQSchema}

@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { getReviewsPageUrl } from 'Utils/productUtils';
+
 import Conditional from 'Components/common/conditional';
 /* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import withAmp from 'HOC/withAmp';
 /* Constants */
 import { strings } from 'Constants/strings';
 import ReviewElement from 'Components/common/productPageRevamped/reviewElement';
@@ -52,7 +51,6 @@ class ReviewSection extends React.PureComponent {
 		ratingsCount: PropTypes.number,
 		ratingsSplit: PropTypes.object,
 		product: PropTypes.object,
-		amp: PropTypes.bool,
 		trackShowMoreReviewsClicks: PropTypes.func,
 	};
 
@@ -72,6 +70,10 @@ class ReviewSection extends React.PureComponent {
 				: this.state.showCount + this.state.paginationStep;
 		this.setState({ showCount: count });
 	};
+	onCollapsedShowMoreClick = e => {
+		e.stopPropagation(); // prevent Accordion collapse
+		this.props.onShowMoreClick();
+	};
 
 	getProcessedReviews = (showCount = 5) =>
 		this.props.userReviews.slice(0, showCount);
@@ -82,20 +84,8 @@ class ReviewSection extends React.PureComponent {
 			: this.props.userReviews.length;
 
 	render() {
-		const {
-			amp,
-			product,
-			onShowMoreClick,
-			collapsed,
-			params,
-			ratingsCount,
-			averageRating,
-			ratingsSplit,
-		} = this.props;
-		const reviewsPageUrl = getReviewsPageUrl({
-			product,
-			paramLang: params && params.lang,
-		});
+		const { collapsed, ratingsCount, averageRating, ratingsSplit } =
+			this.props;
 		const userReviews = this.getProcessedReviews(this.state.showCount);
 		const reviewSectionComps = userReviews.map((userReview, index) => (
 			<ReviewElement {...userReview} key={index} />
@@ -129,7 +119,7 @@ class ReviewSection extends React.PureComponent {
 			});
 
 		return (
-			<Wrapper id={amp ? 'reviews-section' : null}>
+			<Wrapper>
 				<div>
 					<RatingsStarsAndAverage
 						ratingsCount={ratingsCount}
@@ -142,22 +132,7 @@ class ReviewSection extends React.PureComponent {
 					if={this.state.showCount < this.getShowAllReviewsCount()}
 				>
 					{collapsed ? (
-						<ShowMoreButton
-							onClick={
-								amp
-									? null
-									: e => {
-											e.stopPropagation(); // prevent Accordion collapse
-											onShowMoreClick();
-									  }
-							}
-							on={
-								amp
-									? `tap:AMP.navigateTo(url="${reviewsPageUrl}", target="_blank")`
-									: null
-							}
-							tabIndex={amp ? '0' : null}
-						>
+						<ShowMoreButton onClick={this.onCollapsedShowMoreClick}>
 							<LSpan className='show-more-text'>
 								{strings.PPPR_SHOW_MORE_CTA}
 							</LSpan>
@@ -185,4 +160,4 @@ class ReviewSection extends React.PureComponent {
 	}
 }
 
-export default withAmp(ReviewSection);
+export default ReviewSection;

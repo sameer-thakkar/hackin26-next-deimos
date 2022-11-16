@@ -1,33 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import withAmp from 'HOC/withAmp';
-import classNames from 'classnames';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 const ListWrapper = styled.div`
 	overflow: visible;
 	position: relative;
 	margin: 0 -2.4rem;
-
-	.amp-product-card-wrapper {
-		height: 100%;
-		width: 100%;
-	}
 `;
 
-const ampGrid = css`
-	overflow-x: auto;
-	padding: 0 2.4em 2em;
-	transform: translateZ(0);
-`;
-
-const grid = css`
+const GridWrapper = styled.div`
 	display: flex;
 	overflow-x: auto;
 	-webkit-overflow-scrolling: touch;
@@ -47,10 +34,6 @@ const grid = css`
 	}
 `;
 
-const GridWrapper = styled.div`
-	${({ isAmp }) => (isAmp ? ampGrid : grid)}
-`;
-
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
 		showMoreText: PropTypes.string,
@@ -59,7 +42,6 @@ class ProductCardGrid extends React.PureComponent {
 		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
 		showMoreLinkHref: PropTypes.string,
-		amp: PropTypes.bool,
 	};
 
 	onContainerMount = el => {
@@ -106,18 +88,11 @@ class ProductCardGrid extends React.PureComponent {
 			className,
 			showMoreText,
 			showMoreLinkHref,
-			amp,
 		} = this.props;
-		const ProductCard = amp ? ProductCardComp : this.ProductCard;
+		const ProductCard = this.ProductCard;
 		let productCardComps = productIds
 			.map(this.mapProductIdToProps)
-			.map(props => (
-				<ProductCard
-					className={classNames({ 'amp-product-card-wrapper': amp })}
-					key={props.id}
-					{...props}
-				/>
-			));
+			.map(props => <ProductCard key={props.id} {...props} />);
 
 		if (productCardComps.length === 0) {
 			productCardComps = [0, 1].map(i => (
@@ -135,29 +110,14 @@ class ProductCardGrid extends React.PureComponent {
 			''
 		);
 
-		const productCardAmp = (
-			<amp-carousel
-				className='product-grid-carousel'
-				autoplay=''
-				controls=''
-				height='280'
-				width='300'
-				layout='responsive'
-				type='slides'
-			>
-				{productCardComps}
-			</amp-carousel>
-		);
-
 		return (
 			<ListWrapper className={`${className || ''}`}>
 				<GridWrapper
-					isAmp={amp}
 					ref={el => {
 						this.onContainerMount(el);
 					}}
 				>
-					{amp ? productCardAmp : productCardComps}
+					{productCardComps}
 				</GridWrapper>
 				{productCardComps.length > 1 ? viewAllLink : null}
 			</ListWrapper>
@@ -165,4 +125,4 @@ class ProductCardGrid extends React.PureComponent {
 	}
 }
 
-export default withAmp(ProductCardGrid);
+export default ProductCardGrid;

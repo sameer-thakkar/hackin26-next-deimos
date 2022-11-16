@@ -8,7 +8,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
 
 /* Components/Containers */
-import withAmp from 'HOC/withAmp';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import FloatingButton from 'Components/common/floatingButton';
 import PopUpSlide from 'Components/mobile/popUpSlide';
@@ -164,13 +163,6 @@ const CategoryPageWrapper = styled.div`
 		overflow-x: hidden;
 	}
 
-	&.is-amp {
-		font-size: 10px;
-		a {
-			text-decoration: none;
-		}
-	}
-
 	.loader-button-container {
 		margin: auto;
 	}
@@ -318,7 +310,6 @@ const CategoryPageElements = ({
 	isSubCategoryPage,
 	subCategoryId,
 	categoryDetails,
-	isAmp,
 	prismicLongFormContent,
 	collectionIds,
 	blogPosts,
@@ -505,7 +496,6 @@ const CategoryPageElements = ({
 		heading,
 	});
 	const categoryPageWrapperClass = classNames({
-		'is-amp': isAmp,
 		'tourlist-wrapper': true,
 	});
 	const categoryUrlWithFiltersOpen =
@@ -515,7 +505,6 @@ const CategoryPageElements = ({
 					getCategoryUrlAsPath({
 						urlSlugs: entityUrlSlugs,
 						lang,
-						isAmp: false,
 					}),
 			  )}?${QUERY_PARAM.OPEN_FILTER_TRAY}=1`;
 	const categoryUrlWithCategoriesOpen =
@@ -525,7 +514,6 @@ const CategoryPageElements = ({
 					getCategoryUrlAsPath({
 						urlSlugs: entityUrlSlugs,
 						lang,
-						isAmp: false,
 					}),
 			  )}?${QUERY_PARAM.OPEN_CATEGORIES_TRAY}=1`;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
@@ -567,12 +555,7 @@ const CategoryPageElements = ({
 					/>
 				</BreadCrumbContainer>
 				<CategoryNameContainer
-					onClick={isAmp ? null : onShowCategoriesModalClick}
-					on={
-						isAmp
-							? `tap:AMP.navigateTo(url="${categoryUrlWithCategoriesOpen}")`
-							: null
-					}
+					onClick={onShowCategoriesModalClick}
 					role={'button'}
 					tabIndex={0}
 				>
@@ -710,7 +693,6 @@ const CategoryPageElements = ({
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}
-						isAmp={false}
 						lfcSuffixOverride={lfcSuffixOverride}
 						entityDisplayName={nameFromEntityInfo}
 						wrapInFAQSchema={wrapInFAQSchema}
@@ -734,7 +716,6 @@ const CategoryPageElements = ({
 				<Conditional if={totalItems > 1}>
 					<FloatingButton
 						clickCallback={onFilterFabClick}
-						ampClickUrl={categoryUrlWithFiltersOpen}
 						className={'filters-section-container'}
 					>
 						<LSpan className={'filters-text'}>
@@ -886,8 +867,6 @@ const mapDispatchToProps = (dispatch, ownProps) => {
 
 const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CategoryPage = connectCategoryPage(
-	withCookies(withAmp(CategoryPageElements)),
-);
+const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
 
 export default CategoryPage;

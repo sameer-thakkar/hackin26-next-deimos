@@ -10804,11 +10804,6 @@ posix-character-classes@^0.1.0:
   resolved "https://registry.yarnpkg.com/posix-character-classes/-/posix-character-classes-0.1.1.tgz#01eac0fe3b5af71a2a6c02feabb8c1fef7e00eab"
   integrity sha512-xTgYBc3fuo7Yt7JbiuFxSYGToMoz8fLoE6TC9Wx1P/u+LfeThMOAqmuyECnlBaaJb+u1m9hHiXUEtwW4OzfUJg==
 
-postcss-amp@^2.0.1:
-  version "2.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-amp/-/postcss-amp-2.0.1.tgz#103c5f38af8cb573a35f6fb024fe30fdd6d1d9c4"
-  integrity sha512-0tCt0F5Rrzb2Nhui6mna/pJyicMgOj+2yewdCUd2yzd6zYLMPJHmJmlJWCCgmQ+SqjS6SLSXGT4+Uz6dKOl5eQ==
-
 postcss-calc@^8.2.3:
   version "8.2.4"
   resolved "https://registry.yarnpkg.com/postcss-calc/-/postcss-calc-8.2.4.tgz#77b9c29bfcbe8a07ff6693dc87050828889739a5"

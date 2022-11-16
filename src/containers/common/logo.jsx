@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import classNames from 'classnames';
-import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 
@@ -54,14 +53,12 @@ const LogoSection = ({
 	currentPage,
 	clickUrl,
 	linkProps,
-	ampWidth,
-	ampHeight,
+	layout = 'fill',
 	whitewash = true,
 	forceFullyWhitewash = false,
 	confirmationPageLogo = false,
 }) => {
 	const location = useRouter();
-	const amp = useAmp();
 	const isWhitelabelHost = isWhitelabel({ host });
 
 	const whitewashLogo =
@@ -91,15 +88,6 @@ const LogoSection = ({
 		'with-powered-by': showPoweredLogo,
 	});
 
-	const conditionalProps = amp
-		? {
-				height: ampHeight,
-				width: ampWidth,
-		  }
-		: {
-				layout: 'fill',
-		  };
-
 	return (
 		<LinkWrapper
 			className='logo-wrapper'
@@ -114,7 +102,7 @@ const LogoSection = ({
 					className={logoClassNames}
 					useImg
 					priority
-					{...conditionalProps}
+					layout={layout}
 				/>
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />
@@ -129,8 +117,6 @@ LogoSection.propTypes = {
 	currentPage: PropTypes.string,
 	clickUrl: PropTypes.string,
 	linkProps: PropTypes.object,
-	ampWidth: PropTypes.number,
-	ampHeight: PropTypes.number,
 	layout: PropTypes.string,
 	whitewash: PropTypes.bool,
 	forceFullyWhitewash: PropTypes.bool,

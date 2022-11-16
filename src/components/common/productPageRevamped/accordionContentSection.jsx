@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
@@ -211,7 +210,6 @@ const AccordionContentSection = ({
 	isAccordionPanelOpen,
 	trackSectionViews,
 }) => {
-	const isAmp = useAmp();
 	const accordianRef = useRef();
 	const {
 		query: { lang = 'en' },
@@ -270,7 +268,6 @@ const AccordionContentSection = ({
 				}
 				isAccordionPanelOpen={isAccordionPanelOpen}
 				clickableRegion='header'
-				isAmp={isAmp}
 				trackClickEvent={trackSectionInteraction}
 				content={
 					htmlContent ? (

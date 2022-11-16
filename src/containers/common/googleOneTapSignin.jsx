@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import withAmp from 'HOC/withAmp';
 import { notify } from 'Components/common/notify';
 import embedScript from 'Components/common/embedScript';
 import { signInUser } from 'Thunks/user';
@@ -29,7 +28,6 @@ class GoogleOneTapSigninHandler extends React.Component {
 
 	static propTypes = {
 		cookies: PropTypes.object,
-		amp: PropTypes.bool,
 	};
 
 	getPromptStatus = prompt => {
@@ -118,9 +116,8 @@ class GoogleOneTapSigninHandler extends React.Component {
 	}
 
 	componentDidMount() {
-		const { cookies, showGoogleLogin, amp } = this.props;
+		const { cookies, showGoogleLogin } = this.props;
 		if (
-			!amp &&
 			showGoogleLogin &&
 			!isSignedIn(cookies) &&
 			!document.getElementById('google-one-tap-script') &&
@@ -150,10 +147,8 @@ const mapDispatchToProps = {
 	handleSignIn: signInUser,
 };
 
-const GoogleOneTapSignin = withAmp(
-	withCookies(
-		connect(mapStateToProps, mapDispatchToProps)(GoogleOneTapSigninHandler),
-	),
+const GoogleOneTapSignin = withCookies(
+	connect(mapStateToProps, mapDispatchToProps)(GoogleOneTapSigninHandler),
 );
 
 export default GoogleOneTapSignin;

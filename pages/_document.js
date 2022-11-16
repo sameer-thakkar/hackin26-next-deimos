@@ -23,13 +23,9 @@ import {
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
-import { AmpAnalytics } from 'Components/common/documentHead';
-import ampTourCss from '!!raw-loader!../src/css/amp/tour.min.css';
-import ampCollectionCss from '!!raw-loader!../src/css/amp/collection.min.css';
-import ampCategoryCss from '!!raw-loader!../src/css/amp/category.min.css';
 import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
 import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
-import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
+import { getSEOLanguageLabel } from 'Utils/urlUtils';
 import {
 	getCriticalCSSFileForPath,
 	initCriticalPath,
@@ -69,95 +65,53 @@ class MyDocument extends Document {
 			const host = getHost(store.getState());
 			const favicon = getConfigs(store.getState())?.faviconUrl;
 			const initialProps = await Document.getInitialProps(ctx);
-
-			const isAmp = isAmpUrl(query);
 			const isCritical = isCriticalPath(ctx);
 			const isCriticalEnabledForPath = isCriticalEnabledPath(pathname);
 			let stylesElement;
 
-			if (isAmp) {
-				let pathName;
-				let ampCss;
-				if (lang) {
-					pathName = pathname.split('/')[2];
-				} else {
-					pathName = pathname.split('/')[1];
-				}
-				switch (pathName) {
-					case 'collection':
-						ampCss = ampCollectionCss;
-						break;
-					case 'tour':
-						ampCss = ampTourCss;
-						break;
-					case 'category':
-						ampCss = ampCategoryCss;
-						break;
-					case 'subcategory':
-						ampCss = ampCategoryCss;
-						break;
-				}
-				stylesElement = (
-					<>
-						{initialProps.styles}
-						<style
-							dangerouslySetInnerHTML={{
-								__html: ampCss,
-							}}
-						/>
-						{JSON.parse(
-							JSON.stringify(sheet.getStyleElement()).replace(
-								/\s?!important/g,
-								'',
-							),
-						)}
-					</>
-				);
-			} else {
-				if (isCriticalEnabledForPath) {
-					if (isCritical) {
-						initCriticalPath(res);
-						const criticalCSSString =
-							getCriticalCSSFileForPath(pathname);
-						stylesElement = (
-							<>
-								{initialProps.styles}
-								<style
-									id='critical-style'
-									dangerouslySetInnerHTML={{
-										__html:
-											deviceType === DEVICE_TYPE.DESKTOP
-												? criticalCSSString.desktop
-												: criticalCSSString.mobile,
-									}}
-								/>
-								{sheet.getStyleElement()}
-							</>
-						);
-					} else {
-						stylesElement = (
-							<>
-								{initialProps.styles}
-								{sheet.getStyleElement()}
-							</>
-						);
-					}
-				} else {
+			if (isCriticalEnabledForPath) {
+				if (isCritical) {
+					initCriticalPath(res);
+					const criticalCSSString =
+						getCriticalCSSFileForPath(pathname);
 					stylesElement = (
 						<>
 							{initialProps.styles}
 							<style
+								id='critical-style'
 								dangerouslySetInnerHTML={{
 									__html:
 										deviceType === DEVICE_TYPE.DESKTOP
-											? desktopCss
-											: mobileCss,
+											? criticalCSSString.desktop
+											: criticalCSSString.mobile,
 								}}
 							/>
 							{sheet.getStyleElement()}
 						</>
 					);
+				} else {
+					stylesElement = (
+						<>
+							{initialProps.styles}
+							{sheet.getStyleElement()}
+						</>
+					);
 				}
+			} else {
+				stylesElement = (
+					<>
+						{initialProps.styles}
+						<style
+							dangerouslySetInnerHTML={{
+								__html:
+									deviceType === DEVICE_TYPE.DESKTOP
+										? desktopCss
+										: mobileCss,
+							}}
+						/>
+						{sheet.getStyleElement()}
+					</>
+				);
 			}
 
 			return {
@@ -169,7 +123,6 @@ class MyDocument extends Document {
 				styles: stylesElement,
 				isCritical,
 				isCriticalEnabledForPath,
-				isAmp,
 				pathname,
 			};
 		} finally {
@@ -182,7 +135,6 @@ class MyDocument extends Document {
 			host,
 			favicon,
 			lang,
-			isAmp,
 			pathname,
 			deviceType,
 			isCritical,
@@ -198,7 +150,7 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					{isProductionEnvironment() && !isAmp
+					{isProductionEnvironment()
 						? newRelicPerformanceMonitoring(
 								NEWRELIC_RUM_CONFIG.PRODUCTION,
 						  )
@@ -240,7 +192,7 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
-					{!isCritical && isCriticalEnabledForPath && !isAmp ? (
+					{!isCritical && isCriticalEnabledForPath ? (
 						<link
 							rel='stylesheet'
 							href={`/static/css/${
@@ -327,7 +279,6 @@ class MyDocument extends Document {
 					</Conditional>
 				</Head>
 				<body>
-					<AmpAnalytics host={host} />
 					<Main />
 					<NextScript />
 				</body>

@@ -11,12 +11,7 @@ import {
 } from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import withAmp from 'HOC/withAmp';
-import {
-	getExperiencePageUrl,
-	isMultiVariantComboProduct,
-} from 'Utils/productUtils';
-import { QUERY_PARAM } from 'Constants/constants';
+import { isMultiVariantComboProduct } from 'Utils/productUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 
@@ -30,7 +25,6 @@ class ContentBookButtonElements extends React.Component {
 		location: PropTypes.object,
 		params: PropTypes.object,
 		handleNextStepModalClick: PropTypes.func,
-		amp: PropTypes.bool,
 		selectedVariantId: PropTypes.number,
 		scrollToVariantSection: PropTypes.func,
 	};
@@ -121,42 +115,17 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
-		const {
-			product: { id },
-			params: { lang },
-			amp,
-		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable =
 			this.isDiscountedFuturesAvailable();
-		const onlyDiscountedFutures =
-			isDiscountedFuturesAvailable && !isProductAvailable;
 		const ctaText = this.getCtaText();
-		let bookingFlowAmpUrl;
-		if (isDiscountedFuturesAvailable && !onlyDiscountedFutures) {
-			bookingFlowAmpUrl = getExperiencePageUrl({
-				id,
-				lang,
-				query: `?${QUERY_PARAM.DF_SELECTION}=1`,
-			});
-		} else {
-			bookingFlowAmpUrl = `${getBookingFlowUrl({
-				id,
-				lang,
-			})}${onlyDiscountedFutures ? `?isDiscountedFutures=1` : ''}`;
-		}
 
 		return isProductAvailable || isDiscountedFuturesAvailable ? (
 			<div
 				className='book-now-wrapper block'
-				onClick={amp ? null : this.handleCTAClick}
+				onClick={this.handleCTAClick}
 			>
-				<a
-					className='book-now-wrapper block'
-					target={amp ? '_blank' : null}
-					rel={amp ? 'noreferrer' : null}
-					href={amp ? bookingFlowAmpUrl : null}
-				>
+				<a className='book-now-wrapper block'>
 					<div className='book-now available'>
 						<LSpan>{ctaText}</LSpan>
 					</div>
@@ -184,8 +153,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ContentBookButton = withAmp(
-	withRouter(connect(mapStateToProps)(ContentBookButtonElements)),
+const ContentBookButton = withRouter(
+	connect(mapStateToProps)(ContentBookButtonElements),
 );
 
 export default ContentBookButton;

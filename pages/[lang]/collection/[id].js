@@ -10,7 +10,6 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
-	isAmpUrl,
 	getLowerCaseLangCodes,
 } from 'Utils/urlUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
@@ -197,7 +196,6 @@ CollectionsPage.getInitialProps = async ({
 		}
 	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const isAmp = isAmpUrl(query);
 	const paginationParams = getPaginationParams({
 		query,
 		id,
@@ -285,7 +283,6 @@ CollectionsPage.getInitialProps = async ({
 		cityCode,
 		paginationParams,
 		collectionInfo,
-		isAmp,
 		prismicLongFormContent: {
 			slices,
 			entityHeadingOverride,
@@ -310,7 +307,6 @@ CollectionsPage.getInitialProps = async ({
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
-				isAmp: isAmp,
 				queryParamsString,
 				supportedLanguages,
 			}),
@@ -336,7 +332,5 @@ CollectionsPage.getInitialProps = async ({
 		},
 	};
 };
-
-export const config = { amp: 'hybrid' };
 
 export default CollectionsPage;

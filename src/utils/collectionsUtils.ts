@@ -43,7 +43,6 @@ import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	COLLECTION_PAGE_SECTIONS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
-	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
@@ -189,7 +188,6 @@ export const getCategoriesAndSubCategoriesInfo = (
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
-				isAmp: false,
 			});
 			const categoryUrlHref = getCategoryUrlHref({
 				id,
@@ -226,7 +224,6 @@ export const getCategoriesAndSubCategoriesInfo = (
 				const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
 					urlSlugs,
 					lang,
-					isAmp: false,
 				});
 				const subCategoryUrlHref = getSubCategoryUrlHref({
 					id: subCategory,
@@ -259,29 +256,20 @@ export const getSubCategoriesInfoByCategoryId = (
 	return subCategoryInfo;
 };
 
-export const getCollectionUrlAsPath = ({
-	urlSlugs,
-	lang = 'en',
-	isAmp = false,
-}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
+export const getCollectionUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
+	urlSlugs?.[getApiString(lang) || 'EN'];
 
 export const getCollectionUrlHref = ({ id, lang = 'en' }) =>
 	`/[lang]/collection/[id]/?id=${id}&lang=${lang}`;
 
-export const getCategoryUrlAsPath = ({
-	urlSlugs,
-	lang = 'en',
-	isAmp = false,
-}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
+export const getCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
+	urlSlugs?.[getApiString(lang) || 'EN'];
 
 export const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
-export const getSubCategoryUrlAsPath = ({
-	urlSlugs,
-	lang = 'en',
-	isAmp = false,
-}) => `${urlSlugs?.[getApiString(lang) || 'EN']}${isAmp ? '?amp=1' : ''}`;
+export const getSubCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
+	urlSlugs?.[getApiString(lang) || 'EN'];
 
 export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
@@ -310,14 +298,12 @@ export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
 	`${getBaseUrl()}${getSubCategoryUrlAsPath({
 		urlSlugs,
 		lang,
-		isAmp: false,
 	})}`;
 
 export const getCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
 	`${getBaseUrl()}${getCategoryUrlAsPath({
 		urlSlugs,
 		lang,
-		isAmp: false,
 	})}`;
 
 export const getCollectionCanonicalUrl = ({
@@ -328,7 +314,6 @@ export const getCollectionCanonicalUrl = ({
 	`${getBaseUrl()}${getCollectionUrlAsPath({
 		urlSlugs,
 		lang: supportedLanguages.includes(lang) ? lang : 'en',
-		isAmp: false,
 	})}`;
 
 export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
@@ -353,10 +338,7 @@ export const getQueryParamsFromPath = queryString => {
 	return query;
 };
 export const isOldQueryParameter = query => {
-	const newQueryParamsList = [
-		...CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
-		QUERY_PARAM.AMP,
-	];
+	const newQueryParamsList = [...CATEGORY_PAGE_DEFAULT_SORTING_PARAMS];
 
 	return Object.keys(query).some(key => !newQueryParamsList.includes(key));
 };
@@ -376,7 +358,7 @@ export const isNoIndex = ({
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
 };
 
-export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
+export const getCityPageCanonicalUrl = ({ urlSlugs, lang }) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
 		urlSlugs,
 		lang,
@@ -395,7 +377,7 @@ export const getPaginationParams = ({ query, id, type }) => {
 export const getLangAlternateTags = ({
 	urlSlugs,
 	lang,
-	isAmp = false,
+
 	queryParamsString,
 	supportedLanguages = SEO_INDEXABLE_LANGUAGE_CODES,
 }) => {
@@ -409,26 +391,14 @@ export const getLangAlternateTags = ({
 				hreflang: getSEOLanguageLabel(lang),
 				href: `${getBaseUrl()}${
 					urlSlugs?.[getApiString(lang) || 'EN']
-				}${
-					isAmp
-						? '?amp=1' +
-						  (queryParamsString ? '&' + queryParamsString : '')
-						: queryParamsString
-						? '?' + queryParamsString
-						: ''
-				}`,
+				}${queryParamsString ? '?' + queryParamsString : ''}`,
 			});
 		});
 		tags.push({
 			rel: 'alternate',
 			hreflang: 'x-default',
 			href: `${getBaseUrl()}${urlSlugs?.['EN']}${
-				isAmp
-					? '?amp=1' +
-					  (queryParamsString ? '&' + queryParamsString : '')
-					: queryParamsString
-					? '?' + queryParamsString
-					: ''
+				queryParamsString ? '?' + queryParamsString : ''
 			}`,
 		});
 	}
@@ -609,12 +579,7 @@ export const getRedirectedExperienceId = collectionInfo => {
 	return redirectedTourGroupId;
 };
 
-export const getBreadcrumbsForCollectionPage = ({
-	collection,
-	city,
-	lang,
-	isAmp,
-}) => {
+export const getBreadcrumbsForCollectionPage = ({ collection, city, lang }) => {
 	const { displayName, urlSlugs } = city;
 	const {
 		displayName: collectionDisplayName,
@@ -645,7 +610,6 @@ export const getBreadcrumbsForCollectionPage = ({
 					? getCollectionUrlAsPath({
 							urlSlugs: parentCollection.urlSlugs,
 							lang,
-							isAmp,
 					  })
 					: '',
 			),

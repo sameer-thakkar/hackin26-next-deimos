@@ -19,14 +19,12 @@ export const getCategoryUrl = ({
 	category,
 	paramLang = 'en',
 	withBase = false,
-	isAmp = false,
 }) => {
 	const { id: categoryId } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 	if (!category || !categoryId) return null;
 	const currentLang = paramLang ? getApiString(paramLang) : 'EN';
 	const entitySlug = category?.urlSlugs?.[currentLang];
-	const ampQueryParam = isAmp ? '?amp=1' : '';
-	return `${withBase ? getBaseUrl() : ''}${entitySlug}${ampQueryParam}`;
+	return `${withBase ? getBaseUrl() : ''}${entitySlug}`;
 };
 
 export const isNoIndex = ({ category, paramLang }) => {
@@ -39,7 +37,7 @@ export const isNoIndex = ({ category, paramLang }) => {
 	return true;
 };
 
-export const getCategoryMetaTags = ({ category, isAmp = false }) => {
+export const getCategoryMetaTags = ({ category }) => {
 	if (!category) return null;
 	const { supportedLanguages } = category;
 	const tags = supportedLanguages.map(lang => {
@@ -49,7 +47,6 @@ export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 			href: `${getCategoryUrl({
 				category,
 				paramLang: lang,
-				isAmp,
 				withBase: true,
 			})}`,
 		};
@@ -59,7 +56,6 @@ export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 		hreflang: 'x-default',
 		href: getCategoryUrl({
 			category,
-			isAmp,
 			withBase: true,
 		}),
 	});

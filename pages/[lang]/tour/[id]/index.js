@@ -24,7 +24,6 @@ import {
 	getBookingLandingStageUrl,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
-	isAmpUrl,
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import {
@@ -155,8 +154,6 @@ ProductPageElements.getInitialProps = async ctx => {
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
-	const isAmp = isAmpUrl(query);
-
 	if (!isNumericProductId(id)) {
 		return renderError(res, 404);
 	}
@@ -224,11 +221,10 @@ ProductPageElements.getInitialProps = async ctx => {
 	const getTitle = ({ store, params }) =>
 		getProductPageTitle(getProduct(store.getState(), params.id));
 
-	const getExperienceUrl = ({ store, params, isAmp = false }) =>
+	const getExperienceUrl = ({ store, params }) =>
 		getURLSlugForEntity({
 			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
-			isAmp,
 		});
 
 	const getMetaDescription = ({ store, params }) =>
@@ -241,10 +237,9 @@ ProductPageElements.getInitialProps = async ctx => {
 			isCityDiscoverable,
 		});
 
-	const getMetaTags = ({ store, params, isAmp }) =>
+	const getMetaTags = ({ store, params }) =>
 		getProductMetaTags({
 			product: getProduct(store.getState(), params.id),
-			isAmp,
 			paramLang: params.lang,
 		});
 	const state = store.getState();
@@ -290,7 +285,6 @@ ProductPageElements.getInitialProps = async ctx => {
 
 	return {
 		id,
-		isAmp,
 		lang: lang || 'en',
 		query,
 		product: getProduct(store.getState(), id),
@@ -302,9 +296,8 @@ ProductPageElements.getInitialProps = async ctx => {
 				? canonicalUrl
 				: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
-			metaTagString: getMetaTags({ store, params: query, isAmp }),
+			metaTagString: getMetaTags({ store, params: query }),
 			isNoIndex: isNoIndex({ store, params: query, isCityDiscoverable }),
-			ampUrl: getExperienceUrl({ store, params: query, isAmp: true }),
 			scripts: [getMetaScript({ store, params: query })],
 			currentUrl,
 		},
@@ -313,5 +306,5 @@ ProductPageElements.getInitialProps = async ctx => {
 };
 
 const ProductPage = connectProductPage(ProductPageElements);
-export const config = { amp: 'hybrid' };
+
 export default ProductPage;

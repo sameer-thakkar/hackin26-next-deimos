@@ -1,6 +1,5 @@
 import React from 'react';
 import NextFutureImage from 'next/future/image';
-import { useAmp } from 'next/amp';
 import { captureMessage } from '@sentry/nextjs';
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 import { SENTRY_ERROR_MESSAGES } from 'Constants/constants';
@@ -26,7 +25,6 @@ const Image: React.FC<CustomImageProps> = ({
 	style = {},
 	...otherProps
 }) => {
-	const isAmp = useAmp();
 	const sanitizedUrl = sanitiseImageUrl({ url: src });
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
@@ -51,18 +49,6 @@ const Image: React.FC<CustomImageProps> = ({
 	}, []);
 
 	if (!finalUrl) return null;
-
-	if (isAmp) {
-		return (
-			<amp-img
-				src={finalUrl}
-				height={height}
-				width={width}
-				alt={altText}
-				layout={layout}
-			/>
-		);
-	}
 
 	if (!isKnownSource || useImg) {
 		return (

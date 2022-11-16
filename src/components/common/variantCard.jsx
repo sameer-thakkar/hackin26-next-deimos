@@ -7,7 +7,6 @@ import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { TickSvg } from 'Assets/svg/productPage';
 import Conditional from 'Components/common/conditional';
-import withAmp from 'HOC/withAmp';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -25,8 +24,6 @@ const VariantCardWrapper = styled.div`
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 7px;
 	cursor: ${({ selected }) => (selected ? 'initial' : 'pointer')};
-
-	${({ isAmp }) => (isAmp ? 'text-decoration: none; color: inherit;' : '')};
 
 	@media (max-width: 768px) {
 		min-width: 24.8rem;
@@ -161,7 +158,6 @@ const VariantCard = ({
 	desc,
 	desktopCardWidth,
 	cardMargin,
-	amp = false,
 	router,
 	listingPrice,
 }) => {
@@ -176,15 +172,6 @@ const VariantCard = ({
 			cardMargin={cardMargin}
 			onClick={() => handleClick(variantId)}
 			selected={selected}
-			{...(amp && {
-				as: 'a',
-				href: getBookingFlowUrl({
-					variantId,
-					id,
-					stage: BOOKING_FLOW_STAGE.SELECT,
-				}),
-				isAmp: amp,
-			})}
 		>
 			<Name>
 				<span className='name-text'>{name}</span>
@@ -217,4 +204,4 @@ VariantCard.propTypes = {
 	cardMargin: PropTypes.number.isRequired,
 };
 
-export default withRouter(withAmp(VariantCard));
+export default withRouter(VariantCard);

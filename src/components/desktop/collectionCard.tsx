@@ -130,7 +130,6 @@ const CollectionCard = ({
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
-		isAmp: false,
 	});
 	const collectionUrlHref = getCollectionUrlHref({
 		id,

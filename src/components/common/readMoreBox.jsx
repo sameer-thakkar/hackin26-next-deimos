@@ -3,7 +3,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { useAmp } from 'next/amp';
 import classNames from 'classnames';
 
 /* Utilities */
@@ -47,7 +46,7 @@ const ReadMoreBox = ({
 	isInclusions,
 	readMoreHeight,
 }) => {
-	const [isExpanded, setIsExpanded] = React.useState(useAmp());
+	const [isExpanded, setIsExpanded] = React.useState(false);
 	const isDesktop = PlatformUtils.isDesktop();
 	const readMoreContainerClass = classNames({
 		'core-read-more-container': true,

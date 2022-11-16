@@ -636,7 +636,6 @@ class HeaderElements extends React.Component {
 				const collectionUrlAsPath = getCollectionUrlAsPath({
 					urlSlugs,
 					lang,
-					isAmp: false,
 				});
 				const collectionUrlHref = getCollectionUrlHref({
 					id,

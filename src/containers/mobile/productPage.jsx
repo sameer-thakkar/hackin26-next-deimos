@@ -22,11 +22,7 @@ import {
 	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
-import {
-	GMAPS_AMP_IFRAME_SRC_URL,
-	PAGE_TYPE,
-	QUERY_PARAM,
-} from 'Constants/constants';
+import { PAGE_TYPE, QUERY_PARAM } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
 import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';
 import ContentBookButton from 'Components/mobile/productPageRevamped/contentBookButton';
@@ -55,7 +51,6 @@ import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import withAmp from 'HOC/withAmp';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
 
@@ -289,7 +284,6 @@ class ProductPageElements extends ProductPageBase {
 		params: PropTypes.object,
 		location: PropTypes.object,
 		host: PropTypes.string,
-		amp: PropTypes.bool,
 	};
 
 	state = {
@@ -508,7 +502,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	showAddress = isDigitalExperienceProduct => {
-		const { amp, product } = this.props;
+		const { product } = this.props;
 		if (!product) return;
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
@@ -516,28 +510,6 @@ class ProductPageElements extends ProductPageBase {
 		const disableTranslate = this.shouldDisableTranslate();
 
 		if (!address && isDigitalExperienceProduct) return;
-
-		if (amp) {
-			return (
-				<AccordionContentSection
-					heading={strings.PP_HEADING_WHERE}
-					trackSectionViews={this.trackSectionViews}
-					isAccordionPanelOpen
-				>
-					{!latitude ? null : (
-						<div className='map-section'>
-							<amp-iframe
-								width='150'
-								height='100'
-								sandbox='allow-scripts allow-same-origin'
-								layout='responsive'
-								src={`${GMAPS_AMP_IFRAME_SRC_URL}?key=${getGCloudApiKey()}&q=${latitude},${longitude}&zoom=12`}
-							/>
-						</div>
-					)}
-				</AccordionContentSection>
-			);
-		}
 
 		return (
 			<AccordionContentSection
@@ -655,7 +627,6 @@ class ProductPageElements extends ProductPageBase {
 			helmetFunctions,
 			similarProductIds,
 			cookies,
-			amp,
 			selectVariantId,
 			variantId,
 			currentPage,
@@ -893,13 +864,10 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 						/>
 					) : null}
-
-					{!amp ? (
-						<MissingAnyInfo
-							product={product}
-							onMissingInfoClick={this.trackMissingInformation}
-						/>
-					) : null}
+					<MissingAnyInfo
+						product={product}
+						onMissingInfoClick={this.trackMissingInformation}
+					/>
 
 					<Conditional if={similarProductIds?.length > 0}>
 						<FeedSectionContainer>
@@ -995,4 +963,4 @@ class ProductPageElements extends ProductPageBase {
 }
 
 const ProductPage = connectProductPage(ProductPageElements);
-export default withRouter(withCookies(withAmp(ProductPage)));
+export default withRouter(withCookies(ProductPage));

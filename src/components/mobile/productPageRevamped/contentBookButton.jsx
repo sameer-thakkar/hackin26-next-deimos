@@ -8,7 +8,6 @@ import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getBooking, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import withAmp from 'HOC/withAmp';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -58,7 +57,6 @@ class ContentBookButtonElements extends React.Component {
 		location: PropTypes.object,
 		params: PropTypes.object,
 		handleNextStepModalClick: PropTypes.func,
-		amp: PropTypes.bool,
 	};
 
 	isProductAvailable = () => {
@@ -129,25 +127,11 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
-		const {
-			product: { id },
-			params: { lang },
-			amp,
-		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 
-		const bookingFlowAmpUrl = `${getBookingFlowUrl({
-			id,
-			lang,
-		})}`;
 		return isProductAvailable ? (
-			<div className='block' onClick={amp ? null : this.handleCTAClick}>
-				<a
-					className='block'
-					target={amp ? '_blank' : null}
-					rel={amp ? 'noreferrer' : null}
-					href={amp ? bookingFlowAmpUrl : null}
-				>
+			<div className='block' onClick={this.handleCTAClick}>
+				<a className='block'>
 					<BookNowButton isAvailable>
 						<LSpan className='btn-text'>{this.getCtaText()}</LSpan>
 					</BookNowButton>
@@ -176,8 +160,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ContentBookButton = withAmp(
-	withRouter(connect(mapStateToProps)(ContentBookButtonElements)),
+const ContentBookButton = withRouter(
+	connect(mapStateToProps)(ContentBookButtonElements),
 );
 
 export default ContentBookButton;

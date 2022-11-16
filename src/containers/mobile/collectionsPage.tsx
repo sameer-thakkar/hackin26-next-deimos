@@ -88,16 +88,6 @@ const CollectionWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 
-	&.is-amp {
-		font-size: 10px;
-		a {
-			text-decoration: none;
-		}
-		.product-list-wrapper {
-			margin-right: 1.6em;
-		}
-	}
-
 	.blogs-carousel-container {
 		margin-bottom: -4.8rem;
 	}
@@ -238,7 +228,6 @@ const CollectionsPage = ({
 	prismicLongFormContent,
 	citiesMap,
 	helmetFunctions,
-	isAmp,
 	location,
 	paginationParams,
 	onFetchCollectionsInfoById,
@@ -286,14 +275,10 @@ const CollectionsPage = ({
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
 
-	const ampClassName = classNames({
-		'is-amp': isAmp,
-	});
 	const { linkTexts, linkHrefs, linkUrls } = getBreadcrumbsForCollectionPage({
 		collection: collectionsInfo,
 		city,
 		lang,
-		isAmp,
 	});
 	const shouldShowBlogsSection =
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
@@ -315,7 +300,7 @@ const CollectionsPage = ({
 	);
 
 	return (
-		<CollectionWrapper className={ampClassName}>
+		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
 			<BreadCrumbContainer>
 				<BreadCrumb
@@ -481,7 +466,6 @@ const CollectionsPage = ({
 			<Conditional if={slices}>
 				<LongFormContent
 					slices={slices}
-					isAmp={false}
 					lfcSuffixOverride={lfcSuffixOverride}
 					entityDisplayName={collectionDisplayName}
 					wrapInFAQSchema={wrapInFAQSchema}

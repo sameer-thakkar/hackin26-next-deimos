@@ -83,7 +83,6 @@ export const getURLSlugForEntity = ({
 	product,
 	paramLang = 'en',
 	relative = false,
-	isAmp = false,
 }) => {
 	if (!product) return null;
 	const { supportedLanguages } = product;
@@ -94,16 +93,10 @@ export const getURLSlugForEntity = ({
 		? getApiString(paramLang)
 		: 'EN';
 	const productUrl = product?.urlSlugs?.[apiLang];
-	const ampQueryParam = isAmp ? '?amp=1' : '';
-	return `${relative ? '' : getBaseUrl()}${productUrl}${ampQueryParam}`;
+	return `${relative ? '' : getBaseUrl()}${productUrl}`;
 };
 
-export const getAlternateURL = ({
-	product,
-	paramLang,
-	relative = false,
-	isAmp = false,
-}) => {
+export const getAlternateURL = ({ product, paramLang, relative = false }) => {
 	if (!product) return null;
 	const productUrl = product?.url;
 	const canonicalUrl = product?.canonicalUrl;
@@ -111,10 +104,9 @@ export const getAlternateURL = ({
 		paramLang && paramLang.toUpperCase() !== 'EN'
 			? `/${paramLang.toLowerCase()}`
 			: '';
-	const ampQueryParam = isAmp ? '?amp=1' : '';
 	return `${relative ? '' : getBaseUrl()}${langPrefix}${
 		canonicalUrl || productUrl
-	}${ampQueryParam}`;
+	}`;
 };
 
 export const isNoIndex = ({
@@ -136,11 +128,6 @@ export const isProductSupportedInCurrentLanguage = ({
 	supportedLanguages,
 }) => {
 	return !!supportedLanguages.includes(getApiString(paramLang));
-};
-
-export const getProductCardClickAmpUrl = productCard => {
-	const { tourGroupUrl } = productCard;
-	return `${tourGroupUrl}?amp=1`;
 };
 
 export const isBroadwayProduct = productCard => {
@@ -416,7 +403,7 @@ export const getProductMetaDescription = product => {
 
 export const htmlEscapeQuoates = str => str.replace(/\"/g, '&quot;');
 
-export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
+export const getProductMetaTags = ({ product, paramLang }) => {
 	if (!product) return null;
 	const { listingPrice, name, displayTags, supportedLanguages } = product;
 	let tags = [
@@ -424,7 +411,6 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 		'<meta property="og:type" content="product" />',
 		`<meta property="og:url" content="${getURLSlugForEntity({
 			product,
-			isAmp,
 		})}" />`,
 		`<meta property="og:description" content="${htmlEscapeQuoates(
 			getProductMetaDescription(product),
@@ -473,7 +459,6 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 			`<link rel="alternate" hreflang="x-default" href="${getURLSlugForEntity(
 				{
 					product,
-					isAmp,
 				},
 			)}" />`,
 		);
@@ -492,7 +477,6 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 						)}" href="${getURLSlugForEntity({
 							product,
 							paramLang: lang,
-							isAmp,
 						})}" />`,
 				),
 		);
@@ -510,7 +494,6 @@ export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 			`<meta property="og:image:secure_url" content="${defaultImageUrl}" />`,
 			`<meta property="og:image:type" content="${getURLSlugForEntity({
 				product,
-				isAmp,
 			})}" />`,
 			'<meta property="og:image:width" content="768" />',
 			'<meta property="og:image:height" content="480" />',

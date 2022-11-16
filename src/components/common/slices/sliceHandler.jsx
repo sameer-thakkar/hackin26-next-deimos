@@ -72,8 +72,8 @@ const Wrapper = styled.div`
 	}
 `;
 
-const sliceHandler = (slice, sliceProps, isAmp) => {
-	const sliceComponent = getSlice(slice, sliceProps, isAmp);
+const sliceHandler = (slice, sliceProps) => {
+	const sliceComponent = getSlice(slice, sliceProps);
 	return sliceComponent ? (
 		<Wrapper className={`slice-wrapper ${slice.slice_type}`}>
 			{sliceComponent}
