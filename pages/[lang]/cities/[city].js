@@ -11,6 +11,8 @@ import {
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE,
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -32,14 +34,13 @@ import {
 	getMetaDescription,
 	getMetaTags,
 	getTitle,
-	getMetaTagString,
 } from 'Utils/citiesFeedPage';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
+import { getFaqSlicesScriptMeta, getBannerImage } from 'Utils/metaTagUtils';
 
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
@@ -93,6 +94,52 @@ const CityPage = props => {
 	) : (
 		<CitiesFeedPageMobile {...props} />
 	);
+};
+
+const getOGimage = ({ store }) => {
+	const state = store.getState();
+	const cityCode = state?.city?.currentCityCode;
+	const isDesktop = PlatformUtils.isDesktop();
+	const platform = isDesktop
+		? BANNERS_PLATFORM.DESKTOP
+		: BANNERS_PLATFORM.MOBILE;
+
+	let image;
+
+	const banners =
+		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
+	if (banners?.length) image = banners[0].imageUrl;
+
+	if (!image) {
+		const isDesktop = PlatformUtils.isDesktop();
+		image = isDesktop
+			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
+			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0];
+	}
+
+	return getBannerImage({
+		image,
+		width: 768,
+		desktopImageHeight: 319,
+		mobileImageHeight: 895,
+	});
+};
+
+const getOGImageParams = ({ store, lang, url }) => {
+	const imageData = getOGimage({ store });
+	const title = getTitle({
+		store,
+		lang,
+	});
+	let params = {
+		title,
+		url,
+	};
+	if (imageData?.image) {
+		params.imageData = imageData;
+	}
+
+	return params;
 };
 
 CityPage.getInitialProps = async ({
@@ -209,7 +256,11 @@ CityPage.getInitialProps = async ({
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
 			metaDescription: getMetaDescription({ store, lang }),
-			metaTagString: getMetaTagString({ store, lang }),
+			openGraphImageParamters: getOGImageParams({
+				store,
+				lang,
+				url: currentUrl,
+			}),
 			metaTags: getMetaTags({ store }),
 			currentUrl,
 			isNoIndex: !discoverableCityCodes.includes(currentCityCode),

@@ -33,6 +33,7 @@ import {
 	getCollectionRatingsScriptMeta,
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
+	getBannerImage,
 } from 'Utils/metaTagUtils';
 
 /* Redux Store */
@@ -57,6 +58,26 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+
+const getCollectionImageData = ({ state, id }) => {
+	const collectionData = state.collectionsStore?.byCardIds?.[id];
+	const image = collectionData?.cardImageUrl;
+	return getBannerImage({
+		image,
+		width: 768,
+		desktopImageHeight: 479,
+		mobileImageHeight: 895,
+	});
+};
+
+const getOpenGraphImageParamters = ({ state, id, url, title }) => {
+	const imageData = getCollectionImageData({ state, id });
+	let params = { url, title, imageData: {} };
+	if (imageData?.image) {
+		params.imageData = imageData;
+	}
+	return params;
+};
 
 const CollectionsDesktopPage = dynamic(
 	() => import('Containers/desktop/collectionsPage'),
@@ -309,6 +330,12 @@ CollectionsPage.getInitialProps = async ({
 				lang,
 				queryParamsString,
 				supportedLanguages,
+			}),
+			openGraphImageParamters: getOpenGraphImageParamters({
+				state: store.getState(),
+				id,
+				url: currentUrl,
+				title,
 			}),
 			currentUrl,
 			scripts: [

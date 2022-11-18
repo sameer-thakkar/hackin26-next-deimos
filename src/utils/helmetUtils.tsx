@@ -11,7 +11,18 @@ import {
 } from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
 import { getHost } from 'Utils/stateUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getBannerImage,
+	getTwitterCardAndOGImageMetaTags,
+} from 'Utils/metaTagUtils';
+
+/* Constants */
 import { strings } from 'Constants/strings';
+import {
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
+} from 'Constants/constants';
 
 const HelmetUtilities = props => {
 	const {
@@ -30,6 +41,9 @@ const HelmetUtilities = props => {
 		pageNo,
 		pageSortingParams,
 		isNoIndexFollow = false,
+		openGraphImageParamters = {
+			imageData: {},
+		},
 	} = props;
 
 	const canonicalUrl = React.useMemo(() => {
@@ -64,6 +78,29 @@ const HelmetUtilities = props => {
 			default:
 				return 'index, follow';
 		}
+	};
+
+	const getOGImageAndTwitterCardMetaString = () => {
+		const { imageData, title, url } = openGraphImageParamters;
+		const isDesktop = PlatformUtils.isDesktop();
+		let cardImageData = imageData;
+		if (!imageData?.image)
+			cardImageData = getBannerImage({
+				image: isDesktop
+					? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
+					: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0],
+				width: 768,
+				desktopImageHeight: 319,
+				mobileImageHeight: 895,
+			});
+		const cardTitle = title ?? tempTitle;
+		const cardURL = url ?? currentUrl;
+		const tags = getTwitterCardAndOGImageMetaTags({
+			imageData: cardImageData,
+			title: cardTitle,
+			url: cardURL,
+		});
+		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 	};
 
 	return (
@@ -107,6 +144,7 @@ const HelmetUtilities = props => {
 				: null}
 			{scripts?.length &&
 				scripts.map(script => <script key={script?.id} {...script} />)}
+			{stringToReactElement(getOGImageAndTwitterCardMetaString())}
 			{metaTagString ? stringToReactElement(metaTagString) : null}
 			{children}
 		</Head>

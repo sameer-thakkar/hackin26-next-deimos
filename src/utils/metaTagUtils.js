@@ -21,6 +21,7 @@ import {
 	getBreadCrumbsForFilterViewPage,
 } from 'Utils/collectionsUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
 /* Components */
 import embedStructuredData from 'Components/common/embedStructuredData';
@@ -244,4 +245,40 @@ export const getFaqSlicesScriptMeta = ({ slices }) => {
 		type: 'application/ld+json',
 		scriptAsString: JSON.stringify(itemList),
 	});
+};
+
+export const getBannerImage = ({
+	image,
+	width,
+	desktopImageHeight,
+	mobileImageHeight,
+}) => {
+	if (!width || !desktopImageHeight || !mobileImageHeight || !image)
+		return {};
+	const isDesktop = PlatformUtils.isDesktop();
+	const height = isDesktop ? desktopImageHeight : mobileImageHeight;
+	return {
+		image: sanitiseURLProtocol(
+			image,
+			`auto=compress&w=${width}&h=${height}&fit=min`,
+		),
+		width,
+		height,
+	};
+};
+
+export const getTwitterCardAndOGImageMetaTags = ({ imageData, title, url }) => {
+	return [
+		`<meta property="twitter:image" content="${imageData.image}"/>`,
+		`<meta property="twitter:card" content="summary_large_image"/>`,
+		`<meta property="twitter:title" content="${title ?? 'Headout'}"/>`,
+		`<meta property="twitter:site" content="@headout"/>`,
+		`<meta property="og:image:type" content="${url}"/>`,
+		`<meta property="og:image:url" content="${imageData.image}"/>`,
+		`<meta property="og:image:secure_url" content="${imageData.image}"/>`,
+		`<meta property="og:image:width" content="${imageData.width}"/>`,
+		`<meta property="og:image:height" content="${imageData.height}"/>`,
+		`<meta property="og:image:alt" content="${title}"/>`,
+		`<meta property="og:image" content="${imageData.image}"/>`,
+	];
 };
