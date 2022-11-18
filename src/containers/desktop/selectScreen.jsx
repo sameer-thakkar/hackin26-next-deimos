@@ -379,7 +379,6 @@ const SelectScreen = ({
 				dataset.animationTimeout = timeout;
 			}
 		}
-
 		if (pricing) {
 			const { inventoryStructure } = inventoryData;
 			if (preSelectFirstAvailableTour) preSelectChoices();
@@ -413,6 +412,12 @@ const SelectScreen = ({
 				'Flow Type': getAnalyticsFlowType(pricing),
 			});
 	}, [pageLoadTracked, pricing, product]);
+
+	React.useEffect(() => {
+		if (!selectedTime) {
+			if (preSelectFirstAvailableTour) preSelectChoices();
+		}
+	}, [selectedTime]);
 
 	if (!pricing || !product || isPriceFetchInProgress) return <PageLoader />;
 
