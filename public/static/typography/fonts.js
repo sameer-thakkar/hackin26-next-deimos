@@ -8,7 +8,7 @@ const fonts = {
 	HALYARD: {
 		DISPLAY:
 			'halyard-display, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-		TEXT: 'halyard-text, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;',
+		TEXT: 'halyard-text, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
 	},
 	FONT_WEIGHT: {
 		LIGHT: 300,
