@@ -113,7 +113,8 @@ const initializeClarity = key => {
 		y = l.getElementsByTagName(r)[0];
 		y.parentNode.insertBefore(t, y);
 	})(window, document, 'clarity', 'script', key);
-	if (window.sessionStorage) window.sessionStorage.setItem('_clPK', key);
+	if (typeof window !== 'undefined' && window.sessionStorage)
+		window.sessionStorage.setItem('_clPK', key);
 };
 
 export {
