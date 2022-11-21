@@ -1759,25 +1759,6 @@ export const DE = {
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Guide',
 
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
 	BOOSTERS: {
 		COMBO: 'Kombi-Erlebnis',
 		SELLING_OUT_FAST: 'Hohe Nachfrage',
@@ -1785,14 +1766,17 @@ export const DE = {
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Wir reservieren Ihre Tickets für {0} Minuten.',
 
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'Die Anfrage hat zu lange gedauert. Versuchen Sie es später erneut.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+		PLEASE_SELECT_VALID_SLOT: 'Bitte ein gültiges Zeitfenster auswählen.',
+		SLOT_UPDATED_SUCCESS:
+			'Das Zeitfenster wurde erfolgreich aktualisiert. Sie erhalten Ihre Tickets in Kürze.',
 	},
 
 	PAGE_NO_UI: ' — Seite {0}',
@@ -1911,4 +1895,11 @@ export const DE = {
 	SIMILAR_EXPERIENCES: 'Das könnte Ihnen auch gefallen',
 	SELECT_PAYMENT_METHOD: 'Zum Fortfahren bitte eine Zahlungsmethode wählen.',
 	NUMBER_OF_PAYMENT_METHODS: '{0} Optionen verfügbar',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Umbuchung in Bearbeitung',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Unser Reservierungsteam bearbeitet Ihre Anfrage. Innerhalb von einer Stunde werden Sie ein Update erhalten. Hier sind Ihre gewünschten Änderungen:',
+		RESCHEDULE_SHEET_CTA: 'Okay',
+	},
 };

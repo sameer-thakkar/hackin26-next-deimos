@@ -25,7 +25,8 @@ const shouldShowStickyHeaderFooter = location =>
 
 const shouldHideDesktopHeader = ({ currentPage, location }) =>
 	(isBookingFlowPage({ currentPage, location }) &&
-		!doesCurrentRouteIncludeString('/confirmation', location)) ||
+		!doesCurrentRouteIncludeString('/confirmation', location) &&
+		!doesCurrentRouteIncludeString('/choose-alternative', location)) ||
 	doesCurrentRouteIncludeString('/book/', location) ||
 	doesCurrentRouteIncludeString('post-covid', location) ||
 	doesCurrentRouteIncludeString(

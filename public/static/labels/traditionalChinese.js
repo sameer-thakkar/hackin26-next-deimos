@@ -980,35 +980,20 @@ export const ZH_HANT = {
 		SUB_HEADING:
 			' 現在下載Headout APP用手機即可購買票卷并享受APP特別優惠，獲取雙贏',
 	},
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
+
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		"We're holding your tickets for the next {0}",
+
+	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
 
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
+
+		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
+		SLOT_UPDATED_SUCCESS:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 };

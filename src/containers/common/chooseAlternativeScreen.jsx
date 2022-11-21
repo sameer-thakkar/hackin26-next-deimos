@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import {
@@ -12,7 +12,11 @@ import {
 	getPricing,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { confirmAlternateSlot, fetchItineraryDetails } from 'Thunks/itinerary';
+import {
+	confirmAlternateSlot,
+	fetchItineraryDetails,
+	rescheduleBooking,
+} from 'Thunks/itinerary';
 import PageLoader from 'Components/common/pageLoader';
 import DesktopTimeList from 'Containers/desktop/timeList';
 import MobileTimeList from 'Containers/mobile/timeList';
@@ -39,6 +43,14 @@ import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { getTourSelectionState } from 'Utils/bookingUtils';
+import { Sheet } from '@headout/fresh-aer';
+import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
+import { ChevronRight } from 'Assets/svg/productCard';
+import { ChevronRightSvg } from 'Assets/svg/feedPage';
+import { Chevron } from 'Assets/svg/productPage';
+import { RightArrowIconSvg, RightArrowSvg } from 'Assets/svg/product';
+import moment from 'moment';
+import { Lottie } from '@headout/aqua';
 
 const PageWrapper = styled.div`
 	display: grid;
@@ -111,7 +123,7 @@ const ButtonWrapper = styled.div`
 const NextButton = styled.button`
 	width: 40rem;
 	padding: 1.2rem 0;
-	border-radius: 4px;
+	border-radius: 8px;
 	font-family: ${fonts.HALYARD.DISPLAY};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	background-color: ${props =>
@@ -126,6 +138,102 @@ const NextButton = styled.button`
 	}
 `;
 
+const SheetHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	padding: 2rem 2.4rem 1.6rem 2.4rem;
+
+	@media (max-width: 768px) {
+		padding: 1.6rem 2.4rem;
+	}
+`;
+
+const SheetParagraphText = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	margin: 1.6rem 2.4rem 2.4rem;
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+`;
+
+const Divider = styled.div`
+	border: 1px solid #e2e2e2;
+	margin: 0 2.4rem;
+	height: 1px;
+`;
+
+const SheetDateWrapper = styled.div`
+	margin: 0 2.4rem;
+`;
+
+const SheetOldDateTime = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+	color: ${colors.GREY_DS.G4};
+	margin: 0 0.65rem;
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	}
+`;
+
+const SheetNewDateTime = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+	color: ${colors.GREY_DS.G2};
+	margin: 0 0.4rem;
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	}
+`;
+
+const SheetDate = styled.div`
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-bottom: 1.6rem;
+`;
+
+const ChevronIconContainer = styled.div`
+	margin-top: 2px;
+	margin-right: 2px;
+`;
+
+const SheetWrapperContent = styled.div`
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	overflow-y: scroll;
+`;
+
+const SheetBottomBar = styled.div`
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	padding: 1.6rem 2.4rem;
+	background-color: white;
+`;
+
+const LottieContainer = styled.div`
+	aspect-ratio: 1;
+	align-self: center;
+
+	@media (min-width: 768px) {
+		margin-top: -4rem;
+	}
+
+	@media (min-height: 670px) and (max-height: 870px) {
+		height: 30rem;
+		width: 30rem;
+	}
+
+	@media (max-height: 670px) {
+		height: 20rem;
+		width: 20rem;
+	}
+`;
+
 const ChooseAlternativePage = ({
 	id,
 	booking,
@@ -134,12 +242,24 @@ const ChooseAlternativePage = ({
 	params,
 	fetchItineraryDetails,
 	confirmAlternateSlot,
+	rescheduleBooking,
 	isPriceFetchInProgress,
 }) => {
-	const { lang, piid, bookingId, token } = params;
+	const {
+		lang,
+		piid,
+		bookingId,
+		token,
+		isRescheduleFlow = 'false',
+		email,
+	} = params;
 	const [isPageReady, togglePageState] = React.useState(false);
 	const [slotConfirmed, toggleConfirmationState] = React.useState(false);
+	const [selectedDateForUi, setSelectedDateForUi] = React.useState('');
+	const [selectedTimeForUi, setSelectedtimeForUi] = React.useState('');
 	const dispatch = useDispatch();
+
+	const sheetRef = React.useRef(null);
 
 	React.useEffect(() => {
 		fetchItineraryDetails({
@@ -169,6 +289,17 @@ const ChooseAlternativePage = ({
 			}),
 		[piid],
 	);
+
+	const redirectToBookingDetails = React.useCallback(() => {
+		const bookingDetailsUrl = `/manage-booking/${bookingId}/?emailId=${email}`;
+
+		// Router push is not loading the header for some reason. Hence using window.location. Router push is a fallback here
+		if (typeof window !== 'undefined') {
+			window.location = bookingDetailsUrl;
+		} else {
+			Router.push(bookingDetailsUrl);
+		}
+	}, [bookingId, email]);
 
 	React.useEffect(() => {
 		if (!pricing || !booking) return;
@@ -227,13 +358,20 @@ const ChooseAlternativePage = ({
 				({ id }) => Number(id) === Number(bookingId),
 			);
 			if (
-				status === ORDER_STATUS_TYPES.COMPLETED ||
-				status === ORDER_STATUS_TYPES.CANCELLED
+				(status === ORDER_STATUS_TYPES.COMPLETED ||
+					status === ORDER_STATUS_TYPES.CANCELLED) &&
+				!JSON.parse(isRescheduleFlow)
 			) {
 				redirectToConfirmationPage();
 			}
 		}
-	}, [booking, bookingId, isPageReady, redirectToConfirmationPage]);
+	}, [
+		booking,
+		bookingId,
+		isPageReady,
+		isRescheduleFlow,
+		redirectToConfirmationPage,
+	]);
 
 	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
 
@@ -272,30 +410,56 @@ const ChooseAlternativePage = ({
 		}
 
 		if (date === originalDate && time === originalTime) {
-			notify.show(strings.CHOOSE_ALTERNATIVE.INVALID_SLOT, 'error', 4000);
+			notify.show(
+				strings.CHOOSE_ALTERNATIVE.PLEASE_SELECT_VALID_SLOT,
+				'error',
+				4000,
+			);
 			return;
 		}
 
 		time = getFirstAvailableTimeInTourDate(pricing, tourId, date, time);
+
+		setSelectedDateForUi(date);
+		setSelectedtimeForUi(time);
+
 		const successCallback = () => {
 			notify.show(
-				strings.CHOOSE_ALTERNATIVE.SLOT_CHANGED,
+				strings.CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS,
 				'success',
 				8000,
 			);
+
+			if (JSON.parse(isRescheduleFlow)) {
+				sheetRef?.current.open();
+				return;
+			}
+
 			redirectToConfirmationPage();
 		};
 
 		toggleConfirmationState(true);
-		confirmAlternateSlot({
-			bookingId,
-			token,
-			piid,
-			date,
-			time,
-			successCallback,
-			failureCallback: () => toggleConfirmationState(false),
-		});
+
+		if (JSON.parse(isRescheduleFlow)) {
+			rescheduleBooking({
+				bookingId,
+				email,
+				date,
+				time,
+				successCallback,
+				failureCallback: () => toggleConfirmationState(false),
+			});
+		} else {
+			confirmAlternateSlot({
+				bookingId,
+				token,
+				piid,
+				date,
+				time,
+				successCallback,
+				failureCallback: () => toggleConfirmationState(false),
+			});
+		}
 	};
 
 	const renderComboPage = () => {
@@ -385,6 +549,72 @@ const ChooseAlternativePage = ({
 					</NextButton>
 				</ButtonWrapper>
 			</PageWrapper>
+			<Sheet
+				ref={sheetRef}
+				shouldCloseOnPressOutside={false}
+				mobileHeightPercentage='80%'
+			>
+				<SheetWrapperContent>
+					<SheetHeading>
+						{strings.RESCHEDULE_PAGE.RESCHEDULE_IN_PROGRESS}
+					</SheetHeading>
+					<Divider />
+					<SheetParagraphText>
+						{
+							strings.RESCHEDULE_PAGE
+								.RESCHEDULE_IN_PROGRESS_PARAGRAPH
+						}
+					</SheetParagraphText>
+
+					<SheetDateWrapper>
+						<SheetDate>
+							<CalendarIcon color='#444' />
+							<SheetOldDateTime>
+								{moment(originalDate).format('MMM DD')}
+							</SheetOldDateTime>
+							<ChevronIconContainer>
+								<RightArrowIconSvg width={12} height={12} />
+							</ChevronIconContainer>
+							<SheetNewDateTime>
+								{moment(selectedDateForUi).format('MMM DD')}
+							</SheetNewDateTime>
+						</SheetDate>
+						<SheetDate>
+							<ClockIcon />
+							<SheetOldDateTime>
+								{moment(
+									`${originalDate}T${originalTime}`,
+								).format('hh:mm A')}
+							</SheetOldDateTime>
+							<ChevronIconContainer>
+								<RightArrowIconSvg width={12} height={12} />
+							</ChevronIconContainer>
+							<SheetNewDateTime>
+								{moment(
+									`${selectedDateForUi}T${selectedTimeForUi}`,
+								).format('hh:mm A')}
+							</SheetNewDateTime>
+						</SheetDate>
+					</SheetDateWrapper>
+
+					<LottieContainer>
+						<Lottie
+							autoplay
+							loop
+							source={require('Static/lottie/rescheduleInProgressLottie.json')}
+							webProps={{
+								width: 100,
+								height: 100,
+							}}
+						/>
+					</LottieContainer>
+				</SheetWrapperContent>
+				<SheetBottomBar>
+					<NextButton onClick={redirectToBookingDetails}>
+						{strings.RESCHEDULE_PAGE.RESCHEDULE_SHEET_CTA}
+					</NextButton>
+				</SheetBottomBar>
+			</Sheet>
 		</>
 	);
 };
@@ -407,6 +637,7 @@ export const mapStateToProps = (state, ownProps) => {
 export const mapDispatchToProps = {
 	fetchItineraryDetails,
 	confirmAlternateSlot,
+	rescheduleBooking,
 };
 
 const ChooseAlternativeScreen = withRouter(

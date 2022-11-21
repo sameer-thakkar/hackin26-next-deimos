@@ -1702,25 +1702,6 @@ export const IT = {
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} - guida rapida',
 
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
 	BOOSTERS: {
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'In rapido esaurimento',
@@ -1728,14 +1709,18 @@ export const IT = {
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Puoi confermare la prenotazione entro {0} minuti.',
 
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'La richiesta sta richiedendo troppo tempo. Riprova tra qualche minuto.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+
+		PLEASE_SELECT_VALID_SLOT: 'Seleziona una fascia oraria valida',
+		SLOT_UPDATED_SUCCESS:
+			'La fascia oraria è stata aggiornata con successo. Riceverai i tuoi biglietti a breve.',
 	},
 
 	PAGE_NO_UI: '— Pagina {0}',
@@ -1847,4 +1832,10 @@ export const IT = {
 		'Si prega di selezionare un metodo di pagamento prima di procedere.',
 	SIMILAR_EXPERIENCES: 'Esperienze simili che potrebbero interessarti',
 	NUMBER_OF_PAYMENT_METHODS: '{0} opzioni disponibili',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Riprogrammazione in corso',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Il nostro team di prenotazione se ne sta occupando. Riceverai un aggiornamento entro un'ora. Ecco un riepilogo delle modifiche richieste:`,
+		RESCHEDULE_SHEET_CTA: 'OK',
+	},
 };

@@ -1831,25 +1831,6 @@ export const ES = {
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guía {0}',
 
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
 	BOOSTERS: {
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'Se agota rápido',
@@ -1857,14 +1838,17 @@ export const ES = {
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Tus entradas están reservadas durante {0} minutos.',
 
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'La solicitud ha tardado demasiado. Vuelve a intentarlo en un momento.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+		PLEASE_SELECT_VALID_SLOT: 'Selecciona una franja horaria válida',
+		SLOT_UPDATED_SUCCESS:
+			'La franja horaria se ha actualizado con éxito. En breve recibirás tus entradas.',
 	},
 
 	PAGE_NO_UI: ' — Página {0}',
@@ -1984,4 +1968,11 @@ export const ES = {
 	SELECT_PAYMENT_METHOD: 'Selecciona un método de pago para proceder.',
 	SIMILAR_EXPERIENCES: 'Experiencias similares que te encantarán',
 	NUMBER_OF_PAYMENT_METHODS: '{0} opciones disponibles',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Los cambios están en curso',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Nuestro equipo de reservas está en ello. Espera una actualización en la próxima hora. Estos son los cambios solicitados:',
+		RESCHEDULE_SHEET_CTA: 'Vale',
+	},
 };

@@ -82,6 +82,8 @@ const withTM = moduleTranspiler([
 	'@headout/aer',
 	'@headout/aqua',
 	'@headout/fresh-aer',
+	'react-native-shadow-2',
+	'react-native-mask-input',
 ]); // pass the custom modules you would like to see transpiled;
 
 const moduleExports = withTM(
@@ -176,6 +178,8 @@ const moduleExports = withTM(
 						// Transform all direct `react-native` imports to `react-native-web`
 						'react-native$': 'react-native-web',
 						'react-native-svg': 'svgs',
+						'react-native-linear-gradient':
+							'react-native-web-linear-gradient',
 					};
 
 					config.resolve.extensions = [

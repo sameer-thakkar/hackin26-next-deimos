@@ -642,10 +642,7 @@ class AppElements extends App {
 		const headerClassMobile = classNames({
 			'content-main': true,
 			'no-padding':
-				!showStickyHeaderFooter ||
-				isHelpPage ||
-				isCreditsPage ||
-				isPostCovid19Page,
+				!showStickyHeaderFooter || isCreditsPage || isPostCovid19Page,
 			'bg-white': isHelpPage,
 		});
 		return (

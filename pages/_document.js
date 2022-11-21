@@ -35,6 +35,8 @@ import {
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import Conditional from 'Components/common/conditional';
+import { AppRegistry } from 'react-native';
+import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
 import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
 
 process.on('unhandledRejection', unhandledRejection => {
@@ -55,6 +57,13 @@ class MyDocument extends Document {
 		const { lang } = query;
 		const sheet = new ServerStyleSheet();
 		const originalRenderPage = ctx.renderPage;
+
+		// RNW SSR Styling
+		const appName = 'Headout';
+		AppRegistry.registerComponent(appName, () => Main);
+		const { getStyleElement: getReactNativeWebStyleElement } =
+			AppRegistry.getApplication(appName);
+
 		try {
 			ctx.renderPage = () =>
 				originalRenderPage({
@@ -87,6 +96,8 @@ class MyDocument extends Document {
 								}}
 							/>
 							{sheet.getStyleElement()}
+							{getReactNativeWebStyleElement()}
+							{getBreakpointResponsiveStyleElement()}
 						</>
 					);
 				} else {
@@ -94,6 +105,8 @@ class MyDocument extends Document {
 						<>
 							{initialProps.styles}
 							{sheet.getStyleElement()}
+							{getReactNativeWebStyleElement()}
+							{getBreakpointResponsiveStyleElement()}
 						</>
 					);
 				}
@@ -110,6 +123,8 @@ class MyDocument extends Document {
 							}}
 						/>
 						{sheet.getStyleElement()}
+						{getReactNativeWebStyleElement()}
+						{getBreakpointResponsiveStyleElement()}
 					</>
 				);
 			}

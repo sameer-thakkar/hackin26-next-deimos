@@ -1684,14 +1684,18 @@ export const AR = {
 		SELLING_OUT_FAST: 'البيع بسرعة',
 	},
 	CHECKOUT_INACTIVITY_DESCRIPTION: 'نحن نحمل تذاكرك في المرة القادمة{0}',
+
+	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
-			'يبدو أن هذا الرابط غير صحيح.\n' +
-			'يرجى الرد مرة أخرى على البريد الإلكتروني الأصلي مع وجود أوقات تناسبك.',
-		INVALID_SLOT: 'الرجاء تحديد خانة وقت صحيحة',
-		SLOT_CHANGED:
-			'تم تحديث الخانة الزمنية بنجاح. من المفترض أن تستلم تذاكرك قريبًا.',
+			'Looks like this link is invalid.\n' +
+			'Please reply back to the original email with slots that work for you.',
+
+		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
+		SLOT_UPDATED_SUCCESS:
+			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
 
 	PAGE_NO_UI: ' — الصفحة {0}',

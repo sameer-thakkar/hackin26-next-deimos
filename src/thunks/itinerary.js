@@ -35,7 +35,7 @@ import { getPricing, getProduct } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
 import { write } from 'Utils/localStorageUtils';
 import { changeCity } from 'Actions/city';
-import { getPatchRequest } from 'Utils/fetchUtils';
+import { getPatchRequest, getPostRequest } from 'Utils/fetchUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 
@@ -450,5 +450,44 @@ export const confirmAlternateSlot =
 					notify.showNetworkError(err);
 				}
 				if (failureCallback) failureCallback();
+			});
+	};
+
+export const rescheduleBooking =
+	({ bookingId, email, date, time, successCallback, failureCallback }) =>
+	() => {
+		return fetch(
+			`${getApiBaseUrl()}/api/v5/booking/${bookingId}?emailId=${email}`,
+		)
+			.then(response => response.json())
+			.then(json => {
+				const { secureBookingId, inventoryDateTime } = json;
+
+				const inventoryTimezoneString = inventoryDateTime.slice(19);
+
+				const url = `${getApiBaseUrl()}/api/v5/booking/${bookingId}/reschedule`;
+				const requestData = getPostRequest({
+					secureBookingId,
+					newInventoryDateTime: `${date}T${time}${inventoryTimezoneString}`,
+				});
+
+				return fetch(url, requestData)
+					.then(() => {
+						if (successCallback) successCallback();
+					})
+					.catch(err => {
+						if (err) {
+							error(err);
+							notify.showNetworkError(err);
+						}
+						if (failureCallback) failureCallback();
+					});
+			})
+			.catch(err => {
+				if (err) {
+					error(err);
+					notify.showNetworkError(err);
+					if (failureCallback) failureCallback();
+				}
 			});
 	};

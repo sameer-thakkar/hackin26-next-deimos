@@ -1788,25 +1788,6 @@ export const NL = {
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Gids',
 
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
 	BOOSTERS: {
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'Snel uitverkocht',
@@ -1814,14 +1795,18 @@ export const NL = {
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		"We're holding your tickets for the next {0}",
 
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'Aanvraag duurde te lang. Probeer het over enige tijd nog eens.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+
+		PLEASE_SELECT_VALID_SLOT: 'Selecteer een geldig slot',
+		SLOT_UPDATED_SUCCESS:
+			'Het slot is succesvol bijgewerkt. U zou uw tickets binnenkort moeten ontvangen.',
 	},
 
 	PAGE_NO_UI: '— Pagina {0}',
@@ -1938,4 +1923,11 @@ export const NL = {
 		PAY_WITH: 'Betaal met',
 	},
 	SIMILAR_EXPERIENCES: 'Soortgelijke ervaringen die je leuk zou vinden',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Wijziging in uitvoering',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
+		RESCHEDULE_SHEET_CTA: 'Oké',
+	},
 };

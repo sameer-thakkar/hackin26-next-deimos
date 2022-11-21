@@ -1791,25 +1791,6 @@ export const PT = {
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guia {0}',
 
-	// Help Page
-	HELP_PAGE: {
-		MANAGE: 'Manage',
-		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
-		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
-		CANT_FIND: "Can't find your reservation details?",
-		HAVE_BOOKING_ID: 'I have a booking ID',
-		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
-		START_OVER: 'Start Over',
-		CANT_FIND_RESEND:
-			"Can't find your reservation?\n" +
-			"We'll resend the tickets to your email.",
-		RESEND_TICKETS: 'Resend Tickets',
-		CHECK_STATUS: 'Check Status',
-		CANCEL_RESERVATION: 'Cancel Reservation',
-		MODIFY_RESERVATION: 'Modify Reservation',
-		MANAGE_RESERVATION: 'Manage Reservation',
-		STILL_NEED_HELP: 'Still need help?',
-	},
 	BOOSTERS: {
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'Esgota rápido',
@@ -1817,14 +1798,17 @@ export const PT = {
 	CHECKOUT_INACTIVITY_DESCRIPTION:
 		'Reserva pendente, confirme nos próximos {0}',
 
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'A solicitaÁ„o levou muito tempo para ser executada. Tente novamente mais tarde.',
+
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-		INVALID_SLOT: 'Please select a valid slot',
-		SLOT_CHANGED:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+		PLEASE_SELECT_VALID_SLOT: 'Selecione um hor·rio v·lido.',
+		SLOT_UPDATED_SUCCESS:
+			'O hor·rio foi remarcado com sucesso. VocÍ receber· seus ingressos em breve.',
 	},
 
 	PAGE_NO_UI: ' — Página {0}',
@@ -1944,4 +1928,11 @@ export const PT = {
 	SIMILAR_EXPERIENCES: 'Outras experiências que você pode gostar',
 	SELECT_PAYMENT_METHOD: 'Selecione um meio de pagamento para prosseguir.',
 	NUMBER_OF_PAYMENT_METHODS: '{0} opções disponíveis ',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Alteração em andamento',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
+		RESCHEDULE_SHEET_CTA: 'Confirmar',
+	},
 };

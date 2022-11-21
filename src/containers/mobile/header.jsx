@@ -374,7 +374,6 @@ class HeaderElements extends React.Component {
 		const { currentPage, location } = this.props;
 		return (
 			this.hideOnBookingFlow(currentPage, location) ||
-			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(

@@ -91,11 +91,14 @@ class LanguageSelectorElements extends React.Component {
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${location.href}`;
+			return `/${code}${location.href}${location.search || ''}`;
 		}
 
 		// Refactor this block. This should be differently handled for entities.
-		return `${location.href}`.replace(`/${paramLang}/`, `/${code}/`);
+		return `${location.href}${location.search || ''}`.replace(
+			`/${paramLang}/`,
+			`/${code}/`,
+		);
 	};
 
 	changeLanguage = async languageCode => {
@@ -123,6 +126,7 @@ class LanguageSelectorElements extends React.Component {
 			if (isHeader) {
 				deactivateModal();
 				onLanguageChange(languageCode);
+
 				Router.replace(
 					this.getLanguageHref(languageCode),
 					this.getLanguageUrl(paramLang, languageCode),
