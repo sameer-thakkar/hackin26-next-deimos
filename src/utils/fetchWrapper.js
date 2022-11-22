@@ -14,8 +14,11 @@ const FETCH_PARAMS = {
 const fetchWrapper = (source, options = {}) => {
 	return fetch(source, Object.assign({}, FETCH_PARAMS, options))
 		.then(async response => {
+			return resolveResponse(response);
+		})
+		.catch(async errJSON => {
 			if (
-				response.status >= 400 &&
+				errJSON.status >= 400 &&
 				typeof process !== 'undefined' &&
 				!process.browser &&
 				isProductionEnvironment()
@@ -23,23 +26,22 @@ const fetchWrapper = (source, options = {}) => {
 				const Papertrail = await import('Server/papertrail');
 				Papertrail.default.logError(
 					`[API REQUEST FAILED] [${
-						response.status
-					}] - [server error] - ${source} - ${JSON.stringify(
-						options,
-					)}`,
+						errJSON.status
+					}] - [server error] - ${JSON.stringify(
+						errJSON.message,
+					)} - Request - ${source} - ${JSON.stringify(options)}`,
 				);
-			} else if (response.status >= 400 && isProductionEnvironment()) {
+			} else if (errJSON.status >= 400 && isProductionEnvironment()) {
 				logToPaperTrailFromBrowser(
 					`[API REQUEST FAILED] [${
-						response.status
-					}] - [client error] -${source} - ${JSON.stringify(
-						options,
-					)}`,
+						errJSON.status
+					}] - [client error] -${JSON.stringify(
+						errJSON.message,
+					)} - Request - ${source} - ${JSON.stringify(options)}`,
 				);
 			}
-			return resolveResponse(response);
-		})
-		.catch(err => Promise.reject(err));
+			Promise.reject(errJSON);
+		});
 };
 
 export default fetchWrapper;
