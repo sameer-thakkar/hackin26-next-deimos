@@ -25,7 +25,6 @@ import PromoCode from 'Components/common/promoCode';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import ImageModal from 'Components/desktop/imageModal';
 import CustomFieldsContainer from 'Containers/desktop/customFields';
-import PageLoader from 'Components/common/pageLoader';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import Conditional from 'Components/common/conditional';
@@ -98,6 +97,7 @@ import { read, remove } from 'Utils/sessionStoreUtil';
 import {
 	getCancellationPolicyByTourId,
 	getPaxSelectionDataByTourId,
+	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
 import {
 	getSelectPageURL,
@@ -1011,6 +1011,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		const childrenProps = this.getChildrenProps();
 		const bookButtonText = getBookButtonText(
 			paymentMethodsInfo,
@@ -1108,6 +1112,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									type={getCheckoutInfoBannerType({
 										productTags,
 									})}
+									ticketValidity={ticketValidity}
 									booking={booking}
 								/>
 								{this.getCheckoutSection(childrenProps)}

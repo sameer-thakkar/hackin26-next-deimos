@@ -23,7 +23,10 @@ import {
 } from 'Utils/stateUtils';
 import { getFontDetailsByLabel, Image } from '@headout/aer';
 import { formatPrice } from 'Utils/gen';
-import { getConstructedDateTimeData } from 'Utils/bookingUtils';
+import {
+	getConstructedDateTimeData,
+	shouldShowValidity,
+} from 'Utils/bookingUtils';
 import {
 	getPricesWithSelections,
 	getTicketDescription,
@@ -68,14 +71,16 @@ import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getCancellationPolicy } from 'Utils/tourUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getFormattedValidUntilDate } from 'Utils/productUtils';
+import {
+	getCancellationPolicyString,
+	getFormattedValidUntilDate,
+} from 'Utils/productUtils';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 
 const BookingSummaryWrapper = styled.div``;
@@ -663,25 +668,27 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
-		const { cancellable } = cancellationPolicy;
-		const cancellationPolicyString = getCancellationPolicy({
-			selectedDate,
-			selectedTime,
-			cancellationPolicy,
-		});
 		const ticketValidity = getTicketValidityByTourId({
 			checkoutMetadata,
 			tourId: selectedTourId,
+		});
+		const { cancellable } = cancellationPolicy;
+		const cancellationPolicyString = getCancellationPolicyString({
+			cancellationPolicy,
+			ticketValidity,
+			isBookingFlow: true,
+			booking,
 		});
 		const { ticketValidityType: validityType } = ticketValidity;
 		const validUntilDate = getFormattedValidUntilDate({
 			ticketValidity,
 			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
 		});
-
+		const shouldShowValidityBooster = shouldShowValidity(validityType);
 		const hasCVRBooster =
 			reviewCount > 20 ||
-			true ||
+			cancellable ||
+			shouldShowValidityBooster ||
 			!(extraChargesList?.length > 0) ||
 			(availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
@@ -696,7 +703,6 @@ class BookingSummarySeatmapCardElements extends React.Component {
 			lang,
 			stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
 		});
-
 		const lastStageRoute = getBookingFlowRoute({
 			lang,
 			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
@@ -789,13 +795,7 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							</LSpan>
 						</Booster>
 					</Conditional>
-					<Conditional
-						if={
-							validityType === VALIDITY_TYPES.UNTIL_DATE ||
-							validityType ===
-								VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
-						}
-					>
+					<Conditional if={shouldShowValidityBooster}>
 						<Booster>
 							<TicketClockSvg />
 							<LSpan className='block'>
@@ -814,7 +814,6 @@ class BookingSummarySeatmapCardElements extends React.Component {
 							</LSpan>
 						</Booster>
 					</Conditional>
-
 					<Conditional if={availability}>
 						<AvailabilityText
 							availability={availability}

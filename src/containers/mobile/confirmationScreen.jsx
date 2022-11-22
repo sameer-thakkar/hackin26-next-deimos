@@ -1239,7 +1239,7 @@ class ConfirmationPage extends React.Component {
 			cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
-			isPostBookingFlow: true,
+			isBookingFlow: true,
 			booking,
 			bookingId: bookingIdForPolicyContent,
 		});

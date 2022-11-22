@@ -1114,7 +1114,7 @@ export const getCancellationPolicyString = ({
 	cancellationPolicy = {},
 	reschedulePolicy = {},
 	ticketValidity = {},
-	isPostBookingFlow,
+	isBookingFlow = false,
 	booking,
 	bookingId,
 }) => {
@@ -1158,7 +1158,6 @@ export const getCancellationPolicyString = ({
 			durationInHours: cancellable
 				? cancellableUptoHours
 				: reschedulableUptoHours,
-			considerBeforeTime: false,
 		});
 		amendableTime = time;
 		amendableDate = `${date} ${month}, ${year}`;
@@ -1190,7 +1189,7 @@ export const getCancellationPolicyString = ({
 					.NON_CANCELLABLE_NON_RESCHEDULABLE;
 		}
 	} else if (!cancellable && reschedulable) {
-		return !isPostBookingFlow
+		return !isBookingFlow
 			? strings.formatString(
 					strings.CANCELLATION_POLICY
 						.NON_CANCELLABLE_BUT_RESCHEDULABLE,
@@ -1210,7 +1209,7 @@ export const getCancellationPolicyString = ({
 						strings.CANCELLATION_POLICY.CANCELLABLE,
 						cancellableUptoHours,
 				  );
-		return !isPostBookingFlow
+		return !isBookingFlow
 			? preBookingCancellationString
 			: strings.formatString(
 					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
@@ -1224,7 +1223,7 @@ export const getCancellationPolicyContent = ({
 	cancellationPolicy,
 	reschedulePolicy,
 	ticketValidity,
-	isPostBookingFlow = false,
+	isBookingFlow = false,
 	booking = {},
 	bookingId = null,
 }) => `
@@ -1233,7 +1232,7 @@ export const getCancellationPolicyContent = ({
 		cancellationPolicy,
 		reschedulePolicy,
 		ticketValidity,
-		isPostBookingFlow,
+		isBookingFlow,
 		booking,
 		bookingId,
 	})}</p>`;

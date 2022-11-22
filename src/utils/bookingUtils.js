@@ -14,6 +14,7 @@ import {
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
 	THREE_DS_REDIRECT_TYPE,
+	VALIDITY_TYPES,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -1403,4 +1404,11 @@ export const getPrimaryUserTraitsFromBooking = ({ booking, isCombo }) => {
 			return { ...acc, [field['name'].toLowerCase()]: field['value'] };
 		return acc;
 	}, {});
+};
+
+export const shouldShowValidity = validityType => {
+	return (
+		validityType === VALIDITY_TYPES.UNTIL_DATE ||
+		validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+	);
 };

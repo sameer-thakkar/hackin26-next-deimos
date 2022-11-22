@@ -216,7 +216,6 @@ export const getCancellationDayAndTime = ({
 	selectedDate,
 	selectedTime,
 	durationInHours,
-	considerBeforeTime = true,
 }) => {
 	const cancellationDateTimeObj = localDateTimetoMomentDate(
 		selectedDate,
@@ -224,14 +223,12 @@ export const getCancellationDayAndTime = ({
 	).subtract({
 		hours: durationInHours,
 	});
-	return cancellationDateTimeObj.isBefore(moment()) && considerBeforeTime
-		? null
-		: {
-				date: cancellationDateTimeObj.format('D'),
-				time: cancellationDateTimeObj.format('LT'),
-				month: cancellationDateTimeObj.format('MMMM'),
-				year: cancellationDateTimeObj.format('YYYY'),
-		  };
+	return {
+		date: cancellationDateTimeObj.format('D'),
+		time: cancellationDateTimeObj.format('LT'),
+		month: cancellationDateTimeObj.format('MMMM'),
+		year: cancellationDateTimeObj.format('YYYY'),
+	};
 };
 
 export const experienceDateTimeToUTC = ({

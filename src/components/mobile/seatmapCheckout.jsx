@@ -34,7 +34,10 @@ import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
-import { getCancellationPolicyByTourId } from 'Utils/checkoutMetadata';
+import {
+	getCancellationPolicyByTourId,
+	getTicketValidityByTourId,
+} from 'Utils/checkoutMetadata';
 import PayPalButton from 'Components/common/payPalButton';
 
 const ButtonContainer = styled.div`
@@ -385,6 +388,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 
 		return (
 			<div
@@ -395,6 +402,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 				<div className='seatmap-checkout-page-container'>
 					<CheckoutInformationalBanner
 						cancellationPolicy={cancellationPolicy}
+						ticketValidity={ticketValidity}
 						booking={booking}
 					/>
 					<BookingSummarySeatmapCard

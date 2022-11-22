@@ -17,7 +17,6 @@ import {
 	getPricing,
 	getProduct,
 	getProductTags,
-	getSandboxID,
 	getUser,
 } from 'Utils/stateUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
@@ -28,6 +27,7 @@ import {
 	getPriceProfile,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
+	shouldShowValidity,
 } from 'Utils/bookingUtils';
 import {
 	getPricesWithSelections,
@@ -94,6 +94,7 @@ import {
 	showTourInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
 import {
+	getCancellationPolicyString,
 	getFormattedValidUntilDate,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
@@ -118,7 +119,7 @@ import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { getFontDetailsByLabel, Image } from '@headout/aer';
 import PlatformUtils from 'Utils/platformUtils';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getCancellationPolicy, getPrefixedTourName } from 'Utils/tourUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
@@ -1394,15 +1395,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			0,
 		);
 		const availability = paxAvailability?.[0]?.availability;
-		const cancellationPolicyString = getCancellationPolicy({
-			selectedDate,
-			selectedTime,
-			cancellationPolicy,
-		});
-		const { cancellable } = cancellationPolicy ?? {};
 		const ticketValidity = getTicketValidityByTourId({
 			checkoutMetadata,
 			tourId: selectedTourId,
+		});
+		const { cancellable } = cancellationPolicy ?? {};
+		const cancellationPolicyString = getCancellationPolicyString({
+			cancellationPolicy,
+			ticketValidity,
+			isBookingFlow: true,
+			booking,
 		});
 		const { ticketValidityType: validityType } = ticketValidity;
 		const validUntilDate = getFormattedValidUntilDate({
@@ -1410,15 +1412,17 @@ class BookingSummaryCardElements extends React.PureComponent {
 			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
 		});
 		const extraChargesList = getExtraChargesList(breakup);
-
+		const shouldShowValidityBooster = shouldShowValidity(validityType);
 		const hasCVRBooster =
 			reviewCount > 20 ||
-			true ||
+			cancellable ||
+			shouldShowValidityBooster ||
 			!(extraChargesList && extraChargesList.length > 0) ||
 			(availability === AVAILABILITY_TYPE.LIMITED &&
 				remaining < 10 &&
 				remaining > 0);
 		const isReservationFlowType = isReservationFlow(product);
+
 		return (
 			<BookingSummaryWrapper
 				isStickyVariant={isStickyVariant}
@@ -1510,14 +1514,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Conditional
-								if={
-									validityType ===
-										VALIDITY_TYPES.UNTIL_DATE ||
-									validityType ===
-										VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
-								}
-							>
+							<Conditional if={shouldShowValidityBooster}>
 								<Booster>
 									<TicketClockSvg />
 									<LSpan className='block'>
