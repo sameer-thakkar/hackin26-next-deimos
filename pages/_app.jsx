@@ -607,6 +607,11 @@ class AppElements extends App {
 			location,
 		);
 
+		const isManageBookingPage = doesCurrentRouteIncludeString(
+			'/manage-booking',
+			location,
+		);
+
 		const hideDesktopFooter = doesCurrentRouteIncludeString(
 			'/payment/payment-proof',
 			location,
@@ -626,6 +631,14 @@ class AppElements extends App {
 			'bilink-generator',
 			location,
 		);
+
+		const isLiveChatEnabled =
+			!isPostCovid19Page &&
+			!isSupplyPartnerPage &&
+			!isHelpPage &&
+			!isManageBookingPage &&
+			!isConfirmationPage;
+
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
 			'header-spacing': !(
@@ -691,9 +704,7 @@ class AppElements extends App {
 								}
 							/>
 						</Conditional>
-						<Conditional
-							if={!isPostCovid19Page && !isSupplyPartnerPage}
-						>
+						<Conditional if={isLiveChatEnabled}>
 							<LiveChat isBot={isBot} location={location} />
 						</Conditional>
 						<StickyBanner location={location} />
