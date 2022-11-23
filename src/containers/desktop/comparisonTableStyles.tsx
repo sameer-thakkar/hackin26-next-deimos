@@ -145,13 +145,14 @@ export const AvailabilityContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	flex: 1;
+	width: 100%;
 `;
 
 export const AvailabilitySection = styled.div`
 	display: flex;
 	flex: 1;
 	justify-content: space-between;
-	margin: 0 4.8em 2.4em 0;
+	margin: 0 4.8rem 2.4rem 0;
 
 	.more-dates-block {
 		position: relative;
@@ -160,6 +161,10 @@ export const AvailabilitySection = styled.div`
 			right: 0;
 			top: 7rem;
 		}
+	}
+
+	.comparison-table {
+		width: 100%;
 	}
 `;
 
