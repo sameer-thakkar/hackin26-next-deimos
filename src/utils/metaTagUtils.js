@@ -248,18 +248,18 @@ export const getFaqSlicesScriptMeta = ({ slices }) => {
 };
 
 export const getBannerImage = ({
-	image,
+	imageUrl,
 	width,
 	desktopImageHeight,
 	mobileImageHeight,
 }) => {
-	if (!width || !desktopImageHeight || !mobileImageHeight || !image)
+	if (!width || !desktopImageHeight || !mobileImageHeight || !imageUrl)
 		return {};
 	const isDesktop = PlatformUtils.isDesktop();
 	const height = isDesktop ? desktopImageHeight : mobileImageHeight;
 	return {
-		image: sanitiseURLProtocol(
-			image,
+		imageUrl: sanitiseURLProtocol(
+			imageUrl,
 			`auto=compress&w=${width}&h=${height}&fit=min`,
 		),
 		width,
@@ -269,16 +269,16 @@ export const getBannerImage = ({
 
 export const getTwitterCardAndOGImageMetaTags = ({ imageData, title, url }) => {
 	return [
-		`<meta property="twitter:image" content="${imageData.image}"/>`,
+		`<meta property="twitter:image" content="${imageData.imageUrl}"/>`,
 		`<meta property="twitter:card" content="summary_large_image"/>`,
 		`<meta property="twitter:title" content="${title ?? 'Headout'}"/>`,
 		`<meta property="twitter:site" content="@headout"/>`,
 		`<meta property="og:image:type" content="${url}"/>`,
-		`<meta property="og:image:url" content="${imageData.image}"/>`,
-		`<meta property="og:image:secure_url" content="${imageData.image}"/>`,
+		`<meta property="og:image:url" content="${imageData.imageUrl}"/>`,
+		`<meta property="og:image:secure_url" content="${imageData.imageUrl}"/>`,
 		`<meta property="og:image:width" content="${imageData.width}"/>`,
 		`<meta property="og:image:height" content="${imageData.height}"/>`,
 		`<meta property="og:image:alt" content="${title}"/>`,
-		`<meta property="og:image" content="${imageData.image}"/>`,
+		`<meta property="og:image" content="${imageData.imageUrl}"/>`,
 	];
 };

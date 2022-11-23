@@ -86,7 +86,7 @@ const HelmetUtilities = props => {
 		let cardImageData = imageData;
 		if (!imageData?.image)
 			cardImageData = getBannerImage({
-				image: isDesktop
+				imageUrl: isDesktop
 					? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
 					: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0],
 				width: 768,

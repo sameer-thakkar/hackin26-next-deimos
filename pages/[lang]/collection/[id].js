@@ -61,9 +61,9 @@ import Error from 'pages/_error';
 
 const getCollectionImageData = ({ state, id }) => {
 	const collectionData = state.collectionsStore?.byCardIds?.[id];
-	const image = collectionData?.cardImageUrl;
+	const imageUrl = collectionData?.cardImageUrl;
 	return getBannerImage({
-		image,
+		imageUrl,
 		width: 768,
 		desktopImageHeight: 479,
 		mobileImageHeight: 895,

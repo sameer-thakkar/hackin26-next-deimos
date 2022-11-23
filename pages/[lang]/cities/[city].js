@@ -104,21 +104,21 @@ const getOGimage = ({ store }) => {
 		? BANNERS_PLATFORM.DESKTOP
 		: BANNERS_PLATFORM.MOBILE;
 
-	let image;
+	let imageUrl;
 
 	const banners =
 		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
-	if (banners?.length) image = banners[0].imageUrl;
+	if (banners?.length) imageUrl = banners[0].imageUrl;
 
-	if (!image) {
+	if (!imageUrl) {
 		const isDesktop = PlatformUtils.isDesktop();
-		image = isDesktop
+		imageUrl = isDesktop
 			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
 			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0];
 	}
 
 	return getBannerImage({
-		image,
+		imageUrl,
 		width: 768,
 		desktopImageHeight: 319,
 		mobileImageHeight: 895,
@@ -135,7 +135,7 @@ const getOGImageParams = ({ store, lang, url }) => {
 		title,
 		url,
 	};
-	if (imageData?.image) {
+	if (imageData?.imageUrl) {
 		params.imageData = imageData;
 	}
 
