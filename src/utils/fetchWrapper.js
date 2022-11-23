@@ -40,7 +40,7 @@ const fetchWrapper = (source, options = {}) => {
 					)} - Request - ${source} - ${JSON.stringify(options)}`,
 				);
 			}
-			Promise.reject(errJSON);
+			return Promise.reject(errJSON);
 		});
 };
 
