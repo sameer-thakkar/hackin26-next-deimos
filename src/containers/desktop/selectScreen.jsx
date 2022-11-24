@@ -22,6 +22,8 @@ import {
 	getProduct,
 	getSelectedTourId,
 	isDiscountedFutureProductType,
+	getSandboxID,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
@@ -55,6 +57,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
@@ -62,8 +65,14 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	getFlowType as getProductFlowType,
+} from 'Utils/productUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { isWhitelabel } from 'Utils/hostUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -205,6 +214,9 @@ const SelectScreen = ({
 	clearTimeSelection,
 	isPriceFetchInProgress,
 	preSelectFirstAvailableTour,
+	flowType,
+	hsid,
+	host,
 }) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
@@ -213,6 +225,7 @@ const SelectScreen = ({
 		React.useState(false);
 	const [showDateChangeBanner, toggleDateChangeBanner] =
 		React.useState(false);
+	const [isExperimentTracked, setExperimentTracked] = React.useState(false);
 	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = React.useState(false);
 	const [isFirstRender, setIsFirstRender] = React.useState(true);
@@ -250,6 +263,25 @@ const SelectScreen = ({
 		}
 		return firstAvailableTour ?? null;
 	};
+
+	React.useEffect(() => {
+		if (
+			hsid === '' ||
+			!isWhitelabel({ host }) ||
+			flowType !== NORMAL_BOOKING_FLOW ||
+			isExperimentTracked
+		)
+			return;
+
+		if (!isExperimentTracked) {
+			setExperimentTracked(true);
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				hsid,
+			);
+		}
+	}, [hsid]);
+
 	const preSelectChoices = () => {
 		const firstAvailableTour = getFirstAvailableTour();
 		if (firstAvailableTour) {
@@ -752,6 +784,10 @@ const mapStateToProps = (state, ownProps) => {
 	const tourId = getSelectedTourId(state, id);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { couponCode } = ownProps.router.query;
+	const hsid = getSandboxID(state);
+	const flowType = getProductFlowType(product);
+	const host = getHost(state);
+
 	return {
 		id,
 		pricing,
@@ -763,6 +799,9 @@ const mapStateToProps = (state, ownProps) => {
 		languageCode: getCurrentLanguageCode(state),
 		isPriceFetchInProgress,
 		promoCode: couponCode,
+		hsid,
+		flowType,
+		host,
 	};
 };
 
