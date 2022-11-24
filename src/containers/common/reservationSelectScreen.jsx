@@ -11,7 +11,7 @@ import { trackEvent, trackPageLoaded, trackPageView } from 'Utils/analytics';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import {
 	getSelectedNumberFromMap,
-	getSlotDescription,
+	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import {
@@ -638,7 +638,7 @@ const BroadwaySelectPage = ({
 							}
 						>
 							<p className='selection'>
-								{getSlotDescription(
+								{getSelectSlotDateTimeString(
 									booking,
 									pricing,
 									product,

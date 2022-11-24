@@ -16,7 +16,8 @@ import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
 	getScheduleInfo,
-	getSlotDescription,
+	getSelectSlotDateTime,
+	getSelectSlotDateTimeString,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 	isBroadwayShow,
@@ -57,6 +58,7 @@ import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	DAY_MONTH_DATE_YEAR_FORMAT,
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -86,12 +88,15 @@ import {
 	TickSvg,
 } from 'Assets/svg/desktop/checkoutPage';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+import { ClockIcon } from 'Assets/svg/bookingPage';
 import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import {
 	formatTime,
+	formatUsingMoment,
 	getCurrentDateInTimezone,
 	getDayName,
+	localDateTimetoMomentDate,
 } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -258,8 +263,9 @@ const PricingBlockWrapper = styled.div`
 `;
 
 const Separator = styled.div`
-	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
-		${colors.GREY['E2']};
+	border-top: 1px
+		${({ dashed }) =>
+			(dashed ? 'dashed' : 'solid') + ' ' + colors.GREY['E2']};
 `;
 
 const CVRBoosterContainer = styled.div`
@@ -306,6 +312,39 @@ const SlotDescription = styled.div`
 	margin-left: 8px;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+`;
+
+const PromocodeSubtext = styled.div`
+	color: ${colors.BEACH};
+	margin-top: 1.6rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+`;
+
+const IconTextWrapper = styled.div`
+	display: grid;
+	gap: 0.8rem;
+	margin-top: 2rem;
+`;
+
+const IconTextItem = styled.div`
+	display: grid;
+	gap: 0.8rem;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	${({ $color }) => $color && `color: ${$color};`}
+
+	${({ $justifyItems }) =>
+		$justifyItems && `justify-items: ${$justifyItems};`}
+
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+`;
+
+const IconLabel = styled.div`
+	${({ $typeLabel }) =>
+		getFontDetailsByLabel($typeLabel ?? TYPE_LABELS.PARAGRAPH_MEDIUM)};
 `;
 
 const StickyElementContainer = styled.div`
@@ -361,17 +400,17 @@ class BookingCardCheckout extends React.Component {
 			onFetchSeatmapBreakup,
 			flowType,
 		} = this.props;
-		const { id, selectedVariantId } = booking;
+		const { id, selectedVariantId, selectionMap } = booking;
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
-		if (!fetchingStatus) {
+		if (!fetchingStatus && this.areSelectionsValid() && selectionMap) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
 		}
 	}
 
-	isSelectionsValid() {
+	areSelectionsValid() {
 		const { pricing, booking } = this.props;
 		return validateAllSelections({ booking, pricing });
 	}
@@ -393,7 +432,7 @@ class BookingCardCheckout extends React.Component {
 			this.shallApplyPromoCode(this.props) ||
 			this.haveComboSelectionsChanged(prevProps)
 		) {
-			if (!this.isSelectionsValid()) return;
+			if (!this.areSelectionsValid()) return;
 
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
@@ -438,7 +477,12 @@ class BookingCardCheckout extends React.Component {
 		} = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
-		const slotDesc = getSlotDescription(booking, pricing, product, lang);
+		const slotDesc = getSelectSlotDateTimeString(
+			booking,
+			pricing,
+			product,
+			lang,
+		);
 
 		const ticketDesc =
 			flowType === BOOKING_FLOW_TYPE.SEATMAP
@@ -809,7 +853,7 @@ class BookingCardCheckout extends React.Component {
 		if (pricesWithSelections.length === 0) {
 			return null;
 		}
-		return extraChargesList.map((item, _index) => {
+		return extraChargesList?.map((item, _index) => {
 			const { name, value } = item;
 			let itemName = name;
 			let tooltip = null;
@@ -1072,6 +1116,7 @@ class BookingCardCheckout extends React.Component {
 			cookies,
 			productTags,
 			isOnSelectPage,
+			isPaxOnSelectPage,
 		} = this.props;
 		const {
 			currency,
@@ -1088,7 +1133,7 @@ class BookingCardCheckout extends React.Component {
 		const { pricesWithSelections } = this.getBookingCardInfo();
 		const extraChargesList = getExtraChargesList(breakup);
 		const showTwoSeparators =
-			extraChargesList.length > 0 ||
+			extraChargesList?.length > 0 ||
 			breakup?.usingCoupon ||
 			walletCreditsUsed > 0 ||
 			inventoryDiscount >= 0;
@@ -1219,7 +1264,7 @@ class BookingCardCheckout extends React.Component {
 						showCashbackInfo &&
 						cashbackAmount > 0 &&
 						pricesWithSelections.length !== 0 &&
-						!isOnSelectPage
+						(!isOnSelectPage || isPaxOnSelectPage)
 					}
 				>
 					{this.renderCashbackBlock()}
@@ -1278,29 +1323,36 @@ class BookingCardCheckout extends React.Component {
 
 		const { priceProfileType, persons } = priceProfile;
 		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-			return Object.entries(tourSelectionMap).map(([paxType, paxNum]) => {
-				const person = persons.find(person => person?.type === paxType);
-				if (person) {
-					const { displayName } = person;
-					const name =
-						(Number(paxNum) > 1
-							? strings.CP_PERSON_TYPES[paxType]?.plural
-							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-						displayName;
-					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
-					if (!price) return null;
-					const paxSelectionText = `${paxNum} ${name}`;
-					const priceText = formatPrice(price, currency);
-					return (
-						<Conditional key={paxType} if={Number(paxNum) > 0}>
-							<PaxDetails>
-								<PaxSelection>{paxSelectionText}</PaxSelection>
-								<PaxPrice>{priceText}</PaxPrice>
-							</PaxDetails>
-						</Conditional>
+			return Object.entries(tourSelectionMap ?? {}).map(
+				([paxType, paxNum]) => {
+					const person = persons.find(
+						person => person?.type === paxType,
 					);
-				}
-			});
+					if (person) {
+						const { displayName } = person;
+						const name =
+							(Number(paxNum) > 1
+								? strings.CP_PERSON_TYPES[paxType]?.plural
+								: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+							displayName;
+						const price =
+							priceBreakupByPaxType?.[paxType]?.retailPrice;
+						if (!price) return null;
+						const paxSelectionText = `${paxNum} ${name}`;
+						const priceText = formatPrice(price, currency);
+						return (
+							<Conditional key={paxType} if={Number(paxNum) > 0}>
+								<PaxDetails>
+									<PaxSelection>
+										{paxSelectionText}
+									</PaxSelection>
+									<PaxPrice>{priceText}</PaxPrice>
+								</PaxDetails>
+							</Conditional>
+						);
+					}
+				},
+			);
 		}
 
 		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
@@ -1399,14 +1451,61 @@ class BookingCardCheckout extends React.Component {
 		);
 	};
 
+	renderSelectPageSelections = () => {
+		const { booking, pricing, product, lang = 'en' } = this.props;
+		const { selectedTourId, selectedTime } = booking;
+		const { ticketDesc } = this.getBookingCardInfo();
+		const { time: displayTime, date: displayDate } = getSelectSlotDateTime(
+			booking,
+			pricing,
+			product,
+			lang,
+		);
+
+		return (
+			<IconTextWrapper>
+				<IconTextItem>
+					<CalendarSvg />
+					<IconLabel>{displayDate ? displayDate : '-'}</IconLabel>
+				</IconTextItem>
+				<Conditional
+					if={!selectedTourId || (selectedTourId && ticketDesc)}
+				>
+					<IconTextItem>
+						<TicketSvg />
+						<IconLabel>
+							{selectedTourId ? ticketDesc : '-'}
+						</IconLabel>
+					</IconTextItem>
+				</Conditional>
+				<Conditional
+					if={!selectedTime || (selectedTime && displayTime)}
+				>
+					<IconTextItem>
+						<ClockIcon />
+						<IconLabel>
+							{selectedTime && displayTime ? displayTime : '-'}
+						</IconLabel>
+					</IconTextItem>
+				</Conditional>
+			</IconTextWrapper>
+		);
+	};
+
 	renderMiddleSection = () => {
+		const { isOnSelectPage, isPaxOnSelectPage } = this.props;
 		if (this.isCombo) {
 			return this.getComboBreakupSection();
 		}
 		return (
 			<>
-				{this.renderEventTimeInfo()}
-				{this.renderTourInfo()}
+				<Conditional if={!(isOnSelectPage && isPaxOnSelectPage)}>
+					{this.renderEventTimeInfo()}
+					{this.renderTourInfo()}
+				</Conditional>
+				<Conditional if={isOnSelectPage && isPaxOnSelectPage}>
+					{this.renderSelectPageSelections()}
+				</Conditional>
 				<Separator className='mt-2.5' />
 				{this.renderSidebarBoosterInfo()}
 			</>
@@ -1450,6 +1549,7 @@ class BookingCardCheckout extends React.Component {
 			minNumberofPax,
 			hasInvalidComboSelections,
 			booking,
+			isPaxOnSelectPage,
 		} = this.props;
 		let deactivated;
 		if (this.isCombo) {
@@ -1464,7 +1564,10 @@ class BookingCardCheckout extends React.Component {
 		}
 
 		return (
-			<StyledContainer className='full-width' marginTop={5}>
+			<StyledContainer
+				className='full-width bg-white'
+				marginTop={isPaxOnSelectPage ? 2 : 5}
+			>
 				<CheckoutBookButton
 					lang={lang}
 					className='product-checkout-button'
@@ -1475,7 +1578,10 @@ class BookingCardCheckout extends React.Component {
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
 					flowType={flowType}
-					deactivated={deactivated}
+					deactivated={
+						deactivated ||
+						(isPaxOnSelectPage && !this.areSelectionsValid())
+					}
 				/>
 			</StyledContainer>
 		);
@@ -1504,7 +1610,7 @@ class BookingCardCheckout extends React.Component {
 			inventoryDiscount,
 			currency,
 		);
-		const { localSymbol } = billableCurrency;
+		const { localSymbol } = billableCurrency ?? {};
 		const cashbackAmount = getCashbackAmount(breakup);
 		const cashbackAsString = formatPrice(cashbackAmount, currency);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
@@ -1645,20 +1751,27 @@ class BookingCardCheckout extends React.Component {
 		props.booking?.promoObject?.shallApplyPromoCode;
 
 	render() {
-		const { breakup } = this.props;
-		const priceBreakup = getPriceBreakup(breakup);
-
-		if (!priceBreakup) return null;
+		const { isPaxOnSelectPage, isOnSelectPage } = this.props;
 
 		return (
 			<>
-				<Sticky buffer={-32}>
+				<Sticky buffer={isOnSelectPage ? -24 : -32}>
 					<StickyElementContainer className='w-full p-2.5 border-default border border-chalk rounded-lg'>
 						{this.renderTopSection()}
 						{this.renderMiddleSection()}
-						{this.renderPricingBlock()}
-						{this.renderFootnote()}
-						{this.renderCheckoutBookButton()}
+						{this.areSelectionsValid()
+							? this.renderPricingBlock()
+							: null}
+						{isPaxOnSelectPage ? (
+							<PromocodeSubtext>
+								{strings.SELECT_SCREEN_PROMOCODE_NOTE}
+							</PromocodeSubtext>
+						) : (
+							this.renderFootnote()
+						)}
+						{isPaxOnSelectPage
+							? null
+							: this.renderCheckoutBookButton()}
 					</StickyElementContainer>
 				</Sticky>
 			</>

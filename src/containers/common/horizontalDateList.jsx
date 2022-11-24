@@ -195,7 +195,7 @@ const DateListWrapper = styled.div`
 		display: grid;
 		grid-auto-flow: column;
 		align-items: end;
-		grid-column-gap: ${({ isSeatMap }) => (isSeatMap ? 0 : '1.4rem')};
+		grid-column-gap: ${({ isSeatMap }) => (isSeatMap ? 0 : '1rem')};
 		grid-auto-columns: max-content;
 
 		.comparison-table {

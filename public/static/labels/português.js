@@ -420,6 +420,9 @@ export const PT = {
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Você pode usar o código promocional na página de pagamento.',
+	MIN_PAX_MESSAGE: 'Selecione uma quantidade mínima de {0} ingressos.',
 	CP_ANY_AGE: 'Qualquer idade',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecione pelo menos um ingresso para continuar',

@@ -484,6 +484,8 @@ class TimeList extends React.Component {
 	};
 
 	onDropdownClose = () => {
+		const { setDefaultOpen } = this.props;
+		if (setDefaultOpen) setDefaultOpen();
 		this.setState({ isDropdownOpen: false });
 	};
 
@@ -750,7 +752,7 @@ class TimeList extends React.Component {
 	}
 
 	selectFirstAvailableTimeSlot(prevProps) {
-		const { pricing, booking } = this.props;
+		const { pricing, booking, disableAutoSelect } = this.props;
 
 		const { booking: prevBooking } = prevProps ?? {};
 		const {
@@ -789,10 +791,13 @@ class TimeList extends React.Component {
 		}
 
 		// On first render, i.e when `prevSelectedDate` is undefined, select the first timeslot
-		this.onTimeSlotClick({
-			selectedTimeKey: prevSelectedDate ? selectedTime : firstTimeSlot,
-			defaultSelection: true,
-		});
+		if (!disableAutoSelect)
+			this.onTimeSlotClick({
+				selectedTimeKey: prevSelectedDate
+					? selectedTime
+					: firstTimeSlot,
+				defaultSelection: true,
+			});
 	}
 
 	/*

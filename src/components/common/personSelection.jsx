@@ -17,6 +17,7 @@ export default class PersonSelection extends React.Component {
 		const { selectionMap } = this.props;
 		return Object.values(selectionMap).reduce(
 			(people, total) => total + people,
+			0,
 		);
 	}
 

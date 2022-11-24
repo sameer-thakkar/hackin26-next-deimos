@@ -73,11 +73,14 @@ export default class PersonSelection extends PersonSelectionBase {
 
 	render() {
 		const nonGroupComponents = this.getNonGroupComponents();
-		const { minPax: tourMinPax } = this.props.tour;
+		const { tour, hideValidationText } = this.props;
+		const { minPax: tourMinPax } = tour;
+
 		return (
 			<Container direction='column' className='w-full'>
 				<Conditional
 					if={
+						!hideValidationText &&
 						this.getTotalSelections() < tourMinPax &&
 						this.showErrorFlag
 					}

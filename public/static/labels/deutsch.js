@@ -418,6 +418,9 @@ export const DE = {
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Wählen Sie die Anzahl der Tickets aus',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Promo-Codes können an der Kasse angewendet werden',
+	MIN_PAX_MESSAGE: 'Bitte mindestens {0} Tickets auswählen',
 	CP_ANY_AGE: 'alle Altersklassen',
 	CP_VALIDATION_TEXT: {
 		SINGULAR:

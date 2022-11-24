@@ -428,6 +428,7 @@ export const EN = {
 		GET: 'Get',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
+	MIN_PAX_MESSAGE: 'Please select a minimum of {0} tickets',
 	CP_ANY_AGE: 'Any age',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Please select at least one ticket to continue',
@@ -1152,6 +1153,7 @@ export const EN = {
 		TIME: 'Time',
 		SEATS: 'Seats',
 	},
+	SELECT_SCREEN_PROMOCODE_NOTE: 'Promo codes can be applied at checkout',
 	// Selector Modal
 	SELECTOR_MODAL: {
 		CURRENCY_CHANGE: 'Currency changed to {0}',

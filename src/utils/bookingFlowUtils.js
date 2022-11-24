@@ -731,10 +731,16 @@ export const skipDateSelection = flowStage => {
 };
 
 export const getDesktopFlowStage = (flowType, validSelectionInfo, booking) => {
-	const { date, time, tourId } = validSelectionInfo;
+	const { date, time, tourId, isPaxOnSelectPage } = validSelectionInfo;
 	const { selectedDate } = booking;
 	let flowStage;
-	if (date && time && tourId && flowType !== BOOKING_FLOW_TYPE.SEATMAP) {
+	if (
+		date &&
+		time &&
+		tourId &&
+		flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+		!isPaxOnSelectPage
+	) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;

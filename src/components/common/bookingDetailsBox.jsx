@@ -22,7 +22,7 @@ import {
 /* Utils */
 import {
 	getSelectedNumberFromMap,
-	getSlotDescription,
+	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
@@ -291,7 +291,7 @@ const BookingDetailsBoxComponent = ({
 						<CalendarIcon />
 						<p className='block'>
 							{selectedDate
-								? getSlotDescription(
+								? getSelectSlotDateTimeString(
 										booking,
 										pricing,
 										product,

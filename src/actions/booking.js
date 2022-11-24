@@ -110,11 +110,18 @@ export const setBookingPeople = (
 	};
 };
 
-export const setBookingSlot = ({ id, tourId, time, pricing }) => ({
+export const setBookingSlot = ({
+	id,
+	tourId,
+	time,
+	pricing,
+	people = null,
+}) => ({
 	id: String(id),
 	tourId,
 	time,
 	pricing,
+	people,
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
 

@@ -104,8 +104,8 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 					</Container>
 				</ContainerItem>
 
-				<ContainerItem width='1/4' tailwind='ml-3'>
-					<Container tailwind='w-full'>
+				<ContainerItem width='1/6' tailwind='ml-3'>
+					<Container tailwind='w-full justify-end'>
 						<NumberPicker
 							minValue={min}
 							maxValue={max}

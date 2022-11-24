@@ -15,7 +15,7 @@ export const fetchUserGeoLocation = () => (dispatch, getState) => {
 	dispatch(requestUserCountry());
 	const currentCountryCode = getCurrentCountryCode(getState());
 	return fetch(url)
-		.then(response => response.json())
+		.then(response => response?.json())
 		.then(json => {
 			const country = json.currentCountry.code || currentCountryCode;
 			const currencyCode = json.currentCountry.currency.code;

@@ -45,7 +45,7 @@ import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
 	getScheduleInfo,
-	getSlotDescription,
+	getSelectSlotDateTimeString,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 } from 'Utils/bookingUtils';
 
@@ -97,7 +97,7 @@ class NonExperienceSummaryCard extends React.Component {
 		const { product, booking, pricing } = this.props;
 		const { name, averageRating: avgRating, reviewCount } = product;
 		const address = getAddressAsString(product);
-		const slotDesc = getSlotDescription(booking, pricing);
+		const slotDesc = getSelectSlotDateTimeString(booking, pricing);
 		const ticketDesc =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getTicketDescriptionfromSeatmapUtils(booking, pricing)

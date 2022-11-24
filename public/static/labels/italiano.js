@@ -405,6 +405,9 @@ export const IT = {
 	CP_UNDER_X_YEAR: 'Meno di {0} anni di età',
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Seleziona il numero di biglietti',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'I codici promozionali possono essere attivati al momento del pagamento',
+	MIN_PAX_MESSAGE: 'Ti preghiamo di selezionare un minimo di {0} biglietti.',
 	CP_ANY_AGE: 'Qualsiasi età',
 	CP_VALIDATION_TEXT: {
 		SINGULAR:

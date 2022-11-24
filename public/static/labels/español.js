@@ -439,6 +439,9 @@ export const ES = {
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecciona el número de entradas',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Puedes aplicar un código de promoción en la página de pago',
+	MIN_PAX_MESSAGE: 'Selecciona un mínimo de {0} entradas',
 	CP_ANY_AGE: 'Todas las edades',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Por favor, selecciona al menos una entrada para continuar',

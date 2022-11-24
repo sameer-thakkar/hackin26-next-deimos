@@ -425,6 +425,9 @@ export const FR = {
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Choississez le nombre de billets.',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Les codes promo sont applicables au moment du paiement.',
+	MIN_PAX_MESSAGE: 'Veuillez sélectionner {0} billets au minimum.',
 	CP_ANY_AGE: 'Tout âge',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',

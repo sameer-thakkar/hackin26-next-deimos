@@ -1,0 +1,912 @@
+import React, { useEffect } from 'react';
+import moment from 'moment';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
+import styled from 'styled-components';
+import { animateScroll as reactScroll } from 'react-scroll';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import DateListWrapper from 'Components/common/dateListWrapper';
+import ImageModal from 'Components/desktop/imageModal';
+import TimeListWrapper from 'Containers/desktop/timeList';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import {
+	getBooking,
+	getCalendarInventories,
+	getCurrentLanguageCode,
+	getPricing,
+	getPriceFetchingStatus,
+	getProduct,
+	getSelectedTourId,
+	isDiscountedFutureProductType,
+	getSandboxID,
+	getHost,
+} from 'Utils/stateUtils';
+import {
+	bookingFlowPush,
+	getAnalyticsFlowType,
+	getCurrentBookingStage,
+	getFirstSlotForSelectedTour,
+	isSingleDateProduct,
+	isSingleTimeProduct,
+	isSingleTourProduct,
+	validateTimeSelection,
+} from 'Utils/bookingFlowUtils';
+import { getVariantList } from 'Utils/tourUtils';
+import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
+import {
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+import TourWrapper from 'Containers/common/tourWrapper';
+import { strings } from 'Constants/strings';
+import { getAvailableInventory } from 'Utils/pricingUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import BookPageBanner from 'Components/common/bookPageBanner';
+import {
+	BOOKING_FLOW_STAGE,
+	FLEXIBLE_START_TIME,
+	NORMAL_BOOKING_FLOW,
+	PAGE_TYPE,
+} from 'Constants/constants';
+import { CloseMin, InfoIcon } from 'Assets/svg/selectScreen';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { getBookPageInstructions, getFlowType } from 'Utils/productUtils';
+import {
+	getLocationObjectFromRouter,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
+import PaxSelectionSection from 'Containers/common/paxSelectionSection';
+import BookingCardCheckout from './bookingCardCheckout';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { isWhitelabel } from 'Utils/hostUtils';
+
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
+const Section = styled.div`
+	display: grid;
+	grid-row-gap: 3.2rem;
+	max-width: 76.3rem;
+
+	&.hidden-element {
+		display: none;
+	}
+
+	&:empty {
+		display: none;
+	}
+`;
+
+const SelectScreenWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 6rem;
+
+	.instructions-banner {
+		margin-bottom: 0.8rem;
+	}
+
+	.page-loader.overlay {
+		left: 0;
+		top: 0;
+	}
+`;
+
+const TitlePillWrapper = styled.div`
+	display: grid;
+	align-items: center;
+	grid-template-columns: auto auto;
+	justify-content: left;
+	column-gap: 1.2rem;
+`;
+
+const Pill = styled.div`
+	border-radius: 3.6rem;
+	display: grid;
+	align-items: center;
+	width: max-content;
+	padding: 0.6rem 1rem 0.6rem 0.8rem;
+	grid-template-columns: 1.2rem auto;
+	justify-content: left;
+	column-gap: 0.4rem;
+	background: ${colors.JOY_MUSTARD_LIGHT};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+
+	&.nudge {
+		animation: nudge alternate 50ms 3.5;
+	}
+
+	svg {
+		height: 1.2rem;
+		width: 1.2rem;
+	}
+
+	@keyframes nudge {
+		from {
+			transform: translateX(-5%);
+		}
+
+		to {
+			transform: translateX(5%);
+		}
+	}
+`;
+
+const InfoBanner = styled.div`
+	display: grid;
+	grid-template-columns: 2rem auto 1.6rem;
+	margin-bottom: -0.8rem;
+	grid-column-gap: 0.4rem;
+	align-items: center;
+	background-color: ${colors.FADED_PALE};
+	color: ${colors.GREY_DS.G2};
+	padding: 1.2rem;
+	padding-right: 1.4rem;
+	border-radius: 0.4rem;
+
+	svg {
+		height: 2rem;
+		width: 2rem;
+
+		path {
+			stroke: ${colors.JOY_MUSTARD_3};
+		}
+	}
+
+	svg.close-icon {
+		cursor: pointer;
+		height: 1.6rem;
+		width: 1.6rem;
+
+		path {
+			stroke: ${colors.GREY_DS.G2};
+		}
+	}
+
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+
+		b {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
+		}
+	}
+`;
+
+const SidebarWrapper = styled.div`
+	width: 100%;
+	margin-top: 3.2rem;
+	background-color: ${colors.BRAND_COLORS.WHITE};
+`;
+
+const PageWrapper = styled.div`
+	max-width: 120rem;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 83.6rem 36.4rem;
+
+	max-width: 120rem;
+	margin: ${({ hasBookPageInstructions, showPromoBanner }) =>
+		hasBookPageInstructions || showPromoBanner
+			? '0 auto 3.2rem'
+			: '3.2rem auto'};
+`;
+
+const CTAWrapper = styled.div`
+	display: flex;
+	padding-bottom: 2rem;
+`;
+
+const Button = styled.button`
+	background-color: ${colors.PURPS};
+	display: flex;
+	padding: 1.2rem 5rem;
+	width: 38.3rem;
+	height: fit-content;
+	align-self: center;
+	justify-content: center;
+	border-radius: 0.8rem;
+	cursor: pointer;
+
+	&:disabled {
+		background-color: ${colors.GREY_DS.G5};
+	}
+
+	.button-text {
+		color: ${colors.WHITE};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	}
+`;
+
+const SelectScreen = ({
+	id,
+	product,
+	pricing,
+	inventoryData,
+	booking,
+	setTime,
+	isDiscountedFutureProduct,
+	router,
+	setBookingVariant,
+	setBookingTour,
+	languageCode,
+	setSlot,
+	clearTimeSelection,
+	isPriceFetchInProgress,
+	preSelectFirstAvailableTour,
+	hsid,
+	host,
+	flowType,
+}) => {
+	const {
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectedVariantId,
+		selectionMap,
+		groupSize,
+	} = booking;
+	const people = { groupSize, selectionMap };
+	const { couponCode } = router.query;
+	const [isExitIntentPopupOpen, toggleExitIntentPopup] =
+		React.useState(false);
+	const [showDateChangeBanner, toggleDateChangeBanner] =
+		React.useState(false);
+	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = React.useState(false);
+	const [isFirstRender, setIsFirstRender] = React.useState(true);
+
+	const [highlightTimeSelection, toggleHighlightTimeSelection] =
+		React.useState(false);
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
+	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
+	const [isExperimentTracked, setExperimentTracked] = React.useState(false);
+	const exitIntentPopupData = getExitIntentPopupData();
+	const { inventoryStructure } = inventoryData;
+	const { tours } = pricing;
+	const isSingleTime = isSingleTimeProduct(inventoryStructure);
+	const isSingleDate = isSingleDateProduct(inventoryStructure);
+	const hasSingleTour = isSingleTourProduct(inventoryStructure);
+	const firstTour = tours?.[0];
+	const selectedTourMinPax =
+		tours?.find(t => t.id === selectedTourId)?.minPax ?? 0;
+	const getFirstAvailableTour = () => {
+		const { inventoryMap, tourMap } = pricing;
+		let firstAvailableTour;
+		if (selectedDate) {
+			const inventoryByDate = inventoryMap?.[selectedDate];
+			Object.keys(inventoryByDate || {}).every(tourIdStr => {
+				const tourId = String(tourIdStr);
+				const inv = inventoryByDate[tourId];
+				const tour = tourMap?.[String(tourId)]?.[0];
+				const variantId = tour?.variantId;
+				const firstSlot = inv?.[0];
+
+				firstAvailableTour = {
+					id: tourId,
+					variantId,
+					isAvailable: true,
+					tour,
+					scheduleInventory: firstSlot,
+				};
+				return false;
+			});
+		} else {
+			return null;
+		}
+		return firstAvailableTour ?? null;
+	};
+	const preSelectChoices = () => {
+		const firstAvailableTour = getFirstAvailableTour();
+		if (firstAvailableTour) {
+			const {
+				id: tourId,
+				tour: { variantId },
+				scheduleInventory: { startTime },
+			} = firstAvailableTour;
+			setBookingTour({ id: id, tourId: Number(tourId) });
+			setBookingVariant({
+				id: id,
+				variantId: variantId,
+				defaultSelection: true,
+			});
+			const { inventoryStructure } = inventoryData;
+			const isSingleTimeSlot =
+				pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[
+					selectedDate
+				]?.length === 1;
+			if (
+				!(
+					isSingleDateProduct(inventoryStructure) ||
+					isSingleTourProduct(inventoryStructure) ||
+					isSingleTimeProduct(inventoryStructure) ||
+					isSingleTimeSlot
+				)
+			) {
+				clearTimeSelection({ id: id });
+			} else {
+				setSlot({
+					id: id,
+					tourId: Number(tourId),
+					time: startTime,
+					pricing: pricing,
+				});
+			}
+		}
+	};
+	React.useEffect(() => {
+		toggleHighlightTimeSelection(false);
+	}, [selectedTime]);
+
+	React.useEffect(() => {
+		const { listingPrice } = product;
+		const { selectedTourId } = booking;
+
+		// reset scroll to 0 on popState from Checkout Page.
+		setTimeout(() => {
+			reactScroll.scrollToTop();
+		}, 0);
+		if (!listingPrice) return;
+
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
+		const { inventoryStructure } = inventoryData;
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+
+		if (
+			!selectedTourId &&
+			isSingleTourProduct(inventoryStructure) &&
+			booking
+		) {
+			setDefaultTour();
+		}
+
+		triggerSelectPageEvents({
+			flowType,
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+		});
+	}, []);
+
+	useDidUpdateEffect(() => {
+		// Reset time selection on date change.
+		const { inventoryStructure } = inventoryData;
+		if (
+			!(
+				isSingleDateProduct(inventoryStructure) ||
+				isSingleTourProduct(inventoryStructure) ||
+				isSingleTimeProduct(inventoryStructure)
+			)
+		)
+			clearTimeSelection({ id, time: null });
+	}, [clearTimeSelection, id, selectedDate, inventoryData]);
+
+	useDidUpdateEffect(() => {
+		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
+		const { inventoryMapByTourDate } = pricing;
+		if (
+			selectedTourId &&
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]?.length >
+				1 &&
+			!isFirstRender
+		) {
+			clearTimeSelection({ id, time: null });
+		}
+
+		// TimeSlot dropdown is only rendered when date and variant have been selected
+		if (selectedDate && selectedVariantId) {
+			setIsFirstRender(false);
+		}
+		toggleAutoScrollTimeEl(false);
+		setIsTimeDropdownOpen(true);
+	}, [selectedDate, selectedTourId, selectedVariantId]);
+
+	useDidUpdateEffect(() => {
+		if (selectedTime) {
+			setIsTimeDropdownOpen(false);
+			toggleAutoScrollTimeEl(true);
+		}
+	}, [selectedTime]);
+
+	React.useEffect(() => {
+		if (pricing) {
+			const { inventoryStructure } = inventoryData;
+			const { tours, inventoryMapByTourDate } = pricing;
+			const isSingleTour = tours.length === 1;
+			const [firstTour] = tours;
+
+			const defaultInventory = getAvailableInventory(
+				{ date: selectedDate },
+				pricing,
+			);
+
+			const availableSingleTourSlots = isSingleTour
+				? inventoryMapByTourDate?.[firstTour?.id]?.[selectedDate]
+				: [];
+			const isSingleTourSingleTimeSlot = isSingleTour
+				? availableSingleTourSlots?.length === 1
+				: false;
+			if (preSelectFirstAvailableTour) preSelectChoices();
+
+			// Auto select time if single time slot + current selected time is not valid for date selection.
+			if (
+				isSingleTourSingleTimeSlot &&
+				!availableSingleTourSlots.find(
+					slot => slot.startTime === selectedTime,
+				)
+			) {
+				if (defaultInventory) {
+					setDefaultTime(id, pricing, defaultInventory);
+				}
+			}
+
+			if (
+				!selectedTime &&
+				isSingleDateProduct(inventoryStructure) &&
+				isSingleTourProduct(inventoryStructure)
+			) {
+				if (defaultInventory) {
+					setDefaultTime(id, pricing, defaultInventory);
+				}
+			}
+		}
+	}, [selectedDate, pricing]);
+
+	React.useEffect(() => {
+		toggleAutoScrollTimeEl(false);
+	}, [selectedDate]);
+
+	React.useEffect(() => {
+		if (!pricing || !product || isPriceFetchInProgress) return; // pageLoader condition.
+		setPageLoaded(true);
+		if (preSelectFirstAvailableTour) preSelectChoices();
+		if (!pageLoadTracked)
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+	}, [pageLoadTracked, pricing, product]);
+
+	useEffect(() => {
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+		if (selectedDate && selectedTime && selectedTourId) {
+			setSlot({
+				id,
+				tourId: selectedTourId,
+				time: selectedTime,
+				pricing,
+			});
+		}
+	}, [booking.selectedTime, booking.selectedDate, booking.selectedTourId]);
+
+	React.useEffect(() => {
+		if (
+			hsid === '' ||
+			!isWhitelabel({ host }) ||
+			flowType !== NORMAL_BOOKING_FLOW ||
+			isExperimentTracked
+		)
+			return;
+
+		if (!isExperimentTracked) {
+			setExperimentTracked(true);
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				hsid,
+			);
+		}
+	}, [hsid]);
+
+	if (!pricing || !product || isPriceFetchInProgress) return <PageLoader />;
+
+	const onTourItemClick = () => {
+		toggleAutoScrollTimeEl(true);
+	};
+
+	const closePromoBanner = () => {
+		setShowPromoBanner(false);
+	};
+
+	let isMultiTourSingleAvailability = false;
+	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
+		const variantList = getVariantList(pricing, selectedDate, selectedTime);
+		isMultiTourSingleAvailability =
+			!hasSingleTour &&
+			variantList &&
+			variantList.length === 1 &&
+			variantList[0].isAvailable;
+	}
+
+	const setDefaultTour = () => {
+		const { availabilities, tourMap } = pricing;
+		// For page to function, need to set tourId if single tour products
+		if (availabilities.length > 0) {
+			const { tourId } = availabilities?.[0] ?? {};
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = Number(tour?.variantId);
+			setBookingVariant({ id, variantId, defaultSelection: true });
+			setBookingTour({
+				id,
+				tourId: Number(tourId),
+				defaultSelection: true,
+			});
+		}
+	};
+
+	const setDefaultTime = (id, pricing, defaultInventory) => {
+		const { startTime } = defaultInventory;
+		const cachedTime = validateTimeSelection(
+			pricing,
+			readDateSelection(id),
+			readTimeSelection(id),
+		);
+		setTime({ id, time: cachedTime || startTime, defaultSelection: true });
+	};
+
+	const onCheckoutClick = (
+		tourId,
+		variantId,
+		selectedTime,
+		selectedDate,
+		people,
+	) => {
+		const { query, pathname, asPath } = router;
+		const pax = getSanitizedPaxQuery(people);
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const currentStage = getCurrentBookingStage(location);
+		const flowType = getAnalyticsFlowType(pricing, product);
+
+		trackBookingFlowCTAClick({
+			label: 'Proceed',
+			tgid: id,
+			flowType,
+		});
+
+		const stage =
+			currentStage === BOOKING_FLOW_STAGE.SEATMAP_SELECT
+				? BOOKING_FLOW_STAGE.SEATMAP_VARIANT
+				: BOOKING_FLOW_STAGE.CHECKOUT;
+		if (
+			!selectedTime ||
+			!validateTimeSelection(pricing, selectedDate, selectedTime)
+		) {
+			toggleHighlightTimeSelection(true);
+			return;
+		}
+
+		if (selectedTime === FLEXIBLE_START_TIME) {
+			// Is Single Time Single Tour and Flexi product
+			// select the first available time.
+
+			const { startTime } = getFirstSlotForSelectedTour({
+				pricing,
+				selectedDate,
+				tourId,
+			});
+
+			setSlot({
+				id,
+				time: startTime,
+				pricing,
+				tourId: parseInt(tourId),
+				people,
+			});
+			setBookingTour(
+				{ id, tourId: parseInt(tourId), defaultSelection: true },
+				false,
+			);
+		} else {
+			setSlot({
+				id,
+				time: selectedTime,
+				pricing,
+				tourId: parseInt(tourId),
+				people,
+			});
+			setBookingTour(
+				{ id, tourId: parseInt(tourId), defaultSelection: true },
+				false,
+			);
+		}
+		setBookingVariant({
+			id,
+			variantId: parseInt(variantId),
+			defaultSelection: true,
+		});
+
+		bookingFlowPush({
+			id,
+			lang: languageCode,
+			stage,
+			date: selectedDate,
+			time: selectedTime,
+			tourId,
+			variantId,
+			couponCode,
+			pax,
+		});
+	};
+
+	const onClosestAvailableClick = () => {
+		toggleDateChangeBanner(true);
+	};
+
+	const closeDateChangeBanner = () => {
+		toggleDateChangeBanner(false);
+	};
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
+
+	const areSelectionsValid = () => {
+		const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+			(people, total) => total + people,
+			0,
+		);
+		const isSelectionValid =
+			selectedDate &&
+			selectedTime &&
+			selectedTourId &&
+			Object.keys(selectionMap ?? {}).length;
+		return isSelectionValid && selectedPaxCount >= selectedTourMinPax;
+	};
+
+	return (
+		<div className='desktop-select-screen-page-container'>
+			<BookingFlowHeader />
+			<PageWrapper
+				hasBookPageInstructions={hasBookPageInstructions}
+				showPromoBanner={showPromoBanner}
+			>
+				<SelectScreenWrapper>
+					<Conditional if={showPromoBanner}>
+						<PromoBanner
+							bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+							onClickCloseBanner={closePromoBanner}
+						/>
+					</Conditional>
+					<Section>
+						{hasBookPageInstructions && (
+							<BookPageBanner
+								markdown={bookPageInstructions}
+								showPromoBanner={showPromoBanner}
+							/>
+						)}
+						<TextBlock
+							as='div'
+							color={colors.GREY_DS.G2}
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+						>
+							{isSingleTime && isSingleDate
+								? strings.VP_TITLE_DATE
+								: strings.VP_TITLE_SELECT_DATE}
+						</TextBlock>
+						<DateListWrapper
+							inventoryData={inventoryData}
+							id={id}
+						/>
+					</Section>
+
+					<Conditional
+						if={!hasSingleTour && !isMultiTourSingleAvailability}
+					>
+						<Section>
+							<Conditional if={showDateChangeBanner}>
+								<InfoBanner>
+									<InfoIcon />
+									<LSpan className='block'>
+										{strings.VP_DATE_CHANGED}{' '}
+										<b>
+											{moment(selectedDate).format(
+												'MMMM Do',
+											)}
+										</b>
+									</LSpan>
+									<CloseMin
+										className={'close-icon'}
+										onClick={closeDateChangeBanner}
+									/>
+								</InfoBanner>
+							</Conditional>
+							<Conditional if={!preSelectFirstAvailableTour}>
+								<TitlePillWrapper>
+									<TextBlock
+										as='div'
+										color={colors.GREY_DS.G2}
+										className='block'
+										typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+									>
+										{strings.VP_TITLE_SELECT_PREFERENCE}
+									</TextBlock>
+								</TitlePillWrapper>
+								<TourWrapper
+									id={id}
+									onClosestAvailableClick={
+										onClosestAvailableClick
+									}
+									onTourItemClick={onTourItemClick}
+									isDiscountedFutureProduct={
+										isDiscountedFutureProduct
+									}
+								/>
+							</Conditional>
+						</Section>
+					</Conditional>
+
+					<Conditional if={isPriceFetchInProgress}>
+						<PageLoader />
+					</Conditional>
+
+					<Conditional
+						if={
+							(isSingleDate ||
+								hasSingleTour ||
+								!!selectedVariantId) &&
+							!(isSingleTime && isSingleDate)
+						}
+					>
+						<Section>
+							<TimeListWrapper
+								id={id}
+								tourId={selectedTourId}
+								isMultiTourSingleAvailability={
+									isMultiTourSingleAvailability
+								}
+								shouldAutoScroll={autoScrollTimeEl}
+								highlight={highlightTimeSelection}
+								isTimeDropdownOpen={isTimeDropdownOpen}
+								setDefaultOpen={setIsTimeDropdownOpen}
+								disableAutoSelect
+							/>
+						</Section>
+					</Conditional>
+
+					<PaxSelectionSection />
+
+					<Conditional
+						if={selectedDate && selectedTime && selectedTourId}
+					>
+						<CTAWrapper>
+							<Button
+								onClick={
+									areSelectionsValid()
+										? () =>
+												onCheckoutClick(
+													hasSingleTour
+														? firstTour?.id
+														: selectedTourId,
+													hasSingleTour
+														? firstTour?.variantId
+														: selectedVariantId,
+													selectedTime,
+													selectedDate,
+													people,
+												)
+										: null
+								}
+								disabled={!areSelectionsValid()}
+							>
+								<TextBlock
+									typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+									className='block'
+									color='white'
+									weight='bold'
+									style={{ whiteSpace: 'pre' }}
+								>
+									{strings.PROCEED}
+								</TextBlock>
+							</Button>
+						</CTAWrapper>
+					</Conditional>
+				</SelectScreenWrapper>
+
+				<ImageModal
+					onClose={() => {
+						toggleExitIntentPopup(false);
+					}}
+					onBodyClick={() => {
+						copyTextToClipboard(
+							exitIntentPopupData.couponCode,
+							'Coupon code copied!',
+						);
+						toggleExitIntentPopup(false);
+					}}
+					isOpen={isExitIntentPopupOpen}
+					imageUrl={exitIntentPopupData.imageUrl}
+				/>
+				<SidebarWrapper>
+					<BookingCardCheckout
+						onBookNowClick={
+							areSelectionsValid()
+								? () =>
+										onCheckoutClick(
+											hasSingleTour
+												? firstTour?.id
+												: selectedTourId,
+											hasSingleTour
+												? firstTour?.variantId
+												: selectedVariantId,
+											selectedTime,
+											selectedDate,
+											people,
+										)
+								: null
+						}
+						bookButtonText={strings.PROCEED}
+						isOnSelectPage
+						minNumberofPax={selectedTourMinPax}
+						isPaxOnSelectPage
+					/>
+				</SidebarWrapper>
+			</PageWrapper>
+		</div>
+	);
+};
+
+SelectScreen.propTypes = {
+	id: PropTypes.string,
+	product: PropTypes.object,
+	pricing: PropTypes.object,
+	inventoryData: PropTypes.object,
+	booking: PropTypes.object,
+	setTime: PropTypes.func.isRequired,
+	isDiscountedFutureProduct: PropTypes.bool,
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.router.query;
+	const pricing = getPricing(state, id);
+	const inventoryData = getCalendarInventories(state, id);
+	const product = getProduct(state, id);
+	const booking = getBooking(state, id);
+	const tourId = getSelectedTourId(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+	const { couponCode } = ownProps.router.query;
+	const hsid = getSandboxID(state);
+	const host = getHost(state);
+	const flowType = getFlowType(product);
+
+	return {
+		id,
+		pricing,
+		inventoryData,
+		product,
+		booking,
+		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
+		tourId,
+		languageCode: getCurrentLanguageCode(state),
+		isPriceFetchInProgress,
+		promoCode: couponCode,
+		hsid,
+		host,
+		flowType,
+	};
+};
+
+const mapDispatchToProps = {
+	setSlot: setBookingSlot,
+	setBookingTour: setBookingTourId,
+	setTime: setBookingTime,
+	setBookingVariant: setBookingVariantId,
+	clearTimeSelection: setBookingTime,
+};
+
+const SelectPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SelectScreen),
+);
+
+export default SelectPage;

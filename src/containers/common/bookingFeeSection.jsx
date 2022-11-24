@@ -97,7 +97,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }) => {
 	const [isBreakupActive, toggleBreakup] = React.useState(false);
 
 	const breakupList = getBookingPriceBreakupList(breakup);
-	if (!breakupList) return;
+	if (!breakupList) return null;
 
 	const tourFeesList = breakupList?.map(tourBreakup => {
 		const { pricePayableBreakup, tourId } = tourBreakup;

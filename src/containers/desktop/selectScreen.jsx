@@ -71,6 +71,7 @@ const Section = styled.div`
 	display: grid;
 	grid-row-gap: 3.2rem;
 	max-width: 79.3rem;
+	column-gap: 0.8rem;
 
 	&.hidden-element {
 		display: none;
@@ -381,16 +382,36 @@ const SelectScreen = ({
 		}
 		if (pricing) {
 			const { inventoryStructure } = inventoryData;
+			const { tours, inventoryMapByTourDate } = pricing;
+			const isSingleTour = tours.length === 1;
+			const [firstTour] = tours;
+
+			const defaultInventory = getAvailableInventory(
+				{ date: selectedDate },
+				pricing,
+			);
+
+			const isSingleTourSingleTimeSlot = isSingleTour
+				? inventoryMapByTourDate?.[firstTour?.id]?.[selectedDate]
+						?.length === 1
+				: false;
 			if (preSelectFirstAvailableTour) preSelectChoices();
+
+			// Auto select time if single time slot + current selected time is not valid.
+			if (
+				isSingleTourSingleTimeSlot &&
+				defaultInventory?.startTime !== selectedTime
+			) {
+				if (defaultInventory) {
+					setDefaultTime(id, pricing, defaultInventory);
+				}
+			}
+
 			if (
 				!selectedTime &&
 				(isSingleDateProduct(inventoryStructure) ||
 					isSingleTourProduct(inventoryStructure))
 			) {
-				const defaultInventory = getAvailableInventory(
-					{ date: selectedDate },
-					pricing,
-				);
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);
 				}
@@ -664,6 +685,7 @@ const SelectScreen = ({
 							shouldAutoScroll={autoScrollTimeEl}
 							highlight={highlightTimeSelection}
 							isTimeDropdownOpen={isTimeDropdownOpen}
+							setDefaultOpen={setIsTimeDropdownOpen}
 						/>
 					</Section>
 				</Conditional>

@@ -27,7 +27,7 @@ import cloneDeep from 'lodash.clonedeep';
 export const bookings = (state = getAllBookingsFromStore(), action) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
-			const { id, pricing } = action;
+			const { id, pricing, people } = action;
 			let { time, tourId } = action;
 			let booking = state?.[id];
 			if (booking) {
@@ -51,6 +51,10 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 							inventories?.[0],
 							pricing,
 						);
+					if (people?.selectionMap) {
+						selectionMap = people?.selectionMap;
+						groupSize = people?.groupSize;
+					}
 					// retain pax selections on slot change in broadway flow
 					if (isBroadwayShow(id)) {
 						selectionMap = currentSelectionMap;

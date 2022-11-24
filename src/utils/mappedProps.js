@@ -55,6 +55,7 @@ import {
 	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
 	isBot as isBotfromStateUtils,
 	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
+	getSandboxID,
 } from './stateUtils';
 import { getCardBin, getCardNumber } from './cardUtils';
 import {
@@ -344,6 +345,7 @@ export const mapStateToProps = (state, ownProps) => {
 		getIsFetchingOrderStatusConfirmation(state);
 	const orderStatusConfirmation = getOrderStatusConfirmationStatus(state);
 	const host = getHost(state);
+	const hsid = getSandboxID(state);
 	const isBot = isBotfromStateUtils(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const geolocationCurrency = getGeolocationCurrency(state);
@@ -412,6 +414,7 @@ export const mapStateToProps = (state, ownProps) => {
 		isPriceFetchInProgress,
 		isReservationKeyFetchInProgress,
 		checkoutMetadata,
+		hsid,
 	};
 };
 

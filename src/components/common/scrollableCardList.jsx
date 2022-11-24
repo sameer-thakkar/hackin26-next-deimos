@@ -7,10 +7,10 @@ import useWindowSize from 'Hooks/useWindowSize';
 
 const CardSliderWrapper = styled.div`
 	.prev-button {
-		left: -6rem;
+		left: -5.2rem;
 	}
 	.next-button {
-		right: -6rem;
+		right: -5.2rem;
 	}
 
 	.prev-button,
@@ -41,8 +41,10 @@ const SliderWrapper = styled.div`
 const SlidesWrapper = styled.div`
 	overflow: hidden;
 	/* Make room for shadows */
-	padding: ${({ columnGap }) => columnGap / 2}rem;
-	margin: -${({ columnGap }) => columnGap / 2}rem;
+	padding: ${({ columnGap }) => columnGap}rem
+		${({ columnGap }) => columnGap / 1.5}rem;
+	margin: -${({ columnGap }) => columnGap}rem -${({ columnGap }) =>
+			columnGap / 1.5}rem;
 
 	@media (max-width: 768px) {
 		padding: ${({ columnGap }) => columnGap / 2}rem 0;
@@ -77,7 +79,7 @@ export const CardSlider = styled.div`
 `;
 
 // Local constants
-const defaultContentAreaWidth = 79.3;
+const defaultContentAreaWidth = 76.3;
 
 const ScrollableCardList = ({
 	children,

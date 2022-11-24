@@ -76,9 +76,14 @@ export const ANALYTICS_PROPERTIES = {
 	IS_PINNED_CARD_PRESENT: 'Is Pinned Card Present',
 	IS_COMPARISON_CARD_PRESENT: 'Is Comparison Card Present',
 	IS_VIDEO_PRESENT: 'Is Video Present',
+	BANNER_TYPE: 'Banner Type',
+	EXPERIMENT_NAME: 'Experiment Name',
+	COMPONENT_NAME: 'Component Name',
 };
 
 export const ANALYTICS_EVENTS = {
+	MIN_PAX_BANNER_VIEWED: 'Select Page Banner Viewed',
+	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
 	SEATMAP: {
 		CALENDAR_VIEWED: 'Seatmap Calendar Viewed',
 		CALENDAR_MONTH_VISIBLE: 'Seatmap Calendar Month Visible',

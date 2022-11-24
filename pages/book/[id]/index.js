@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { strings } from 'Constants/strings';
+import cookie from 'nookies';
 import { useDispatch, useSelector } from 'react-redux';
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
@@ -7,7 +8,9 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
+	COOKIE,
 	INSTANT_CHECKOUT_TOUR_IDS,
+	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -35,8 +38,10 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
+	getHost,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import {
@@ -63,6 +68,7 @@ import {
 	getURLSlugForEntity,
 	hasComboVariants,
 	isMultiVariantComboProduct,
+	getFlowType as getProductFlowType,
 } from 'Utils/productUtils';
 import {
 	checkVariantIdValidity,
@@ -88,12 +94,15 @@ import {
 	isComboVariantFromProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -125,6 +134,7 @@ const BookingFlow = props => {
 	const { booking, pricing } = useSelector(state => {
 		const booking = getBooking(state, id) ?? {};
 		const pricing = getPricing(state, id) ?? {};
+
 		return {
 			booking,
 			pricing,
@@ -250,6 +260,16 @@ BookingFlow.getInitialProps = async ctx => {
 		paxFromUrl,
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
+	const cookies = req ? cookie.get(ctx) : cookie.get();
+	const hsid = cookies[COOKIE.SANDBOX_ID];
+
+	const isPaxOnSelectPage = hsid
+		? getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				hsid,
+				true,
+		  ) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
+		: true; // hsid doesnt exist, no way to know on server if pax selection will be on Select Page or Checkout. (keeping user on select page is safer)
 	let pricing, product, isBroadwayProduct;
 	if (isServer) {
 		await Promise.all([
@@ -948,6 +968,7 @@ BookingFlow.getInitialProps = async ctx => {
 									variantId,
 									date: dateFromUrl,
 									time,
+									isPaxOnSelectPage,
 									tourId: tourIdFromUrl,
 									pax: getSanitizedPaxQuery(people),
 								},
@@ -975,6 +996,7 @@ BookingFlow.getInitialProps = async ctx => {
 							date: dateFromUrl,
 							time,
 							tourId: tourIdFromUrl,
+							isPaxOnSelectPage,
 						},
 						isServer,
 						res,
@@ -999,6 +1021,7 @@ BookingFlow.getInitialProps = async ctx => {
 						variantId,
 						date: dateFromUrl,
 						time,
+						isPaxOnSelectPage,
 					},
 					isServer,
 					res,
@@ -1022,6 +1045,7 @@ BookingFlow.getInitialProps = async ctx => {
 					lang: lang,
 					variantId,
 					date: dateFromUrl,
+					isPaxOnSelectPage,
 				},
 				isServer,
 				res,
@@ -1043,6 +1067,7 @@ BookingFlow.getInitialProps = async ctx => {
 				location,
 				lang: lang,
 				variantId,
+				isPaxOnSelectPage,
 			},
 			isServer,
 			res,

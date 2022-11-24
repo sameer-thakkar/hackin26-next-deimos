@@ -7,7 +7,7 @@ import moment from 'moment';
 import {
 	getCommonTourUserFields,
 	getPeopleDisplayDescription,
-	getSlotDescription as getSlotDescriptionfromBookingUtils,
+	getSelectSlotDateTimeString as getSlotDescriptionfromBookingUtils,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
 } from 'Utils/bookingUtils';

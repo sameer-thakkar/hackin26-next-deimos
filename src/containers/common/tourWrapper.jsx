@@ -65,15 +65,7 @@ const StyledWrapper = styled.div`
 			fill: none;
 		}
 	}
-	max-width: 79.3rem;
-
-	@media (min-width: 1024px) and (max-width: 1280px) {
-		max-width: 99.125rem;
-	}
-
-	@media (min-width: 1280px) and (max-width: 1400px) {
-		max-width: 88.11112rem;
-	}
+	max-width: 76.3rem;
 
 	@media (max-width: 768px) {
 		max-width: unset;
@@ -373,7 +365,7 @@ const TourWrapper = ({
 			}) => (
 				<TourItem
 					id={id}
-					key={tour}
+					key={`${variantId}-${tourId}`}
 					tour={tour}
 					variantId={variantId}
 					tourId={tourId}
@@ -448,7 +440,7 @@ const TourWrapper = ({
 		<StyledWrapper>
 			<Conditional if={tourList?.length > 1}>
 				<ScrollableCardList
-					columnGap='2.3rem'
+					columnGap='.8rem'
 					elementsToShow={3}
 					icon={<ChevronBordered />}
 					flatArrows

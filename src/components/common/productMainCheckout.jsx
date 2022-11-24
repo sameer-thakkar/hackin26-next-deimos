@@ -16,7 +16,7 @@ import {
 	getPricesWithSelections,
 	getScheduleInfo,
 	getSelectedInventory,
-	getSlotDescription,
+	getSelectSlotDateTimeString,
 	getTicketDescription,
 	getTotalPassengersFromBooking,
 } from 'Utils/bookingUtils';
@@ -58,6 +58,7 @@ import {
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
 	GOOGLE_PAY,
+	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
@@ -81,7 +82,7 @@ import {
 	getGooglePayClient,
 	getGooglePayTokenizationSpecifications,
 } from 'Utils/paymentUtils';
-import { getHostPrimaryDomainName } from 'Utils/hostUtils';
+import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
 import {
 	getQueryFromURLByName,
 	removeMultiplePageQueries,
@@ -89,6 +90,8 @@ import {
 import { notify } from 'Components/common/notify';
 import { getTour } from 'Utils/pricingUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -179,14 +182,25 @@ export class ProductMainCheckout extends React.Component {
 			pricing,
 			paymentMethodsInfo,
 			booking: { selectedVariantId },
-			product: { id },
+			product: { id, flowType: productFlowType },
 			location,
 			flowType,
+			hsid,
+			host,
 		} = this.props;
 
 		const { paymentMethod } = this.state;
 
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
+		const isWhitelabelHost = isWhitelabel({ host });
+		this.isPaxSelectionSkipped =
+			isWhitelabelHost &&
+			productFlowType === NORMAL_BOOKING_FLOW &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				hsid,
+				true,
+			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
@@ -374,7 +388,7 @@ export class ProductMainCheckout extends React.Component {
 		}
 		const promoCodeDiscount = getDiscount(breakup) || 0;
 		const address = getAddressAsString(product);
-		const slotDesc = getSlotDescription(booking, pricing, product);
+		const slotDesc = getSelectSlotDateTimeString(booking, pricing, product);
 		const ticketDesc = getTicketDescription(booking, pricing);
 		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;

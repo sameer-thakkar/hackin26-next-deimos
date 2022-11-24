@@ -45,12 +45,14 @@ import {
 	PAYMENT_METHOD,
 	EXPRESS_CHECKOUT_OPTIONS,
 	PROFILE_TYPE,
+	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { RESERVATION_SESSION_STORAGE_KEY } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Utils */
 import {
@@ -105,6 +107,8 @@ import {
 	isReservedSessionExpired,
 } from 'Utils/reserveUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 /* Assets */
 import Lightning from 'Static/svg/desktop/lightning.svg';
@@ -556,12 +560,32 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		this.props.booking?.selectedVariantId,
 	);
 
+	shouldSkipPaxSelection = () => {
+		const {
+			host,
+			product: { flowType: productFlowType },
+			hsid,
+		} = this.props;
+		const isWhitelabelHost = isWhitelabel({ host });
+
+		return (
+			isWhitelabelHost &&
+			productFlowType === NORMAL_BOOKING_FLOW &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				hsid,
+				true,
+			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
+		);
+	};
+
 	getPeopleSectionSection({
 		profileType,
 		personSelectionProps,
 		groupSelectionProps,
 	}) {
 		if (this.isCombo) return null;
+		if (this.shouldSkipPaxSelection()) return null;
 		if (profileType === PROFILE_TYPE.PER_PERSON) {
 			return (
 				<Container tailwind='mt-5'>
@@ -638,6 +662,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+		if (this.shouldSkipPaxSelection()) return null;
+
 		return (
 			<Conditional
 				if={
@@ -714,7 +740,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			showPaxSelectionElement({
 				flowType,
 				productTags,
-			}) && !this.isCombo;
+			}) &&
+			!this.isCombo &&
+			!this.shouldSkipPaxSelection();
 		return (
 			<>
 				<Text

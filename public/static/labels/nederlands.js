@@ -414,6 +414,9 @@ export const NL = {
 	},
 	CP_FEES_DESC: 'Hier wat dummytekst',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecteer het aantal kaartjes',
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Je kunt de promocode gebruiken op de betaalpagina.',
+	MIN_PAX_MESSAGE: 'Selecteer een minimale hoeveelheid van {0} tickets.',
 	CP_ANY_AGE: 'Elke leeftijd',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecteer in elk geval 1 kaartje om verder te gaan',

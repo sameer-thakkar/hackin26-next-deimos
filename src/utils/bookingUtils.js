@@ -183,12 +183,28 @@ export const getScheduleInfoList = (pricing, date) => {
 		.map(booking => getScheduleInfo(booking, pricing));
 };
 
-export const getSlotDescription = (
+export const getSelectSlotDateTimeString = (
 	booking,
 	pricing,
 	product,
 	lang = 'en',
 	displayTime = true,
+) => {
+	const { date, time } = getSelectSlotDateTime(
+		booking,
+		pricing,
+		product,
+		lang,
+	);
+
+	return time && displayTime ? `${date}, ${time}` : `${date}`;
+};
+
+export const getSelectSlotDateTime = (
+	booking,
+	pricing,
+	product,
+	lang = 'en',
 ) => {
 	const isDigitalExperienceProduct =
 		product && isDigitalExperienceProductfromProductUtils(product);
@@ -210,9 +226,13 @@ export const getSlotDescription = (
 	}
 	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
-	return isFixedStart && displayTime
-		? `${date}, ${time}${trailingTextForDE}${timezoneSuffix}`
-		: `${date}`;
+	return {
+		time: isFixedStart
+			? `${time}${trailingTextForDE}${timezoneSuffix}`
+			: null,
+		date: date,
+		showTime: isFixedStart,
+	};
 };
 
 export const isFixedStart = tour => {

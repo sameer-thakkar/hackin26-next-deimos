@@ -86,6 +86,14 @@ const CheckoutScreenMobile = dynamic(
 		loading: PageLoader,
 	},
 );
+const SelectScreenDesktopTreatment = dynamic(
+	() => import('Containers/desktop/selectScreenTreatment'),
+	{
+		loading: PageLoader,
+		ssr: false,
+	},
+);
+
 const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
@@ -124,12 +132,21 @@ const ReservationSelectScreen = dynamic(
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getProduct, getSandboxID } from 'Utils/stateUtils';
+import { getHost, getProduct, getSandboxID } from 'Utils/stateUtils';
 import withCookies from 'HOC/withCookies';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getFlowType } from 'Utils/productUtils';
 
 /* Constants */
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
-import { isReservationFlow } from 'Utils/reserveUtils';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	BOOKING_FLOW_TYPE,
+	NORMAL_BOOKING_FLOW,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const BookingFlowRouteScreen = ({
 	location: { href, query },
@@ -138,6 +155,9 @@ const BookingFlowRouteScreen = ({
 	isCombo,
 	comboStep,
 	comboSubstep,
+	hsid,
+	host,
+	flowType,
 }) => {
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -152,12 +172,40 @@ const BookingFlowRouteScreen = ({
 
 	const isDesktop = PlatformUtils.isDesktop();
 	const isBroadway = isReservationFlow(product);
+	const isWhitelabelHost = isWhitelabel({ host });
+
+	const isPaxOnSelectPage =
+		isWhitelabelHost &&
+		flowType === NORMAL_BOOKING_FLOW &&
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+			hsid,
+			true,
+		) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
+
+	React.useEffect(() => {
+		if (calculatedLocationFromQuery) {
+			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
+				calculatedLocationFromQuery;
+
+			if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
+				Router.replace(calculatedPagesRoute, calculatedRoute);
+			} else if (calculatedHref?.includes('/tour')) {
+				Router.replace(calculatedPagesRoute, calculatedRoute);
+			}
+		}
+	}, [calculatedLocationFromQuery]);
+
+	if (hsid === '') return <PageLoader />;
+
 	const getDesktopSelectStage = () => {
 		switch (true) {
 			case isCombo:
 				return <ComboSelectScreenDesktop startingStep={comboStep} />;
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop />;
+			case isPaxOnSelectPage:
+				return <SelectScreenDesktopTreatment />;
 			default:
 				return <SelectScreenDesktop />;
 		}
@@ -179,15 +227,6 @@ const BookingFlowRouteScreen = ({
 		}
 	};
 
-	isCombo ? (
-		<OldComboSelectScreenMobile
-			startingStep={comboStep}
-			startingSubstep={comboSubstep}
-		/>
-	) : (
-		<SelectScreenMobile />
-	);
-
 	let stageAsPerQuery, subStageAsPerQuery;
 
 	if (calculatedLocationFromQuery) {
@@ -204,19 +243,6 @@ const BookingFlowRouteScreen = ({
 			subStageAsPerQuery ? subStageAsPerQuery : ''
 		}`;
 	}
-
-	React.useEffect(() => {
-		if (calculatedLocationFromQuery) {
-			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
-				calculatedLocationFromQuery;
-
-			if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
-				Router.replace(calculatedPagesRoute, calculatedRoute);
-			} else if (calculatedHref?.includes('/tour')) {
-				Router.replace(calculatedPagesRoute, calculatedRoute);
-			}
-		}
-	}, [calculatedLocationFromQuery]);
 
 	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
 		return <PageLoader />;
@@ -302,9 +328,17 @@ BookingFlowRouteScreen.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
+	const hsid = getSandboxID(state);
+	const host = getHost(state);
+	const product = getProduct(state, params.id);
+	const flowType = getFlowType(product);
+
 	return {
 		location,
 		sandboxId: getSandboxID(state),
+		hsid,
+		host,
+		flowType,
 	};
 };
 

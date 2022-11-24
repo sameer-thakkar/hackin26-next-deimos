@@ -30,12 +30,12 @@ export const getABTestingVariant = (
 };
 
 export const getABTestingVariantBySandboxId = (
-	EXPERIMENT_TYPE,
+	EXPERIMENT_NAME,
 	sandboxId,
 	noTrack = false,
 	additionalEventProps,
 ) => {
-	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
+	const experiment = EXPERIMENTS[EXPERIMENT_NAME];
 	const variant = experiment.getBucket(new UniqueId(sandboxId));
 	if (!noTrack)
 		trackEvent({
