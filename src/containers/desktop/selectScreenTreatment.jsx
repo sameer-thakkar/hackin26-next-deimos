@@ -423,6 +423,12 @@ const SelectScreen = ({
 	}, [selectedTime]);
 
 	React.useEffect(() => {
+		if (!selectedTime) {
+			if (preSelectFirstAvailableTour) preSelectChoices();
+		}
+	}, [selectedTime]);
+
+	React.useEffect(() => {
 		if (pricing) {
 			const { inventoryStructure } = inventoryData;
 			const { tours, inventoryMapByTourDate } = pricing;

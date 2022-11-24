@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { animateScroll as reactScroll } from 'react-scroll';
 import styled from 'styled-components';
 import { useDispatch, useSelector } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -18,7 +19,7 @@ import { strings } from '@headout/aqua';
 import Conditional from 'Components/common/conditional';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { trackEvent } from 'Utils/analytics';
-import { EXPERIMENTS, EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const PaxSelectionContainer = styled.div`
 	max-width: 76.3rem;
@@ -49,6 +50,7 @@ const TitleText = styled.div`
 const PaxSelectionElement = () => {
 	const { query } = useRouter();
 	const eventsTrackerRef = useRef({});
+	const containerRef = useRef();
 	const { id } = query;
 
 	const {
@@ -170,6 +172,10 @@ const PaxSelectionElement = () => {
 		selectionMap,
 	]);
 
+	useEffect(() => {
+		scrollToCenter();
+	}, [selectedTime]);
+
 	const onPersonSelectionChange = selectionMap => {
 		const { groupSize } = groupSelectionProps;
 		const people = {
@@ -188,6 +194,24 @@ const PaxSelectionElement = () => {
 		};
 
 		onPeopleChange({ people, pricing, id });
+	};
+
+	const scrollToCenter = () => {
+		const { tours, inventoryMapByTourDate } = pricing;
+		const isSingleTour = tours.length === 1;
+		const isSingleTime =
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate].length ===
+			1;
+		const containerEl = containerRef.current;
+		if (!containerEl || (isSingleTour && isSingleTime)) return;
+		const containerRect = containerEl.getBoundingClientRect();
+		const offset = 0;
+		const scrollTopDistance = window?.scrollY + containerRect.top;
+		const screenCenterDistance = window?.innerHeight / 2;
+		const elementHeight = containerRect.height + offset;
+		const scrollPosition =
+			scrollTopDistance - screenCenterDistance + elementHeight;
+		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
 	};
 
 	if (isCombo) return null;
@@ -224,7 +248,7 @@ const PaxSelectionElement = () => {
 	}
 
 	return (
-		<PaxSelectionContainer>
+		<PaxSelectionContainer ref={containerRef}>
 			<TitleText>
 				<span className='select-text'>
 					{strings.CP_SELECT_NUMBER_OF_TIX}
