@@ -60,7 +60,11 @@ import {
 import { CloseMin, InfoIcon } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackPageLoaded,
+} from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getBookPageInstructions, getFlowType } from 'Utils/productUtils';
 import {
@@ -72,6 +76,7 @@ import BookingCardCheckout from './bookingCardCheckout';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { isWhitelabel } from 'Utils/hostUtils';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -563,6 +568,18 @@ const SelectScreen = ({
 		setTime({ id, time: cachedTime || startTime, defaultSelection: true });
 	};
 
+	const onBookingSummaryCardMount = () => {
+		// delay pushing the event to ensure it fires after Experiment Viewed.
+		setTimeout(() => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+				[ANALYTICS_PROPERTIES.COMPONENT_NAME]: 'Itinerary Card',
+			});
+		}, 100);
+	};
+
 	const onCheckoutClick = (
 		tourId,
 		variantId,
@@ -856,6 +873,7 @@ const SelectScreen = ({
 						isOnSelectPage
 						minNumberofPax={selectedTourMinPax}
 						isPaxOnSelectPage
+						onBookingSummaryCardMount={onBookingSummaryCardMount}
 					/>
 				</SidebarWrapper>
 			</PageWrapper>

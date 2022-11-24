@@ -399,14 +399,20 @@ class BookingCardCheckout extends React.Component {
 			onFetchBreakup,
 			onFetchSeatmapBreakup,
 			flowType,
+			onBookingSummaryCardMount,
 		} = this.props;
 		const { id, selectedVariantId, selectionMap } = booking;
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
+
 		if (!fetchingStatus && this.areSelectionsValid() && selectionMap) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
+		}
+
+		if (onBookingSummaryCardMount) {
+			onBookingSummaryCardMount();
 		}
 	}
 

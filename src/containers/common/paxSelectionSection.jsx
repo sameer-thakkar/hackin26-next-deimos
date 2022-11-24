@@ -158,7 +158,7 @@ const PaxSelectionElement = () => {
 			eventsTrackerRef.current.componentLoadedTracked = true;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]:
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
 					EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
 				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
 					'Pax Selection Component',

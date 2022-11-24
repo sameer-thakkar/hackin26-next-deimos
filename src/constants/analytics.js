@@ -77,8 +77,10 @@ export const ANALYTICS_PROPERTIES = {
 	IS_COMPARISON_CARD_PRESENT: 'Is Comparison Card Present',
 	IS_VIDEO_PRESENT: 'Is Video Present',
 	BANNER_TYPE: 'Banner Type',
+	HSID_LOAD_TIME: 'HSID Load Time',
 	EXPERIMENT_NAME: 'Experiment Name',
 	COMPONENT_NAME: 'Component Name',
+	LOAD_TIME: 'Load Time',
 };
 
 export const ANALYTICS_EVENTS = {

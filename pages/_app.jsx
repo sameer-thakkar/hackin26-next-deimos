@@ -81,6 +81,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getLastVisitedCollectionId,
 	getLastVisitedCollectionName,
+	sendVariableToDataLayer,
 	setCustomDimensions,
 	trackEvent,
 } from 'Utils/analytics';
@@ -134,6 +135,7 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -216,7 +218,10 @@ class AppElements extends App {
 			...this.state,
 			hsidReady,
 		};
+		this.appMountTime = new Date().getTime();
 	}
+
+	appMountTime = 0;
 
 	state = {
 		showTimerPopUp: false,
@@ -228,6 +233,12 @@ class AppElements extends App {
 
 	onHSIDReady({ hsid }) {
 		const { store } = this.props;
+		const hsidResolutionTime = new Date().getTime() - this.appMountTime;
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.HSID_LOAD_TIME,
+			value: hsidResolutionTime,
+		});
+
 		if (hsid) {
 			const state = store.getState();
 			this.setCustomDimension(state);
