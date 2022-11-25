@@ -244,9 +244,6 @@ const SelectScreen = ({
 	const bookingFlowType = getFlowType(pricing, id);
 
 	const isLtt = isLttShow(host);
-	const [isLttExperiment, setIsLttExperiment] = React.useState(false);
-	const [isLttExperimentTracked, setIsLttExperimentTracked] =
-		React.useState(false);
 
 	const getFirstAvailableTour = () => {
 		const { inventoryMap, tourMap } = pricing;
@@ -294,24 +291,8 @@ const SelectScreen = ({
 	}, [hsid]);
 
 	React.useEffect(() => {
-		if (hsid === '' || isLttExperimentTracked) return;
-
-		if (!isLttExperimentTracked && isLtt) {
-			setIsLttExperimentTracked(true);
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.LTD_SELECT_SCREEN,
-				hsid,
-			);
-			setIsLttExperiment(
-				variant === VARIANTS.SHOW_NEW_SELECT ||
-					cookies.get()['force-sl-ck'] === 'true',
-			);
-		}
-	}, [hsid]);
-
-	React.useEffect(() => {
-		if (isLtt && isLttExperiment) changeBookingDate({ id, date: null });
-	}, [isLttExperimentTracked]);
+		if (isLtt) changeBookingDate({ id, date: null });
+	}, []);
 
 	const preSelectChoices = () => {
 		const firstAvailableTour = getFirstAvailableTour();
@@ -664,10 +645,8 @@ const SelectScreen = ({
 					<DateListWrapper
 						inventoryData={inventoryData}
 						id={id}
-						calendarOpenByDefault={
-							isLtt && !selectedDate && isLttExperiment
-						}
-						isLtt={isLtt && isLttExperiment}
+						calendarOpenByDefault={isLtt && !selectedDate}
+						isLtt={isLtt}
 					/>
 				</Section>
 

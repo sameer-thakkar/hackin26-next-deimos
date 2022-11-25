@@ -9,14 +9,11 @@ export const VARIANTS = {
 	DISABLE_GOOGLE_PAY: 'Control',
 	SELECT_PAX_ON_CHECKOUT_SCREEN: 'Control',
 	SELECT_PAX_ON_SELECT_SCREEN: 'Treatment',
-	SHOW_NEW_SELECT: 'Treatment',
-	DONT_SHOW_NEW_SELECT: 'Control',
 };
 
 export const EXPERIMENT_NAMES = {
 	GOOGLE_PAY: 'Google Pay',
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
-	LTD_SELECT_SCREEN: 'New Select Page Staged Rollout',
 };
 
 export const EXPERIMENTS = {
@@ -40,10 +37,5 @@ export const EXPERIMENTS = {
 			VARIANTS.SELECT_PAX_ON_SELECT_SCREEN,
 		],
 		[50, 50],
-	),
-	[EXPERIMENT_NAMES.LTD_SELECT_SCREEN]: new Experiment(
-		EXPERIMENT_NAMES.LTD_SELECT_SCREEN,
-		[VARIANTS.SHOW_NEW_SELECT, VARIANTS.LTD_SELECT_SCREEN],
-		[20, 80],
 	),
 };
