@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect } from 'react';
 import classNames from 'classnames';
 
 /* Components/Containers */
@@ -17,9 +17,17 @@ const DateListWrapper = ({
 	comparisonTableProductInfo,
 	hidePrice,
 	isAltFlow = false,
+	isLtt = false,
+	calendarOpenByDefault,
 }) => {
-	const [isCalendarOpen, toggleCalendar] = React.useState(false);
+	const [isCalendarOpen, toggleCalendar] = React.useState(
+		calendarOpenByDefault,
+	);
 	const { inventoryStructure } = inventoryData;
+
+	useEffect(() => {
+		if (calendarOpenByDefault) toggleCalendar(calendarOpenByDefault);
+	}, [calendarOpenByDefault]);
 
 	const onCalendarClose = () => {
 		toggleCalendar(false);
@@ -48,6 +56,7 @@ const DateListWrapper = ({
 					comparisonTableProductInfo={comparisonTableProductInfo}
 					hidePrice={hidePrice}
 					isAltFlow={isAltFlow}
+					isLtt={isLtt}
 				/>
 			)}
 		</div>

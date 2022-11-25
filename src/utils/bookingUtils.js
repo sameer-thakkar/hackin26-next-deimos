@@ -1269,6 +1269,8 @@ export const isBroadwayShow = product => {
 	else return false;
 };
 
+export const isLttShow = host => host.includes('london-theater-tickets');
+
 export const getTourSelectionState = (booking, tourId) =>
 	booking?.comboSelections?.[String(tourId)];
 

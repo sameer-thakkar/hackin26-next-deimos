@@ -37,17 +37,19 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { getVariantList } from 'Utils/tourUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
 import {
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
+	setBookingDate,
 } from 'Actions/booking';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
 import { getAvailableInventory } from 'Utils/pricingUtils';
-import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { triggerSelectPageEvents, isLttShow } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -71,8 +73,9 @@ import {
 } from 'Utils/productUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { isWhitelabel } from 'Utils/hostUtils';
+import cookies from 'nookies';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -217,6 +220,8 @@ const SelectScreen = ({
 	flowType,
 	hsid,
 	host,
+	domainConfig,
+	changeBookingDate,
 }) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
@@ -237,6 +242,12 @@ const SelectScreen = ({
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
 	const pillRef = React.createRef(null);
 	const bookingFlowType = getFlowType(pricing, id);
+
+	const isLtt = isLttShow(host);
+	const [isLttExperiment, setIsLttExperiment] = React.useState(false);
+	const [isLttExperimentTracked, setIsLttExperimentTracked] =
+		React.useState(false);
+
 	const getFirstAvailableTour = () => {
 		const { inventoryMap, tourMap } = pricing;
 		let firstAvailableTour;
@@ -281,6 +292,26 @@ const SelectScreen = ({
 			);
 		}
 	}, [hsid]);
+
+	React.useEffect(() => {
+		if (hsid === '' || isLttExperimentTracked) return;
+
+		if (!isLttExperimentTracked && isLtt) {
+			setIsLttExperimentTracked(true);
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.LTD_SELECT_SCREEN,
+				hsid,
+			);
+			setIsLttExperiment(
+				variant === VARIANTS.SHOW_NEW_SELECT ||
+					cookies.get()['force-sl-ck'] === 'true',
+			);
+		}
+	}, [hsid]);
+
+	React.useEffect(() => {
+		if (isLtt && isLttExperiment) changeBookingDate({ id, date: null });
+	}, [isLttExperimentTracked]);
 
 	const preSelectChoices = () => {
 		const firstAvailableTour = getFirstAvailableTour();
@@ -630,7 +661,14 @@ const SelectScreen = ({
 							? strings.VP_TITLE_DATE
 							: strings.VP_TITLE_SELECT_DATE}
 					</TextBlock>
-					<DateListWrapper inventoryData={inventoryData} id={id} />
+					<DateListWrapper
+						inventoryData={inventoryData}
+						id={id}
+						calendarOpenByDefault={
+							isLtt && !selectedDate && isLttExperiment
+						}
+						isLtt={isLtt && isLttExperiment}
+					/>
 				</Section>
 
 				<Conditional
@@ -787,6 +825,7 @@ const mapStateToProps = (state, ownProps) => {
 	const hsid = getSandboxID(state);
 	const flowType = getProductFlowType(product);
 	const host = getHost(state);
+	const domainConfig = getDomainConfig(state);
 
 	return {
 		id,
@@ -801,6 +840,7 @@ const mapStateToProps = (state, ownProps) => {
 		promoCode: couponCode,
 		hsid,
 		flowType,
+		domainConfig,
 		host,
 	};
 };
@@ -811,6 +851,7 @@ const mapDispatchToProps = {
 	setTime: setBookingTime,
 	setBookingVariant: setBookingVariantId,
 	clearTimeSelection: setBookingTime,
+	changeBookingDate: setBookingDate,
 };
 
 const SelectPage = withRouter(

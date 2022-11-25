@@ -16,6 +16,8 @@ import DummyCalendar from 'Components/mobile/dummyCalendar';
 
 /* Assets */
 import { CalendarNewSvg } from 'Assets/svg/calendar';
+import { PromoIcon } from 'Assets/svg/promoIcon';
+import { InfoIcon } from 'Assets/svg/infoIcon';
 
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
@@ -43,9 +45,9 @@ const CalendarWrapperContainer = styled.div`
 	width: 100%;
 
 	.calendar-wrapper {
-		${({ isStaticPositioned }) =>
+		${({ isStaticPositioned, isLtt }) =>
 			!isStaticPositioned &&
-			`height: 76vh;
+			`height: ${isLtt ? 'calc(100% - 16px)' : '76vh'};
 		position: fixed;
 		bottom: 0;
 		overflow-y: scroll;
@@ -117,12 +119,12 @@ const MonthTitle = styled.div`
 
 	.monthName {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		color: ${colors.GREY_DS.G2};
+		color: ${colors.GREY_DS.G3};
 		display: block;
 		width: 100%;
 		overflow: hidden;
 		position: relative;
-
+		font-weight: 400;
 		&:after {
 			content: '';
 			position: absolute;
@@ -189,18 +191,29 @@ const NoEarlyDatesStrip = styled.div`
 `;
 
 const StyledFootNote = styled.div`
-	padding: 1.6rem 2.4rem 1.2rem;
+	padding: 1.6rem 2.4rem 2rem;
 	background: ${colors.GREY_DS.G7};
 	display: flex;
-	justify-content: center;
+	justify-content: start;
 	position: fixed;
 	bottom: 0;
 	width: 100%;
 
 	.calendar-footnote {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		color: ${colors.GREY_DS.G4};
-		text-align: center;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY_DS.G3};
+		display: flex;
+		flex-direction: column;
+		span {
+			&:first-child {
+				margin-bottom: 6px;
+			}
+			display: flex;
+			align-items: center;
+			svg {
+				margin-right: 4px;
+			}
+		}
 	}
 `;
 
@@ -218,6 +231,8 @@ const Calendar = ({
 	id,
 	isSvg,
 	isStaticPositioned,
+	isLtt,
+	inventoryMap,
 }) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] =
 		React.useState(null);
@@ -252,10 +267,22 @@ const Calendar = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{strings.formatString(
-						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-						`${currencyName} (${symbol})`,
+					{isLtt && (
+						<span>
+							<PromoIcon />
+							{strings.DISCOUNTED_SEATS_AVAILABLE}
+						</span>
 					)}
+
+					<span>
+						<InfoIcon />
+						{strings
+							.formatString(
+								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+								`${currencyName} (${symbol})`,
+							)
+							.replace('*', '')}
+					</span>
 				</span>
 			</StyledFootNote>
 		);
@@ -335,6 +362,9 @@ const Calendar = ({
 		<DatePicker>
 			{truncatedInvListsMap.get(month).map(invDetails => {
 				const { priceTag, date } = invDetails;
+				const inventory = inventoryMap[date];
+				const { listingPrice, retailPrice } = inventory ?? {};
+
 				const dateAsString = String(new Date(date).getUTCDate());
 				const selectedDateAsString = String(selectedDate);
 				const fullDateAsString = format(date, 'yyyy-mm-dd', true);
@@ -344,12 +374,18 @@ const Calendar = ({
 					isMinPriceDate = false,
 					isFaded;
 
+				const hasDiscount =
+					isLtt &&
+					listingPrice &&
+					retailPrice &&
+					retailPrice > listingPrice;
 				if (priceTag) {
 					const { price, currency, originalPrice } = priceTag;
 					displayCutPrice =
 						originalPrice > price
 							? floorPrice(originalPrice)
 							: null;
+
 					displayCurrency = currency;
 					displayPrice = price;
 					isMinPriceDate = price <= medianPrice;
@@ -386,6 +422,7 @@ const Calendar = ({
 							}
 							selectedDate={selectedDateAsString}
 							hidePrice={hidePrice}
+							hasDiscount={hasDiscount}
 						/>
 					</DateWrapper>
 				);
@@ -478,6 +515,7 @@ const Calendar = ({
 			className={wrapperClass}
 			isSvg={isSvg}
 			isStaticPositioned={isStaticPositioned}
+			isLtt={isLtt}
 		>
 			<div ref={selfRef} className='calendar-wrapper'>
 				{getCalendarHTML()}

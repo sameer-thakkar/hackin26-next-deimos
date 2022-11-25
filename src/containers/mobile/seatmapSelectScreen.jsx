@@ -9,11 +9,14 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getHost,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
+	setBookingDate,
 } from 'Actions/booking';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
@@ -35,7 +38,10 @@ import { getBookPageInstructions } from 'Utils/productUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { triggerSelectPageEvents, isLttShow } from 'Utils/bookingUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import cookies from 'nookies';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {
@@ -57,12 +63,22 @@ const SeatmapSelectScreen = ({
 	selectedTourId,
 	isPriceFetchInProgress,
 	availabilities,
+	booking,
+	changeBookingDate,
+	host,
+	hsid,
 }) => {
+	const { selectedDate } = { booking };
 	const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
 	const [calendarComp, setCalendarComp] = React.useState(null);
 	const [showLoader, setShowLoader] = React.useState(false);
 	const [constructorHasRun, setConstructorHasRun] = React.useState(false);
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
+
+	const isLtt = isLttShow(host);
+	const [isLttExperiment, setIsLttExperiment] = React.useState(false);
+	const [isLttExperimentTracked, setIsLttExperimentTracked] =
+		React.useState(false);
 
 	React.useEffect(() => {
 		const { listingPrice } = product;
@@ -81,6 +97,11 @@ const SeatmapSelectScreen = ({
 	}, []);
 
 	React.useEffect(() => {
+		if (isLtt && isLttExperiment) changeBookingDate({ id, date: null });
+		setIsCalendarOpen(isLtt && !selectedDate && isLttExperiment);
+	}, [isLttExperiment]);
+
+	React.useEffect(() => {
 		if (!pricing || !product) return; // pageLoader condition.
 		setPageLoaded(true);
 
@@ -94,6 +115,22 @@ const SeatmapSelectScreen = ({
 			});
 		}
 	}, [pageLoadTracked, pricing, product]);
+
+	React.useEffect(() => {
+		if (hsid === '' || isLttExperimentTracked) return;
+
+		if (!isLttExperimentTracked && isLtt) {
+			setIsLttExperimentTracked(true);
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.LTD_SELECT_SCREEN,
+				hsid,
+			);
+			setIsLttExperiment(
+				variant === VARIANTS.SHOW_NEW_SELECT ||
+					cookies.get()['force-sl-ck'] === 'true',
+			);
+		}
+	}, [hsid]);
 
 	const onMoreDatesClick = () => {
 		setIsCalendarOpen(true);
@@ -197,6 +234,7 @@ const SeatmapSelectScreen = ({
 					isSeatMap
 					inventoryStructure={inventoryStructure}
 					onClose={onCalendarClose}
+					isLtt={isLtt && isLttExperiment}
 				/>
 			) : (
 				<SingleDateBlock id={id} />
@@ -244,6 +282,9 @@ const mapStateToProps = (state, ownProps) => {
 	const { selectedTourId } = getBooking(state, id);
 	const { name } = getDomainConfig(state);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+	const host = getHost(state);
+	const hsid = getSandboxID(state);
+
 	return {
 		id,
 		product,
@@ -256,6 +297,8 @@ const mapStateToProps = (state, ownProps) => {
 		sortedInventoryDates,
 		mbName: name,
 		isPriceFetchInProgress,
+		host,
+		hsid,
 	};
 };
 
@@ -291,6 +334,7 @@ const mapDispatchToProps = dispatch => ({
 			}),
 		);
 	},
+	changeBookingDate: setBookingDate,
 });
 
 const SeatmapSelectPage = connect(

@@ -618,6 +618,7 @@ class HorizontalDateList extends React.PureComponent {
 			hidePrice,
 			isSeatMap,
 			isAltFlow,
+			isLtt,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -647,6 +648,7 @@ class HorizontalDateList extends React.PureComponent {
 						hidePrice={hidePrice}
 						isSeatmap={isSeatMap}
 						isAltFlow={isAltFlow}
+						isLtt={isLtt}
 					/>
 				</Conditional>
 			</DateListWrapper>

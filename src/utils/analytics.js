@@ -303,6 +303,7 @@ export const trackDateSelected = ({
 	tgid,
 	leadingDays,
 	isDefaultDate,
+	hasDiscount = false,
 	...otherProps
 }) => {
 	trackEvent({
@@ -315,6 +316,7 @@ export const trackDateSelected = ({
 		'Flow Type': flowType,
 		'Lead Time Days': leadingDays ?? null,
 		'Triggered By': isDefaultDate ? 'Automatic' : 'User',
+		'Discounted Seat Available': hasDiscount,
 		...otherProps,
 	});
 };

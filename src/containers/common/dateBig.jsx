@@ -18,6 +18,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import { CALENDAR_CONSTS } from 'Constants/constants';
+import { PromoIcon } from 'Assets/svg/promoIcon';
 
 const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
 
@@ -50,10 +51,18 @@ export const DateBigWrapper = styled.div`
 	.date-label {
 		margin-top: 1.3rem;
 		margin-bottom: 0.2rem;
+		display: flex;
+		flex-direction: row-reverse;
+		justify-content: center;
+		svg {
+			margin-left: 1px;
+			height: 10px;
+			width: 10px;
+		}
 	}
 
 	.date-label span {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${colors.GREY_DS.G2};
 	}
 
@@ -312,6 +321,7 @@ class DateBig extends React.Component {
 			fullDate,
 			hidePrice,
 			isSvgOrSeatmap,
+			hasDiscount,
 		} = this.props;
 
 		const selected = fullDate === selectedDate;
@@ -329,6 +339,11 @@ class DateBig extends React.Component {
 				onClick={this.onClick}
 			>
 				<div className='date-label'>
+					<Conditional if={hasDiscount && isAvailable}>
+						<span className='promo-icon'>
+							<PromoIcon />
+						</span>
+					</Conditional>
 					<LSpan>{dateAsString}</LSpan>
 				</div>
 				<Conditional if={!hidePrice}>{this.getPriceDiv()}</Conditional>

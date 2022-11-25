@@ -19,7 +19,8 @@ import Modal from 'Components/common/modalRevamped';
 import DateBig from 'Containers/common/dateBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
-
+import { PromoIcon } from 'Assets/svg/promoIcon';
+import { InfoIcon } from 'Assets/svg/infoIcon';
 /* Assets */
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { CalendarNewSvg } from 'Assets/svg/calendar';
@@ -142,6 +143,16 @@ const StyledFootNote = styled.div`
 	.calendar-footnote {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 		color: ${colors.GREY_DS.G3};
+		display: flex;
+		flex-direction: row;
+		span {
+			margin-right: 24px;
+			display: flex;
+			align-items: center;
+			svg {
+				margin-right: 4px;
+			}
+		}
 	}
 `;
 
@@ -187,6 +198,8 @@ const RegularCalendar = ({
 	currentCityCode,
 	citiesMap,
 	sendNextClickedEvent,
+	inventoryMap,
+	isLtt,
 }) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
@@ -266,12 +279,19 @@ const RegularCalendar = ({
 					const dateAsString = String(new Date(date).getUTCDate());
 					const selectedDateAsString = String(selectedDate);
 					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
+					const inventory = inventoryMap[date];
+					const { listingPrice, retailPrice } = inventory ?? {};
 					let displayCurrency,
 						displayPrice,
 						displayCutPrice,
 						isMinPriceDate = false,
 						isFaded;
 
+					const hasDiscount =
+						isLtt &&
+						listingPrice &&
+						retailPrice &&
+						retailPrice > listingPrice;
 					if (priceTag) {
 						const { price, currency, originalPrice } = priceTag;
 						displayCutPrice =
@@ -297,6 +317,7 @@ const RegularCalendar = ({
 							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
+							hasDiscount={hasDiscount}
 							onClick={() =>
 								onDateSelected(
 									fullDateAsString,
@@ -304,6 +325,7 @@ const RegularCalendar = ({
 									type,
 									isFaded,
 									isMinPriceDate,
+									hasDiscount,
 								)
 							}
 							selectedDate={selectedDateAsString}
@@ -324,10 +346,21 @@ const RegularCalendar = ({
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{strings.formatString(
-						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-						`${currencyName} (${symbol})`,
+					{isLtt && (
+						<span>
+							<PromoIcon />
+							{strings.DISCOUNTED_SEATS_AVAILABLE}
+						</span>
 					)}
+					<span>
+						<InfoIcon />
+						{strings
+							.formatString(
+								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+								`${currencyName} (${symbol})`,
+							)
+							.replace('*', '')}
+					</span>
 				</span>
 			</StyledFootNote>
 		);

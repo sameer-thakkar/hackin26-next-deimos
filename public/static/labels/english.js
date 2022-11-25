@@ -1898,4 +1898,6 @@ export const EN = {
 			'Our reservation team is on it. Expect an update within the next 1 hour. Here are your requested changes',
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
+	PLEASE_SELECT_DATE: 'Please select a date to continue',
+	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
 };

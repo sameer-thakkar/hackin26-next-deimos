@@ -44,6 +44,8 @@ import {
 import { CALENDAR_CONSTS } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
+import { notify } from 'Components/common/notify';
+import { strings } from 'Constants/strings';
 
 /* Components/Containers */
 const RegularCalendar = dynamic(() =>
@@ -93,6 +95,7 @@ const Calendar = ({
 	allowPageScroll,
 	onDateChange,
 	calendarTypeOverride = null,
+	isLtt,
 }) => {
 	let calendarType;
 	const isDesktop = PlatformUtils.isDesktop();
@@ -113,6 +116,10 @@ const Calendar = ({
 	const handleClose = e => {
 		const { target } = e;
 		const targetClassList = [...target.classList];
+		if (isLtt && !selectedDate) {
+			notify.show(strings.PLEASE_SELECT_DATE, 'error', 4000);
+			return;
+		}
 
 		// don't close if target has excluded class
 		if (
@@ -409,7 +416,6 @@ const Calendar = ({
 			const datesList = getMonthDateList(month, allDates);
 			if (datesList.length > 0) monthsMap.set(month, datesList);
 		});
-
 		return monthsMap;
 	};
 
@@ -522,12 +528,14 @@ const Calendar = ({
 	const { totalInvs, maxInvInAMonth } = getInventoryStats();
 	calendarType = getCalendarType(totalInvs, maxInvInAMonth);
 	const inventoryListsMap = getMonthInvLists(calendarType);
+	let { inventoryMap } = inventoryData;
 
 	const propsObj = {
 		id,
 		type: calendarType,
 		medianPrice,
 		inventoryListsMap,
+		inventoryMap,
 		selfRef: getNode,
 		onDateSelected,
 		wrapperClass: 'calendar-main-wrapper',
@@ -537,6 +545,7 @@ const Calendar = ({
 		isSvg,
 		selectedDate: tourId ? selectedTourDate : selectedDate,
 		isStaticPositioned,
+		isLtt,
 	};
 	if (hasCustomDateChange) {
 		return <RegularCalendarForBroadway {...propsObj} />;

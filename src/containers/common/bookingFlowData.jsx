@@ -27,7 +27,9 @@ import {
 	getPricing,
 	getProduct,
 	getUserGeoLocation,
+	getCalendarInventories,
 } from 'Utils/stateUtils';
+
 import { loadPaymentGateway } from 'Utils/paymentUtils';
 import {
 	getProductPageTitle,
@@ -164,8 +166,14 @@ class BookingFlowData extends React.Component {
 	}
 
 	sendAnalyticsEvents = prevBooking => {
-		const { citiesMap, product, pricing, booking, domainConfig } =
-			this.props;
+		const {
+			citiesMap,
+			product,
+			pricing,
+			booking,
+			domainConfig,
+			getInventoryData,
+		} = this.props;
 		const {
 			id,
 			selectedDate: date,
@@ -197,6 +205,12 @@ class BookingFlowData extends React.Component {
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		if (!isCombo && date && date !== prevDate) {
+			const inventoryData = getInventoryData(tourId);
+			const { listingPrice, retailPrice } =
+				inventoryData?.inventoryMap?.[date] ?? {};
+			const hasDiscount =
+				listingPrice && retailPrice && retailPrice > listingPrice;
+
 			trackDateSelected({
 				tgid: id,
 				isDefaultDate,
@@ -204,6 +218,7 @@ class BookingFlowData extends React.Component {
 				leadingDays: computeDaysTillExperience(date, timeZone),
 				date,
 				tourId,
+				hasDiscount,
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
@@ -401,6 +416,9 @@ const mapStateToProps = (state, ownProps) => {
 		const { tourIds = [] } = pricing;
 		hasCalendarData = isCalendarDataAvailable({ state, id, tourIds });
 	}
+	const getInventoryData = tourId =>
+		getCalendarInventories(state, id, tourId);
+
 	return {
 		id,
 		lang,
@@ -417,6 +435,7 @@ const mapStateToProps = (state, ownProps) => {
 		userGeoLocation,
 		domainConfig,
 		hasCalendarData,
+		getInventoryData,
 	};
 };
 
