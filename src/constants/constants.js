@@ -1199,7 +1199,7 @@ export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 
 export const INFLUENCER_PROGRAM_LINK = 'https://form.typeform.com/to/jIkYFaMP';
 
-export const HUB_LINK = 'https://hub.headout.com/app/';
+export const HUB_LINK = 'https://hub.headout.com/login/';
 
 export const JOIN_HEADOUT_LINK = 'https://hub.headout.com/';
 
