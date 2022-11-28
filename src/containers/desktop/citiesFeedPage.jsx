@@ -38,6 +38,7 @@ import {
 import {
 	getExitIntentConfiguration,
 	getTopProductIds,
+	trackEvent,
 	trackPageView,
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -158,14 +159,19 @@ const CitiesPageElements = ({
 	}, [cityCode]);
 
 	const componentName = 'cities-page';
+
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
+
 	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
+
 	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+
 	const sectionTabInfos = sections.map(section => {
 		const title = section?.title;
 		const tourGroupIds = section?.tourGroups;
@@ -185,16 +191,26 @@ const CitiesPageElements = ({
 			isCategory,
 		};
 	});
+
 	const feedSectionHeaderTitle = isDigitalExperienceCity
 		? strings.CTP_CFP_BESTSELLERS.title
 		: strings.CTP_CFP_TOP_EXP_IN_CITY.title;
+
 	const feedSectionHeaderCity = isDigitalExperienceCity
 		? ''
 		: cityDisplayName;
+
 	const toursHref = `${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
+
 	const toursLink = `${
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
+
+	const trackBannerClick = () => {
+		trackEvent({
+			eventName: 'City Page Banner Clicked',
+		});
+	};
 
 	return (
 		<div className='feed-wrapper'>
@@ -203,6 +219,7 @@ const CitiesPageElements = ({
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					cityDisplayName={cityDisplayName}
+					trackClick={trackBannerClick}
 				/>
 				<UniversalSearchStrip
 					onCityChange={onCityChange}

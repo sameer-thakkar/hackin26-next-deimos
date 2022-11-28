@@ -1,6 +1,5 @@
 /* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -8,6 +7,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
+import Conditional from 'Components/common/conditional';
 
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
@@ -19,7 +19,6 @@ import { getBannerDimensions } from 'Utils/gen';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
 
 const BannerTextContainer = styled.div`
 	display: flex;
@@ -36,36 +35,31 @@ const BannerHeading = styled.h1`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
-class BannerComp extends React.Component {
-	static propTypes = {
-		banner: PropTypes.object,
-		swipeOnly: PropTypes.bool,
-		style: PropTypes.object,
-		renderImage: PropTypes.bool,
-		pageType: PropTypes.string,
-		bannerIndex: PropTypes.number,
-	};
+const Banner = ({
+	banner,
+	swipeOnly,
+	style,
+	pageType,
+	isMobile,
+	cityDisplayName,
+	bannerIndex,
+	trackClick,
+}) => {
+	const { imageUrl, imageHtml, alt, redirectUrl } = banner;
 
-	getBannerHtml = () => {
-		const {
-			banner: { imageUrl, imageHtml, alt },
-			swipeOnly,
-			style,
-			pageType,
-			isMobile,
-			cityDisplayName,
-			bannerIndex,
-		} = this.props;
+	const getBannerHtml = () => {
 		const height = getBannerDimensions(pageType, isMobile).height;
 		const width = getBannerDimensions(pageType, isMobile).width;
 		const heightOverrideClass =
 			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
+
 		return (
 			<div
 				className={`banner-image ${heightOverrideClass}${
 					swipeOnly ? ' visible' : ''
 				}`}
 				style={style}
+				onClick={trackClick}
 			>
 				<Conditional
 					if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
@@ -87,27 +81,23 @@ class BannerComp extends React.Component {
 					priority={bannerIndex === 0}
 					role='presentation'
 				/>
-				{this.getImageHtml(imageHtml)}
+				<Conditional if={imageHtml}>
+					<DangerousHTML
+						className='banner-content'
+						html={imageHtml}
+					/>
+				</Conditional>
 			</div>
 		);
 	};
 
-	getImageHtml = imageHtml =>
-		imageHtml ? (
-			<DangerousHTML className='banner-content' html={imageHtml} />
-		) : null;
+	return redirectUrl ? (
+		<Link prefetch={false} href={redirectUrl}>
+			<a>{getBannerHtml()}</a>
+		</Link>
+	) : (
+		getBannerHtml()
+	);
+};
 
-	render() {
-		const { banner } = this.props;
-		const { redirectUrl } = banner;
-		return redirectUrl ? (
-			<Link prefetch={false} href={redirectUrl}>
-				<a>{this.getBannerHtml()}</a>
-			</Link>
-		) : (
-			this.getBannerHtml()
-		);
-	}
-}
-
-export default BannerComp;
+export default Banner;

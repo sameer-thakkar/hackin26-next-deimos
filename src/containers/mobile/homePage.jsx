@@ -27,6 +27,7 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { trackEvent } from 'Utils/analytics';
 
 /* Constants */
 import {
@@ -103,6 +104,12 @@ class HomePage extends React.Component {
 			imageHtml: '',
 		}));
 
+	trackBannerClick = () => {
+		trackEvent({
+			eventName: 'Home Page Banner Clicked',
+		});
+	};
+
 	render() {
 		const {
 			paramLang,
@@ -111,6 +118,7 @@ class HomePage extends React.Component {
 			helmetFunctions,
 			headoutPicksProductIds,
 		} = this.props;
+
 		if (!citiesMap) return <PageLoader />;
 
 		return (
@@ -121,6 +129,7 @@ class HomePage extends React.Component {
 					className='main-page-banner'
 					pageType={PAGE_TYPE.HOME}
 					isMobile
+					trackClick={this.trackBannerClick}
 				/>
 				<div className='feed-container search-feed-container'>
 					<SearchBox

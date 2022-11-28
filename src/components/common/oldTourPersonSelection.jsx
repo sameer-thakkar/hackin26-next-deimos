@@ -441,7 +441,7 @@ class TourPersonSelection extends React.Component {
 			<div key={type} className='person-profile'>
 				<div className='profile-description'>
 					<LP className='profile-type'>
-						{strings.CP_PERSON_TYPES[type].singular || displayName}
+						{strings.CP_PERSON_TYPES[type]?.singular || displayName}
 					</LP>
 					<p className='profile-text'>{profileText}</p>
 				</div>

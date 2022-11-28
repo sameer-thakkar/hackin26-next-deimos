@@ -1,6 +1,5 @@
 /* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -10,10 +9,10 @@ import { strings } from 'Constants/strings';
 
 /* Components/Containers */
 import Image from 'Components/common/image';
+import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import { getBannerDimensions } from 'Utils/gen';
-import Conditional from 'Components/common/conditional';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -46,75 +45,65 @@ const BannerSubHeading = styled.p`
 
 const SliderImageWrapper = styled.div``;
 
-class Banner extends React.PureComponent {
-	static propTypes = {
-		banner: PropTypes.object,
-		widthAsString: PropTypes.string,
-		isActive: PropTypes.bool,
-		renderImage: PropTypes.bool,
+const Banner = ({
+	banner,
+	widthAsString,
+	isActive,
+	renderImage,
+	singleBannerStyles,
+	pageType,
+	cityDisplayName,
+	bannerIndex,
+	trackClick,
+}) => {
+	const { imageUrl, redirectUrl } = banner;
+	const style = {
+		width: widthAsString,
+		display: 'block',
+		...singleBannerStyles,
 	};
+	const height = getBannerDimensions(pageType).height;
+	const width = getBannerDimensions(pageType).width;
 
-	render() {
-		const {
-			banner,
-			widthAsString,
-			isActive,
-			renderImage,
-			singleBannerStyles,
-			pageType,
-			cityDisplayName,
-			bannerIndex,
-		} = this.props;
-		const { imageUrl, redirectUrl } = banner;
-		const style = {
-			width: widthAsString,
-			display: 'block',
-			...singleBannerStyles,
-		};
-		const height = getBannerDimensions(pageType).height;
-		const width = getBannerDimensions(pageType).width;
-
-		return (
-			<SliderImageWrapper
-				style={style}
-				as={redirectUrl ? 'a' : 'div'}
-				href={redirectUrl ? redirectUrl : null}
-				rel={redirectUrl ? 'noreferrer noopener' : null}
-				target={redirectUrl ? '_blank' : null}
-				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
-			>
-				<Conditional
-					if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
-				>
-					<BannerTextContainer>
-						<BannerHeading>
-							{strings.formatString(
-								strings.BANNER_CITY.HEADING,
-								cityDisplayName,
-							)}
-						</BannerHeading>
-						<BannerSubHeading className='subheading'>
-							{strings.formatString(
-								strings.BANNER_CITY.SUB_HEADING,
-								cityDisplayName,
-							)}
-						</BannerSubHeading>
-					</BannerTextContainer>
-				</Conditional>
-				<Image
-					src={imageUrl}
-					height={height}
-					width={width}
-					layout={'responsive'}
-					priority={renderImage}
-					alt={strings.formatString(
-						strings.BANNER_CITY.SUB_HEADING,
-						cityDisplayName,
-					)}
-				/>
-			</SliderImageWrapper>
-		);
-	}
-}
+	return (
+		<SliderImageWrapper
+			style={style}
+			as={redirectUrl ? 'a' : 'div'}
+			href={redirectUrl ? redirectUrl : null}
+			rel={redirectUrl ? 'noreferrer noopener' : null}
+			target={redirectUrl ? '_blank' : null}
+			className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
+			onClick={trackClick}
+		>
+			<Conditional if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}>
+				<BannerTextContainer>
+					<BannerHeading>
+						{strings.formatString(
+							strings.BANNER_CITY.HEADING,
+							cityDisplayName,
+						)}
+					</BannerHeading>
+					<BannerSubHeading className='subheading'>
+						{strings.formatString(
+							strings.BANNER_CITY.SUB_HEADING,
+							cityDisplayName,
+						)}
+					</BannerSubHeading>
+				</BannerTextContainer>
+			</Conditional>
+			<Image
+				src={imageUrl}
+				height={height}
+				width={width}
+				layout={'responsive'}
+				priority={renderImage}
+				alt={strings.formatString(
+					strings.BANNER_CITY.SUB_HEADING,
+					cityDisplayName,
+				)}
+			/>
+		</SliderImageWrapper>
+	);
+};
 
 export default Banner;

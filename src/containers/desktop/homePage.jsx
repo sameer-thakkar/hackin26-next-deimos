@@ -35,7 +35,7 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getExitIntentConfiguration } from 'Utils/analytics';
+import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -79,17 +79,25 @@ class HomePage extends React.Component {
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
 		} = this.props;
+
+		if (inTransition) return null;
+
 		const { query } = location;
-		if (inTransition) {
-			return null;
-		}
+
 		const { lang } = query;
+
+		const trackBannerClick = () => {
+			trackEvent({
+				eventName: 'Home Page Banner Clicked',
+			});
+		};
 
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
+					trackClick={trackBannerClick}
 				/>
 				<UniversalSearchStrip
 					cookies={cookies}

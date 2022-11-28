@@ -43,7 +43,7 @@ export default class PersonSelection extends PersonSelectionBase {
 				<PersonNumberPicker
 					personType={type}
 					displayName={
-						strings.CP_PERSON_TYPES[type].singular || displayName
+						strings.CP_PERSON_TYPES[type]?.singular || displayName
 					}
 					profileText={profileText}
 					selectedNumber={

@@ -1,12 +1,12 @@
 import React, { forwardRef, useRef } from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import dynamic from 'next/dynamic';
-import BannerComp from 'Components/mobile/banner';
+import Banner from 'Components/mobile/banner';
 import StaticBanner from 'Components/common/staticBanner';
 import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
 
 const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
+
 const Slider = forwardRef(function Slider(props, ref) {
 	return <SlickSlider {...props} sliderRef={ref} />;
 });
@@ -45,7 +45,6 @@ const SliderWrapper = styled.div`
 		background-size: cover;
 		background-position: center;
 		position: relative;
-		height: 40rem;
 		width: ${slideWidth}rem;
 
 		img {
@@ -89,20 +88,21 @@ const SliderWrapper = styled.div`
 	}
 `;
 
-const BannerCarouselSection = ({
+const BannerCarousel = ({
 	onClick,
 	banners,
 	pageType,
 	isMobile,
 	className,
 	cityDisplayName,
+	trackClick,
 }) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
 
 	const getBannerComponents = () => {
 		return banners.map((banner, i) => (
-			<BannerComp
+			<Banner
 				key={i}
 				banner={banner}
 				swipeOnly={true}
@@ -111,6 +111,7 @@ const BannerCarouselSection = ({
 				isMobile={isMobile}
 				cityDisplayName={cityDisplayName}
 				bannerIndex={i}
+				trackClick={trackClick}
 			/>
 		));
 	};
@@ -162,13 +163,14 @@ const BannerCarouselSection = ({
 	if (banners.length === 1) {
 		return (
 			<SliderWrapper isSingleBanner={true}>
-				<BannerComp
+				<Banner
 					banner={banners?.[0]}
 					renderImage={true}
 					pageType={pageType}
 					isMobile={isMobile}
 					cityDisplayName={cityDisplayName}
 					bannerIndex={0}
+					trackClick={trackClick}
 				/>
 			</SliderWrapper>
 		);
@@ -188,14 +190,5 @@ const BannerCarouselSection = ({
 		</SliderWrapper>
 	);
 };
-
-BannerCarouselSection.propTypes = {
-	banners: PropTypes.array,
-	className: PropTypes.string,
-	onClick: PropTypes.func,
-	pageType: PropTypes.string,
-};
-
-const BannerCarousel = BannerCarouselSection;
 
 export default BannerCarousel;

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import dynamic from 'next/dynamic';
-import BannerComp from './banner';
+import Banner from './banner';
 import StaticBanner from 'Components/common/staticBanner';
 import Conditional from 'Components/common/conditional';
 import {
@@ -90,7 +90,12 @@ const FeedPageBanner = styled.div`
 	}
 `;
 
-const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
+const BannerCarouselElements = ({
+	banners,
+	currentPage,
+	cityDisplayName,
+	trackClick,
+}) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
 	const [dotsPosition, setDotsPosition] = React.useState(null);
@@ -147,7 +152,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 	if (banners.length === 1) {
 		return (
 			<FeedPageBanner id='to-get-li-width' className='feed-page-banner'>
-				<BannerComp
+				<Banner
 					isActive={true}
 					pageType={currentPage}
 					banner={banners?.[0]}
@@ -155,6 +160,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 					singleBannerStyles={singleBannerStyles}
 					cityDisplayName={cityDisplayName}
 					bannerIndex={0}
+					trackClick={trackClick}
 				/>
 			</FeedPageBanner>
 		);
@@ -169,7 +175,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 		>
 			<Slider ref={slider} {...sliderSettings}>
 				{banners.map((banner, i) => (
-					<BannerComp
+					<Banner
 						key={i}
 						isActive={currentIndex === i}
 						pageType={currentPage}
@@ -177,6 +183,7 @@ const BannerCarouselElements = ({ banners, currentPage, cityDisplayName }) => {
 						renderImage={true}
 						cityDisplayName={cityDisplayName}
 						bannerIndex={i}
+						trackClick={trackClick}
 					/>
 				))}
 			</Slider>

@@ -23,7 +23,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getTopProductIds, trackPageView } from 'Utils/analytics';
+import { getTopProductIds, trackEvent, trackPageView } from 'Utils/analytics';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
@@ -222,16 +222,21 @@ const CitiesPageElements = ({
 	}, [cityCode]);
 
 	const componentName = 'cities-page';
+
 	if (!citiesMap) return null;
 
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
+
 	const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
+
 	const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
+
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
 	const sectionTabInfos = sections.map(section => {
 		const title = section?.title;
 		const tourGroupIds = section?.tourGroups;
@@ -251,12 +256,20 @@ const CitiesPageElements = ({
 			isCategory,
 		};
 	});
+
 	const toursLink = `${
 		paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
+
 	const toursHref = `${
 		paramLang && paramLang !== 'en' ? '/[lang]' : ''
 	}/tours/[city]`;
+
+	const trackBannerClick = () => {
+		trackEvent({
+			eventName: 'City Page Banner Clicked',
+		});
+	};
 
 	return (
 		<CityPageWrapper>
@@ -267,6 +280,7 @@ const CitiesPageElements = ({
 				pageType={PAGE_TYPE.CITY}
 				isMobile
 				cityDisplayName={cityDisplayName}
+				trackClick={trackBannerClick}
 			/>
 			<div className='feed-container search-feed-container'>
 				<SearchBox
