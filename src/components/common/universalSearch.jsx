@@ -27,7 +27,7 @@ import {
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 import { trackEvent } from 'Utils/analytics';
-import { scrollElementToBelowDesktopHeader } from 'Utils/gen';
+import { debounce, scrollElementToBelowDesktopHeader } from 'Utils/gen';
 
 /* Components/Containers */
 import Conditional from 'Components/common/conditional';
@@ -351,84 +351,83 @@ class UniversalSelectorElements extends React.Component {
 		) {
 			this.sendAnalyticsEvent();
 		}
+
+		if (prevState.universalInputValue !== this.state.universalInputValue) {
+			this.debouncedFetchSuggestions(this.state.universalInputValue);
+		}
+	}
+	componentWillUnmount() {
+		this.debouncedFetchSuggestions.cancel();
 	}
 
+	fetchSuggestions = query => {
+		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
+			this.props;
+		if (query.length > 0) {
+			this.setState(
+				{
+					isFetchingCityResults: true,
+					isFetchingCollectionsResults: true,
+					isFetchingExperiencesResults: true,
+				},
+				() => {
+					citySearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(
+								[
+									'displayName',
+									'country.displayName',
+									'timeZone',
+								],
+								1,
+								true,
+							),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topCitySearchCodeResults: hits,
+								isFetchingCityResults: false,
+							});
+						});
+
+					productSearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(
+								['name', 'summary', 'highlights'],
+								2,
+								false,
+							),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topProductSearchCodeResults: hits,
+								isFetchingExperiencesResults: false,
+							});
+						});
+
+					collectionSearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(['displayName'], 2, false),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topCollectionsSearchCodeResults: hits,
+								isFetchingCollectionsResults: false,
+							});
+						});
+				},
+			);
+		}
+	};
+	debouncedFetchSuggestions = debounce(this.fetchSuggestions, 250);
+
 	handleUniversalSearchInput = e => {
-		this.setState(
-			{
-				universalInputValue: e.target.value,
-			},
-			() => {
-				const { universalInputValue } = this.state;
-				const {
-					citySearchIndex,
-					productSearchIndex,
-					collectionSearchIndex,
-				} = this.props;
-				if (universalInputValue.length > 0) {
-					this.setState(
-						{
-							isFetchingCityResults: true,
-							isFetchingCollectionsResults: true,
-							isFetchingExperiencesResults: true,
-						},
-						() => {
-							citySearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(
-										[
-											'displayName',
-											'country.displayName',
-											'timeZone',
-										],
-										1,
-										true,
-									),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topCitySearchCodeResults: hits,
-										isFetchingCityResults: false,
-									});
-								});
-
-							productSearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(
-										['name', 'summary', 'highlights'],
-										2,
-										false,
-									),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topProductSearchCodeResults: hits,
-										isFetchingExperiencesResults: false,
-									});
-								});
-
-							collectionSearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(
-										['displayName'],
-										2,
-										false,
-									),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topCollectionsSearchCodeResults: hits,
-										isFetchingCollectionsResults: false,
-									});
-								});
-						},
-					);
-				}
-			},
-		);
+		this.setState({
+			universalInputValue: e.target.value,
+		});
 	};
 
 	handleCitySearchFocus = () => {
@@ -903,14 +902,14 @@ class UniversalSelectorElements extends React.Component {
 								isRecentSearches: true,
 							})}
 						</Conditional>
-						<Conditional if={universalInputValue}>
-							{this.renderSearchResults({
-								tittle: null,
-								numberOfResults: 5,
-								isNearBy: false,
-								isSearchResults: true,
-							})}
-						</Conditional>
+						{universalInputValue.length > 0
+							? this.renderSearchResults({
+									title: null,
+									numberOfResults: 5,
+									isNearBy: false,
+									isSearchResults: true,
+							  })
+							: null}
 						<Conditional if={universalInputValue}>
 							<SearchResultLinks
 								className='city-link-desktop'

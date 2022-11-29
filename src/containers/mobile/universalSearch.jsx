@@ -58,6 +58,7 @@ import { getWebPathString } from 'Utils/urlUtils';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { debounce } from 'Utils/gen';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
@@ -297,6 +298,13 @@ class UniversalSearchElements extends Component {
 		) {
 			this.sendAnalyticsEvent();
 		}
+
+		if (prevState.universalInputValue !== this.state.universalInputValue) {
+			this.debouncedFetchSuggestions(this.state.universalInputValue);
+		}
+	}
+	componentWillUnmount() {
+		this.debouncedFetchSuggestions.cancel();
 	}
 
 	handleResultsClick = searchType => {
@@ -324,79 +332,71 @@ class UniversalSearchElements extends Component {
 	};
 
 	handleUniversalSearchInput = e => {
-		this.setState(
-			{
-				universalInputValue: e.target.value,
-			},
-			() => {
-				const { universalInputValue } = this.state;
-				const {
-					citySearchIndex,
-					productSearchIndex,
-					collectionSearchIndex,
-				} = this.props;
-				if (universalInputValue.length > 0) {
-					this.setState(
-						{
-							isFetchingCityResults: true,
-							isFetchingCollectionsResults: true,
-							isFetchingExperiencesResults: true,
-						},
-						() => {
-							citySearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(
-										[
-											'displayName',
-											'country.displayName',
-											'timeZone',
-										],
-										1,
-										true,
-									),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topCitySearchCodeResults: hits,
-										isFetchingCityResults: false,
-									});
-								});
-
-							productSearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(['name'], 2, false),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topProductSearchCodeResults: hits,
-										isFetchingExperiencesResults: true,
-									});
-								});
-
-							collectionSearchIndex
-								.search(
-									universalInputValue,
-									getAlgoliaIndexSetting(
-										['displayName'],
-										2,
-										false,
-									),
-								)
-								.then(({ hits }) => {
-									this.setState({
-										topCollectionsSearchCodeResults: hits,
-										isFetchingCollectionsResults: true,
-									});
-								});
-						},
-					);
-				}
-			},
-		);
+		this.setState({
+			universalInputValue: e.target.value,
+		});
 		this.sendAnalyticsEvent();
 	};
+
+	fetchSuggestions = query => {
+		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
+			this.props;
+		if (query.length > 0) {
+			this.setState(
+				{
+					isFetchingCityResults: true,
+					isFetchingCollectionsResults: true,
+					isFetchingExperiencesResults: true,
+				},
+				() => {
+					citySearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(
+								[
+									'displayName',
+									'country.displayName',
+									'timeZone',
+								],
+								1,
+								true,
+							),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topCitySearchCodeResults: hits,
+								isFetchingCityResults: false,
+							});
+						});
+
+					productSearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(['name'], 2, false),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topProductSearchCodeResults: hits,
+								isFetchingExperiencesResults: true,
+							});
+						});
+
+					collectionSearchIndex
+						.search(
+							query,
+							getAlgoliaIndexSetting(['displayName'], 2, false),
+						)
+						.then(({ hits }) => {
+							this.setState({
+								topCollectionsSearchCodeResults: hits,
+								isFetchingCollectionsResults: true,
+							});
+						});
+				},
+			);
+		}
+	};
+	debouncedFetchSuggestions = debounce(this.fetchSuggestions, 250);
 
 	handleCitySearchFocus = () => {
 		this.setState({ isUniversalSearchInputFocused: true });

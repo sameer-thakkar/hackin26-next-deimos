@@ -381,9 +381,14 @@ export const flatten = obj => {
 	return flattenedArray;
 };
 
-export function debounce(func, wait, immediate) {
+export function debounce(func, wait, immediate = false) {
 	let timeout;
-	return function () {
+	function cancel() {
+		if (timeout !== undefined) {
+			clearTimeout(timeout);
+		}
+	}
+	function debouncedFn() {
 		let context = this,
 			args = arguments;
 		clearTimeout(timeout);
@@ -392,7 +397,9 @@ export function debounce(func, wait, immediate) {
 			if (!immediate) func.apply(context, args);
 		}, wait);
 		if (immediate && !timeout) func.apply(context, args);
-	};
+	}
+	debouncedFn.cancel = cancel;
+	return debouncedFn;
 }
 
 export const isWhatsAppUser = userCountryCode =>
