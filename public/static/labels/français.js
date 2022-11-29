@@ -384,6 +384,7 @@ export const FR = {
 			singular: 'Billet à prix réduit',
 			plural: 'Billets à prix réduit',
 		},
+		GROUP: { singular: 'Groupe', plural: 'Groupes' },
 		PRIVATE_GROUP: { singular: 'Groupe privé', plural: 'Groupes privés' },
 		SMALL_GROUP: { singular: 'Petit groupe', plural: 'Petits groupes' },
 		UNEMPLOYED: { singular: 'Chômeur/euse', plural: 'Chômeurs/euses' },

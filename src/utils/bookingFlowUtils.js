@@ -460,7 +460,7 @@ export const getDiscountedFuturesTours = tourMap =>
 	});
 
 export const getTourList = (pricing, selectedDate) => {
-	const { inventoryMap, tourMap } = pricing;
+	const { inventoryMap, tourMap } = pricing || {};
 	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 	let availableKeys;
 	let unavailableKeys;

@@ -367,6 +367,7 @@ export const IT = {
 			singular: 'Biglietto scontato',
 			plural: 'Biglietti scontati',
 		},
+		GROUP: { singular: 'Gruppo', plural: 'Gruppi' },
 		PRIVATE_GROUP: { singular: 'Gruppo privato', plural: 'Gruppi privati' },
 		SMALL_GROUP: { singular: 'Piccolo gruppo', plural: 'Piccoli gruppi' },
 		UNEMPLOYED: { singular: 'Disoccupato', plural: 'Disoccupati' },

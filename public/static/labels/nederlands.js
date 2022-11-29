@@ -362,6 +362,7 @@ export const NL = {
 			singular: 'Tickets met korting',
 			plural: 'Tickets met korting',
 		},
+		GROUP: { singular: 'Groep', plural: 'Groepen' },
 		PRIVATE_GROUP: { singular: 'Privégroep', plural: 'Privégroepen' },
 		SMALL_GROUP: { singular: 'Kleine groep', plural: 'Kleine groepen' },
 		UNEMPLOYED: { singular: 'Werkloos', plural: 'Werklozen' },

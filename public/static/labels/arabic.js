@@ -374,6 +374,10 @@ export const AR = {
 			singular: 'تذكرة مخفضة',
 			plural: 'تذاكر مخفضة',
 		},
+		GROUP: {
+			singular: 'مجموعة',
+			plural: 'مجموعات',
+		},
 		PRIVATE_GROUP: {
 			singular: 'مجموعة خاصة',
 			plural: 'مجموعات خاصة',

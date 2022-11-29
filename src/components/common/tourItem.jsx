@@ -197,7 +197,7 @@ const TourItemElements = ({
 	pricing,
 	tourOrdering,
 }) => {
-	const { variantInfo, variantName: name } = tour;
+	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
 		? `<ul>${variantInfo}</ul>`
 		: variantInfo;

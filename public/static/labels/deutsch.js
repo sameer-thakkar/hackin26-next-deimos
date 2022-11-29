@@ -370,6 +370,10 @@ export const DE = {
 			singular: 'Ermäßigtes Ticket',
 			plural: 'Ermäßigte Tickets',
 		},
+		GROUP: {
+			singular: 'Gruppe',
+			plural: 'Gruppen',
+		},
 		PRIVATE_GROUP: {
 			singular: 'Private Gruppe',
 			plural: 'Private Gruppen',
