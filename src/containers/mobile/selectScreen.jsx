@@ -11,6 +11,7 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getCalendarInventories,
 } from 'Utils/stateUtils';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
@@ -18,7 +19,6 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
-	isSingleTimeProduct,
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
@@ -141,10 +141,11 @@ class SelectScreen extends React.Component {
 			pricing,
 			isPriceFetchInProgress,
 			clearBookingTime,
+			inventoryData,
 		} = this.props;
 		const { selectedDate: prevSelectedDate } = prevProps;
 		if (!pricing || isPriceFetchInProgress) return;
-		const { inventoryStructure } = pricing;
+		const { inventoryStructure } = inventoryData;
 		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
 			this.setDefaultTour();
 		}
@@ -168,7 +169,7 @@ class SelectScreen extends React.Component {
 	onMoreDatesClick = () => {
 		const {
 			id,
-			pricing: { inventoryStructure },
+			inventoryData: { inventoryStructure },
 		} = this.props;
 		const isMultiTour = !isSingleTourProduct(inventoryStructure);
 		this.setState({ showLoader: true });
@@ -292,7 +293,7 @@ class SelectScreen extends React.Component {
 
 	getTourTimeSectionTitle = () => {
 		const {
-			pricing: { inventoryStructure },
+			inventoryData: { inventoryStructure },
 		} = this.props;
 
 		if (isUnavailableProduct(inventoryStructure)) {
@@ -310,13 +311,19 @@ class SelectScreen extends React.Component {
 		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
 			this.state;
 
-		const { id, children, pricing, product, isPriceFetchInProgress } =
-			this.props;
+		const {
+			id,
+			children,
+			pricing,
+			product,
+			isPriceFetchInProgress,
+			inventoryData,
+		} = this.props;
 		const { selectedDate, selectedTourId } = this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
 
-		const { inventory, inventoryStructure, inventoryMapByTourDate } =
-			pricing;
+		const { inventory, inventoryMapByTourDate } = pricing;
+		const { inventoryStructure } = inventoryData;
 		const isSingleDateProduct =
 			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
@@ -410,6 +417,7 @@ const mapStateToProps = (state, ownProps) => {
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		getBooking(state, id);
+	const inventoryData = getCalendarInventories(state, id);
 
 	return {
 		id,
@@ -428,6 +436,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		isPriceFetchInProgress,
 		domainConfig: getDomainConfig(state),
+		inventoryData,
 	};
 };
 
