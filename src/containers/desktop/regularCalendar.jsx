@@ -280,7 +280,8 @@ const RegularCalendar = ({
 					const selectedDateAsString = String(selectedDate);
 					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 					const inventory = inventoryMap[date];
-					const { listingPrice, retailPrice } = inventory ?? {};
+					const { listingPrice, retailPrice, discountAvailable } =
+						inventory ?? {};
 					let displayCurrency,
 						displayPrice,
 						displayCutPrice,
@@ -289,9 +290,7 @@ const RegularCalendar = ({
 
 					const hasDiscount =
 						isLtt &&
-						listingPrice &&
-						retailPrice &&
-						retailPrice > listingPrice;
+						(retailPrice > listingPrice || discountAvailable);
 					if (priceTag) {
 						const { price, currency, originalPrice } = priceTag;
 						displayCutPrice =
@@ -343,10 +342,15 @@ const RegularCalendar = ({
 			'USD';
 		const symbol = currenciesMap?.[currencyName]?.localSymbol || '$';
 
+		let showDiscountsLegend =
+			Object.values(inventoryMap).some(
+				({ discountAvailable }) => discountAvailable,
+			) && isLtt;
+
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{isLtt && (
+					{showDiscountsLegend && (
 						<span>
 							<PromoIcon />
 							{strings.DISCOUNTED_SEATS_AVAILABLE}

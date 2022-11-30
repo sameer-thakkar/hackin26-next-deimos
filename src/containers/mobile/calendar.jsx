@@ -263,11 +263,15 @@ const Calendar = ({
 		const {
 			currency: { currencyName, symbol },
 		} = product;
+		let showDiscountsLegend =
+			Object.values(inventoryMap).some(
+				({ discountAvailable }) => discountAvailable,
+			) && isLtt;
 
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
-					{isLtt && (
+					{showDiscountsLegend && (
 						<span>
 							<PromoIcon />
 							{strings.DISCOUNTED_SEATS_AVAILABLE}
@@ -363,7 +367,8 @@ const Calendar = ({
 			{truncatedInvListsMap.get(month).map(invDetails => {
 				const { priceTag, date } = invDetails;
 				const inventory = inventoryMap[date];
-				const { listingPrice, retailPrice } = inventory ?? {};
+				const { listingPrice, retailPrice, discountAvailable } =
+					inventory ?? {};
 
 				const dateAsString = String(new Date(date).getUTCDate());
 				const selectedDateAsString = String(selectedDate);
@@ -373,12 +378,8 @@ const Calendar = ({
 					displayCutPrice,
 					isMinPriceDate = false,
 					isFaded;
-
 				const hasDiscount =
-					isLtt &&
-					listingPrice &&
-					retailPrice &&
-					retailPrice > listingPrice;
+					isLtt && (retailPrice > listingPrice || discountAvailable);
 				if (priceTag) {
 					const { price, currency, originalPrice } = priceTag;
 					displayCutPrice =
