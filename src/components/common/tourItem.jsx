@@ -104,17 +104,19 @@ const Content = styled.div`
 		margin-left: 1.6rem;
 
 		li {
-			margin-bottom: 1rem;
+			margin-bottom: 0.8rem;
+			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 
 			::marker {
-				font-size: 10px;
+				font-size: 1.4rem;
 				color: ${colors.GREY_DS.G2};
 			}
-		}
 
-		li,
-		p {
-			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
+			li {
+				margin-top: 0.4rem;
+				margin-bottom: 0;
+				list-style: '-  ';
+			}
 		}
 
 		li:last-child {
@@ -129,6 +131,10 @@ const Content = styled.div`
 
 	&& a {
 		text-decoration: underline;
+	}
+
+	p {
+		display: none; //only render lists + nested lists; paras are not allowed
 	}
 `;
 

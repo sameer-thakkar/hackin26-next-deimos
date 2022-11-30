@@ -178,11 +178,17 @@ const SectionsTabCarousel = ({
 				if (sectionNumber >= 1) {
 					setActiveSection(sectionNumber);
 				}
-				if (tabCarouselWidths[sectionNumber - 1] > windowWidth - 30) {
+				if (
+					tabCarouselWidths[sectionNumber - 1] > windowWidth - 30 &&
+					tabsNode
+				) {
 					tabsNode.scrollLeft =
 						tabCarouselWidths[sectionNumber - 1] - windowWidth / 2;
 				}
-				if (tabCarouselWidths[sectionNumber - 1] < windowWidth) {
+				if (
+					tabCarouselWidths[sectionNumber - 1] < windowWidth &&
+					tabsNode
+				) {
 					tabsNode.scrollLeft = 0;
 				}
 			} else {
