@@ -398,6 +398,22 @@ export const NL = {
 			singular: 'Swiss Half Fare pas of SBB G.A.',
 			plural: 'Swiss Half Fare pas of SBB G.A.',
 		},
+		MALAYSIAN_ADULT: {
+			singular: "Malaysian Adult",
+			plural: "Malaysian Adults"
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: "Non-Malaysian Adult",
+			plural: "Non-Malaysian Adults"
+		},
+		MALAYSIAN_CHILD: {
+			singular: "Malaysian Child",
+			plural: "Malaysian Children"
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: "Non-Malaysian Child",
+			plural: "Non-Malaysian Children"
+		}
 	},
 	CP_ABOVE_X_YEAR: 'Ouder dan {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} tot {1} yrs',

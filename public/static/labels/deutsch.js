@@ -404,6 +404,22 @@ export const DE = {
 			singular: 'Familie (2 Erwachsene + 4 Kinder)',
 			plural: 'Familien (2 Erwachsene + 4 Kinder)',
 		},
+		MALAYSIAN_ADULT: {
+			singular: "Malaysian Adult",
+			plural: "Malaysian Adults"
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: "Non-Malaysian Adult",
+			plural: "Non-Malaysian Adults"
+		},
+		MALAYSIAN_CHILD: {
+			singular: "Malaysian Child",
+			plural: "Malaysian Children"
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: "Non-Malaysian Child",
+			plural: "Non-Malaysian Children"
+		}
 	},
 	CP_ABOVE_X_YEAR: 'ab {0} Jahre',
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',

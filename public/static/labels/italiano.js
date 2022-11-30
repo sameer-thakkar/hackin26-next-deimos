@@ -400,6 +400,22 @@ export const IT = {
 			singular: 'Swiss Half Fare card o SBB G.A.',
 			plural: 'Swiss Half Fare card o SBB G.A.',
 		},
+		MALAYSIAN_ADULT: {
+			singular: "Malaysian Adult",
+			plural: "Malaysian Adults"
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: "Non-Malaysian Adult",
+			plural: "Non-Malaysian Adults"
+		},
+		MALAYSIAN_CHILD: {
+			singular: "Malaysian Child",
+			plural: "Malaysian Children"
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: "Non-Malaysian Child",
+			plural: "Non-Malaysian Children"
+		}
 	},
 	CP_ABOVE_X_YEAR: 'Più di {0} anni di età',
 	CP_X_TO_Y_YEAR: 'Tra {0} e {1} anni di età',
