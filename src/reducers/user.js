@@ -1,4 +1,4 @@
-import { UserProfileTypes } from 'Constants/constants';
+import { HSID_DEFAULT_VALUE, UserProfileTypes } from 'Constants/constants';
 import {
 	identifyUser,
 	sendVariableToDataLayer,
@@ -9,6 +9,7 @@ import { ActionTypes } from 'Actions/actions';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const initialStateReducer = {
+	hsid: HSID_DEFAULT_VALUE,
 	attributes: {},
 	resetAffiliatePassword: {},
 };

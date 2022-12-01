@@ -143,7 +143,7 @@ import { getFlowType } from 'Utils/productUtils';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
-	BOOKING_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -196,7 +196,7 @@ const BookingFlowRouteScreen = ({
 		}
 	}, [calculatedLocationFromQuery]);
 
-	if (hsid === '') return <PageLoader />;
+	if (hsid === HSID_DEFAULT_VALUE) return <PageLoader />;
 
 	const getDesktopSelectStage = () => {
 		switch (true) {
@@ -335,7 +335,6 @@ const mapStateToProps = (state, ownProps) => {
 
 	return {
 		location,
-		sandboxId: getSandboxID(state),
 		hsid,
 		host,
 		flowType,
