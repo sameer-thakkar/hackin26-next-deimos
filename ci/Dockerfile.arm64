@@ -1,0 +1,39 @@
+FROM arm64v8/node:16-stretch AS runner
+
+LABEL maintainer="Rajasekhar <rajasekhar@headout.com>"
+
+ARG APP_ENV
+ARG ALT_CANCEL_SLACK_BOT_TOKEN
+ARG GITHUB_USER
+ARG GITHUB_TOKEN
+ARG ZENDESK_API_TOKEN
+ENV PORT=3000
+ENV APP_ENV=$APP_ENV
+ENV PATH=/opt/app/node_modules/.bin:$PATH
+ENV ALT_CANCEL_SLACK_BOT_TOKEN=$ALT_CANCEL_SLACK_BOT_TOKEN
+ENV ZENDESK_API_TOKEN=$ZENDESK_API_TOKEN
+
+WORKDIR /opt/app
+EXPOSE $PORT
+
+COPY . .
+RUN echo "@headout:registry=https://npm.pkg.github.com" >> /opt/app/.npmrc
+RUN echo "//npm.pkg.github.com/:_authToken=$GITHUB_TOKEN" >> /opt/app/.npmrc
+RUN echo "always-auth=true" >> /opt/app/.npmrc
+RUN git config --global url."https://$GITHUB_USER:$GITHUB_TOKEN@github.com".insteadOf "ssh://git@github.com"
+RUN git config --list
+RUN yarn install
+RUN export NEXT_PUBLIC_API_BASE_URL=https://api.localhost.com
+RUN export NEXT_PUBLIC_API_CDN_BASE_URL=https://api.localhost.com
+RUN export NEXT_PUBLIC_BASE_HOST=www.localhost.com
+RUN export NEXT_PUBLIC_BASE_URL=https://www.localhost.com
+RUN export NEXT_PUBLIC_API_BASE_URL_INTERNAL=https://api.localhost.com
+RUN export NEXT_PUBLIC_NODE_ENV=development
+RUN yarn local-build
+RUN git config --global --unset-all url.https://$GITHUB_USER:$GITHUB_TOKEN@github.com.insteadof
+
+FROM arm64v8/node:16-stretch
+WORKDIR /opt/app
+COPY --from=runner /opt/app/ /opt/app/
+ENTRYPOINT ["npm"]
+CMD ["run", "-s", "local-start"]

@@ -40,6 +40,10 @@ spec:
           {{ end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+      hostAliases:
+      - ip: {{ .Values.minikube.ip }}
+        hostnames:
+        - "api.localhost.com"
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
