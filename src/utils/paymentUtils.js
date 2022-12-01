@@ -1,4 +1,5 @@
 import cardValidator from 'card-validator';
+import * as Sentry from '@sentry/nextjs';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
@@ -13,11 +14,11 @@ import {
 	GOOGLE_PAY,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD_ICONS,
+	SENTRY_TAGS,
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
-import { isProductionEnvironment, isServer } from 'Utils/envUtils';
-import { notify } from 'Components/common/notify';
+import { isServer } from 'Utils/envUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { setCookie } from 'nookies';
@@ -277,7 +278,12 @@ export const getGooglePaySupportType = async cookies => {
 		}
 		return NOT_SUPPORTED;
 	} catch (error) {
-		Promise.reject(error);
+		Sentry.captureException(error, {
+			tags: {
+				exceptionLabel: SENTRY_TAGS.GOOGLE_PAY_API_FAILED,
+			},
+		});
+		return false;
 	}
 };
 
