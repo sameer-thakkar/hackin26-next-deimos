@@ -72,6 +72,7 @@ const Calendar = ({
 	excludedClassesForClosingCalendar,
 	selectedDate,
 	changeBookingDate,
+	changeBookingTime,
 	onTourChange,
 	onVariantChange,
 	booking,
@@ -186,7 +187,10 @@ const Calendar = ({
 				changeTourDate({ id, date, tourId }, true);
 			} else {
 				changeBookingDate({ id, date });
-
+				if (isLtt && isDesktop) {
+					// clear time selection on date change so that first time slot is selected
+					changeBookingTime({ id, time: null });
+				}
 				// clears the tour selection on date change
 				if (
 					!isSingleTourProduct(inventoryStructure) &&

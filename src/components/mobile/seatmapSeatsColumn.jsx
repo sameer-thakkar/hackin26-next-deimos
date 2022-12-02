@@ -13,11 +13,13 @@ import { CrossSvg } from 'Assets/svg/product';
 import { trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
+import { COLORS } from '@headout/fresh-aer';
 
 const SeatsOverlayWrapper = styled.div`
 	.bottom-bar {
 		height: 7.2rem;
-
+		border-top: 1px solid ${COLORS.GRAY.G6};
 		.seats-view-toggle {
 			padding: 1.6rem 2.4rem;
 		}
@@ -61,6 +63,11 @@ const SeatsOverlayWrapper = styled.div`
 			width: 100%;
 			padding: 2rem 2.4rem 0 !important;
 
+			.date-time-details {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+				color: ${COLORS.GRAY.G4};
+				margin-top: 8px;
+			}
 			span {
 				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -245,6 +252,7 @@ class SeatmapSeatsColumn extends React.Component {
 					description,
 					netPrice,
 					seatCode,
+					originalPrice,
 				} = seat;
 				const isSelectedSeat = selectedSeats.some(
 					selectedSeat => selectedSeat.id === id,
@@ -266,6 +274,7 @@ class SeatmapSeatsColumn extends React.Component {
 								: null
 						}
 						netPrice={netPrice}
+						originalPrice={originalPrice}
 						currency={currency}
 						description={description}
 						priceWithCurrency={priceWithCurrency}
@@ -364,7 +373,15 @@ class SeatmapSeatsColumn extends React.Component {
 			inventoryMap,
 			nextButtonClicked,
 			onNextClick,
+			product,
+			booking,
 		} = this.props;
+		const { selectedDate, selectedTime } = booking;
+		const dateTimeDetails = format(
+			localDateTimetoJSDate(selectedDate, selectedTime),
+			'ddd, mmm d, hh:MM TT',
+		);
+		const { name } = product;
 		const { collapsed, peek, previousSelectedSeats } = this.state;
 		const totalPrice = this.getTotalPriceWithCurrency(
 			selectedSeats,
@@ -406,21 +423,16 @@ class SeatmapSeatsColumn extends React.Component {
 				<div
 					className={`seats-column-wrapper ${
 						totalPrice === '' ? '' : 'has-seats'
-					} ${collapsed ? 'collapsed' : 'expanded'} ${
-						showFullView && !collapsed
-							? 'full-view'
-							: 'partial-view'
-					}`}
+					} ${collapsed ? 'collapsed' : 'expanded'} partial-view`}
 					onClick={collapsed ? null : this.swallowClick}
 				>
 					<Conditional if={!collapsed || peek}>
-						<div
-							className={`seats-view ${
-								showFullView ? 'full-view' : 'partial-view'
-							}`}
-						>
+						<div className='seats-view partial-view'>
 							<div className='no-seats-wrapper'>
-								<LSpan>{showText}</LSpan>
+								<LSpan>{name}</LSpan>
+								<span className='date-time-details'>
+									{dateTimeDetails}
+								</span>
 							</div>
 							<div
 								className='seat-details-wrapper-close'
@@ -429,9 +441,7 @@ class SeatmapSeatsColumn extends React.Component {
 								<CrossSvg />
 							</div>
 							<div
-								className={`seats-wrapper ${
-									showFullView ? 'full-view' : 'partial-view'
-								}`}
+								className='seats-wrapper partial-view'
 								ref={node => {
 									this.seatsWrapper = node;
 								}}

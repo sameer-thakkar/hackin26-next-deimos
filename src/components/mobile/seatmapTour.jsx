@@ -5,6 +5,8 @@ import SeatmapTimeSelection from './seatmapTimeSelection';
 import SeatmapTourBase from '../common/seatmapTour';
 import { setBookingVariantId } from 'Actions/booking';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
@@ -20,6 +22,13 @@ class SeatmapTour extends SeatmapTourBase {
 		availableSeatsMap: PropTypes.object,
 		bookingFlowStage: PropTypes.string,
 	};
+	componentDidMount() {
+		const { bookingFlowMountTime } = this.props;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEATMAP.PAGE_LOADED,
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: Date.now() - bookingFlowMountTime,
+		});
+	}
 
 	render() {
 		const {
@@ -34,7 +43,7 @@ class SeatmapTour extends SeatmapTourBase {
 			onDeleteSeatFromSelectedSeatsValidationDetails,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
-
+		const { seatmapLoadStartedTimestamp } = this.state;
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
 				<div className='seatmap-all-elements-wrapper'>
@@ -59,6 +68,9 @@ class SeatmapTour extends SeatmapTourBase {
 						}
 						selectedSeatsValidationDetails={
 							selectedSeatsValidationDetails
+						}
+						seatmapLoadStartedTimestamp={
+							seatmapLoadStartedTimestamp
 						}
 					/>
 				</div>

@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
@@ -159,6 +159,7 @@ const BookingFlowRouteScreen = ({
 	host,
 	flowType,
 }) => {
+	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -182,6 +183,10 @@ const BookingFlowRouteScreen = ({
 			hsid,
 			true,
 		) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
+
+	React.useEffect(() => {
+		setBookingFlowMountTime(Date.now());
+	}, []);
 
 	React.useEffect(() => {
 		if (calculatedLocationFromQuery) {
@@ -302,9 +307,13 @@ const BookingFlowRouteScreen = ({
 			);
 		case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
 			return isDesktop ? (
-				<SeatmapTourScreenDesktop />
+				<SeatmapTourScreenDesktop
+					bookingFlowMountTime={bookingFlowMountTime}
+				/>
 			) : (
-				<SeatmapTourScreenMobile />
+				<SeatmapTourScreenMobile
+					bookingFlowMountTime={bookingFlowMountTime}
+				/>
 			);
 
 		case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:

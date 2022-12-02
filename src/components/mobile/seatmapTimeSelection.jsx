@@ -20,7 +20,12 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { EN } from 'Static/labels/english';
 import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
+import styled from 'styled-components';
 
+const SeatmapWrapper = styled.div`
+	height: ${({ seatsSelected }) =>
+		seatsSelected ? 'calc(100% - 7.2rem)' : '100%'};
+`;
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
 		isUndoMode: false,
@@ -55,7 +60,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				pricing,
 				mbName,
 			} = this.props;
-			const { seatCode, seatSection, description, price } = seat;
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: id,
@@ -67,6 +73,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
 			});
 			this.setState({
 				lastAddedSeat: seat,
@@ -82,7 +89,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				pricing,
 				mbName,
 			} = this.props;
-			const { seatCode, seatSection, description, price } = seat;
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: id,
@@ -94,6 +102,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
 			});
 			this.setState({
 				lastRemovedSeat: seat,
@@ -108,6 +117,38 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 		onSeatSelectionSubmitted: seatsSelected => {
 			this.props.onSeatMapChange({ seatMapInfo: seatsSelected });
+		},
+
+		onPriceListClicked: () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.LIST_CLICKED,
+			});
+		},
+
+		onPriceListOpened: () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.PRICE_LIST_OPENED,
+			});
+		},
+
+		onPriceListClosed: () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.PRICE_LIST_CLOSED,
+			});
+		},
+
+		onApplyFilterClicked: numberOfPricesSelected => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.APPLY_FILTER_CLICKED,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER_OF_PRICES]:
+					numberOfPricesSelected,
+			});
+		},
+
+		onClearFilterClicked: () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.CLEAR_FILTER_CLICKED,
+			});
 		},
 
 		initializingSeatmapStarted: () => {},
@@ -216,6 +257,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			);
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
+			this.setState(() => ({
+				seatmapLoadStartedTimestamp: Date.now(),
+			}));
 			onSlotChange({
 				time: filteredTime,
 				tourId,
@@ -351,9 +395,15 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	}
 
 	onIframeLoaded = listenerObject => {
+		const { seatmapLoadStartedTimestamp } = this.state;
 		const iframeWindow = this.seatmapIframe.contentWindow;
 		if (this.props.filteredTime && iframeWindow) {
 			iframeWindow.init(listenerObject);
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEATMAP_IFRAME_LOADED,
+				[ANALYTICS_PROPERTIES.LOAD_TIME]:
+					Date.now() - seatmapLoadStartedTimestamp,
+			});
 		}
 	};
 
@@ -473,6 +523,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			},
 			product,
 			mbName,
+			booking,
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -503,29 +554,33 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					}
 				>
 					<div className='seatmap-times-wrapper' ref={this.selfRef}>
-						{/* have date & filtered-time as a key to force re-render on change of date or time */}
-						<div className='seatmap-wrapper'>
-							<iframe
-								title='Seat Selection'
-								style={{
-									visibility: seatmapLoaded
-										? 'visible'
-										: 'hidden',
-								}}
-								marginWidth='0'
-								marginHeight='0'
-								frameBorder='0'
-								scrolling='no'
-								key={`${date}-${filteredTime}-${this.refreshTime}`}
-								src={seatmapEmbeddedUrl}
-								ref={node => (this.seatmapIframe = node)}
-								onLoad={() => {
-									this.onIframeLoaded(this.seatmapListener);
-								}}
-							/>
-						</div>
+						<SeatmapWrapper seatsSelected={seats?.length > 0}>
+							{/* have date & filtered-time as a key to force re-render on change of date or time */}
+							<div className='seatmap-wrapper'>
+								<iframe
+									title='Seat Selection'
+									style={{
+										visibility: seatmapLoaded
+											? 'visible'
+											: 'hidden',
+									}}
+									marginWidth='0'
+									marginHeight='0'
+									frameBorder='0'
+									scrolling='no'
+									key={`${date}-${filteredTime}-${this.refreshTime}`}
+									src={seatmapEmbeddedUrl}
+									ref={node => (this.seatmapIframe = node)}
+									onLoad={() => {
+										this.onIframeLoaded(
+											this.seatmapListener,
+										);
+									}}
+								/>
+							</div>
+						</SeatmapWrapper>
 					</div>
-					{seatmapLoaded ? (
+					{seatmapLoaded && seats?.length ? (
 						<SeatmapSeatsColumn
 							selectedSeats={seats || []}
 							inventoryMap={inventoryMap}
@@ -547,6 +602,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							pricing={pricing}
 							product={product}
 							mbName={mbName}
+							booking={booking}
 						/>
 					) : null}
 				</div>

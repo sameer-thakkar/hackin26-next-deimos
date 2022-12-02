@@ -50,19 +50,15 @@ class SeatmapSeatDetails extends React.Component {
 			color,
 			description,
 			price,
-			netPrice,
 			currency,
 			onCloseClick,
 			seatInvalidityDetails,
+			originalPrice,
 		} = this.props;
 		const seatColorStyle = {
 			backgroundColor: color,
 		};
 
-		let originalPrice = netPrice;
-		if (!originalPrice) {
-			originalPrice = price;
-		}
 		return (
 			<div className='seat-details-wrapper'>
 				<div className='seat-details'>

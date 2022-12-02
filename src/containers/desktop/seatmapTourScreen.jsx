@@ -94,6 +94,7 @@ function propsGetterWrapper(WrappedComponent) {
 					this.props.onDeleteSeatFromSelectedSeatsValidationDetails
 				}
 				host={this.props.host}
+				bookingFlowMountTime={this.props.bookingFlowMountTime}
 			/>
 		);
 

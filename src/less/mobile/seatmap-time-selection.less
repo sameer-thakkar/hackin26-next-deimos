@@ -8,11 +8,9 @@
 
 	.seatmap-time-selection-wrapper {
 		.seatmap-times-wrapper {
-			position: fixed;
-			top: 5.6rem;
-			bottom: @footer-height;
 			width: 100%;
-
+			position: absolute;
+			height: calc(100% - 55px);
 			.seatmap-wrapper {
 				.-transition();
 				width: 100%;
@@ -60,7 +58,7 @@
 				position: fixed;
 				bottom: 0;
 				width: 100%;
-				.-box-shadow(0 10px 40px 0 rgba(0, 0, 0, 0.5));
+				border-top: solid 1px #E2E2E2;
 				background-color: white;
 				text-align: center;
 				display: flex;
@@ -135,7 +133,7 @@
 
 					&.partial-view {
 						height: ~'calc(100% - 18em)';
-						max-height: ~'calc(75vh - 17em)';
+						max-height: ~'calc(75vh - 21rem)';
 					}
 				}
 

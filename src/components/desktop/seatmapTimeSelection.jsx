@@ -129,7 +129,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				pricing,
 				mbName,
 			} = this.props;
-			const { seatCode, seatSection, description, price } = seat;
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: id,
@@ -141,6 +142,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
 			});
 			this.setState({
 				lastAddedSeat: seat,
@@ -153,7 +155,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				pricing,
 				mbName,
 			} = this.props;
-			const { seatCode, seatSection, description, price } = seat;
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: id,
@@ -165,6 +168,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
 				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
 			});
 			this.setState({
 				lastRemovedSeat: seat,
@@ -289,6 +293,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			);
 			const tour = tourMap?.[String(tourId)]?.[0];
 			const variantId = tour?.variantId;
+			this.setState(() => ({
+				seatmapLoadStartedTimestamp: Date.now(),
+			}));
 			onSlotChange({
 				time: filteredTime,
 				tourId,
@@ -322,6 +329,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				);
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
+				this.setState(() => ({
+					seatmapLoadStartedTimestamp: Date.now(),
+				}));
 				onSlotChange({
 					time: nextProps.filteredTime,
 					tourId,
@@ -375,8 +385,15 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 	onIframeLoaded = listenerObject => {
 		const iframeWindow = this.seatmapIframe.contentWindow;
+		const { seatmapLoadStartedTimestamp } = this.state;
+
 		if (this.props.filteredTime && iframeWindow) {
 			iframeWindow.init(listenerObject);
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEATMAP_IFRAME_LOADED,
+				[ANALYTICS_PROPERTIES.LOAD_TIME]:
+					Date.now() - seatmapLoadStartedTimestamp,
+			});
 		}
 	};
 

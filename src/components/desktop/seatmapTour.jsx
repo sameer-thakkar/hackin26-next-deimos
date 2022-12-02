@@ -23,6 +23,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { isLttShow } from 'Utils/bookingUtils';
 
 const BookingPageHeader = styled.div`
 	background-color: ${colors.GREY_DS.G2};
@@ -156,6 +157,14 @@ class SeatmapTour extends SeatmapTourBase {
 		cookies: PropTypes.object,
 	};
 
+	componentDidMount() {
+		const { bookingFlowMountTime } = this.props;
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEATMAP.PAGE_LOADED,
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: Date.now() - bookingFlowMountTime,
+		});
+	}
+
 	onGoBackClicked = () => {
 		Router.back();
 	};
@@ -224,10 +233,12 @@ class SeatmapTour extends SeatmapTourBase {
 			onFetchSelectedSeatsValidationDetails,
 			selectedSeatsValidationDetails,
 			onDeleteSeatFromSelectedSeatsValidationDetails,
+			host,
 		} = this.props;
 		const { name, id } = product;
 		const { selectedDate, selectedTime } = booking;
-		const { isCalendarOpen } = this.state;
+		const { isCalendarOpen, seatmapLoadStartedTimestamp } = this.state;
+		const isLtt = isLttShow(host);
 
 		return (
 			<div className='product-booking-wrapper'>
@@ -278,6 +289,7 @@ class SeatmapTour extends SeatmapTourBase {
 									onClose={() =>
 										this.setState({ isCalendarOpen: false })
 									}
+									isLtt={isLtt}
 								/>
 							</div>
 							<div className='booking-slot-time'>
@@ -313,6 +325,9 @@ class SeatmapTour extends SeatmapTourBase {
 						}
 						selectedSeatsValidationDetails={
 							selectedSeatsValidationDetails
+						}
+						seatmapLoadStartedTimestamp={
+							seatmapLoadStartedTimestamp
 						}
 					/>
 				</div>

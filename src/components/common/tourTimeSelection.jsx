@@ -19,6 +19,7 @@ class TourTimeSelection extends React.Component {
 		highlightedTourId: 0,
 		clickedTourId: 0,
 		seatmapData: [],
+		seatmapLoadStartedTimestamp: 0,
 	};
 
 	UNSAFE_componentWillReceiveProps(nextProps) {

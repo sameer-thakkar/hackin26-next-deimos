@@ -252,6 +252,7 @@ class SeatmapSeatsColumn extends React.Component {
 					color,
 					price,
 					netPrice,
+					originalPrice,
 				} = seat;
 				return (
 					<SeatmapSeatDetails
@@ -273,6 +274,7 @@ class SeatmapSeatsColumn extends React.Component {
 								: null
 						}
 						onCloseClick={identity => onRemoveFunc(identity)}
+						originalPrice={originalPrice}
 					/>
 				);
 			});
