@@ -240,9 +240,11 @@ const CitiesPageElements = ({
 	const sectionTabInfos = sections.map(section => {
 		const title = section?.title;
 		const tourGroupIds = section?.tourGroups;
-		const [firstTourGroup] = tourGroupIds ?? [];
+		const someTourGroupId = tourGroupIds?.find(
+			tgid => tgid?.primaryCategory && tgid?.primarySubCategory,
+		);
 		const { primaryCategory = {}, primarySubCategory = {} } =
-			firstTourGroup ?? {};
+			someTourGroupId ?? {};
 		const isCategory = primaryCategory?.displayName === title;
 		const entityId = isCategory
 			? primaryCategory?.id

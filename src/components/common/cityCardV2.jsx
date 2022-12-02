@@ -44,7 +44,7 @@ class CityCard extends React.PureComponent {
 
 	getCityCard() {
 		const { city, className, pageHref } = this.props;
-		if (!city) return null;
+		if (!city || !city?.discoverable) return null;
 		const {
 			imageURL,
 			displayName,

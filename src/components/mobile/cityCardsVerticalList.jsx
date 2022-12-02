@@ -70,7 +70,7 @@ const renderVerticalCityCard = ({
 	cityCodes &&
 	cityCodes.map(code => {
 		const cityDetails = citiesMap && citiesMap?.[code];
-		if (!cityDetails) return null;
+		if (!cityDetails || !cityDetails?.discoverable) return null;
 		const {
 			cityCode,
 			displayName,

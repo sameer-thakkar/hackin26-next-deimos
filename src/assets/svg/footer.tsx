@@ -134,33 +134,22 @@ export const AccountSvg = props => {
 			viewBox='0 0 21 20'
 			{...props}
 		>
-			<g clipPath='url(#clip0)'>
-				<path
-					{...props}
-					d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
-				></path>
-				<path
-					stroke='#222'
-					strokeLinejoin='round'
-					d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
-				></path>
-				<path
-					{...props}
-					stroke='#222'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					d='M10.5 9.167a3.333 3.333 0 100-6.667 3.333 3.333 0 000 6.667z'
-				></path>
-			</g>
-			<defs>
-				<clipPath id='clip0'>
-					<path
-						fill='#fff'
-						d='M0 0H20V20H0z'
-						transform='translate(.5)'
-					></path>
-				</clipPath>
-			</defs>
+			<path
+				{...props}
+				d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
+			></path>
+			<path
+				stroke='#222'
+				strokeLinejoin='round'
+				d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
+			></path>
+			<path
+				{...props}
+				stroke='#222'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M10.5 9.167a3.333 3.333 0 100-6.667 3.333 3.333 0 000 6.667z'
+			></path>
 		</svg>
 	);
 };

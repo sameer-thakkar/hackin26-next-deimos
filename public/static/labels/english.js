@@ -417,21 +417,21 @@ export const EN = {
 			plural: 'Swiss Half Fare card or SBB G.A.',
 		},
 		MALAYSIAN_ADULT: {
-			singular: "Malaysian Adult",
-			plural: "Malaysian Adults"
+			singular: 'Malaysian Adult',
+			plural: 'Malaysian Adults',
 		},
 		NON_MALAYSIAN_ADULT: {
-			singular: "Non-Malaysian Adult",
-			plural: "Non-Malaysian Adults"
+			singular: 'Non-Malaysian Adult',
+			plural: 'Non-Malaysian Adults',
 		},
 		MALAYSIAN_CHILD: {
-			singular: "Malaysian Child",
-			plural: "Malaysian Children"
+			singular: 'Malaysian Child',
+			plural: 'Malaysian Children',
 		},
 		NON_MALAYSIAN_CHILD: {
-			singular: "Non-Malaysian Child",
-			plural: "Non-Malaysian Children"
-		}
+			singular: 'Non-Malaysian Child',
+			plural: 'Non-Malaysian Children',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Above {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
@@ -1910,7 +1910,7 @@ export const EN = {
 	},
 	SELECT_PAYMENT_METHOD: 'Please select a payment method to proceed.',
 	SIMILAR_EXPERIENCES: "Similar experiences you'd love",
-	NUMBER_OF_PAYMENT_METHODS: '{0} options available.',
+	NUMBER_OF_PAYMENT_METHODS: '{0} options available',
 	EACH: 'each',
 	RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: 'Reschedule in progress',
