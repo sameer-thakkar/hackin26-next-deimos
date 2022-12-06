@@ -36,9 +36,15 @@ export const fetchCategoriesByCityCode =
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
 		const langParam = getApiLanguageParameter(lang);
+		const unavailableToursParam = 'include-unavailable=true';
+
+		const queryParams = [cityCodeParam, unavailableToursParam];
+		let queryString = queryParams.filter(query => !!query).join('&');
+		queryString += langParam;
+
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v2/category?${cityCodeParam}${langParam}`;
+		})}/api/v2/category?${queryString}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCategories(cityCode));
 
