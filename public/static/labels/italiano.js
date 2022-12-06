@@ -1208,6 +1208,7 @@ export const IT = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Pagamento con carta',
 		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
 		SUBSCRIPTION_TEXT:
 			"Avrai accesso esclusivo a offerte riservate agli specialisti, sconti personalizzati e aggiornamenti. Puoi annullare l'iscrizione in qualsiasi momento.",

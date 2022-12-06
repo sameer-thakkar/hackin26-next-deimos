@@ -1168,6 +1168,7 @@ export const AR = {
 			WHATSAPP:
 				'لا ترسل لي العروض عبر البريد الإلكتروني أو التحديثات على Whatsapp',
 		},
+		PAY_WITH_CARD: 'Pay with card',
 		SELECT_PAYMENT_OPTION: 'إختر طريقة الدفع',
 		BOOK_WITH: 'احجز مع',
 	},

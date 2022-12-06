@@ -1170,6 +1170,7 @@ export const NL = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Met kaart betalen',
 		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
 		SUBSCRIPTION_TEXT:
 			"Je krijgt exclusieve toegang tot 'insider-only-deals', persoonlijke aanbiedingen en updates. Je kunt je op elk moment uitschrijven.",

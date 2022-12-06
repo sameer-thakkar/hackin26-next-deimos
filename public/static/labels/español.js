@@ -1222,6 +1222,7 @@ export const ES = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Pagar con tarjeta',
 		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
 		SUBSCRIPTION_TEXT:
 			'Tendrás acceso exclusivo a descuentos únicos, ofertas personalizadas y actualizaciones. Puedes darte de baja en cualquier momento.',

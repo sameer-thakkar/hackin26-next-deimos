@@ -981,6 +981,7 @@ export const JA = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Pay with card',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
 	},

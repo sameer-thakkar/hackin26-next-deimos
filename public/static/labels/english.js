@@ -1189,6 +1189,7 @@ export const EN = {
 		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
+		PAY_WITH_CARD: 'Pay with card'
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

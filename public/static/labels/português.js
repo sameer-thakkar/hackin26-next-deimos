@@ -1181,6 +1181,7 @@ export const PT = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Pagamento com cartão',
 		SELECT_PAYMENT_OPTION: 'Selecione sua forma de pagamento',
 		SUBSCRIPTION_TEXT:
 			'Você terá acesso a ofertas exclusivas e personalizadas e a atualizações. E pode cancelar a inscrição a qualquer momento.',

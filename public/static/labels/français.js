@@ -1199,6 +1199,7 @@ export const FR = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Payer par carte',
 		SELECT_PAYMENT_OPTION: 'Sélectionnez votre mode de paiement',
 		SUBSCRIPTION_TEXT:
 			'Vous aurez accès à des offres exclusives, personnalisées et aux dernières mises à jour. Vous pouvez vous désabonner à tout moment.',

@@ -1186,6 +1186,7 @@ export const DE = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
+		PAY_WITH_CARD: 'Mit Karte zahlen',
 		SELECT_PAYMENT_OPTION: 'Zahlungsmethode',
 		SUBSCRIPTION_TEXT:
 			'Jetzt exklusiven Zugang zu Insider-Deals, personalisierten Angeboten und Updates sichern – jederzeit abbestellbar.',
