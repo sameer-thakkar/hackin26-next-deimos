@@ -7,6 +7,7 @@ import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { WarningSvg, CloseIcon } from 'Assets/svg/checkout';
 import { UNKNOWN } from 'Utils/resolveResponse';
+import colors from 'Static/typography/colors';
 
 const defaultTimeout = 8000; // ms
 // const animationDuration = 300; // ms
@@ -16,6 +17,70 @@ let toast = null;
 const ToastNotification = styled.div`
 	display: flex;
 	align-items: center;
+	position: fixed;
+	top: -50px;
+	left: 50%;
+	z-index: 99999;
+	pointer-events: none;
+	transition: all 300ms ease;
+	transform: translate(-50%, 0);
+	border-radius: 1.2rem;
+	background: #fff;
+	padding: 1.6rem 2.4rem !important;
+	text-align: center;
+
+	&.confirmation {
+		width: 100%;
+		opacity: 0;
+		background: ${colors.CONFIRMATION_GREEN};
+		border-radius: 0;
+		padding: 15px 0;
+		top: 54px;
+		transform: translate(-50%, 0);
+		transition: opacity 350ms linear;
+
+		&.show {
+			opacity: 0.9;
+			transform: translate(-50%, 0);
+		}
+
+		&.hide {
+			opacity: 0;
+			transform: translate(-50%, 0);
+		}
+	}
+
+	&.show {
+		transform: translate(-50%, 108px);
+	}
+
+	&.hide {
+		transform: translate(-50%, -108px);
+	}
+
+	&.success {
+		background: ${colors.SUCCESS_GREEN};
+	}
+
+	&.error {
+		background: #ffe6e6;
+
+		span {
+			color: #444444;
+		}
+	}
+
+	&.info {
+		background: #bababa;
+	}
+
+	&.warning {
+		background: #f5e273;
+
+		span {
+			color: #333333;
+		}
+	}
 
 	.warning-icon {
 		margin-right: 1.2rem;
@@ -29,6 +94,7 @@ const ToastNotification = styled.div`
 
 	span {
 		white-space: pre-wrap;
+		color: #fff;
 	}
 `;
 

@@ -116,6 +116,8 @@ const colors = {
 	DARK_YELLOW: '#755A0F',
 	TRANSPARENT: 'rgba(255, 255, 255, 0)',
 	LINK_BLUE: '#0F43BD',
+	CONFIRMATION_GREEN: '#34a853',
+	SUCCESS_GREEN: '#55ca92',
 };
 
 export default colors;
