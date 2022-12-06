@@ -404,6 +404,18 @@ export const DE = {
 			singular: 'Familie (2 Erwachsene + 4 Kinder)',
 			plural: 'Familien (2 Erwachsene + 4 Kinder)',
 		},
+		PRIMARY_STUDENT: {
+			singular: 'Primary Student',
+			plural: 'Primary Students'
+		},
+		SECONDARY_STUDENT: {
+			singular: 'Secondary Student',
+			plural: 'Secondary Students'
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: 'Eurail Pass Holder',
+			plural: 'Eurail Pass Holders'
+		},
 		MALAYSIAN_ADULT: {
 			singular: "Malaysian Adult",
 			plural: "Malaysian Adults"

@@ -398,6 +398,18 @@ export const NL = {
 			singular: 'Swiss Half Fare pas of SBB G.A.',
 			plural: 'Swiss Half Fare pas of SBB G.A.',
 		},
+		PRIMARY_STUDENT: {
+			singular: 'Primary Student',
+			plural: 'Primary Students'
+		},
+		SECONDARY_STUDENT: {
+			singular: 'Secondary Student',
+			plural: 'Secondary Students'
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: 'Eurail Pass Holder',
+			plural: 'Eurail Pass Holders'
+		},
 		MALAYSIAN_ADULT: {
 			singular: 'Malaysian Adult',
 			plural: 'Malaysian Adults',
