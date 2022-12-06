@@ -20,11 +20,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Utilities */
-import {
-	getCurrenciesMap,
-	getCurrentCurrency,
-	getGeolocationCurrency,
-} from 'Utils/stateUtils';
+import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
 import { TickSvg } from 'Assets/commonSvgs';
 
@@ -116,11 +112,10 @@ class CurrencySelectorElements extends React.PureComponent {
 	}
 }
 
-const mapStateToProps = (state, _ownProps) => {
+const mapStateToProps = state => {
 	const currenciesMap = getCurrenciesMap(state) || {};
 	return {
 		currenciesMap,
-		currencyCode: getCurrentCurrency(state),
 		geolocationCurrency: getGeolocationCurrency(state),
 	};
 };
