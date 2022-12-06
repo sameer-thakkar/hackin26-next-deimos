@@ -681,30 +681,28 @@ export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.IDEAL]: IDealSvg,
 };
 
+const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
+
 export const CURRENCY_CODES = [
+	...TOP_CURRENCIES,
 	'AUD',
 	'GBP',
 	'CAD',
 	'CNY',
 	'EGP',
-	'EUR',
 	'HKD',
 	'ISK',
-	'INR',
 	'IDR',
 	'JPY',
 	'MOP',
-	'MYR',
 	'MXN',
 	'NZD',
-	'SGD',
+	'QAR',
 	'ZAR',
 	'KRW',
 	'CHF',
 	'TWD',
 	'THB',
-	'AED',
-	'USD',
 ];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [
@@ -729,6 +727,8 @@ export const ACTIVE_LANGUAGE_CODES = [
 	...SEO_INDEXABLE_LANGUAGE_CODES,
 	...SEO_NON_INDEXABLE_LANGUAGE_CODES,
 ];
+
+export const LANGUAGE_SORT_ORDER = ['en', 'es', 'fr', 'it', 'de', 'pt', 'nl'];
 
 export const CALENDAR = {
 	GOOGLE: 'GOOGLE',

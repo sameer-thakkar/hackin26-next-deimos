@@ -6,16 +6,21 @@ import Router from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
+import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 /* Utilities */
 import { getApiString } from 'Utils/urlUtils';
 import { getPageDataFromLocation } from 'Utils/appUtils';
 
+/* Redux Store/Thunks */
+import { changeLanguage } from 'Actions/language';
+
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { changeLanguage } from 'Actions/language';
+import { TickSvg } from 'Assets/commonSvgs';
+import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
 
 const StyledSpan = styled.span`
 	&.text-element {
@@ -34,10 +39,18 @@ export const UIList = styled.ul`
 
 export const ListItem = styled.li`
 	padding: 1rem 1.6rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 
 	&:hover {
 		background: ${colors.GREY['F8']};
 	}
+	${({ $isActive }) =>
+		$isActive &&
+		`
+			background: ${colors.GREY['F8']};
+		`}
 `;
 
 export const Anchor = styled.a`
@@ -69,13 +82,21 @@ class LanguageSelectorElements extends React.PureComponent {
 			if (isFallback) Router.push(url);
 		};
 
+		const sortedLangCodes = Array.from(
+			new Set([languageCode, ...LANGUAGE_SORT_ORDER]),
+		);
+		languageMap.sort(
+			(aL, bL) =>
+				sortedLangCodes.indexOf(aL.code) -
+				sortedLangCodes.indexOf(bL.code),
+		);
+
 		return languageMap.map(language => {
 			const { code, displayName } = language;
 			const isFallback = !supportedLanguages?.includes(
 				code?.toUpperCase?.(),
 			);
 			const url = this.getLanguageUrl(paramLang, code);
-			if (code === languageCode) return null;
 			return (
 				<ListItem
 					onClick={() =>
@@ -86,6 +107,7 @@ class LanguageSelectorElements extends React.PureComponent {
 						})
 					}
 					key={code}
+					$isActive={code === languageCode}
 				>
 					<Anchor
 						href={isFallback ? null : url}
@@ -96,6 +118,9 @@ class LanguageSelectorElements extends React.PureComponent {
 							{displayName}
 						</StyledSpan>
 					</Anchor>
+					<Conditional if={code === languageCode}>
+						<TickSvg />
+					</Conditional>
 				</ListItem>
 			);
 		});

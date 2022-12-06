@@ -25,6 +25,8 @@ import {
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
+import Conditional from 'Components/common/conditional';
+import { TickSvg } from 'Assets/commonSvgs';
 
 const StyledSpan = styled.span`
 	&.text-element {
@@ -50,14 +52,23 @@ class CurrencySelectorElements extends React.PureComponent {
 			currencyCode: currentCurrencyCode,
 		} = this.props;
 		let currencyCodesList;
-		currencyCodesList = CURRENCY_CODES.join(',').split(',');
+
+		currencyCodesList = Array.from(
+			new Set([currentCurrencyCode, ...CURRENCY_CODES]),
+		);
+
 		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
 			currencyCodesList.splice(
 				currencyCodesList.indexOf(geolocationCurrency),
 				1,
 			);
 		}
-		currencyCodesList.unshift(geolocationCurrency);
+		currencyCodesList.splice(
+			currentCurrencyCode ? 1 : 0,
+			0,
+			geolocationCurrency,
+		);
+
 		return currencyCodesList.map((currencyCode, key) => {
 			const currency = currenciesMap?.[currencyCode];
 			if (!currency) return null;
@@ -66,12 +77,19 @@ class CurrencySelectorElements extends React.PureComponent {
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
-			if (code === currentCurrencyCode) return null;
+
 			return (
-				<ListItem key={key} onClick={() => this.changeCurrency(code)}>
+				<ListItem
+					$isActive={code === currentCurrencyCode}
+					key={key}
+					onClick={() => this.changeCurrency(code)}
+				>
 					<StyledSpan className='text-element'>
 						{currencyName} ({symbolString})
 					</StyledSpan>
+					<Conditional if={code === currentCurrencyCode}>
+						<TickSvg />
+					</Conditional>
 				</ListItem>
 			);
 		});
