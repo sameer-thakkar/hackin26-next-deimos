@@ -83,15 +83,13 @@ export const fetchBreakup =
 						),
 					);
 				}
-				if (err?.title === 'Coupon Error') {
-					dispatch(
-						setPromoCodeError({
-							err,
-							id,
-							variantId: selectedVariantId,
-						}),
-					);
-				}
+				dispatch(
+					setPromoCodeError({
+						id,
+						variantId: selectedVariantId,
+						err: err?.title === 'Coupon Error' ? err : null,
+					}),
+				);
 				log(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
@@ -130,6 +128,13 @@ export const fetchSeatmapBreakup =
 				);
 			})
 			.catch(err => {
+				dispatch(
+					setPromoCodeError({
+						id,
+						variantId: selectedVariantId,
+						err: null,
+					}),
+				);
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				log(err);
 				dispatch(decrementAPICount());

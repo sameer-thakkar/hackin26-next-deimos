@@ -8,7 +8,6 @@ import {
 } from 'Constants/constants';
 import {
 	getBookingId,
-	getCustomerCount,
 	getTourSelectionState,
 	getUserFieldIndex,
 	getUserFieldsArray,
@@ -697,6 +696,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				[id]: booking,
 			};
 		}
+
 		case ActionTypes.SET_PROMO_CODE: {
 			const { id, promoCode } = action;
 			let booking = state?.[id];
