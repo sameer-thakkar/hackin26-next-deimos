@@ -1155,6 +1155,10 @@ export const EN = {
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
 		NOTHING_FOUND: 'Nothing Found for {0}',
+		NO_RESULT_FOUND: 'No Result Found',
+		NO_RESULT_SUBTEXT:
+			'We could not find any experiences matching your search.',
+		GO_HOME: 'Go Home',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

@@ -1196,6 +1196,10 @@ export const ES = {
 		WORLD_EXPERIENCES: 'Experiencias alrededor del mundo',
 		SHOWING_RESULTS: 'Resultados para',
 		NOTHING_FOUND: 'No se encontró nada para {0}',
+		NO_RESULT_FOUND: 'No se ha encontrado ningún resultado',
+		NO_RESULT_SUBTEXT:
+			'No hemos podido encontrar ninguna experiencia que coincida con tu búsqueda.',
+		GO_HOME: 'Volver a la página de inicio',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

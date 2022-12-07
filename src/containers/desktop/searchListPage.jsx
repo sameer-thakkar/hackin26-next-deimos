@@ -1,13 +1,12 @@
+/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import SearchCardGrid from 'Components/desktop/searchCardGrid';
-import SearchCategoryCardList from 'Components/desktop/searchCategoryCardList';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import DangerousHTML from 'Components/common/dangerousHTML';
-import PageLoader from 'Components/common/pageLoader';
-import { strings } from 'Constants/strings';
+import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Utilities */
 import { getCityDisplayName } from 'Utils/cityUtils';
 import {
 	filterSearchResults,
@@ -20,29 +19,57 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { NotfoundSvg } from 'Assets/svg/alert';
+
+/* Components/Containers */
+import SearchCardGrid from 'Components/desktop/searchCardGrid';
+import SearchCategoryCardList from 'Components/desktop/searchCategoryCardList';
+import WishlistModal from 'Components/desktop/wishlistModal';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import PageLoader from 'Components/common/pageLoader';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
-import fonts from 'Static/typography/fonts';
+import { NoResultsSvg } from 'Assets/svg/alert';
+
+/* Constants */
+import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchedQueryHeading = styled.div`
-	display: flex;
-	flex-direction: row;
 	width: 120em;
 	margin: 2.4em auto 0 auto;
-
 	h2 {
-		font-size: 2.4em;
-		font-family: ${fonts.HALYARD.DISPLAY};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		color: ${colors.GREY['88']};
-		line-height: 1.3333333333em;
-
-		&.bold-text {
-			color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)}
+		color: ${colors.GREY_DS.G2};
+		span.bold-text {
+			font-size: inherit;
+			font-weight: 500;
 		}
 	}
+`;
+
+const GoHomeButton = styled.button`
+	padding: 1.2rem 8rem;
+	width: 30rem;
+	background: ${colors.PURPS};
+	border-radius: 8px;
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	transition: box-shadow 0.3s ease-in-out 0s;
+	&:hover {
+		box-shadow: rgb(128 0 255 / 30%) 0px 8px 15px;
+	}
+`;
+
+const SearchListContainer = styled.div`
+	width: 80em;
+	margin: 2em auto 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	margin-top: 6.4rem;
+	gap: 2.4rem;
 `;
 
 class SearchListPageElements extends React.Component {
@@ -110,10 +137,6 @@ class SearchListPageElements extends React.Component {
 		}
 	}
 
-	getLocationSvg() {
-		return <NotfoundSvg />;
-	}
-
 	getProductAndCollectionSection = (searchResults, isCityBasedSearch) => {
 		const {
 			params: { lang = 'en' },
@@ -143,9 +166,14 @@ class SearchListPageElements extends React.Component {
 		}</span>`;
 		const productsSearchResultHeading = `<span>${
 			isCityBasedSearch
-				? `Experiences in <b>${cityDisplayName}</b>`
+				? strings.formatString(
+						strings.CP_TOP_CARD_DESC,
+						'',
+						`<b>${cityDisplayName}</b>`,
+				  )
 				: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
 		}</span>`;
+
 		return (
 			<div className='search-page-wrapper'>
 				{filteredCollectionHits.length > 0 ? (
@@ -215,17 +243,39 @@ class SearchListPageElements extends React.Component {
 		return (
 			<div className='no-results-found'>
 				<div className='products-search-results'>
-					<div className='search-count-display'>
-						<span>
-							{strings.formatString(
-								strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
-								<b>{query}</b>,
-							)}
-						</span>
-					</div>
-					<div className='search-no-results'>
-						{this.getLocationSvg()}
-					</div>
+					<SearchListContainer>
+						<NoResultsSvg height={300} />
+						<div>
+							<h2
+								css={`
+									${getFontDetailsByLabel(
+										TYPE_LABELS.HEADING_LARGE,
+									)}
+									margin-bottom: 12px;
+								`}
+							>
+								{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+							</h2>
+							<p
+								css={`
+									${getFontDetailsByLabel(
+										TYPE_LABELS.PARAGRAPH_LARGE,
+									)}
+									font-size: 17px !important;
+									margin-bottom: 20px;
+								`}
+							>
+								{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
+							</p>
+							<Link prefetch={true} href={'/'} as={'/'}>
+								<a>
+									<GoHomeButton>
+										{strings.SEARCH_LIST_PAGE.GO_HOME}
+									</GoHomeButton>
+								</a>
+							</Link>
+						</div>
+					</SearchListContainer>
 				</div>
 			</div>
 		);
@@ -257,8 +307,10 @@ class SearchListPageElements extends React.Component {
 				<HelmetUtilities {...helmetFunctions} />
 				<Conditional if={query}>
 					<SearchedQueryHeading>
-						<LH2>{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}</LH2>
-						<LH2 className='bold-text'>&nbsp;{query}</LH2>
+						<LH2>
+							{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}{' '}
+							<span className='bold-text'>{query}</span>{' '}
+						</LH2>
 					</SearchedQueryHeading>
 				</Conditional>
 				{hasSearchResults(cityBasedSearchResults) && cityCode

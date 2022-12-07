@@ -75,7 +75,15 @@ export const showCategories = ({ host }) =>
 
 export const getDetailedCollectionData = (collectionIds, collectionsMap) => {
 	if (!collectionsMap) return;
-	return collectionIds.slice(0, 5).map(id => collectionsMap?.[String(id)]);
+	return collectionIds
+		.slice(0, 5)
+		.map(id => collectionsMap?.[String(id)])
+		.map(collection => {
+			collection.imageUrl =
+				collection.heroImageUrl || collection.cardImageUrl;
+			collection.searchType = 'collection';
+			return collection;
+		});
 };
 
 export const getProductListDetails = (

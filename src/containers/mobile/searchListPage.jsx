@@ -19,6 +19,48 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import UniversalSearch from 'Containers/mobile/universalSearch';
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import styled from 'styled-components';
+import { NoResultsSvg } from 'Assets/svg/alert';
+import Link from 'next/link';
+
+const GoHomeButton = styled.button`
+	padding: 12px 80px;
+	width: 100%;
+	background: ${colors.PURPS};
+	border-radius: 8px;
+	color: ${colors.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+`;
+
+const SearchListPageHeading = styled.h2`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+	color: ${colors.GREY_DS.G2};
+	padding: 2rem;
+`;
+
+const NotFoundContainer = styled.div`
+	margin: 0.4rem auto 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	text-align: center;
+	padding-bottom: 2rem;
+`;
+
+const NotFoundHeading = styled.h2`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	margin-bottom: 8px;
+`;
+
+const NotFoundText = styled.h2`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
+	margin-bottom: 24px;
+`;
 
 class SearchListPageElements extends React.Component {
 	static propTypes = {
@@ -97,22 +139,22 @@ class SearchListPageElements extends React.Component {
 		const filteredProductHits = filterSearchResults(productHits);
 		const totalUnavailableResults = getTotalUnavailableResults(productHits);
 		const cityDisplayName = citiesMap?.[cityCode]?.displayName;
-		const productsSearchResultHeading = `<span>${
-			isCityBasedSearch
-				? `Experiences in <b>${cityDisplayName}</b>`
-				: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
-		}</span>`;
 		return (
 			<div className='search-page-wrapper'>
 				{filteredProductHits.length > 0 ? (
 					<div className='products-search-results'>
-						<DangerousHTML
-							className={'search-count-display'}
-							html={`${productsSearchResultHeading.replace(
-								/\r\n/g,
-								'<br>',
-							)}`}
-						/>
+						<div className={'search-count-display'}>
+							<span>
+								{isCityBasedSearch
+									? strings.formatString(
+											strings.CP_TOP_CARD_DESC,
+											'',
+											<b>{cityDisplayName}</b>,
+									  )
+									: strings.SEARCH_LIST_PAGE
+											.WORLD_EXPERIENCES}
+							</span>
+						</div>
 						<SearchCardGrid
 							products={filteredProductHits}
 							showCityName={cityCode === ''}
@@ -154,14 +196,29 @@ class SearchListPageElements extends React.Component {
 		}
 		return (
 			<div className='no-results-found'>
+				<SearchListPageHeading>
+					{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS} <b>{query}</b>
+				</SearchListPageHeading>
 				<div className='products-search-results'>
 					<div className='search-count-display'>
-						<span>
-							{strings.formatString(
-								strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
-								<b>{query}</b>,
-							)}
-						</span>
+						<NotFoundContainer>
+							<NoResultsSvg width={300} />
+							<div>
+								<NotFoundHeading>
+									{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+								</NotFoundHeading>
+								<NotFoundText>
+									{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
+								</NotFoundText>
+								<Link prefetch={true} href={'/'} as={'/'}>
+									<a>
+										<GoHomeButton>
+											{strings.SEARCH_LIST_PAGE.GO_HOME}
+										</GoHomeButton>
+									</a>
+								</Link>
+							</div>
+						</NotFoundContainer>
 					</div>
 				</div>
 			</div>

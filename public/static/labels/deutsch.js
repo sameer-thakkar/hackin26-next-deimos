@@ -1160,6 +1160,10 @@ export const DE = {
 		WORLD_EXPERIENCES: 'Weltweite Erlebnisse',
 		SHOWING_RESULTS: 'Suchergebnisse für',
 		NOTHING_FOUND: 'Keine Ergebnisse für {0}',
+		NO_RESULT_FOUND: 'Keine Ergebnisse gefunden',
+		NO_RESULT_SUBTEXT:
+			'Wir konnten keine Erlebnisse zu Ihrer Suche finden.',
+		GO_HOME: 'Zurück zur Homepage',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

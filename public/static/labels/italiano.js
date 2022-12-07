@@ -1182,6 +1182,10 @@ export const IT = {
 		WORLD_EXPERIENCES: 'Esperienze in tutto il mondo',
 		SHOWING_RESULTS: 'Risultati per',
 		NOTHING_FOUND: 'Nessun risultato per {0}',
+		NO_RESULT_FOUND: 'Non è stato trovato nessun risultato',
+		NO_RESULT_SUBTEXT:
+			'Non abbiamo trovato nessuna esperienza che corrisponda alla tua ricerca.',
+		GO_HOME: 'Torna alla Home page',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

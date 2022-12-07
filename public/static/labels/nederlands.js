@@ -1145,6 +1145,10 @@ export const NL = {
 		WORLD_EXPERIENCES: 'Wereldwijde Ervaringen',
 		SHOWING_RESULTS: 'Toon resultaten voor',
 		NOTHING_FOUND: 'Geen resultaten gevonden voor {0}',
+		NO_RESULT_FOUND: 'Geen resulaten gevonden',
+		NO_RESULT_SUBTEXT:
+			'We konden geen ervaringen vinden die aan je zoekopdracht voldeden.',
+		GO_HOME: 'Terug naar de hoofdpagina',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

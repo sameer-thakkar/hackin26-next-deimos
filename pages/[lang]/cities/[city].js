@@ -77,10 +77,15 @@ const CityPage = props => {
 
 	React.useEffect(() => {
 		if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE && cityCode) {
+			const imageUrl =
+				props?.helmetFunctions?.openGraphImageParamters?.imageData
+					?.imageUrl;
+
 			saveEntitiesToLocalStorage({
 				key: RECENTLY_VIEWED_ENTITIES,
 				value: {
 					cityCode,
+					imageUrl,
 					searchType: 'city',
 				},
 			});

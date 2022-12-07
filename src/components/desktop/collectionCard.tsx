@@ -118,6 +118,7 @@ const CollectionCard = ({
 	currenciesMap,
 	collectionNamePrefix,
 	showPrice = true,
+	isSearch,
 }) => {
 	const {
 		displayName,
@@ -142,10 +143,14 @@ const CollectionCard = ({
 		const currencyObj = currenciesMap?.[currency];
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}
-	const subHeading =
+	let subHeading =
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
+			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
+			: cityDisplayName;
+	if (isSearch)
+		subHeading = collectionStartingPrice
 			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 
@@ -204,4 +209,24 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
+const mapSearchStateToProps = (state, ownProps) => {
+	const {
+		router: {
+			query: { lang = 'en' },
+		},
+	} = ownProps;
+
+	return {
+		citiesMap: getCitiesMap(state),
+		currentCityCode: getCurrentCityCode(state),
+		currenciesMap: getCurrenciesMap(state),
+		lang,
+	};
+};
+
 export default withRouter(connect(mapStateToProps)(CollectionCard));
+
+const SearchCollectionCard = withRouter(
+	connect(mapSearchStateToProps)(CollectionCard),
+);
+export { SearchCollectionCard };

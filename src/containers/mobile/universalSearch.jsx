@@ -9,13 +9,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
-import Image from 'Components/common/image';
 import Conditional from 'Components/common/conditional';
-import {
-	NoResultsSection,
-	ResultSectionHeading,
-	ResultsItem,
-} from 'Components/common/universalSearch';
+import { NoResultsSection } from 'Components/common/universalSearch';
 
 /* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
@@ -25,12 +20,7 @@ import { strings } from 'Constants/strings';
 import { SEARCH_ENTITY_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 
 /* Assets */
-import {
-	CloseSVGIcon,
-	CollectionsSvg,
-	LocationSvg,
-	SmallSearchIconSvg,
-} from 'Assets/svg/feedPage';
+import { CloseSVGIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 
 /* Utilities */
 import {
@@ -45,7 +35,6 @@ import {
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
-import { truncateToWord } from 'Utils/stringUtils';
 import {
 	getCityCountryName,
 	getDetailedCityData,
@@ -59,6 +48,7 @@ import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { debounce } from 'Utils/gen';
+import SearchResults from 'Components/common/searchResults';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
@@ -223,14 +213,6 @@ const SearchResultLinks = styled.a`
 		}
 	}
 `;
-
-const ImagePlaceholderBlock = styled.div`
-	width: 4.4em;
-	height: 4.4em;
-	background-color: ${colors.GREY.E2};
-	border-radius: 0.4em;
-`;
-
 class UniversalSearchElements extends Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -428,9 +410,9 @@ class UniversalSearchElements extends Component {
 			topCollectionsSearchCodeResults,
 		} = this.state;
 		const combinedResults = [
-			...topCitySearchCodeResults,
-			...topProductSearchCodeResults,
 			...topCollectionsSearchCodeResults,
+			...topProductSearchCodeResults,
+			...topCitySearchCodeResults,
 		];
 		combinedResults.forEach(results => {
 			const { cityCode, urlSlugs, neighbourhood, id, cityName } = results;
@@ -470,197 +452,10 @@ class UniversalSearchElements extends Component {
 		return combinedResults;
 	};
 
-	renderSearchResults = ({
-		title,
-		results,
-		numberOfResults,
-		isNearBy,
-		isSearchResults,
-		isRecentSearches,
-		isTopCollections,
-	}) => {
-		const { lang, citiesMap } = this.props;
-		const resultSectionClassName = classNames({
-			'nearby-cities-section': isNearBy,
-			'search-result-section': isSearchResults,
-			'top-collection-section': isTopCollections,
-		});
-		const resultsData = isSearchResults
-			? this.getCombinedResults()
-			: results;
-		return (
-			<ResultSection className={resultSectionClassName}>
-				<Conditional if={title}>
-					<ResultSectionHeading className='result-section-heading'>
-						{title}
-					</ResultSectionHeading>
-				</Conditional>
-				<ResultsItem data-qa-marker='results-item'>
-					{resultsData &&
-						resultsData.map((result, index) => {
-							if (index >= numberOfResults) return;
-							const {
-								cityCode,
-								displayName,
-								name,
-								pageAsPath,
-								countryAndCityDescription,
-								searchType,
-								country,
-								id,
-								urlSlugs,
-								imageUrl,
-								urlSlug,
-							} = result;
-							let countryName;
-							let recentSearchDisplayName;
-							let recentSearchCountryName;
-							let recentSearchCityAndCountryName;
-							let recentSearchCityAs;
-							if (
-								isRecentSearches &&
-								citiesMap &&
-								Object.keys(citiesMap).length > 0
-							) {
-								recentSearchDisplayName =
-									citiesMap?.[cityCode]?.displayName;
-								recentSearchCountryName =
-									citiesMap?.[cityCode]?.country?.displayName;
-								recentSearchCityAs =
-									citiesMap?.[cityCode]?.urlSlugs?.[
-										lang ? lang.toUpperCase() : 'EN'
-									];
-								if (searchType === 'city') {
-									recentSearchCityAndCountryName =
-										recentSearchCountryName;
-								} else {
-									recentSearchCityAndCountryName = `${recentSearchDisplayName}, ${recentSearchCountryName}`;
-								}
-							}
-							if (!countryAndCityDescription && country) {
-								const { displayName } = country;
-								countryName = displayName;
-							}
-							let searchTypeIcon;
-							let pageLinkHref;
-							let pageLinkAs;
-							switch (searchType) {
-								case 'city':
-									searchTypeIcon = <LocationSvg />;
-									pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
-										displayName || recentSearchDisplayName,
-									)}&lang=${lang ? lang : 'en'}`;
-									pageLinkAs = isRecentSearches
-										? recentSearchCityAs
-										: urlSlugs &&
-										  urlSlugs[
-												lang ? lang.toUpperCase() : 'EN'
-										  ];
-									break;
-								case 'collections':
-									searchTypeIcon = <CollectionsSvg />;
-									pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
-										lang ? lang : 'en'
-									}`;
-									pageLinkAs = isRecentSearches
-										? pageAsPath
-										: urlSlug;
-									break;
-								case 'product':
-									searchTypeIcon = imageUrl ? (
-										<Image
-											className='city-image'
-											src={imageUrl}
-											width={44}
-											height={44}
-											alt={displayName || name}
-											priority
-										/>
-									) : (
-										<ImagePlaceholderBlock />
-									);
-									pageLinkHref = `/[lang]/tour/[id]?id=${id}&lang=${
-										lang ? lang : 'en'
-									}`;
-									pageLinkAs = isRecentSearches
-										? pageAsPath
-										: urlSlug;
-									break;
-								default:
-									searchTypeIcon = <LocationSvg />;
-									break;
-							}
-							if (isNearBy) {
-								pageLinkAs = citiesMap?.[cityCode]?.urlSlugs
-									?.lang
-									? lang.toUpperCase()
-									: 'EN';
-								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
-									displayName || recentSearchDisplayName,
-								)}&lang=${lang ? lang : 'EN'}`;
-							}
-							if (isTopCollections) {
-								searchTypeIcon = <CollectionsSvg />;
-								pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
-									lang ? lang : 'EN'
-								}`;
-								pageLinkAs =
-									urlSlugs && urlSlugs?.lang
-										? lang.toUpperCase()
-										: 'EN';
-							}
-							return (
-								<Link
-									as={pageLinkAs}
-									href={pageLinkHref}
-									passHref
-									key={`${searchType}_${
-										displayName || name
-									}_${id || cityCode}`}
-								>
-									<SearchResultLinks
-										className='city-link'
-										key={`${searchType}_${
-											displayName || name
-										}_${id || cityCode}`}
-										onClick={() =>
-											this.handleResultsClick(searchType)
-										}
-									>
-										<div className={'icon-container'}>
-											{searchTypeIcon}
-										</div>
-										<div className='city-description'>
-											<h2 className='city-name'>
-												{`${truncateToWord(
-													displayName ||
-														name ||
-														recentSearchDisplayName,
-													70,
-												)}`}
-											</h2>
-											<h2 className='country-name'>
-												{countryAndCityDescription ||
-													countryName ||
-													recentSearchCityAndCountryName}
-											</h2>
-										</div>
-									</SearchResultLinks>
-								</Link>
-							);
-						})}
-				</ResultsItem>
-			</ResultSection>
-		);
-	};
-
 	render() {
 		const {
 			universalInputValue,
 			isUniversalSearchInputFocused,
-			isFetchingCityResults,
-			isFetchingCollectionsResults,
-			isFetchingExperiencesResults,
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
@@ -695,10 +490,7 @@ class UniversalSearchElements extends Component {
 			(topCollectionsSearchCodeResults &&
 				topCollectionsSearchCodeResults.length > 0)
 		);
-		const isFetchingResults =
-			isFetchingCityResults &&
-			isFetchingCollectionsResults &&
-			isFetchingExperiencesResults;
+
 		const searchInputContainerClass = classNames({
 			'focused-input': isUniversalSearchInputFocused,
 		});
@@ -746,47 +538,52 @@ class UniversalSearchElements extends Component {
 				>
 					<SearchResultsWrapper>
 						<Conditional if={showCloseByCities}>
-							{this.renderSearchResults({
-								title: strings.CITY_SEARCH_PAGE.CLOSE_CITIES,
-								results: getDetailedCityData(
+							<SearchResults
+								title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
+								results={getDetailedCityData(
 									closeByCityCodes,
 									citiesMap,
-								),
-								numberOfResults: 3,
-								isNearBy: true,
-							})}
+								)}
+								numberOfResults={3}
+								isNearBy={true}
+								handleResultsClick={this.handleResultsClick}
+							/>
 						</Conditional>
 						<Conditional if={showCloseByCities}>
-							{this.renderSearchResults({
-								title: strings.TOP_COLLECTIONS,
-								results: getDetailedCollectionData(
+							<SearchResults
+								title={strings.TOP_COLLECTIONS}
+								results={getDetailedCollectionData(
 									collectionIds,
 									collectionsMap,
-								),
-								numberOfResults: 5,
-								isNearBy: true,
-								isRecentSearches: true,
-								isTopCollections: true,
-							})}
+								)}
+								numberOfResults={5}
+								isRecentSearches={true}
+								isNearBy={true}
+								isTopCollections={true}
+								handleResultsClick={this.handleResultsClick}
+							/>
 						</Conditional>
 						<Conditional if={showRecentSearches}>
-							{this.renderSearchResults({
-								title: strings.CITY_SEARCH_PAGE.RECENT_SEARCHES,
-								results: recentCitySearches,
-								numberOfResults: 5,
-								isRecentSearches: true,
-							})}
+							<SearchResults
+								title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
+								results={recentCitySearches}
+								numberOfResults={5}
+								isRecentSearches={true}
+								handleResultsClick={this.handleResultsClick}
+							/>
 						</Conditional>
 					</SearchResultsWrapper>
 				</Conditional>
 				<Conditional if={universalInputValue}>
 					<SearchResultsWrapper>
-						{this.renderSearchResults({
-							tittle: null,
-							numberOfResults: 5,
-							isNearBy: false,
-							isSearchResults: true,
-						})}
+						<SearchResults
+							title={null}
+							results={this.getCombinedResults()}
+							numberOfResults={5}
+							isNearBy={false}
+							isSearchResults={true}
+							handleResultsClick={this.handleResultsClick}
+						/>
 					</SearchResultsWrapper>
 				</Conditional>
 				<Conditional if={universalInputValue}>

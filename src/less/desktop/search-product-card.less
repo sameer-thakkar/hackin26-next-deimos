@@ -5,8 +5,8 @@
 @product-card-image-height: 21.25em;
 
 .search-page-wrapper {
-	padding-bottom: 10em;
-	padding-top: 2em;
+	// padding-bottom: 10rem;
+	padding-top: 2rem;
 
 	.scroll-container-wrapper {
 		display: block;
@@ -23,16 +23,14 @@
 		width: 120em;
 		margin: 0 auto;
 
+		font-family: @font-family;
 		span {
-			font-size: 2em;
-
-			b {
-				color: @blue;
-			}
+			font-weight: @normal-font-weight;
+			font-size: @font-size-h1;
 		}
 	}
 
-	.collection-wrapper-search{
+	.collection-wrapper-search {
 		width: 100%;
 		margin: auto;
 		max-width: 120em;
@@ -86,18 +84,6 @@
 					}
 				}
 			}
-		}
-	}
-
-	.search-no-results {
-		text-align: center;
-		width: 120em;
-		margin: 2em auto 0;
-		svg {
-			height: 18em;
-		}
-		p {
-			margin: 1em 0 0;
 		}
 	}
 

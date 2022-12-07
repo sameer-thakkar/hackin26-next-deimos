@@ -105,6 +105,8 @@ const CollectionsPage = props => {
 				displayName,
 				urlSlugs,
 				collectionSectionProductMap,
+				cardImageUrl,
+				heroImageUrl,
 			} = collectionInfo;
 			const recentlyViewedCollectionObj = {
 				id,
@@ -112,6 +114,7 @@ const CollectionsPage = props => {
 				displayName,
 				cityCode,
 				searchType: 'collections',
+				imageUrl: heroImageUrl || cardImageUrl,
 			};
 			if (
 				recentlyViewedCollectionObj &&
