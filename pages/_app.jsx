@@ -644,6 +644,7 @@ class AppElements extends App {
 		);
 
 		const isLiveChatEnabled =
+			!isBookingFlowPage({ currentPage, location }) &&
 			!isPostCovid19Page &&
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
