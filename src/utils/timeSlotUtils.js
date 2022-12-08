@@ -37,6 +37,7 @@ export const isSoldOut = timeSlot => {
  * @returns {string} formatted price for the time slot
  */
 export const formatTimeSlotPrice = timeSlot => {
+	if (!timeSlot) return '';
 	const {
 		priceTag: { price, currency },
 	} = timeSlot;
@@ -48,6 +49,7 @@ export const formatTimeSlotPrice = timeSlot => {
  * @returns {string} formatted original price for the time slot
  */
 export const formatOriginalPrice = timeSlot => {
+	if (!timeSlot) return '';
 	const {
 		priceTag: { originalPrice, currency },
 	} = timeSlot;
@@ -59,6 +61,7 @@ export const formatOriginalPrice = timeSlot => {
  * @returns {boolean} true if `TimeSlot` has discount, false o.w
  */
 export const hasDiscount = timeSlot => {
+	if (!timeSlot) return false;
 	const {
 		priceTag: { discountInPercent },
 	} = timeSlot;
@@ -70,6 +73,7 @@ export const hasDiscount = timeSlot => {
  * @returns {string} 'save x%' if `TimeSlot` has discount, empty string o.w
  */
 export const getDiscountText = timeSlot => {
+	if (!timeSlot) return '';
 	const {
 		priceTag: { discountInPercent },
 	} = timeSlot;
