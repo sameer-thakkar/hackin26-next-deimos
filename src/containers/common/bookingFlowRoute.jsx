@@ -175,6 +175,23 @@ const BookingFlowRouteScreen = ({
 	const isBroadway = isReservationFlow(product);
 	const isWhitelabelHost = isWhitelabel({ host });
 
+	let stageAsPerQuery, subStageAsPerQuery;
+
+	if (calculatedLocationFromQuery) {
+		stageAsPerQuery =
+			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
+				lang ? 4 : 3
+			] || '';
+		subStageAsPerQuery =
+			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
+				lang ? 5 : 4
+			] || '';
+
+		finalStage = `${stageAsPerQuery}${
+			subStageAsPerQuery ? subStageAsPerQuery : ''
+		}`;
+	}
+
 	const isPaxOnSelectPage =
 		isWhitelabelHost &&
 		flowType === NORMAL_BOOKING_FLOW &&
@@ -231,23 +248,6 @@ const BookingFlowRouteScreen = ({
 				return <SelectScreenMobile />;
 		}
 	};
-
-	let stageAsPerQuery, subStageAsPerQuery;
-
-	if (calculatedLocationFromQuery) {
-		stageAsPerQuery =
-			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
-				lang ? 4 : 3
-			] || '';
-		subStageAsPerQuery =
-			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
-				lang ? 5 : 4
-			] || '';
-
-		finalStage = `${stageAsPerQuery}${
-			subStageAsPerQuery ? subStageAsPerQuery : ''
-		}`;
-	}
 
 	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
 		return <PageLoader />;
