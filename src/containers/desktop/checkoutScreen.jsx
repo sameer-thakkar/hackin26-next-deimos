@@ -943,14 +943,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderBookButton = () => {
 		const { lang } = this.props;
-		const { selectionMap } = this.getProcessedData();
+		const { selectionMap, profileType, groupSize } =
+			this.getProcessedData();
 
-		let selectedPaxCount;
+		let deactivated = false;
 		if (!this.isCombo) {
-			selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+			const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
 				(people, total) => total + people,
 				0,
 			);
+			if (profileType === PROFILE_TYPE.PER_PERSON)
+				deactivated = selectedPaxCount < this.getMinNumberOfTickets();
+			else if (profileType === PROFILE_TYPE.PER_GROUP)
+				deactivated = groupSize <= 0;
 		}
 		return (
 			<Container tailwind='w-full mt-6 mb-10'>
@@ -968,12 +973,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						showLock
 						paymentMethod={this.state.paymentMethod}
 						flowType={this.flowType}
-						deactivated={
-							this.isCombo
-								? false
-								: selectedPaxCount <
-								  this.getMinNumberOfTickets()
-						}
+						deactivated={deactivated}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>
