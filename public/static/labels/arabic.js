@@ -35,7 +35,6 @@ export const AR = {
 	CP_OUR_RECOMMENDATION: 'اقتراحاتنا',
 	CP_PRICE_LOW_HIGH: 'السعر (من الأدنى الى الأعلى)',
 	CP_PRICE_HIGH_LOW: 'السعر (من الأعلى الى الأدنى)',
-	CP_TOP_CARD_DESC: '{0} تجارب في {1}',
 	WHAT_CUSTOMERS_LOVE: 'ما يحبه العملاء {0} في {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -93,7 +92,6 @@ export const AR = {
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0} التقييمات',
 		CASHBACK: '{0} استرداد النقود',
 		SAVE: 'توفير {0}٪',
 	},
@@ -436,7 +434,6 @@ export const AR = {
 		DISCOUNT: 'خصم',
 		WALLET: 'رصيد المحفظة',
 		FEES: 'رسوم',
-		GET: 'احصل على',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'اختر عدد التذاكر',
 	CP_ANY_AGE: 'أي عمر',
@@ -449,7 +446,6 @@ export const AR = {
 		'إذا كنت تقوم بالحجز لشخص آخر ، فيرجى ذكر التفاصيل الخاصة بهم',
 	CP_CONFIRM_BOOKING: 'تأكيد الحجز',
 	CP_CTA: 'إلى الخطوة الأخيرة',
-	CP_TOTAL_IN_CURRENCY: 'الإجمالي (في {0})',
 	CP_YOU_PAY: 'ستدفع {0}',
 
 	// bookingSummaryCard.jsx
@@ -465,7 +461,6 @@ export const AR = {
 			'السعر الموضح هنا بعملة {0} وفقًا لمعدل التحويل الحالي. سيتم تحميل بطاقتك بعملة {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'إجمالي المبالغ المستحقة الدفع',
-	CP_TOTAL_PAYABLE_CURRENCY: 'إجمالي المبالغ المستحقة الدفع (بعملة {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Encryption',
@@ -563,26 +558,6 @@ export const AR = {
 		description:
 			'يبدو أن هذه التجربة مطلوبة بشدة. هل يمكنك محاولة حجز هذا مرة أخرى؟',
 		ctxtext: 'احجز مرة اخرى',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'ادفع بأمان مع',
-	CPPD_CARD_DETAILS: 'أدخل تفاصيل البطاقة',
-	CPPD_CARD_HOLDER_NAME: 'الاسم على البطاقة',
-	CPPD_CARD_EXPIRY_MONTH: 'شهر انتهاء الصلاحية',
-	CPPD_CARD_EXPIRY_YEAR: 'سنة انتهاء الصلاحية',
-	CPPD_PAYMENT_FAILURE: 'عذرًا ، لم تتم عملية الدفع!',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'يرجى التحقق مرة أخرى من رقم بطاقتك ، وتاريخ انتهاء الصلاحية ، و CVV والاسم الموجود على البطاقة ، وحاول مرة أخرى. يمكنك أيضًا تجربة بطاقة أخرى. ',
-	CPPD_CHAT_NOW: 'دردش معنا الان',
-
-	CPPD_CARD_ENCRYPTION:
-		'يتم تشفير تفاصيل بطاقتك باستخدام تشفير 2048 بت SSL قبل إرسالها إلى مزود خدمة الدفع الآمن الخاص بنا',
-	CPPD_AGREEMENT: {
-		line1: 'أوافق على',
-		line2: 'شروط عامة',
-		line3: 'سياسة الخصوصية',
-		line4: 'من خلال إجراء هذا الحجز',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -907,7 +882,7 @@ export const AR = {
 	CMN_NEW: 'جديد',
 	CMN_LOADING: 'تحميل ... ',
 	CMN_UNAVAILABLE: 'غير متاح',
-	CMN_FROM: 'من',
+	FROM: 'من',
 	CMN_SAVE_UPTO_PERCENT: '%وفر حتى {0}',
 	CMN_MORE: 'أكثر',
 	CMN_NOW: 'الان',
@@ -1213,8 +1188,6 @@ export const AR = {
 		CANCELLATION_BEFORE_X_HOURS:
 			'إمكانية الإلغاء مجانًا حتى {0} ساعة قبل بدء تجربتك',
 		CANCELLATION_ANYTIME: 'يمكنك الإلغاء مجانًا في أي وقت قبل بدء تجربتك',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'يمكنك الإلغاء مجانًا حتى {0} في {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'مرحبا بك',
@@ -1249,38 +1222,6 @@ export const AR = {
 		TITLE: "'هل تشعر بالملل من داخل المنزل؟ ليس بعد الآن'",
 		DESC: 'لقد وجدنا طريقة للخروج من المنزل ورؤية العالم من على الأريكة',
 		CTA: 'خذني إلى هناك',
-	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: 'لمن تمنح هذا؟',
-			SUB_TEXT: 'هدية لي',
-			EMAIL_PLACEHOLDER: 'سنرسل الإيصال على هذا البريد الإلكتروني',
-			GIFT_EMAIL_PLACEHOLDER: 'سنرسل رصيد إلى هذا البريد الإلكتروني',
-			GIFT_MESSAGE: 'أرسل رسالة مع هديتك',
-		},
-		BANNER_CONTENT: 'بعض نماذج هدايا الرصيد',
-		HEADER_CONTENT: 'Headoutبطاقة هدايا',
-		CONFIRMATION_PAGE: {
-			HEADING: 'شكرًا لك على إهداء رصيد Headout',
-			SUB_HEADING:
-				'لقد أرسلنا هديتك إلى {0}. اطلب من صديقك التحقق من بريده الإلكتروني.',
-			BONUS_AMOUNT: 'تم استلام المكافأة.',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'إلغاء مجاني',
-			VALIDITY: 'صالح للأبد',
-		},
-		GIFT_CREDIT_TERMS: 'Headout سياسة الائتمان,',
-	},
-	SELF_CREDIT_SECTION: {
-		HEADER_CONTENT: 'Headout رصيد',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Headout شكرا لشراء رصيد',
-			SUB_HEADING:
-				'لقد أضفنا الرصيد إلى محفظتك. لاستخدام هذا الرصيد في الحجز التالي أو للتحقق من رصيدك، استخدم نفس البريد الإلكتروني لتسجيل الدخول',
-			CTA_TEXT: 'أرسل الرابط قم بتسجيل الدخول لعرض الرصيد',
-		},
-		SELF_CREDIT_TERMS: 'Headout  سياسة الائتمان,',
 	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {
@@ -1581,7 +1522,6 @@ export const AR = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'أهم الأشياء للقيام بها في جميع أنحاء العالم',
 		CITY: 'أهم الأشياء التي يمكنك فعلها في {0}',
-		FROM: 'من',
 		ALL: 'كل المعالم السياحية في {0}',
 	},
 	THINGS_TO_DO: {

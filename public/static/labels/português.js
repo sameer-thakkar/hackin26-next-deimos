@@ -38,7 +38,6 @@ export const PT = {
 	CP_OUR_RECOMMENDATION: 'Nossas Recomendações',
 	CP_PRICE_LOW_HIGH: 'Preço (mais barato ao mais caro)',
 	CP_PRICE_HIGH_LOW: 'Preço (mais caro ao mais barato)',
-	CP_TOP_CARD_DESC: '{0} Experiências em {1}',
 	WHAT_CUSTOMERS_LOVE: 'O que os participantes amaram sobre {0} em {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -96,7 +95,6 @@ export const PT = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		CASHBACK: '{0} em Cashback',
-		PREVIEW_COUNT: '{0} Avaliações',
 		SAVE: 'Economize {0}%',
 	},
 
@@ -406,15 +404,15 @@ export const PT = {
 		},
 		PRIMARY_STUDENT: {
 			singular: 'Primary Student',
-			plural: 'Primary Students'
+			plural: 'Primary Students',
 		},
 		SECONDARY_STUDENT: {
 			singular: 'Secondary Student',
-			plural: 'Secondary Students'
+			plural: 'Secondary Students',
 		},
 		EURAIL_PASS_HOLDER: {
 			singular: 'Eurail Pass Holder',
-			plural: 'Eurail Pass Holders'
+			plural: 'Eurail Pass Holders',
 		},
 		MALAYSIAN_ADULT: {
 			singular: 'Malaysian Adult',
@@ -445,7 +443,6 @@ export const PT = {
 		DISCOUNT: 'Desconto',
 		WALLET: 'Créditos na Carteira',
 		FEES: 'Taxas',
-		GET: 'Receba {0} em Cashback',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
@@ -462,7 +459,6 @@ export const PT = {
 		'Se estiver comprando para outra pessoa, insira os dados dela',
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MINHA RESERVA',
 	CP_CTA: 'ÚLTIMO PASSO DA RESERVA',
-	CP_TOTAL_IN_CURRENCY: 'Total (em {0})',
 	CP_YOU_PAY: 'Você pagará {0}',
 
 	// bookingSummaryCard.jsx
@@ -478,7 +474,6 @@ export const PT = {
 			'O preço indicado está em {0} de acordo com a taxa de conversão atual. Seu cartão será cobrado em {1}',
 	},
 	CP_TOTAL_PAYABLE: 'Total a pagar',
-	CP_TOTAL_PAYABLE_CURRENCY: 'Total a pagar (em {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: 'Criptografia 256-bit',
@@ -582,26 +577,6 @@ export const PT = {
 		description:
 			'Parece que há muita procura por esta experiência. Poderia tentar novamente?',
 		ctxtext: 'RESERVAR NOVAMENTE',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Pague de forma segura com',
-	CPPD_CARD_DETAILS: 'Insira detalhes do cartão',
-	CPPD_CARD_HOLDER_NAME: 'Nome como consta no cartão',
-	CPPD_CARD_EXPIRY_MONTH: 'Mês de vencimento',
-	CPPD_CARD_EXPIRY_YEAR: 'Ano de vencimento',
-	CPPD_PAYMENT_FAILURE: 'Lamentamos, mas seu pagamento não foi confirmado.',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'Verifique as informações em seu cartão: número, vencimento, CVV e nome. Depois, tente novamente. Você também pode tentar com outro cartão.',
-	CPPD_CHAT_NOW: 'FALAR VIA CHAT AGORA',
-
-	CPPD_CARD_ENCRYPTION:
-		'As informações do seu cartão serão criptografadas com o método 2048-bit SSL antes de serem transmitidas ao nosso operador de pagamentos seguros',
-	CPPD_AGREEMENT: {
-		line1: 'Concordo com os',
-		line2: 'termos gerais',
-		line3: 'da política de privacidade',
-		line4: 'ao realizar esta reserva',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -936,7 +911,7 @@ export const PT = {
 	CMN_NEW: 'Novo',
 	CMN_LOADING: 'Carregando ... ',
 	CMN_UNAVAILABLE: 'Indisponível',
-	CMN_FROM: 'a partir de',
+	FROM: 'a partir de',
 	CMN_SAVE_UPTO_PERCENT: 'Economize até {0}%',
 	CMN_MORE: 'Mais',
 	CMN_NOW: 'Agora',
@@ -1251,8 +1226,6 @@ export const PT = {
 			'Cancelamento gratuito até {0} horas antes do início da sua experiência',
 		CANCELLATION_ANYTIME:
 			'Cancelamento gratuito a qualquer momento antes do início da sua experiência',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'Cancele gratuitamente até as {0} do dia {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Bem-vindo(a)',
@@ -1530,39 +1503,6 @@ export const PT = {
 		BASE_CURRENCY: 'Valor',
 		VALIDITY: 'Seus créditos possuem validade ilimitada',
 	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: 'Quem você está presenteando?',
-			SUB_TEXT: 'Presente para mim',
-			EMAIL_PLACEHOLDER: 'Enviaremos o recibo para este e-mail.',
-			GIFT_EMAIL_PLACEHOLDER: 'Enviaremos os créditos para este e-mail.',
-			GIFT_MESSAGE: 'Envie uma mensagem junto com seu presente.',
-		},
-		BANNER_CONTENT: 'Some copy gift credits',
-		HEADER_CONTENT: 'Cartão de presente Headout',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Agradecemos por dar de presente créditos Headout',
-			SUB_HEADING:
-				'Enviamos seu presente para {0}. Peça a ele/ela que verifique seu e-mail.',
-			BONUS_AMOUNT: 'Bônus recebido.',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'Cancelamento gratuito',
-			VALIDITY: 'Validade ilimitada',
-		},
-		GIFT_CREDIT_TERMS: 'Política de créditos Headout,',
-	},
-	SELF_CREDIT_SECTION: {
-		BANNER_CONTENT: 'Some copy self credits',
-		HEADER_CONTENT: 'Créditos Headout',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Agradecemos pela compra de créditos Headout',
-			SUB_HEADING:
-				'Adicionamos os créditos a sua carteira Headout. Para usar estes créditos em sua próxima reserva Headout ou para verificar seu saldo, use o mesmo e-mail para fazer o login.',
-			CTA_TEXT: 'Fazer login para ver créditos',
-		},
-		SELF_CREDIT_TERMS: 'Política de créditos Headout,',
-	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Pagamento confirmado',
@@ -1741,7 +1681,6 @@ export const PT = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Melhores coisas para fazer no mundo',
 		CITY: 'Melhores coisas para fazer em {0}',
-		FROM: 'A partir de',
 		ALL: 'Todas as atrações em {0}',
 	},
 	THINGS_TO_DO: {

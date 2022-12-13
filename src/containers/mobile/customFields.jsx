@@ -25,7 +25,6 @@ import {
 import {
 	DROPDOWN_TYPES,
 	FIELD_NAME,
-	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
@@ -98,7 +97,6 @@ class CustomFields extends React.Component {
 	state = {
 		email: { value: null },
 		verifyEmail: { value: null },
-		showSameEmailValueError: false,
 	};
 
 	componentDidMount() {
@@ -232,11 +230,9 @@ class CustomFields extends React.Component {
 		countryCode,
 	}) => {
 		const {
-			booking: { id, userFields },
+			booking: { userFields },
 			user,
-			onSetUserDetails,
 		} = this.props;
-		const { showSameEmailValueError } = this.state;
 		let newUserFields = cloneDeep(userFields);
 		if (this.isPhoneField(customerIndex, index)) {
 			newUserFields[customerIndex][index].value = `+${value.replace(
@@ -248,31 +244,6 @@ class CustomFields extends React.Component {
 		} else {
 			newUserFields[customerIndex][index].value = value;
 			newUserFields[customerIndex][index].edited = true;
-		}
-		const emailUserFieldValue = userFields?.[0]?.[2]?.value;
-		const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
-		if (
-			emailUserFieldValue &&
-			emailUserFieldValue === gifteeEmailUserFieldValue &&
-			!showSameEmailValueError
-		) {
-			this.setState(
-				{
-					showSameEmailValueError: true,
-				},
-				() => {
-					onSetUserDetails(id, newUserFields);
-				},
-			);
-		} else {
-			this.setState(
-				{
-					showSameEmailValueError: false,
-				},
-				() => {
-					onSetUserDetails(id, newUserFields);
-				},
-			);
 		}
 
 		// Identify user
@@ -288,15 +259,11 @@ class CustomFields extends React.Component {
 			booking,
 			pricing: { tourIds },
 			user,
-			onSetTourUserDetails,
 		} = this.props;
-		const { id } = booking;
 		const userFieldsList = tourIds.map(
 			tourId => getTourSelectionState(booking, tourId)?.tourUserFields,
 		);
-		const { showSameEmailValueError } = this.state;
 		userFieldsList.forEach((userFields, i) => {
-			const tourId = tourIds?.[i];
 			let newUserFields = cloneDeep(userFields);
 			if (this.isPhoneField(customerIndex, index)) {
 				newUserFields[customerIndex][index].value = `+${value.replace(
@@ -309,31 +276,6 @@ class CustomFields extends React.Component {
 			} else {
 				newUserFields[customerIndex][index].value = value;
 				newUserFields[customerIndex][index].edited = true;
-			}
-			const emailUserFieldValue = userFields?.[0]?.[2]?.value;
-			const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
-			if (
-				emailUserFieldValue &&
-				emailUserFieldValue === gifteeEmailUserFieldValue &&
-				!showSameEmailValueError
-			) {
-				this.setState(
-					{
-						showSameEmailValueError: true,
-					},
-					() => {
-						onSetTourUserDetails(id, tourId, newUserFields);
-					},
-				);
-			} else {
-				this.setState(
-					{
-						showSameEmailValueError: false,
-					},
-					() => {
-						onSetTourUserDetails(id, tourId, newUserFields);
-					},
-				);
 			}
 		});
 
@@ -422,10 +364,6 @@ class CustomFields extends React.Component {
 				.toLowerCase()}-${customerIndex}`;
 		}
 
-		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
-			subText =
-				strings.GIFT_CREDIT_SECTION.USER_DETAILS.GIFT_EMAIL_PLACEHOLDER;
-		}
 		const validateFunction = getUserFieldValidationFunc({ name });
 		const uniqueIdForLabel = `${fieldID}_${customerIndex}`;
 
@@ -455,19 +393,6 @@ class CustomFields extends React.Component {
 					!isValid
 					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
-			}
-			const emailUserFieldValue = userFields?.[customerIndex]?.[2]?.value;
-			const gifteeEmailUserFieldValue =
-				userFields?.[customerIndex]?.[3]?.value;
-			const { showSameEmailValueError } = this.state;
-			if (
-				emailUserFieldValue &&
-				emailUserFieldValue === gifteeEmailUserFieldValue &&
-				!showSameEmailValueError
-			) {
-				this.setState({
-					showSameEmailValueError: true,
-				});
 			}
 			return inputValue &&
 				inputValue.length < 1 &&
@@ -761,7 +686,6 @@ class CustomFields extends React.Component {
 				this.verifyEmailError = strings.PMPCMN_VERIFY_EMAIL_ERROR;
 			}
 		}
-		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
 		return (
 			<React.Fragment key='email'>
 				<ContainerItem tailwind={`mb-3`} key={index}>
@@ -769,11 +693,7 @@ class CustomFields extends React.Component {
 						size='full'
 						title={displayNameLabel}
 						subtitle={subText}
-						error={
-							this.emailErrorMessage ||
-							(this.state.showSameEmailValueError &&
-								giftCardSameEmailError)
-						}
+						error={this.emailErrorMessage}
 					>
 						<Input
 							className={`email-field ${
@@ -822,7 +742,7 @@ class CustomFields extends React.Component {
 	};
 
 	getPrimaryCustomerFieldsForm = () => {
-		const { booking, isGiftCreditProduct } = this.props;
+		const { booking } = this.props;
 		let userFields;
 		if (this.isCombo) {
 			userFields = getCommonTourUserFields(booking);
@@ -918,12 +838,6 @@ class CustomFields extends React.Component {
 		const result = capitalizeFirstLetter(displayName);
 		if (displayName === FIELD_NAME.WEIGHT) {
 			return `${result} in kgs`;
-		}
-		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
-			return strings.CPCF_EMAIL.displayname;
-		}
-		if (displayName === GIFT_CARD_USER_FIELDS.NAME) {
-			return strings.PMPCMN_FULL_NAME;
 		}
 		return result;
 	};

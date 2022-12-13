@@ -17,12 +17,8 @@ const TourBasicPriceWrapper = ({
 	const pricingObject = isDiscountedFutures
 		? discountedFuturesListingPrice
 		: listingPrice;
-	const {
-		finalPrice,
-		originalPrice,
-		bestDiscount,
-		otherPricesExist,
-	} = pricingObject;
+	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
+		pricingObject;
 	return (
 		<div className='basic-price-wrapper'>
 			{otherPricesExist && (
@@ -32,7 +28,7 @@ const TourBasicPriceWrapper = ({
 							isDiscountedFuturesBanner ? 'banner-from-text' : ''
 						}`}
 					>
-						{strings.BBC_FROM}
+						{strings.FROM}
 					</LSpan>
 				</div>
 			)}

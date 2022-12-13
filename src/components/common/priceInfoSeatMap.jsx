@@ -14,7 +14,7 @@ const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 		<div className='from-price-wrapper-seatmap'>
 			{showFrom ? (
 				<div className='from-text-container'>
-					<LSpan className='text from-text'>{strings.CMN_FROM}</LSpan>
+					<LSpan className='text from-text'>{strings.FROM}</LSpan>
 				</div>
 			) : null}
 			<div className='left-right-section'>

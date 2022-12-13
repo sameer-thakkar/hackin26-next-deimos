@@ -30,7 +30,7 @@ const BookButtonCard = ({ product, cookies, showCashbackInfo }) => {
 					<div className='basic-price-wrapper'>
 						<Conditional if={otherPricesExist}>
 							<div className='from-text'>
-								<LSpan>{strings.CMN_FROM}</LSpan>
+								<LSpan>{strings.FROM}</LSpan>
 							</div>
 						</Conditional>
 						<div className='listing-price'>

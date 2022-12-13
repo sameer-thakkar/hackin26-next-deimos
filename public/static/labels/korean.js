@@ -32,7 +32,6 @@ export const KO = {
 	CP_OUR_RECOMMENDATION: '추천상품',
 	CP_PRICE_LOW_HIGH: '가격 (낮은가격순)',
 	CP_PRICE_HIGH_LOW: '가격 (높은가격순)',
-	CP_TOP_CARD_DESC: '{0} Experiences in {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE:
@@ -82,12 +81,6 @@ export const KO = {
 	BBC_LOGIN_INFO:
 		'{0} 캐시백 지급을 위해 헤드아웃 계정에 필수적으로 로그인해주세요.' +
 		'해당 캐시백은 헤드아웃에서 향후 상품 예약 시 사용 가능합니다.',
-
-	//productCard.jsx
-	//Newly Arrived
-	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0} 평점',
-	},
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: '가능여부 확인',
@@ -322,7 +315,6 @@ export const KO = {
 		DISCOUNT: '할인',
 		WALLET: '크레딧',
 		FEES: '비용',
-		GET: '구매하기',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: '티켓 수량을 선택하세요',
@@ -333,7 +325,6 @@ export const KO = {
 		'예약자가 이용객 본인이 아니라면 실제 이용객의 상세정보를 입력하세요',
 	CP_CONFIRM_BOOKING: '예약 확정하기',
 	CP_CTA: '마지막 단계',
-	CP_TOTAL_IN_CURRENCY: '총계 (in {0})',
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: '캐시백으로 {0} 이 지급됩니다',
@@ -438,26 +429,6 @@ export const KO = {
 		description:
 			'해당 상품은 현재 수요가 많아 예약이 완료되지 않았습니다. 다시 한 번 예약 절차를 진행하여 주세요.',
 		ctxtext: '다시 예약하기',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: '안전하게 결제하기',
-	CPPD_CARD_DETAILS: '카드 상세정보 입력',
-	CPPD_CARD_HOLDER_NAME: '카드 상 이름',
-	CPPD_CARD_EXPIRY_MONTH: '유효기간. 월',
-	CPPD_CARD_EXPIRY_YEAR: '유효기간. 연도',
-	CPPD_PAYMENT_FAILURE: '죄송합니다, 결제가 완료되지 않았습니다',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'카드 번호, 유효기간, CVV, 카드 소유주 이름을 재확인 후 다시 시도해주세요. 다른 카드를 사용하셔도 됩니다.',
-	CPPD_CHAT_NOW: '지금 채팅하기',
-
-	CPPD_CARD_ENCRYPTION:
-		'결제 카드 정보는 2048-bit SSL encryption로 암호화되어 결제 서비스 제공자에게 안전하게 전송됩니다',
-	CPPD_AGREEMENT: {
-		line1: '동의합니다',
-		line2: '일반 조항',
-		line3: '개인정보보호정책',
-		line4: '해당 예약을 진행함으로써',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -762,7 +733,7 @@ export const KO = {
 	CMN_NEWLY_ARRIVED: '새로운 상품',
 	CMN_LOADING: '로딩중 ... ',
 	CMN_UNAVAILABLE: '이용불가',
-	CMN_FROM: '부터',
+	FROM: '부터',
 	CMN_MORE: '더알아보기',
 	CMN_SAVE_UPTO_PERCENT: '최대{0}% 절약',
 	CMN_NOW: '지금',
@@ -1052,8 +1023,6 @@ export const KO = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
 		CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',
@@ -1086,39 +1055,6 @@ export const KO = {
 		TITLE: "Bored inside? Don't be.",
 		DESC: 'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
-	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: 'Who are you gifting this to?',
-			SUB_TEXT: 'Gift to me',
-			EMAIL_PLACEHOLDER: 'We’ll send the receipt on this email',
-			GIFT_EMAIL_PLACEHOLDER: 'We’ll send credits to this email',
-			GIFT_MESSAGE: 'Send a message along with your gift',
-		},
-		BANNER_CONTENT: 'Some copy gift credits',
-		HEADER_CONTENT: 'Headout Gift Card',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Thank you for gifting Headout credits',
-			SUB_HEADING:
-				'We’ve sent your gift to {0}. Ask your friend to check their email.',
-			BONUS_AMOUNT: 'Bonus Received.',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'Free Cancellation',
-			VALIDITY: 'Valid Forever',
-		},
-		GIFT_CREDIT_TERMS: 'Headout credits policy,',
-	},
-	SELF_CREDIT_SECTION: {
-		BANNER_CONTENT: 'Some copy self credits',
-		HEADER_CONTENT: 'Headout Credits',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Thank you for purchasing Headout credits',
-			SUB_HEADING:
-				'We’ve added the credits to your wallet. To use these credits for your next booking on Headout or to check your balance, use the same email to sign in.',
-			CTA_TEXT: 'Sign in to view Credits',
-		},
-		SELF_CREDIT_TERMS: 'Headout credits policy,',
 	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {

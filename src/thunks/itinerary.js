@@ -25,11 +25,7 @@ import {
 } from 'Actions/booking';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
-import {
-	FIELD_NAME,
-	GIFT_CARD_USER_FIELDS,
-	PAGE_TYPE,
-} from 'Constants/constants';
+import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
@@ -113,18 +109,11 @@ const hydrateNonComboApplicationState =
 		const phone = userDetails[0].find(
 			item => item.tourUserFieldType.name === FIELD_NAME.PHONE,
 		).value;
-		const gifteeEmailAddress =
-			userDetails[0].find(
-				item => item.name === GIFT_CARD_USER_FIELDS.EMAIL,
-			) &&
-			userDetails[0].find(
-				item => item.name === GIFT_CARD_USER_FIELDS.EMAIL,
-			).value;
 		const couponCode = coupon ? coupon.code : null;
 		write('appliedCouponCode', couponCode);
 		const { fromDate, toDate } = getDateWeekRange({ selectedDate: date });
 
-		const userFieldValues = { name, email, phone, gifteeEmailAddress };
+		const userFieldValues = { name, email, phone };
 		dispatch(decrementAPICount());
 		dispatch(resetBookingStore({ id }));
 		dispatch(setItineraryDetails({ id, itineraryDetails }));
@@ -314,19 +303,11 @@ const hydrateComboApplicationState =
 						item =>
 							item.tourUserFieldType.name === FIELD_NAME.PHONE,
 					).value;
-					const gifteeEmailAddress =
-						userDetails[0].find(
-							item => item.name === GIFT_CARD_USER_FIELDS.EMAIL,
-						) &&
-						userDetails[0].find(
-							item => item.name === GIFT_CARD_USER_FIELDS.EMAIL,
-						).value;
 
 					const userFieldValues = {
 						name,
 						email,
 						phone,
-						gifteeEmailAddress,
 					};
 
 					dispatch(

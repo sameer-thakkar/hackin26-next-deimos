@@ -147,11 +147,11 @@ const CollectionCard = ({
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
-			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
+			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 	if (isSearch)
 		subHeading = collectionStartingPrice
-			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
+			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 
 	return (

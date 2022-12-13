@@ -107,7 +107,7 @@ const SelectedVariantBar = ({ selectedVariantId, product, onClick }) => {
 				</Name>
 				<Price>
 					<Conditional if={otherPriceExist}>
-						<LSpan className='from-text'>{strings.CMN_FROM}</LSpan>
+						<LSpan className='from-text'>{strings.FROM}</LSpan>
 					</Conditional>
 					<span className='price-text'>{price}</span>
 				</Price>

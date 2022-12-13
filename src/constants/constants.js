@@ -562,33 +562,6 @@ export const ALERT_TYPE = {
 	PRICE_DROP_ALERT: 'PRICE_DROP_ALERT',
 };
 
-export const TIME_RANGES = [
-	{
-		id: 'MORNING',
-		name: 'Morning',
-		from: '07:00:00',
-		to: '12:00:00',
-	},
-	{
-		id: 'NOON',
-		name: 'Afternoon',
-		from: '12:00:00',
-		to: '16:00:00',
-	},
-	{
-		id: 'EVENING',
-		name: 'Evening',
-		from: '16:00:00',
-		to: '19:00:00',
-	},
-	{
-		id: 'NIGHT',
-		name: 'Night',
-		from: '19:00:00',
-		to: null,
-	},
-];
-
 export const SORT_TYPE = {
 	PRICE: 'PRICE',
 	POPULARITY: 'POPULARITY',
@@ -1219,11 +1192,6 @@ export const ANALYTICS_FLOW_TYPE = {
 	RESERVE: 'reserve',
 };
 
-export const GIFT_CARD_USER_FIELDS = {
-	EMAIL: 'Gift Recipient Email',
-	NAME: 'Gift Recipient Name',
-};
-
 export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
 	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 	VALIDITY: 'https://cdn-s3.headout.com/assets/gif/globe.gif',
@@ -1792,3 +1760,7 @@ export const LFC_SLICE_TYPES = {
 export const PAYPAL_FRAUD_PRONE_IDS = ['10209', '10338', '3394'];
 
 export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
+
+export const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = [
+	'book.london-theater-tickets.com',
+];

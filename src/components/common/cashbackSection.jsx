@@ -93,11 +93,8 @@ const CashbackSection = ({
 }) => {
 	const { bookingResponse } = booking;
 	const { currency } = product;
-	const {
-		pricePayableClientCurrencySymbol,
-		totalCashback,
-		bookedStatus,
-	} = bookingResponse;
+	const { pricePayableClientCurrencySymbol, totalCashback, bookedStatus } =
+		bookingResponse;
 	const breakup = getBreakupObject(booking);
 	const { localSymbol } = currency;
 	const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
@@ -132,13 +129,6 @@ const CashbackSection = ({
 				</CashbackConfirmWrapper>
 			);
 		}
-
-		return (
-			<CashbackMissed
-				cashback={cashback}
-				openLoginModal={openLoginModal}
-			/>
-		);
 	}
 
 	return null;

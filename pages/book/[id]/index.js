@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { strings } from 'Constants/strings';
 import cookie from 'nookies';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,8 +9,8 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
+	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	INSTANT_CHECKOUT_TOUR_IDS,
-	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -38,13 +38,12 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
-	getHost,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import {
+	getBaseUrl,
 	getCouponCodeFromUrl,
 	getCurrentUrl,
 	getDateFromUrl,
@@ -68,11 +67,11 @@ import {
 	getURLSlugForEntity,
 	hasComboVariants,
 	isMultiVariantComboProduct,
-	getFlowType as getProductFlowType,
 } from 'Utils/productUtils';
 import {
 	checkVariantIdValidity,
 	getBookingFlowRoutes,
+	getBookingFlowUrl,
 	getCorrectRouteToBookingFlow,
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTour,
@@ -94,7 +93,6 @@ import {
 	isComboVariantFromProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
@@ -325,6 +323,7 @@ BookingFlow.getInitialProps = async ctx => {
 		isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 			store.getState(),
 		);
+
 		if (!isDigitalExperienceCity) {
 			const isVariantFromUrlValid = checkVariantIdValidity(
 				product,
@@ -357,16 +356,31 @@ BookingFlow.getInitialProps = async ctx => {
 		await store.dispatch(fetchProduct({ id, lang, req }));
 	}
 
+	const indexedDomain = DOMAINS_WITH_INDEXED_BOOKING_FLOWS.find(domain =>
+		currentUrl.includes(domain),
+	);
+
+	const isNoIndex = !indexedDomain;
+
+	const experiencePageUrl = getURLSlugForEntity({
+		product: getProduct(store.getState(), id),
+		paramLang: lang,
+	});
+
+	const bookingFlowUrl = `https://${indexedDomain}${getBookingFlowUrl({
+		id,
+		lang,
+	})}/`;
+
+	const canonicalUrl = !isNoIndex ? bookingFlowUrl : experiencePageUrl;
+
 	const helmetFunctions = {
 		title: getProductPageTitle(getProduct(store.getState(), id)),
-		canonicalUrl: getURLSlugForEntity({
-			product: getProduct(store.getState(), id),
-			paramLang: lang,
-		}),
+		canonicalUrl,
 		metaDescription: getProductMetaDescription(
 			getProduct(store.getState(), id),
 		),
-		isNoIndex: true,
+		isNoIndex,
 		currentUrl,
 	};
 

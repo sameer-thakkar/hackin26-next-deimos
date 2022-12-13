@@ -38,7 +38,6 @@ export const ES = {
 	CP_OUR_RECOMMENDATION: 'Nuestras recomendaciones',
 	CP_PRICE_LOW_HIGH: 'Menor precio',
 	CP_PRICE_HIGH_LOW: 'Mayor precio',
-	CP_TOP_CARD_DESC: '{0} Experencias en {1}',
 	WHAT_CUSTOMERS_LOVE: 'Las mejores reseñas de {0} en {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -97,7 +96,6 @@ export const ES = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		CASHBACK: '{0} en Cashback',
-		PREVIEW_COUNT: '{0} Reseñas',
 		SAVE: 'Ahorra {0}%',
 	},
 
@@ -412,32 +410,32 @@ export const ES = {
 		},
 		PRIMARY_STUDENT: {
 			singular: 'Primary Student',
-			plural: 'Primary Students'
+			plural: 'Primary Students',
 		},
 		SECONDARY_STUDENT: {
 			singular: 'Secondary Student',
-			plural: 'Secondary Students'
+			plural: 'Secondary Students',
 		},
 		EURAIL_PASS_HOLDER: {
 			singular: 'Eurail Pass Holder',
-			plural: 'Eurail Pass Holders'
+			plural: 'Eurail Pass Holders',
 		},
 		MALAYSIAN_ADULT: {
-			singular: "Malaysian Adult",
-			plural: "Malaysian Adults"
+			singular: 'Malaysian Adult',
+			plural: 'Malaysian Adults',
 		},
 		NON_MALAYSIAN_ADULT: {
-			singular: "Non-Malaysian Adult",
-			plural: "Non-Malaysian Adults"
+			singular: 'Non-Malaysian Adult',
+			plural: 'Non-Malaysian Adults',
 		},
 		MALAYSIAN_CHILD: {
-			singular: "Malaysian Child",
-			plural: "Malaysian Children"
+			singular: 'Malaysian Child',
+			plural: 'Malaysian Children',
 		},
 		NON_MALAYSIAN_CHILD: {
-			singular: "Non-Malaysian Child",
-			plural: "Non-Malaysian Children"
-		}
+			singular: 'Non-Malaysian Child',
+			plural: 'Non-Malaysian Children',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Mayor a {0} años',
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
@@ -447,7 +445,6 @@ export const ES = {
 		DISCOUNT: 'Descuento',
 		WALLET: 'Créditos en tu cuenta Headout',
 		EXTRA_CHARGES: 'Cargos',
-		GET: 'Obtén {0} en créditos',
 		CASHBACK: {
 			GUEST: 'Regístrate para obtener {0} en créditos Cashback',
 			LOGGED_IN: '¡Recibirás {0} en créditos Cashback!',
@@ -480,7 +477,6 @@ export const ES = {
 	CP_SUBTEXT_DETAILS_FORM:
 		'Si estás reservando para otra persona, por favor escribe sus datos.',
 	CP_CTA: 'Pagar',
-	CP_TOTAL_IN_CURRENCY: 'Coste Total (en {0})',
 	CP_YOU_PAY: 'Importe a pagar {0}',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
@@ -498,7 +494,6 @@ export const ES = {
 			'El precio que se muestra aquí está en {0} conforme al tipo de cambio vigente. El cargo a tu tarjeta se realizará en {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Total a pagar',
-	CP_TOTAL_PAYABLE_CURRENCY: 'Total a pagar (en {0})',
 
 	CPTI_ENCRYPTION: 'Encriptación de 256 bits',
 
@@ -609,26 +604,6 @@ export const ES = {
 		description:
 			'Parece que esta experiencia tiene mucha demanda. ¿Quieres intentarlo de nuevo?',
 		ctxtext: 'RESERVAR DE NUEVO',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Pagar de forma segura con',
-	CPPD_CARD_DETAILS: 'Introduce los detalles de la tarjeta',
-	CPPD_CARD_HOLDER_NAME: 'Nombre tal y como aparece en la tarjeta',
-	CPPD_CARD_EXPIRY_MONTH: 'Mes de Caducidad',
-	CPPD_CARD_EXPIRY_YEAR: 'Año de Caducidad',
-	CPPD_PAYMENT_FAILURE: 'Lo sentimos, ¡Tu pago no pudo ser procesado!',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'Por favor, verifica nuevamente el número de tarjeta, fecha de caducidad, CVV, nombre impreso en la tarjeta, e inténtalo nuevamente. También puedes probar con otra tarjeta. ',
-	CPPD_CHAT_NOW: 'CHATEA CON NOSOTROS',
-
-	CPPD_CARD_ENCRYPTION:
-		'Los detalles de tu tarjeta están cifrados con Cifrado SSL de 2048 bits antes de su transmisión a nuestro proveedor de servicios de pago seguro.',
-	CPPD_AGREEMENT: {
-		line1: 'Al hacer esta reserva,',
-		line2: 'estás aceptando nuestros',
-		line3: 'términos generales y',
-		line4: 'política de privacidad',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -969,7 +944,7 @@ export const ES = {
 	CMN_NEW: 'Nuevo',
 	CMN_LOADING: 'Cargando ... ',
 	CMN_UNAVAILABLE: 'No disponible',
-	CMN_FROM: 'Desde',
+	FROM: 'Desde',
 	CMN_SAVE_UPTO_PERCENT: 'Ahorra hasta un {0}%',
 	CMN_MORE: 'Más',
 	CMN_NOW: 'Ahora',
@@ -1292,8 +1267,6 @@ export const ES = {
 			'Cancelación gratuita hasta {0} horas antes del comienzo de tu experiencia',
 		CANCELLATION_ANYTIME:
 			'Cancelación gratuita en cualquier momento antes del comienzo de tu experiencia',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'Puedes cancelar gratis hasta las {0} del {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Bienvenido(a)',
@@ -1328,39 +1301,6 @@ export const ES = {
 		TITLE: '¿Aburrido en casa? ¡Te tenemos la solución!',
 		DESC: 'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
 		CTA: '¡VÁMONOS!',
-	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: '¿Para quién es el regalo?',
-			SUB_TEXT: 'Es un regalo para mí',
-			EMAIL_PLACEHOLDER: 'Enviaremos el recibo a este correo electrónico',
-			GIFT_EMAIL_PLACEHOLDER:
-				'Enviaremos los créditos a este correo electrónico',
-			GIFT_MESSAGE: 'Envía un mensaje con tu regalo',
-		},
-		BANNER_CONTENT: 'Some copy gift credits',
-		HEADER_CONTENT: 'Tarjeta de regalo Headout',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Gracias por regalar créditos de Headout',
-			SUB_HEADING:
-				'Hemos enviado tu regalo a {0}. Pide a tu amigo(a) que compruebe su correo electrónico.',
-			BONUS_AMOUNT: 'Créditos recibidos',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'Cancelación gratuita',
-			VALIDITY: 'Validez ilimitada',
-		},
-		GIFT_CREDIT_TERMS: 'Condiciones de uso de los Créditos Headout,',
-	},
-	SELF_CREDIT_SECTION: {
-		HEADER_CONTENT: 'Créditos Headout',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Gracias por comprar Créditos Headout',
-			SUB_HEADING:
-				'Hemos añadido los créditos a tu billetera Headout. Para utilizar estos créditos para tu próxima reserva en Headout o para consultar tu saldo, utiliza el mismo correo electrónico para iniciar sesión.',
-			CTA_TEXT: 'Inicia sesión para ver tus Créditos Headout',
-		},
-		SELF_CREDIT_TERMS: 'Condiciones de uso de los Créditos Headout,',
 	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {
@@ -1781,7 +1721,6 @@ export const ES = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',
 		CITY: ' Las mejores cosas que hacer en {0}',
-		FROM: 'Desde',
 		ALL: 'Todas las atracciones en {0}',
 	},
 	THINGS_TO_DO: {

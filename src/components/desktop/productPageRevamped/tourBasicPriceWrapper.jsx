@@ -99,17 +99,13 @@ const TourBasicPriceWrapper = ({
 	const pricingObject = isDiscountedFutures
 		? discountedFuturesListingPrice
 		: listingPrice;
-	const {
-		finalPrice,
-		originalPrice,
-		bestDiscount,
-		otherPricesExist,
-	} = pricingObject;
+	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
+		pricingObject;
 	return (
 		<BasicPriceWrapper>
 			{otherPricesExist && (
 				<FromText>
-					<LSpan className={`from-text`}>{strings.BBC_FROM}</LSpan>
+					<LSpan className={`from-text`}>{strings.FROM}</LSpan>
 				</FromText>
 			)}
 			<PriceDiscountWrapper>

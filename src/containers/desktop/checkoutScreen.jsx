@@ -730,8 +730,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserInfoSection = childrenProps => {
 		const { forceValidate } = this.state;
-		const { isGiftCreditProduct, productTags, isSelfCreditProduct } =
-			childrenProps;
+		const { productTags } = childrenProps;
 		const { flowType, product } = this.props;
 		const { profileType } = this.getProcessedData();
 		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
@@ -757,9 +756,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					color={colors.GREY['44']}
 					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				>
-					{isGiftCreditProduct
-						? strings.GIFT_CREDIT_SECTION.USER_DETAILS.HEADING
-						: strings.CPUD_ENTER_DETAILS}
+					{strings.CPUD_ENTER_DETAILS}
 				</Text>
 				<Conditional if={showUserDetailsSubtextElement(productTags)}>
 					<Text
@@ -767,15 +764,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						color={colors.GREY['44']}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 					>
-						{isGiftCreditProduct
-							? strings.GIFT_CREDIT_SECTION.USER_DETAILS.SUB_TEXT
-							: strings.PMPCMN_BOOK_TEXT}
+						{strings.PMPCMN_BOOK_TEXT}
 					</Text>
 				</Conditional>
 				<CustomFieldsContainer
 					productTags={productTags}
-					isSelfCreditProduct={isSelfCreditProduct}
-					isGiftCreditProduct={isGiftCreditProduct}
 					forceValidate={forceValidate}
 					profileType={profileType}
 				/>

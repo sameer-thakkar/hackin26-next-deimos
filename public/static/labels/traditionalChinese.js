@@ -31,7 +31,6 @@ export const ZH_HANT = {
 	CP_OUR_RECOMMENDATION: '我們的推薦',
 	CP_PRICE_LOW_HIGH: '價格 (從低到高)',
 	CP_PRICE_HIGH_LOW: '價格 (從高到低)',
-	CP_TOP_CARD_DESC: '{1}中的{0}體驗',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: '無法決定？從我們的精選清單中選擇',
@@ -80,9 +79,6 @@ export const ZH_HANT = {
 	BBC_LOGIN_INFO:
 		'您必須登入Headout帳號以積分形式獲取{0}現金返還。' +
 		' 該積分可在未來任何預定中使用。',
-
-	//productCard.jsx
-	PC_PREVIEW_COUNT: '{0}評價',
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: '查看有效期',
@@ -296,7 +292,6 @@ export const ZH_HANT = {
 		DISCOUNT: '折扣',
 		WALLET: '錢包積分',
 		FEES: '額外費用',
-		GET: '獲得',
 	},
 	CP_FEES_DESC: '一些虛擬文字',
 	CP_SELECT_NUMBER_OF_TIX: '選擇票券數量',
@@ -306,7 +301,6 @@ export const ZH_HANT = {
 	CP_SUBTEXT_DETAILS_FORM: '如果您是為他人預訂，請添加其具体信息',
 	CP_CONFIRM_BOOKING: '確認我的預訂',
 	CP_CTA: '最後一步',
-	CP_TOTAL_IN_CURRENCY: '共計({0})',
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: '您將收到{0}現金返還',
@@ -403,26 +397,6 @@ export const ZH_HANT = {
 		title: '糟糕，該價格已不再有效',
 		description: '由於該活動十分受歡迎，多人預訂中，您可否嘗試重新預定？',
 		ctxtext: '重新預訂',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: '安全支付',
-	CPPD_CARD_DETAILS: '輸入銀行卡信息',
-	CPPD_CARD_HOLDER_NAME: '持卡人姓名',
-	CPPD_CARD_EXPIRY_MONTH: '截止有效月份',
-	CPPD_CARD_EXPIRY_YEAR: '截止有效年份',
-	CPPD_PAYMENT_FAILURE: '抱歉，您的支付未能完成！',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'請再次核對您的銀行卡號碼、截止日期、CVV代碼以及持卡人姓名，並再次嘗試支付。您也可以使用其他銀行卡。 ',
-	CPPD_CHAT_NOW: '現在溝通',
-
-	CPPD_CARD_ENCRYPTION:
-		'您的銀行卡信息在傳送至我們的安全支付服務器前受2048位加密協議保護。',
-	CPPD_AGREEMENT: {
-		line1: '我同意',
-		line2: '一般條款',
-		line3: '隐私政策',
-		line4: '通過該預訂',
 	},
 
 	/* ***************** Payment Page ************** */
@@ -695,7 +669,7 @@ export const ZH_HANT = {
 	CMN_NEWLY_ARRIVED: '新活動',
 	CMN_LOADING: '加載中... ',
 	CMN_UNAVAILABLE: '無效',
-	CMN_FROM: '從',
+	FROM: '從',
 	CMN_SAVE_UPTO_PERCENT: '節省高達{0}%',
 	MORE: '更多',
 	CMN_NOW: '現在',

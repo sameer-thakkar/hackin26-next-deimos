@@ -108,22 +108,3 @@ export const getCurrentCurrencyValue = (options, selectedCurrency) => {
 	}
 	return optionsObj[selectedIndex];
 };
-
-export const getAmountPayableFromCustomSlab = (
-	{ denomination, discountPercent },
-	currencyPrecision,
-) => payableCredits(discountPercent, denomination, currencyPrecision);
-
-export const getRequestParams = (
-	selectedCurrency,
-	lang,
-	isGiftCreditProduct,
-	credits,
-) => ({
-	amount: credits,
-	currencyCode: selectedCurrency,
-	bookingType: isGiftCreditProduct
-		? PRODUCT_TAG_TYPE.GIFT_CREDIT
-		: PRODUCT_TAG_TYPE.SELF_CREDIT,
-	lang,
-});

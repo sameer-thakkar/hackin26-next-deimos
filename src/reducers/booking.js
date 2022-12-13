@@ -543,7 +543,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 		}
 		case ActionTypes.SET_USER_FIELD_VALUES: {
 			const { id, userFieldValues } = action;
-			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
+			const { name, email, phone } = userFieldValues;
 			let booking = state?.[id];
 			if (booking) {
 				const { userFields } = booking;
@@ -578,7 +578,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 		}
 		case ActionTypes.SET_TOUR_USER_FIELD_VALUES: {
 			const { id, tourId, userFieldValues } = action;
-			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
+			const { name, email, phone } = userFieldValues;
 			let booking = state?.[id];
 			if (booking) {
 				const { tourUserFields: userFields } = getTourSelectionState(
@@ -601,20 +601,6 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				updatedUserFields[0][nameIndex].value = name;
 				updatedUserFields[0][emailIndex].value = email;
 				updatedUserFields[0][phoneIndex].value = phone;
-				if (gifteeEmailAddress) {
-					updatedUserFields = {
-						...updatedUserFields,
-
-						[0]: {
-							...updatedUserFields[0],
-
-							[3]: {
-								...updatedUserFields[0][3],
-								value: gifteeEmailAddress,
-							},
-						},
-					};
-				}
 				const comboSelections = {
 					[tourId]: {
 						tourUserFields: updatedUserFields,

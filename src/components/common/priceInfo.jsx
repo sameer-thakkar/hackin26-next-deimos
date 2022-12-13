@@ -15,7 +15,7 @@ const PriceInfo = ({ hasSingleTour, priceTag, showFrom }) => {
 		<div className='from-price-wrapper'>
 			{!hasSingleTour && showFrom ? (
 				<div className='from-text'>
-					<LSpan>{strings.CMN_FROM}</LSpan>
+					<LSpan>{strings.FROM}</LSpan>
 				</div>
 			) : null}
 			<LeftRightContent

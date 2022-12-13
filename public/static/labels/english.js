@@ -38,7 +38,6 @@ export const EN = {
 	CP_OUR_RECOMMENDATION: 'Our Recommendations',
 	CP_PRICE_LOW_HIGH: 'Price (Low to High)',
 	CP_PRICE_HIGH_LOW: 'Price (High to Low)',
-	CP_TOP_CARD_DESC: '{0} Experiences in {1}',
 	WHAT_CUSTOMERS_LOVE: 'What customers love about {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -80,7 +79,6 @@ export const EN = {
 
 	/* ************* Product Page *************** */
 	// bookButtonCard.jsx
-	BBC_FROM: 'from',
 	BBC_BEST_DISCOUNT: 'Up to {0}% off',
 	BBC_SAVE_DISCOUNT: 'You save {0}%',
 	BBC_CTA_SELECT_DATE: 'Select a date',
@@ -96,7 +94,6 @@ export const EN = {
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0} Ratings',
 		CASHBACK: '{0} Cashback',
 		SAVE: 'Save {0}%',
 	},
@@ -418,15 +415,15 @@ export const EN = {
 		},
 		PRIMARY_STUDENT: {
 			singular: 'Primary Student',
-			plural: 'Primary Students'
+			plural: 'Primary Students',
 		},
 		SECONDARY_STUDENT: {
 			singular: 'Secondary Student',
-			plural: 'Secondary Students'
+			plural: 'Secondary Students',
 		},
 		EURAIL_PASS_HOLDER: {
 			singular: 'Eurail Pass Holder',
-			plural: 'Eurail Pass Holders'
+			plural: 'Eurail Pass Holders',
 		},
 		MALAYSIAN_ADULT: {
 			singular: 'Malaysian Adult',
@@ -457,7 +454,6 @@ export const EN = {
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',
 		FEES: 'Fees',
-		GET: 'Get',
 	},
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	MIN_PAX_MESSAGE: 'Please select a minimum of {0} tickets',
@@ -471,7 +467,6 @@ export const EN = {
 		'If you are booking for someone else, please mention their details',
 	CP_CONFIRM_BOOKING: 'CONFIRM MY BOOKING',
 	CP_CTA: 'TO FINAL STEP',
-	CP_TOTAL_IN_CURRENCY: 'Total (in {0})',
 	CP_YOU_PAY: "You'll pay {0}",
 
 	// bookingSummaryCard.jsx
@@ -487,7 +482,6 @@ export const EN = {
 			'The price shown here is in {0} as per the current conversion rate. Your card will be charged in {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Total Payable',
-	CP_TOTAL_PAYABLE_CURRENCY: 'Total Payable (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Encryption',
@@ -590,26 +584,6 @@ export const EN = {
 		description:
 			'Looks like this experience is in high demand. Can you try booking this again?',
 		ctxtext: 'BOOK AGAIN',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Pay securely with',
-	CPPD_CARD_DETAILS: 'Enter Card Details',
-	CPPD_CARD_HOLDER_NAME: 'Name on Card',
-	CPPD_CARD_EXPIRY_MONTH: 'Exp. Month',
-	CPPD_CARD_EXPIRY_YEAR: 'Exp. Year',
-	CPPD_PAYMENT_FAILURE: 'Sorry, your payment didn’t go through!',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'Please double-check your card number, expiry date, CVV and name on card, and try again. You can also try another card. ',
-	CPPD_CHAT_NOW: 'CHAT NOW',
-
-	CPPD_CARD_ENCRYPTION:
-		'Your card details are encrypted using 2048-bit SSL encryption before transmission to our secure payment service provider',
-	CPPD_AGREEMENT: {
-		line1: 'I agree with the',
-		line2: 'general terms',
-		line3: 'privacy policy',
-		line4: 'by making this booking',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -936,7 +910,7 @@ export const EN = {
 	CMN_NEW: 'New',
 	CMN_LOADING: 'Loading ... ',
 	CMN_UNAVAILABLE: 'Unavailable',
-	CMN_FROM: 'from',
+	FROM: 'from',
 	CMN_SAVE_UPTO_PERCENT: 'Save up to {0}%',
 	CMN_MORE: 'More',
 	CMN_NOW: 'Now',
@@ -1205,7 +1179,7 @@ export const EN = {
 		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
-		PAY_WITH_CARD: 'Pay with card'
+		PAY_WITH_CARD: 'Pay with card',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1250,8 +1224,6 @@ export const EN = {
 			'Free cancellation up to {0} hours before the start of your experience',
 		CANCELLATION_ANYTIME:
 			'Free cancellation anytime before the start of your experience',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',
@@ -1285,38 +1257,6 @@ export const EN = {
 		TITLE: "Bored inside? Don't be.",
 		DESC: 'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
-	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: 'Who are you gifting this to?',
-			SUB_TEXT: 'Gift to me',
-			EMAIL_PLACEHOLDER: 'We’ll send the receipt on this email',
-			GIFT_EMAIL_PLACEHOLDER: 'We’ll send credits to this email',
-			GIFT_MESSAGE: 'Send a message along with your gift',
-		},
-		BANNER_CONTENT: 'Some copy gift credits',
-		HEADER_CONTENT: 'Headout Gift Card',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Thank you for gifting Headout credits',
-			SUB_HEADING:
-				'We’ve sent your gift to {0}. Ask your friend to check their email.',
-			BONUS_AMOUNT: 'Bonus Received.',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'Free Cancellation',
-			VALIDITY: 'Valid Forever',
-		},
-		GIFT_CREDIT_TERMS: 'Headout credits policy,',
-	},
-	SELF_CREDIT_SECTION: {
-		HEADER_CONTENT: 'Headout Credits',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Thank you for purchasing Headout credits',
-			SUB_HEADING:
-				'We’ve added the credits to your wallet. To use these credits for your next booking on Headout or to check your balance, use the same email to sign in.',
-			CTA_TEXT: 'Sign in to view Credits',
-		},
-		SELF_CREDIT_TERMS: 'Headout credits policy,',
 	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {
@@ -1615,7 +1555,6 @@ export const EN = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top things to do Worldwide',
 		CITY: 'Top things to do in {0}',
-		FROM: 'From',
 		ALL: 'All attractions in {0}',
 	},
 	THINGS_TO_DO: {
@@ -1756,7 +1695,7 @@ export const EN = {
 	POPULAR_THINGS_TO_DO: 'Popular Things to Do',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
-		'PAY-0700': 'An unknown error occured with payment gateway',
+		'PAY-0700': 'An unknown error occurred with payment gateway',
 		'PAY-0701': 'Card not found, please try a different card',
 		'PAY-0740':
 			'Your bank has declined this transaction. It can happen when you travel or spend higher than usual amounts. Please call your bank to whitelist the transaction or use a different card.',
@@ -1821,7 +1760,7 @@ export const EN = {
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Keep',
 		TIMEOUT_HEADING: "Time's Up!",
 		TIMEOUT_TEXT:
-			'The timer on your held seats has expired and your seats have been release. Please select a date and section again to continue to checkout.',
+			'The timer on your held seats has expired and your seats have been released. Please select a date and section again to continue to checkout.',
 		TIMEOUT_CTA_TEXT: 'Okay',
 		SOLDOUT_HEADING: 'Sold Out',
 		SOLDOUT_TEXT:

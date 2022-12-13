@@ -38,7 +38,6 @@ export const NL = {
 	CP_OUR_RECOMMENDATION: 'Onze aanbevelingen',
 	CP_PRICE_LOW_HIGH: 'Prijs (Laag naar Hoog)',
 	CP_PRICE_HIGH_LOW: 'Prijs (Hoog naar Laag)',
-	CP_TOP_CARD_DESC: '{0} Ervaringen in {1}',
 	WHAT_CUSTOMERS_LOVE: 'Wat klanten geweldig vinden aan {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -96,7 +95,6 @@ export const NL = {
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0} Waarderingen',
 		SAVE: 'Bespaar {0}%',
 	},
 
@@ -400,15 +398,15 @@ export const NL = {
 		},
 		PRIMARY_STUDENT: {
 			singular: 'Primary Student',
-			plural: 'Primary Students'
+			plural: 'Primary Students',
 		},
 		SECONDARY_STUDENT: {
 			singular: 'Secondary Student',
-			plural: 'Secondary Students'
+			plural: 'Secondary Students',
 		},
 		EURAIL_PASS_HOLDER: {
 			singular: 'Eurail Pass Holder',
-			plural: 'Eurail Pass Holders'
+			plural: 'Eurail Pass Holders',
 		},
 		MALAYSIAN_ADULT: {
 			singular: 'Malaysian Adult',
@@ -439,7 +437,6 @@ export const NL = {
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee credits',
 		FEES: 'Vergoedingen',
-		GET: 'Ontvang',
 	},
 	CP_FEES_DESC: 'Hier wat dummytekst',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecteer het aantal kaartjes',
@@ -456,7 +453,6 @@ export const NL = {
 		'Wanneer u voor iemand anders reserveert, vermeld hun gegevens',
 	CP_CONFIRM_BOOKING: 'BEVESTIG MIJN RESERVERING',
 	CP_CTA: 'NAAR DE LAATSTE STAP',
-	CP_TOTAL_IN_CURRENCY: 'Totaal (in {0})',
 	CP_YOU_PAY: 'Je betaalt {0}',
 
 	// bookingSummaryCard.jsx
@@ -472,7 +468,6 @@ export const NL = {
 			'De hier getoonde prijs in {0} volgt de huidige conversieratio. Uw kaart wordt in rekening gebracht in {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Totaal te betalen',
-	CP_TOTAL_PAYABLE_CURRENCY: 'Te betalen (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Versleuteling',
@@ -574,26 +569,6 @@ export const NL = {
 		description:
 			'Het lijkt erop dat er veel vraag is naar deze ervaring. Probeer opnieuw te reserveren.',
 		ctxtext: 'RESERVEER OPNIEUW',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Betaal veilig met',
-	CPPD_CARD_DETAILS: 'Voeg kaartgegevens toe',
-	CPPD_CARD_HOLDER_NAME: 'Naam op kaart',
-	CPPD_CARD_EXPIRY_MONTH: 'Verloopdatum maand',
-	CPPD_CARD_EXPIRY_YEAR: 'Verloopdatum jaar',
-	CPPD_PAYMENT_FAILURE: 'Sorry, uw betaling is niet gelukt',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'Controleer uw kaartnummer, vervaldatum, CVV en naam op de kaart nogmaals en probeer het opnieuw. U kunt ook een andere kaart proberen. ',
-	CPPD_CHAT_NOW: 'CHAT NU',
-
-	CPPD_CARD_ENCRYPTION:
-		'Uw kaartgegevens worden gecodeerd met 2048-bit SSL-codering voordat ze worden verzonden naar onze beveiligde betalingsdienstaanbieder',
-	CPPD_AGREEMENT: {
-		line1: 'Ik stem in met de',
-		line2: 'algemene voorwaarden',
-		line3: 'privacybeleid',
-		line4: 'door deze reservering te maken',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -848,7 +823,6 @@ export const NL = {
 	CPCB_ON_REQUEST: 'OP VERZOEK',
 	CPCB_PENDING: 'IN AFWACHTING',
 	CPCB_CONFIRM_N_PAY: 'Bevestig & betaal',
-	PMPCMN_BUY_CREDITS_SAME_EMAIL: `Het e-mailadres voor de ontvanger en de afzender kunnen niet hetzelfde zijn.`,
 	CPCB_COMPLETE_MY_BOOKING: 'VOLTOOI MIJN RESERVERING',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -927,7 +901,7 @@ export const NL = {
 	CMN_NEWLY_ARRIVED: 'Nieuw',
 	CMN_LOADING: 'Laden ... ',
 	CMN_UNAVAILABLE: 'Niet beschikbaar',
-	CMN_FROM: 'Van',
+	FROM: 'Van',
 	CMN_SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
 	CMN_MORE: 'Meer',
 	CMN_NOW: 'Nu',
@@ -1239,8 +1213,6 @@ export const NL = {
 			'Gratis annulering tot {0} uur voor aanvang van uw ervaring',
 		CANCELLATION_ANYTIME:
 			'Gratis annulering op elk moment voor het begin van uw ervaring',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'Je kunt gratis annuleren tot {0} op {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welkom',
@@ -1274,39 +1246,6 @@ export const NL = {
 		TITLE: 'Verveeld binnen? Geen zorgen.',
 		DESC: 'We hebben een manier gevonden om van huis te gaan en de wereld vanaf je bank te zien.',
 		CTA: 'NEEM ME MEE',
-	},
-	GIFT_CREDIT_SECTION: {
-		USER_DETAILS: {
-			HEADING: 'Aan wie schenk je dit cadeau?',
-			SUB_TEXT: 'Cadeau voor mij',
-			EMAIL_PLACEHOLDER: 'We sturen de bon naar deze e-mail',
-			GIFT_EMAIL_PLACEHOLDER: 'We sturen credits naar deze e-mail',
-			GIFT_MESSAGE: 'Stuur een berichtje samen met je cadeau',
-		},
-		BANNER_CONTENT: 'Some copy gift credits',
-		HEADER_CONTENT: 'Headout Cadeaubon',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Bedankt voor het schenken van Headout-credits',
-			SUB_HEADING:
-				'We hebben je cadeau naar {0} gestuurd. Vraag je vriend/vriendin om zijn/haar e-mail te controleren.',
-			BONUS_AMOUNT: 'Bonus Ontvangen.',
-		},
-		BOOSTER: {
-			FREE_CANCELLATION: 'Gratis Annulering',
-			VALIDITY: 'Voor Altijd Geldig',
-		},
-		GIFT_CREDIT_TERMS: 'Headout-creditsbeleid,',
-	},
-	SELF_CREDIT_SECTION: {
-		BANNER_CONTENT: 'Some copy self credits',
-		HEADER_CONTENT: 'Headout Credits',
-		CONFIRMATION_PAGE: {
-			HEADING: 'Bedankt voor het kopen van Headout-credits',
-			SUB_HEADING:
-				'We hebben de credits aan je portemonnee toegevoegd. Gebruik dezelfde e-mail om in te loggen om deze credits te gebruiken voor je volgende reservering bij Headout of om je saldo te controleren.',
-			CTA_TEXT: 'Log in om de credits te bekijken',
-		},
-		SELF_CREDIT_TERMS: 'Headout-creditsbeleid,',
 	},
 	FUTURE_DISCOUNTS: {
 		CONFIRMATION_PAGE: {
@@ -1739,7 +1678,6 @@ export const NL = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top attracties en bezienswaardigheden',
 		CITY: 'Top dingen om te doen in de {0}',
-		FROM: 'Vanaf',
 		ALL: 'Alle attracties in {0}',
 	},
 	THINGS_TO_DO: {

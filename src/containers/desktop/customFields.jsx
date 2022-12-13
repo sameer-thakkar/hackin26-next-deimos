@@ -26,7 +26,6 @@ import {
 import {
 	DROPDOWN_TYPES,
 	FIELD_NAME,
-	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
@@ -47,7 +46,6 @@ import {
 import { showUserFieldsPlaceholder } from 'Utils/checkoutScreenUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
-import { CardErrorSvg } from 'Assets/svg/product';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
@@ -219,11 +217,9 @@ class CustomFields extends React.Component {
 		countryCode,
 	}) => {
 		const {
-			booking: { id, userFields },
+			booking: { userFields },
 			user,
-			onSetUserDetails,
 		} = this.props;
-		const { showSameEmailValueError } = this.state;
 		let newUserFields = cloneDeep(userFields);
 		if (this.isPhoneField(customerIndex, index)) {
 			newUserFields[customerIndex][index].value = `+${value.replace(
@@ -235,32 +231,6 @@ class CustomFields extends React.Component {
 		} else {
 			newUserFields[customerIndex][index].value = value;
 			newUserFields[customerIndex][index].edited = true;
-		}
-		const emailUserFieldValue = userFields?.[0]?.[2]?.value;
-		const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
-
-		if (
-			emailUserFieldValue &&
-			emailUserFieldValue === gifteeEmailUserFieldValue &&
-			!showSameEmailValueError
-		) {
-			this.setState(
-				{
-					showSameEmailValueError: true,
-				},
-				() => {
-					onSetUserDetails(id, newUserFields);
-				},
-			);
-		} else {
-			this.setState(
-				{
-					showSameEmailValueError: false,
-				},
-				() => {
-					onSetUserDetails(id, newUserFields);
-				},
-			);
 		}
 
 		// Identify user
@@ -276,15 +246,11 @@ class CustomFields extends React.Component {
 			booking,
 			pricing: { tourIds },
 			user,
-			onSetTourUserDetails,
 		} = this.props;
-		const { id } = booking;
 		const userFieldsList = tourIds.map(
 			tourId => getTourSelectionState(booking, tourId)?.tourUserFields,
 		);
-		const { showSameEmailValueError } = this.state;
 		userFieldsList.forEach((userFields, i) => {
-			const tourId = tourIds?.[i];
 			const newUserFields = cloneDeep(userFields);
 			if (this.isPhoneField(customerIndex, index)) {
 				newUserFields[customerIndex][index].value = `+${value.replace(
@@ -297,31 +263,6 @@ class CustomFields extends React.Component {
 			} else {
 				newUserFields[customerIndex][index].value = value;
 				newUserFields[customerIndex][index].edited = true;
-			}
-			const emailUserFieldValue = userFields?.[0]?.[2]?.value;
-			const gifteeEmailUserFieldValue = userFields?.[0]?.[3]?.value;
-			if (
-				emailUserFieldValue &&
-				emailUserFieldValue === gifteeEmailUserFieldValue &&
-				!showSameEmailValueError
-			) {
-				this.setState(
-					{
-						showSameEmailValueError: true,
-					},
-					() => {
-						onSetTourUserDetails(id, tourId, newUserFields);
-					},
-				);
-			} else {
-				this.setState(
-					{
-						showSameEmailValueError: false,
-					},
-					() => {
-						onSetTourUserDetails(id, tourId, newUserFields);
-					},
-				);
 			}
 		});
 
@@ -410,10 +351,6 @@ class CustomFields extends React.Component {
 				.toLowerCase()}-${customerIndex}`;
 		}
 
-		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
-			subText =
-				strings.GIFT_CREDIT_SECTION.USER_DETAILS.GIFT_EMAIL_PLACEHOLDER;
-		}
 		const validateFunction = getUserFieldValidationFunc({ name });
 		const uniqueIdForLabel = `${fieldID}_${customerIndex}`;
 
@@ -444,19 +381,7 @@ class CustomFields extends React.Component {
 					? strings.PMPCMN_PHONE_NO_ERROR
 					: null;
 			}
-			const emailUserFieldValue = userFields?.[customerIndex]?.[2]?.value;
-			const gifteeEmailUserFieldValue =
-				userFields?.[customerIndex]?.[3]?.value;
-			const { showSameEmailValueError } = this.state;
-			if (
-				emailUserFieldValue &&
-				emailUserFieldValue === gifteeEmailUserFieldValue &&
-				!showSameEmailValueError
-			) {
-				this.setState({
-					showSameEmailValueError: true,
-				});
-			}
+
 			return inputValue &&
 				inputValue.length < 1 &&
 				required &&

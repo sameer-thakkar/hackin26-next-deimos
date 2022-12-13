@@ -49,15 +49,6 @@ const TermsSection = ({
 				strings.PMPCMN_TERMS_1,
 				bookButtonText || strings.CPCB_CONFIRM_N_PAY,
 			)}
-			<Conditional if={!showCreditsTermsAndCondition(productTags)}>
-				<Link
-					prefetch={false}
-					href={headoutCreditsTermsLink}
-					target='_blank'
-				>
-					<a>{strings.SELF_CREDIT_SECTION.SELF_CREDIT_TERMS}</a>
-				</Link>{' '}
-			</Conditional>
 			<Link prefetch={false} href={termsOfUsageLink} target='_blank'>
 				<a>{strings.PMPCMN_TERMS_2}</a>
 			</Link>{' '}

@@ -42,7 +42,7 @@ const FromPriceItem = ({
 		<div className='from-price-wrapper'>
 			{showFrom ? (
 				<div>
-					<LSpan className='from-text'>{strings.BBC_FROM}</LSpan>
+					<LSpan className='from-text'>{strings.FROM}</LSpan>
 				</div>
 			) : null}
 			<LeftRightContent

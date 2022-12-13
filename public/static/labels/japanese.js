@@ -37,7 +37,6 @@ export const JA = {
 	CP_OUR_RECOMMENDATION: 'おすすめ',
 	CP_PRICE_LOW_HIGH: '安い順',
 	CP_PRICE_HIGH_LOW: '高い順',
-	CP_TOP_CARD_DESC: '{1}中の{0}体験',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: '決められない？おすすめリストから選ぶ',
@@ -56,10 +55,6 @@ export const JA = {
 	CPTF_NOON: '午後',
 	CPTF_EVE: '夜',
 	CPTF_NIGHT: '深夜',
-
-	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0}採点',
-	},
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -91,9 +86,6 @@ export const JA = {
 		'{0}キャッシュバックを獲得するため、Headoutログインする必要があります。' +
 		' このポイントは、Headoutで今後の予約に使用できます',
 	ONLINE: 'Online',
-
-	//productCard.jsx
-	PC_PREVIEW_COUNT: '{0}採点',
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: '空き状況を確認する',
@@ -309,7 +301,6 @@ export const JA = {
 		DISCOUNT: '割引',
 		WALLET: 'ポイント',
 		FEES: '費用',
-		GET: '獲得',
 	},
 	CP_FEES_DESC: 'ダミーテキスト',
 	CP_SELECT_NUMBER_OF_TIX: 'チケット数',
@@ -323,7 +314,6 @@ export const JA = {
 	CP_SUBTEXT_DETAILS_FORM: '他の参加者の詳細',
 	CP_CONFIRM_BOOKING: '予約を確認',
 	CP_CTA: '最後へ',
-	CP_TOTAL_IN_CURRENCY: '合計({0})',
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: '{0}のキャッシュバックを獲得',
@@ -427,26 +417,6 @@ export const JA = {
 		title: 'まずい，このスロット/価格はもう有効できません',
 		description: 'この経験は大人気そうです、 もう一度予約してみませんか？',
 		ctxtext: 'もう一度予約する',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'で安全に支払う',
-	CPPD_CARD_DETAILS: 'カードの詳細を入力してください',
-	CPPD_CARD_HOLDER_NAME: 'カード保持者の名前',
-	CPPD_CARD_EXPIRY_MONTH: '有効月まで',
-	CPPD_CARD_EXPIRY_YEAR: '有効年まで',
-	CPPD_PAYMENT_FAILURE: '申し訳ありませんが、お支払いは処理されませんでした',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'カード番号、有効期限、CVVナンバー、カードの名前を再確認して、もう一度お試しください。 別のカードを試すこともできます。 ',
-	CPPD_CHAT_NOW: '今すぐチャット',
-
-	CPPD_CARD_ENCRYPTION:
-		'カードの詳細は、2048ビットSSL暗号化を使用して安全な決済サービス提供者に送信されます',
-	CPPD_AGREEMENT: {
-		line1: '同意する',
-		line2: '一般条項',
-		line3: 'プライバシー政策',
-		line4: 'この予約をすることにより',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -741,7 +711,7 @@ export const JA = {
 	CMN_NEWLY_ARRIVED: '新着',
 	CMN_LOADING: '読み込み中... ',
 	CMN_UNAVAILABLE: '利用不可',
-	CMN_FROM: 'から',
+	FROM: 'から',
 	CMN_SAVE_UPTO_PERCENT: '最大{0}%割引',
 	CMN_MORE: '続きを読む',
 	CMN_NOW: '現在',
@@ -1023,8 +993,6 @@ export const JA = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '旅行日前の{0}時間まで無料キャンセル',
 		CANCELLATION_ANYTIME: '旅行日前いつでも無料キャンセル',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

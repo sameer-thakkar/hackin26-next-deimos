@@ -38,7 +38,6 @@ export const DE = {
 	CP_OUR_RECOMMENDATION: 'Empfohlen',
 	CP_PRICE_LOW_HIGH: 'Niedrigster Preis',
 	CP_PRICE_HIGH_LOW: 'Höchster Preis',
-	CP_TOP_CARD_DESC: '{0} Erlebnisse in {1}',
 	WHAT_CUSTOMERS_LOVE: 'Gästebewertungen: {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -97,8 +96,8 @@ export const DE = {
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
-		PREVIEW_COUNT: '{0} Bewertungen',
 		SAVE: '{0} % Rabatt',
+		CASHBACK: '{0} Cashback',
 	},
 
 	// contentBookButton.jsx
@@ -406,32 +405,32 @@ export const DE = {
 		},
 		PRIMARY_STUDENT: {
 			singular: 'Primary Student',
-			plural: 'Primary Students'
+			plural: 'Primary Students',
 		},
 		SECONDARY_STUDENT: {
 			singular: 'Secondary Student',
-			plural: 'Secondary Students'
+			plural: 'Secondary Students',
 		},
 		EURAIL_PASS_HOLDER: {
 			singular: 'Eurail Pass Holder',
-			plural: 'Eurail Pass Holders'
+			plural: 'Eurail Pass Holders',
 		},
 		MALAYSIAN_ADULT: {
-			singular: "Malaysian Adult",
-			plural: "Malaysian Adults"
+			singular: 'Malaysian Adult',
+			plural: 'Malaysian Adults',
 		},
 		NON_MALAYSIAN_ADULT: {
-			singular: "Non-Malaysian Adult",
-			plural: "Non-Malaysian Adults"
+			singular: 'Non-Malaysian Adult',
+			plural: 'Non-Malaysian Adults',
 		},
 		MALAYSIAN_CHILD: {
-			singular: "Malaysian Child",
-			plural: "Malaysian Children"
+			singular: 'Malaysian Child',
+			plural: 'Malaysian Children',
 		},
 		NON_MALAYSIAN_CHILD: {
-			singular: "Non-Malaysian Child",
-			plural: "Non-Malaysian Children"
-		}
+			singular: 'Non-Malaysian Child',
+			plural: 'Non-Malaysian Children',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'ab {0} Jahre',
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
@@ -446,7 +445,6 @@ export const DE = {
 		DISCOUNT: 'Rabatt',
 		WALLET: 'Wallet Credits',
 		FEES: 'Gebühren',
-		GET: '{0} Cashback erhalten',
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Wählen Sie die Anzahl der Tickets aus',
@@ -464,7 +462,6 @@ export const DE = {
 		'Wenn Sie Tickets für eine andere Person buchen, geben Sie bitte deren Angaben ein.',
 	CP_CONFIRM_BOOKING: 'MEINE BUCHUNG BESTÄTIGEN',
 	CP_CTA: 'ZUM LETZTEN SCHRITT',
-	CP_TOTAL_IN_CURRENCY: 'Gesamtbetrag (in {0})',
 	CP_YOU_PAY: 'Sie zahlen {0} ',
 
 	// bookingSummaryCard.jsx
@@ -480,7 +477,6 @@ export const DE = {
 			'Der hier angegebene Preis ist in {0} gemäß dem aktuellen Umrechnungskurs. Ihre Karte wird in {1} belastet.',
 	},
 	CP_TOTAL_PAYABLE: 'Gesamtbetrag',
-	CP_TOTAL_PAYABLE_CURRENCY: 'Gesamtbetrag (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-Bit-Verschlüsselung',
@@ -589,26 +585,6 @@ export const DE = {
 		description:
 			'Dieses Erlebnis scheint sehr beliebt zu sein. Versuchen Sie erneut, das Erlebnis zu buchen.',
 		ctxtext: 'ERNEUT VERSUCHEN',
-	},
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Sicher bezahlen mit:',
-	CPPD_CARD_DETAILS: 'Kartendaten eingeben',
-	CPPD_CARD_HOLDER_NAME: 'Name des Karteninhabers',
-	CPPD_CARD_EXPIRY_MONTH: 'Ablaufmonat',
-	CPPD_CARD_EXPIRY_YEAR: 'Ablaufjahr',
-	CPPD_PAYMENT_FAILURE: 'Die Zahlung ist leider fehlgeschlagen!',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		'Bitte überprüfen Sie Ihre Kartennummer, das Ablaufdatum, CVV sowie den Namen auf der Karte und versuchen Sie es erneut oder probieren Sie, mit einer anderen Karte zu bezahlen. ',
-	CPPD_CHAT_NOW: 'CHAT ÖFFNEN',
-
-	CPPD_CARD_ENCRYPTION:
-		'Ihre Kartendaten werden vor der Übertragung an unseren sicheren Zahlungsdienstleister mit 2048-bit SSL-Verschlüsselung gesichert.',
-	CPPD_AGREEMENT: {
-		line1: 'Ich stimme',
-		line2: 'den allgemeinen Geschäftsbedingungen',
-		line3: 'und der Datenschutzrichtlinie',
-		line4: 'mit dem Abschließen dieser Buchung zu.',
 	},
 
 	/* ***************** Checkout Page ************** */
@@ -940,7 +916,7 @@ export const DE = {
 	CMN_NEWLY_ARRIVED: 'Neu',
 	CMN_LOADING: 'Wird geladen ... ',
 	CMN_UNAVAILABLE: 'Nicht verfügbar',
-	CMN_FROM: 'ab',
+	FROM: 'ab',
 	CMN_SAVE_UPTO_PERCENT: 'Bis zu {0} % Rabatt',
 	CMN_MORE: 'Mehr',
 	CMN_NOW: 'Jetzt',
@@ -1256,8 +1232,6 @@ export const DE = {
 			'Kostenfreie Stornierung bis zu {0} Stunden vor Beginn Ihres Erlebnisses',
 		CANCELLATION_ANYTIME:
 			'Kostenfreie Stornierung vor Beginn Ihres Erlebnisses',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'Kostenlose Stornierung bis um {0} Uhr am {1}. {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Willkommen',
@@ -1713,7 +1687,6 @@ export const DE = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top-Erlebnisse weltweit',
 		CITY: 'Top-Erlebnisse in {0}',
-		FROM: 'Ab',
 		ALL: 'Alle attraktionen in {0}',
 	},
 	THINGS_TO_DO: {

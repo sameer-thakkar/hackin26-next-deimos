@@ -112,7 +112,7 @@ const PriceBlock = ({
 		<>
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
 				<span className='tour-scratch-price'>
-					{prefix && otherPricesExist ? strings.CMN_FROM + ' ' : ''}
+					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
 					<Conditional
 						if={
 							showScratchPrice &&
