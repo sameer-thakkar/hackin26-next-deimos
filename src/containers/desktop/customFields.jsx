@@ -217,8 +217,9 @@ class CustomFields extends React.Component {
 		countryCode,
 	}) => {
 		const {
-			booking: { userFields },
+			booking: { id, userFields },
 			user,
+			onSetUserDetails,
 		} = this.props;
 		let newUserFields = cloneDeep(userFields);
 		if (this.isPhoneField(customerIndex, index)) {
@@ -232,6 +233,7 @@ class CustomFields extends React.Component {
 			newUserFields[customerIndex][index].value = value;
 			newUserFields[customerIndex][index].edited = true;
 		}
+		onSetUserDetails(id, newUserFields);
 
 		// Identify user
 		if (!user && this.isEmailField(customerIndex, index)) {
@@ -246,11 +248,14 @@ class CustomFields extends React.Component {
 			booking,
 			pricing: { tourIds },
 			user,
+			onSetTourUserDetails,
 		} = this.props;
+		const { id } = booking;
 		const userFieldsList = tourIds.map(
 			tourId => getTourSelectionState(booking, tourId)?.tourUserFields,
 		);
 		userFieldsList.forEach((userFields, i) => {
+			const tourId = tourIds?.[i];
 			const newUserFields = cloneDeep(userFields);
 			if (this.isPhoneField(customerIndex, index)) {
 				newUserFields[customerIndex][index].value = `+${value.replace(
@@ -264,6 +269,7 @@ class CustomFields extends React.Component {
 				newUserFields[customerIndex][index].value = value;
 				newUserFields[customerIndex][index].edited = true;
 			}
+			onSetTourUserDetails(id, tourId, newUserFields);
 		});
 
 		// Identify user
