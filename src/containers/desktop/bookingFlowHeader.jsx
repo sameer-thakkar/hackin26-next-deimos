@@ -26,6 +26,8 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { HOLIDAY_HEADER_LOGO_LOTTIE } from 'Constants/logo';
 
 const HeaderElementSection = styled.div`
 	display: flex;
@@ -78,6 +80,10 @@ const HeaderContainer = styled.div`
 	align-items: center;
 	margin: 0 auto;
 	padding: 18px 24px;
+
+	@media (min-width: 768px) {
+		min-height: 8.4em;
+	}
 `;
 
 class BookingFlowHeaderElement extends React.Component {
@@ -106,6 +112,7 @@ class BookingFlowHeaderElement extends React.Component {
 		} = this.props;
 
 		const { showWrapper } = loginConfig ?? {};
+		const isWhiteLabelHost = isWhitelabel({ host });
 
 		return (
 			<CheckoutHeader
@@ -119,6 +126,7 @@ class BookingFlowHeaderElement extends React.Component {
 						<Logo
 							clickUrl={this.getFeedClickUrl()}
 							whitewash={false}
+							playHolidayAnimation={!isWhiteLabelHost}
 						/>
 					</div>
 					<div>

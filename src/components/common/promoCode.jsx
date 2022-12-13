@@ -32,7 +32,7 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { InlineLoader } from 'Components/common/pageLoader';
+import { GIFLoader, InlineLoader } from 'Components/common/pageLoader';
 import { getBreakupFetchingStatus } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import Conditional from 'Components/common/conditional';
@@ -101,11 +101,21 @@ const PromoCodeText = styled.div`
 	}
 `;
 
+// TODO: first child styles to be removed post holiday season
 const LoaderWrapper = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	position: relative;
+
+	& > :first-child {
+		width: 4rem;
+		height: 4rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
 
 	${InlineLoader} {
 		width: 4rem;
@@ -331,7 +341,7 @@ class PromoCode extends React.Component {
 					</Button>
 					<Conditional if={breakupFetchingStatus}>
 						<LoaderWrapper>
-							<InlineLoader />
+							<GIFLoader />
 						</LoaderWrapper>
 					</Conditional>
 				</PromocodeContainer>

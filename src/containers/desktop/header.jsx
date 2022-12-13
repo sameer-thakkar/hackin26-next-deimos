@@ -40,9 +40,11 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { HOLIDAY_HEADER_LOGO_LOTTIE } from 'Constants/logo';
 
 /* Utilities */
 import { error } from 'Utils/logUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getWebPathString,
@@ -842,6 +844,7 @@ class HeaderElements extends React.Component {
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
+		const isWhiteLabelHost = isWhitelabel({ host });
 
 		return (
 			<HeaderWrapperStyled
@@ -851,7 +854,10 @@ class HeaderElements extends React.Component {
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						<Logo clickUrl={landingUrl || '/'} />
+						<Logo
+							clickUrl={landingUrl || '/'}
+							playHolidayAnimation={!isWhiteLabelHost}
+						/>
 						<Conditional
 							if={
 								showSearch &&

@@ -94,12 +94,39 @@ const LoadingText = styled.div`
 	}
 `;
 
+const GIFContainer = styled.div`
+	position: relative;
+	width: 4.8rem;
+	height: 4.8rem;
+	display: flex;
+
+	@media (max-width: 768px) {
+		width: 3.6rem;
+		height: 3.6rem;
+	}
+`;
+
+export const GIFLoader = props => {
+	return (
+		<GIFContainer>
+			<img
+				src={
+					'https://cdn-imgix-open.headout.com/logo/loader/holiday_animation.gif'
+				}
+			/>
+		</GIFContainer>
+	);
+};
+
 /**
  * Use this component if you wish to cover entire screen with a loader. (it will overlay on top of components)
  * for inline usages, use the Named Import `InlineLoader` from this file instead.
  *
  * @param props.textToDisplay pass this if you wish to override the defauly loading text (default: 'Loading...')
  * @returns Markup for Full Page Overlay with a centered Loader Animation.
+ *
+ * NOTE:
+ * Replacing Inline Loader with GIF loader for holiday season. To be rolled back in JAN 2023
  */
 const PageLoader = ({ className, textToDisplay }) => (
 	<PageLoaderContainer
@@ -109,7 +136,7 @@ const PageLoader = ({ className, textToDisplay }) => (
 		})}
 	>
 		<PageLoaderWrapper>
-			<InlineLoader />
+			<GIFLoader />
 			<LoadingText>
 				{textToDisplay ? textToDisplay : strings.LOADING}
 			</LoadingText>

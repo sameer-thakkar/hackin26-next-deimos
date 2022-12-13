@@ -15,6 +15,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 
 /* Utilities */
 import { isServer } from 'Utils/envUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -54,6 +55,7 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { HOLIDAY_HEADER_LOGO_LOTTIE } from 'Constants/logo';
 
 const MobileHeader = styled.div`
 	&.mobile-header {
@@ -441,6 +443,7 @@ class HeaderElements extends React.Component {
 	render() {
 		if (this.shouldHideHeader()) return null;
 		const {
+			host,
 			currentPage,
 			currentCityCode,
 			lang,
@@ -462,6 +465,7 @@ class HeaderElements extends React.Component {
 				.find(({ code }) => code === languageCode)
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		const isErrorPage = checkIfErrorPage(currentPage);
+		const isWhiteLabelHost = isWhitelabel({ host });
 
 		return (
 			<MobileHeader
@@ -470,7 +474,10 @@ class HeaderElements extends React.Component {
 				ref={this.selfRef}
 			>
 				<div className='left confirmation-header'>
-					<Logo clickUrl='/' />
+					<Logo
+						clickUrl='/'
+						playHolidayAnimation={!isWhiteLabelHost}
+					/>
 				</div>
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>
