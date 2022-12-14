@@ -23,7 +23,7 @@ const SectionsTabCarouselContainer = styled.div`
 	padding: 1.2rem 2rem;
 	position: sticky;
 	top: 5.6em;
-	z-index: 100000;
+	z-index: 99; // if changing this to over 100 [n], ensure you increase z-index of StickyFooter to be n+1.
 	background: ${colors.WHITE};
 
 	&.shadowed-box {

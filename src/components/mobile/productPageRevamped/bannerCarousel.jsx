@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import BannerComp from './banner';
 import Image from 'Components/common/image';
 import colors from 'Static/typography/colors';
+import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
 
 const BannerWrapper = styled.div`
 	position: relative;
@@ -42,8 +43,6 @@ const Paginator = styled.li`
 	${props => props.isActive && `opacity: 1;`}
 `;
 
-const Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
-
 const BannerCarouselSection = ({
 	onClick,
 	banners,
@@ -80,7 +79,7 @@ const BannerCarouselSection = ({
 			const xDiff = xPos - x;
 			const yDiff = yPos - y;
 
-			if (yDiff < Y_AXIS_SCROLL_MIN_THRESHOLD) {
+			if (yDiff < SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD) {
 				event.preventDefault();
 			}
 

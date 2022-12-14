@@ -1061,6 +1061,8 @@ export const COVID_PAGES_MORE_READS = [
 	},
 ];
 
+export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
+
 export const SENTRY_ERROR_MESSAGES = {
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
 };
