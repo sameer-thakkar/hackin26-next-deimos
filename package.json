@@ -23,6 +23,7 @@
 		"lint": "next lint"
 	},
 	"dependencies": {
+		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#aa4ac04a779bc78cc8d9515b7c002733c33b7228",
 		"@headout/aqua": "1.10.6",
 		"@headout/fresh-aer": "2.0.0",

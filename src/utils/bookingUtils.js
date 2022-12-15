@@ -1,3 +1,4 @@
+import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
 import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
@@ -15,6 +16,7 @@ import {
 	RESERVATION_SESSION_STORAGE_KEY,
 	THREE_DS_REDIRECT_TYPE,
 	VALIDITY_TYPES,
+	FINGERPRINT_PUBLIC_API_KEY,
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
@@ -876,6 +878,7 @@ export const getBookingData = ({
 		itineraryComment,
 		seatMapInfo,
 		language,
+		fingerprintVisitorDetails,
 	} = booking;
 	const { tourIds } = pricing;
 	const clientCurrency = getClientCurrency(pricing);
@@ -992,6 +995,19 @@ export const getBookingData = ({
 		threeDSFailureRedirectUrl,
 	};
 
+	let fingerPrintDetails = null;
+	if (fingerprintVisitorDetails) {
+		const { incognito, ip, visitorId, requestId, browserName } =
+			fingerprintVisitorDetails;
+		fingerPrintDetails = {
+			visitorId: visitorId,
+			requestId: requestId,
+			browser: browserName,
+			isIncognito: incognito,
+			ipAddress: ip,
+		};
+	}
+
 	return {
 		variantBookingRequestList: [variantBookingRequest],
 		paymentDetails,
@@ -999,6 +1015,7 @@ export const getBookingData = ({
 		clientCurrency,
 		clientLanguage: language,
 		subscriptions,
+		fingerPrintDetails,
 	};
 };
 
@@ -1269,8 +1286,7 @@ export const isBroadwayShow = product => {
 	else return false;
 };
 
-export const isLttShow = host =>
-	host.includes('london-theater-tickets');
+export const isLttShow = host => host.includes('london-theater-tickets');
 
 export const getTourSelectionState = (booking, tourId) =>
 	booking?.comboSelections?.[String(tourId)];
@@ -1411,6 +1427,7 @@ export const initialBookingState = {
 	stage: null,
 	userFields: null,
 	tourOrdering: [],
+	fingerprintVisitorDetails: null,
 };
 
 export const getPrimaryUserTraitsFromBooking = ({ booking, isCombo }) => {
@@ -1434,4 +1451,16 @@ export const shouldShowValidity = validityType => {
 		validityType === VALIDITY_TYPES.UNTIL_DATE ||
 		validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
 	);
+};
+
+export const getFingerprintVisitorId = async (extendedResult = true) => {
+	try {
+		const fingerprint = await FingerprintJS.load({
+			apiKey: FINGERPRINT_PUBLIC_API_KEY,
+		});
+		const result = await fingerprint.get({ extendedResult });
+		return result;
+	} catch (e) {
+		return null;
+	}
 };

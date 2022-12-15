@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import { setFingerprintVisitorDetails } from 'Actions/booking';
+import { getFingerprintVisitorId } from 'Utils/bookingUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -158,6 +161,7 @@ const BookingFlowRouteScreen = ({
 	hsid,
 	host,
 	flowType,
+	setFingerprintVisitorDetails,
 }) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
@@ -203,6 +207,13 @@ const BookingFlowRouteScreen = ({
 
 	React.useEffect(() => {
 		setBookingFlowMountTime(Date.now());
+		const fetchAndSetFingerprintDetails = async () => {
+			const details = await getFingerprintVisitorId();
+			setFingerprintVisitorDetails({ id, details });
+		};
+		if (isProductionEnvironment()) {
+			fetchAndSetFingerprintDetails();
+		}
 	}, []);
 
 	React.useEffect(() => {
@@ -352,8 +363,14 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
+const mapDispatchToProps = {
+	setFingerprintVisitorDetails,
+};
+
 const BookingFlowRoute = withRouter(
-	withCookies(connect(mapStateToProps, null)(BookingFlowRouteScreen)),
+	withCookies(
+		connect(mapStateToProps, mapDispatchToProps)(BookingFlowRouteScreen),
+	),
 );
 
 export default BookingFlowRoute;

@@ -871,6 +871,23 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			};
 		}
 
+		case ActionTypes.SET_FINGERPRINT_DETAILS: {
+			const { id, details } = action.payload;
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					fingerprintVisitorDetails: details,
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.SET_MICROAUTH_DETAILS: {
 			const { id, microauthDetails } = action.payload;
 			let booking = state?.[id];

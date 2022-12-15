@@ -289,6 +289,8 @@ export const AMPLITUDE_KEY = {
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
 };
 
+export const FINGERPRINT_PUBLIC_API_KEY = 'FKrnFQBPaWEB22nmjlmq';
+
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
 export const BANNER_HOMEPAGE = {

@@ -373,6 +373,14 @@ export const setPaymentError = ({ id, error }) => ({
 	type: ActionTypes.SET_PAYMENT_ERROR,
 });
 
+export const setFingerprintVisitorDetails = ({ id, details }) => ({
+	payload: {
+		id: String(id),
+		details,
+	},
+	type: ActionTypes.SET_FINGERPRINT_DETAILS,
+});
+
 export const setItineraryDetails = ({ id, itineraryDetails }) => ({
 	id: String(id),
 	itineraryDetails,
