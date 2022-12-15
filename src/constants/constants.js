@@ -356,7 +356,10 @@ export const COOKIE = {
 	CLARITY_PROJECT_ID: 'clarity-pid',
 	LOGIN_SUCCESS_TRACKER: 'magic-signin-success',
 	CASHBACK_EXP_VIEWED: 'cshbck-exp',
+	IMPACT_CLICK_ID: 'irclickid',
 };
+
+export const IMPACT_AFFILIATE_CODE = 'V8ODIn';
 
 export const CUSTOM_HEADER = {
 	ORIGIN: 'h-origin',
@@ -1099,6 +1102,7 @@ export const QUERY_PARAM = {
 	REDIRECT: 'redirect',
 	SECURE_ID: 'secureId',
 	CKO_SESSION_ID: 'cko-session-id',
+	IMPACT_CLICK_ID: 'irclickid',
 };
 
 export const LSCACHE_PARAM = {

@@ -485,7 +485,7 @@ export const removePageQuery = queryParam => {
 export const saveAffiliateParamsToCookies = () => {
 	const queryParams = getQueryObjectFromUrl(Router.asPath);
 	const affiliatePublicKey = queryParams[QUERY_PARAM.AFFILIATE_CODE];
-
+	const impactClickId = queryParams[QUERY_PARAM.IMPACT_CLICK_ID];
 	// Parse utm params from query Params
 	const affiliateUtmInfo = Object.entries(queryParams)
 		.filter(([key, _value]) => key.indexOf('utm_') > -1)
@@ -501,6 +501,7 @@ export const saveAffiliateParamsToCookies = () => {
 	const affiliateCookieExpirationTime = 30 * 24 * 60 * 60; // 30 days
 	const affiliateCookie = getCookie(COOKIE.AFFILIATE_CODE);
 	const travelPayoutsSubIDCookie = getCookie(COOKIE.TRAVELPAYOUTS_SUB_ID);
+	const impactCookie = getCookie(COOKIE.IMPACT_CLICK_ID);
 
 	// Set cookies when affiliate cookie is not present
 	if (affiliatePublicKey && !affiliateCookie) {
@@ -520,7 +521,18 @@ export const saveAffiliateParamsToCookies = () => {
 			});
 		}
 	}
+	// Set cookies when impact cookie is not present or if already set and the cookie value is different then reset the value
+	if (
+		(impactClickId && !impactCookie) ||
+		(impactClickId && impactClickId !== impactCookie)
+	) {
+		setCookie(null, COOKIE.IMPACT_CLICK_ID, impactClickId, {
+			maxAge: affiliateCookieExpirationTime,
+			path: '/',
+		});
+	}
 };
+
 export const removeMultiplePageQueries = (queryParams = []) => {
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,

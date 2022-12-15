@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
-import { parseCookies } from 'nookies';
+import { destroyCookie, parseCookies } from 'nookies';
 import {
 	madeBooking,
 	makingBooking,
@@ -16,7 +16,9 @@ import {
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
+	IMPACT_AFFILIATE_CODE,
 	PAYMENT_METHOD,
+	QUERY_PARAM,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
@@ -191,14 +193,27 @@ const createBookWithToken =
 
 		const cookies = parseCookies();
 		const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
-		const affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
+		let affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
 		const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
+
+		// This cookie is used to track affiliate conversions through Impact.com.
+		const impactClickId = cookies[COOKIE.IMPACT_CLICK_ID];
+
 		let affiliateMetadata = affiliateUTMInfo;
 
 		if (travelPayoutsSubID && affiliateUTMInfo) {
 			affiliateMetadata = affiliateUTMInfo.concat(
 				`&sub_id=${travelPayoutsSubID}`,
 			);
+		}
+		if (impactClickId) {
+			if (!affiliatePublicKey) {
+				affiliatePublicKey = IMPACT_AFFILIATE_CODE;
+			}
+			const impactParam = `${QUERY_PARAM.IMPACT_CLICK_ID}=${impactClickId}`;
+			affiliateMetadata = affiliateUTMInfo
+				? affiliateUTMInfo.concat(`&${impactParam}`)
+				: impactParam;
 		}
 
 		const bookingData = getBookingData({
@@ -225,6 +240,14 @@ const createBookWithToken =
 			.then(response => response.json())
 			.then(json => {
 				if (paymentToken.success) paymentToken.success();
+
+				// Attribute conversion to impact for the first successful booking
+				if (impactClickId) {
+					destroyCookie(null, COOKIE.IMPACT_CLICK_ID, {
+						path: '/',
+					});
+				}
+
 				return Promise.resolve({ json, paymentInfo });
 			})
 			.catch(
