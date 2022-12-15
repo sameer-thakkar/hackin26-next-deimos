@@ -255,7 +255,7 @@ const CollectionCard = ({
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
-			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
+			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 	return (
 		<CollectionCardWrapper
