@@ -10,8 +10,8 @@ import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getCurrentCity } from 'Utils/stateUtils';
 
 /* Redux Store/Thunks */
-import { changePage } from 'Actions/page';
 import { fetchCollections } from 'Thunks/collections';
+import SearchBarPage from 'Containers/mobile/searchBarPage';
 
 /* Components/Containers */
 const SearchListPageDesktop = dynamic(() =>
@@ -22,11 +22,18 @@ const SearchListPageMobile = dynamic(() =>
 );
 
 const SearchListPageElements = props => {
-	return PlatformUtils.isDesktop() ? (
-		<SearchListPageDesktop {...props} />
-	) : (
-		<SearchListPageMobile {...props} />
-	);
+	const { q: searchQuery } = props.params;
+
+	if (PlatformUtils.isDesktop()) return <SearchListPageDesktop {...props} />;
+
+	if (!searchQuery)
+		return (
+			<SearchBarPage
+				lang={props?.lang}
+				helmetFunctions={props?.helmetFunctions}
+			/>
+		);
+	return <SearchListPageMobile {...props} />;
 };
 
 SearchListPageElements.getInitialProps = async ({
@@ -39,7 +46,6 @@ SearchListPageElements.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	await store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 	const isNoIndex = () => true;
 	const currentCity = getCurrentCity(store.getState());
 	let currentCityCode = GLOBAL_CITY_CODE;
@@ -60,6 +66,7 @@ SearchListPageElements.getInitialProps = async ({
 			isNoIndex: isNoIndex(),
 			currentUrl,
 		},
+		lang,
 	};
 };
 

@@ -21,6 +21,7 @@ import { fetchCities } from 'Thunks/city';
 
 /* Constants */
 import { PAGE_TYPE, SENTRY_TAGS, UNKNOWN_ERROR } from 'Constants/constants';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ErrorPage = props => {
 	const { statusCode, err } = props;
@@ -37,12 +38,12 @@ const ErrorPage = props => {
 			});
 	}, [err, statusCode]);
 
-	const handleSearchBarDropdown = val => {
+	const handleSearchBarDropdown = ({ searchLocation, initialState }) => {
 		trackEvent({
-			eventName: 'Search Started',
-			Placement: val,
+			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
+			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
 		});
-		setSearchStatus(val);
+		setSearchStatus(searchLocation);
 	};
 
 	const desktopError =

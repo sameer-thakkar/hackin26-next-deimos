@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
 import { trackEvent } from 'Utils/analytics';
-import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 import { DownArrowSvg } from 'Assets/svg/product';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 class SearchCardGridElements extends React.Component {
 	static propTypes = {
@@ -21,8 +21,9 @@ class SearchCardGridElements extends React.Component {
 		nextProps.products !== this.props.products ||
 		nextProps.showCityName !== this.props.showCityName;
 
-	getProcessedCards = () =>
-		this.props.products.map((productSearchResult, index) => {
+	getProcessedCards = () => {
+		const { products, citiesMap, showCityName, query } = this.props;
+		return products.map((productSearchResult, index) => {
 			const {
 				id,
 				name,
@@ -32,11 +33,9 @@ class SearchCardGridElements extends React.Component {
 				imageUrl,
 				listingPrice,
 				isHidden,
+				resultType,
 			} = productSearchResult;
-			const cityName =
-				cityCode !== ''
-					? this.props.citiesMap?.[cityCode]?.displayName
-					: '';
+			const cityName = citiesMap?.[cityCode]?.displayName || '';
 			if (isHidden || !listingPrice) {
 				return null;
 			}
@@ -44,7 +43,7 @@ class SearchCardGridElements extends React.Component {
 				<SearchProductCard
 					name={name}
 					neighbourhood={neighbourhood}
-					cityName={this.props.showCityName ? cityName : ''}
+					cityName={showCityName ? cityName : ''}
 					primaryCollection={primaryCollection}
 					imageURL={imageUrl}
 					listingPrice={listingPrice}
@@ -52,15 +51,15 @@ class SearchCardGridElements extends React.Component {
 					key={index}
 					clickEvent={() => {
 						trackEvent({
-							eventName: 'Search Results Clicked',
-							'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
-							Placement: 'Results Page',
-							Id: id,
+							eventName: ANALYTICS_EVENTS.SEARCH.RESULT_CLICKED,
+							Query: query,
+							'Result Type': resultType,
 						});
 					}}
 				/>
 			);
 		});
+	};
 
 	loadMore = () => {
 		const { showMore, showMoreClickCallback } = this.props;

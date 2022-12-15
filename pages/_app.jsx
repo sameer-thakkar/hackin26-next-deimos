@@ -137,7 +137,7 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -531,13 +531,13 @@ class AppElements extends App {
 		});
 	};
 
-	handleSearchBarDropdown = val => {
+	handleSearchBarDropdown = ({ searchLocation, initialState }) => {
 		trackEvent({
-			eventName: 'Search Started',
-			Placement: val,
+			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
+			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
 		});
 		this.setState({
-			searchBarDropdownStatus: val,
+			searchBarDropdownStatus: searchLocation,
 		});
 	};
 
@@ -791,7 +791,7 @@ class AppElements extends App {
 									fetchNearbyCities={
 										fetchNearbyCities ||
 										currentPage === PAGE_TYPE.CITIES ||
-										currentPage === PAGE_TYPE.SEARCH_LIST
+										currentPage === PAGE_TYPE.HOME
 									}
 								/>
 							)}

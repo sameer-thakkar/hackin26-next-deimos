@@ -81,7 +81,7 @@ export const getDetailedCollectionData = (collectionIds, collectionsMap) => {
 		.map(collection => {
 			collection.imageUrl =
 				collection.heroImageUrl || collection.cardImageUrl;
-			collection.searchType = 'collection';
+			collection.searchType = 'collections';
 			return collection;
 		});
 };

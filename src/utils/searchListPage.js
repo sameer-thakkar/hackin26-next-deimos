@@ -1,5 +1,5 @@
 import Router from 'next/router';
-import { SEARCH_EVENT } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import {
 	getCitiesMap,
 	getFetchingStatusFromSearchResults,
@@ -8,6 +8,8 @@ import {
 import { fetchSearchResults } from 'Thunks/search';
 import { getApiString } from './urlUtils';
 import { trackEvent } from './analytics';
+import { changePage } from 'Actions/page';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const backClick = () => {
 	Router.back();
@@ -84,13 +86,13 @@ const sendAnalyticsSearchEvents = (
 	};
 	const totalSearchResults = getTotalSearchResults(searchResults);
 	trackEvent({
-		eventName: 'Search Results Viewed',
+		eventName: ANALYTICS_EVENTS.SEARCH.RESULTS_PAGE_VIEWED,
 		Query: query,
-		'Number of Results': totalSearchResults,
-		'Number of City based Experiences': cityBasedExperiences.length,
-		'Number of City based Collections': cityBasedCollections.length,
-		'Number of Worldwide based Experiences': worldWideExperiences.length,
-		'Number of Worldwide based Collections': worldWideCollections.length,
+		NUMBER_OF_RESULTS: totalSearchResults,
+		NUMBER_OF_CITY_EXPERIENCES: cityBasedExperiences.length,
+		NUMBER_OF_CITY_COLLECTIONS: cityBasedCollections.length,
+		NUMBER_OF_WORLDWIDE_EXPERIENCES: worldWideExperiences.length,
+		NUMBER_OF_WORLDWIDE_COLLECTIONS: worldWideCollections.length,
 	});
 };
 
@@ -158,6 +160,7 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ query, cityCode }) {
 		if (query) {
+			dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 			dispatch(
 				fetchSearchResults({
 					query,

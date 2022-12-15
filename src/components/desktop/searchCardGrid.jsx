@@ -4,9 +4,9 @@ import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { trackEvent } from 'Utils/analytics';
-import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import { getCitiesMap } from 'Utils/stateUtils';
 import { DownArrowSvg } from 'Assets/svg/product';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 class SearchCardGridElements extends React.PureComponent {
 	static propTypes = {
@@ -20,7 +20,7 @@ class SearchCardGridElements extends React.PureComponent {
 	};
 
 	getProcessedCards = () => {
-		const { products, citiesMap, showCityName } = this.props;
+		const { products, citiesMap, showCityName, query } = this.props;
 		return products.map((productSearchResult, index) => {
 			const {
 				id,
@@ -31,6 +31,7 @@ class SearchCardGridElements extends React.PureComponent {
 				imageUrl,
 				listingPrice,
 				isHidden,
+				resultType,
 			} = productSearchResult;
 			const cityName =
 				cityCode !== '' ? getCityDisplayName(citiesMap, cityCode) : '';
@@ -49,10 +50,9 @@ class SearchCardGridElements extends React.PureComponent {
 					key={index}
 					clickEvent={() => {
 						trackEvent({
-							eventName: 'Search Results Clicked',
-							'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
-							Placement: 'Results Page',
-							Id: id,
+							eventName: ANALYTICS_EVENTS.SEARCH.RESULT_CLICKED,
+							Query: query,
+							'Result Type': resultType,
 						});
 					}}
 				/>

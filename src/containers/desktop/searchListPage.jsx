@@ -22,7 +22,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 
 /* Components/Containers */
 import SearchCardGrid from 'Components/desktop/searchCardGrid';
-import SearchCategoryCardList from 'Components/desktop/searchCategoryCardList';
+import SearchCollectionCardList from 'Components/desktop/searchCategoryCardList';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import PageLoader from 'Components/common/pageLoader';
@@ -72,6 +72,10 @@ const SearchListContainer = styled.div`
 	gap: 2.4rem;
 `;
 
+const CITY_COLLECTION = 'City Collection';
+const CITY_EXPERIENCE = 'City Experience';
+const WORLDWIDE_EXPERIENCE = 'Worldwide Experience';
+const WORLDWIDE_COLLECTION = 'Worldwide Collection';
 class SearchListPageElements extends React.Component {
 	static propTypes = {
 		query: PropTypes.string,
@@ -152,8 +156,22 @@ class SearchListPageElements extends React.Component {
 			products: { hits: productHits, tHits: totalResults, nextPageUrl },
 			collections: { hits: collectionHits },
 		} = searchResults;
-		const filteredProductHits = filterSearchResults(productHits);
-		const filteredCollectionHits = filterSearchResults(collectionHits);
+		const filteredProductHits = filterSearchResults(productHits)?.map(
+			result => {
+				result.resultType = isCityBasedSearch
+					? CITY_EXPERIENCE
+					: WORLDWIDE_EXPERIENCE;
+				return result;
+			},
+		);
+		const filteredCollectionHits = filterSearchResults(collectionHits)?.map(
+			result => {
+				result.resultType = isCityBasedSearch
+					? CITY_COLLECTION
+					: WORLDWIDE_COLLECTION;
+				return result;
+			},
+		);
 		const totalUnavailableResults = getTotalUnavailableResults(productHits);
 		const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 		const collectionsSearchResultHeading = `<span>${
@@ -185,8 +203,9 @@ class SearchListPageElements extends React.Component {
 								'<br>',
 							)}`}
 						/>
-						<SearchCategoryCardList
+						<SearchCollectionCardList
 							collections={filteredCollectionHits}
+							query={query}
 							lang={lang}
 						/>
 					</div>
@@ -202,6 +221,7 @@ class SearchListPageElements extends React.Component {
 						/>
 						<SearchCardGrid
 							products={filteredProductHits}
+							query={query}
 							showCityName={cityCode === ''}
 							showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
 							showShowMore={
@@ -226,7 +246,6 @@ class SearchListPageElements extends React.Component {
 
 	noResultsFound = () => {
 		const {
-			query,
 			cityBasedSearchResults,
 			worldWideSearchResults,
 			isFetchingCityBasedResults,

@@ -1,24 +1,28 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { trackEvent } from 'Utils/analytics';
-import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 import LateralCarousel from 'Components/common/lateralCarousel';
 import { SearchCollectionCard } from 'Components/desktop/collectionCard';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-const showPrice = true;
-const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
+const SearchCollectionCardList = ({ collections, query }) => {
 	const collectionCards = collections.map((collection, index) => {
-		if (collection?.isHidden) {
-			return null;
-		}
+		if (collection?.isHidden) return null;
 
-		const categoryUrl = `/${lang}/-c-${collection?.id}/`;
+		const sendCollectionClickAnalytics = () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEARCH.RESULT_CLICKED,
+				Query: query,
+				[ANALYTICS_PROPERTIES.RESULT_TYPE]: collection.resultType,
+			});
+		};
 		return (
 			<SearchCollectionCard
 				key={collection.collectionId}
 				collectionCardInfo={collection}
 				id={collection.collectionId}
 				isSearch={true}
+				onCardClick={sendCollectionClickAnalytics}
 			/>
 		);
 	});
@@ -37,10 +41,10 @@ const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
 	);
 };
 
-SearchCategoryCardList.propTypes = {
+SearchCollectionCardList.propTypes = {
 	collections: PropTypes.array,
 	lang: PropTypes.string,
 	categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
 };
 
-export default SearchCategoryCardList;
+export default SearchCollectionCardList;

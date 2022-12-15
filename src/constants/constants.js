@@ -141,7 +141,7 @@ export const ORDER_STATUS_TYPES = {
 export const PAGE_TYPE = {
 	HOME: 'Home Page',
 	CITY: 'City Page',
-	SEARCH_LIST: 'SEARCH_LIST',
+	SEARCH_LIST: 'Search Results Page',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
 	CATEGORY: 'Category Page',
@@ -791,6 +791,8 @@ export const MICROAUTH_EVENT = {
 	FAILED: 'Microauth Failed',
 };
 
+export const SEARCH_DEBOUNCE_DELAY = 250;
+
 export const LIVE_CHAT_DELAY = 7000;
 
 export const GTM_INITIALIZATION_DELAY = 0;
@@ -909,20 +911,6 @@ export const SEARCH_LOCATION = {
 	MID: 'mid',
 	TAB: 'tab',
 	NONE: 'none',
-};
-
-export const SEARCH_EVENT = {
-	SEARCH_INITIATED: 'Search Initiated',
-	SEARCH_RESULTS_VIEWED: 'Search Results Viewed',
-	SEARCH_RESULTS_CLICKED: 'Search Results Clicked',
-};
-
-export const SEARCH_ENTITY_TYPE = {
-	CATEGORY: 'Category',
-	SUB_CATEGORY: 'Sub Category',
-	COLLECTION: 'Collection',
-	EXPERIENCE: 'Product',
-	CITY: 'City',
 };
 
 export const APPLIED_PROMO_CODE = 'appliedCouponCode';

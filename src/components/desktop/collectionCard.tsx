@@ -119,6 +119,7 @@ const CollectionCard = ({
 	collectionNamePrefix,
 	showPrice = true,
 	isSearch,
+	onCardClick,
 }) => {
 	const {
 		displayName,
@@ -161,7 +162,11 @@ const CollectionCard = ({
 			key={id}
 			passHref
 		>
-			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
+			<CollectionContainerWrapper
+				onClick={onCardClick}
+				className={'collection-card'}
+				as={'a'}
+			>
 				<CollectionCardContainer>
 					<ImageContainer>
 						<Image

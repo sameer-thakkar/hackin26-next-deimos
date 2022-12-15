@@ -153,9 +153,9 @@ function SearchResultsElements({
 	isRecentSearches,
 	isTopCollections,
 	handleResultsClick,
-	...props
+	lang,
+	citiesMap,
 }) {
-	const { lang, citiesMap } = props;
 	const resultSectionClassName = classNames({
 		'nearby-cities-section': isNearBy,
 		'search-result-section': isSearchResults,
@@ -163,6 +163,14 @@ function SearchResultsElements({
 	});
 
 	if (!results) return null;
+
+	const onSearchItemClick = ({ rank, searchType }) => {
+		handleResultsClick({
+			rank,
+			searchType,
+			resultTitle: title,
+		});
+	};
 
 	return (
 		<ResultSection className={resultSectionClassName}>
@@ -294,7 +302,8 @@ function SearchResultsElements({
 								imageUrl={imageUrl}
 								displayName={displayName}
 								name={name}
-								handleResultsClick={handleResultsClick}
+								rank={index + 1}
+								onSearchItemClick={onSearchItemClick}
 							/>
 						);
 					})}
@@ -314,7 +323,8 @@ const SearchItem = ({
 	name,
 	searchType,
 	imageUrl,
-	handleResultsClick,
+	rank,
+	onSearchItemClick,
 }) => {
 	const cityLinkClasses = classNames({
 		'city-link': isMobile,
@@ -324,7 +334,7 @@ const SearchItem = ({
 		<Link as={pageLinkAs} href={pageLinkHref} passHref>
 			<SearchResultLinks
 				className={cityLinkClasses}
-				onClick={() => handleResultsClick(searchType)}
+				onClick={() => onSearchItemClick({ rank, searchType })}
 			>
 				<div className={'icon-container'}>
 					<SearchItemImage

@@ -21,11 +21,7 @@ import {
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import {
-	GLOBAL_CITY_CODE,
-	SEARCH_EVENT,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { SEARCH_LOCATION } from 'Constants/constants';
 
 /* Utilities */
 import { getWebPathString } from 'Utils/urlUtils';
@@ -37,11 +33,11 @@ import {
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
-import { getCityDisplayName } from 'Utils/cityUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 /* Styled Components */
 const StickyFooterWrapper = styled.div`
@@ -173,7 +169,7 @@ class StickyFooterElements extends React.Component {
 
 	sendAnalyticsEvent = () => {
 		trackEvent({
-			eventName: 'Search Started',
+			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
 			Placement: SEARCH_LOCATION.TAB,
 		});
 	};

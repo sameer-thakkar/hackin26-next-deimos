@@ -23,6 +23,7 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const SearchInputWrapper = styled.div`
 	border-radius: 8px;
@@ -127,15 +128,21 @@ class SearchBoxElements extends React.PureComponent {
 		const { searchLocation, lang } = this.props;
 		this.setState({ isFocused: true });
 		if (searchLocation === SEARCH_LOCATION.MID) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
+				Placement: searchLocation,
+			});
 			Router.push(
 				`${lang ? '/[lang]' : ''}/search`,
 				`${lang ? `/${lang}` : ''}/search`,
 			);
+			return;
 		}
 		if (searchLocation) {
+			//search results page - search box - mWeb only
 			trackEvent({
-				eventName: 'Search Started',
-				Placement: searchLocation,
+				eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
+				[ANALYTICS_PROPERTIES.INITIAL_STATE]: null,
 			});
 		}
 	};

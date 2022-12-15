@@ -1,11 +1,16 @@
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import SearchCardGrid from 'Components/mobile/searchCardGrid';
 import SearchHeader from 'Components/mobile/searchHeader';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import PageLoader from 'Components/common/pageLoader';
-import { strings } from 'Constants/strings';
+
 import {
 	filterSearchResults,
 	getTotalUnavailableResults,
@@ -17,14 +22,13 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import UniversalSearch from 'Containers/mobile/universalSearch';
-import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
-import { getFontDetailsByLabel } from '@headout/aer';
+
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import styled from 'styled-components';
+import { strings } from 'Constants/strings';
+
 import { NoResultsSvg } from 'Assets/svg/alert';
-import Link from 'next/link';
+import Conditional from 'Components/common/conditional';
 
 const GoHomeButton = styled.button`
 	padding: 12px 80px;
@@ -128,103 +132,6 @@ class SearchListPageElements extends React.Component {
 		}
 	}
 
-	getProductAndCollectionSection = (searchResults, isCityBasedSearch) => {
-		const { query, cityCode, citiesMap, showMorePressed } = this.props;
-		if (!hasAvailableSearchResults(searchResults)) {
-			return null;
-		}
-		const {
-			products: { hits: productHits, tHits: totalResults, nextPageUrl },
-		} = searchResults;
-		const filteredProductHits = filterSearchResults(productHits);
-		const totalUnavailableResults = getTotalUnavailableResults(productHits);
-		const cityDisplayName = citiesMap?.[cityCode]?.displayName;
-		return (
-			<div className='search-page-wrapper'>
-				{filteredProductHits.length > 0 ? (
-					<div className='products-search-results'>
-						<div className={'search-count-display'}>
-							<span>
-								{isCityBasedSearch
-									? strings.formatString(
-											strings.CP_TOP_CARD_DESC,
-											'',
-											<b>{cityDisplayName}</b>,
-									  )
-									: strings.SEARCH_LIST_PAGE
-											.WORLD_EXPERIENCES}
-							</span>
-						</div>
-						<SearchCardGrid
-							products={filteredProductHits}
-							showCityName={cityCode === ''}
-							showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
-							showShowMore={
-								productHits.length <
-								totalResults - totalUnavailableResults
-							}
-							showMoreClickCallback={() => {
-								showMorePressed({
-									query,
-									cityCode,
-									nextPageUrl,
-									isWorldWideSearch: !isCityBasedSearch,
-								});
-							}}
-						/>
-					</div>
-				) : null}
-			</div>
-		);
-	};
-
-	noResultsFound = () => {
-		const {
-			query,
-			cityBasedSearchResults,
-			worldWideSearchResults,
-			isFetchingCityBasedResults,
-			isFetchingWorldWideResults,
-		} = this.props;
-		if (
-			isFetchingCityBasedResults ||
-			isFetchingWorldWideResults ||
-			hasAvailableSearchResults(cityBasedSearchResults) ||
-			hasAvailableSearchResults(worldWideSearchResults)
-		) {
-			return null;
-		}
-		return (
-			<div className='no-results-found'>
-				<SearchListPageHeading>
-					{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS} <b>{query}</b>
-				</SearchListPageHeading>
-				<div className='products-search-results'>
-					<div className='search-count-display'>
-						<NotFoundContainer>
-							<NoResultsSvg width={300} />
-							<div>
-								<NotFoundHeading>
-									{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
-								</NotFoundHeading>
-								<NotFoundText>
-									{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
-								</NotFoundText>
-								<Link prefetch={true} href={'/'} as={'/'}>
-									<a>
-										<GoHomeButton>
-											{strings.SEARCH_LIST_PAGE.GO_HOME}
-										</GoHomeButton>
-									</a>
-								</Link>
-							</div>
-						</NotFoundContainer>
-					</div>
-				</div>
-			</div>
-		);
-	};
-
 	render() {
 		const {
 			query,
@@ -234,27 +141,7 @@ class SearchListPageElements extends React.Component {
 			isFetchingWorldWideResults,
 			cityCode,
 			helmetFunctions,
-			location,
 		} = this.props;
-		const {
-			query: { lang },
-		} = location;
-		if (!query) {
-			return (
-				<AlgoliaSearchContext.Consumer>
-					{algoliaSearchIndexes => (
-						<>
-							<HelmetUtilities {...helmetFunctions} />
-							<UniversalSearch
-								{...algoliaSearchIndexes}
-								lang={lang}
-								location={location}
-							/>
-						</>
-					)}
-				</AlgoliaSearchContext.Consumer>
-			);
-		}
 		if (
 			!haveSearchResultsLoaded({
 				cityBasedSearchResults,
@@ -266,24 +153,17 @@ class SearchListPageElements extends React.Component {
 		) {
 			return <PageLoader />;
 		}
+
 		return (
-			<div className='search-page-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				<SearchHeader searched={query} />
-				{hasSearchResults(cityBasedSearchResults) && cityCode
-					? this.getProductAndCollectionSection(
-							cityBasedSearchResults,
-							true,
-					  )
-					: null}
-				{hasSearchResults(worldWideSearchResults)
-					? this.getProductAndCollectionSection(
-							worldWideSearchResults,
-							false,
-					  )
-					: null}
-				{this.noResultsFound()}
-			</div>
+			<SearchResultsPage
+				helmetFunctions={helmetFunctions}
+				query={query}
+				cityBasedSearchResults={cityBasedSearchResults}
+				worldWideSearchResults={worldWideSearchResults}
+				cityCode={cityCode}
+				citiesMap={this.props.citiesMap}
+				showMorePressed={this.props.showMorePressed}
+			/>
 		);
 	}
 }
@@ -293,3 +173,151 @@ const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 const SearchListPage = connectSearchListPage(SearchListPageElements);
 
 export default SearchListPage;
+
+function SearchResultsPage({
+	helmetFunctions,
+	cityBasedSearchResults,
+	worldWideSearchResults,
+	cityCode,
+	citiesMap,
+	showMorePressed,
+}) {
+	const router = useRouter();
+	const query = router.query?.q;
+
+	return (
+		<div className='search-page-wrapper'>
+			<HelmetUtilities {...helmetFunctions} />
+			<SearchHeader searched={query} />
+			<Conditional
+				if={hasSearchResults(cityBasedSearchResults) && cityCode}
+			>
+				<ProductCollectionSection
+					searchResults={cityBasedSearchResults}
+					isCityBasedSearch={true}
+					query={query}
+					cityCode={cityCode}
+					showMorePressed={showMorePressed}
+					citiesMap={citiesMap}
+				/>
+			</Conditional>
+			<Conditional if={hasSearchResults(worldWideSearchResults)}>
+				<ProductCollectionSection
+					searchResults={worldWideSearchResults}
+					isCityBasedSearch={false}
+					cityCode={cityCode}
+					showMorePressed={showMorePressed}
+					query={query}
+					citiesMap={citiesMap}
+				/>
+			</Conditional>
+			<NoResultFound
+				query={query}
+				cityBasedSearchResults={cityBasedSearchResults}
+				worldWideSearchResults={worldWideSearchResults}
+			/>
+		</div>
+	);
+}
+
+const ProductCollectionSection = ({
+	searchResults,
+	isCityBasedSearch,
+	cityCode,
+	showMorePressed,
+	query,
+	citiesMap,
+	...props
+}) => {
+	if (!hasAvailableSearchResults(searchResults)) {
+		return null;
+	}
+	const {
+		products: { hits: productHits, tHits: totalResults, nextPageUrl },
+	} = searchResults;
+	const filteredProductHits = filterSearchResults(productHits);
+	const totalUnavailableResults = getTotalUnavailableResults(productHits);
+	const cityDisplayName = citiesMap?.[cityCode]?.displayName;
+
+	const productsSearchResultHeading = `<span>${
+		isCityBasedSearch
+			? strings.formatString(
+					strings.CP_TOP_CARD_DESC,
+					'',
+					`<b>${cityDisplayName}</b>`,
+			  )
+			: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
+	}</span>`;
+
+	return (
+		<div className='search-page-wrapper'>
+			<Conditional if={filteredProductHits.length > 0}>
+				<div className='products-search-results'>
+					<DangerousHTML
+						className={'search-count-display'}
+						html={`${productsSearchResultHeading.replace(
+							/\r\n/g,
+							'<br>',
+						)}`}
+					/>
+					<SearchCardGrid
+						products={filteredProductHits}
+						showCityName={cityCode === ''}
+						showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
+						showShowMore={
+							productHits.length <
+							totalResults - totalUnavailableResults
+						}
+						showMoreClickCallback={() => {
+							showMorePressed({
+								query,
+								cityCode,
+								nextPageUrl,
+								isWorldWideSearch: !isCityBasedSearch,
+							});
+						}}
+					/>
+				</div>
+			</Conditional>
+		</div>
+	);
+};
+
+function NoResultFound(props) {
+	const { query, cityBasedSearchResults, worldWideSearchResults } = props;
+	if (
+		hasAvailableSearchResults(cityBasedSearchResults) ||
+		hasAvailableSearchResults(worldWideSearchResults)
+	) {
+		return null;
+	}
+	return (
+		<div className='no-results-found'>
+			<SearchListPageHeading>
+				{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS} <b>{query}</b>
+			</SearchListPageHeading>
+			<div className='products-search-results'>
+				<div className='search-count-display'>
+					<NotFoundContainer>
+						<NoResultsSvg width={300} />
+						<div>
+							<NotFoundHeading>
+								{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+							</NotFoundHeading>
+							<NotFoundText>
+								{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
+							</NotFoundText>
+							<Link href={'/'} as={'/'}>
+								<a>
+									<GoHomeButton>
+										{strings.SEARCH_LIST_PAGE.GO_HOME}
+									</GoHomeButton>
+								</a>
+							</Link>
+						</div>
+					</NotFoundContainer>
+				</div>
+			</div>
+		</div>
+	);
+}

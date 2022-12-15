@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
+import Link from 'next/link';
 
 /* Utilities */
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
@@ -28,16 +29,18 @@ import {
 import { getWebPathString } from 'Utils/urlUtils';
 
 /* Components/Containers */
+import SearchResults from 'Components/common/searchResults';
 import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 /* Constants */
 import {
 	PAGE_TYPE,
-	SEARCH_ENTITY_TYPE,
+	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Assets */
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
@@ -46,7 +49,6 @@ import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import SearchResults from './searchResults';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
@@ -238,6 +240,8 @@ const SearchResultLinks = styled.a`
 	}
 `;
 
+const TOP_DESTINATIONS = 'Top Destinations';
+const RECENTLY_SEARCHED = 'Recently Searched';
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -264,10 +268,9 @@ class UniversalSelectorElements extends React.Component {
 	};
 	containerRef = React.createRef();
 
-	sendAnalyticsEvent = () => {
+	sendAnalyticsEvent = ({ query, loadTime }) => {
 		const { searchLocation } = this.props;
 		const {
-			universalInputValue,
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
@@ -277,14 +280,21 @@ class UniversalSelectorElements extends React.Component {
 			topProductSearchCodeResults.length +
 			topCollectionsSearchCodeResults.length;
 		trackEvent({
-			eventName: 'Search Suggestions Viewed',
+			eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
 			Placement: searchLocation,
-			'Numbers of Suggestions': numOfSuggestions,
-			Query: universalInputValue,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
+			Query: query,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_CITY_SUGGESTIONS]:
+				topCitySearchCodeResults.length,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_EXPERIENCE_SUGGESTIONS]:
+				topProductSearchCodeResults.length,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS]:
+				topCollectionsSearchCodeResults.length,
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
 		});
 	};
 
-	componentDidUpdate(prevProps, prevState, snapshot) {
+	componentDidUpdate(prevProps, prevState) {
 		const {
 			universalInputValue,
 			isFetchingCityResults,
@@ -305,7 +315,7 @@ class UniversalSelectorElements extends React.Component {
 					prevState.topProductSearchCodeResults ||
 				topCitySearchCodeResults !== prevState.topCitySearchCodeResults)
 		) {
-			this.sendAnalyticsEvent();
+			this.onSuggestionsRendered?.();
 		}
 
 		if (prevState.universalInputValue !== this.state.universalInputValue) {
@@ -316,10 +326,22 @@ class UniversalSelectorElements extends React.Component {
 		this.debouncedFetchSuggestions.cancel();
 	}
 
+	calculateLoadTime = ({ query, startTime }) => {
+		const onSuggestionsRendered = () => {
+			const endTime = Date.now();
+			const loadTime = endTime - startTime + SEARCH_DEBOUNCE_DELAY;
+			this.sendAnalyticsEvent({ query, loadTime });
+		};
+		return onSuggestionsRendered.bind(this);
+	};
 	fetchSuggestions = query => {
 		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
 			this.props;
 		if (query.length > 0) {
+			this.onSuggestionsRendered = this.calculateLoadTime({
+				query,
+				startTime: Date.now(),
+			});
 			this.setState(
 				{
 					isFetchingCityResults: true,
@@ -378,7 +400,10 @@ class UniversalSelectorElements extends React.Component {
 			);
 		}
 	};
-	debouncedFetchSuggestions = debounce(this.fetchSuggestions, 250);
+	debouncedFetchSuggestions = debounce(
+		this.fetchSuggestions,
+		SEARCH_DEBOUNCE_DELAY,
+	);
 
 	handleUniversalSearchInput = e => {
 		this.setState({
@@ -398,7 +423,13 @@ class UniversalSelectorElements extends React.Component {
 		});
 		if (autoScrollOnFocus)
 			scrollElementToBelowDesktopHeader(this.containerRef.current, 5);
-		handleSearchBarDropdown(searchLocation);
+		let initialState;
+		if (this.showCloseByCities) {
+			initialState = TOP_DESTINATIONS;
+		} else if (this.showRecentSearches) {
+			initialState = RECENTLY_SEARCHED;
+		}
+		handleSearchBarDropdown({ searchLocation, initialState });
 		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
 		}
@@ -417,35 +448,41 @@ class UniversalSelectorElements extends React.Component {
 		});
 	};
 
-	handleSearchButton = searchPageUrl => {
+	handleSearchButton = (searchPageUrl, isKeyboard = false) => {
 		const { universalInputValue } = this.state;
+		this.handleResultsClick({
+			searchType: isKeyboard
+				? ANALYTICS_PROPERTIES.ENTER_KEY
+				: ANALYTICS_PROPERTIES.SEARCH_BUTTON,
+		});
 		if (searchPageUrl && universalInputValue) Router.push(searchPageUrl);
 	};
 
-	handleResultsClick = searchType => {
-		const { handleSearchBarDropdown } = this.props;
-		let entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+	handleResultsClick = ({ rank = null, searchType, resultTitle = null }) => {
+		//city , collection, product, 'Search Button', 'Search Query', 'Enter Key'
+		let suggestionType = searchType;
+
 		switch (searchType) {
 			case 'city':
-				entityType = SEARCH_ENTITY_TYPE.CITY;
+				suggestionType = ANALYTICS_PROPERTIES.CITY;
 				break;
 			case 'collections':
-				entityType = SEARCH_ENTITY_TYPE.COLLECTION;
+				suggestionType = ANALYTICS_PROPERTIES.COLLECTION;
 				break;
 			case 'product':
-				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+				suggestionType = ANALYTICS_PROPERTIES.EXPERIENCE;
 				break;
 			default:
-				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
 				break;
 		}
 		trackEvent({
-			eventName: 'Search Results Clicked',
-			'Result Type': entityType,
-			Placement: 'Suggestions',
+			eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTION_CLICKED,
+			[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType,
 			Query: this.state.universalInputValue,
+			Ranking: rank,
+			[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
+				resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
 		});
-		handleSearchBarDropdown(SEARCH_LOCATION.NONE);
 	};
 
 	handleKeyBoardKeys = event => {
@@ -500,7 +537,7 @@ class UniversalSelectorElements extends React.Component {
 				cityDisplayName,
 			)}`;
 			if (hoveredItem === 0) {
-				this.handleSearchButton(searchPageUrl);
+				this.handleSearchButton(searchPageUrl, true);
 			} else {
 				const currentDropdownItem =
 					searchDropdownItems[
@@ -521,22 +558,38 @@ class UniversalSelectorElements extends React.Component {
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
 		} = this.state;
+
+		const labelResults = ({ arr, key, val }) => {
+			return arr.map(item => {
+				item[key] = val;
+				return item;
+			});
+		};
+
 		const combinedResults = [
-			...topCollectionsSearchCodeResults,
-			...topProductSearchCodeResults,
-			...topCitySearchCodeResults,
+			...labelResults({
+				arr: topCollectionsSearchCodeResults,
+				key: 'searchType',
+				val: 'collections',
+			}),
+			...labelResults({
+				arr: topProductSearchCodeResults,
+				key: 'searchType',
+				val: 'product',
+			}),
+			...labelResults({
+				arr: topCitySearchCodeResults,
+				key: 'searchType',
+				val: 'city',
+			}),
 		];
+
 		combinedResults.forEach(results => {
-			const { cityCode, urlSlugs, neighbourhood, id, cityName } = results;
-			const type = urlSlugs
-				? 'city'
-				: neighbourhood
-				? 'product'
-				: 'collections';
+			const { cityCode, urlSlugs, id, cityName, searchType } = results;
 			let pageHref;
 			let countryAndCityDescription;
 			const countryName = getCityCountryName(citiesMap, cityCode);
-			switch (type) {
+			switch (searchType) {
 				case 'city':
 					pageHref = urlSlugs[lang ? lang.toUpperCase() : 'EN'];
 					countryAndCityDescription = countryName;
@@ -559,7 +612,6 @@ class UniversalSelectorElements extends React.Component {
 			}
 			results.countryAndCityDescription = countryAndCityDescription;
 			results.pageHref = pageHref;
-			results.searchType = type;
 		});
 		return combinedResults;
 	};
@@ -597,6 +649,8 @@ class UniversalSelectorElements extends React.Component {
 		const locationPinClass = classNames({
 			'location-pin-icon': true,
 		});
+		this.showCloseByCities = showCloseByCities;
+		this.showRecentSearches = showRecentSearches;
 
 		const searchPageUrl = `${
 			lang ? `/${lang}` : ''
@@ -648,6 +702,7 @@ class UniversalSelectorElements extends React.Component {
 								numberOfResults={3}
 								isNearBy={true}
 								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
 							/>
 						</Conditional>
 						<Conditional if={showRecentSearches}>
@@ -657,6 +712,7 @@ class UniversalSelectorElements extends React.Component {
 								numberOfResults={5}
 								isRecentSearches={true}
 								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
 							/>
 						</Conditional>
 						{universalInputValue.length > 0 ? (
@@ -667,25 +723,41 @@ class UniversalSelectorElements extends React.Component {
 								isNearBy={false}
 								isSearchResults={true}
 								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
 							/>
 						) : null}
 						<Conditional if={universalInputValue}>
-							<SearchResultLinks
-								className='city-link-desktop'
+							<Link
+								as={searchPageUrl}
 								href={searchPageUrl}
+								passHref
 							>
-								<div className={'icon-container'}>
-									<SmallSearchIconSvg className='digital-icon' />
-								</div>
-								<div className={'search-item-container'}>
-									<h2 className='input-text search-text '>
-										{strings.STICKY_FOOTER.HEADING.SEARCH}
-									</h2>
-									<h2 className='input-text'>
-										{universalInputValue}
-									</h2>
-								</div>
-							</SearchResultLinks>
+								<SearchResultLinks
+									className='city-link-desktop'
+									href={searchPageUrl}
+									onClick={() =>
+										this.handleResultsClick({
+											searchType:
+												ANALYTICS_PROPERTIES.SEARCH_QUERY,
+										})
+									}
+								>
+									<div className={'icon-container'}>
+										<SmallSearchIconSvg className='digital-icon' />
+									</div>
+									<div className={'search-item-container'}>
+										<h2 className='input-text search-text '>
+											{
+												strings.STICKY_FOOTER.HEADING
+													.SEARCH
+											}
+										</h2>
+										<h2 className='input-text'>
+											{universalInputValue}
+										</h2>
+									</div>
+								</SearchResultLinks>
+							</Link>
 						</Conditional>
 						<Conditional if={false}>
 							<NoResultsSection className='explore-digital-experiences-section'>
