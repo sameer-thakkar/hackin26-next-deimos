@@ -37,8 +37,13 @@ export const fetchCategoriesByCityCode =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableToursParam = 'include-unavailable=true';
+		const hiddenToursParam = 'include-hidden=true';
 
-		const queryParams = [cityCodeParam, unavailableToursParam];
+		const queryParams = [
+			cityCodeParam,
+			unavailableToursParam,
+			hiddenToursParam,
+		];
 		let queryString = queryParams.filter(query => !!query).join('&');
 		queryString += langParam;
 
