@@ -15,7 +15,7 @@ export const getDomainConfig = domain => (dispatch, getState) => {
 	let finalDomain = null;
 	switch (true) {
 		case isDevelopmentEnvironment():
-			finalDomain = `https://www.headout.com`;
+			finalDomain = process.env.NEXT_PUBLIC_BASE_URL;
 			break;
 		case isOnDemandEnv():
 			finalDomain = `https://www.test-headout.com`;

@@ -8,9 +8,7 @@ import CitiesPageMobile from 'Containers/mobile/citiesPage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getDiscoverableCityCodes, getHost } from 'Utils/stateUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import { redirectTo } from 'Utils/redirectUtils';
+import { getDiscoverableCityCodes } from 'Utils/stateUtils';
 import {
 	getLocalizedMetaTags,
 	getLocalizedSelfCanonicalUrl,
@@ -49,8 +47,6 @@ CitiesPage.getInitialProps = async ({
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const host = getHost(store.getState());
-	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	const { lang = 'en' } = query;
 
 	if (localizedStrings) {
@@ -60,10 +56,6 @@ CitiesPage.getInitialProps = async ({
 	}
 
 	await store.dispatch(changePage(PAGE_TYPE.CITIES));
-
-	if (redirectUrl) {
-		return redirectTo(res, redirectUrl);
-	}
 
 	const discoverableCityCodes = getDiscoverableCityCodes(state);
 	const numberOfLiveCities =

@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
@@ -353,6 +352,7 @@ const CollectionsPage = ({
 					if (tourGroupIds && tourGroupIds.length > 0) {
 						return (
 							<div
+								key={`${type}_${title.replace(/ /g, '_')}`}
 								id={`${type}_${title.replace(/ /g, '_')}`}
 								className={'carousel-sections'}
 							>

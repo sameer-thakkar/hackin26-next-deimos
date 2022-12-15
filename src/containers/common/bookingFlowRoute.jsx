@@ -137,7 +137,7 @@ import withCookies from 'HOC/withCookies';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getFlowType } from 'Utils/productUtils';
+import { getFlowType as getProductFlowType } from 'Utils/productUtils';
 
 /* Constants */
 import {
@@ -335,12 +335,14 @@ BookingFlowRouteScreen.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { query: params, pathname, asPath } = ownProps.router;
+	const { router } = ownProps;
+	const { query: params, pathname, asPath } = router;
+	const { id } = params ?? {};
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const hsid = getSandboxID(state);
 	const host = getHost(state);
-	const product = getProduct(state, params.id);
-	const flowType = getFlowType(product);
+	const product = getProduct(state, id);
+	const flowType = getProductFlowType(product);
 
 	return {
 		location,

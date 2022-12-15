@@ -269,11 +269,12 @@ BookingFlow.getInitialProps = async ctx => {
 		  ) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
 		: true; // hsid doesnt exist, no way to know on server if pax selection will be on Select Page or Checkout. (keeping user on select page is safer)
 	let pricing, product, isBroadwayProduct;
+
+	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(fetchProduct({ id, lang, req })),
 			store.dispatch(resetBookingStore({ id })),
-			store.dispatch(changePage(PAGE_TYPE.BOOKING)),
 			store.dispatch(fetchCities()),
 		]).then(() => {
 			product = getProduct(store.getState(), id);
@@ -829,8 +830,7 @@ BookingFlow.getInitialProps = async ctx => {
 									time,
 									pax: getSanitizedPaxQuery(people),
 								},
-								isServer,
-								res,
+								product,
 							);
 						return {
 							helmetFunctions,
@@ -854,8 +854,7 @@ BookingFlow.getInitialProps = async ctx => {
 							tourId: tourIdFromUrl,
 							time,
 						},
-						isServer,
-						res,
+						product,
 					);
 					return {
 						helmetFunctions,
@@ -878,6 +877,7 @@ BookingFlow.getInitialProps = async ctx => {
 						date: dateFromUrl,
 						tourId: tourIdFromUrl,
 					},
+					product,
 				);
 				return {
 					helmetFunctions,
@@ -899,6 +899,7 @@ BookingFlow.getInitialProps = async ctx => {
 					variantId,
 					date: dateFromUrl,
 				},
+				product,
 			);
 			return {
 				helmetFunctions,
@@ -918,8 +919,7 @@ BookingFlow.getInitialProps = async ctx => {
 				lang: lang,
 				variantId,
 			},
-			isServer,
-			res,
+			product,
 		);
 		return {
 			helmetFunctions,
@@ -986,8 +986,7 @@ BookingFlow.getInitialProps = async ctx => {
 									tourId: tourIdFromUrl,
 									pax: getSanitizedPaxQuery(people),
 								},
-								isServer,
-								res,
+								product,
 							);
 						return {
 							helmetFunctions,
@@ -1012,8 +1011,7 @@ BookingFlow.getInitialProps = async ctx => {
 							tourId: tourIdFromUrl,
 							isPaxOnSelectPage,
 						},
-						isServer,
-						res,
+						product,
 					);
 					return {
 						helmetFunctions,
@@ -1037,8 +1035,7 @@ BookingFlow.getInitialProps = async ctx => {
 						time,
 						isPaxOnSelectPage,
 					},
-					isServer,
-					res,
+					product,
 				);
 				return {
 					helmetFunctions,
@@ -1061,8 +1058,7 @@ BookingFlow.getInitialProps = async ctx => {
 					date: dateFromUrl,
 					isPaxOnSelectPage,
 				},
-				isServer,
-				res,
+				product,
 			);
 			return {
 				helmetFunctions,
@@ -1083,8 +1079,7 @@ BookingFlow.getInitialProps = async ctx => {
 				variantId,
 				isPaxOnSelectPage,
 			},
-			isServer,
-			res,
+			product,
 		);
 		return {
 			helmetFunctions,
@@ -1106,8 +1101,7 @@ BookingFlow.getInitialProps = async ctx => {
 				location,
 				lang,
 			},
-			isServer,
-			res,
+			product,
 		);
 	}
 	return {

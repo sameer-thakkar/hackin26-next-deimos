@@ -57,7 +57,9 @@ Sets `APP_ENV=development` and `NODE_ENV=development`.
 $ yarn dev
 ```
 
-> _⚠️ Do `yarn build` before running `yarn dev` for the first time, as required css files are generated on build._
+> **Warning**
+>
+> Do `yarn build` before running `yarn dev` for the first time, as required css files are generated on build.
 
 ## Local build testing
 

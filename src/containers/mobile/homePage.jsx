@@ -23,7 +23,6 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import {
 	mapDispatchToProps,
 	mapStateToProps,
-	mergeProps,
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -81,15 +80,11 @@ const SpaceBlock = styled.div`
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
-		onMountDispatch: PropTypes.func,
-		onUpdateDispatch: PropTypes.func,
 		host: PropTypes.string,
 	};
 
 	componentDidMount() {
-		const { onMountDispatch } = this.props;
 		sendHomePageViewEvent();
-		onMountDispatch();
 		window.scrollTo({
 			top: 0,
 			left: 0,
@@ -182,7 +177,7 @@ class HomePage extends React.Component {
 	}
 }
 
-const connectPage = connect(mapStateToProps, mapDispatchToProps, mergeProps);
+const connectPage = connect(mapStateToProps, mapDispatchToProps);
 
 const createHomePage = comp => connectPage(comp);
 

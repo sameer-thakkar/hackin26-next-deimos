@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
 import dynamic from 'next/dynamic';
@@ -42,7 +42,6 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -450,29 +449,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
-	const onMountDispatch = ({ cityCode }) => {
-		const { host } = stateProps;
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			Router.replace('/category/[id]', redirectUrl);
-		}
-		dispatchProps.onMountDispatch({ cityCode });
-	};
-
-	return {
-		...stateProps,
-		...dispatchProps,
-		onMountDispatch,
-		...ownProps,
-	};
-};
-
-const connectCitiesPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-	mergeProps,
-);
+const connectCitiesPage = connect(mapStateToProps, mapDispatchToProps);
 
 const CitiesPage = withRouter(
 	connectCitiesPage(withCookies(CitiesPageElements)),

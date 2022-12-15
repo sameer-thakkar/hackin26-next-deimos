@@ -492,29 +492,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
-	const onMountDispatch = ({ cityCode, cookies }) => {
-		const { host } = stateProps;
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			Router.replace('/category/[id]', redirectUrl);
-		}
-		dispatchProps.onMountDispatch({ cityCode, cookies });
-	};
-
-	return {
-		...ownProps,
-		...stateProps,
-		...dispatchProps,
-		onMountDispatch,
-	};
-};
-
-const connectCitiesPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-	mergeProps,
-);
+const connectCitiesPage = connect(mapStateToProps, mapDispatchToProps);
 
 const CitiesPage = withRouter(
 	connectCitiesPage(withCookies(CitiesPageElements)),

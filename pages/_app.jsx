@@ -94,6 +94,7 @@ import {
 	loadCSSAsynchronously,
 } from 'Utils/criticalCssUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 
 /* Constants */
 import {
@@ -107,6 +108,7 @@ import {
 	EVENTS,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
+	LTD_COLLECTION_ID,
 	PAGE_TYPE,
 	QUERY_PARAM,
 	RTL_LANGUAGE_CODES,
@@ -1010,15 +1012,42 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 
 	initGlobalLocale({ lang, cookies });
 
+	//Redirects for evanevans.headout.com and other affiliate specific sub-domains
+	const state = store.getState();
+	const currentPage = getCurrentPage(state);
+	const host = getHost(state);
+	const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
+	if (whitelistedCategoryUrl) {
+		switch (currentPage) {
+			case PAGE_TYPE.EXPERIENCE:
+				const { primaryCollection } =
+					getProduct(state, query?.id) ?? {};
+				if (primaryCollection?.id !== LTD_COLLECTION_ID) {
+					return redirectTo(res, whitelistedCategoryUrl, 301);
+				}
+				break;
+			case PAGE_TYPE.COLLECTION:
+				if (Number(query?.id) !== LTD_COLLECTION_ID) {
+					return redirectTo(res, whitelistedCategoryUrl, 301);
+				}
+				break;
+			case PAGE_TYPE.CITY:
+			case PAGE_TYPE.HOME:
+			case PAGE_TYPE.CATEGORY:
+			case PAGE_TYPE.SUB_CATEGORY:
+				return redirectTo(res, whitelistedCategoryUrl, 301);
+		}
+	}
+
 	return {
 		lang,
 		pageProps: transformedPageProps,
 		cookies,
-		currentPage: getCurrentPage(store.getState()),
+		currentPage,
 		isServer,
 		location,
 		serverStatusCode,
-		host: getHost(store.getState()),
+		host,
 		localizedStrings,
 		isBot: isUABot,
 		isCritical: isCritical,

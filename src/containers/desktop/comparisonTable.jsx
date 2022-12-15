@@ -1,6 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
-import Router from 'next/router';
+import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -28,6 +28,7 @@ import { trackButtonClick } from 'Utils/analytics';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import { getApiString } from 'Utils/urlUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
 
 /* Redux Store */
 import { fetchCalendarInventories } from 'Thunks/calendar';
@@ -36,7 +37,11 @@ import { resetBookingStore } from 'Actions/booking';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { EN } from 'Static/labels/english';
-import { CANCELLATION_POLICY } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	CANCELLATION_POLICY,
+} from 'Constants/constants';
 
 /* Styled Components */
 import {
@@ -55,10 +60,23 @@ import {
 	InclusionsContainer,
 } from 'Containers/desktop/comparisonTableStyles';
 
-const BookNowLink = ({ lang, id }) => {
-	const booingFlowUrl = `/${
+const BookNowLink = ({ lang, id, flowType }) => {
+	const router = useRouter();
+	let substageRoute = '';
+
+	switch (true) {
+		case flowType === BOOKING_FLOW_TYPE.SEATMAP?.toUpperCase():
+			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_SELECT}/`;
+			break;
+		case flowType === BOOKING_FLOW_TYPE.SVG?.toUpperCase():
+			substageRoute = `${BOOKING_FLOW_STAGE.SVG_SELECT}/`;
+			break;
+		default:
+			substageRoute = '';
+	}
+	const bookingFlowUrl = `/${
 		lang && lang !== 'en' ? `${lang}/` : ''
-	}book/${id}/select`;
+	}book/${id}/${substageRoute}`;
 	return (
 		<BookNowButton
 			className={'link-wrapper'}
@@ -67,7 +85,7 @@ const BookNowLink = ({ lang, id }) => {
 					buttonText: EN.CBB_BOOK_NOW,
 					intent: 'Book',
 				});
-				Router.push(booingFlowUrl);
+				router.push(bookingFlowUrl);
 			}}
 		>
 			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
@@ -143,6 +161,7 @@ const productAvailabilitySection = ({
 	hasInventoryLoaded,
 	lang,
 	picksTourInfo,
+	calendarFlowType,
 }) =>
 	picksInfoIds.map((id, index) => {
 		const elementClassName = classNames({
@@ -153,8 +172,10 @@ const productAvailabilitySection = ({
 				<AvailabilityContainer>
 					<Conditional if={!hasInventoryLoaded}>
 						<AvailabilitySection>
-							{Array.from(new Array(5), _ => (
-								<ShimmerBlock />
+							{Array.from(new Array(5), (_, index) => (
+								<ShimmerBlock
+									key={`${elementClassName}-shimmer-${index}`}
+								/>
 							))}
 						</AvailabilitySection>
 					</Conditional>
@@ -168,7 +189,11 @@ const productAvailabilitySection = ({
 							/>
 						</AvailabilitySection>
 					</Conditional>
-					<BookNowLink id={id} lang={lang} />
+					<BookNowLink
+						id={id}
+						lang={lang}
+						flowType={calendarFlowType?.[id]}
+					/>
 				</AvailabilityContainer>
 			</TableRowElement>
 		);
@@ -314,6 +339,7 @@ const ComparisonTable = ({
 	onResetBookingStore,
 	picksTourInfo,
 	lang,
+	calendarFlowType,
 }) => {
 	const [hasInventoryLoaded, setHasInventoryLoaded] = React.useState(false);
 	React.useEffect(() => {
@@ -341,6 +367,7 @@ const ComparisonTable = ({
 						hasInventoryLoaded,
 						picksTourInfo,
 						lang,
+						calendarFlowType,
 					})}
 				</TableRowSection>
 			</TableRow>
@@ -398,13 +425,19 @@ const mapStateToProps = (state, ownProps) => {
 	const {
 		comparisonTableInfo: { tourGroupIds: picksInfoIds },
 	} = ownProps;
-	let picksTourInfo = {};
+	let picksTourInfo = {},
+		calendarFlowType = {};
 	picksInfoIds.forEach(id => {
 		picksTourInfo[id] = getProductCard(state, id);
+	});
+	picksInfoIds.forEach(id => {
+		calendarFlowType[id] =
+			getCalendarInventories(state, id)?.flowType ?? null;
 	});
 	return {
 		picksInfoIds,
 		picksTourInfo,
+		calendarFlowType,
 	};
 };
 

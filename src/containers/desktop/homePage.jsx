@@ -31,7 +31,6 @@ import { strings } from 'Constants/strings';
 import {
 	mapDispatchToProps,
 	mapStateToProps,
-	mergeProps,
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -47,8 +46,6 @@ class HomePage extends React.Component {
 		citiesMap: PropTypes.object,
 		bannerImages: PropTypes.array,
 		bannerImageClickUrls: PropTypes.array,
-		onMountDispatch: PropTypes.func,
-		onUpdateDispatch: PropTypes.func,
 		inTransition: PropTypes.bool,
 		user: PropTypes.object,
 		cookies: PropTypes.object,
@@ -58,15 +55,9 @@ class HomePage extends React.Component {
 	};
 
 	componentDidMount() {
-		this.props.onMountDispatch();
 		sendHomePageViewEvent();
 		exitIntentDetector(false, getExitIntentConfiguration({}));
 	}
-
-	componentDidUpdate() {
-		this.props.onUpdateDispatch();
-	}
-
 	render() {
 		const {
 			host,
@@ -160,7 +151,7 @@ class HomePage extends React.Component {
 	}
 }
 
-const connectPage = connect(mapStateToProps, mapDispatchToProps, mergeProps);
+const connectPage = connect(mapStateToProps, mapDispatchToProps);
 
 const createHomePage = comp => connectPage(comp);
 

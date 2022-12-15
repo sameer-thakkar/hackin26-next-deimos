@@ -1,7 +1,6 @@
 /* Node Modules */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import Router from 'next/router';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -22,7 +21,7 @@ import { fetchCities } from 'Thunks/city';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 /* Assets */
-import { CloseSVGIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { ChevronRight } from 'Assets/svg/productCard';
 /* Utilities */
 import {
@@ -35,10 +34,8 @@ import {
 import { sortObjectAlphabetically } from 'Utils/gen';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 /* Typography */
-import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -183,11 +180,11 @@ class CitiesPageElements extends Component {
 							citySearchIndex
 								.search(cityInputValue)
 								.then(({ hits }) => {
-									const topFiveCitySearchCodeResults = hits.map(
-										({ cityCode }) => cityCode,
-									);
+									const topFiveCitySearchCodeResults =
+										hits.map(({ cityCode }) => cityCode);
 									this.setState({
-										cityCodeSearchResults: topFiveCitySearchCodeResults,
+										cityCodeSearchResults:
+											topFiveCitySearchCodeResults,
 										isFetchingResults: false,
 									});
 								});
@@ -287,10 +284,8 @@ class CitiesPageElements extends Component {
 				>
 					<SearchResultsWrapper>
 						{gridStructure.map(section => {
-							const {
-								heading,
-								cityCodes: sectionCityCodes,
-							} = section;
+							const { heading, cityCodes: sectionCityCodes } =
+								section;
 							return (
 								<CityCardsVerticalList
 									key={section.heading}
@@ -376,29 +371,7 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
-	const onMountDispatch = () => {
-		const { host } = stateProps;
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			Router.replace('/category/[id]', redirectUrl);
-		}
-		dispatchProps.onMountDispatch();
-	};
-
-	return {
-		...stateProps,
-		...dispatchProps,
-		onMountDispatch,
-		...ownProps,
-	};
-};
-
-const connectCitiesPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-	mergeProps,
-);
+const connectCitiesPage = connect(mapStateToProps, mapDispatchToProps);
 
 const CitiesPage = connectCitiesPage(withCookies(CitiesPageElements));
 

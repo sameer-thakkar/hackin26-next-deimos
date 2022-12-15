@@ -11,10 +11,8 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 import { getMetaDescription, getMetaTags, getTitle } from 'Utils/homePage';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
-	getHost,
 	getUserLandingUrl,
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
@@ -72,13 +70,8 @@ HomePage.getInitialProps = async ({
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const isBot = isBotfromStateUtils(state);
-	const host = getHost(state);
-	const redirectUrl = getWhitelistedCategoryUrl({ host });
 
 	/* PrePush Server Functions */
-	if (redirectUrl) {
-		return redirectTo(res, redirectUrl);
-	}
 	const userLandingUrl = getUserLandingUrl(state);
 	if (userLandingUrl) {
 		return redirectTo(res, userLandingUrl);

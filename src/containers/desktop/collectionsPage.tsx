@@ -383,6 +383,7 @@ const CollectionsPage = ({
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
 								<SectionContainer
+									key={`${type}_${title.replace(/ /g, '_')}`}
 									id={`${type}_${title.replace(/ /g, '_')}`}
 									className={'carousel-sections'}
 								>

@@ -830,7 +830,10 @@ export const getTourCityCode = product => product?.city?.code;
 
 export const getCityDisplayName = product => product?.city?.displayName;
 
-/* To do: might have to update the variable name depending on BE changes */
+/*
+TODO: might have to update the variable name depending on BE changes
+* Note: Product FlowType is in Uppercase (product API). BOOKING_FLOW_TYPE constant or getFlowType from bookingUtils is in lowercase. Please exercise caution when making comparisons.
+*/
 export const getFlowType = product => product?.flowType;
 
 export const isDigitalExperienceProduct = product =>

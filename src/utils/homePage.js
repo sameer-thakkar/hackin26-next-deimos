@@ -1,4 +1,3 @@
-import Router from 'next/router';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
@@ -23,7 +22,6 @@ import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import PlatformUtils from './platformUtils';
 import { trackPageView } from './analytics';
-import { getWhitelistedCategoryUrl } from './categoryUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 export const getMetaTags = () => {
@@ -98,30 +96,3 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		);
 	},
 });
-
-export const mergeProps = (stateProps, dispatchProps, ownProps) => {
-	const onMountDispatch = () => {
-		const { host } = stateProps;
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			Router.replace('/category/[id]', redirectUrl);
-		}
-		dispatchProps.onMountDispatch();
-	};
-
-	const onUpdateDispatch = () => {
-		const { host } = stateProps;
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			Router.replace('/category/[id]', redirectUrl);
-		}
-	};
-
-	return {
-		...ownProps,
-		...stateProps,
-		...dispatchProps,
-		onMountDispatch,
-		onUpdateDispatch,
-	};
-};

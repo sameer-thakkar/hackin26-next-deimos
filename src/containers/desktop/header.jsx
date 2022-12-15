@@ -1037,7 +1037,7 @@ HeaderElements.propTypes = {
 	booking: PropTypes.object,
 	fetchingStatus: PropTypes.number,
 	onCityChange: PropTypes.func,
-	categoriesByCityCode: PropTypes.object,
+	categoriesByCityCode: PropTypes.array,
 	location: PropTypes.object,
 	superCategories: PropTypes.object,
 	languageMap: PropTypes.array,

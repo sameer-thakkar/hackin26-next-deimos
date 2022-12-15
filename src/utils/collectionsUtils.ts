@@ -14,6 +14,7 @@ import {
 	getBlogsByCollectionId,
 	getCurrentPage,
 	getNearByCityCodes,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -151,9 +152,9 @@ export const getCategoriesAndSubCategoriesInfo = (
 	if (isExperiencePage && primaryCategory) {
 		const primaryCategoryIndex =
 			categoriesByCityCode?.indexOf(primaryCategory);
-		categoriesByCityCode.splice(primaryCategoryIndex, 1);
-		categoriesByCityCode.unshift(primaryCategory);
-		categoriesByCityCode = categoriesByCityCode.slice(0, 6);
+		categoriesByCityCode?.splice(primaryCategoryIndex, 1);
+		categoriesByCityCode?.unshift(primaryCategory);
+		categoriesByCityCode = categoriesByCityCode?.slice(0, 6);
 	}
 
 	if (isHeaderDropdown) {

@@ -23,11 +23,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import {
-	getCitiesMap,
-	getDiscoverableCityCodes,
-	getHost,
-} from 'Utils/stateUtils';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import {
 	getCanonicalUrl,
@@ -36,7 +32,6 @@ import {
 	getTitle,
 } from 'Utils/citiesFeedPage';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
@@ -157,11 +152,6 @@ CityPage.getInitialProps = async ({
 	localizedStrings,
 }) => {
 	/* PrePush Server Functions */
-	const host = getHost(store.getState());
-	const redirectUrl = getWhitelistedCategoryUrl({ host });
-	if (redirectUrl) {
-		return redirectTo(res, redirectUrl, 301);
-	}
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
 

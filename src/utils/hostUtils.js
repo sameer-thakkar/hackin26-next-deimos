@@ -1,13 +1,12 @@
-import { HEADOUT_DOMAIN } from 'Constants/constants';
+import { HEADOUT_DOMAIN, LTD_COLLECTION_ID } from 'Constants/constants';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 export const getWhitelistedCategoryIds = ({ host }) => {
 	const subdomain = host.split('.')[0];
 	switch (subdomain) {
 		case 'margotickets':
 		case 'evanevans':
-			return ['167'];
+			return [String(LTD_COLLECTION_ID)];
 		default:
 			return null;
 	}
