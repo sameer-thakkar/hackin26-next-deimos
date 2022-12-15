@@ -135,7 +135,12 @@ const ReservationSelectScreen = dynamic(
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getHost, getProduct, getSandboxID } from 'Utils/stateUtils';
+import {
+	getHost,
+	getProduct,
+	getSandboxID,
+	getBooking,
+} from 'Utils/stateUtils';
 import withCookies from 'HOC/withCookies';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -162,6 +167,7 @@ const BookingFlowRouteScreen = ({
 	host,
 	flowType,
 	setFingerprintVisitorDetails,
+	booking,
 }) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
@@ -206,12 +212,13 @@ const BookingFlowRouteScreen = ({
 		) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
 
 	React.useEffect(() => {
+		const { fingerprintVisitorDetails } = booking;
 		setBookingFlowMountTime(Date.now());
 		const fetchAndSetFingerprintDetails = async () => {
 			const details = await getFingerprintVisitorId();
 			setFingerprintVisitorDetails({ id, details });
 		};
-		if (isProductionEnvironment()) {
+		if (!fingerprintVisitorDetails && isProductionEnvironment()) {
 			fetchAndSetFingerprintDetails();
 		}
 	}, []);
@@ -354,12 +361,13 @@ const mapStateToProps = (state, ownProps) => {
 	const host = getHost(state);
 	const product = getProduct(state, id);
 	const flowType = getProductFlowType(product);
-
+	const booking = getBooking(state, id);
 	return {
 		location,
 		hsid,
 		host,
 		flowType,
+		booking,
 	};
 };
 
