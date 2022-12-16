@@ -5,6 +5,8 @@ import styled from 'styled-components';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel, tokens } from '@headout/aer';
+import Logo from 'Containers/common/logo';
+import SocialMedia from 'Components/common/socialMedia';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -15,7 +17,6 @@ import {
 	HUB_LINK,
 	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
-	POWERED_BY_HEADOUT,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {
@@ -28,8 +29,6 @@ import {
 	getHost,
 	getUserLandingUrl,
 } from 'Utils/stateUtils';
-import Logo from 'Containers/common/logo';
-import SocialMedia from 'Components/common/socialMedia';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -48,10 +47,6 @@ const FooterHeading = styled.div`
 		${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 		color: ${tokens.colors.GRAY.G2};
 	}
-`;
-
-const PoweredByLogo = styled.div`
-	margin-top: 1em;
 `;
 
 const FooterColumn = styled.div`
@@ -249,15 +244,14 @@ const FooterElements = props => {
 	const {
 		landingUrl,
 		city: { citiesMap },
-		currentCityCode,
 		host,
 		languageCode,
-		logo: { showLogo, showPoweredLogo },
 		showCitiesList,
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
+	const isEnglish = languageCode === 'en';
 
 	const getShowMoreText = () => {
 		const citiesCount = props.cityCodes.length - 7;
@@ -360,11 +354,9 @@ const FooterElements = props => {
 						})}
 						<Link
 							as={`${
-								languageCode !== 'en' ? `/${languageCode}` : ''
+								!isEnglish ? `/${languageCode}` : ''
 							}/cities`}
-							href={`${
-								languageCode !== 'en' ? `/[lang]` : ''
-							}/cities`}
+							href={`${!isEnglish ? `/[lang]` : ''}/cities`}
 						>
 							<a target={isBookingFlow ? '_blank' : null}>
 								{getShowMoreText()}
@@ -425,6 +417,19 @@ const FooterElements = props => {
 					<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.FT_AFFILIATES_PORTAL}
+						</a>
+					</Link>
+					<Link
+						as={`${
+							!isEnglish ? `/${languageCode}` : ''
+						}/student-and-graduate-discount/`}
+						href={`${
+							!isEnglish ? `/[lang]` : ''
+						}/student-and-graduate-discount/`}
+						prefetch={false}
+					>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_STUDENT_GRADUATE_DISCOUNT}
 						</a>
 					</Link>
 				</FooterColumn>

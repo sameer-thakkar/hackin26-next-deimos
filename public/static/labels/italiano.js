@@ -909,6 +909,8 @@ export const IT = {
 	CREATOR_PARTNERSHIPS: 'Collaborazioni con influencers',
 	FT_AFFILIATES_PORTAL: 'Portale per affiliati',
 	FT_SP_SUPPORT: 'Servizio di supporto per i partner',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Studenti e laureati',
+
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Vai alla Home Page',
 	CMN_ABOUT_US: 'Chi siamo',

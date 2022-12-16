@@ -173,6 +173,7 @@ export const PAGE_TYPE = {
 	NOT_FOUND: 'Page Not Found',
 	ATTRACTIONS: 'Attractions Page',
 	SEATS: 'Seats Page',
+	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -1760,3 +1761,14 @@ export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
 export const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = [
 	'book.london-theater-tickets.com',
 ];
+
+export const STUDENTBEANS_CONNECT_LINK = {
+	en: 'https://connect.studentbeans.com/v4/headout/us',
+	fr: 'https://connect.studentbeans.com/v4/headout/fr',
+	de: 'https://connect.studentbeans.com/v4/headout/de',
+	es: 'https://connect.studentbeans.com/v4/headout/es',
+	it: 'https://connect.studentbeans.com/v4/headout/it',
+	// We will use en for PT and NL because localisation is tied to the territories we sign up for.
+	pt: 'https://connect.studentbeans.com/v4/headout/us',
+	nl: 'https://connect.studentbeans.com/v4/headout/us',
+};

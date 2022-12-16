@@ -459,3 +459,6 @@ export const requestInterval = (fn, delay) => {
 	handle.value = requestAnimFrame(loop);
 	return handle;
 };
+
+export const checkIfStudentDiscountPage = pageType =>
+	pageType === PAGE_TYPE.STUDENT_GRADUATE_DISCOUNT;

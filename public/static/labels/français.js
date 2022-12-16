@@ -903,6 +903,8 @@ export const FR = {
 	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
 	FT_AFFILIATES_PORTAL: 'Espace affiliés',
 	FT_SP_SUPPORT: 'Espace fournisseurs',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Étudiants et diplômés',
+
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: "Nous n'avons rien à vous proposer ici.",
 	CMN_ABOUT_US: 'À propos de nous',

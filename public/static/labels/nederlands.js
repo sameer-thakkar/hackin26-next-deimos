@@ -878,6 +878,8 @@ export const NL = {
 	CREATOR_PARTNERSHIPS: 'Samenwerkingen met influencers',
 	FT_AFFILIATES_PORTAL: 'Aangesloten ondernemingen',
 	FT_SP_SUPPORT: 'Partner support',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Studenten en afgestudeerden',
+
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ga naar Homepage',
 	CMN_ABOUT_US: 'Over ons',

@@ -36,6 +36,7 @@ import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	checkIfClassNameExistsInList,
 	checkIfErrorPage,
+	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
@@ -55,7 +56,6 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { HOLIDAY_HEADER_LOGO_LOTTIE } from 'Constants/logo';
 
 const MobileHeader = styled.div`
 	&.mobile-header {
@@ -466,6 +466,7 @@ class HeaderElements extends React.Component {
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isWhiteLabelHost = isWhitelabel({ host });
+		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
 		return (
 			<MobileHeader
@@ -482,7 +483,9 @@ class HeaderElements extends React.Component {
 				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>
 					<HeaderElementSection onClick={this.changeLanguageOnClick}>
-						<Conditional if={!isErrorPage}>
+						<Conditional
+							if={!isErrorPage && !isStudentDiscountPage}
+						>
 							<GlobeIcon
 								isMobile={true}
 								className='descriptionIcon'
@@ -490,19 +493,28 @@ class HeaderElements extends React.Component {
 							<span className='elementText'>{languageText}</span>
 						</Conditional>
 					</HeaderElementSection>
-					<HeaderElementSection onClick={this.changeCurrencyOnClick}>
-						<span className='elementText no-margin currency-local-symbol'>
-							{currencyLocalSymbol}
-						</span>
-						<Conditional
-							if={currencyLocalSymbol.trim() !== currency.trim()}
+					<Conditional if={!isStudentDiscountPage}>
+						<HeaderElementSection
+							onClick={this.changeCurrencyOnClick}
 						>
-							<span className='elementText'>{currency}</span>
-						</Conditional>
-					</HeaderElementSection>
+							<span className='elementText no-margin currency-local-symbol'>
+								{currencyLocalSymbol}
+							</span>
+							<Conditional
+								if={
+									currencyLocalSymbol.trim() !==
+									currency.trim()
+								}
+							>
+								<span className='elementText'>{currency}</span>
+							</Conditional>
+						</HeaderElementSection>
+					</Conditional>
 				</div>
-				{!isErrorPage ? this.getLanguageSelectorModal() : null}
-				{this.getCurrencySelectorModal()}
+				{!isErrorPage &&
+					!isStudentDiscountPage &&
+					this.getLanguageSelectorModal()}
+				{!isStudentDiscountPage && this.getCurrencySelectorModal()}
 			</MobileHeader>
 		);
 	}

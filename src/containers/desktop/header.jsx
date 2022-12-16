@@ -40,7 +40,6 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { HOLIDAY_HEADER_LOGO_LOTTIE } from 'Constants/logo';
 
 /* Utilities */
 import { error } from 'Utils/logUtils';
@@ -75,6 +74,7 @@ import { showCategories } from 'Utils/categoryUtils';
 import {
 	checkIfClassNameExistsInList,
 	checkIfErrorPage,
+	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
@@ -845,6 +845,7 @@ class HeaderElements extends React.Component {
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isWhiteLabelHost = isWhitelabel({ host });
+		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
 		return (
 			<HeaderWrapperStyled
@@ -922,39 +923,45 @@ class HeaderElements extends React.Component {
 									</DropdownContainer>
 								</HeaderElementSection>
 							</Conditional>
-							<HeaderElementSection
-								className={
-									showCurrencyDropdown ? 'selected' : ''
-								}
-								onClick={() => this.setShowCurrencyDropdown()}
-							>
-								<span className='elementText no-margin'>
-									{currencyLocalSymbol}
-								</span>
-								<Conditional
-									if={
-										currencyLocalSymbol.trim() !==
-										currency.trim()
+							<Conditional if={!isStudentDiscountPage}>
+								<HeaderElementSection
+									className={
+										showCurrencyDropdown ? 'selected' : ''
+									}
+									onClick={() =>
+										this.setShowCurrencyDropdown()
 									}
 								>
-									<span className='elementText'>
-										{currency}
+									<span className='elementText no-margin'>
+										{currencyLocalSymbol}
 									</span>
-								</Conditional>
-								<Conditional if={showCurrencyDropdown}>
-									<DropdownContainer className={'scrollable'}>
-										<CurrencySelector
-											location={location}
-											query={query}
-											paramLang={paramLang}
-											currencyCode={currency}
-											onCloseModal={() =>
-												this.setShowCurrencyDropdown()
-											}
-										/>
-									</DropdownContainer>
-								</Conditional>
-							</HeaderElementSection>
+									<Conditional
+										if={
+											currencyLocalSymbol.trim() !==
+											currency.trim()
+										}
+									>
+										<span className='elementText'>
+											{currency}
+										</span>
+									</Conditional>
+									<Conditional if={showCurrencyDropdown}>
+										<DropdownContainer
+											className={'scrollable'}
+										>
+											<CurrencySelector
+												location={location}
+												query={query}
+												paramLang={paramLang}
+												currencyCode={currency}
+												onCloseModal={() =>
+													this.setShowCurrencyDropdown()
+												}
+											/>
+										</DropdownContainer>
+									</Conditional>
+								</HeaderElementSection>
+							</Conditional>
 							<Link
 								href={`${paramLang ? `/[lang]` : ''}/help`}
 								as={`${paramLang ? `/${paramLang}` : ''}/help`}

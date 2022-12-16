@@ -894,6 +894,7 @@ export const DE = {
 	CREATOR_PARTNERSHIPS: 'Influencer Kooperation',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Partner Support',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Studenten und Absolventen',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Zur Startseite',

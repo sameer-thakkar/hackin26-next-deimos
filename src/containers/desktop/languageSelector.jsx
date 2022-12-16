@@ -12,6 +12,7 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 /* Utilities */
 import { getApiString } from 'Utils/urlUtils';
 import { getPageDataFromLocation } from 'Utils/appUtils';
+import { checkIfStudentDiscountPage } from 'Utils/gen';
 
 /* Redux Store/Thunks */
 import { changeLanguage } from 'Actions/language';
@@ -63,6 +64,7 @@ class LanguageSelectorElements extends React.PureComponent {
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		onChange: PropTypes.func,
+		currentPage: PropTypes.string,
 	};
 
 	getAllLanguages() {
@@ -72,7 +74,10 @@ class LanguageSelectorElements extends React.PureComponent {
 			languageCode,
 			supportedLanguages,
 			onChangeLanguage,
+			currentPage,
 		} = this.props;
+
+		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
 		const onLanguageItemClick = ({ isFallback, languageCode, url }) => {
 			onChangeLanguage({
@@ -93,9 +98,9 @@ class LanguageSelectorElements extends React.PureComponent {
 
 		return languageMap.map(language => {
 			const { code, displayName } = language;
-			const isFallback = !supportedLanguages?.includes(
-				code?.toUpperCase?.(),
-			);
+			const isFallback = !isStudentDiscountPage
+				? !supportedLanguages?.includes(code?.toUpperCase?.())
+				: false;
 			const url = this.getLanguageUrl(paramLang, code);
 			return (
 				<ListItem
@@ -153,12 +158,14 @@ const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
 	const languageMap = state?.languageStore?.languages;
 	const pageData = getPageDataFromLocation(state, location);
+	const currentPage = state?.page?.currentPage;
 
 	return {
 		urlSlugsLanguageMap: pageData?.urlSlugs,
 		supportedLanguages: pageData?.supportedLanguages,
 		languageMap,
 		paramLang: ownProps.paramLang,
+		currentPage,
 	};
 };
 
