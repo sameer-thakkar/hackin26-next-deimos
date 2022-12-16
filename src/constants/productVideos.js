@@ -281,6 +281,9 @@ const PRODUCT_VIDEOS = {
 	17679: 'RkfurU4LvUk',
 	3322: 'QUjf6otPvHM',
 	17771: 'vV6UqK7Usnw',
+	17772: 'vSlkMIIkmrU',
+	17774: 'vSlkMIIkmrU',
+	17775: 'vSlkMIIkmrU',
 };
 
 export default PRODUCT_VIDEOS;
