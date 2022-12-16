@@ -177,6 +177,8 @@ export const computeDaysTillExperienceWithTime = ({
 
 export const getDurationInHours = duration => Math.round(duration / 60);
 
+export const getDurationInDays = duration => Math.round(duration / 1440);
+
 export const toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
 	const dateObj = moment
 		.tz(`${dateStr} ${timeStr}`, originalTimezone)

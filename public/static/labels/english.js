@@ -1785,8 +1785,10 @@ export const EN = {
 			'These tickets can’t be cancelled. However, they are valid for an extended period of time.',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			"These tickets can't be cancelled. However, they can be rescheduled up to {0} hours before the experience begins.",
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			'You can cancel these tickets up to {0} hours before the experience begins and get a full refund.',
+		CANCELLABLE_DAYS:
+			'You can cancel these tickets up to {0} days before the experience begins and get a full refund.',
 		CANCELLABLE_UNTIL_DATE: 'You can cancel for free until {0} on {1}.',
 		NON_REFUNDABLE_TICKETS: 'Strict Cancellation',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:

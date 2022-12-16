@@ -1775,8 +1775,10 @@ export const IT = {
 			'Questi biglietti non possono essere cancellati. Tuttavia, i biglietti sono validi per un periodo di tempo prolungato.',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			"Questi biglietti non possono essere cancellati. Tuttavia, i biglietti possono essere riprogrammati fino a {0} ore prima dell'inizio dell'esperienza.",
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			"Puoi cancellare questi biglietti fino a {0} ore prima dell'inizio dell'esperienza e ottenere un rimborso completo.",
+		CANCELLABLE_DAYS:
+			"Puoi cancellare questi biglietti fino a {0} giorni prima dell'inizio dell'esperienza e ottenere un rimborso completo.",
 		CANCELLABLE_UNTIL_DATE:
 			'Puoi cancellare gratuitamente fino alle ore {0} del giorno {1}.',
 		NON_REFUNDABLE_TICKETS: 'Cancellazione rigorosa',

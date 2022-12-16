@@ -1869,8 +1869,10 @@ export const NL = {
 			'Deze tickets kunnen niet geannuleerd worden. Ze zijn echter voor een langere periode geldig.',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'Deze tickets kunnen niet geannuleerd worden. Ze kunnen echter verschoven worden tot {0} uur voor de belevenis begint.',
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			'Je annuleert deze tickets tot {0} uur voor de belevenis begint en krijgt een volledige terugbetaling.',
+		CANCELLABLE_DAYS:
+			'Je kunt deze tickets tot {0} dagen voor het begin van de ervaring annuleren en een volledige terugbetaling krijgen.',
 		CANCELLABLE_UNTIL_DATE: 'Je kunt gratis annuleren tot {0} op {1}.',
 		NON_REFUNDABLE_TICKETS: 'Strikte annulering',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:

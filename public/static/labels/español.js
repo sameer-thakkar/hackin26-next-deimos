@@ -1913,8 +1913,10 @@ export const ES = {
 			'Estas entradas no se pueden cancelar. Sin embargo, son válidas durante un periodo de tiempo prolongado.',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar hasta {0} horas antes del comienzo de la experiencia.',
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			'Puedes cancelar estas entradas hasta {0} horas antes del comienzo de la experiencia y recibir un reembolso completo.',
+		CANCELLABLE_DAYS:
+			'Puedes cancelar estas entradas hasta {0} días antes del comienzo de la experiencia y recibir un reembolso completo.',
 		CANCELLABLE_UNTIL_DATE: 'Puedes cancelar gratis hasta las {0} del {1}.',
 		NON_REFUNDABLE_TICKETS: 'cancelación estricta',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:

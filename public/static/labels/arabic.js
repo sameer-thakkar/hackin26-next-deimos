@@ -1749,8 +1749,10 @@ export const AR = {
 			'لا يمكن إلغاء هذه التذاكر. ومع ذلك، فهي صالحة لفترة ممتدة من الوقت',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'لا يمكن إلغاء هذه التذاكر. ومع ذلك، يمكن إعادة جدولتها حتى {0} ساعة قبل بدء التجربة',
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			'يمكنك إلغاء هذه التذاكر حتى {0} ساعة قبل بدء التجربة واسترداد أموالك بالكامل',
+		CANCELLABLE_DAYS:
+			'يمكنك إلغاء هذه التذاكر قبل {0} يوم من بدء التجربة واسترداد أموالك بالكامل',
 		CANCELLABLE_UNTIL_DATE: 'يمكنك الإلغاء مجانًا حتى {0} يوم {1}',
 		NON_REFUNDABLE_TICKETS: 'تذاكر غير قابلة للاسترداد',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:

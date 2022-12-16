@@ -23,6 +23,7 @@ import {
 	format,
 	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
+	getDurationInDays,
 	getDurationInHours,
 	getHumanReadableDateTime,
 	getMomentLocaleAndHumanReadableDate,
@@ -1205,13 +1206,20 @@ export const getCancellationPolicyString = ({
 					amendableDate,
 			  );
 	} else {
-		const preBookingCancellationString =
-			cancellableUptoHours === 0
-				? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
-				: strings.formatString(
-						strings.CANCELLATION_POLICY.CANCELLABLE,
-						cancellableUptoHours,
-				  );
+		let preBookingCancellationString;
+		if (cancellableUptoHours === 0)
+			preBookingCancellationString =
+				strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME;
+		else if (cancellableUptoHours <= 72)
+			preBookingCancellationString = strings.formatString(
+				strings.CANCELLATION_POLICY.CANCELLABLE_HOURS,
+				cancellableUptoHours,
+			);
+		else
+			preBookingCancellationString = strings.formatString(
+				strings.CANCELLATION_POLICY.CANCELLABLE_DAYS,
+				getDurationInDays(cancellableUptoMinutes),
+			);
 		return !isBookingFlow
 			? preBookingCancellationString
 			: strings.formatString(
