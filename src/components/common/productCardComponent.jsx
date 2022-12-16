@@ -435,110 +435,108 @@ class ProductCardComponentElements extends React.Component {
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
 		const { pathname } = router;
 		return (
-			<Link prefetch={false} href={productUrl} passHref>
-				<a className={`product-card-wrap block`}>
-					<ProductCard
-						className={`${className}`}
-						onClick={this.handleClick}
-						role={'button'}
-						tabIndex={0}
-						isComparisonTable={isComparisonTable}
-						fullWidthCards={fullWidthCards}
+			<ProductCard
+				className={`product-card-wrap ${className}`}
+				onClick={this.handleClick}
+				role={'button'}
+				tabIndex={0}
+				isComparisonTable={isComparisonTable}
+				fullWidthCards={fullWidthCards}
+				isTopPicks={isTopPicks}
+				verticalGapBetweenCard={verticalGapBetweenCard}
+				isProductPage={isProductPage}
+			>
+				<CardContainer
+					className='product-card'
+					fullWidthCards={fullWidthCards}
+					isComparisonTable={isComparisonTable}
+				>
+					<Conditional if={l1Booster}>
+						<L1Booster boosterText={l1Booster} />
+					</Conditional>
+					<ProductImage
 						isTopPicks={isTopPicks}
-						verticalGapBetweenCard={verticalGapBetweenCard}
-						isProductPage={isProductPage}
+						isComparisonTable={isComparisonTable}
 					>
-						<CardContainer
-							className='product-card'
-							fullWidthCards={fullWidthCards}
-							isComparisonTable={isComparisonTable}
-						>
-							<Conditional if={l1Booster}>
-								<L1Booster boosterText={l1Booster} />
-							</Conditional>
-							<ProductImage
-								isTopPicks={isTopPicks}
-								isComparisonTable={isComparisonTable}
+						<Image
+							className='product-image'
+							alt={name}
+							src={imageUrl}
+							width={336}
+							height={210}
+							layout={'responsive'}
+							priority={priority}
+						/>
+					</ProductImage>
+					<ProductContent
+						hasDescriptors={hasDescriptors}
+						isTopPicks={isTopPicks}
+					>
+						<Conditional if={l2Booster}>
+							<L2Booster>
+								<LSpan className='block'>{l2Booster}</LSpan>
+							</L2Booster>
+						</Conditional>
+						<Link prefetch={false} href={productUrl} passHref>
+							<ProductTitle
+								onClick={this.handleClick}
+								target='_blank'
+								rel='noopener noreferrer'
+								className='product-title block'
+								as={'a'}
 							>
-								<Image
-									className='product-image'
-									alt={name}
-									src={imageUrl}
-									width={336}
-									height={210}
-									layout={'responsive'}
-									priority={priority}
-								/>
-							</ProductImage>
-							<ProductContent
-								hasDescriptors={hasDescriptors}
-								isTopPicks={isTopPicks}
-							>
-								<Conditional if={l2Booster}>
-									<L2Booster>
-										<LSpan className='block'>{l2Booster}</LSpan>
-									</L2Booster>
+								{name}
+							</ProductTitle>
+						</Link>
+						<Conditional if={hasDescriptors && !isTopPicks}>
+							<Descriptors>
+								<Conditional if={hasInstantConfirmation}>
+									<Descriptor key={'instant-confirmation'}>
+										<InstantConfirmationSvg />
+										<LSpan className='descriptor-text'>
+											{strings.PPD_INSTANT_CONFIRMATION}
+										</LSpan>
+									</Descriptor>
 								</Conditional>
-								<ProductTitle
-									onClick={this.handleClick}
-									target='_blank'
-									rel='noopener noreferrer'
-									className='product-title block'
-									as={'a'}
-								>
-									{name}
-								</ProductTitle>
-								<Conditional if={hasDescriptors && !isTopPicks}>
-									<Descriptors>
-										<Conditional if={hasInstantConfirmation}>
-											<Descriptor key={'instant-confirmation'}>
-												<InstantConfirmationSvg />
-												<LSpan className='descriptor-text'>
-													{strings.PPD_INSTANT_CONFIRMATION}
-												</LSpan>
-											</Descriptor>
+							</Descriptors>
+						</Conditional>
+						<ProductRatingContainer className='product-review-wrapper'>
+							<Conditional
+								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
+							>
+								<Ratings>
+									<div className='product-rating'>
+										<LSpan className={'rating-count'}>
+											{averageRating
+												? averageRating.toFixed(1)
+												: strings.CMN_NEW}
+										</LSpan>
+										<Conditional if={averageRating}>
+											<StarSvg className='star-svg' />
 										</Conditional>
-									</Descriptors>
-								</Conditional>
-								<ProductRatingContainer className='product-review-wrapper'>
-									<Conditional
-										if={cardType === PRODUCT_CARD_TYPES.REGULAR}
-									>
-										<Ratings>
-											<div className='product-rating'>
-												<LSpan className={'rating-count'}>
-													{averageRating
-														? averageRating.toFixed(1)
-														: strings.CMN_NEW}
-												</LSpan>
-												<Conditional if={averageRating}>
-													<StarSvg className='star-svg' />
-												</Conditional>
-											</div>
-											<Conditional if={constructStructuralData}>
-												<Reviews className={'review-count'}>
-													({truncateNumber(reviewCount)})
-												</Reviews>
-											</Conditional>
-										</Ratings>
+									</div>
+									<Conditional if={constructStructuralData}>
+										<Reviews className={'review-count'}>
+											({truncateNumber(reviewCount)})
+										</Reviews>
 									</Conditional>
-								</ProductRatingContainer>
-								<PriceContainer>
-									<PriceBlock
-										listingPrice={listingPrice}
-										showSavings={true}
-										cashback={cashback}
-										hasDf={!!discountedFuturesListingPrice}
-										addOfferMetaData={
-											!(isListPageUrl(pathname) || isCityPageUrl)
-										}
-									/>
-								</PriceContainer>
-							</ProductContent>
-						</CardContainer>
-					</ProductCard>
-				</a>
-			</Link>
+								</Ratings>
+							</Conditional>
+						</ProductRatingContainer>
+						<PriceContainer>
+							<PriceBlock
+								listingPrice={listingPrice}
+								showSavings={true}
+								cashback={cashback}
+								hasDf={!!discountedFuturesListingPrice}
+								addOfferMetaData={
+									!(isListPageUrl(pathname) || isCityPageUrl)
+								}
+							/>
+						</PriceContainer>
+					</ProductContent>
+				</CardContainer>
+			</ProductCard>
 		);
 	}
 }
