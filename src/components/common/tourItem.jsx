@@ -204,9 +204,15 @@ const TourItemElements = ({
 	tourOrdering,
 }) => {
 	const { variantInfo, variantName: name } = tour || {};
-	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
-		? `<ul>${variantInfo}</ul>`
-		: variantInfo;
+	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
+		/^\s*[\r\n]/gm,
+		'',
+	);
+	const finalVariantInfo = emptyLinesTrimmedVariantInfo
+		?.trim()
+		?.startsWith('<li>')
+		? `<ul>${emptyLinesTrimmedVariantInfo}</ul>`
+		: emptyLinesTrimmedVariantInfo;
 	const isFlexi = isFlexiStart(tour);
 	const contentRef = React.useRef(null);
 	const tourItemRef = React.useRef(null);
