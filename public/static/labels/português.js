@@ -1874,7 +1874,7 @@ export const PT = {
 			'Estes ingressos não podem ser cancelados. No entanto, eles são válidos por um período estendido.',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'Estes ingressos não podem ser cancelados. No entanto, eles podem ser alterados até {0} horas antes do início da experiência.',
-		CANCELLABLE:
+		CANCELLABLE_HOURS:
 			'Você pode cancelar estes ingressos até {0} horas antes do início da experiência para obter um reembolso total.',
 		CANCELLABLE_DAYS:
 			'Você pode cancelar estes ingressos até {0} dias antes do começo da experiência e receber um reembolso completo.',
