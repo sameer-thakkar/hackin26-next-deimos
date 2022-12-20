@@ -131,6 +131,9 @@ const HtmlContentWrapper = styled.div`
 			max-width: 88rem;
 			align-self: stretch;
 		}
+		iframe {
+			max-width: 100%;
+		}
 	}
 
 	@media (max-width: 768px) {
