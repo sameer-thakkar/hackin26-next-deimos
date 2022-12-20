@@ -82,14 +82,15 @@ export const fetchBreakup =
 							THUNK_ERROR_CODES.INVENTORY_EXPIRED,
 						),
 					);
+				} else {
+					dispatch(
+						setPromoCodeError({
+							id,
+							variantId: selectedVariantId,
+							err: err?.title === 'Coupon Error' ? err : null,
+						}),
+					);
 				}
-				dispatch(
-					setPromoCodeError({
-						id,
-						variantId: selectedVariantId,
-						err: err?.title === 'Coupon Error' ? err : null,
-					}),
-				);
 				log(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());

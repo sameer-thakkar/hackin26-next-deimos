@@ -170,7 +170,7 @@ const showNetworkError = err => {
 	if (isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
 	sendAnalyticsEvent(err);
-	if (err.status && (err.localisedMessage || err.message))
+	if (err.localisedMessage || err.message)
 		show(err.localisedMessage || err.message, 'error');
 	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
 };

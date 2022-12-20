@@ -1069,7 +1069,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					breakup: {
 						...booking.breakup,
 						[variantId]: {
-							...booking.breakup[variantId],
+							...booking.breakup?.[variantId],
 							...variantBreakup,
 						},
 					},
