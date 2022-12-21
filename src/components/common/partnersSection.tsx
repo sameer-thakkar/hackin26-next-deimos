@@ -12,7 +12,10 @@ import LateralCarousel from 'Components/common/lateralCarousel';
 /* Constants */
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
-import { PARTNERS_IMAGE_FOLDER_LINK } from 'Constants/constants';
+import {
+	PARTNERS_IMAGE_FOLDER_LINK,
+	PARTNERS_IMAGE_PATHS,
+} from 'Constants/constants';
 
 const SectionContainer = styled.div`
 	max-width: 120em;
@@ -94,12 +97,9 @@ const settings = {
 	isCollectionCarousel: false,
 	isCardsArrowsRequired: true,
 };
-const partnersCount = 32;
-const partners = Array(partnersCount)
-	.fill('')
-	.map(
-		(_, index) => `${PARTNERS_IMAGE_FOLDER_LINK}/partner-${index + 1}.png`,
-	);
+const partners = PARTNERS_IMAGE_PATHS.map(
+	imgPath => `${PARTNERS_IMAGE_FOLDER_LINK}/${imgPath}`,
+);
 
 const PartnersSection = () => {
 	const isDesktop = PlatformUtils.isDesktop();

@@ -1690,9 +1690,6 @@ export const SCROLL_DIRECTION = {
 
 export const SECTION_CONSTRUCTOR_PREFIX = 'CAROUSEL';
 
-export const PARTNERS_IMAGE_FOLDER_LINK =
-	'https://cdn-imgix-open.headout.com/partners';
-
 export const VALIDITY_TYPES = {
 	UNTIL_DATE: 'UNTIL_DATE',
 	UNTIL_DAYS_FROM_PURCHASE: 'UNTIL_DAYS_FROM_PURCHASE',
@@ -1772,3 +1769,40 @@ export const STUDENTBEANS_CONNECT_LINK = {
 	pt: 'https://connect.studentbeans.com/v4/headout/us',
 	nl: 'https://connect.studentbeans.com/v4/headout/us',
 };
+
+export const PARTNERS_IMAGE_FOLDER_LINK =
+	'https://cdn-imgix-open.headout.com/partners';
+
+export const PARTNERS_IMAGE_PATHS = [
+	'partner-1.png',
+	'partner-2.png',
+	'partner-3.png',
+	'partner-4.png',
+	'partner-6.png',
+	'partner-7.png',
+	'partner-8.png',
+	'partner-9.png',
+	'partner-10.png',
+	'partner-11.png',
+	'partner-12.png',
+	'partner-13.png',
+	'partner-14.png',
+	'partner-15.png',
+	'partner-16.png',
+	'partner-17.png',
+	'partner-18.png',
+	'partner-19.png',
+	'partner-20.png',
+	'partner-21.png',
+	'partner-22.png',
+	'partner-23.png',
+	'partner-24.png',
+	'partner-25.png',
+	'partner-26.png',
+	'partner-27.png',
+	'partner-28.png',
+	'partner-29.png',
+	'partner-30.png',
+	'partner-31.png',
+	'partner-32.png',
+];
