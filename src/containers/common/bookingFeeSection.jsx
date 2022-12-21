@@ -143,6 +143,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }) => {
 								},
 								tourId,
 							} = breakupItem;
+							if (extraChargesValue === 0) return;
 							return (
 								<FeeBreakupWrapper key={tourId}>
 									<FeeBreakupLabel>
