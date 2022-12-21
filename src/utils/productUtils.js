@@ -301,6 +301,7 @@ export const getSiteMapMetaData = ({
 		})),
 	};
 
+	const productUrl = `${getBaseUrl()}${product.urlSlugs[lang.toUpperCase()]}`;
 	const eventData =
 		slots?.slots && slots?.slots?.length
 			? slots?.slots.slice(0, 10).map(inv => ({
@@ -320,9 +321,7 @@ export const getSiteMapMetaData = ({
 					},
 					offers: {
 						'@type': 'Offer',
-						url: `${getBaseUrl()}/e-/${sku}?date=${
-							inv?.startDate
-						}&time=${inv?.startTime}`,
+						url: productUrl,
 						price: listingPrice ? listingPrice?.finalPrice : null,
 						priceCurrency: listingPrice
 							? listingPrice?.currencyCode

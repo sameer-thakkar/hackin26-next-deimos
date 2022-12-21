@@ -612,9 +612,9 @@ const CategoryPageElements = ({
 				</Conditional>
 				<Conditional if={collectionIds?.length >= 3}>
 					<TopAttractionsWrapper>
-						<LH1 className='top-attractions-heading'>
+						<LH2 className='top-attractions-heading'>
 							{strings.POPULAR_THINGS_TO_DO}
-						</LH1>
+						</LH2>
 						<TopAttractionCarousel
 							lang={lang}
 							cityCode={cityCode}
@@ -627,9 +627,9 @@ const CategoryPageElements = ({
 				<Conditional
 					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
 				>
-					<LH1 className='top-experiences-heading'>
+					<LH2 className='top-experiences-heading'>
 						{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-					</LH1>
+					</LH2>
 				</Conditional>
 				<ResultsDataAndCityName>
 					<LSpan className='city-name'>{regionName}</LSpan>

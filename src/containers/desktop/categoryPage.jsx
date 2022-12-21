@@ -10,6 +10,7 @@ import withCookies from 'HOC/withCookies';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductsNotFound from 'Components/desktop/productsNotFound';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
@@ -299,9 +300,9 @@ const CategoryPageElements = ({
 						</Conditional>
 						<Conditional if={collectionIds?.length >= 3}>
 							<TopAttractionsWrapper>
-								<LH1 className='top-attractions-heading'>
+								<LH2 className='top-attractions-heading'>
 									{strings.POPULAR_THINGS_TO_DO}
-								</LH1>
+								</LH2>
 								<TopAttractionCarousel
 									lang={lang}
 									cityCode={cityCode}
@@ -311,9 +312,9 @@ const CategoryPageElements = ({
 								/>
 							</TopAttractionsWrapper>
 						</Conditional>
-						<LH1 className='top-experiences-heading'>
+						<LH2 className='top-experiences-heading'>
 							{strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-						</LH1>
+						</LH2>
 						<ProductCountAndSortingContainer>
 							<ProductCountContainer
 								className={
