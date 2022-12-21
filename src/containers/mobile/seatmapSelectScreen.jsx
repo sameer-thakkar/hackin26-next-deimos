@@ -11,6 +11,7 @@ import {
 	getProduct,
 	getHost,
 	getSandboxID,
+	getCalendarInventories,
 } from 'Utils/stateUtils';
 import {
 	setBookingTime,
@@ -250,17 +251,14 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const {
-		inventoryStructure,
-		availabilities,
-		sortedInventoryDates,
-		tourMap,
-	} = pricing;
+	const { availabilities, sortedInventoryDates, tourMap } = pricing;
 	const { selectedTourId } = getBooking(state, id);
 	const { name } = getDomainConfig(state);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const host = getHost(state);
 	const hsid = getSandboxID(state);
+	const inventoryData = getCalendarInventories(state, id);
+	const { inventoryStructure } = inventoryData;
 
 	return {
 		id,
