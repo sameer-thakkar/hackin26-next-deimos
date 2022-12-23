@@ -149,4 +149,8 @@ export const ANALYTICS_EVENTS = {
 		MY_BOOKINGS: 'My Bookings',
 		WHATSAPP: 'Whatsapp',
 	},
+	HOLIDAY_BANNER: {
+		VIEWED: 'Holiday Banner 2022 Viewed',
+		CLICKED: 'Holiday Banner 2022 CTA Clicked',
+	},
 };

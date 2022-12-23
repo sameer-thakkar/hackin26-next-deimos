@@ -33,6 +33,7 @@ const DescriptiveProductCards = dynamic(
 const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
 );
+const HolidayBanner = dynamic(() => import('Components/common/HolidayBanner'));
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -58,6 +59,7 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	LTD_COLLECTION_ID,
+	EXCLUDED_COLLECTIONS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -221,6 +223,10 @@ const FeedSectionContainer = styled.div`
 	}
 `;
 
+const HolidayBannerContainer = styled.div`
+	margin-bottom: 2.4em;
+`;
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -298,6 +304,8 @@ const CollectionsPage = ({
 		</p>
 	);
 
+	const isCollectionIncluded = () => !EXCLUDED_COLLECTIONS.includes(id);
+
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -317,6 +325,11 @@ const CollectionsPage = ({
 					<ReadMoreBox height={68} readMoreHeight={48}>
 						<LH2 className={'collection-desc'}>{subtext}</LH2>
 					</ReadMoreBox>
+				</Conditional>
+				<Conditional if={isCollectionIncluded()}>
+					<HolidayBannerContainer>
+						<HolidayBanner />
+					</HolidayBannerContainer>
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>

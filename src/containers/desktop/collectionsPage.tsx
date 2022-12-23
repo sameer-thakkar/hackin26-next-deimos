@@ -29,6 +29,7 @@ import Image from 'Components/common/image';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
+import HolidayBanner from 'Components/common/HolidayBanner';
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -55,6 +56,7 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	EXCLUDED_COLLECTIONS,
 	LTD_COLLECTION_ID,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -211,6 +213,10 @@ const StyledDivider = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
+const HolidayBannerContainer = styled.div`
+	margin-bottom: 2em;
+`;
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -303,6 +309,8 @@ const CollectionsPage = ({
 		</Conditional>
 	);
 
+	const isCollectionIncluded = () => !EXCLUDED_COLLECTIONS.includes(id);
+
 	return (
 		<>
 			<CollectionWrapper>
@@ -341,6 +349,13 @@ const CollectionsPage = ({
 							/>
 						</ImageWrapper>
 					</HeadingSection>
+				</Conditional>
+				<Conditional if={isCollectionIncluded()}>
+					<SectionContainer className={'pinned-cards'}>
+						<HolidayBannerContainer>
+							<HolidayBanner />
+						</HolidayBannerContainer>
+					</SectionContainer>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>

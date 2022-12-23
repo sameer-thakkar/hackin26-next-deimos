@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
@@ -18,6 +19,7 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import HolidayBanner from 'Components/common/HolidayBanner';
 
 /* Constants */
 import {
@@ -39,6 +41,10 @@ import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
 /* Styled Components */
 const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
+`;
+
+const HolidayContainer = styled.div`
+	margin-button: 4.8em;
 `;
 
 class HomePage extends React.Component {
@@ -102,7 +108,11 @@ class HomePage extends React.Component {
 					handleSearchBarDropdown={handleSearchBarDropdown}
 					autoScrollOnFocus
 				/>
-				<SpaceBlock space={4} />
+				<div className='core-column-container'>
+					<HolidayContainer>
+						<HolidayBanner />
+					</HolidayContainer>
+				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink

@@ -18,6 +18,7 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import HolidayBanner from 'Components/common/HolidayBanner';
 
 /* Utilities */
 import {
@@ -77,6 +78,11 @@ const SpaceBlock = styled.div`
 	height: 2.4em;
 `;
 
+const HolidayBannerContainer = styled.div`
+	margin-left: 2.4em;
+	margin-bottom: 4.8em;
+`;
+
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
@@ -132,7 +138,11 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<SpaceBlock />
+				<div className='feed-container no-top-padding'>
+					<HolidayBannerContainer>
+						<HolidayBanner />
+					</HolidayBannerContainer>
+				</div>
 				<div className='feed-container no-top-padding'>
 					<StyledHeading>
 						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>

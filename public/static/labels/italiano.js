@@ -1818,4 +1818,12 @@ export const IT = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Il nostro team di prenotazione se ne sta occupando. Riceverai un aggiornamento entro un'ora. Ecco un riepilogo delle modifiche richieste:`,
 		RESCHEDULE_SHEET_CTA: 'OK',
 	},
+
+	HOLIDAY_DISCOUNT_BANNER: {
+		TITLE: 'Festeggia le tue vacanze con Headout',
+		SUBTEXT:
+			"SCONTO dell'8% su tutte le esperienze Headout per le vacanze!",
+		UNLOCK_CODE: 'Sblocca il codice',
+		CONDITIONS: 'Questo coupon è valido solo per le prossime 24 ore.',
+	},
 };

@@ -67,6 +67,7 @@ const LongFormContent = dynamic(() =>
 );
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
+import HolidayBanner from 'Components/common/HolidayBanner';
 
 /* Constants */
 import {
@@ -239,6 +240,9 @@ const CitiesPageElements = ({
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>
+					<div className='core-column-container'>
+						<HolidayBanner />
+					</div>
 					<Conditional if={sectionTabInfos?.length >= 4}>
 						<SectionsTabCarousel
 							sectionTabInfos={sectionTabInfos}

@@ -1955,4 +1955,12 @@ export const ES = {
 			'Nuestro equipo de reservas está en ello. Espera una actualización en la próxima hora. Estos son los cambios solicitados:',
 		RESCHEDULE_SHEET_CTA: 'Vale',
 	},
+
+	HOLIDAY_DISCOUNT_BANNER: {
+		TITLE: 'Celebra las fiestas con Headout',
+		SUBTEXT:
+			'¡8 % de DESCUENTO en todas las experiencias Headout estas fiestas!',
+		UNLOCK_CODE: 'Obtener código',
+		CONDITIONS: 'cupón válido solo durante las próximas 24 horas.',
+	},
 };

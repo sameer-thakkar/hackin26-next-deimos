@@ -7,7 +7,6 @@ import {
 	getNodeFromClassName,
 	makeTwoDigit,
 } from 'Utils/gen';
-import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
 	BANNER_PLATFORM,
@@ -317,12 +316,6 @@ class TimerBanner extends React.Component {
 	};
 
 	clearTimer = () => window.clearInterval(this.timer);
-
-	bannerInfo = getBannerInfo(
-		this.props.location,
-		this.props.city,
-		this.props.params,
-	);
 
 	render() {
 		const {

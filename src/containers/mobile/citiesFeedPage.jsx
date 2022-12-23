@@ -64,6 +64,7 @@ const LongFormContent = dynamic(() =>
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
+import HolidayBanner from 'Components/common/HolidayBanner';
 
 /* Constants */
 import {
@@ -159,6 +160,11 @@ const SpaceBlock = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
+`;
+
+const HolidayBannerContainer = styled.div`
+	margin-left: 2.4em;
+	margin-bottom: 4.8em;
 `;
 
 const CitiesPageElements = ({
@@ -291,6 +297,11 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
+				<div className='feed-container no-padding-top'>
+					<HolidayBannerContainer>
+						<HolidayBanner />
+					</HolidayBannerContainer>
+				</div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}

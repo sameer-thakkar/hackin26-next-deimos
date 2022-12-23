@@ -5,7 +5,6 @@ import Router from 'next/router';
 import moment from 'moment';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { makeTwoDigit } from 'Utils/gen';
-import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -25,6 +24,7 @@ const BannerWrapper = styled.div`
 	background: ${props =>
 		props.lightBanner ? colors.WHITE : colors.GREY['22']};
 	width: 100%;
+	left: 0;
 	position: fixed;
 	display: flex;
 	justify-content: center;
@@ -351,12 +351,6 @@ class TimerBanner extends React.Component {
 			});
 		}
 	};
-
-	bannerInfo = getBannerInfo(
-		this.props.location,
-		this.props.city,
-		this.props.params,
-	);
 
 	handlePrimaryBannerClick = (type, action) => {
 		const { c: code, isBannerSticky = false } = this.props.bannerInfo;
