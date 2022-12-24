@@ -284,6 +284,7 @@ class TimerBanner extends React.Component {
 	};
 
 	startTimer = () => {
+		this.timeRemaining(this.props.bannerInfo.d);
 		this.timer = setInterval(() => {
 			this.timeRemaining(this.props.bannerInfo.d);
 		}, 1000);

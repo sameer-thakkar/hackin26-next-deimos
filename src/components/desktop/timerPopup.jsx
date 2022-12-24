@@ -613,6 +613,7 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	startTimer = () => {
+		this.timeRemaining(this.props.bannerInfo.d);
 		this.timer = window.setInterval(() => {
 			this.timeRemaining(this.props.bannerInfo.d);
 		}, 1000);

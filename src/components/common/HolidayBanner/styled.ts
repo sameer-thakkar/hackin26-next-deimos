@@ -75,6 +75,7 @@ export const LottieContainer = styled.div`
 	right: 120px;
 	height: 216px;
 	width: 255px;
+	pointer-events: none;
 
 	@media (max-width: 768px) {
 		right: 24px;

@@ -327,6 +327,7 @@ class TimerBanner extends React.Component {
 	getPartition = expiryTime => <Partition show={!!expiryTime} />;
 
 	startTimer = () => {
+		this.timeRemaining(this.props.bannerInfo.d);
 		this.timer = setInterval(() => {
 			this.timeRemaining(this.props.bannerInfo.d);
 		}, 1000);

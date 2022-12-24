@@ -23,6 +23,7 @@ import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { GIFT_ANIMATION } from 'Constants/holiday';
 import { strings } from 'Constants/strings';
 import useOnScreen from 'Hooks/useOnScreen';
+import { element } from 'prop-types';
 
 const ShadowGifts = () => {
 	return (
@@ -69,10 +70,11 @@ const getTomorrow = () => {
 };
 
 const HolidayBanner = () => {
-	const [showBanner, setShowBanner] = useState(false);
-	const [couponCode, setCouponCode] = useState('HOLI08');
+	const [couponCode, setCouponCode] = useState('');
 	const [tracked, setTracked] = useState(false);
 	const [show, setShow] = useState(false);
+	const [showBanner, setShowBanner] = useState(false);
+	const [showPopup, setShowPopup] = useState(false);
 
 	const ref = useRef<HTMLDivElement>();
 
@@ -99,22 +101,44 @@ const HolidayBanner = () => {
 	};
 
 	useEffect(() => {
+		let flag = true;
+
+		// the api call check
+		fetch(
+			process.env.NEXT_PUBLIC_API_CDN_BASE_URL +
+				'/api/v1/getHoliday22coupon',
+		)
+			.then(res => res.json())
+			.then(data => {
+				if (
+					data.couponCode &&
+					data.couponCode !== 'No coupon available'
+				)
+					setCouponCode(data.couponCode);
+				else flag = false;
+			})
+			.catch(_e => {
+				flag = false;
+			});
+
 		// testing for bi
 		const { href } = window.location;
 		const biExists = new URL(href).searchParams.has('bi');
-		if (biExists) return;
+		if (biExists) flag = false;
 
 		// finally
-		setShow(true);
+		if (flag) setShow(true);
 	}, []);
 
 	const onClick = () => {
 		trackEvent({ eventName: ANALYTICS_EVENTS.HOLIDAY_BANNER.CLICKED });
 		setShowBanner(true);
+		setShowPopup(true);
 	};
 
 	return (
-		show && (
+		show &&
+		couponCode && (
 			<BannerContainer>
 				<MainContentContainer ref={ref}>
 					<ShadowGiftsContainer>
@@ -137,17 +161,29 @@ const HolidayBanner = () => {
 					<Conditional if={PlatformUtils.isDesktop()}>
 						<DesktopBanner
 							bannerInfo={{ ...info, c: couponCode }}
-						/>
-						<DesktopPopup
-							bannerInfo={{ ...info, c: couponCode }}
-							setShowTimerPopUp={setShowBanner}
+							onTimerBannerClose={() => setShowBanner(false)}
 						/>
 					</Conditional>
 					<Conditional if={!PlatformUtils.isDesktop()}>
-						<MobileBanner bannerInfo={{ ...info, c: couponCode }} />
+						<MobileBanner
+							bannerInfo={{ ...info, c: couponCode }}
+							onTimerBannerClose={() => setShowBanner(false)}
+						/>
+					</Conditional>
+				</Conditional>
+				<Conditional if={showPopup}>
+					<Conditional if={PlatformUtils.isDesktop()}>
+						<DesktopPopup
+							bannerInfo={{ ...info, c: couponCode }}
+							setShowTimerPopUp={setShowPopup}
+							onPopUpClose={() => setShowPopup(false)}
+						/>
+					</Conditional>
+					<Conditional if={!PlatformUtils.isDesktop()}>
 						<MobilePopup
 							bannerInfo={{ ...info, c: couponCode }}
-							setShowTimerPopUp={setShowBanner}
+							setShowTimerPopUp={setShowPopup}
+							onPopUpClose={() => setShowPopup(false)}
 						/>
 					</Conditional>
 				</Conditional>
