@@ -23,8 +23,8 @@ import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
 import styled from 'styled-components';
 
 const SeatmapWrapper = styled.div`
-	height: ${({ seatsSelected }) =>
-		seatsSelected ? 'calc(100% - 7.2rem)' : '100%'};
+	height: 100%;
+	margin-top: ${({ seatsSelected }) => (seatsSelected ? '-7.2rem' : '0')};
 `;
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
