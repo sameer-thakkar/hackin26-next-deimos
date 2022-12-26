@@ -29,7 +29,8 @@ const LottieLogoSection: React.FC<ILottieLogoSection> = props => {
 		lottieContainerRef = useRef<HTMLDivElement>(null),
 		animationFrameCount = useRef<number>(0);
 
-	const [isVisible, setVisible] = useState(false);
+	const [isVisible, setVisible] = useState(false),
+		[lottieFailed, setLottieFailed] = useState(false);
 
 	const onDataReady = () => {
 		props.hideHeadoutLogo();
@@ -48,25 +49,33 @@ const LottieLogoSection: React.FC<ILottieLogoSection> = props => {
 	};
 
 	useEffect(() => {
-		import('lottie-web').then(lottieWebInstance => {
-			lottieWebAnimationItemRef.current =
-				lottieWebInstance.default.loadAnimation({
-					autoplay: false,
-					loop: false,
-					path: HOLIDAY_HEADER_LOGO_LOTTIE,
-					container: lottieContainerRef.current,
-				});
+		import('lottie-web')
+			.then(lottieWebInstance => {
+				lottieWebAnimationItemRef.current =
+					lottieWebInstance.default.loadAnimation({
+						autoplay: false,
+						loop: false,
+						path: HOLIDAY_HEADER_LOGO_LOTTIE,
+						container: lottieContainerRef.current,
+					});
 
-			lottieWebAnimationItemRef.current.addEventListener(
-				'data_ready',
-				() => {
-					setTimeout(() => {
-						onDataReady();
-					}, 2000);
-				},
-			);
-		});
+				lottieWebAnimationItemRef.current.addEventListener(
+					'data_ready',
+					() => {
+						setTimeout(() => {
+							onDataReady();
+						}, 2000);
+					},
+				);
+			})
+			.catch(err => {
+				setLottieFailed(true);
+			});
 	}, []);
+
+	if (lottieFailed) {
+		return null;
+	}
 
 	return (
 		<LottieWrapper setVisible={isVisible}>
