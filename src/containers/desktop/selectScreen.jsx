@@ -460,8 +460,19 @@ const SelectScreen = ({
 					setDefaultTime(id, pricing, defaultInventory);
 				}
 			}
+
+			// Auto select time if single time slot + currently no time slot is selected.
+			if (selectedTourId && !selectedTime) {
+				const isSingleTimeSlot =
+					pricing?.inventoryMapByTourDate?.[Number(selectedTourId)]?.[
+						selectedDate
+					]?.length === 1;
+
+				isSingleTimeSlot &&
+					setDefaultTime(id, pricing, defaultInventory);
+			}
 		}
-	}, [selectedDate, pricing]);
+	}, [selectedDate, selectedTime, pricing]);
 
 	React.useEffect(() => {
 		toggleAutoScrollTimeEl(false);
