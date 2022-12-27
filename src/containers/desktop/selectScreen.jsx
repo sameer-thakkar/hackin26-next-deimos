@@ -381,7 +381,12 @@ const SelectScreen = ({
 			)
 		)
 			clearTimeSelection({ id, time: null });
-	}, [clearTimeSelection, id, selectedDate, inventoryData]);
+	}, [
+		clearTimeSelection,
+		id,
+		selectedDate,
+		inventoryData?.inventoryStructure,
+	]);
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
@@ -459,17 +464,6 @@ const SelectScreen = ({
 				if (defaultInventory) {
 					setDefaultTime(id, pricing, defaultInventory);
 				}
-			}
-
-			// Auto select time if single time slot + currently no time slot is selected.
-			if (selectedTourId && !selectedTime) {
-				const isSingleTimeSlot =
-					pricing?.inventoryMapByTourDate?.[Number(selectedTourId)]?.[
-						selectedDate
-					]?.length === 1;
-
-				isSingleTimeSlot &&
-					setDefaultTime(id, pricing, defaultInventory);
 			}
 		}
 	}, [selectedDate, selectedTime, pricing]);
