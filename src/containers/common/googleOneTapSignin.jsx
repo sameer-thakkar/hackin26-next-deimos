@@ -69,7 +69,11 @@ class GoogleOneTapSigninHandler extends React.Component {
 		});
 	};
 
-	onInitScriptReady(callback) {
+	onInitScriptReady = callback => {
+		if (!window.google) {
+			return;
+		}
+
 		window.google.accounts.id.initialize({
 			client_id: getGoogleAppClientId(),
 			callback,
@@ -77,7 +81,7 @@ class GoogleOneTapSigninHandler extends React.Component {
 			cancel_on_tap_outside: false,
 		});
 		window.google.accounts.id.prompt(this.trackPrompt);
-	}
+	};
 
 	onLoginFailureCallback(error) {
 		if (error) {
