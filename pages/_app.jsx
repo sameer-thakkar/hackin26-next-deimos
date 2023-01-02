@@ -153,7 +153,6 @@ const GoogleOneTapSignin = dynamic(
 	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
 );
-const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
 
@@ -770,7 +769,6 @@ class AppElements extends App {
 							<WhyHeadoutStrip key='whyHeadoutStrip' />
 							<Footer />
 						</Conditional>
-						<SmartLook cookies={cookies} />
 						<ServiceWorker key='service-worker' />
 						<Conditional if={!isBiLinkGeneratorPage}>
 							<BiLinkBanner

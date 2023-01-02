@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 /* Utilities */
 import { getSmartLookKey } from 'Utils/keyUtils';
 import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
-import { isServer } from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Constants */
@@ -56,8 +56,12 @@ class SmartLook extends React.Component {
 		if (this.state.initialized) {
 			return;
 		}
-		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC) {
+		// Do not proceed forward for bots or display traffic or not prod env.
+		if (
+			isBot ||
+			cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC ||
+			!isProductionEnvironment()
+		) {
 			return;
 		}
 		const updatedHsid = hsid || cookies?.[COOKIE.SANDBOX_ID];

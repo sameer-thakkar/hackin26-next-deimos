@@ -101,6 +101,7 @@ import { read, write } from 'Utils/localStorageUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import SmartLook from 'Components/common/smartLook';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -116,6 +117,7 @@ const BookingFlow = props => {
 	const {
 		calculatedLocationFromQuery,
 		isServer,
+		cookies,
 		errorMessageToShow,
 		helmetFunctions,
 		location,
@@ -215,6 +217,7 @@ const BookingFlow = props => {
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
+			<SmartLook cookies={cookies} />
 			<BookingFlowData {...props} variantId={variantFromUrl}>
 				<BookingFlowRoute
 					calculatedLocationFromQuery={calculatedLocationFromQuery}
@@ -1106,6 +1109,7 @@ BookingFlow.getInitialProps = async ctx => {
 	}
 	return {
 		helmetFunctions,
+		cookies,
 		calculatedLocationFromQuery,
 		isServer,
 		isCombo,
