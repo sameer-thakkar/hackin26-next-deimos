@@ -23,6 +23,7 @@ import {
 	getFlexiTours,
 	getInventoryType,
 	getSchedule,
+	hasValidTime,
 	isFlexiTour,
 	isSingleTimeProduct,
 	isSingleTourProduct,
@@ -769,7 +770,10 @@ class TimeList extends React.Component {
 
 		// If the current tour has flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
 		const { tourMap } = pricing;
-		if (isFlexiTour(tourMap, selectedTourId)) {
+		if (
+			isFlexiTour(tourMap, selectedTourId) &&
+			!hasValidTime(pricing, selectedDate, selectedTime)
+		) {
 			this.onTimeSlotClick({
 				selectedTimeKey: FLEXIBLE_START_TIME,
 				defaultSelection: true,
