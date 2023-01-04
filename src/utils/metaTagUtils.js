@@ -205,7 +205,7 @@ export const getCollectionRatingsScriptMeta = ({ collection }) => {
 		productID: String(id),
 		aggregateRating: {
 			'@type': 'AggregateRating',
-			ratingValue: averageRating,
+			ratingValue: averageRating.toPrecision(2),
 			bestRating: 5,
 			ratingCount: ratingsCount,
 		},

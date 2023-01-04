@@ -301,7 +301,9 @@ const CollectionsPage = ({
 		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
 			<p className={'collection-ratings'}>
 				<StarSvg width={16} height={16} />
-				<LSpan className={'average-rating'}>{averageRating}</LSpan>
+				<LSpan className={'average-rating'}>
+					{averageRating.toPrecision(2)}
+				</LSpan>
 				<LSpan className={'ratings-count'}>
 					({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
 				</LSpan>

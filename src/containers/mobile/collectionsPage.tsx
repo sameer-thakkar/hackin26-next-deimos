@@ -297,7 +297,9 @@ const CollectionsPage = ({
 	const getCollectionRating = () => (
 		<p className={'collection-ratings'}>
 			<StarSvg className={'rating-star'} />
-			<LSpan className={'average-rating'}>{averageRating}</LSpan>
+			<LSpan className={'average-rating'}>
+				{averageRating.toPrecision(2)}
+			</LSpan>
 			<LSpan className={'ratings-count'}>
 				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
 			</LSpan>
