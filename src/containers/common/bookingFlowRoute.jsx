@@ -218,7 +218,8 @@ const BookingFlowRouteScreen = ({
 			const details = await getFingerprintVisitorId();
 			setFingerprintVisitorDetails({ id, details });
 		};
-		if (!fingerprintVisitorDetails && isProductionEnvironment()) {
+		// if (!fingerprintVisitorDetails && isProductionEnvironment()) {
+		if (false) { //temporarily disabling fingerprint
 			fetchAndSetFingerprintDetails();
 		}
 	}, []);
