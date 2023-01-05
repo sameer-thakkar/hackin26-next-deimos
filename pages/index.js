@@ -88,6 +88,7 @@ HomePage.getInitialProps = async ({
 	} else {
 		await store.dispatch(changeCity({ cityCode: null }));
 	}
+
 	/* PreRender Server Functions */
 	await Promise.all([
 		store.dispatch(changePage()),

@@ -29,6 +29,7 @@ import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { changePage } from 'Actions/page';
+import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Utilities */
 import {
@@ -1035,6 +1036,14 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			case PAGE_TYPE.SUB_CATEGORY:
 				return redirectTo(res, whitelistedCategoryUrl, 301);
 		}
+	}
+
+	if (
+		currentPage === PAGE_TYPE.HOME ||
+		currentPage === PAGE_TYPE.CITY ||
+		currentPage === PAGE_TYPE.CATEGORY
+	) {
+		store.dispatch(fetchHolidayBannerCoupon());
 	}
 
 	return {

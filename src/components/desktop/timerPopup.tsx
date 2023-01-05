@@ -1,5 +1,4 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import moment from 'moment';
 import Router from 'next/router';
@@ -24,6 +23,7 @@ import InputFieldValidated from '../common/inputFieldValidated';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import { COLORS } from '@headout/fresh-aer';
 
 const BannerWrapper = styled.div`
 	display: flex;
@@ -38,19 +38,21 @@ const BannerSection = styled.div`
 	flex: 1;
 `;
 
-const BannerInfoContent = styled.div`
+const BannerInfoContent = styled.div<{
+	fullWidth?: boolean;
+	isInformationTypeBanner?: boolean;
+	background?: { color?: string };
+}>`
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	justify-content: center;
-	padding: ${props => {
-		const { fullWidth, isInformationTypeBanner } = props;
+	padding: ${({ fullWidth, isInformationTypeBanner }) => {
 		if (fullWidth) return '6em 25em 6em 6em';
 		else if (isInformationTypeBanner) return '2.4em';
 		return '0 3.3em 0 2.4em';
 	}};
-	background: ${props => {
-		const { background } = props;
+	background: ${({ background }) => {
 		if (background && background.color) {
 			return background.color;
 		}
@@ -58,11 +60,16 @@ const BannerInfoContent = styled.div`
 	}};
 `;
 
-const BannerDisplayContent = styled.div`
+const BannerDisplayContent = styled.div<{
+	fullWidth?: boolean;
+	background?: {
+		gradient?: { direction: string; stops: any[] };
+		color?: string;
+	};
+}>`
 	display: flex;
-	flex: ${props => (props.fullWidth ? 1.3 : 1)};
-	background: ${props => {
-		const { background } = props;
+	flex: ${({ fullWidth }) => (fullWidth ? 1.3 : 1)};
+	background: ${({ background }) => {
 		if (background && background.gradient) {
 			const { direction, stops } = background.gradient;
 			return `linear-gradient(${direction}, ${[...stops]})`;
@@ -81,14 +88,12 @@ const BannerDisplayImage = styled.img`
 	object-position: 38%;
 `;
 
-const DescriptionSection = styled.div`
+const DescriptionSection = styled.div<{ isInformationTypeBanner?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	align-items: ${props => {
-		const { isInformationTypeBanner } = props;
-		return isInformationTypeBanner ? 'center' : 'normal';
-	}};
+	align-items: ${({ isInformationTypeBanner }) =>
+		isInformationTypeBanner ? 'center' : 'normal'};
 `;
 
 const ActionSection = styled.div`
@@ -97,13 +102,13 @@ const ActionSection = styled.div`
 	width: 100%;
 `;
 
-const SecondaryButton = styled.div`
+const SecondaryButton = styled.div<{ isCouponCode?: boolean }>`
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	padding: 2.5em 9em;
-	border: ${props =>
-		props.isCouponCode ? '1px dashed #545454' : '1px solid #545454'};
+	border: ${({ isCouponCode }) =>
+		isCouponCode ? '1px dashed #545454' : '1px solid #545454'};
 	margin-bottom: 3.3em;
 `;
 
@@ -141,12 +146,12 @@ const Text = styled.span`
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 `;
 
-const CloseModal = styled.div`
-	width: ${props => (props.fullWidth ? '4em' : '2em')};
-	height: ${props => (props.fullWidth ? '4em' : '2em')};
+const CloseModal = styled.div<{ fullWidth?: boolean }>`
+	width: ${({ fullWidth }) => (fullWidth ? '4em' : '2em')};
+	height: ${({ fullWidth }) => (fullWidth ? '4em' : '2em')};
 	position: absolute;
-	right: ${props => (props.fullWidth ? '2.65em' : '1.65em')};
-	top: ${props => (props.fullWidth ? '2.65em' : '1.65em')};
+	right: ${({ fullWidth }) => (fullWidth ? '2.65em' : '1.65em')};
+	top: ${({ fullWidth }) => (fullWidth ? '2.65em' : '1.65em')};
 	cursor: pointer;
 `;
 
@@ -159,54 +164,186 @@ const TermsAndCondition = styled.span`
 	margin-top: 0.6666666667em;
 `;
 
-const TimerContainer = styled.div`
+const TimerContainer = styled.div<{ fullWidth?: boolean }>`
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	font-size: ${props => (props.fullWidth ? '1.7em' : '1em')};
+	font-size: ${({ fullWidth }) => (fullWidth ? '1.7em' : '1em')};
 `;
 
-class TimerPopup extends React.PureComponent {
-	static propTypes = {
-		location: PropTypes.object,
-		city: PropTypes.object,
-	};
+const TimerDesktopModalContainerWrapper = styled.div`
+	.timer-desktop-modal-container {
+		background-color: rgba(0, 0, 0, 0.8) !important;
+		.timer-desktop-modal-content {
+			min-width: auto;
+			min-height: auto;
+			width: 80em;
+			height: 50em;
+			&.full-width-banner {
+				width: 97%;
+				height: 97%;
+			}
+			.close-modal {
+				svg {
+					stroke: @charcoal;
+					stroke-width: 0;
+					height: 1.6em;
+					width: 1.6em;
+				}
+			}
 
-	state = {
-		timeRemaining: false,
-		isNegativeTime: true,
-		openModal: false,
-	};
+			.description {
+				font-family: @font-family;
+				font-weight: 400;
+				line-height: 1.625;
+				color: @gray-44;
+				margin-bottom: 2em;
+				font-size: 1.6em;
+			}
 
-	componentDidMount() {
-		const { shouldNotUseAnalytics, bannerInfo } = this.props;
-		const { isValid, openModal, d: timeRemaining, type } = bannerInfo;
-
-		if (type === BANNER_TYPES.COUPON && !shouldNotUseAnalytics) {
-			this.sendAnalyticsEvent('Popup Viewed');
-		}
-		if (openModal && isValid) {
-			this.setState({
-				openModal: true,
-			});
-			if (timeRemaining) {
-				this.startTimer();
+			.time-counter {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				align-content: center;
+				margin-top: 2.4em;
+				&.with-days {
+					.item {
+						.box {
+							span {
+								font-size: 3.2em;
+								line-height: 1;
+							}
+						}
+						.desc {
+							span {
+								font-size: 1.2em;
+								line-height: 1;
+							}
+						}
+					}
+				}
+				.item {
+					display: flex;
+					flex-direction: column;
+					.box {
+						font-weight: normal;
+						text-align: center;
+						color: ${COLORS.BRAND_COLORS.WHITE};
+						span {
+							font-size: 3.8em;
+							line-height: 1;
+						}
+					}
+					.desc {
+						font-weight: 300;
+						text-align: left;
+						color: ${COLORS.BRAND_COLORS.WHITE};
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						margin-top: 0.2em;
+						span {
+							font-size: 1.2em;
+							line-height: 1;
+						}
+					}
+				}
+				.partition {
+					display: flex;
+					font-weight: normal;
+					text-align: center;
+					color: ${COLORS.BRAND_COLORS.WHITE};
+					flex-direction: column;
+					margin: 0 0.8em;
+					span {
+						font-size: 3.8em;
+						line-height: 1;
+						margin-top: -0.6em;
+					}
+				}
 			}
 		}
 	}
+`;
 
-	componentWillUnmount = () => {
-		this.clearTimer();
+type Props = {
+	bannerInfo: {
+		t: string;
+		desc?: string;
+		c: string;
+		d: number;
+		displayType?: any;
+		background?: {
+			gradient?: { direction: string; stops: any[] };
+			color?: string;
+			url?: string;
+		};
+		type?: any;
+		tnc?: string;
+		actionPrimary?: any;
+		actionSecondary?: any;
+		isValid: boolean;
+		openModal?: boolean;
+		platform?: any;
+		formHint?: string;
+		size?: string;
 	};
+	shouldNotUseAnalytics?: boolean;
+	onPopUpClose?: (fromCTA: boolean) => void;
+	onCTAClicked?: () => void;
+};
 
-	onModalClose = (fromCTA = false) => {
-		const { shouldNotUseAnalytics, onPopUpClose } = this.props;
+const TimerPopup = ({
+	bannerInfo,
+	onPopUpClose,
+	onCTAClicked,
+	shouldNotUseAnalytics,
+}: Props) => {
+	const [timeRemaining, setTimeRemaining] = useState<moment.Duration>();
+	const [isNegativeTime, setIsNegativeTime] = useState(true);
+	const [isModalOpen, setIsModalOpen] = useState(false);
 
-		this.setState({
-			openModal: false,
-		});
+	const [timer, setTimer] = useState<NodeJS.Timer>();
+
+	const {
+		t: title,
+		desc,
+		c: code,
+		d: expiryTime,
+		displayType,
+		background,
+		type,
+		tnc,
+		actionPrimary,
+		actionSecondary,
+		isValid,
+		openModal,
+		formHint,
+		platform,
+		size,
+	} = bannerInfo;
+
+	useEffect(() => {
+		if (type === BANNER_TYPES.COUPON && !shouldNotUseAnalytics) {
+			sendAnalyticsEvent('Popup Viewed');
+		}
+		if (openModal && isValid) {
+			setIsModalOpen(true);
+			if (expiryTime) {
+				startTimer();
+			}
+		}
+
+		return () => {
+			clearTimer();
+		};
+	}, []);
+
+	const onModalClose = (fromCTA = false) => {
+		setIsModalOpen(false);
 
 		try {
 			const storeValue = read(TIMER_INFO_EXPERIMENT);
@@ -216,45 +353,41 @@ class TimerPopup extends React.PureComponent {
 			log(e);
 		}
 		if (!shouldNotUseAnalytics) {
-			this.sendAnalyticsEvent('Popup Closed');
+			sendAnalyticsEvent('Popup Closed');
 		}
-		this.clearTimer();
-		if (onPopUpClose) {
-			onPopUpClose(fromCTA);
-		}
+		clearTimer();
+		onPopUpClose?.(fromCTA);
 	};
 
-	getCloseIconHTML = displayType => (
+	const getCloseIconHTML = (displayType: string) => (
 		<CloseModal
 			className='close-modal'
-			onClick={() => this.onModalClose()}
+			onClick={() => onModalClose()}
 			fullWidth={displayType === BANNER_DISPLAY_SIZE.FULL}
 		>
 			<CancelIconSvg />
 		</CloseModal>
 	);
 
-	getBannerDescriptionHTML = (title, desc, isInformationTypeBanner) => (
+	const getBannerDescriptionHTML = (title, desc, isInformationTypeBanner) => (
 		<DescriptionSection isInformationTypeBanner={isInformationTypeBanner}>
-			{title ? (
+			<Conditional if={title}>
 				<Title className='block notranslate'>{title}</Title>
-			) : null}
-			{desc ? (
+			</Conditional>
+			<Conditional if={desc}>
 				<DangerousHTML
 					className={'description'}
 					html={`${desc.replace(/\r\n/g, '<br>')}`}
 				/>
-			) : null}
+			</Conditional>
 		</DescriptionSection>
 	);
 
-	getActionSection = () => {
-		const { actionPrimary, type, tnc, actionSecondary, formHint } =
-			this.props.bannerInfo;
-		let actionText;
+	const getActionSection = () => {
+		let actionText: string;
 		if (actionPrimary) {
 			actionText =
-				actionPrimary.text === 'COPY'
+				actionPrimary?.text === 'COPY'
 					? strings.FREE_TOUR_CONTENT.POPUP_COPY
 					: actionPrimary.text;
 		}
@@ -271,15 +404,13 @@ class TimerPopup extends React.PureComponent {
 					<ActionSection>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
+								handlePrimaryBannerActionClick(
 									type,
 									actionPrimary?.action,
 								)
 							}
 						>
-							<Text actionable className='block'>
-								{actionText}
-							</Text>
+							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
@@ -291,15 +422,13 @@ class TimerPopup extends React.PureComponent {
 					<ActionSection>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
+								handlePrimaryBannerActionClick(
 									type,
 									actionPrimary?.action,
 								)
 							}
 						>
-							<Text actionable className='block'>
-								{actionText}
-							</Text>
+							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
@@ -309,24 +438,22 @@ class TimerPopup extends React.PureComponent {
 			case BANNER_TYPES.ACTION:
 				return (
 					<ActionSection>
-						{actionSecondary ? (
+						<Conditional if={actionSecondary}>
 							<SecondaryButton className='notranslate block'>
 								<Text className='block'>
-									{actionSecondary.text}
+									{actionSecondary?.text}
 								</Text>
 							</SecondaryButton>
-						) : null}
+						</Conditional>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
+								handlePrimaryBannerActionClick(
 									type,
 									actionPrimary?.action,
 								)
 							}
 						>
-							<Text actionable className='block'>
-								{actionText}
-							</Text>
+							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 					</ActionSection>
 				);
@@ -344,15 +471,13 @@ class TimerPopup extends React.PureComponent {
 						</PopupInput>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
+								handlePrimaryBannerActionClick(
 									type,
 									actionPrimary?.action,
 								)
 							}
 						>
-							<Text actionable className='block'>
-								{actionText}
-							</Text>
+							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 					</ActionSection>
 				);
@@ -362,15 +487,13 @@ class TimerPopup extends React.PureComponent {
 					<ActionSection>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
+								handlePrimaryBannerActionClick(
 									type,
 									actionPrimary?.action,
 								)
 							}
 						>
-							<Text actionable className='block'>
-								{actionText}
-							</Text>
+							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
@@ -380,9 +503,13 @@ class TimerPopup extends React.PureComponent {
 		}
 	};
 
-	getTimerHTML = time => {
-		const { displayType } = this.props.bannerInfo;
-		// Create some utility function for this.
+	const getTimerHTML = (time: {
+		days: () => number;
+		hours: () => any;
+		minutes: () => any;
+		seconds: () => any;
+	}) => {
+		// Create some utility function for
 		const days = makeTwoDigit(time.days());
 		const hours = makeTwoDigit(time.hours());
 		const minutes = makeTwoDigit(time.minutes());
@@ -390,9 +517,7 @@ class TimerPopup extends React.PureComponent {
 		const fullWidth = displayType === BANNER_DISPLAY_SIZE.FULL;
 		return (
 			<TimerContainer fullWidth={fullWidth}>
-				<Text actionable className='block' offerInfoText>
-					OFFER ENDS IN
-				</Text>
+				<Text className='block'>OFFER ENDS IN</Text>
 				<div
 					className={
 						time.days() > 0
@@ -400,7 +525,7 @@ class TimerPopup extends React.PureComponent {
 							: 'time-counter'
 					}
 				>
-					{time.days() > 0 ? (
+					<Conditional if={time.days() > 0}>
 						<div className='item'>
 							<div className='box'>
 								<span>{days}</span>
@@ -409,12 +534,10 @@ class TimerPopup extends React.PureComponent {
 								<span>days</span>
 							</div>
 						</div>
-					) : null}
-					{time.days() > 0 ? (
 						<div className='partition'>
 							<span>:</span>
 						</div>
-					) : null}
+					</Conditional>
 					<div className='item'>
 						<div className='box'>
 							<span>{hours}</span>
@@ -450,20 +573,9 @@ class TimerPopup extends React.PureComponent {
 		);
 	};
 
-	getDesktopPopup = () => {
-		const {
-			t: title,
-			desc,
-			c: code,
-			d: expiryTime,
-			displayType,
-			background,
-			type,
-			size,
-		} = this.props.bannerInfo;
+	const getDesktopPopup = () => {
 		const fullWidth = displayType === BANNER_DISPLAY_SIZE.FULL;
 		const isInformationTypeBanner = type === BANNER_TYPES.INFORMATION;
-		const { timeRemaining: time } = this.state;
 		let fallBackDescriptionBasedOnType = '';
 		let bannerTittle = title;
 		switch (type) {
@@ -488,7 +600,7 @@ class TimerPopup extends React.PureComponent {
 			}
 		}
 		const description = desc || fallBackDescriptionBasedOnType;
-		let dimensionsStyle;
+		let dimensionsStyle: Object;
 		if (size) {
 			const [popupWidth, popupHeight] = size?.split('*') || [];
 			dimensionsStyle = {
@@ -497,57 +609,63 @@ class TimerPopup extends React.PureComponent {
 			};
 		}
 		return (
-			<Modal
-				open={this.state.openModal}
-				containerClassName='timer-desktop-modal-container'
-				contentClassName={`timer-desktop-modal-content ${
-					displayType === BANNER_DISPLAY_SIZE.FULL
-						? 'full-width-banner'
-						: ''
-				}`}
-				dimensionsStyle={dimensionsStyle}
-				onRequestClose={this.onModalClose}
-			>
-				<BannerWrapper>
-					{this.getCloseIconHTML(displayType)}
-					<BannerSection>
-						<Conditional if={!isInformationTypeBanner}>
-							<BannerDisplayContent
+			<TimerDesktopModalContainerWrapper>
+				<Modal
+					open={isModalOpen}
+					containerClassName='timer-desktop-modal-container'
+					contentClassName={`timer-desktop-modal-content ${
+						displayType === BANNER_DISPLAY_SIZE.FULL
+							? 'full-width-banner'
+							: ''
+					}`}
+					dimensionsStyle={dimensionsStyle}
+					onRequestClose={onModalClose}
+				>
+					<BannerWrapper>
+						{getCloseIconHTML(displayType)}
+						<BannerSection>
+							<Conditional if={!isInformationTypeBanner}>
+								<BannerDisplayContent
+									fullWidth={fullWidth}
+									background={background}
+								>
+									<Conditional if={expiryTime}>
+										{getTimerHTML(timeRemaining)}
+									</Conditional>
+									<Conditional
+										if={background && background?.url}
+									>
+										<BannerDisplayImage
+											src={getImgixCompressedImageUrl(
+												background?.url,
+											)}
+											alt='Free Tour Image'
+										/>
+									</Conditional>
+								</BannerDisplayContent>
+							</Conditional>
+							<BannerInfoContent
 								fullWidth={fullWidth}
 								background={background}
+								isInformationTypeBanner={
+									isInformationTypeBanner
+								}
 							>
-								{expiryTime && this.getTimerHTML(time)}
-								{background && background.url ? (
-									<BannerDisplayImage
-										src={getImgixCompressedImageUrl(
-											background.url,
-										)}
-										alt='Free Tour Image'
-									/>
-								) : null}
-							</BannerDisplayContent>
-						</Conditional>
-						<BannerInfoContent
-							fullWidth={fullWidth}
-							background={background}
-							isInformationTypeBanner={isInformationTypeBanner}
-						>
-							{this.getBannerDescriptionHTML(
-								bannerTittle,
-								description,
-								isInformationTypeBanner,
-							)}
-							{this.getActionSection()}
-						</BannerInfoContent>
-					</BannerSection>
-				</BannerWrapper>
-			</Modal>
+								{getBannerDescriptionHTML(
+									bannerTittle,
+									description,
+									isInformationTypeBanner,
+								)}
+								{getActionSection()}
+							</BannerInfoContent>
+						</BannerSection>
+					</BannerWrapper>
+				</Modal>
+			</TimerDesktopModalContainerWrapper>
 		);
 	};
 
-	handlePrimaryBannerActionClick = (type, action) => {
-		const { shouldNotUseAnalytics, bannerInfo, onCTAClicked } = this.props;
-
+	const handlePrimaryBannerActionClick = (type?: string, action?: string) => {
 		if (!shouldNotUseAnalytics) {
 			trackEvent({
 				eventName: 'Bi-link Popup Primary Button Clicked',
@@ -556,101 +674,76 @@ class TimerPopup extends React.PureComponent {
 
 		switch (type) {
 			case BANNER_TYPES.INFORMATION:
-				this.onModalClose();
+				onModalClose();
 				break;
 			case BANNER_TYPES.APPLY_COUPON:
 				onCTAClicked?.();
-				this.onModalClose(true);
+				onModalClose(true);
 				break;
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				const { c: code } = bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!shouldNotUseAnalytics) {
-					this.sendAnalyticsEvent('Popup Coupon Copied');
+					sendAnalyticsEvent('Popup Coupon Copied');
 				}
-				this.onModalClose();
+				onModalClose();
 				break;
 			case BANNER_TYPES.ACTION:
 			default:
 				if (action) Router.push(action);
-				this.onModalClose();
+				onModalClose();
 				break;
 		}
 	};
 
-	handleSecondaryBannerActionClick = action => {
-		switch (action) {
-			case 'COPY':
-			case undefined: {
-				const { c: code } = this.props.bannerInfo;
-				copyTextToClipboard(code, 'Coupon code copied!');
-				this.onModalClose();
-				break;
-			}
-			default:
-				Router.push(action);
-		}
-	};
+	const clearTimer = () => window.clearInterval(timer);
 
-	clearTimer = () => window.clearInterval(this.timer);
-
-	timeRemaining = duration => {
+	const checkTimeRemaining = (duration: number) => {
 		const durationLeft = duration - moment(new Date()).valueOf();
-		const timeRemaining = moment.duration(durationLeft);
+		const _timeRemaining = moment.duration(durationLeft);
 		if (durationLeft < 0) {
-			this.clearTimer();
-			this.setState({
-				isNegativeTime: true,
-			});
-			this.onModalClose();
+			clearTimer();
+			setIsNegativeTime(true);
+			onModalClose();
 		} else {
-			this.setState({
-				timeRemaining,
-				isNegativeTime: false,
-			});
+			setTimeRemaining(_timeRemaining);
+			setIsNegativeTime(false);
 		}
 	};
 
-	startTimer = () => {
-		this.timeRemaining(this.props.bannerInfo.d);
-		this.timer = window.setInterval(() => {
-			this.timeRemaining(this.props.bannerInfo.d);
-		}, 1000);
+	const startTimer = () => {
+		checkTimeRemaining(expiryTime);
+		setTimer(
+			setInterval(() => {
+				checkTimeRemaining(expiryTime);
+			}, 1000),
+		);
 	};
 
-	sendAnalyticsEvent = eventName => {
-		const { c: couponCode } = this.props.bannerInfo;
+	const sendAnalyticsEvent = (eventName: string) => {
 		trackEvent({
 			eventName,
-			couponCode,
+			code,
 		});
 	};
 
-	render() {
-		if (isServer()) {
-			return null;
-		}
-		const { timeRemaining: time, isNegativeTime } = this.state;
-		const {
-			d: expiryTime,
-			isValid,
-			displayType,
-			platform,
-		} = this.props.bannerInfo;
-		if (
-			!isValid ||
-			displayType === BANNER_DISPLAY_SIZE.BOTTOM ||
-			displayType === BANNER_DISPLAY_SIZE.TOP ||
-			platform === BANNER_PLATFORM.MOBILE
-		) {
-			return null;
-		}
-		if (expiryTime && (!time || isNegativeTime)) {
-			return null;
-		}
-		return this.getDesktopPopup();
+	if (isServer()) {
+		return null;
 	}
-}
+	if (
+		!isValid ||
+		displayType === BANNER_DISPLAY_SIZE.BOTTOM ||
+		displayType === BANNER_DISPLAY_SIZE.TOP ||
+		platform === BANNER_PLATFORM.MOBILE
+	) {
+		return null;
+	}
+	if (expiryTime && (!timeRemaining || isNegativeTime)) {
+		return null;
+	}
+
+	return getDesktopPopup();
+};
 
 export default TimerPopup;

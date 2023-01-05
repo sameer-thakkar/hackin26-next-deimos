@@ -33,7 +33,7 @@ const DescriptiveProductCards = dynamic(
 const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
 );
-const HolidayBanner = dynamic(() => import('Components/common/HolidayBanner'));
+const HolidayBanner = dynamic(() => import('Components/common/holidayBanner'));
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -241,6 +241,7 @@ const CollectionsPage = ({
 	blogPosts,
 	onFetchBlogPosts,
 	nearByCityCodes,
+	holidayCouponCode,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -328,9 +329,9 @@ const CollectionsPage = ({
 						<LH2 className={'collection-desc'}>{subtext}</LH2>
 					</ReadMoreBox>
 				</Conditional>
-				<Conditional if={isCollectionIncluded()}>
+				<Conditional if={holidayCouponCode && isCollectionIncluded()}>
 					<HolidayBannerContainer>
-						<HolidayBanner />
+						<HolidayBanner couponCode={holidayCouponCode} />
 					</HolidayBannerContainer>
 				</Conditional>
 			</HeadingSection>

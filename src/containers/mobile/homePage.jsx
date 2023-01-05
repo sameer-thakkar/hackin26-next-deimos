@@ -18,7 +18,8 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import HolidayBanner from 'Components/common/HolidayBanner';
+import HolidayBanner from 'Components/common/holidayBanner';
+import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import {
@@ -118,6 +119,7 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
+			holidayCouponCode,
 		} = this.props;
 
 		if (!citiesMap) return <PageLoader />;
@@ -138,11 +140,13 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<div className='feed-container no-top-padding'>
-					<HolidayBannerContainer>
-						<HolidayBanner />
-					</HolidayBannerContainer>
-				</div>
+				<Conditional if={holidayCouponCode}>
+					<div className='feed-container no-top-padding'>
+						<HolidayBannerContainer>
+							<HolidayBanner couponCode={holidayCouponCode} />
+						</HolidayBannerContainer>
+					</div>
+				</Conditional>
 				<div className='feed-container no-top-padding'>
 					<StyledHeading>
 						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>

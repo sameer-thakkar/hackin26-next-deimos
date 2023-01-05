@@ -67,6 +67,7 @@ const BiLinkBanner = ({
 				currentPage={currentPage}
 				city={city}
 				bannerInfo={bannerInfoFromBiLink}
+				lightBanner={true}
 			/>
 		) : null;
 	const mobileTimerBanner =
@@ -78,12 +79,11 @@ const BiLinkBanner = ({
 			<TimerBannerMobile
 				key='mobile-timer-banner'
 				location={location}
-				city={city}
 				callback={callback}
 				pageNode={pageNode}
-				currentPage={currentPage}
 				setShowTimerPopUp={setShowTimerPopUp}
 				bannerInfo={bannerInfoFromBiLink}
+				lightBanner={true}
 			/>
 		) : null;
 	return PlatformUtils.isDesktop() ? desktopTimerBanner : mobileTimerBanner;

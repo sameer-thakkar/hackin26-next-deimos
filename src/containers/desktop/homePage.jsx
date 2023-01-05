@@ -19,7 +19,8 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import HolidayBanner from 'Components/common/HolidayBanner';
+import HolidayBanner from 'Components/common/holidayBanner';
+import Conditional from 'Components/common/conditional';
 
 /* Constants */
 import {
@@ -58,6 +59,7 @@ class HomePage extends React.Component {
 		host: PropTypes.string,
 		handleSearchBarDropdown: PropTypes.func,
 		countryCode: PropTypes.string,
+		holidayCouponCode: PropTypes.string,
 	};
 
 	componentDidMount() {
@@ -75,6 +77,7 @@ class HomePage extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			holidayCouponCode,
 		} = this.props;
 
 		if (inTransition) return null;
@@ -108,11 +111,13 @@ class HomePage extends React.Component {
 					handleSearchBarDropdown={handleSearchBarDropdown}
 					autoScrollOnFocus
 				/>
-				<div className='core-column-container'>
-					<HolidayContainer>
-						<HolidayBanner />
-					</HolidayContainer>
-				</div>
+				<Conditional if={holidayCouponCode}>
+					<div className='core-column-container'>
+						<HolidayContainer>
+							<HolidayBanner couponCode={holidayCouponCode} />
+						</HolidayContainer>
+					</div>
+				</Conditional>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink

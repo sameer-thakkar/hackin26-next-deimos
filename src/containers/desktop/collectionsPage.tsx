@@ -29,7 +29,7 @@ import Image from 'Components/common/image';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-import HolidayBanner from 'Components/common/HolidayBanner';
+import HolidayBanner from 'Components/common/holidayBanner';
 
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -234,6 +234,7 @@ const CollectionsPage = ({
 	pageType,
 	onFetchBlogPosts,
 	nearByCityCodes,
+	holidayCouponCode,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -352,10 +353,10 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
-				<Conditional if={isCollectionIncluded()}>
+				<Conditional if={holidayCouponCode && isCollectionIncluded()}>
 					<SectionContainer className={'pinned-cards'}>
 						<HolidayBannerContainer>
-							<HolidayBanner />
+							<HolidayBanner couponCode={holidayCouponCode} />
 						</HolidayBannerContainer>
 					</SectionContainer>
 				</Conditional>

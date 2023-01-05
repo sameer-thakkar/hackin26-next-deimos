@@ -311,3 +311,12 @@ export const calculateTimeLeft = expiryTimeDateObject => {
 };
 export const getCurrentDateInTimezone = targetTimezone =>
 	moment().tz(targetTimezone);
+
+export const getTomorrow = () => {
+	const today = new Date();
+	today.setHours(0);
+	today.setMinutes(0);
+	today.setSeconds(0);
+
+	return today.setDate(today.getDate() + 1);
+};
