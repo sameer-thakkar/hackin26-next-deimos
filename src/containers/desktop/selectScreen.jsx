@@ -466,7 +466,7 @@ const SelectScreen = ({
 				}
 			}
 		}
-	}, [selectedDate, selectedTime, pricing]);
+	}, [selectedDate, pricing]);
 
 	React.useEffect(() => {
 		toggleAutoScrollTimeEl(false);
