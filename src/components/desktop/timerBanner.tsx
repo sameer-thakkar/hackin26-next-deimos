@@ -47,10 +47,10 @@ const TimerSection = styled.div`
 	align-items: center;
 	justify-content: center;
 	font-size: 1em;
-	width: 14.3em;
+	width: 17.3rem;
 
 	&.with-days {
-		width: 21.7em;
+		width: 21.7rem;
 	}
 
 	.item,

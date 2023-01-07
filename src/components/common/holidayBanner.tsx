@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@headout/fresh-aer';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import RenderOneOf from 'Components/common/renderOneOf';
 import GiftAnimationLottie from 'Components/common/giftAnimationLottie';
 import DesktopBanner from 'Components/desktop/timerBanner';
 import DesktopPopup from 'Components/desktop/timerPopup';
@@ -17,18 +18,51 @@ import useOnScreen from 'Hooks/useOnScreen';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getTomorrow } from 'Utils/dateUtils';
+import { shouldShowHolidayBanner } from 'Utils/experiments/experimentUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
+import { PAGE_TYPE } from 'Constants/constants';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-const BannerContainer = styled.div`
+const BannerContainer = styled.div<{ currentPage: string }>`
 	position: relative;
+
+	${({ currentPage }) => {
+		switch (currentPage) {
+			case PAGE_TYPE.COLLECTION:
+				return `max-width: 120rem;
+						min-width: 100rem;
+						display: flex;
+						margin: 4.8rem auto 2rem auto;
+						flex-direction: column;
+						width: 100%;`;
+			case PAGE_TYPE.CITY:
+				return ``;
+			case PAGE_TYPE.HOME:
+			default:
+				return `margin-bottom: 4.8rem;`;
+		}
+	}}
 
 	@media (max-width: 768px) {
 		width: calc(100vw - 4.8rem);
 		margin: 2.4rem 0;
+
+		${({ currentPage }) => {
+			switch (currentPage) {
+				case PAGE_TYPE.COLLECTION:
+					return `max-width: auto;
+							min-width: auto;
+							margin-bottom: 2.4rem;`;
+				case PAGE_TYPE.CITY:
+				case PAGE_TYPE.HOME:
+				default:
+					return `margin-left: 2.4rem;
+							margin-bottom: 4.8rem;`;
+			}
+		}}
 	}
 `;
 
@@ -123,16 +157,39 @@ const ConditionsContainer = styled.span`
 
 type Props = {
 	couponCode: string;
+	query: { bi?: string; id?: string };
+	currentPage: string;
+	className?: string;
 };
 
-const HolidayBanner = ({ couponCode }: Props) => {
+const HolidayBanner = ({
+	couponCode,
+	query,
+	currentPage,
+	className,
+}: Props) => {
 	const [tracked, setTracked] = useState(false);
-	const [showBanner, setShowBanner] = useState(false);
-	const [showPopup, setShowPopup] = useState(false);
+	const [showTimerBanner, toggleTimerBannerVisibility] = useState(false);
+	const [showTimerPopup, toggleTimerPopupVisibility] = useState(false);
+	const [showBanner, toggleBannerVisibility] = useState(false);
 
 	const ref = useRef<HTMLDivElement>();
 
 	const isOnScreen = useOnScreen({ ref });
+
+	const isBannerVisible = useMemo(
+		() =>
+			shouldShowHolidayBanner({
+				query,
+				currentPage,
+				couponCode,
+			}),
+		[query, currentPage, couponCode],
+	);
+
+	useEffect(() => {
+		toggleBannerVisibility(isBannerVisible);
+	}, [isBannerVisible]);
 
 	useEffect(() => {
 		if (!tracked && isOnScreen) {
@@ -142,6 +199,8 @@ const HolidayBanner = ({ couponCode }: Props) => {
 			setTracked(true);
 		}
 	}, [isOnScreen]);
+
+	const isDesktop = PlatformUtils.isDesktop();
 
 	const info = {
 		c: 'ABCDEF',
@@ -156,14 +215,14 @@ const HolidayBanner = ({ couponCode }: Props) => {
 
 	const onClick = () => {
 		trackEvent({ eventName: ANALYTICS_EVENTS.HOLIDAY_BANNER.CLICKED });
-		setShowBanner(true);
-		setShowPopup(true);
+		toggleTimerBannerVisibility(true);
+		toggleTimerPopupVisibility(true);
 	};
 
-	if (!couponCode) return null;
+	if (!couponCode || !showBanner) return null;
 
 	return (
-		<BannerContainer>
+		<BannerContainer className={className} currentPage={currentPage}>
 			<MainContentContainer ref={ref}>
 				<ShadowGiftsContainer>
 					<HolidayBannerShadowGifts />
@@ -181,41 +240,44 @@ const HolidayBanner = ({ couponCode }: Props) => {
 				</LottieContainer>
 			</MainContentContainer>
 			<ConditionsContainer>*{info.tnc}</ConditionsContainer>
-			<Conditional if={showBanner}>
-				<Conditional if={PlatformUtils.isDesktop()}>
+			<Conditional if={showTimerBanner}>
+				<RenderOneOf
+					positionalConditions={[isDesktop, !isDesktop]}
+					noDefault={true}
+				>
 					<DesktopBanner
 						bannerInfo={{ ...info, c: couponCode }}
-						onTimerBannerClose={() => setShowBanner(false)}
+						onTimerBannerClose={() =>
+							toggleTimerBannerVisibility(false)
+						}
 						lightBanner
 					/>
-				</Conditional>
-				<Conditional if={!PlatformUtils.isDesktop()}>
 					<MobileBanner
 						bannerInfo={{
 							...info,
 							c: couponCode,
 							type: '',
 						}}
-						setShowTimerPopUp={setShowPopup}
+						setShowTimerPopUp={toggleTimerPopupVisibility}
 						pageNode={ref.current}
-						callback={() => {}}
 					/>
-				</Conditional>
+				</RenderOneOf>
 			</Conditional>
-			<Conditional if={showPopup}>
-				<Conditional if={PlatformUtils.isDesktop()}>
+			<Conditional if={showTimerPopup}>
+				<RenderOneOf
+					positionalConditions={[isDesktop, !isDesktop]}
+					noDefault={true}
+				>
 					<DesktopPopup
 						bannerInfo={{ ...info, c: couponCode }}
-						onPopUpClose={() => setShowPopup(false)}
+						onPopUpClose={() => toggleTimerPopupVisibility(false)}
 					/>
-				</Conditional>
-				<Conditional if={!PlatformUtils.isDesktop()}>
 					<MobilePopup
 						bannerInfo={{ ...info, c: couponCode }}
-						setShowTimerPopUp={setShowPopup}
-						onPopUpClose={() => setShowPopup(false)}
+						setShowTimerPopUp={toggleTimerPopupVisibility}
+						onPopUpClose={() => toggleTimerPopupVisibility(false)}
 					/>
-				</Conditional>
+				</RenderOneOf>
 			</Conditional>
 		</BannerContainer>
 	);

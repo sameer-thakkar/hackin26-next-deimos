@@ -59,7 +59,7 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	LTD_COLLECTION_ID,
-	EXCLUDED_COLLECTIONS,
+	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -223,10 +223,6 @@ const FeedSectionContainer = styled.div`
 	}
 `;
 
-const HolidayBannerContainer = styled.div`
-	margin-bottom: 2.4em;
-`;
-
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -307,8 +303,6 @@ const CollectionsPage = ({
 		</p>
 	);
 
-	const isCollectionIncluded = () => !EXCLUDED_COLLECTIONS.includes(id);
-
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -329,11 +323,11 @@ const CollectionsPage = ({
 						<LH2 className={'collection-desc'}>{subtext}</LH2>
 					</ReadMoreBox>
 				</Conditional>
-				<Conditional if={holidayCouponCode && isCollectionIncluded()}>
-					<HolidayBannerContainer>
-						<HolidayBanner couponCode={holidayCouponCode} />
-					</HolidayBannerContainer>
-				</Conditional>
+				<HolidayBanner
+					couponCode={holidayCouponCode}
+					currentPage={PAGE_TYPE.COLLECTION}
+					query={location.query}
+				/>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>

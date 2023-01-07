@@ -26,6 +26,7 @@ import Conditional from 'Components/common/conditional';
 import {
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
+	PAGE_TYPE,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -42,10 +43,6 @@ import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
 /* Styled Components */
 const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
-`;
-
-const HolidayContainer = styled.div`
-	margin-button: 4.8em;
 `;
 
 class HomePage extends React.Component {
@@ -66,6 +63,7 @@ class HomePage extends React.Component {
 		sendHomePageViewEvent();
 		exitIntentDetector(false, getExitIntentConfiguration({}));
 	}
+
 	render() {
 		const {
 			host,
@@ -111,13 +109,12 @@ class HomePage extends React.Component {
 					handleSearchBarDropdown={handleSearchBarDropdown}
 					autoScrollOnFocus
 				/>
-				<Conditional if={holidayCouponCode}>
-					<div className='core-column-container'>
-						<HolidayContainer>
-							<HolidayBanner couponCode={holidayCouponCode} />
-						</HolidayContainer>
-					</div>
-				</Conditional>
+				<HolidayBanner
+					className='core-column-container'
+					couponCode={holidayCouponCode}
+					query={query}
+					currentPage={PAGE_TYPE.HOME}
+				/>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink

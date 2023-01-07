@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-import PageLoader from 'Components/common/pageLoader';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -26,6 +25,7 @@ import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Actions */
 import { changeCity } from 'Actions/city';
@@ -41,6 +41,7 @@ import {
 import { strings } from 'Constants/strings';
 
 /* Components/Containers */
+import PageLoader from 'Components/common/pageLoader';
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
 	loading: () => <PageLoader />,
 });
@@ -130,6 +131,9 @@ HomePage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
+
+	await store.dispatch(fetchHolidayBannerCoupon());
+
 	return {
 		helmetFunctions: {
 			title: getTitle({ lang }),

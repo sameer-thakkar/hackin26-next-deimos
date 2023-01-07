@@ -19,7 +19,6 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import HolidayBanner from 'Components/common/holidayBanner';
-import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import {
@@ -79,11 +78,6 @@ const SpaceBlock = styled.div`
 	height: 2.4em;
 `;
 
-const HolidayBannerContainer = styled.div`
-	margin-left: 2.4em;
-	margin-bottom: 4.8em;
-`;
-
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
@@ -114,6 +108,7 @@ class HomePage extends React.Component {
 
 	render() {
 		const {
+			params,
 			paramLang,
 			cityCodes,
 			citiesMap,
@@ -140,13 +135,11 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<Conditional if={holidayCouponCode}>
-					<div className='feed-container no-top-padding'>
-						<HolidayBannerContainer>
-							<HolidayBanner couponCode={holidayCouponCode} />
-						</HolidayBannerContainer>
-					</div>
-				</Conditional>
+				<HolidayBanner
+					couponCode={holidayCouponCode}
+					query={params}
+					currentPage={PAGE_TYPE.HOME}
+				/>
 				<div className='feed-container no-top-padding'>
 					<StyledHeading>
 						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>

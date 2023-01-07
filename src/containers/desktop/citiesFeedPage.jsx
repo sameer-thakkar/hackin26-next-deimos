@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
@@ -242,11 +242,12 @@ const CitiesPageElements = ({
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>
-					<Conditional if={holidayCouponCode}>
-						<div className='core-column-container'>
-							<HolidayBanner couponCode={holidayCouponCode} />
-						</div>
-					</Conditional>
+					<HolidayBanner
+						className='core-column-container'
+						couponCode={holidayCouponCode}
+						currentPage={PAGE_TYPE.CITY}
+						query={query}
+					/>
 					<Conditional if={sectionTabInfos?.length >= 4}>
 						<SectionsTabCarousel
 							sectionTabInfos={sectionTabInfos}

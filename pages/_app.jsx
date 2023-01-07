@@ -1038,14 +1038,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		}
 	}
 
-	if (
-		currentPage === PAGE_TYPE.HOME ||
-		currentPage === PAGE_TYPE.CITY ||
-		currentPage === PAGE_TYPE.CATEGORY
-	) {
-		store.dispatch(fetchHolidayBannerCoupon());
-	}
-
 	return {
 		lang,
 		pageProps: transformedPageProps,

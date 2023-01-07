@@ -1,5 +1,5 @@
 /* Node Modules */
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
@@ -163,11 +163,6 @@ const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
 `;
 
-const HolidayBannerContainer = styled.div`
-	margin-left: 2.4em;
-	margin-bottom: 4.8em;
-`;
-
 const CitiesPageElements = ({
 	citiesMap,
 	paramLang,
@@ -299,13 +294,12 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
-				<Conditional if={holidayCouponCode}>
-					<div className='feed-container no-padding-top'>
-						<HolidayBannerContainer>
-							<HolidayBanner couponCode={holidayCouponCode} />
-						</HolidayBannerContainer>
-					</div>
-				</Conditional>
+				<HolidayBanner
+					couponCode={holidayCouponCode}
+					className='feed-container no-padding-top'
+					currentPage={PAGE_TYPE.CITY}
+					query={location.query}
+				/>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}
