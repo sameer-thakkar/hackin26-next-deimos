@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
-import SeatingChart from 'Components/common/seatingChart';
+import SeatingChart from 'Components/mobile/seatingChart';
 import TourSlotsList from 'Components/mobile/tourSlotsList';
 import TourTimeSelectionBase from 'Components/common/tourTimeSelection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';

@@ -1,8 +1,77 @@
 import React from 'react';
+import styled from 'styled-components';
 import groupBy from 'lodash.groupby';
 import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+const SeatingChartWrapper = styled.div`
+	.seating-chart-svg {
+		svg {
+			max-height: 22rem;
+			margin: auto;
+			padding: 1rem 2.4rem;
+			width: 100%;
+
+			circle,
+			ellipse,
+			line,
+			path,
+			polygon,
+			polyline,
+			rect,
+			use {
+				cursor: pointer;
+
+				&.selected {
+					fill: ${colors.PURPS};
+					stroke: #8090a0;
+				}
+
+				&.stage {
+					fill: rgb(255, 187, 88, 37%);
+					stroke: rgb(255, 187, 88, 30%);
+				}
+			}
+
+			text {
+				font-family: ${fonts.HALYARD.TEXT};
+				fill: #444;
+			}
+		}
+	}
+
+	#availableSeats {
+		background: ${colors.WHITE};
+		max-width: 20rem;
+		z-index: 2;
+		display: none;
+		position: absolute;
+		font-size: 1.2rem;
+		font-weight: 500;
+		border-radius: 0.1rem;
+		overflow-wrap: break-word;
+		line-height: 1.8rem;
+		pointer-events: none;
+
+		.seatmapWrapper {
+			padding: 1rem;
+			.bestSeats {
+				margin-bottom: 0.4rem;
+				font-weight: bold;
+				font-size: 1.1rem;
+			}
+			.outerDiv {
+				margin-bottom: 0.4rem;
+				.timeSlot {
+					font-weight: 600;
+				}
+			}
+		}
+	}
+`;
 
 export default class SeatingChart extends React.Component {
 	static propTypes = {
@@ -121,8 +190,8 @@ export default class SeatingChart extends React.Component {
 	getLinearGradientOnHover = svgDocument => {
 		if (svgDocument) {
 			const defsElm = this.createLinearGradientCode(svgDocument);
-			const elmToInsertBefore = svgDocument.querySelector('svg')
-				.firstElementChild;
+			const elmToInsertBefore =
+				svgDocument.querySelector('svg').firstElementChild;
 			const parentElm = elmToInsertBefore.parentNode;
 			parentElm.insertBefore(defsElm, elmToInsertBefore);
 			this.svgSeatingChartContainer.innerHTML = parentElm.outerHTML;
@@ -214,7 +283,7 @@ export default class SeatingChart extends React.Component {
 	render() {
 		const availableSeatsDivData = this.getAvailableSeats();
 		return (
-			<div
+			<SeatingChartWrapper
 				className='seating-chart-wrapper'
 				ref={node => {
 					this.seatingChartWrapper = node;
@@ -230,7 +299,7 @@ export default class SeatingChart extends React.Component {
 					}}
 				/>
 				<div id='availableSeats'>{availableSeatsDivData}</div>
-			</div>
+			</SeatingChartWrapper>
 		);
 	}
 }
