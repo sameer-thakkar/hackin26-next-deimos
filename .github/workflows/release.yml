@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-          yarn add -D semantic-release @regalstreak/conventional-release-notes --frozen-lockfile
+          yarn add -D semantic-release@19.0.5 @regalstreak/conventional-release-notes --frozen-lockfile
       - name: Release
         env:
           # I'm using PAT instead of GHA token so that the CI/CD workflow can be triggered for the new release tag
