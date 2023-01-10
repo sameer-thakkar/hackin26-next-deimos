@@ -18,7 +18,7 @@ import {
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
-import { isServer } from 'Utils/envUtils';
+import { isServer, isProductionEnvironment } from 'Utils/envUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { setCookie } from 'nookies';
@@ -206,13 +206,13 @@ export const validateApplePayMerchant = async ({
 
 export const getGooglePayClient = () => {
 	const {
-		ENVIRONMENT: { PRODUCTION },
+		ENVIRONMENT: { PRODUCTION, TEST },
 	} = GOOGLE_PAY;
 
 	const googleSdk = window.google;
 	if (googleSdk && googleSdk.payments) {
 		const googlePayClient = new googleSdk.payments.api.PaymentsClient({
-			environment: PRODUCTION,
+			environment: isProductionEnvironment() ? PRODUCTION : TEST,
 		});
 		return googlePayClient;
 	}
