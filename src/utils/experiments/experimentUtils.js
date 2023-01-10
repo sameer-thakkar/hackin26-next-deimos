@@ -76,6 +76,9 @@ export const shouldShowHolidayBanner = ({ query, currentPage, couponCode }) => {
 	if (!correctPage) return false;
 
 	const cookie = cookies.get();
+
+	if (!cookie['h-sid']) return false;
+
 	const isTreatment =
 		getABTestingVariant(
 			EXPERIMENT_NAMES.HOLIDAY_BANNER_VISIBILITY,
