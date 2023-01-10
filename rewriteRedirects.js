@@ -167,6 +167,14 @@ const externalRewrites = [
 		source: '/ivelina-recommend/',
 		destination: 'https://input-fence-066519.framer.app/',
 	},
+	{
+		source: '/wanderfest-uae/',
+		destination: 'https://wanderfest.framer.website/',
+	},
+	{
+		source: '/careers/',
+		destination: 'https://headout.framer.website/careers/',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
