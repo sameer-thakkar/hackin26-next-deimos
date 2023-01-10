@@ -509,6 +509,7 @@ const TimerPopup = ({
 		minutes: () => any;
 		seconds: () => any;
 	}) => {
+		if (!time) return null;
 		// Create some utility function for
 		const days = makeTwoDigit(time.days());
 		const hours = makeTwoDigit(time.hours());

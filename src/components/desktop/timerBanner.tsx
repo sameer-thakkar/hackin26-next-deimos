@@ -336,6 +336,7 @@ const TimerBanner = ({
 		minutes: () => any;
 		seconds: () => any;
 	}) => {
+		if (!time) return null;
 		const days = time && makeTwoDigit(time.days());
 		const hours = time && makeTwoDigit(time.hours());
 		const minutes = time && makeTwoDigit(time.minutes());
