@@ -173,7 +173,7 @@ const externalRewrites = [
 	},
 	{
 		source: '/careers/',
-		destination: 'https://headout.framer.website/careers/',
+		destination: 'https://headout.framer.website/',
 	},
 ];
 
