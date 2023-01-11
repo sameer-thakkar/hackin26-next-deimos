@@ -41,6 +41,8 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 /* Styled Components */
 const HomePageWrapper = styled.div`
@@ -102,8 +104,17 @@ class HomePage extends React.Component {
 
 	trackBannerClick = () => {
 		trackEvent({
-			eventName: 'Home Page Banner Clicked',
+			eventName: ANALYTICS_EVENTS.HOME_PAGE.BANNER_CLICKED,
 		});
+	};
+
+	trackSectionViews = (index, sectionName) => {
+		return () =>
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+				Ranking: index,
+				Section: sectionName,
+			});
 	};
 
 	render() {
@@ -140,42 +151,69 @@ class HomePage extends React.Component {
 					query={params}
 					currentPage={PAGE_TYPE.HOME}
 				/>
-				<div className='feed-container no-top-padding'>
-					<StyledHeading>
-						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
-					</StyledHeading>
-					<HorizontalCityCardList
-						paramLang={paramLang}
-						cityCodes={cityCodes}
-						citiesMap={citiesMap}
-						imageInView={4}
-						showViewAll={true}
-						showChevron={true}
-						isHomePage
-					/>
-				</div>
-				<div className='feed-container no-top-padding'>
-					<Heading className='feed-elements-heading headout-picks-title'>
-						<LH2 className={'heading-text'}>
-							{strings.CTP_CFP_HEADOUT_PICKS.title}
-						</LH2>
-					</Heading>
-					<ProductCardGrid
-						productIds={headoutPicksProductIds}
-						showCityName={false}
-						horizontal={true}
-					/>
-				</div>
+				<TrackScrollIntoView
+					callback={this.trackSectionViews(
+						1,
+						HOME_PAGE.TOP_DESTINATIONS,
+					)}
+				>
+					<div className='feed-container no-top-padding'>
+						<StyledHeading>
+							<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
+						</StyledHeading>
+						<HorizontalCityCardList
+							paramLang={paramLang}
+							cityCodes={cityCodes}
+							citiesMap={citiesMap}
+							imageInView={4}
+							showViewAll={true}
+							showChevron={true}
+							isHomePage
+						/>
+					</div>
+				</TrackScrollIntoView>
+				<TrackScrollIntoView
+					callback={this.trackSectionViews(
+						2,
+						HOME_PAGE.TOP_RECOMMENDATIONS,
+					)}
+				>
+					<div className='feed-container no-top-padding'>
+						<Heading className='feed-elements-heading headout-picks-title'>
+							<LH2 className={'heading-text'}>
+								{strings.CTP_CFP_HEADOUT_PICKS.title}
+							</LH2>
+						</Heading>
+						<ProductCardGrid
+							productIds={headoutPicksProductIds}
+							showCityName={false}
+							horizontal={true}
+						/>
+					</div>
+				</TrackScrollIntoView>
 				<TopAttractionSection
 					lang={paramLang}
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
+					onScrollIntoView={this.trackSectionViews(
+						3,
+						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
+					)}
 				/>
-				<PartnersSection />
+				<PartnersSection
+					onScrollIntoView={this.trackSectionViews(
+						4,
+						HOME_PAGE.BEST_PARTNERS,
+					)}
+				/>
 				<ThingsToDoSection
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={paramLang}
+					onScrollIntoView={this.trackSectionViews(
+						5,
+						HOME_PAGE.BROWSE_BY_THEMES,
+					)}
 				/>
 				<DownloadSection />
 				<WhyHeadoutStrip />

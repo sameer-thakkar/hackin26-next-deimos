@@ -41,6 +41,7 @@ import {
 	getTopProductIds,
 	trackEvent,
 	trackPageView,
+	trackSectionViews,
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
@@ -79,6 +80,7 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -96,6 +98,16 @@ const SectionContainer = styled.div`
 	max-width: 120rem;
 	margin: 0 auto;
 `;
+
+const sendAnalyticsEvents = availableRecommendedProductIds => {
+	const top10Products = getTopProductIds(availableRecommendedProductIds);
+	trackPageView({
+		pageType: PAGE_TYPE.CITY,
+		...(Array.isArray(top10Products) &&
+			top10Products.length && { 'Top 10 Products': top10Products }),
+	});
+	exitIntentDetector(false, getExitIntentConfiguration({}));
+};
 
 const CitiesPageElements = ({
 	recommendedProductIds,
@@ -122,37 +134,14 @@ const CitiesPageElements = ({
 	blogPosts,
 	holidayCouponCode,
 }) => {
-	const sendAnalyticsEvents = useCallback(() => {
-		const top10Products = getTopProductIds(availableRecommendedProductIds);
-		trackPageView({
-			pageType: PAGE_TYPE.CITY,
-			...(Array.isArray(top10Products) &&
-				top10Products.length && { 'Top 10 Products': top10Products }),
-		});
-		sendUserAttributes({ lastCityViewed: cityDisplayName });
-		exitIntentDetector(false, getExitIntentConfiguration({}));
-	}, []);
-
-	const getExpandedCategories = () => {
-		return sections.map(section => (
-			<div className='core-column-container' key={section?.title}>
-				<ExpandedCategoryView
-					location={location}
-					cityCode={cityCode}
-					cityDisplayName={cityDisplayName}
-					section={section}
-				/>
-			</div>
-		));
-	};
-
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies });
 	}, []);
 
 	useEffect(() => {
-		sendAnalyticsEvents();
-	}, [recommendedProductIds, sendAnalyticsEvents]);
+		sendAnalyticsEvents(availableRecommendedProductIds);
+		sendUserAttributes({ lastCityViewed: cityDisplayName });
+	}, [recommendedProductIds, cityDisplayName]);
 
 	useDidUpdateEffect(() => {
 		onCityChange({
@@ -262,6 +251,10 @@ const CitiesPageElements = ({
 									feedSectionHeaderTitle,
 									feedSectionHeaderCity,
 								)}
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+									CITY_PAGE.TOP_EXPERIENCES,
+								)}
 							>
 								<Conditional
 									if={
@@ -293,14 +286,38 @@ const CitiesPageElements = ({
 						lang={lang}
 						cityCode={cityCode}
 						cityName={cityDisplayName}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.TOP_THINGS_TO_DO,
+						)}
 					/>
 					<SpaceBlock space={7.2} />
-					{getExpandedCategories()}
+					{sections.map(section => (
+						<div
+							className='core-column-container'
+							key={section?.title}
+						>
+							<ExpandedCategoryView
+								location={location}
+								cityCode={cityCode}
+								cityDisplayName={cityDisplayName}
+								section={section}
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+									section?.title,
+								)}
+							/>
+						</div>
+					))}
 				</div>
 				<MustDoThingsSection
 					cityName={cityDisplayName}
 					cityCode={cityCode}
 					lang={lang}
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+						CITY_PAGE.MUST_DO_THINGS,
+					)}
 				/>
 				<Conditional
 					if={blogPosts.length >= 3 && isBlogSupportedLang(lang)}
@@ -317,12 +334,20 @@ const CitiesPageElements = ({
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
 					lang={lang}
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+						CITY_PAGE.BROWSE_BY_THEMES,
+					)}
 				/>
 				<SpaceBlock space={6} />
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						headingType={'h2'}
 						title={strings.NEARBY_CITIES_TO_EXPLORE}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.NEARBY_CITIES,
+						)}
 					>
 						<ViewAllLink
 							href={getCitiesHref(lang)}

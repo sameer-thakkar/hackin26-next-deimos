@@ -75,12 +75,14 @@ interface PropTypes {
 		cardImageUrl: string;
 		displayName: string;
 	}>;
+	onScrollIntoView: () => void;
 }
 
 const MustDoThingsSection = ({
 	collectionsArray,
 	cityName,
 	lang,
+	onScrollIntoView,
 }: PropTypes) => {
 	const [shownCardsCount, setShownCardsCount] = React.useState<number>(
 		MUST_DO_THINGS_CARDS_COUNT.MIN,
@@ -103,6 +105,7 @@ const MustDoThingsSection = ({
 						cityName,
 					)}
 					headingType='h2'
+					onScrollIntoView={onScrollIntoView}
 				/>
 				<CollectionsWrapper>
 					{filteredCollections

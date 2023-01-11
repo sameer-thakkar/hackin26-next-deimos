@@ -34,6 +34,7 @@ import {
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 /* Styled Components */
 const TopAttractionSectionWrapper = styled.div`
@@ -91,6 +92,7 @@ const TopAttractionSection = ({
 	isCategoriesPage,
 	currentCollectionId,
 	collectionIds,
+	onScrollIntoView,
 }) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
@@ -106,35 +108,40 @@ const TopAttractionSection = ({
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
 			<TopAttractionSectionWrapper isCategoriesPage={isCategoriesPage}>
 				<SectionContainer isCategoriesPage={isCategoriesPage}>
-					<FeedSectionHeader>
-						<LH2 className={'heading-text'}>
-							{!cityCode || isGlobalHomePage
-								? strings.TOP_ATTRACTION.GLOBAL
-								: strings.formatString(
-										strings.TOP_ATTRACTION.CITY,
-										cityName,
-								  )}
-						</LH2>
-						<Conditional if={isCityBasedEntity}>
-							<Link
-								href={getAllAttractionsHref({ lang })}
-								as={getAllAttractionsAsPath({ lang, cityCode })}
-								passHref
-							>
-								<a
-									className='view-all-link'
-									rel='noopener noreferrer'
+					<TrackScrollIntoView callback={onScrollIntoView}>
+						<FeedSectionHeader className='core-section-header-container'>
+							<LH2 className={'heading-text'}>
+								{!cityCode || isGlobalHomePage
+									? strings.TOP_ATTRACTION.GLOBAL
+									: strings.formatString(
+											strings.TOP_ATTRACTION.CITY,
+											cityName,
+									  )}
+							</LH2>
+							<Conditional if={isCityBasedEntity}>
+								<Link
+									href={getAllAttractionsHref({ lang })}
+									as={getAllAttractionsAsPath({
+										lang,
+										cityCode,
+									})}
+									passHref
 								>
-									<div className='view-all-link-container'>
-										<LSpan className='view-all-link-text'>
-											{strings.CMN_SEE_ALL}
-										</LSpan>
-										<ChevronRight />
-									</div>
-								</a>
-							</Link>
-						</Conditional>
-					</FeedSectionHeader>
+									<a
+										className='view-all-link'
+										rel='noopener noreferrer'
+									>
+										<div className='view-all-link-container'>
+											<LSpan className='view-all-link-text'>
+												{strings.CMN_SEE_ALL}
+											</LSpan>
+											<ChevronRight />
+										</div>
+									</a>
+								</Link>
+							</Conditional>
+						</FeedSectionHeader>
+					</TrackScrollIntoView>
 					<TopAttractionCarousel
 						lang={lang}
 						cityCode={cityCode || GLOBAL_CITY_CODE}

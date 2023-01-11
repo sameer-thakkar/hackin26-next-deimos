@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -25,7 +25,7 @@ const TitleText = styled.h1`
 	}
 `;
 
-const SectionHeader = props => {
+const SectionHeader = (props, ref) => {
 	const {
 		title,
 		subtitle,
@@ -36,7 +36,7 @@ const SectionHeader = props => {
 	} = props;
 	const computedTitleClassName = `block core-text-header core-section-header ${titleStyleClassName}`;
 	return (
-		<div className='core-section-header-container'>
+		<div ref={ref} className='core-section-header-container'>
 			<div className='core-section-header-main-content'>
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
@@ -80,4 +80,4 @@ SectionHeader.defaultProps = {
 	headingType: 'h2',
 };
 
-export default SectionHeader;
+export default forwardRef(SectionHeader);

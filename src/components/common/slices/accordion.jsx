@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { Chevron } from 'Assets/svg/productPage';
@@ -83,15 +83,18 @@ const ContentBlock = styled.div`
 	}
 `;
 
-const Accordion = ({
-	heading,
-	content,
-	isAccordionPanelOpen = false,
-	clickHandler = null,
-	useSchema = false,
-	renderAsChildren = false,
-	trackClickEvent = null,
-}) => {
+const Accordion = (
+	{
+		heading,
+		content,
+		isAccordionPanelOpen = false,
+		clickHandler = null,
+		useSchema = false,
+		renderAsChildren = false,
+		trackClickEvent = null,
+	},
+	ref,
+) => {
 	const accordionRef = useRef(null);
 
 	const handleClick = () => {
@@ -120,7 +123,8 @@ const Accordion = ({
 				onClick={handleClick}
 			>
 				<div
-					className='heading-text'
+					ref={ref}
+					className='heading-text core-section-header-container'
 					{...(useSchema && {
 						itemProp: 'name',
 					})}
@@ -162,4 +166,4 @@ Accordion.propsTypes = {
 	content: PropTypes.any,
 };
 
-export default Accordion;
+export default forwardRef(Accordion);

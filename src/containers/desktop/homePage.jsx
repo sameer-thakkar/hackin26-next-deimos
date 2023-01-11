@@ -39,6 +39,7 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
+import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -64,6 +65,21 @@ class HomePage extends React.Component {
 		exitIntentDetector(false, getExitIntentConfiguration({}));
 	}
 
+	trackBannerClick = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.HOME_PAGE.BANNER_CLICKED,
+		});
+	};
+
+	trackSectionViews = (index, sectionName) => {
+		return () =>
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+				Ranking: index,
+				Section: sectionName,
+			});
+	};
+
 	render() {
 		const {
 			host,
@@ -84,18 +100,12 @@ class HomePage extends React.Component {
 
 		const { lang } = query;
 
-		const trackBannerClick = () => {
-			trackEvent({
-				eventName: 'Home Page Banner Clicked',
-			});
-		};
-
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
-					trackClick={trackBannerClick}
+					trackClick={this.trackBannerClick}
 				/>
 				<UniversalSearchStrip
 					cookies={cookies}
@@ -116,7 +126,13 @@ class HomePage extends React.Component {
 					currentPage={PAGE_TYPE.HOME}
 				/>
 				<div className='core-column-container'>
-					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
+					<FeedSectionHeader
+						title={strings.HOME_PAGE.CITIES_HEADING}
+						onScrollIntoView={this.trackSectionViews(
+							1,
+							HOME_PAGE.TOP_DESTINATIONS,
+						)}
+					>
 						<ViewAllLink
 							href={`${
 								lang && lang !== 'en' ? `/[lang]` : ''
@@ -134,8 +150,12 @@ class HomePage extends React.Component {
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader
+						onScrollIntoView={this.trackSectionViews(
+							2,
+							HOME_PAGE.TOP_RECOMMENDATIONS,
+						)}
 						title={strings.CTP_CFP_HEADOUT_PICKS.title}
-					></FeedSectionHeader>
+					/>
 					<ProductCardList
 						productIds={headoutPicksProductIds}
 						showCityName
@@ -148,12 +168,25 @@ class HomePage extends React.Component {
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					isHomePage
+					onScrollIntoView={this.trackSectionViews(
+						3,
+						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
+					)}
 				/>
-				<PartnersSection />
+				<PartnersSection
+					onScrollIntoView={this.trackSectionViews(
+						4,
+						HOME_PAGE.BEST_PARTNERS,
+					)}
+				/>
 				<ThingsToDoSection
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={lang}
+					onScrollIntoView={this.trackSectionViews(
+						5,
+						HOME_PAGE.BROWSE_BY_THEMES,
+					)}
 				/>
 				<SpaceBlock space={6} />
 				<DownloadAppSection isMid={true} />

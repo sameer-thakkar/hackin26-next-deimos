@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -23,7 +23,12 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getTopProductIds, trackEvent, trackPageView } from 'Utils/analytics';
+import {
+	getTopProductIds,
+	trackEvent,
+	trackPageView,
+	trackSectionViews,
+} from 'Utils/analytics';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
@@ -39,7 +44,6 @@ import {
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -82,6 +86,8 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 /* Styled Components */
 const CityPageWrapper = styled.div`
@@ -163,6 +169,24 @@ const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
 `;
 
+const HolidayBannerContainer = styled.div`
+	margin-left: 2.4em;
+	margin-bottom: 4.8em;
+`;
+
+const sendAnalyticsEvents = (
+	availableRecommendedProductIds,
+	cityDisplayName,
+) => {
+	const top10Products = getTopProductIds(availableRecommendedProductIds);
+	updateUserAttributes({ lastCityViewed: cityDisplayName });
+	trackPageView({
+		pageType: PAGE_TYPE.CITY,
+		...(Array.isArray(top10Products) &&
+			top10Products.length && { 'Top 10 Products': top10Products }),
+	});
+};
+
 const CitiesPageElements = ({
 	citiesMap,
 	paramLang,
@@ -183,30 +207,6 @@ const CitiesPageElements = ({
 	blogPosts,
 	holidayCouponCode,
 }) => {
-	const showCategories = () => {
-		return sections.map(section => (
-			<ExpandedCategoryView
-				key={section?.title}
-				cityCode={cityCode}
-				location={location}
-				className='feed-container no-padding-top'
-				gridClassName={componentName}
-				cityDisplayName={cityDisplayName}
-				section={section}
-			/>
-		));
-	};
-
-	const sendAnalyticsEvents = useCallback(() => {
-		const top10Products = getTopProductIds(availableRecommendedProductIds);
-		updateUserAttributes({ lastCityViewed: cityDisplayName });
-		trackPageView({
-			pageType: PAGE_TYPE.CITY,
-			...(Array.isArray(top10Products) &&
-				top10Products.length && { 'Top 10 Products': top10Products }),
-		});
-	}, []);
-
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -217,8 +217,8 @@ const CitiesPageElements = ({
 	}, []);
 
 	useEffect(() => {
-		sendAnalyticsEvents();
-	}, [recommendedProductIds, sendAnalyticsEvents]);
+		sendAnalyticsEvents(availableRecommendedProductIds, cityDisplayName);
+	}, [recommendedProductIds, cityDisplayName]);
 
 	useDidUpdateEffect(() => {
 		onCityChange({ cityCode });
@@ -308,16 +308,24 @@ const CitiesPageElements = ({
 				</Conditional>
 				<div className='feed-container no-padding-top'>
 					<HeadingSection>
-						<Heading className='city-page-heading-container'>
-							<LH2 className={'heading-text'}>
-								{strings.formatString(
-									isDigitalExperienceCity
-										? strings.CTP_CFP_BESTSELLERS.title
-										: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									cityDisplayName,
-								)}
-							</LH2>
-						</Heading>
+						<TrackScrollIntoView
+							callback={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								CITY_PAGE.TOP_EXPERIENCES,
+							)}
+						>
+							<Heading className='city-page-heading-container core-section-header-container'>
+								<LH2 className={'heading-text'}>
+									{strings.formatString(
+										isDigitalExperienceCity
+											? strings.CTP_CFP_BESTSELLERS.title
+											: strings.CTP_CFP_TOP_EXP_IN_CITY
+													.title,
+										cityDisplayName,
+									)}
+								</LH2>
+							</Heading>
+						</TrackScrollIntoView>
 						<Link prefetch={false} as={toursLink} href={toursHref}>
 							<a className='show-more'>
 								<div className={'show-more-container-mobile'}>
@@ -339,14 +347,36 @@ const CitiesPageElements = ({
 					lang={paramLang}
 					cityCode={cityCode}
 					cityName={cityDisplayName}
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+						CITY_PAGE.TOP_THINGS_TO_DO,
+					)}
 				/>
 				<SpaceBlock spaceHeight={2.4} />
-				{showCategories()}
+				{sections.map(section => (
+					<ExpandedCategoryView
+						key={section?.title}
+						cityCode={cityCode}
+						location={location}
+						className='feed-container no-padding-top'
+						gridClassName={componentName}
+						cityDisplayName={cityDisplayName}
+						section={section}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							section?.title,
+						)}
+					/>
+				))}
 			</div>
 			<MustDoThingsSection
 				cityName={cityDisplayName}
 				cityCode={cityCode}
 				lang={paramLang}
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+					CITY_PAGE.MUST_DO_THINGS,
+				)}
 			/>
 			<Conditional
 				if={blogPosts.length >= 3 && isBlogSupportedLang(paramLang)}
@@ -364,13 +394,24 @@ const CitiesPageElements = ({
 				cityDisplayName={cityDisplayName}
 				cityCode={cityCode}
 				lang={paramLang}
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+					CITY_PAGE.BROWSE_BY_THEMES,
+				)}
 			/>
 			<div className='feed-container no-top-padding margin-bottom'>
-				<Heading className='feed-elements-heading'>
-					<LH2 className={'heading-text'}>
-						{strings.NEARBY_CITIES_TO_EXPLORE}
-					</LH2>
-				</Heading>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+						CITY_PAGE.NEARBY_CITIES,
+					)}
+				>
+					<Heading className='feed-elements-heading core-section-header-container'>
+						<LH2 className={'heading-text'}>
+							{strings.NEARBY_CITIES_TO_EXPLORE}
+						</LH2>
+					</Heading>
+				</TrackScrollIntoView>
 				<HorizontalCityCardList
 					paramLang={paramLang}
 					cityCodes={nearByCityCodes}

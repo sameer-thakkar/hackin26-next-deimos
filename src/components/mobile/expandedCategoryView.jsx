@@ -14,6 +14,7 @@ import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 const ExpandedCategoryViewElements = ({
 	lang,
@@ -21,6 +22,7 @@ const ExpandedCategoryViewElements = ({
 	gridClassName,
 	cityDisplayName,
 	section,
+	onScrollIntoView,
 }) => {
 	const { title, urlSlugs, tourGroups } = section;
 	const productIds = tourGroups.map(({ id }) => id);
@@ -38,11 +40,15 @@ const ExpandedCategoryViewElements = ({
 
 	return (
 		<div className={className || 'expanded-category'} id={constructorId}>
-			<Heading className='feed-elements-heading'>
-				<h2 className={'heading-text'}>{`${title} ${
-					cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
-				}`}</h2>
-			</Heading>
+			<TrackScrollIntoView callback={onScrollIntoView}>
+				<Heading className='feed-elements-heading core-section-header-container'>
+					<h2 className={'heading-text'}>{`${title} ${
+						cityDisplayName
+							? `${strings.IN} ${cityDisplayName}`
+							: ''
+					}`}</h2>
+				</Heading>
+			</TrackScrollIntoView>
 			<ProductCardGrid
 				productIds={productIds.slice(0, 12)}
 				showCityName={false}

@@ -59,6 +59,7 @@ const TopAttractionSection = ({
 	isGlobalHomePage,
 	collectionIds,
 	currentCollectionId,
+	onScrollIntoView,
 }) => {
 	const updatedCollectionIds = collectionIds.filter(
 		collectionId => collectionId !== currentCollectionId,
@@ -76,6 +77,7 @@ const TopAttractionSection = ({
 										cityName,
 								  )
 						}
+						onScrollIntoView={onScrollIntoView}
 						headingType={'h2'}
 						newDesignSystem
 					>

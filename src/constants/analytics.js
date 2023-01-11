@@ -109,6 +109,14 @@ export const ANALYTICS_PROPERTIES = {
 export const ANALYTICS_EVENTS = {
 	MIN_PAX_BANNER_VIEWED: 'Select Page Banner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
+	HOME_PAGE: {
+		SECTION_VIEWED: 'Home Page Section Viewed',
+		BANNER_CLICKED: 'Home Page Banner Clicked',
+	},
+	CITY_PAGE: {
+		SECTION_VIEWED: 'City Page Section Viewed',
+		BANNER_CLICKED: 'City Page Banner Clicked',
+	},
 	SEARCH: {
 		STARTED: 'Search Started',
 		SUGGESTIONS_VIEWED: 'Search Suggestions Viewed',
@@ -153,4 +161,18 @@ export const ANALYTICS_EVENTS = {
 		VIEWED: 'Holiday Banner 2022 Viewed',
 		CLICKED: 'Holiday Banner 2022 CTA Clicked',
 	},
+};
+export const HOME_PAGE = {
+	TOP_DESTINATIONS: 'Top Destinations',
+	TOP_RECOMMENDATIONS: 'Top Recommendations',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Top Things To Do Worldwide',
+	BEST_PARTNERS: 'Best Partners',
+	BROWSE_BY_THEMES: 'Browse By Themes',
+};
+export const CITY_PAGE = {
+	TOP_EXPERIENCES: 'Top Experiences',
+	TOP_THINGS_TO_DO: 'Top Things To Do',
+	MUST_DO_THINGS: 'Must Do Things',
+	BROWSE_BY_THEMES: 'Browse By Themes',
+	NEARBY_CITIES: 'Nearby Cities',
 };

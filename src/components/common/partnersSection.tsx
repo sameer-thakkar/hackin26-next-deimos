@@ -101,7 +101,7 @@ const partners = PARTNERS_IMAGE_PATHS.map(
 	imgPath => `${PARTNERS_IMAGE_FOLDER_LINK}/${imgPath}`,
 );
 
-const PartnersSection = () => {
+const PartnersSection = ({ onScrollIntoView }) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const imageWidth = isDesktop ? 168 : 100;
 	const imageHeight = isDesktop ? 100 : 59.52;
@@ -123,6 +123,7 @@ const PartnersSection = () => {
 			<FeedSectionHeader
 				title={strings.PARTNERS_SECTION_HEADING}
 				headingType={'h2'}
+				onScrollIntoView={onScrollIntoView}
 			/>
 			{isDesktop ? (
 				<LateralCarousel {...settings}>

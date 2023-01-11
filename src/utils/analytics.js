@@ -567,3 +567,31 @@ export const getTopProductIds = productIds => {
 	}
 	return null;
 };
+
+const getSectionIndex = target => {
+	if (!target) return null;
+	if (target.dataset?.sectionRank) return +target.dataset.sectionRank;
+
+	const allSections = document.querySelectorAll(
+		'.core-section-header-container',
+	);
+	const currentIndex = Array.from(allSections)
+		.map((node, index) => {
+			node.dataset.sectionRank = index + 1;
+			return node;
+		})
+		.findIndex(node => target.isSameNode(node));
+	return currentIndex + 1;
+};
+
+export const trackSectionViews = (eventName, sectionName, index) => {
+	return ref => {
+		if (!index) index = getSectionIndex(ref.current);
+
+		trackEvent({
+			eventName: eventName,
+			Ranking: index,
+			Section: sectionName,
+		});
+	};
+};

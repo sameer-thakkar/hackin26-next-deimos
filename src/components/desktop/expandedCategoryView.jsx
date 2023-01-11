@@ -16,7 +16,12 @@ import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 import { strings } from 'Constants/strings';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 
-const ExpandedCategoryViewElements = ({ lang, cityDisplayName, section }) => {
+const ExpandedCategoryViewElements = ({
+	lang,
+	cityDisplayName,
+	section,
+	onScrollIntoView,
+}) => {
 	const { title, urlSlugs, tourGroups } = section;
 	const productIds = tourGroups.map(({ id }) => id);
 	if (!section || productIds.length === 0) {
@@ -36,6 +41,7 @@ const ExpandedCategoryViewElements = ({ lang, cityDisplayName, section }) => {
 				title={`${title} ${
 					cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
 				}`}
+				onScrollIntoView={onScrollIntoView}
 			>
 				<Conditional if={productIds.length > 4}>
 					<ViewAllLink to={categoryUrlAsPath} />

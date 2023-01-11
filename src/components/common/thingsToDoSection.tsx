@@ -19,10 +19,12 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { TrackScrollIntoView } from './trackInViewWrapper';
 
 /* Styled Components */
 export const ThingsToDoSectionWrapper = styled.div<{
 	$isOnExperiencePage?: boolean;
+	ref?: React.MutableRefObject<any>;
 }>`
 	max-width: 120rem;
 	min-width: 100rem;
@@ -99,6 +101,7 @@ export interface TThingsToDoSectionProps {
 	categoriesAndSubCategoriesInfo: Array<TEntityTypes>;
 	isGlobalHomePage?: boolean;
 	isOnExperiencePage?: boolean;
+	onScrollIntoView: () => void;
 }
 
 const ThingsToDoSection = ({
@@ -106,6 +109,7 @@ const ThingsToDoSection = ({
 	categoryId,
 	isGlobalHomePage = false,
 	isOnExperiencePage = false,
+	onScrollIntoView,
 }: TThingsToDoSectionProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	let entitiesInfo = [...categoriesAndSubCategoriesInfo];
@@ -121,21 +125,24 @@ const ThingsToDoSection = ({
 	return (
 		<ThingsToDoSectionWrapper $isOnExperiencePage={isOnExperiencePage}>
 			{isMobile && isGlobalHomePage ? (
-				<Accordion
-					heading={strings.THINGS_TO_DO.CITY}
-					content={
-						<HorizontalTabs
-							className={'horizontalTabSection'}
-							categories={entitiesInfo}
-						/>
-					}
-				/>
+				<TrackScrollIntoView callback={onScrollIntoView}>
+					<Accordion
+						heading={strings.THINGS_TO_DO.CITY}
+						content={
+							<HorizontalTabs
+								className={'horizontalTabSection'}
+								categories={entitiesInfo}
+							/>
+						}
+					/>
+				</TrackScrollIntoView>
 			) : (
 				<>
 					<FeedSectionHeader
 						title={strings.THINGS_TO_DO.CITY}
 						headingType={'h2'}
 						newDesignSystem
+						onScrollIntoView={onScrollIntoView}
 					/>
 					<HorizontalTabs
 						className={'horizontalTabSection'}
