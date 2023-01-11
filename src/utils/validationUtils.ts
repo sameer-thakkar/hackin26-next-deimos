@@ -5,6 +5,7 @@ import {
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	PAYMENT_FIELD_NAME,
+	ZENDESK_VALIDITY_STRING,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { isEmptyString } from './gen';
@@ -36,7 +37,9 @@ export const checkCardDetail = (
 
 export const getCustomerCount = ({ selectionMap, groupSize }) =>
 	selectionMap && Object.keys(selectionMap).length !== 0
-		? Object.values(selectionMap).reduce((people, total) => total + people)
+		? Object.values(selectionMap).reduce(
+				(total: number, people: number) => people + total,
+		  )
 		: groupSize;
 
 export const getTotalPassengersFromBooking = booking => {
@@ -58,10 +61,27 @@ export const checkFullName = fullName => {
 	return hasAtLeastTwoParts && hasAtLeastOneNonInitial;
 };
 
-export const checkEmail = email => {
-	const regex =
+export const checkEmail = (email: string) => {
+	const structureRegex =
 		/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-	return email && regex.test(email) && !email.endsWith('.con');
+	const zendeskValidityRegex = new RegExp(ZENDESK_VALIDITY_STRING);
+	const isValidEmail =
+		email &&
+		zendeskValidityRegex.test(email) &&
+		structureRegex.test(email) &&
+		!email.endsWith('.con');
+	return isValidEmail;
+};
+
+export const getZendeskInvalidCharacters = (email: string) => {
+	const zendeskValidityRegex = new RegExp(ZENDESK_VALIDITY_STRING);
+	const invalidCharacters = email
+		.split('')
+		.filter(char => !zendeskValidityRegex.test(char));
+	// Removing duplicates and converting them to a string by separating them by `, `
+	return invalidCharacters
+		.filter((item, index) => invalidCharacters.indexOf(item) === index)
+		.join(', ');
 };
 
 export const checkPhone = phone => {
@@ -291,7 +311,7 @@ export const getInvalidCustomFields = userFields =>
 export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
 	const initPaxCount = tourGroupSize ? tourGroupSize : 0;
 	const totalPax = Object.values(tourSelectionMap || {}).reduce(
-		(acc, val) => acc + val,
+		(acc: number, val: number) => acc + val,
 		initPaxCount,
 	);
 
@@ -306,7 +326,7 @@ export const validateAllSelections = ({ booking, pricing }) => {
 
 	if (isCombo) {
 		return Object.entries(comboSelections || {}).every(
-			([tourId, selections]) => {
+			([tourId, selections]: any) => {
 				const { selectedTourDate, selectedTourTime } = selections;
 				const inventoryTimeSlots =
 					inventoryMapByTourDate?.[tourId]?.[selectedTourDate] ?? [];

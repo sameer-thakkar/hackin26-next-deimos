@@ -655,8 +655,9 @@ class CustomFields extends React.Component {
 
 		const setEmail = inputValue => {
 			if (!validateFunction(inputValue)) {
-				this.emailErrorMessage =
-					inputValue.length > 0 ? customErrorMessage : null;
+				if (inputValue.length > 0)
+					this.emailErrorMessage = customErrorMessage;
+				else this.emailErrorMessage = null;
 				blurHandler('');
 			} else {
 				this.emailErrorMessage = null;

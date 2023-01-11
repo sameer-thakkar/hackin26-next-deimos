@@ -28,7 +28,7 @@ import {
 	FIELD_NAME,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
-import { checkEmail } from 'Utils/validationUtils';
+import { checkEmail, getZendeskInvalidCharacters } from 'Utils/validationUtils';
 import {
 	getCurrentCountryCode,
 	getPricing,
@@ -624,11 +624,19 @@ class CustomFields extends React.Component {
 
 		const customErrorMessage = strings.CPUD_ERROR_EMAIL;
 
+		const getErrorMessage = inputValue => {
+			const zendeskInvalidCharacters =
+				getZendeskInvalidCharacters(inputValue);
+			if (inputValue.length > 0 && zendeskInvalidCharacters)
+				return `Email contains invalid characters: ${zendeskInvalidCharacters}`;
+			else if (inputValue.length > 0) return customErrorMessage;
+			return null;
+		};
+
 		const { forceValidate } = this.props;
 		const verifyEmail = inputValue => {
 			if (!validateFunction(inputValue)) {
-				this.verifyEmailError =
-					inputValue.length > 0 ? customErrorMessage : null;
+				this.verifyEmailError = getErrorMessage(inputValue);
 				blurHandler('');
 			} else if (
 				this.state.email.value &&
@@ -653,8 +661,7 @@ class CustomFields extends React.Component {
 
 		const setEmail = inputValue => {
 			if (!validateFunction(inputValue)) {
-				this.emailErrorMessage =
-					inputValue.length > 0 ? customErrorMessage : null;
+				this.emailErrorMessage = getErrorMessage(inputValue);
 				blurHandler('');
 			} else {
 				this.emailErrorMessage = null;
