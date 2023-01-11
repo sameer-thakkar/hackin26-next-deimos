@@ -30,8 +30,3 @@ export const LogoWrapper = styled.div`
 		width: auto;
 	}
 `;
-
-export const LottieWrapper = styled.div<{ setVisible: boolean }>(props => ({
-	visibility: props.setVisible ? 'visible' : 'hidden',
-	position: props.setVisible ? 'initial' : 'absolute',
-}));

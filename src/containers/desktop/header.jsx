@@ -43,7 +43,6 @@ import {
 
 /* Utilities */
 import { error } from 'Utils/logUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getWebPathString,
@@ -844,7 +843,6 @@ class HeaderElements extends React.Component {
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
-		const isWhiteLabelHost = isWhitelabel({ host });
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
 		return (
@@ -855,10 +853,7 @@ class HeaderElements extends React.Component {
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						<Logo
-							clickUrl={landingUrl || '/'}
-							playHolidayAnimation={!isWhiteLabelHost}
-						/>
+						<Logo clickUrl={landingUrl || '/'} />
 						<Conditional
 							if={
 								showSearch &&
