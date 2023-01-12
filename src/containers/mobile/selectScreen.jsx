@@ -231,39 +231,7 @@ class SelectScreen extends React.Component {
 	};
 
 	getTimeSectionHTML = () => {
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectedVariantId,
-			params: { lang, couponCode },
-			pricing,
-		} = this.props;
-		const stage = BOOKING_FLOW_STAGE.SELECT;
-		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
-		const timeError = !selectedTime ? strings.SELECT_PREFERRED_TIME : '';
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage,
-			subStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage,
-			subStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
+		const { id, selectedTourId, pricing, selectedDate } = this.props;
 		const { inventoryMapByTourDate } = pricing;
 		const inventoryTimeSlots =
 			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
@@ -277,14 +245,6 @@ class SelectScreen extends React.Component {
 						id={id}
 						tourId={selectedTourId}
 						shouldAutoScroll={shouldAutoScroll}
-					/>
-					<BottomBar
-						id={id}
-						show={!!selectedTourId}
-						nextRoute={nextRoute}
-						nextUrl={nextUrl}
-						drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
-						error={timeError}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -307,6 +267,60 @@ class SelectScreen extends React.Component {
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
 	};
 
+	showBottomBar = showTimeStep => {
+		const {
+			id,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			subStage,
+			params: { lang, couponCode },
+		} = this.props;
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const nextStage =
+			subStage == '' && showTimeStep
+				? BOOKING_FLOW_SUBSTAGE.TIME
+				: BOOKING_FLOW_SUBSTAGE.PAX;
+		let tourOrTimeError = '';
+		if (!selectedVariantId) {
+			tourOrTimeError = strings.SELECT_TICKET_TYPE;
+		} else if (!selectedTime) {
+			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
+		}
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage: nextStage,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+			subStage: nextStage,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		return (
+			<BottomBar
+				id={id}
+				show={!!selectedTourId}
+				nextRoute={nextRoute}
+				nextUrl={nextUrl}
+				drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+				error={tourOrTimeError}
+			/>
+		);
+	};
+
 	render() {
 		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
 			this.state;
@@ -318,6 +332,7 @@ class SelectScreen extends React.Component {
 			product,
 			isPriceFetchInProgress,
 			inventoryData,
+			subStage,
 		} = this.props;
 		const { selectedDate, selectedTourId } = this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
@@ -333,7 +348,6 @@ class SelectScreen extends React.Component {
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
-
 		return (
 			<SelectScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
@@ -401,6 +415,15 @@ class SelectScreen extends React.Component {
 					</Conditional>
 				</Section>
 				{children}
+				<Conditional
+					if={
+						(subStage === '' ||
+							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
+						selectedTourId
+					}
+				>
+					{this.showBottomBar(!(isSingleTour || isSingleTime))}
+				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}

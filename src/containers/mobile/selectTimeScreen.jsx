@@ -11,25 +11,11 @@ import {
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
-	getBookingFlowRoute,
-	getBookingFlowUrl,
-	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-import {
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-} from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import TimeList from './timeList';
-import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	MWEB_DRAWER_TYPES,
-	TOUR_FLOW_TYPE,
-} from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, MWEB_DRAWER_TYPES } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackMwebDrawer } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -42,7 +28,6 @@ class SelectTimeScreen extends React.PureComponent {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		onTimeListClose: PropTypes.func,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
 		selectedVariantId: PropTypes.number,
@@ -77,12 +62,10 @@ class SelectTimeScreen extends React.PureComponent {
 		const {
 			id,
 			params: { lang, couponCode },
-			onTimeListClose,
 			selectedDate,
 			pricing,
 			mbName,
 		} = this.props;
-		onTimeListClose(id);
 		trackMwebDrawer({
 			isOpen: false,
 			flowType: getAnalyticsFlowType(pricing),
@@ -103,39 +86,7 @@ class SelectTimeScreen extends React.PureComponent {
 	};
 
 	render() {
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectedVariantId,
-			timeSlots,
-			params: { lang, couponCode },
-		} = this.props;
-		const stage = BOOKING_FLOW_STAGE.SELECT;
-		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
-		const timeError = !selectedTime ? strings.SELECT_PREFERRED_TIME : '';
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage,
-			subStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage,
-			subStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
+		const { id, selectedTourId, timeSlots } = this.props;
 		return (
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
@@ -149,15 +100,6 @@ class SelectTimeScreen extends React.PureComponent {
 				>
 					<TimeList id={id} tourId={selectedTourId} />
 				</SlideUpPopup>
-				<BottomBar
-					id={id}
-					error={timeError}
-					show={!!selectedTourId}
-					nextRoute={nextRoute}
-					nextUrl={nextUrl}
-					replaceUrl={true}
-					drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
-				/>
 			</div>
 		);
 	}
@@ -192,24 +134,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
-	onTimeListClose(id) {
-		dispatch(
-			setBookingTourId({ id, tourId: null, defaultSelection: true }),
-		);
-		dispatch(
-			setBookingVariantId({
-				id,
-				variantId: null,
-				defaultSelection: true,
-			}),
-		);
-		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
-	},
-});
-
 const SelectTimePage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(SelectTimeScreen),
+	connect(mapStateToProps, null)(SelectTimeScreen),
 );
 
 export default SelectTimePage;

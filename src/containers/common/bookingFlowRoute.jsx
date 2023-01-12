@@ -263,7 +263,7 @@ const BookingFlowRouteScreen = ({
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop={false} />;
 			default:
-				return <SelectScreenMobile />;
+				return <SelectScreenMobile subStage={subStageAsPerUrl} />;
 		}
 	};
 
@@ -277,14 +277,14 @@ const BookingFlowRouteScreen = ({
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
 			return isDesktop ? null : (
-				<SelectScreenMobile>
+				<SelectScreenMobile subStage={subStageAsPerUrl}>
 					<SelectTimeScreenMobile />
 				</SelectScreenMobile>
 			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : (
-				<SelectScreenMobile>
+				<SelectScreenMobile subStage={subStageAsPerUrl}>
 					<SelectPaxScreenMobile />
 				</SelectScreenMobile>
 			);

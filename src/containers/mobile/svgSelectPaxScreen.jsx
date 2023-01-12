@@ -107,7 +107,6 @@ class SvgSelectPaxScreen extends React.Component {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		onPaxSelectionClose: PropTypes.func,
 		fetchBreakup: PropTypes.func,
 		selectedDate: PropTypes.string,
 		selectedTime: PropTypes.string,
@@ -151,7 +150,6 @@ class SvgSelectPaxScreen extends React.Component {
 			id,
 			params: { lang },
 			selectedDate,
-			onPaxSelectionClose,
 			selectedTime,
 			booking: { instantCheckout },
 			pricing,
@@ -168,7 +166,6 @@ class SvgSelectPaxScreen extends React.Component {
 		if (instantCheckout) {
 			Router.back();
 		}
-		onPaxSelectionClose(id);
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
 		bookingFlowReplace({
 			id,
@@ -352,11 +349,6 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-	onPaxSelectionClose(id) {
-		dispatch(setBookingTourId({ id, tourId: null }));
-		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingVariantId({ id, variantId: null }));
-	},
 	setBookingTour(id, tourId) {
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},

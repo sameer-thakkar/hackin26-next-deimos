@@ -107,7 +107,6 @@ class selectPaxScreen extends React.PureComponent {
 		product: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
-		onPaxSelectionClose: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func.isRequired,
 		profileType: PropTypes.string.isRequired,
 		inventoryStructure: PropTypes.string.isRequired,
@@ -157,7 +156,6 @@ class selectPaxScreen extends React.PureComponent {
 		const {
 			id,
 			params: { lang, couponCode },
-			onPaxSelectionClose,
 			selectedDate,
 			booking: { instantCheckout },
 			pricing,
@@ -174,7 +172,6 @@ class selectPaxScreen extends React.PureComponent {
 			[ANALYTICS_PROPERTIES.MB_NAME]:
 				mbName === 'Headout' ? null : mbName,
 		});
-		onPaxSelectionClose(id);
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		bookingFlowReplace({
 			id,
@@ -382,11 +379,6 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-	onPaxSelectionClose(id) {
-		dispatch(setBookingTourId({ id, tourId: null }));
-		dispatch(setBookingVariantId({ id, variantId: null }));
-		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
-	},
 	setBookingTour(id, tourId) {
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
