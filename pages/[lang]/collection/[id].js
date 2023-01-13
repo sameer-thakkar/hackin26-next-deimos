@@ -46,6 +46,7 @@ import { fetchNearByCities } from 'Thunks/city';
 import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Constants */
+import { strings } from 'Constants/strings';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
@@ -191,11 +192,18 @@ CollectionsPage.getInitialProps = async ({
 	asPath,
 	req,
 	res,
+	localizedStrings,
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const { lang, id } = query;
 	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
 	if (redirectInfo) {
 		const { targetPage, targetId, cityId } = redirectInfo;
 		switch (targetPage) {

@@ -121,10 +121,7 @@ class BookingFlowHeaderElement extends React.Component {
 			>
 				<HeaderContainer>
 					<div>
-						<Logo
-							clickUrl={this.getFeedClickUrl()}
-							whitewash={false}
-						/>
+						<Logo clickUrl={this.getFeedClickUrl()} />
 					</div>
 					<div>
 						<Conditional

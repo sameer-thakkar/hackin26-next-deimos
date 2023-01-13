@@ -21,22 +21,12 @@ import { LogoWrapper } from './__style';
 const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	logo,
 	host,
-	currentPage,
 	clickUrl,
 	linkProps,
 	layout = 'fill',
-	whitewash = true,
 	forceFullyWhitewash = false,
-	confirmationPageLogo = false,
 }) => {
-	const location = useRouter();
 	const isWhitelabelHost = isWhitelabel({ host });
-
-	const whitewashLogo =
-		whitewash &&
-		isBookingFlowPage({ currentPage, location }) &&
-		PlatformUtils.isDesktop() &&
-		host.startsWith('book.');
 
 	const {
 		logoUrl,
@@ -50,11 +40,7 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	if (!showLogo || !logoUrl) return null;
 
 	const logoClassNames = classNames('logo-image-wrapper', {
-		whitewash:
-			whitewashLogo ||
-			forceFullyWhitewash ||
-			confirmationPageLogo ||
-			invertLogo,
+		whitewash: forceFullyWhitewash || invertLogo,
 		'whitelabel-logo': isWhitelabelHost,
 		'with-powered-by': showPoweredLogo,
 	});
