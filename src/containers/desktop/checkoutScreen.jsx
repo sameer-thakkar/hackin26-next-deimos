@@ -113,6 +113,7 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 /* Assets */
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
+import { getSeatNumbers } from 'Utils/checkoutUtils';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -1152,6 +1153,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								paymentMethod={paymentMethod}
 								flowType={flowType}
 								minNumberofPax={this.getMinNumberOfTickets()}
+								seatNumbers={getSeatNumbers(
+									savedSessions,
+									id,
+									selectedVariantId,
+								)}
 							/>
 						</BookingCardCheckoutWrapper>
 					</Container>

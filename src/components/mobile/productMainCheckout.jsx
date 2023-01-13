@@ -74,6 +74,7 @@ import {
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 import colors from 'Static/typography/colors';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { getSeatNumbers } from 'Utils/checkoutUtils';
 
 const ButtonContainer = styled.div`
 	display: flex;
@@ -725,6 +726,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						onPromoCodeInputChange={onPromoCodeInputChange}
 						isCombo={this.isCombo}
 						isStickyVariant={!this.isCombo}
+						seatNumbers={getSeatNumbers(
+							savedSessions,
+							id,
+							selectedVariantId,
+						)}
 					/>
 					<BookingUserDetails
 						profileType={profileType}

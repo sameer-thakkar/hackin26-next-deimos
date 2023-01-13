@@ -387,6 +387,7 @@ class BookingCardCheckout extends React.Component {
 		changeTourId: PropTypes.func.isRequired,
 		changeVariantId: PropTypes.func.isRequired,
 		minNumberofPax: PropTypes.number,
+		seatNumbers: PropTypes.string,
 	};
 
 	showErrorFlag = false;
@@ -581,6 +582,7 @@ class BookingCardCheckout extends React.Component {
 							borderRadius: '4px',
 						}}
 						fit='cover'
+						alt={`${name} poster`}
 					/>
 				</StyledContainerItem>
 			</StyledContainer>
@@ -1099,21 +1101,25 @@ class BookingCardCheckout extends React.Component {
 
 		return pricesWithSelections.map((priceObject, index) => {
 			const { number, price, originalPrice } = priceObject;
+			const { product, seatNumbers } = this.props;
 
 			const priceToShow = price > originalPrice ? price : originalPrice;
 			const totalPriceForSelection =
 				priceToShow * (profileType === 'PER_GROUP' ? 1 : number);
+			const label =
+				isBroadwayShow(product) && seatNumbers
+					? seatNumbers
+					: `${priceObject.number} ${
+							priceObject.displayName || priceObject.type
+					  }`;
 
 			return this.renderPricingInfo({
-				label: `${priceObject.number} ${
-					priceObject.displayName || priceObject.type
-				}`,
+				label,
 				price: `${formatPrice(totalPriceForSelection, currency)}`,
 				index,
 			});
 		});
 	};
-
 	renderPricingBlock = () => {
 		const {
 			host,

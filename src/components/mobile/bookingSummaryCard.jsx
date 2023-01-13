@@ -529,6 +529,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		isDigitalExperienceProduct: PropTypes.bool.isRequired,
 		isCombo: PropTypes.bool,
 		isStickyVariant: PropTypes.bool,
+		seatNumbers: PropTypes.string,
 	};
 
 	bookingDetailsRef = React.createRef();
@@ -814,11 +815,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
 					<BreakupLabel className='block bolder item-name'>
-						{`${number} ${
-							strings.CP_PERSON_TYPES[type][
-								`${number > 1 ? 'plural' : 'singular'}`
-							]
-						}`}
+						{this.props.seatNumbers}
 					</BreakupLabel>
 					<BreakupValue className='block-inline-flex'>
 						<span className='block bold value'>

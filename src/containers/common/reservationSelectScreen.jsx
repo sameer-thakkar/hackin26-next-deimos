@@ -981,7 +981,7 @@ const BroadwaySelectPage = ({
 						displayBorder={false}
 						seatNumbers={`${savedSessions?.[id][
 							selectedVariantId
-						].seats.map(({ row, seatNumbers }) =>
+						]?.seats.map(({ row, seatNumbers }) =>
 							seatNumbers.map(seatNum => ` ${row}${seatNum}`),
 						)}`}
 						customDisclaimerHeadingFontStyling={
@@ -1176,7 +1176,7 @@ const BroadwaySelectPage = ({
 								new Date(
 									savedSessions?.[id][
 										selectedVariantId
-									].reserveSessionExpiry,
+									]?.reserveSessionExpiry,
 								)
 							}
 							duration={BROADWAY_TIMER_DEFAULT}

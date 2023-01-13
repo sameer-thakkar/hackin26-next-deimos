@@ -2,19 +2,22 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import PageLoader from 'Components/common/pageLoader';
+
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	FLAGS_IMAGE,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
+
 import PlatformUtils from 'Utils/platformUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getIsApplied } from 'Utils/promoUtils';
 
