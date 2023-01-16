@@ -1,6 +1,5 @@
 /* Node Dependencies */
 import React from 'react';
-import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -61,7 +60,6 @@ import {
 } from 'Containers/desktop/comparisonTableStyles';
 
 const BookNowLink = ({ lang, id, flowType }) => {
-	const router = useRouter();
 	let substageRoute = '';
 
 	switch (true) {
@@ -80,12 +78,12 @@ const BookNowLink = ({ lang, id, flowType }) => {
 	return (
 		<BookNowButton
 			className={'link-wrapper'}
+			href={bookingFlowUrl}
 			onClick={() => {
 				trackButtonClick({
 					buttonText: EN.CBB_BOOK_NOW,
 					intent: 'Book',
 				});
-				router.push(bookingFlowUrl);
 			}}
 		>
 			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
