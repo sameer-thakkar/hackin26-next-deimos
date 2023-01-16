@@ -1,5 +1,4 @@
-import React, { ReactNode, useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
+import React, { useEffect, useState } from 'react';
 import Router from 'next/router';
 import moment from 'moment';
 import {
@@ -40,13 +39,9 @@ const TimerSection = styled.div`
 	border-bottom: 1px solid #ebebeb;
 	z-index: 100;
 
-	&.with-gradient {
-		background: @core-red-gradient;
-		border-bottom: none !important;
-	}
-
 	&.booking-flow-banner {
 		top: 5rem;
+		bottom: auto;
 	}
 `;
 
@@ -187,6 +182,7 @@ const StickyBannerDescriptionSection = styled.div`
 		margin-top: 0.1em;
 		font-size: 1.2em;
 		color: #ffffff;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 
 	.title {
@@ -197,6 +193,7 @@ const StickyBannerDescriptionSection = styled.div`
 
 		span {
 			font-size: 1em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}
 	}
 `;
@@ -213,10 +210,12 @@ const ActionSectionCouponBanner = styled.div`
 		justify-content: center;
 		align-items: center;
 		padding: 1em;
-		border: 1px solid ${COLORS.BRAND_COLORS.PURPS};
+		background-color: ${COLORS.BRAND_COLORS.WHITE};
+		border-radius: 0.4rem;
 
 		span {
 			font-size: 1em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			color: ${COLORS.BRAND_COLORS.PURPS};
 		}
 	}
@@ -290,7 +289,6 @@ const TimerBanner = ({
 
 	const onBannerClose = () => {
 		setShowBanner(false);
-		onBannerClose?.();
 	};
 
 	const getTimerHTML = (time: {
