@@ -4,7 +4,7 @@ import cookie from 'nookies';
 /* Components/Containers */
 import ProfilePageMobile from 'Containers/mobile/profilePage';
 /* Constants */
-import { PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -15,6 +15,7 @@ import {
 } from 'Utils/urlUtils';
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
+import { changePage } from 'Actions/page';
 
 const ProfilePageElements = props => {
 	return PlatformUtils.isDesktop() ? null : <ProfilePageMobile {...props} />;
@@ -32,6 +33,7 @@ ProfilePageElements.getInitialProps = async ctx => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	await store.dispatch(changePage(PAGE_TYPE.ACCOUNT));
 	await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
 	const getTitle = () => 'Headout: Profile Page';
 	/* eslint-disable max-len */

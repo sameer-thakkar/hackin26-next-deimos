@@ -322,7 +322,7 @@ class HeaderUserBox extends React.Component {
 			walletCurrency,
 		);
 
-		const langURLPrefix = lang ? `/${lang}` : '';
+		const langURLPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 
 		return (
 			<HeaderUserBoxWrapper className='header-user-box-wrapper'>
@@ -366,7 +366,7 @@ class HeaderUserBox extends React.Component {
 									}
 								>
 									<Link
-										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.PRICE_MARKUP}`}
+										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.PRICE_MARKUP}/`}
 										prefetch={false}
 									>
 										<a
@@ -407,16 +407,8 @@ class HeaderUserBox extends React.Component {
 								>
 									<div className='account-item wallet-wrapper'>
 										<LinkWrapper
-											href={`${
-												lang ? '/[lang]' : ''
-											}/profile/${
-												PROFILE_PAGE_TAB.CREDITS
-											}`}
-											url={`${
-												lang ? `/${lang}` : ''
-											}/profile/${
-												PROFILE_PAGE_TAB.CREDITS
-											}`}
+											href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
+											url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 											className={'item-link'}
 										>
 											<a

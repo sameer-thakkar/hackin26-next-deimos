@@ -886,7 +886,7 @@ export const EN = {
 	CREATOR_PARTNERSHIPS: 'Creator Partnerships',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Supply Partner Support',
-	FT_STUDENT_GRADUATE_DISCOUNT: 'Student & Graduates',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Go Home',

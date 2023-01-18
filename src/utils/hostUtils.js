@@ -1,8 +1,12 @@
 import { HEADOUT_DOMAIN, LTD_COLLECTION_ID } from 'Constants/constants';
 import { isAffiliate } from 'Utils/conciergeUtils';
+import { isDevelopmentEnvironment } from './envUtils';
+import { getBaseUrl } from './urlUtils';
 
 export const getWhitelistedCategoryIds = ({ host }) => {
-	const subdomain = host.split('.')[0];
+	let subdomain = isDevelopmentEnvironment
+		? new URL(getBaseUrl()).host.split('.')[0] // for local development
+		: host.split('.')[0];
 	switch (subdomain) {
 		case 'margotickets':
 		case 'evanevans':
@@ -35,6 +39,7 @@ export const isExternalWhitelabel = ({ host }) => {
 		case 'book.tickets.co.uk':
 		case 'margotickets.headout.com':
 		case 'evanevans.headout.com':
+		case 'evanevans.test-headout.com':
 		case 'barcelonapass.headout.com':
 			return true;
 		default:

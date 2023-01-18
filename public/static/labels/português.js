@@ -887,7 +887,7 @@ export const PT = {
 	CREATOR_PARTNERSHIPS: 'Parcerias com influenciadores',
 	FT_AFFILIATES_PORTAL: 'Portal dos afiliados',
 	FT_SP_SUPPORT: 'Suporte aos parceiros',
-	FT_STUDENT_GRADUATE_DISCOUNT: 'Estudantes e graduados',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ir para a Home',

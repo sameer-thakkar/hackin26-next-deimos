@@ -50,6 +50,7 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 		'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 	const getCanonicalUrl = () => `${getBaseUrl()}/booking`;
 	const isNoIndex = () => true;
+	await store.dispatch(changePage(PAGE_TYPE.ACCOUNT));
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchOrderList());
 		await store.dispatch(fetchUserDetails({ req, cookies: cookies }));

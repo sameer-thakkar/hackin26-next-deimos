@@ -1,18 +1,95 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { Dropdown, Input } from '@headout/aer';
+import {
+	Button,
+	Dropdown,
+	Input,
+	getFontDetailsByLabel,
+	TextBlock,
+} from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
-import { notify } from './notify';
-import Button from './button';
-import LSpan from './localizedTags/localizedSpan';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import { notify } from 'Components/common/notify';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { CURRENCY_CODES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const MarkupWrapper = styled.div`
 	display: grid;
 	grid-row-gap: 1.6rem;
 `;
+
+const StyledAffiliatesPreferences = styled.div`
+	max-width: 120rem;
+	margin: 5em auto 0 auto;
+	color: ${COLORS.GRAY.G2};
+
+	.title-content {
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_REGULAR)}
+		text-align: left;
+		color: ${COLORS.GRAY.G2};
+	}
+
+	@media (max-width: 768px) {
+		margin-top: 7.5em;
+		padding: 0 2.4rem;
+		.title-content {
+			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
+		}
+	}
+
+	.markup-type-wrapper {
+		margin-bottom: 3em;
+		display: flex;
+		flex-direction: column;
+		text-align: left;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+
+		input {
+			margin: 0 2em;
+			background-color: @core-link-color;
+		}
+
+		span {
+			font-size: 1.5em;
+		}
+		.markup-type-title {
+			margin-bottom: 1em;
+		}
+	}
+
+	.markup-details {
+		margin-bottom: 3em;
+		text-transform: uppercase;
+		text-align: left;
+
+		.absolute-details {
+			.content-wrapper {
+				display: flex;
+				align-items: flex-start;
+
+				label {
+					text-align: left;
+				}
+
+				.currency-field {
+					width: 40%;
+					margin-right: 2em;
+				}
+
+				.markup-field {
+					width: 40%;
+				}
+			}
+		}
+	}
+`;
+
 class AffiliatesPreferences extends React.Component {
 	static propTypes = {
 		user: PropTypes.object,
@@ -110,7 +187,8 @@ class AffiliatesPreferences extends React.Component {
 		e.preventDefault();
 		this.setState({ isApplying: true });
 		const { markupType, markupValue, markupCurrencyCode } = this.state;
-		if (markupValue < 0) {
+		// Distribution (@malaiya) asked us to limit the markup to 500
+		if (markupValue < 0 || markupValue > 500) {
 			notify.show(strings.PRICE_MARKUP.ERROR_MESSAGE, 'error', 4000);
 			this.setState({ isApplying: false });
 		} else {
@@ -123,19 +201,13 @@ class AffiliatesPreferences extends React.Component {
 	};
 
 	render() {
-		const {
-			markUpEnabled,
-			markupValue,
-			markupType,
-			markupCurrencyCode,
-		} = this.state;
+		const { markUpEnabled, markupValue, markupType, markupCurrencyCode } =
+			this.state;
 		return markUpEnabled === true ? (
-			<div className='price-markup-content'>
-				<div className='title-content mb-2'>
-					<LSpan>
-						{strings.PROFILE_PAGE.MARKUP_SECTION.UPDATE_DESC}
-					</LSpan>
-				</div>
+			<StyledAffiliatesPreferences>
+				<LH1 className='title-content mb-2'>
+					{strings.PROFILE_PAGE.MARKUP_SECTION.UPDATE_DESC}
+				</LH1>
 				<MarkupWrapper className='markup-type-wrapper'>
 					<div className='markup-type-title'>
 						<LSpan>
@@ -238,13 +310,22 @@ class AffiliatesPreferences extends React.Component {
 					) : null}
 				</div>
 				<Button
-					primary
+					tailwind='rounded-lg p-1.5'
+					bgcolor={colors.PURPS}
 					onClick={this.updateMarkupDetails}
 					disabled={this.state.isApplying}
 				>
-					{this.getButtonText()}
+					<TextBlock
+						typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+						className='block'
+						color='white'
+						weight='bold'
+						style={{ whiteSpace: 'pre' }}
+					>
+						{this.getButtonText()}
+					</TextBlock>
 				</Button>
-			</div>
+			</StyledAffiliatesPreferences>
 		) : null;
 	}
 }
