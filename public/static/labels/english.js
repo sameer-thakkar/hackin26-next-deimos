@@ -1190,6 +1190,8 @@ export const EN = {
 			'Your current selection leaves an empty single seat next to it. Please choose another one.',
 		SIDE_SEAT_RIGHT_NOT_SELECTED:
 			'Your current selection leaves an empty single seat next to it. Please choose another one.',
+		ALL_SEATS_AT_TABLE_NOT_SELECTED:
+			'Please note that you need to purchase all seats at the table.',
 		ERROR_MESSAGE:
 			'This selection is not available. Please pick another one',
 	},
