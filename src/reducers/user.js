@@ -86,13 +86,14 @@ const onReceiveAffiliateResetPassword = (state, action) => {
 	};
 };
 
-const onDeleteUser = () => {
+const onDeleteUser = state => {
+	const { hsid } = state;
 	sendVariableToDataLayer({
 		name: ANALYTICS_PROPERTIES.SIGNED_IN,
 		value: false,
 	});
 	trackUserLogout();
-	return initialStateReducer;
+	return { ...initialStateReducer, hsid };
 };
 
 const openLoginModal = state => ({
@@ -123,7 +124,7 @@ export const userStore = (state = initialStateReducer, action) => {
 			return onReceiveUser(state, action);
 		}
 		case ActionTypes.DELETE_USER_DETAILS: {
-			return onDeleteUser();
+			return onDeleteUser(state);
 		}
 		case ActionTypes.HANDLE_LOGIN_FALURE: {
 			return onLoginFailure(state);
