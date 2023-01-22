@@ -81,7 +81,6 @@ const PriceBlock = ({
 	showScratchPrice = true,
 	prefix = true,
 	showSavings = false,
-	hasDf = false,
 	saveStringOverride = '',
 	noPriceFallback = null,
 	addOfferMetaData = false,
@@ -91,7 +90,6 @@ const PriceBlock = ({
 	prefix?: boolean;
 	showSavings?: boolean;
 	cashback?: string;
-	hasDf?: boolean;
 	saveStringOverride?: string;
 	noPriceFallback?: React.Component | null;
 	addOfferMetaData?: boolean;

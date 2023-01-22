@@ -945,7 +945,7 @@ export const getExperienceLinkHref = lang => {
 };
 
 export const getSavingsPercent = ({ originalPrice, finalPrice }) =>
-	((originalPrice - finalPrice) / originalPrice) * 100;
+	Number((((originalPrice - finalPrice) / originalPrice) * 100).toFixed(2));
 
 export const getSavingsString = (savings, cashback, saveStringOverride) => {
 	let savingsString = '';
