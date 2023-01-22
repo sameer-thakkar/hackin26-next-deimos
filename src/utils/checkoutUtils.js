@@ -137,7 +137,7 @@ export const fetchCheckoutToken = bookingRequest => {
 };
 
 export const getSeatNumbers = (savedSessions, id, selectedVariantId) => {
-	const seatsList = savedSessions?.[id][selectedVariantId].seats;
+	const seatsList = savedSessions?.[id]?.[selectedVariantId].seats;
 	return seatsList?.map(({ row, seatNumbers }) =>
 		seatNumbers?.map(seatNum =>
 			row && seatNum ? ` ${row}${seatNum}` : '',

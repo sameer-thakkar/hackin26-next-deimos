@@ -27,6 +27,7 @@ import {
 	getPriceProfile,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getTourSelectionState,
+	isBroadwayShow,
 	shouldShowValidity,
 } from 'Utils/bookingUtils';
 import {
@@ -804,7 +805,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	getPaxSelectionPrices = () => {
-		const { paxSelections, priceProfile, currency } = this.props;
+		const { paxSelections, priceProfile, currency, product, seatNumbers } =
+			this.props;
 		const priceProfilePersons = priceProfile?.persons;
 
 		return paxSelections.map(({ type, number }, index) => {
@@ -815,7 +817,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
 					<BreakupLabel className='block bolder item-name'>
-						{this.props.seatNumbers}
+						{isBroadwayShow(product) && seatNumbers
+							? seatNumbers
+							: `${number} ${
+									strings.CP_PERSON_TYPES[type][
+										`${number > 1 ? 'plural' : 'singular'}`
+									]
+							  }`}
 					</BreakupLabel>
 					<BreakupValue className='block-inline-flex'>
 						<span className='block bold value'>
