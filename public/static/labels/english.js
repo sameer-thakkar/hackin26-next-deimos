@@ -1882,10 +1882,4 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
-	HOLIDAY_DISCOUNT_BANNER: {
-		TITLE: "It's time to holiday with Headout",
-		SUBTEXT: 'Flat 8% OFF on all Headout experiences this holiday season!',
-		UNLOCK_CODE: 'Unlock Code',
-		CONDITIONS: 'coupon valid for the next 24 hours only.',
-	},
 };

@@ -29,7 +29,6 @@ import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { changePage } from 'Actions/page';
-import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Utilities */
 import {

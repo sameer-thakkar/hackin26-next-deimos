@@ -31,7 +31,6 @@ import {
 	getCitiesMap,
 	getCurrentCountryCode,
 	getCurrentPage,
-	getHolidayBannerCoupon,
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
@@ -69,7 +68,6 @@ const LongFormContent = dynamic(() =>
 );
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-import HolidayBanner from 'Components/common/holidayBanner';
 
 /* Constants */
 import {
@@ -132,7 +130,6 @@ const CitiesPageElements = ({
 	onMountDispatch,
 	pageType,
 	blogPosts,
-	holidayCouponCode,
 }) => {
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies });
@@ -231,12 +228,6 @@ const CitiesPageElements = ({
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>
-					<HolidayBanner
-						className='core-column-container'
-						couponCode={holidayCouponCode}
-						currentPage={PAGE_TYPE.CITY}
-						query={query}
-					/>
 					<Conditional if={sectionTabInfos?.length >= 4}>
 						<SectionsTabCarousel
 							sectionTabInfos={sectionTabInfos}
@@ -394,7 +385,6 @@ const mapStateToProps = (state, ownProps) => {
 			?.productIdList || [];
 	const blogPosts = getBlogsByCityCode({ state, cityCode: cityCode });
 	const pageType = getCurrentPage(state);
-	const holidayCouponCode = getHolidayBannerCoupon(state);
 	return {
 		location,
 		lang,
@@ -414,7 +404,6 @@ const mapStateToProps = (state, ownProps) => {
 		sections,
 		blogPosts,
 		pageType,
-		holidayCouponCode,
 	};
 };
 

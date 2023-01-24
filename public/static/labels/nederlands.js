@@ -1910,11 +1910,4 @@ export const NL = {
 			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
-
-	HOLIDAY_DISCOUNT_BANNER: {
-		TITLE: 'Het is tijd voor vakantie met Headout',
-		SUBTEXT: '8% KORTING op alle Headout ervaringen deze feestdagen!',
-		UNLOCK_CODE: 'Ontgrendelcode',
-		CONDITIONS: 'coupon alleen geldig voor de komende 24 uur.',
-	},
 };

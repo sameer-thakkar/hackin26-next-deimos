@@ -1918,12 +1918,4 @@ export const DE = {
 			'Unser Reservierungsteam bearbeitet Ihre Anfrage. Innerhalb von einer Stunde werden Sie ein Update erhalten. Hier sind Ihre gewünschten Änderungen:',
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
-
-	HOLIDAY_DISCOUNT_BANNER: {
-		TITLE: 'Mit Headout in die Feiertage',
-		SUBTEXT:
-			'Dieses Jahr gibt es zu Weihnachten 8 % Rabatt auf alle Headout Erlebnisse!',
-		UNLOCK_CODE: 'Code sichern',
-		CONDITIONS: 'coupon nur für die nächsten 24 Stunden gültig.',
-	},
 };

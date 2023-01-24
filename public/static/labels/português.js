@@ -1915,12 +1915,4 @@ export const PT = {
 			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
 		RESCHEDULE_SHEET_CTA: 'Confirmar',
 	},
-
-	HOLIDAY_DISCOUNT_BANNER: {
-		TITLE: 'Chegou a hora de tirar férias com a Headout',
-		SUBTEXT:
-			'8% de desconto em todas as experiências Headout nessa temporada de férias!',
-		UNLOCK_CODE: 'Código de desbloqueio',
-		CONDITIONS: 'cupom válido apenas durante as próximas 24 horas.',
-	},
 };

@@ -18,7 +18,6 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import HolidayBanner from 'Components/common/holidayBanner';
 
 /* Utilities */
 import {
@@ -125,7 +124,6 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
-			holidayCouponCode,
 		} = this.props;
 
 		if (!citiesMap) return <PageLoader />;
@@ -146,11 +144,6 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<HolidayBanner
-					couponCode={holidayCouponCode}
-					query={params}
-					currentPage={PAGE_TYPE.HOME}
-				/>
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(
 						1,

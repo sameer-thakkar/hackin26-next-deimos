@@ -49,7 +49,6 @@ import {
 } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchBlogPosts } from 'Thunks/blogs';
-import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -239,8 +238,6 @@ CityPage.getInitialProps = async ({
 				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
 		  )
 		: [];
-
-	await store.dispatch(fetchHolidayBannerCoupon());
 
 	return {
 		params: query,

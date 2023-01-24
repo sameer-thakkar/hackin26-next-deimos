@@ -25,7 +25,6 @@ import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Actions */
 import { changeCity } from 'Actions/city';
@@ -131,8 +130,6 @@ HomePage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-
-	await store.dispatch(fetchHolidayBannerCoupon());
 
 	return {
 		helmetFunctions: {

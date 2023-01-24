@@ -43,14 +43,12 @@ import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchNearByCities } from 'Thunks/city';
-import { fetchHolidayBannerCoupon } from 'Thunks/holiday';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
-	COLLECTIONS_EXCLUDED_FROM_SHOWING_HOLIDAY_PROMO_BANNER,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
@@ -309,13 +307,6 @@ CollectionsPage.getInitialProps = async ({
 				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
 		  )
 		: [];
-
-	if (
-		!COLLECTIONS_EXCLUDED_FROM_SHOWING_HOLIDAY_PROMO_BANNER.includes(
-			Number(id),
-		)
-	)
-		await store.dispatch(fetchHolidayBannerCoupon());
 
 	return {
 		id,

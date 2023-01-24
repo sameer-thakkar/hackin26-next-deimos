@@ -41,7 +41,6 @@ import { categoriesStore } from 'Reducers/categories';
 import { calendarInvsStore } from 'Reducers/calendar';
 import { blogPostsStore } from 'Reducers/blogs';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
-import { holidayStore } from 'Reducers/holiday';
 
 const rootReducer = combineReducers({
 	city,
@@ -87,7 +86,6 @@ const rootReducer = combineReducers({
 	calendarInvsStore,
 	blogPostsStore,
 	checkoutMetadataStore,
-	holidayStore,
 });
 
 export default rootReducer;

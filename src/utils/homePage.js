@@ -3,7 +3,6 @@ import {
 	getCurrentCityCode,
 	getCurrentCountryCode,
 	getDiscoverableCityCodes,
-	getHolidayBannerCoupon,
 	getHost,
 	getProductIdListFromTag,
 	getUser,
@@ -72,7 +71,6 @@ export const mapStateToProps = (state, ownProps) => ({
 	).slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
 	countryCode: getCurrentCountryCode(state),
-	holidayCouponCode: getHolidayBannerCoupon(state),
 });
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({

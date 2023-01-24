@@ -639,6 +639,3 @@ export const getBlogsByCollectionId = ({ state, collectionId }) => {
 export const getCheckoutMetadataById = ({ state, id }) => {
 	return state?.checkoutMetadataStore?.byId?.[id] ?? {};
 };
-
-export const getHolidayBannerCoupon = state =>
-	state.holidayStore.holidayBannerCouponCode ?? '';

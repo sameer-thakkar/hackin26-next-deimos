@@ -1811,12 +1811,4 @@ export const FR = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Notre équipe de réservation est sur le coup. Vous devriez recevoir une mise à jour dans l'heure qui suit. Voici les changements que vous avez demandés.`,
 		RESCHEDULE_SHEET_CTA: `D'accord`,
 	},
-
-	HOLIDAY_DISCOUNT_BANNER: {
-		TITLE: "C'est l'heure de passer les fêtes avec Headout",
-		SUBTEXT:
-			"Profitez d'une réduction de 8 % sur toutes les expériences Headout en cette période de fêtes!",
-		UNLOCK_CODE: 'Voir le code',
-		CONDITIONS: 'coupon valable pour les prochaines 24 heures seulement.',
-	},
 };

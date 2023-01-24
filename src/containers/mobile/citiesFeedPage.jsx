@@ -38,7 +38,6 @@ import {
 	getCitiesMap,
 	getCurrentPage,
 	getDiscoverableCityCodes,
-	getHolidayBannerCoupon,
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
@@ -69,7 +68,6 @@ const LongFormContent = dynamic(() =>
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-import HolidayBanner from 'Components/common/holidayBanner';
 
 /* Constants */
 import {
@@ -169,11 +167,6 @@ const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
 `;
 
-const HolidayBannerContainer = styled.div`
-	margin-left: 2.4em;
-	margin-bottom: 4.8em;
-`;
-
 const sendAnalyticsEvents = (
 	availableRecommendedProductIds,
 	cityDisplayName,
@@ -205,7 +198,6 @@ const CitiesPageElements = ({
 	recommendedProductIds,
 	pageType,
 	blogPosts,
-	holidayCouponCode,
 }) => {
 	useEffect(() => {
 		onMountDispatch({ cityCode });
@@ -294,12 +286,6 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
-				<HolidayBanner
-					couponCode={holidayCouponCode}
-					className='feed-container no-padding-top'
-					currentPage={PAGE_TYPE.CITY}
-					query={location.query}
-				/>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}
@@ -465,7 +451,6 @@ const mapStateToProps = (state, ownProps) => {
 	const sections = getCategoryFeedSections(state, cityCode) || [];
 	const pageType = getCurrentPage(state);
 	const blogPosts = getBlogsByCityCode({ state, cityCode });
-	const holidayCouponCode = getHolidayBannerCoupon(state);
 
 	return {
 		location,
@@ -487,7 +472,6 @@ const mapStateToProps = (state, ownProps) => {
 		sections,
 		pageType,
 		blogPosts,
-		holidayCouponCode,
 	};
 };
 

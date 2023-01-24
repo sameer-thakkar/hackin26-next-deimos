@@ -15,7 +15,6 @@ import {
 	getCurrentPage,
 	getNearByCityCodes,
 	getHost,
-	getHolidayBannerCoupon,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -68,7 +67,6 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	pageType: getCurrentPage(state),
 	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 	nearByCityCodes: getNearByCityCodes(state),
-	holidayCouponCode: getHolidayBannerCoupon(state),
 });
 
 export const mapDispatchToProps = dispatch => {
