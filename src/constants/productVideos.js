@@ -266,7 +266,7 @@ const PRODUCT_VIDEOS = {
 	11984: 'QIPFGyn6AoM',
 	13476: 'QIPFGyn6AoM',
 	11982: 'QIPFGyn6AoM',
-	12045: '-L44U8WRPz0',
+	12045: 'up4lc3OuygE',
 	10332: '7Y6nP1HvzqM',
 	9815: 'ZGI5OeOfmys',
 	10141: 'C3GN8YRoTjc',
@@ -288,6 +288,7 @@ const PRODUCT_VIDEOS = {
 	9181: 'cJvmbSlaVeM',
 	2407: 'UjKVXuFd7dM',
 	16500: 'wo0isanIoUA',
+	19151: '47cvRgRptww',
 };
 
 export default PRODUCT_VIDEOS;
