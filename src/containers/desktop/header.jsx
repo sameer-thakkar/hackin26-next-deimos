@@ -885,9 +885,9 @@ class HeaderElements extends React.Component {
 							</Conditional>
 							<Conditional if={!isErrorPage}>
 								<HeaderElementSection
-									className={
+									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
-									}
+									}`}
 									onClick={() =>
 										this.setShowLanguageDropdown()
 									}
