@@ -821,6 +821,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const languageFromUrl = getLanguageFromUrl(location);
 	const isCritical = isCriticalPath(ctx);
 	const isCriticalEnabled = isCriticalEnabledPath(pathname);
+	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+
+	if (cookieHSID) {
+		store.dispatch(setSandboxID({ hsid: cookieHSID }));
+	}
 
 	if (query?.amp) {
 		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);

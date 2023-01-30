@@ -115,7 +115,7 @@ const ContentBookButton = ({
 						lang,
 						variantId: selectedVariantId,
 					},
-					true,
+					false,
 					inventoryData,
 					product,
 				);

@@ -1,6 +1,5 @@
 import Router from 'next/router';
 import groupBy from 'lodash.groupby';
-import { renderError } from 'Server/errors';
 import { getProduct } from 'Utils/stateUtils';
 import {
 	getProductMetaDescription,
@@ -38,7 +37,6 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
 } from 'Constants/constants';
-import fetch from 'Utils/fetchWrapper';
 import {
 	getAvailableDates,
 	getAvailableInventory,
@@ -52,11 +50,9 @@ import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
-	getApiBaseUrl,
 	getCouponCodeFromUrl,
 	getQueryFromURLByName,
 	getStringifiedQueryFromObject,
-	isNumericProductId,
 } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
 import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
@@ -331,47 +327,6 @@ export const hideMobileStickyFooter = ({ currentPage, location }) =>
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location);
-
-export const isConfirmationPage = ({ location }) =>
-	location.pathname.includes('confirmation');
-
-export const checkForRedirect = ({ params, location }) => {
-	const { id, lang } = params;
-	const langPrefix = lang ? `/${lang}` : '';
-	const redirectPathname = `${langPrefix}/book/${id}`;
-	const stage = getCurrentBookingStage(location);
-	if (doesStageHaveASecureLink(stage)) {
-		return null;
-	}
-	if (!isNumericProductId(id)) {
-		return Promise.reject(renderError(null, `Product-${id} is not valid`));
-	}
-	return fetch(`${getApiBaseUrl()}/api/v2/tour-group/basic-info/get/id/${id}`)
-		.then(() => {
-			if (location.pathname !== redirectPathname) {
-				const { query } = location;
-				const redirectQuery = getStringifiedQueryFromObject({
-					...query,
-				});
-				return Promise.reject(
-					redirectTo(
-						null,
-						redirectQuery
-							? `${redirectPathname}?${redirectQuery}`
-							: redirectPathname,
-					),
-				);
-			}
-			return Promise.resolve();
-		})
-		.catch(err => {
-			if (err && err.status === 404)
-				return Promise.reject(
-					renderError(null, `Product-${id} is not found`),
-				);
-			return Promise.reject(err);
-		});
-};
 
 export const getTitle = ({ store, params }) => {
 	getProductPageTitle(getProduct(store.getState(), params.id));

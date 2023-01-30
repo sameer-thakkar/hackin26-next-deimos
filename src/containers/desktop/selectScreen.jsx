@@ -490,7 +490,9 @@ const SelectScreen = ({
 		}
 	}, [selectedTime]);
 
-	if (!pricing || !product || isPriceFetchInProgress) return <PageLoader />;
+	if (!pricing || !product || isPriceFetchInProgress) {
+		return <PageLoader />;
+	}
 
 	const onTourItemClick = () => {
 		toggleAutoScrollTimeEl(true);
