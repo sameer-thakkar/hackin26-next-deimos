@@ -700,3 +700,6 @@ export const addQueryParamsToUrl = (url, params) => {
 		return `${url}?${searchParamsObject.toString()}`;
 	}
 };
+
+export const isHelpPage = location =>
+	doesCurrentRouteIncludeString('/help', location);
