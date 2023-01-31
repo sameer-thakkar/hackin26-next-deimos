@@ -266,7 +266,10 @@ const AccordionContentSection = ({
 			<Accordion
 				heading={
 					<SectionHeading isENorDE={lang === 'en' || lang === 'de'}>
-						{extractedHeading?.toLowerCase()}
+						<DangerousHTML
+							html={extractedHeading?.toLowerCase()}
+							className={`content-html no-translate`}
+						/>
 					</SectionHeading>
 				}
 				isAccordionPanelOpen={isAccordionPanelOpen}
