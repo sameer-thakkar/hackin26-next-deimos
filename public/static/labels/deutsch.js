@@ -1886,7 +1886,7 @@ export const DE = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zum {0} um {1} Ortszeit verschoben werden.',
 		CANCELLABLE_UNTIL_TIME:
-			'Diese Tickets können bis zum {0} um {1} Ortszeit kostenlos storniert werden.',
+			'Diese Tickets können bis um {0} Uhr (Ortszeit) am {1} kostenlos storniert werden.',
 	},
 	VALIDITY: {
 		HEADING: 'Ticketgültigkeit',
