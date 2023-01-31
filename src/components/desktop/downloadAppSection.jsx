@@ -111,7 +111,7 @@ class DownloadAppSection extends React.Component {
 				<Image
 					alt='Download Android app'
 					src={APP_VENDOR_ICONS.PLAYSTORE}
-					width={120}
+					width={136}
 					height={64}
 				/>
 			</a>
