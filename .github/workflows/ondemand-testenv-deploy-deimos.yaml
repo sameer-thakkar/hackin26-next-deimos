@@ -51,9 +51,9 @@ jobs:
         uses: actions/cache@v2
         with:
           path: /tmp/.buildx-cache
-          key: ${{ runner.os }}-buildx-${{ env.DEPLOY_NAMESPACE }}-${{ github.sha }}
+          key: ${{ runner.os }}-buildx-${{ inputs.environment }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-buildx-${{ env.DEPLOY_NAMESPACE }}-
+            ${{ runner.os }}-buildx-${{ inputs.environment }}-
             ${{ runner.os }}-buildx-
       - name: Login to Amazon ECR
         id: login-ecr
@@ -64,7 +64,7 @@ jobs:
         with:
           images: ${{ steps.login-ecr.outputs.registry }}/headout/next-deimos
           flavor: |
-            prefix=${{ env.DEPLOY_NAMESPACE }}
+            prefix=${{ inputs.environment }}
             suffix=-{{sha}}
       - name: Build and push
         id: docker_build
