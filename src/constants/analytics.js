@@ -104,7 +104,6 @@ export const ANALYTICS_PROPERTIES = {
 	SUGGESTION_STATE: 'Suggestion State',
 	USER_QUERY: 'User Query',
 	RESULT_TYPE: 'Result Type',
-	PLACEMENT: 'Placement',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -126,7 +125,6 @@ export const ANALYTICS_EVENTS = {
 		INITIATED: 'Search Initiated',
 		RESULTS_PAGE_VIEWED: 'Search Results Page Viewed',
 		RESULT_CLICKED: 'Search Result Clicked',
-		SEARCH_BACK_TAPPED: 'Search Back Tapped',
 	},
 	SEATMAP: {
 		CALENDAR_VIEWED: 'Seatmap Calendar Viewed',

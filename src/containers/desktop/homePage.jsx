@@ -12,16 +12,22 @@ import CityCardList from 'Components/common/cityCardListV2';
 import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import Conditional from 'Components/common/conditional';
-const UniversalSearchStrip = dynamic(() =>
-	import('Components/common/universalSearchStrip'),
-);
+
+/* Constants */
+import {
+	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	PAGE_TYPE,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 /* Utils */
 import {
@@ -31,18 +37,7 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
-
-/* Constants */
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
-import {
-	BANNERS_PLATFORM,
-	GLOBAL_CITY_CODE,
-	HSID_DEFAULT_VALUE,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -62,32 +57,10 @@ class HomePage extends React.Component {
 		countryCode: PropTypes.string,
 	};
 
-	state = {
-		searchAdoptionExperimentVariant: null,
-	};
-
 	componentDidMount() {
 		sendHomePageViewEvent();
 		exitIntentDetector(false, getExitIntentConfiguration({}));
-		this.getSearchExperimentVariant();
 	}
-
-	componentDidUpdate() {
-		this.getSearchExperimentVariant();
-	}
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	trackBannerClick = () => {
 		trackEvent({
@@ -116,16 +89,12 @@ class HomePage extends React.Component {
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
 		} = this.props;
-		const { searchAdoptionExperimentVariant } = this.state;
 
 		if (inTransition) return null;
 
 		const { query } = location;
 
 		const { lang } = query;
-		const isControl =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_CONTROL;
 
 		return (
 			<div className='feed-page-wrapper'>
@@ -133,34 +102,19 @@ class HomePage extends React.Component {
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					trackClick={this.trackBannerClick}
-					searchBarProps={{
-						searchLocation: SEARCH_LOCATION.MID,
-						location,
-						lang,
-						searchAdoptionExperimentVariant,
-						setFetchNearbyCities,
-						handleSearchBarDropdown,
-						searchBarDropdownStatus,
-						autoScrollOnFocus: true,
-					}}
 				/>
-				<Conditional if={isControl}>
-					<UniversalSearchStrip
-						cookies={cookies}
-						host={host}
-						searchLocation={SEARCH_LOCATION.MID}
-						location={location}
-						query={query}
-						lang={lang}
-						setFetchNearbyCities={setFetchNearbyCities}
-						searchBarDropdownStatus={searchBarDropdownStatus}
-						handleSearchBarDropdown={handleSearchBarDropdown}
-						autoScrollOnFocus
-					/>
-				</Conditional>
-				<Conditional if={!isControl}>
-					<SpaceBlock space={7.2} />
-				</Conditional>
+				<UniversalSearchStrip
+					cookies={cookies}
+					host={host}
+					searchLocation={SEARCH_LOCATION.MID}
+					location={location}
+					query={query}
+					lang={lang}
+					setFetchNearbyCities={setFetchNearbyCities}
+					searchBarDropdownStatus={searchBarDropdownStatus}
+					handleSearchBarDropdown={handleSearchBarDropdown}
+					autoScrollOnFocus
+				/>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}

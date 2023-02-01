@@ -11,22 +11,16 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import Conditional from 'Components/common/conditional';
 import { NoResultsSection } from 'Components/common/universalSearch';
-import RenderOneOf from 'Components/common/renderOneOf';
 
 /* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import {
-	HSID_DEFAULT_VALUE,
-	SEARCH_DEBOUNCE_DELAY,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { SEARCH_DEBOUNCE_DELAY, SEARCH_LOCATION } from 'Constants/constants';
 
 /* Assets */
 import { CloseSVGIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
-import { ChevronBack } from 'Assets/commonSvgs';
 
 /* Utilities */
 import {
@@ -37,7 +31,6 @@ import {
 	getCurrentCity,
 	getDiscoverableCityCodes,
 	getHost,
-	getSandboxID,
 	getUser,
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -49,7 +42,6 @@ import {
 } from 'Utils/cityUtils';
 import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getWebPathString } from 'Utils/urlUtils';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Typography */
 import fonts from 'Static/typography/fonts';
@@ -59,7 +51,6 @@ import { debounce } from 'Utils/gen';
 import SearchResults from 'Components/common/searchResults';
 import { withRouter } from 'next/router';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
@@ -224,21 +215,6 @@ const SearchResultLinks = styled.a`
 		}
 	}
 `;
-
-const BackIcon = styled.div`
-	width: 2.4rem;
-	height: 2.4rem;
-	margin-left: -0.8rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-	svg {
-		width: 1.6rem;
-		height: 1.6rem;
-	}
-`;
-
 class UniversalSearchElements extends Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -265,7 +241,6 @@ class UniversalSearchElements extends Component {
 		topCitySearchCodeResults: [],
 		topProductSearchCodeResults: [],
 		topCollectionsSearchCodeResults: [],
-		searchAdoptionExperimentVariant: null,
 	};
 
 	constructor(props) {
@@ -276,7 +251,6 @@ class UniversalSearchElements extends Component {
 	componentDidMount() {
 		const { q } = this.props.router.query;
 		if (!q) this.inputRef.current.focus();
-		this.getSearchExperimentVariant();
 	}
 
 	sendAnalyticsEvent = ({ query, loadTime }) => {
@@ -304,7 +278,7 @@ class UniversalSearchElements extends Component {
 		});
 	};
 
-	componentDidUpdate(_prevProps, prevState) {
+	componentDidUpdate(prevProps, prevState, snapshot) {
 		const {
 			universalInputValue,
 			isFetchingCityResults,
@@ -331,24 +305,10 @@ class UniversalSearchElements extends Component {
 		if (prevState.universalInputValue !== this.state.universalInputValue) {
 			this.debouncedFetchSuggestions(this.state.universalInputValue);
 		}
-		this.getSearchExperimentVariant();
 	}
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
 	}
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	calculateLoadTime = ({ query, startTime }) => {
 		const onSuggestionsRendered = () => {
@@ -557,14 +517,6 @@ class UniversalSearchElements extends Component {
 		return combinedResults;
 	};
 
-	onBackIconClick = () => {
-		const { router } = this.props;
-		router.back();
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SEARCH.SEARCH_BACK_TAPPED,
-		});
-	};
-
 	render() {
 		const {
 			universalInputValue,
@@ -572,7 +524,6 @@ class UniversalSearchElements extends Component {
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
-			searchAdoptionExperimentVariant,
 		} = this.state;
 		const {
 			citiesMap,
@@ -617,10 +568,6 @@ class UniversalSearchElements extends Component {
 		}/search?c=${getWebPathString(
 			cityDisplayName,
 		)}&q=${universalInputValue}`;
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-
 		return (
 			<UniversalSearchWrapper>
 				<div className='fixed-container'>
@@ -628,19 +575,9 @@ class UniversalSearchElements extends Component {
 						<SearchInputContainer
 							className={searchInputContainerClass}
 						>
-							<RenderOneOf
-								positionalConditions={[
-									!isTreatment,
-									isTreatment,
-								]}
-							>
-								<SearchIcon>
-									<SmallSearchIconSvg />
-								</SearchIcon>
-								<BackIcon onClick={this.onBackIconClick}>
-									<ChevronBack />
-								</BackIcon>
-							</RenderOneOf>
+							<SearchIcon>
+								<SmallSearchIconSvg />
+							</SearchIcon>
 							<input
 								type='search'
 								autoComplete='off'
@@ -769,7 +706,6 @@ const mapStateToProps = state => ({
 	collectionsMap: getCollectionsMap(state),
 	collectionIds: getAllCollectionIds(state),
 	host: getHost(state),
-	hsid: getSandboxID(state),
 });
 
 const mapDispatchToProps = dispatch => ({

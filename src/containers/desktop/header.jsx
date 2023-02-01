@@ -36,7 +36,6 @@ import {
 	ALL_COLLECTIONS,
 	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
@@ -61,7 +60,6 @@ import {
 	getFetchingStatus,
 	getHost,
 	getLanguages,
-	getSandboxID,
 	getUser,
 	getUserLandingUrl,
 	isBot,
@@ -78,11 +76,9 @@ import {
 	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
-	throttle,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Assets */
 import {
@@ -95,7 +91,6 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { VARIANTS } from 'Constants/experiments';
 
 const OverflowAnimation = keyframes`
 	0% {
@@ -455,8 +450,6 @@ class HeaderElements extends React.Component {
 		showMoreElementsDropdown: false,
 		showAppDownloadDropdown: false,
 		selectedCategoryId: ALL_COLLECTIONS,
-		searchAdoptionExperimentVariant: null,
-		scrollPosition: 0,
 	};
 
 	componentDidMount() {
@@ -516,8 +509,6 @@ class HeaderElements extends React.Component {
 				characterData: false,
 			});
 		}
-		this.getSearchExperimentVariant();
-		window.addEventListener('scroll', throttle(this.scrollListenr, 100));
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -568,7 +559,6 @@ class HeaderElements extends React.Component {
 				additionalPopUpHeight = newAdditionalPopUpHeight;
 			}, 25);
 		}
-		this.getSearchExperimentVariant();
 	}
 
 	componentDidCatch(err, errInfo) {
@@ -576,25 +566,8 @@ class HeaderElements extends React.Component {
 	}
 
 	componentWillUnmount() {
-		window.removeEventListener('scroll', throttle(this.scrollListenr, 100));
+		this.removeListeners();
 	}
-
-	scrollListenr = () => {
-		const scrollY = window.scrollY;
-		this.setState({ scrollPosition: scrollY });
-	};
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	setShowCurrencyDropdown = () => {
 		this.setState({
@@ -772,6 +745,45 @@ class HeaderElements extends React.Component {
 		}
 	};
 
+	removeListeners = () => {
+		window.removeEventListener('scroll', this.scrollListener);
+	};
+
+	scrollListener = () => {
+		this.scrollAction(window.scrollY);
+	};
+
+	scrollAction = scrollPos => {
+		const { headerClass } = this.state;
+		const shrinkHeaderClass = 'shrink-header';
+		this.isScrollIncreasing = scrollPos > this.scrollPos;
+		if (headerClass === '') {
+			// header is expanded/full
+			if (this.isScrollIncreasing && scrollPos >= this.scrollPos + 5) {
+				// user is scrolling down
+				// shrink the header to allow user to consume more content
+				this.scrollPos = scrollPos;
+				this.setState({ headerClass: shrinkHeaderClass });
+			} else if (!this.isScrollIncreasing) {
+				// user continues to scroll to top
+				// update the scrollPos to see if he starts to scroll down next
+				this.scrollPos = scrollPos;
+			}
+		} else if (headerClass === shrinkHeaderClass) {
+			// header is shrinked
+			if (!this.isScrollIncreasing && scrollPos <= this.scrollPos - 5) {
+				// user is scrolling up
+				// expand the header and show the user more navigation options
+				this.scrollPos = scrollPos;
+				this.setState({ headerClass: '' });
+			} else if (this.isScrollIncreasing) {
+				// user continues to scroll down and consume content
+				// update the scrollPos to see if he starts going back to top after this
+				this.scrollPos = scrollPos;
+			}
+		}
+	};
+
 	hideHeaderSecondRow = () => {
 		const { location } = this.props;
 		return (
@@ -785,6 +797,12 @@ class HeaderElements extends React.Component {
 
 	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
 
+	componentName = 'header';
+
+	scrollPos = 0;
+
+	isScrollIncreasing = false;
+
 	selfRef = React.createRef();
 
 	render() {
@@ -792,8 +810,6 @@ class HeaderElements extends React.Component {
 			showLanguageDropdown,
 			showCurrencyDropdown,
 			showAppDownloadDropdown,
-			searchAdoptionExperimentVariant,
-			scrollPosition,
 		} = this.state;
 		const {
 			landingUrl,
@@ -828,15 +844,6 @@ class HeaderElements extends React.Component {
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-		const shouldShowSearchStrip =
-			!!searchAdoptionExperimentVariant &&
-			showSearch &&
-			(isTreatment || currentPage !== PAGE_TYPE.CITY) &&
-			((isTreatment && scrollPosition >= 360) ||
-				currentPage !== PAGE_TYPE.HOME);
 
 		return (
 			<HeaderWrapperStyled
@@ -847,7 +854,13 @@ class HeaderElements extends React.Component {
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
 						<Logo clickUrl={landingUrl || '/'} />
-						<Conditional if={shouldShowSearchStrip}>
+						<Conditional
+							if={
+								showSearch &&
+								currentPage !== PAGE_TYPE.CITY &&
+								currentPage !== PAGE_TYPE.HOME
+							}
+						>
 							<UniversalSearchStrip
 								searchLocation={SEARCH_LOCATION.TOP}
 								onCityChange={this.cityChange}
@@ -1074,7 +1087,6 @@ const mapStateToProps = (state, ownProps) => {
 		showDownloadHeadoutApp:
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
-		hsid: getSandboxID(state),
 	};
 };
 

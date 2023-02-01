@@ -160,6 +160,7 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ query, cityCode }) {
 		if (query) {
+			dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 			dispatch(
 				fetchSearchResults({
 					query,

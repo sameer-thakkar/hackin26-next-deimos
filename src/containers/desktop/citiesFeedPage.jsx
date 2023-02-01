@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
@@ -33,7 +33,6 @@ import {
 	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
-	getSandboxID,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import {
@@ -47,7 +46,6 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Components/Containers */
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
@@ -74,7 +72,6 @@ import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNERS_PLATFORM,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SECTION_CONSTRUCTOR_PREFIX,
@@ -82,7 +79,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -134,26 +130,10 @@ const CitiesPageElements = ({
 	onMountDispatch,
 	pageType,
 	blogPosts,
-	hsid,
 }) => {
-	const [
-		searchAdoptionExperimentVariant,
-		setSearchAdoptionExperimentVariant,
-	] = useState(null);
-
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies });
 	}, []);
-
-	useEffect(() => {
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			setSearchAdoptionExperimentVariant(variant);
-		}
-	}, [hsid, searchAdoptionExperimentVariant]);
 
 	useEffect(() => {
 		sendAnalyticsEvents(availableRecommendedProductIds);
@@ -221,8 +201,6 @@ const CitiesPageElements = ({
 			eventName: 'City Page Banner Clicked',
 		});
 	};
-	const isControl =
-		searchAdoptionExperimentVariant === VARIANTS.SEARCH_ADOPTION_CONTROL;
 
 	return (
 		<div className='feed-wrapper'>
@@ -233,21 +211,19 @@ const CitiesPageElements = ({
 					cityDisplayName={cityDisplayName}
 					trackClick={trackBannerClick}
 				/>
-				<Conditional if={isControl}>
-					<UniversalSearchStrip
-						onCityChange={onCityChange}
-						cookies={cookies}
-						host={host}
-						searchLocation={SEARCH_LOCATION.MID}
-						location={location}
-						query={query}
-						lang={lang}
-						setFetchNearbyCities={setFetchNearbyCities}
-						searchBarDropdownStatus={searchBarDropdownStatus}
-						handleSearchBarDropdown={handleSearchBarDropdown}
-						autoScrollOnFocus
-					/>
-				</Conditional>
+				<UniversalSearchStrip
+					onCityChange={onCityChange}
+					cookies={cookies}
+					host={host}
+					searchLocation={SEARCH_LOCATION.MID}
+					location={location}
+					query={query}
+					lang={lang}
+					setFetchNearbyCities={setFetchNearbyCities}
+					searchBarDropdownStatus={searchBarDropdownStatus}
+					handleSearchBarDropdown={handleSearchBarDropdown}
+					autoScrollOnFocus
+				/>
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
@@ -428,7 +404,6 @@ const mapStateToProps = (state, ownProps) => {
 		sections,
 		blogPosts,
 		pageType,
-		hsid: getSandboxID(state),
 	};
 };
 

@@ -220,9 +220,6 @@ class AppElements extends App {
 			hsidReady,
 		};
 		this.appMountTime = new Date().getTime();
-		if (hsidReady) {
-			this.onHSIDReady({ hsid: cookies[COOKIE.SANDBOX_ID] });
-		}
 	}
 
 	appMountTime = 0;
@@ -296,6 +293,10 @@ class AppElements extends App {
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+		if (cookieHSID) {
+			store.dispatch(setSandboxID({ hsid: cookieHSID }));
+			this.onHSIDReady({ hsid: cookieHSID });
+		}
 
 		// Track Success Login for Magic Link.
 		if (cookies[COOKIE.LOGIN_SUCCESS_TRACKER]?.length) {
@@ -529,11 +530,10 @@ class AppElements extends App {
 		});
 	};
 
-	handleSearchBarDropdown = ({ searchLocation, initialState, placement }) => {
+	handleSearchBarDropdown = ({ searchLocation, initialState }) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
 			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
-			[ANALYTICS_PROPERTIES.PLACEMENT]: placement,
 		});
 		this.setState({
 			searchBarDropdownStatus: searchLocation,

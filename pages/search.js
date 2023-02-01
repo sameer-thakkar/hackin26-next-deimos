@@ -11,10 +11,9 @@ import { getCurrentCity } from 'Utils/stateUtils';
 
 /* Redux Store/Thunks */
 import { fetchCollections } from 'Thunks/collections';
-import { changePage } from 'Actions/page';
+import SearchBarPage from 'Containers/mobile/searchBarPage';
 
 /* Components/Containers */
-import SearchBarPage from 'Containers/mobile/searchBarPage';
 const SearchListPageDesktop = dynamic(() =>
 	import('Containers/desktop/searchListPage'),
 );
@@ -53,11 +52,6 @@ SearchListPageElements.getInitialProps = async ({
 	if (currentCity) {
 		currentCityCode = currentCity?.cityCode;
 	}
-
-	if (query?.q) {
-		store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
-	}
-
 	await store.dispatch(
 		fetchCollections({
 			cityCode: currentCityCode,

@@ -20,12 +20,7 @@ import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
 
 /* Constants */
-import {
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-	SENTRY_TAGS,
-	UNKNOWN_ERROR,
-} from 'Constants/constants';
+import { PAGE_TYPE, SENTRY_TAGS, UNKNOWN_ERROR } from 'Constants/constants';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ErrorPage = props => {
@@ -47,7 +42,6 @@ const ErrorPage = props => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
 			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
-			[ANALYTICS_PROPERTIES.PLACEMENT]: SEARCH_LOCATION.MID,
 		});
 		setSearchStatus(searchLocation);
 	};
