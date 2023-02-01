@@ -402,6 +402,23 @@ export function debounce(func, wait, immediate = false) {
 	return debouncedFn;
 }
 
+export const throttle = (func, delay) => {
+	let flag = true;
+
+	return function (...args) {
+		let context = this;
+
+		if (flag) {
+			func.apply(context, args);
+			flag = false;
+
+			setTimeout(() => {
+				flag = true;
+			}, delay);
+		}
+	};
+};
+
 export const isWhatsAppUser = userCountryCode =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
 

@@ -703,3 +703,6 @@ export const addQueryParamsToUrl = (url, params) => {
 
 export const isHelpPage = location =>
 	doesCurrentRouteIncludeString('/help', location);
+
+export const getSearchPageUrl = lang =>
+	`${lang ? `/${lang}/search` : `/search`}`;

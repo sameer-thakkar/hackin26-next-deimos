@@ -2,7 +2,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import Link from 'next/link';
+import styled, { css } from 'styled-components';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -25,12 +26,17 @@ import {
 	getDomainConfig,
 	getHost,
 	getLanguages,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
+	getSearchPageUrl,
 } from 'Utils/urlUtils';
-import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
+import {
+	getExperimentVariables,
+	getSearchAdoptionExperimentVariant,
+} from 'Utils/experiments/experimentUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	checkIfClassNameExistsInList,
@@ -39,22 +45,28 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { trackEvent } from 'Utils/analytics';
 
 /* Assets */
 import { GlobeIcon } from 'Assets/svg/header';
+import { SearchIcon } from 'Assets/svg/feedPage';
 
 /* Constants */
-import { EXPERIMENTS } from 'Constants/experiments';
+import { EXPERIMENTS, EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import {
 	BOOKING_FLOW_STAGE,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
+	SEARCHBAR_TYPES,
+	SEARCH_LOCATION,
 } from 'Constants/constants';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const MobileHeader = styled.div`
 	&.mobile-header {
@@ -205,17 +217,32 @@ const MobileHeader = styled.div`
 	}
 `;
 
+const HeaderElementSectionExperiment_Styles = css`
+	margin-left: 0.8rem;
+
+	&.search-icon {
+		width: 3.2rem;
+		height: 100%;
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+	}
+`;
+
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 1.2em;
+	margin-left: 1.2rem;
 	cursor: pointer;
 	position: relative;
 	justify-content: center;
 	align-items: center;
 
 	.descriptionIcon {
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.2rem;
+		height: 1.2rem;
+		margin-top: 0.1rem;
 	}
 
 	.currency-local-symbol {
@@ -252,6 +279,9 @@ const HeaderElementSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
 	}
+
+	${({ $isTreatment }) =>
+		$isTreatment && HeaderElementSectionExperiment_Styles}
 `;
 
 class HeaderElements extends React.Component {
@@ -271,6 +301,7 @@ class HeaderElements extends React.Component {
 	state = {
 		hideSearchInHeader: false,
 		activeModal: PROFILE_PAGE_MODAL.NONE,
+		searchAdoptionExperimentVariant: null,
 	};
 
 	componentDidMount() {
@@ -328,6 +359,7 @@ class HeaderElements extends React.Component {
 				characterData: false,
 			});
 		}
+		this.getSearchExperimentVariant();
 	}
 
 	componentDidUpdate(_prevProps, prevState) {
@@ -357,7 +389,34 @@ class HeaderElements extends React.Component {
 				additionalPopUpHeight = newAdditionalPopUpHeight;
 			}, 25);
 		}
+		this.getSearchExperimentVariant();
 	}
+
+	getSearchExperimentVariant = () => {
+		const { searchAdoptionExperimentVariant } = this.state;
+		const { hsid, currentPage, location } = this.props;
+		const noTrack =
+			doesCurrentRouteIncludeString('/search', location) &&
+			currentPage !== PAGE_TYPE.SEARCH_LIST;
+
+		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
+			const variant = getSearchAdoptionExperimentVariant({
+				hsid,
+				noTrack,
+			});
+			this.setState({ searchAdoptionExperimentVariant: variant });
+			const isTreatment = variant === VARIANTS.SEARCH_ADOPTION_TREATMENT;
+			if (isTreatment && !noTrack) {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
+					[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+						EXPERIMENT_NAMES.SEARCH_ADOPTION,
+					[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
+						SEARCHBAR_TYPES.NAVBAR_SEARCH,
+				});
+			}
+		}
+	};
 
 	hideOnBookingFlow = (currentPage, location) =>
 		currentPage === PAGE_TYPE.BOOKING &&
@@ -395,6 +454,13 @@ class HeaderElements extends React.Component {
 	changeLanguageOnClick = () => {
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
 		window.document.body.style.overflow = 'hidden';
+	};
+
+	searchIconClicked = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
+			Placement: SEARCH_LOCATION.TOP,
+		});
 	};
 
 	deactivateModal = () => {
@@ -451,6 +517,7 @@ class HeaderElements extends React.Component {
 			languageCode,
 			currenciesMap,
 		} = this.props;
+		const { searchAdoptionExperimentVariant } = this.state;
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
@@ -464,6 +531,9 @@ class HeaderElements extends React.Component {
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
+		const isTreatment =
+			searchAdoptionExperimentVariant ===
+			VARIANTS.SEARCH_ADOPTION_TREATMENT;
 
 		return (
 			<MobileHeader
@@ -474,9 +544,23 @@ class HeaderElements extends React.Component {
 				<div className='left confirmation-header'>
 					<Logo clickUrl='/' />
 				</div>
-				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
 				<div className='right'>
-					<HeaderElementSection onClick={this.changeLanguageOnClick}>
+					<Conditional if={isTreatment}>
+						<Link href={getSearchPageUrl(lang)}>
+							<HeaderElementSection
+								as={'a'}
+								className={'search-icon'}
+								$isTreatment={isTreatment}
+								onClick={this.searchIconClicked}
+							>
+								<SearchIcon />
+							</HeaderElementSection>
+						</Link>
+					</Conditional>
+					<HeaderElementSection
+						onClick={this.changeLanguageOnClick}
+						$isTreatment={isTreatment}
+					>
 						<Conditional
 							if={!isErrorPage && !isStudentDiscountPage}
 						>
@@ -490,6 +574,7 @@ class HeaderElements extends React.Component {
 					<Conditional if={!isStudentDiscountPage}>
 						<HeaderElementSection
 							onClick={this.changeCurrencyOnClick}
+							$isTreatment={isTreatment}
 						>
 							<span className='elementText no-margin currency-local-symbol'>
 								{currencyLocalSymbol}
@@ -533,6 +618,7 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		location,
 		showSearch: getDomainConfig(state)?.['showSearch'],
+		hsid: getSandboxID(state),
 	};
 };
 
