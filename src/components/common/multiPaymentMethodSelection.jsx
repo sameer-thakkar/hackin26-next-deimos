@@ -170,9 +170,9 @@ const MultiPaymentMethodSelection = ({
 	renderCardDetails,
 }) => {
 	const availablePaymentMethods = getPaymentOptions(paymentMethodsInfo);
-	const hasOnlySinglePaymentMethod = availablePaymentMethods.length === 1;
+	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	if (hasOnlySinglePaymentMethod && selectedPaymentMethod == null) {
-		selectedPaymentMethod = availablePaymentMethods[0].value
+		selectedPaymentMethod = availablePaymentMethods[0].value;
 	}
 
 	const customFields = paymentMethodsInfo?.find(
@@ -257,8 +257,9 @@ const MultiPaymentMethodSelection = ({
 				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				className='block'
 			>
-				{hasOnlySinglePaymentMethod ?
-					strings.CHECKOUT_PAGE.PAY_WITH_CARD : strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
+				{hasOnlySinglePaymentMethod
+					? strings.CHECKOUT_PAGE.PAY_WITH_CARD
+					: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 			<Conditional if={!hasOnlySinglePaymentMethod}>
 				<Text
@@ -276,12 +277,14 @@ const MultiPaymentMethodSelection = ({
 			<StyledPaymentMethodsCardsWrapper>
 				{availablePaymentMethods?.map(
 					({ Icon, value: paymentMethod, subtext }, index) => {
-						const isSelected = paymentMethod === selectedPaymentMethod;
+						const isSelected =
+							paymentMethod === selectedPaymentMethod;
 						return (
 							<StyledPaymentMethodCard
 								key={paymentMethod}
 								isLastCard={
-									availablePaymentMethods.length === index + 1
+									availablePaymentMethods?.length ===
+									index + 1
 								}
 								isSelected={isSelected}
 								onClick={() =>

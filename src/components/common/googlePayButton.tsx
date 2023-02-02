@@ -5,19 +5,36 @@ import { connect } from 'react-redux';
 import { getGooglePayClient } from 'Utils/paymentUtils';
 import { PAYMENT_METHOD } from 'Constants/constants';
 import { disablePaymentMethod } from 'Actions/paymentGateway';
+import { getSandboxID } from 'Utils/stateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const GooglePayButtonWrapper = styled.div`
 	width: 100%;
 	height: 4.8rem;
 `;
 
-const GPayButton = ({ onClick, lang, disableGpay }) => {
+const GPayButton = ({
+	onClick,
+	lang,
+	disableGpay,
+	hsid,
+	trackGpayExperiment = true,
+}) => {
+	const gpayButtonType =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.GOOGLE_PAY_CTA_TYPE,
+			hsid,
+			!trackGpayExperiment,
+		) === VARIANTS.GOOGLE_PAY_CTA_TYPE_BUY
+			? 'buy'
+			: 'pay';
 	let button;
 	try {
 		const googlePayClient = getGooglePayClient();
 		button = googlePayClient?.createButton({
 			buttonColor: 'black',
-			buttonType: 'buy',
+			buttonType: gpayButtonType,
 			buttonLocale: lang ?? 'en',
 			buttonSizeMode: 'fill',
 			onClick,
@@ -43,6 +60,12 @@ const mapDispatchToProps = dispatch => ({
 		dispatch(disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY));
 	},
 });
-const GooglePayButton = connect(null, mapDispatchToProps)(GPayButton);
+const mapStateToProps = state => ({
+	hsid: getSandboxID(state),
+});
+const GooglePayButton = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(GPayButton);
 
 export default GooglePayButton;

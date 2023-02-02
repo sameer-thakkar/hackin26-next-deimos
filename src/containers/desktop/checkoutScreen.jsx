@@ -651,7 +651,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserCountSelection = childrenProps => {
 		const {
-			id,
 			productTags,
 			flowType,
 			checkoutMetadata,
@@ -968,6 +967,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						paymentMethod={this.state.paymentMethod}
 						flowType={this.flowType}
 						deactivated={deactivated}
+						trackGpayExperiment={false}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>

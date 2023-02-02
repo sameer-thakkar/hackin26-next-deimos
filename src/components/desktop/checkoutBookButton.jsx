@@ -29,6 +29,7 @@ const CheckoutBookButton = ({
 	showLock,
 	paymentMethod,
 	deactivated,
+	trackGpayExperiment,
 }) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	let isButtonDisabled = false;
@@ -46,7 +47,13 @@ const CheckoutBookButton = ({
 			return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
 
 		case PAYMENT_METHOD.GOOGLE_PAY:
-			return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
+			return (
+				<GooglePayButton
+					onClick={onBookNowClick}
+					lang={lang}
+					trackGpayExperiment={trackGpayExperiment}
+				/>
+			);
 
 		case PAYMENT_METHOD.PAYPAL:
 			return <PayPalButton lang={lang} onClick={onBookNowClick} />;
