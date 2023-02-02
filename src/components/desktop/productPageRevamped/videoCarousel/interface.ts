@@ -1,0 +1,15 @@
+interface ICarouselImage {
+	url: string;
+	alt: string;
+	title: string;
+}
+
+export interface IVideoCarousel {
+	videoId?: string;
+	images: ICarouselImage[];
+	className?: string;
+	width?: number;
+	height?: number;
+	trackExperienceVideoViewed: () => void;
+	trackExperienceImageScrolled: (index: number) => void;
+}
