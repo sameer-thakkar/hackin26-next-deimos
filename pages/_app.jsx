@@ -530,10 +530,11 @@ class AppElements extends App {
 		});
 	};
 
-	handleSearchBarDropdown = ({ searchLocation, initialState }) => {
+	handleSearchBarDropdown = ({ searchLocation, initialState, placement }) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
 			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
+			[ANALYTICS_PROPERTIES.PLACEMENT]: placement,
 		});
 		this.setState({
 			searchBarDropdownStatus: searchLocation,

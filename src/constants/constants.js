@@ -916,6 +916,11 @@ export const SEARCH_LOCATION = {
 	NONE: 'none',
 };
 
+export const SEARCHBAR_TYPES = {
+	NAVBAR_SEARCH: 'Navbar Search',
+	MAIN_SEARCH: 'Main Search',
+};
+
 export const APPLIED_PROMO_CODE = 'appliedCouponCode';
 
 export const PAYMENT_FAILURE_MESSAGE = 'Payment Verification Failed';

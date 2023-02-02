@@ -5,6 +5,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components */
 import Image from 'Components/common/image';
 import Conditional from 'Components/common/conditional';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 
 /* Utils */
 import { getBannerDimensions } from 'Utils/gen';
@@ -14,6 +15,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
+import { VARIANTS } from 'Constants/experiments';
 
 const StaticBannerStyled = styled.div`
 	width: ${({ isMobile }) => (isMobile ? '34.3rem' : '136rem')};
@@ -40,6 +42,12 @@ const BannerTextContainer = styled.div`
 	width: 100%;
 	z-index: 1;
 	${({ isMobile }) => isMobile && `align-items: center;`}
+
+	${({ $isTreatment }) =>
+		$isTreatment &&
+		`
+		top: 10rem;
+	`};
 `;
 
 const BannerHeading = styled.h1`
@@ -69,12 +77,14 @@ const SliderImageWrapper = styled.div`
 	width: 100%;
 `;
 
-const StaticBanner = ({ banner, renderImage, pageType }) => {
+const StaticBanner = ({ banner, renderImage, pageType, searchBarProps }) => {
 	const { redirectUrl, imageUrl } = banner;
 	const isMobile = !PlatformUtils.isDesktop();
 
 	const { height, width } = getBannerDimensions(pageType, isMobile) ?? {};
-
+	const { searchAdoptionExperimentVariant } = searchBarProps ?? {};
+	const isTreatment =
+		searchAdoptionExperimentVariant === VARIANTS.SEARCH_ADOPTION_TREATMENT;
 	return (
 		<StaticBannerStyled isMobile={isMobile}>
 			<SliderImageWrapper
@@ -83,7 +93,10 @@ const StaticBanner = ({ banner, renderImage, pageType }) => {
 				rel={redirectUrl ? 'noreferrer noopener' : null}
 				target={redirectUrl ? '_blank' : null}
 			>
-				<BannerTextContainer isMobile={isMobile}>
+				<BannerTextContainer
+					isMobile={isMobile}
+					$isTreatment={isTreatment}
+				>
 					<BannerHeading isMobile={isMobile}>
 						{strings.BANNER.HEADING}
 					</BannerHeading>
@@ -91,6 +104,9 @@ const StaticBanner = ({ banner, renderImage, pageType }) => {
 						<BannerSubHeading>
 							{strings.BANNER.SUBHEADING}
 						</BannerSubHeading>
+					</Conditional>
+					<Conditional if={!isMobile && isTreatment}>
+						<UniversalSearchStrip {...searchBarProps} />
 					</Conditional>
 				</BannerTextContainer>
 				<Image

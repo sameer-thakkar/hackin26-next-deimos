@@ -1,7 +1,7 @@
-import { COOKIE } from 'Constants/constants';
+import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { error } from '../logUtils';
 import UniqueId from '../uniqueId';
-import { EXPERIMENTS } from 'Constants/experiments';
+import { EXPERIMENTS, EXPERIMENT_NAMES } from 'Constants/experiments';
 import { trackEvent } from '../analytics';
 
 export const resolveBucket = (experiment, cookies) => {
@@ -49,3 +49,16 @@ export const getABTestingVariantBySandboxId = (
 
 export const getExperimentVariables = experimentName =>
 	(window && window.experiments && window.experiments[experimentName]) || {};
+
+export const getSearchAdoptionExperimentVariant = ({
+	hsid,
+	noTrack = false,
+}) => {
+	if (hsid !== HSID_DEFAULT_VALUE) {
+		return getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SEARCH_ADOPTION,
+			hsid,
+			noTrack,
+		);
+	}
+};
