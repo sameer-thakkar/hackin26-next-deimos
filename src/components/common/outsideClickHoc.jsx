@@ -29,7 +29,7 @@ const enhanceWithClickOutside = function enhanceWithClickOutside(
 
 		handleClickOutside(e) {
 			const domNode = this.__domNode;
-			const isWrappedComponentVisible = domNode.clientHeight > 0;
+			const isWrappedComponentVisible = domNode?.clientHeight > 0;
 			if (
 				(!domNode ||
 					(this.isTypeFunction(domNode.contains) &&
