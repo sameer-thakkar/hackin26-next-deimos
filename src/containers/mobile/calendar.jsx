@@ -191,7 +191,7 @@ const NoEarlyDatesStrip = styled.div`
 `;
 
 const StyledFootNote = styled.div`
-	padding: 1.6rem 2.4rem 2rem;
+	padding: 1.9rem 2.4rem 2rem;
 	background: ${colors.GREY_DS.G7};
 	display: flex;
 	justify-content: start;
@@ -205,7 +205,7 @@ const StyledFootNote = styled.div`
 		display: flex;
 		flex-direction: column;
 		span {
-			&:first-child {
+			&.promo-legend {
 				margin-bottom: 6px;
 			}
 			display: flex;
@@ -272,7 +272,7 @@ const Calendar = ({
 			<StyledFootNote>
 				<span className='calendar-footnote'>
 					{showDiscountsLegend && (
-						<span>
+						<span className='promo-legend'>
 							<PromoIcon />
 							{strings.DISCOUNTED_SEATS_AVAILABLE}
 						</span>

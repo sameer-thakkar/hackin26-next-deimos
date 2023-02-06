@@ -184,7 +184,6 @@ const TourItemElements = ({
 	id,
 	selectedDate,
 	setClosestAvailableDate,
-	setClosestAvailableTime,
 	closestAvailable,
 	onClosestAvailableClick,
 	tour,
@@ -199,7 +198,6 @@ const TourItemElements = ({
 	selectedVariantId,
 	hasOtherPrices,
 	scheduleInventory,
-	hasNextAvailableInventory,
 	pricing,
 	tourOrdering,
 }) => {
@@ -273,14 +271,14 @@ const TourItemElements = ({
 
 	// Clicking on the non-available tour will set the closest available date and time
 	const handleNonAvailableTour = isFlexi => {
-		const { closestAvailableJsDate } = closestAvailable;
+		const { closestAvailableStrDate } = closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
 		onClosestAvailableClick();
-		if (selectedDate !== closestAvailableJsDate)
-			setClosestAvailableDate({ id, date: closestAvailableJsDate });
+		if (selectedDate !== closestAvailableStrDate)
+			setClosestAvailableDate({ id, date: closestAvailableStrDate });
 	};
 
 	return (
@@ -352,9 +350,11 @@ const TourItemElements = ({
 							className='block'
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL_HEAVY}
 						>
-							{hasNextAvailableInventory
-								? `${strings.NEXT_AVAILABLE} ${closestAvailable?.closestAvailableDate}`
-								: `${strings.PREV_AVAILABLE} ${closestAvailable?.closestAvailableDate}`}{' '}
+							{`${
+								closestAvailable?.isFutureDate
+									? strings.NEXT_AVAILABLE
+									: strings.PREV_AVAILABLE
+							} ${closestAvailable?.closestAvailableDate}`}
 						</TextBlock>
 					</ClosestAvailableCTA>
 				</Conditional>

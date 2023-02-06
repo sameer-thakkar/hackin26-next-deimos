@@ -168,7 +168,7 @@ const TourWrapper = ({
 
 	const getClosestDatesAvailable = id => {
 		const { sortedInventoryDates, inventoryMap } = inventoryData;
-		let hasNextAvailableInventory = true;
+		let isFutureDate = true;
 		let nextAvailableDates = [],
 			prevAvailableDates = [];
 
@@ -185,13 +185,36 @@ const TourWrapper = ({
 			}
 		});
 
-		hasNextAvailableInventory = !!nextAvailableDates.length;
+		isFutureDate = !!nextAvailableDates.length;
+		const [nextAvailableDate] = nextAvailableDates;
+		const [prevAvailableDate] = prevAvailableDates;
+		let closestAvailableDate = isFutureDate
+			? nextAvailableDate
+			: prevAvailableDate;
+
+		if (nextAvailableDates.length && prevAvailableDates.length) {
+			const selectedDateInMs = new Date(selectedDate).getTime();
+			const nextAvailableDateInMs = new Date(nextAvailableDate).getTime();
+			const prevAvailableDateInMs = new Date(prevAvailableDate).getTime();
+			const selectedToPrevDelta = Math.abs(
+				selectedDateInMs - prevAvailableDateInMs,
+			);
+			const selectedToNextDelta = Math.abs(
+				selectedDateInMs - nextAvailableDateInMs,
+			);
+
+			if (selectedToPrevDelta > selectedToNextDelta) {
+				isFutureDate = true;
+				closestAvailableDate = nextAvailableDate;
+			} else {
+				isFutureDate = false;
+				closestAvailableDate = prevAvailableDate;
+			}
+		}
 
 		return {
-			closestDatesAvailable: hasNextAvailableInventory
-				? nextAvailableDates
-				: prevAvailableDates,
-			hasNextAvailableInventory,
+			closestAvailableDate,
+			isFutureDate,
 		};
 	};
 
@@ -201,28 +224,21 @@ const TourWrapper = ({
 	};
 
 	const getClosestAvailableInfo = id => {
-		const { closestDatesAvailable, hasNextAvailableInventory } =
-			getClosestDatesAvailable(Number(id));
-		if (closestDatesAvailable.length > 0) {
-			let closestAvailableDate =
-				closestDatesAvailable.length > 0
-					? closestDatesAvailable[0]
-					: null;
-			const closestAvailableJsDate = closestAvailableDate;
-			if (closestAvailableDate) {
-				closestAvailableDate = moment(
+		const { closestAvailableDate, isFutureDate } = getClosestDatesAvailable(
+			Number(id),
+		);
+		if (closestAvailableDate) {
+			return {
+				closestAvailableDate: moment(
 					localDateToJsDate(closestAvailableDate),
-				).format('Do MMM');
-				return {
+				).format('Do MMM'),
+				closestAvailableInventory: getClosestAvailableInventory(
 					closestAvailableDate,
-					closestAvailableInventory: getClosestAvailableInventory(
-						closestAvailableDate,
-						id,
-					),
-					closestAvailableJsDate,
-					hasNextAvailableInventory,
-				};
-			}
+					id,
+				),
+				closestAvailableStrDate: closestAvailableDate,
+				isFutureDate,
+			};
 		}
 		return null;
 	};
@@ -281,16 +297,7 @@ const TourWrapper = ({
 					return {
 						id: tourId,
 						variantId,
-						isAvailable: false,
-						isClosestAvailable: !!closestInfo,
-						closestAvailable: {
-							closestAvailableDate: closestInfo
-								? closestInfo.closestAvailableDate
-								: null,
-							closestAvailableJsDate: closestInfo
-								? closestInfo.closestAvailableJsDate
-								: null,
-						},
+						closestAvailable: closestInfo,
 						tour,
 						inventory: closestInfo
 							? closestInfo.closestAvailableInventory
@@ -298,15 +305,12 @@ const TourWrapper = ({
 						scheduleInventory: closestInfo
 							? closestInfo.closestAvailableInventory
 							: null,
-						hasNextAvailableInventory: closestInfo
-							? closestInfo.hasNextAvailableInventory
-							: null,
 					};
 				})
 				.sort(
 					(a, b) =>
-						Number(b.isClosestAvailable) -
-						Number(a.isClosestAvailable),
+						Number(!!b.closestAvailable) -
+						Number(!!a.closestAvailable),
 				);
 		} else {
 			return null;
@@ -361,7 +365,6 @@ const TourWrapper = ({
 				inventory,
 				hasOtherPrices,
 				scheduleInventory,
-				hasNextAvailableInventory,
 			}) => (
 				<TourItem
 					id={id}
@@ -381,7 +384,6 @@ const TourWrapper = ({
 					currency={currency}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
-					hasNextAvailableInventory={hasNextAvailableInventory}
 				/>
 			),
 		);
