@@ -1910,4 +1910,23 @@ export const NL = {
 			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
+	// ****************** Vox Audio Guide Help Page ************************
+	HOW_TO_ACCESS_AUDIO_GUIDE: 'Hoe krijg je toegang tot de audiogids?',
+	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
+		'We hebben het voor je op een rijtje gezet: stap voor stap',
+	STAP: 'Stap',
+	NUMERIC_ONE: '1',
+	DOWNLOAD_HEADOUT_APP: 'Download de Headout app op je mobiel',
+	NUMERIC_TWO: '2',
+	TAP_ON_ACCOUNT_ICON: 'Tik op het accountpictogram in de navigatiebalk',
+	NUMERIC_THREE: '3',
+	SING_IN_WITH_EMAIL:
+		'Meld je aan met het e-mailadres dat je hebt gebruikt voor je boeking',
+	NUMERIC_FOUR: '4',
+	FROM_THE_LIST_TAP_MY_BOOKING: "Klik in de lijst op 'Mijn boekingen' ",
+	NUMERIC_FIVE: '5',
+	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Zoek je ervaring en tik op 'afspelen audiogids'`,
+	HAPPY_HEADOUTING: 'Happy Headouting💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',
 };

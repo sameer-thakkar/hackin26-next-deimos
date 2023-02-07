@@ -1818,4 +1818,22 @@ export const IT = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Il nostro team di prenotazione se ne sta occupando. Riceverai un aggiornamento entro un'ora. Ecco un riepilogo delle modifiche richieste:`,
 		RESCHEDULE_SHEET_CTA: 'OK',
 	},
+	// ****************** Vox Audio Guide Help Page ************************
+	HOW_TO_ACCESS_AUDIO_GUIDE: `Come posso accedere all'audio-guida?`,
+	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
+		'Abbiamo raccolto qui sotto le instruzioni da seguire, passo dopo passo.',
+	STEP: 'Passo',
+	NUMERIC_ONE: '1',
+	DOWNLOAD_HEADOUT_APP: `Scarica l'applicazione Headout sul tuo dispositivo mobile`,
+	NUMERIC_TWO: '2',
+	TAP_ON_ACCOUNT_ICON: `Tocca l'icona dell'account nella barra di navigazione`,
+	NUMERIC_THREE: '3',
+	SING_IN_WITH_EMAIL: `Accedi con l'indirizzo e-mail che hai utilizzato per la tua prenotazione`,
+	NUMERIC_FOUR: '4',
+	FROM_THE_LIST_TAP_MY_BOOKING: `Dall'elenco, tocca l'opzione Le mie prenotazioni`,
+	NUMERIC_FIVE: '5',
+	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Trova la tua esperienza e tocca "Ascolta l'audio-guida" per avviare i commenti audio.`,
+	HAPPY_HEADOUTING: 'Goditi la tua esperienza Headout💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		"Ci auguriamo che l'attività sia di tuo gradimento e di rivederti presto in una delle nostre esperienze!",
 };

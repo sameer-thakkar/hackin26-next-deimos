@@ -625,13 +625,14 @@ class AppElements extends App {
 			location,
 		);
 
-		const hideDesktopFooter = doesCurrentRouteIncludeString(
-			'/payment/payment-proof',
+		const isAudioGuidePage = doesCurrentRouteIncludeString(
+			'/audio-guide',
 			location,
 		);
 
 		const showStickyHeaderFooter =
 			this.shouldShowStickyHeaderFooter(location);
+
 		const isPaymentProofPage = doesCurrentRouteIncludeString(
 			'/payment/payment-proof',
 			location,
@@ -644,6 +645,8 @@ class AppElements extends App {
 			'bilink-generator',
 			location,
 		);
+
+		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
@@ -831,6 +834,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	if (query?.amp) {
 		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
 	}
+
+	if (location.asPath.includes(`/audio-guide/deeplink`)) {
+		return redirectTo(res, `/audio-guide`, 301);
+	}
+
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({

@@ -484,6 +484,11 @@ class HeaderElements extends React.Component {
 		);
 	}
 
+	showHeaderLanguageOnly = () => {
+		const { location } = this.props;
+		return doesCurrentRouteIncludeString('/audio-guide', location);
+	};
+
 	getLanguageSelectorModal() {
 		const { citiesMap, currentCityCode } = this.props;
 
@@ -571,7 +576,12 @@ class HeaderElements extends React.Component {
 							<span className='elementText'>{languageText}</span>
 						</Conditional>
 					</HeaderElementSection>
-					<Conditional if={!isStudentDiscountPage}>
+					<Conditional
+						if={
+							!isStudentDiscountPage &&
+							!this.showHeaderLanguageOnly()
+						}
+					>
 						<HeaderElementSection
 							onClick={this.changeCurrencyOnClick}
 							$isTreatment={isTreatment}

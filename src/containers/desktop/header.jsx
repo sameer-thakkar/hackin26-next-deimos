@@ -779,8 +779,14 @@ class HeaderElements extends React.Component {
 			doesCurrentRouteIncludeString('/cities', location) ||
 			doesCurrentRouteIncludeString('bilink-generator', location) ||
 			doesCurrentRouteIncludeString('/confirmation', location) ||
-			doesCurrentRouteIncludeString('/alts-cancel', location)
+			doesCurrentRouteIncludeString('/alts-cancel', location) ||
+			doesCurrentRouteIncludeString('/audio-guide', location)
 		);
+	};
+
+	showHeaderLanguageOnly = () => {
+		const { location } = this.props;
+		return doesCurrentRouteIncludeString('/audio-guide', location);
 	};
 
 	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
@@ -836,7 +842,8 @@ class HeaderElements extends React.Component {
 			showSearch &&
 			(isTreatment || currentPage !== PAGE_TYPE.CITY) &&
 			((isTreatment && scrollPosition >= 360) ||
-				currentPage !== PAGE_TYPE.HOME);
+				currentPage !== PAGE_TYPE.HOME) &&
+			!doesCurrentRouteIncludeString('/audio-guide', location);
 
 		return (
 			<HeaderWrapperStyled
@@ -905,68 +912,74 @@ class HeaderElements extends React.Component {
 									</DropdownContainer>
 								</HeaderElementSection>
 							</Conditional>
-							<Conditional if={!isStudentDiscountPage}>
-								<HeaderElementSection
-									className={
-										showCurrencyDropdown ? 'selected' : ''
-									}
-									onClick={() =>
-										this.setShowCurrencyDropdown()
-									}
-								>
-									<span className='elementText no-margin'>
-										{currencyLocalSymbol}
-									</span>
-									<Conditional
-										if={
-											currencyLocalSymbol.trim() !==
-											currency.trim()
+							<Conditional if={!this.showHeaderLanguageOnly()}>
+								<Conditional if={!isStudentDiscountPage}>
+									<HeaderElementSection
+										className={
+											showCurrencyDropdown
+												? 'selected'
+												: ''
+										}
+										onClick={() =>
+											this.setShowCurrencyDropdown()
 										}
 									>
-										<span className='elementText'>
-											{currency}
+										<span className='elementText no-margin'>
+											{currencyLocalSymbol}
 										</span>
-									</Conditional>
-									<Conditional if={showCurrencyDropdown}>
-										<DropdownContainer
-											className={'scrollable'}
+										<Conditional
+											if={
+												currencyLocalSymbol.trim() !==
+												currency.trim()
+											}
 										>
-											<CurrencySelector
-												location={location}
-												query={query}
-												paramLang={paramLang}
-												currencyCode={currency}
-												onCloseModal={() =>
-													this.setShowCurrencyDropdown()
-												}
-											/>
-										</DropdownContainer>
-									</Conditional>
-								</HeaderElementSection>
-							</Conditional>
-							<Link
-								href={`${paramLang ? `/[lang]` : ''}/help`}
-								as={`${paramLang ? `/${paramLang}` : ''}/help`}
-								passHref
-							>
-								<a
-									onClick={() =>
-										trackEvent({
-											eventName:
-												'Help Navbar Button Clicked',
-										})
-									}
-								>
-									<HeaderElementSection>
-										<HelpIcon className='helpIcon' />
-										<span className='elementText'>
-											{strings.CMN_CONTACT.help}
-										</span>
+											<span className='elementText'>
+												{currency}
+											</span>
+										</Conditional>
+										<Conditional if={showCurrencyDropdown}>
+											<DropdownContainer
+												className={'scrollable'}
+											>
+												<CurrencySelector
+													location={location}
+													query={query}
+													paramLang={paramLang}
+													currencyCode={currency}
+													onCloseModal={() =>
+														this.setShowCurrencyDropdown()
+													}
+												/>
+											</DropdownContainer>
+										</Conditional>
 									</HeaderElementSection>
-								</a>
-							</Link>
-							<HeaderLoginBox showWishlist={true} />
-							<Loader fetchingStatus={fetchingStatus} />
+								</Conditional>
+								<Link
+									href={`${paramLang ? `/[lang]` : ''}/help`}
+									as={`${
+										paramLang ? `/${paramLang}` : ''
+									}/help`}
+									passHref
+								>
+									<a
+										onClick={() =>
+											trackEvent({
+												eventName:
+													'Help Navbar Button Clicked',
+											})
+										}
+									>
+										<HeaderElementSection>
+											<HelpIcon className='helpIcon' />
+											<span className='elementText'>
+												{strings.CMN_CONTACT.help}
+											</span>
+										</HeaderElementSection>
+									</a>
+								</Link>
+								<HeaderLoginBox showWishlist={true} />
+								<Loader fetchingStatus={fetchingStatus} />
+							</Conditional>
 						</div>
 					</div>
 					{showHeaderSecondRow && (

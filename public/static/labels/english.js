@@ -1882,4 +1882,24 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
+	// ****************** Vox Audio Guide Help Page ************************
+	HOW_TO_ACCESS_AUDIO_GUIDE: 'How to access the audio guide?',
+	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
+		'We’ve listed it down for you- step by step',
+	STEP: 'Step',
+	NUMERIC_ONE: '1',
+	DOWNLOAD_HEADOUT_APP: 'Download the Headout app on your mobile',
+	NUMERIC_TWO: '2',
+	TAP_ON_ACCOUNT_ICON: 'Tap on the account icon in the navigation bar',
+	NUMERIC_THREE: '3',
+	SING_IN_WITH_EMAIL:
+		'Sign in with the email address you used for your booking',
+	NUMERIC_FOUR: '4',
+	FROM_THE_LIST_TAP_MY_BOOKING: 'From the list tap on My bookings',
+	NUMERIC_FIVE: '5',
+	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
+		'Find your experience and tap on play audio guide',
+	HAPPY_HEADOUTING: 'Happy Headouting💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		"We hope you enjoy your experience with us. Can't wait to see you again!",
 };
