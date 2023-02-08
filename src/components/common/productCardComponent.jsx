@@ -206,7 +206,6 @@ export const ProductRatingContainer = styled.div`
 export const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
-
 	.product-rating {
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -228,7 +227,7 @@ export const Reviews = styled.span`
 `;
 
 export const PriceContainer = styled.div`
-	margin-top: 0.8em;
+	margin-top: ${props => (props.pinnedCardWithCTA ? '3.2em' : '0.8em')};
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;
