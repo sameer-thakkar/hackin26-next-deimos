@@ -11,6 +11,7 @@ import { Info } from 'Assets/commonSvgs';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
+import fonts from 'Static/typography/fonts';
 
 const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
@@ -45,6 +46,7 @@ const StyledBanner = styled.div<{
 
 			li {
 				margin-left: 0.4rem;
+				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			}
 		}
 
@@ -85,6 +87,7 @@ const StyledBanner = styled.div<{
 			ul {
 				li {
 					margin-left: 0.3rem;
+					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 				}
 			}
 
