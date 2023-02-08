@@ -290,6 +290,7 @@ const PRODUCT_VIDEOS = {
 	16500: 'wo0isanIoUA',
 	19151: '47cvRgRptww',
 	7381: 'XziVygzWsAU',
+	20712: 'S-MVLW9NiCQ',
 };
 
 export default PRODUCT_VIDEOS;
