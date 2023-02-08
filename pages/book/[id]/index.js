@@ -262,15 +262,15 @@ BookingFlow.getInitialProps = async ctx => {
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
-	const hsid = cookies[COOKIE.SANDBOX_ID];
-
-	const isPaxOnSelectPage = hsid
-		? getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				hsid,
-				true,
-		  ) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
-		: true; // hsid doesnt exist, no way to know on server if pax selection will be on Select Page or Checkout. (keeping user on select page is safer)
+	const isPaxOnSelectPage = false;
+	// const hsid = cookies[COOKIE.SANDBOX_ID];
+	// const isPaxOnSelectPage = hsid
+	// 	? getABTestingVariantBySandboxId(
+	// 			EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+	// 			hsid,
+	// 			true,
+	// 	  ) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN
+	// 	: true; // hsid doesnt exist, no way to know on server if pax selection will be on Select Page or Checkout. (keeping user on select page is safer)
 	let pricing, product, isBroadwayProduct;
 
 	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
