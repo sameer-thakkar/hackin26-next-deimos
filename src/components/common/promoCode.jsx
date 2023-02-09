@@ -53,6 +53,9 @@ const PromocodeContainer = styled.div`
 	}
 
 	button {
+		border: 1px solid ${colors.OKAY_GREEN} !important;
+		background-color: ${colors.WHITE} !important;
+
 		&:focus {
 			background-color: ${colors.WHITE} !important;
 		}
@@ -64,6 +67,10 @@ const PromocodeContainer = styled.div`
 				color: ${colors.WHITE} !important;
 			}
 		}
+
+		p {
+			color: ${colors.GREEN_3};
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -73,22 +80,6 @@ const PromocodeContainer = styled.div`
 			min-width: unset;
 			width: 100%;
 		}
-	}
-`;
-
-const PromoCodeButton = styled.button`
-	border: ${({ disabled }) =>
-		!disabled
-			? `1px solid ${colors.GREEN_3}`
-			: `1px solid ${colors.GREY['44']}`};
-	border-radius: 4px;
-	width: 100%;
-	padding: 1.6rem 2.4rem;
-	text-transform: capitalize;
-
-	p {
-		color: ${({ disabled }) =>
-			!disabled ? colors.GREEN_3 : colors.GREY['44']};
 	}
 `;
 
@@ -324,9 +315,13 @@ class PromoCode extends React.Component {
 						disabled={isApplied}
 					/>
 
-					<PromoCodeButton
-						disabled={!promoCode}
+					<Button
+						// bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
 						handleClick={this.onPromoCodeApply}
+						width='full'
+						id='apply-promo'
+						tailwind={`pl-3 pr-3 capitalize rounded-ds-sm`}
+						typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 					>
 						<Text
 							className='block'
@@ -334,7 +329,7 @@ class PromoCode extends React.Component {
 						>
 							{strings.CPPC_APPLY?.toLowerCase()}
 						</Text>
-					</PromoCodeButton>
+					</Button>
 					<Conditional if={breakupFetchingStatus}>
 						<LoaderWrapper>
 							<InlineLoader />
