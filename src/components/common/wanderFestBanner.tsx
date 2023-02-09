@@ -7,6 +7,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { COLORS } from '@headout/fresh-aer';
 import Link from 'next/link';
 import { strings } from 'Constants/strings';
+import PlatformUtils from 'Utils/platformUtils';
 
 const StyledContainer = styled.div`
 	position: relative;
@@ -73,6 +74,7 @@ const StyledContainer = styled.div`
 	}
 `;
 
+const isMobile = !PlatformUtils.isDesktop();
 const WanderFestBanner = ({ logo }) => {
 	return (
 		<StyledContainer>
@@ -80,9 +82,12 @@ const WanderFestBanner = ({ logo }) => {
 			<div>
 				<LH3>{strings.UAE_EXP_ON_SALE}</LH3>
 				<LP>{strings.UNBELIEVABLE_DISCOUNTS}</LP>
-				<Link href={'https://www.headout.com/wanderfest-uae/'}>
+				<a
+					target={isMobile ? '_self' : '_blank'}
+					href={'https://www.headout.com/wanderfest-uae/'} rel="noreferrer"
+				>
 					<button type='button'>{strings.SEIZE_THE_DEALS}</button>
-				</Link>
+				</a>
 			</div>
 		</StyledContainer>
 	);
