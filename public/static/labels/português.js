@@ -1915,6 +1915,11 @@ export const PT = {
 			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
 		RESCHEDULE_SHEET_CTA: 'Confirmar',
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} em {1}',
+		VIEW_ALL_CATEGORY: 'Ver todas as experiências',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Ver {0} em {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: `Como acessar o audioguia?`,
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: `Montamos um passo a passo com as etapas para você`,

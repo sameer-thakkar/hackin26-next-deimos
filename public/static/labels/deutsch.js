@@ -1918,6 +1918,11 @@ export const DE = {
 			'Unser Reservierungsteam bearbeitet Ihre Anfrage. Innerhalb von einer Stunde werden Sie ein Update erhalten. Hier sind Ihre gewünschten Änderungen:',
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} in {1}',
+		VIEW_ALL_CATEGORY: 'Alle {0} anzeigen',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Alle {0} in {1} anzeigen',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Wie ruft man den Audioguide ab?',
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:

@@ -1882,6 +1882,11 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} in {1}',
+		VIEW_ALL_CATEGORY: 'View all {0}',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'View all {0} in {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'How to access the audio guide?',
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:

@@ -1,7 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { ReactNode, useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 
 import ArrowButtonList from 'Components/common/arrowButtonList';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const BlurEffectStyle = css`
 	position: absolute;
@@ -69,24 +71,48 @@ const CarouselInnerWrapper = styled.div`
 	transition: left 280ms ease-in-out;
 `;
 
+interface Props {
+	className?: string;
+	innerWrapperClassName?: string;
+	children: ReactNode;
+	isSubCategoryCarousel?: boolean;
+	scrollAllInView?: boolean;
+	trackMovement?: boolean;
+}
+
 const DynamicWidthContentCarousel = ({
 	className,
 	innerWrapperClassName,
 	children,
 	isSubCategoryCarousel,
-}) => {
-	const target = useRef(null);
+	scrollAllInView,
+	trackMovement,
+}: Props) => {
+	const target = useRef<HTMLDivElement>(null);
 
 	const [hidePrevArrow, setHidePrevArrow] = React.useState(true);
 	const [hideNextArrow, setHideNextArrow] = React.useState(false);
 	const [childrenWidths, setChildrenWidths] = React.useState([]);
+	const [scrollBreaks, setScrollBreaks] = React.useState([]);
+	const [currentBreak, setCurrentBreak] = React.useState(0);
 
-	const getChildWidth = child => {
+	const getChildWidth = (child?: HTMLElement) => {
 		const offsetWidth = child?.offsetWidth;
 		const style = getComputedStyle(child);
 		const { marginLeft, marginRight } = style;
 
 		return offsetWidth + parseFloat(marginLeft) + parseFloat(marginRight);
+	};
+
+	const moveToNewBreak = (direction: 'prev' | 'next' = 'next') => {
+		const newBreak =
+			direction === 'next'
+				? Math.min(currentBreak + 1, scrollBreaks.length - 1)
+				: Math.max(currentBreak - 1, 0);
+
+		const { current: element } = target;
+		element.style.left = `${-scrollBreaks[newBreak]}px`;
+		setCurrentBreak(newBreak);
 	};
 
 	const onScrollChange = () => {
@@ -108,38 +134,83 @@ const DynamicWidthContentCarousel = ({
 
 	const onPrev = () => {
 		const { current: element } = target;
-		const elementLeft = element?.style?.left;
-		const currentLeft = elementLeft ? parseFloat(elementLeft) : 0;
-		let newLeft = 0;
+		if (scrollAllInView) {
+			moveToNewBreak('prev');
+		} else {
+			const elementLeft = element?.style?.left;
+			const currentLeft = elementLeft ? parseFloat(elementLeft) : 0;
+			let newLeft = 0;
 
-		for (let i = 0; i < childrenWidths?.length - 1; i++) {
-			const childWidth = childrenWidths[i];
-			newLeft -= childWidth;
+			for (let i = 0; i < childrenWidths?.length - 1; i++) {
+				const childWidth = childrenWidths[i];
+				newLeft -= childWidth;
 
-			if (Math.abs(currentLeft) <= Math.abs(newLeft)) {
-				element.style.left = `${newLeft + childWidth}px`;
-				break;
+				if (Math.abs(currentLeft) <= Math.abs(newLeft)) {
+					element.style.left = `${newLeft + childWidth}px`;
+					break;
+				}
 			}
+		}
+		if (trackMovement) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+				direction: 'Left',
+			});
 		}
 		onScrollChange();
 	};
 
 	const onNext = () => {
 		const { current: element } = target;
-		const elementLeft = element?.style?.left;
-		const currentLeft = elementLeft ? parseFloat(elementLeft) : 0;
-		let newLeft = 0;
+		if (scrollAllInView) {
+			moveToNewBreak();
+		} else {
+			const elementLeft = element?.style?.left;
+			const currentLeft = elementLeft ? parseFloat(elementLeft) : 0;
+			let newLeft = 0;
 
-		for (let i = 0; i < childrenWidths?.length - 1; i++) {
-			const childWidth = childrenWidths[i];
-			newLeft -= childWidth;
-
-			if (currentLeft > newLeft) {
-				element.style.left = `${newLeft}px`;
-				break;
+			for (let i = 0; i < childrenWidths?.length - 1; i++) {
+				const childWidth = childrenWidths[i];
+				newLeft -= childWidth;
+				if (currentLeft > newLeft) {
+					element.style.left = `${newLeft}px`;
+					break;
+				}
 			}
 		}
+		if (trackMovement) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+				direction: 'Right',
+			});
+		}
 		onScrollChange();
+	};
+
+	const setBreakPoints = () => {
+		const { current: element } = target;
+		const { width } = element.getBoundingClientRect();
+		const breaks = [0];
+		let currentBreak = 1,
+			breakAmount = 0,
+			combined = 0;
+		childrenWidths.forEach(w => {
+			combined += w;
+		});
+		for (let idx = 0; idx < childrenWidths.length; idx++) {
+			const itemWidth = childrenWidths[idx];
+			if (breakAmount < breaks[currentBreak - 1] + width - 100) {
+				breakAmount += itemWidth;
+			} else {
+				breakAmount -= childrenWidths[idx - 1] + 100;
+				breaks.push(breakAmount);
+				breakAmount = 0;
+				currentBreak++;
+			}
+		}
+		const lastBreak = combined - width + 100;
+		breaks.push(lastBreak);
+		setScrollBreaks(breaks);
 	};
 
 	const setChildrenWidthsOnMutation = () => {
@@ -150,12 +221,17 @@ const DynamicWidthContentCarousel = ({
 			element.style.left = '0px';
 
 			const widthsArray = Array.from(Array(childElementCount)).map(
-				(_, index) => getChildWidth(element.children[index]),
+				(_, index) =>
+					getChildWidth(element.children[index] as HTMLElement),
 			);
 			setChildrenWidths(widthsArray);
 			onScrollChange();
 		}
 	};
+
+	useEffect(() => {
+		setBreakPoints();
+	}, [childrenWidths]);
 
 	useEffect(() => {
 		setChildrenWidthsOnMutation();

@@ -104,6 +104,9 @@ export const ANALYTICS_PROPERTIES = {
 	SUGGESTION_STATE: 'Suggestion State',
 	USER_QUERY: 'User Query',
 	RESULT_TYPE: 'Result Type',
+	BROWSE_BY_THEMES: {
+		LABEL: 'Label',
+	},
 	PLACEMENT: 'Placement',
 };
 
@@ -158,6 +161,14 @@ export const ANALYTICS_EVENTS = {
 		LANGUAGE: 'Language',
 		MY_BOOKINGS: 'My Bookings',
 		WHATSAPP: 'Whatsapp',
+	},
+	CAROUSEL: {
+		CHEVRON_CLICKED: 'Chevron Clicked',
+	},
+	BROWSE_BY_THEMES: {
+		VIEWED: 'Browse By Themes Section Viewed',
+		THEME_TAB: 'Theme Tab Clicked',
+		THEME_SELECTED: 'Theme Selected',
 	},
 };
 export const HOME_PAGE = {

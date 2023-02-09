@@ -1818,6 +1818,11 @@ export const IT = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Il nostro team di prenotazione se ne sta occupando. Riceverai un aggiornamento entro un'ora. Ecco un riepilogo delle modifiche richieste:`,
 		RESCHEDULE_SHEET_CTA: 'OK',
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} a {1}',
+		VIEW_ALL_CATEGORY: 'Visualizza tutte le esperienze',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Guarda {0} a {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: `Come posso accedere all'audio-guida?`,
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:

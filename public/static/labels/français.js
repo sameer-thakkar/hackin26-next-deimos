@@ -1811,6 +1811,11 @@ export const FR = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Notre équipe de réservation est sur le coup. Vous devriez recevoir une mise à jour dans l'heure qui suit. Voici les changements que vous avez demandés.`,
 		RESCHEDULE_SHEET_CTA: `D'accord`,
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} à {1}',
+		VIEW_ALL_CATEGORY: 'Voir toutes les expériences',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Voir les {0} à {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: "Comment accéder à l'audioguide ?",
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:

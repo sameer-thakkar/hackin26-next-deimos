@@ -7,7 +7,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HorizontalTabs from 'Components/common/horizontalTabs';
-import Accordion from 'Components/common/slices/accordion';
 
 /* Utils */
 import { thingsToDoProps } from 'Utils/collectionsUtils';
@@ -19,7 +18,6 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { TrackScrollIntoView } from './trackInViewWrapper';
 
 /* Styled Components */
 export const ThingsToDoSectionWrapper = styled.div<{
@@ -45,8 +43,8 @@ export const ThingsToDoSectionWrapper = styled.div<{
 	@media (max-width: 768px) {
 		max-width: unset;
 		min-width: unset;
-		width: calc(100% - 4.8rem);
-		margin: 4.8rem 2.4rem;
+		width: 100%;
+		margin: 4.8rem 0;
 
 		.horizontalTabSection {
 			margin-top: 2.4em;
@@ -54,6 +52,7 @@ export const ThingsToDoSectionWrapper = styled.div<{
 
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			margin: 0 2.4rem;
 		}
 
 		${({ $isOnExperiencePage }) =>
@@ -99,15 +98,14 @@ export interface TThingsToDoSectionProps {
 	cityDisplayName: string;
 	categoryId: Number;
 	categoriesAndSubCategoriesInfo: Array<TEntityTypes>;
-	isGlobalHomePage?: boolean;
 	isOnExperiencePage?: boolean;
 	onScrollIntoView: () => void;
 }
 
 const ThingsToDoSection = ({
+	cityDisplayName,
 	categoriesAndSubCategoriesInfo,
 	categoryId,
-	isGlobalHomePage = false,
 	isOnExperiencePage = false,
 	onScrollIntoView,
 }: TThingsToDoSectionProps) => {
@@ -124,32 +122,18 @@ const ThingsToDoSection = ({
 
 	return (
 		<ThingsToDoSectionWrapper $isOnExperiencePage={isOnExperiencePage}>
-			{isMobile && isGlobalHomePage ? (
-				<TrackScrollIntoView callback={onScrollIntoView}>
-					<Accordion
-						heading={strings.THINGS_TO_DO.CITY}
-						content={
-							<HorizontalTabs
-								className={'horizontalTabSection'}
-								categories={entitiesInfo}
-							/>
-						}
-					/>
-				</TrackScrollIntoView>
-			) : (
-				<>
-					<FeedSectionHeader
-						title={strings.THINGS_TO_DO.CITY}
-						headingType={'h2'}
-						newDesignSystem
-						onScrollIntoView={onScrollIntoView}
-					/>
-					<HorizontalTabs
-						className={'horizontalTabSection'}
-						categories={entitiesInfo}
-					/>
-				</>
-			)}
+			<FeedSectionHeader
+				title={strings.THINGS_TO_DO.CITY}
+				headingType={'h2'}
+				newDesignSystem
+				onScrollIntoView={onScrollIntoView}
+			/>
+			<HorizontalTabs
+				className={'horizontalTabSection'}
+				categories={entitiesInfo}
+				city={cityDisplayName}
+				isMobile={isMobile}
+			/>
 		</ThingsToDoSectionWrapper>
 	);
 };

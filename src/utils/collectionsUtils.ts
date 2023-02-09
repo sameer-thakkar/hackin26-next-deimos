@@ -172,6 +172,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 			as: getAllAttractionsAsPath({ lang, cityCode }),
 		});
 	}
+
 	if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		categoriesAndSubCategoriesInfo.push({
 			name: strings.CATEGORY_PAGE.ALL,
@@ -181,6 +182,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 			as: getTourListPageAsPath({ lang, cityCode }),
 		});
 	}
+
 	categoriesByCityCode &&
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
@@ -196,6 +198,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 				cityId,
 			});
 			categoriesAndSubCategoriesInfo.push({
+				actualName: name,
 				name: displayName || name,
 				id,
 				isCategory: true,
@@ -232,6 +235,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 					cityId,
 				});
 				categoriesAndSubCategoriesInfo.push({
+					actualName: name,
 					name: displayName || name,
 					id: subCategory,
 					isCategory: false,

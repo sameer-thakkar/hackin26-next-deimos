@@ -1910,6 +1910,11 @@ export const NL = {
 			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} in {1}',
+		VIEW_ALL_CATEGORY: 'Laat alle {0} zien',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Bekijk alle {0} in {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Hoe krijg je toegang tot de audiogids?',
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:

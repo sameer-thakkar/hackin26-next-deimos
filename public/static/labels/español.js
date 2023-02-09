@@ -1955,6 +1955,11 @@ export const ES = {
 			'Nuestro equipo de reservas está en ello. Espera una actualización en la próxima hora. Estos son los cambios solicitados:',
 		RESCHEDULE_SHEET_CTA: 'Vale',
 	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} en {1}',
+		VIEW_ALL_CATEGORY: 'Ver todas las experiencias',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Ver {0} en {1}',
+	},
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: '¿Cómo acceder a la audioguía?',
 	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: 'Te lo explicamos paso a paso',
