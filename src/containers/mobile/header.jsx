@@ -550,7 +550,9 @@ class HeaderElements extends React.Component {
 					<Logo clickUrl='/' />
 				</div>
 				<div className='right'>
-					<Conditional if={isTreatment}>
+					<Conditional
+						if={isTreatment && !this.showHeaderLanguageOnly}
+					>
 						<Link href={getSearchPageUrl(lang)}>
 							<HeaderElementSection
 								as={'a'}
@@ -567,7 +569,11 @@ class HeaderElements extends React.Component {
 						$isTreatment={isTreatment}
 					>
 						<Conditional
-							if={!isErrorPage && !isStudentDiscountPage}
+							if={
+								!isErrorPage &&
+								(!isStudentDiscountPage ||
+									this.showHeaderLanguageOnly)
+							}
 						>
 							<GlobeIcon
 								isMobile={true}
@@ -601,7 +607,7 @@ class HeaderElements extends React.Component {
 					</Conditional>
 				</div>
 				{!isErrorPage &&
-					!isStudentDiscountPage &&
+					(!isStudentDiscountPage || this.showHeaderLanguageOnly()) &&
 					this.getLanguageSelectorModal()}
 				{!isStudentDiscountPage && this.getCurrencySelectorModal()}
 			</MobileHeader>
