@@ -196,7 +196,8 @@ const PinnedCardComponent = (props: Props) => {
 	const [isPinnedCardWithCTA, setPinnedCardType] = useState(false);
 	const [isExperimentTracked, setExperimentTracked] = useState(false);
 	useEffect(() => {
-		if (hsid && !isExperimentTracked) {
+		if (hsid === '' || isExperimentTracked) return;
+		if (!isExperimentTracked) {
 			setExperimentTracked(true);
 			setPinnedCardType(
 				getABTestingVariantBySandboxId(
