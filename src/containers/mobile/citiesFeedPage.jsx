@@ -86,6 +86,8 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import WanderFestBanner from 'Components/common/wanderFestBanner';
+import { WFMwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const CityPageWrapper = styled.div`
@@ -165,6 +167,12 @@ const SpaceBlock = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
+`;
+
+const StyledWFBannerContainer = styled.div`
+	width: 100%;
+	margin: 0 auto;
+	padding: 1rem 2.4rem 1rem;
 `;
 
 const sendAnalyticsEvents = (
@@ -286,6 +294,9 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
+				<StyledWFBannerContainer>
+					<WanderFestBanner logo={<WFMwebLogo />} />
+				</StyledWFBannerContainer>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}

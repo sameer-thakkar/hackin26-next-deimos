@@ -83,6 +83,8 @@ import {
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { VARIANTS } from 'Constants/experiments';
+import WanderFestBanner from 'Components/common/wanderFestBanner';
+import { WFDwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -99,6 +101,12 @@ const SectionContainer = styled.div`
 	width: 100%;
 	max-width: 120rem;
 	margin: 0 auto;
+`;
+
+const StyledWFBannerContainer = styled.div`
+	width: 100%;
+	margin: 1.4rem auto 0;
+	max-width: 120rem;
 `;
 
 const sendAnalyticsEvents = availableRecommendedProductIds => {
@@ -249,6 +257,9 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<div>
+					<StyledWFBannerContainer>
+						<WanderFestBanner logo={<WFDwebLogo />} />
+					</StyledWFBannerContainer>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>

@@ -1934,4 +1934,9 @@ export const NL = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'De beste ervaringen in de VAE in de SALE',
+	UNBELIEVABLE_DISCOUNTS: `Ongelooflijke kortingen en niet te missen aanbiedingen voor de beste attracties, activiteiten en ervaringen in de VAE.`,
+	SEIZE_THE_DEALS: 'Profiteer van de aanbiedingen',
 };

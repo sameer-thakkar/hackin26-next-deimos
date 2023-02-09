@@ -1841,4 +1841,9 @@ export const IT = {
 	HAPPY_HEADOUTING: 'Goditi la tua esperienza Headout💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"Ci auguriamo che l'attività sia di tuo gradimento e di rivederti presto in una delle nostre esperienze!",
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'Le migliori offerte negli Emirati Arabi Uniti in OFFERTA',
+	UNBELIEVABLE_DISCOUNTS: `Sconti incredibili e offerte da non perdere sulle migliori attrazioni, attività ed esperienze negli Emirati Arabi Uniti.`,
+	SEIZE_THE_DEALS: 'Approfitta delle offerte',
 };

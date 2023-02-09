@@ -1979,4 +1979,9 @@ export const ES = {
 	HAPPY_HEADOUTING: '¡Disfruta de tu experiencia con Headout!💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Gracias por elegirnos. ¡Esperamos que lo pases muy bien y verte pronto!',
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'Las mejores experiencias de los EAU en OFERTA',
+	UNBELIEVABLE_DISCOUNTS: `Descuentos y ofertas increíbles en las mejores atracciones, actividades y experiencias de los EAU`,
+	SEIZE_THE_DEALS: 'Aprovecha las ofertas',
 };

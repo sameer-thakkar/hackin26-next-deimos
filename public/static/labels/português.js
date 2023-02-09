@@ -1936,4 +1936,9 @@ export const PT = {
 	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Encontre a experiência desejada e clique em audioguia.`,
 	HAPPY_HEADOUTING: `Tenha uma ótima visita com a Headout!💜`,
 	WE_HOPE_YOU_ENJOY_EXPERIENCE: `Esperamos que você aproveite a experiência. Não vemos a hora de te ter aqui de novo!`,
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'As melhores experiências dos EAU com DESCONTO',
+	UNBELIEVABLE_DISCOUNTS: `Descontos inacreditáveis e ofertas imperdíveis nas melhores atrações, atividades e experiências dos Emirados Árabes Unidos`,
+	SEIZE_THE_DEALS: 'Aproveitar as ofertas',
 };

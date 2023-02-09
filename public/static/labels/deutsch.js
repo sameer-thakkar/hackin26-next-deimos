@@ -1944,4 +1944,9 @@ export const DE = {
 	HAPPY_HEADOUTING: 'Viel Freude bei Ihrem Headout Erlebnis💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Wir hoffen, Ihnen gefällt Ihr Erlebnis mit uns. Wir freuen uns,  Sie bald wiederzusehen!',
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'Die besten Erlebnisse der VAE im SALE',
+	UNBELIEVABLE_DISCOUNTS: `Unfassbare Rabatte und Angebote für Top-Attraktionen, Aktivitäten und Erlebnisse in den VAE`,
+	SEIZE_THE_DEALS: 'Deals sichern',
 };

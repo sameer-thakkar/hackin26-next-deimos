@@ -1835,4 +1835,9 @@ export const FR = {
 	HAPPY_HEADOUTING: 'Profitez bien de votre expérience Headout.💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Nous espérons que vous apprécierez votre expérience avec nous. Nous sommes impatients de vous revoir !',
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'Les meilleures expériences des E.A.U. à PRIX RÉDUIT',
+	UNBELIEVABLE_DISCOUNTS: `Des réductions incroyables et des offres à ne pas manquer sur les meilleures attractions, activités et expériences des Émirats arabes unis.`,
+	SEIZE_THE_DEALS: 'Profitez des offres',
 };

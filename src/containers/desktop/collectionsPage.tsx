@@ -64,6 +64,8 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import WanderFestBanner from 'Components/common/wanderFestBanner';
+import { WFDwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -212,6 +214,12 @@ const StyledDivider = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
+const StyledWFBannerContainer = styled.div`
+	width: 100%;
+	margin: 4rem auto 1rem;
+	max-width: 120rem;
+`;
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -345,6 +353,9 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
+				<StyledWFBannerContainer>
+					<WanderFestBanner logo={<WFDwebLogo />} />
+				</StyledWFBannerContainer>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>
 						<FeedSectionHeader

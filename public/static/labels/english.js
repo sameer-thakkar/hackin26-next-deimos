@@ -1907,4 +1907,10 @@ export const EN = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"We hope you enjoy your experience with us. Can't wait to see you again!",
+
+	// wanderFest banner copy
+	UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
+	UNBELIEVABLE_DISCOUNTS: `Unbelievable discounts and unmissable offers on the UAE’S
+	best attractions, activities and experiences`,
+	SEIZE_THE_DEALS: 'Seize the deals',
 };
