@@ -93,8 +93,8 @@ ErrorPage.getInitialProps = async ({
 				`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
 					Object.keys(query).length !== 0 ? JSON.stringify(query) : ''
 				}`,
-				err?.message || '',
-				err?.stack || '',
+				err?.message ?? '',
+				err?.stack ?? '',
 			);
 		}
 	}
