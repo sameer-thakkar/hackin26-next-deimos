@@ -28,7 +28,7 @@ import L1Booster from 'Components/common/l1Booster';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { PRODUCT_CARD_TYPE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 
 /* Assets */
@@ -196,16 +196,14 @@ const PinnedCardComponent = (props: Props) => {
 	const [isPinnedCardWithCTA, setPinnedCardType] = useState(false);
 	const [isExperimentTracked, setExperimentTracked] = useState(false);
 	useEffect(() => {
-		if (hsid === '' || isExperimentTracked) return;
-		if (!isExperimentTracked) {
-			setExperimentTracked(true);
-			setPinnedCardType(
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PINNED_CARD,
-					hsid,
-				) === VARIANTS.PINNED_CARD_WITH_CTA,
-			);
-		}
+		if (!hsid || hsid === HSID_DEFAULT_VALUE || isExperimentTracked) return;
+		setPinnedCardType(
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.PINNED_CARD,
+				hsid,
+			) === VARIANTS.PINNED_CARD_WITH_CTA,
+		);
+		setExperimentTracked(true);
 	}, [hsid]);
 
 	const handleClick = e => {
