@@ -195,12 +195,13 @@ const PinnedCardComponent = (props: Props) => {
 	const ctaRef = useRef();
 	const [isPinnedCardWithCTA, setPinnedCardType] = useState(false);
 	useEffect(() => {
-		setPinnedCardType(
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PINNED_CARD,
-				hsid,
-			) === VARIANTS.PINNED_CARD_WITH_CTA,
-		);
+		if (hsid)
+			setPinnedCardType(
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PINNED_CARD,
+					hsid,
+				) === VARIANTS.PINNED_CARD_WITH_CTA,
+			);
 	}, [hsid]);
 
 	const handleClick = e => {
