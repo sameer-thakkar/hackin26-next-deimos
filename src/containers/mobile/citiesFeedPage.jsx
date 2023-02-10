@@ -276,6 +276,9 @@ const CitiesPageElements = ({
 		});
 	};
 
+	const showWanderFestBanner =
+		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
+
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -294,9 +297,11 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
-				<StyledWFBannerContainer>
-					<WanderFestBanner logo={<WFMwebLogo />} />
-				</StyledWFBannerContainer>
+				<Conditional if={showWanderFestBanner}>
+					<StyledWFBannerContainer>
+						<WanderFestBanner logo={<WFMwebLogo />} />
+					</StyledWFBannerContainer>
+				</Conditional>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}

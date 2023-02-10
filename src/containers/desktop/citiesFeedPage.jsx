@@ -231,6 +231,8 @@ const CitiesPageElements = ({
 	};
 	const isControl =
 		searchAdoptionExperimentVariant === VARIANTS.SEARCH_ADOPTION_CONTROL;
+	const showWanderFestBanner =
+		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
 
 	return (
 		<div className='feed-wrapper'>
@@ -257,9 +259,11 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<div>
-					<StyledWFBannerContainer>
-						<WanderFestBanner logo={<WFDwebLogo />} />
-					</StyledWFBannerContainer>
+					<Conditional if={showWanderFestBanner}>
+						<StyledWFBannerContainer>
+							<WanderFestBanner logo={<WFDwebLogo />} />
+						</StyledWFBannerContainer>
+					</Conditional>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>

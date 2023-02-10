@@ -83,8 +83,9 @@ const WanderFestBanner = ({ logo }) => {
 				<LH3>{strings.UAE_EXP_ON_SALE}</LH3>
 				<LP>{strings.UNBELIEVABLE_DISCOUNTS}</LP>
 				<a
-					target={isMobile ? '_self' : '_blank'}
-					href={'https://www.headout.com/wanderfest-uae/'} rel="noreferrer"
+					target={'_blank'}
+					href={'https://www.headout.com/wanderfest-uae/'}
+					rel='noreferrer'
 				>
 					<button type='button'>{strings.SEIZE_THE_DEALS}</button>
 				</a>

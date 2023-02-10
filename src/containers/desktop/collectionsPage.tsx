@@ -56,7 +56,6 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
 	LTD_COLLECTION_ID,
-	PAGE_TYPE,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -299,6 +298,8 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
+	const showWanderFestBanner =
+		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
 
 	const getCollectionRating = () => (
 		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
@@ -353,9 +354,11 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
-				<StyledWFBannerContainer>
-					<WanderFestBanner logo={<WFDwebLogo />} />
-				</StyledWFBannerContainer>
+				<Conditional if={showWanderFestBanner}>
+					<StyledWFBannerContainer>
+						<WanderFestBanner logo={<WFDwebLogo />} />
+					</StyledWFBannerContainer>
+				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>
 						<FeedSectionHeader

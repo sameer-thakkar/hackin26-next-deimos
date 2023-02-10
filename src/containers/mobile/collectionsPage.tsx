@@ -293,6 +293,9 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
+	const showWanderFestBanner =
+		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
+
 	useEffect(() => {
 		onFetchBlogPosts({ id });
 	}, [id, onFetchBlogPosts]);
@@ -330,9 +333,11 @@ const CollectionsPage = ({
 					</ReadMoreBox>
 				</Conditional>
 			</HeadingSection>
-			<StyledWFBannerContainer>
-				<WanderFestBanner logo={<WFMwebLogo />} />
-			</StyledWFBannerContainer>
+			<Conditional if={showWanderFestBanner}>
+				<StyledWFBannerContainer>
+					<WanderFestBanner logo={<WFMwebLogo />} />
+				</StyledWFBannerContainer>
+			</Conditional>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
 					<FeedSectionHeader
