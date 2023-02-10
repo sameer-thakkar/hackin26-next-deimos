@@ -1,7 +1,7 @@
 import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, VALIDITY_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import moment from 'moment';
 import Router from 'next/router';
@@ -16,11 +16,14 @@ import {
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getBooking,
 	getPricing,
 	isDigitalExperienceCity,
 	getDomainConfig,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
 } from 'Utils/stateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { notify } from 'Components/common/notify';
@@ -102,6 +105,9 @@ const BottomBarElements = ({
 	deactivateNextButton,
 	domainConfig,
 	drawerType,
+	isOpenDated,
+	checkoutMetadata,
+	experienceTimeZone,
 }) => {
 	const onClick = () => {
 		if (error) {
@@ -129,6 +135,13 @@ const BottomBarElements = ({
 	 * */
 	const getSubtitleText = () => {
 		const { selectedDate, selectedTime, selectedTourId } = booking;
+		if (isOpenDated) {
+			return getOpenDatedValidity({
+				checkoutMetadata,
+				experienceTimeZone,
+				selectedTourId,
+			});
+		}
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
 		}
@@ -216,6 +229,8 @@ const mapStateToProps = (state, ownProps) => ({
 	pricing: getPricing(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),
 	domainConfig: getDomainConfig(state),
+	experienceTimeZone: getCurrentCityTimeZone(state),
+	checkoutMetadata: getCheckoutMetadataById({ state, id: ownProps.id }),
 });
 
 const BottomBar = connect(mapStateToProps)(BottomBarElements);

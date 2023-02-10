@@ -133,7 +133,7 @@ export const EN = {
 	PPD_VALIDITY: 'Extended validity',
 	PPD_GROUP_SIZE: 'Group size {0}',
 	GET_CASHBACK: 'Get {0} cashback',
-
+	EXTENDED_VALIDITY: 'Extended Validity',
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
 	PP_HEADING_INCLUSIONS: 'Inclusions',

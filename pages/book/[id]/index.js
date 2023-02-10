@@ -91,10 +91,12 @@ import {
 	hasValidVariant,
 	isComboVariant,
 	isComboVariantFromProduct,
+	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
+import { nextDateFormatted } from 'Utils/dateUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { read, write } from 'Utils/localStorageUtils';
@@ -237,6 +239,8 @@ BookingFlow.getInitialProps = async ctx => {
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const isServer = !!req;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const deviceType = PlatformUtils.cdnDetectDevice(req);
+
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
@@ -247,6 +251,7 @@ BookingFlow.getInitialProps = async ctx => {
 	}
 
 	let isDigitalExperienceCity;
+	let isOpenDated;
 	/*
 	 *
 	 * Data required by all the components in booking flow
@@ -287,6 +292,8 @@ BookingFlow.getInitialProps = async ctx => {
 				}),
 			);
 			isBroadwayProduct = isReservationFlow(product);
+
+			isOpenDated = isTourGroupOpenDated(product);
 		});
 
 		/**
@@ -345,7 +352,8 @@ BookingFlow.getInitialProps = async ctx => {
 							) && {
 								variantId: variantFromUrl,
 							}),
-						...(dateFromUrl
+						// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
+						...(dateFromUrl && !isOpenDated
 							? { ...dateRange, selectedDate: dateFromUrl }
 							: null),
 						lang: lang,
@@ -443,6 +451,37 @@ BookingFlow.getInitialProps = async ctx => {
 		onVariantChange({ id, variantId });
 	}
 	const isCombo = isComboVariant(pricing, variantId);
+
+	if (isOpenDated) {
+		const {
+			city: { timeZone: experienceCityTimezone },
+		} = product;
+		const { variantIds, tourIds, availabilities } = pricing;
+		let nextDateInExperienceCity = nextDateFormatted(new Date());
+		let firstTime = availabilities.find(
+			inventory => inventory.startDate === nextDateInExperienceCity,
+		)?.startTime;
+
+		if (!firstTime) {
+			// In case inventory is not available on the next date, use the first date/time that has inventory
+			const nextAvailability = availabilities[0];
+			nextDateInExperienceCity = nextAvailability.startDate;
+			firstTime = nextAvailability.startTime;
+		}
+		// Preselect tour and variant for single variant experiences since there will be no select page
+		const selectedTourId = tourIds.length === 1 ? tourIds[0] : null;
+		const selectedVariantId =
+			variantIds.length === 1 ? variantIds[0] : null;
+
+		onDateChange({ id, date: nextDateInExperienceCity });
+		onSetBookingSlot({
+			id,
+			tourId: selectedTourId,
+			pricing,
+			time: firstTime,
+		});
+		onVariantChange({ id, variantId: selectedVariantId });
+	}
 
 	if (isMultiVariant && !hasValidVariant(pricing, variantId)) {
 		const { id } = product;
@@ -675,6 +714,7 @@ BookingFlow.getInitialProps = async ctx => {
 									tourId: tourIdFromUrl,
 								},
 								product,
+								deviceType,
 							);
 						return {
 							helmetFunctions,
@@ -697,6 +737,7 @@ BookingFlow.getInitialProps = async ctx => {
 							pax: getSanitizedPaxQuery(people),
 						},
 						product,
+						deviceType,
 					);
 					return {
 						helmetFunctions,
@@ -718,6 +759,7 @@ BookingFlow.getInitialProps = async ctx => {
 						time,
 					},
 					product,
+					deviceType,
 				);
 				return {
 					helmetFunctions,
@@ -738,6 +780,7 @@ BookingFlow.getInitialProps = async ctx => {
 					date: dateFromUrl,
 				},
 				product,
+				deviceType,
 			);
 			return {
 				helmetFunctions,
@@ -757,6 +800,7 @@ BookingFlow.getInitialProps = async ctx => {
 				lang: lang,
 			},
 			product,
+			deviceType,
 		);
 		return {
 			helmetFunctions,
@@ -834,6 +878,7 @@ BookingFlow.getInitialProps = async ctx => {
 									pax: getSanitizedPaxQuery(people),
 								},
 								product,
+								deviceType,
 							);
 						return {
 							helmetFunctions,
@@ -858,6 +903,7 @@ BookingFlow.getInitialProps = async ctx => {
 							time,
 						},
 						product,
+						deviceType,
 					);
 					return {
 						helmetFunctions,
@@ -881,6 +927,7 @@ BookingFlow.getInitialProps = async ctx => {
 						tourId: tourIdFromUrl,
 					},
 					product,
+					deviceType,
 				);
 				return {
 					helmetFunctions,
@@ -903,6 +950,7 @@ BookingFlow.getInitialProps = async ctx => {
 					date: dateFromUrl,
 				},
 				product,
+				deviceType,
 			);
 			return {
 				helmetFunctions,
@@ -923,6 +971,7 @@ BookingFlow.getInitialProps = async ctx => {
 				variantId,
 			},
 			product,
+			deviceType,
 		);
 		return {
 			helmetFunctions,
@@ -990,6 +1039,7 @@ BookingFlow.getInitialProps = async ctx => {
 									pax: getSanitizedPaxQuery(people),
 								},
 								product,
+								deviceType,
 							);
 						return {
 							helmetFunctions,
@@ -1015,6 +1065,7 @@ BookingFlow.getInitialProps = async ctx => {
 							isPaxOnSelectPage,
 						},
 						product,
+						deviceType,
 					);
 					return {
 						helmetFunctions,
@@ -1039,6 +1090,7 @@ BookingFlow.getInitialProps = async ctx => {
 						isPaxOnSelectPage,
 					},
 					product,
+					deviceType,
 				);
 				return {
 					helmetFunctions,
@@ -1062,6 +1114,7 @@ BookingFlow.getInitialProps = async ctx => {
 					isPaxOnSelectPage,
 				},
 				product,
+				deviceType,
 			);
 			return {
 				helmetFunctions,
@@ -1083,6 +1136,7 @@ BookingFlow.getInitialProps = async ctx => {
 				isPaxOnSelectPage,
 			},
 			product,
+			deviceType,
 		);
 		return {
 			helmetFunctions,
@@ -1105,6 +1159,7 @@ BookingFlow.getInitialProps = async ctx => {
 				lang,
 			},
 			product,
+			deviceType,
 		);
 	}
 	return {

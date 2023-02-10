@@ -606,6 +606,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 			onPromoCodeInputChange,
 			domainConfig,
+			children,
 		} = this.props;
 		const { id } = product;
 		const { selectedVariantId } = booking;
@@ -641,6 +642,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
 				}`}
 			>
+				{children}
 				<div className='checkout-page-container'>
 					<Conditional
 						if={

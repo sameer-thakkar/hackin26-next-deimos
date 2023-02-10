@@ -80,7 +80,7 @@ const SeatmapSelectScreen = ({
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		triggerSelectPageEvents({
-			flowType: getAnalyticsFlowType(pricing),
+			flowType: getAnalyticsFlowType(pricing, product),
 			price: finalPrice,
 			currencyCode,
 			hasCurrencyParam: router.query?.currencyCode,

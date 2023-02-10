@@ -23,7 +23,11 @@ import {
 	getAddressAsString,
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
-import { isComboVariant, isSeatmap } from 'Utils/bookingFlowUtils';
+import {
+	isComboVariant,
+	isSeatmap,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import {
 	getPeopleDescription,
 	getSlotDescription as getSlotDescriptionfromSeatmapUtils,
@@ -557,7 +561,7 @@ const VoucherConfirmation = ({
 	const { ticketValidity: ticketValidityMap } =
 		itineraryDetails ?? bookingResponse;
 	const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
-
+	const isOpenDated = isTourGroupOpenDated(product);
 	return (
 		<VoucherOuterWrapper isCombo={isCombo}>
 			<div className='voucher-wrapper'>
@@ -618,7 +622,8 @@ const VoucherConfirmation = ({
 							if={
 								slotDesc &&
 								!instantCheckout &&
-								!instantCheckoutParam
+								!instantCheckoutParam &&
+								!isOpenDated
 							}
 						>
 							<div className='ticket-info'>

@@ -328,12 +328,10 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	sendBookButtonClickedEvent = ({ isValid }) => {
-		const {
-			pricing,
-			product: { id },
-		} = this.props;
+		const { pricing, product } = this.props;
+		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 		trackEvent({
 			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
@@ -603,7 +601,7 @@ export class ProductMainCheckout extends React.Component {
 			'Tour Group ID': id,
 			'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
 			'Lead Time Days': computeDaysTillExperience(selectedDate, timeZone),
-			'Flow Type': getAnalyticsFlowType(pricing),
+			'Flow Type': getAnalyticsFlowType(pricing, product),
 			'Cart Value': cartValue,
 			'Experience Date Time': experienceDateTimeToUTC({
 				dateStr: selectedDate,

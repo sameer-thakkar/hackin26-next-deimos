@@ -54,6 +54,7 @@ import {
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
 	isBookingFlowPage,
+	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -100,6 +101,7 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ALGOLIA_SEARCH_INDEXES,
+	ANALYTICS_FLOW_TYPE,
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
@@ -138,6 +140,7 @@ import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { isMultiVariantProduct } from 'Utils/productUtils';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -408,10 +411,19 @@ class AppElements extends App {
 			case PAGE_TYPE.SELECT:
 			case PAGE_TYPE.BOOKING:
 				const product = getProduct(state, id);
+				const isOpenDated = isTourGroupOpenDated(product);
+				const isMultiVariant = isMultiVariantProduct(product);
 				const minInventory = getCalendarInventories(state, id);
-				const flowType = minInventory
-					? getAnalyticsFlowTypeFromCalendarInv(minInventory)
-					: null;
+				let flowType;
+				if (isOpenDated) {
+					flowType = isMultiVariant
+						? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+						: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+				} else {
+					flowType = minInventory
+						? getAnalyticsFlowTypeFromCalendarInv(minInventory)
+						: null;
+				}
 				const {
 					name,
 					primaryCollection,

@@ -160,6 +160,7 @@ class selectPaxScreen extends React.PureComponent {
 			booking: { instantCheckout },
 			pricing,
 			mbName,
+			isOpenDated,
 		} = this.props;
 		if (instantCheckout) {
 			Router.back();
@@ -172,7 +173,10 @@ class selectPaxScreen extends React.PureComponent {
 			[ANALYTICS_PROPERTIES.MB_NAME]:
 				mbName === 'Headout' ? null : mbName,
 		});
-		const stage = BOOKING_FLOW_STAGE.SELECT;
+
+		const stage = isOpenDated
+			? BOOKING_FLOW_STAGE.CHECKOUT
+			: BOOKING_FLOW_STAGE.SELECT;
 		bookingFlowReplace({
 			id,
 			lang,
@@ -226,6 +230,7 @@ class selectPaxScreen extends React.PureComponent {
 			location,
 			discountedFutureModalStatus,
 			checkoutMetadata,
+			isOpenDated,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { name: headerTitle } = product;
@@ -274,6 +279,7 @@ class selectPaxScreen extends React.PureComponent {
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
 					headerPaddingBottom={hasPaxSelectionInfo ? 1.6 : 2.4}
+					showCloseButton={!isOpenDated}
 				>
 					<Conditional if={instantCheckout}>
 						<>
@@ -319,6 +325,7 @@ class selectPaxScreen extends React.PureComponent {
 					deactivateNextButton={
 						getCustomerCount({ selectionMap, groupSize }) < 1
 					}
+					isOpenDated={isOpenDated}
 				/>
 			</PaxSelectionWrapper>
 		);

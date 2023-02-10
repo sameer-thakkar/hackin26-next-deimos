@@ -16,6 +16,7 @@ import {
 	getProductPageTitle,
 	getSiteMapMetaData,
 	getURLSlugForEntity,
+	isMultiVariantProduct,
 	isNoIndex as isNoIndexfromProductUtils,
 } from 'Utils/productUtils';
 import {
@@ -55,6 +56,7 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
 import {
+	ANALYTICS_FLOW_TYPE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	TOUR_TYPE,
@@ -66,6 +68,7 @@ import PRODUCT_VIDEOS from 'Constants/productVideos';
 import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const ProductPageDesktop = dynamic(
 	() => import('Containers/desktop/productPage'),
@@ -92,9 +95,17 @@ class ProductPageElements extends ProductPageBase {
 				value: id && !!PRODUCT_VIDEOS[id],
 			});
 		}
+		let flowType;
+		const isOpenDated = isTourGroupOpenDated(product);
+		if (isOpenDated) {
+			flowType = isMultiVariantProduct(product)
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		}
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
 			...getExperiencePageEventCommonProperties(product),
+			...(isOpenDated && { flowType }),
 		});
 		const recentlyViewedProductObj = {
 			id,

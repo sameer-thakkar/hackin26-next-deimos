@@ -364,7 +364,7 @@ const SelectScreen = ({
 		if (!listingPrice) return;
 
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 		const { inventoryStructure } = inventoryData;
 		const { tours } = pricing;
 		const toursCount = tours?.length;

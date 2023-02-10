@@ -20,7 +20,10 @@ import {
 import { strings } from 'Constants/strings';
 import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
 import { trackDateSelected } from 'Utils/analytics';
 import TourBasicPriceWrapper from './tourBasicPriceWrapper';
@@ -261,7 +264,11 @@ class BookButtonCardElements extends React.Component {
 						<TourBasicPriceWrapper product={product} />
 					) : null}
 					<Conditional
-						if={isInventoryAvailable && !hasComboVariants(product)}
+						if={
+							isInventoryAvailable &&
+							!hasComboVariants(product) &&
+							!isTourGroupOpenDated(product)
+						}
 					>
 						{this.getDateSelector()}
 					</Conditional>

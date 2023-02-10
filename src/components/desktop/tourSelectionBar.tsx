@@ -5,18 +5,27 @@ import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
+import { VALIDITY_TYPES } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TYPE_LABELS from 'Static/typography/labels';
 import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
-import { getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
+} from 'Utils/stateUtils';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import { useRouter } from 'next/router';
 import {
 	getAnalyticsFlowType,
 	isFlexiDuration,
 	isFlexiStart,
+	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getOpenDatedValidity } from 'Utils/productUtils';
 import { EN } from 'Static/labels/english';
 import Conditional from 'Components/common/conditional';
 
@@ -86,6 +95,9 @@ const TourSelectionBarElements = ({
 	displaySelection = true,
 	selectedDateFormat,
 	isFlexi,
+	isOpenDated,
+	checkoutMetadata,
+	experienceTimeZone,
 }) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
@@ -141,12 +153,23 @@ const TourSelectionBarElements = ({
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 						className='block date-time'
 					>
-						{momentDate.isValid()
-							? momentDate.format(selectedDateFormat ?? 'MMM DD')
-							: null}
-						{momentTime.isValid() && !isFlexi
-							? momentTime.format(', hh:mm A')
-							: null}
+						<Conditional if={isOpenDated}>
+							{getOpenDatedValidity({
+								checkoutMetadata,
+								experienceTimeZone,
+								selectedTourId,
+							})}
+						</Conditional>
+						<Conditional if={!isOpenDated}>
+							{momentDate.isValid()
+								? momentDate.format(
+										selectedDateFormat ?? 'MMM DD',
+								  )
+								: null}
+							{momentTime.isValid() && !isFlexi
+								? momentTime.format(', hh:mm A')
+								: null}
+						</Conditional>
 					</TextBlock>
 				</SelectionDetails>
 
@@ -170,6 +193,7 @@ const mapStateToProps = (state, ownProps) => {
 	const pricing = getPricing(state, id);
 	const flowType = getAnalyticsFlowType(pricing);
 	const product = getProduct(state, id);
+	const isOpenDated = isTourGroupOpenDated(product);
 	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;
 	const selectedTour = tourMap?.[String(selectedTourId)]?.[0];
@@ -180,12 +204,19 @@ const mapStateToProps = (state, ownProps) => {
 	const isSelectionValid =
 		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
 			?.length;
+	const checkoutMetadata = getCheckoutMetadataById({ state, id });
+
+	const experienceTimeZone = getCurrentCityTimeZone(state);
+
 	return {
 		tourName,
 		tourGroupName,
 		isSelectionValid,
 		flowType,
 		isFlexi,
+		isOpenDated,
+		checkoutMetadata,
+		experienceTimeZone,
 	};
 };
 

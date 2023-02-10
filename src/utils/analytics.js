@@ -255,7 +255,7 @@ export const trackOrderCompletion = ({ booking, pricing, product }) => {
 	const primaryCategoryName = getPrimaryCategoryName(product);
 	const primarySubCategoryId = getPrimarySubCategoryId(product);
 	const primarySubCategoryName = getPrimarySubCategoryName(product);
-	let flowType = getAnalyticsFlowType(pricing);
+	let flowType = getAnalyticsFlowType(pricing, product);
 
 	trackEvent({
 		eventName: 'Order Completed',

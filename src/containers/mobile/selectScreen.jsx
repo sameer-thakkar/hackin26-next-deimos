@@ -22,6 +22,8 @@ import {
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	setBookingTime,
 	setBookingTourId,
@@ -120,7 +122,7 @@ class SelectScreen extends React.Component {
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 
 		triggerSelectPageEvents({
 			flowType,
@@ -142,8 +144,14 @@ class SelectScreen extends React.Component {
 			isPriceFetchInProgress,
 			clearBookingTime,
 			inventoryData,
+			isOpenDated,
+			booking,
+			onFetchCheckoutMetadata,
 		} = this.props;
-		const { selectedDate: prevSelectedDate } = prevProps;
+		const {
+			selectedDate: prevSelectedDate,
+			selectedTourId: prevSelectedTourId,
+		} = prevProps;
 		if (!pricing || isPriceFetchInProgress) return;
 		const { inventoryStructure } = inventoryData;
 		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
@@ -152,6 +160,15 @@ class SelectScreen extends React.Component {
 		if (prevSelectedDate !== selectedDate) {
 			clearBookingTime(id);
 		}
+		if (isOpenDated && prevSelectedTourId !== selectedTourId) {
+			const checkoutMetadataRequestObject =
+				getCheckoutMetadataRequestObject({
+					booking,
+					pricing,
+				});
+			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
+		}
+
 		if (!this.state.isPageLoadTracked)
 			this.setState(
 				{
@@ -276,10 +293,13 @@ class SelectScreen extends React.Component {
 			selectedVariantId,
 			subStage,
 			params: { lang, couponCode },
+			isOpenDated,
 		} = this.props;
-		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const stage = isOpenDated
+			? BOOKING_FLOW_STAGE.CHECKOUT
+			: BOOKING_FLOW_STAGE.SELECT;
 		const nextStage =
-			subStage == '' && showTimeStep
+			subStage == '' && showTimeStep && !isOpenDated
 				? BOOKING_FLOW_SUBSTAGE.TIME
 				: BOOKING_FLOW_SUBSTAGE.PAX;
 		let tourOrTimeError = '';
@@ -317,6 +337,7 @@ class SelectScreen extends React.Component {
 				nextUrl={nextUrl}
 				drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 				error={tourOrTimeError}
+				isOpenDated={isOpenDated}
 			/>
 		);
 	};
@@ -333,6 +354,7 @@ class SelectScreen extends React.Component {
 			isPriceFetchInProgress,
 			inventoryData,
 			subStage,
+			isOpenDated,
 		} = this.props;
 		const { selectedDate, selectedTourId } = this.props;
 		if (isPriceFetchInProgress) return <PageLoader />;
@@ -362,31 +384,35 @@ class SelectScreen extends React.Component {
 				{hasBookPageInstructions && (
 					<BookPageBanner markdown={bookPageInstructions} />
 				)}
-				<Section>
-					<TextBlock
-						className='block'
-						typeSetLabel={TYPE_LABELS.HEADING_XS}
-					>
-						{isSingleDateProduct
-							? strings.VP_TITLE_DATE
-							: strings.VP_TITLE_SELECT_DATE}
-					</TextBlock>
-					{!isSingleDateProduct ? (
-						<DateList
-							id={id}
-							onClickMoreDates={this.onMoreDatesClick}
-							onClickClosestAvailableDate={
-								this.onClickClosestAvailableDate
-							}
-							onClose={this.onCalendarClose}
-							isNextAvailableDateClick={isNextAvailableDateClick}
-							isCalendarOpen={isCalendarOpen}
-							inventoryStructure={inventoryStructure}
-						/>
-					) : (
-						<SingleDateBlock id={id} />
-					)}
-				</Section>
+				<Conditional if={!isOpenDated}>
+					<Section>
+						<TextBlock
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+						>
+							{isSingleDateProduct
+								? strings.VP_TITLE_DATE
+								: strings.VP_TITLE_SELECT_DATE}
+						</TextBlock>
+						{!isSingleDateProduct ? (
+							<DateList
+								id={id}
+								onClickMoreDates={this.onMoreDatesClick}
+								onClickClosestAvailableDate={
+									this.onClickClosestAvailableDate
+								}
+								onClose={this.onCalendarClose}
+								isNextAvailableDateClick={
+									isNextAvailableDateClick
+								}
+								isCalendarOpen={isCalendarOpen}
+								inventoryStructure={inventoryStructure}
+							/>
+						) : (
+							<SingleDateBlock id={id} />
+						)}
+					</Section>
+				</Conditional>
 				<Section>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
@@ -403,12 +429,16 @@ class SelectScreen extends React.Component {
 							onClosestAvailableClick={
 								this.onClickClosestAvailableDate
 							}
+							isOpenDated={isOpenDated}
 						/>
 					</Conditional>
 					<Conditional
 						if={
 							isSingleTour ||
-							(isSingleTime && selectedDate && selectedTourId)
+							(isSingleTime &&
+								selectedDate &&
+								selectedTourId &&
+								!isOpenDated)
 						}
 					>
 						{this.getTimeSectionHTML()}
@@ -497,6 +527,9 @@ const mapDispatchToProps = dispatch => ({
 	},
 	clearBookingTime(id) {
 		dispatch(setBookingTime({ id, time: null }));
+	},
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
 });
 

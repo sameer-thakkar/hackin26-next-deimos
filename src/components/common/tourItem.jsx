@@ -17,6 +17,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import {
 	getPricing,
+	getProduct,
 	getSelectedVariantId,
 	getTourOrdering,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
@@ -200,6 +201,8 @@ const TourItemElements = ({
 	scheduleInventory,
 	pricing,
 	tourOrdering,
+	isOpenDated,
+	product,
 }) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
@@ -217,7 +220,7 @@ const TourItemElements = ({
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
 	const showClosestAvailable =
-		!isAvailable && closestAvailable?.closestAvailableDate;
+		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
 	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
 
 	const isOnScreen = useOnScreen({ ref: tourItemRef });
@@ -249,7 +252,10 @@ const TourItemElements = ({
 				eventName: 'Tour Card Visible',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
 				[ANALYTICS_PROPERTIES.VID]: variantId,
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(
+					pricing,
+					product,
+				),
 				[ANALYTICS_PROPERTIES.TGID]: id,
 				[ANALYTICS_PROPERTIES.RANKING]:
 					tourOrdering?.indexOf(tourId) + 1,
@@ -388,6 +394,7 @@ TourItemElements.PropTypes = {
 	setClosestAvailableTime: PropTypes.func,
 	setClosestAvailableDate: PropTypes.func,
 	isSelected: PropTypes.bool,
+	isOpenDated: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -395,12 +402,14 @@ const mapStateToProps = (state, ownProps) => {
 	const isDigitalExperienceCity =
 		isDigitalExperienceCityfromStateUtils(state);
 	const pricing = getPricing(state, ownProps.id);
+	const product = getProduct(state, ownProps.id);
 	const tourOrdering = getTourOrdering(state, ownProps.id);
 
 	return {
 		selectedVariantId,
 		isDigitalExperienceCity,
 		pricing,
+		product,
 		tourOrdering,
 	};
 };

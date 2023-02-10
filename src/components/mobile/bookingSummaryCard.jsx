@@ -40,6 +40,7 @@ import {
 	getBookingFlowUrl,
 	getFlowType,
 	isSeatmap,
+	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
@@ -98,6 +99,7 @@ import {
 	getCancellationPolicyString,
 	getFormattedValidUntilDate,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	getOpenDatedValidity,
 } from 'Utils/productUtils';
 import { isNormalUser } from 'Utils/userUtils';
 import {
@@ -1375,6 +1377,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			experienceTimezone,
 		} = this.props;
 		const isLimitedSeats = false;
+		const isOpenDated = isTourGroupOpenDated(product);
 		const priceBreakup = getPriceBreakup(breakup);
 		const { name, reviewCount, averageRating, media = {} } = product;
 		const { productImages = [] } = media;
@@ -1427,7 +1430,11 @@ class BookingSummaryCardElements extends React.PureComponent {
 				remaining < 10 &&
 				remaining > 0);
 		const isReservationFlowType = isReservationFlow(product);
-
+		const openDatedValidity = getOpenDatedValidity({
+			selectedTourId,
+			checkoutMetadata,
+			experienceTimezone,
+		});
 		return (
 			<BookingSummaryWrapper
 				isStickyVariant={isStickyVariant}
@@ -1484,8 +1491,18 @@ class BookingSummaryCardElements extends React.PureComponent {
 						<DateTicketTypeContainer
 							isStickyVariant={isStickyVariant}
 						>
-							{this.renderDateTimeSelection()}
+							<Conditional if={!isOpenDated}>
+								{this.renderDateTimeSelection()}
+							</Conditional>
 							{this.renderTicketSelection()}
+							<Conditional if={isOpenDated && openDatedValidity}>
+								<IconTextWrapper threeColumn>
+									<TicketSvg />
+									<LSpan className='block'>
+										{openDatedValidity}
+									</LSpan>
+								</IconTextWrapper>
+							</Conditional>
 						</DateTicketTypeContainer>
 					</Conditional>
 				</BookingDetails>
@@ -1519,7 +1536,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 									</LSpan>
 								</Booster>
 							</Conditional>
-							<Conditional if={shouldShowValidityBooster}>
+							<Conditional
+								if={shouldShowValidityBooster && !isOpenDated}
+							>
 								<Booster>
 									<TicketClockSvg />
 									<LSpan className='block'>

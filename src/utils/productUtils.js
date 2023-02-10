@@ -29,9 +29,15 @@ import {
 	getMomentLocaleAndHumanReadableDate,
 	isDateValid,
 	localDateToJsDate,
+	getCurrentDateInTimezone,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
-import { getFlexiTours, isComboVariant, isSeatmap } from './bookingFlowUtils';
+import {
+	getFlexiTours,
+	isComboVariant,
+	isSeatmap,
+	isTourGroupOpenDated,
+} from './bookingFlowUtils';
 import { getPriceProfile } from './bookingUtils';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
@@ -44,6 +50,7 @@ import {
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { sanitiseURLProtocol, getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllAttractionsAsPath } from './collectionsUtils';
@@ -891,6 +898,7 @@ export const rankDescriptorList = descriptorList => {
 export const getDescriptorList = product => {
 	const { minDuration, maxDuration, descriptors } = product;
 	let durationText;
+
 	if (!minDuration || !maxDuration) {
 		durationText = strings.FLEXIBLE_DURATION;
 	} else {
@@ -905,6 +913,13 @@ export const getDescriptorList = product => {
 	const descriptorList = descriptors.map(descriptor =>
 		getDescriptorObject(descriptor?.code),
 	);
+	if (isTourGroupOpenDated(product)) {
+		const ValidityDescriptor = {
+			icon: 'validity',
+			label: strings.EXTENDED_VALIDITY,
+		};
+		descriptorList.push(ValidityDescriptor);
+	}
 	if (
 		descriptorList.filter(x => x).length > 0 &&
 		!hasComboVariants(product)
@@ -1311,6 +1326,30 @@ export const getFormattedValidUntilDate = ({
 	return validityType === VALIDITY_TYPES.UNTIL_DATE
 		? moment(validUptoDate).format('D MMM, YYYY')
 		: moment(addDay(creationDateTime, validUptoDays)).format('D MMM, YYYY');
+};
+
+export const getOpenDatedValidity = ({
+	checkoutMetadata,
+	selectedTourId,
+	experienceTimeZone,
+}) => {
+	const ticketValidity = getTicketValidityByTourId({
+		checkoutMetadata,
+		tourId: selectedTourId,
+	});
+	const { ticketValidityType: validityType } = ticketValidity;
+	if (
+		validityType === VALIDITY_TYPES.UNTIL_DATE ||
+		validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
+	)
+		return strings.formatString(
+			strings.VALIDITY.VALID_UNTIL,
+			getFormattedValidUntilDate({
+				ticketValidity,
+				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
+			}),
+		);
+	else return '';
 };
 
 export const getNextAvailableDateInHumanReadableFormat = ({

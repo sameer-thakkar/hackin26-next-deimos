@@ -199,7 +199,7 @@ class BookingFlowData extends React.Component {
 			groupSize: prevGroupSize,
 		} = prevBooking;
 		const isBroadway = isReservationFlow(product);
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;

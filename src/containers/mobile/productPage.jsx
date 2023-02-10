@@ -20,9 +20,14 @@ import {
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
-import { PAGE_TYPE, QUERY_PARAM } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
 import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';
 import ContentBookButton from 'Components/mobile/productPageRevamped/contentBookButton';
@@ -49,7 +54,10 @@ import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	getBookingFlowUrl,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
@@ -539,6 +547,18 @@ class ProductPageElements extends ProductPageBase {
 		const { displayName: cityName } = currentCity;
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
+		const isOpenDated = isTourGroupOpenDated(product);
+		const isMultiVariant = isMultiVariantProduct(product);
+		let flowType;
+		if (isOpenDated) {
+			flowType = isMultiVariant
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		} else {
+			flowType = inventoryData
+				? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
+				: null;
+		}
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
@@ -553,9 +573,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.FLOW_TYPE,
-			value: inventoryData
-				? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
-				: null,
+			value: flowType,
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',

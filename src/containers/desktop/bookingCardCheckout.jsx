@@ -53,12 +53,12 @@ import {
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
 	isComboVariant,
+	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
-	DAY_MONTH_DATE_YEAR_FORMAT,
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -987,7 +987,7 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderSidebarBoosterInfo = () => {
-		const { checkoutMetadata, booking } = this.props;
+		const { checkoutMetadata, booking, product } = this.props;
 		const { selectedTourId } = booking;
 		const ticketValidity = getTicketValidityByTourId({
 			checkoutMetadata,
@@ -996,6 +996,7 @@ class BookingCardCheckout extends React.Component {
 		const { ticketValidityType: validityType } = ticketValidity;
 		const { reviewCount, hasFreeCancellation } = this.getBookingCardInfo();
 		const noFeesBooster = this.renderNoFeesBooster();
+		const isOpenDated = isTourGroupOpenDated(product);
 		return (
 			<Conditional
 				if={
@@ -1011,7 +1012,9 @@ class BookingCardCheckout extends React.Component {
 				<CVRBoosterContainer>
 					{this.renderRatingInfo()}
 					{this.renderCancellationInfo()}
-					{this.getValidityDetails({ ticketValidity })}
+					<Conditional if={!isOpenDated}>
+						{this.getValidityDetails({ ticketValidity })}
+					</Conditional>
 					{noFeesBooster}
 				</CVRBoosterContainer>
 				<Separator className='mt-2.5' />
@@ -1505,15 +1508,38 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderMiddleSection = () => {
-		const { isOnSelectPage, isPaxOnSelectPage } = this.props;
+		const {
+			isOnSelectPage,
+			isPaxOnSelectPage,
+			product,
+			booking,
+			checkoutMetadata,
+		} = this.props;
+		const { selectedTourId } = booking;
+
+		const isOpenDated = isTourGroupOpenDated(product);
 		if (this.isCombo) {
 			return this.getComboBreakupSection();
 		}
+		const ticketValidity = getTicketValidityByTourId({
+			checkoutMetadata,
+			tourId: selectedTourId,
+		});
 		return (
 			<>
 				<Conditional if={!(isOnSelectPage && isPaxOnSelectPage)}>
-					{this.renderEventTimeInfo()}
+					<Conditional if={!isOpenDated}>
+						{this.renderEventTimeInfo()}
+					</Conditional>
 					{this.renderTourInfo()}
+					<Conditional if={isOpenDated}>
+						<StyledContainer
+							className='align-items-center justify-content-between'
+							marginTop={1.4}
+						>
+							{this.getValidityDetails({ ticketValidity })}
+						</StyledContainer>
+					</Conditional>
 				</Conditional>
 				<Conditional if={isOnSelectPage && isPaxOnSelectPage}>
 					{this.renderSelectPageSelections()}

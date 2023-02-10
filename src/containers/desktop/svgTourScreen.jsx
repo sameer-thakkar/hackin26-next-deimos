@@ -114,7 +114,7 @@ class SvgTourScreen extends React.Component {
 		const { id, router, product, pricing, domainConfig } = this.props;
 		const { listingPrice } = product;
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;

@@ -4,7 +4,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import {
+	isTourGroupOpenDated,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
 	getProduct,
@@ -24,7 +27,9 @@ import {
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
+import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 const BookNowButton = styled.div`
 	text-align: center;
@@ -72,14 +77,22 @@ const ContentBookButton = ({
 	const { selectedDate, selectedVariantId } = booking;
 	const isProductAvailable = Boolean(listingPrice);
 	const isMultiVariant = isMultiVariantComboProduct(product);
+	const isOpenDated = isTourGroupOpenDated(product);
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
+		let flowType;
+		if (isOpenDated) {
+			flowType = isMultiVariantProduct(product)
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		}
 		if (!isMultiVariant)
 			trackEvent({
 				eventName: 'Check Availability Clicked',
 				'Experience Date': selectedDate,
 				...getExperiencePageEventCommonProperties(product),
+				...(isOpenDated && { flowType }),
 			});
 
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
@@ -91,6 +104,8 @@ const ContentBookButton = ({
 
 	const getCTAText = () => {
 		switch (true) {
+			case isOpenDated && !hasComboVariants(product):
+				return strings.CBB_BOOK_NOW;
 			case !isProductAvailable:
 				return strings.CMN_UNAVAILABLE;
 			case isMultiVariant && !selectedVariantId:
@@ -105,7 +120,8 @@ const ContentBookButton = ({
 			if (
 				selectedDate ||
 				(isMultiVariant && selectedVariantId) ||
-				(!isMultiVariant && hasComboVariants(product))
+				(!isMultiVariant && hasComboVariants(product)) ||
+				isOpenDated
 			) {
 				routeToBookingFlow(
 					id,

@@ -4,7 +4,10 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	getBookingFlowUrl,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getBooking, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -19,7 +22,9 @@ import {
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
+import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 const BookNowButton = styled.div`
 	background: ${colors.PURPS};
@@ -76,10 +81,18 @@ class ContentBookButtonElements extends React.Component {
 	handleCTAClick = () => {
 		const { product, selectedVariantId, scrollToVariantSection } =
 			this.props;
+		let flowType;
+		const isOpenDated = isTourGroupOpenDated(product);
+		if (isOpenDated) {
+			flowType = isMultiVariantProduct(product)
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		}
 		trackEvent({
 			eventName: 'Check Availability Clicked',
 			'Experience Date': null,
 			...getExperiencePageEventCommonProperties(product),
+			...(isOpenDated && { flowType }),
 		});
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
@@ -117,8 +130,11 @@ class ContentBookButtonElements extends React.Component {
 	getCtaText = () => {
 		const { product, selectedVariantId } = this.props;
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		const isOpenDated = isTourGroupOpenDated(product);
 
 		switch (true) {
+			case isOpenDated && !hasComboVariants(product):
+				return strings.CBB_BOOK_NOW;
 			case isMultiVariantCombo && !selectedVariantId:
 				return strings.SELECT_TICKET;
 			default:

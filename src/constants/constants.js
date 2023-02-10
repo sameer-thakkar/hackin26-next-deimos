@@ -82,6 +82,7 @@ export const BOOKING_FLOW_TYPE = {
 	NORMAL: '',
 	COMBO: 'combo',
 	RESERVATION: 'RESERVE',
+	OPEN_DATED: 'OPEN_DATED',
 };
 
 export const NORMAL_BOOKING_FLOW = 'NORMAL';
@@ -1192,6 +1193,8 @@ export const ANALYTICS_FLOW_TYPE = {
 	GIFT_CREDITS: 'gift-credits',
 	COMBO: 'combo',
 	RESERVE: 'reserve',
+	OPEN_DATED_NO_VARIANT: 'Open Dated No Variant',
+	OPEN_DATED_MULTI_VARIANT: 'Open Dated Multi Variant',
 };
 
 export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
@@ -1633,8 +1636,8 @@ export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
 export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
 
 export const DESCRIPTORS_RANKING_LOGIC = [
-	'cancel',
 	'validity',
+	'cancel',
 	'instant',
 	'mobile',
 	'clock',

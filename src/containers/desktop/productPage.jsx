@@ -55,11 +55,15 @@ import {
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
+	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import {
+	isTourGroupOpenDated,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
@@ -68,7 +72,11 @@ import { smoothScroll } from 'Utils/scrollUtils';
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
 import PRODUCT_VIDEOS from 'Constants/productVideos';
-import { ALERT_TYPE, QUERY_PARAM } from 'Constants/constants';
+import {
+	ALERT_TYPE,
+	ANALYTICS_FLOW_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -265,10 +273,18 @@ class ProductPageElements extends ProductPageBase {
 	handleVariantBarClick = () => {
 		const { inventoryData, booking, lang, product } = this.props;
 		const { id, selectedVariantId, selectedDate } = booking;
+		let flowType;
+		const isOpenDated = isTourGroupOpenDated(product);
+		if (isOpenDated) {
+			flowType = isMultiVariantProduct(product)
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		}
 		trackEvent({
 			eventName: 'Check Availability Clicked',
 			[ANALYTICS_PROPERTIES.SELECTED_DATE]: selectedDate,
 			...getExperiencePageEventCommonProperties(product),
+			...(isOpenDated && { flowType }),
 		});
 		routeToBookingFlow(
 			id,

@@ -46,6 +46,7 @@ import {
 	setBookingVariantId,
 	setBookingDate,
 } from 'Actions/booking';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
 import { getAvailableInventory } from 'Utils/pricingUtils';
@@ -65,6 +66,7 @@ import {
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import {
@@ -222,6 +224,8 @@ const SelectScreen = ({
 	host,
 	domainConfig,
 	changeBookingDate,
+	isOpenDated,
+	onFetchCheckoutMetadata,
 }) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
@@ -271,6 +275,16 @@ const SelectScreen = ({
 		}
 		return firstAvailableTour ?? null;
 	};
+	React.useEffect(() => {
+		if (isOpenDated) {
+			const checkoutMetadataRequestObject =
+				getCheckoutMetadataRequestObject({
+					booking,
+					pricing,
+				});
+			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
+		}
+	}, [isOpenDated, selectedVariantId]);
 
 	React.useEffect(() => {
 		if (
@@ -348,7 +362,7 @@ const SelectScreen = ({
 		if (!listingPrice) return;
 
 		const { finalPrice, currencyCode } = listingPrice;
-		const flowType = getAnalyticsFlowType(pricing);
+		const flowType = getAnalyticsFlowType(pricing, product);
 		const { inventoryStructure } = inventoryData;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
@@ -391,6 +405,7 @@ const SelectScreen = ({
 
 	useDidUpdateEffect(() => {
 		// Clear time selection every time the selected date, tour or variant changes and more than one time slots available
+		if (isOpenDated) return;
 		const { inventoryMapByTourDate } = pricing;
 		if (
 			selectedTourId &&
@@ -640,22 +655,25 @@ const SelectScreen = ({
 							showPromoBanner={showPromoBanner}
 						/>
 					)}
-					<TextBlock
-						as='div'
-						color={colors.GREY_DS.G2}
-						className='block'
-						typeSetLabel={TYPE_LABELS.HEADING_SMALL}
-					>
-						{isSingleTime && isSingleDate
-							? strings.VP_TITLE_DATE
-							: strings.VP_TITLE_SELECT_DATE}
-					</TextBlock>
-					<DateListWrapper
-						inventoryData={inventoryData}
-						id={id}
-						calendarOpenByDefault={isLtt && !selectedDate}
-						isLtt={isLtt}
-					/>
+					<Conditional if={!isOpenDated}>
+						<TextBlock
+							as='div'
+							color={colors.GREY_DS.G2}
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+						>
+							{isSingleTime && isSingleDate
+								? strings.VP_TITLE_DATE
+								: strings.VP_TITLE_SELECT_DATE}
+						</TextBlock>
+
+						<DateListWrapper
+							inventoryData={inventoryData}
+							id={id}
+							calendarOpenByDefault={isLtt && !selectedDate}
+							isLtt={isLtt}
+						/>
+					</Conditional>
 				</Section>
 
 				<Conditional
@@ -715,6 +733,7 @@ const SelectScreen = ({
 								isDiscountedFutureProduct={
 									isDiscountedFutureProduct
 								}
+								isOpenDated={isOpenDated}
 							/>
 						</Conditional>
 					</Section>
@@ -729,7 +748,8 @@ const SelectScreen = ({
 						(isSingleDate ||
 							hasSingleTour ||
 							!!selectedVariantId) &&
-						!(isSingleTime && isSingleDate)
+						!(isSingleTime && isSingleDate) &&
+						!isOpenDated
 					}
 				>
 					<Section>
@@ -839,6 +859,7 @@ const mapDispatchToProps = {
 	setBookingVariant: setBookingVariantId,
 	clearTimeSelection: setBookingTime,
 	changeBookingDate: setBookingDate,
+	onFetchCheckoutMetadata: fetchCheckoutMetadata,
 };
 
 const SelectPage = withRouter(

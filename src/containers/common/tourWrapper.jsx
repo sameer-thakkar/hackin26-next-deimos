@@ -93,6 +93,7 @@ const TourWrapper = ({
 	onSlotSelect,
 	onTourItemClick: parentOnTourItemClick,
 	inventoryData,
+	isOpenDated,
 }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -128,6 +129,10 @@ const TourWrapper = ({
 		onTourClick(id, pricing, tourId, defaultSelection);
 		onVariantChange({ id, variantId, defaultSelection });
 		if (parentOnTourItemClick) parentOnTourItemClick();
+		if (isOpenDated) {
+			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
+			return;
+		}
 		const { inventoryStructure } = pricing;
 		const isSingleTime = isSingleTimeProduct(inventoryStructure);
 		const isSingleTimeSlot =
@@ -384,6 +389,7 @@ const TourWrapper = ({
 					currency={currency}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
+					isOpenDated={isOpenDated}
 				/>
 			),
 		);

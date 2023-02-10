@@ -138,6 +138,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
 	getHost,
 	getProduct,
+	getPricing,
 	getSandboxID,
 	getBooking,
 } from 'Utils/stateUtils';
@@ -146,7 +147,13 @@ import { isWhitelabel } from 'Utils/hostUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getFlowType as getProductFlowType } from 'Utils/productUtils';
-
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+	setBookingDate,
+	setBookingSlot,
+} from 'Actions/booking';
 /* Constants */
 import {
 	BOOKING_FLOW_STAGE,
@@ -155,6 +162,7 @@ import {
 	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const BookingFlowRouteScreen = ({
 	location: { href, query },
@@ -168,6 +176,7 @@ const BookingFlowRouteScreen = ({
 	flowType,
 	setFingerprintVisitorDetails,
 	booking,
+	pricing,
 }) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
@@ -175,12 +184,14 @@ const BookingFlowRouteScreen = ({
 	}
 	const { id, lang } = query;
 	const product = useSelector(state => getProduct(state, id) ?? {});
+
+	const isOpenDated = isTourGroupOpenDated(product);
+
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
 	let finalStage = `${stageAsPerUrl}${
 		subStageAsPerUrl ? subStageAsPerUrl : ''
 	}`;
-
 	const isDesktop = PlatformUtils.isDesktop();
 	const isBroadway = isReservationFlow(product);
 	const isWhitelabelHost = isWhitelabel({ host });
@@ -247,7 +258,7 @@ const BookingFlowRouteScreen = ({
 			case isPaxOnSelectPage:
 				return <SelectScreenDesktopTreatment />;
 			default:
-				return <SelectScreenDesktop />;
+				return <SelectScreenDesktop isOpenDated={isOpenDated} />;
 		}
 	};
 
@@ -263,7 +274,12 @@ const BookingFlowRouteScreen = ({
 			case isBroadway:
 				return <ReservationSelectScreen isDesktop={false} />;
 			default:
-				return <SelectScreenMobile subStage={subStageAsPerUrl} />;
+				return (
+					<SelectScreenMobile
+						isOpenDated={isOpenDated}
+						subStage={subStageAsPerUrl}
+					/>
+				);
 		}
 	};
 
@@ -294,6 +310,13 @@ const BookingFlowRouteScreen = ({
 				<CheckoutScreenDesktop />
 			) : (
 				<CheckoutScreenMobile />
+			);
+
+		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
+			return (
+				<CheckoutScreenMobile>
+					<SelectPaxScreenMobile isOpenDated={isOpenDated} />
+				</CheckoutScreenMobile>
 			);
 
 		case BOOKING_FLOW_STAGE.SVG_SELECT:
@@ -360,6 +383,7 @@ const mapStateToProps = (state, ownProps) => {
 	const hsid = getSandboxID(state);
 	const host = getHost(state);
 	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
 	const flowType = getProductFlowType(product);
 	const booking = getBooking(state, id);
 	return {
@@ -368,11 +392,17 @@ const mapStateToProps = (state, ownProps) => {
 		host,
 		flowType,
 		booking,
+		pricing,
 	};
 };
 
 const mapDispatchToProps = {
 	setFingerprintVisitorDetails,
+	setBookingTime,
+	setBookingVariantId,
+	setBookingTourId,
+	setBookingDate,
+	setBookingSlot,
 };
 
 const BookingFlowRoute = withRouter(
