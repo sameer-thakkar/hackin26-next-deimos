@@ -322,7 +322,9 @@ const CategoryPageElements = ({
 								}
 							>
 								<span className={'product-count-text'}>
-									{totalItems > 1
+									{isLoading
+										? strings.LOADING
+										: totalItems > 1
 										? strings.formatString(
 												strings.CATEGORY_PAGE
 													.NUMBERS_OF_EXPERIENCES,
@@ -335,20 +337,17 @@ const CategoryPageElements = ({
 										  )}
 								</span>
 							</ProductCountContainer>
-							<Conditional if={totalItems > 1}>
-								<SortOrders
-									cityCode={cityCode}
-									categoryId={categoryId}
-									productIds={productIds}
-									location={location}
-									onFetchProductList={
-										onFetchProductListCallback
-									}
-									subCategoryId={subCategoryId}
-									pageSortingParams={pageSortingParams}
-									setPageSortingParams={setPageSortingParams}
-								/>
-							</Conditional>
+							<SortOrders
+								cityCode={cityCode}
+								categoryId={categoryId}
+								productIds={productIds}
+								location={location}
+								onFetchProductList={onFetchProductListCallback}
+								subCategoryId={subCategoryId}
+								pageSortingParams={pageSortingParams}
+								setPageSortingParams={setPageSortingParams}
+								totalItems={totalItems}
+							/>
 						</ProductCountAndSortingContainer>
 						<div className='products-wrapper'>
 							{productsNotFound ? (

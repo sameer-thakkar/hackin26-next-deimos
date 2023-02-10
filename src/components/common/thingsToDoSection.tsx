@@ -120,6 +120,8 @@ const ThingsToDoSection = ({
 		);
 	}
 
+	if (!entitiesInfo.length) return null;
+
 	return (
 		<ThingsToDoSectionWrapper $isOnExperiencePage={isOnExperiencePage}>
 			<FeedSectionHeader

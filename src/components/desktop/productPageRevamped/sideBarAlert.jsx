@@ -199,6 +199,9 @@ const SideBarAlert = ({
 			sendData(email);
 		} else {
 			setHasShake(true);
+			setTimeout(() => {
+				setHasShake(false);
+			}, 1000);
 		}
 	};
 

@@ -30,6 +30,7 @@ const SortOrdersElements = props => {
 		onFetchProductList,
 		cityCode,
 		pageSortingParams,
+		totalItems,
 	} = props;
 	const query = getQueryObject({
 		search: pageSortingParams,
@@ -111,6 +112,8 @@ const SortOrdersElements = props => {
 	const sortModesItemList = Object.keys(SORT_MODE).map(
 		sortMode => SORT_MODE[sortMode],
 	);
+
+	if (totalItems <= 1) return null;
 	return (
 		<SortOrdersContainer className='sort-orders'>
 			<SortingDropdown

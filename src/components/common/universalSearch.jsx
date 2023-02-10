@@ -862,6 +862,7 @@ class UniversalSelectorElements extends React.Component {
 					<SmallSearchIconSvg className={locationPinClass} />
 					<input
 						id='universal-search-input'
+						className='universal-search-input-field'
 						type='search'
 						autoComplete='off'
 						value={universalInputValue}

@@ -101,7 +101,7 @@ const Content = styled.div`
 	color: ${colors.GREY_DS.G3};
 
 	ul {
-		list-style: square;
+		list-style: inherit;
 		margin-left: 1.6rem;
 
 		li {

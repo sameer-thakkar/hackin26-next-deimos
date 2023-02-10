@@ -16,47 +16,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const spinningAnimation = keyframes`
     0% {
-    	-webkit-transform: rotate(0deg);
-    	-ms-transform: rotate(0deg);
-    	-o-transform: rotate(0deg);
     	transform: rotate(0deg);
     }
     
     100% {
-    	-webkit-transform: rotate(360deg);
-    	-ms-transform: rotate(360deg);
-    	-o-transform: rotate(360deg);
     	transform: rotate(360deg);
     }
 `;
 
 const SpinningLoader = styled.div`
-	transform: translateY(-50%);
+	border: 2.5px solid ${colors.GREY.E7};
+	border-radius: 50%;
+	border-top: 2.5px solid ${colors.PURPS};
 	width: 2.5em;
 	height: 2.5em;
-	margin: auto;
-
-	&:before,
-	&:after {
-		content: '';
-		position: absolute;
-		top: 10px;
-		left: -4px;
-		width: 100%;
-		height: 100%;
-		border-radius: 100%;
-		border: 2.5px solid transparent;
-		border-top-color: ${colors.PURPS};
-	}
-
-	&:before {
-		z-index: 100;
-		animation: ${spinningAnimation} 1s infinite;
-	}
-
-	&:after {
-		border: 2.5px solid ${colors.GREY.E7};
-	}
+	animation: ${spinningAnimation} 2s linear infinite;
 `;
 
 const StyledSeatmapSeatsColumn = styled.div`
@@ -325,7 +299,7 @@ class SeatmapSeatsColumn extends React.Component {
 					onClick={onNextClick}
 				>
 					{nextButtonClicked ? (
-						<SpinningLoader className='spinning-loader' />
+						<SpinningLoader />
 					) : (
 						<span>
 							{totalPrice === '' ? '' : `${totalPrice} | `}{' '}
