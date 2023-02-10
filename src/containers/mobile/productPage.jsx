@@ -710,7 +710,7 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
-				{imageUploads.length > 0 ? (
+				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
 						<RenderOneOf
 							positionalConditions={[isDigitalExperienceProduct]}
@@ -729,20 +729,20 @@ class ProductPageElements extends ProductPageBase {
 							isMobile
 						/>
 					</BannerContainer>
-				) : null}
+				</Conditional>
 				<ProductWrapper>
 					<ProductOverview
 						product={product}
 						disableTranslate={true}
 						cookies={cookies}
 					/>
-					{shortSummary ? (
+					<Conditional if={shortSummary}>
 						<HtmlSection
 							id='short-summary-section'
 							htmlContent={shortSummary}
 							disableTranslate={disableTranslate}
 						/>
-					) : null}
+					</Conditional>
 					<Conditional if={isMultiVariantComboProduct(product)}>
 						<VariantListHeading
 							ref={this.variantSection}
@@ -773,7 +773,7 @@ class ProductPageElements extends ProductPageBase {
 							images={vendorSanitaryImages}
 						/>
 					</Conditional>
-					{highlights ? (
+					<Conditional if={highlights}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_HIGHLIGHTS}
 							htmlContent={highlights}
@@ -781,29 +781,34 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 							isAccordionPanelOpen
 						/>
-					) : null}
-					{inclusions || exclusions ? (
-						<>
-							{inclusions ? (
-								<AccordionContentSection
-									heading={strings.PP_HEADING_INCLUSIONS}
-									htmlContent={inclusions}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									isAccordionPanelOpen
-								/>
-							) : null}
-							{exclusions ? (
-								<AccordionContentSection
-									heading={strings.PP_HEADING_EXCLUSIONS}
-									htmlContent={exclusions}
-									disableTranslate={disableTranslate}
-									trackSectionViews={this.trackSectionViews}
-									isAccordionPanelOpen
-								/>
-							) : null}
-						</>
-					) : null}
+					</Conditional>
+					<Conditional if={inclusions}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_INCLUSIONS}
+							htmlContent={inclusions}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+					<Conditional if={exclusions}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_EXCLUSIONS}
+							htmlContent={exclusions}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+					<Conditional if={!highlights && summary}>
+						<Summary
+							content={summary}
+							disableTranslate={disableTranslate}
+							sectionMaxHeights={150}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
 					<Conditional if={cancellationPolicyContent}>
 						<AccordionContentSection
 							htmlContent={cancellationPolicyContent}
@@ -818,30 +823,30 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 						/>
 					</Conditional>
-					{summary ? (
+					<Conditional if={highlights && summary}>
 						<Summary
 							content={summary}
 							disableTranslate={disableTranslate}
 							sectionMaxHeights={150}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
-					{faq ? (
+					</Conditional>
+					<Conditional if={faq}>
 						<AccordionContentSection
 							htmlContent={faq}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
-					{ticketInfo ? (
+					</Conditional>
+					<Conditional if={ticketInfo}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_MY_TICKETS}
 							htmlContent={ticketInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
-					{topUserReviews.length > 0 ? (
+					</Conditional>
+					<Conditional if={topUserReviews.length > 0}>
 						<div id='reviews-section'>
 							<AccordionContentSection
 								heading={strings.PPRS_RATINGS_AND_REVIEWS}
@@ -863,25 +868,25 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</AccordionContentSection>
 						</div>
-					) : null}
+					</Conditional>
 
 					{this.showAddress(isDigitalExperienceProduct)}
 
-					{additionalInfo ? (
+					<Conditional if={additionalInfo}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_ADD_INFO}
 							htmlContent={additionalInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
-					{adhoc ? (
+					</Conditional>
+					<Conditional if={adhoc}>
 						<AccordionContentSection
 							htmlContent={adhoc}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
 						/>
-					) : null}
+					</Conditional>
 					<MissingAnyInfo
 						product={product}
 						onMissingInfoClick={this.trackMissingInformation}
