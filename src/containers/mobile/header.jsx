@@ -551,7 +551,7 @@ class HeaderElements extends React.Component {
 				</div>
 				<div className='right'>
 					<Conditional
-						if={isTreatment && !this.showHeaderLanguageOnly}
+						if={isTreatment && !this.showHeaderLanguageOnly()}
 					>
 						<Link href={getSearchPageUrl(lang)}>
 							<HeaderElementSection
@@ -572,7 +572,7 @@ class HeaderElements extends React.Component {
 							if={
 								!isErrorPage &&
 								(!isStudentDiscountPage ||
-									this.showHeaderLanguageOnly)
+									this.showHeaderLanguageOnly())
 							}
 						>
 							<GlobeIcon
