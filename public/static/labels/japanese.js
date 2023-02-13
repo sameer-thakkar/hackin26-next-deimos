@@ -1041,6 +1041,7 @@ export const JA = {
 			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
 	},
 	ALL_CATEGORIES: 'All Categories',
+	EXPERIENCES_IN: '{1}中の{0}体験',
 	COLLECTIONS_PAGE: {
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Select a Date',

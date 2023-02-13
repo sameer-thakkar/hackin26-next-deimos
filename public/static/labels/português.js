@@ -163,6 +163,7 @@ export const PT = {
 	CUSTOMER_REVIEWS: '{0} comentários de clientes',
 	REVIEW_COUNT: '{0} comentários',
 	COLLECTIONS_IN: 'Coleções em {0}',
+	EXPERIENCES_IN: '{0} Experiências em {1}',
 	TOP_COLLECTIONS_IN: 'Melhores coleções em {0}',
 	TOP_COLLECTIONS: 'Melhores Coleções',
 	FILTER: 'Filtrar',

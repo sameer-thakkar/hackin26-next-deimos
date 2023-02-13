@@ -1666,6 +1666,7 @@ export const DE = {
 	PLEASE_SELECT: 'Bitte eine Option wählen',
 
 	COLLECTIONS_IN: 'Kategorien in {0}',
+	EXPERIENCES_IN: '{0} Erlebnisse in {1}',
 	TOP_COLLECTIONS_IN: 'Top-Kategorien in {0}',
 	TOP_COLLECTIONS: 'Die besten Kategorien',
 

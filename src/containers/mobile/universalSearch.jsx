@@ -127,19 +127,6 @@ const SearchInputContainer = styled.div`
 	}
 `;
 
-const ResultSection = styled.div`
-	display: flex;
-	flex-direction: column;
-
-	&.top-collection-section {
-		margin-top: 1.4em;
-	}
-
-	.result-section-heading {
-		margin: 0.8rem 2.4rem;
-	}
-`;
-
 const SearchIcon = styled.div`
 	width: 1.6em;
 	height: 1.6em;

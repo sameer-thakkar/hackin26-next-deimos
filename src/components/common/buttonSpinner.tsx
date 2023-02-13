@@ -1,0 +1,48 @@
+import React from 'react';
+import styled from 'styled-components';
+import colors from 'Static/typography/colors';
+
+const StyledSpinner = styled.div<{ $size }>`
+	position: relative;
+	${({ $size }) => `
+        width: ${$size}rem;
+        height: ${$size}rem;
+        `}
+	margin: auto;
+
+	&:before,
+	&:after {
+		content: '';
+		position: absolute;
+		transform: translateX(-50%);
+		width: 100%;
+		height: 100%;
+		border-radius: 100%;
+		border: 0.5rem solid transparent;
+		border-top-color: ${colors.GREY.E2};
+	}
+
+	&:before {
+		z-index: 10;
+		animation: spin 1s infinite;
+	}
+
+	&:after {
+		border: 0.5rem solid ${colors.BRAND_COLORS.SLATE_BLACK};
+	}
+
+	@keyframes spin {
+		0% {
+			transform: translateX(-50%) rotate(0deg);
+		}
+		100% {
+			transform: translateX(-50%) rotate(360deg);
+		}
+	}
+`;
+
+const ButtonSpinner = ({ className = '', size = 2, ...rest }) => {
+	return <StyledSpinner $size={size} className={className} {...rest} />;
+};
+
+export default ButtonSpinner;

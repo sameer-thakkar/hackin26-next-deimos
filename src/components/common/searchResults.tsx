@@ -366,7 +366,8 @@ const SearchItemImage = ({ imageUrl, alt, searchType }) => {
 	const handleImageError = () => {
 		setError(true);
 	};
-	if (imageUrl && !error) {
+	const isFallback = imageUrl?.includes('/fallback/');
+	if (imageUrl && !error && !isFallback) {
 		return (
 			<Image
 				className='city-image'

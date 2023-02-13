@@ -1658,6 +1658,7 @@ export const NL = {
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
 
 	COLLECTIONS_IN: 'Collecties in {0}',
+	EXPERIENCES_IN: '{0} Ervaringen in {1}',
 	TOP_COLLECTIONS_IN: 'Topcollecties in {0}',
 	TOP_COLLECTIONS: 'Topcollecties',
 

@@ -1558,6 +1558,7 @@ export const FR = {
 	PLEASE_SELECT: 'Veuillez sélectionner',
 
 	COLLECTIONS_IN: 'Collections à {0}',
+	EXPERIENCES_IN: '{0} Expériences en matière de {1}',
 	TOP_COLLECTIONS_IN: 'Meilleures collections à {0}',
 	TOP_COLLECTIONS: 'Meilleures collections',
 

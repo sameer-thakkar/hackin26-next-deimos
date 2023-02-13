@@ -45,7 +45,7 @@ SearchListPageElements.getInitialProps = async ({
 	asPath,
 }) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang } = query;
+	const { lang = 'en' } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const isNoIndex = () => true;
 	const currentCity = getCurrentCity(store.getState());
@@ -67,12 +67,12 @@ SearchListPageElements.getInitialProps = async ({
 	);
 	return {
 		location,
+		lang,
 		params: query,
 		helmetFunctions: {
 			isNoIndex: isNoIndex(),
 			currentUrl,
 		},
-		lang,
 	};
 };
 

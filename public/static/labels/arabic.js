@@ -1487,6 +1487,7 @@ export const AR = {
 
 	TOP_COLLECTIONS: 'أفضل المجموعات',
 	COLLECTIONS_IN: 'مجموعات في {0}',
+	EXPERIENCES_IN: '{0} تجارب في {1}',
 	TOP_COLLECTIONS_IN: 'أهم المجموعات في {0}',
 
 	DOWNLOAD_APPS: {

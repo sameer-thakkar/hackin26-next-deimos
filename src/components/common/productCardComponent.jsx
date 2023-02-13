@@ -556,17 +556,22 @@ ProductCardComponentElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id, router, searchCardData } = ownProps;
-	if (searchCardData) {
-		return {
-			productCard: searchCardData,
-			type: PRODUCT_CARD_TYPES.SEARCH_CARD,
-		};
-	}
 	const productCard = getProductCard(state, id);
 	const cityCode = productCard?.cityCode;
 	const city = getCity(state, cityCode);
-	const paramLang = router.query.lang;
 	const pageType = getCurrentPage(state);
+	const {
+		query: { lang: paramLang },
+	} = router;
+
+	if (searchCardData) {
+		return {
+			productCard: searchCardData,
+			cardType: PRODUCT_CARD_TYPES.REGULAR,
+			city,
+			paramLang,
+		};
+	}
 	return {
 		productCard,
 		city,

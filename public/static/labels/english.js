@@ -1536,6 +1536,7 @@ export const EN = {
 
 	TOP_COLLECTIONS: 'Top Collections',
 	COLLECTIONS_IN: 'Collections in {0}',
+	EXPERIENCES_IN: '{0} Experiences in {1}',
 	TOP_COLLECTIONS_IN: 'Top Collections in {0}',
 
 	DOWNLOAD_APPS: {

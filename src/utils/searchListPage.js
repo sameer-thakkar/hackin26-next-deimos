@@ -106,6 +106,26 @@ const hasAvailableSearchResults = searchResults => {
 	return productHits.length > 0;
 };
 
+export const checkSearchListResults = (cityBased, worldWide, cityCode) => {
+	const { products, collections } = worldWide ?? {};
+	const { hits: worldWideProductHits } = products ?? {};
+	const { hits: worldWideCollectionHits } = collections ?? {};
+	let cityHits = false;
+
+	if (cityCode) {
+		const { products, collections } = cityBased ?? {};
+		const { hits: cityProductHits } = products ?? {};
+		const { hits: cityCollectionHits } = collections ?? {};
+
+		cityHits = cityProductHits?.length || cityCollectionHits?.length;
+	}
+	return (
+		!!cityHits ||
+		!!worldWideProductHits?.length ||
+		!!worldWideCollectionHits?.length
+	);
+};
+
 const hasSearchResults = searchResults =>
 	searchResults && searchResults?.products;
 
@@ -122,6 +142,7 @@ const haveSearchResultsLoaded = ({
 			hasSearchResults(worldWideSearchResults)
 		);
 	}
+
 	return (
 		!isFetchingCityBasedResults &&
 		!isFetchingWorldWideResults &&
@@ -136,7 +157,11 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = getApiString(
 		queryParams.c || state?.city?.currentCityCode || '',
 	);
-	const cityBasedSearchResults = getSearchResults(state, query, cityCode);
+
+	let cityBasedSearchResults = null;
+	if (cityCode)
+		cityBasedSearchResults = getSearchResults(state, query, cityCode);
+
 	const worldWideSearchResults = getSearchResults(state, query);
 	const isFetchingCityBasedResults =
 		getFetchingStatusFromSearchResults(state, query, true, cityCode) ||

@@ -41,9 +41,23 @@ export const searchResults = (state = {}, action) => {
 					},
 				};
 			}
+			const prevProducts =
+				state.searchResults?.[query]?.[
+					!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+				].results.products;
+
+			const prevCollections =
+				state.searchResults?.[query]?.[
+					!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+				].results.collections;
+
 			const results = {
-				products: { hits: [] },
-				collections: { hits: [] },
+				products: { hits: [], isFetching: true, ...prevProducts },
+				collections: {
+					hits: [],
+					isFetching: true,
+					...prevCollections,
+				},
 			};
 			return {
 				...state,
@@ -61,6 +75,7 @@ export const searchResults = (state = {}, action) => {
 							]?.['results'],
 							...results,
 							[type]: {
+								...results[type],
 								...state?.[query]?.[
 									!isWorldWideSearch && cityCode
 										? cityCode
@@ -85,12 +100,13 @@ export const searchResults = (state = {}, action) => {
 				showMore,
 				isWorldWideSearch,
 			} = action;
-			const fResults = (showMore
-				? state?.[query]?.[
-						!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
-				  ]?.results?.[productOnly ? 'products' : 'collections']
-						?.hits || []
-				: []
+			const fResults = (
+				showMore
+					? state?.[query]?.[
+							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+					  ]?.results?.[productOnly ? 'products' : 'collections']
+							?.hits || []
+					: []
 			).concat(results);
 			const finalNumHits =
 				(showMore

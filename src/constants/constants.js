@@ -1767,6 +1767,16 @@ export const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = [
 	'book.london-theater-tickets.com',
 ];
 
+export const SEARCH_RESULT_TYPE = {
+	CITY_COLLECTION: 'City Collection',
+	CITY_EXPERIENCE: 'City Experience',
+	WORLDWIDE_EXPERIENCE: 'Worldwide Experience',
+	WORLDWIDE_COLLECTION: 'Worldwide Collection',
+};
+
+export const DINO_LOTTIE_URL =
+	'https://cdn-imgix-open.headout.com/search/dino.json';
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',

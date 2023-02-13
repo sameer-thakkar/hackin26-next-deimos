@@ -1569,6 +1569,7 @@ export const IT = {
 	PLEASE_SELECT: 'Si prega di effettuare una selezione',
 
 	COLLECTIONS_IN: 'Collezioni per {0}',
+	EXPERIENCES_IN: '{0} Esperienze in {1}',
 	TOP_COLLECTIONS_IN: 'Le migliori collezioni per {0}',
 	TOP_COLLECTIONS: 'Le collezioni più apprezzate',
 
