@@ -19,6 +19,8 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Conditional from 'Components/common/conditional';
+import WanderFestBanner from 'Components/common/wanderFestBanner';
+
 const UniversalSearchStrip = dynamic(() =>
 	import('Components/common/universalSearchStrip'),
 );
@@ -43,10 +45,18 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { WFDwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
+`;
+
+const StyledWFBannerContainer = styled.div`
+	width: 100%;
+	margin: 0rem auto 4rem;
+	margin-top: ${({ $isExperiment }) => ($isExperiment ? '4rem' : '2rem')};
+	max-width: 120rem;
 `;
 
 class HomePage extends React.Component {
@@ -158,9 +168,9 @@ class HomePage extends React.Component {
 						autoScrollOnFocus
 					/>
 				</Conditional>
-				<Conditional if={!isControl}>
-					<SpaceBlock space={7.2} />
-				</Conditional>
+				<StyledWFBannerContainer $isExperiment={!isControl}>
+					<WanderFestBanner logo={<WFDwebLogo />} />
+				</StyledWFBannerContainer>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}

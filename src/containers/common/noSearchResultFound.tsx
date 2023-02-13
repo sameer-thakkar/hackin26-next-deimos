@@ -128,7 +128,9 @@ const NoSearchResultFound = ({ query, helmetFunctions }) => {
 	return (
 		<div className='search-page-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
-			<SearchHeader searched={query} />
+			<Conditional if={!isDesktop}>
+				<SearchHeader searched={query} />
+			</Conditional>
 			<div className='no-results-found'>
 				<SearchedQueryHeading>
 					<LH2>

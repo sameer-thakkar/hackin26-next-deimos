@@ -18,6 +18,7 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import WanderFestBanner from 'Components/common/wanderFestBanner';
 
 /* Utilities */
 import {
@@ -42,6 +43,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { WFMwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const HomePageWrapper = styled.div`
@@ -74,11 +76,11 @@ const StyledHeading = styled.div`
 	}
 `;
 
-const SpaceBlock = styled.div`
-	width: 100vw;
-	height: 2.4em;
+const StyledWFBannerContainer = styled.div`
+	width: 100%;
+	margin: 0 auto 2rem;
+	padding: 1rem 2.4rem 1rem;
 `;
-
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
@@ -144,6 +146,9 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
+				<StyledWFBannerContainer>
+					<WanderFestBanner logo={<WFMwebLogo />} />
+				</StyledWFBannerContainer>
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(
 						1,

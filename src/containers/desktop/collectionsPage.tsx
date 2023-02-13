@@ -215,7 +215,7 @@ const StyledDivider = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 4rem auto 1rem;
+	margin: 4rem auto 0rem;
 	max-width: 120rem;
 `;
 
