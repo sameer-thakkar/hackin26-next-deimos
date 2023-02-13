@@ -49,6 +49,7 @@ import {
 	trackEvent,
 	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
+import { truncateNumber } from 'Utils/gen';
 import { updateUserAttributes } from 'Actions/user';
 import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
@@ -60,7 +61,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
-import { getGCloudApiKey } from 'Utils/keyUtils';
 
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
 import BannerCarousel from 'Components/mobile/productPageRevamped/bannerCarousel';
@@ -74,6 +74,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { Chevron } from 'Assets/commonSvgs';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -139,8 +140,12 @@ const ContentOverlay = styled.div`
 	height: 100%;
 	width: 100%;
 	top: 0px;
-	z-index: 200;
+	z-index: 200000;
 	background: white;
+
+	.header-title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
 `;
 
 const ContentOverlayWrapper = styled.div`
@@ -401,7 +406,12 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
-		const header = <SimpleHeader text={strings.PP_HEADING_WHERE} />;
+		const header = (
+			<SimpleHeader
+				className='header-title'
+				text={strings.PP_HEADING_WHERE}
+			/>
+		);
 		const address = getAddressAsString(product);
 		const body = (
 			<MapOverlayWrapper>
@@ -465,11 +475,13 @@ class ProductPageElements extends ProductPageBase {
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(id, reviews);
+		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const header = (
 			<SimpleHeader
+				className='header-title'
 				text={strings.formatString(
-					strings.CUSTOMER_REVIEWS,
-					reviewsCount,
+					strings.PPRS_RATINGS_AND_REVIEWS +
+						` (${kFormattedRatingsCount})`,
 				)}
 			/>
 		);
@@ -483,6 +495,8 @@ class ProductPageElements extends ProductPageBase {
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
 					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
+					showSortOption={true}
+					sortType={strings.RECENT}
 				/>
 			</ReviewOverlayWrapper>
 		);
@@ -504,7 +518,7 @@ class ProductPageElements extends ProductPageBase {
 			</PhotosOverlayWrapper>
 		);
 
-		const header = <SimpleHeader text='Photos' />;
+		const header = <SimpleHeader className='header-title' text='Photos' />;
 
 		this.setOverlay(header, body, null, 'black-header');
 	};
@@ -694,6 +708,7 @@ class ProductPageElements extends ProductPageBase {
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
+		const kFormattedRatingsCount = truncateNumber(ratingsCount);
 		const disableTranslate = this.shouldDisableTranslate();
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,
@@ -849,7 +864,10 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={topUserReviews.length > 0}>
 						<div id='reviews-section'>
 							<AccordionContentSection
-								heading={strings.PPRS_RATINGS_AND_REVIEWS}
+								heading={
+									strings.PPRS_RATINGS_AND_REVIEWS +
+									` (${kFormattedRatingsCount})`
+								}
 								trackSectionViews={this.trackSectionViews}
 								isAccordionPanelOpen
 							>
@@ -968,6 +986,7 @@ class ProductPageElements extends ProductPageBase {
 							<CustomHeader
 								className={overlayHeaderClass}
 								onSVGClick={this.onOverlayCloseClick}
+								icon={<Chevron orientation='left' />}
 							>
 								<div>{overlayHeader}</div>
 							</CustomHeader>

@@ -23,13 +23,14 @@ const Image: React.FC<CustomImageProps> = ({
 	priority,
 	useImg = false, // TODO: Get rid of useImg prop once NextJS removes wrappers for images. (feature is currently in Beta)
 	style = {},
+	fit = null,
 	...otherProps
 }) => {
 	const sanitizedUrl = sanitiseImageUrl({ url: src });
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;
-	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density });
+	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density, fit });
 	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);
 
 	React.useEffect(() => {

@@ -5,7 +5,7 @@ import Star from './star';
 import { StarIcon } from 'Constants/descriptorSvg';
 
 const RatingContainer = styled.div`
-	margin-top: ${props => (props.isMobile ? '0.125rem' : '0.5rem')};
+	display: flex;
 `;
 
 function Rating({ value, fillColor, emptyColor, isMobile }) {

@@ -5,9 +5,11 @@ import { StarEmptySvg, StarFullSvg, StarHalfSvg } from 'Assets/svg/star';
 
 const StarContainer = styled.div`
 	display: inline-block;
-	background-size: 100%;
-	width: 1.4em;
-	margin-right: 0.5rem;
+	margin-right: 0.2rem;
+
+	:last-child {
+		margin-right: 0;
+	}
 `;
 
 const StarSvg = ({ fillValue, fillColor }) => {

@@ -163,6 +163,18 @@ export const EN = {
 	PPPR_LOAD_MORE: 'Load {0} more reviews',
 	CUSTOMER_REVIEWS: '{0} customer reviews',
 	REVIEW_COUNT: '{0} reviews',
+	FILTER: 'Filter',
+	SORT_BY: 'Sort by',
+	RECENT: 'Recent',
+	RATING_HIGH_TO_LOW: 'Rating: High to Low',
+	RATING_LOW_TO_HIGH: 'Rating: Low to High',
+	TOP_REVIEWS: 'Top Reviews',
+	APPLY: 'Apply',
+	RESET: 'Reset',
+	SEE_MORE: 'See More',
+	SEE_LESS: 'See Less',
+	MORE_PHOTO: 'more',
+	MORE_PHOTOS: 'more',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: '100% SECURE PAYMENTS',

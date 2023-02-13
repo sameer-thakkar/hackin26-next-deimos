@@ -14,4 +14,5 @@ export interface CustomImageProps extends ImageProps {
 	useImg?: boolean;
 	layout?: ILayoutValue;
 	fill?: boolean;
+	fit?: string;
 }

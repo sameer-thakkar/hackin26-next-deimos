@@ -1,25 +1,24 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { toFixedWithPrecision } from 'Utils/gen';
+import { getFontDetailsByLabel } from '@headout/aer';
+import Rating from 'Components/common/productPageRevamped/rating';
 /* Const */
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import { truncateNumber } from 'Utils/gen';
 
-const RatingBarWrapper = styled.div`
+const RatingWrapper = styled.div`
 	display: flex;
-	margin-bottom: 0.8em;
+	margin-bottom: 0.8rem;
 	align-items: center;
 `;
 
 const RatingLabel = styled.div`
-	width: 8em;
-	text-align: left;
-	margin-right: 0.5em;
+	margin-right: 2rem;
 
-	span.notranslate {
-		font-size: 1.2rem;
+	@media (max-width: 768px) {
+		margin-right: 2.6rem;
 	}
 `;
 
@@ -28,10 +27,16 @@ const BarWrapper = styled.div`
 `;
 
 const BarBase = styled.div`
+	flex: 1 0 auto;
+	margin-right: 2.2rem;
 	height: 0.4rem;
 	border-radius: 0.4rem;
 	background-color: #ebebeb;
 	flex: 1 0 auto;
+
+	@media (max-width: 768px) {
+		margin-right: 1.7rem;
+	}
 `;
 
 const BarFill = styled.div`
@@ -41,30 +46,29 @@ const BarFill = styled.div`
 `;
 
 const RatingCount = styled.div`
-	width: 3.8em;
+	width: 2.4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	text-align: right;
-	font-weight: 500;
-	font-size: 1.2rem;
 `;
 
 const RatingBar = ({ rating, count, totalCount }) => {
 	const percentage = (100 * count) / totalCount;
-	const roundedPercentage = toFixedWithPrecision(percentage, 0);
+	const kFormattedCount = truncateNumber(count);
 	const displayLength =
 		percentage <= 2 && percentage !== 0 ? 2 : Math.min(percentage, 100);
 
 	return (
-		<RatingBarWrapper>
+		<RatingWrapper>
 			<RatingLabel data-qa-marker='ratings-bar-label'>
-				<LSpan>{strings.RATING_LEVEL[rating]}</LSpan>
+				<Rating value={rating} fillColor={colors.CANDY_PINK} />
 			</RatingLabel>
 			<BarWrapper>
 				<BarBase>
 					<BarFill style={{ width: `${displayLength}%` }} />
 				</BarBase>
 			</BarWrapper>
-			<RatingCount>{roundedPercentage}%</RatingCount>
-		</RatingBarWrapper>
+			<RatingCount>{kFormattedCount}</RatingCount>
+		</RatingWrapper>
 	);
 };
 

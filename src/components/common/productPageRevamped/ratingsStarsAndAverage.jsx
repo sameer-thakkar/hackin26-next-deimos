@@ -1,16 +1,19 @@
 import React from 'react';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
+import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import { StarIcon } from 'Constants/descriptorSvg';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+import { truncateNumber } from 'Utils/gen';
 
 const Wrapper = styled.div`
 	.ratings-count {
-		color: ${colors.GREY['66']};
-		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		color: ${colors.GREY['G3']};
 	}
 
 	@media (max-width: 768px) {
@@ -43,19 +46,25 @@ const RatingsAverage = styled.div`
 	}
 `;
 
-const RatingsStarsAndAverage = ({ averageRating, ratingsCount }) => (
-	<Wrapper>
-		<RatingsAverage>
-			{parseFloat(averageRating.toFixed(1))}
-			<StarIcon />
-		</RatingsAverage>
-		<LSpan className='ratings-count'>
-			{ratingsCount}{' '}
-			{ratingsCount > 1
-				? strings.RATINGS.plural
-				: strings.RATINGS.singular}
-		</LSpan>
-	</Wrapper>
-);
+const RatingsStarsAndAverage = ({ averageRating, ratingsCount }) => {
+	const kFormattedRatingsCount = truncateNumber(ratingsCount);
+
+	return (
+		<Wrapper>
+			<RatingsAverage>
+				{averageRating.toFixed(1)}
+				<StarIcon />
+			</RatingsAverage>
+			<Conditional if={ratingsCount}>
+				<LSpan className='ratings-count'>
+					{kFormattedRatingsCount}{' '}
+					{ratingsCount > 1
+						? strings.RATINGS.plural
+						: strings.RATINGS.singular}
+				</LSpan>
+			</Conditional>
+		</Wrapper>
+	);
+};
 
 export default RatingsStarsAndAverage;

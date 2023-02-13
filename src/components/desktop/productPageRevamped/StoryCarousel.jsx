@@ -1,0 +1,421 @@
+import { useState, useEffect, useRef } from 'react';
+import styled, { keyframes } from 'styled-components';
+import moment from 'moment-timezone';
+import { strings } from '@headout/aqua';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Rating from 'Components/common/productPageRevamped/rating';
+import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import colors from 'Static/typography/colors';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import { ChevronLeftSvg } from 'Assets/svg/desktop/chevronLeft';
+import { ChevronRightSvg } from 'Assets/svg/desktop/chevronRight';
+import TYPE_LABELS from 'Static/typography/labels';
+import { CloseSvg } from 'Assets/svg/desktop/close';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+const StoryCarouselContainer = styled.div`
+	display: flex;
+	align-items: center;
+	position: relative;
+
+	.prevButton,
+	.nextButton {
+		background: ${colors.WHITE};
+		padding: 1rem;
+		width: 3.6rem;
+		height: 3.6rem;
+		border-radius: 50%;
+		margin-right: 1.2rem;
+	}
+
+	.nextButton {
+		margin-right: 0;
+		margin-left: 1.2rem;
+	}
+`;
+
+const StoryContainer = styled.div`
+	width: 43.8rem;
+	height: 70rem;
+	color: ${colors.WHITE};
+	position: relative;
+	border-radius: 0.8rem;
+
+	.img {
+		width: 43.8rem;
+		height: 70rem;
+		border-radius: 0.8rem;
+	}
+`;
+
+const ReviewCaptionContainer = styled.div`
+	width: 43.8rem;
+	background: linear-gradient(
+		180deg,
+		rgba(0, 0, 0, 0) 0%,
+		rgba(0, 0, 0, 0.8) 90%
+	);
+	position: absolute;
+	bottom: 0;
+	padding: 2.4rem;
+`;
+
+const ReviewerNameRatingContainer = styled.div`
+	width: 100%;
+
+	.reviewer-name {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+
+	.review-time {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.WHITE};
+	}
+`;
+
+const ReviewerNameTimeContainer = styled.div`
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+`;
+
+const RatingContainer = styled.div`
+	margin-top: 0.4rem;
+`;
+
+const ReviewerDetails = styled.div`
+	display: flex;
+	align-items: center;
+	margin-bottom: 1.6rem;
+
+	.reviewer-image {
+		width: 4.8rem;
+		height: 4.8rem;
+		border-radius: 50%;
+		margin-right: 0.8rem;
+	}
+`;
+const ReviewContent = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	display: -webkit-box;
+	-webkit-line-clamp: ${({ readMore }) => (readMore ? 4 : null)};
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow: ${({ readMore }) => (!readMore ? 'scroll' : 'hidden')};
+	max-height: ${({ readMore }) => !readMore && '42rem'};
+	padding-right: ${({ readMore }) => !readMore && '1.2rem'};
+
+	.read-more {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	}
+`;
+
+const ReadMoreBtn = styled.button`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	margin-top: 1.6rem;
+`;
+
+const OverlayContainer = styled.div`
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+`;
+
+const StoryTimerContainer = styled.div`
+	position: absolute;
+	top: 2.4rem;
+	padding: 0 2.4rem;
+	display: flex;
+	width: 100%;
+`;
+
+const StoryTimerBar = styled.div`
+	width: 100%;
+	height: 0.3rem;
+	border-radius: 0.3rem;
+	background: ${colors.GREY.C4};
+	background: ${({ active }) => active && colors.GREY.C4};
+	background: ${({ isViewed }) => isViewed && colors.WHITE};
+	position: relative;
+	margin-right: 0.5rem;
+
+	&:last-child {
+		margin-right: 0;
+	}
+`;
+
+const timerIndicator = keyframes`
+	from {
+		width: 0;
+	}
+
+	to {
+		width: 100%;
+	}
+`;
+
+const StoryTimerIndicator = styled.div`
+	height: 100%;
+	width: 0;
+	border-radius: 0.3rem;
+	background: ${colors.WHITE};
+	position: absolute;
+	top: 0;
+	left: 0;
+	animation: ${timerIndicator} 10s linear;
+`;
+
+const CloseButton = styled.button`
+	position: fixed;
+	top: 4.2rem;
+	right: 4.2rem;
+	background: rgba(255, 255, 255, 0.3);
+	padding: 0.6rem;
+	border-radius: 0.6rem;
+`;
+
+const StoryCarouselDesktop = ({
+	storyIndex,
+	reviewMedias,
+	content,
+	rating,
+	customerName,
+	imageURL,
+	reviewTime,
+	setShowStoryCarousel,
+}) => {
+	const [currentStoryIndex, setCurrentStoryIndex] = useState(storyIndex || 0);
+	const [timerInterval, setTimerInterval] = useState(null);
+	const [elapsedTime, setElapsedTime] = useState(0);
+	const [showMoreBtn, setShowMoreBtn] = useState(false);
+	const [readMore, setReadMore] = useState(true);
+	const reviewContentRef = useRef(null);
+	const currentStory = reviewMedias[currentStoryIndex].url;
+	const getReviewTime = moment(reviewTime).format('MMM, YYYY');
+
+	const getCapitalizedFirstName = capitalizeFirstLetter(
+		getFirstName(customerName),
+	);
+
+	const clearAndSetNewInterval = () => {
+		clearInterval(timerInterval);
+
+		setTimerInterval(
+			setInterval(() => {
+				setElapsedTime(10000);
+			}, 10000),
+		);
+
+		setElapsedTime(0);
+	};
+
+	useEffect(() => {
+		if (readMore) {
+			const interval = setInterval(() => {
+				setElapsedTime(10000);
+			}, 10000);
+
+			setTimerInterval(interval);
+
+			return () => clearInterval(interval);
+		} else {
+			return clearInterval(timerInterval);
+		}
+	}, [readMore]);
+
+	useEffect(() => {
+		if (elapsedTime >= 10000) {
+			clearAndSetNewInterval();
+
+			setCurrentStoryIndex(prevIndex => {
+				return (prevIndex + 1) % reviewMedias.length;
+			});
+		}
+	}, [elapsedTime]);
+
+	useEffect(() => {
+		if (
+			reviewContentRef.current?.scrollHeight >
+			reviewContentRef.current?.offsetHeight
+		) {
+			setShowMoreBtn(true);
+		}
+	}, []);
+
+	useEffect(() => {
+		if (
+			currentStoryIndex === reviewMedias.length - 1 &&
+			elapsedTime === 10000
+		) {
+			return setShowStoryCarousel(false);
+		}
+	}, [currentStoryIndex, elapsedTime]);
+
+	const toggleContent = () => {
+		setReadMore(!readMore);
+
+		trackEvent({
+			eventName: 'Read More Clicked',
+			[ANALYTICS_PROPERTIES.RATING]: rating,
+			[ANALYTICS_PROPERTIES.IS_MEDIA_PRESENT]: reviewMedias?.length
+				? true
+				: false,
+		});
+	};
+
+	const handleNextButtonClick = () => {
+		setCurrentStoryIndex(prevIndex => {
+			return (prevIndex + 1) % reviewMedias.length;
+		});
+		setElapsedTime(0);
+		setReadMore(true);
+
+		trackEvent({
+			eventName: 'Reviews Media Scrolled',
+			[ANALYTICS_PROPERTIES.RATING]: rating,
+			[ANALYTICS_PROPERTIES.CHEVRON_SCROLLED]: 'right',
+		});
+	};
+
+	const handlePrevButtonClick = () => {
+		setCurrentStoryIndex(prevIndex => {
+			return (prevIndex + reviewMedias.length - 1) % reviewMedias.length;
+		});
+		setElapsedTime(0);
+		setReadMore(true);
+
+		trackEvent({
+			eventName: 'Reviews Media Scrolled',
+			[ANALYTICS_PROPERTIES.RATING]: rating,
+			[ANALYTICS_PROPERTIES.CHEVRON_SCROLLED]: 'left',
+		});
+	};
+
+	return (
+		<StoryCarouselContainer>
+			<button
+				className='prevButton'
+				onClick={handlePrevButtonClick}
+				style={{
+					visibility: `${
+						currentStoryIndex === 0 ? 'hidden' : 'visible'
+					}`,
+				}}
+			>
+				<ChevronLeftSvg />
+			</button>
+
+			<StoryContainer>
+				<Image
+					className='img'
+					useImg
+					width={438}
+					height={700}
+					layout='fill'
+					src={currentStory}
+					alt='review-image'
+				/>
+
+				<Conditional if={!readMore}>
+					<OverlayContainer />
+				</Conditional>
+
+				<ReviewCaptionContainer readMore={readMore}>
+					<ReviewerDetails>
+						<Image
+							className='reviewer-image'
+							width={48}
+							height={48}
+							src={imageURL}
+							alt={customerName}
+						/>
+
+						<ReviewerNameRatingContainer>
+							<ReviewerNameTimeContainer>
+								<LSpan className='reviewer-name'>
+									{getCapitalizedFirstName}
+								</LSpan>
+
+								<LSpan className='review-time'>
+									{getReviewTime}
+								</LSpan>
+							</ReviewerNameTimeContainer>
+
+							<RatingContainer>
+								<Rating
+									value={rating}
+									fillColor={colors.CANDY_PINK}
+								/>
+							</RatingContainer>
+						</ReviewerNameRatingContainer>
+					</ReviewerDetails>
+
+					<ReviewContent ref={reviewContentRef} readMore={readMore}>
+						{content}
+					</ReviewContent>
+
+					<Conditional if={showMoreBtn}>
+						<ReadMoreBtn
+							className='read-more'
+							onClick={toggleContent}
+						>
+							{readMore
+								? `${strings.READ_MORE} +`
+								: `${strings.SEE_LESS} -`}
+						</ReadMoreBtn>
+					</Conditional>
+				</ReviewCaptionContainer>
+				<StoryTimerContainer>
+					{reviewMedias.map((_, index) => (
+						<StoryTimerBar
+							isViewed={currentStoryIndex > index}
+							active={currentStoryIndex === index}
+							key={index}
+						>
+							<Conditional if={currentStoryIndex === index}>
+								<StoryTimerIndicator />
+							</Conditional>
+						</StoryTimerBar>
+					))}
+				</StoryTimerContainer>
+			</StoryContainer>
+
+			<button
+				className='nextButton'
+				onClick={handleNextButtonClick}
+				style={{
+					visibility: `${
+						currentStoryIndex === reviewMedias.length - 1
+							? 'hidden'
+							: 'visible'
+					}`,
+					display: 'inline',
+				}}
+			>
+				<ChevronRightSvg />
+			</button>
+
+			<CloseButton
+				onClick={() => {
+					setShowStoryCarousel(false);
+					trackEvent({
+						eventName: 'Story Mode Closed',
+						[ANALYTICS_PROPERTIES.RATING]: rating,
+					});
+				}}
+			>
+				<CloseSvg width={20} height={20} fill='#fff' />
+			</CloseButton>
+		</StoryCarouselContainer>
+	);
+};
+
+export default StoryCarouselDesktop;

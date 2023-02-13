@@ -111,13 +111,8 @@ class ReviewsPageElements extends ReviewsPageBase {
 			return <PageLoader />;
 		}
 
-		const {
-			id,
-			name,
-			discountedFuturesListingPrice,
-			listingPrice,
-			city,
-		} = product;
+		const { id, name, discountedFuturesListingPrice, listingPrice, city } =
+			product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
 		const isDiscountedFuturesAvailable = Boolean(
@@ -160,6 +155,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 									userReviews={this.userReviews}
 									showCount={20}
 									product={product}
+									showSortOption={true}
 								/>
 							) : null}
 						</ReviewsWrapper>

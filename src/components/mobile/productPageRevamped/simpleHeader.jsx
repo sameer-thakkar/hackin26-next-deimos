@@ -4,12 +4,12 @@ import styled from 'styled-components';
 
 const HeaderWrapper = styled.div`
 	display: flex;
+	align-items: center;
 	height: 5em;
 `;
 
 const TextWrapper = styled.div`
 	width: 100%;
-	font-size: 1.3em;
 	display: flex;
 	align-items: center;
 `;
@@ -26,9 +26,7 @@ const IconWrapper = styled.div`
 
 const SimpleHeader = ({ text, icon, onIconClick, className }) => (
 	<HeaderWrapper className={` ${className ? className.toString() : ''}`}>
-		<TextWrapper>
-			<span>{text}</span>
-		</TextWrapper>
+		<TextWrapper>{text}</TextWrapper>
 		{icon ? (
 			<IconWrapper onClick={onIconClick}>
 				<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>

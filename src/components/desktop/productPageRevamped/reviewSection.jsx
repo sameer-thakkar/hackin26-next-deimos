@@ -1,6 +1,8 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
 import PropTypes from 'prop-types';
+import cookies from 'nookies';
 import styled from 'styled-components';
 import ReviewElement from 'Components/common/productPageRevamped/reviewElement';
 import { getReviewsPageUrl } from 'Utils/productUtils';
@@ -9,9 +11,17 @@ import RatingBar from 'Components/common/productPageRevamped/ratingBar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import { Chevron } from 'Assets/commonSvgs';
 import RatingsStarsAndAverage from 'Components/common/productPageRevamped/ratingsStarsAndAverage';
+import TYPE_LABELS from 'Static/typography/labels';
+import {
+	getExperiencePageEventCommonProperties,
+	trackEvent,
+} from 'Utils/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const Wrapper = styled.div`
 	margin-bottom: 2rem;
@@ -28,7 +38,7 @@ const RatingsGraph = styled.div`
 	font-weight: 400;
 	padding-left: 4em;
 	flex: 1 1 auto;
-	max-width: 42rem;
+	max-width: 45.4rem;
 	margin-right: 10%;
 `;
 
@@ -36,23 +46,116 @@ const ReviewElementsWrapper = styled.div`
 	width: 90%;
 `;
 
-const ShowMoreButton = styled.div`
+const ShowMoreButton = styled.button`
 	display: flex;
 	align-items: center;
-	margin: 2rem 0;
-
+	margin-top: 4rem;
+	padding: 1.1rem 4rem 1.3rem;
 	text-align: center;
 	cursor: pointer;
-
-	color: ${colors.BEACH};
-	font-family: ${fonts.HALYARD.DISPLAY};
-	letter-spacing: 0.06rem;
-	font-size: 1.8rem;
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	border: 1px solid ${colors.GREY_DS.G2};
+	border-radius: 0.8rem;
 
 	svg {
 		margin-left: 0.5rem;
 		margin-bottom: -0.1rem;
 		width: 1.2rem;
+	}
+`;
+
+const SortContainer = styled.div`
+	margin-top: 2.4rem;
+	cursor: pointer;
+	position: relative;
+`;
+
+const SortTitleContainer = styled.div`
+	display: flex;
+	align-items: center;
+
+	.title {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	}
+
+	.sort-option {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+		margin: 0 0.8rem;
+	}
+
+	svg {
+		width: 1.2rem;
+	}
+`;
+
+const SortInputContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	background: ${colors.WHITE};
+	width: 26.4rem;
+	position: absolute;
+	top: 4.4rem;
+	z-index: 100;
+	padding: 1.6rem;
+	border: 1px solid ${colors.GREY.E2};
+	border-radius: 0.8rem;
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+
+	.sortInputField {
+		width: 100%;
+		margin-bottom: 1.6rem;
+		display: flex;
+
+		:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.sortInputField > label {
+		width: 100%;
+		cursor: pointer;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+	}
+
+	.radioContainer {
+		position: relative;
+	}
+
+	.radioContainer input {
+		cursor: pointer;
+		display: none;
+	}
+
+	.radioContainer .circle {
+		display: inline-block;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		border: 1px solid ${colors.GREY.C4};
+		position: absolute;
+		right: 0;
+	}
+
+	.radioContainer:hover .circle {
+		border-color: ${colors.PURPS};
+	}
+
+	.radioContainer input:checked + .circle {
+		background: ${colors.PURPS};
+		border: none;
+	}
+
+	.radioContainer input:checked + .circle:before {
+		content: '';
+		width: 0.8rem;
+		height: 0.8rem;
+		background: ${colors.WHITE};
+		border-radius: 50%;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
 	}
 `;
 
@@ -64,9 +167,97 @@ const ReviewSection = ({
 	showCount: initialShowCount,
 	totalReviews: totalReviewsCount,
 	onShowAllClick,
+	showSortOption,
 }) => {
-	const [showCount, setShowCount] = React.useState(initialShowCount || 3);
-	const [paginationStep] = React.useState(20);
+	const [showCount, setShowCount] = useState(initialShowCount || 3);
+	const [paginationStep] = useState(20);
+	const [showSortOptionsDropdown, setShowSortOptionsDropdown] =
+		useState(false);
+	const [sortOptionSelected, setSortOptionSelected] = useState(
+		strings.RECENT,
+	);
+	const [reviews, setReviews] = useState(userReviews);
+	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
+	const [experimentVariant, setExperimentVariant] = useState(null);
+	const cookie = cookies.get();
+	const hsid = cookie['h-sid'];
+
+	const handleFreeSpaceClick = e => {
+		if (!e.target.closest('.sort-container')) {
+			setShowSortOptionsDropdown(false);
+		}
+	};
+
+	useEffect(() => {
+		document.addEventListener('click', handleFreeSpaceClick, true);
+		return () => {
+			document.removeEventListener('click', handleFreeSpaceClick, true);
+		};
+	}, []);
+
+	useEffect(() => {
+		if (!hsid || hsid === HSID_DEFAULT_VALUE || isExperimentTracked) return;
+
+		if (!isExperimentTracked) {
+			setIsExperimentTracked(true);
+
+			const ABTestingVariant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
+				hsid,
+				true,
+			);
+
+			setExperimentVariant(ABTestingVariant);
+
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: ABTestingVariant,
+			});
+		}
+	}, [hsid]);
+
+	const handleSortOptions = e => {
+		const sortType = e.target.dataset.sort;
+		switch (sortType) {
+			case 'LOW_TO_HIGH':
+				const ascendeingReviews = reviews
+					.slice()
+					.sort((a, b) => a.rating - b.rating);
+				setReviews(ascendeingReviews);
+				trackEvent({
+					eventName: 'Reviews Sorted',
+					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
+				});
+				break;
+
+			case 'HIGH_TO_LOW':
+				const descendingReviews = reviews
+					.slice()
+					.sort((a, b) => b.rating - a.rating);
+				setReviews(descendingReviews);
+				trackEvent({
+					eventName: 'Reviews Sorted',
+					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
+				});
+				break;
+
+			case 'RECENT':
+				setReviews(userReviews);
+				trackEvent({
+					eventName: 'Reviews Sorted',
+					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
+				});
+				break;
+
+			default:
+				return;
+		}
+
+		setSortOptionSelected(e.target.value);
+		setShowSortOptionsDropdown(false);
+	};
 
 	const onShowMoreClick = () => {
 		const count =
@@ -74,10 +265,20 @@ const ReviewSection = ({
 				? userReviews.length
 				: showCount + paginationStep;
 		setShowCount(count);
+
+		trackEvent({
+			eventName: 'Show More Reviews Clicked',
+			...getExperiencePageEventCommonProperties(product),
+		});
 	};
 
-	const getProcessedReviews = (showCount = 3) =>
-		userReviews.slice(0, showCount);
+	const getProcessedReviews = (showCount = 3) => {
+		if (!showSortOption) {
+			return userReviews.slice(0, showCount);
+		}
+
+		return reviews.slice(0, showCount);
+	};
 
 	if (!product || !userReviews) {
 		return null;
@@ -115,7 +316,13 @@ const ReviewSection = ({
 		});
 
 	const reviewSectionComps = getProcessedReviews(showCount).map(
-		(userReview, index) => <ReviewElement {...userReview} key={index} />,
+		(userReview, index) => (
+			<ReviewElement
+				key={index}
+				experimentVariant={experimentVariant}
+				{...userReview}
+			/>
+		),
 	);
 
 	const totalReviews = totalReviewsCount || userReviews.length;
@@ -124,6 +331,14 @@ const ReviewSection = ({
 		product,
 		paramLang: params.lang,
 	});
+
+	const displaySortOptions = () => {
+		setShowSortOptionsDropdown(!showSortOptionsDropdown);
+
+		trackEvent({
+			eventName: 'Sort By Clicked',
+		});
+	};
 
 	const handleShowAllClick = e => {
 		e.stopPropagation();
@@ -142,6 +357,88 @@ const ReviewSection = ({
 					{ratingBarComps}
 				</RatingsGraph>
 			</Ratings>
+
+			<Conditional if={showSortOption}>
+				<SortContainer className='sort-container'>
+					<SortTitleContainer onClick={displaySortOptions}>
+						<span className='title'>{strings.SORT_BY}: </span>
+						<span className='sort-option'>
+							{sortOptionSelected}{' '}
+						</span>
+						<Chevron orientation='down' />
+					</SortTitleContainer>
+					<Conditional if={showSortOptionsDropdown}>
+						<SortInputContainer>
+							<div className='sortInputField'>
+								<label
+									className='radioContainer'
+									htmlFor={strings.RECENT}
+								>
+									{strings.RECENT}
+									<input
+										type='radio'
+										id={strings.RECENT}
+										name={strings.RECENT}
+										value={strings.RECENT}
+										checked={
+											sortOptionSelected ===
+											strings.RECENT
+										}
+										data-sort='RECENT'
+										onChange={handleSortOptions}
+									/>
+									<span className='circle'></span>
+								</label>
+							</div>
+
+							<div className='sortInputField'>
+								<label
+									className='radioContainer'
+									htmlFor={strings.RATING_HIGH_TO_LOW}
+								>
+									{strings.RATING_HIGH_TO_LOW}
+									<input
+										type='radio'
+										name={strings.RATING_HIGH_TO_LOW}
+										id={strings.RATING_HIGH_TO_LOW}
+										value={strings.RATING_HIGH_TO_LOW}
+										checked={
+											sortOptionSelected ===
+											strings.RATING_HIGH_TO_LOW
+										}
+										data-sort='HIGH_TO_LOW'
+										onChange={handleSortOptions}
+									/>
+									<span className='circle'></span>
+								</label>
+							</div>
+
+							<div className='sortInputField'>
+								<label
+									className='radioContainer'
+									htmlFor={strings.RATING_LOW_TO_HIGH}
+								>
+									{strings.RATING_LOW_TO_HIGH}
+									<input
+										type='radio'
+										name={strings.RATING_LOW_TO_HIGH}
+										id={strings.RATING_LOW_TO_HIGH}
+										value={strings.RATING_LOW_TO_HIGH}
+										checked={
+											sortOptionSelected ===
+											strings.RATING_LOW_TO_HIGH
+										}
+										data-sort='LOW_TO_HIGH'
+										onChange={handleSortOptions}
+									/>
+									<span className='circle'></span>
+								</label>
+							</div>
+						</SortInputContainer>
+					</Conditional>
+				</SortContainer>
+			</Conditional>
+
 			<ReviewElementsWrapper>{reviewSectionComps}</ReviewElementsWrapper>
 			{collapsed ? (
 				<Conditional if={showCount < totalReviews}>
@@ -155,10 +452,6 @@ const ReviewSection = ({
 							{/* prevent accordion collapse on click */}
 							<ShowMoreButton onClick={handleShowAllClick}>
 								<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
-								<Chevron
-									orientation='right'
-									strokeColor={colors.BEACH}
-								/>
 							</ShowMoreButton>
 						</a>
 					</Link>
@@ -175,10 +468,6 @@ const ReviewSection = ({
 								),
 							)}
 						</LSpan>
-						<Chevron
-							orientation='right'
-							strokeColor={colors.BEACH}
-						/>
 					</ShowMoreButton>
 				</Conditional>
 			)}

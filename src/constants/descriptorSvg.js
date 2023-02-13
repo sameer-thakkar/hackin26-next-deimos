@@ -167,19 +167,19 @@ export const StartIcon = props => {
 
 export const StarIcon = props => (
 	<svg
-		width='19'
-		height='18'
-		viewBox='0 0 19 18'
+		width='28'
+		height='28'
+		viewBox='0 0 28 28'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 		{...props}
 	>
 		<path
-			d='M9.20833 1.125L11.7833 6.34167L17.5417 7.18333L13.375 11.2417L14.3583 16.975L9.20833 14.2667L4.05833 16.975L5.04167 11.2417L0.875 7.18333L6.63333 6.34167L9.20833 1.125Z'
+			d='M14.2917 2.97498L17.8967 10.2783L25.9583 11.4566L20.125 17.1383L21.5017 25.165L14.2917 21.3733L7.08167 25.165L8.45833 17.1383L2.625 11.4566L10.6867 10.2783L14.2917 2.97498Z'
 			fill='#FF007A'
 			stroke='#FF007A'
-			strokeLinecap='round'
-			strokeLinejoin='round'
+			stroke-linecap='round'
+			stroke-linejoin='round'
 		/>
 	</svg>
 );

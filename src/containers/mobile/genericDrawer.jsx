@@ -48,17 +48,20 @@ const GenericDrawer = ({
 	isVisible,
 	setIsVisible,
 	analytics,
+	trackEvents = true,
 }) => {
 	const [visible, setVisible] = React.useState(isVisible ?? true);
 	React.useEffect(() => {
 		setVisible(isVisible ?? visible);
-		trackMwebDrawer({
-			isOpen: visible,
-			flowType: analytics.flowType,
-			tgid: analytics.tgid,
-			eventLabel: analytics.eventLabel,
-			[ANALYTICS_PROPERTIES.MB_NAME]: analytics.mbName,
-		});
+		if (trackEvents) {
+			trackMwebDrawer({
+				isOpen: visible,
+				flowType: analytics.flowType,
+				tgid: analytics.tgid,
+				eventLabel: analytics.eventLabel,
+				[ANALYTICS_PROPERTIES.MB_NAME]: analytics.mbName,
+			});
+		}
 	}, [isVisible]);
 	return (
 		<>

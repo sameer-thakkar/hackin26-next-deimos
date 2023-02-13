@@ -89,6 +89,7 @@ export const makeIMGIXUrl = ({
 	density = 1.5,
 	fm = null,
 	quality = null,
+	fit = 'min',
 }) => {
 	const query = new URLSearchParams();
 	const format = url?.includes('.svg') ? 'svg' : fm;
@@ -99,7 +100,7 @@ export const makeIMGIXUrl = ({
 
 	query.set('auto', 'compress,format');
 	query.set('crop', 'faces');
-	query.set('fit', 'min');
+	query.set('fit', !fit ? 'min' : fit);
 
 	return `${url}?${query.toString()}`;
 };
