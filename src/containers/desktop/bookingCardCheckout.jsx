@@ -124,6 +124,7 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { isCouponTypeBOGO } from 'Utils/promoUtils';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -1132,9 +1133,11 @@ class BookingCardCheckout extends React.Component {
 			productTags,
 			isOnSelectPage,
 			isPaxOnSelectPage,
+			booking,
 		} = this.props;
 		const {
 			currency,
+			promoCodeDiscount,
 			discountAsString,
 			inventoryDiscount,
 			priceAsString,
@@ -1155,10 +1158,11 @@ class BookingCardCheckout extends React.Component {
 		const discountLabel = isNonHeadoutWhitelabel({ host })
 			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
 			: strings.CMN_HEADOUT_DISCOUNT;
+		const promoCodeLabel = isCouponTypeBOGO(booking)
+			? strings.WANDERFEST_OFFER.B1G1
+			: strings.CMN_PROMO_CODE;
 		const hasFeeDiscountSection =
-			inventoryDiscount > 0 ||
-			walletCreditsUsed > 0 ||
-			breakup?.usingCoupon;
+			inventoryDiscount > 0 || walletCreditsUsed > 0 || promoCodeDiscount;
 
 		return (
 			<PricingBlockWrapper>
@@ -1193,9 +1197,9 @@ class BookingCardCheckout extends React.Component {
 					})}
 				</Conditional>
 
-				<Conditional if={breakup?.usingCoupon}>
+				<Conditional if={promoCodeDiscount}>
 					{this.renderPricingInfo({
-						label: strings.CMN_PROMO_CODE,
+						label: promoCodeLabel,
 						price: `- ${discountAsString}`,
 						textColor: colors.GREEN_3,
 						textMargin: 1.5,
@@ -1838,7 +1842,6 @@ const mapStateToProps = (state, ownProps) => {
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimeZone = getCurrentCityTimeZone(state);
 	const { showCashbackInfo } = getDomainConfig(state);
-
 	return {
 		id,
 		lang,

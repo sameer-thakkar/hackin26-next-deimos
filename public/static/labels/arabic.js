@@ -1776,4 +1776,8 @@ export const AR = {
 		VALID_FOR_MONTHS: 'صالح لمدة: {0} شهر',
 		VALID_FOR_DAYS: 'صالح لـ: {0} يوم',
 	},
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 };

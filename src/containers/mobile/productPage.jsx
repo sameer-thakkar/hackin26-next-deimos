@@ -13,6 +13,7 @@ import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
+	getOfferFromVariants,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -74,6 +75,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import BoosterPosition from 'Components/common/boosters/BoosterPosition';
+import OfferBooster from 'Components/common/boosters/OfferBooster';
 import { Chevron } from 'Assets/commonSvgs';
 
 const ProductPageWrapper = styled.div`
@@ -721,18 +724,26 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
-
+		const tgidOffer = getOfferFromVariants(variants);
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
 				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
 						<RenderOneOf
-							positionalConditions={[isDigitalExperienceProduct]}
+							positionalConditions={[
+								!!tgidOffer,
+								isDigitalExperienceProduct,
+							]}
 						>
-							<FreeCancellationRibbon
-								hasFreeCancellation={hasFreeCancellation}
-							/>
+							<BoosterPosition>
+								<OfferBooster offerText={tgidOffer} />
+							</BoosterPosition>
+							<BoosterPosition>
+								<FreeCancellationRibbon
+									hasFreeCancellation={hasFreeCancellation}
+								/>
+							</BoosterPosition>
 						</RenderOneOf>
 
 						<BannerCarousel

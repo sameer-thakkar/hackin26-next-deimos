@@ -1079,4 +1079,8 @@ export const JA = {
 		SLOT_UPDATED_SUCCESS:
 			'The slot has been updated successfully. You should receive your tickets shortly.',
 	},
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 };

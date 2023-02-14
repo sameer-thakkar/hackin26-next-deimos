@@ -51,16 +51,13 @@ import {
 	getBreakupObject,
 	getCashbackAmount,
 	getConversionString,
-	getCouponCashbackAmount,
 	getCurrency,
 	getDiscount,
 	getExtraChargesList,
 	getFinalPrice,
-	getInventoryDiscount,
 	getOriginalPrice,
 	getPriceBreakup,
 	getPricePayable,
-	getPriceSaved,
 	getProductCashbackAmount,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
@@ -74,11 +71,9 @@ import {
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
-	VALIDITY_TYPES,
 } from 'Constants/constants';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import AvailabilityText from './availabilityText';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
@@ -126,14 +121,20 @@ import { getPrefixedTourName } from 'Utils/tourUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { CashWings } from 'Assets/commonSvgs';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { trackEvent } from 'Utils/analytics';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-
+import {
+	BreakupLabel,
+	BreakupRow,
+	BreakupValue,
+	SavedBooster,
+	Separator,
+} from './priceSummary/styles';
+import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
 const TourBreakupSection = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -276,28 +277,6 @@ const ProductSummary = styled.div`
 	}
 `;
 
-const SavedBooster = styled.div`
-	display: grid;
-	grid-column-gap: 0.4rem;
-	padding: 0.4rem 0.6rem;
-	margin-top: 0.5rem;
-	border-radius: 0.2rem;
-	background: ${colors.SOOTHING_GREEN};
-	width: max-content;
-	grid-template-columns: auto auto;
-	align-items: center;
-
-	svg {
-		height: 1.3rem;
-		width: 1.3rem;
-	}
-
-	span {
-		color: ${colors.GREEN_3};
-		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
-	}
-`;
-
 const BookingSummaryWrapper = styled.div`
 	margin-top: ${({ isStickyVariant, marginTop, pageHasScrolled }) =>
 		isStickyVariant && pageHasScrolled ? `${marginTop}px` : '0'};
@@ -385,61 +364,6 @@ const DateTicketTypeContainer = styled.div`
 	}
 `;
 
-const TotalPayableWrapper = styled.div`
-	display: grid;
-	grid-template-columns: auto auto;
-	justify-content: space-between;
-
-	.payable-value,
-	.payable-title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	}
-`;
-
-const Separator = styled.div`
-	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
-		${colors.GREY['E2']};
-	margin: ${({ noMargin }) => (noMargin ? `2.4rem 0` : `2.4rem 2rem`)};
-`;
-
-const BreakupRow = styled.div`
-	display: flex;
-	justify-content: space-between;
-	margin-bottom: 1rem;
-	cursor: pointer;
-
-	@media (max-width: 768px) {
-		margin-bottom: 1.2rem;
-	}
-`;
-
-const BreakupLabel = styled.div`
-	display: grid;
-	grid-template-columns: auto 1rem;
-	grid-gap: 0.8rem;
-	align-items: center;
-	color: ${colors.GREY['44']};
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-
-	&.tea-green {
-		color: ${colors.GREEN_3};
-		path {
-			fill: ${colors.GREEN_3};
-		}
-	}
-
-	${({ hasIcon }) =>
-		hasIcon
-			? `
-		display: flex;
-		svg {
-			height: 1.6rem;
-			width: 1.6rem;
-		}
-	`
-			: ``};
-`;
-
 const IconTextWrapper = styled.div`
 	display: grid;
 	grid-template-columns: auto auto ${({ threeColumn }) =>
@@ -455,15 +379,6 @@ const IconTextWrapper = styled.div`
 	svg {
 		height: 1.4rem;
 		width: 1.4rem;
-	}
-`;
-
-const BreakupValue = styled.div`
-	color: ${colors.GREY['44']};
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
-
-	&.tea-green {
-		color: ${colors.GREEN_3};
 	}
 `;
 
@@ -693,7 +608,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 		if (!currency || !breakup) return;
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 		const pricePayable = getPricePayable(breakup);
-		const priceAsString = formatPrice(pricePayable, currency);
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
 		const billablePriceAsString = formatPrice(
@@ -702,13 +616,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 		);
 		const conversionString = getConversionString(breakup);
 		const promoCodeDiscount = getDiscount(breakup);
-		const inventoryDiscount = getInventoryDiscount(breakup);
+
 		const appliedPromoCode = getAppliedPromoCode(booking);
-		const couponDiscountAsString = formatPrice(promoCodeDiscount, currency);
-		const inventoryDiscountAsString = formatPrice(
-			inventoryDiscount,
-			currency,
-		);
 		const cashbackAmount = getCashbackAmount(breakup);
 		const cashbackAsString = formatPrice(cashbackAmount, currency);
 		const cashbackText = strings.formatString(
@@ -717,8 +626,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 		);
 		const productCashback = getProductCashbackAmount(breakup);
 		const productCashbackAsString = formatPrice(productCashback, currency);
-		const couponCashback = getCouponCashbackAmount(breakup);
-		const couponCashbackAsString = formatPrice(couponCashback, currency);
 		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
 		const selectionText = getPeopleDescription(booking);
 		const pricesWithSelections = this.isSeatmapProduct
@@ -728,32 +635,23 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const originalPriceAsString = formatPrice(originalPrice, currency);
 		const finalPrice = getFinalPrice(breakup);
 		const finalPriceAsString = formatPrice(finalPrice, currency);
-		const priceSavedAmount = getPriceSaved(breakup);
-		const priceSavedAsString = formatPrice(priceSavedAmount, currency);
+
 		const creditAndPurchaseDiscount = formatPrice(
 			cashbackAmount - pricePayable,
 			currency,
 		);
 		return {
 			currency,
-			priceAsString,
 			billableCurrency,
 			billablePriceAsString,
 			conversionString,
 			promoCodeDiscount,
-			inventoryDiscount,
 			appliedPromoCode,
-			couponDiscountAsString,
-			inventoryDiscountAsString,
 			cashbackAmount,
 			cashbackText,
 			cashbackAsString,
 			productCashback,
 			productCashbackAsString,
-			priceSavedAmount,
-			priceSavedAsString,
-			couponCashback,
-			couponCashbackAsString,
 			walletCreditsUsed,
 			walletCreditsAsString,
 			selectionText,
@@ -762,48 +660,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 			finalPriceAsString,
 			creditAndPurchaseDiscount,
 		};
-	};
-
-	getExtraChargesHTML = () => {
-		const { breakup } = this.props;
-		const currency = getCurrency(breakup);
-		const extraChargesList = getExtraChargesList(breakup);
-		return extraChargesList
-			? extraChargesList.map((item, index) => {
-					const { name, value } = item;
-					let itemName = name;
-					let tooltip = null;
-					const valueAsString = formatPrice(value, currency);
-					if (name === 'Fees') {
-						itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
-						tooltip = (
-							<BreakupItemTooltip
-								className='service-fee-tooltip'
-								text={itemName}
-								tooltipHTML={
-									<LP className='block'>
-										{
-											strings.EXTRA_CHARGES.SERVICE_FEE
-												.TOOLTIP_TEXT
-										}
-									</LP>
-								}
-								tooltipType='service fee'
-							/>
-						);
-					}
-					return (
-						<BreakupRow key={index}>
-							<BreakupLabel className='block item-name'>
-								{tooltip || itemName}
-							</BreakupLabel>
-							<BreakupValue className='block value'>
-								{valueAsString}
-							</BreakupValue>
-						</BreakupRow>
-					);
-			  })
-			: null;
 	};
 
 	getPaxSelectionPrices = () => {
@@ -1068,30 +924,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			isCombo,
 			isOnSelectPage,
 			isStickyVariant,
+			breakup,
 		} = this.props;
 		const {
-			priceAsString,
 			billableCurrency,
-			promoCodeDiscount,
-			appliedPromoCode,
 			currency,
-			couponCashback,
 			cashbackAmount,
 			cashbackAsString,
 			cashbackText,
-			couponDiscountAsString,
 			pricesWithSelections,
-			walletCreditsUsed,
-			walletCreditsAsString,
-			inventoryDiscount,
-			inventoryDiscountAsString,
-			priceSavedAmount,
-			priceSavedAsString,
 		} = this.getBreakupInfo();
-
-		const discountLabel = isNonHeadoutWhitelabel({ host })
-			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
-			: strings.CMN_HEADOUT_DISCOUNT;
 
 		const isMobile = !PlatformUtils.isDesktop();
 		const tooltipText = user ? (
@@ -1138,76 +980,15 @@ class BookingSummaryCardElements extends React.PureComponent {
 								),
 						  )
 						: null}
-					<Conditional
-						if={
-							walletCreditsUsed ||
-							promoCodeDiscount ||
-							couponCashback ||
-							inventoryDiscount > 0
-						}
-					>
-						<Separator noMargin dashed />
-					</Conditional>
-					{isCombo ? (
-						<BookingFeeSection />
-					) : (
-						this.getExtraChargesHTML()
-					)}
-					<Conditional if={inventoryDiscount > 0}>
-						<BreakupRow>
-							<BreakupLabel className='block item-name tea-green'>
-								{discountLabel}
-							</BreakupLabel>
-							<BreakupValue className='block lighter value tea-green'>
-								- {inventoryDiscountAsString}
-							</BreakupValue>
-						</BreakupRow>
-					</Conditional>
-					<Conditional if={walletCreditsUsed}>
-						<BreakupRow>
-							<BreakupLabel className='block item-name tea-green'>
-								{strings.CMN_HEADOUT_WALLET}
-							</BreakupLabel>
-							<BreakupValue className='block lighter value tea-green'>
-								- {walletCreditsAsString}
-							</BreakupValue>
-						</BreakupRow>
-					</Conditional>
-					{(appliedPromoCode && promoCodeDiscount) ||
-					couponCashback ? (
-						<BreakupRow>
-							<BreakupLabel hasIcon className='tea-green'>
-								{strings.CMN_PROMO_CODE}
-							</BreakupLabel>
-							<BreakupValue className='block tea-green value'>
-								{promoCodeDiscount
-									? `- ${couponDiscountAsString}`
-									: `${
-											billableCurrency
-												? billableCurrency?.localSymbol
-												: ''
-									  }0`}
-							</BreakupValue>
-						</BreakupRow>
-					) : null}
-					<Separator noMargin />
-					<TotalPayableWrapper isStickyVariant={isStickyVariant}>
-						<div className='payable-title'>
-							{strings.CP_TOTAL_PAYABLE}
-						</div>
-						<div className='payable-value'>{priceAsString}</div>
-						<Conditional
-							if={isStickyVariant && priceSavedAmount > 0}
-						>
-							<SavedBooster isStickyVariant={isStickyVariant}>
-								<SavedMoneySvg className='saved-money' />
-								<span className='block'>
-									{strings.YOU_SAVED} {priceSavedAsString}
-								</span>
-							</SavedBooster>
-						</Conditional>
-					</TotalPayableWrapper>
 
+					<BookingPriceBreakup
+						breakup={breakup}
+						pricing={pricing}
+						isStickyVariant={isStickyVariant}
+						host={host}
+						isCombo={isCombo}
+						booking={booking}
+					/>
 					<Conditional if={billableCurrency?.code !== currency?.code}>
 						<BreakupItemTooltip
 							text={
@@ -1607,7 +1388,6 @@ const mapStateToProps = (state, ownProps) => {
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const experienceTimezone = getCurrentCityTimeZone(state);
 	const { showCashbackInfo } = getDomainConfig(state);
-
 	return {
 		id,
 		product,

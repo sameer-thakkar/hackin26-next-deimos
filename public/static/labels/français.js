@@ -1849,6 +1849,10 @@ export const FR = {
 	HAPPY_HEADOUTING: 'Profitez bien de votre expérience Headout.💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Nous espérons que vous apprécierez votre expérience avec nous. Nous sommes impatients de vous revoir !',
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 
 	// wanderFest banner copy
 	UAE_EXP_ON_SALE: 'Les meilleures expériences des E.A.U. à PRIX RÉDUIT',

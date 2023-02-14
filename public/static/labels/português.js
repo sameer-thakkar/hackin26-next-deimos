@@ -1950,6 +1950,10 @@ export const PT = {
 	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE: `Encontre a experiência desejada e clique em audioguia.`,
 	HAPPY_HEADOUTING: `Tenha uma ótima visita com a Headout!💜`,
 	WE_HOPE_YOU_ENJOY_EXPERIENCE: `Esperamos que você aproveite a experiência. Não vemos a hora de te ter aqui de novo!`,
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 
 	// wanderFest banner copy
 	UAE_EXP_ON_SALE: 'As melhores experiências dos EAU com DESCONTO',

@@ -97,6 +97,10 @@ const SVGSelectPaxScreenContainer = styled.div`
 	.instructions-banner {
 		margin: 0 0 1.4rem;
 	}
+	.person-profile:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
 `;
 
 class SvgSelectPaxScreen extends React.Component {
@@ -215,6 +219,7 @@ class SvgSelectPaxScreen extends React.Component {
 			pricing,
 			booking,
 			host,
+			isCombo,
 			checkoutMetadata,
 		} = this.props;
 		const { name: headerTitle } = product;
@@ -277,7 +282,7 @@ class SvgSelectPaxScreen extends React.Component {
 						/>
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
-						<PersonSelection />
+						<PersonSelection isCombo={isCombo} />
 					) : (
 						<GroupSelection />
 					)}

@@ -1006,6 +1006,25 @@ export const isMultiVariantComboProduct = product =>
 
 export const getProductIdFromLocation = location => location?.query?.id;
 
+export const getVariantOffer = variant => {
+	const offer = variant?.wanderfestOffer;
+	switch (offer?.type) {
+		case 'B1G1':
+			return strings.WANDERFEST_OFFER.B1G1;
+		case 'DISCOUNT':
+			return strings.WANDERFEST_OFFER.FLASH_SALE;
+		default:
+			return null;
+	}
+};
+
+export const getOfferFromVariants = variants => {
+	const offerVariant = variants.find(
+		variant => getVariantOffer(variant) != null,
+	);
+	return getVariantOffer(offerVariant);
+};
+
 export const getSuffixNameFromTag = (allTags = []) => {
 	const suffixProductTagObj = allTags.filter(tag =>
 		tag.includes(SUFFIX_PRODUCT_NAME),

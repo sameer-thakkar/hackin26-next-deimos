@@ -18,51 +18,11 @@ const ProductOverviewWrapper = styled.div`
 	margin: 3rem 0;
 `;
 
-const ProductNameWrapper = styled.div`
-	display: flex;
-	align-items: center;
-	margin: 0.5em 0 0 0;
-`;
-
-const ProductName = styled.h1`
-	display: flex;
-	align-items: center;
-	width: 90%;
-
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 3em;
-	letter-spacing: 0.4px;
-	color: ${colors.GREY['44']};
-`;
-
 const ProductOverview = ({ product, disableTranslate, cookies }) => {
-	const { id, name, reviewsDetails, allTags } = product;
-
 	const className = disableTranslate ? 'notranslate' : '';
-	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
-	const suffixProductName = getSuffixNameFromTag(allTags);
-
-	const trackRatingsWidgetClicks = () => {
-		trackEvent({
-			eventName: 'Ratings Widget Clicked',
-			...getExperiencePageEventCommonProperties(product),
-		});
-	};
 
 	return (
 		<ProductOverviewWrapper className={className}>
-			<ProductNameWrapper>
-				<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
-			</ProductNameWrapper>
-			{ratingsCount > 0 ? (
-				<ProductRating
-					reviewsCount={reviewsCount}
-					numRatings={ratingsCount}
-					avgRating={averageRating}
-					trackRatingsWidgetClicks={trackRatingsWidgetClicks}
-				/>
-			) : null}
 			<ProductPageDescriptors product={product} cookies={cookies} />
 		</ProductOverviewWrapper>
 	);

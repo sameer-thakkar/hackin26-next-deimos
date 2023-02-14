@@ -1948,6 +1948,10 @@ export const NL = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 
 	// wanderFest banner copy
 	UAE_EXP_ON_SALE: 'De beste ervaringen in de VAE in de SALE',

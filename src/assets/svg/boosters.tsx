@@ -686,3 +686,42 @@ export const MTicketSvg = props => {
 		</svg>
 	);
 };
+
+export const OfferSvg = props => (
+	<svg
+		width='12'
+		height='12'
+		viewBox='0 0 12 12'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<g clip-path='url(#clip0_544_7059)'>
+			<path
+				d='M9.10667 7.55457L12 5.97956L9.13381 4.41939L9.16233 1L6.00825 2.71777L2.95208 1.05341L2.95311 4.38081L0 5.98879L2.95482 7.59776L3.07232 7.66172L3.01529 11L5.94229 9.40224L9.05514 10.9608L9.08297 7.58292L9.10667 7.55457Z'
+				fill='url(#paint0_radial_544_7059)'
+			/>
+		</g>
+		<defs>
+			<radialGradient
+				id='paint0_radial_544_7059'
+				cx='0'
+				cy='0'
+				r='1'
+				gradientUnits='userSpaceOnUse'
+				gradientTransform='translate(6 6) scale(5.61901 5.39268)'
+			>
+				<stop stop-color='#8000FF' />
+				<stop offset='0.239583' stop-color='#9855CD' />
+				<stop offset='1' stop-color='#FBEAB1' />
+			</radialGradient>
+			<clipPath id='clip0_544_7059'>
+				<rect
+					width='12'
+					height='10'
+					fill='white'
+					transform='translate(0 1)'
+				/>
+			</clipPath>
+		</defs>
+	</svg>
+);

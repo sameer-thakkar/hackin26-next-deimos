@@ -15,9 +15,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const CancellationRibbon = styled.div`
-	position: absolute;
-	top: 0.8rem;
-	left: 0.8rem;
 	display: flex;
 	align-self: center;
 	background: ${colors.WHITE};
@@ -33,7 +30,6 @@ const CancellationRibbon = styled.div`
 	`}
 	border-radius: 0.2em;
 	color: ${colors.GREY['44']};
-	z-index: 10;
 `;
 
 const FreeCancellationRibbon = ({

@@ -13,11 +13,11 @@ import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getBreakup,
+	getHost,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import NumberPicker from 'Components/common/numberPicker';
 import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -30,6 +30,7 @@ import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
 
 export const CorePersonSelection = styled.div`
 	position: relative;
@@ -500,24 +501,29 @@ class PersonSelectionElements extends React.Component {
 	};
 
 	render() {
-		const { finalProfilePersons, breakup, currency } = this.props;
+		const {
+			finalProfilePersons,
+			breakup,
+			isCombo,
+			pricing,
+			host,
+			booking,
+		} = this.props;
 		return (
 			<TourPersonSelectionWrapper className='mobile-person-selection'>
 				<CorePersonSelection>
 					{finalProfilePersons.map(this.renderProfile)}
 				</CorePersonSelection>
 				{breakup ? (
-					<div className='total-price-wrapper'>
-						<div className='price-label'>
-							<LSpan className='block'>
-								{strings.CP_TOTAL_PAYABLE}
-							</LSpan>
-						</div>
-						<div className='price-value'>
-							<LSpan className='block'>
-								{formatPrice(this.calcTotal(), currency)}
-							</LSpan>
-						</div>
+					<div css={{ width: '100%' }}>
+						<BookingPriceBreakup
+							breakup={breakup}
+							pricing={pricing}
+							isStickyVariant={true}
+							host={host}
+							isCombo={isCombo}
+							booking={booking}
+						/>
 					</div>
 				) : null}
 			</TourPersonSelectionWrapper>
@@ -544,7 +550,6 @@ const mapStateToProps = (state, ownProps) => {
 	const finalProfilePersons = priceProfile?.persons;
 	const { paxValidation, paxAvailability, tourId } = inventory || {};
 	const tour = getTour(pricing, tourId);
-
 	return {
 		id,
 		location,
@@ -562,6 +567,7 @@ const mapStateToProps = (state, ownProps) => {
 		groupSize,
 		currency: product?.currency,
 		tour,
+		host: getHost(state),
 	};
 };
 

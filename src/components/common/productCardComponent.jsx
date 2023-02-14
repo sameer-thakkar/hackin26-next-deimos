@@ -14,6 +14,7 @@ import {
 	getDescriptorByType,
 	getProductCardClickUrl,
 	getProductCashback,
+	getVariantOffer,
 	productCardBoosterOrder,
 } from 'Utils/productUtils';
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
@@ -46,6 +47,9 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import RenderOneOf from 'Components/common/renderOneOf';
+import OfferBooster from 'Components/common/boosters/OfferBooster';
+import BoosterPosition from 'Components/common/boosters/BoosterPosition';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -347,6 +351,7 @@ class ProductCardComponentElements extends React.Component {
 			listingAvailability,
 			primarySubCategory,
 			primaryCategory,
+			wanderfestOffer,
 		} = productCard;
 		let l2Booster;
 		const cityName = city?.['displayName'] || '';
@@ -431,6 +436,7 @@ class ProductCardComponentElements extends React.Component {
 				descriptors,
 			}) || false;
 		const cashback = getProductCashback(productCard);
+		const variantOffer = getVariantOffer({ wanderfestOffer });
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
 		const { pathname } = router;
@@ -451,9 +457,14 @@ class ProductCardComponentElements extends React.Component {
 					fullWidthCards={fullWidthCards}
 					isComparisonTable={isComparisonTable}
 				>
-					<Conditional if={l1Booster}>
+					<RenderOneOf
+						positionalConditions={[!!variantOffer, l1Booster]}
+					>
+						<BoosterPosition>
+							<OfferBooster offerText={variantOffer} />
+						</BoosterPosition>
 						<L1Booster boosterText={l1Booster} />
-					</Conditional>
+					</RenderOneOf>
 					<ProductImage
 						isTopPicks={isTopPicks}
 						isComparisonTable={isComparisonTable}

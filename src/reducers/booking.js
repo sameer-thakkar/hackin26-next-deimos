@@ -627,6 +627,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					isApplied: false,
 					promoCode,
 					appliedPromoCode: promoCode,
+					couponType: booking.promoObject?.couponType,
 				};
 				booking = {
 					...booking,
@@ -647,7 +648,7 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 		}
 		case ActionTypes.FETCHED_BREAKUP: {
 			const { id, couponCode, breakup, selectedVariantId } = action;
-			const { usingCoupon } = breakup;
+			const { usingCoupon, appliedCoupon } = breakup;
 			let booking = state?.[id];
 			const isLatestFetchData =
 				action.timestamp >= booking?.breakupFetchTimestamp;
@@ -657,12 +658,12 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				}
 				const { breakup: previousBreakup } = booking;
 				const promoObject = {
-					promoCode: couponCode,
-					appliedPromoCode: couponCode,
+					promoCode: couponCode || appliedCoupon?.code,
+					appliedPromoCode: couponCode || appliedCoupon?.code,
 					isApplied: usingCoupon,
 					shallApplyPromoCode: false,
+					couponType: appliedCoupon?.discountType,
 				};
-
 				const breakupObject = breakup;
 				const finalBreakupObject = {
 					...(previousBreakup && { ...previousBreakup }),

@@ -1464,3 +1464,7 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 		return null;
 	}
 };
+
+export const hasCustomerCountChanged = (booking, prevBooking) =>
+	booking?.selectionMap !== prevBooking?.selectionMap ||
+	booking?.groupSize !== prevBooking?.groupSize;

@@ -55,6 +55,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
+import { getVariantOffer } from 'Utils/productUtils';
 
 const StyledWrapper = styled.div`
 	.next-button,
@@ -249,7 +250,7 @@ const TourWrapper = ({
 	};
 
 	const getTourList = (pricing, selectedDate) => {
-		const { inventoryMap, tourMap } = pricing;
+		const { inventoryMap, tourMap, variants } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const availableTours = [];
 		let unavailableTours = [];
@@ -260,6 +261,7 @@ const TourWrapper = ({
 				const inv = inventoryByDate[tourId];
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
+				const variant = variants?.find(({ id }) => id === variantId);
 				const priceOf = inventory => {
 					if (!inventory?.priceProfile)
 						return Number.MAX_SAFE_INTEGER;
@@ -285,6 +287,7 @@ const TourWrapper = ({
 					inventory: minPriceInv,
 					scheduleInventory: firstSlot,
 					hasOtherPrices,
+					offer: getVariantOffer(variant),
 				});
 			});
 
@@ -310,6 +313,7 @@ const TourWrapper = ({
 						scheduleInventory: closestInfo
 							? closestInfo.closestAvailableInventory
 							: null,
+						offer: false,
 					};
 				})
 				.sort(
@@ -370,6 +374,7 @@ const TourWrapper = ({
 				inventory,
 				hasOtherPrices,
 				scheduleInventory,
+				offer,
 			}) => (
 				<TourItem
 					id={id}
@@ -389,6 +394,7 @@ const TourWrapper = ({
 					currency={currency}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
+					variantOffer={offer}
 					isOpenDated={isOpenDated}
 				/>
 			),
@@ -409,20 +415,26 @@ const TourWrapper = ({
 		} else if (!a.isAvailable && b.isAvailable) {
 			return 1; // a > b
 		} else if (a.isAvailable && b.isAvailable) {
-			// Both Available case: Sort by price
-			const { currency } = pricing;
-			const { price: priceOfA } = getPriceTag(a.inventory, currency);
-			const { price: priceOfB } = getPriceTag(b.inventory, currency);
-			// if same price then sort according to start time
-			if (priceOfA === priceOfB) {
-				const aStartTime = a.scheduleInventory?.startTime;
-				const bStartTime = b.scheduleInventory?.startTime;
-				if (aStartTime < bStartTime) {
-					return -1;
+			// Both Available case: Sort by offer and then by price
+			if (a.offer && !b.offer) {
+				return -1; // a < b
+			} else if (!a.offer && b.offer) {
+				return 1; // a > b
+			} else if (a.offer && b.offer) {
+				const { currency } = pricing;
+				const { price: priceOfA } = getPriceTag(a.inventory, currency);
+				const { price: priceOfB } = getPriceTag(b.inventory, currency);
+				// if same price then sort according to start time
+				if (priceOfA === priceOfB) {
+					const aStartTime = a.scheduleInventory?.startTime;
+					const bStartTime = b.scheduleInventory?.startTime;
+					if (aStartTime < bStartTime) {
+						return -1;
+					}
+					return 1;
 				}
-				return 1;
+				return priceOfA - priceOfB;
 			}
-			return priceOfA - priceOfB;
 		}
 		// both inventory unavailable case, assume equal, no sorting logic
 		return 0;
@@ -448,7 +460,7 @@ const TourWrapper = ({
 		<StyledWrapper>
 			<Conditional if={tourList?.length > 1}>
 				<ScrollableCardList
-					columnGap='.8rem'
+					columnGap='1.2rem'
 					elementsToShow={3}
 					icon={<ChevronBordered />}
 					flatArrows

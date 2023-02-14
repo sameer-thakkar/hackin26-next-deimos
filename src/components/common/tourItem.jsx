@@ -26,9 +26,11 @@ import { getListingPrice } from 'Utils/pricingUtils';
 import useWindowSize from 'Hooks/useWindowSize';
 import useOnScreen from 'Hooks/useOnScreen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import OfferBooster from 'Components/common/boosters/OfferBooster';
 
 const TourItemWrapper = styled.div`
 	padding: 1.6rem;
+	position: relative;
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	border-radius: 0.8rem;
 	display: grid;
@@ -181,6 +183,13 @@ const Body = styled.div`
 	height: max-content;
 `;
 
+const TourItemTag = styled.div`
+	display: ${({ variantOffer }) => (variantOffer ? 'block' : 'none')};
+	position: absolute;
+	left: 20px;
+	top: -10px;
+`;
+
 const TourItemElements = ({
 	id,
 	selectedDate,
@@ -201,6 +210,7 @@ const TourItemElements = ({
 	scheduleInventory,
 	pricing,
 	tourOrdering,
+	variantOffer,
 	isOpenDated,
 	product,
 }) => {
@@ -289,6 +299,9 @@ const TourItemElements = ({
 
 	return (
 		<TourItemWrapper isAvailable={isAvailable} ref={tourItemRef}>
+			<TourItemTag variantOffer={!!variantOffer}>
+				<OfferBooster offerText={variantOffer} />
+			</TourItemTag>
 			<CardHead>
 				<TextBlock
 					className='block'

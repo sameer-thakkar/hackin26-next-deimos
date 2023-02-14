@@ -301,7 +301,7 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : (
 				<SelectScreenMobile subStage={subStageAsPerUrl}>
-					<SelectPaxScreenMobile />
+					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SelectScreenMobile>
 			);
 
@@ -336,7 +336,7 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.SVG_VARIANT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : (
 				<SvgTourScreenMobile>
-					<SvgSelectPaxScreen />
+					<SvgSelectPaxScreen isCombo={isCombo} />
 				</SvgTourScreenMobile>
 			);
 

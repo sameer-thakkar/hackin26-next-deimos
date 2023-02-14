@@ -16,7 +16,7 @@ import {
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { getPriceProfile } from 'Utils/bookingUtils';
+import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -122,6 +122,7 @@ class selectPaxScreen extends React.PureComponent {
 		isSingleTourDiscountedFuture: PropTypes.bool,
 		host: PropTypes.string,
 		discountedFutureModalStatus: PropTypes.bool,
+		isCombo: PropTypes.bool,
 	};
 
 	componentDidMount() {
@@ -150,6 +151,13 @@ class selectPaxScreen extends React.PureComponent {
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		if (validateAllSelections({ booking, pricing }))
 			onFetchBreakup({ id, booking, pricing });
+	}
+
+	componentDidUpdate(prevProps) {
+		const { id, booking, pricing, onFetchBreakup } = this.props;
+		if (hasCustomerCountChanged(booking, prevProps.booking)) {
+			onFetchBreakup({ id, booking, pricing });
+		}
 	}
 
 	onPaxSelectionClose = () => {
@@ -230,6 +238,7 @@ class selectPaxScreen extends React.PureComponent {
 			location,
 			discountedFutureModalStatus,
 			checkoutMetadata,
+			isCombo,
 			isOpenDated,
 		} = this.props;
 		const { instantCheckout } = booking;
@@ -307,7 +316,7 @@ class selectPaxScreen extends React.PureComponent {
 						/>
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
-						<PersonSelection />
+						<PersonSelection isCombo={isCombo} />
 					) : (
 						<GroupSelection />
 					)}

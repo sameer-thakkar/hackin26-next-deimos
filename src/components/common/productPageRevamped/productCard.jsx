@@ -32,6 +32,7 @@ import fonts from 'Static/typography/fonts';
 import WishlistButton from 'Components/desktop/productPageRevamped/wishListButton';
 import PlatformUtils from 'Utils/platformUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import BoosterPosition from 'Components/common/boosters/BoosterPosition';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -355,13 +356,17 @@ class ProductCardComponentElements extends React.Component {
 							hasFreeCancellation,
 						]}
 					>
-						<FloatingRibbon
-							string={duration}
-							icon={<TimerClockSvg />}
-						/>
-						<FreeCancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
-						/>
+						<BoosterPosition>
+							<FloatingRibbon
+								string={duration}
+								icon={<TimerClockSvg />}
+							/>
+						</BoosterPosition>
+						<BoosterPosition>
+							<FreeCancellationRibbon
+								hasFreeCancellation={hasFreeCancellation}
+							/>
+						</BoosterPosition>
 					</RenderOneOf>
 
 					<ProductImage>

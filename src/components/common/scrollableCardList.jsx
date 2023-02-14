@@ -47,8 +47,6 @@ const SlidesWrapper = styled.div`
 			columnGap / 1.5}rem;
 
 	@media (max-width: 768px) {
-		padding: ${({ columnGap }) => columnGap / 2}rem 0;
-		margin: -${({ columnGap }) => columnGap / 2}rem 0;
 		overflow-y: unset;
 		overflow-x: scroll;
 		-ms-overflow-style: none;

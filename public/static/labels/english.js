@@ -1895,6 +1895,10 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
+	WANDERFEST_OFFER: {
+		B1G1: 'Buy 1 Get 1',
+		FLASH_SALE: 'Flash Sale',
+	},
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'View all {0}',

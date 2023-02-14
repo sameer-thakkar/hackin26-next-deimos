@@ -35,13 +35,13 @@ const InfoItem = styled.div`
 const PriceBreakupItemTooltip = ({
 	tooltipType,
 	text,
-	position,
+	position = null,
 	tooltipHTML,
-	children,
+	children = null,
 	className = '',
-	icon,
+	icon = null,
 	heading = '',
-	triggerCondition,
+	triggerCondition = null,
 }) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 

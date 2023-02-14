@@ -14,7 +14,7 @@ const RatingWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	width: fit-content;
-	margin: 1em 0 2em 0;
+	margin-top: 1rem;
 	cursor: ${props => (props.hasReviewsSection ? 'pointer' : 'default')};
 `;
 

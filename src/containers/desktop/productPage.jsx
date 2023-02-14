@@ -48,9 +48,11 @@ import {
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
 	getCancellationPolicyContent,
+	getOfferFromVariants,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getSuffixNameFromTag,
 	getTicketValidityContent,
 	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
@@ -84,6 +86,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import ProductRating from 'Components/desktop/productPageRevamped/productRating';
+import OfferBooster from 'Components/common/boosters/OfferBooster';
+import BoosterPosition from 'Components/common/boosters/BoosterPosition';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -113,10 +118,14 @@ const ProductWrapperTop = styled.div`
 	margin-bottom: 4rem;
 `;
 
+const ProductTitleRatingsWrapper = styled.div`
+	margin-bottom: 2rem;
+`;
+
 const ProductWrapper = styled.div`
 	/* 89.3 + 2.4(padding) + 28.3(right-column) = 120rem */
 	width: 89.3rem;
-	position: relative;
+
 	float: left;
 	min-height: 85em;
 	margin-right: 1.5rem;
@@ -143,6 +152,27 @@ const VariantListHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 	margin: 4rem 0 3.2rem;
+`;
+
+const ProductNameWrapper = styled.div`
+	display: flex;
+	align-items: center;
+	margin-top: 0.5em;
+`;
+
+const ProductName = styled.h1`
+	display: flex;
+	align-items: center;
+	width: 90%;
+	font-family: ${fonts.HALYARD.DISPLAY};
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	font-size: 3rem;
+	letter-spacing: 0.4px;
+	color: ${colors.GREY['44']};
+`;
+
+const ProductImageWrapper = styled.div`
+	position: relative;
 `;
 
 class ProductPageElements extends ProductPageBase {
@@ -399,6 +429,13 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	trackRatingsWidgetClicks = () => {
+		trackEvent({
+			eventName: 'Ratings Widget Clicked',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
 	render() {
 		const {
 			product,
@@ -431,6 +468,7 @@ class ProductPageElements extends ProductPageBase {
 			startLocation,
 			reviewsDetails,
 			name,
+			allTags,
 			variants,
 			topReviews,
 			hasFreeCancellation,
@@ -445,7 +483,7 @@ class ProductPageElements extends ProductPageBase {
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
 		const { longitude, latitude } = startLocation;
-		const { reviewsCount, averageRating } = reviewsDetails;
+		const { reviewsCount, averageRating, ratingsCount } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
@@ -463,7 +501,8 @@ class ProductPageElements extends ProductPageBase {
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
-
+		const suffixProductName = getSuffixNameFromTag(allTags);
+		const tgidOffer = getOfferFromVariants(variants);
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -479,27 +518,54 @@ class ProductPageElements extends ProductPageBase {
 					/>
 					<ProductWrapperTop>
 						<ProductWrapper>
-							<Conditional if={imageUploads.length}>
-								<RenderOneOf
-									positionalConditions={[
-										isDigitalExperienceProduct,
-									]}
-								>
-									<FreeCancellationRibbon
-										isProductPage
-										hasFreeCancellation={
-											hasFreeCancellation
+							<ProductTitleRatingsWrapper>
+								<ProductNameWrapper>
+									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
+								</ProductNameWrapper>
+								{ratingsCount > 0 ? (
+									<ProductRating
+										reviewsCount={reviewsCount}
+										numRatings={ratingsCount}
+										avgRating={averageRating}
+										trackRatingsWidgetClicks={
+											this.trackRatingsWidgetClicks
 										}
 									/>
-								</RenderOneOf>
-							</Conditional>
+								) : null}
+							</ProductTitleRatingsWrapper>
 
-							{this.getColumnWidthCarousel()}
+							<Conditional if={imageUploads.length}>
+								<ProductImageWrapper>
+									<RenderOneOf
+										positionalConditions={[
+											!!tgidOffer,
+											isDigitalExperienceProduct,
+										]}
+									>
+										<BoosterPosition>
+											<OfferBooster
+												offerText={tgidOffer}
+											/>
+										</BoosterPosition>
+										<BoosterPosition>
+											<FreeCancellationRibbon
+												isProductPage
+												hasFreeCancellation={
+													hasFreeCancellation
+												}
+											/>
+										</BoosterPosition>
+									</RenderOneOf>
+
+									{this.getColumnWidthCarousel()}
+								</ProductImageWrapper>
+							</Conditional>
 							<ProductOverview
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
+
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
 									<HtmlSection

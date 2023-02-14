@@ -13,10 +13,6 @@ const StyledRibbon = styled.div`
 	background: ${colors.WHITE};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-family: ${fonts.GRAPHIK};
-	position: absolute;
-	z-index: 1;
-	top: 0.8em;
-	left: 0.8em;
 	color: ${colors.GREY['44']};
 
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);

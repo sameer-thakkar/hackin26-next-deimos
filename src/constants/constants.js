@@ -1824,3 +1824,7 @@ export const PARTNERS_IMAGE_PATHS = [
 	'partner-31.png',
 	'partner-32.png',
 ];
+
+export const WANDERFEST = {
+	COUPON_TYPE: 'BNGN',
+};
