@@ -215,7 +215,7 @@ const StyledDivider = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 4rem auto 0rem;
+	margin: 4.8rem auto 0;
 	max-width: 120rem;
 `;
 
@@ -356,7 +356,7 @@ const CollectionsPage = ({
 				</Conditional>
 				<Conditional if={showWanderFestBanner}>
 					<StyledWFBannerContainer>
-						<WanderFestBanner logo={<WFDwebLogo />} />
+						<WanderFestBanner />
 					</StyledWFBannerContainer>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>

@@ -105,7 +105,7 @@ const SectionContainer = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 1.4rem auto 0;
+	margin: 1.4rem auto 5.6rem;
 	margin-top: ${({ $isExperiment }) => ($isExperiment ? '4rem' : '1.4rem')};
 	max-width: 120rem;
 `;
@@ -262,7 +262,7 @@ const CitiesPageElements = ({
 				<div>
 					<Conditional if={showWanderFestBanner}>
 						<StyledWFBannerContainer $isExperiment={!isControl}>
-							<WanderFestBanner logo={<WFDwebLogo />} />
+							<WanderFestBanner />
 						</StyledWFBannerContainer>
 					</Conditional>
 					<Conditional if={sectionTabInfos?.length < 4}>

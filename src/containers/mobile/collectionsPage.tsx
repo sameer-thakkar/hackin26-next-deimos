@@ -226,8 +226,8 @@ const FeedSectionContainer = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 0 auto;
-	padding: 3rem 2.4rem 0rem;
+	margin: 3.2rem auto 0.8rem;
+	padding: 0 2.4rem;
 `;
 
 const CollectionsPage = ({
@@ -335,7 +335,7 @@ const CollectionsPage = ({
 			</HeadingSection>
 			<Conditional if={showWanderFestBanner}>
 				<StyledWFBannerContainer>
-					<WanderFestBanner logo={<WFMwebLogo />} />
+					<WanderFestBanner />
 				</StyledWFBannerContainer>
 			</Conditional>
 			<Conditional if={hasPinnedCards}>

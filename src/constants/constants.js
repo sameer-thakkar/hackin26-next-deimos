@@ -1783,6 +1783,11 @@ export const SEARCH_RESULT_TYPE = {
 export const DINO_LOTTIE_URL =
 	'https://cdn-imgix-open.headout.com/search/dino.json';
 
+export const WANDERFEST_LOGO_URL = {
+	MWEB: 'https://cdn-s3.headout.com/assets/lottie/WFLogoMweb.json',
+	DWEB: 'https://cdn-s3.headout.com/assets/lottie/WFLogoDweb.json',
+};
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',

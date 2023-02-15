@@ -78,8 +78,8 @@ const StyledHeading = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 0 auto 2rem;
-	padding: 1rem 2.4rem 1rem;
+	margin: 0 auto 4.8rem;
+	padding: 1rem 2.4rem 0;
 `;
 class HomePage extends React.Component {
 	static propTypes = {
@@ -147,7 +147,7 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<StyledWFBannerContainer>
-					<WanderFestBanner logo={<WFMwebLogo />} />
+					<WanderFestBanner />
 				</StyledWFBannerContainer>
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(

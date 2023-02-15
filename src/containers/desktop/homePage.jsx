@@ -45,7 +45,6 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { WFDwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -54,7 +53,7 @@ const SpaceBlock = styled.div`
 
 const StyledWFBannerContainer = styled.div`
 	width: 100%;
-	margin: 0rem auto 4rem;
+	margin: 0 auto 7.2rem;
 	margin-top: ${({ $isExperiment }) => ($isExperiment ? '4rem' : '2rem')};
 	max-width: 120rem;
 `;
@@ -169,7 +168,7 @@ class HomePage extends React.Component {
 					/>
 				</Conditional>
 				<StyledWFBannerContainer $isExperiment={!isControl}>
-					<WanderFestBanner logo={<WFDwebLogo />} />
+					<WanderFestBanner />
 				</StyledWFBannerContainer>
 				<div className='core-column-container'>
 					<FeedSectionHeader
