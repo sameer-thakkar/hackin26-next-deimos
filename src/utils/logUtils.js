@@ -37,18 +37,22 @@ export const error = (...err) => {
 	}
 };
 
+export const formatLog = (message, meta) => {
+	return `${message}\n${JSON.stringify(meta, null, 2)}`;
+};
+
 export const isLogEnabled = () => {
 	return process.env.LOG === 'enable';
 };
 
 /*
-Util method to log to papertrail from client
+Util method to log to logging engine from client
 From server you can directly log with papertrail lib
 but for client side error you have to go with api route
 Added buffer support, so it doesn't call api as soon as it receives
 Experimental: use it with caution
 */
-export const logToPaperTrailFromBrowser = (() => {
+export const logClientMessages = (() => {
 	let errQueue = [];
 	async function captureException(errQueue) {
 		try {
@@ -62,8 +66,8 @@ export const logToPaperTrailFromBrowser = (() => {
 		}
 	}
 	const debouncedCaptureException = debounce(captureException, 1000);
-	return async (title, err) => {
-		errQueue.push({ title, err });
+	return async (title, metaData) => {
+		errQueue.push({ title, meta: metaData });
 		debouncedCaptureException([...errQueue]);
 	};
 })();

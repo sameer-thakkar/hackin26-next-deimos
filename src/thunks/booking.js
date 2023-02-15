@@ -25,7 +25,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import {
 	error as errorfromLogUtils,
-	logToPaperTrailFromBrowser,
+	logClientMessages,
 	warn,
 } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -305,7 +305,7 @@ const commonMakeBooking =
 			.then(successCallback)
 			.catch(e => {
 				if (failureCallback) failureCallback();
-				logToPaperTrailFromBrowser(BOOKING_API_FLOW_EVENTS.FAILURE, {
+				logClientMessages(BOOKING_API_FLOW_EVENTS.FAILURE, {
 					tgid: id,
 					hsid: getSandboxID(getState()),
 					user: getUser(getState()),

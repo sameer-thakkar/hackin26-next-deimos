@@ -11,7 +11,6 @@ import {
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
-	PAPERTRAIL_CONFIG,
 	SIFT_JS_KEY,
 } from 'Constants/constants';
 
@@ -82,5 +81,4 @@ export const getAlgoliaConfig = () => ({
 	APPLICATION_ID: ALGOLIA_API_KEYS.APPLICATION_KEY,
 });
 
-export const getPapertrailConfig = () => PAPERTRAIL_CONFIG;
 export const getSiftAPIKey = () => SIFT_JS_KEY;

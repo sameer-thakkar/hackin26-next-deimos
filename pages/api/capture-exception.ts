@@ -1,15 +1,24 @@
+import { LOG_CATEGORIES } from 'Constants/constants';
 import { NextApiRequest, NextApiResponse } from 'next';
+import { sendLog } from 'Server/logger';
 
 // Proxy api to log error to papertrail from browser
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	if (req.method === 'POST') {
-		const Papertrail = await import('Server/papertrail');
-		const errors = req.body;
+		const errors =
+			typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
 		errors.forEach(element => {
-			Papertrail.default.logError(
-				`[Capture exception] [${element.title}]`,
-				JSON.stringify(element.err),
-			);
+			let message = element.title;
+			if (element.meta) {
+				message += `\n${JSON.stringify(element.meta, null, 2)}`;
+			}
+			sendLog({
+				message: message,
+				category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+				level: element.title?.toLowerCase().includes('error')
+					? 'ERROR'
+					: 'INFO',
+			});
 		});
 
 		res.json({

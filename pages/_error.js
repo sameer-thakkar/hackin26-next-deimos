@@ -21,12 +21,14 @@ import { fetchCities } from 'Thunks/city';
 
 /* Constants */
 import {
+	LOG_CATEGORIES,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SENTRY_TAGS,
 	UNKNOWN_ERROR,
 } from 'Constants/constants';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { sendLog } from 'Server/logger';
 
 const ErrorPage = props => {
 	const { statusCode, err } = props;
@@ -88,14 +90,17 @@ ErrorPage.getInitialProps = async ({
 				},
 			});
 		} else {
-			const Papertrail = await import('Server/papertrail');
-			Papertrail.default.logError(
-				`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
-					Object.keys(query).length !== 0 ? JSON.stringify(query) : ''
-				}`,
-				err?.message ?? '',
-				err?.stack ?? '',
-			);
+			// err is null for 404 case.
+			sendLog({
+				err: new Error(
+					`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
+						Object.keys(query).length !== 0
+							? JSON.stringify(query)
+							: ''
+					}`,
+				),
+				category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
+			});
 		}
 	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);

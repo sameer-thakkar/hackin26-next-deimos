@@ -1063,7 +1063,7 @@ export const COVID_PAGES_MORE_READS = [
 
 export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
 
-export const SENTRY_ERROR_MESSAGES = {
+export const ERROR_MESSAGES = {
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
 };
 
@@ -1527,11 +1527,6 @@ export const RESERVATION_TYPE = {
 	PREVIOUS: 'PREVIOUS',
 };
 
-export const PAPERTRAIL_CONFIG = {
-	PAPER_TRAIL_HOST: 'logs5.papertrailapp.com',
-	PAPER_TRAIL_PORT: 35776,
-};
-
 export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
 export const DAY_MONTH_DATE_YEAR_FORMAT = 'ddd, MMM D, YYYY';
 
@@ -1634,6 +1629,17 @@ export const THREE_DS_REDIRECT_TYPE = {
 export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
 
 export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
+
+export const LOG_LEVELS = {
+	INFO: 'INFO',
+	ERROR: 'ERROR',
+};
+
+export const LOG_CATEGORIES = {
+	API_ERROR: 'API_ERROR',
+	CLIENT_EXCEPTION: 'CLIENT_EXCEPTION',
+	PAGE_LOADING_ERROR: 'PAGE_LOADING_ERROR',
+};
 
 export const DESCRIPTORS_RANKING_LOGIC = [
 	'validity',

@@ -2,7 +2,7 @@ import React from 'react';
 import NextFutureImage from 'next/future/image';
 import { captureMessage } from '@sentry/nextjs';
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
-import { SENTRY_ERROR_MESSAGES } from 'Constants/constants';
+import { ERROR_MESSAGES } from 'Constants/constants';
 import { CustomImageProps } from './interface';
 
 import {
@@ -10,7 +10,7 @@ import {
 	getShimmerStringSVGMarkup,
 	toBase64,
 } from './util';
-import { logToPaperTrailFromBrowser } from 'Utils/logUtils';
+import { formatLog, logClientMessages } from 'Utils/logUtils';
 
 const Image: React.FC<CustomImageProps> = ({
 	height,
@@ -36,16 +36,11 @@ const Image: React.FC<CustomImageProps> = ({
 	React.useEffect(() => {
 		const isAcceptableUnkownSource = /blog\/wp-content/.test(finalUrl);
 		if (!isKnownSource && !isAcceptableUnkownSource) {
-			logToPaperTrailFromBrowser(
-				SENTRY_ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED,
-				{
-					extra: {
-						pageUrl: window.location.href,
-						src,
-						finalUrl,
-					},
-				},
-			);
+			logClientMessages(ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
+				pageUrl: window.location.href,
+				src,
+				finalUrl,
+			});
 		}
 	}, []);
 
