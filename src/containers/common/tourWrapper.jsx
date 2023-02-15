@@ -420,7 +420,7 @@ const TourWrapper = ({
 				return -1; // a < b
 			} else if (!a.offer && b.offer) {
 				return 1; // a > b
-			} else if (a.offer && b.offer) {
+			} else if ((a.offer && b.offer) || (!a.offer && !b.offer)) {
 				const { currency } = pricing;
 				const { price: priceOfA } = getPriceTag(a.inventory, currency);
 				const { price: priceOfB } = getPriceTag(b.inventory, currency);
