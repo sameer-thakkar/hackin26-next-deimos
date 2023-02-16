@@ -6,7 +6,6 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariantsInPricing,
-	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import {
 	formatDurationToHoursMinutes,
@@ -793,7 +792,7 @@ export const getRoutingInfo = (
 			? getFlowTypeFromCalInv(inventoryData)
 			: getFlowType(pricing, product);
 
-	const isMultivariant = isMultiVariantProduct(product);
+	const isMultivariant = product?.variants?.length > 1;
 
 	let flowStage;
 	if (deviceType === DEVICE_TYPE.DESKTOP) {
