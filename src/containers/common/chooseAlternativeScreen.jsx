@@ -1,8 +1,7 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
-import { connect } from 'react-redux';
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import {
 	getBooking,
@@ -45,10 +44,7 @@ import { fetchPricingForRange } from 'Thunks/pricing';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { Sheet } from '@headout/fresh-aer';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
-import { ChevronRight } from 'Assets/svg/productCard';
-import { ChevronRightSvg } from 'Assets/svg/feedPage';
-import { Chevron } from 'Assets/svg/productPage';
-import { RightArrowIconSvg, RightArrowSvg } from 'Assets/svg/product';
+import { RightArrowIconSvg } from 'Assets/svg/product';
 import moment from 'moment';
 import { Lottie } from '@headout/aqua';
 

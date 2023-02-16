@@ -15,6 +15,7 @@ import { changePage } from 'Actions/page';
 
 /* Components/Containers */
 import SearchBarPage from 'Containers/mobile/searchBarPage';
+
 const SearchListPageDesktop = dynamic(() =>
 	import('Containers/desktop/searchListPage'),
 );

@@ -13,7 +13,6 @@ import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
-	getOfferFromVariants,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -46,23 +45,18 @@ import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
+	getExperiencePageEventCommonProperties,
 	sendVariableToDataLayer,
 	trackEvent,
-	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
 import { updateUserAttributes } from 'Actions/user';
 import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-
-import {
-	getBookingFlowUrl,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
-
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
 import BannerCarousel from 'Components/mobile/productPageRevamped/bannerCarousel';
 import ProductOverview from 'Components/mobile/productPageRevamped/productOverview';
@@ -75,8 +69,9 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import BoosterPosition from 'Components/common/boosters/BoosterPosition';
-import OfferBooster from 'Components/common/boosters/OfferBooster';
+import BoosterPosition from 'Components/common/boosterPosition';
+import OfferBooster from 'Components/common/offerBooster';
+import WanderfestProductBanner from 'Components/common/wanderfestProductBanner';
 import { Chevron } from 'Assets/commonSvgs';
 
 const ProductPageWrapper = styled.div`
@@ -106,7 +101,7 @@ const BannerContainer = styled.div`
 const PhotosBannerContainer = styled.div`
 	position: relative;
 	width: 100%;
-	margin-top: -5em;
+	margin-top: -5rem;
 `;
 
 const PhotosOverlayWrapper = styled.div`
@@ -142,7 +137,7 @@ const ContentOverlay = styled.div`
 	position: fixed;
 	height: 100%;
 	width: 100%;
-	top: 0px;
+	top: 0;
 	z-index: 200000;
 	background: white;
 
@@ -594,7 +589,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',
-			...getExperiencePageEventCommonProperties(this.props.product),
+			...getExperiencePageEventCommonProperties(product),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,
@@ -705,6 +700,7 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
+			wanderfestOfferData,
 		} = product;
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
@@ -724,7 +720,11 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
-		const tgidOffer = getOfferFromVariants(variants);
+		const {
+			productBoosterType: boosterOfferType,
+			productBannerType: bannerOfferType,
+		} = wanderfestOfferData || {};
+
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -732,12 +732,12 @@ class ProductPageElements extends ProductPageBase {
 					<BannerContainer>
 						<RenderOneOf
 							positionalConditions={[
-								!!tgidOffer,
+								!!boosterOfferType,
 								isDigitalExperienceProduct,
 							]}
 						>
-							<BoosterPosition>
-								<OfferBooster offerText={tgidOffer} />
+							<BoosterPosition isOnBanner>
+								<OfferBooster offerType={boosterOfferType} />
 							</BoosterPosition>
 							<BoosterPosition>
 								<FreeCancellationRibbon
@@ -762,6 +762,12 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
+					<Conditional if={bannerOfferType}>
+						<WanderfestProductBanner
+							offerType={bannerOfferType}
+							isMobile
+						/>
+					</Conditional>
 					<Conditional if={shortSummary}>
 						<HtmlSection
 							id='short-summary-section'

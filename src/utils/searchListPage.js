@@ -1,5 +1,4 @@
 import Router from 'next/router';
-import { PAGE_TYPE } from 'Constants/constants';
 import {
 	getCitiesMap,
 	getFetchingStatusFromSearchResults,
@@ -8,7 +7,6 @@ import {
 import { fetchSearchResults } from 'Thunks/search';
 import { getApiString } from './urlUtils';
 import { trackEvent } from './analytics';
-import { changePage } from 'Actions/page';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const backClick = () => {

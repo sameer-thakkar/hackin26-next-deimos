@@ -71,7 +71,7 @@ import { getLocalTimezone } from 'Utils/dateUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import CashbackSection from 'Components/common/cashbackSection';
+import CashbackSection from 'Containers/common/cashbackSection';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import fonts from 'Static/typography/fonts';
 

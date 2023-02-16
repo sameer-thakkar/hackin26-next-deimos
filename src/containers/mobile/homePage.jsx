@@ -18,7 +18,7 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
+import WanderfestBanner from 'Components/common/wanderfestBanner';
 
 /* Utilities */
 import {
@@ -43,7 +43,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import { WFMwebLogo } from 'Assets/svg/wanderFest';
 
 /* Styled Components */
 const HomePageWrapper = styled.div`
@@ -147,7 +146,7 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<StyledWFBannerContainer>
-					<WanderFestBanner />
+					<WanderfestBanner isMobile />
 				</StyledWFBannerContainer>
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(

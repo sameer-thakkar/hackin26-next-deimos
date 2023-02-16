@@ -1,38 +1,40 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { smoothScroll } from 'Utils/scrollUtils';
-/* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constants */
 import { strings } from 'Constants/strings';
 import { StarIcon } from 'Constants/descriptorSvg';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const RatingWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	width: fit-content;
-	margin-top: 1rem;
+	margin-top: 0.8rem;
 	cursor: ${props => (props.hasReviewsSection ? 'pointer' : 'default')};
+
+	svg {
+		width: 2rem;
+		height: 2rem;
+	}
 `;
 
 const RatingValue = styled.div`
-	margin-left: 0.5rem;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: 500;
-	font-size: 2.1em;
+	margin-left: 0.8rem;
 	color: ${colors.CANDY_PINK_1};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
 const ReviewLink = styled.div`
-	margin-left: 1rem;
-	font-size: 1.7rem;
-	color: ${colors.GREY['66']};
+	margin-left: 0.8rem;
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 
 	.rating-link {
-		font-size: 1.7rem;
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 
 		&.active-link {
 			text-decoration: underline;

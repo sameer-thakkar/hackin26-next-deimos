@@ -92,7 +92,7 @@ const ContentBookButton = ({
 				eventName: 'Check Availability Clicked',
 				'Experience Date': selectedDate,
 				...getExperiencePageEventCommonProperties(product),
-				...(isOpenDated && { flowType }),
+				...(isOpenDated && { 'Flow Type': flowType }),
 			});
 
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {

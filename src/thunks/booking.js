@@ -1,4 +1,3 @@
-import * as Sentry from '@sentry/nextjs';
 import { destroyCookie, parseCookies } from 'nookies';
 import {
 	madeBooking,
@@ -30,7 +29,11 @@ import {
 } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
-import { sendVariableToDataLayer, trackOrderFailure } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackOrderFailure,
+} from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
@@ -43,7 +46,6 @@ import {
 	getUser,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
 import { UNKNOWN } from 'Utils/resolveResponse';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 

@@ -1,5 +1,5 @@
 /* Node Modules */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
@@ -62,9 +62,6 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
-);
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
@@ -75,8 +72,8 @@ import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
-	SORT_TYPE,
 	SECTION_CONSTRUCTOR_PREFIX,
+	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
@@ -86,7 +83,11 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
+import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Styled Components */
 const CityPageWrapper = styled.div`
@@ -298,7 +299,7 @@ const CitiesPageElements = ({
 			<div>
 				<Conditional if={showWanderFestBanner}>
 					<StyledWFBannerContainer>
-						<WanderFestBanner />
+						<WanderfestBanner isMobile />
 					</StyledWFBannerContainer>
 				</Conditional>
 				<Conditional if={sectionTabInfos?.length >= 4}>

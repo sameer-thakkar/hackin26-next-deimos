@@ -3,16 +3,14 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment-timezone';
 import { getFontDetailsByLabel } from '@headout/aer';
-
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/productPageRevamped/rating';
 import LateralCarousel from 'Components/common/lateralCarousel';
 import Conditional from 'Components/common/conditional';
 import Modal from 'Components/common/modal';
-import StoryCarouselDesktop from 'Components/desktop/productPageRevamped/StoryCarousel';
+import StoryCarouselDesktop from 'Components/desktop/productPageRevamped/storyCarousel';
 import StoryCarouselMobile from 'Components/mobile/productPageRevamped/storyCarousel';
-
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';

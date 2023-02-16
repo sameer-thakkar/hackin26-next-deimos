@@ -19,6 +19,7 @@ export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 		default:
 			break;
 	}
+
 	return (
 		<svg
 			css={transform}

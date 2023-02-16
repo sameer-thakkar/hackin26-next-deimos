@@ -12,6 +12,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorByType,
+	getOfferBoosterLabel,
 	getProductCardClickUrl,
 	getProductCashback,
 	getVariantOffer,
@@ -20,7 +21,7 @@ import {
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
+import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
 
 /* Components/Containers */
 import Image from 'Components/common/image';
@@ -48,8 +49,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import RenderOneOf from 'Components/common/renderOneOf';
-import OfferBooster from 'Components/common/boosters/OfferBooster';
-import BoosterPosition from 'Components/common/boosters/BoosterPosition';
+import OfferBooster from 'Components/common/offerBooster';
+import BoosterPosition from 'Components/common/boosterPosition';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -299,7 +300,7 @@ class ProductCardComponentElements extends React.Component {
 
 	sendAnalyticsEvent = () => {
 		const {
-			productCard: { id },
+			productCard: { id, wanderfestOfferData },
 			cardIndex,
 			isComparisonTable,
 			isPinnedCard,
@@ -313,6 +314,11 @@ class ProductCardComponentElements extends React.Component {
 				: isPinnedCard
 				? PRODUCT_CARD_TYPE.PINNED
 				: PRODUCT_CARD_TYPE.STANDARD,
+			...(wanderfestOfferData?.productBoosterType && {
+				Descriptor: getOfferBoosterLabel(
+					wanderfestOfferData?.productBoosterType,
+				),
+			}),
 		});
 	};
 
@@ -351,7 +357,7 @@ class ProductCardComponentElements extends React.Component {
 			listingAvailability,
 			primarySubCategory,
 			primaryCategory,
-			wanderfestOffer,
+			wanderfestOfferData,
 		} = productCard;
 		let l2Booster;
 		const cityName = city?.['displayName'] || '';
@@ -436,7 +442,6 @@ class ProductCardComponentElements extends React.Component {
 				descriptors,
 			}) || false;
 		const cashback = getProductCashback(productCard);
-		const variantOffer = getVariantOffer({ wanderfestOffer });
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
 		const { pathname } = router;
@@ -458,10 +463,17 @@ class ProductCardComponentElements extends React.Component {
 					isComparisonTable={isComparisonTable}
 				>
 					<RenderOneOf
-						positionalConditions={[!!variantOffer, l1Booster]}
+						positionalConditions={[
+							!!wanderfestOfferData?.productBoosterType,
+							l1Booster,
+						]}
 					>
 						<BoosterPosition>
-							<OfferBooster offerText={variantOffer} />
+							<OfferBooster
+								offerType={
+									wanderfestOfferData?.productBoosterType
+								}
+							/>
 						</BoosterPosition>
 						<L1Booster boosterText={l1Booster} />
 					</RenderOneOf>

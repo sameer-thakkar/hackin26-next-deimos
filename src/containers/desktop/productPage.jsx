@@ -30,25 +30,25 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-const TopAttractionCarousel = dynamic(() =>
-	import('Components/desktop/topAttractionCarousel'),
-);
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import ProductRating from 'Components/desktop/productPageRevamped/productRating';
+import OfferBooster from 'Components/common/offerBooster';
+import BoosterPosition from 'Components/common/boosterPosition';
+import WanderfestProductBanner from 'Components/common/wanderfestProductBanner';
 
 /* Utilities */
 import {
+	getExperiencePageEventCommonProperties,
 	sendVariableToDataLayer,
 	trackEvent,
-	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import {
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
 	getCancellationPolicyContent,
-	getOfferFromVariants,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -80,15 +80,16 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import ProductRating from 'Components/desktop/productPageRevamped/productRating';
-import OfferBooster from 'Components/common/boosters/OfferBooster';
-import BoosterPosition from 'Components/common/boosters/BoosterPosition';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const TopAttractionCarousel = dynamic(() =>
+	import('Components/desktop/topAttractionCarousel'),
+);
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -119,7 +120,7 @@ const ProductWrapperTop = styled.div`
 `;
 
 const ProductTitleRatingsWrapper = styled.div`
-	margin-bottom: 2rem;
+	margin-bottom: 3.2rem;
 `;
 
 const ProductWrapper = styled.div`
@@ -157,7 +158,6 @@ const VariantListHeading = styled.h2`
 const ProductNameWrapper = styled.div`
 	display: flex;
 	align-items: center;
-	margin-top: 0.5em;
 `;
 
 const ProductName = styled.h1`
@@ -275,7 +275,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		trackEvent({
 			eventName: 'Experience Page Loaded',
-			...getExperiencePageEventCommonProperties(this.props.product),
+			...getExperiencePageEventCommonProperties(product),
 		});
 		updateUserAttributes({
 			lastCityViewed: cityName,
@@ -314,7 +314,7 @@ class ProductPageElements extends ProductPageBase {
 			eventName: 'Check Availability Clicked',
 			[ANALYTICS_PROPERTIES.SELECTED_DATE]: selectedDate,
 			...getExperiencePageEventCommonProperties(product),
-			...(isOpenDated && { flowType }),
+			...(isOpenDated && { 'Flow Type': flowType }),
 		});
 		routeToBookingFlow(
 			id,
@@ -476,6 +476,7 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
+			wanderfestOfferData,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -502,7 +503,11 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 		});
 		const suffixProductName = getSuffixNameFromTag(allTags);
-		const tgidOffer = getOfferFromVariants(variants);
+		const {
+			productBoosterType: boosterOfferType,
+			productBannerType: bannerOfferType,
+		} = wanderfestOfferData || {};
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -522,7 +527,7 @@ class ProductPageElements extends ProductPageBase {
 								<ProductNameWrapper>
 									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
 								</ProductNameWrapper>
-								{ratingsCount > 0 ? (
+								<Conditional if={ratingsCount > 0}>
 									<ProductRating
 										reviewsCount={reviewsCount}
 										numRatings={ratingsCount}
@@ -531,23 +536,23 @@ class ProductPageElements extends ProductPageBase {
 											this.trackRatingsWidgetClicks
 										}
 									/>
-								) : null}
+								</Conditional>
 							</ProductTitleRatingsWrapper>
-
 							<Conditional if={imageUploads.length}>
 								<ProductImageWrapper>
 									<RenderOneOf
 										positionalConditions={[
-											!!tgidOffer,
+											!!boosterOfferType,
 											isDigitalExperienceProduct,
 										]}
 									>
-										<BoosterPosition>
+										<BoosterPosition isOnBanner>
 											<OfferBooster
-												offerText={tgidOffer}
+												offerType={boosterOfferType}
+												enlarge
 											/>
 										</BoosterPosition>
-										<BoosterPosition>
+										<BoosterPosition isOnBanner>
 											<FreeCancellationRibbon
 												isProductPage
 												hasFreeCancellation={
@@ -556,7 +561,6 @@ class ProductPageElements extends ProductPageBase {
 											/>
 										</BoosterPosition>
 									</RenderOneOf>
-
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
 							</Conditional>
@@ -565,7 +569,11 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
-
+							<Conditional if={bannerOfferType}>
+								<WanderfestProductBanner
+									offerType={bannerOfferType}
+								/>
+							</Conditional>
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
 									<HtmlSection

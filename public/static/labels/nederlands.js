@@ -1731,7 +1731,7 @@ export const NL = {
 	LISTING_PLURAL: '{0} lijsten',
 	WISHLIST_CREATE_NEW: 'Maak een nieuwe wenslijst',
 	WISHLIST_CREATE_BUTTON: 'Maak',
-	WISHLIST_EXPLORE_MORE: 'ONTDEK MEER',
+	EXPLORE_MORE: 'ONTDEK MEER',
 	WISHLIST_EMPTY_WISHLIST:
 		'Oeps! Het lijkt erop dat je vergeten bent om je wenslijst in te vullen.',
 	// Wishlist toast notifs
@@ -1948,13 +1948,37 @@ export const NL = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'We hopen dat je geniet van je ervaring met ons. Tot weerziens!',
-	WANDERFEST_OFFER: {
+	WANDERFEST: {
 		B1G1: 'Buy 1 Get 1',
+		B1G1_FREE: {
+			HEADING: 'Buy 1 Get 1 free!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout.',
+		},
+		B1G1_FREE_EXTENDED: {
+			HEADING: 'Buy 1 Get 1 free with extended validity!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
+		},
+		FLAT_DISCOUNT: {
+			HEADING: 'Flat discount!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest' +
+				' The offer will be auto-applied on checkout.',
+		},
+		FLAT_DISCOUNT_EXTENDED: {
+			HEADING: 'Flat discount with extended validity!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. ' +
+				'Lock this great deal now and go anytime with extended validity.',
+		},
 		FLASH_SALE: 'Flash Sale',
+		EXPLORE_MORE_OFFERS: 'Explore more offers',
+		UAE_EXP_ON_SALE: 'De beste ervaringen in de VAE in de SALE',
+		UNBELIEVABLE_DISCOUNTS: `Ongelooflijke kortingen en niet te missen aanbiedingen voor de beste attracties, activiteiten en ervaringen in de VAE.`,
+		SEIZE_THE_DEALS: 'Profiteer van de aanbiedingen',
 	},
-
-	// wanderFest banner copy
-	UAE_EXP_ON_SALE: 'De beste ervaringen in de VAE in de SALE',
-	UNBELIEVABLE_DISCOUNTS: `Ongelooflijke kortingen en niet te missen aanbiedingen voor de beste attracties, activiteiten en ervaringen in de VAE.`,
-	SEIZE_THE_DEALS: 'Profiteer van de aanbiedingen',
 };

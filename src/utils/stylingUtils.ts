@@ -29,7 +29,7 @@ export const getRemValuesForStyling = (
 			style += `${styleName}:${styleValueInRem}rem;`;
 		else {
 			Object.keys(styleValueInRem).map((minResolution, index) => {
-				if (index == 0) {
+				if (index === 0) {
 					style += `${styleName}:${styleValueInRem[minResolution]}rem;`;
 				}
 				style += `@media (min-width: ${minResolution}px){

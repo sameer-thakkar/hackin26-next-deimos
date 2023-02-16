@@ -1601,6 +1601,7 @@ export const EN = {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+	EXPLORE_MORE: 'EXPLORE MORE',
 
 	// Wishlist
 	MY_WISHLIST_SINGULAR: 'My Wishlist',
@@ -1609,7 +1610,6 @@ export const EN = {
 	LISTING_PLURAL: '{0} listings',
 	WISHLIST_CREATE_NEW: 'Create new wishlist',
 	WISHLIST_CREATE_BUTTON: 'Create',
-	WISHLIST_EXPLORE_MORE: 'EXPLORE MORE',
 	WISHLIST_EMPTY_WISHLIST:
 		"Oops! Looks like you've forgotten to fill your wishlist.",
 	// Wishlist toast notifs
@@ -1895,10 +1895,6 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
-	WANDERFEST_OFFER: {
-		B1G1: 'Buy 1 Get 1',
-		FLASH_SALE: 'Flash Sale',
-	},
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'View all {0}',
@@ -1924,10 +1920,38 @@ export const EN = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"We hope you enjoy your experience with us. Can't wait to see you again!",
-
-	// wanderFest banner copy
-	UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
-	UNBELIEVABLE_DISCOUNTS: `Unbelievable discounts and unmissable offers on the UAE’S
-	best attractions, activities and experiences`,
-	SEIZE_THE_DEALS: 'Seize the deals',
+	WANDERFEST: {
+		B1G1: 'Buy 1 Get 1',
+		B1G1_FREE: {
+			HEADING: 'Buy 1 Get 1 free!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout.',
+		},
+		B1G1_FREE_EXTENDED: {
+			HEADING: 'Buy 1 Get 1 free with extended validity!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
+		},
+		FLAT_DISCOUNT: {
+			HEADING: 'Flat discount!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest' +
+				' The offer will be auto-applied on checkout.',
+		},
+		FLAT_DISCOUNT_EXTENDED: {
+			HEADING: 'Flat discount with extended validity!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. ' +
+				'Lock this great deal now and go anytime with extended validity.',
+		},
+		FLASH_SALE: 'Flash Sale',
+		EXPLORE_MORE_OFFERS: 'Explore more offers',
+		UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
+		UNBELIEVABLE_DISCOUNTS:
+			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
+		SEIZE_THE_DEALS: 'Seize the deals',
+	},
 };

@@ -20,16 +20,9 @@ import withCookies from 'HOC/withCookies';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
-);
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -40,12 +33,11 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getCity } from 'Utils/cityUtils';
+import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
-import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -63,8 +55,14 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
-import { WFDwebLogo } from 'Assets/svg/wanderFest';
+import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const LongFormContent = dynamic(
+	() => import('Components/common/longFormContent'),
+);
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -356,7 +354,7 @@ const CollectionsPage = ({
 				</Conditional>
 				<Conditional if={showWanderFestBanner}>
 					<StyledWFBannerContainer>
-						<WanderFestBanner />
+						<WanderfestBanner />
 					</StyledWFBannerContainer>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>

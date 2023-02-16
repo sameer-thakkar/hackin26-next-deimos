@@ -29,11 +29,7 @@ import {
 	getSelectedVariantId,
 	getTourOrdering,
 } from 'Utils/stateUtils';
-import {
-	compareTime,
-	getHumanReadableTime,
-	localDateToJsDate,
-} from 'Utils/dateUtils';
+import { localDateToJsDate } from 'Utils/dateUtils';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -55,7 +51,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getVariantOffer } from 'Utils/productUtils';
 
 const StyledWrapper = styled.div`
 	.next-button,
@@ -262,6 +257,7 @@ const TourWrapper = ({
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
 				const variant = variants?.find(({ id }) => id === variantId);
+				const { wanderfestOfferType } = variant;
 				const priceOf = inventory => {
 					if (!inventory?.priceProfile)
 						return Number.MAX_SAFE_INTEGER;
@@ -287,7 +283,7 @@ const TourWrapper = ({
 					inventory: minPriceInv,
 					scheduleInventory: firstSlot,
 					hasOtherPrices,
-					offer: getVariantOffer(variant),
+					offer: wanderfestOfferType,
 				});
 			});
 

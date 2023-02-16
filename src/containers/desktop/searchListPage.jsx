@@ -21,17 +21,17 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import PageLoader from 'Components/common/pageLoader';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
+/* Constants */
+import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const ProductCollectionSection = dynamic(() =>
 	import('Containers/common/productCollectionSection'),
 );
 const NoSearchResultFound = dynamic(() =>
 	import('Containers/common/noSearchResultFound'),
 );
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchedQueryHeading = styled.div`
 	width: 120rem;

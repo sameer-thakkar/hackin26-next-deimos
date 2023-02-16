@@ -56,7 +56,7 @@ import {
 	getFormattedValidUntilDate,
 	getTourCityCode,
 } from 'Utils/productUtils';
-import CashbackSection from 'Components/common/cashbackSection';
+import CashbackSection from 'Containers/common/cashbackSection';
 import {
 	getCorrectBookingIdForPolicyContent,
 	getEventDetails,

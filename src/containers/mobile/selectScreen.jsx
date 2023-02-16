@@ -299,7 +299,7 @@ class SelectScreen extends React.Component {
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
 		const nextStage =
-			subStage == '' && showTimeStep && !isOpenDated
+			subStage === '' && showTimeStep && !isOpenDated
 				? BOOKING_FLOW_SUBSTAGE.TIME
 				: BOOKING_FLOW_SUBSTAGE.PAX;
 		let tourOrTimeError = '';

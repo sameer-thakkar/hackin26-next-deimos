@@ -23,7 +23,12 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
+import {
+	getCitiesHref,
+	getCitiesUrl,
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+} from 'Utils/cityUtils';
 import {
 	getAvailableProductIds,
 	getBlogsByCityCode,
@@ -44,7 +49,6 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
 import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
@@ -65,9 +69,6 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import CityCardList from 'Components/common/cityCardListV2';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
-);
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
 
@@ -83,8 +84,11 @@ import {
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { VARIANTS } from 'Constants/experiments';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
-import { WFDwebLogo } from 'Assets/svg/wanderFest';
+import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -262,7 +266,7 @@ const CitiesPageElements = ({
 				<div>
 					<Conditional if={showWanderFestBanner}>
 						<StyledWFBannerContainer $isExperiment={!isControl}>
-							<WanderFestBanner />
+							<WanderfestBanner />
 						</StyledWFBannerContainer>
 					</Conditional>
 					<Conditional if={sectionTabInfos?.length < 4}>

@@ -1786,11 +1786,6 @@ export const SEARCH_RESULT_TYPE = {
 export const DINO_LOTTIE_URL =
 	'https://cdn-imgix-open.headout.com/search/dino.json';
 
-export const WANDERFEST_LOGO_URL = {
-	MWEB: 'https://cdn-s3.headout.com/assets/lottie/WFLogoMweb.json',
-	DWEB: 'https://cdn-s3.headout.com/assets/lottie/WFLogoDweb.json',
-};
-
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',
@@ -1841,6 +1836,26 @@ export const PARTNERS_IMAGE_PATHS = [
 
 export const WANDERFEST = {
 	COUPON_TYPE: 'BNGN',
+	LANDING_PAGE_URL: 'https://www.headout.com/wanderfest-uae/',
+	BOOSTER_TYPE: {
+		B1G1: 'B1G1',
+		FLASH_SALE: 'FLASH_SALE',
+	},
+	BANNER_TYPE: {
+		TYPE_1: 'TYPE_1',
+		TYPE_2: 'TYPE_2',
+		TYPE_3: 'TYPE_3',
+		TYPE_4: 'TYPE_4',
+	},
+	LOTTIE: {
+		LOGO: {
+			DESKTOP: 'https://cdn-s3.headout.com/assets/lottie/WFLogoDweb.json',
+			MOBILE: 'https://cdn-s3.headout.com/assets/lottie/WFLogoMweb.json',
+		},
+		TAG_BOOSTER: 'https://cdn-s3.headout.com/assets/lottie/tagBooster.json',
+		DISCOUNT_BOOSTER:
+			'https://cdn-s3.headout.com/assets/lottie/discountBooster.json',
+	},
 };
 
 export const WANDERFEST_COLLECTION_ID = 4000;

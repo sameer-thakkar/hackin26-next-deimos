@@ -32,6 +32,7 @@ import {
 
 import { loadPaymentGateway } from 'Utils/paymentUtils';
 import {
+	getOfferBoosterLabel,
 	getProductPageTitle,
 	getTourCityCode,
 	getTourCountryCode,
@@ -198,6 +199,11 @@ class BookingFlowData extends React.Component {
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
+		const { variants } = product;
+		const variant = variants.filter(
+			variant => String(variant.id) === String(variantId),
+		)?.[0];
+		const { wanderfestOfferType } = variant || {};
 		const isBroadway = isReservationFlow(product);
 		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
@@ -257,7 +263,7 @@ class BookingFlowData extends React.Component {
 
 			const selectedInventory = getSelectedInventory(pricing, booking);
 			const { listingPrice: price } = priceProfile?.persons?.filter(
-				person => person.type == 'GENERAL',
+				person => person.type === 'GENERAL',
 			)[0] ?? { listingPrice: null };
 			trackEvent({
 				eventName: isBroadway
@@ -267,11 +273,7 @@ class BookingFlowData extends React.Component {
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
 				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
-				'Seat Section': isBroadway
-					? product.variants.filter(
-							variant => variant.id === variantId,
-					  )[0]?.name
-					: undefined,
+				'Seat Section': isBroadway ? variant?.[0]?.name : undefined,
 				'Section Price': isBroadway ? price : undefined,
 				'Seats Left': isBroadway
 					? selectedInventory.paxAvailability[0].remaining
@@ -281,6 +283,9 @@ class BookingFlowData extends React.Component {
 					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
 				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+				...(wanderfestOfferType && {
+					Descriptor: getOfferBoosterLabel(wanderfestOfferType),
+				}),
 			});
 		}
 		if (

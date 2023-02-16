@@ -1,6 +1,5 @@
 import React from 'react';
 import NextFutureImage from 'next/future/image';
-import { captureMessage } from '@sentry/nextjs';
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 import { ERROR_MESSAGES } from 'Constants/constants';
 import { CustomImageProps } from './interface';
@@ -10,7 +9,7 @@ import {
 	getShimmerStringSVGMarkup,
 	toBase64,
 } from './util';
-import { formatLog, logClientMessages } from 'Utils/logUtils';
+import { logClientMessages } from 'Utils/logUtils';
 
 const Image: React.FC<CustomImageProps> = ({
 	height,

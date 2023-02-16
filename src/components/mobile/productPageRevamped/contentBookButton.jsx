@@ -92,7 +92,7 @@ class ContentBookButtonElements extends React.Component {
 			eventName: 'Check Availability Clicked',
 			'Experience Date': null,
 			...getExperiencePageEventCommonProperties(product),
-			...(isOpenDated && { flowType }),
+			...(isOpenDated && { 'Flow Type': flowType }),
 		});
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();

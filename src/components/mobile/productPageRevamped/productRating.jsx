@@ -12,7 +12,7 @@ import colors from 'Static/typography/colors';
 
 const RatingWrapper = styled.div`
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 
 	.product-rating-value {
 		font-family: ${fonts.HALYARD.TEXT};

@@ -26,12 +26,12 @@ import { getListingPrice } from 'Utils/pricingUtils';
 import useWindowSize from 'Hooks/useWindowSize';
 import useOnScreen from 'Hooks/useOnScreen';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import OfferBooster from 'Components/common/boosters/OfferBooster';
+import OfferBooster from 'Components/common/offerBooster';
 
 const TourItemWrapper = styled.div`
 	padding: 1.6rem;
 	position: relative;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
 	border-radius: 0.8rem;
 	display: grid;
 	grid-template-rows: 1fr var(--tour-card-height, auto);
@@ -184,10 +184,10 @@ const Body = styled.div`
 `;
 
 const TourItemTag = styled.div`
-	display: ${({ variantOffer }) => (variantOffer ? 'block' : 'none')};
+	display: ${({ $variantOffer }) => ($variantOffer ? 'block' : 'none')};
 	position: absolute;
-	left: 20px;
-	top: -10px;
+	left: 1.6rem;
+	top: -1rem;
 `;
 
 const TourItemElements = ({
@@ -299,8 +299,8 @@ const TourItemElements = ({
 
 	return (
 		<TourItemWrapper isAvailable={isAvailable} ref={tourItemRef}>
-			<TourItemTag variantOffer={!!variantOffer}>
-				<OfferBooster offerText={variantOffer} />
+			<TourItemTag $variantOffer={!!variantOffer}>
+				<OfferBooster offerType={variantOffer} />
 			</TourItemTag>
 			<CardHead>
 				<TextBlock

@@ -78,7 +78,7 @@ const AccordionHeading = styled.div`
 		} else {
 			let style = '';
 			Object.keys(paddingTop).map((minResolution, index) => {
-				if (index == 0) {
+				if (index === 0) {
 					style += `padding:${
 						isFirst ? 0 : paddingTop[minResolution]
 					}rem 0 ${paddingBottom[minResolution]}rem;`;

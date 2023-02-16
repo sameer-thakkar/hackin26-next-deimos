@@ -11,6 +11,7 @@ import ProductPageBase, {
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getOfferBoosterLabel,
 	getProductMetaDescription,
 	getProductMetaTags,
 	getProductPageTitle,
@@ -37,9 +38,9 @@ import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import {
-	trackPageView,
 	getExperiencePageEventCommonProperties,
 	sendVariableToDataLayer,
+	trackPageView,
 } from 'Utils/analytics';
 
 /* Redux Store/Thunks */
@@ -88,7 +89,12 @@ class ProductPageElements extends ProductPageBase {
 		const { product, lang, error } = this.props;
 		if (error) return;
 		super.componentDidMount();
-		const { id, name, urlSlugs, city, imageUploads } = product;
+		const { id, name, urlSlugs, city, imageUploads, wanderfestOfferData } =
+			product;
+		const {
+			productBoosterType: boosterOfferType,
+			productBannerType: bannerOfferType,
+		} = wanderfestOfferData || {};
 		if (PlatformUtils.isDesktop()) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -105,7 +111,13 @@ class ProductPageElements extends ProductPageBase {
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
 			...getExperiencePageEventCommonProperties(product),
-			...(isOpenDated && { flowType }),
+			...(isOpenDated && { 'Flow Type': flowType }),
+			...(boosterOfferType && {
+				Descriptor: getOfferBoosterLabel(boosterOfferType),
+			}),
+			...(bannerOfferType && {
+				'Banner Type': bannerOfferType,
+			}),
 		});
 		const recentlyViewedProductObj = {
 			id,

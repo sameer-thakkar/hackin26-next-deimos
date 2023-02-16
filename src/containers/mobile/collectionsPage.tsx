@@ -2,8 +2,7 @@
 /* Node Dependencies */
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import { useDispatch } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
 
@@ -17,23 +16,12 @@ import ProductCardGridMobile from 'Components/mobile/productCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import ReadMoreBox from 'Components/common/readMoreBox';
-const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
-);
 import BreadCrumb from 'Components/common/breadCrumb';
 import ProductCard from 'Components/common/productCardComponent';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const DescriptiveProductCards = dynamic(
-	() => import('Containers/mobile/descriptiveProductCards'),
-);
-const HorizontalCityCardList = dynamic(
-	() => import('Components/mobile/horizontalCityCardList'),
-);
-
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -58,15 +46,24 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	LTD_COLLECTION_ID,
-	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
-import { WFMwebLogo } from 'Assets/svg/wanderFest';
+import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const LongFormContent = dynamic(
+	() => import('Components/common/longFormContent'),
+);
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const DescriptiveProductCards = dynamic(
+	() => import('Containers/mobile/descriptiveProductCards'),
+);
+const HorizontalCityCardList = dynamic(
+	() => import('Components/mobile/horizontalCityCardList'),
+);
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -335,7 +332,7 @@ const CollectionsPage = ({
 			</HeadingSection>
 			<Conditional if={showWanderFestBanner}>
 				<StyledWFBannerContainer>
-					<WanderFestBanner />
+					<WanderfestBanner isMobile />
 				</StyledWFBannerContainer>
 			</Conditional>
 			<Conditional if={hasPinnedCards}>

@@ -6,10 +6,10 @@ import { getBreakupObject, getCashbackAmount } from 'Utils/breakupUtils';
 import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
 import { formatPriceValue } from 'Utils/gen';
 import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
-import CashbackMissed from './cashbackMissed';
+import CashbackMissed from 'Components/common/cashbackMissed';
 import { strings } from 'Constants/strings';
-import Heading from './heading';
-import LH2 from './localizedTags/localizedHeading2';
+import Heading from 'Components/common/heading';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { isNormalUser } from 'Utils/userUtils';
@@ -129,6 +129,13 @@ const CashbackSection = ({
 				</CashbackConfirmWrapper>
 			);
 		}
+
+		return (
+			<CashbackMissed
+				cashback={cashback}
+				openLoginModal={openLoginModal}
+			/>
+		);
 	}
 
 	return null;

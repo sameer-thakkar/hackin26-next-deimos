@@ -19,12 +19,7 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Conditional from 'Components/common/conditional';
-import WanderFestBanner from 'Components/common/wanderFestBanner';
-
-const UniversalSearchStrip = dynamic(() =>
-	import('Components/common/universalSearchStrip'),
-);
-
+import WanderfestBanner from 'Components/common/wanderfestBanner';
 /* Utils */
 import {
 	mapDispatchToProps,
@@ -45,6 +40,10 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const UniversalSearchStrip = dynamic(() =>
+	import('Components/common/universalSearchStrip'),
+);
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -168,7 +167,7 @@ class HomePage extends React.Component {
 					/>
 				</Conditional>
 				<StyledWFBannerContainer $isExperiment={!isControl}>
-					<WanderFestBanner />
+					<WanderfestBanner />
 				</StyledWFBannerContainer>
 				<div className='core-column-container'>
 					<FeedSectionHeader

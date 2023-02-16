@@ -109,6 +109,7 @@ const colors = {
 		50: '#C68CFF',
 	},
 	BLUE_TERTIARY: '#009AB8',
+	CANDY_TERTIARY: '#CC0062',
 	CANDY_1: '#E5006E',
 	OKAY_GREEN: '#13BD68',
 	DADDY: '#DADADA',

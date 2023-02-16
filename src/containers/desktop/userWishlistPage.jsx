@@ -56,7 +56,7 @@ class UserWishlistPageElements extends React.Component {
 				<Link prefetch={false} href='/'>
 					<a>
 						<Button styleClassName='empty-explore' primary={false}>
-							{strings.WISHLIST_EXPLORE_MORE}
+							{strings.EXPLORE_MORE}
 						</Button>
 					</a>
 				</Link>

@@ -1560,7 +1560,7 @@ export const AR = {
 	LISTING_PLURAL: '{0} قوائم',
 	WISHLIST_CREATE_NEW: 'إنشاء قائمة رغبات جديدة',
 	WISHLIST_CREATE_BUTTON: 'انشاء',
-	WISHLIST_EXPLORE_MORE: 'اكتشف المزيد',
+	EXPLORE_MORE: 'اكتشف المزيد',
 	WISHLIST_EMPTY_WISHLIST: 'عفوًا! يبدو أنك نسيت ملء قائمة رغباتك',
 	// Wishlist toast notifs
 	WISHLIST_TOAST_NEW_LIST: 'تم إنشاء قائمة رغبات جديدة',
@@ -1776,8 +1776,38 @@ export const AR = {
 		VALID_FOR_MONTHS: 'صالح لمدة: {0} شهر',
 		VALID_FOR_DAYS: 'صالح لـ: {0} يوم',
 	},
-	WANDERFEST_OFFER: {
+	WANDERFEST: {
 		B1G1: 'Buy 1 Get 1',
+		B1G1_FREE: {
+			HEADING: 'Buy 1 Get 1 free!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout.',
+		},
+		B1G1_FREE_EXTENDED: {
+			HEADING: 'Buy 1 Get 1 free with extended validity!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
+		},
+		FLAT_DISCOUNT: {
+			HEADING: 'Flat discount!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest' +
+				' The offer will be auto-applied on checkout.',
+		},
+		FLAT_DISCOUNT_EXTENDED: {
+			HEADING: 'Flat discount with extended validity!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. ' +
+				'Lock this great deal now and go anytime with extended validity.',
+		},
 		FLASH_SALE: 'Flash Sale',
+		EXPLORE_MORE_OFFERS: 'Explore more offers',
+		UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
+		UNBELIEVABLE_DISCOUNTS:
+			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
+		SEIZE_THE_DEALS: 'Seize the deals',
 	},
 };

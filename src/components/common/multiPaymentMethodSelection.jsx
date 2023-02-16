@@ -171,7 +171,7 @@ const MultiPaymentMethodSelection = ({
 }) => {
 	const availablePaymentMethods = getPaymentOptions(paymentMethodsInfo);
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
-	if (hasOnlySinglePaymentMethod && selectedPaymentMethod == null) {
+	if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
 		selectedPaymentMethod = availablePaymentMethods[0].value;
 	}
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from '@headout/aqua';
 import styled, { keyframes } from 'styled-components';

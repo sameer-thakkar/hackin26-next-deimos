@@ -1633,7 +1633,7 @@ export const FR = {
 	LISTING_PLURAL: '{0} éléments',
 	WISHLIST_CREATE_NEW: 'Créer une nouvelle liste de favoris',
 	WISHLIST_CREATE_BUTTON: 'Créer',
-	WISHLIST_EXPLORE_MORE: 'EXPLOREZ PLUS',
+	EXPLORE_MORE: 'EXPLOREZ PLUS',
 	WISHLIST_EMPTY_WISHLIST:
 		'Oups ! On dirait que vous avez oublié de remplir votre liste de favoris.',
 	// Wishlist toast notifs
@@ -1849,13 +1849,37 @@ export const FR = {
 	HAPPY_HEADOUTING: 'Profitez bien de votre expérience Headout.💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Nous espérons que vous apprécierez votre expérience avec nous. Nous sommes impatients de vous revoir !',
-	WANDERFEST_OFFER: {
+	WANDERFEST: {
 		B1G1: 'Buy 1 Get 1',
+		B1G1_FREE: {
+			HEADING: 'Buy 1 Get 1 free!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout.',
+		},
+		B1G1_FREE_EXTENDED: {
+			HEADING: 'Buy 1 Get 1 free with extended validity!',
+			SUB_TEXT:
+				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
+		},
+		FLAT_DISCOUNT: {
+			HEADING: 'Flat discount!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest' +
+				' The offer will be auto-applied on checkout.',
+		},
+		FLAT_DISCOUNT_EXTENDED: {
+			HEADING: 'Flat discount with extended validity!',
+			SUB_TEXT:
+				'Grab this limited time exclusive discount as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout. ' +
+				'Lock this great deal now and go anytime with extended validity.',
+		},
 		FLASH_SALE: 'Flash Sale',
+		EXPLORE_MORE_OFFERS: 'Explore more offers',
+		UAE_EXP_ON_SALE: 'Les meilleures expériences des E.A.U. à PRIX RÉDUIT',
+		UNBELIEVABLE_DISCOUNTS: `Des réductions incroyables et des offres à ne pas manquer sur les meilleures attractions, activités et expériences des Émirats arabes unis.`,
+		SEIZE_THE_DEALS: 'Profitez des offres',
 	},
-
-	// wanderFest banner copy
-	UAE_EXP_ON_SALE: 'Les meilleures expériences des E.A.U. à PRIX RÉDUIT',
-	UNBELIEVABLE_DISCOUNTS: `Des réductions incroyables et des offres à ne pas manquer sur les meilleures attractions, activités et expériences des Émirats arabes unis.`,
-	SEIZE_THE_DEALS: 'Profitez des offres',
 };

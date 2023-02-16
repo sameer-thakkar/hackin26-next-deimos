@@ -5,13 +5,6 @@ import dynamic from 'next/dynamic';
 
 import SearchHeader from 'Components/mobile/searchHeader';
 import PageLoader from 'Components/common/pageLoader';
-const ProductSection = dynamic(() =>
-	import('Containers/common/productCollectionSection'),
-);
-const NoSearchResultFound = dynamic(() =>
-	import('Containers/common/noSearchResultFound'),
-);
-
 import {
 	checkSearchListResults,
 	hasSearchResults,
@@ -22,6 +15,13 @@ import {
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import Conditional from 'Components/common/conditional';
+
+const ProductSection = dynamic(() =>
+	import('Containers/common/productCollectionSection'),
+);
+const NoSearchResultFound = dynamic(() =>
+	import('Containers/common/noSearchResultFound'),
+);
 
 class SearchListPageElements extends React.Component {
 	state = {

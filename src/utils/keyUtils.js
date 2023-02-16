@@ -10,8 +10,8 @@ import {
 	GTM_KEY_TEST,
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
-	SMARTLOOK_KEY,
 	SIFT_JS_KEY,
+	SMARTLOOK_KEY,
 } from 'Constants/constants';
 
 export const getFBAppId = () => {

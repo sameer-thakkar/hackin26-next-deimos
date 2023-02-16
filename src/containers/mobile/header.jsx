@@ -52,14 +52,14 @@ import { GlobeIcon } from 'Assets/svg/header';
 import { SearchIcon } from 'Assets/svg/feedPage';
 
 /* Constants */
-import { EXPERIMENTS, EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 import {
 	BOOKING_FLOW_STAGE,
 	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
-	SEARCHBAR_TYPES,
 	SEARCH_LOCATION,
+	SEARCHBAR_TYPES,
 } from 'Constants/constants';
 
 /* Typography */

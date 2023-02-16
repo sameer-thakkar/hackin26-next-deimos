@@ -51,7 +51,7 @@ const CalendarContainer = styled.div`
 		else {
 			let style = '';
 			Object.keys(remVal).map((minResolution, index) => {
-				if (index == 0) {
+				if (index === 0) {
 					style += `margin-bottom:${remVal[minResolution]}rem;`;
 				}
 				style += `@media (min-width: ${minResolution}px){

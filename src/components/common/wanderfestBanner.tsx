@@ -1,26 +1,26 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 import LH3 from './localizedTags/localizedHeading3';
 import LP from './localizedTags/localizedParagraph';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
-import PlatformUtils from 'Utils/platformUtils';
-import { WANDERFEST_LOGO_URL } from 'Constants/constants';
+import { WANDERFEST } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
 
-const StyledContainer = styled.div`
+const BannerWrapper = styled.div`
 	position: relative;
 	width: 100%;
 	padding: 2.4rem 2rem;
 	border-radius: 12px;
 	color: ${colors.GREY_DS.G8};
-
 	display: flex;
 	flex-direction: column;
 	gap: 2.4rem;
-
 	background: #7402e6;
+
 	@media (min-width: 768px) {
 		border-radius: 8px;
 		padding: 2rem 4rem;
@@ -29,21 +29,26 @@ const StyledContainer = styled.div`
 		gap: 4rem;
 		align-items: center;
 	}
+
 	h3 {
 		color: ${colors.GREY_DS.G8};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+
 		@media (min-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 		}
 	}
+
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 		margin-top: 0.4rem;
+
 		@media (min-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 			max-width: 40rem;
 		}
 	}
+
 	button {
 		color: ${colors.BRAND_COLORS.PURPS};
 		margin-top: 1.6rem;
@@ -65,7 +70,7 @@ const StyledContainer = styled.div`
 	}
 `;
 
-const StyledLogo = styled.div`
+const BannerLogo = styled.div`
 	width: 20.4rem;
 	height: 4.2rem;
 
@@ -75,8 +80,7 @@ const StyledLogo = styled.div`
 	}
 `;
 
-const isMobile = !PlatformUtils.isDesktop();
-const WanderFestBanner = () => {
+const WanderfestBanner = ({ isMobile }) => {
 	const lottieContainerRef = useRef(null);
 
 	useEffect(() => {
@@ -84,31 +88,47 @@ const WanderFestBanner = () => {
 			lottieWebInstance.default.loadAnimation({
 				autoplay: true,
 				loop: true,
-				path: isMobile
-					? WANDERFEST_LOGO_URL.MWEB
-					: WANDERFEST_LOGO_URL.DWEB,
+				path: !isMobile
+					? WANDERFEST.LOTTIE.LOGO.DESKTOP
+					: WANDERFEST.LOTTIE.LOGO.MOBILE,
 				container: lottieContainerRef.current,
 			});
 		});
 	}, []);
 
+	useEffect(() => {
+		trackEvent({
+			eventName: 'Wanderfest Banner Viewed',
+		});
+	}, []);
+
+	const trackCTAClick = () => {
+		trackEvent({
+			eventName: 'Wanderfest Banner CTA Clicked',
+		});
+	};
+
 	return (
 		<a
 			className={'block'}
 			target={'_blank'}
-			href={'https://www.headout.com/wanderfest-uae/'}
+			href={WANDERFEST.LANDING_PAGE_URL}
 			rel='noreferrer'
 		>
-			<StyledContainer>
-				<StyledLogo ref={lottieContainerRef} />
+			<BannerWrapper onClick={trackCTAClick}>
+				<BannerLogo ref={lottieContainerRef} />
 				<div>
-					<LH3>{strings.UAE_EXP_ON_SALE}</LH3>
-					<LP className='block'>{strings.UNBELIEVABLE_DISCOUNTS}</LP>
-					<button type='button'>{strings.SEIZE_THE_DEALS}</button>
+					<LH3>{strings.WANDERFEST.UAE_EXP_ON_SALE}</LH3>
+					<LP className='block'>
+						{strings.WANDERFEST.UNBELIEVABLE_DISCOUNTS}
+					</LP>
+					<button type='button'>
+						{strings.WANDERFEST.SEIZE_THE_DEALS}
+					</button>
 				</div>
-			</StyledContainer>
+			</BannerWrapper>
 		</a>
 	);
 };
 
-export default WanderFestBanner;
+export default WanderfestBanner;

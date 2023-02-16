@@ -33,7 +33,7 @@ const BookingPriceBreakup = props => {
 	const currency = getCurrency(breakup);
 	const inventoryDiscountAsString = formatPrice(inventoryDiscount, currency);
 	const promoCodeLabel = isCouponTypeBOGO(booking)
-		? strings.WANDERFEST_OFFER.B1G1
+		? strings.WANDERFEST.B1G1
 		: strings.CMN_PROMO_CODE;
 	const discountLabel = isNonHeadoutWhitelabel({ host })
 		? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT

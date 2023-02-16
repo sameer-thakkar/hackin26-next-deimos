@@ -1,21 +1,22 @@
 import groupBy from 'lodash.groupby';
+import moment from 'moment';
 import {
+	DESCRIPTORS_RANKING_LOGIC,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
+	MAX_DESCRIPTORS_DISPLAYED,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
 	SORT_TYPE,
 	SUFFIX_PRODUCT_NAME,
-	TOUR_TYPE,
-	DESCRIPTORS_RANKING_LOGIC,
-	MAX_DESCRIPTORS_DISPLAYED,
 	TICKETS_CATEGORY,
+	TOUR_TYPE,
 	VALIDITY_TYPES,
+	WANDERFEST,
 } from 'Constants/constants';
-/* Constants */
 import { EN } from 'Static/labels/english';
 import { formatPrice, getFirstOccurringDate } from './gen';
 import {
@@ -23,13 +24,13 @@ import {
 	format,
 	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
+	getCurrentDateInTimezone,
 	getDurationInDays,
 	getDurationInHours,
 	getHumanReadableDateTime,
 	getMomentLocaleAndHumanReadableDate,
 	isDateValid,
 	localDateToJsDate,
-	getCurrentDateInTimezone,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -49,12 +50,11 @@ import {
 	getWebPathString,
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { sanitiseURLProtocol, getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllAttractionsAsPath } from './collectionsUtils';
-import moment from 'moment';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1006,23 +1006,41 @@ export const isMultiVariantComboProduct = product =>
 
 export const getProductIdFromLocation = location => location?.query?.id;
 
-export const getVariantOffer = variant => {
-	const offer = variant?.wanderfestOffer;
-	switch (offer?.type) {
-		case 'B1G1':
-			return strings.WANDERFEST_OFFER.B1G1;
-		case 'DISCOUNT':
-			return strings.WANDERFEST_OFFER.FLASH_SALE;
+export const getOfferBoosterLabel = offerType => {
+	switch (offerType) {
+		case WANDERFEST.BOOSTER_TYPE.B1G1:
+			return strings.WANDERFEST.B1G1;
+		case WANDERFEST.BOOSTER_TYPE.FLASH_SALE:
+			return strings.WANDERFEST.FLASH_SALE;
 		default:
 			return null;
 	}
 };
 
-export const getOfferFromVariants = variants => {
-	const offerVariant = variants.find(
-		variant => getVariantOffer(variant) != null,
-	);
-	return getVariantOffer(offerVariant);
+export const getOfferBoosterIcon = offerType => {
+	switch (offerType) {
+		case WANDERFEST.BOOSTER_TYPE.B1G1:
+			return WANDERFEST.LOTTIE.TAG_BOOSTER;
+		case WANDERFEST.BOOSTER_TYPE.FLASH_SALE:
+			return WANDERFEST.LOTTIE.DISCOUNT_BOOSTER;
+		default:
+			return null;
+	}
+};
+
+export const getOfferBannerInfo = offerType => {
+	switch (offerType) {
+		case WANDERFEST.BANNER_TYPE.TYPE_1:
+			return strings.WANDERFEST.B1G1_FREE;
+		case WANDERFEST.BANNER_TYPE.TYPE_2:
+			return strings.WANDERFEST.B1G1_FREE_EXTENDED;
+		case WANDERFEST.BANNER_TYPE.TYPE_3:
+			return strings.WANDERFEST.FLAT_DISCOUNT;
+		case WANDERFEST.BANNER_TYPE.TYPE_4:
+			return strings.WANDERFEST.FLAT_DISCOUNT_EXTENDED;
+		default:
+			return null;
+	}
 };
 
 export const getSuffixNameFromTag = (allTags = []) => {
