@@ -53,6 +53,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
+	WANDERFEST_COLLECTION_ID,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -200,6 +201,10 @@ CollectionsPage.getInitialProps = async ({
 		strings.setContent({
 			default: localizedStrings,
 		});
+	}
+
+	if (id === WANDERFEST_COLLECTION_ID.toString()) {
+		return redirectTo(res, '/wanderfest-uae/', 301);
 	}
 
 	if (redirectInfo) {

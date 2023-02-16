@@ -1839,3 +1839,5 @@ export const PARTNERS_IMAGE_PATHS = [
 export const WANDERFEST = {
 	COUPON_TYPE: 'BNGN',
 };
+
+export const WANDERFEST_COLLECTION_ID = 4000;
