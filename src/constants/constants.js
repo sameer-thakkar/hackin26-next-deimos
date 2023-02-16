@@ -1835,6 +1835,7 @@ export const PARTNERS_IMAGE_PATHS = [
 ];
 
 export const WANDERFEST = {
+	COLLECTION_ID: 4000,
 	COUPON_TYPE: 'BNGN',
 	LANDING_PAGE_URL: 'https://www.headout.com/wanderfest-uae/',
 	BOOSTER_TYPE: {
@@ -1857,5 +1858,3 @@ export const WANDERFEST = {
 			'https://cdn-s3.headout.com/assets/lottie/discountBooster.json',
 	},
 };
-
-export const WANDERFEST_COLLECTION_ID = 4000;

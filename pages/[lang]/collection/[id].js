@@ -1,5 +1,6 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect } from 'react';
+import Router from 'next/router';
 import dynamic from 'next/dynamic';
 
 /* Utilities */
@@ -53,7 +54,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
-	WANDERFEST_COLLECTION_ID,
+	WANDERFEST,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -95,11 +96,17 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = props => {
-	const { collectionInfo, id, query = {} } = props;
+	const { collectionInfo, id, query = {}, error, statusCode } = props;
 	const { lang = 'en' } = query;
 	const isDesktop = PlatformUtils.isDesktop();
 
-	React.useEffect(() => {
+	useEffect(() => {
+		if (id === String(WANDERFEST.COLLECTION_ID)) {
+			Router.replace(WANDERFEST.LANDING_PAGE_URL);
+		}
+	}, [id]);
+
+	useEffect(() => {
 		if (id && collectionInfo) {
 			const {
 				id,
@@ -173,7 +180,7 @@ const CollectionsPage = props => {
 		}
 	}, [id]);
 
-	if (props.error) return <Error statusCode={props.statusCode} />;
+	if (error) return <Error statusCode={statusCode} />;
 
 	return isDesktop ? (
 		<CollectionsDesktopPage {...props} />
@@ -203,8 +210,8 @@ CollectionsPage.getInitialProps = async ({
 		});
 	}
 
-	if (id === WANDERFEST_COLLECTION_ID.toString()) {
-		return redirectTo(res, '/wanderfest-uae/', 301);
+	if (id === String(WANDERFEST.COLLECTION_ID)) {
+		return redirectTo(res, WANDERFEST.LANDING_PAGE_URL, 301);
 	}
 
 	if (redirectInfo) {
