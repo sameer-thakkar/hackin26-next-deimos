@@ -100,6 +100,7 @@ ErrorPage.getInitialProps = async ({
 					}`,
 				),
 				category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
+				level: 'WARNING',
 			});
 		}
 	}

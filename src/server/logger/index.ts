@@ -1,8 +1,4 @@
 import { LOG_LEVELS } from 'Constants/constants';
-import { Log } from 'coralogix-logger';
-
-import { getCoralogixLoggerInstance, getCoralogixSeverity } from './coralogix';
-
 interface ILogData {
 	level?: keyof typeof LOG_LEVELS;
 	message?: String;
@@ -10,12 +6,24 @@ interface ILogData {
 	category?: string;
 }
 
-export const sendLog = ({ level, message, err, category = null }: ILogData) => {
+export const sendLog = async ({
+	level,
+	message,
+	err,
+	category = null,
+}: ILogData) => {
 	if (typeof window !== 'undefined') return;
+	const [{ getCoralogixLoggerInstance, getCoralogixSeverity }, { Log }] =
+		await Promise.all([import('./coralogix'), import('coralogix-logger')]);
 
 	let text = message;
 	if (err instanceof Error) {
-		text = err.stack;
+		const stringCustomProperties = JSON.stringify(err, null, 2);
+		text = `${
+			stringCustomProperties.length > 3 // avoids logging `{}`
+				? stringCustomProperties + '\n'
+				: ''
+		}${err.stack}`;
 	}
 	if (['production', 'test'].indexOf(process.env.NEXT_PUBLIC_NODE_ENV) > -1) {
 		const log = new Log({

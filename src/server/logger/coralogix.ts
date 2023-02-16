@@ -27,6 +27,15 @@ export const getCoralogixSeverity = (level: String) => {
 		case LOG_LEVELS.ERROR:
 			logSeverity = Severity.error;
 			break;
+		case LOG_LEVELS.WARNING:
+			logSeverity = Severity.warning;
+			break;
+		case LOG_LEVELS.CRITICAL:
+			logSeverity = Severity.critical;
+			break;
+		case LOG_LEVELS.VERBOSE:
+			logSeverity = Severity.verbose;
+			break;
 		default:
 			logSeverity = Severity.info;
 	}
