@@ -186,7 +186,9 @@ const BottomBarElements = ({
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
 		<StyledBottomBar className={show ? 'bottom-bar-show' : ''}>
 			<div className='info'>
-				<LSpan className='tour'>{getTitleText()}</LSpan>
+				<Conditional if={!isOpenDated}>
+					<LSpan className='tour'>{getTitleText()}</LSpan>
+				</Conditional>
 				<Conditional
 					if={!(isDiscountedFutureProduct || instantCheckout)}
 				>
