@@ -437,7 +437,7 @@ class PersonSelectionElements extends React.Component {
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 
-		const { type, listingPrice: price } = profile;
+		const { type, retailPrice: price } = profile;
 		const { displayName, ageFrom, ageTo, description } =
 			paxValidation?.[type] || {};
 

@@ -10,37 +10,39 @@ const ExtraChargesList = props => {
 	const { breakup } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
-	return extraChargesList?.map((item, index) => {
-		const { name, value } = item;
-		let itemName = name;
-		let tooltip = null;
-		const valueAsString = formatPrice(value, currency);
-		if (name === 'Fees') {
-			itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
-			tooltip = (
-				<BreakupItemTooltip
-					className='service-fee-tooltip'
-					text={itemName}
-					tooltipHTML={
-						<LP className='block'>
-							{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
-						</LP>
-					}
-					tooltipType='service fee'
-				/>
+	return (
+		extraChargesList?.map((item, index) => {
+			const { name, value } = item;
+			let itemName = name;
+			let tooltip = null;
+			const valueAsString = formatPrice(value, currency);
+			if (name === 'Fees') {
+				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
+				tooltip = (
+					<BreakupItemTooltip
+						className='service-fee-tooltip'
+						text={itemName}
+						tooltipHTML={
+							<LP className='block'>
+								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+							</LP>
+						}
+						tooltipType='service fee'
+					/>
+				);
+			}
+			return (
+				<BreakupRow key={index}>
+					<BreakupLabel className='block item-name'>
+						{tooltip || itemName}
+					</BreakupLabel>
+					<BreakupValue className='block value'>
+						{valueAsString}
+					</BreakupValue>
+				</BreakupRow>
 			);
-		}
-		return (
-			<BreakupRow key={index}>
-				<BreakupLabel className='block item-name'>
-					{tooltip || itemName}
-				</BreakupLabel>
-				<BreakupValue className='block value'>
-					{valueAsString}
-				</BreakupValue>
-			</BreakupRow>
-		);
-	});
+		}) ?? null
+	);
 };
 
 export default ExtraChargesList;
