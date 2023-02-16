@@ -1262,7 +1262,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 							</div>
 						</Conditional>
 					</ProductSummary>
-					<Conditional if={isOpenDated}>
+					<Conditional
+						if={isOpenDated && !this.state.pageHasScrolled}
+					>
 						<BookNowTravelLaterBanner
 							validity={openDatedValidity}
 							isCheckoutPage
