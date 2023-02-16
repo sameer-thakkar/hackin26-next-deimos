@@ -168,8 +168,8 @@ const externalRewrites = [
 		destination: 'https://input-fence-066519.framer.app/',
 	},
 	{
-		source: '/wanderfest-uae/',
-		destination: 'https://wanderfest.framer.website/',
+		source: '/wanderfest-uae/:path*',
+		destination: 'https://wanderfest.framer.website/:path*',
 	},
 	{
 		source: '/careers/',
