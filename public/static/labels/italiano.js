@@ -1887,6 +1887,14 @@ export const IT = {
 		UAE_EXP_ON_SALE:
 			'Le migliori offerte negli Emirati Arabi Uniti in OFFERTA',
 		UNBELIEVABLE_DISCOUNTS: `Sconti incredibili e offerte da non perdere sulle migliori attrazioni, attività ed esperienze negli Emirati Arabi Uniti.`,
-		SEIZE_THE_DEALS: 'Approfitta delle offerte',
+		SEE_THE_DEALS: 'Approfitta delle offerte',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

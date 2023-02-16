@@ -77,6 +77,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import AvailabilityText from './availabilityText';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
+import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
 import { strings } from 'Constants/strings';
 import {
 	setBookingTourId,
@@ -1211,10 +1212,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 				remaining < 10 &&
 				remaining > 0);
 		const isReservationFlowType = isReservationFlow(product);
-		const openDatedValidity = getOpenDatedValidity({
-			selectedTourId,
-			checkoutMetadata,
-			experienceTimezone,
+		const openDatedValidity = getFormattedValidUntilDate({
+			ticketValidity,
+			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
 		});
 		return (
 			<BookingSummaryWrapper
@@ -1262,6 +1262,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 							</div>
 						</Conditional>
 					</ProductSummary>
+					<Conditional if={isOpenDated}>
+						<BookNowTravelLaterBanner
+							validity={openDatedValidity}
+							isCheckoutPage
+						/>
+					</Conditional>
+
 					<Conditional
 						if={
 							showDateTimeOnBookingSummary(productTags) &&
@@ -1276,14 +1283,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 								{this.renderDateTimeSelection()}
 							</Conditional>
 							{this.renderTicketSelection()}
-							<Conditional if={isOpenDated && openDatedValidity}>
-								<IconTextWrapper threeColumn>
-									<TicketSvg />
-									<LSpan className='block'>
-										{openDatedValidity}
-									</LSpan>
-								</IconTextWrapper>
-							</Conditional>
 						</DateTicketTypeContainer>
 					</Conditional>
 				</BookingDetails>
@@ -1296,6 +1295,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 						<BoosterContainer
 							isStickyVariant={isStickyVariant}
 							hasCVRBooster={hasCVRBooster}
+							isOpenDated={isOpenDated}
 						>
 							<Conditional if={reviewCount > 20}>
 								<Booster>

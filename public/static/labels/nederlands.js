@@ -1979,6 +1979,14 @@ export const NL = {
 		EXPLORE_MORE_OFFERS: 'Explore more offers',
 		UAE_EXP_ON_SALE: 'De beste ervaringen in de VAE in de SALE',
 		UNBELIEVABLE_DISCOUNTS: `Ongelooflijke kortingen en niet te missen aanbiedingen voor de beste attracties, activiteiten en ervaringen in de VAE.`,
-		SEIZE_THE_DEALS: 'Profiteer van de aanbiedingen',
+		SEE_THE_DEALS: 'Profiteer van de aanbiedingen',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

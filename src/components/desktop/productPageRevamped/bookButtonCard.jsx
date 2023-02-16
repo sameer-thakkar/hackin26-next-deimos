@@ -33,6 +33,7 @@ import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import { CashbackBlock } from 'Components/common/productPageRevamped/cashbackBlock';
+import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const BookNowCard = styled.div`
@@ -271,6 +272,9 @@ class BookButtonCardElements extends React.Component {
 						}
 					>
 						{this.getDateSelector()}
+					</Conditional>
+					<Conditional if={isTourGroupOpenDated(product)}>
+						<BookNowTravelLaterBanner />
 					</Conditional>
 					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 					<ContentBookButton

@@ -1981,6 +1981,14 @@ export const PT = {
 		EXPLORE_MORE_OFFERS: 'Explore more offers',
 		UAE_EXP_ON_SALE: 'As melhores experiências dos EAU com DESCONTO',
 		UNBELIEVABLE_DISCOUNTS: `Descontos inacreditáveis e ofertas imperdíveis nas melhores atrações, atividades e experiências dos Emirados Árabes Unidos`,
-		SEIZE_THE_DEALS: 'Aproveitar as ofertas',
+		SEE_THE_DEALS: 'Aproveitar as ofertas',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

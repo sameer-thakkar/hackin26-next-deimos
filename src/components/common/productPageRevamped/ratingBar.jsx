@@ -32,7 +32,6 @@ const BarBase = styled.div`
 	height: 0.4rem;
 	border-radius: 0.4rem;
 	background-color: #ebebeb;
-	flex: 1 0 auto;
 
 	@media (max-width: 768px) {
 		margin-right: 1.7rem;

@@ -1880,6 +1880,14 @@ export const FR = {
 		EXPLORE_MORE_OFFERS: 'Explore more offers',
 		UAE_EXP_ON_SALE: 'Les meilleures expériences des E.A.U. à PRIX RÉDUIT',
 		UNBELIEVABLE_DISCOUNTS: `Des réductions incroyables et des offres à ne pas manquer sur les meilleures attractions, activités et expériences des Émirats arabes unis.`,
-		SEIZE_THE_DEALS: 'Profitez des offres',
+		SEE_THE_DEALS: 'Profitez des offres',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

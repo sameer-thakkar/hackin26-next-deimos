@@ -1920,6 +1920,14 @@ export const EN = {
 	HAPPY_HEADOUTING: 'Happy Headouting💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"We hope you enjoy your experience with us. Can't wait to see you again!",
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
+	},
 	WANDERFEST: {
 		B1G1: 'Buy 1 Get 1',
 		B1G1_FREE: {
@@ -1952,6 +1960,6 @@ export const EN = {
 		UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
 		UNBELIEVABLE_DISCOUNTS:
 			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
-		SEIZE_THE_DEALS: 'Seize the deals',
+		SEE_THE_DEALS: 'See the deals',
 	},
 };

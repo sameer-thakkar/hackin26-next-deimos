@@ -6,6 +6,7 @@ import ProductRating from './productRating';
 import Conditional from 'Components/common/conditional';
 import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
 import ProductPriceSection from './productPriceSection';
+import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
 
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 import { PeopleWatchingSvg } from 'Assets/svg/boosters';
@@ -17,6 +18,7 @@ import {
 	trackEvent,
 	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const ProductName = styled.h1`
 	font-family: ${fonts.HALYARD.DISPLAY};
@@ -95,7 +97,6 @@ const ProductOverview = ({ product, cookies }) => {
 	return (
 		<>
 			<ProductName>{`${name}${suffixProductName}`}</ProductName>
-
 			<PriceRatingWrapper>
 				<ProductPriceSection
 					currency={currency}
@@ -109,6 +110,10 @@ const ProductOverview = ({ product, cookies }) => {
 					/>
 				</Conditional>
 			</PriceRatingWrapper>
+			<Conditional if={isTourGroupOpenDated(product)}>
+				<BookNowTravelLaterBanner />
+			</Conditional>
+
 			{peopleWatching ? (
 				<CVRBoosters className='people-watching'>
 					<PeopleWatchingSvg />

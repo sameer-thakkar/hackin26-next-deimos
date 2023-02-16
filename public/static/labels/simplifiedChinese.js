@@ -1015,6 +1015,14 @@ export const ZH_HANS = {
 		UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
 		UNBELIEVABLE_DISCOUNTS:
 			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
-		SEIZE_THE_DEALS: 'Seize the deals',
+		SEE_THE_DEALS: 'See the deals',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

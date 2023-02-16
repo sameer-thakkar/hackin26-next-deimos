@@ -123,7 +123,7 @@ const WanderfestBanner = ({ isMobile }) => {
 						{strings.WANDERFEST.UNBELIEVABLE_DISCOUNTS}
 					</LP>
 					<button type='button'>
-						{strings.WANDERFEST.SEIZE_THE_DEALS}
+						{strings.WANDERFEST.SEE_THE_DEALS}
 					</button>
 				</div>
 			</BannerWrapper>

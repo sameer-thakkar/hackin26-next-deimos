@@ -44,6 +44,7 @@ import {
 	getAddressAsString,
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
+import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import Conditional from 'Components/common/conditional';
@@ -1518,6 +1519,7 @@ class BookingCardCheckout extends React.Component {
 			product,
 			booking,
 			checkoutMetadata,
+			experienceTimeZone,
 		} = this.props;
 		const { selectedTourId } = booking;
 
@@ -1532,18 +1534,22 @@ class BookingCardCheckout extends React.Component {
 		return (
 			<>
 				<Conditional if={!(isOnSelectPage && isPaxOnSelectPage)}>
+					<Conditional if={isOpenDated}>
+						<BookNowTravelLaterBanner
+							validity={getFormattedValidUntilDate({
+								ticketValidity,
+								creationDateTime:
+									getCurrentDateInTimezone(
+										experienceTimeZone,
+									),
+							})}
+						/>
+					</Conditional>
+
 					<Conditional if={!isOpenDated}>
 						{this.renderEventTimeInfo()}
 					</Conditional>
 					{this.renderTourInfo()}
-					<Conditional if={isOpenDated}>
-						<StyledContainer
-							className='align-items-center justify-content-between'
-							marginTop={1.4}
-						>
-							{this.getValidityDetails({ ticketValidity })}
-						</StyledContainer>
-					</Conditional>
 				</Conditional>
 				<Conditional if={isOnSelectPage && isPaxOnSelectPage}>
 					{this.renderSelectPageSelections()}

@@ -2024,6 +2024,14 @@ export const ES = {
 		EXPLORE_MORE_OFFERS: 'Explore more offers',
 		UAE_EXP_ON_SALE: 'Las mejores experiencias de los EAU en OFERTA',
 		UNBELIEVABLE_DISCOUNTS: `Descuentos y ofertas increíbles en las mejores atracciones, actividades y experiencias de los EAU`,
-		SEIZE_THE_DEALS: 'Aprovecha las ofertas',
+		SEE_THE_DEALS: 'Aprovecha las ofertas',
+	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'We love flexibility',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Enjoy the freedom to book without having to pick a date',
+			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+		},
 	},
 };

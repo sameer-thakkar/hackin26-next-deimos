@@ -119,6 +119,7 @@ const colors = {
 	LINK_BLUE: '#0F43BD',
 	CONFIRMATION_GREEN: '#34a853',
 	SUCCESS_GREEN: '#55ca92',
+	BANNER_ORANGE_TEXT: '#e8862b',
 };
 
 export default colors;
