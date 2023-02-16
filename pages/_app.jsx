@@ -611,6 +611,10 @@ class AppElements extends App {
 		} = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
+		const isMembershipPage = doesCurrentRouteIncludeString(
+			'/membership',
+			location,
+		);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -684,7 +688,10 @@ class AppElements extends App {
 		const headerClassMobile = classNames({
 			'content-main': true,
 			'no-padding':
-				!showStickyHeaderFooter || isCreditsPage || isPostCovid19Page,
+				!showStickyHeaderFooter ||
+				isCreditsPage ||
+				isPostCovid19Page ||
+				isMembershipPage,
 			'bg-white': isHelpPage,
 		});
 		return (

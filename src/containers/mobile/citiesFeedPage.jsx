@@ -43,7 +43,11 @@ import {
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import {
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+	shouldShowMembershipBanner,
+} from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
 
@@ -65,6 +69,11 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
+const MembershipBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+	),
+);
 
 /* Constants */
 import {
@@ -279,6 +288,8 @@ const CitiesPageElements = ({
 	const showWanderFestBanner =
 		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
 
+	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
+
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -355,6 +366,9 @@ const CitiesPageElements = ({
 					)}
 				/>
 				<SpaceBlock spaceHeight={2.4} />
+				<Conditional if={showMembershipBanner}>
+					<MembershipBanner isOnCityPage isMobile />
+				</Conditional>
 				{sections.map(section => (
 					<ExpandedCategoryView
 						key={section?.title}

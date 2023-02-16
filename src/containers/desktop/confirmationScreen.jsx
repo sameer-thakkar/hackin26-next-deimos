@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import Router, { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Heading from 'Components/common/heading';
@@ -74,6 +75,12 @@ import colors from 'Static/typography/colors';
 import CashbackSection from 'Containers/common/cashbackSection';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import fonts from 'Static/typography/fonts';
+import { shouldShowMembershipBanner } from 'Utils/cityUtils';
+const MembershipBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+	),
+);
 
 const VoucherWrapper = styled.div`
 	position: relative;
@@ -808,6 +815,7 @@ class ConfirmationPage extends React.Component {
 		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {
+			id,
 			bookingId,
 			userFields,
 			bookingResponse,
@@ -854,6 +862,10 @@ class ConfirmationPage extends React.Component {
 			isBookingFlow: true,
 			booking,
 			bookingId: bookingIdForPolicyContent,
+		});
+
+		const showMembershipBanner = shouldShowMembershipBanner({
+			tgid: id,
 		});
 
 		if (showNonExperiencesConfirmationPage(productTags)) {
@@ -933,6 +945,9 @@ class ConfirmationPage extends React.Component {
 								/>
 							</div>
 						</div>
+						<Conditional if={showMembershipBanner}>
+							<MembershipBanner isOnPostPurchasePage />
+						</Conditional>
 						<Heading className='confirm-ticket-heading'>
 							<h2>{strings.DPCP_HOW_IT_WORKS}</h2>
 						</Heading>

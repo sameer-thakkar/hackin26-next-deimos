@@ -28,6 +28,7 @@ import {
 	getCitiesUrl,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
+	shouldShowMembershipBanner,
 } from 'Utils/cityUtils';
 import {
 	getAvailableProductIds,
@@ -71,6 +72,11 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
+const MembershipBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+	),
+);
 
 /* Constants */
 import {
@@ -239,6 +245,8 @@ const CitiesPageElements = ({
 	const showWanderFestBanner =
 		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
 
+	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
+
 	return (
 		<div className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
@@ -327,6 +335,9 @@ const CitiesPageElements = ({
 						)}
 					/>
 					<SpaceBlock space={7.2} />
+					<Conditional if={showMembershipBanner}>
+						<MembershipBanner isOnCityPage />
+					</Conditional>
 					{sections.map(section => (
 						<div
 							className='core-column-container'

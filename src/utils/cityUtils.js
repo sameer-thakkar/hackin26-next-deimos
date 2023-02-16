@@ -2,6 +2,7 @@ import { read, write } from 'Utils/localStorageUtils';
 import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
 import {
+	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
@@ -142,3 +143,7 @@ export const getCitiesUrl = lang =>
 
 export const getCitiesHref = lang =>
 	`${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
+
+export const shouldShowMembershipBanner = ({ cityCode, tgid }) =>
+	MEMBERSHIP.TARGET_CITIES.includes(cityCode) ||
+	tgid !== MEMBERSHIP.PRODUCT_TGID;

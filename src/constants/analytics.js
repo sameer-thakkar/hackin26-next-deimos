@@ -113,6 +113,7 @@ export const ANALYTICS_PROPERTIES = {
 		LABEL: 'Label',
 	},
 	PLACEMENT: 'Placement',
+	CTA_TYPE: 'CTA Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -174,6 +175,17 @@ export const ANALYTICS_EVENTS = {
 		VIEWED: 'Browse By Themes Section Viewed',
 		THEME_TAB: 'Theme Tab Clicked',
 		THEME_SELECTED: 'Theme Selected',
+	},
+	MEMBERSHIP: {
+		BANNER: {
+			VIEWED: 'Membership Banner Viewed',
+			CLICKED: 'Membership Banner CTA Clicked',
+		},
+		BENEFITS: {
+			VIEWED: 'Membership Benefits Viewed',
+			CLOSED: 'Membership Benefits Closed',
+			CLICKED: 'Membership Benefits CTA Clicked',
+		},
 	},
 };
 export const HOME_PAGE = {

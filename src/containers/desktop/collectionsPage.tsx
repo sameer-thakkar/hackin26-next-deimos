@@ -23,6 +23,16 @@ import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
+const MembershipBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+		),
+);
+
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -33,7 +43,12 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
+import {
+	getCitiesHref,
+	getCitiesUrl,
+	getCity,
+	shouldShowMembershipBanner,
+} from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
@@ -60,9 +75,6 @@ import WanderfestBanner from 'Components/common/wanderfestBanner';
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -237,6 +249,7 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
+
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -257,7 +270,7 @@ const CollectionsPage = ({
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
-	const carousalSections =
+	const carouselSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
@@ -270,6 +283,8 @@ const CollectionsPage = ({
 		averageRating,
 		ratingsCount,
 	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
+
+	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 
 	useEffect(() => {
 		const query = location?.query;
@@ -376,45 +391,65 @@ const CollectionsPage = ({
 					}
 				>
 					<Conditional
-						if={carousalSections && carousalSections.length >= 4}
+						if={
+							!showMembershipBanner &&
+							carouselSections?.length >= 4
+						}
 					>
 						<SectionsTabCarousel
 							isOnCollectionsPage
-							sectionTabInfos={carousalSections}
+							sectionTabInfos={carouselSections}
 						/>
 					</Conditional>
 					<Conditional
 						if={
-							carousalSections &&
-							carousalSections.length < 4 &&
-							pinnedCardsId &&
-							pinnedCardsId.length === 1
+							showMembershipBanner ||
+							(carouselSections?.length < 4 &&
+								pinnedCardsId?.length === 1)
 						}
 					>
 						<BigSpaceBlock />
 					</Conditional>
-					{carousalSections.map(section => {
+					{carouselSections.map((section, index) => {
 						const { title, tourGroupIds, type } = section;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
-								<SectionContainer
-									key={`${type}_${title.replace(/ /g, '_')}`}
-									id={`${type}_${title.replace(/ /g, '_')}`}
-									className={'carousel-sections'}
-								>
-									<FeedSectionHeader
-										title={title}
-										headingType={'h2'}
-										newDesignSystem
-									/>
-									<ProductCardList
-										productIds={tourGroupIds}
-										showCityName={false}
-										renderImagesInServer={false}
-									/>
-								</SectionContainer>
+								<>
+									<Conditional
+										if={
+											index === 2 &&
+											carouselSections.length > 2 &&
+											showMembershipBanner
+										}
+									>
+										<MembershipBanner isOnCollectionPage />
+									</Conditional>
+									<SectionContainer
+										key={`${type}_${title.replace(
+											/ /g,
+											'_',
+										)}`}
+										id={`${type}_${title.replace(
+											/ /g,
+											'_',
+										)}`}
+										className={'carousel-sections'}
+									>
+										<FeedSectionHeader
+											title={title}
+											headingType={'h2'}
+											newDesignSystem
+										/>
+										<ProductCardList
+											productIds={tourGroupIds}
+											showCityName={false}
+											renderImagesInServer={false}
+										/>
+									</SectionContainer>
+								</>
 							);
 						}
+
 						return null;
 					})}
 				</SectionContainer>
@@ -453,7 +488,7 @@ const CollectionsPage = ({
 				>
 					<Conditional
 						if={
-							(carousalSections.length >= 1 &&
+							(carouselSections.length >= 1 &&
 								productIds.length >= 1) ||
 							isLoading
 						}
@@ -471,6 +506,14 @@ const CollectionsPage = ({
 							lang={lang}
 						/>
 					</SectionContainer>
+				</Conditional>
+				<Conditional
+					if={
+						showMembershipBanner &&
+						(!carouselSections || carouselSections.length <= 2)
+					}
+				>
+					<MembershipBanner isOnCollectionPage />
 				</Conditional>
 				<TopAttractionSection
 					cityName={displayName}

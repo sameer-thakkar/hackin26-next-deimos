@@ -1,0 +1,250 @@
+import React, { useEffect, useRef, useState } from 'react';
+import colors from 'Static/typography/colors';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import Conditional from 'Components/common/conditional';
+import MembershipPopup from './membershipPopup';
+import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import Image from 'next/image';
+import { MEMBERSHIP } from 'Constants/constants';
+import MembershipLogoHorizontal from 'Assets/svg/membershipLogoHorizontal';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+const Container = styled.div<{
+	$isOnCityPage?: boolean;
+	$isOnCollectionPage?: boolean;
+	$isOnPostPurchasePage?: boolean;
+}>`
+	background-color: ${colors.BLACK};
+	max-width: ${({ $isOnPostPurchasePage }) =>
+		!$isOnPostPurchasePage && '120rem'};
+	min-width: ${({ $isOnPostPurchasePage }) =>
+		!$isOnPostPurchasePage && '100rem'};
+	margin: 0 auto;
+	width: 100%;
+	padding: 40px 48px 48px;
+	border-radius: 12px;
+	margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
+		($isOnCityPage || $isOnPostPurchasePage) && '7.2rem'};
+	margin-bottom: ${({ $isOnCollectionPage }) =>
+		$isOnCollectionPage && '6rem'};
+	overflow: hidden;
+	position: relative;
+
+	@media (max-width: 768px) {
+		max-width: auto;
+		min-width: auto;
+		width: calc(100% - 4.8rem);
+		margin: 2.4rem;
+		margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
+			($isOnCityPage || $isOnPostPurchasePage) && '4.8rem'};
+		margin-top: ${({ $isOnCollectionPage }) => $isOnCollectionPage && '0'};
+		margin-bottom: ${({ $isOnCollectionPage }) =>
+			$isOnCollectionPage && '7.2rem'};
+		padding: 40px 20px 32px;
+	}
+`;
+
+const Gradient = styled.div`
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	height: 100%;
+	z-index: 0;
+	display: flex;
+	justify-content: end;
+	align-items: flex-end;
+
+	@media (max-width: 768px) {
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 21.7rem;
+	}
+`;
+
+const Overlay = styled.div`
+	z-index: 1;
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 100%;
+	width: 130%;
+	background: linear-gradient(to right, black 0, transparent 60%);
+
+	@media (max-width: 768px) {
+		display: none;
+	}
+`;
+
+const ContentContainer = styled.div`
+	flex-direction: column;
+	justify-content: start;
+	align-items: flex-start;
+	max-width: min(56.4rem, calc(100% - 9.6rem));
+	position: relative;
+
+	h3 {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
+		color: ${colors.GREY_DS.G8};
+		margin-bottom: 1.2rem;
+	}
+
+	p {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
+		color: ${colors.GREY_DS.G8};
+		margin-bottom: 3.2rem;
+	}
+
+	button {
+		background-color: ${colors.BRAND_COLORS.PURPS};
+		border-radius: 0.8rem;
+		padding: 1.1rem 2rem 1.3rem;
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
+		color: ${colors.GREY_DS.G8};
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
+			text-decoration: line-through;
+		}
+	}
+
+	@media (max-width: 768px) {
+		max-width: 100%;
+		width: 100%;
+
+		h3 {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+		}
+
+		p {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
+			margin-bottom: 4rem;
+		}
+
+		button {
+			padding: 1.1rem 1.6rem 1.3rem;
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+			}
+		}
+	}
+`;
+
+const LogoContainer = styled.div`
+	margin-bottom: 2.4rem;
+
+	svg {
+		height: 3.2rem;
+	}
+
+	@media (max-width: 768px) {
+		svg {
+			height: 2.4rem;
+		}
+	}
+`;
+
+type Props = {
+	cityCode?: string;
+	isOnCityPage?: boolean;
+	isOnCollectionPage?: boolean;
+	isOnPostPurchasePage?: boolean;
+	isMobile?: boolean;
+};
+
+const MembershipBanner = ({
+	isOnCityPage,
+	isOnCollectionPage,
+	isOnPostPurchasePage,
+	isMobile,
+}: Props) => {
+	const [isPopupVisible, togglePopupVisibility] = useState(false);
+	const [hasViewingAlreadyBeenTracked, setViewingTracked] = useState(false);
+	const bannerRef = useRef(null);
+	const isOnScreen = useOnScreen({ ref: bannerRef });
+
+	const GRADIENT = isMobile
+		? MEMBERSHIP.GRADIENTS.BANNER.MOBILE
+		: MEMBERSHIP.GRADIENTS.BANNER.DESKTOP;
+
+	useEffect(() => {
+		document.body.style.overflow = 'auto';
+	}, []);
+
+	useEffect(() => {
+		if (!hasViewingAlreadyBeenTracked && isOnScreen) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.VIEWED,
+				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal Banner',
+			});
+			setViewingTracked(true);
+		}
+	}, [hasViewingAlreadyBeenTracked, isOnScreen]);
+
+	const closePopup = () => {
+		togglePopupVisibility(false);
+	};
+
+	const onClick = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.CLICKED,
+			[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal Banner',
+		});
+		togglePopupVisibility(true);
+	};
+
+	return (
+		<>
+			<Container
+				$isOnCityPage={isOnCityPage}
+				$isOnCollectionPage={isOnCollectionPage}
+				$isOnPostPurchasePage={isOnPostPurchasePage}
+				ref={bannerRef}
+				onClick={onClick}
+			>
+				<Gradient>
+					<RenderOneOf
+						positionalConditions={[isMobile, !isMobile]}
+						noDefault
+					>
+						<Image src={GRADIENT.url} layout='fill' />
+						<Image
+							src={GRADIENT.url}
+							width={GRADIENT.width}
+							height={GRADIENT.height}
+						/>
+					</RenderOneOf>
+					<Overlay />
+				</Gradient>
+				<ContentContainer>
+					<LogoContainer>
+						<MembershipLogoHorizontal />
+					</LogoContainer>
+					<h3>
+						Become a Headout Pro member and get exclusive discounts,
+						flexible cancellation and more
+					</h3>
+					<p className='block'>
+						Save an extra 10% on all experiences worldwide, cancel
+						for free until 24h earlier, get special deals on
+						birthday & more.
+					</p>
+					<button>
+						Only for <span>AED 99</span> AED 29
+					</button>
+				</ContentContainer>
+			</Container>
+			<Conditional if={isPopupVisible}>
+				<MembershipPopup closePopup={closePopup} isMobile={isMobile} />
+			</Conditional>
+		</>
+	);
+};
+
+export default MembershipBanner;

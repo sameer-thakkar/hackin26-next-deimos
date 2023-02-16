@@ -1858,3 +1858,101 @@ export const WANDERFEST = {
 			'https://cdn-s3.headout.com/assets/lottie/discountBooster.json',
 	},
 };
+
+export const MEMBERSHIP = {
+	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],
+	PRODUCT_TGID: 21252,
+	FEATURES: [
+		{
+			title: 'Explore more, save more',
+			description:
+				'Book any experience worldwide and get an additional 10% discount.',
+		},
+		{
+			title: 'Book stress-free',
+			description:
+				'Need to cancel or reschedule? Just give us 24 hours notice.',
+		},
+		{
+			title: 'Birthday rewards',
+			description:
+				'We’ll celebrate your birthday with special deals and reward you with other surprises.',
+		},
+		{
+			title: '2x cashback',
+			description:
+				'Get double the cashback on every third booking with Headout.',
+		},
+		{
+			title: '100% moneyback',
+			description:
+				'Savings under AED 99 after 12 months? Get your membership fee back.',
+		},
+	],
+	FAQS: [
+		{
+			question: 'Can I cancel or transfer my membership?',
+			answer: 'Sorry, your membership cannot be cancelled or transferred. ',
+		},
+		{
+			question: 'What’s the maximum discount I can get?',
+			answer: 'Get 10% discount on any experience of your choice, the total discount you can avail can be a maximum of AED 500 in a year.',
+		},
+		{
+			question: 'How soon can I avail my membership benefits?',
+			answer: 'Your membership will be activated within 7 working days, and we’ll send you an email once it’s ready.',
+		},
+	],
+	TRUST_BOX_IMAGES_PREFIX:
+		'https://cdn-imgix-open.headout.com/membership/people/',
+	GALLERY_IMAGES_PREFIX:
+		'https://cdn-imgix-open.headout.com/membership/gallery/',
+	GALLERY_IMAGES: [
+		{
+			height: 240,
+			width: 180,
+		},
+		{
+			height: 294,
+			width: 220,
+		},
+		{
+			height: 374,
+			width: 280,
+		},
+		{
+			height: 294,
+			width: 220,
+		},
+		{
+			height: 240,
+			width: 180,
+		},
+	],
+	GRADIENTS: {
+		BANNER: {
+			DESKTOP: {
+				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-desktop.png',
+				width: 557,
+				height: 340,
+			},
+			MOBILE: {
+				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-mobile.png',
+				width: 327,
+				height: 217,
+			},
+		},
+		BENEFITS: {
+			DESKTOP: {
+				url: 'https://cdn-imgix-open.headout.com/membership/gradient/benefits-desktop.png',
+				width: 588,
+				height: 338,
+			},
+			MOBILE: {
+				url: 'https://cdn-imgix-open.headout.com/membership/gradient/benefits-mobile.png',
+				width: 375,
+				height: 260,
+			},
+		},
+	},
+};

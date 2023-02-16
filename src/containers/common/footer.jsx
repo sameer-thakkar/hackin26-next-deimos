@@ -17,6 +17,7 @@ import {
 	HUB_LINK,
 	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
+	PAGE_TYPE,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {
@@ -247,6 +248,7 @@ const FooterElements = props => {
 		host,
 		languageCode,
 		showCitiesList,
+		currentPage,
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -270,6 +272,8 @@ const FooterElements = props => {
 		const isMobileSearchPage =
 			!PlatformUtils.isDesktop() &&
 			doesCurrentRouteIncludeString('/search/', location);
+		const isMobileMembershipPage =
+			isMobile && doesCurrentRouteIncludeString('/membership', location);
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app';
@@ -291,7 +295,8 @@ const FooterElements = props => {
 			isInWebviewMode ||
 			isSupplyPartnerPage ||
 			isBiLinkGeneratorPage ||
-			isMobileSearchPage
+			isMobileSearchPage ||
+			isMobileMembershipPage
 		);
 	};
 
