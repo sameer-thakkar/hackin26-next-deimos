@@ -145,8 +145,9 @@ export const getCitiesHref = lang =>
 	`${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
 
 export const shouldShowMembershipBanner = ({ cityCode, tgid }) => {
+	const isUaeCity = MEMBERSHIP.TARGET_CITIES.includes(cityCode);
 	if (cityCode) {
-		return MEMBERSHIP.TARGET_CITIES.includes(cityCode);
+		return isUaeCity;
 	}
-	return tgid ? tgid !== MEMBERSHIP.PRODUCT_TGID : false;
+	return tgid ? tgid !== MEMBERSHIP.PRODUCT_TGID && isUaeCity : false;
 };

@@ -1254,6 +1254,7 @@ class ConfirmationPage extends React.Component {
 
 		const showMembershipBanner = shouldShowMembershipBanner({
 			tgid: id,
+			cityCode: currentCity?.cityCode,
 		});
 
 		return (
