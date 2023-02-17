@@ -988,8 +988,8 @@ export const ZH_HANT = {
 		FLAT_DISCOUNT: {
 			HEADING: 'Flat discount!',
 			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest' +
-				' The offer will be auto-applied on checkout.',
+				'Grab this limited time exclusive discount as part of Wanderfest. ' +
+				'The offer will be auto-applied on checkout.',
 		},
 		FLAT_DISCOUNT_EXTENDED: {
 			HEADING: 'Flat discount with extended validity!',
