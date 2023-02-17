@@ -1856,7 +1856,7 @@ export const IT = {
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"Ci auguriamo che l'attività sia di tuo gradimento e di rivederti presto in una delle nostre esperienze!",
 	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1',
+		B1G1: 'Buy 1 Get 1 Free',
 		B1G1_FREE: {
 			HEADING: 'Buy 1 Get 1 free!',
 			SUB_TEXT:

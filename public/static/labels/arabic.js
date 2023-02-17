@@ -1777,7 +1777,7 @@ export const AR = {
 		VALID_FOR_DAYS: 'صالح لـ: {0} يوم',
 	},
 	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1',
+		B1G1: 'Buy 1 Get 1 Free',
 		B1G1_FREE: {
 			HEADING: 'Buy 1 Get 1 free!',
 			SUB_TEXT:

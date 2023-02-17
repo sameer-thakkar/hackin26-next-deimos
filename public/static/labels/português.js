@@ -1951,7 +1951,7 @@ export const PT = {
 	HAPPY_HEADOUTING: `Tenha uma ótima visita com a Headout!💜`,
 	WE_HOPE_YOU_ENJOY_EXPERIENCE: `Esperamos que você aproveite a experiência. Não vemos a hora de te ter aqui de novo!`,
 	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1',
+		B1G1: 'Buy 1 Get 1 Free',
 		B1G1_FREE: {
 			HEADING: 'Buy 1 Get 1 free!',
 			SUB_TEXT:

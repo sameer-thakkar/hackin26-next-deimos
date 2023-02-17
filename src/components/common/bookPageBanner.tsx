@@ -47,6 +47,7 @@ const StyledBanner = styled.div<{
 			li {
 				margin-left: 0.4rem;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+				font-size: 16px !important; // ⚠ added for wanderfest temporarily, remove later
 			}
 		}
 
@@ -88,6 +89,7 @@ const StyledBanner = styled.div<{
 				li {
 					margin-left: 0.3rem;
 					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+					font-size: 14px !important; // ⚠ added for wanderfest temporarily, remove later
 				}
 			}
 
