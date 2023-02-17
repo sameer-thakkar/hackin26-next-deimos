@@ -25,6 +25,9 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import L1Booster from 'Components/common/l1Booster';
+import RenderOneOf from 'Components/common/renderOneOf';
+import BoosterPosition from 'Components/common/boosterPosition';
+import OfferBooster from 'Components/common/offerBooster';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -190,6 +193,7 @@ const PinnedCardComponent = (props: Props) => {
 		listingAvailability,
 		cancellationPolicy,
 		eagerLoadImage = false,
+		wanderfestOfferData,
 	} = productCardInfo;
 
 	const ctaRef = useRef();
@@ -266,9 +270,19 @@ const PinnedCardComponent = (props: Props) => {
 			<meta itemProp='url' content={productUrl} />
 			<meta itemProp='name' content={name} />
 			<meta itemProp='image' content={prefixedImageUrl} />
-			<Conditional if={hasFreeCancellation}>
+			<RenderOneOf
+				positionalConditions={[
+					!!wanderfestOfferData?.productBoosterType,
+					hasFreeCancellation,
+				]}
+			>
+				<BoosterPosition>
+					<OfferBooster
+						offerType={wanderfestOfferData?.productBoosterType}
+					/>
+				</BoosterPosition>
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
-			</Conditional>
+			</RenderOneOf>
 			<ProductImage isPinnedCardWithCTA={isPinnedCardWithCTA}>
 				<Image
 					className='product-image'
