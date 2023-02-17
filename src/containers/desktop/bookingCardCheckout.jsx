@@ -61,6 +61,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	MEMBERSHIP,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	VALIDITY_TYPES,
@@ -1522,6 +1523,7 @@ class BookingCardCheckout extends React.Component {
 			experienceTimeZone,
 		} = this.props;
 		const { selectedTourId } = booking;
+		const { id } = product;
 
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (this.isCombo) {
@@ -1531,10 +1533,12 @@ class BookingCardCheckout extends React.Component {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+		const isMembershipProduct = id === MEMBERSHIP.PRODUCT_TGID;
+
 		return (
 			<>
 				<Conditional if={!(isOnSelectPage && isPaxOnSelectPage)}>
-					<Conditional if={isOpenDated}>
+					<Conditional if={isOpenDated && !isMembershipProduct}>
 						<BookNowTravelLaterBanner
 							validity={getFormattedValidUntilDate({
 								ticketValidity,

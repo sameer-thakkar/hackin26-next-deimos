@@ -144,6 +144,9 @@ export const getCitiesUrl = lang =>
 export const getCitiesHref = lang =>
 	`${lang && lang !== 'en' ? `/[lang]` : ''}/cities`;
 
-export const shouldShowMembershipBanner = ({ cityCode, tgid }) =>
-	MEMBERSHIP.TARGET_CITIES.includes(cityCode) ||
-	tgid !== MEMBERSHIP.PRODUCT_TGID;
+export const shouldShowMembershipBanner = ({ cityCode, tgid }) => {
+	if (cityCode) {
+		return MEMBERSHIP.TARGET_CITIES.includes(cityCode);
+	}
+	return tgid ? tgid !== MEMBERSHIP.PRODUCT_TGID : false;
+};

@@ -56,7 +56,7 @@ const ContentContainerWrapper = styled.div<{
 		height: calc(100vh - 12rem);
 
 		@media (max-width: 768px) {
-			top: auto;
+			top: 0;
 			bottom: 0;
 			transform: translateX(-50%);
 			height: ${$isOpen ? '100vh' : 'calc(100vh - 9.2rem)'};
@@ -90,10 +90,7 @@ const ContentContainer = styled.div<{ $isOpen?: boolean; $isPage?: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		border-top-right-radius: ${({ $isOpen }) => ($isOpen ? 0 : 12)}px;
-		border-top-left-radius: ${({ $isOpen }) => ($isOpen ? 0 : 12)}px;
-		border-bottom-right-radius: 0;
-		border-bottom-left-radius: 0;
+		border-radius: 0;
 		height: ${({ $isOpen, $isPage }) =>
 			$isPage ? '' : $isOpen ? '100vh' : 'calc(100vh - 9.2rem)'};
 		width: ${({ $isPage }) => !$isPage && '100vw'};

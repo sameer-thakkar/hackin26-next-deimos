@@ -69,6 +69,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	MEMBERSHIP,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -1161,7 +1162,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const isLimitedSeats = false;
 		const isOpenDated = isTourGroupOpenDated(product);
 		const priceBreakup = getPriceBreakup(breakup);
-		const { name, reviewCount, averageRating, media = {} } = product;
+		const { id, name, reviewCount, averageRating, media = {} } = product;
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
@@ -1216,6 +1217,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 			ticketValidity,
 			creationDateTime: getCurrentDateInTimezone(experienceTimezone),
 		});
+		const isMembershipProduct = id === MEMBERSHIP.PRODUCT_TGID;
+
 		return (
 			<BookingSummaryWrapper
 				isStickyVariant={isStickyVariant}
@@ -1263,7 +1266,11 @@ class BookingSummaryCardElements extends React.PureComponent {
 						</Conditional>
 					</ProductSummary>
 					<Conditional
-						if={isOpenDated && !this.state.pageHasScrolled}
+						if={
+							isOpenDated &&
+							!this.state.pageHasScrolled &&
+							!isMembershipProduct
+						}
 					>
 						<BookNowTravelLaterBanner
 							validity={openDatedValidity}
