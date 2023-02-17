@@ -270,7 +270,7 @@ const CollectionsPage = ({
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
-	const carouselSections =
+	const carousalSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
@@ -393,24 +393,24 @@ const CollectionsPage = ({
 					<Conditional
 						if={
 							!showMembershipBanner &&
-							carouselSections?.length >= 4
+							carousalSections?.length >= 4
 						}
 					>
 						<SectionsTabCarousel
 							isOnCollectionsPage
-							sectionTabInfos={carouselSections}
+							sectionTabInfos={carousalSections}
 						/>
 					</Conditional>
 					<Conditional
 						if={
 							showMembershipBanner ||
-							(carouselSections?.length < 4 &&
+							(carousalSections?.length < 4 &&
 								pinnedCardsId?.length === 1)
 						}
 					>
 						<BigSpaceBlock />
 					</Conditional>
-					{carouselSections.map((section, index) => {
+					{carousalSections.map((section, index) => {
 						const { title, tourGroupIds, type } = section;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
@@ -418,7 +418,7 @@ const CollectionsPage = ({
 									<Conditional
 										if={
 											index === 2 &&
-											carouselSections.length > 2 &&
+											carousalSections.length > 2 &&
 											showMembershipBanner
 										}
 									>
@@ -488,7 +488,7 @@ const CollectionsPage = ({
 				>
 					<Conditional
 						if={
-							(carouselSections.length >= 1 &&
+							(carousalSections.length >= 1 &&
 								productIds.length >= 1) ||
 							isLoading
 						}
@@ -510,7 +510,7 @@ const CollectionsPage = ({
 				<Conditional
 					if={
 						showMembershipBanner &&
-						(!carouselSections || carouselSections.length <= 2)
+						(!carousalSections || carousalSections.length <= 2)
 					}
 				>
 					<MembershipBanner
