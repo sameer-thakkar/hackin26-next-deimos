@@ -1857,7 +1857,7 @@ export const WANDERFEST = {
 		DISCOUNT_BOOSTER:
 			'https://cdn-s3.headout.com/assets/lottie/discountBooster.json',
 	},
-	DROP_TGIDS: [21065, 21067, 21030, 21068, 21026, 21025, 16768],
+	DROP_TGIDS: ['21065', '21067', '21030', '21068', '21026', '21025', '16768'],
 };
 
 export const MEMBERSHIP = {

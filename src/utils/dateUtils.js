@@ -147,6 +147,7 @@ export const nextDateFormatted = (dateString, format = 'YYYY-MM-DD') => {
 
 export const formatInMonthTitleFormat = date =>
 	moment(date).format('MMMM YYYY');
+
 export const formatToInventoryTime = time =>
 	moment(time, 'HH:mm').format('HH:mm:ss');
 

@@ -16,6 +16,7 @@ import {
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 import { checkIfWanderfestDropProduct } from 'Utils/productUtils';
+import { WANDERFEST } from 'Constants/constants';
 
 export const fetchProductCards =
 	({ productIds, useSeatmapPrices = false, lang = 'en', req }) =>

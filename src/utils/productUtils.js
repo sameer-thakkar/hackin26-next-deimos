@@ -1215,7 +1215,9 @@ export const getCancellationPolicyString = ({
 				: reschedulableUptoHours,
 		});
 		amendableTime = time;
-		amendableDate = `${date} ${month}, ${year}`;
+		amendableDate = moment(`${date} ${month}, ${year}`).format(
+			'MMM DD, YYYY',
+		);
 	}
 
 	if (!cancellable && !reschedulable) {
@@ -1407,4 +1409,4 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 };
 
 export const checkIfWanderfestDropProduct = tgid =>
-	WANDERFEST.DROP_TGIDS.includes(tgid);
+	WANDERFEST.DROP_TGIDS.includes(String(tgid));
