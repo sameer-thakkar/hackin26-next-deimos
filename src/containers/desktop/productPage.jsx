@@ -58,6 +58,7 @@ import {
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
+	checkIfWanderfestDropProduct,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -335,11 +336,17 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getSideBarContent = () => {
-		const { product, host, cookies, user } = this.props;
+		const { product, host, cookies, user, inventoryData } = this.props;
 		const { id, listingPrice, city } = product;
 		const { code } = city;
-		const isInventoryAvailable = Boolean(listingPrice);
+		let isInventoryAvailable = Boolean(listingPrice);
 		const { isCalendarOpen } = this.state;
+		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
+		if (isWanderfestDropProduct) {
+			isInventoryAvailable =
+				Boolean(listingPrice) &&
+				!!inventoryData?.sortedInventoryDates?.length;
+		}
 
 		return (
 			<>
@@ -360,9 +367,24 @@ class ProductPageElements extends ProductPageBase {
 					<SideBarAlert
 						tourId={id}
 						imageSvgSymbol='emailBox'
-						alertHeader={strings.INVENTORY_ALERT.ALERT_HEADER}
-						alertContent={strings.INVENTORY_ALERT.ALERT_CONTENT}
-						buttonText={strings.INVENTORY_ALERT.BUTTON_TEXT}
+						alertHeader={
+							isWanderfestDropProduct
+								? strings.WANDERFEST.EXPERIENCE_PAGE
+										.INVENTORY_ALERT.ALERT_HEADER
+								: strings.INVENTORY_ALERT.ALERT_HEADER
+						}
+						alertContent={
+							isWanderfestDropProduct
+								? strings.WANDERFEST.EXPERIENCE_PAGE
+										.INVENTORY_ALERT.ALERT_CONTENT
+								: strings.INVENTORY_ALERT.ALERT_CONTENT
+						}
+						buttonText={
+							isWanderfestDropProduct
+								? strings.WANDERFEST.EXPERIENCE_PAGE
+										.INVENTORY_ALERT.BUTTON_TEXT
+								: strings.INVENTORY_ALERT.BUTTON_TEXT
+						}
 						inputPlaceholder={
 							strings.INVENTORY_ALERT.INPUT_PLACEHOLDER
 						}
@@ -371,6 +393,7 @@ class ProductPageElements extends ProductPageBase {
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}
 						user={user}
+						isWanderfestDropProduct={isWanderfestDropProduct}
 					/>
 				</Conditional>
 				<HeadoutPitch />
@@ -477,6 +500,7 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			wanderfestOfferData,
+			listingPrice,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -508,6 +532,13 @@ class ProductPageElements extends ProductPageBase {
 			productBannerType: bannerOfferType,
 		} = wanderfestOfferData || {};
 
+		const isInventoryAvailable = Boolean(listingPrice);
+		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
+		const prefixProductName =
+			isWanderfestDropProduct && !isInventoryAvailable
+				? strings.WANDERFEST.EXPERIENCE_PAGE.SOLD_OUT_PRODUCT_PREFIX
+				: '';
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -525,7 +556,7 @@ class ProductPageElements extends ProductPageBase {
 						<ProductWrapper>
 							<ProductTitleRatingsWrapper>
 								<ProductNameWrapper>
-									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
+									<ProductName data-qa-marker='product-name'>{`${prefixProductName}${name}${suffixProductName}`}</ProductName>
 								</ProductNameWrapper>
 								<Conditional if={ratingsCount > 0}>
 									<ProductRating

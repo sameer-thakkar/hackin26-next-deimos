@@ -1961,5 +1961,18 @@ export const EN = {
 		UNBELIEVABLE_DISCOUNTS:
 			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
 		SEE_THE_DEALS: 'See the deals',
+
+		EXPERIENCE_PAGE: {
+			SOLD_OUT_PRODUCT_PREFIX: '[SOLD OUT] ',
+			INVENTORY_ALERT: {
+				ALERT_HEADER: 'This drop is now sold out',
+				ALERT_CONTENT:
+					'Sorry! Given the limited tickets and the high demand, you just missed this.',
+				BUTTON_TEXT: 'Back to Wanderfest',
+			},
+
+			MOBILE_UNAVAILABLE_TEXT: 'THIS DROP IS NOW SOLD OUT',
+			MOBILE_MAIN_CTA_TEXT: 'Back to Wanderfest',
+		},
 	},
 };

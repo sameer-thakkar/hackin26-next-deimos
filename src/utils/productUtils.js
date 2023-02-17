@@ -1405,3 +1405,6 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 			return getMomentLocaleAndHumanReadableDate(nextAvailableDate, lang);
 	}
 };
+
+export const checkIfWanderfestDropProduct = tgid =>
+	WANDERFEST.DROP_TGIDS.includes(tgid);

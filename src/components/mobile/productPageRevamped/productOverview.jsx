@@ -8,7 +8,10 @@ import ProductPageDescriptors from 'Components/common/productPageRevamped/produc
 import ProductPriceSection from './productPriceSection';
 import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
 
-import { getSuffixNameFromTag } from 'Utils/productUtils';
+import {
+	checkIfWanderfestDropProduct,
+	getSuffixNameFromTag,
+} from 'Utils/productUtils';
 import { PeopleWatchingSvg } from 'Assets/svg/boosters';
 import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
@@ -94,9 +97,16 @@ const ProductOverview = ({ product, cookies }) => {
 		});
 	};
 
+	const isInventoryAvailable = Boolean(listingPrice);
+	const isWanderfestDropProduct = checkIfWanderfestDropProduct(product.id);
+	const prefixProductName =
+		isWanderfestDropProduct && !isInventoryAvailable
+			? strings.WANDERFEST.EXPERIENCE_PAGE.SOLD_OUT_PRODUCT_PREFIX
+			: '';
+
 	return (
 		<>
-			<ProductName>{`${name}${suffixProductName}`}</ProductName>
+			<ProductName>{`${prefixProductName}${name}${suffixProductName}`}</ProductName>
 			<PriceRatingWrapper>
 				<ProductPriceSection
 					currency={currency}

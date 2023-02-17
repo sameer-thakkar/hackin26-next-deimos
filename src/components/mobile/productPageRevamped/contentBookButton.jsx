@@ -8,7 +8,12 @@ import {
 	getBookingFlowUrl,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { getBooking, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getProduct,
+	getSelectedVariantId,
+} from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
@@ -20,11 +25,14 @@ import {
 	getExperiencePageEventCommonProperties,
 } from 'Utils/analytics';
 import {
+	checkIfWanderfestDropProduct,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import Conditional from 'Components/common/conditional';
+import { WanderfestLinkWrapper } from 'Components/desktop/productPageRevamped/sideBarAlert';
 
 const BookNowButton = styled.div`
 	background: ${colors.PURPS};
@@ -51,6 +59,15 @@ const BookNowButton = styled.div`
 	.btn-text {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
+`;
+
+const WanderfestDropSoldOutText = styled.div`
+	display: flex;
+	justify-content: center;
+	margin-bottom: 8px;
+	color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
+
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
 `;
 
 class ContentBookButtonElements extends React.Component {
@@ -143,7 +160,15 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
-		const isProductAvailable = this.isProductAvailable();
+		const { product, inventoryData } = this.props;
+		const { id } = product;
+		let isProductAvailable = this.isProductAvailable();
+		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
+		if (isWanderfestDropProduct) {
+			isProductAvailable =
+				this.isProductAvailable() &&
+				!!inventoryData?.sortedInventoryDates?.length;
+		}
 
 		return isProductAvailable ? (
 			<div className='block' onClick={this.handleCTAClick}>
@@ -155,11 +180,29 @@ class ContentBookButtonElements extends React.Component {
 			</div>
 		) : (
 			<div className='block'>
-				<BookNowButton isAvailable={false}>
-					<LSpan className='btn-text'>
-						{strings.CMN_UNAVAILABLE}
-					</LSpan>
-				</BookNowButton>
+				<Conditional if={isWanderfestDropProduct}>
+					<WanderfestDropSoldOutText>
+						{
+							strings.WANDERFEST.EXPERIENCE_PAGE
+								.MOBILE_UNAVAILABLE_TEXT
+						}
+					</WanderfestDropSoldOutText>
+				</Conditional>
+
+				<WanderfestLinkWrapper
+					isWanderfestDropProduct={isWanderfestDropProduct}
+				>
+					<BookNowButton
+						isAvailable={isWanderfestDropProduct ? true : false}
+					>
+						<LSpan className='btn-text'>
+							{isWanderfestDropProduct
+								? strings.WANDERFEST.EXPERIENCE_PAGE
+										.MOBILE_MAIN_CTA_TEXT
+								: strings.CMN_UNAVAILABLE}
+						</LSpan>
+					</BookNowButton>
+				</WanderfestLinkWrapper>
 			</div>
 		);
 	}
@@ -173,6 +216,7 @@ const mapStateToProps = (state, ownProps) => {
 		location: ownProps.router,
 		params: ownProps.router.query,
 		selectedVariantId: getSelectedVariantId(state, String(id)),
+		inventoryData: getCalendarInventories(state, id),
 	};
 };
 
