@@ -1949,9 +1949,9 @@ export const MEMBERSHIP = {
 	GRADIENTS: {
 		BANNER: {
 			DESKTOP: {
-				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-desktop.png',
-				width: 557,
-				height: 340,
+				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-desktop-2.png',
+				width: 835.5,
+				height: 510,
 			},
 			MOBILE: {
 				url: 'https://cdn-imgix-open.headout.com/membership/gradient/banner-mobile.png',

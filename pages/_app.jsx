@@ -682,7 +682,8 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage
+				isSupplyPartnerPage ||
+				isMembershipPage
 			),
 		});
 		const headerClassMobile = classNames({

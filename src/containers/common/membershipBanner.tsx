@@ -11,6 +11,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import Image from 'next/image';
 import { MEMBERSHIP } from 'Constants/constants';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { getImgixUrl } from 'Utils/imageUtils';
 
 const Container = styled.div<{
 	$isOnCityPage?: boolean;
@@ -18,7 +19,7 @@ const Container = styled.div<{
 	$isNotInBetweenCarouselSections?: boolean;
 	$isOnPostPurchasePage?: boolean;
 }>`
-	background-color: ${colors.BLACK};
+	background-color: #111111;
 	max-width: ${({ $isOnPostPurchasePage }) =>
 		!$isOnPostPurchasePage && '120rem'};
 	min-width: ${({ $isOnPostPurchasePage }) =>
@@ -63,30 +64,22 @@ const Gradient = styled.div`
 	bottom: 0;
 	right: 0;
 	height: 100%;
+	width: auto;
 	z-index: 0;
 	display: flex;
 	justify-content: end;
 	align-items: flex-end;
+
+	img {
+		height: 100%;
+		width: auto;
+	}
 
 	@media (max-width: 768px) {
 		left: 0;
 		top: 0;
 		width: 100%;
 		height: 21.7rem;
-	}
-`;
-
-const Overlay = styled.div`
-	z-index: 1;
-	position: absolute;
-	top: 0;
-	right: 0;
-	height: 100%;
-	width: 130%;
-	background: linear-gradient(to right, black 0, transparent 60%);
-
-	@media (max-width: 768px) {
-		display: none;
 	}
 `;
 
@@ -224,13 +217,16 @@ const MembershipBanner = ({
 						noDefault
 					>
 						<Image src={GRADIENT.url} layout='fill' />
-						<Image
-							src={GRADIENT.url}
+						<img
+							src={getImgixUrl({
+								url: GRADIENT.url,
+								width: GRADIENT.width,
+								height: GRADIENT.height,
+							})}
 							width={GRADIENT.width}
 							height={GRADIENT.height}
 						/>
 					</RenderOneOf>
-					<Overlay />
 				</Gradient>
 				<ContentContainer>
 					<LogoContainer>

@@ -23,6 +23,11 @@ const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 			align-items: center;
 			background-color: black;
 			overflow-x: hidden;
+			margin-top: 7rem;
+
+			@media (max-width: 768px) {
+				margin-top: 0;
+			}
 			`
 			: `position: fixed;
 			z-index: 100001;
@@ -63,7 +68,7 @@ const ContentContainer = styled.div<{ $isOpen?: boolean; $isPage?: boolean }>`
 	position: relative;
 	border-radius: ${({ $isOpen }) => ($isOpen ? 0 : 1.2)}rem;
 	height: ${({ $isPage }) => ($isPage ? 'auto' : 'calc(100vh - 12rem)')};
-	background-color: black;
+	background-color: #111111;
 
 	display: flex;
 	align-items: center;
@@ -105,16 +110,6 @@ const Gradient = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-`;
-
-const Overlay = styled.div`
-	z-index: 0;
-	position: absolute;
-	top: 0;
-	right: 0;
-	height: 100%;
-	width: 100%;
-	background: linear-gradient(to top, black 0, transparent 60%);
 `;
 
 const CloseButton = styled.div`
@@ -382,7 +377,7 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 
 	border-radius: 1.2rem;
 	width: 588px;
-	background: black;
+	background: #111111;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -513,7 +508,6 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 							height={GRADIENT.height}
 							width={GRADIENT.width}
 						/>
-						<Overlay />
 					</Gradient>
 					<Conditional if={closePopup && !isPage}>
 						<CloseButton onClick={close}>
