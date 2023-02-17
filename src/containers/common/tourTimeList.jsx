@@ -345,7 +345,8 @@ const TimeListDropdown = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		padding-bottom: ${props => (props.modalView ? '0' : '4rem')};
+		max-height: initial;
+		padding-bottom: 0;
 		grid-row-gap: 1.2rem;
 
 		.time-list-item-container {
