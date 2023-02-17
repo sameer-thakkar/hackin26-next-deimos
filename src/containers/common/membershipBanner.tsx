@@ -10,12 +10,12 @@ import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import Image from 'next/image';
 import { MEMBERSHIP } from 'Constants/constants';
-import MembershipLogoHorizontal from 'Assets/svg/membershipLogoHorizontal';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 const Container = styled.div<{
 	$isOnCityPage?: boolean;
 	$isOnCollectionPage?: boolean;
+	$isNotInBetweenCarouselSections?: boolean;
 	$isOnPostPurchasePage?: boolean;
 }>`
 	background-color: ${colors.BLACK};
@@ -25,14 +25,19 @@ const Container = styled.div<{
 		!$isOnPostPurchasePage && '100rem'};
 	margin: 0 auto;
 	width: 100%;
-	padding: 40px 48px 48px;
+	padding: 4rem 4.8rem 4.8rem;
 	border-radius: 12px;
 	margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
 		($isOnCityPage || $isOnPostPurchasePage) && '7.2rem'};
-	margin-bottom: ${({ $isOnCollectionPage }) =>
-		$isOnCollectionPage && '6rem'};
+	margin-bottom: ${({
+		$isOnCollectionPage,
+		$isNotInBetweenCarouselSections,
+	}) => $isOnCollectionPage && !$isNotInBetweenCarouselSections && '6rem'};
+	margin-top: ${({ $isNotInBetweenCarouselSections }) =>
+		$isNotInBetweenCarouselSections && '6.4rem'};
 	overflow: hidden;
 	position: relative;
+	cursor: pointer;
 
 	@media (max-width: 768px) {
 		max-width: auto;
@@ -42,9 +47,14 @@ const Container = styled.div<{
 		margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
 			($isOnCityPage || $isOnPostPurchasePage) && '4.8rem'};
 		margin-top: ${({ $isOnCollectionPage }) => $isOnCollectionPage && '0'};
-		margin-bottom: ${({ $isOnCollectionPage }) =>
-			$isOnCollectionPage && '7.2rem'};
-		padding: 40px 20px 32px;
+		margin-bottom: ${({
+			$isOnCollectionPage,
+			$isNotInBetweenCarouselSections,
+		}) =>
+			$isOnCollectionPage &&
+			!$isNotInBetweenCarouselSections &&
+			'7.2rem'};
+		padding: 4rem 2rem 3.2rem;
 	}
 `;
 
@@ -137,24 +147,19 @@ const ContentContainer = styled.div`
 `;
 
 const LogoContainer = styled.div`
-	margin-bottom: 2.4rem;
-
-	svg {
-		height: 3.2rem;
-	}
+	margin-bottom: 24px;
+	width: 178.96px;
 
 	@media (max-width: 768px) {
-		svg {
-			height: 2.4rem;
-		}
+		width: 134.22px;
 	}
 `;
 
 type Props = {
-	cityCode?: string;
 	isOnCityPage?: boolean;
 	isOnCollectionPage?: boolean;
 	isOnPostPurchasePage?: boolean;
+	isNotInBetweenCarouselSections?: boolean;
 	isMobile?: boolean;
 };
 
@@ -162,12 +167,16 @@ const MembershipBanner = ({
 	isOnCityPage,
 	isOnCollectionPage,
 	isOnPostPurchasePage,
+	isNotInBetweenCarouselSections,
 	isMobile,
 }: Props) => {
 	const [isPopupVisible, togglePopupVisibility] = useState(false);
 	const [hasViewingAlreadyBeenTracked, setViewingTracked] = useState(false);
 	const bannerRef = useRef(null);
-	const isOnScreen = useOnScreen({ ref: bannerRef });
+	const isOnScreen = useOnScreen({
+		ref: bannerRef,
+		options: { threshold: 0.25 },
+	});
 
 	const GRADIENT = isMobile
 		? MEMBERSHIP.GRADIENTS.BANNER.MOBILE
@@ -205,6 +214,7 @@ const MembershipBanner = ({
 				$isOnCityPage={isOnCityPage}
 				$isOnCollectionPage={isOnCollectionPage}
 				$isOnPostPurchasePage={isOnPostPurchasePage}
+				$isNotInBetweenCarouselSections={isNotInBetweenCarouselSections}
 				ref={bannerRef}
 				onClick={onClick}
 			>
@@ -224,7 +234,11 @@ const MembershipBanner = ({
 				</Gradient>
 				<ContentContainer>
 					<LogoContainer>
-						<MembershipLogoHorizontal />
+						<Image
+							src={`${MEMBERSHIP.LOGOS.HORIZONTAL.URL}?h=${MEMBERSHIP.LOGOS.HORIZONTAL.HEIGHT}&w=${MEMBERSHIP.LOGOS.HORIZONTAL.WIDTH}`}
+							height={MEMBERSHIP.LOGOS.HORIZONTAL.HEIGHT}
+							width={MEMBERSHIP.LOGOS.HORIZONTAL.WIDTH}
+						/>
 					</LogoContainer>
 					<h3>
 						Become a Headout Pro member and get exclusive discounts,

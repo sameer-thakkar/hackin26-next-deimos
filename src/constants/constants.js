@@ -1862,28 +1862,45 @@ export const WANDERFEST = {
 export const MEMBERSHIP = {
 	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],
 	PRODUCT_TGID: 21252,
+	LOGOS: {
+		HORIZONTAL: {
+			URL: 'https://cdn-imgix-open.headout.com/membership/icons/logo-horizontal.png',
+			WIDTH: 358,
+			HEIGHT: 64,
+		},
+		VERTICAL: {
+			URL: 'https://cdn-imgix-open.headout.com/membership/icons/logo-vertical.png',
+			WIDTH: 224,
+			HEIGHT: 112,
+		},
+	},
 	FEATURES: [
 		{
+			icon: 'https://cdn-imgix-open.headout.com/membership/icons/explore.png',
 			title: 'Explore more, save more',
 			description:
 				'Book any experience worldwide and get an additional 10% discount.',
 		},
 		{
+			icon: 'https://cdn-imgix-open.headout.com/membership/icons/stress.png',
 			title: 'Book stress-free',
 			description:
 				'Need to cancel or reschedule? Just give us 24 hours notice.',
 		},
 		{
+			icon: 'https://cdn-imgix-open.headout.com/membership/icons/birthday.png',
 			title: 'Birthday rewards',
 			description:
 				'We’ll celebrate your birthday with special deals and reward you with other surprises.',
 		},
 		{
+			icon: 'https://cdn-imgix-open.headout.com/membership/icons/cashback.png',
 			title: '2x cashback',
 			description:
 				'Get double the cashback on every third booking with Headout.',
 		},
 		{
+			icon: 'https://cdn-imgix-open.headout.com/membership/icons/moneyback.png',
 			title: '100% moneyback',
 			description:
 				'Savings under AED 99 after 12 months? Get your membership fee back.',

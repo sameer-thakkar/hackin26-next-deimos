@@ -513,7 +513,10 @@ const CollectionsPage = ({
 						(!carouselSections || carouselSections.length <= 2)
 					}
 				>
-					<MembershipBanner isOnCollectionPage />
+					<MembershipBanner
+						isOnCollectionPage
+						isNotInBetweenCarouselSections
+					/>
 				</Conditional>
 				<TopAttractionSection
 					cityName={displayName}

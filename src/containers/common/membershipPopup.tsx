@@ -12,12 +12,6 @@ import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import Image from 'next/image';
 import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import MembershipLogoVertical from 'Assets/svg/membershipLogoVertical';
-import MembershipFeatureSaveMore from 'Assets/svg/membershipFeatureSaveMore';
-import MembershipFeatureStressFree from 'Assets/svg/membershipFeatureStressFree';
-import MembershipFeatureBirthday from 'Assets/svg/membershipFeatureBirthday';
-import MembershipFeatureCashback from 'Assets/svg/membershipFeatureCashback';
-import MembershipFeatureMoneyback from 'Assets/svg/membershipFeatureMoneyback';
 import { getImgixImageUrlFixed, getImgixUrl } from 'Utils/imageUtils';
 
 const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
@@ -164,16 +158,11 @@ const Header = styled.div`
 `;
 
 const LogoContainer = styled.div`
+	width: 12.8rem;
 	margin-bottom: 2rem;
 
-	svg {
-		height: 6.4rem;
-	}
-
 	@media (max-width: 768px) {
-		svg {
-			height: 5.6rem;
-		}
+		width: 11.2rem;
 	}
 `;
 
@@ -182,10 +171,8 @@ const Feature = styled.div`
 	margin-bottom: 2.4rem;
 
 	.feature_image {
-		svg {
-			height: 4.8rem;
-			width: 4.8rem;
-		}
+		height: 4.8rem;
+		width: 4.8rem;
 		margin-right: 2.4rem;
 	}
 
@@ -389,12 +376,12 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 	${({ $isPage }) =>
 		!$isPage &&
 		`position: fixed;
-	bottom: 60px;
+	bottom: 6rem;
 	left: 50%;
 	transform: translateX(-50%);`};
 
 	border-radius: 1.2rem;
-	width: 58.8rem;
+	width: 588px;
 	background: black;
 	display: flex;
 	flex-direction: column;
@@ -512,21 +499,6 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 		return images;
 	};
 
-	const getFeatureIcon = (title: string) => {
-		switch (title) {
-			case 'Explore more, save more':
-				return <MembershipFeatureSaveMore />;
-			case 'Book stress-free':
-				return <MembershipFeatureStressFree />;
-			case 'Birthday rewards':
-				return <MembershipFeatureBirthday />;
-			case '2x cashback':
-				return <MembershipFeatureCashback />;
-			default:
-				return <MembershipFeatureMoneyback />;
-		}
-	};
-
 	return (
 		<FixedPositionerWrapper onTouchMove={expand} $isPage={isPage}>
 			<ContentContainerWrapper
@@ -550,17 +522,25 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 					</Conditional>
 					<Header className='content--size'>
 						<LogoContainer>
-							<MembershipLogoVertical />
+							<Image
+								src={`${MEMBERSHIP.LOGOS.VERTICAL.URL}?h=${MEMBERSHIP.LOGOS.VERTICAL.HEIGHT}&w=${MEMBERSHIP.LOGOS.VERTICAL.WIDTH}`}
+								height={MEMBERSHIP.LOGOS.VERTICAL.HEIGHT}
+								width={MEMBERSHIP.LOGOS.VERTICAL.WIDTH}
+							/>
 						</LogoContainer>
 						<h4>
 							Get the ultimate reward experience with 12 months of
 							Headout Pro
 						</h4>
 					</Header>
-					{MEMBERSHIP.FEATURES.map(({ title, description }) => (
+					{MEMBERSHIP.FEATURES.map(({ title, description, icon }) => (
 						<Feature className='content--size'>
 							<div className='feature_image'>
-								{getFeatureIcon(title)}
+								<Image
+									src={`${icon}?h=96&w=96`}
+									width={96}
+									height={96}
+								/>
 							</div>
 							<div className='feature_text'>
 								<h3>{title}</h3>
