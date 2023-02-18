@@ -297,8 +297,10 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
+	const ignoreWanderFestBannerIds = [4077, 4084, 2301, 293, 3869, 388, 4143]
 	const showWanderFestBanner =
-		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
+				(cityCode === 'DUBAI' || cityCode === 'ABU_DHABI') && !(ignoreWanderFestBannerIds.includes(id));
+
 
 	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 

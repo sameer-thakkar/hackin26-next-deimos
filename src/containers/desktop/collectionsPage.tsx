@@ -311,8 +311,10 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
+	const ignoreWanderFestBannerIds = [4077, 4084, 2301, 293, 3869, 388, 4143];
 	const showWanderFestBanner =
-		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
+		(cityCode === 'DUBAI' || cityCode === 'ABU_DHABI') &&
+		!ignoreWanderFestBannerIds.includes(id);
 
 	const getCollectionRating = () => (
 		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
