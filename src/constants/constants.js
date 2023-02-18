@@ -1902,7 +1902,7 @@ export const MEMBERSHIP = {
 		},
 		{
 			icon: 'https://cdn-imgix-open.headout.com/membership/icons/moneyback.png',
-			title: '100% moneyback',
+			title: 'No questions asked refund',
 			description:
 				'Savings under AED 99 after 12 months? Get your membership fee back.',
 		},

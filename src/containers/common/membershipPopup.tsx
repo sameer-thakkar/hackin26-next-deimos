@@ -23,7 +23,6 @@ const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 			align-items: center;
 			background-color: black;
 			overflow-x: hidden;
-			margin-top: 7rem;
 
 			@media (max-width: 768px) {
 				margin-top: 0;
@@ -312,7 +311,7 @@ const ImageCarousel = styled.div`
 
 const FAQContainer = styled.div<{ $isPage?: boolean }>`
 	margin-top: 7.2rem;
-	margin-bottom: ${({ $isPage }) => ($isPage ? 0 : 10.4)}rem;
+	margin-bottom: 10.4rem;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
@@ -365,15 +364,18 @@ const FAQContainer = styled.div<{ $isPage?: boolean }>`
 			}
 		}
 	}
+
+	@media (max-width: 768px) {
+		margin-bottom: ${({ $isPage }) => !$isPage && 0};
+	}
 `;
 
 const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
-	${({ $isPage }) =>
-		!$isPage &&
-		`position: fixed;
-	bottom: 6rem;
+	position: fixed;
+	bottom: ${({ $isPage }) => ($isPage ? 0 : 6)}rem;
 	left: 50%;
-	transform: translateX(-50%);`};
+	transform: translateX(-50%);
+	z-index: 1;
 
 	border-radius: 1.2rem;
 	width: 588px;
@@ -400,7 +402,7 @@ const CTAContainer = styled.div<{ $isPage?: boolean; $isOpen?: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)}
 		color: ${colors.GREY_DS.G8};
 		border: none;
-		margin-bottom: ${({ $isPage }) => ($isPage ? 4 : 1.6)}rem;
+		margin-bottom: 1.6rem;
 		width: 39rem;
 
 		span {
