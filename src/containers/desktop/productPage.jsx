@@ -350,7 +350,12 @@ class ProductPageElements extends ProductPageBase {
 
 		return (
 			<>
-				<Conditional if={listingPrice}>
+				<RenderOneOf
+					positionalConditions={[
+						isInventoryAvailable,
+						!isInventoryAvailable,
+					]}
+				>
 					<BookButtonCard
 						cookies={cookies}
 						product={product}
@@ -361,9 +366,6 @@ class ProductPageElements extends ProductPageBase {
 						isCalendarOpen={isCalendarOpen}
 						showDateSelector={this.showDateSelector}
 					/>
-				</Conditional>
-
-				<Conditional if={!isInventoryAvailable}>
 					<SideBarAlert
 						tourId={id}
 						imageSvgSymbol='emailBox'
@@ -395,7 +397,7 @@ class ProductPageElements extends ProductPageBase {
 						user={user}
 						isWanderfestDropProduct={isWanderfestDropProduct}
 					/>
-				</Conditional>
+				</RenderOneOf>
 				<HeadoutPitch />
 			</>
 		);
