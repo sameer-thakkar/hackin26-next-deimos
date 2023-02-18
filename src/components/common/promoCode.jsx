@@ -67,6 +67,13 @@ const PromocodeContainer = styled.div`
 				color: ${colors.WHITE} !important;
 			}
 		}
+		&.disabled {
+			background-color: ${colors.GREY_DS.G5} !important;
+			border: 0 !important;
+			p {
+				color: ${colors.WHITE} !important;
+			}
+		}
 
 		p {
 			color: ${colors.GREEN_3};
@@ -316,7 +323,7 @@ class PromoCode extends React.Component {
 					/>
 
 					<Button
-						// bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
+						disabled={isApplied}
 						handleClick={this.onPromoCodeApply}
 						width='full'
 						id='apply-promo'
@@ -327,7 +334,9 @@ class PromoCode extends React.Component {
 							className='block'
 							typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 						>
-							{strings.CPPC_APPLY?.toLowerCase()}
+							{isApplied
+								? strings.CPPC_APPLIED
+								: strings.CPPC_APPLY?.toLowerCase()}
 						</Text>
 					</Button>
 					<Conditional if={breakupFetchingStatus}>

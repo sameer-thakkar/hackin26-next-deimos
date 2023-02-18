@@ -541,6 +541,7 @@ export const EN = {
 		WITHOUT_TITLE: 'Use code <strong>{0}</strong> for discount',
 	},
 	CPPC_APPLY: 'APPLY',
+	CPPC_APPLIED: 'Applied',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Hurry, offer ends in',
 	CPPC_HURRY_LIMITED_TIME: 'Hurry, limited time offer only.',
 	CPPC_LOGIN_BUTTON: 'Continue with Facebook to apply coupon',
