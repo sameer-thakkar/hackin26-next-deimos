@@ -32,6 +32,8 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSearchPageUrl,
+	getSourceFromUrl,
+	isExperiencePageUrl,
 } from 'Utils/urlUtils';
 import {
 	getExperimentVariables,
@@ -67,6 +69,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { Chevron } from 'Assets/commonSvgs';
 
 const MobileHeader = styled.div`
 	&.mobile-header {
@@ -444,6 +447,13 @@ class HeaderElements extends React.Component {
 		);
 	};
 
+	shouldShowBackButton = () => {
+		const { location, pathname } = this.props;
+		const isInWebviewMode = getSourceFromUrl(location) === 'app';
+		const isExperiencePage = isExperiencePageUrl(pathname);
+		return isInWebviewMode && isExperiencePage;
+	};
+
 	selfRef = React.createRef();
 
 	changeCurrencyOnClick = () => {
@@ -521,6 +531,7 @@ class HeaderElements extends React.Component {
 			languageMap,
 			languageCode,
 			currenciesMap,
+			router,
 		} = this.props;
 		const { searchAdoptionExperimentVariant } = this.state;
 		if (!languageMap) return;
@@ -539,7 +550,6 @@ class HeaderElements extends React.Component {
 		const isTreatment =
 			searchAdoptionExperimentVariant ===
 			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-
 		return (
 			<MobileHeader
 				currentPage={currentPage}
@@ -547,7 +557,15 @@ class HeaderElements extends React.Component {
 				ref={this.selfRef}
 			>
 				<div className='left confirmation-header'>
-					<Logo clickUrl='/' />
+					<Conditional if={this.shouldShowBackButton()}>
+						<button onClick={() => router.back()}>
+							<Chevron orientation='left' />
+						</button>
+					</Conditional>
+
+					<Conditional if={!this.shouldShowBackButton()}>
+						<Logo clickUrl='/' />
+					</Conditional>
 				</div>
 				<div className='right'>
 					<Conditional
@@ -635,6 +653,7 @@ const mapStateToProps = (state, ownProps) => {
 		location,
 		showSearch: getDomainConfig(state)?.['showSearch'],
 		hsid: getSandboxID(state),
+		pathname,
 	};
 };
 

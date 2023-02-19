@@ -276,7 +276,8 @@ const FooterElements = props => {
 			isMobile && doesCurrentRouteIncludeString('/membership', location);
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
-			getSourceFromUrl(location) === 'android_app';
+			getSourceFromUrl(location) === 'android_app' ||
+			getSourceFromUrl(location) === 'app';
 
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',

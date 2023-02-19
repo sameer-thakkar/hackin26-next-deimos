@@ -66,7 +66,11 @@ import MapSection from 'Components/common/productPageRevamped/mapSection';
 import colors from 'Static/typography/colors';
 import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
+import {
+	getSourceFromUrl,
+	getVariantFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import BoosterPosition from 'Components/common/boosterPosition';
@@ -180,6 +184,7 @@ const ReviewOverlayWrapper = styled.div`
 `;
 
 const FeedSectionContainer = styled.div`
+	display: ${({ isInWebviewMode }) => (isInWebviewMode ? 'none' : 'block')};
 	margin-top: 4.8rem;
 	position: relative;
 `;
@@ -649,6 +654,12 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	isInWebviewMode = () => {
+		const { location } = this.props;
+		const isInWebviewMode = getSourceFromUrl(location) === 'app';
+
+		return isInWebviewMode;
+	};
 	render() {
 		const {
 			product,
@@ -922,13 +933,17 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 						/>
 					</Conditional>
-					<MissingAnyInfo
-						product={product}
-						onMissingInfoClick={this.trackMissingInformation}
-					/>
-
+					<Conditional if={!this.isInWebviewMode()}>
+						<MissingAnyInfo
+							product={product}
+							onMissingInfoClick={this.trackMissingInformation}
+						/>
+					</Conditional>
+					
 					<Conditional if={similarProductIds?.length > 0}>
-						<FeedSectionContainer>
+						<FeedSectionContainer
+							isInWebviewMode={this.isInWebviewMode()}
+						>
 							<FeedSectionHeader>
 								{strings.SIMILAR_EXPERIENCES}
 							</FeedSectionHeader>
@@ -943,7 +958,9 @@ class ProductPageElements extends ProductPageBase {
 						</FeedSectionContainer>
 					</Conditional>
 					<Conditional if={collectionIds?.length}>
-						<FeedSectionContainer>
+						<FeedSectionContainer
+							isInWebviewMode={this.isInWebviewMode()}
+						>
 							<FeedSectionHeader>
 								{strings.formatString(
 									strings.TOP_ATTRACTION.CITY,
@@ -958,16 +975,22 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</FeedSectionContainer>
 					</Conditional>
-					<Conditional if={categoriesAndSubCategoriesInfo?.length}>
-						<ThingsToDoSection
-							cityDisplayName={cityDisplayName}
-							cityCode={cityCode}
-							lang={lang}
-							primaryCategory={primaryCategoryId}
-							isOnExperiencePage
-						/>
+					<Conditional if={!this.isInWebviewMode()}>
+						<Conditional
+							if={categoriesAndSubCategoriesInfo?.length}
+						>
+							<ThingsToDoSection
+								cityDisplayName={cityDisplayName}
+								cityCode={cityCode}
+								lang={lang}
+								primaryCategory={primaryCategoryId}
+								isOnExperiencePage
+							/>
+						</Conditional>
 					</Conditional>
-					<FeedSectionContainer>
+					<FeedSectionContainer
+						isInWebviewMode={this.isInWebviewMode()}
+					>
 						<FeedSectionHeader>
 							{strings.NEARBY_CITIES_TO_EXPLORE}
 						</FeedSectionHeader>
@@ -981,13 +1004,15 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</FeedSectionContainer>
 				</ProductWrapper>
-				<BreadCrumbs
-					params={query}
-					location={location}
-					currentPage={currentPage}
-				/>
-				<DownloadSection />
-				<WhyHeadoutStrip />
+				<Conditional if={!this.isInWebviewMode()}>
+					<BreadCrumbs
+						params={query}
+						location={location}
+						currentPage={currentPage}
+					/>
+					<DownloadSection />
+					<WhyHeadoutStrip />
+				</Conditional>
 				<BookNowCTA>
 					<ContentBookButton
 						handleNextStepModalClick={() =>
