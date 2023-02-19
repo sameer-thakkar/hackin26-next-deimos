@@ -23,6 +23,7 @@ const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 			align-items: center;
 			background-color: black;
 			overflow-x: hidden;
+			margin-top: 7rem;
 
 			@media (max-width: 768px) {
 				margin-top: 0;

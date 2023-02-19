@@ -662,7 +662,8 @@ class AppElements extends App {
 			location,
 		);
 
-		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
+		const hideDesktopFooter =
+			isAudioGuidePage || isPaymentProofPage || isMembershipPage;
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
