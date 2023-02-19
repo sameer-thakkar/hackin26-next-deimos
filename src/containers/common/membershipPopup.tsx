@@ -23,11 +23,6 @@ const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 			align-items: center;
 			background-color: black;
 			overflow-x: hidden;
-			margin-top: 7rem;
-
-			@media (max-width: 768px) {
-				margin-top: 0;
-			}
 			`
 			: `position: fixed;
 			z-index: 100001;
@@ -44,7 +39,7 @@ const ContentContainerWrapper = styled.div<{
 	$isOpen?: boolean;
 	$isPage?: boolean;
 }>`
-	width: 588px;
+	width: 100vw;
 
 	${({ $isPage, $isOpen }) =>
 		!$isPage &&
@@ -53,6 +48,7 @@ const ContentContainerWrapper = styled.div<{
 		left: 50%;
 		transform: translate(-50%, -50%);
 		height: calc(100vh - 12rem);
+		width: 588px;
 
 		@media (max-width: 768px) {
 			top: 0;
@@ -66,7 +62,8 @@ const ContentContainerWrapper = styled.div<{
 
 const ContentContainer = styled.div<{ $isOpen?: boolean; $isPage?: boolean }>`
 	position: relative;
-	border-radius: ${({ $isOpen }) => ($isOpen ? 0 : 1.2)}rem;
+	border-radius: ${({ $isOpen, $isPage }) =>
+		$isOpen || $isPage ? 0 : 1.2}rem;
 	height: ${({ $isPage }) => ($isPage ? 'auto' : 'calc(100vh - 12rem)')};
 	background-color: #111111;
 
@@ -310,9 +307,13 @@ const ImageCarousel = styled.div`
 	}
 `;
 
-const FAQContainer = styled.div<{ $isPage?: boolean }>`
+const FAQContainer = styled.div<{
+	$isPage?: boolean;
+	$giveBottomMargin?: boolean;
+}>`
 	margin-top: 7.2rem;
-	margin-bottom: 10.4rem;
+	margin-bottom: ${({ $giveBottomMargin }) =>
+		$giveBottomMargin ? 10.4 : 5}rem;
 
 	h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
@@ -367,7 +368,7 @@ const FAQContainer = styled.div<{ $isPage?: boolean }>`
 	}
 
 	@media (max-width: 768px) {
-		margin-bottom: ${({ $isPage }) => !$isPage && 0};
+		margin-bottom: 10.4rem;
 	}
 `;
 
@@ -435,6 +436,7 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 	const [isOpen, toggleExpansion] = useState(false);
 	const ref = useRef<HTMLDivElement>(null);
 	const ctaRef = useRef<HTMLDivElement>(null);
+	const [giveBottomMargin, setGiveBottomMargin] = useState(true);
 
 	const GRADIENT = isMobile
 		? MEMBERSHIP.GRADIENTS.BENEFITS.MOBILE
@@ -442,7 +444,19 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 
 	useEffect(() => {
 		trackEvent({ eventName: ANALYTICS_EVENTS.MEMBERSHIP.BENEFITS.VIEWED });
+		const html = document.querySelector<HTMLElement>('html');
+		const contentMain =
+			document.querySelector<HTMLElement>('.content-main');
 		if (!isPage) document.body.style.overflow = 'hidden';
+		else {
+			html.style.background = '#111111';
+			document.body.style.background = '#111111';
+			if (contentMain.style.padding !== '0') setGiveBottomMargin(false);
+		}
+		return () => {
+			html.style.background = 'white';
+			document.body.style.background = 'white';
+		};
 	}, []);
 
 	const close = () => {
@@ -504,7 +518,7 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 				$isPage={isPage}
 				ref={isPage ? null : ref}
 			>
-				<ContentContainer $isOpen={isOpen} $isPage={isPage}>
+				<ContentContainer $isOpen={isOpen || isMobile} $isPage={isPage}>
 					<Gradient>
 						<Image
 							src={GRADIENT.url}
@@ -566,7 +580,11 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 							<img src={url} height={height} width={width} />
 						))}
 					</ImageCarousel>
-					<FAQContainer className='content--size' $isPage={isPage}>
+					<FAQContainer
+						className='content--size'
+						$isPage={isPage}
+						$giveBottomMargin={giveBottomMargin}
+					>
 						<h3>FAQs</h3>
 						{MEMBERSHIP.FAQS.map(({ question, answer }) => (
 							<Accordion

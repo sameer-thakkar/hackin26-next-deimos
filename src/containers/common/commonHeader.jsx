@@ -35,7 +35,8 @@ const shouldHideDesktopHeader = ({ currentPage, location }) =>
 		location,
 	) ||
 	doesCurrentRouteIncludeString('supply-partner', location) ||
-	doesCurrentRouteIncludeString('/payment/payment-proof', location);
+	doesCurrentRouteIncludeString('/payment/payment-proof', location) ||
+	doesCurrentRouteIncludeString('/membership', location);
 
 const CommonHeader = props => {
 	const {
