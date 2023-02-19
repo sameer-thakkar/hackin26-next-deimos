@@ -22,20 +22,6 @@ import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const DescriptiveProductCards = dynamic(
-	() => import('Containers/mobile/descriptiveProductCards'),
-);
-const HorizontalCityCardList = dynamic(
-	() => import('Components/mobile/horizontalCityCardList'),
-);
-const MembershipBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-		),
-);
-
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -66,7 +52,20 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const DescriptiveProductCards = dynamic(
+	() => import('Containers/mobile/descriptiveProductCards'),
+);
+const HorizontalCityCardList = dynamic(
+	() => import('Components/mobile/horizontalCityCardList'),
+);
+const MembershipBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+		),
+);
 
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -228,12 +227,6 @@ const FeedSectionContainer = styled.div`
 	}
 `;
 
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 3.2rem auto 0.8rem;
-	padding: 0 2.4rem;
-`;
-
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -297,11 +290,6 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
-	const ignoreWanderFestBannerIds = [4077, 4084, 2301, 293, 3869, 388, 4143]
-	const showWanderFestBanner =
-				(cityCode === 'DUBAI' || cityCode === 'ABU_DHABI') && !(ignoreWanderFestBannerIds.includes(id));
-
-
 	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 
 	useEffect(() => {
@@ -341,11 +329,6 @@ const CollectionsPage = ({
 					</ReadMoreBox>
 				</Conditional>
 			</HeadingSection>
-			<Conditional if={showWanderFestBanner}>
-				<StyledWFBannerContainer>
-					<WanderfestBanner isMobile />
-				</StyledWFBannerContainer>
-			</Conditional>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
 					<FeedSectionHeader

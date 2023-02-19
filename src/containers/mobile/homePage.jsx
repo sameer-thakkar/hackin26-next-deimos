@@ -18,7 +18,6 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
 
 /* Utilities */
 import {
@@ -75,11 +74,6 @@ const StyledHeading = styled.div`
 	}
 `;
 
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 0 auto 4.8rem;
-	padding: 1rem 2.4rem 0;
-`;
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
@@ -145,9 +139,6 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
-				<StyledWFBannerContainer>
-					<WanderfestBanner isMobile />
-				</StyledWFBannerContainer>
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(
 						1,

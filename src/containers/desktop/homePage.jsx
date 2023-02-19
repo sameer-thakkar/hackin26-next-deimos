@@ -19,7 +19,7 @@ import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Conditional from 'Components/common/conditional';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
+
 /* Utils */
 import {
 	mapDispatchToProps,
@@ -166,9 +166,6 @@ class HomePage extends React.Component {
 						autoScrollOnFocus
 					/>
 				</Conditional>
-				<StyledWFBannerContainer $isExperiment={!isControl}>
-					<WanderfestBanner />
-				</StyledWFBannerContainer>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}

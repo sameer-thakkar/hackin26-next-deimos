@@ -23,16 +23,6 @@ import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-const MembershipBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-		),
-);
-
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -70,7 +60,16 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
+const MembershipBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+		),
+);
 
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -223,12 +222,6 @@ const StyledDivider = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 4.8rem auto 0;
-	max-width: 120rem;
-`;
-
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -311,10 +304,6 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
-	const ignoreWanderFestBannerIds = [4077, 4084, 2301, 293, 3869, 388, 4143];
-	const showWanderFestBanner =
-		(cityCode === 'DUBAI' || cityCode === 'ABU_DHABI') &&
-		!ignoreWanderFestBannerIds.includes(id);
 
 	const getCollectionRating = () => (
 		<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
@@ -368,11 +357,6 @@ const CollectionsPage = ({
 							/>
 						</ImageWrapper>
 					</HeadingSection>
-				</Conditional>
-				<Conditional if={showWanderFestBanner}>
-					<StyledWFBannerContainer>
-						<WanderfestBanner />
-					</StyledWFBannerContainer>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>

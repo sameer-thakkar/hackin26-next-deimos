@@ -69,12 +69,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
-
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
@@ -92,7 +86,12 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const MembershipBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+	),
+);
 
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
@@ -176,12 +175,6 @@ const SpaceBlock = styled.div`
 
 const BreadCrumbContainer = styled.div`
 	padding: 2.4rem;
-`;
-
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 0 auto;
-	padding: 1rem 2.4rem 3rem;
 `;
 
 const sendAnalyticsEvents = (
@@ -285,9 +278,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const showWanderFestBanner =
-		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
-
 	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 
 	return (
@@ -308,11 +298,6 @@ const CitiesPageElements = ({
 				/>
 			</div>
 			<div>
-				<Conditional if={showWanderFestBanner}>
-					<StyledWFBannerContainer>
-						<WanderfestBanner isMobile />
-					</StyledWFBannerContainer>
-				</Conditional>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
 						carousalSections={sectionTabInfos}

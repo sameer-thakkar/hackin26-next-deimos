@@ -72,12 +72,6 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
-
 /* Constants */
 import {
 	BANNERS_PLATFORM,
@@ -90,7 +84,12 @@ import {
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { VARIANTS } from 'Constants/experiments';
-import WanderfestBanner from 'Components/common/wanderfestBanner';
+
+const MembershipBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
+	),
+);
 
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
@@ -111,13 +110,6 @@ const SectionContainer = styled.div`
 	width: 100%;
 	max-width: 120rem;
 	margin: 0 auto;
-`;
-
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 1.4rem auto 5.6rem;
-	margin-top: ${({ $isExperiment }) => ($isExperiment ? '4rem' : '1.4rem')};
-	max-width: 120rem;
 `;
 
 const sendAnalyticsEvents = availableRecommendedProductIds => {
@@ -242,8 +234,6 @@ const CitiesPageElements = ({
 	};
 	const isControl =
 		searchAdoptionExperimentVariant === VARIANTS.SEARCH_ADOPTION_CONTROL;
-	const showWanderFestBanner =
-		cityCode === 'DUBAI' || cityCode === 'ABU_DHABI';
 
 	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 
@@ -272,11 +262,6 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<div>
-					<Conditional if={showWanderFestBanner}>
-						<StyledWFBannerContainer $isExperiment={!isControl}>
-							<WanderfestBanner />
-						</StyledWFBannerContainer>
-					</Conditional>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
 					</Conditional>
