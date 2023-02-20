@@ -29,14 +29,19 @@ import { getOpenDatedValidity } from 'Utils/productUtils';
 import { EN } from 'Static/labels/english';
 import Conditional from 'Components/common/conditional';
 
-const TourSelectionBarWrapper = styled.div`
+const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	width: 100%;
 	align-items: center;
 	padding: 1.6rem 0;
 	border-top: 1px solid ${colors.GREY_DS.G7};
 	border-bottom: 1px solid ${colors.GREY_DS.G7};
 	max-width: 79.3rem;
-
+	${({ $marginTop }) =>
+		$marginTop &&
+		`
+		margin-top: 2rem;
+		border-top: none;
+	`}
 	@media (min-width: 1024px) and (max-width: 1280px) {
 		max-width: 99.125rem;
 	}
@@ -95,6 +100,7 @@ const TourSelectionBarElements = ({
 	displaySelection = true,
 	selectedDateFormat,
 	isFlexi,
+	marginTop,
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
@@ -138,7 +144,7 @@ const TourSelectionBarElements = ({
 	const momentTime = moment(selectedTime, 'HH:mm:ss');
 
 	return (
-		<TourSelectionBarWrapper ref={containerRef}>
+		<TourSelectionBarWrapper $marginTop={marginTop} ref={containerRef}>
 			<BarContent>
 				<SelectionDetails>
 					<Conditional if={displaySelection}>
@@ -186,6 +192,7 @@ TourSelectionBarElements.propTypes = {
 	product: PropTypes.object,
 	onClick: PropTypes.func,
 	isFlexi: PropTypes.bool,
+	marginTop: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {

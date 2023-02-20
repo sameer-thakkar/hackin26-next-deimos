@@ -53,7 +53,6 @@ const SvgTourItemContent = styled.div`
 	min-width: 61.2rem;
 	padding: 0 2em;
 	background: ${colors.WHITE};
-	border-radius: 0.8rem;
 	padding: 2.4rem 1.6rem 1.6rem;
 
 	.name,
@@ -126,7 +125,6 @@ const SvgTourItemContent = styled.div`
 	.select-cta {
 		.button-wrapper {
 			.core-button {
-				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 				color: ${colors.PURPS};
 				background: ${colors.WHITE};
 				border: 1px solid ${colors.PURPS};
@@ -135,6 +133,10 @@ const SvgTourItemContent = styled.div`
 				height: 4.4rem;
 				padding: 1.1rem 2.3rem 1.3rem;
 				text-transform: capitalize;
+				min-width: 11.4rem;
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+				}
 			}
 		}
 
@@ -189,6 +191,7 @@ export default class SvgTourSlotComponent extends React.Component {
 		onTourHover: PropTypes.func.isRequired,
 		pricing: PropTypes.object.isRequired,
 		mbName: PropTypes.string.isRequired,
+		isSelected: PropTypes.bool,
 	};
 
 	onClick = () => {
@@ -282,6 +285,7 @@ export default class SvgTourSlotComponent extends React.Component {
 			isHighlighted,
 			tourId,
 			onTourHover,
+			isSelected = false,
 		} = this.props;
 		const { variantName: name } = tour;
 		let remaining;
@@ -339,7 +343,9 @@ export default class SvgTourSlotComponent extends React.Component {
 						>
 							<div className='button-wrapper'>
 								<Button styleClassName='tour-select-button'>
-									{isAvailable
+									{isSelected
+										? strings.SELECTED
+										: isAvailable
 										? strings.CMN_SELECT.toLowerCase()
 										: strings.SOLD_OUT}
 								</Button>

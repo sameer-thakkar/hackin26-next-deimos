@@ -1160,6 +1160,7 @@ export const NL = {
 		DATE: 'DATUM',
 		SHOWTIME: 'SHOWTIME',
 		PREFERENCE: 'VOORKEUR',
+		START_TIME: 'Aanvangstijd',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {

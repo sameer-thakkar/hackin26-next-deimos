@@ -15,6 +15,7 @@ import {
 	TICKETS_CATEGORY,
 	TOUR_TYPE,
 	VALIDITY_TYPES,
+	GP_MOTORS_TGIDS,
 	WANDERFEST,
 } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
@@ -1406,6 +1407,12 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 		default:
 			return getMomentLocaleAndHumanReadableDate(nextAvailableDate, lang);
 	}
+};
+
+export const getIsGpMotors = tgid => {
+	if (GP_MOTORS_TGIDS.includes(Number(tgid))) return true;
+
+	return false;
 };
 
 export const checkIfWanderfestDropProduct = tgid =>

@@ -18,7 +18,7 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import { getBookPageInstructions, getIsGpMotors } from 'Utils/productUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
@@ -149,7 +149,7 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, isPriceFetchInProgress, product } = this.props;
+		const { id, isPriceFetchInProgress, product, isGpMotors } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 
@@ -178,9 +178,17 @@ class SvgTourScreen extends React.Component {
 								</div>
 								<div className='wrap-with-title time-wrap'>
 									<TitleSelectScreen
-										text={strings.SCREEN_TITLE.SHOWTIME}
+										text={
+											isGpMotors
+												? strings.SCREEN_TITLE
+														.START_TIME
+												: strings.SCREEN_TITLE.SHOWTIME
+										}
 									/>
-									<TimeSelectorWrapper id={id} />
+									<TimeSelectorWrapper
+										disableCursor={isGpMotors}
+										id={id}
+									/>
 								</div>
 							</div>
 						</DateTimeWrapper>
@@ -201,18 +209,20 @@ class SvgTourScreen extends React.Component {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.router.query.id,
-	pricing: getPricing(state, ownProps.router.query.id),
-	product: getProduct(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-	isPriceFetchInProgress: getPriceFetchingStatus(
-		state,
-		ownProps.router.query.id,
-	),
-	host: getHost(state),
-	domainConfig: getDomainConfig(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.router.query;
+
+	return {
+		id,
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		isPriceFetchInProgress: getPriceFetchingStatus(state, id),
+		host: getHost(state),
+		domainConfig: getDomainConfig(state),
+		isGpMotors: getIsGpMotors(id),
+	};
+};
 
 const SvgTourPage = withRouter(connect(mapStateToProps, null)(SvgTourScreen));
 

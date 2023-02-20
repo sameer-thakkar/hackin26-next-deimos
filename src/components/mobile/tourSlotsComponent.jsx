@@ -14,6 +14,7 @@ import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import Conditional from 'Components/common/conditional';
 
 // TODO: refactor this and its parents until TourTimeSelection
 class TourSlotsComponent extends React.Component {
@@ -168,6 +169,7 @@ class TourSlotsComponent extends React.Component {
 			showTour,
 			scheduleInfo,
 			showScheduleInfo,
+			showChevron = true,
 		} = this.props;
 		const { name, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
@@ -210,11 +212,13 @@ class TourSlotsComponent extends React.Component {
 				<div className='tour-timeslots-wrapper'>
 					{this.getTimeSlotList(timeSlots, filteredTime, showTour)}
 				</div>
-				<div className='button-wrapper'>
-					{isHighlighted && isAvailable ? (
-						<i className='arrow right' />
-					) : null}
-				</div>
+				<Conditional if={showChevron}>
+					<div className='button-wrapper'>
+						{isHighlighted && isAvailable ? (
+							<i className='arrow right' />
+						) : null}
+					</div>
+				</Conditional>
 			</div>
 		);
 	}

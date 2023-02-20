@@ -14,7 +14,7 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { filterInventoriesByDate, getDateWeekRange } from 'Utils/pricingUtils';
+import { getDateWeekRange } from 'Utils/pricingUtils';
 import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getBookPageInstructions } from 'Utils/productUtils';

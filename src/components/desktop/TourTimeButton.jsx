@@ -23,10 +23,18 @@ const StyledTimeButton = styled.div`
 		background-color: ${colors.PURPS};
 		border-color: ${colors.PURPS};
 		color: ${colors.WHITE};
+		${({ $disableActiveCursor }) =>
+			$disableActiveCursor && 'cursor: default'};
 	}
 `;
 
-const TourTimeButton = ({ isActive, timeSlot, isSeatMap, onTimeSlotClick }) => {
+const TourTimeButton = ({
+	isActive,
+	timeSlot,
+	isSeatMap,
+	onTimeSlotClick,
+	disableActiveCursor = false,
+}) => {
 	const setTime = () => {
 		onTimeSlotClick(timeSlot);
 	};
@@ -35,6 +43,7 @@ const TourTimeButton = ({ isActive, timeSlot, isSeatMap, onTimeSlotClick }) => {
 		<StyledTimeButton
 			className={isActive ? 'active' : ''}
 			onClick={setTime}
+			$disableActiveCursor={disableActiveCursor}
 		>
 			<span className='tour-time'>
 				{getHumanReadableTime(timeSlot).toUpperCase()}

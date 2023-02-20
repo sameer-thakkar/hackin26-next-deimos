@@ -33,7 +33,13 @@ class SvgTourSlotList extends React.Component {
 	) => {
 		const tourList = this.getTourList(pricing, selectedDate, selectedTime);
 		const { currency } = pricing;
-		const { tourGroupId, onTourItemClick, onTourHover } = this.props;
+		const {
+			tourGroupId,
+			onTourItemClick,
+			onTourHover,
+			selectedVariantId,
+			selectedTourId,
+		} = this.props;
 		return tourList.map(
 			({
 				id,
@@ -45,7 +51,7 @@ class SvgTourSlotList extends React.Component {
 			}) => (
 				<SvgTourSlotComponent
 					tourGroupId={tourGroupId}
-					key={tour}
+					key={id}
 					tour={tour}
 					inventory={inventory}
 					isAvailable={isAvailable}
@@ -55,9 +61,13 @@ class SvgTourSlotList extends React.Component {
 					onTourItemClick={onTourItemClick}
 					onTourHover={onTourHover}
 					currency={currency}
-					isHighlighted={Number(id) === highlightedTourId}
+					isHighlighted={
+						Number(id) === selectedTourId ||
+						Number(id) === highlightedTourId
+					}
 					pricing={pricing}
 					mbName={name}
+					isSelected={selectedTourId === Number(id)}
 				/>
 			),
 		);
@@ -200,19 +210,17 @@ class SvgTourSlotList extends React.Component {
 			name,
 		} = this.props;
 		return (
-			<div className='svg-tours-slot-list-wrapper'>
-				<div
-					className='tour-slots-scrolling-wrapper'
-					onMouseLeave={() => onTourHover(0)}
-				>
-					{this.getToursHTML(
-						pricing,
-						selectedDate,
-						selectedTime,
-						highlightedTourId,
-						name,
-					)}
-				</div>
+			<div
+				className='tour-slots-scrolling-wrapper'
+				onMouseLeave={() => onTourHover(0)}
+			>
+				{this.getToursHTML(
+					pricing,
+					selectedDate,
+					selectedTime,
+					highlightedTourId,
+					name,
+				)}
 			</div>
 		);
 	}

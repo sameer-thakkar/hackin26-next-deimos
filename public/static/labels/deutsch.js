@@ -1177,6 +1177,7 @@ export const DE = {
 		DATE: 'DATUM',
 		SHOWTIME: 'VORSTELLUNGSBEGINN',
 		PREFERENCE: 'TICKETVARIANTE',
+		START_TIME: 'Startzeit',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {

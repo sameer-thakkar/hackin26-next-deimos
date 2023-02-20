@@ -7,11 +7,15 @@ import TourSlotsComponent from './tourSlotsComponent';
 import TourSlotsListBase from '../common/tourSlotsList';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
+import Conditional from 'Components/common/conditional';
+import { strings } from 'Constants/strings';
+import { COLORS } from '@headout/fresh-aer';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getIsGpMotors } from 'Utils/productUtils';
 
 const TourSlotsListWrapper = styled.div`
 	padding: 0 2.4rem;
@@ -95,6 +99,25 @@ const TourSlotsListWrapper = styled.div`
 		}
 	}
 `;
+const StyledNextBtnBottomBar = styled.div`
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	padding: 1.4rem 2.4rem;
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+`;
+
+const StyledNextBtn = styled.button`
+	width: 100%;
+	border-radius: 8px;
+	padding: 1rem 1.6rem;
+	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	color: ${COLORS.BRAND_COLORS.WHITE};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)}
+`;
 
 class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
@@ -126,10 +149,11 @@ class TourSlotsList extends TourSlotsListBase {
 	}
 
 	componentDidUpdate(prevProps) {
-		if (prevProps.clickedTourId !== this.props.clickedTourId) {
+		if (prevProps.highlightedTourId !== this.props.highlightedTourId) {
 			const highlightedSlot = this.sortedTourSlotsProps.find(
 				props => props.isHighlighted,
 			);
+			this.highlightedSlot = highlightedSlot;
 			const index = this.sortedTourSlotsProps.indexOf(highlightedSlot);
 			this.scrollToSlot(index);
 
@@ -233,14 +257,26 @@ class TourSlotsList extends TourSlotsListBase {
 		return timeSlots.length > 0;
 	}
 
+	onNextBtnClick = () => {
+		const { filteredTime, onSlotChange } = this.props;
+		const { tour } = this.highlightedSlot;
+		const { id: tourId, variantId } = tour;
+		onSlotChange({ filteredTime, tourId, variantId });
+	};
+
 	getTourSlotsComponents() {
 		return this.sortedTourSlotsProps.map((tourSlotsProps, index) => {
-			const { id, onStageChange, seatSelection, onTourHover, pricing } =
-				this.props;
+			const {
+				id,
+				onStageChange,
+				seatSelection,
+				onTourHover,
+				pricing,
+				isGpMotors,
+			} = this.props;
 			const { tour } = tourSlotsProps;
 			const isAvailable =
 				this.isTourAvailableAtFilteredTime(tourSlotsProps);
-
 			return (
 				<TourSlotsComponent
 					id={id}
@@ -255,16 +291,19 @@ class TourSlotsList extends TourSlotsListBase {
 					isAvailable={isAvailable}
 					{...tourSlotsProps}
 					onTourHighlight={time => {
-						onTourHover(tour?.id, time);
+						onTourHover(tour.id, time);
 						this.scrollToSlot(index);
 					}}
 					pricing={pricing}
+					showChevron={!isGpMotors}
 				/>
 			);
 		});
 	}
 
 	render() {
+		const { isGpMotors } = this.props;
+
 		return (
 			<TourSlotsListWrapper
 				className={`tour-slots-list-wrapper ${
@@ -272,14 +311,23 @@ class TourSlotsList extends TourSlotsListBase {
 				}`}
 			>
 				{this.getTourSlotsComponents()}
+				<Conditional if={isGpMotors && !!this.props.highlightedTourId}>
+					<StyledNextBtnBottomBar>
+						<StyledNextBtn onClick={this.onNextBtnClick}>
+							{strings.NEXT}
+						</StyledNextBtn>
+					</StyledNextBtnBottomBar>
+				</Conditional>
 			</TourSlotsListWrapper>
 		);
 	}
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps;
 	const { name } = getDomainConfig(state);
-	return { mbName: name };
+	const isGpMotors = getIsGpMotors(id);
+	return { mbName: name, isGpMotors };
 };
 
 export default connect(mapStateToProps, null)(TourSlotsList);

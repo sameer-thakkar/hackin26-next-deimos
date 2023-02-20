@@ -1173,6 +1173,7 @@ export const PT = {
 		DATE: 'Data',
 		SHOWTIME: 'Horário do Espetáculo',
 		PREFERENCE: 'Preferências',
+		START_TIME: 'Horário de início',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {

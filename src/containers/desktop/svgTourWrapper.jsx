@@ -29,8 +29,12 @@ import { getTour } from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgTourSlotList from 'Components/desktop/svgTourSlotList';
 import Conditional from 'Components/common/conditional';
-import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import {
+	bookingFlowPush,
+	bookingFlowReplace,
+	getVariantId,
+} from 'Utils/bookingFlowUtils';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import {
 	getLeftForContainerInPixels,
@@ -40,6 +44,9 @@ import {
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import TourSelectionBar from 'Components/desktop/tourSelectionBar';
+import { getFlowType, getIsGpMotors } from 'Utils/productUtils';
 
 const NewTourTimeSelectionWrapper = styled.div`
 	.cashback-info-section {
@@ -60,6 +67,91 @@ const NewTourTimeSelectionWrapper = styled.div`
 
 	.tour-slots-scrolling-wrapper {
 		border-top: none !important;
+	}
+`;
+
+const StyledSvgTourWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+	gap: 4rem;
+
+	.tour-slots-scrolling-wrapper {
+		border-top: solid 1px #eeeff2;
+	}
+
+	.seat-map-wrapper {
+		width: 100%;
+		margin-top: -12em;
+		padding: 0;
+		position: sticky;
+		top: 40%;
+		height: fit-content;
+		max-width: 544px;
+		max-height: 544px;
+		flex-grow: 1;
+		.svg-map-display-wrapper {
+			height: 100%;
+			width: 100%;
+			max-height: none;
+
+			.seating-chart-svg {
+				width: 100%;
+
+				svg {
+					height: 100%;
+					width: 100%;
+					display: block;
+					margin: auto;
+				}
+			}
+		}
+
+		.tour-name {
+			height: 4rem;
+			margin: 1em 2em 1em 0;
+			text-align: center;
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+			}
+		}
+	}
+
+	.times-wrapper {
+		height: calc(100vh - 14.4rem);
+		flex: 1;
+		max-width: 120em;
+		overflow-y: auto;
+		margin: auto;
+
+		.schedule-info {
+			background: #f2f2f2;
+			display: inline-block;
+			border-radius: 3px;
+			padding: 0.8em 1.8em;
+			margin: 1em 3em 1em 0;
+		}
+
+		.scroll-indicator {
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+	}
+
+	.tour-slots-outer-wrapper {
+		max-height: 1000em;
+		transition: all 0.3s ease-in-out;
+		border-bottom: 1px solid #e7e7e7;
+
+		&:last-child {
+			border-bottom: none;
+		}
+
+		&.hidden {
+			max-height: 0;
+			opacity: 0;
+		}
 	}
 `;
 
@@ -123,19 +215,53 @@ class SvgTourWrapperElement extends React.Component {
 	}
 
 	onSvgClick = tourId => {
+		const {
+			booking,
+			pricing,
+			id,
+			onTourClick,
+			onVariantChange,
+			isGpMotors,
+		} = this.props;
+		const { selectedTime } = booking;
 		this.setState({
 			highlightedTourId: Number(tourId),
 			hoveredItemData: this.getHoveredItemData(tourId),
 		});
+
+		if (isGpMotors) {
+			const variantId = getVariantId(pricing, tourId);
+			onTourClick(Number(id), selectedTime, pricing, Number(tourId));
+			onVariantChange({
+				id: Number(id),
+				variantId,
+				defaultSelection: false,
+			});
+		}
 	};
 
 	onTourItemClick = (tourId, variantId) => {
-		const { booking, pricing, id, onTourClick, onVariantChange } =
-			this.props;
+		const {
+			booking,
+			pricing,
+			id,
+			onTourClick,
+			onVariantChange,
+			isGpMotors,
+		} = this.props;
 		const { selectedTime } = booking;
+
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 		onVariantChange({ id: Number(id), variantId, defaultSelection: false });
-		this.onTourStageChange(tourId, variantId, false);
+
+		if (isGpMotors) {
+			this.setState({
+				highlightedTourId: Number(tourId),
+				hoveredItemData: this.getHoveredItemData(tourId),
+			});
+		} else {
+			this.onTourStageChange(tourId, variantId, false);
+		}
 	};
 
 	onSvgHover = tourId => {
@@ -248,15 +374,24 @@ class SvgTourWrapperElement extends React.Component {
 			cookies,
 			host,
 			domainConfig,
+			isGpMotors,
 		} = this.props;
 		const { highlightedTourId, hoveredItemData } = this.state;
-		const { selectedDate, selectedTime } = booking;
+		const {
+			selectedDate,
+			selectedTime,
+			selectedVariantId,
+			selectedTourId,
+		} = booking;
 		const { tours } = pricing;
 		const tourIds = tours.map(tour => tour?.id);
 		let highlightedTour = null;
-		if (highlightedTourId) {
+		let selectedTour = null;
+		if (highlightedTourId)
 			highlightedTour = getTour(pricing, highlightedTourId);
-		}
+		if (selectedTourId) selectedTour = getTour(pricing, selectedTourId);
+		const bookingFlowType = getFlowType(pricing, id);
+
 		return (
 			<NewTourTimeSelectionWrapper className='new-tour-time-selection-wrapper'>
 				<div className='general-info-section'>
@@ -267,67 +402,109 @@ class SvgTourWrapperElement extends React.Component {
 						user={user}
 					/>
 				</div>
-				<div className='tour-seat-times-wrapper'>
-					<SvgTourSlotList
-						tourGroupId={id}
-						pricing={pricing}
-						selectedTime={selectedTime}
-						selectedDate={selectedDate}
-						onTimeChange={this.onTimeChange}
-						onSlotChange={this.onSlotChange}
-						onTourHover={this.onTourHover}
-						onTourItemClick={this.onTourItemClick}
-						availableSeatsMap={seatMap}
-						highlightedTourId={highlightedTourId}
-						onRemoveClickedTour={() => this.onSvgClick(0)}
-						name={domainConfig.name}
-					/>
+				<StyledSvgTourWrapper>
+					<div>
+						<SvgTourSlotList
+							tourGroupId={id}
+							pricing={pricing}
+							selectedTime={selectedTime}
+							selectedDate={selectedDate}
+							onTimeChange={this.onTimeChange}
+							onSlotChange={this.onSlotChange}
+							onTourHover={this.onTourHover}
+							onTourItemClick={this.onTourItemClick}
+							availableSeatsMap={seatMap}
+							highlightedTourId={highlightedTourId}
+							onRemoveClickedTour={() => this.onSvgClick(0)}
+							name={domainConfig.name}
+							selectedVariantId={selectedVariantId}
+							selectedTourId={selectedTourId}
+						/>
+						<Conditional if={isGpMotors && !!booking}>
+							<TourSelectionBar
+								id={id}
+								selectedTourId={selectedTourId}
+								selectedDate={selectedDate}
+								selectedTime={selectedTime}
+								selectedDateFormat={'ddd, MMM DD'}
+								isSingleTour={true}
+								isSingleTime={true}
+								marginTop={true}
+								displaySelection={
+									bookingFlowType !==
+									BOOKING_FLOW_TYPE.SEATMAP
+								}
+								onClick={() =>
+									this.onTourStageChange(
+										selectedTourId,
+										selectedVariantId,
+										false,
+									)
+								}
+							/>
+						</Conditional>
+					</div>
 					<Conditional if={seatSVG}>
 						<div className='seat-map-wrapper' ref={this.selfRef}>
 							<SvgMapDisplay
 								svg={seatSVG}
 								className='seat-svg'
 								tourIds={tourIds}
-								selectedTourId={highlightedTourId}
+								selectedTourId={
+									highlightedTourId === 0
+										? selectedTourId
+										: highlightedTourId
+								}
 								hoveredItemData={hoveredItemData}
 								onSvgClick={this.onSvgClick}
 								onSvgHover={this.onSvgHover}
 							/>
 							<div className='tour-name'>
-								<Conditional if={highlightedTour}>
-									<span>{highlightedTour?.variantName}</span>
+								<Conditional
+									if={
+										isGpMotors &&
+										(highlightedTour || selectedTour)
+									}
+								>
+									<span>
+										{highlightedTour?.variantName ||
+											selectedTour?.variantName}
+									</span>
 								</Conditional>
 							</div>
 						</div>
 					</Conditional>
-				</div>
+				</StyledSvgTourWrapper>
 			</NewTourTimeSelectionWrapper>
 		);
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.router.query.id,
-	paramLang: ownProps.router.query.lang,
-	location: getLocationObjectFromRouter(
-		ownProps.router.query,
-		ownProps.router.pathname,
-		ownProps.router.asPath,
-	),
-	user: getUser(state),
-	pricing: getPricing(state, ownProps.router.query.id),
-	product: getProduct(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-	currentCity: getCurrentCity(state),
-	selectedDate: getSelectedDate(state, ownProps.router.query.id),
-	selectedTime: getSelectedTime(state, ownProps.router.query.id),
-	seatSVG: state?.seatSVGs?.[String(ownProps.router.query.id)]?.svg,
-	seatMap: state?.seatMap?.ownProps.router.query.id
-		? state?.seatMap?.ownProps.router.query.id
-		: null,
-	host: getHost(state),
-	domainConfig: getDomainConfig(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.router.query;
+
+	return {
+		id,
+		paramLang: ownProps.router.query.lang,
+		location: getLocationObjectFromRouter(
+			ownProps.router.query,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
+		user: getUser(state),
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		currentCity: getCurrentCity(state),
+		selectedDate: getSelectedDate(state, id),
+		selectedTime: getSelectedTime(state, id),
+		seatSVG: state?.seatSVGs?.[String(id)]?.svg,
+		seatMap: state?.seatMap?.id ? state?.seatMap?.id : null,
+		host: getHost(state),
+		domainConfig: getDomainConfig(state),
+		isGpMotors: getIsGpMotors(id),
+	};
+};
 
 const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {

@@ -437,6 +437,7 @@ class TimeSelectorElement extends React.PureComponent {
 			onTimeSlotClick={selectedTimeKey =>
 				this.onTimeSlotClick({ selectedTimeKey })
 			}
+			disableActiveCursor={this.props?.disableCursor}
 		/>
 	);
 

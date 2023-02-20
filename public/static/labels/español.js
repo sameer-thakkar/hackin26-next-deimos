@@ -1213,6 +1213,7 @@ export const ES = {
 		DATE: 'FECHA',
 		SHOWTIME: 'FUNCIÓN',
 		PREFERENCE: 'TU PREFERENCIA',
+		START_TIME: 'Hora de inicio',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {

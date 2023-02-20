@@ -1170,6 +1170,7 @@ export const EN = {
 		DATE: 'DATE',
 		SHOWTIME: 'SHOWTIME',
 		PREFERENCE: 'PREFERENCE',
+		START_TIME: 'START TIME',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {
