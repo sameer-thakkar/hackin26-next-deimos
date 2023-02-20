@@ -115,7 +115,7 @@ const MonthTitle = styled.div`
 		margin: 0 6.4rem 0 3.6rem;
 
 		&.first {
-			margin: 0 4rem 0 3.6rem;
+			margin: 0 4rem 0 5.7rem;
 		}
 	}
 

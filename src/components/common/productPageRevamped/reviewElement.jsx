@@ -78,6 +78,7 @@ const ReviewerImage = styled.div`
 
 const RatingContainer = styled.div`
 	grid-column-start: span 2;
+	margin-top: -24px;
 `;
 
 const ReviewContentWrapper = styled.div`

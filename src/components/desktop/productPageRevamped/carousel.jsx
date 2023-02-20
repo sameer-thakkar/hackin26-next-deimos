@@ -63,7 +63,7 @@ const modalCarouselArrow = css`
 `;
 
 const ArrowButton = styled.div`
-	background-color: ${colors.WHITE_DOT3};
+	background-color: ${colors.WHITE};
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
@@ -100,8 +100,8 @@ const ArrowButton = styled.div`
 	svg {
 		width: 40%;
 		height: 40%;
-		fill: ${colors.WHITE};
-		stroke: ${colors.WHITE};
+		fill: ${colors.GREY.DARK};
+		stroke: ${colors.GREY.DARK};
 		transform: translateX(${props => (props.left ? '-1.5px' : '1.5px')});
 	}
 `;

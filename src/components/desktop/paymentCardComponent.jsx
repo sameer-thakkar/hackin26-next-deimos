@@ -124,7 +124,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		const d = new Date();
 		const currentYear = d.getFullYear();
 		const customCurrentYear = Number(currentYear.toString().substr(-2));
-		const customMonth = d.getMonth();
+		const customMonth = d.getMonth() + 1;
 		if (
 			month?.length < 1 &&
 			year?.length < 1 &&
@@ -144,12 +144,8 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		if (
 			Number(month) < 1 ||
 			Number(month) > 12 ||
-			Number(year) < customCurrentYear
-		) {
-			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
-		} else if (
-			Number(month) < customMonth &&
-			Number(year) === customCurrentYear
+			Number(year) < customCurrentYear ||
+			(Number(month) < customMonth && Number(year) === customCurrentYear)
 		) {
 			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
 		} else {
