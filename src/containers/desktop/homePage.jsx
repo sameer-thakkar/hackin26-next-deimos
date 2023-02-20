@@ -166,6 +166,9 @@ class HomePage extends React.Component {
 						autoScrollOnFocus
 					/>
 				</Conditional>
+				<Conditional if={!isControl}>
+					<SpaceBlock space={7.2} />
+				</Conditional>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}
