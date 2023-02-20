@@ -41,7 +41,7 @@ import {
 	getNodeFromClassName,
 	getWidthForContainerInPixels,
 } from 'Utils/gen';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getBaseHost, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -74,6 +74,7 @@ const StyledSvgTourWrapper = styled.div`
 	display: flex;
 	justify-content: space-between;
 	gap: 4rem;
+	margin-bottom: ${({ $isMB }) => $isMB && '7.8rem'};
 
 	.tour-slots-scrolling-wrapper {
 		border-top: solid 1px #eeeff2;
@@ -391,6 +392,7 @@ class SvgTourWrapperElement extends React.Component {
 			highlightedTour = getTour(pricing, highlightedTourId);
 		if (selectedTourId) selectedTour = getTour(pricing, selectedTourId);
 		const bookingFlowType = getFlowType(pricing, id);
+		const isHeadout = getBaseHost() === 'www.headout.com';
 
 		return (
 			<NewTourTimeSelectionWrapper className='new-tour-time-selection-wrapper'>
@@ -402,7 +404,7 @@ class SvgTourWrapperElement extends React.Component {
 						user={user}
 					/>
 				</div>
-				<StyledSvgTourWrapper>
+				<StyledSvgTourWrapper $isMB={!isHeadout}>
 					<div>
 						<SvgTourSlotList
 							tourGroupId={id}
