@@ -358,6 +358,12 @@ const CollectionsPage = ({
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
+				<Conditional if={showMembershipBanner}>
+					<MembershipBanner
+						isOnCollectionPage
+						isNotInBetweenCarouselSections
+					/>
+				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>
 						<FeedSectionHeader
@@ -376,12 +382,7 @@ const CollectionsPage = ({
 						pinnedCardsId.length === 0 ? 'section-top-spacer' : ''
 					}
 				>
-					<Conditional
-						if={
-							!showMembershipBanner &&
-							carousalSections?.length >= 4
-						}
-					>
+					<Conditional if={carousalSections?.length >= 4}>
 						<SectionsTabCarousel
 							isOnCollectionsPage
 							sectionTabInfos={carousalSections}
@@ -389,50 +390,32 @@ const CollectionsPage = ({
 					</Conditional>
 					<Conditional
 						if={
-							showMembershipBanner ||
-							(carousalSections?.length < 4 &&
-								pinnedCardsId?.length === 1)
+							carousalSections?.length < 4 &&
+							pinnedCardsId?.length === 1
 						}
 					>
 						<BigSpaceBlock />
 					</Conditional>
-					{carousalSections.map((section, index) => {
+					{carousalSections.map(section => {
 						const { title, tourGroupIds, type } = section;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
-								<>
-									<Conditional
-										if={
-											index === 2 &&
-											carousalSections.length > 2 &&
-											showMembershipBanner
-										}
-									>
-										<MembershipBanner isOnCollectionPage />
-									</Conditional>
-									<SectionContainer
-										key={`${type}_${title.replace(
-											/ /g,
-											'_',
-										)}`}
-										id={`${type}_${title.replace(
-											/ /g,
-											'_',
-										)}`}
-										className={'carousel-sections'}
-									>
-										<FeedSectionHeader
-											title={title}
-											headingType={'h2'}
-											newDesignSystem
-										/>
-										<ProductCardList
-											productIds={tourGroupIds}
-											showCityName={false}
-											renderImagesInServer={false}
-										/>
-									</SectionContainer>
-								</>
+								<SectionContainer
+									key={`${type}_${title.replace(/ /g, '_')}`}
+									id={`${type}_${title.replace(/ /g, '_')}`}
+									className={'carousel-sections'}
+								>
+									<FeedSectionHeader
+										title={title}
+										headingType={'h2'}
+										newDesignSystem
+									/>
+									<ProductCardList
+										productIds={tourGroupIds}
+										showCityName={false}
+										renderImagesInServer={false}
+									/>
+								</SectionContainer>
 							);
 						}
 
@@ -493,17 +476,7 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
-				<Conditional
-					if={
-						showMembershipBanner &&
-						(!carousalSections || carousalSections.length <= 2)
-					}
-				>
-					<MembershipBanner
-						isOnCollectionPage
-						isNotInBetweenCarouselSections
-					/>
-				</Conditional>
+
 				<TopAttractionSection
 					cityName={displayName}
 					lang={lang}

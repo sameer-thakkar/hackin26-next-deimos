@@ -329,6 +329,14 @@ const CollectionsPage = ({
 					</ReadMoreBox>
 				</Conditional>
 			</HeadingSection>
+
+			<Conditional if={showMembershipBanner}>
+				<MembershipBanner
+					isOnCollectionPage
+					isNotInBetweenCarouselSections
+					isMobile
+				/>
+			</Conditional>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
 					<FeedSectionHeader
@@ -349,48 +357,32 @@ const CollectionsPage = ({
 				</PinnedSection>
 			</Conditional>
 			<CarouselSectionContainer>
-				<Conditional
-					if={!showMembershipBanner && carousalSections?.length >= 4}
-				>
+				<Conditional if={carousalSections?.length >= 4}>
 					<SectionsTabCarousel
 						isOnCollectionsPage
 						carousalSections={carousalSections}
 					/>
 				</Conditional>
-				{carousalSections.map((section, index) => {
+				{carousalSections.map(section => {
 					const { title, tourGroupIds, type } = section;
 					if (tourGroupIds && tourGroupIds.length > 0) {
 						return (
-							<>
-								<Conditional
-									if={
-										index === 2 &&
-										carousalSections?.length > 2 &&
-										showMembershipBanner
-									}
-								>
-									<MembershipBanner
-										isOnCollectionPage
-										isMobile
-									/>
-								</Conditional>
-								<div
-									key={`${type}_${title.replace(/ /g, '_')}`}
-									id={`${type}_${title.replace(/ /g, '_')}`}
-									className={'carousel-sections'}
-								>
-									<FeedSectionHeader
-										title={title}
-										headingType={'h2'}
-										newDesignSystem
-									/>
-									<ProductCardGridMobile
-										productIds={tourGroupIds}
-										showCityName={false}
-										renderImagesInServer={false}
-									/>
-								</div>
-							</>
+							<div
+								key={`${type}_${title.replace(/ /g, '_')}`}
+								id={`${type}_${title.replace(/ /g, '_')}`}
+								className={'carousel-sections'}
+							>
+								<FeedSectionHeader
+									title={title}
+									headingType={'h2'}
+									newDesignSystem
+								/>
+								<ProductCardGridMobile
+									productIds={tourGroupIds}
+									showCityName={false}
+									renderImagesInServer={false}
+								/>
+							</div>
 						);
 					}
 					return null;
@@ -466,18 +458,6 @@ const CollectionsPage = ({
 						/>
 					))}
 				</ExploreSectionContainer>
-			</Conditional>
-			<Conditional
-				if={
-					(!carousalSections || carousalSections.length <= 2) &&
-					showMembershipBanner
-				}
-			>
-				<MembershipBanner
-					isOnCollectionPage
-					isNotInBetweenCarouselSections
-					isMobile
-				/>
 			</Conditional>
 			<TopAttractionSection
 				cityName={displayName}

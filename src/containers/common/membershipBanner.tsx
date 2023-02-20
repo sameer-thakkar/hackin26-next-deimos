@@ -47,7 +47,6 @@ const Container = styled.div<{
 		margin: 2.4rem;
 		margin-bottom: ${({ $isOnCityPage, $isOnPostPurchasePage }) =>
 			($isOnCityPage || $isOnPostPurchasePage) && '4.8rem'};
-		margin-top: ${({ $isOnCollectionPage }) => $isOnCollectionPage && '0'};
 		margin-bottom: ${({
 			$isOnCollectionPage,
 			$isNotInBetweenCarouselSections,
