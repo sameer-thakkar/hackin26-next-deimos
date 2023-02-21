@@ -21,22 +21,19 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 /* Utilities */
 import {
-	trackEvent,
 	getExperiencePageEventCommonProperties,
+	trackEvent,
 } from 'Utils/analytics';
 import {
-	checkIfWanderfestDropProduct,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
-import Conditional from 'Components/common/conditional';
-import { WanderfestLinkWrapper } from 'Components/desktop/productPageRevamped/sideBarAlert';
 
 const BookNowButton = styled.div`
 	background: ${colors.PURPS};
-	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	border-radius: 0.8rem;
 	text-align: center;
 	color: ${colors.WHITE};
@@ -59,15 +56,6 @@ const BookNowButton = styled.div`
 	.btn-text {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
-`;
-
-const WanderfestDropSoldOutText = styled.div`
-	display: flex;
-	justify-content: center;
-	margin-bottom: 8px;
-	color: ${colors.BRAND_COLORS.HEADOUT_CANDY};
-
-	${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
 `;
 
 class ContentBookButtonElements extends React.Component {
@@ -160,17 +148,7 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
-		const { product, inventoryData } = this.props;
-		const { id } = product;
-		let isProductAvailable = this.isProductAvailable();
-		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
-		if (isWanderfestDropProduct) {
-			isProductAvailable =
-				this.isProductAvailable() &&
-				!!inventoryData?.sortedInventoryDates?.length;
-		}
-
-		return isProductAvailable ? (
+		return this.isProductAvailable() ? (
 			<div className='block' onClick={this.handleCTAClick}>
 				<a className='block'>
 					<BookNowButton isAvailable>
@@ -180,29 +158,11 @@ class ContentBookButtonElements extends React.Component {
 			</div>
 		) : (
 			<div className='block'>
-				<Conditional if={isWanderfestDropProduct}>
-					<WanderfestDropSoldOutText>
-						{
-							strings.WANDERFEST.EXPERIENCE_PAGE
-								.MOBILE_UNAVAILABLE_TEXT
-						}
-					</WanderfestDropSoldOutText>
-				</Conditional>
-
-				<WanderfestLinkWrapper
-					isWanderfestDropProduct={isWanderfestDropProduct}
-				>
-					<BookNowButton
-						isAvailable={isWanderfestDropProduct ? true : false}
-					>
-						<LSpan className='btn-text'>
-							{isWanderfestDropProduct
-								? strings.WANDERFEST.EXPERIENCE_PAGE
-										.MOBILE_MAIN_CTA_TEXT
-								: strings.CMN_UNAVAILABLE}
-						</LSpan>
-					</BookNowButton>
-				</WanderfestLinkWrapper>
+				<BookNowButton isAvailable={false}>
+					<LSpan className='btn-text'>
+						{strings.CMN_UNAVAILABLE}
+					</LSpan>
+				</BookNowButton>
 			</div>
 		);
 	}

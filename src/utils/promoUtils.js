@@ -1,4 +1,4 @@
-import { WANDERFEST } from 'Constants/constants';
+import { COUPON_TYPE } from 'Constants/constants';
 
 export const getIsApplied = booking => {
 	if (!booking) return null;
@@ -16,4 +16,4 @@ export const getAppliedPromoCode = booking => {
 };
 
 export const isCouponTypeBOGO = booking =>
-	booking?.promoObject?.couponType === WANDERFEST.COUPON_TYPE;
+	booking?.promoObject?.couponType === COUPON_TYPE.BNGN;

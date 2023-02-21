@@ -15,8 +15,6 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
-import { checkIfWanderfestDropProduct } from 'Utils/productUtils';
-import { WANDERFEST } from 'Constants/constants';
 
 export const fetchProductCards =
 	({ productIds, useSeatmapPrices = false, lang = 'en', req }) =>
@@ -54,13 +52,9 @@ export const fetchProduct =
 		const currencyParam = getApiCurrencyParameter(currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
-		const forceUpdateListingPriceForWanderfestDropProduct =
-			checkIfWanderfestDropProduct(id)
-				? '&force-update-listing-price=true'
-				: '';
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v6/tour-groups/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}${forceUpdateListingPriceForWanderfestDropProduct}`;
+		})}/api/v6/tour-groups/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 		dispatch(requestProduct({ id }));
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};

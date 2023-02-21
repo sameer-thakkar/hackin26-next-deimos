@@ -35,9 +35,7 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductRating from 'Components/desktop/productPageRevamped/productRating';
-import OfferBooster from 'Components/common/offerBooster';
 import BoosterPosition from 'Components/common/boosterPosition';
-import WanderfestProductBanner from 'Components/common/wanderfestProductBanner';
 
 /* Utilities */
 import {
@@ -58,7 +56,6 @@ import {
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
-	checkIfWanderfestDropProduct,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -336,17 +333,11 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getSideBarContent = () => {
-		const { product, host, cookies, user, inventoryData } = this.props;
+		const { product, host, cookies, user } = this.props;
 		const { id, listingPrice, city } = product;
 		const { code } = city;
-		let isInventoryAvailable = Boolean(listingPrice);
+		const isInventoryAvailable = Boolean(listingPrice);
 		const { isCalendarOpen } = this.state;
-		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
-		if (isWanderfestDropProduct) {
-			isInventoryAvailable =
-				Boolean(listingPrice) &&
-				!!inventoryData?.sortedInventoryDates?.length;
-		}
 
 		return (
 			<>
@@ -369,24 +360,9 @@ class ProductPageElements extends ProductPageBase {
 					<SideBarAlert
 						tourId={id}
 						imageSvgSymbol='emailBox'
-						alertHeader={
-							isWanderfestDropProduct
-								? strings.WANDERFEST.EXPERIENCE_PAGE
-										.INVENTORY_ALERT.ALERT_HEADER
-								: strings.INVENTORY_ALERT.ALERT_HEADER
-						}
-						alertContent={
-							isWanderfestDropProduct
-								? strings.WANDERFEST.EXPERIENCE_PAGE
-										.INVENTORY_ALERT.ALERT_CONTENT
-								: strings.INVENTORY_ALERT.ALERT_CONTENT
-						}
-						buttonText={
-							isWanderfestDropProduct
-								? strings.WANDERFEST.EXPERIENCE_PAGE
-										.INVENTORY_ALERT.BUTTON_TEXT
-								: strings.INVENTORY_ALERT.BUTTON_TEXT
-						}
+						alertHeader={strings.INVENTORY_ALERT.ALERT_HEADER}
+						alertContent={strings.INVENTORY_ALERT.ALERT_CONTENT}
+						buttonText={strings.INVENTORY_ALERT.BUTTON_TEXT}
 						inputPlaceholder={
 							strings.INVENTORY_ALERT.INPUT_PLACEHOLDER
 						}
@@ -395,7 +371,6 @@ class ProductPageElements extends ProductPageBase {
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}
 						user={user}
-						isWanderfestDropProduct={isWanderfestDropProduct}
 					/>
 				</RenderOneOf>
 				<HeadoutPitch />
@@ -501,8 +476,6 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
-			wanderfestOfferData,
-			listingPrice,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -529,17 +502,6 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 		});
 		const suffixProductName = getSuffixNameFromTag(allTags);
-		const {
-			productBoosterType: boosterOfferType,
-			productBannerType: bannerOfferType,
-		} = wanderfestOfferData || {};
-
-		const isInventoryAvailable = Boolean(listingPrice);
-		const isWanderfestDropProduct = checkIfWanderfestDropProduct(id);
-		const prefixProductName =
-			isWanderfestDropProduct && !isInventoryAvailable
-				? strings.WANDERFEST.EXPERIENCE_PAGE.SOLD_OUT_PRODUCT_PREFIX
-				: '';
 
 		return (
 			<div>
@@ -558,7 +520,7 @@ class ProductPageElements extends ProductPageBase {
 						<ProductWrapper>
 							<ProductTitleRatingsWrapper>
 								<ProductNameWrapper>
-									<ProductName data-qa-marker='product-name'>{`${prefixProductName}${name}${suffixProductName}`}</ProductName>
+									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
 								</ProductNameWrapper>
 								<Conditional if={ratingsCount > 0}>
 									<ProductRating
@@ -573,18 +535,9 @@ class ProductPageElements extends ProductPageBase {
 							</ProductTitleRatingsWrapper>
 							<Conditional if={imageUploads.length}>
 								<ProductImageWrapper>
-									<RenderOneOf
-										positionalConditions={[
-											!!boosterOfferType,
-											isDigitalExperienceProduct,
-										]}
+									<Conditional
+										if={isDigitalExperienceProduct}
 									>
-										<BoosterPosition isOnBanner>
-											<OfferBooster
-												offerType={boosterOfferType}
-												enlarge
-											/>
-										</BoosterPosition>
 										<BoosterPosition isOnBanner>
 											<FreeCancellationRibbon
 												isProductPage
@@ -593,7 +546,7 @@ class ProductPageElements extends ProductPageBase {
 												}
 											/>
 										</BoosterPosition>
-									</RenderOneOf>
+									</Conditional>
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
 							</Conditional>
@@ -602,11 +555,6 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
-							<Conditional if={bannerOfferType}>
-								<WanderfestProductBanner
-									offerType={bannerOfferType}
-								/>
-							</Conditional>
 							<Conditional if={shortSummary}>
 								<div className='short-summary'>
 									<HtmlSection

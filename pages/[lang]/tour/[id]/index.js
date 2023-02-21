@@ -11,7 +11,6 @@ import ProductPageBase, {
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getOfferBoosterLabel,
 	getProductMetaDescription,
 	getProductMetaTags,
 	getProductPageTitle,
@@ -89,12 +88,7 @@ class ProductPageElements extends ProductPageBase {
 		const { product, lang, error } = this.props;
 		if (error) return;
 		super.componentDidMount();
-		const { id, name, urlSlugs, city, imageUploads, wanderfestOfferData } =
-			product;
-		const {
-			productBoosterType: boosterOfferType,
-			productBannerType: bannerOfferType,
-		} = wanderfestOfferData || {};
+		const { id, name, urlSlugs, city, imageUploads } = product;
 		if (PlatformUtils.isDesktop()) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -112,12 +106,6 @@ class ProductPageElements extends ProductPageBase {
 			pageType: PAGE_TYPE.EXPERIENCE,
 			...getExperiencePageEventCommonProperties(product),
 			...(isOpenDated && { 'Flow Type': flowType }),
-			...(boosterOfferType && {
-				Descriptor: getOfferBoosterLabel(boosterOfferType),
-			}),
-			...(bannerOfferType && {
-				'Banner Type': bannerOfferType,
-			}),
 		});
 		const recentlyViewedProductObj = {
 			id,

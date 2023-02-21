@@ -1,13 +1,10 @@
 // @ts-nocheck
-/* Node Dependencies */
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-
-/* Utilities */
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorList,
@@ -17,36 +14,23 @@ import {
 import { getCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
-
-/* Components/Containers */
 import Image from 'Components/common/image';
 import PriceBlock from 'Components/common/priceBlock';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import L1Booster from 'Components/common/l1Booster';
-import RenderOneOf from 'Components/common/renderOneOf';
-import BoosterPosition from 'Components/common/boosterPosition';
-import OfferBooster from 'Components/common/offerBooster';
-
-/* Constants */
 import { strings } from 'Constants/strings';
-import { PRODUCT_CARD_TYPE, HSID_DEFAULT_VALUE } from 'Constants/constants';
+import { HSID_DEFAULT_VALUE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
-
-/* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
-
-/* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-
-/* Styled Component */
 import {
+	PriceContainer,
+	ProductRatingContainer,
 	Ratings,
 	Reviews,
-	ProductRatingContainer,
-	PriceContainer,
 } from 'Components/common/productCardComponent';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -193,7 +177,6 @@ const PinnedCardComponent = (props: Props) => {
 		listingAvailability,
 		cancellationPolicy,
 		eagerLoadImage = false,
-		wanderfestOfferData,
 	} = productCardInfo;
 
 	const ctaRef = useRef();
@@ -270,19 +253,9 @@ const PinnedCardComponent = (props: Props) => {
 			<meta itemProp='url' content={productUrl} />
 			<meta itemProp='name' content={name} />
 			<meta itemProp='image' content={prefixedImageUrl} />
-			<RenderOneOf
-				positionalConditions={[
-					!!wanderfestOfferData?.productBoosterType,
-					hasFreeCancellation,
-				]}
-			>
-				<BoosterPosition>
-					<OfferBooster
-						offerType={wanderfestOfferData?.productBoosterType}
-					/>
-				</BoosterPosition>
+			<Conditional if={hasFreeCancellation}>
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
-			</RenderOneOf>
+			</Conditional>
 			<ProductImage isPinnedCardWithCTA={isPinnedCardWithCTA}>
 				<Image
 					className='product-image'

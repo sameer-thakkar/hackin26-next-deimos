@@ -19,6 +19,7 @@ import {
 } from 'Actions/discountedFutures';
 import {
 	getBooking,
+	getCalendarInventories,
 	getCitiesMap,
 	getCurrentCurrency,
 	getDomainConfig,
@@ -27,12 +28,10 @@ import {
 	getPricing,
 	getProduct,
 	getUserGeoLocation,
-	getCalendarInventories,
 } from 'Utils/stateUtils';
 
 import { loadPaymentGateway } from 'Utils/paymentUtils';
 import {
-	getOfferBoosterLabel,
 	getProductPageTitle,
 	getTourCityCode,
 	getTourCountryCode,
@@ -69,6 +68,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import embedScript from 'Components/common/embedScript';
+
 class BookingFlowData extends React.Component {
 	state = {
 		isDataLoaded: typeof window === 'undefined',
@@ -203,7 +203,6 @@ class BookingFlowData extends React.Component {
 		const variant = variants.filter(
 			variant => String(variant.id) === String(variantId),
 		)?.[0];
-		const { wanderfestOfferType } = variant || {};
 		const isBroadway = isReservationFlow(product);
 		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
@@ -283,9 +282,6 @@ class BookingFlowData extends React.Component {
 					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
 				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-				...(wanderfestOfferType && {
-					Descriptor: getOfferBoosterLabel(wanderfestOfferType),
-				}),
 			});
 		}
 		if (

@@ -111,7 +111,7 @@ const SubCategoryCardContainer = styled.a`
 `;
 
 const SectionsTabCarousel = ({
-	carousalSections,
+	carouselSections,
 	marginBetweenSections = 48,
 	isOnCollectionsPage = false,
 }) => {
@@ -120,7 +120,7 @@ const SectionsTabCarousel = ({
 	useEffect(() => {
 		let sectionCarouselHeights = [];
 		let tabCarouselWidths = [];
-		carousalSections.map((sectionInfo, index) => {
+		carouselSections.map((sectionInfo, index) => {
 			const { type, title } = sectionInfo;
 			const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 			const tabId = `${type}_${title.replace(/ /g, '_')}_tabs`;
@@ -161,7 +161,7 @@ const SectionsTabCarousel = ({
 		} else {
 			tabsNode?.classList.remove('shadowed-box');
 		}
-		const { type, title } = carousalSections[0];
+		const { type, title } = carouselSections[0];
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;
 		const selectionElement = document.getElementById(constructedId);
 		const elementDimensionInfo = selectionElement?.getBoundingClientRect();
@@ -206,7 +206,7 @@ const SectionsTabCarousel = ({
 		});
 	};
 
-	const sectionTabCards = carousalSections.map((sectionTab, index) => {
+	const sectionTabCards = carouselSections.map((sectionTab, index) => {
 		const { title, type, entityId, isCategory } = sectionTab;
 		const id = `${type}_${title.replace(/ /g, '_')}_tabs`;
 		const constructedId = `${type}_${title.replace(/ /g, '_')}`;

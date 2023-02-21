@@ -1930,51 +1930,5 @@ export const EN = {
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
 		},
 	},
-	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1 Free',
-		B1G1_FREE: {
-			HEADING: 'Buy 1 Get 1 free!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		B1G1_FREE_EXTENDED: {
-			HEADING: 'Buy 1 Get 1 free with extended validity!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
-		},
-		FLAT_DISCOUNT: {
-			HEADING: 'Flat discount!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		FLAT_DISCOUNT_EXTENDED: {
-			HEADING: 'Flat discount with extended validity!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. ' +
-				'Lock this great deal now and go anytime with extended validity.',
-		},
-		FLASH_SALE: 'Flash Sale',
-		EXPLORE_MORE_OFFERS: 'Explore more offers',
-		UAE_EXP_ON_SALE: 'The UAE’s best experiences on SALE',
-		UNBELIEVABLE_DISCOUNTS:
-			"Unbelievable discounts and unmissable offers on the UAE's best attractions, activities and experiences.",
-		SEE_THE_DEALS: 'See the deals',
-
-		EXPERIENCE_PAGE: {
-			SOLD_OUT_PRODUCT_PREFIX: '[SOLD OUT] ',
-			INVENTORY_ALERT: {
-				ALERT_HEADER: 'This drop is now sold out',
-				ALERT_CONTENT:
-					'Sorry! Given the limited tickets and the high demand, you just missed this.',
-				BUTTON_TEXT: 'Back to Wanderfest',
-			},
-
-			MOBILE_UNAVAILABLE_TEXT: 'THIS DROP IS NOW SOLD OUT',
-			MOBILE_MAIN_CTA_TEXT: 'Back to Wanderfest',
-		},
-	},
+	B1G1: 'Buy 1 Get 1 Free',
 };

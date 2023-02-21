@@ -559,7 +559,7 @@ export const getRedirectedExperienceId = collectionInfo => {
 	const pinnedCardsIds =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
 			?.tourGroupIds;
-	collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL]?.forEach(
+	collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL]?.forEach(
 		items => {
 			carouselIds = carouselIds.concat(items?.tourGroupIds);
 		},

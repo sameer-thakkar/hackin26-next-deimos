@@ -56,7 +56,6 @@ import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
 import BannerCarousel from 'Components/mobile/productPageRevamped/bannerCarousel';
 import ProductOverview from 'Components/mobile/productPageRevamped/productOverview';
@@ -74,8 +73,6 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import BoosterPosition from 'Components/common/boosterPosition';
-import OfferBooster from 'Components/common/offerBooster';
-import WanderfestProductBanner from 'Components/common/wanderfestProductBanner';
 import { Chevron } from 'Assets/commonSvgs';
 
 const ProductPageWrapper = styled.div`
@@ -711,7 +708,6 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
-			wanderfestOfferData,
 		} = product;
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
@@ -731,31 +727,19 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
-		const {
-			productBoosterType: boosterOfferType,
-			productBannerType: bannerOfferType,
-		} = wanderfestOfferData || {};
 
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
 				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
-						<RenderOneOf
-							positionalConditions={[
-								!!boosterOfferType,
-								isDigitalExperienceProduct,
-							]}
-						>
-							<BoosterPosition isOnBanner>
-								<OfferBooster offerType={boosterOfferType} />
-							</BoosterPosition>
+						<Conditional if={isDigitalExperienceProduct}>
 							<BoosterPosition>
 								<FreeCancellationRibbon
 									hasFreeCancellation={hasFreeCancellation}
 								/>
 							</BoosterPosition>
-						</RenderOneOf>
+						</Conditional>
 
 						<BannerCarousel
 							onSwipe={this.trackExperienceImageScrolled}
@@ -773,12 +757,6 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
-					<Conditional if={bannerOfferType}>
-						<WanderfestProductBanner
-							offerType={bannerOfferType}
-							isMobile
-						/>
-					</Conditional>
 					<Conditional if={shortSummary}>
 						<HtmlSection
 							id='short-summary-section'
@@ -939,7 +917,7 @@ class ProductPageElements extends ProductPageBase {
 							onMissingInfoClick={this.trackMissingInformation}
 						/>
 					</Conditional>
-					
+
 					<Conditional if={similarProductIds?.length > 0}>
 						<FeedSectionContainer
 							isInWebviewMode={this.isInWebviewMode()}

@@ -1959,39 +1959,6 @@ export const DE = {
 	HAPPY_HEADOUTING: 'Viel Freude bei Ihrem Headout Erlebnis💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Wir hoffen, Ihnen gefällt Ihr Erlebnis mit uns. Wir freuen uns,  Sie bald wiederzusehen!',
-	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1 Free',
-		B1G1_FREE: {
-			HEADING: 'Buy 1 Get 1 free!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		B1G1_FREE_EXTENDED: {
-			HEADING: 'Buy 1 Get 1 free with extended validity!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
-		},
-		FLAT_DISCOUNT: {
-			HEADING: 'Flat discount!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		FLAT_DISCOUNT_EXTENDED: {
-			HEADING: 'Flat discount with extended validity!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. ' +
-				'Lock this great deal now and go anytime with extended validity.',
-		},
-		FLASH_SALE: 'Flash Sale',
-		EXPLORE_MORE_OFFERS: 'Explore more offers',
-		UAE_EXP_ON_SALE: 'Die besten Erlebnisse der VAE im SALE',
-		UNBELIEVABLE_DISCOUNTS: `Unfassbare Rabatte und Angebote für Top-Attraktionen, Aktivitäten und Erlebnisse in den VAE`,
-		SEE_THE_DEALS: 'Deals sichern',
-	},
 	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'We love flexibility',
 		DESCRIPTION: {
@@ -2000,4 +1967,5 @@ export const DE = {
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
 		},
 	},
+	B1G1: 'Buy 1 Get 1 Free',
 };

@@ -2,16 +2,11 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import ReactMarkdown from 'react-markdown';
 import { getFontDetailsByLabel } from '@headout/aer';
-
-/* Components, Assets */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { Info } from 'Assets/commonSvgs';
-
-/* Labels, Colors */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
-import fonts from 'Static/typography/fonts';
 
 const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
@@ -47,7 +42,6 @@ const StyledBanner = styled.div<{
 			li {
 				margin-left: 0.4rem;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-				font-size: 16px !important; // ⚠ added for wanderfest temporarily, remove later
 			}
 		}
 
@@ -89,7 +83,6 @@ const StyledBanner = styled.div<{
 				li {
 					margin-left: 0.3rem;
 					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-					font-size: 14px !important; // ⚠ added for wanderfest temporarily, remove later
 				}
 			}
 

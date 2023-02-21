@@ -16,7 +16,6 @@ import {
 	TOUR_TYPE,
 	VALIDITY_TYPES,
 	GP_MOTORS_TGIDS,
-	WANDERFEST,
 } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
 import { formatPrice, getFirstOccurringDate } from './gen';
@@ -1007,43 +1006,6 @@ export const isMultiVariantComboProduct = product =>
 
 export const getProductIdFromLocation = location => location?.query?.id;
 
-export const getOfferBoosterLabel = offerType => {
-	switch (offerType) {
-		case WANDERFEST.BOOSTER_TYPE.B1G1:
-			return strings.WANDERFEST.B1G1;
-		case WANDERFEST.BOOSTER_TYPE.FLASH_SALE:
-			return strings.WANDERFEST.FLASH_SALE;
-		default:
-			return null;
-	}
-};
-
-export const getOfferBoosterIcon = offerType => {
-	switch (offerType) {
-		case WANDERFEST.BOOSTER_TYPE.B1G1:
-			return WANDERFEST.LOTTIE.TAG_BOOSTER;
-		case WANDERFEST.BOOSTER_TYPE.FLASH_SALE:
-			return WANDERFEST.LOTTIE.DISCOUNT_BOOSTER;
-		default:
-			return null;
-	}
-};
-
-export const getOfferBannerInfo = offerType => {
-	switch (offerType) {
-		case WANDERFEST.BANNER_TYPE.TYPE_1:
-			return strings.WANDERFEST.B1G1_FREE;
-		case WANDERFEST.BANNER_TYPE.TYPE_2:
-			return strings.WANDERFEST.B1G1_FREE_EXTENDED;
-		case WANDERFEST.BANNER_TYPE.TYPE_3:
-			return strings.WANDERFEST.FLAT_DISCOUNT;
-		case WANDERFEST.BANNER_TYPE.TYPE_4:
-			return strings.WANDERFEST.FLAT_DISCOUNT_EXTENDED;
-		default:
-			return null;
-	}
-};
-
 export const getSuffixNameFromTag = (allTags = []) => {
 	const suffixProductTagObj = allTags.filter(tag =>
 		tag.includes(SUFFIX_PRODUCT_NAME),
@@ -1409,11 +1371,4 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 	}
 };
 
-export const getIsGpMotors = tgid => {
-	if (GP_MOTORS_TGIDS.includes(Number(tgid))) return true;
-
-	return false;
-};
-
-export const checkIfWanderfestDropProduct = tgid =>
-	WANDERFEST.DROP_TGIDS.includes(String(tgid));
+export const getIsGpMotors = tgid => GP_MOTORS_TGIDS.includes(Number(tgid));

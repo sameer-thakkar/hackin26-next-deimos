@@ -1,6 +1,5 @@
 /* Node Dependencies */
 import React, { useEffect } from 'react';
-import Router from 'next/router';
 import dynamic from 'next/dynamic';
 
 /* Utilities */
@@ -10,8 +9,8 @@ import {
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
-	getStringifiedQueryFromObject,
 	getLowerCaseLangCodes,
+	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
@@ -31,10 +30,10 @@ import {
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
+	getBannerImage,
 	getCollectionRatingsScriptMeta,
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
-	getBannerImage,
 } from 'Utils/metaTagUtils';
 
 /* Redux Store */
@@ -54,7 +53,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
-	WANDERFEST,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -101,12 +99,6 @@ const CollectionsPage = props => {
 	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
-		if (id === String(WANDERFEST.COLLECTION_ID)) {
-			Router.replace(WANDERFEST.LANDING_PAGE_URL);
-		}
-	}, [id]);
-
-	useEffect(() => {
 		if (id && collectionInfo) {
 			const {
 				id,
@@ -147,8 +139,8 @@ const CollectionsPage = props => {
 					COLLECTION_PAGE_SECTIONS.COLLECTION
 				];
 			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
-			const carousalSections =
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+			const carouselSections =
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 			const pinnedCardsInfo =
 				collectionSectionProductMap[
 					COLLECTION_PAGE_SECTIONS.PINNED_CARDS
@@ -167,7 +159,7 @@ const CollectionsPage = props => {
 							picksInfoIds?.length >= 1 &&
 							picksInfoIds?.length <= 3 &&
 							!sectionTourGroupIds.length &&
-							!carousalSections.length
+							!carouselSections.length
 					  ),
 			});
 
@@ -208,10 +200,6 @@ CollectionsPage.getInitialProps = async ({
 		strings.setContent({
 			default: localizedStrings,
 		});
-	}
-
-	if (id === String(WANDERFEST.COLLECTION_ID)) {
-		return redirectTo(res, WANDERFEST.LANDING_PAGE_URL, 301);
 	}
 
 	if (redirectInfo) {

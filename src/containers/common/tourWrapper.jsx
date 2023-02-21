@@ -256,8 +256,6 @@ const TourWrapper = ({
 				const inv = inventoryByDate[tourId];
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
-				const variant = variants?.find(({ id }) => id === variantId);
-				const { wanderfestOfferType } = variant;
 				const priceOf = inventory => {
 					if (!inventory?.priceProfile)
 						return Number.MAX_SAFE_INTEGER;
@@ -283,7 +281,6 @@ const TourWrapper = ({
 					inventory: minPriceInv,
 					scheduleInventory: firstSlot,
 					hasOtherPrices,
-					offer: wanderfestOfferType,
 				});
 			});
 
@@ -370,7 +367,6 @@ const TourWrapper = ({
 				inventory,
 				hasOtherPrices,
 				scheduleInventory,
-				offer,
 			}) => (
 				<TourItem
 					id={id}
@@ -390,7 +386,6 @@ const TourWrapper = ({
 					currency={currency}
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
-					variantOffer={offer}
 					isOpenDated={isOpenDated}
 				/>
 			),

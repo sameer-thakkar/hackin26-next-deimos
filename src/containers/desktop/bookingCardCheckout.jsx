@@ -1161,7 +1161,7 @@ class BookingCardCheckout extends React.Component {
 			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
 			: strings.CMN_HEADOUT_DISCOUNT;
 		const promoCodeLabel = isCouponTypeBOGO(booking)
-			? strings.WANDERFEST.B1G1
+			? strings.B1G1
 			: strings.CMN_PROMO_CODE;
 		const hasFeeDiscountSection =
 			inventoryDiscount > 0 || walletCreditsUsed > 0 || promoCodeDiscount;

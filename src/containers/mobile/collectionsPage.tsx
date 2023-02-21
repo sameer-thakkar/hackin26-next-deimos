@@ -260,8 +260,8 @@ const CollectionsPage = ({
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
-	const carousalSections =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+	const carouselSections =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const comparisonTableInfo =
@@ -357,13 +357,13 @@ const CollectionsPage = ({
 				</PinnedSection>
 			</Conditional>
 			<CarouselSectionContainer>
-				<Conditional if={carousalSections?.length >= 4}>
+				<Conditional if={carouselSections?.length >= 4}>
 					<SectionsTabCarousel
 						isOnCollectionsPage
-						carousalSections={carousalSections}
+						carouselSections={carouselSections}
 					/>
 				</Conditional>
-				{carousalSections.map(section => {
+				{carouselSections.map(section => {
 					const { title, tourGroupIds, type } = section;
 					if (tourGroupIds && tourGroupIds.length > 0) {
 						return (
@@ -429,12 +429,12 @@ const CollectionsPage = ({
 					picksInfoIds?.length >= 1 &&
 					picksInfoIds?.length <= 3 &&
 					!productIds.length &&
-					!carousalSections.length
+					!carouselSections.length
 				}
 			>
 				<Conditional
 					if={
-						(carousalSections.length >= 1 &&
+						(carouselSections.length >= 1 &&
 							productIds.length >= 1) ||
 						isLoading
 					}

@@ -1464,7 +1464,7 @@ export const COLLECTION_PAGE_SECTIONS = {
 	CATEGORY: 'CATEGORY',
 	SUB_CATEGORY: 'SUB_CATEGORY',
 	PINNED_CARDS: 'PINNED_CARDS',
-	CAROUSAL: 'CAROUSEL',
+	CAROUSEL: 'CAROUSEL',
 };
 
 export const GLOBAL_CITY_CODE = 'GLOBAL';
@@ -1834,36 +1834,14 @@ export const PARTNERS_IMAGE_PATHS = [
 	'partner-32.png',
 ];
 
+export const COUPON_TYPE = {
+	BNGN: 'BNGN',
+};
+
 export const GP_MOTORS_TGIDS = [
 	20014, 20157, 20015, 20018, 19708, 20158, 20016, 20017, 12041, 12040, 20159,
 	19873, 20021, 20026, 20160, 20161, 17637, 17292, 20949, 19877, 6735,
 ];
-
-export const WANDERFEST = {
-	COLLECTION_ID: 4000,
-	COUPON_TYPE: 'BNGN',
-	LANDING_PAGE_URL: 'https://www.headout.com/wanderfest-uae/',
-	BOOSTER_TYPE: {
-		B1G1: 'B1G1',
-		FLASH_SALE: 'FLASH_SALE',
-	},
-	BANNER_TYPE: {
-		TYPE_1: 'TYPE_1',
-		TYPE_2: 'TYPE_2',
-		TYPE_3: 'TYPE_3',
-		TYPE_4: 'TYPE_4',
-	},
-	LOTTIE: {
-		LOGO: {
-			DESKTOP: 'https://cdn-s3.headout.com/assets/lottie/WFLogoDweb.json',
-			MOBILE: 'https://cdn-s3.headout.com/assets/lottie/WFLogoMweb.json',
-		},
-		TAG_BOOSTER: 'https://cdn-s3.headout.com/assets/lottie/tagBooster.json',
-		DISCOUNT_BOOSTER:
-			'https://cdn-s3.headout.com/assets/lottie/discountBooster.json',
-	},
-	DROP_TGIDS: ['21065', '21067', '21030', '21068', '21026', '21025', '16768'],
-};
 
 export const MEMBERSHIP = {
 	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],

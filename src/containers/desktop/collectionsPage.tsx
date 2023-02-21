@@ -263,8 +263,8 @@ const CollectionsPage = ({
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
 	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
-	const carousalSections =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+	const carouselSections =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
@@ -382,21 +382,21 @@ const CollectionsPage = ({
 						pinnedCardsId.length === 0 ? 'section-top-spacer' : ''
 					}
 				>
-					<Conditional if={carousalSections?.length >= 4}>
+					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel
 							isOnCollectionsPage
-							sectionTabInfos={carousalSections}
+							sectionTabInfos={carouselSections}
 						/>
 					</Conditional>
 					<Conditional
 						if={
-							carousalSections?.length < 4 &&
+							carouselSections?.length < 4 &&
 							pinnedCardsId?.length === 1
 						}
 					>
 						<BigSpaceBlock />
 					</Conditional>
-					{carousalSections.map(section => {
+					{carouselSections.map(section => {
 						const { title, tourGroupIds, type } = section;
 						if (tourGroupIds && tourGroupIds.length > 0) {
 							return (
@@ -457,7 +457,7 @@ const CollectionsPage = ({
 				>
 					<Conditional
 						if={
-							(carousalSections.length >= 1 &&
+							(carouselSections.length >= 1 &&
 								productIds.length >= 1) ||
 							isLoading
 						}
@@ -476,7 +476,6 @@ const CollectionsPage = ({
 						/>
 					</SectionContainer>
 				</Conditional>
-
 				<TopAttractionSection
 					cityName={displayName}
 					lang={lang}

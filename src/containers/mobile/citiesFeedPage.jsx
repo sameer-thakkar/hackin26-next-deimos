@@ -300,7 +300,7 @@ const CitiesPageElements = ({
 			<div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
-						carousalSections={sectionTabInfos}
+						carouselSections={sectionTabInfos}
 						marginBetweenSections={24}
 					/>
 				</Conditional>

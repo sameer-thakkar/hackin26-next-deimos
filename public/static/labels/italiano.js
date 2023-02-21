@@ -1856,40 +1856,6 @@ export const IT = {
 	HAPPY_HEADOUTING: 'Goditi la tua esperienza Headout💜',
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		"Ci auguriamo che l'attività sia di tuo gradimento e di rivederti presto in una delle nostre esperienze!",
-	WANDERFEST: {
-		B1G1: 'Buy 1 Get 1 Free',
-		B1G1_FREE: {
-			HEADING: 'Buy 1 Get 1 free!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		B1G1_FREE_EXTENDED: {
-			HEADING: 'Buy 1 Get 1 free with extended validity!',
-			SUB_TEXT:
-				'Grab this limited-time exclusive Buy 1 Get 1 ticket free offer as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. Lock this deal now and go anytime with extended validity.',
-		},
-		FLAT_DISCOUNT: {
-			HEADING: 'Flat discount!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout.',
-		},
-		FLAT_DISCOUNT_EXTENDED: {
-			HEADING: 'Flat discount with extended validity!',
-			SUB_TEXT:
-				'Grab this limited time exclusive discount as part of Wanderfest. ' +
-				'The offer will be auto-applied on checkout. ' +
-				'Lock this great deal now and go anytime with extended validity.',
-		},
-		FLASH_SALE: 'Flash Sale',
-		EXPLORE_MORE_OFFERS: 'Explore more offers',
-		UAE_EXP_ON_SALE:
-			'Le migliori offerte negli Emirati Arabi Uniti in OFFERTA',
-		UNBELIEVABLE_DISCOUNTS: `Sconti incredibili e offerte da non perdere sulle migliori attrazioni, attività ed esperienze negli Emirati Arabi Uniti.`,
-		SEE_THE_DEALS: 'Approfitta delle offerte',
-	},
 	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'We love flexibility',
 		DESCRIPTION: {
@@ -1898,4 +1864,5 @@ export const IT = {
 			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
 		},
 	},
+	B1G1: 'Buy 1 Get 1 Free',
 };

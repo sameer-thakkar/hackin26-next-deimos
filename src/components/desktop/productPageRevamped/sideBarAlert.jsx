@@ -11,8 +11,6 @@ import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from 'Components/common/conditional';
-import { WANDERFEST } from 'Constants/constants';
-import Link from 'next/link';
 
 const Wrapper = styled.div`
 	border-radius: 0.8rem;
@@ -153,20 +151,6 @@ const SuccessContainer = styled.div`
 	}
 `;
 
-export const WanderfestLinkWrapper = ({
-	children,
-	isWanderfestDropProduct,
-}) => {
-	if (isWanderfestDropProduct) {
-		return (
-			<Link href={WANDERFEST.LANDING_PAGE_URL}>
-				<a>{children}</a>
-			</Link>
-		);
-	}
-	return children;
-};
-
 const CryEmojiContainer = styled.div`
 	width: 5.2rem;
 	height: 5.2rem;
@@ -184,12 +168,10 @@ const SideBarAlert = ({
 	alertHeader,
 	alertContent,
 	buttonText,
-	buttonColor,
 	sendAlertData,
 	alertType,
 	currentCityCode,
 	user,
-	isWanderfestDropProduct,
 }) => {
 	const [email, setEmail] = React.useState('');
 	const [hasShake, setHasShake] = React.useState(false);
@@ -238,11 +220,7 @@ const SideBarAlert = ({
 			<AlertContainer hide={transitioning}>
 				<AlertTextContainer>
 					<LeftContainer>
-						{isWanderfestDropProduct ? (
-							<CryEmojiContainer>😭</CryEmojiContainer>
-						) : (
-							<EmailBoxSvg className='email-svg' />
-						)}
+						<EmailBoxSvg className='email-svg' />
 					</LeftContainer>
 					<RightContainer>
 						<InfoHeader>
@@ -253,7 +231,7 @@ const SideBarAlert = ({
 						</InfoContent>
 					</RightContainer>
 				</AlertTextContainer>
-				<Conditional if={!user && !isWanderfestDropProduct}>
+				<Conditional if={!user}>
 					<EmailContainer shake={hasShake}>
 						<input
 							type='text'
@@ -262,15 +240,11 @@ const SideBarAlert = ({
 						/>
 					</EmailContainer>
 				</Conditional>
-				<WanderfestLinkWrapper
-					isWanderfestDropProduct={isWanderfestDropProduct}
-				>
-					<AlertButton onClick={handleClick}>
-						<span className='alert-button-text'>
-							{buttonText.toLowerCase()}
-						</span>
-					</AlertButton>
-				</WanderfestLinkWrapper>
+				<AlertButton onClick={handleClick}>
+					<span className='alert-button-text'>
+						{buttonText.toLowerCase()}
+					</span>
+				</AlertButton>
 			</AlertContainer>
 			<SuccessContainer className={`${transitioning ? 'show' : 'hide'} `}>
 				<div className='success-svg'>
@@ -293,7 +267,6 @@ SideBarAlert.propTypes = {
 	sendAlertData: PropTypes.func,
 	alertType: PropTypes.string,
 	currentCityCode: PropTypes.string,
-	isWanderfestDropProduct: PropTypes.bool,
 };
 
 export default SideBarAlert;

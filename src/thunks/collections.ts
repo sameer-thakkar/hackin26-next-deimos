@@ -92,7 +92,7 @@ export const fetchCollectionsInfoById =
 						dispatch(receiveProducts({ productCards: items }));
 					}
 					const tourGroupIds = items.map(({ id }) => id);
-					if (type === COLLECTION_PAGE_SECTIONS.CAROUSAL) {
+					if (type === COLLECTION_PAGE_SECTIONS.CAROUSEL) {
 						carouselSection.push({
 							name,
 							type,
@@ -108,7 +108,7 @@ export const fetchCollectionsInfoById =
 						};
 					}
 				});
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL] =
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL] =
 					carouselSection;
 				json.collection.collectionSectionProductMap =
 					collectionSectionProductMap;

@@ -12,10 +12,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorByType,
-	getOfferBoosterLabel,
 	getProductCardClickUrl,
 	getProductCashback,
-	getVariantOffer,
 	productCardBoosterOrder,
 } from 'Utils/productUtils';
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
@@ -48,9 +46,6 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import RenderOneOf from 'Components/common/renderOneOf';
-import OfferBooster from 'Components/common/offerBooster';
-import BoosterPosition from 'Components/common/boosterPosition';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -300,7 +295,7 @@ class ProductCardComponentElements extends React.Component {
 
 	sendAnalyticsEvent = () => {
 		const {
-			productCard: { id, wanderfestOfferData },
+			productCard: { id },
 			cardIndex,
 			isComparisonTable,
 			isPinnedCard,
@@ -314,11 +309,6 @@ class ProductCardComponentElements extends React.Component {
 				: isPinnedCard
 				? PRODUCT_CARD_TYPE.PINNED
 				: PRODUCT_CARD_TYPE.STANDARD,
-			...(wanderfestOfferData?.productBoosterType && {
-				Descriptor: getOfferBoosterLabel(
-					wanderfestOfferData?.productBoosterType,
-				),
-			}),
 		});
 	};
 
@@ -357,7 +347,6 @@ class ProductCardComponentElements extends React.Component {
 			listingAvailability,
 			primarySubCategory,
 			primaryCategory,
-			wanderfestOfferData,
 		} = productCard;
 		let l2Booster;
 		const cityName = city?.['displayName'] || '';
@@ -462,21 +451,9 @@ class ProductCardComponentElements extends React.Component {
 					fullWidthCards={fullWidthCards}
 					isComparisonTable={isComparisonTable}
 				>
-					<RenderOneOf
-						positionalConditions={[
-							!!wanderfestOfferData?.productBoosterType,
-							l1Booster,
-						]}
-					>
-						<BoosterPosition>
-							<OfferBooster
-								offerType={
-									wanderfestOfferData?.productBoosterType
-								}
-							/>
-						</BoosterPosition>
+					<Conditional if={l1Booster}>
 						<L1Booster boosterText={l1Booster} />
-					</RenderOneOf>
+					</Conditional>
 					<ProductImage
 						isTopPicks={isTopPicks}
 						isComparisonTable={isComparisonTable}
