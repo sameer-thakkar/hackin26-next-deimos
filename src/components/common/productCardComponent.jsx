@@ -227,8 +227,7 @@ export const Reviews = styled.span`
 `;
 
 export const PriceContainer = styled.div`
-	margin-top: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '3.2rem' : '0.8rem'};
+	margin-top: 3.2rem;
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;

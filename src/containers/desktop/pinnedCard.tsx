@@ -1,5 +1,6 @@
 // @ts-nocheck
-import { useEffect, useRef, useState } from 'react';
+/* Node Dependencies */
+import { useRef } from 'react';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -11,7 +12,7 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 } from 'Utils/productUtils';
-import { getCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import Image from 'Components/common/image';
@@ -21,7 +22,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import L1Booster from 'Components/common/l1Booster';
 import { strings } from 'Constants/strings';
-import { HSID_DEFAULT_VALUE, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
 import { StarSvg } from 'Assets/svg/feedPage';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -32,14 +33,11 @@ import {
 	Ratings,
 	Reviews,
 } from 'Components/common/productCardComponent';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 const PinnedCardWrapper = styled.div`
 	display: grid;
 	background-color: ${colors.GREY['F8']};
-	height: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '25.6em' : '24em'};
+	height: 25.6em;
 	border-radius: 1.6rem;
 	width: 100%;
 	position: relative;
@@ -54,10 +52,8 @@ const PinnedCardWrapper = styled.div`
 
 const ProductImage = styled.div`
 	grid-template-areas: 'image';
-	height: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '25.6em' : '24em'};
+	height: 25.6em;
 	width: 38.4em;
-
 	img {
 		border-top-left-radius: 1.6rem;
 		border-bottom-left-radius: 1.6rem;
@@ -65,13 +61,9 @@ const ProductImage = styled.div`
 `;
 
 const ProductContentSection = styled.div`
-	padding: 2.4em;
-	padding-top: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '3.2em' : '2.4em'};
-	display: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? 'flex' : ''};
-	flex-direction: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? 'column' : ''};
+	padding: 3.2em 2.4em 2.4em;
+	display: flex;
+	flex-direction: column;
 `;
 
 const ProductName = styled.div`
@@ -84,8 +76,7 @@ const ProductName = styled.div`
 `;
 
 const ProductBoostersL3 = styled.div`
-	margin: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '1.4rem 0 0 0' : '1rem 0 2.4rem 0'};
+	margin: 1.4rem 0 0;
 	height: 2rem;
 	.l3-boosters {
 		color: ${colors.BLUE_TERTIARY};
@@ -115,14 +106,9 @@ const Divider = styled.div`
 
 const ProductDescriptorsContent = styled.div`
 	display: flex;
-	justify-content: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? 'start' : 'center'};
-	flex-direction: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? 'row' : 'column'};
-	flex-wrap: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? 'wrap' : 'nowrap'};
-	margin-top: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '2.4rem' : '0'}; ;
+	justify-content: start;
+	flex-wrap: wrap;
+	margin-top: 2.4rem;
 `;
 
 const Descriptor = styled.div`
@@ -130,8 +116,7 @@ const Descriptor = styled.div`
 	grid-template-columns: 1.6em auto;
 	grid-column-gap: 0.8rem;
 	margin-bottom: 1.2em;
-	width: ${({ isPinnedCardWithCTA }) =>
-		isPinnedCardWithCTA ? '50%' : 'auto'};
+	width: 50%;
 	span.descriptor-name {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -165,7 +150,7 @@ interface Props {
 }
 
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo, lang, hsid } = props;
+	const { productCardInfo, lang } = props;
 	const {
 		id,
 		name,
@@ -180,18 +165,6 @@ const PinnedCardComponent = (props: Props) => {
 	} = productCardInfo;
 
 	const ctaRef = useRef();
-	const [isPinnedCardWithCTA, setPinnedCardType] = useState(false);
-	const [isExperimentTracked, setExperimentTracked] = useState(false);
-	useEffect(() => {
-		if (!hsid || hsid === HSID_DEFAULT_VALUE || isExperimentTracked) return;
-		setPinnedCardType(
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PINNED_CARD,
-				hsid,
-			) === VARIANTS.PINNED_CARD_WITH_CTA,
-		);
-		setExperimentTracked(true);
-	}, [hsid]);
 
 	const handleClick = e => {
 		e.stopPropagation();
@@ -212,8 +185,8 @@ const PinnedCardComponent = (props: Props) => {
 			eventName: 'Experience Card Clicked',
 			'Tour Group ID': id,
 			'Card Type': PRODUCT_CARD_TYPE.PINNED,
+			'CTA Clicked': clickedCTA,
 		};
-		if (isPinnedCardWithCTA) eventInformation['CTA Clicked'] = clickedCTA;
 		trackEvent(eventInformation);
 	};
 
@@ -226,7 +199,9 @@ const PinnedCardComponent = (props: Props) => {
 		});
 	const prefixedImageUrl = sanitiseURLProtocol(imageUrl);
 	const cashback = getProductCashback(productCardInfo);
-	const descriptorsList = getDescriptorList(productCardInfo)?.filter(x => x);
+	const descriptorsList = getDescriptorList(productCardInfo)
+		?.filter(x => x)
+		?.slice(0, 4);
 	const paxAvailabilityOnNextDate =
 		listingAvailability?.['nextAvailableDate']?.['availability'];
 	const paxRemainingOnNextDate =
@@ -245,7 +220,6 @@ const PinnedCardComponent = (props: Props) => {
 				itemScope: true,
 				itemType: 'https://schema.org/Product',
 			})}
-			isPinnedCardWithCTA={isPinnedCardWithCTA}
 			onClick={handleClick}
 			role={'button'}
 			tabIndex={0}
@@ -262,11 +236,11 @@ const PinnedCardComponent = (props: Props) => {
 					alt={name}
 					src={imageUrl}
 					width={384}
-					height={isPinnedCardWithCTA ? 256 : 240}
+					height={256}
 					priority={eagerLoadImage}
 				/>
 			</ProductImage>
-			<ProductContentSection isPinnedCardWithCTA={isPinnedCardWithCTA}>
+			<ProductContentSection>
 				<Link prefetch={false} href={productUrl} passHref>
 					<ProductName
 						as={'a'}
@@ -321,12 +295,8 @@ const PinnedCardComponent = (props: Props) => {
 						</Conditional>
 					</Ratings>
 				</ProductRatingContainer>
-				<Conditional
-					if={!isPinnedCardWithCTA || hasSellingOutFastBooster}
-				>
-					<ProductBoostersL3
-						isPinnedCardWithCTA={isPinnedCardWithCTA}
-					>
+				<Conditional if={hasSellingOutFastBooster}>
+					<ProductBoostersL3>
 						<Conditional if={hasSellingOutFastBooster}>
 							<LSpan className={'l3-boosters'}>
 								{strings.BOOSTERS.SELLING_OUT_FAST}
@@ -334,7 +304,26 @@ const PinnedCardComponent = (props: Props) => {
 						</Conditional>
 					</ProductBoostersL3>
 				</Conditional>
-				<Conditional if={!isPinnedCardWithCTA}>
+				<ProductDescriptorsContent
+					topMargin={!hasSellingOutFastBooster}
+				>
+					{descriptorsList.map(item => {
+						const { icon, label } = item;
+						const DescriptorSVG = descriptorSvg[icon];
+						return (
+							<Descriptor key={label}>
+								<DescriptorSVG />
+								<LSpan className={'descriptor-name'}>
+									{label}
+								</LSpan>
+							</Descriptor>
+						);
+					})}
+				</ProductDescriptorsContent>
+			</ProductContentSection>
+			<ProductDescriptorsSection>
+				<Divider />
+				<div className='content'>
 					<PriceContainer>
 						<PriceBlock
 							listingPrice={listingPrice}
@@ -342,59 +331,10 @@ const PinnedCardComponent = (props: Props) => {
 							cashback={cashback}
 						/>
 					</PriceContainer>
-				</Conditional>
-				<Conditional if={isPinnedCardWithCTA}>
-					<ProductDescriptorsContent
-						isPinnedCardWithCTA
-						topMargin={!hasSellingOutFastBooster}
-					>
-						{descriptorsList.slice(0, 4).map(item => {
-							const { icon, label } = item;
-							const DescriptorSVG = descriptorSvg[icon];
-							return (
-								<Descriptor key={label} isPinnedCardWithCTA>
-									<DescriptorSVG />
-									<LSpan className={'descriptor-name'}>
-										{label}
-									</LSpan>
-								</Descriptor>
-							);
-						})}
-					</ProductDescriptorsContent>
-				</Conditional>
-			</ProductContentSection>
-			<ProductDescriptorsSection>
-				<Divider />
-				<Conditional if={!isPinnedCardWithCTA}>
-					<ProductDescriptorsContent>
-						{descriptorsList.map(item => {
-							const { icon, label } = item;
-							const DescriptorSVG = descriptorSvg[icon];
-							return (
-								<Descriptor key={label}>
-									<DescriptorSVG />
-									<LSpan className={'descriptor-name'}>
-										{label}
-									</LSpan>
-								</Descriptor>
-							);
-						})}
-					</ProductDescriptorsContent>
-				</Conditional>
-				<Conditional if={isPinnedCardWithCTA}>
-					<div className='content'>
-						<PriceContainer isPinnedCardWithCTA>
-							<PriceBlock
-								listingPrice={listingPrice}
-								showSavings={true}
-								cashback={cashback}
-							/>
-						</PriceContainer>
-						<PinnedCardCTA ref={ctaRef}>
-							{strings.CBB_CHECK_AVAIL}
-						</PinnedCardCTA>
-					</div>
-				</Conditional>
+					<PinnedCardCTA ref={ctaRef}>
+						{strings.CBB_CHECK_AVAIL}
+					</PinnedCardCTA>
+				</div>
 			</ProductDescriptorsSection>
 		</PinnedCardWrapper>
 	);
@@ -410,12 +350,10 @@ const mapStateToProps = (state, ownProps) => {
 	const productCardInfo = getProductCard(state, id);
 	const cityCode = productCardInfo?.['cityCode'];
 	const cityInfo = getCity(state, cityCode);
-	const hsid = getSandboxID(state);
 	return {
 		productCardInfo,
 		cityInfo,
 		lang,
-		hsid,
 	};
 };
 
