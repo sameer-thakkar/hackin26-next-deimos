@@ -230,7 +230,7 @@ const PinnedCardComponent = (props: Props) => {
 			<Conditional if={hasFreeCancellation}>
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
 			</Conditional>
-			<ProductImage isPinnedCardWithCTA={isPinnedCardWithCTA}>
+			<ProductImage>
 				<Image
 					className='product-image'
 					alt={name}
@@ -324,7 +324,7 @@ const PinnedCardComponent = (props: Props) => {
 			<ProductDescriptorsSection>
 				<Divider />
 				<div className='content'>
-					<PriceContainer>
+					<PriceContainer isPinnedCard>
 						<PriceBlock
 							listingPrice={listingPrice}
 							showSavings={true}
