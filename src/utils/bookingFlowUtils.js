@@ -102,12 +102,7 @@ export const getBookingFlowRoute = ({
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
-	const flowStage = isPostCheckoutStage
-		? '/confirmation'
-		: isDiscountedFutures &&
-		  !(stage && stage === BOOKING_FLOW_STAGE.CHECKOUT)
-		? ''
-		: '/[...slug]';
+	const flowStage = isPostCheckoutStage ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 	const queryString = getStringifiedQueryFromObject(
 		{
