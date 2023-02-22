@@ -36,7 +36,6 @@ import {
 	ALL_COLLECTIONS,
 	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
@@ -61,7 +60,6 @@ import {
 	getFetchingStatus,
 	getHost,
 	getLanguages,
-	getSandboxID,
 	getUser,
 	getUserLandingUrl,
 	isBot,
@@ -78,11 +76,9 @@ import {
 	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
-	throttle,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Assets */
 import {
@@ -95,7 +91,6 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { VARIANTS } from 'Constants/experiments';
 
 const OverflowAnimation = keyframes`
 	0% {
@@ -455,8 +450,6 @@ class HeaderElements extends React.Component {
 		showMoreElementsDropdown: false,
 		showAppDownloadDropdown: false,
 		selectedCategoryId: ALL_COLLECTIONS,
-		searchAdoptionExperimentVariant: null,
-		scrollPosition: 0,
 	};
 
 	componentDidMount() {
@@ -516,8 +509,6 @@ class HeaderElements extends React.Component {
 				characterData: false,
 			});
 		}
-		this.getSearchExperimentVariant();
-		window.addEventListener('scroll', throttle(this.scrollListenr, 100));
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -568,33 +559,11 @@ class HeaderElements extends React.Component {
 				additionalPopUpHeight = newAdditionalPopUpHeight;
 			}, 25);
 		}
-		this.getSearchExperimentVariant();
 	}
 
 	componentDidCatch(err, errInfo) {
 		error(err, errInfo);
 	}
-
-	componentWillUnmount() {
-		window.removeEventListener('scroll', throttle(this.scrollListenr, 100));
-	}
-
-	scrollListenr = () => {
-		const scrollY = window.scrollY;
-		this.setState({ scrollPosition: scrollY });
-	};
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	setShowCurrencyDropdown = () => {
 		this.setState({
@@ -799,8 +768,6 @@ class HeaderElements extends React.Component {
 			showLanguageDropdown,
 			showCurrencyDropdown,
 			showAppDownloadDropdown,
-			searchAdoptionExperimentVariant,
-			scrollPosition,
 		} = this.state;
 		const {
 			landingUrl,
@@ -835,15 +802,8 @@ class HeaderElements extends React.Component {
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
 		const shouldShowSearchStrip =
-			!!searchAdoptionExperimentVariant &&
 			showSearch &&
-			(isTreatment || currentPage !== PAGE_TYPE.CITY) &&
-			((isTreatment && scrollPosition >= 360) ||
-				currentPage !== PAGE_TYPE.HOME) &&
 			!doesCurrentRouteIncludeString('/audio-guide', location);
 
 		return (
@@ -1088,7 +1048,6 @@ const mapStateToProps = (state, ownProps) => {
 		showDownloadHeadoutApp:
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
-		hsid: getSandboxID(state),
 	};
 };
 

@@ -1,18 +1,10 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
-import { changeCity } from 'Actions/city';
-import { getCurrentPage, getHost } from 'Utils/stateUtils';
-import { SEARCH_LOCATION } from 'Constants/constants';
-import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import { strings } from 'Constants/strings';
 import { NotfoundSvg } from 'Assets/svg/alert';
 
-const NotFoundElements = props => {
-	const { host, setFetchNearbyCities } = props;
+const NotFoundElements = () => {
 	return (
 		<div id='not-found-page'>
 			<div id='main-fold-wrapper'>
@@ -28,13 +20,6 @@ const NotFoundElements = props => {
 					</div>
 				</div>
 			</div>
-			<UniversalSearchStrip
-				{...props}
-				host={host}
-				shallNotTransit={true}
-				searchLocation={SEARCH_LOCATION.MID}
-				setFetchNearbyCities={setFetchNearbyCities}
-			/>
 			<div className='core-column-container'>
 				<FeedSectionHeader title={strings.CT_HEADER} />
 				<CityCardList />
@@ -43,26 +28,4 @@ const NotFoundElements = props => {
 	);
 };
 
-const mapStateToProps = state => ({
-	currentPage: getCurrentPage(state),
-	host: getHost(state),
-});
-
-const mapDispatchToProps = dispatch => ({
-	onCityChange({ cityCode, cookies }) {
-		dispatch(changeCity({ cityCode, cookies }));
-	},
-});
-
-NotFoundElements.propTypes = {
-	currentPage: PropTypes.string,
-	onCityChange: PropTypes.func,
-	cookies: PropTypes.object,
-	host: PropTypes.string,
-};
-
-const NotFound = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(NotFoundElements),
-);
-
-export default NotFound;
+export default NotFoundElements;

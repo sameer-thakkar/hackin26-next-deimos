@@ -1,6 +1,4 @@
 import React from 'react';
-import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
-import SearchBox from 'Components/common/searchBox';
 import { NotfoundSvg } from 'Assets/svg/alert';
 
 const NotFound = () => (
@@ -13,12 +11,6 @@ const NotFound = () => (
 					<h2>The page you are looking for cannot be found</h2>
 				</div>
 			</div>
-		</div>
-		<div className='search-container'>
-			<SearchBox
-				currentPage={PAGE_TYPE.NOT_FOUND}
-				searchLocation={SEARCH_LOCATION.MID}
-			/>
 		</div>
 	</div>
 );

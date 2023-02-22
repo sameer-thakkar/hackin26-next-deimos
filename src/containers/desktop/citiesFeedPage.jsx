@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
@@ -39,7 +39,6 @@ import {
 	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
-	getSandboxID,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import {
@@ -52,7 +51,6 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Components/Containers */
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
@@ -60,7 +58,6 @@ import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
-import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import Conditional from 'Components/common/conditional';
@@ -75,15 +72,12 @@ import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNERS_PLATFORM,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
-	SEARCH_LOCATION,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
 
 const MembershipBanner = dynamic(() =>
 	import(
@@ -128,43 +122,22 @@ const CitiesPageElements = ({
 	availableRecommendedProductIds,
 	cookies,
 	cityDisplayName,
-	host,
 	onCityChange,
 	cityCode,
 	location,
-	query,
 	lang,
 	helmetFunctions,
 	isDigitalExperienceCity,
-	setFetchNearbyCities,
-	handleSearchBarDropdown,
-	searchBarDropdownStatus,
 	nearByCityCodes,
 	prismicLongFormContent,
 	sections,
 	onMountDispatch,
 	pageType,
 	blogPosts,
-	hsid,
 }) => {
-	const [
-		searchAdoptionExperimentVariant,
-		setSearchAdoptionExperimentVariant,
-	] = useState(null);
-
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies });
 	}, []);
-
-	useEffect(() => {
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			setSearchAdoptionExperimentVariant(variant);
-		}
-	}, [hsid, searchAdoptionExperimentVariant]);
 
 	useEffect(() => {
 		sendAnalyticsEvents(availableRecommendedProductIds);
@@ -232,8 +205,6 @@ const CitiesPageElements = ({
 			eventName: 'City Page Banner Clicked',
 		});
 	};
-	const isControl =
-		searchAdoptionExperimentVariant === VARIANTS.SEARCH_ADOPTION_CONTROL;
 
 	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
 
@@ -246,21 +217,6 @@ const CitiesPageElements = ({
 					cityDisplayName={cityDisplayName}
 					trackClick={trackBannerClick}
 				/>
-				<Conditional if={isControl}>
-					<UniversalSearchStrip
-						onCityChange={onCityChange}
-						cookies={cookies}
-						host={host}
-						searchLocation={SEARCH_LOCATION.MID}
-						location={location}
-						query={query}
-						lang={lang}
-						setFetchNearbyCities={setFetchNearbyCities}
-						searchBarDropdownStatus={searchBarDropdownStatus}
-						handleSearchBarDropdown={handleSearchBarDropdown}
-						autoScrollOnFocus
-					/>
-				</Conditional>
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
@@ -444,7 +400,6 @@ const mapStateToProps = (state, ownProps) => {
 		sections,
 		blogPosts,
 		pageType,
-		hsid: getSandboxID(state),
 	};
 };
 

@@ -13,7 +13,6 @@ import DesktopError from 'Containers/desktop/error';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
-import { trackEvent } from 'Utils/analytics';
 
 /*Redux Thunks/Actions */
 import { changePage } from 'Actions/page';
@@ -23,16 +22,13 @@ import { fetchCities } from 'Thunks/city';
 import {
 	LOG_CATEGORIES,
 	PAGE_TYPE,
-	SEARCH_LOCATION,
 	SENTRY_TAGS,
 	UNKNOWN_ERROR,
 } from 'Constants/constants';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { sendLog } from 'Server/logger';
 
 const ErrorPage = props => {
 	const { statusCode, err } = props;
-	const [searchBarDropdownStatus, setSearchStatus] = React.useState(null);
 	const dispatch = useDispatch();
 
 	React.useEffect(() => {
@@ -45,22 +41,9 @@ const ErrorPage = props => {
 			});
 	}, [err, statusCode]);
 
-	const handleSearchBarDropdown = ({ searchLocation, initialState }) => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
-			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
-			[ANALYTICS_PROPERTIES.PLACEMENT]: SEARCH_LOCATION.MID,
-		});
-		setSearchStatus(searchLocation);
-	};
-
 	const desktopError =
 		statusCode === 404 ? (
-			<DesktopNotFound
-				searchBarDropdownStatus={searchBarDropdownStatus}
-				handleSearchBarDropdown={handleSearchBarDropdown}
-				{...props}
-			/>
+			<DesktopNotFound {...props} />
 		) : (
 			<DesktopError {...props} />
 		);

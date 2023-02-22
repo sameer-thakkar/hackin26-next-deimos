@@ -5,7 +5,6 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromTag,
-	getSandboxID,
 	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
@@ -72,7 +71,6 @@ export const mapStateToProps = (state, ownProps) => ({
 	).slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
 	countryCode: getCurrentCountryCode(state),
-	hsid: getSandboxID(state),
 });
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({

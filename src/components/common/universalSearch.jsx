@@ -5,7 +5,7 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import Link from 'next/link';
 
 /* Utilities */
@@ -24,11 +24,9 @@ import {
 	getCurrentCityCode,
 	getCurrentPage,
 	getDiscoverableCityCodes,
-	getSandboxID,
 	getUser,
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Components/Containers */
 import SearchResults from 'Components/common/searchResults';
@@ -42,13 +40,10 @@ import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Constants */
 import {
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
-	SEARCHBAR_TYPES,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
@@ -56,151 +51,60 @@ import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
-const UniversalSearchStripExperiment_Styles = css`
-	top: unset;
-	justify-content: flex-start;
-	margin-top: 3.2rem;
-
-	.city-selector-wrapper {
-		height: 5.2rem;
-		border-radius: 0.8rem;
-
-		.location-pin-icon {
-			width: 2rem;
-			height: 2rem;
-		}
-
-		input {
-			&::placeholder {
-				color: ${colors.GREY_DS.G4};
-			}
-		}
-
-		.search-button-container {
-			right: 0;
-			border-radius: 0 0.8rem 0.8rem 0;
-
-			.search-icon {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
-			}
-		}
-	}
-
-	:not(.mid-location) {
-		margin-top: 0;
-
-		.city-selector-wrapper {
-			background: ${colors.GREY_DS.G8};
-			border: 1px solid ${colors.GREY_DS.G6};
-
-			.location-pin-icon {
-				width: 2rem;
-				height: 2rem;
-			}
-
-			input {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-
-				&::placeholder {
-					color: ${colors.GREY_DS.G4};
-				}
-			}
-		}
-
-		&:focus-within {
-			.city-selector-wrapper {
-				border: 1px solid ${colors.GREY_DS.G5};
-			}
-		}
-	}
-`;
-
 const UniversalSearchStripStyled = styled.div`
 	position: relative;
-	display: flex;
-	justify-content: center;
-	height: 6.4rem;
-	top: -2.4rem;
+	top: 0.4rem;
 	z-index: 10;
 	margin: 0 0 0.8rem;
-	border-radius: 1.2rem;
+	display: flex;
+	justify-content: center;
 
 	.top-modified {
 		top: 6.4rem !important;
 	}
 
-	:not(.mid-location) {
-		top: 0.4rem;
-
-		.city-selector-wrapper {
-			margin: auto;
-			height: 4.8rem;
-			width: 40.8rem;
-			box-shadow: none;
-			border-radius: 0.8rem;
-			border: 1px solid ${colors.GREY['E2']};
-
-			input {
-				width: 80%;
-				margin-left: 0.8rem;
-
-				&::placeholder {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-				}
-			}
-
-			.location-pin-icon {
-				width: 1.6rem;
-				height: 1.6rem;
-			}
-		}
-
-		.universal-dropdown-container {
-			top: 5.6rem;
-		}
+	.universal-dropdown-container {
+		top: 5.6rem;
 	}
 
-	${({ $isTreatment }) =>
-		$isTreatment && UniversalSearchStripExperiment_Styles}
+	&:focus-within {
+		.city-selector-wrapper {
+			border: 1px solid ${colors.GREY_DS.G5};
+		}
+	}
 `;
 
 const UniversalSearchWrapper = styled.div`
-	border-radius: 1.2rem;
-	background: ${colors.WHITE};
-	height: 6.4rem;
-	padding-left: 0.4rem;
 	padding: 0 0.6rem 0 0;
-	width: 40.8em;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
-	width: 58.8rem;
 	position: relative;
 	display: flex;
 	align-items: center;
+	background: ${colors.GREY_DS.G8};
+	border: 1px solid ${colors.GREY_DS.G6};
+	height: 4.8rem;
+	width: 40.8rem;
+	border-radius: 0.8rem;
 
 	.location-pin-icon {
-		width: 2.4rem;
-		height: 2.4rem;
-		margin-left: 1.6em;
+		width: 2rem;
+		height: 2rem;
+		margin-left: 1.6rem;
 	}
 
 	input {
-		width: 70%;
+		width: calc(100% - 4.4rem);
 		margin-left: 0.8rem;
 		height: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		color: ${colors.GREY['44']};
 		background: inherit;
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 		&::placeholder {
-			color: ${colors.GREY['9F']};
+			color: ${colors.GREY_DS.G4};
 		}
 
 		&:focus {
 			outline: none;
-
-			&::placeholder {
-				color: ${colors.GREY['9F']};
-			}
 		}
 	}
 `;
@@ -424,10 +328,6 @@ class UniversalSelectorElements extends React.Component {
 		});
 	};
 
-	componentDidMount() {
-		this.getSearchExperimentVariant();
-	}
-
 	componentDidUpdate(prevProps, prevState) {
 		const {
 			universalInputValue,
@@ -455,45 +355,10 @@ class UniversalSelectorElements extends React.Component {
 		if (prevState.universalInputValue !== this.state.universalInputValue) {
 			this.debouncedFetchSuggestions(this.state.universalInputValue);
 		}
-		this.getSearchExperimentVariant();
 	}
 
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
-	}
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-			this.trackSearchLoadedEvent({
-				searchAdoptionExperimentVariant: variant,
-			});
-		}
-	};
-
-	trackSearchLoadedEvent({ searchAdoptionExperimentVariant }) {
-		const { searchLocation } = this.props;
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-		if (isTreatment) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SEARCH_ADOPTION,
-				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
-					searchLocation === SEARCH_LOCATION.TOP
-						? SEARCHBAR_TYPES.NAVBAR_SEARCH
-						: SEARCHBAR_TYPES.MAIN_SEARCH,
-			});
-		}
 	}
 
 	calculateLoadTime = ({ query, startTime }) => {
@@ -802,17 +667,13 @@ class UniversalSelectorElements extends React.Component {
 			citiesMap,
 			currentCity,
 			searchBarDropdownStatus,
-			currentPage,
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
 			cityDisplayName = currentCity?.displayName;
 		}
-		const {
-			universalInputValue,
-			isUniversalSearchInputFocused,
-			searchAdoptionExperimentVariant,
-		} = this.state;
+		const { universalInputValue, isUniversalSearchInputFocused } =
+			this.state;
 		const citySearchDropdownClass = classNames({
 			'top-modified': searchLocation === SEARCH_LOCATION.MID,
 			'universal-dropdown-container': true,
@@ -828,9 +689,6 @@ class UniversalSelectorElements extends React.Component {
 			recentCitySearches.length > 0 &&
 			!showCloseByCities &&
 			!universalInputValue;
-		const locationPinClass = classNames({
-			'location-pin-icon': true,
-		});
 		this.showCloseByCities = showCloseByCities;
 		this.showRecentSearches = showRecentSearches;
 
@@ -839,27 +697,14 @@ class UniversalSelectorElements extends React.Component {
 		}/search?q=${universalInputValue}&c=${getWebPathString(
 			cityDisplayName,
 		)}`;
-		const universalSearchStripClassName = classNames({
-			'universal-search-strip': true,
-			'mid-location': searchLocation === SEARCH_LOCATION.MID,
-		});
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-		const isErrorPage = currentPage === PAGE_TYPE.ERROR;
-
-		if (!searchAdoptionExperimentVariant) return null;
 
 		return (
-			<UniversalSearchStripStyled
-				className={universalSearchStripClassName}
-				$isTreatment={isTreatment && !isErrorPage}
-			>
+			<UniversalSearchStripStyled className={'universal-search-strip'}>
 				<UniversalSearchWrapper
 					className='city-selector-wrapper'
 					ref={this.containerRef}
 				>
-					<SmallSearchIconSvg className={locationPinClass} />
+					<SmallSearchIconSvg className={'location-pin-icon'} />
 					<input
 						id='universal-search-input'
 						className='universal-search-input-field'
@@ -989,7 +834,6 @@ const mapStateToProps = state => ({
 	currentCity: getCurrentCity(state),
 	currentPage: getCurrentPage(state),
 	user: getUser(state),
-	hsid: getSandboxID(state),
 });
 
 const UniversalSearch = connect(mapStateToProps)(

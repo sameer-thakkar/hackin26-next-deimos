@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
-import SearchBox from 'Components/common/searchBox';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
@@ -19,12 +17,6 @@ const ErrorElements = ({ errorInfo }) => (
 					<h2>Please check back in a minute, we are working on it</h2>
 				</div>
 			</div>
-		</div>
-		<div className='search-container'>
-			<SearchBox
-				currentPage={PAGE_TYPE.ERROR}
-				searchLocation={SEARCH_LOCATION.MID}
-			/>
 		</div>
 		<Conditional if={!isProductionEnvironment()}>
 			<div className='core-column-container'>

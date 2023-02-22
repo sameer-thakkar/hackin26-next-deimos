@@ -4,7 +4,7 @@ import Router, { withRouter } from 'next/router';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -20,61 +20,26 @@ import {
 } from 'Assets/svg/footer';
 
 /* Utilities */
-import {
-	doesCurrentRouteIncludeString,
-	getWebPathString,
-} from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentPage,
 	getHost,
-	getSandboxID,
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import {
-	HSID_DEFAULT_VALUE,
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { SEARCH_LOCATION } from 'Constants/constants';
 
 /* Styled Components */
-const StickyFooterExperiment_Styles = css`
-	.categories-tab {
-		position: relative;
-
-		&:before,
-		&:after {
-			content: '';
-			position: absolute;
-			height: 2.4rem;
-			top: 50%;
-			transform: translateY(-50%);
-		}
-
-		&:before {
-			left: 0;
-			border-left: 1px solid ${colors.GREY_DS.G7};
-		}
-
-		&:after {
-			right: 0;
-			border-right: 1px solid ${colors.GREY_DS.G7};
-		}
-	}
-`;
-
 const StickyFooterWrapper = styled.div`
 	position: fixed;
 	bottom: 0;
@@ -138,8 +103,6 @@ const StickyFooterWrapper = styled.div`
 			}
 		}
 	}
-
-	${({ $isTreatment }) => $isTreatment && StickyFooterExperiment_Styles}
 `;
 
 class StickyFooterElements extends React.Component {
@@ -156,7 +119,6 @@ class StickyFooterElements extends React.Component {
 	state = {
 		showSearchInStickyFooter: false,
 		hideFooter: false,
-		searchAdoptionExperimentVariant: null,
 	};
 
 	componentDidMount() {
@@ -164,30 +126,15 @@ class StickyFooterElements extends React.Component {
 		this.initialInnerHeight = window.innerHeight;
 		this.initialInnerWidth = window.innerWidth;
 		window.addEventListener('resize', this.toggleFooterVisiblity);
-		this.getSearchExperimentVariant();
 	}
 
 	componentDidUpdate() {
 		this.updateActiveTab();
-		this.getSearchExperimentVariant();
 	}
 
 	componentWillUnmount() {
 		window.removeEventListener('resize', this.toggleFooterVisiblity);
 	}
-
-	getSearchExperimentVariant = () => {
-		const { hsid } = this.props;
-		const { searchAdoptionExperimentVariant } = this.state;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	toggleFooterVisiblity = () => {
 		const hasOrientationChanged =
@@ -287,29 +234,16 @@ class StickyFooterElements extends React.Component {
 			currentCityCode,
 			paramLang,
 		} = this.props;
-		const { searchAdoptionExperimentVariant } = this.state;
-		const isTreatment =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_TREATMENT;
-		const shouldHideFooterForExperiment =
-			isTreatment &&
-			doesCurrentRouteIncludeString('/search', location) &&
-			currentPage !== PAGE_TYPE.SEARCH_LIST;
 
 		return (
 			<Conditional
-				if={
-					searchAdoptionExperimentVariant &&
-					!shouldHideFooterForExperiment &&
-					!hideMobileStickyFooter({ currentPage, location, host })
-				}
+				if={!hideMobileStickyFooter({ currentPage, location, host })}
 			>
 				<StickyFooterWrapper
 					className={`sticky-footer ${
 						this.state.hideFooter ? 'hidden' : ''
 					}`}
 					ref={this.stickyFooterNode}
-					$isTreatment={isTreatment}
 				>
 					<Link
 						href={this.getClickUrl(currentCityCode ? 'city' : '')}
@@ -344,23 +278,21 @@ class StickyFooterElements extends React.Component {
 							</LSpan>
 						</div>
 					</div>
-					<Conditional if={!isTreatment}>
-						<Link href={this.getClickUrl('search')}>
-							<a
-								className={'tile search-tab'}
-								onClick={this.handleSearchTabClick}
-							>
-								<div className='icon'>
-									<SearchIconSvg />
-								</div>
-								<div className='footer-element-text'>
-									<LSpan className={'text'}>
-										{strings.STICKY_FOOTER.HEADING.SEARCH}
-									</LSpan>
-								</div>
-							</a>
-						</Link>
-					</Conditional>
+					<Link href={this.getClickUrl('search')}>
+						<a
+							className={'tile search-tab'}
+							onClick={this.handleSearchTabClick}
+						>
+							<div className='icon'>
+								<SearchIconSvg />
+							</div>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{strings.STICKY_FOOTER.HEADING.SEARCH}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
@@ -391,7 +323,6 @@ const mapStateToProps = (state, ownProps) => ({
 	citiesMap: getCitiesMap(state),
 	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
-	hsid: getSandboxID(state),
 });
 
 const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));

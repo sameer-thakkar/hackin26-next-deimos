@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
-import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
@@ -18,7 +17,6 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import Conditional from 'Components/common/conditional';
 
 /* Utils */
 import {
@@ -28,33 +26,15 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
-import { getSearchAdoptionExperimentVariant } from 'Utils/experiments/experimentUtils';
 
 /* Constants */
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
-import { VARIANTS } from 'Constants/experiments';
-import {
-	BANNERS_PLATFORM,
-	GLOBAL_CITY_CODE,
-	HSID_DEFAULT_VALUE,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { BANNERS_PLATFORM, GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-const UniversalSearchStrip = dynamic(() =>
-	import('Components/common/universalSearchStrip'),
-);
 
 /* Styled Components */
 const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
-`;
-
-const StyledWFBannerContainer = styled.div`
-	width: 100%;
-	margin: 0 auto 7.2rem;
-	margin-top: ${({ $isExperiment }) => ($isExperiment ? '4rem' : '2rem')};
-	max-width: 120rem;
 `;
 
 class HomePage extends React.Component {
@@ -70,32 +50,10 @@ class HomePage extends React.Component {
 		countryCode: PropTypes.string,
 	};
 
-	state = {
-		searchAdoptionExperimentVariant: null,
-	};
-
 	componentDidMount() {
 		sendHomePageViewEvent();
 		exitIntentDetector(false, getExitIntentConfiguration({}));
-		this.getSearchExperimentVariant();
 	}
-
-	componentDidUpdate() {
-		this.getSearchExperimentVariant();
-	}
-
-	getSearchExperimentVariant = () => {
-		const { searchAdoptionExperimentVariant } = this.state;
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchAdoptionExperimentVariant) {
-			const variant = getSearchAdoptionExperimentVariant({
-				hsid,
-				noTrack: true,
-			});
-			this.setState({ searchAdoptionExperimentVariant: variant });
-		}
-	};
 
 	trackBannerClick = () => {
 		trackEvent({
@@ -114,26 +72,16 @@ class HomePage extends React.Component {
 
 	render() {
 		const {
-			host,
 			inTransition,
 			headoutPicksProductIds,
-			cookies,
 			location,
 			helmetFunctions,
-			setFetchNearbyCities,
-			handleSearchBarDropdown,
-			searchBarDropdownStatus,
 		} = this.props;
-		const { searchAdoptionExperimentVariant } = this.state;
 
 		if (inTransition) return null;
 
 		const { query } = location;
-
 		const { lang } = query;
-		const isControl =
-			searchAdoptionExperimentVariant ===
-			VARIANTS.SEARCH_ADOPTION_CONTROL;
 
 		return (
 			<div className='feed-page-wrapper'>
@@ -141,34 +89,8 @@ class HomePage extends React.Component {
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					trackClick={this.trackBannerClick}
-					searchBarProps={{
-						searchLocation: SEARCH_LOCATION.MID,
-						location,
-						lang,
-						searchAdoptionExperimentVariant,
-						setFetchNearbyCities,
-						handleSearchBarDropdown,
-						searchBarDropdownStatus,
-						autoScrollOnFocus: true,
-					}}
 				/>
-				<Conditional if={isControl}>
-					<UniversalSearchStrip
-						cookies={cookies}
-						host={host}
-						searchLocation={SEARCH_LOCATION.MID}
-						location={location}
-						query={query}
-						lang={lang}
-						setFetchNearbyCities={setFetchNearbyCities}
-						searchBarDropdownStatus={searchBarDropdownStatus}
-						handleSearchBarDropdown={handleSearchBarDropdown}
-						autoScrollOnFocus
-					/>
-				</Conditional>
-				<Conditional if={!isControl}>
-					<SpaceBlock space={7.2} />
-				</Conditional>
+				<SpaceBlock space={7.2} />
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}
