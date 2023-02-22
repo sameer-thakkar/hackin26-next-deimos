@@ -337,9 +337,8 @@ class MicroauthPage extends React.Component {
 
 		const { microauthFailed, microauthAmount } = this.state;
 		const { id } = booking;
-		const microauthVerificationStatus = getMicroauthVerificationStatus(
-			booking,
-		);
+		const microauthVerificationStatus =
+			getMicroauthVerificationStatus(booking);
 
 		this.checkMicroauthStatus();
 
@@ -353,9 +352,8 @@ class MicroauthPage extends React.Component {
 				status,
 				remainingAttempts,
 			} = getMicroauthDetails(booking);
-			const {
-				remainingAttempts: prevRemainingAttempts,
-			} = getMicroauthDetails(prevProps.booking);
+			const { remainingAttempts: prevRemainingAttempts } =
+				getMicroauthDetails(prevProps.booking);
 			const { success, msg } = microauthVerificationStatus;
 			if (success && msg) {
 				if (status !== MICROAUTH_STATUS.VERIFIED) {
@@ -445,9 +443,8 @@ class MicroauthPage extends React.Component {
 		} = this.props;
 		const { storeHasData } = this.state;
 		const { id, stage } = booking;
-		const { id: microauthTransactionId, status } = getMicroauthDetails(
-			booking,
-		);
+		const { id: microauthTransactionId, status } =
+			getMicroauthDetails(booking);
 
 		if (
 			!storeHasData &&
@@ -535,12 +532,8 @@ class MicroauthPage extends React.Component {
 	};
 
 	render() {
-		const {
-			microauthAmount,
-			isVerifying,
-			microauthFailed,
-			storeHasData,
-		} = this.state;
+		const { microauthAmount, isVerifying, microauthFailed, storeHasData } =
+			this.state;
 
 		if (!storeHasData) {
 			return <PageLoader />;

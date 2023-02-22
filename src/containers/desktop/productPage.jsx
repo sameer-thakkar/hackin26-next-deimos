@@ -9,32 +9,32 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
-import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
-import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
-import ProductCardList from 'Components/common/productPageRevamped/productCardList';
-import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
-import Summary from 'Components/common/productPageRevamped/summary';
-import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
-import MapSection from 'Components/common/productPageRevamped/mapSection';
+import HeadoutPitch from 'Containers/common/headoutPitch';
+import SideBarAlert from 'Components/desktop/sideBarAlert';
+import HtmlSection from 'Components/common/htmlSection';
+import ProductCardList from 'Components/common/productCardList';
+import AccordionContentSection from 'Components/common/accordionContentSection';
+import Summary from 'Components/common/summary';
+import ReviewSection from 'Components/desktop/reviewSection';
+import MapSection from 'Components/common/mapSection';
 import PageLoader from 'Components/common/pageLoader';
-import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
-import Alert from 'Components/common/productPageRevamped/alert';
-import BreadCrumb from 'Components/desktop/productPageRevamped/breadCrumb';
-import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import Alert from 'Components/common/alert';
+import BreadCrumb from 'Components/desktop/breadCrumb';
+import BookButtonCard from 'Components/desktop/bookButtonCard';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import VariantCardList from 'Components/common/variantCardList';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
-import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
-import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
+import ProductOverview from 'Components/desktop/productOverview';
+import VideoCarousel from 'Components/desktop/videoCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ProductRating from 'Components/desktop/productPageRevamped/productRating';
+import ProductRating from 'Components/desktop/productRating';
 import BoosterPosition from 'Components/common/boosterPosition';
 
 /* Utilities */

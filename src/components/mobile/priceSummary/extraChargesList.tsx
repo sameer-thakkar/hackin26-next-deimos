@@ -10,6 +10,7 @@ const ExtraChargesList = props => {
 	const { breakup } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
+
 	return (
 		extraChargesList?.map((item, index) => {
 			const { name, value } = item;
@@ -31,6 +32,7 @@ const ExtraChargesList = props => {
 					/>
 				);
 			}
+
 			return (
 				<BreakupRow key={index}>
 					<BreakupLabel className='block item-name'>

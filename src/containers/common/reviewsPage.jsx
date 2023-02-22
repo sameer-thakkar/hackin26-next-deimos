@@ -8,7 +8,6 @@ import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
-import embedScript from 'Components/common/embedScript';
 import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import {
@@ -27,7 +26,6 @@ import {
 	getReviewsPageTitle,
 	getSiteMapMetaData,
 } from 'Utils/reviewUtils';
-import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import embedStructuredData from 'Components/common/embedStructuredData';
 
@@ -102,9 +100,6 @@ const mapDispatchToProps = dispatch => ({
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchCalendarInventories({ id }));
-	},
-	onOpenDiscountedFuturesModal() {
-		dispatch(openDiscountedFuturesModal());
 	},
 });
 

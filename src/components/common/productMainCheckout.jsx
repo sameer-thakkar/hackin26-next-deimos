@@ -152,8 +152,6 @@ export class ProductMainCheckout extends React.Component {
 		host: PropTypes.string,
 		isBot: PropTypes.bool,
 		productTags: PropTypes.array,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	state = {
@@ -337,15 +335,8 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	getProcessedData = () => {
-		const {
-			product,
-			pricing,
-			booking,
-			productTags,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
-			availableSeatsMap,
-		} = this.props;
+		const { product, pricing, booking, productTags, availableSeatsMap } =
+			this.props;
 		const breakup = getBreakupObject(booking);
 		const {
 			name,
@@ -445,8 +436,6 @@ export class ProductMainCheckout extends React.Component {
 			billablePrice,
 			billablePriceAsString,
 			productTags,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
 			paxValidation,
 			paxAvailability,
 		};
@@ -538,8 +527,6 @@ export class ProductMainCheckout extends React.Component {
 	getPaymentSection = () => {
 		const {
 			host,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
 			productTags,
 			paymentMethodsInfo,
 			onSettingCustomPaymentFieldValue,
@@ -577,8 +564,6 @@ export class ProductMainCheckout extends React.Component {
 					host={host}
 					checkboxState={!userSubscribed}
 					productTags={productTags}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSelfCreditProduct={isSelfCreditProduct}
 					bookButtonText={getBookButtonText(
 						this.props.paymentMethodsInfo,
 						this.state.paymentMethod,

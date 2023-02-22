@@ -23,6 +23,7 @@ import {
 	BROADWAY_MAX_PAX,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	CURRENCY_CODES,
+	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
@@ -33,10 +34,8 @@ import {
 	PAGE_TYPE,
 	PAX_TYPES,
 	POST_CHECKOUT_STAGES,
-	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
-	DEVICE_TYPE,
 } from 'Constants/constants';
 import {
 	getAvailableDates,
@@ -48,7 +47,6 @@ import {
 	validatePaxSelections,
 } from 'Utils/pricingUtils';
 import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
-import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCouponCodeFromUrl,
@@ -95,7 +93,6 @@ export const getBookingFlowRoute = ({
 	pax,
 	trackConversion,
 	source,
-	isDiscountedFutures,
 	instantCheckout,
 	couponCode,
 }) => {
@@ -112,7 +109,6 @@ export const getBookingFlowRoute = ({
 				tourId,
 				variantId,
 				pax,
-				isDiscountedFutures,
 				instantCheckout,
 				couponCode,
 			}),
@@ -141,7 +137,6 @@ export const getBookingFlowUrl = ({
 	pax,
 	trackConversion,
 	source,
-	isDiscountedFutures,
 	instantCheckout,
 	couponCode,
 }) => {
@@ -160,7 +155,6 @@ export const getBookingFlowUrl = ({
 				tourId,
 				variantId,
 				pax,
-				isDiscountedFutures,
 				instantCheckout,
 				couponCode,
 			}),
@@ -189,7 +183,6 @@ export const bookingFlowPush = ({
 	pax,
 	trackConversion,
 	source,
-	isDiscountedFutures,
 	instantCheckout,
 	couponCode,
 }) => {
@@ -204,7 +197,6 @@ export const bookingFlowPush = ({
 		pax,
 		trackConversion,
 		source,
-		isDiscountedFutures,
 		instantCheckout,
 		couponCode,
 	});
@@ -221,7 +213,6 @@ export const bookingFlowPush = ({
 		pax,
 		trackConversion,
 		source,
-		isDiscountedFutures,
 		instantCheckout,
 		couponCode,
 	});
@@ -404,13 +395,6 @@ export const getFirstAvailableTimeInTourDate = (
 		  )?.[0]
 		: selectedTime;
 
-export const getDiscountedFuturesTours = tourMap =>
-	Object.keys(tourMap).filter(tourId => {
-		const item = tourMap[tourId];
-		const tags = item?.[0]?.tags;
-		return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
-	});
-
 export const getTourList = (pricing, selectedDate) => {
 	const { inventoryMap, tourMap } = pricing || {};
 	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
@@ -541,41 +525,6 @@ export const isUnavailableProduct = inventoryStructure =>
 export const isSingleTimeMultiTourProduct = inventoryStructure =>
 	isSingleTimeProduct(inventoryStructure) &&
 	isMultiTourProduct(inventoryStructure);
-
-export const isFlexiTourInfo = tourMap => {
-	let isFlexiHomo = false;
-	let isFlexiHetero = false;
-	let numberOfFlexiItems = 0;
-	let numberOfNonFlexiItems = 0;
-	Object.keys(tourMap).forEach(tourId => {
-		const tour = tourMap[tourId];
-		const tags = tour?.[0]?.tags;
-		const isDiscountedFutureProduct = tags?.includes(
-			PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
-		);
-		const inventoryType = tour?.[0]?.inventoryType;
-		if (
-			(inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION &&
-				!isDiscountedFutureProduct) ||
-			(inventoryType ===
-				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION &&
-				!isDiscountedFutureProduct)
-		) {
-			numberOfFlexiItems++;
-		} else {
-			numberOfNonFlexiItems++;
-		}
-	});
-	if (numberOfFlexiItems > 0 && numberOfNonFlexiItems === 0) {
-		isFlexiHomo = true;
-	} else if (numberOfFlexiItems > 0 && numberOfNonFlexiItems > 0) {
-		isFlexiHetero = true;
-	}
-	return {
-		isFlexiHomo,
-		isFlexiHetero,
-	};
-};
 
 export const getFlexiTours = tourMap => {
 	let flexiTours = {};
@@ -1463,4 +1412,57 @@ export const isTourGroupOpenDated = product =>
 
 export const getVariantId = (pricing, tourId) => {
 	return pricing.tourMap[String(tourId)][0].variantId;
+};
+
+export const getTourTimeFromInventory = ({
+	pricing,
+	tourId,
+	selectedTourDate,
+	selectedTourTime,
+}) =>
+	selectedTourTime === FLEXIBLE_START_TIME
+		? pricing?.inventoryMapByTourDate?.[tourId]?.[selectedTourDate]?.[0]
+				?.startTime
+		: selectedTourTime;
+
+export const getCheckoutMetadataRequestObject = ({ booking, pricing }) => {
+	const {
+		id,
+		selectedTourId,
+		selectedVariantId,
+		selectedTime,
+		selectedDate,
+	} = booking;
+	const comboSelections = booking?.comboSelections ?? {};
+	const requestArray = [];
+
+	if (isComboVariant(pricing, selectedVariantId)) {
+		Object.keys(comboSelections).forEach(tourId => {
+			const { selectedTourDate, selectedTourTime } =
+				comboSelections?.[tourId] ?? {};
+			requestArray.push({
+				tourId: Number(tourId),
+				date: selectedTourDate,
+				time: getTourTimeFromInventory({
+					pricing,
+					tourId,
+					selectedTourDate,
+					selectedTourTime,
+				}),
+			});
+		});
+	} else {
+		requestArray.push({
+			tourId: Number(selectedTourId),
+			date: selectedDate,
+			time: getTourTimeFromInventory({
+				pricing,
+				tourId: selectedTourId,
+				selectedTourDate: selectedDate,
+				selectedTourTime: selectedTime,
+			}),
+		});
+	}
+
+	return { id, requestArray };
 };

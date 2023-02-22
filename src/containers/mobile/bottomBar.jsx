@@ -1,7 +1,7 @@
 import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { BOOKING_FLOW_STAGE, VALIDITY_TYPES } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import moment from 'moment';
 import Router from 'next/router';
@@ -19,11 +19,11 @@ import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getBooking,
-	getPricing,
-	isDigitalExperienceCity,
-	getDomainConfig,
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
+	getDomainConfig,
+	getPricing,
+	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import { notify } from 'Components/common/notify';
@@ -100,7 +100,6 @@ const BottomBarElements = ({
 	nextRoute,
 	pricing,
 	isDigitalExperienceCity,
-	isDiscountedFutureProduct,
 	instantCheckout,
 	deactivateNextButton,
 	domainConfig,
@@ -171,10 +170,7 @@ const BottomBarElements = ({
 		if (!selectedTourId) {
 			return null;
 		}
-		if (
-			isSingleTourProduct(pricing?.inventoryStructure) &&
-			!isDiscountedFutureProduct
-		) {
+		if (isSingleTourProduct(pricing?.inventoryStructure)) {
 			return selectedDate && !instantCheckout
 				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
@@ -189,9 +185,7 @@ const BottomBarElements = ({
 				<Conditional if={!isOpenDated}>
 					<LSpan className='tour'>{getTitleText()}</LSpan>
 				</Conditional>
-				<Conditional
-					if={!(isDiscountedFutureProduct || instantCheckout)}
-				>
+				<Conditional if={!instantCheckout}>
 					<LSpan className='date-time block'>
 						{getSubtitleText()}
 					</LSpan>
@@ -217,7 +211,6 @@ BottomBarElements.PropTypes = {
 	show: PropTypes.bool,
 	onClick: PropTypes.func,
 	isDigitalExperienceCity: PropTypes.bool,
-	isDiscountedFutureProduct: PropTypes.bool,
 	domainConfig: PropTypes.object,
 };
 

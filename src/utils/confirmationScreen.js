@@ -1,8 +1,5 @@
 import Router from 'next/router';
-import {
-	getTourCityCode,
-	isDiscountedFuturesProduct,
-} from 'Utils/productUtils';
+import { getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -35,8 +32,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_TYPE,
 	MICROAUTH_STATUS,
-	PRODUCT_BOOKING_STAGE,
-	PRODUCT_TAG_TYPE,
 	SORT_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
@@ -44,16 +39,7 @@ import { getTour } from './pricingUtils';
 import { getPricePayableUsd } from './breakupUtils';
 import { getLocationObjectFromRouter, getWebPathString } from './urlUtils';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
-import { ifIntersectionBetweenArraysExists } from './gen';
 import { trackEvent } from 'Utils/analytics';
-
-const EXCLUDED_PRODUCT_TAGS = {
-	[PRODUCT_BOOKING_STAGE.CONFIRMATION]: [
-		PRODUCT_TAG_TYPE.SELF_CREDIT,
-		PRODUCT_TAG_TYPE.GIFT_CREDIT,
-		PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
-	],
-};
 
 export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
@@ -163,18 +149,6 @@ export const trackLiveChatSales = (booking, isMobile) => {
 	liveChatSalesTracker(itineraryId, pricePayableUsd, isMobile);
 };
 
-export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
-	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
-
-export const getExcludedProductTagsForType = type =>
-	EXCLUDED_PRODUCT_TAGS[type];
-
-export const showNonExperiencesConfirmationPage = productTags =>
-	!ifProductHaveValidTags(
-		productTags,
-		getExcludedProductTagsForType(PRODUCT_BOOKING_STAGE.CONFIRMATION),
-	);
-
 export const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const id = getItineraryProductId(state, query.piid);
@@ -183,7 +157,6 @@ export const mapStateToProps = (state, ownProps) => {
 	const currentCityCode = state?.city?.currentCityCode;
 	const productTags = getProductTags(state, id, booking);
 	const originalTimezone = getCurrentCityTimeZone(state);
-	const isDiscountedFutureProduct = isDiscountedFuturesProduct(productTags);
 
 	return {
 		id,
@@ -191,7 +164,6 @@ export const mapStateToProps = (state, ownProps) => {
 		location,
 		currentCityCode,
 		productTags,
-		isDiscountedFutureProduct,
 		booking,
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		citiesMap: getCitiesMap(state),
@@ -240,11 +212,11 @@ export const getStrictestPolicy = ({
 };
 
 const getTicketValidityByType = ({
-	vaildityType = VALIDITY_TYPES.NOT_EXTENDABLE,
+	validityType = VALIDITY_TYPES.NOT_EXTENDABLE,
 	untilDate = null,
 	untilDays = null,
 }) => ({
-	ticketValidityType: vaildityType,
+	ticketValidityType: validityType,
 	ticketValidityUntilDate: untilDate,
 	ticketValidityUntilDaysFromPurchase: untilDays,
 });
@@ -311,7 +283,7 @@ export const getStrictestTicketValidity = ({ ticketValidityMap }) => {
 			break;
 		default:
 			strictestPolicy = getTicketValidityByType({
-				vaildityType: VALIDITY_TYPES.EXTENDABLE_BUT_UNKNOWN,
+				validityType: VALIDITY_TYPES.EXTENDABLE_BUT_UNKNOWN,
 			});
 			break;
 	}

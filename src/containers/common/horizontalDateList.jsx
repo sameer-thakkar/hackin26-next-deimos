@@ -26,10 +26,10 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
-	getCitiesMap,
-	getPricing,
 	getCalendarInventories,
+	getCitiesMap,
 	getCurrenciesMap,
+	getPricing,
 } from 'Utils/stateUtils';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';

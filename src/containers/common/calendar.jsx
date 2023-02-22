@@ -25,9 +25,9 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
+	getAnalyticsFlowType,
 	isSingleTourProduct,
 	routeToBookingFlow,
-	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -42,7 +42,7 @@ import {
 
 /* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';

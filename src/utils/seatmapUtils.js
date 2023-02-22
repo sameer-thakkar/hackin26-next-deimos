@@ -1,10 +1,6 @@
 import groupBy from 'lodash.groupby';
 import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import {
-	getAvailableInventory,
-	getClientCurrency,
-	getTour,
-} from './pricingUtils';
+import { getClientCurrency, getTour } from './pricingUtils';
 import { getAMGroupProfile } from './bookingUtils';
 import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
 import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';

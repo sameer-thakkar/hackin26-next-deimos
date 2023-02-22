@@ -1,4 +1,3 @@
-import { isServer } from 'Utils/envUtils';
 import {
 	getCurrenciesMap,
 	getCurrentCityTimeZone,

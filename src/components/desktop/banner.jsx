@@ -78,7 +78,8 @@ const Banner = ({
 		if (isMembershipBanner && !viewingTracked && isOnScreen) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.VIEWED,
-				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'City Carousel Banner',
+				[ANALYTICS_PROPERTIES.BANNER_TYPE]:
+					'City Carousel ProductBanner',
 			});
 			setViewingTracked(true);
 		}
@@ -88,7 +89,8 @@ const Banner = ({
 		if (isMembershipBanner)
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.CLICKED,
-				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'City Carousel Banner',
+				[ANALYTICS_PROPERTIES.BANNER_TYPE]:
+					'City Carousel ProductBanner',
 			});
 		trackClick?.();
 	};

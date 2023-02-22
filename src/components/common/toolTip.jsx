@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import PlatformUtils from 'Utils/platformUtils';
 
 const ToolTipWrapper = styled.div`
 	position: relative;

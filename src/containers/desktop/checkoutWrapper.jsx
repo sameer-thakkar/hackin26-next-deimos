@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import {
 	bookingFlowPush,
+	getCheckoutMetadataRequestObject,
 	getConfirmationStage,
 	getFlowType,
 } from 'Utils/bookingFlowUtils';
@@ -13,7 +14,6 @@ import PageLoader from 'Components/common/pageLoader';
 import CheckoutScreen from './checkoutScreen';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getIsApplied } from 'Utils/promoUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 
 class CheckoutWrapper extends React.Component {
 	static propTypes = {

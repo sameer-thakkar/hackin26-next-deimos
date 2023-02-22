@@ -1,57 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import BreadCrumb from '../common/breadCrumb';
-import ProductRating from './productRating';
-import ProductPageDescriptors from './productPageDescriptors';
-import { getApiString } from 'Utils/urlUtils';
-import { getSuffixNameFromTag } from 'Utils/productUtils';
+import styled from 'styled-components';
+import ProductPageDescriptors from 'Components/common/productPageDescriptors';
 
-const ProductOverview = ({ product, params, disableTranslate, citiesMap }) => {
-	const {
-		collectionsFromRoot,
-		name,
-		reviewsDetails,
-		allTags,
-		city: { code: cityCode, displayName },
-	} = product;
-	const { lang } = params;
-	const apiLang = getApiString(lang);
-	const cityFeedLink = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-	const linkTexts = [displayName].concat(
-		collectionsFromRoot.map(category => category?.displayName),
-	);
+const ProductOverviewWrapper = styled.div`
+	margin: 3rem 0;
+`;
 
-	const linkUrls = [cityFeedLink].concat(
-		collectionsFromRoot.map(category => category?.urlSlugs?.[apiLang]),
-	);
-
-	const className = disableTranslate ? 'notranslate' : '';
-	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
-	const suffixProductName = getSuffixNameFromTag(allTags);
-	return (
-		<div className={`product-overview-wrapper-v2 ${className}`}>
-			<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
-			<div className='product-name-wrapper'>
-				<h1 className='product-name'>{`${name}${suffixProductName}`}</h1>
-			</div>
-			{ratingsCount > 0 ? (
-				<ProductRating
-					reviewsCount={reviewsCount}
-					numRatings={ratingsCount}
-					avgRating={averageRating}
-				/>
-			) : null}
-			<ProductPageDescriptors product={product} />
-		</div>
-	);
-};
-
-ProductOverview.propTypes = {
-	params: PropTypes.object,
-	product: PropTypes.object,
-	citiesMap: PropTypes.object,
-	disableTranslate: PropTypes.bool,
-	reviewSectionRef: PropTypes.any,
-};
+const ProductOverview = ({ product, disableTranslate, cookies }) => (
+	<ProductOverviewWrapper className={disableTranslate ? 'notranslate' : ''}>
+		<ProductPageDescriptors product={product} cookies={cookies} />
+	</ProductOverviewWrapper>
+);
 
 export default ProductOverview;

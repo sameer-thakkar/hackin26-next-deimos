@@ -17,7 +17,6 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { LOGIN_OPTION, QUERY_PARAM } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const EmailLoginBoxWrapper = styled.div`

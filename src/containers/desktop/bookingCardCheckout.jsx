@@ -35,7 +35,6 @@ import {
 	getExtraChargesList,
 	getInventoryDiscount,
 	getOriginalPrice,
-	getPriceBreakup,
 	getPricePayable,
 	getPriceSaved,
 	getWalletCreditsUsedForBooking,
@@ -44,7 +43,7 @@ import {
 	getAddressAsString,
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
-import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import Conditional from 'Components/common/conditional';
@@ -74,13 +73,6 @@ import {
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import {
-	showBoosterOnBookingSummary,
-	showCashbackOnBookingSummary,
-	showDateTimeOnBookingSummary,
-	showPaxInfoOnBookingSummary,
-	showTourInfoOnBookingSummary,
-} from 'Utils/checkoutScreenUtils';
 import { isNormalUser } from 'Utils/userUtils';
 import {
 	CalendarSvg,
@@ -95,10 +87,8 @@ import colors from 'Static/typography/colors';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import {
 	formatTime,
-	formatUsingMoment,
 	getCurrentDateInTimezone,
 	getDayName,
-	localDateTimetoMomentDate,
 } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -254,9 +244,11 @@ const EditLink = styled.a`
 	align-self: center;
 	text-align: right;
 	margin-left: 0.8rem;
+
 	&& {
 		color: ${colors.BEACH};
 	}
+
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 `;
 
@@ -334,11 +326,10 @@ const IconTextItem = styled.div`
 	gap: 0.8rem;
 	grid-template-columns: auto 1fr;
 	align-items: center;
-	${({ $color }) => $color && `color: ${$color};`}
 
+	${({ $color }) => $color && `color: ${$color};`}
 	${({ $justifyItems }) =>
 		$justifyItems && `justify-items: ${$justifyItems};`}
-
 	svg {
 		height: 1.6rem;
 		width: 1.6rem;
@@ -385,7 +376,6 @@ class BookingCardCheckout extends React.Component {
 		host: PropTypes.string.isRequired,
 		checkboxState: PropTypes.bool.isRequired,
 		onCheckboxToggle: PropTypes.func.isRequired,
-		isSingleTourDiscountedFuture: PropTypes.bool,
 		bookButtonText: PropTypes.string,
 		changeTourId: PropTypes.func.isRequired,
 		changeVariantId: PropTypes.func.isRequired,
@@ -629,12 +619,7 @@ class BookingCardCheckout extends React.Component {
 		});
 
 		return (
-			<Conditional
-				if={
-					showDateTimeOnBookingSummary(productTags) &&
-					!instantCheckout
-				}
-			>
+			<Conditional if={!instantCheckout}>
 				<StyledContainer
 					className='align-items-center justify-content-between'
 					marginTop={2.4}
@@ -681,8 +666,6 @@ class BookingCardCheckout extends React.Component {
 			},
 			selectedDate,
 			selectedTime,
-			productTags,
-			isSingleTourDiscountedFuture,
 			booking: { instantCheckout },
 			flowType,
 		} = this.props;
@@ -715,47 +698,40 @@ class BookingCardCheckout extends React.Component {
 		});
 
 		return (
-			<Conditional if={showTourInfoOnBookingSummary(productTags)}>
-				<StyledContainer
-					className='align-items-center justify-content-between'
-					marginTop={2}
-				>
-					<StyledContainerItem className='align-items-center'>
-						<TicketSvg
-							style={{ minWidth: '1.4rem' }}
-							className='w-2 h-2'
-						/>
-						<Text
-							className='block ml-1'
-							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-							color={colors.GREY['44']}
+			<StyledContainer
+				className='align-items-center justify-content-between'
+				marginTop={2}
+			>
+				<StyledContainerItem className='align-items-center'>
+					<TicketSvg
+						style={{ minWidth: '1.4rem' }}
+						className='w-2 h-2'
+					/>
+					<Text
+						className='block ml-1'
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						color={colors.GREY['44']}
+					>
+						{ticketDesc}
+					</Text>
+				</StyledContainerItem>
+				<StyledContainerItem>
+					<Conditional if={!instantCheckout}>
+						<Link
+							prefetch={false}
+							as={lastStageUrl}
+							href={lastStageRoute}
 						>
-							{ticketDesc}
-						</Text>
-					</StyledContainerItem>
-					<StyledContainerItem>
-						<Conditional
-							if={
-								!isSingleTourDiscountedFuture &&
-								!instantCheckout
-							}
-						>
-							<Link
-								prefetch={false}
-								as={lastStageUrl}
-								href={lastStageRoute}
+							<EditLink
+								className='edit-text block'
+								onClick={this.trackEditTour}
 							>
-								<EditLink
-									className='edit-text block'
-									onClick={this.trackEditTour}
-								>
-									{strings.CMN_EDIT}
-								</EditLink>
-							</Link>
-						</Conditional>
-					</StyledContainerItem>
-				</StyledContainer>
-			</Conditional>
+								{strings.CMN_EDIT}
+							</EditLink>
+						</Link>
+					</Conditional>
+				</StyledContainerItem>
+			</StyledContainer>
 		);
 	};
 
@@ -1003,13 +979,11 @@ class BookingCardCheckout extends React.Component {
 		return (
 			<Conditional
 				if={
-					(reviewCount > 20 ||
-						hasFreeCancellation ||
-						noFeesBooster ||
-						validityType === VALIDITY_TYPES.UNTIL_DATE ||
-						validityType ===
-							VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE) &&
-					showBoosterOnBookingSummary(this.props.productTags)
+					reviewCount > 20 ||
+					hasFreeCancellation ||
+					noFeesBooster ||
+					validityType === VALIDITY_TYPES.UNTIL_DATE ||
+					validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
 				}
 			>
 				<CVRBoosterContainer>
@@ -1168,12 +1142,7 @@ class BookingCardCheckout extends React.Component {
 
 		return (
 			<PricingBlockWrapper>
-				<Conditional
-					if={
-						showPaxInfoOnBookingSummary(productTags) &&
-						!this.isCombo
-					}
-				>
+				<Conditional if={!this.isCombo}>
 					{this.renderPricePerUserSelection()}
 				</Conditional>
 
@@ -1280,7 +1249,6 @@ class BookingCardCheckout extends React.Component {
 
 				<Conditional
 					if={
-						showCashbackOnBookingSummary(productTags) &&
 						isNormalUser(cookies) &&
 						showCashbackInfo &&
 						cashbackAmount > 0 &&

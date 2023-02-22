@@ -6,7 +6,7 @@ import { withRouter } from 'next/router';
 import PageLoader from '../common/pageLoader';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { setBookingDate } from 'Actions/booking';
 import {
 	addDay,
@@ -18,18 +18,17 @@ import {
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getBooking,
+	getCalendarInventories,
 	getDomainConfig,
 	getInventoryMap,
 	getPricing,
 	getProduct,
 	getSelectedDate,
-	getCalendarInventories,
 } from 'Utils/stateUtils';
 import { floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import DateBig from 'Containers/common/dateBig';
 import DatePickerBigMonth from './datePickerBigMonth';
-import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 
 const dateItemWidth = 8,
@@ -253,13 +252,6 @@ const DatePickerBigElements = ({
 		);
 	};
 
-	const getDiscountedFuturesTours = tourMap =>
-		Object.keys(tourMap).filter(tourId => {
-			const item = tourMap[tourId];
-			const tags = item?.[0]?.tags;
-			return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
-		});
-
 	const computeMinInventoryMap = () => {
 		const { inventoryMap } = inventoryData;
 		const minInventoryMapData = new Map(Object.entries(inventoryMap));
@@ -333,7 +325,6 @@ DatePickerBigElements.propTypes = {
 	excludedClassesForClosingCalendar: PropTypes.array,
 	shouldScrollIntoView: PropTypes.bool,
 	currentPage: PropTypes.string,
-	isDiscountedFutures: PropTypes.bool,
 	pricing: PropTypes.object,
 	domainConfig: PropTypes.object,
 };

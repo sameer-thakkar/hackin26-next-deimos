@@ -1,8 +1,4 @@
-import {
-	FLEXIBLE_START_TIME,
-	INVENTORY_TYPE,
-	PRODUCT_TAG_TYPE,
-} from 'Constants/constants';
+import { FLEXIBLE_START_TIME, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { takeOutKeys } from 'Utils/gen';
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
@@ -70,14 +66,10 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 				.filter(x => tourIdsWithFlexibleTime.indexOf(String(x)) !== -1)
 				.forEach(tourKey => {
 					const tourId = String(tourKey);
-					const tour = tourMap?.[String(tourId)]?.[0];
-					const { tags } = tour;
-					if (!tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
-						availableVariants.push({
-							id: tourId,
-							isAvailable: true,
-						});
-					}
+					availableVariants.push({
+						id: tourId,
+						isAvailable: true,
+					});
 				});
 		} else {
 			const filteredInventoryByTime = inventoryMapByDateTime?.[
@@ -88,14 +80,10 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 			if (filteredInventoryByTime) {
 				filteredInventoryByTime.forEach(inv => {
 					const variantId = String(inv?.tourId);
-					const tour = tourMap?.[variantId]?.[0];
-					const tags = tour?.tags;
-					if (!tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
-						availableVariants.push({
-							id: variantId,
-							isAvailable: true,
-						});
-					}
+					availableVariants.push({
+						id: variantId,
+						isAvailable: true,
+					});
 				});
 			}
 		}

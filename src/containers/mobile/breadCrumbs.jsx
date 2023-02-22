@@ -8,8 +8,8 @@ import PropTypes from 'prop-types';
 import { getCitiesMap, getProduct } from 'Utils/stateUtils';
 import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
 import {
-	trackEvent,
 	getExperiencePageEventCommonProperties,
+	trackEvent,
 } from 'Utils/analytics';
 /* Components */
 import BreadCrumb from 'Components/common/breadCrumb';

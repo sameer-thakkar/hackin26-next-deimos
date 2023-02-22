@@ -14,8 +14,8 @@ import Conditional from 'Components/common/conditional';
 /* Assets */
 import {
 	AccountSvg,
-	ExploreSvg,
 	CollectionsGridSvg,
+	ExploreSvg,
 	SearchIconSvg,
 } from 'Assets/svg/footer';
 

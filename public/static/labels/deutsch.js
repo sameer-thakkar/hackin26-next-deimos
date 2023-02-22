@@ -78,7 +78,6 @@ export const DE = {
 	CT_HEADER: 'Top Städte',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: 'ab',
 	BBC_BEST_DISCOUNT: 'bis zu {0} % Rabatt',
 	BBC_CTA_SELECT_DATE: 'Datum wählen',
@@ -108,7 +107,6 @@ export const DE = {
 	PPSC_CONTACT_TITLE: 'Haben Sie Fragen?',
 	PPSC_CONTACT_DESC: 'Unser 24-Stunden Support hilft Ihnen gern weiter.',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: 'Zuverlässige Plattform mit über 100.000 Besuchern pro Monat',
 	PPHP_PITCH_2: 'Die besten Preise und Last-Minute-Angebote',
 	PPHP_PITCH_3: 'Über 10.000 Erlebnisse',
@@ -280,7 +278,7 @@ export const DE = {
 	VPVS_CLOSES_AT: 'Schließt um: {0}',
 	VPVS_OPERATING_HOURS: 'Betriebszeiten:\n{0}–{1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: '{0} % Rabatt',
 	SAVE_UPTO_PERCENT: 'Bis zu {0} % Rabatt',
 
@@ -924,7 +922,6 @@ export const DE = {
 	CMN_HEADOUT_DISCOUNT: 'Headout-Rabatt',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Anmelden und schneller buchen',
-	CMN_CONTIUE_AS_GUEST: 'oder als Gast fortfahren',
 	CMN_LIVE_CHAT: 'Haben Sie Fragen? Nutzen Sie unseren 24-Stunden Live-Chat',
 	CMN_NEED_HELP: 'HILFE GEFÄLLIG?',
 	CMN_NEWLY_ARRIVED: 'Neu',
@@ -1277,257 +1274,8 @@ export const DE = {
 		LIVE: 'Updates zu Live-Status',
 		TRACK_ATTRACTION: 'Status der Attraktion prüfen',
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: 'Langeweile zu Hause?',
-		DESC: 'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
-		CTA: 'LOS GEHTS',
-	},
-
 	TOTAL_PAID: 'Gesamtbetrag',
 	FAQ: 'Häufig gestellte Fragen',
-	PURCHASE_AND_GIFT_CREDITS: {
-		HEADING:
-			'Mit Headout Credits können Sie bald wieder die Welt entdecken – flexibel, einfach, preisgünstig.',
-		IS_GIFT_CREDITS: 'Möchten Sie die Credits verschenken?',
-		SELECT_CURRENCY:
-			'Wählen Sie die Währung und den gewünschten Betrag aus',
-		CHAT_SECTION: {
-			HEADING: 'Nutzen Sie unseren Live-Chat',
-			SUB_TEXT: 'Sollten Sie Fragen haben,',
-		},
-		CHAT_WITH_US: 'nutzen Sie unseren Live-Chat.',
-		TOP_EXPERIENCES: 'Die besten Erlebnisse',
-		SLAB_TABS: {
-			PRICE_GET: '{0} für',
-			PRICE_PAY: '{0} erhalten',
-			BOOSTER_TEXT: 'Verkaufsschlager',
-			DISCOUNT_FIXED: '{0} % Rabatt',
-			DISCOUNT_CUSTOM: 'Bis zu 20 % Rabatt',
-			SELECT_AMOUNT: 'Anderer Betrag',
-			SELECT_AMOUNT_MODAL: 'Geben Sie den gewünschten Betrag ein',
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Sparen Sie 20 % – Sie haben es sich verdient',
-				SUB_TEXT:
-					'Die Zeit des Zuhausebleibens ist bald vorbei. Damit Sie die Welt wieder so richtig erleben können, bieten wir Ihnen in den nächsten 7 Tagen 20 % Rabatt auf Credits an. Los gehts!',
-			},
-			VALIDITY: {
-				HEADING: 'Flexibel und einfach die Welt entdecken',
-				SUB_TEXT:
-					'Die gekauften Credits können jederzeit und für wirklich jedes Erlebnis überall auf der Welt verwendet werden.',
-			},
-			GIFT: {
-				HEADING: 'Das perfekte Geschenk für Sie und andere',
-				SUB_TEXT:
-					'Schenken Sie sich selbst oder Ihren Liebsten mit Headout Credits eine aussichtsvolle Zukunft voller Erlebnisse – wir brauchen schließlich alle etwas, auf das wir uns freuen können.',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Credits kaufen',
-				SUB_TEXT:
-					'Nach dem Kauf erhalten Sie eine E-Mail zur Bestätigung, dass der Betrag Ihrem Headout-Konto gutgeschrieben wurde.',
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Erlebnis auswählen',
-				SUB_TEXT:
-					'Wann immer Sie wieder reisen möchten, wählen Sie einfach Ihr gewünschtes Erlebnis aus. Ihre Credits sind ein Leben lang gültig.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Geld sparen und die Welt sehen',
-				SUB_TEXT:
-					'Bei der Buchung werden Ihre Credits automatisch an der Kasse für Sie verrechnet – Ihr Abenteuer kann beginnen.',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'Was ist Headout?',
-				ANSWER: 'Unsere Welt zu erleben, ist ein grundlegender Bestandteil für unser gemeinsames Glück. Headout ist eine Online-Plattform für Erlebnisse mit dem Ziel, diese glücklichere Welt zu ermöglichen. Um überall für Unterhaltung und Freude zu sorgen, bieten wir hochwertige Erlebnisse für Menschen auf der ganzen Welt an.',
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'Wie können Credits eingelöst oder genutzt werden?',
-				ANSWER: 'Nach dem Kauf der Credits erhalten Sie eine E-Mail mit weiteren Informationen zur Einlösung. Ihre Credits werden Ihrem Konto sofort gutgeschrieben und können jederzeit sowie überall für den Kauf von beliebigen Erlebnissen verwendet werden. Ganz einfach und ohne Bedingungen.',
-			},
-			SEND_AS_GIFT: {
-				QUESTION: 'Wie werden verschenkte Credits zugestellt?',
-				ANSWER: 'Wenn Sie die Geschenkoption wählen, können Sie den Namen und die E-Mail-Adresse der Person angeben, der Sie mit den Credits eine Freude machen möchten. Der Beschenkte erhält dann eine E-Mail von Headout mit weiteren Informationen zum Geschenk und zur Verwendung. Sie erhalten ebenfalls eine E-Mail als Kaufs- und Zustellungsbestätigung Ihres Geschenks.',
-			},
-			EXPIRY: {
-				QUESTION:
-					'Haben diese Credits eine begrenzte Gültigkeitsdauer?',
-				ANSWER: 'Nein, die Credits können zu einem beliebigen Zeitpunkt eingelöst und verwendet werden.',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: 'Wie lauten die Nutzungsbedingungen?',
-				ANSWER: 'Es gibt keine. Das einzige, was Sie beachten müssen, ist, dass die Credits erst 4 Wochen nach dem Kauf eingelöst werden können.',
-			},
-			CHAT: {
-				QUESTION: 'Wo finde ich noch mehr Infos dazu?',
-				ANSWER: 'Ganz einfach:',
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: 'Geben Sie den gewünschten Betrag ein',
-				SUB_TEXT:
-					'Sie erhalten bis zu 20 % Rabatt auf den gewünschten Betrag',
-			},
-			GIFT_CREDIT: {
-				HEADING: 'Geben Sie den gewünschten Betrag ein',
-				SUB_TEXT:
-					'Sie erhalten bis zu 20 % Rabatt auf den gewünschten Betrag',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'Sie zahlen',
-				GIFT_CREDIT: 'Sie zahlen',
-				TO_GET: 'und erhalten',
-				DISCOUNT_PERCENT: '. Sie sparen {0} %!',
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Headout Credits kaufen',
-			BUY_NOW: 'Jetzt bezahlen',
-		},
-		BANNER: {
-			HEADING:
-				'Das Reisen geht wieder los: Erleben Sie mit den Ersparnissen von heute die Welt von morgen.',
-			SUB_TEXT:
-				'Erhalten Sie bis zu 20 % Rabatt auf Headout Credits und verwenden Sie Ihre Credits jederzeit, für jedes Erlebnis, überall und ohne Bedingungen.',
-			CTA: 'Headout Credits kaufen',
-		},
-	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Jetzt reservieren, später reisen, immer sparen',
-		INFO_SUBHEADING:
-			'Kaufen Sie ermäßigte Gutscheine, die bis zum {0} gültig sind, um Geld zu sparen und die Reiseindustrie zu unterstützen.',
-		HEADING: 'Jetzt buchen, später erleben',
-		KNOW_MORE: 'Mehr Infos',
-		CTA_TEXT: 'Für später reservieren',
-		CHECK_AVAILABILITY: 'Verfügbarkeit prüfen',
-		SELECT_DATE_TIME: 'Wählen Sie ein Datum für Ihre Buchung',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'Flexibles Reisen',
-				SUB_TEXT:
-					'Weil es momentan schwierig ist, feste Reisepläne zu machen, sind diese Gutscheine jederzeit bis zum {0} einlösbar.',
-			},
-			SAVE_MONEY: {
-				HEADING: 'Sofortige Ersparnisse',
-				SUB_TEXT:
-					'Mit unseren hohen Rabatten profitieren Sie schon jetzt von den Ersparnissen Ihrer nächste Reise.',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Erfüllte Reiseträume',
-				SUB_TEXT:
-					'Wir wollten alle schon immer die Welt bereisen und die nächsten Jahre bieten die perfekte Gelegenheit dafür – auf gehts!',
-			},
-		},
-		BANNER: {
-			TEXT: 'So funktioniert die Option',
-			CTA: 'Für später reservieren.',
-		},
-		HOW_IT_WORKS: {
-			HEADING: 'So funktionierts:',
-			INFORMATION: {
-				PICK: {
-					HEADING: 'Wählen Sie Ihr gewünschtes Erlebnis',
-					SUB_TEXT:
-						'Wir wollten alle schon immer die Welt bereisen und die nächsten Jahre bieten die perfekte Gelegenheit dafür – auf gehts!',
-				},
-				VOUCHER: {
-					HEADING: 'Kaufen Sie Ihren Gutschein',
-					SUB_TEXT:
-						'Alle Erlebnisse unter der Option Für später reservieren sind in Form eines flexiblen Gutscheins zum ermäßigten Preis erhältlich. Die Gutscheine können jederzeit bis zum {0} eingelöst werden.',
-				},
-				REDEEM: {
-					HEADING:
-						'Lösen Sie Ihren Gutschein zu einem beliebigen Zeitpunkt ein',
-					SUB_TEXT:
-						'Sie können das Datum Ihres Erlebnisses frei wählen und Ihr gewünschtes Zeitfenster auf Headout reservieren, sobald Ihre Reisepläne feststehen.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING: 'Auf zur nächsten Reise – die Welt ruft',
-		},
-		HAVE_QUESTION: 'Weitere Fragen beantworten wir gern im',
-		CHAT_US: 'Live-Chat',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION:
-						'Wie funktioniert die Option Für später reservieren?',
-					ANSWER: 'Mit Headout können Sie jetzt bequem Tickets für Erlebnisse, Attraktionen und Events buchen, ohne sich auf ein Datum und eine Uhrzeit festlegen zu müssen. Sie können die entsprechenden Produkte jetzt auf Headout.com kaufen und das Erlebnis zu einem beliebigen Zeitpunkt bis zum 31. Dezember 2021 buchen. Alle Produkte dieser Option werden zu einem Sonderrabatt angeboten. Sobald Sie reisebereit sind und die gebuchten Produkte einlösen möchten, können Sie die Buchung ausführen, indem Sie die gewünschte Erlebniszeit auf Headout.com auswählen.',
-				},
-				DATE_TIME: {
-					QUESTION:
-						'Wie kann ich die Option Für später reservieren auf Headout.com kaufen bzw. nutzen? Welche Produkte stehen zur Auswahl? ',
-					ANSWER: 'Welche Produkte auf Headout.com zur Auswahl stehen, können Sie auf der Website unter der Option Für später reservieren einsehen. Sie müssen das Datum und die Uhrzeit Ihres Besuchs nicht sofort festlegen, sondern können sich später für eine Erlebniszeit entscheiden. ',
-				},
-				USAGE: {
-					QUESTION:
-						'Wann kann ich Buchungen der Option Für später reservieren ausführen bzw. nutzen?',
-					ANSWER: 'Wählen Sie nach dem Öffnungsdatum des Veranstaltungsortes bzw. 30 Tage nach dem Kaufdatum (je nachdem, welches Ereignis später eintritt) das gewünschte Datum und die Uhrzeit Ihres Besuchs aus, um die Buchung auszuführen.',
-				},
-				CANCEL: {
-					QUESTION:
-						'Welche Stornierungsbedingungen gelten für diese Buchungen?',
-					ANSWER: 'Buchungen, die unter der Option Für später reservieren vorgenommen werden, können weder geändert noch storniert werden.',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Gibt es irgendwelche Beschränkungen oder Begrenzungen für den Kauf oder die Nutzung der Option Für später reservieren? ',
-					ANSWER: [
-						'Rabattgutscheine/-codes können nicht für die Option Für später reservieren verwendet werden.',
-						'Cashback oder Headout Credits aus Ihrem Headout Guthaben können nicht für die Buchung/Nutzung eines Erlebnisses der Option Für später reservieren verwendet werden. ',
-						'Sobald Sie die Buchung ausführen, d. h., sobald Sie ein Datum und eine Uhrzeit für Ihr Erlebnis wählen, können Sie die Buchung nicht mehr ändern oder stornieren. Ausgeführte Buchungen der Option Für später reservieren können auch nicht erstattet werden.',
-					],
-				},
-				EXERCISE: {
-					QUESTION:
-						'Wie führe ich Buchungen der Option Für später reservieren aus?',
-					ANSWER: [
-						'Nachdem der Zahlungsvorgang erfolgreich abgeschlossen wurde, erhalten Sie einen Buchungsbeleg und einen Gutschein für das ausgewählte Produkt.',
-						'Sobald der Veranstaltungsort oder das ausgewählte Produkt für Besucher geöffnet wird, erhalten Sie per E-Mail einen Buchungslink. Mit diesem Link können Sie Ihr gewünschtes Datum und Ihre gewünschte Uhrzeit für das Erlebnis auswählen, um die Buchung auszuführen. ',
-						'Sobald Sie die gewünschte Erlebniszeit ausgewählt und damit die Buchung ausgeführt haben, erhalten Sie per E-Mail einen Bestätigungsgutschein und ein Ticket für die Buchung. ',
-						'Gehen Sie zum gewünschten Zeitpunkt zum Veranstaltungsort und genießen Sie Ihr gewähltes Erlebnis.',
-					],
-				},
-			},
-		},
-		WALLET_PAGE_BUY_CREDITS: {
-			BASE_CURRENCY: 'Das entspricht',
-			VALIDITY: 'Credits haben eine unbegrenzte Gültigkeit',
-		},
-
-		REGULAR_BOOKING: {
-			HEADING: 'Erlebnis sofort buchen',
-			SUB_TEXT:
-				'Wählen Sie ein Datum, um Ihre Buchung abzuschließen. Das gewählte Datum Ihrer Buchung kann später nicht mehr geändert werden.',
-		},
-		LEARN_MORE: 'Weitere Infos',
-		CONFIRMATION_PAGE: {
-			BANNER: 'Sie erhalten in den nächsten 30 Tagen bzw., wenn der Veranstaltungsort für Besucher geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
-			NEXT_STEPS: 'Die nächsten Schritte',
-			PITCH: {
-				LINK: {
-					HEADING:
-						'Sie erhalten innerhalb von 30 Tagen bzw., wenn der Veranstaltungsort geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
-				},
-				TIMING: {
-					HEADING:
-						'Wählen Sie das gewünschte Datum und die gewünschte Uhrzeit aus.',
-				},
-				VISIT: {
-					HEADING:
-						'Gehen Sie zum Veranstaltungsort für Ihr Erlebnis.',
-				},
-			},
-		},
-	},
 	CBB_BOOK_NOW: 'Jetzt buchen',
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {

@@ -1,8 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import fetch from 'Utils/fetchWrapper';
-
-import { ALTS_CANCELLATION_SLACK_CHANNEL_ID } from 'Constants/constants';
-import { getPostRequest, getPutRequest } from 'Utils/fetchUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	try {

@@ -77,7 +77,6 @@ export const PT = {
 	CT_HEADER: 'Cidades mais Populares',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: 'a partir de',
 	BBC_BEST_DISCOUNT: 'até {0}% de desconto',
 	BBC_SAVE_DISCOUNT: 'Economize {0}%',
@@ -106,7 +105,6 @@ export const PT = {
 	PPSC_CONTACT_TITLE: 'Tem alguma dúvida?',
 	PPSC_CONTACT_DESC: 'Entre em contato com nosso atendimento 24h',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: 'Plataforma utilizada por mais de 100 mil pessoas todo mês',
 	PPHP_PITCH_2: 'Os menores preços e disponibilidades de última hora',
 	PPHP_PITCH_3: 'Descubra e aproveite mais de 15 mil experiências',
@@ -280,7 +278,7 @@ export const PT = {
 	VPVS_CLOSES_AT: 'Fecha às: {0}',
 	VPVS_OPERATING_HOURS: 'Horário de funcionamento:\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: 'Economize {0}%',
 	SAVE_UPTO_PERCENT: 'Economize até {0}%',
 
@@ -918,12 +916,10 @@ export const PT = {
 	CMN_HEADOUT_DISCOUNT: 'Desconto da Headout',
 	CMN_HEADOUT_WALLET: 'Carteira Headout',
 	CMN_FB_SIGN_IN: 'Faça login para reservar mais rápido',
-	CMN_CONTIUE_AS_GUEST: 'Ou continue sem login',
 	CMN_LIVE_CHAT: 'Tem uma dúvida? Chat ao vivo com nosso atendimento 24h',
 	CMN_NEED_HELP: 'PRECISA DE AJUDA?',
 	CMN_NEWLY_ARRIVED: 'Adicionados recentemente',
 	CMN_HEADOUT_CREDITS: 'Créditos Headout',
-	CMN_HEADOUT_GIFT_CREDITS: 'Cartão de presente Headout',
 	CMN_NEW: 'Novo',
 	CMN_LOADING: 'Carregando ... ',
 	CMN_UNAVAILABLE: 'Indisponível',
@@ -1273,245 +1269,7 @@ export const PT = {
 		LIVE: 'Atualizações dos status ao vivo',
 		TRACK_ATTRACTION: 'Verifique o status da atração',
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: 'Entediado dentro de casa?',
-		DESC: 'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
-		CTA: 'VAMOS LÁ!',
-	},
 	FAQ: 'Perguntas frequentes',
-	PURCHASE_AND_GIFT_CREDITS: {
-		TOP_CITIES: 'Use seus créditos em qualquer lugar do mundo',
-		HEADING:
-			'Com os Créditos Headout você explora o mundo novamente da maneira mais fácil e flexível, além de fazer economia.',
-		IS_GIFT_CREDITS: 'É um presente?',
-		SELECT_CURRENCY: 'Selecione a moeda e o valor',
-		CHAT_SECTION: {
-			HEADING: 'Entre em nosso chat',
-			SUB_TEXT: 'Caso tenha alguma pergunta',
-		},
-		CHAT_WITH_US: 'entrar em nosso chat aqui.',
-		TOP_EXPERIENCES: 'Melhores Experiências',
-		SLAB_TABS: {
-			PRICE_GET: 'Adquira {0}',
-			PRICE_PAY: 'por {0}',
-			BOOSTER_TEXT: 'Mais popular',
-			DISCOUNT_FIXED: 'Economize {0}%',
-			DISCOUNT_CUSTOM: 'Economize até 20%',
-			SELECT_AMOUNT: 'Escolha um valor',
-			SELECT_AMOUNT_MODAL: 'Insira o total que gostaria de adquirir',
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Economize 20% porque você merece',
-				SUB_TEXT:
-					'Sabemos que você mal pode esperar para sair por aí. E temos mais uma boa razão para isso. Nos próximos 7 dias, você pode adquirir nossos créditos com 20% de desconto. Vamos nessa!',
-			},
-			VALIDITY: {
-				HEADING: 'Fácil e com flexibilidade',
-				SUB_TEXT:
-					'Uma vez adquiridos, seus créditos podem ser usados quando você quiser, em qualquer experiência, em qualquer lugar do mundo.',
-			},
-			GIFT: {
-				HEADING:
-					'Um presente perfeito, para você ou para quem você ama',
-				SUB_TEXT:
-					'Com os Créditos Headout, você pode se presentear ou presentear a quem você ama com um futuro cheio de incríveis experiências. Afinal, são motivos assim que alegram nosso futuro!',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Adquira os créditos',
-				SUB_TEXT:
-					'Ao finalizar a compra, você receberá um e-mail para confirmar o valor que foi adicionado a sua conta Headout.',
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Escolha uma experiência',
-				SUB_TEXT:
-					'Quando estiver pronto para planejar sua viagem, escolha uma experiência que deseja realizar. Seus créditos não têm data de validade.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Economize e se divirta',
-				SUB_TEXT:
-					'Durante a reserva de uma experiência, seus créditos serão automaticamente adicionados na compra e você estará pronto para a aventura!',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'O que é a Headout?',
-				ANSWER: 'Aventurar-se no mundo em que vivemos é fundamental para a felicidade coletiva. Headout é uma plataforma de experiências online e nossa missão é desbloquear a felicidade do mundo, conectando experiências de alta qualidade com as pessoas e dando-lhes a oportunidade de se divertirem e se inspirarem.',
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'Como posso trocar ou usar os créditos?',
-				ANSWER: 'Ao adquirir os créditos, você receberá um e-mail com instruções de como trocá-los. Os créditos serão adicionados a sua conta imediatamente e podem ser usados na compra de qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
-			},
-			SEND_AS_GIFT: {
-				QUESTION: 'Se quiser presentear alguém, como funciona o envio?',
-				ANSWER: 'Se selecionar a opção presente, você pode adicionar o nome e o e-mail da pessoa a quem quer presentear. A pessoa receberá, então, um e-mail da Headout com os detalhes do presente e instruções sobre como usar os créditos. E você receberá um e-mail confirmando a compra e a entrega do presente.',
-			},
-			EXPIRY: {
-				QUESTION: 'Os créditos têm data de validade?',
-				ANSWER: 'Não! Você pode trocá-los quando quiser.',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: 'Quais são os termos e condições?',
-				ANSWER: 'Não há termos e condições. A única coisa que deve considerar é que a troca dos créditos só pode ser feita após 4 semanas depois de adquirí-los.',
-			},
-			CHAT: {
-				QUESTION: 'Onde consigo mais informações?',
-				ANSWER: 'É fácil, basta',
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: 'Insira o valor que gostaria de adquirir',
-				SUB_TEXT:
-					'Você receberá até 20% de desconto no valor total a pagar',
-			},
-			GIFT_CREDIT: {
-				HEADING: 'Insira o valor que gostaria de adquirir',
-				SUB_TEXT:
-					'Você receberá até 20% de desconto no valor total a pagar',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'Você paga',
-				GIFT_CREDIT: 'Você paga',
-				TO_GET: 'para adquirir',
-				DISCOUNT_PERCENT: '. {0}% de economia!',
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Adquira Créditos Headout',
-			BUY_NOW: 'Pagar agora',
-		},
-		BANNER: {
-			HEADING:
-				'Vamos viajar novamente! Economize hoje para explorar o mundo amanhã.',
-			SUB_TEXT:
-				'Receba até 20% de desconto nos Créditos Headout. Você pode usá-los para reservar qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
-			CTA: 'Adquirir Créditos Headout',
-		},
-	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Reserve agora, viaje quando quiser e economize sempre',
-		INFO_SUBHEADING:
-			'Compre vouchers com desconto e faça sua visita quando preferir até {0}. Economize e apoie a indústria do turismo!',
-		HEADING: 'Reserve agora, viaje quando quiser',
-		KNOW_MORE: 'Saiba mais',
-		CTA_TEXT: 'Reservar pra depois',
-		CHECK_AVAILABILITY: 'Checar disponibilidade',
-		SELECT_DATE_TIME: 'Selecione uma data específica para sua reserva',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'Escolha quando ir',
-				SUB_TEXT:
-					'Sabemos que é difícil planejar no momento, por isso você pode usar os vouchers em qualquer momento até {0}',
-			},
-			SAVE_MONEY: {
-				HEADING: 'Economize dinheiro, afinal você merece',
-				SUB_TEXT:
-					'Oferecemos descontos incríveis que ajudam não apenas a economizar dinheiro, mas são também motivos para você querer viajar em breve',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Risque da sua lista de desejos',
-				SUB_TEXT:
-					'Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!',
-			},
-		},
-		BANNER: {
-			TEXT: 'Como funciona a opção “Reservar pra depois”.',
-			CTA: 'Saiba mais',
-		},
-		HOW_IT_WORKS: {
-			HEADING: 'Como funciona?',
-			INFORMATION: {
-				PICK: {
-					HEADING: 'Escolha a experiência que sempre quis viver',
-					SUB_TEXT:
-						'Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!',
-				},
-				VOUCHER: {
-					HEADING: 'Compre seu voucher',
-					SUB_TEXT:
-						"Todas as experiências sinalizadas com 'Compre agora, vá depois' podem ser adquiridas como um voucher flexível com descontos incríveis e resgatadas a qualquer momento antes de {0}.",
-				},
-				REDEEM: {
-					HEADING: 'Resgate o valor e use sua reserva quando quiser',
-					SUB_TEXT:
-						'Você tem controle total e pode usar sua reserva na Headout quando confirmar seus planos.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING:
-				'O mundo está esperando - vamos explorá-lo de novo em breve',
-		},
-		HAVE_QUESTION: 'Tem alguma pergunta?',
-		CHAT_US: 'Entre no chat',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION: 'O que é a opção "Reservar pra depois"?',
-					ANSWER: 'Headout agora permite a você o conforto de reservar suas experiências favoritas, atrações, ingressos de entretenimento sem se comprometer com a data e hora. Você pode adquirir os produtos elegíveis no site Headout.com e optar por fazer a visita ou realizar a experiência em qualquer data futura até 31 de dezembro de 2021, conforme sua conveniência. Todos os produtos sob esta opção estão com descontos especiais. Quando estiver pronto para viajar e experimentar os produtos adquiridos, você pode usar a reserva escolhendo uma data e horário específicos para a mesma através do site Headout.com.',
-				},
-				DATE_TIME: {
-					QUESTION:
-						'Como posso adquirir ou usar a opção "Reservar pra depois" no site Headout.com? Quais produtos estão elegíveis para essa opção? ',
-					ANSWER: 'Para produtos elegíveis no Headout.com, você pode escolher a opção de "Reservar para depois". Não é necessário selecionar a data e hora da visita imediatamente, você pode escolher qualquer hora e data de acordo com sua conveniência em uma data futura.',
-				},
-				USAGE: {
-					QUESTION: 'Quando posso usar a reserva adquirida?',
-					ANSWER: 'Você pode usar a reserva escolhendo a data e hora da sua visita a qualquer momento após 30 dias da data de compra, considerando também a data de reabertura do local.',
-				},
-				CANCEL: {
-					QUESTION:
-						'Qual é a política de cancelamento para essas reservas?',
-					ANSWER: 'Não é possível alterar ou cancelar as reservas feitas com essa opção.',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Há restrições ou limitações na compra e uso dessas reservas? ',
-					ANSWER: [
-						'Descontos e cupons não podem ser utilizados para reservas com essa opção.',
-						'Cashback ou créditos Headout em sua carteira Headout não podem ser usados para reservar/adquirir qualquer experiência com essa opção. ',
-						'Ao usar sua reserva, escolhendo a data e hora, você não poderá alterá-la ou cancelá-la. As reservas também não poderão ser reembolsadas.',
-					],
-				},
-				EXERCISE: {
-					QUESTION: 'como usar essas reservas?',
-					ANSWER: [
-						'Você receberá um recibo e um comprovante de sua reserva futura para o produto selecionado após a conclusão do pagamento.',
-						'Quando o local ou o produto selecionado abrir para visitas, você receberá um link da reserva por e-mail. Usando este link, você poderá selecionar a data e hora de sua preferência para a reserva, ou seja, utilizá-la. ',
-						'Uma vez selecionada a data e hora preferidas, você receberá por e-mail um comprovante de confirmação e um ingresso da experiência. ',
-						'Visite o local na data e horário selecionados e aproveite a experiência que você escolheu.',
-					],
-				},
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Comece a explorar agora',
-			SUB_TEXT:
-				'Selecione uma data para sua reserva. Não será possível alterar a data da reserva mais tarde.',
-		},
-		LEARN_MORE: 'Saiba mais',
-		CONFIRMATION_PAGE: {
-			BANNER: 'Enviaremos um link para o seu e-mail para selecionar uma data e hora nos próximos 30 dias ou após a abertura do local para os visitantes.',
-			NEXT_STEPS: 'Próximos passos',
-			PITCH: {
-				LINK: {
-					HEADING:
-						'Você receberá um link da reserva por e-mail para selecionar data e hora nos próximos 30 dias ou quando o local abrir',
-				},
-				TIMING: {
-					HEADING: 'Selecione a data e hora de sua preferência',
-				},
-				VISIT: {
-					HEADING: 'Visite o local',
-				},
-			},
-		},
-	},
 	WALLET_PAGE_BUY_CREDITS: {
 		HEADING: 'Receba 25% de bônus em seus créditos!',
 		SUB_TEXT:
@@ -1520,7 +1278,7 @@ export const PT = {
 		BASE_CURRENCY: 'Valor',
 		VALIDITY: 'Seus créditos possuem validade ilimitada',
 	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Pagamento confirmado',
 			SUB_HEADING: 'Sua reserva realizada',

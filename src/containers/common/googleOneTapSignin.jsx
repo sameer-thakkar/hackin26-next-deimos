@@ -12,8 +12,8 @@ import {
 	GOOGLE_ONE_TAP,
 	GOOGLE_ONE_TAP_SCRIPT,
 	LOGIN_EVENT,
-	LOGIN_RECIPES,
 	LOGIN_OPTION,
+	LOGIN_RECIPES,
 } from 'Constants/constants';
 import { isSignedIn } from 'Utils/userUtils';
 import { error as logError } from 'Utils/logUtils';

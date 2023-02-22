@@ -8,8 +8,8 @@ import ProductPageBase, {
 } from 'Containers/common/productPage';
 import { GMap } from 'Components/common/lazyGMap';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
-import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
+import HtmlSection from 'Components/common/htmlSection';
+import ReviewSection from 'Components/mobile/reviewSection';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
@@ -28,14 +28,14 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
-import SimpleHeader from 'Components/mobile/productPageRevamped/simpleHeader';
-import ContentBookButton from 'Components/mobile/productPageRevamped/contentBookButton';
-import ProductCardGrid from 'Components/mobile/productPageRevamped/productCardGrid';
+import CustomHeader from 'Components/mobile/customHeader';
+import SimpleHeader from 'Components/mobile/simpleHeader';
+import ContentBookButton from 'Components/mobile/contentBookButton';
+import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
-import Summary from 'Components/common/productPageRevamped/summary';
-import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
+import Summary from 'Components/common/summary';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
@@ -51,17 +51,17 @@ import {
 } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
 import { updateUserAttributes } from 'Actions/user';
-import Alert from 'Components/common/productPageRevamped/alert';
+import Alert from 'Components/common/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
-import BannerCarousel from 'Components/mobile/productPageRevamped/bannerCarousel';
-import ProductOverview from 'Components/mobile/productPageRevamped/productOverview';
+import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
+import ProductOverview from 'Components/mobile/productOverview';
 import fonts from 'Static/typography/fonts';
-import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
-import MapSection from 'Components/common/productPageRevamped/mapSection';
+import AccordionContentSection from 'Components/common/accordionContentSection';
+import MapSection from 'Components/common/mapSection';
 import colors from 'Static/typography/colors';
 import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -507,7 +507,7 @@ class ProductPageElements extends ProductPageBase {
 		const body = (
 			<PhotosOverlayWrapper>
 				<PhotosBannerContainer>
-					<BannerCarousel
+					<ProductBannerCarousel
 						onSwipe={this.trackExperienceImageScrolled}
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
@@ -741,13 +741,12 @@ class ProductPageElements extends ProductPageBase {
 							</BoosterPosition>
 						</Conditional>
 
-						<BannerCarousel
+						<ProductBannerCarousel
 							onSwipe={this.trackExperienceImageScrolled}
 							banners={this.getBanners()}
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
 							pageType={PAGE_TYPE.EXPERIENCE}
-							isMobile
 						/>
 					</BannerContainer>
 				</Conditional>
@@ -932,6 +931,7 @@ class ProductPageElements extends ProductPageBase {
 								showMoreLink=''
 								shoeMoreLinkHref=''
 								horizontal={true}
+								isProductPage
 							/>
 						</FeedSectionContainer>
 					</Conditional>

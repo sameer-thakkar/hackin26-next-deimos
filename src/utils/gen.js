@@ -2,15 +2,15 @@ import Router from 'next/router';
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
+	BLOGS_SUPPORTED_LANG,
+	COUNTRY_CODES,
 	LANGS_WITH_COMMA_IN_PRICE,
-	TRAILING_CURRENCY_SYMBOLS_LANGS,
 	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
+	TRAILING_CURRENCY_SYMBOLS_LANGS,
 	UNIT_ABBREVIATIONS,
-	COUNTRY_CODES,
-	BLOGS_SUPPORTED_LANG,
 } from 'Constants/constants';
 import { clear, read, write } from './localStorageUtils';
 import {
@@ -276,6 +276,7 @@ export const removeSubArrayFromArray = (a, b) => {
 };
 
 export const makeTwoDigit = number => `0${number}`.slice(-2);
+
 export const assignPositiveValuedPropertyToObject = (object, value, key) =>
 	value ? { ...object, [key]: value } : object;
 

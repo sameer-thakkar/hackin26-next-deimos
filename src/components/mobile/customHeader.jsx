@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import styled from 'styled-components';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
@@ -8,8 +9,36 @@ import {
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 import Conditional from 'Components/common/conditional';
-import { ChevronBack } from 'Assets/commonSvgs';
+import colors from 'Static/typography/colors';
 import { CancelSvg } from 'Assets/svg/product';
+
+const CustomHeaderContainer = styled.div`
+	z-index: 102;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	padding: 0 2.4rem;
+	justify-content: space-between;
+	height: 5.6rem;
+	background-color: rgb(255, 255, 255);
+	border-bottom: 1px solid ${colors.GREY.EB};
+
+	.header-component-wrapper {
+		display: flex;
+		width: 100%;
+		justify-content: center;
+	}
+`;
+
+const CloseButtonWrapper = styled.div`
+	z-index: 1;
+
+	svg {
+		width: 2rem;
+	}
+`;
 
 class CustomHeader extends React.Component {
 	state = {
@@ -110,30 +139,31 @@ class CustomHeader extends React.Component {
 			experienceLink,
 			instantCheckout,
 		} = this.props;
+		const cancelIcon = icon || <CancelSvg />;
 		const { href, as } = experienceLink || {};
+
 		return (
-			<div
-				className={`custom-header-container ${
-					className ? className.toString() : ''
-				}`}
+			<CustomHeaderContainer
+				className={`${className ? className.toString() : ''}`}
 				ref={this.selfRef}
 			>
 				<Conditional if={!instantCheckout}>
-					<div
-						className='close-button-wrapper'
-						onClick={experienceLink ? null : onSVGClick}
+					<CloseButtonWrapper
+						onClick={
+							onSVGClick && !experienceLink ? onSVGClick : null
+						}
 					>
 						{experienceLink ? (
 							<Link href={href} as={as}>
-								{icon ? icon : <CancelSvg />}
+								{cancelIcon}
 							</Link>
 						) : (
-							<ChevronBack />
+							cancelIcon
 						)}
-					</div>
+					</CloseButtonWrapper>
 				</Conditional>
 				<div className='header-component-wrapper'>{children}</div>
-			</div>
+			</CustomHeaderContainer>
 		);
 	}
 }
@@ -142,7 +172,7 @@ CustomHeader.propTypes = {
 	onSVGClick: PropTypes.func,
 	children: PropTypes.object,
 	className: PropTypes.string,
-	icon: PropTypes.element,
+	svgSymbolId: PropTypes.string,
 	experienceLink: PropTypes.object,
 	instantCheckout: PropTypes.bool,
 };

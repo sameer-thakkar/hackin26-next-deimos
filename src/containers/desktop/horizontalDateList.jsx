@@ -13,7 +13,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateButton from 'Components/common/dateButton';
-const Calendar = dynamic(() => import('Containers/common/calendar'));
 import Conditional from 'Components/common/conditional';
 import DateBlock from 'Components/desktop/dateBlocks';
 
@@ -24,9 +23,14 @@ import {
 	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
-import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getCitiesMap,
+	getCurrenciesMap,
+	getPricing,
+} from 'Utils/stateUtils';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import { getCalendarInventories, getCurrenciesMap } from 'Utils/stateUtils';
 import { floorPrice, formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
@@ -46,6 +50,8 @@ import { CalendarSvg } from 'Assets/svg/calendar';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+
+const Calendar = dynamic(() => import('Containers/common/calendar'));
 
 const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;

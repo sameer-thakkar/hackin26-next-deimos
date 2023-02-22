@@ -233,13 +233,6 @@ export const getSourceFromUrl = location => {
 		: '';
 };
 
-export const getDiscountedFuturesBoolFromUrl = location => {
-	const query = getQueryObject(location);
-	return isQueryValid(query, QUERY_PARAM.DISCOUNTED_FUTURES)
-		? query[QUERY_PARAM.DISCOUNTED_FUTURES]
-		: '';
-};
-
 export const getInstantCheckoutFromUrl = location => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.INSTANT_CHECKOUT)

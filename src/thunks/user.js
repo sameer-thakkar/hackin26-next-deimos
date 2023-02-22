@@ -12,7 +12,6 @@ import {
 import {
 	COOKIE,
 	CUSTOM_HEADER,
-	LOGIN_OPTION,
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -71,135 +70,137 @@ const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
 	});
 };
 
-export const fetchUserDetails = ({ req, onSuccess }) => (
-	dispatch,
-	getState,
-) => {
-	const allCookies = Cookies.get();
-	const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
-	if (!isSignedInCookie) return Promise.resolve();
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
-	dispatch(requestUserDetails(currencyCode));
-	const url = `/api/v2/account/get/customer-details${currencyParam}`;
-	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
-	const trackFailure = err =>
-		trackEvent({
-			eventName: 'Customer Details API Failed',
-			...(err?.message && { 'Error Message': err.message }),
-		});
-
-	return fetch(url, options)
-		.then(response => response.json())
-		.then(json => {
-			setUserProfileTypeCookie({
-				userProfileType: json.userProfileType,
+export const fetchUserDetails =
+	({ req, onSuccess }) =>
+	(dispatch, getState) => {
+		const allCookies = Cookies.get();
+		const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
+		if (!isSignedInCookie) return Promise.resolve();
+		const state = getState();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = currencyCode
+			? `?base-currency=${currencyCode}`
+			: '';
+		dispatch(requestUserDetails(currencyCode));
+		const url = `/api/v2/account/get/customer-details${currencyParam}`;
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const trackFailure = err =>
+			trackEvent({
+				eventName: 'Customer Details API Failed',
+				...(err?.message && { 'Error Message': err.message }),
 			});
-			if (json.customerId) {
-				dispatch(receiveUserDetails({ json }));
-			}
-			identifyUser({ email: json.email, attributes: json });
-			sendUserVariablesToDataLayer(json);
-			if (onSuccess) onSuccess();
-			return json;
-		})
-		.then(json => {
-			if (json.customerId) {
-				dispatch(fetchUserWishlists(json.customerId));
-			}
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			dispatch(handleLoginFailure());
-			error(err);
-			trackFailure(err);
-			notify.showNetworkError(err);
-		});
-};
 
-export const authenticateAffiliate = ({ creds }) => dispatch => {
-	dispatch(requestAffiliateDetails());
-	dispatch(incrementAPICount());
-
-	return fetch(`/api/v2/account/auth/email`, getPostRequest(creds))
-		.then(response => response.json())
-		.then(json => {
-			if (json.customerId) {
-				dispatch(decrementAPICount());
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
 				setUserProfileTypeCookie({
 					userProfileType: json.userProfileType,
 				});
-				setIsSignedInCookie({ isSignedIn: true });
-				dispatch(receiveUserDetails({ json }));
-				window.location = json.landingUrl || '/';
-			} else {
-				dispatch(decrementAPICount());
-				const errorMsg =
-					'Login Failed. Password/Username might be incorrect';
-				throw new Error(errorMsg);
-			}
-		})
-		.catch(err => {
-			error(err);
-			dispatch(decrementAPICount());
-			notify.showNetworkError(err);
-		});
-};
-
-export const signInUser = ({
-	loginOption,
-	request,
-	cookies,
-	onSuccess,
-	onFailure,
-}) => (dispatch, getState) => {
-	const state = getState();
-	const currencyCode = getCurrentCurrency(state);
-	dispatch(requestUserDetails(currencyCode));
-	const url = `/api/v2/account/auth/${loginOption}-access-token`;
-
-	fetch(url, request)
-		.then(response => {
-			if (response.headers?.['X-H-AT'] !== null) {
-				return response.json();
-			}
-			let {
-				error: { message: errorMsg },
-			} = response.json();
-			errorMsg = errorMsg || 'Network Error';
-			throw new Error(errorMsg);
-		})
-		.then(json => {
-			dispatch(receiveUserDetails({ json }));
-			setIsSignedInCookie({ isSignedIn: true });
-			setUserProfileTypeCookie({
-				userProfileType: json.userProfileType,
+				if (json.customerId) {
+					dispatch(receiveUserDetails({ json }));
+				}
+				identifyUser({ email: json.email, attributes: json });
+				sendUserVariablesToDataLayer(json);
+				if (onSuccess) onSuccess();
+				return json;
+			})
+			.then(json => {
+				if (json.customerId) {
+					dispatch(fetchUserWishlists(json.customerId));
+				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				dispatch(handleLoginFailure());
+				error(err);
+				trackFailure(err);
+				notify.showNetworkError(err);
 			});
-			setIsSignedInCookie({ isSignedIn: true, cookies });
-			dispatch(receiveUserDetails({ json }));
-			sendUserVariablesToDataLayer(json);
-			identifyUser({ email: json.email, attributes: json });
-			if (onSuccess) {
-				onSuccess();
-			}
-			return json;
-		})
-		.then(json => {
-			if (json.customerId) {
-				dispatch(fetchUserWishlists(json.customerId));
-			}
-		})
-		.catch(err => {
-			error(`Error while signing in the user with ${loginOption}`, err);
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			notify.showNetworkError(err);
-			dispatch(handleLoginFailure());
-			if (onFailure) {
-				onFailure();
-			}
-		});
-};
+	};
+
+export const authenticateAffiliate =
+	({ creds }) =>
+	dispatch => {
+		dispatch(requestAffiliateDetails());
+		dispatch(incrementAPICount());
+
+		return fetch(`/api/v2/account/auth/email`, getPostRequest(creds))
+			.then(response => response.json())
+			.then(json => {
+				if (json.customerId) {
+					dispatch(decrementAPICount());
+					setUserProfileTypeCookie({
+						userProfileType: json.userProfileType,
+					});
+					setIsSignedInCookie({ isSignedIn: true });
+					dispatch(receiveUserDetails({ json }));
+					window.location = json.landingUrl || '/';
+				} else {
+					dispatch(decrementAPICount());
+					const errorMsg =
+						'Login Failed. Password/Username might be incorrect';
+					throw new Error(errorMsg);
+				}
+			})
+			.catch(err => {
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
+export const signInUser =
+	({ loginOption, request, cookies, onSuccess, onFailure }) =>
+	(dispatch, getState) => {
+		const state = getState();
+		const currencyCode = getCurrentCurrency(state);
+		dispatch(requestUserDetails(currencyCode));
+		const url = `/api/v2/account/auth/${loginOption}-access-token`;
+
+		fetch(url, request)
+			.then(response => {
+				if (response.headers?.['X-H-AT'] !== null) {
+					return response.json();
+				}
+				let {
+					error: { message: errorMsg },
+				} = response.json();
+				errorMsg = errorMsg || 'Network Error';
+				throw new Error(errorMsg);
+			})
+			.then(json => {
+				dispatch(receiveUserDetails({ json }));
+				setIsSignedInCookie({ isSignedIn: true });
+				setUserProfileTypeCookie({
+					userProfileType: json.userProfileType,
+				});
+				setIsSignedInCookie({ isSignedIn: true, cookies });
+				dispatch(receiveUserDetails({ json }));
+				sendUserVariablesToDataLayer(json);
+				identifyUser({ email: json.email, attributes: json });
+				if (onSuccess) {
+					onSuccess();
+				}
+				return json;
+			})
+			.then(json => {
+				if (json.customerId) {
+					dispatch(fetchUserWishlists(json.customerId));
+				}
+			})
+			.catch(err => {
+				error(
+					`Error while signing in the user with ${loginOption}`,
+					err,
+				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				notify.showNetworkError(err);
+				dispatch(handleLoginFailure());
+				if (onFailure) {
+					onFailure();
+				}
+			});
+	};
 
 export const updateAffiliateDetails = body => dispatch => {
 	dispatch(incrementAPICount());
@@ -273,27 +274,22 @@ export const signOut = () => (dispatch, getState) => {
 		});
 };
 
-export const requestEmailLoginLink = ({
-	email,
-	redirectUrl,
-	language,
-	host,
-	onSuccess,
-	onFailure,
-}) => () => {
-	const postOptions = getPostRequest({ email, redirectUrl, language });
-	const { headers } = postOptions;
-	const customHeaders = new Headers(headers);
-	customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
-	const requestOptions = {
-		...postOptions,
-		headers: customHeaders,
+export const requestEmailLoginLink =
+	({ email, redirectUrl, language, host, onSuccess, onFailure }) =>
+	() => {
+		const postOptions = getPostRequest({ email, redirectUrl, language });
+		const { headers } = postOptions;
+		const customHeaders = new Headers(headers);
+		customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
+		const requestOptions = {
+			...postOptions,
+			headers: customHeaders,
+		};
+		return fetch(`/api/v3/account/email/send-login-link`, requestOptions)
+			.then(() => onSuccess())
+			.catch(err => {
+				onFailure();
+				notify.showNetworkError(err);
+				error(err);
+			});
 	};
-	return fetch(`/api/v3/account/email/send-login-link`, requestOptions)
-		.then(() => onSuccess())
-		.catch(err => {
-			onFailure();
-			notify.showNetworkError(err);
-			error(err);
-		});
-};

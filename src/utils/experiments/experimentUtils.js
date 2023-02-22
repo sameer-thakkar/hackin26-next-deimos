@@ -1,7 +1,7 @@
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { error } from '../logUtils';
 import UniqueId from '../uniqueId';
-import { EXPERIMENTS, EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, EXPERIMENTS } from 'Constants/experiments';
 import { trackEvent } from '../analytics';
 
 export const resolveBucket = (experiment, cookies) => {

@@ -2,13 +2,6 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
-
-/* Components/Containers */
-const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
-const StickyHeaderFooter = dynamic(() =>
-	import('Containers/mobile/stickyHeaderFooter'),
-);
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -17,6 +10,12 @@ import {
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+
+/* Components/Containers */
+const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
+const StickyHeaderFooter = dynamic(() =>
+	import('Containers/mobile/stickyHeaderFooter'),
+);
 
 const shouldShowStickyHeaderFooter = location =>
 	getSourceFromUrl(location) !== 'ios_app' &&

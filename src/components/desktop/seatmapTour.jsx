@@ -21,7 +21,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { isLttShow } from 'Utils/bookingUtils';
 

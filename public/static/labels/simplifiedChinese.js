@@ -73,7 +73,6 @@ export const ZH_HANS = {
 	CT_HEADER: '热门城市',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: '从',
 	BBC_BEST_DISCOUNT: '至{0}%的折扣',
 	BBC_CTA_SELECT_DATE: '选择日期',
@@ -95,7 +94,6 @@ export const ZH_HANS = {
 	PPSC_CONTACT_TITLE: '有任何疑问？',
 	PPSC_CONTACT_DESC: '请随时联系我们24小时客服',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: '每月超过10万用户使用的可信赖平台',
 	PPHP_PITCH_2: '获享最优价格和当天可预定服务',
 	PPHP_PITCH_3: '探索超过1万多款体验',
@@ -223,7 +221,7 @@ export const ZH_HANS = {
 	VPVS_CLOSES_AT: '关闭时间： {0}',
 	VPVS_OPERATING_HOURS: '运营时间：\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: '节省{0}%',
 	SAVE_UPTO_PERCENT: '节省高达{0}%',
 
@@ -675,7 +673,6 @@ export const ZH_HANS = {
 	CMN_HEADOUT_DISCOUNT: 'Headout折扣',
 	CMN_HEADOUT_WALLET: 'Headout钱包',
 	CMN_FB_SIGN_IN: '更快预定请登入',
-	CMN_CONTIUE_AS_GUEST: '或继续以访客身份',
 	CMN_LIVE_CHAT: '遇到问题？请与我们的24小时客服联系。',
 	CMN_NEED_HELP: '需要帮助？',
 	CMN_NEWLY_ARRIVED: '新活动',

@@ -69,7 +69,6 @@ export const KO = {
 	CT_HEADER: '인기 도시',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: '부터',
 	BBC_BEST_DISCOUNT: '최대 {0}%까지 할인',
 	BBC_CTA_SELECT_DATE: '날짜를 선택하세요',
@@ -90,7 +89,6 @@ export const KO = {
 	PPSC_CONTACT_TITLE: '궁금한 점이 있으신가요?',
 	PPSC_CONTACT_DESC: '24시간 상시 대기중인 서포트팀에 문의하세요',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PICTH_1: '매 월 10만명 이상의 유저들이 믿고 사용하는 플랫폼',
 	PPHP_PICTH_2: '마지막 남은 자리를 최저가로 구매하세요',
 	PPHP_PICTH_3: '10,000개 이상의 체험을 경험해보세요',
@@ -224,7 +222,7 @@ export const KO = {
 	VPVS_CLOSES_AT: '종료: {0}',
 	VPVS_OPERATING_HOURS: '운영시간:\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: '{0}% 절약',
 	SAVE_UPTO_PERCENT: '최대{0}% 절약',
 
@@ -726,7 +724,6 @@ export const KO = {
 	CMN_HEADOUT_DISCOUNT: '헤드아웃 할인',
 	CMN_HEADOUT_WALLET: '헤드아웃 지갑',
 	CMN_FB_SIGN_IN: '빠른 예약을 위한 로그인',
-	CMN_CONTIUE_AS_GUEST: '또는 게스트로 예약 진행하기',
 	CMN_LIVE_CHAT:
 		'궁금한 점이 있으신가요? 24시간 상시 대기중인 서포트팀에 채팅으로 문의하세요',
 	CMN_NEED_HELP: '도움이 필요하신가?',
@@ -1051,12 +1048,7 @@ export const KO = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: "Bored inside? Don't be.",
-		DESC: 'We have found a way to head out from home and see the world from your couch.',
-		CTA: 'TAKE ME THERE',
-	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Payment Confirmed',
 			SUB_HEADING: 'You purchased Reservation',
@@ -1064,117 +1056,6 @@ export const KO = {
 	},
 	TOTAL_PAID: 'Total Paid',
 	FAQ: 'Frequently asked questions',
-	PURCHASE_AND_GIFT_CREDITS: {
-		HEADING:
-			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
-		IS_GIFT_CREDITS: 'Is this a Gift?',
-		SELECT_CURRENCY: 'Select your currency and amount',
-		CHAT_SECTION: {
-			HEADING: 'Chat with us',
-			SUB_TEXT: 'If you have any queries',
-		},
-		CHAT_WITH_US: 'chat with us here.',
-		TOP_EXPERIENCES: 'Experiences waiting for you when you are ready',
-		TOP_CITIES: 'Use your credits worldwide',
-		SLAB_TABS: {
-			PRICE_GET: 'Get {0}',
-			PRICE_PAY: 'for {0}',
-			BOOSTER_TEXT: 'Most popular',
-			DISCOUNT_FIXED: 'Save {0}%',
-			DISCOUNT_CUSTOM: 'Save upto 20%',
-			SELECT_AMOUNT: 'Choose an amount',
-			SELECT_AMOUNT_MODAL: 'Enter the amount you would like to get',
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Save 20% because you deserve to',
-				SUB_TEXT:
-					"We know you can't wait to get out. Let us give you another reason. For the next 7 days, you can buy our credits at 20% off. Let’s go!",
-			},
-			VALIDITY: {
-				HEADING: 'We like it flexible and easy',
-				SUB_TEXT:
-					'Once bought, your credits can be used whenever you want for absolutely any experience anywhere in the world.',
-			},
-			GIFT: {
-				HEADING: 'Perfect gift, for yourself or others',
-				SUB_TEXT:
-					'With Headout credits, you can gift yourself or a loved one a brighter future full of incredible experiences. After all, we all need something to look forward to.',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Get your credits',
-				SUB_TEXT:
-					'Once your purchase is done, you will get an email to confirm the amount has been added to your Headout account',
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Pick any experience',
-				SUB_TEXT:
-					'When you are ready to head out, pick any experience you want to go. Your credits are valid forever.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Save money & enjoy',
-				SUB_TEXT:
-					'During checkout, your credits will automatically get applied to your purchase and off you go on an adventure',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'What is Headout?',
-				ANSWER: 'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'How do you redeem or use the credits?',
-				ANSWER: 'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
-			},
-			SEND_AS_GIFT: {
-				QUESTION: 'If I send it as a gift, how is it delivered?',
-				ANSWER: 'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
-			},
-			EXPIRY: {
-				QUESTION: 'Do these credits expire?',
-				ANSWER: 'They don’t! Redeem and use them at any time.',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: 'What are the terms and conditions?',
-				ANSWER: 'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
-			},
-			CHAT: {
-				QUESTION: 'Where can I get more answers?',
-				ANSWER: "That's easy, just",
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: 'Enter the amount you would like to get',
-				SUB_TEXT:
-					'You will get up to 20% discount on how much you need to pay',
-			},
-			GIFT_CREDIT: {
-				HEADING: 'Enter the amount you would like to get',
-				SUB_TEXT:
-					'You will get up to 20% discount on how much you need to pay',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'You will pay',
-				GIFT_CREDIT: 'You will pay',
-				TO_GET: 'to get',
-				DISCOUNT_PERCENT: ". That's {0}% in savings!",
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Get Headout Credits',
-			BUY_NOW: 'Pay Now',
-		},
-		BANNER: {
-			HEADING:
-				"We'll travel again. Save today for that beautiful tomorrow.",
-			SUB_TEXT:
-				'Get up to 20% off on Headout Credits. Use them anytime for any experience anywhere in the world. No conditions applied.',
-			CTA: 'Buy Headout Credits',
-		},
-	},
 	WALLET_PAGE_BUY_CREDITS: {
 		HEADING: 'Get 25% bonus credits!',
 		SUB_TEXT:
@@ -1182,134 +1063,6 @@ export const KO = {
 		CTA_TEXT: 'Buy Now',
 		BASE_CURRENCY: 'That’s worth',
 		VALIDITY: 'Your Credits are valid forever',
-	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Book now, save money & go whenever',
-		INFO_SUBHEADING:
-			'Buy discounted vouchers and visit anytime until {0}. Save money & support travel industry!',
-		HEADING: 'Book Now, Experience Whenever',
-		KNOW_MORE: 'Know More',
-		CTA_TEXT: 'Book Now, Go Whenever',
-		BOOK_NOW_GO: 'Book Now, Go Whenever',
-		CTA_GET_THIS: 'Get This',
-		BANNER_HEADING: 'Not sure about your dates?',
-		BANNER_SUBHEADING: 'Book now, save {0}% & go whenever.',
-		BANNER_DESCRIPTION:
-			'Book this experience at a discount & get the freedom to pick your exact slot later. Applies for any slot after {0}. Voucher is valid until {1}',
-		CHECK_AVAILABILITY: 'Check Availability',
-		SELECT_DATE_TIME: 'Select a specific date for your booking',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'You can go when you like',
-				SUB_TEXT:
-					"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until {0}.",
-			},
-			SAVE_MONEY: {
-				HEADING: 'Save money because you deserve it',
-				SUB_TEXT:
-					'The steep discounts that you see here are designed to help you save money and give you every reason to want to travel soon',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Tick off your bucket list',
-				SUB_TEXT:
-					"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
-			},
-		},
-		GO_WHENEVER: 'Buy Now, Save Money & Go Whenever',
-		BANNER: {
-			TEXT: 'Book now, go whenever.',
-			CTA: 'Learn More',
-		},
-		HOW_IT_WORKS: {
-			HEADING: 'How it works?',
-			INFORMATION: {
-				PICK: {
-					HEADING: "Pick the experience you've always wanted",
-					SUB_TEXT:
-						"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
-				},
-				VOUCHER: {
-					HEADING: 'Buy your voucher',
-					SUB_TEXT:
-						"All experiences under 'Book Now, Go Whenever' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before {0}.",
-				},
-				REDEEM: {
-					HEADING: 'Redeem and reserve whenever you are ready',
-					SUB_TEXT:
-						'You are in complete control and can reserve your slot on Headout when your plans are firm.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING: "The world is waiting - let's head back out soon",
-		},
-		HAVE_QUESTION: 'Have another question?',
-		CHAT_US: 'Chat with us',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION: 'What is the “Book Now, Go whenever” option?',
-					ANSWER: 'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
-				},
-				DATE_TIME: {
-					QUESTION:
-						'How can I buy or use the “Book Now, Go whenever” option on Headout.com? Which products are eligible under this option? ',
-					ANSWER: "For eligible products on Headout.com, you can choose the option of “Book Now, Go whenever” on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
-				},
-				USAGE: {
-					QUESTION:
-						'When can I exercise or use the “Book Now, Go whenever”  bookings?',
-					ANSWER: 'You can exercise these bookings by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
-				},
-				CANCEL: {
-					QUESTION:
-						'What is the cancellation policy for these bookings?',
-					ANSWER: 'You can not amend or cancel the bookings made under “Book Now, Go whenever” option.',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Are there any restrictions or limits on purchase or use of the “Book Now, Go whenever” bookings? ',
-					ANSWER: [
-						'Any discount coupon/ code will not be applicable for "Book Now, Go whenever" purchases.',
-						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Book Now, Go whenever option.',
-						'Once you exercise this booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised bookings will not be eligible for any refund as well.',
-					],
-				},
-				EXERCISE: {
-					QUESTION: 'How do I exercise these bookings?',
-					ANSWER: [
-						'You will receive a receipt and a voucher of your booking for the selected product upon successful completion of the payment.',
-						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the booking under Book Now, Go whenever option. ',
-						'Once you select the preferred date & time and thereby exercise the booking, you will receive a confirmation voucher & ticket for the same via email.  ',
-						'Visit the venue on the selected date & time and enjoy the experience you have chosen.',
-					],
-				},
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Book Now',
-			SUB_TEXT: 'Select a date or time slot to book your experience.',
-		},
-		LEARN_MORE: 'Learn More',
-		CONFIRMATION_PAGE: {
-			VISIT: 'Visit anytime until {0}.',
-			BANNER: 'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
-			NEXT_STEPS: 'Next Steps',
-			PITCH: {
-				LINK: {
-					HEADING:
-						'You will get a booking link in email to select date and time within next 30 days or when the venue opens up',
-				},
-				TIMING: {
-					HEADING: 'Select your preferred date & time',
-				},
-				VISIT: {
-					HEADING: 'Visit the venue',
-				},
-			},
-		},
 	},
 	CITY_DROPDOWN: {
 		DEFAULT_TEXT: 'Where to?',

@@ -31,8 +31,6 @@ import {
 } from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
-import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -188,28 +186,10 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onCityMismatch({ cityCode }) {
 		dispatch(changeCity({ cityCode }));
 	},
-	onOpenDiscountedFuturesModal({ showCTA }) {
-		dispatch(openDiscountedFuturesModal({ showCTA }));
-	},
 	selectVariantId({ id, variantId }) {
 		dispatch(setBookingVariantId({ id, variantId }, false));
 	},
 });
-
-const handleDiscountedFuturesCTA = ({ product, lang }) => {
-	const { id } = product;
-	let filteredLang = lang;
-	if (lang === 'en') {
-		filteredLang = '';
-	}
-	if (typeof window !== 'undefined') {
-		const { protocol, hostname } = window.location;
-		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-			id,
-			lang: filteredLang,
-		})}?isDiscountedFutures=1`;
-	}
-};
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);
 
@@ -217,4 +197,4 @@ const serverFunctions = {};
 
 export default ProductPageElements;
 
-export { serverFunctions, connectProductPage, handleDiscountedFuturesCTA };
+export { serverFunctions, connectProductPage };

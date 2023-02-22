@@ -1,93 +1,108 @@
 import React from 'react';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import ProductRating from './productRating';
-import ProductPageDescriptors from './productPageDescriptors';
-import Conditional from '../common/conditional';
-import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import ProductPageDescriptors from 'Components/common/productPageDescriptors';
 import ProductPriceSection from './productPriceSection';
-
-import { PeopleWatchingSvg } from 'Assets/svg/boosters';
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
+import { PeopleWatchingSvg } from 'Assets/svg/boosters';
+import { strings } from 'Constants/strings';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import {
+	getExperiencePageEventCommonProperties,
+	trackEvent,
+} from 'Utils/analytics';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
-const ProductOverview = ({ product }) => {
-	const {
-		reviewsDetails,
-		name,
-		reviewSectionRef,
-		currency,
-		listingPrice,
-		discountedFuturesListingPrice,
-		allTags,
-	} = product;
-	let filteredListingPrice = listingPrice;
-	let normalFinalPrice = Number.MAX_SAFE_INTEGER;
-	if (listingPrice) {
-		const { finalPrice } = listingPrice;
-		normalFinalPrice = finalPrice;
+const ProductName = styled.h1`
+	font-family: ${fonts.HALYARD.DISPLAY};
+	font-size: 2.1rem;
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	letter-spacing: 0.08rem;
+	line-height: 2.8rem;
+	color: ${colors.GREY['44']};
+
+	margin: 0 0 2rem;
+`;
+
+const PriceRatingWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+`;
+
+const CVRBoosters = styled.p`
+	font-size: 1.4em;
+	margin: 0.7em 0 0.3em 0;
+	display: flex;
+	align-items: center;
+
+	svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: 1rem;
 	}
-	if (discountedFuturesListingPrice) {
-		const {
-			finalPrice: discountedFuturePrice,
-		} = discountedFuturesListingPrice;
-		if (Number(normalFinalPrice) > Number(discountedFuturePrice)) {
-			filteredListingPrice = discountedFuturesListingPrice;
-		}
+
+	.people-watching {
+		color: ${colors.PURPS};
+		font-weight: 500;
 	}
+`;
+
+const ProductOverview = ({ product, cookies }) => {
+	const { reviewsDetails, name, currency, listingPrice, allTags } = product;
+
 	const { averageRating, ratingsCount } = reviewsDetails;
-	const peopleWatching = false;
-	let priceLength = 0;
-	if (filteredListingPrice) {
-		const { finalPrice } = filteredListingPrice;
-		if (finalPrice) {
-			priceLength = String(finalPrice).length;
-		}
-	}
-	const suffixProductName = getSuffixNameFromTag(allTags);
-	return (
-		<div className='product-overview-wrapper-v2'>
-			<div
-				className={`product-description-wrapper ${
-					priceLength > 4 ? 'columnize' : ''
-				}`}
-			>
-				<div className='name-rating-wrapper'>
-					<div className='product-name-wrapper'>
-						<h1 className='product-name'>{`${name}${suffixProductName}`}</h1>
-					</div>
-				</div>
-			</div>
 
-			<div className='product-price-rating-wrapper'>
+	const peopleWatching = false;
+	const suffixProductName = getSuffixNameFromTag(allTags);
+
+	const trackRatingsWidgetClicks = () => {
+		trackEvent({
+			eventName: 'Ratings Widget Clicked',
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
+
+	return (
+		<>
+			<ProductName>{`${name}${suffixProductName}`}</ProductName>
+			<PriceRatingWrapper>
 				<ProductPriceSection
 					currency={currency}
-					listingPrice={filteredListingPrice}
+					listingPrice={listingPrice}
 				/>
 				<Conditional if={ratingsCount > 0}>
 					<ProductRating
-						reviewSectionRef={reviewSectionRef}
 						numRatings={ratingsCount}
 						avgRating={averageRating}
+						trackRatingsWidgetClicks={trackRatingsWidgetClicks}
 					/>
 				</Conditional>
-			</div>
+			</PriceRatingWrapper>
+			<Conditional if={isTourGroupOpenDated(product)}>
+				<BookNowTravelLaterBanner />
+			</Conditional>
+
 			{peopleWatching ? (
-				<p className='cvr-boosters people-watching'>
+				<CVRBoosters className='people-watching'>
 					<PeopleWatchingSvg />
 					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
-				</p>
+				</CVRBoosters>
 			) : null}
-			<ProductPageDescriptors product={product} />
-		</div>
+			<ProductPageDescriptors product={product} cookies={cookies} />
+		</>
 	);
 };
 
 ProductOverview.propTypes = {
 	product: PropTypes.object,
 	cookies: PropTypes.object,
-	params: PropTypes.object,
-	disableTranslate: PropTypes.bool,
-	reviewSectionRef: PropTypes.any,
+	disableTranslate: PropTypes.bool.isRequired,
 };
 
 export default withCookies(ProductOverview);

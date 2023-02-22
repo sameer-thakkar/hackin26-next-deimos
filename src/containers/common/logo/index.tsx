@@ -1,11 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
-
-import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 
 import LinkWrapper from 'Components/common/linkWrapper';

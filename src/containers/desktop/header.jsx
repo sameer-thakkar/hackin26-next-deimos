@@ -18,13 +18,6 @@ import CurrencySelector from 'Containers/desktop/currencySelector';
 import LanguageSelector from 'Containers/desktop/languageSelector';
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
-const CategoriesDropdownInformation = dynamic(
-	() => import('Containers/desktop/categoriesDropdownInformation'),
-	{
-		ssr: false,
-	},
-);
-
 /* Redux Store */
 import { changeCity } from 'Actions/city';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
@@ -83,14 +76,21 @@ import { trackEvent } from 'Utils/analytics';
 /* Assets */
 import {
 	AppIconSvg,
-	HelpIcon,
 	GlobeIcon,
 	HamburgerIcon,
+	HelpIcon,
 } from 'Assets/svg/header';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+
+const CategoriesDropdownInformation = dynamic(
+	() => import('Containers/desktop/categoriesDropdownInformation'),
+	{
+		ssr: false,
+	},
+);
 
 const OverflowAnimation = keyframes`
 	0% {

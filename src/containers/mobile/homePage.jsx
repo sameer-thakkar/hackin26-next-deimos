@@ -113,7 +113,6 @@ class HomePage extends React.Component {
 
 	render() {
 		const {
-			params,
 			paramLang,
 			cityCodes,
 			citiesMap,

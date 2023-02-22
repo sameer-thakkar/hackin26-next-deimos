@@ -5,14 +5,14 @@ import dynamic from 'next/dynamic';
 
 /* Constants */
 import {
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE,
-	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
-	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -35,7 +35,7 @@ import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { getFaqSlicesScriptMeta, getBannerImage } from 'Utils/metaTagUtils';
+import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';

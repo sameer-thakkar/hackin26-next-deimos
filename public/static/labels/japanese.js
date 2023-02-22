@@ -73,7 +73,6 @@ export const JA = {
 	CT_HEADER: 'ヒット行先',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: 'から',
 	BBC_BEST_DISCOUNT: '{0}%までの的割引',
 	BBC_CTA_SELECT_DATE: '日付を選択',
@@ -95,7 +94,6 @@ export const JA = {
 	PPSC_CONTACT_TITLE: 'お問合せ',
 	PPSC_CONTACT_DESC: '24/7サポート',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: '毎月10万人以上が利用する信頼できるプラットフォーム',
 	PPHP_PITCH_2: '最安値保証と即予約確定あり',
 	PPHP_PITCH_3: '1万以上の体験を探索する',
@@ -225,7 +223,7 @@ export const JA = {
 	VPVS_CLOSES_AT: '終了時間： {0}',
 	VPVS_OPERATING_HOURS: '運営期間：\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: '{0}%割引',
 	SAVE_UPTO_PERCENT: '最大{0}%割引',
 
@@ -705,7 +703,6 @@ export const JA = {
 	CMN_HEADOUT_DISCOUNT: 'Headout割引',
 	CMN_HEADOUT_WALLET: 'Headout財布',
 	CMN_FB_SIGN_IN: '登録して速く予約する',
-	CMN_CONTIUE_AS_GUEST: 'ゲストとして続行',
 	CMN_LIVE_CHAT: '質問がある？ 24時間年中無休サポートとライブチャットする。',
 	CMN_NEED_HELP: 'ヘルプ',
 	CMN_NEWLY_ARRIVED: '新着',
@@ -1003,11 +1000,6 @@ export const JA = {
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
-	},
-	HEADOUT_FROM_HOME: {
-		TITLE: "Bored inside? Don't be.",
-		DESC: 'We have found a way to head out from home and see the world from your couch.',
-		CTA: 'TAKE ME THERE',
 	},
 	CITY_DROPDOWN: {
 		DEFAULT_TEXT: 'Where to?',

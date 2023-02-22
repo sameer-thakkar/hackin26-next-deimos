@@ -7,6 +7,7 @@ import { useMediaQuery } from 'Hooks/useMediaQuery';
 import { PAGE_TYPE } from 'Constants/constants';
 /* Redux Store */
 import { changePage } from 'Actions/page';
+
 function AudioGuide() {
 	const isMobile = useMediaQuery('(max-width: 680px)');
 

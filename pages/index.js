@@ -41,6 +41,7 @@ import { strings } from 'Constants/strings';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
 	loading: () => <PageLoader />,
 });

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
-import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
+import BestPriceGuaranteed from './bestPriceGuaranteed';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { LocationSvg } from 'Assets/svg/product';

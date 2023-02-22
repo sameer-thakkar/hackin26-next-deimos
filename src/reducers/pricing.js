@@ -3,7 +3,6 @@ import { pricingActions } from 'Actions/pricing';
 import { ActionTypes } from 'Actions/actions';
 import { toLocalDateTime } from 'Utils/dateUtils';
 import { FIELD_NAME, PRICE_RANGE_DELIMETER } from 'Constants/constants';
-import { getCurrenciesMap } from 'Utils/stateUtils';
 
 /**
  *  Takes in userFields array and returns new userFields after

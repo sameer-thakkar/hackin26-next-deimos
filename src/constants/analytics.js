@@ -83,7 +83,7 @@ export const ANALYTICS_PROPERTIES = {
 	IS_PINNED_CARD_PRESENT: 'Is Pinned Card Present',
 	IS_COMPARISON_CARD_PRESENT: 'Is Comparison Card Present',
 	IS_VIDEO_PRESENT: 'Is Video Present',
-	BANNER_TYPE: 'Banner Type',
+	BANNER_TYPE: 'ProductBanner Type',
 	HSID_LOAD_TIME: 'HSID Load Time',
 	EXPERIMENT_NAME: 'Experiment Name',
 	COMPONENT_NAME: 'Component Name',
@@ -117,15 +117,15 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
-	MIN_PAX_BANNER_VIEWED: 'Select Page Banner Viewed',
+	MIN_PAX_BANNER_VIEWED: 'Select Page ProductBanner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
 	HOME_PAGE: {
 		SECTION_VIEWED: 'Home Page Section Viewed',
-		BANNER_CLICKED: 'Home Page Banner Clicked',
+		BANNER_CLICKED: 'Home Page ProductBanner Clicked',
 	},
 	CITY_PAGE: {
 		SECTION_VIEWED: 'City Page Section Viewed',
-		BANNER_CLICKED: 'City Page Banner Clicked',
+		BANNER_CLICKED: 'City Page ProductBanner Clicked',
 	},
 	SEARCH: {
 		STARTED: 'Search Started',
@@ -178,8 +178,8 @@ export const ANALYTICS_EVENTS = {
 	},
 	MEMBERSHIP: {
 		BANNER: {
-			VIEWED: 'Membership Banner Viewed',
-			CLICKED: 'Membership Banner CTA Clicked',
+			VIEWED: 'Membership ProductBanner Viewed',
+			CLICKED: 'Membership ProductBanner CTA Clicked',
 		},
 		BENEFITS: {
 			VIEWED: 'Membership Benefits Viewed',

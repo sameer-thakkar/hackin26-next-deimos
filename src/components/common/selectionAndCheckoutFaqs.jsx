@@ -3,7 +3,7 @@ import React from 'react';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { TextBlock as Text, getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
 /* Components/Containers */
 import Accordion from 'Components/common/covid19Travel/accordion';

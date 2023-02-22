@@ -8,10 +8,10 @@ import { getDomainConfig } from 'Utils/stateUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import {
+	CustomerSupportMobile,
+	FeatureMediaMobile,
 	HappyCustomersMobile,
 	TrustPilotLogoMobile,
-	FeatureMediaMobile,
-	CustomerSupportMobile,
 } from 'Assets/svg/trust';
 
 const WhyHeadoutContainer = styled.div`

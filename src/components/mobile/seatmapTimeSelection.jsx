@@ -5,7 +5,7 @@ import TourTimeSelectionBase from '../common/tourTimeSelection';
 import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import { getDistinctTimes } from 'Utils/pricingUtils';
-import { trackEvent, trackBookingFlowCTAClick } from 'Utils/analytics';
+import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
@@ -15,7 +15,7 @@ import {
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { EN } from 'Static/labels/english';

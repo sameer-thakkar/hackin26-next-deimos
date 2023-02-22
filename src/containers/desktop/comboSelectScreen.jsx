@@ -41,6 +41,7 @@ import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoutes,
+	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -56,7 +57,6 @@ import { EN } from 'Static/labels/english';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 

@@ -7,7 +7,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Constants */
-
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

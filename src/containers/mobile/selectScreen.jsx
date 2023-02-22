@@ -7,22 +7,22 @@ import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import {
 	getBooking,
+	getCalendarInventories,
 	getDomainConfig,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
-	getCalendarInventories,
 } from 'Utils/stateUtils';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	setBookingTime,

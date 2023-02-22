@@ -13,7 +13,6 @@ import {
 	getPricing,
 	getProduct,
 	isDigitalExperienceCity,
-	isDiscountedFutureProductType,
 } from 'Utils/stateUtils';
 import { takeOutKeys } from 'Utils/gen';
 import { getOpenCloseTime } from 'Utils/tourUtils';
@@ -857,7 +856,6 @@ const mapStateToProps = (state, ownProps) => ({
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),
-	isDiscountedFlow: isDiscountedFutureProductType(state),
 });
 
 const mapDispatchToProps = {

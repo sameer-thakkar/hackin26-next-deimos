@@ -22,7 +22,7 @@ export const VARIANTS = {
 export const EXPERIMENT_NAMES = {
 	GOOGLE_PAY: 'Google Pay',
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
-	HOLIDAY_BANNER_VISIBILITY: 'Holiday Banner Visibility',
+	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
 	PINNED_CARD: 'Pinned Card CTA experiment',
 	GOOGLE_PAY_CTA_TYPE: 'Google Pay CTA Type',

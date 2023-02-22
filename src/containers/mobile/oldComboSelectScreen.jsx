@@ -31,9 +31,11 @@ import {
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { trackPageLoaded } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getTourTimeFromInventory,
+} from 'Utils/bookingFlowUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { getTourTimeFromInventory } from 'Utils/checkoutScreenUtils';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));

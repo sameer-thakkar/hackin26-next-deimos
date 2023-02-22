@@ -1,4 +1,3 @@
-/* Packages */
 import React from 'react';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
@@ -7,12 +6,10 @@ import exitIntentDetector from 'ouibounce';
 import {
 	Container,
 	ContainerItem,
+	getFontDetailsByLabel,
 	Icon,
 	TextBlock as Text,
-	getFontDetailsByLabel,
 } from '@headout/aer';
-
-/* Components & Container */
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
@@ -36,25 +33,22 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import Timer from 'Components/common/timer';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import SlimModal from 'Components/desktop/genericSlimModal';
-
-/* Constants */
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
-	PAYMENT_METHOD,
 	EXPRESS_CHECKOUT_OPTIONS,
-	PROFILE_TYPE,
+	INFORMATION_BANNER_TYPE,
 	NORMAL_BOOKING_FLOW,
+	PAYMENT_METHOD,
+	PROFILE_TYPE,
+	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { RESERVATION_SESSION_STORAGE_KEY } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-
-/* Utils */
 import {
 	identifyGuestUser,
 	sendVariableToDataLayer,
@@ -81,20 +75,12 @@ import {
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import {
-	getCheckoutInfoBannerType,
-	showPaxSelectionElement,
-	showPromoCodeSection,
-	showUserDetailsSubtextElement,
-} from 'Utils/checkoutScreenUtils';
-import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
-import { identifyCardProvider } from 'Utils/paymentUtils';
-import { debounce } from 'Utils/gen';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import {
 	getCancellationPolicyByTourId,
@@ -109,8 +95,6 @@ import {
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-
-/* Assets */
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import { getSeatNumbers } from 'Utils/checkoutUtils';
@@ -451,8 +435,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			cashbackAmount,
 			cashbackAmountAsString,
 			productTags,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
 			paxValidation,
 			paxAvailability,
 			tour,
@@ -498,8 +480,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return {
 			productTags,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
 			pricePayable,
 			cashbackAmount,
 			cashbackAmountAsString,
@@ -647,10 +627,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<Conditional
 				if={
 					!isReservationFlow(product) &&
-					showPaxSelectionElement({
-						flowType,
-						productTags,
-					}) &&
+					flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 					!this.isCombo
 				}
 			>
@@ -715,12 +692,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
 		const showPaxSelectionElem =
-			showPaxSelectionElement({
-				flowType,
-				productTags,
-			}) &&
-			!this.isCombo &&
-			!this.shouldSkipPaxSelection();
+			isNotSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
 		return (
 			<>
 				<Text
@@ -737,15 +709,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				>
 					{strings.CPUD_ENTER_DETAILS}
 				</Text>
-				<Conditional if={showUserDetailsSubtextElement(productTags)}>
-					<Text
-						className='mt-.5 block'
-						color={colors.GREY['44']}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-					>
-						{strings.PMPCMN_BOOK_TEXT}
-					</Text>
-				</Conditional>
+				<Text
+					className='mt-.5 block'
+					color={colors.GREY['44']}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+				>
+					{strings.PMPCMN_BOOK_TEXT}
+				</Text>
 				<CustomFieldsContainer
 					productTags={productTags}
 					forceValidate={forceValidate}
@@ -869,7 +839,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
-	renderPromoCodeSection = childrenProps => {
+	renderPromoCodeSection = () => {
 		const {
 			booking,
 			product,
@@ -878,33 +848,28 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			user,
 			onSetPromoCode,
 		} = this.props;
-		const { productTags } = childrenProps;
+
 		return (
-			<Conditional if={showPromoCodeSection(productTags)}>
-				<PromoCode
-					booking={booking}
-					product={product}
-					pricing={pricing}
-					onPromoCodeApply={this.handlePromoCodeApply}
-					onSetPromoCode={onSetPromoCode}
-					onPromoCodeInputChange={onPromoCodeInputChange}
-					user={user}
-				/>
-			</Conditional>
+			<PromoCode
+				booking={booking}
+				product={product}
+				pricing={pricing}
+				onPromoCodeApply={this.handlePromoCodeApply}
+				onSetPromoCode={onSetPromoCode}
+				onPromoCodeInputChange={onPromoCodeInputChange}
+				user={user}
+			/>
 		);
 	};
 
 	renderFootnote = () => {
-		const { host, isGiftCreditProduct, isSelfCreditProduct, productTags } =
-			this.props;
+		const { host, productTags } = this.props;
 		return (
 			<CheckoutFootnote
 				onCheckboxToggle={this.onCheckboxToggle}
 				host={host}
 				productTags={productTags}
 				checkboxState={!this.state.userSubscribed}
-				isGiftCreditProduct={isGiftCreditProduct}
-				isSelfCreditProduct={isSelfCreditProduct}
 				bookButtonText={getBookButtonText(
 					this.props.paymentMethodsInfo,
 					this.state.paymentMethod,
@@ -958,7 +923,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<>
 				{this.renderUserCountSelection(childrenProps)}
 				{this.renderUserInfoSection(childrenProps)}
-				{this.renderPromoCodeSection(childrenProps)}
+				{this.renderPromoCodeSection()}
 				{this.renderPaymentSection()}
 				{this.renderFootnote(childrenProps)}
 				{this.renderBookButton()}
@@ -1110,9 +1075,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							<Container direction='col' tailwind='w-full'>
 								<CheckoutInformationalBanner
 									cancellationPolicy={cancellationPolicy}
-									type={getCheckoutInfoBannerType({
-										productTags,
-									})}
+									type={
+										INFORMATION_BANNER_TYPE.CANCELLATION_INFO
+									}
 									ticketValidity={ticketValidity}
 									booking={booking}
 								/>

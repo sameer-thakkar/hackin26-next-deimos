@@ -9,6 +9,7 @@ import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	MWEB_DRAWER_TYPES,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
@@ -22,7 +23,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
-import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import { setBookingTourId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import GroupSelection from './groupSelection';
 import PersonSelection from './personSelection';
@@ -31,16 +32,16 @@ import { strings } from 'Constants/strings';
 import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
+	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
 	resetBookingFlow,
-	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -50,7 +51,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { RightArrowSvg } from 'Assets/svg/product';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { MWEB_DRAWER_TYPES } from 'Constants/constants';
 
 const SVGSelectPaxScreenContainer = styled.div`
 	.slideup-popup-content-wrapper {

@@ -274,7 +274,7 @@ const CitiesPageElements = ({
 
 	const trackBannerClick = () => {
 		trackEvent({
-			eventName: 'City Page Banner Clicked',
+			eventName: 'City Page ProductBanner Clicked',
 		});
 	};
 

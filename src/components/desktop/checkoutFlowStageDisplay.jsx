@@ -3,9 +3,9 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	QUERY_PARAM,
-	ANALYTICS_FLOW_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
@@ -20,9 +20,9 @@ import { truncateToWord } from 'Utils/stringUtils';
 import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
+	getAnalyticsFlowType,
 	getBookingFlowUrl,
 	isComboVariant,
-	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import colors from 'Static/typography/colors';

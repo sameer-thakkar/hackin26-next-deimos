@@ -211,7 +211,6 @@ HeaderLogin.propTypes = {
 	cookies: PropTypes.object,
 	openModal: PropTypes.func,
 	isUserInfoLoading: PropTypes.bool,
-	isSelfCreditProduct: PropTypes.bool,
 	ignoreWishList: PropTypes.bool,
 };
 

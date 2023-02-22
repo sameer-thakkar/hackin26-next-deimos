@@ -8,7 +8,6 @@ import Checkbox from 'Components/common/checkbox';
 import TermsSection from 'Containers/common/termsSection';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
-import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -45,8 +44,7 @@ const CheckoutFootnote = ({
 		<Conditional
 			if={
 				!(isBookingCard && PlatformUtils.isDesktop()) &&
-				showUserSubscriptionCheckbox &&
-				showSubscriptionSectionOnBookingSummary(productTags)
+				showUserSubscriptionCheckbox
 			}
 		>
 			<ContainerItem tailwind='mt-2'>

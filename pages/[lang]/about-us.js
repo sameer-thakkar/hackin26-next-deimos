@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 /* Components/Containers */
-import AboutUsDesktop from 'Components/desktop/aboutus/aboutUs';
+import AboutUsDesktop from 'Components/desktop/aboutUs';
 
 const AboutUsPage = () => {
 	return (

@@ -310,8 +310,7 @@ const InternationalPage = ({
 					links={[
 						{
 							text: 'Attractions Reopening',
-							href:
-								'/post-covid-19-tourist-attractions-reopening',
+							href: '/post-covid-19-tourist-attractions-reopening',
 						},
 						{
 							text: 'Travel Restrictions',
@@ -745,9 +744,10 @@ InternationalPage.getInitialProps = async () => {
 		accordions: accordions,
 		metaDescription: internationalData['Meta Description'],
 		seoTitle: internationalData['SEO Title'],
-		bannerImage: internationalData['Banner Image'][0].url,
-		mobileBannerImage: internationalData['Mobile Banner Image'][0].url,
-		bannerIntroduction: internationalData['Banner Introduction'],
+		bannerImage: internationalData['ProductBanner Image'][0].url,
+		mobileBannerImage:
+			internationalData['Mobile ProductBanner Image'][0].url,
+		bannerIntroduction: internationalData['ProductBanner Introduction'],
 		internationalTravelContent: internationalData['International Travel'],
 		internationalTravelHeading:
 			internationalPageHeadings['International Travel'],

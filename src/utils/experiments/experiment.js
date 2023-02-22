@@ -79,10 +79,11 @@ class Experiment {
 			);
 			const cookieValueRange = this.range(numberOfSetBits);
 
-			const cookieValueForExperiment = this.getCookieHashValueForExperiment(
-				cookieHash,
-				this.experimentName,
-			);
+			const cookieValueForExperiment =
+				this.getCookieHashValueForExperiment(
+					cookieHash,
+					this.experimentName,
+				);
 
 			const bucketIndex = this.resolveBucketIndex(
 				cookieValueForExperiment,

@@ -4,7 +4,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import sliceHandler from './sliceHandler';
 import { RichText } from 'prismic-reactjs';
 import Accordion from 'Components/common/slices/accordion';
-import RichContent, { H2, Paragraph, TitleTextCombo } from './richContent';
+import RichContent, { H2, TitleTextCombo } from './richContent';
 import PropTypes from 'prop-types';
 import Conditional from '../conditional';
 import colors from 'Static/typography/colors';

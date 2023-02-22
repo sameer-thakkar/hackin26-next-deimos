@@ -1,12 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Heading from 'Components/common/heading';
-import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import {
@@ -25,7 +24,6 @@ import PageLoader from 'Components/common/pageLoader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import {
 	getAnalyticsFlowType,
-	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
@@ -53,7 +51,6 @@ import {
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldDisableTranslate,
-	showNonExperiencesConfirmationPage,
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
 import {
@@ -76,6 +73,7 @@ import CashbackSection from 'Containers/common/cashbackSection';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import fonts from 'Static/typography/fonts';
 import { shouldShowMembershipBanner } from 'Utils/cityUtils';
+
 const MembershipBanner = dynamic(() =>
 	import(
 		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
@@ -548,7 +546,6 @@ class ConfirmationPage extends React.Component {
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
-		isDiscountedFutureProduct: PropTypes.bool,
 		logoConfig: PropTypes.object,
 		originalTimezone: PropTypes.string,
 	};
@@ -795,7 +792,6 @@ class ConfirmationPage extends React.Component {
 			pricing,
 			isFetchingOrderStatusConfirmation,
 			user,
-			productTags,
 			originalTimezone,
 			currenciesMap,
 			cookies,
@@ -819,7 +815,6 @@ class ConfirmationPage extends React.Component {
 			bookingId,
 			userFields,
 			bookingResponse,
-			stage,
 			selectedVariantId,
 			itineraryDetails,
 		} = booking;
@@ -863,35 +858,10 @@ class ConfirmationPage extends React.Component {
 			booking,
 			bookingId: bookingIdForPolicyContent,
 		});
-
 		const showMembershipBanner = shouldShowMembershipBanner({
 			tgid: id,
 			cityCode: currentCity?.cityCode,
 		});
-
-		if (showNonExperiencesConfirmationPage(productTags)) {
-			if (user) {
-				Router.replace(
-					`/profile/[profileTypePage]?${getQueryStringFromObject({
-						profileTypePage: 'credits',
-					})}`,
-					`/profile/credits?${getQueryStringFromObject({
-						profileTypePage: 'credits',
-					})}`,
-				);
-				return null;
-			}
-			return (
-				<NonExperienceConfirmationPage
-					booking={booking}
-					isConfirmationStage={
-						stage === BOOKING_FLOW_STAGE.CONFIRMATION
-					}
-					productTags={productTags}
-					user={user}
-				/>
-			);
-		}
 
 		return (
 			<ProductBookingWrapper className='product-booking-wrapper'>

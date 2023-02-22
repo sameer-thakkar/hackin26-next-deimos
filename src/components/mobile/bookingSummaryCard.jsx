@@ -78,7 +78,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import AvailabilityText from './availabilityText';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
-import { BookNowTravelLaterBanner } from 'Components/common/productPageRevamped/bookNowTravelLaterBanner';
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import { strings } from 'Constants/strings';
 import {
 	setBookingTourId,
@@ -86,17 +86,9 @@ import {
 	setPromoCode,
 } from 'Actions/booking';
 import {
-	showCashbackOnBookingSummary,
-	showDateTimeOnBookingSummary,
-	showPaxInfoOnBookingSummary,
-	showPromoCodeSection,
-	showTourInfoOnBookingSummary,
-} from 'Utils/checkoutScreenUtils';
-import {
 	getCancellationPolicyString,
 	getFormattedValidUntilDate,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	getOpenDatedValidity,
 } from 'Utils/productUtils';
 import { isNormalUser } from 'Utils/userUtils';
 import {
@@ -137,6 +129,7 @@ import {
 	Separator,
 } from './priceSummary/styles';
 import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
+
 const TourBreakupSection = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -240,6 +233,7 @@ const ProductSummary = styled.div`
 	width: 100vw;
 	padding: ${({ isStickyVariant }) =>
 		isStickyVariant ? '0.5rem 0 0' : '2.4rem 2rem 0'};
+
 	.review {
 		margin-top: -0.8rem;
 	}
@@ -248,6 +242,7 @@ const ProductSummary = styled.div`
 		padding-left: ${({ isStickyVariant }) => isStickyVariant && '2.4rem'};
 		transition: width 250ms ease-in;
 		width: ${({ isStickyVariant }) => (isStickyVariant ? '100%' : '70%')};
+
 		.name {
 			margin-bottom: ${props => (props.isOnSelectPage ? '0' : '0.8rem')};
 			${({ isStickyVariant, pageHasScrolled }) =>
@@ -266,6 +261,7 @@ const ProductSummary = styled.div`
 			width: ${({ isStickyVariant, pageHasScrolled }) =>
 				isStickyVariant && pageHasScrolled ? '85%' : '100%'};
 		}
+
 		transition: width 100ms ease-in;
 		${({ isStickyVariant, pageHasScrolled }) =>
 			isStickyVariant && pageHasScrolled
@@ -962,9 +958,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 		return (
 			<BookingSummaryContainer className='price-summary'>
 				<div className='price-summary-container'>
-					{showPaxInfoOnBookingSummary(productTags) &&
-						!isCombo &&
-						this.getPaxBreakup()}
+					{!isCombo && this.getPaxBreakup()}
 					{this.isSeatmapProduct
 						? pricesWithSelections.map(
 								({ type, number, price }, i) => (
@@ -1015,12 +1009,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 							tooltipType='billable currency'
 						/>
 					</Conditional>
-
-					{/* Todo: below will include product & coupon cashback */}
-					{cashbackAmount &&
-					showCashbackOnBookingSummary(productTags) &&
-					isNormalUser(cookies) &&
-					showCashbackInfo ? (
+					<Conditional
+						if={
+							cashbackAmount &&
+							isNormalUser(cookies) &&
+							showCashbackInfo
+						}
+					>
 						<BreakupItemTooltip
 							text={cashbackText}
 							tooltipHTML={tooltipText}
@@ -1032,13 +1027,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 								) : null
 							}
 						/>
-					) : null}
-
-					<Conditional
-						if={
-							showPromoCodeSection(productTags) && !isOnSelectPage
-						}
-					>
+					</Conditional>
+					<Conditional if={!isOnSelectPage}>
 						<PromoCode
 							booking={booking}
 							product={product}
@@ -1129,8 +1119,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 			time: selectedTime,
 		});
 		const ticketDescription = this.getTicketDescription();
-		if (!ticketDescription && showTourInfoOnBookingSummary(productTags))
-			return;
+
+		if (!ticketDescription) return;
+
 		return (
 			<IconTextWrapper threeColumn>
 				<TicketSvg />
@@ -1278,13 +1269,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 						/>
 					</Conditional>
 
-					<Conditional
-						if={
-							showDateTimeOnBookingSummary(productTags) &&
-							!instantCheckout &&
-							!isCombo
-						}
-					>
+					<Conditional if={!instantCheckout && !isCombo}>
 						<DateTicketTypeContainer
 							isStickyVariant={isStickyVariant}
 						>

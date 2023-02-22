@@ -7,9 +7,9 @@ import { notify } from 'Components/common/notify';
 
 /* Actions */
 import {
-	requestCategories,
 	receiveCategories,
 	receiveCategorySections,
+	requestCategories,
 } from 'Actions/categories';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProducts } from 'Actions/product';

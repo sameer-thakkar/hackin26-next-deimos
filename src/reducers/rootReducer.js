@@ -34,8 +34,6 @@ import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { gtm } from 'Reducers/gtm';
 import { domainConfig } from 'Reducers/domainConfig';
 import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { discountedFutures } from 'Reducers/discountedFutures';
-import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { collectionsStore } from 'Reducers/collections';
 import { categoriesStore } from 'Reducers/categories';
 import { calendarInvsStore } from 'Reducers/calendar';
@@ -79,8 +77,6 @@ const rootReducer = combineReducers({
 	userGeoLocation,
 	gtm,
 	selectedSeatsValidationDetails,
-	discountedFutures,
-	creditsDiscountedSlabs,
 	collectionsStore,
 	categoriesStore,
 	calendarInvsStore,

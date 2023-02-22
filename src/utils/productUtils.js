@@ -5,8 +5,8 @@ import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
+	GP_MOTORS_TGIDS,
 	MAX_DESCRIPTORS_DISPLAYED,
-	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
@@ -15,10 +15,9 @@ import {
 	TICKETS_CATEGORY,
 	TOUR_TYPE,
 	VALIDITY_TYPES,
-	GP_MOTORS_TGIDS,
 } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
-import { formatPrice, getFirstOccurringDate } from './gen';
+import { formatPrice } from './gen';
 import {
 	addDay,
 	format,
@@ -30,7 +29,6 @@ import {
 	getHumanReadableDateTime,
 	getMomentLocaleAndHumanReadableDate,
 	isDateValid,
-	localDateToJsDate,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -104,19 +102,6 @@ export const getURLSlugForEntity = ({
 	return `${relative ? '' : getBaseUrl()}${productUrl}`;
 };
 
-export const getAlternateURL = ({ product, paramLang, relative = false }) => {
-	if (!product) return null;
-	const productUrl = product?.url;
-	const canonicalUrl = product?.canonicalUrl;
-	const langPrefix =
-		paramLang && paramLang.toUpperCase() !== 'EN'
-			? `/${paramLang.toLowerCase()}`
-			: '';
-	return `${relative ? '' : getBaseUrl()}${langPrefix}${
-		canonicalUrl || productUrl
-	}`;
-};
-
 export const isNoIndex = ({
 	product,
 	paramLang = 'en',
@@ -139,68 +124,6 @@ export const isProductSupportedInCurrentLanguage = ({
 	supportedLanguages,
 }) => {
 	return !!supportedLanguages.includes(getApiString(paramLang));
-};
-
-export const isBroadwayProduct = productCard => {
-	const { allTags } = productCard;
-	return allTags.filter(x => x.includes('BROAD')).length > 0;
-};
-
-export const isSelfCreditProduct = tags => {
-	if (!tags || Object.keys(tags).length === 0) return null;
-	return (
-		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.SELF_CREDIT)).length > 0
-	);
-};
-
-export const isGiftCreditProduct = tags => {
-	if (!tags || Object.keys(tags).length === 0) return null;
-	return (
-		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.GIFT_CREDIT)).length > 0
-	);
-};
-
-export const isDiscountedFuturesProduct = tags => {
-	if (!tags || Object.keys(tags).length === 0) return null;
-	return (
-		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES))
-			.length > 0
-	);
-};
-
-export const getDiscountedFuturesExpiryDate = variants => {
-	const expiryVariantTime = variants.map(variant => {
-		let expiryTourTime = '';
-		const futureTours = variant?.tours?.filter(tour =>
-			tour?.tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES),
-		);
-		if (futureTours?.length > 0) {
-			const expiryTimeInfo = [];
-			futureTours.forEach(tour => {
-				expiryTimeInfo.push(tour?.discountedFutureExpiry);
-			});
-			expiryTourTime = getFirstOccurringDate(expiryTimeInfo);
-		}
-		return expiryTourTime;
-	});
-	return getFirstOccurringDate(expiryVariantTime) || '';
-};
-
-export const getTourRelatedExpiryDate = ({ product, booking }) => {
-	if (product && booking) {
-		const { discountedFuturesExpiryDate, tours } = product;
-		const { selectedTourId } = booking;
-		if (!selectedTourId) return discountedFuturesExpiryDate;
-		return format(
-			localDateToJsDate(
-				tours.filter(
-					tour => Number(tour?.id) === Number(selectedTourId),
-				)?.[0]?.discountedFutureExpiry,
-			),
-			'mmmm d, yyyy',
-		);
-	}
-	return '';
 };
 
 export const getProductCardClickUrl = ({

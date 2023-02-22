@@ -10,65 +10,67 @@ import {
 } from 'Actions/ugcUploads';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-export const fetchUGCUploadsByCategory = ({ categoryId, params }) => (
-	dispatch,
-	getState,
-) => {
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v1/ugc/category/${categoryId}?${params}`;
+export const fetchUGCUploadsByCategory =
+	({ categoryId, params }) =>
+	(dispatch, getState) => {
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v1/ugc/category/${categoryId}?${params}`;
 
-	dispatch(incrementAPICount()); // Note sure if this is needed
+		dispatch(incrementAPICount()); // Note sure if this is needed
 
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(decrementAPICount());
-			let userIdToUploadsMap = {};
-			Object.keys(json).forEach(userId => {
-				const uploadsList = json[userId];
-				const immutableUploadsList = uploadsList.map(x => x);
-				userIdToUploadsMap = {
-					...userIdToUploadsMap,
-					[userId]: immutableUploadsList,
-				};
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				let userIdToUploadsMap = {};
+				Object.keys(json).forEach(userId => {
+					const uploadsList = json[userId];
+					const immutableUploadsList = uploadsList.map(x => x);
+					userIdToUploadsMap = {
+						...userIdToUploadsMap,
+						[userId]: immutableUploadsList,
+					};
+				});
+				dispatch(
+					setUGCUploadsByCategory(categoryId, userIdToUploadsMap),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
 			});
-			dispatch(setUGCUploadsByCategory(categoryId, userIdToUploadsMap));
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-			dispatch(decrementAPICount());
-		});
-};
+	};
 
-export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
-	dispatch,
-	getState,
-) => {
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v1/ugc/tour-group/${tourGroupId}`;
+export const fetchUGCUploadsByProduct =
+	({ tourGroupId }) =>
+	(dispatch, getState) => {
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v1/ugc/tour-group/${tourGroupId}`;
 
-	dispatch(incrementAPICount()); // Note sure if this is needed
+		dispatch(incrementAPICount()); // Note sure if this is needed
 
-	return fetch(url)
-		.then(response => response.json())
-		.then(json => {
-			dispatch(decrementAPICount());
-			const allUploads = json.items;
-			const userIdToUploadsMap = groupBy(
-				allUploads.map(x => x),
-				'uploaderId',
-			);
-			// TODO: Order this shit
-			dispatch(setUGCUploadsByTourGroup(tourGroupId, userIdToUploadsMap));
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-			dispatch(decrementAPICount());
-		});
-};
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				const allUploads = json.items;
+				const userIdToUploadsMap = groupBy(
+					allUploads.map(x => x),
+					'uploaderId',
+				);
+				// TODO: Order this shit
+				dispatch(
+					setUGCUploadsByTourGroup(tourGroupId, userIdToUploadsMap),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};

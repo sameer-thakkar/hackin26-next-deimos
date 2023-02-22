@@ -25,7 +25,6 @@ import {
 } from 'Utils/cityUtils';
 
 /* Redux Store/Thunks */
-
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';

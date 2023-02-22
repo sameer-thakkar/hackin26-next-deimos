@@ -43,6 +43,7 @@ import PageLoader from 'Components/common/pageLoader';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
 import { MyBookingsScreen } from '@headout/aqua';
+
 class ProfilePageElements extends React.Component {
 	static propTypes = {
 		onMountDispatch: PropTypes.func,

@@ -12,10 +12,10 @@ import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import {
+	CustomerSupportLogoSvg,
+	FeatureMediaSvg,
 	HappyCustomersSvg,
 	TrustpilotLogoSvg,
-	FeatureMediaSvg,
-	CustomerSupportLogoSvg,
 } from 'Assets/svg/trust';
 
 const StripContainerStyled = styled.div`

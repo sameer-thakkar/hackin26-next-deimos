@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -46,7 +46,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import {
 	getAnalyticsFlowType,
-	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
@@ -68,7 +67,6 @@ import {
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldDisableTranslate,
-	showNonExperiencesConfirmationPage,
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
 import {
@@ -79,7 +77,6 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
-import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import { formatTime, getDayName } from 'Utils/dateUtils';
@@ -101,6 +98,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import fonts from 'Static/typography/fonts';
 import dynamic from 'next/dynamic';
 import { shouldShowMembershipBanner } from 'Utils/cityUtils';
+
 const MembershipBanner = dynamic(() =>
 	import(
 		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
@@ -666,7 +664,6 @@ class ConfirmationPage extends React.Component {
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
-		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
 	state = {
@@ -1165,10 +1162,8 @@ class ConfirmationPage extends React.Component {
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {
 			id,
-			bookingId,
 			userFields,
 			bookingResponse,
-			stage,
 			selectedVariantId,
 			comboSelections,
 			itineraryDetails,
@@ -1203,36 +1198,9 @@ class ConfirmationPage extends React.Component {
 		const event = getEventDetails({ product, pricing, booking, citiesMap });
 		const shareUrl = `${getBaseUrl()}/${getApiString(lang)}/e-${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
 			comboSelections?.length > 1;
-
-		if (showNonExperiencesConfirmationPage(productTags)) {
-			if (user) {
-				Router.replace(
-					`/profile/[profileTypePage]?${getQueryStringFromObject({
-						profileTypePage: 'credits',
-					})}`,
-					`/profile/credits?${getQueryStringFromObject({
-						profileTypePage: 'credits',
-					})}`,
-				);
-
-				return null;
-			}
-			return (
-				<NonExperienceConfirmationPage
-					booking={booking}
-					isConfirmationStage={
-						stage === BOOKING_FLOW_STAGE.CONFIRMATION
-					}
-					productTags={productTags}
-					user={user}
-				/>
-			);
-		}
-
 		const productImage = productImages[0]?.url;
 		const imageUrl = productImage && getImgixImageUrl(productImage);
 

@@ -6,18 +6,19 @@ import styled from 'styled-components';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getBooking,
+	getCalendarInventories,
+	getDomainConfig,
+	getHost,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
-	getHost,
 	getSandboxID,
-	getCalendarInventories,
 } from 'Utils/stateUtils';
 import {
+	setBookingDate,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
-	setBookingDate,
 } from 'Actions/booking';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
@@ -38,8 +39,7 @@ import {
 import { getBookPageInstructions } from 'Utils/productUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getDomainConfig } from 'Utils/stateUtils';
-import { triggerSelectPageEvents, isLttShow } from 'Utils/bookingUtils';
+import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {

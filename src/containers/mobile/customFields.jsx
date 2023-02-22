@@ -42,13 +42,8 @@ import {
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
 } from 'Utils/analytics';
-import {
-	showUserDetailsSubtextElement,
-	showUserFieldsPlaceholder,
-} from 'Utils/checkoutScreenUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
-import { CardErrorSvg } from 'Assets/svg/product';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
@@ -358,9 +353,7 @@ class CustomFields extends React.Component {
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =
-			customerIndex === 0 &&
-			(showUserFieldsPlaceholder(productTags) ||
-				name === FIELD_NAME.EMAIL)
+			customerIndex === 0 && name === FIELD_NAME.EMAIL
 				? getUserFieldSubText({ name, userCountryCode })
 				: '';
 
@@ -868,15 +861,11 @@ class CustomFields extends React.Component {
 					<SectionHeading id='user-details-title'>
 						{strings.CPUD_YOUR_DETAILS}
 					</SectionHeading>
-					<Conditional
-						if={showUserDetailsSubtextElement(productTags)}
-					>
-						<SectionSubtext>
-							<LSpan className='subtext'>
-								{strings.CP_SUBTEXT_DETAILS_FORM}
-							</LSpan>
-						</SectionSubtext>
-					</Conditional>
+					<SectionSubtext>
+						<LSpan className='subtext'>
+							{strings.CP_SUBTEXT_DETAILS_FORM}
+						</LSpan>
+					</SectionSubtext>
 				</HeadingBlock>
 				<form autoComplete='off'>
 					<div className='user-details-wrapper'>

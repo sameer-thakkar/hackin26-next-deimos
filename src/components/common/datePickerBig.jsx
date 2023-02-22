@@ -13,14 +13,13 @@ import {
 import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getBooking,
-	getDomainConfig,
 	getCalendarInventories,
+	getDomainConfig,
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
 export class DatePickerBig extends React.Component {
 	static propTypes = {
@@ -38,7 +37,6 @@ export class DatePickerBig extends React.Component {
 		excludedClassesForClosingCalendar: PropTypes.array,
 		shouldScrollIntoView: PropTypes.bool,
 		currentPage: PropTypes.string,
-		isDiscountedFutures: PropTypes.bool,
 		domainConfig: PropTypes.object,
 	};
 
@@ -199,13 +197,6 @@ export class DatePickerBig extends React.Component {
 			/>
 		);
 	};
-
-	getDiscountedFuturesTours = tourMap =>
-		Object.keys(tourMap).filter(tourId => {
-			const item = tourMap[tourId];
-			const tags = item?.[0]?.tags;
-			return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
-		});
 
 	computeMinInventoryMap = () => {
 		const { inventoryData } = this.props;

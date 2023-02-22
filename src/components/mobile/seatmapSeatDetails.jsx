@@ -4,8 +4,9 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { CrossCircle } from 'Assets/svg/mobile/bookingPage';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { trackEvent } from 'Utils/analytics';
+
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,

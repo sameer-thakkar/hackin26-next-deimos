@@ -1,20 +1,19 @@
 /* Utilities */
 import {
-	getCollectionById,
-	getCategoriesInfoById,
-	getSubCategoriesInfoById,
-	getCategoriesInfoByCityCode,
-	getCollectionCardIdsByCityCode,
-	getCollectionCardById,
-	getCitiesMap,
-	getProductListByCityCode,
-	getCurrenciesMap,
-	getCityIdByCityCode,
-	getFetchingStatus,
 	getBlogsByCollectionId,
+	getCategoriesInfoByCityCode,
+	getCategoriesInfoById,
+	getCitiesMap,
+	getCityIdByCityCode,
+	getCollectionById,
+	getCollectionCardById,
+	getCollectionCardIdsByCityCode,
+	getCurrenciesMap,
 	getCurrentPage,
+	getFetchingStatus,
 	getNearByCityCodes,
-	getHost,
+	getProductListByCityCode,
+	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -36,14 +35,14 @@ import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Constants */
 import {
-	GLOBAL_CITY_CODE,
 	ALL_COLLECTIONS,
 	ALL_SUB_CATEGORIES,
-	SEO_INDEXABLE_LANGUAGE_CODES,
-	FILTER_VIEW_PAGE_TYPE,
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	COLLECTION_PAGE_SECTIONS,
+	FILTER_VIEW_PAGE_TYPE,
+	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';

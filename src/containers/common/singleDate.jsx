@@ -10,9 +10,9 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import {
+	getCalendarInventories,
 	getInventory,
 	getInventoryStructure,
-	getCalendarInventories,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 

@@ -26,7 +26,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { isWhitelabel } from 'Utils/hostUtils';
 
 const HeaderElementSection = styled.div`
 	display: flex;

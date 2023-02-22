@@ -1,34 +1,66 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { smoothScroll } from 'Utils/scrollUtils';
+import styled from 'styled-components';
 /* Comps */
-import LSpan from '../common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
-import Rating from '../common/rating';
+import Rating from 'Components/common/rating';
 import { truncateNumber } from 'Utils/gen';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+const RatingWrapper = styled.div`
+	display: flex;
+	align-items: center;
+
+	.product-rating-value {
+		font-family: ${fonts.HALYARD.TEXT};
+		font-weight: 500;
+		font-size: 1.5rem;
+
+		color: ${colors.CANDY_PINK_1};
+	}
+
+	svg {
+		width: 1.4rem;
+		margin: 0 0.5rem;
+	}
+`;
+
+const ReviewCount = styled.div`
+	height: 100%;
+	line-height: 1;
+
+	.product-review {
+		color: ${colors.GREY.G3};
+	}
+`;
 
 class ProductRating extends React.PureComponent {
 	onRatingClick = () => {
-		const domElement = document.querySelector('.reviews-section');
+		const { trackRatingsWidgetClicks } = this.props;
+		trackRatingsWidgetClicks?.();
+		const domElement = document.querySelector('#reviews-section');
 		if (domElement) {
 			smoothScroll(domElement, 200, () => {}, null, false, 60);
 		}
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
-
 	render() {
 		const { avgRating, numRatings } = this.props;
 		return (
-			<div className='product-rating-wrapper'>
-				<div className='product-rating-value'>
-					<span>{avgRating.toFixed(1)}</span>
-				</div>
+			<RatingWrapper>
+				<span className='product-rating-value'>
+					{avgRating.toFixed(1)}
+				</span>
 				<Rating value={avgRating} isMobile={true} />
-				<div className='product-review' onClick={this.onRatingClick}>
-					<LSpan>({truncateNumber(numRatings).toLowerCase()})</LSpan>
-				</div>
-			</div>
+				<ReviewCount onClick={this.onRatingClick}>
+					<LSpan className='product-review'>
+						({truncateNumber(numRatings).toLowerCase()})
+					</LSpan>
+				</ReviewCount>
+			</RatingWrapper>
 		);
 	}
 }

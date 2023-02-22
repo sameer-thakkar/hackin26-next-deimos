@@ -1009,10 +1009,6 @@ export const DESCRIPTORS = {
 	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',
 };
 
-export const VARIABLE_DESCRIPTORS = {
-	GROUP_SIZE: 'GROUP_SIZE',
-};
-
 export const PROFILE_PAGE_TAB = {
 	BOOKING: 'booking',
 	CREDITS: 'credits',
@@ -1084,7 +1080,6 @@ export const QUERY_PARAM = {
 	TRACK_CONVERSION: 'trackConversion',
 	SELECTOR: 'selector',
 	RETAIN: 'retain',
-	DISCOUNTED_FUTURES: 'isDiscountedFutures',
 	DF_SELECTION: 'dfSelection',
 	AFFILIATE_CODE: 'affiliate_code',
 	INSTANT_CHECKOUT: 'instantCheckout',
@@ -1136,38 +1131,8 @@ export const APP_VENDOR_ICONS = {
 export const NON_BOOKING_FLOW_REGEX =
 	/^((?!book|payment-verification|confirmation).)*$/;
 
-export const PRODUCT_TAG_TYPE = {
-	SELF_CREDIT: 'SELF_CREDIT',
-	GIFT_CREDIT: 'GIFT_CREDIT',
-	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURE',
-	FUTURES: 'FUTURE',
-};
-
-export const CHECKOUT_SECTIONS = {
-	PAX_SELECTION: 'PAX_SELECTION',
-	BOOKING_SUMMARY_CARD: {
-		DATE_TIME_SECTION: 'BOOKING_SUMMARY_CARD_DATE_TIME_SECTION',
-		BOOSTER_SECTION: 'BOOSTER_SECTION',
-		PAX_INFORMATION: 'PAX_INFORMATION',
-		SUBSCRIPTION_SECTION: 'SUBSCRIPTION_SECTION',
-		TOUR_INFO: 'TOUR_INFO',
-		CASHBACK_SECTION: 'BOOKING_SUMMARY_CARD_CASHBACK',
-	},
-	USER_DETAILS_SECTION: {
-		SUB_TEXT: 'USER_DETAILS_SECTION_SUB_TEXT',
-		USER_FIELDS_PLACEHOLDER: 'USER_FIELDS_PLACEHOLDER',
-	},
-	PROMO_CODE_SECTION: 'PROMO_CODE_SECTION',
-	FOOTER_SUBSCRIPTION_SECTION: 'FOOTER_SUBSCRIPTION_SECTION',
-	CREDITS_TERM_AND_CONDITION: 'CREDITS_TERM_AND_CONDITION',
-};
-
 export const INFORMATION_BANNER_TYPE = {
 	CANCELLATION_INFO: 'CANCELLATION_INFO',
-	SELF_CREDITS: 'SELF_CREDITS',
-	GIFT_CREDITS: 'GIFT_CREDITS',
-	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURES',
-	DISCOUNTED_FUTURES_CONFIRMATION: 'DISCOUNTED_FUTURES_CONFIRMATION',
 };
 
 export const BLOG_LINK = 'https://www.headout.com/blog';
@@ -1182,38 +1147,15 @@ export const JOIN_HEADOUT_LINK = 'https://hub.headout.com/';
 
 export const AFFILIATES_PORTAL_LINK = 'https://partner.headout.com/affiliate';
 
-export const SP_SUPPORT_LINK =
-	'https://calendly.com/contact-1553/training-inventory-management-dashboard-1';
-
 export const ANALYTICS_FLOW_TYPE = {
 	SINGLE_TOUR: 'single-tour',
 	MULTI_TOUR: 'multi-tour',
 	HIFI_SEATMAP: 'hifi-seatmap',
 	LOFI_SEATMAP: 'lofi-seatmap',
-	GIFT_CREDITS: 'gift-credits',
 	COMBO: 'combo',
 	RESERVE: 'reserve',
 	OPEN_DATED_NO_VARIANT: 'Open Dated No Variant',
 	OPEN_DATED_MULTI_VARIANT: 'Open Dated Multi Variant',
-};
-
-export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
-	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money.gif',
-	VALIDITY: 'https://cdn-s3.headout.com/assets/gif/globe.gif',
-	GIFT: 'https://cdn-s3.headout.com/assets/gif/santa_claus.gif',
-	MONEY_MOUTH: 'https://cdn-s3.headout.com/assets/gif/money_mouth_face.gif',
-	EXPLODING_HEAD: 'https://cdn-s3.headout.com/assets/gif/exploding_head.gif',
-	SUNGLASSES_FACE:
-		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_sunglasses.gif',
-	FIRE: 'https://cdn-s3.headout.com/assets/gif/fire.gif',
-	HEART: 'https://cdn-s3.headout.com/assets/gif/smiling_face_with_heart_eyes.gif',
-};
-
-export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
-	BUY_CREDITS:
-		'https://cdn-s3.headout.com/assets/images/headout-credits-page/buy-credits.jpg',
-	HEADOUT_COINS:
-		'https://cdn-s3.headout.com/assets/images/headout-credits-page/coins.png',
 };
 
 export const CREDITS_TERMS_AND_CONDITIONS_LINK = '/credits-policy';
@@ -1226,77 +1168,10 @@ export const PLATFORM = {
 
 export const DIGITAL_EXPERIENCE_CITY_CODE = 'DIGITAL_EXPERIENCES';
 
-export const BOOKING_TYPE = {
-	QUERY: 'booking-type',
-	NORMAL: 'normal-booking-type',
-	DISCOUNTED_FUTURES: 'df-booking-type',
-};
-
-export const DISCOUNTED_FUTURES_GIFS = {
-	GO_ANYTIME: 'https://cdn-s3.headout.com/assets/gif/rocket.gif',
-	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money_mouth_face.gif',
-	BUCKET_LIST: 'https://cdn-s3.headout.com/assets/gif/tick-icon.gif',
-};
-
-export const DISCOUNTED_FUTURES_COLORS = {
-	GO_ANYTIME: '#FFF8EF',
-	SAVE_MONEY: '#F2FDEB',
-	BUCKET_LIST: '#F8F6FF',
-};
-
-export const DISCOUNTED_FUTURES_WORKING_STEPS = {
-	PICK: 1,
-	VOUCHER: 2,
-	REDEEM: 3,
-};
-
-export const DISCOUNTED_FUTURES_CONFIRMATION_WORKING_STEPS = {
-	LINK: 1,
-	TIMING: 2,
-	VISIT: 3,
-};
-
-export const DISCOUNTED_FUTURE_IMAGES_SECTION = {
-	MOUNTAIN:
-		'https://cdn-s3.headout.com/assets/images/discounted-futures/mountain.png',
-	BEACH: 'https://cdn-s3.headout.com/assets/images/discounted-futures/beach.png',
-	SMILE: 'https://cdn-s3.headout.com/assets/images/discounted-futures/smile.png',
-	GIRLS: 'https://cdn-s3.headout.com/assets/images/discounted-futures/girls.png',
-	EXPERIENCE:
-		'https://cdn-s3.headout.com/assets/images/discounted-futures/experience.png',
-	ADVENTURE:
-		'https://cdn-s3.headout.com/assets/images/discounted-futures/adventure.png',
-};
-
 export const SELECT_SCREEN_SECTIONS = {
 	DATE: 'SELECT_SCREEN_SECTION_DATE',
 	TIME: 'SELECT_SCREEN_SECTION_TIME',
 };
-
-export const BUY_HEADOUT_POPUP = {
-	LINK: 'https://www.headout.com/buy-gift-credits',
-	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
-	WAIT_TIME: 10000,
-};
-
-export const SLAB_TAB = {
-	FIXED: 'FIXED',
-	CUSTOM: 'CUSTOM',
-};
-
-export const SLAB_DISCOUNT_CONTAINER_COLORS = [
-	'#FFFDE5',
-	'#FFFBCC',
-	'#DBFDDB',
-	'#F2FDEB',
-];
-
-export const SLAB_TEXT_DISCOUNT_COLORS = [
-	'#807400',
-	'#807400',
-	'#088943',
-	'#088943',
-];
 
 export const PRISMIC_CUSTOM_TYPES = {
 	HO_CATEGORY_CONTENT: 'ho_category_content',
@@ -1316,25 +1191,9 @@ export const PRISMIC_LOCALE_MAP = {
 	ar: 'ar-ae',
 };
 
-export const GMAPS_AMP_IFRAME_SRC_URL =
-	'https://www.google.com/maps/embed/v1/place';
-
-export const GTM_AMP_URL = 'https://www.googletagmanager.com/amp.json';
-
 export const SORT_ORDER_KEY = {
 	ASC: 'ASC',
 	DESC: 'DESC',
-};
-
-export const SORT_ORDER_MODE = {
-	ASC: {
-		key: SORT_ORDER_KEY.ASC,
-		urlParamValue: 'ASC',
-	},
-	DESC: {
-		key: SORT_ORDER_KEY.DESC,
-		urlParamValue: 'DESC',
-	},
 };
 
 export const SORT_TYPE_KEY = {
@@ -1395,28 +1254,12 @@ export const SORT_MODE = {
 	},
 };
 
-export const GTM_AMP_AUTH_PROD = 'y4olSlDUk655c-55krIuWA';
-
-export const GTM_AMP_AUTH_DEV = '3qc3revTMC45QlcNPJpDxA';
-
-export const GTM_AMP_KEY_PROD = 'GTM-5RT9VPF';
-
-export const GTM_AMP_KEY_DEV = 'GTM-5RT9VPF';
-
-export const GTM_AMP_PREVIEW_PROD = 'env-1';
-
-export const GTM_AMP_PREVIEW_DEV = 'env-3';
-
 export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';
 
 export const PRODUCT_CARD_TYPES = {
 	SEARCH_CARD: 'search_card',
 	REGULAR: 'regular',
 };
-
-export const INITIAL_INVENTORY_DATE_RANGE = 8;
-
-export const CATEGORY_PRODUCT_LIST_LIMIT = 7;
 
 export const ALGOLIA_API_KEYS = {
 	APPLICATION_KEY: '6POGGBHH6E',
@@ -1519,16 +1362,11 @@ export const COMBO_SUBSTEP = {
 	PAX_FIELDS: 'PAX_FIELDS',
 };
 
-export const FREE_AG_TAG_PREFIX = 'AUDIO_GUIDE_';
-
-export const DEFAULT_CANCELLATION_HOURS = 48;
-
 export const RESERVATION_TYPE = {
 	UPCOMING: 'UPCOMING',
 	PREVIOUS: 'PREVIOUS',
 };
 
-export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
 export const DAY_MONTH_DATE_YEAR_FORMAT = 'ddd, MMM D, YYYY';
 
 export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];

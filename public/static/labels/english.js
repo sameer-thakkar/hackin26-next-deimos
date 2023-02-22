@@ -78,7 +78,6 @@ export const EN = {
 	CT_HEADER: 'Top Cities',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_BEST_DISCOUNT: 'Up to {0}% off',
 	BBC_SAVE_DISCOUNT: 'You save {0}%',
 	BBC_CTA_SELECT_DATE: 'Select a date',
@@ -107,7 +106,6 @@ export const EN = {
 	PPSC_CONTACT_TITLE: 'Have any questions?',
 	PPSC_CONTACT_DESC: 'Please feel free to contact our support 24x7',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: 'Trusted platform used by 100K+ people, each month',
 	PPHP_PITCH_2: 'Get the lowest prices and last minute availability',
 	PPHP_PITCH_3: 'Discover and connect with 10,000+ experiences',
@@ -273,7 +271,7 @@ export const EN = {
 	VPVS_CLOSES_AT: 'Closes at: {0}',
 	VPVS_OPERATING_HOURS: 'Operating hours:\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: 'Save {0}%',
 	SAVE_UPTO_PERCENT: 'Save upto {0}%',
 
@@ -912,13 +910,11 @@ export const EN = {
 	CMN_NOTIFY_YOU: 'We will notify you.',
 	CMN_SEE_ALL: 'See All',
 	CMN_EDIT: 'EDIT',
-	CMN_HEADOUT_GIFT_CREDITS: 'Headout Gift Card',
 	CMN_MODIFY: 'Modify',
 	CMN_PROMO_CODE: 'Promo Code',
 	CMN_HEADOUT_DISCOUNT: 'Headout Discount',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Sign in to book faster',
-	CMN_CONTIUE_AS_GUEST: 'Or Continue as a Guest',
 	CMN_LIVE_CHAT: 'Have a question? Live chat with our experts 24/7',
 	CMN_NEED_HELP: 'NEED HELP?',
 	CMN_NEWLY_ARRIVED: 'Newly Arrived',
@@ -1271,12 +1267,7 @@ export const EN = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: "Bored inside? Don't be.",
-		DESC: 'We have found a way to head out from home and see the world from your couch.',
-		CTA: 'TAKE ME THERE',
-	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Payment Confirmed',
 			SUB_HEADING: 'You purchased Reservation',
@@ -1284,117 +1275,6 @@ export const EN = {
 	},
 	TOTAL_PAID: 'Total Paid',
 	FAQ: 'Frequently asked questions',
-	PURCHASE_AND_GIFT_CREDITS: {
-		HEADING:
-			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
-		IS_GIFT_CREDITS: 'Is this a Gift?',
-		SELECT_CURRENCY: 'Select your currency and amount',
-		CHAT_SECTION: {
-			HEADING: 'Chat with us',
-			SUB_TEXT: 'If you have any queries',
-		},
-		CHAT_WITH_US: 'chat with us here.',
-		TOP_EXPERIENCES: 'Experiences waiting for you when you are ready',
-		TOP_CITIES: 'Use your credits worldwide',
-		SLAB_TABS: {
-			PRICE_GET: 'Get {0}',
-			PRICE_PAY: 'for {0}',
-			BOOSTER_TEXT: 'Most popular',
-			DISCOUNT_FIXED: 'Save {0}%',
-			DISCOUNT_CUSTOM: 'Save upto 20%',
-			SELECT_AMOUNT: 'Choose an amount',
-			SELECT_AMOUNT_MODAL: 'Enter the amount you would like to get',
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Save 20% because you deserve to',
-				SUB_TEXT:
-					"We know you can't wait to get out. Let us give you another reason. For the next 7 days, you can buy our credits at 20% off. Let’s go!",
-			},
-			VALIDITY: {
-				HEADING: 'We like it flexible and easy',
-				SUB_TEXT:
-					'Once bought, your credits can be used whenever you want for absolutely any experience anywhere in the world.',
-			},
-			GIFT: {
-				HEADING: 'Perfect gift, for yourself or others',
-				SUB_TEXT:
-					'With Headout credits, you can gift yourself or a loved one a brighter future full of incredible experiences. After all, we all need something to look forward to.',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Get your credits',
-				SUB_TEXT:
-					'Once your purchase is done, you will get an email to confirm the amount has been added to your Headout account',
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Pick any experience',
-				SUB_TEXT:
-					'When you are ready to head out, pick any experience you want to go. Your credits are valid forever.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Save money & enjoy',
-				SUB_TEXT:
-					'During checkout, your credits will automatically get applied to your purchase and off you go on an adventure',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'What is Headout?',
-				ANSWER: 'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'How do you redeem or use the credits?',
-				ANSWER: 'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
-			},
-			SEND_AS_GIFT: {
-				QUESTION: 'If I send it as a gift, how is it delivered?',
-				ANSWER: 'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
-			},
-			EXPIRY: {
-				QUESTION: 'Do these credits expire?',
-				ANSWER: 'They don’t! Redeem and use them at any time.',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: 'What are the terms and conditions?',
-				ANSWER: 'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
-			},
-			CHAT: {
-				QUESTION: 'Where can I get more answers?',
-				ANSWER: "That's easy, just",
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: 'Enter the amount you would like to get',
-				SUB_TEXT:
-					'You will get up to 20% discount on how much you need to pay',
-			},
-			GIFT_CREDIT: {
-				HEADING: 'Enter the amount you would like to get',
-				SUB_TEXT:
-					'You will get up to 20% discount on how much you need to pay',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'You will pay',
-				GIFT_CREDIT: 'You will pay',
-				TO_GET: 'to get',
-				DISCOUNT_PERCENT: ". That's {0}% in savings!",
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Get Headout Credits',
-			BUY_NOW: 'Pay Now',
-		},
-		BANNER: {
-			HEADING:
-				"We'll travel again. Save today for that beautiful tomorrow. #UAENationalDayOffer",
-			SUB_TEXT:
-				'Get up to 20% off on Headout Credits. Use them anytime for any experience anywhere in the world. No conditions applied.',
-			CTA: 'Buy Headout Credits',
-		},
-	},
 	WALLET_PAGE_BUY_CREDITS: {
 		BASE_CURRENCY: 'That’s worth',
 		VALIDITY: 'Your Credits are valid forever',

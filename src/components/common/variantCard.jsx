@@ -7,11 +7,9 @@ import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { TickSvg } from 'Assets/svg/productPage';
 import Conditional from 'Components/common/conditional';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import PriceBlock, { StyledPriceBlock, SavedTag } from './priceBlock';
+import PriceBlock, { SavedTag, StyledPriceBlock } from './priceBlock';
 
 const VariantCardWrapper = styled.div`
 	display: grid;

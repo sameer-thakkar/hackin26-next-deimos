@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import sliceHandler from './slices/sliceHandler';
 import styled from 'styled-components';
 import {
-	extractH2AsAccordionFromRichText,
 	convertRichTextToAccordion,
+	extractH2AsAccordionFromRichText,
 } from 'Utils/prismicUtils';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';

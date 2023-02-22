@@ -6,12 +6,12 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 /* Utils */
-import { getBooking, getPricing, getDomainConfig } from 'Utils/stateUtils';
+import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
+	getAnalyticsFlowType,
 	isFlexiStart,
 	isSingleTourProduct,
-	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 /* Components */
 import Button from 'Components/common/button';

@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import { createStore, compose, applyMiddleware } from 'redux';
+import { applyMiddleware, compose, createStore } from 'redux';
 import thunkMiddleware from 'redux-thunk';
 
 /* Utilities */

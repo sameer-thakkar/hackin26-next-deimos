@@ -17,8 +17,8 @@ import { trackEvent } from 'Utils/analytics';
 
 /* Constants */
 import {
-	NEXT_NEW_PRODUCTS_PAGINATION,
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

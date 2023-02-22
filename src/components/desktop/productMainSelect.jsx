@@ -6,16 +6,16 @@ import styled from 'styled-components';
 import DatePickerBig from './datePickerBig';
 import BookingCardBooking from '../common/bookingCardBooking';
 import SupportCard from './supportCard';
-import HeadoutPitch from '../common/headoutPitch';
+import HeadoutPitch from 'Containers/common/headoutPitch';
 import {
 	getAddressAsString,
 	getBookPageInstructions,
 } from 'Utils/productUtils';
 import {
 	bookingFlowPush,
+	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	skipDateSelection,
-	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import BookPageBanner from 'Components/common/bookPageBanner';

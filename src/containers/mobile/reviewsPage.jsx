@@ -13,7 +13,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { LeftArrowSvg } from 'Assets/svg/product';
-import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
+import ReviewSection from 'Components/mobile/reviewSection';
 
 const ReviewsPageWrapper = styled.div`
 	padding: 2.4rem;
@@ -65,12 +65,8 @@ class ReviewsPageElements extends ReviewsPageBase {
 
 		const userReviews = this.userReviews;
 		const { reviewsDetails, name } = product;
-		const {
-			reviewsCount,
-			ratingsCount,
-			averageRating,
-			ratingsSplit,
-		} = reviewsDetails;
+		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
+			reviewsDetails;
 		const productLink = getURLSlugForEntity({
 			product,
 			paramLang: params.lang,

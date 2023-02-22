@@ -7,8 +7,8 @@ import { notify } from '../common/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import {
 	BOOKING_STATUS,
-	PAYMENT_METHOD,
 	EXPRESS_CHECKOUT_OPTIONS,
+	PAYMENT_METHOD,
 } from 'Constants/constants';
 import {
 	getBreakupObject,
@@ -27,13 +27,15 @@ import { ProductMainCheckout } from '../common/productMainCheckout';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import Conditional from 'Components/common/conditional';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import GooglePayButton from 'Components/common/googlePayButton';
 import ApplePayButton from 'Components/common/applePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,

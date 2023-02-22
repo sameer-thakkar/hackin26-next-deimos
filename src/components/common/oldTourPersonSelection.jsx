@@ -9,11 +9,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import {
-	getFontDetailsByLabel,
-	TextBlock as Text,
-	ContainerItem,
-} from '@headout/aer';
+import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from 'Components/common/conditional';
 

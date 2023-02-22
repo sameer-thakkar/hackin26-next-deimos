@@ -44,8 +44,11 @@ import SocialMedia from 'Components/common/socialMedia';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 import { formatPrice } from 'Utils/gen';
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { DefaultUserImageSvg, GiftSvg } from 'Assets/svg/profilePage';
-import { RightNoTailArrow } from 'Assets/svg/profilePage';
+import {
+	DefaultUserImageSvg,
+	GiftSvg,
+	RightNoTailArrow,
+} from 'Assets/svg/profilePage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackAccountPageOptionClicked } from '@headout/aqua';

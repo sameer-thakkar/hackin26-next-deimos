@@ -182,7 +182,7 @@ const MembershipBanner = ({
 		if (!hasViewingAlreadyBeenTracked && isOnScreen) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.VIEWED,
-				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal Banner',
+				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal ProductBanner',
 			});
 			setViewingTracked(true);
 		}
@@ -195,7 +195,7 @@ const MembershipBanner = ({
 	const onClick = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.CLICKED,
-			[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal Banner',
+			[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Normal ProductBanner',
 		});
 		togglePopupVisibility(true);
 	};

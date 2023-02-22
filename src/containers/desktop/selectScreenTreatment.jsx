@@ -17,13 +17,12 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getCurrentLanguageCode,
-	getPricing,
-	getPriceFetchingStatus,
-	getProduct,
-	getSelectedTourId,
-	isDiscountedFutureProductType,
-	getSandboxID,
 	getHost,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+	getSandboxID,
+	getSelectedTourId,
 } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
@@ -240,7 +239,6 @@ const SelectScreen = ({
 	inventoryData,
 	booking,
 	setTime,
-	isDiscountedFutureProduct,
 	router,
 	setBookingVariant,
 	setBookingTour,
@@ -762,9 +760,6 @@ const SelectScreen = ({
 										onClosestAvailableClick
 									}
 									onTourItemClick={onTourItemClick}
-									isDiscountedFutureProduct={
-										isDiscountedFutureProduct
-									}
 								/>
 							</Conditional>
 						</Section>
@@ -888,7 +883,6 @@ SelectScreen.propTypes = {
 	inventoryData: PropTypes.object,
 	booking: PropTypes.object,
 	setTime: PropTypes.func.isRequired,
-	isDiscountedFutureProduct: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -910,7 +904,6 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryData,
 		product,
 		booking,
-		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		tourId,
 		languageCode: getCurrentLanguageCode(state),
 		isPriceFetchInProgress,

@@ -4,11 +4,7 @@ import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import {
-	AVAILABILITY_TYPE,
-	BOOKING_FLOW_STAGE,
-	VALIDITY_TYPES,
-} from 'Constants/constants';
+import { AVAILABILITY_TYPE, BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	getBooking,
@@ -71,8 +67,11 @@ import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,

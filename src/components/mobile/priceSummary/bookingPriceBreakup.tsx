@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import Conditional from 'Components/common/conditional';
-import { Fragment } from 'react';
 import { SavedMoneySvg } from 'Assets/svg/checkout';
 import { strings } from 'Constants/strings';
 import {
@@ -27,6 +26,7 @@ import {
 import ExtraChargesList from './extraChargesList';
 import { isCouponTypeBOGO } from 'Utils/promoUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 const BookingPriceBreakup = props => {
 	const { breakup, isStickyVariant, host, isCombo, booking } = props;
 	const inventoryDiscount = getInventoryDiscount(breakup);

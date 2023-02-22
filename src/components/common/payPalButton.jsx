@@ -1,9 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import PlatformUtils from 'Utils/platformUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { TextBlock as Text } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 

@@ -6,7 +6,6 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import LoginWrapper from '../common/loginWrapper';
 import { WalletColoredSvg } from 'Assets/svg/product';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 
 const CashbackEligible = ({ user, cashbackAsString }) => {
 	const cashbackText = strings.formatString(

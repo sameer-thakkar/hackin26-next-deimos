@@ -1,134 +1,261 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { checkEmail } from 'Utils/validationUtils';
-import { read, write } from 'Utils/localStorageUtils';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
 import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import Conditional from 'Components/common/conditional';
 
-class SideBarAlert extends React.Component {
-	static propTypes = {
-		tourId: PropTypes.number.isRequired,
-		imageSvgSymbol: PropTypes.string,
-		alertHeader: PropTypes.string.isRequired,
-		alertContent: PropTypes.string.isRequired,
-		buttonText: PropTypes.string.isRequired,
-		buttonColor: PropTypes.string.isRequired,
-		sendAlertData: PropTypes.func.isRequired,
-		alertType: PropTypes.string.isRequired,
-		currentCityCode: PropTypes.string.isRequired,
-	};
+const Wrapper = styled.div`
+	border-radius: 0.8rem;
+	border: 1px solid ${colors.GREY_DS.G6};
+	padding: 2.4em 2em 2em;
+`;
 
-	constructor(props, context) {
-		super(props, context);
-		this.key = this.props.alertType + this.props.tourId;
-		this.state = {
-			email: '',
-			hasShake: false,
-			transitioning: false,
-		};
+const AlertContainer = styled.div`
+	opacity: 1;
+	transition: all 0.2s ease;
+
+	${props =>
+		props.hide &&
+		`opacity: 0;
+		height: 0;
+		display: none;`}
+`;
+
+const AlertTextContainer = styled.div`
+	display: flex;
+`;
+
+const LeftContainer = styled.div`
+	.email-svg {
+		width: 5.2rem;
+		height: 5.2rem;
+	}
+`;
+
+const RightContainer = styled.div`
+	margin-left: 1rem;
+`;
+
+const InfoHeader = styled.div`
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		color: ${colors.GREY_DS.G3};
+	}
+`;
+
+const InfoContent = styled.div`
+	margin-top: 0.8rem;
+
+	span {
+		font-size: 1.4rem !important;
+		line-height: 2rem !important;
+		color: ${colors.GREY_DS.G3};
+	}
+`;
+
+const EmailContainer = styled.div`
+	text-align: center;
+	margin-top: 2rem;
+	color: ${colors.WHITE};
+
+	input {
+		height: 4.4rem;
+		color: ${colors.CHARCOAL};
+		width: 100%;
+		padding: 1.2rem;
+		border: solid 1px ${colors.GREY_DS.G6};
+		border-radius: 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+		&:focus {
+			outline: none;
+		}
 	}
 
-	onEmailInputChange = e => {
-		this.setState({ email: e.target.value, hasShake: false });
+	${props => props.shake && `animation: shake 0.3s 1;`}
+
+	@keyframes shake {
+		12.5% {
+			transform: translate(2em, 0);
+		}
+		37.5% {
+			transform: translate(-2em, 0);
+		}
+		62.5% {
+			transform: translate(2em, 0);
+		}
+		87.5% {
+			transform: translate(-2em, 0);
+		}
+		100% {
+			transform: translate(0, 0);
+		}
+	}
+`;
+
+const AlertButton = styled.div`
+	border-radius: 0.4rem;
+	text-align: center;
+	margin-top: 1.2rem;
+	color: ${colors.WHITE};
+	text-transform: capitalize;
+	pointer-events: all;
+	cursor: pointer;
+	padding: 1.1rem 0 1.3rem;
+	background: ${colors.PURPS};
+
+	.alert-button-text {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	}
+`;
+
+const SuccessContainer = styled.div`
+	opacity: 1;
+
+	&.hide {
+		opacity: 0;
+		height: 0;
+		display: none;
+	}
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+
+	.success-svg {
+		> svg {
+			height: 10rem;
+			width: 10rem;
+			margin: 0.4rem auto 2.8rem;
+		}
+	}
+
+	.success-heading {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY_DS.G3};
+	}
+
+	.success-text {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		margin: 0.4rem auto;
+		color: ${colors.GREY_DS.G3};
+	}
+`;
+
+const SideBarAlert = ({
+	tourId,
+	inputPlaceholder,
+	alertHeader,
+	alertContent,
+	buttonText,
+	sendAlertData,
+	alertType,
+	currentCityCode,
+	user,
+}) => {
+	const [email, setEmail] = React.useState('');
+	const [hasShake, setHasShake] = React.useState(false);
+	const [transitioning, setTransistioning] = React.useState(false);
+
+	const onEmailInputChange = e => {
+		setEmail(e.target.value);
+		setHasShake(false);
 	};
 
-	hasAlreadySubscribed = () => read(this.key);
-
-	sendAnalyticsEvent = ({ alertEmail }) => {
+	const sendAnalyticsEvent = ({ alertEmail }) => {
 		// Note: Alert email is different from user identify email
 		updateUserAttributes({ alertEmail });
 	};
 
-	sendAlertData = () => {
-		if (checkEmail(this.state.email)) {
-			this.setState({
-				email: this.state.email,
-				hasShake: false,
-				transitioning: true,
-			});
-			this.props.sendAlertData({
-				email: this.state.email,
-				tourId: this.props.tourId,
-				cityName: this.props.currentCityCode,
-				alertType: this.props.alertType,
-			});
-			this.sendAnalyticsEvent({ alertEmail: this.state.email });
-			window.setTimeout(() => {
-				write(this.key, true);
-			}, 1000);
+	const sendData = email => {
+		sendAlertData({
+			email,
+			tourId,
+			cityName: currentCityCode,
+			alertType,
+		});
+		sendAnalyticsEvent({ alertEmail: email });
+	};
+
+	const handleClick = () => {
+		if (user) {
+			const { email: userEmail } = user;
+			sendData(userEmail);
+			setTransistioning(true);
+		} else if (checkEmail(email)) {
+			setEmail(email);
+			setHasShake(false);
+			setTransistioning(true);
+			sendData(email);
 		} else {
-			this.setState({ hasShake: true });
+			setHasShake(true);
+			setTimeout(() => {
+				setHasShake(false);
+			}, 1000);
 		}
 	};
 
-	render() {
-		const hasAlreadySubscribed = this.hasAlreadySubscribed();
-		return hasAlreadySubscribed ? null : (
-			<div className='side-bar-alert-wrapper'>
-				<div
-					className={`${
-						this.state.transitioning ? 'hide' : ''
-					} side-bar-alert-container`}
-				>
-					<div className='alert-text-container'>
-						<div className='left-container'>
-							<EmailBoxSvg />
-						</div>
-						<div className='right-container'>
-							<div className='info-header'>
-								<span>{this.props.alertHeader}</span>
-							</div>
-							<div className='info-content'>
-								<span>{this.props.alertContent}</span>
-							</div>
-						</div>
-					</div>
-					<div
-						className={`email-container ${
-							this.state.hasShake ? 'shake' : ''
-						}`}
-					>
+	return (
+		<Wrapper>
+			<AlertContainer hide={transitioning}>
+				<AlertTextContainer>
+					<LeftContainer>
+						<EmailBoxSvg className='email-svg' />
+					</LeftContainer>
+					<RightContainer>
+						<InfoHeader>
+							<span className='block'>{alertHeader}</span>
+						</InfoHeader>
+						<InfoContent>
+							<span className='block'>{alertContent}</span>
+						</InfoContent>
+					</RightContainer>
+				</AlertTextContainer>
+				<Conditional if={!user}>
+					<EmailContainer shake={hasShake}>
 						<input
 							type='text'
-							placeholder={this.props.inputPlaceholder}
-							className='email-input'
-							onChange={this.onEmailInputChange}
+							placeholder={inputPlaceholder}
+							onChange={onEmailInputChange}
 						/>
-					</div>
-					<div
-						className='alert-button'
-						onClick={this.sendAlertData}
-						style={{ backgroundColor: this.props.buttonColor }}
-					>
-						<span className='alert-button-text'>
-							{this.props.buttonText}
-						</span>
-					</div>
+					</EmailContainer>
+				</Conditional>
+				<AlertButton onClick={handleClick}>
+					<span className='alert-button-text'>
+						{buttonText.toLowerCase()}
+					</span>
+				</AlertButton>
+			</AlertContainer>
+			<SuccessContainer className={`${transitioning ? 'show' : 'hide'} `}>
+				<div className='success-svg'>
+					<RightTickGreenSvg />
 				</div>
-				<div
-					className={`${
-						this.state.transitioning ? 'show' : 'hide'
-					} success-container`}
-				>
-					<div className='success-svg'>
-						<RightTickGreenSvg />
-					</div>
-					<div className='success-heading-container'>
-						<LSpan className='success-heading'>
-							{strings.CMN_AWESOME}
-						</LSpan>
-					</div>
-					<div className='success-text-container'>
-						<LSpan className='success-text'>
-							{strings.CMN_NOTIFY_YOU}
-						</LSpan>
-					</div>
-				</div>
-			</div>
-		);
-	}
-}
+				<LSpan className='success-heading'>{strings.CMN_AWESOME}</LSpan>
+				<LSpan className='success-text'>{strings.CMN_NOTIFY_YOU}</LSpan>
+			</SuccessContainer>
+		</Wrapper>
+	);
+};
+
+SideBarAlert.propTypes = {
+	tourId: PropTypes.number,
+	imageSvgSymbol: PropTypes.string,
+	alertHeader: PropTypes.string,
+	alertContent: PropTypes.string,
+	buttonText: PropTypes.string,
+	buttonColor: PropTypes.string,
+	sendAlertData: PropTypes.func,
+	alertType: PropTypes.string,
+	currentCityCode: PropTypes.string,
+};
 
 export default SideBarAlert;

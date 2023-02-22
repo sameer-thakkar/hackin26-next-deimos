@@ -14,10 +14,6 @@ import {
 	setBookingTourId,
 } from 'Actions/booking';
 import {
-	setProductTypeAsDiscountedFuture,
-	setProductTypeAsSingleTourDiscountedFuture,
-} from 'Actions/discountedFutures';
-import {
 	getBooking,
 	getCalendarInventories,
 	getCitiesMap,
@@ -386,8 +382,6 @@ BookingFlowData.propTypes = {
 	onFetchCities: PropTypes.func,
 	paymentGatewayType: PropTypes.string,
 	paymentGatewayKey: PropTypes.string,
-	onSetProductTypeAsDiscountedFuture: PropTypes.func,
-	onSetSingleTourDiscountedFutures: PropTypes.func,
 	onDateChange: PropTypes.func,
 	onTimeChange: PropTypes.func,
 	onTourChange: PropTypes.func,
@@ -466,12 +460,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onTourChange({ id, tourId }) {
 		dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
-	},
-	onSetProductTypeAsDiscountedFuture() {
-		dispatch(setProductTypeAsDiscountedFuture());
-	},
-	onSetSingleTourDiscountedFutures() {
-		dispatch(setProductTypeAsSingleTourDiscountedFuture());
 	},
 	requestUserGeoLocation() {
 		dispatch(fetchUserGeoLocation());

@@ -48,12 +48,8 @@ class ReferralPageElements extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const {
-			getReferralInformation,
-			token,
-			onMountDispatch,
-			cookies,
-		} = this.props;
+		const { getReferralInformation, token, onMountDispatch, cookies } =
+			this.props;
 		getReferralInformation(token);
 		onMountDispatch({ cookies });
 		this.setState({

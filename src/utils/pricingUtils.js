@@ -17,7 +17,6 @@ import { formatPrice } from './gen';
 import fetchWrapper from './fetchWrapper';
 import { getBaseUrl } from './urlUtils';
 import { log } from './logUtils';
-import { isSeatmap } from 'Utils/bookingFlowUtils';
 
 export const getAvailableDates = pricing => {
 	const availabilities = pricing?.availabilities;

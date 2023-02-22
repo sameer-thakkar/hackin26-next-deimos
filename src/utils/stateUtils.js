@@ -446,38 +446,6 @@ export const getCurrentCityTimeZone = state => {
 	return state?.city?.citiesMap?.[currentCity]?.timeZone;
 };
 
-export const getDiscountedFutureModalStatus = state => {
-	return state?.discountedFutures?.isDiscountedFuturesModalOpen;
-};
-
-export const isDiscountedFutureProductType = state => {
-	return state?.discountedFutures?.isProductTypeAsDiscountedFuture;
-};
-
-export const isSingleTourDiscountedFuture = state => {
-	return state?.discountedFutures?.isDiscountedFuturesSingleTour;
-};
-
-export const getCreditsDiscountedSlabs = state => {
-	return state?.creditsDiscountedSlabs?.slabs;
-};
-
-export const getCreditsDiscountedDenominations = state => {
-	return state?.creditsDiscountedSlabs?.denominations;
-};
-
-export const getSupportedCurrencyForPurchaseCredit = state => {
-	return state?.creditsDiscountedSlabs?.supportedCurrencyCodes;
-};
-
-export const getCreditsPurchaseRedirectionStatus = state => {
-	return state?.creditsDiscountedSlabs?.redirecting;
-};
-
-export const showDiscountedFuturesCTA = state => {
-	return state?.discountedFutures?.showCTA;
-};
-
 export const getConfigs = state => state?.domainConfig;
 
 export const getDomainLogoConfig = state => getConfigs(state)?.logo ?? {};

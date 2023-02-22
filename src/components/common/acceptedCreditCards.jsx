@@ -1,8 +1,6 @@
 import React from 'react';
 import {
 	AmexSvg,
-	ApplePaySvg,
-	GooglePaySvg,
 	CirrusSvg,
 	DinersSvg,
 	DiscoverSvg,
@@ -10,7 +8,7 @@ import {
 	MastercardSvg,
 	VisaSvg,
 } from 'Assets/svg/checkout';
-import { IDealSvg, PayPalSvg } from 'Assets/svg/payment';
+import { IDealSvg } from 'Assets/svg/payment';
 
 const AcceptedCreditCards = () => (
 	<div className='accepted-payment-methods'>

@@ -5,7 +5,7 @@ import { isServer } from 'Utils/envUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { WarningSvg, CloseIcon } from 'Assets/svg/checkout';
+import { CloseIcon, WarningSvg } from 'Assets/svg/checkout';
 import { UNKNOWN } from 'Utils/resolveResponse';
 import colors from 'Static/typography/colors';
 

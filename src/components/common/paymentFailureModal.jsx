@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import { getFontDetailsByLabel, Button, TextBlock as Text } from '@headout/aer';
+import { Button, getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 

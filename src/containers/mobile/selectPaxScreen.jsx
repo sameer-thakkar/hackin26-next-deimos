@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import {
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-} from 'Actions/booking';
+import { setBookingTourId } from 'Actions/booking';
 import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
@@ -21,7 +17,6 @@ import {
 	getBooking,
 	getBreakup,
 	getCheckoutMetadataById,
-	getDiscountedFutureModalStatus,
 	getDomainConfig,
 	getGroupSize,
 	getHost,
@@ -32,8 +27,6 @@ import {
 	getSelectedTourId,
 	getSelectedVariantId,
 	getSelectionMap,
-	isDiscountedFutureProductType,
-	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
 } from 'Utils/stateUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { strings } from 'Constants/strings';
@@ -43,10 +36,10 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
@@ -118,10 +111,7 @@ class selectPaxScreen extends React.PureComponent {
 		selectedTime: PropTypes.string,
 		selectionMap: PropTypes.any,
 		groupSize: PropTypes.number,
-		isDiscountedFutureProduct: PropTypes.bool,
-		isSingleTourDiscountedFuture: PropTypes.bool,
 		host: PropTypes.string,
-		discountedFutureModalStatus: PropTypes.bool,
 		isCombo: PropTypes.bool,
 	};
 
@@ -230,13 +220,11 @@ class selectPaxScreen extends React.PureComponent {
 			selectedTime,
 			selectionMap,
 			groupSize,
-			isDiscountedFutureProduct,
 			product,
 			pricing,
 			booking,
 			host,
 			location,
-			discountedFutureModalStatus,
 			checkoutMetadata,
 			isCombo,
 			isOpenDated,
@@ -253,7 +241,6 @@ class selectPaxScreen extends React.PureComponent {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
-			isDiscountedFutures: isDiscountedFutureProduct,
 			couponCode,
 		});
 		const nextUrl = getBookingFlowUrl({
@@ -265,7 +252,6 @@ class selectPaxScreen extends React.PureComponent {
 			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
-			isDiscountedFutures: isDiscountedFutureProduct,
 			couponCode,
 		});
 		if (!selectedDate || !selectedTime) {
@@ -323,11 +309,10 @@ class selectPaxScreen extends React.PureComponent {
 				</SlideUpPopup>
 				<BottomBar
 					id={id}
-					show={!!selectedTourId && !discountedFutureModalStatus}
+					show={!!selectedTourId}
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
-					isDiscountedFutureProduct={isDiscountedFutureProduct}
 					instantCheckout={instantCheckout}
 					error={paxError}
 					drawerType={MWEB_DRAWER_TYPES.PAX_DRAWER}
@@ -355,11 +340,7 @@ const mapStateToProps = (state, ownProps) => {
 	const groupSize = getGroupSize(state, id);
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
-	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
-	const isSingleTourDiscountedFuture =
-		isSingleTourDiscountedFuturefromStateUtils(state);
 	const host = getHost(state);
-	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
 	const breakup = getBreakup(state, id);
 	const { name } = getDomainConfig(state) ?? {};
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
@@ -385,9 +366,6 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryStructure,
 		availabilities,
 		profileType,
-		isDiscountedFutureProduct,
-		isSingleTourDiscountedFuture,
-		discountedFutureModalStatus,
 		breakup,
 		mbName: name,
 		checkoutMetadata,

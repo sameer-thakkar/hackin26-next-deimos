@@ -7,10 +7,6 @@ import dynamic from 'next/dynamic';
 import Conditional from 'Components/common/conditional';
 import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
 import { notify } from 'Components/common/notify';
-const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
-	ssr: false,
-});
-
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isServer } from 'Utils/envUtils';
@@ -26,6 +22,10 @@ import {
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+
+const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
+	ssr: false,
+});
 
 /* Styled Components */
 const HeadingText = styled.h1`
@@ -202,10 +202,8 @@ const UseEditorSection = styled.div`
 const getTitle = () => 'Headout BiLink Generator';
 
 const BiLinkGenerator = () => {
-	const [
-		biLinkObjFromCodeEditor,
-		setBiLinkObjFromCodeEditor,
-	] = React.useState('');
+	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] =
+		React.useState('');
 	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = React.useState('');
 	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfigObj);
 	const [showEditor, setShowEditor] = React.useState(false);

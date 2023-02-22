@@ -40,26 +40,22 @@ import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
+	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
-import { identifyCardProvider } from 'Utils/paymentUtils';
-import { debounce } from 'Utils/gen';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
-	CUSTOM_DIMENSIONS_KEYS,
+	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
+	RESERVATION_SESSION_STORAGE_KEY,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
-	RESERVATION_SESSION_STORAGE_KEY,
-	ANALYTICS_FLOW_TYPE,
-	BOOKING_FLOW_TYPE,
-	EXPRESS_CHECKOUT_OPTIONS,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -158,8 +154,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		cookies: PropTypes.object,
 		host: PropTypes.string,
 		productTags: PropTypes.array,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 		paymentMethodsInfo: PropTypes.array,
 	};
 

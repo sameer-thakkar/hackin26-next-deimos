@@ -17,17 +17,18 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getCurrentLanguageCode,
-	getPricing,
-	getPriceFetchingStatus,
-	getProduct,
-	getSelectedTourId,
-	isDiscountedFutureProductType,
-	getSandboxID,
+	getDomainConfig,
 	getHost,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+	getSandboxID,
+	getSelectedTourId,
 } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
+	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	getFirstSlotForSelectedTour,
 	getFlowType,
@@ -37,20 +38,19 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { getVariantList } from 'Utils/tourUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
 import {
+	setBookingDate,
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
-	setBookingDate,
 } from 'Actions/booking';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import TourWrapper from 'Containers/common/tourWrapper';
 import { strings } from 'Constants/strings';
 import { getAvailableInventory } from 'Utils/pricingUtils';
-import { triggerSelectPageEvents, isLttShow } from 'Utils/bookingUtils';
+import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -66,7 +66,6 @@ import {
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { getCheckoutMetadataRequestObject } from 'Utils/checkoutScreenUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import {
@@ -75,9 +74,8 @@ import {
 } from 'Utils/productUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { isWhitelabel } from 'Utils/hostUtils';
-import cookies from 'nookies';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -210,7 +208,6 @@ const SelectScreen = ({
 	inventoryData,
 	booking,
 	setTime,
-	isDiscountedFutureProduct,
 	router,
 	setBookingVariant,
 	setBookingTour,
@@ -730,9 +727,6 @@ const SelectScreen = ({
 									onClosestAvailableClick
 								}
 								onTourItemClick={onTourItemClick}
-								isDiscountedFutureProduct={
-									isDiscountedFutureProduct
-								}
 								isOpenDated={isOpenDated}
 							/>
 						</Conditional>
@@ -817,7 +811,6 @@ SelectScreen.propTypes = {
 	inventoryData: PropTypes.object,
 	booking: PropTypes.object,
 	setTime: PropTypes.func.isRequired,
-	isDiscountedFutureProduct: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -840,7 +833,6 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryData,
 		product,
 		booking,
-		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		tourId,
 		languageCode: getCurrentLanguageCode(state),
 		isPriceFetchInProgress,

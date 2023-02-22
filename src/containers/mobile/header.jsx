@@ -22,7 +22,6 @@ import {
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getCurrentPage,
-	getDomainConfig,
 	getHost,
 	getLanguages,
 } from 'Utils/stateUtils';

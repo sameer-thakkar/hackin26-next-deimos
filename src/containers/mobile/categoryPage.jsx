@@ -21,9 +21,6 @@ import ProductCardGrid from 'Components/common/productCardGrid';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
-);
 import {
 	CategoriesGridSection,
 	CategoryBlock,
@@ -32,10 +29,6 @@ import {
 import SortOrders from 'Components/mobile/sortOrders';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import BlogsSection from 'Components/common/blogsSection';
-const HorizontalCityCardList = dynamic(() =>
-	import('Components/mobile/horizontalCityCardList'),
-);
-
 /* Constants */
 import {
 	CATEGORY_TYPE,
@@ -95,6 +88,13 @@ import { SortIconSvg } from 'Assets/svg/sortIcon';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
+const HorizontalCityCardList = dynamic(() =>
+	import('Components/mobile/horizontalCityCardList'),
+);
 
 /* Styled Components */
 const GlobalStyle = createGlobalStyle`

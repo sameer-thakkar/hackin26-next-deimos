@@ -5,8 +5,6 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Constants */
-import { strings } from 'Constants/strings';
-
 /* Components */
 import Conditional from 'Components/common/conditional';
 

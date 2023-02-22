@@ -5,17 +5,16 @@ import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import { VALIDITY_TYPES } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TYPE_LABELS from 'Static/typography/labels';
-import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import {
-	getPricing,
-	getProduct,
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
+	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import { useRouter } from 'next/router';

@@ -9,11 +9,11 @@ import { ORGANIZATION, WEBSITE } from 'Constants/schema';
 
 /* Utils */
 import {
-	getBaseUrl,
-	getSEOLanguageLabel,
 	getApiString,
-	isHomePageUrl,
+	getBaseUrl,
 	getHostName,
+	getSEOLanguageLabel,
+	isHomePageUrl,
 } from 'Utils/urlUtils';
 import { getCategoryInfo, getProductCard } from 'Utils/stateUtils';
 import {

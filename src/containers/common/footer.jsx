@@ -17,7 +17,6 @@ import {
 	HUB_LINK,
 	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
-	PAGE_TYPE,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {

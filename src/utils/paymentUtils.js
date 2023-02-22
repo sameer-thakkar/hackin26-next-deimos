@@ -18,7 +18,7 @@ import {
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
-import { isServer, isProductionEnvironment } from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { setCookie } from 'nookies';

@@ -114,10 +114,8 @@ class CurrencySelectorElements extends React.Component {
 	};
 
 	render() {
-		const {
-			currencyCode: currentCurrencyCode,
-			deactivateModal,
-		} = this.props;
+		const { currencyCode: currentCurrencyCode, deactivateModal } =
+			this.props;
 		return (
 			<CurrencySelectorStyled>
 				<div className='selector-header'>

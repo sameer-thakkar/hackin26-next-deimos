@@ -82,13 +82,6 @@ const PriceBreakupItemTooltip = ({
 		toggleCursorPointer(false);
 	};
 
-	const handleClickOutside = () => {
-		if (!isClickTheTrigger && !isMobile) return;
-
-		toggleTooltip(false);
-		toggleCursorPointer(true);
-	};
-
 	const handleHoverOut = () => {
 		if (isMobile || isClickTheTrigger) return;
 

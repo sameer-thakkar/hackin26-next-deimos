@@ -1,10 +1,10 @@
 import { ActionTypes } from 'Actions/actions';
 import {
-	CollectionByIdActionTypes,
-	CollectionByCityCodeActionTypes,
-	CollectionCardByIdActionTypes,
 	CollectionByCategoryIdActionTypes,
+	CollectionByCityCodeActionTypes,
+	CollectionByIdActionTypes,
 	CollectionBySubcategoryIdActionTypes,
+	CollectionCardByIdActionTypes,
 } from 'ReduxTypes/collections';
 
 export const requestCollectionById = (

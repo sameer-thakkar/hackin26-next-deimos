@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React, { useMemo, useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
@@ -20,19 +20,13 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
-);
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
-
 /* Redux Store */
 import {
-	fetchProductListBySubCategoryId,
-	fetchProductListByCategoryId,
 	fetchProductList,
+	fetchProductListByCategoryId,
+	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
 import { fetchBlogPosts } from 'Thunks/blogs';
 
@@ -42,15 +36,15 @@ import { getFilters } from 'Utils/urlUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import {
+	getBlogsByCategoryId,
+	getBlogsBySubCategoryId,
 	getCategoriesInfoById,
 	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
+	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
-	getBlogsByCategoryId,
-	getBlogsBySubCategoryId,
-	getNearByCityCodes,
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -70,6 +64,12 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
+const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
+const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 
 /* Styled Components */
 const CategoryPageWrapper = styled.div`

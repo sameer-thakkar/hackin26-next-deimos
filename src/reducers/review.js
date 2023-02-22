@@ -1,5 +1,5 @@
 import { reviewActions } from 'Actions/review';
-import { evaluateReviewStoreKey, setReviewsToStore } from 'Utils/reviewUtils';
+import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 const initialState = {
 	byTgIdAndFilter: {},

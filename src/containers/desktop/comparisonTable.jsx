@@ -14,20 +14,19 @@ import DangerousHTML from 'Components/common/dangerousHTML';
 
 /* Assets */
 import {
-	TickSvg,
 	ClockSvg,
 	CrossCircleSvg,
 	TickCircleSvg,
+	TickSvg,
 } from 'Assets/svg/collections';
 import { ChevronRight } from 'Assets/svg/productCard';
 
 /* Utilities */
-import { getProductCard } from 'Utils/stateUtils';
+import { getCalendarInventories, getProductCard } from 'Utils/stateUtils';
 import { trackButtonClick } from 'Utils/analytics';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import { getApiString } from 'Utils/urlUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
-import { getCalendarInventories } from 'Utils/stateUtils';
 
 /* Redux Store */
 import { fetchCalendarInventories } from 'Thunks/calendar';
@@ -44,19 +43,19 @@ import {
 
 /* Styled Components */
 import {
-	TableContainer,
-	TableRow,
-	TableRowSection,
-	RowHeading,
-	TableRowElement,
-	TableRowDivider,
-	SvgContainer,
-	BookNowButton,
-	TableText,
-	MoreDetailsSection,
 	AvailabilityContainer,
 	AvailabilitySection,
+	BookNowButton,
 	InclusionsContainer,
+	MoreDetailsSection,
+	RowHeading,
+	SvgContainer,
+	TableContainer,
+	TableRow,
+	TableRowDivider,
+	TableRowElement,
+	TableRowSection,
+	TableText,
 } from 'Containers/desktop/comparisonTableStyles';
 
 const BookNowLink = ({ lang, id, flowType }) => {

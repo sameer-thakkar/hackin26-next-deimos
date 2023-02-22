@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Conditional from 'Components/common/conditional';
 
 const ButtonWrapper = styled.button.attrs(props => ({
 	disabled: props.disabled,

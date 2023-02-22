@@ -208,7 +208,7 @@ export const defaultBiLinkConfigObj = [
 		keyProp: 'displayType',
 		valueProp: 'PARTIAL',
 		description:
-			'The size of the Banner Popup. Full width or partial view.',
+			'The size of the ProductBanner Popup. Full width or partial view.',
 		enabled: false,
 		type: 'dropdown',
 		options: ['PARTIAL', 'FULL', 'TOP', 'BOTTOM'],

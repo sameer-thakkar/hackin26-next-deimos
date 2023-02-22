@@ -1,23 +1,40 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+const HeaderWrapper = styled.div`
+	display: flex;
+	align-items: center;
+	height: 5em;
+`;
+
+const TextWrapper = styled.div`
+	width: 100%;
+	display: flex;
+	align-items: center;
+`;
+
+const IconWrapper = styled.div`
+	width: 5em;
+	padding: 1.6em;
+
+	svg {
+		height: 100%;
+		width: 100%;
+	}
+`;
 
 const SimpleHeader = ({ text, icon, onIconClick, className }) => (
-	<div
-		className={`simple-header-wrapper ${
-			className ? className.toString() : ''
-		}`}
-	>
-		<div className='header-text-wrapper'>
-			<span>{text}</span>
-		</div>
+	<HeaderWrapper className={` ${className ? className.toString() : ''}`}>
+		<TextWrapper>{text}</TextWrapper>
 		{icon ? (
-			<div className='header-icon-wrapper' onClick={onIconClick}>
+			<IconWrapper onClick={onIconClick}>
 				<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>
 					<use xlinkHref={`/static/svg/${icon}`} />
 				</svg>
-			</div>
+			</IconWrapper>
 		) : null}
-	</div>
+	</HeaderWrapper>
 );
 
 SimpleHeader.propTypes = {

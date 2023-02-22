@@ -59,29 +59,26 @@ export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
 		);
 };
 
-export const verifyMicroauth = ({
-	id,
-	microauthTransactionId,
-	microauthRequest,
-	callback,
-}) => dispatch => {
-	const request = getPostRequest(microauthRequest);
-	return fetch(
-		`${getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
-		request,
-	)
-		.then(response => response.json())
-		.then(json => Promise.resolve(json))
-		.then(res => {
-			dispatch(setMicroauthResponseData(id, res));
-			if (!res.success) {
-				dispatch(
-					handleMicroauthAttemptFailure({
-						id,
-						status: MICROAUTH_STATUS.FAILED,
-					}),
-				);
-			}
-		})
-		.catch(err => callback(err));
-};
+export const verifyMicroauth =
+	({ id, microauthTransactionId, microauthRequest, callback }) =>
+	dispatch => {
+		const request = getPostRequest(microauthRequest);
+		return fetch(
+			`${getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
+			request,
+		)
+			.then(response => response.json())
+			.then(json => Promise.resolve(json))
+			.then(res => {
+				dispatch(setMicroauthResponseData(id, res));
+				if (!res.success) {
+					dispatch(
+						handleMicroauthAttemptFailure({
+							id,
+							status: MICROAUTH_STATUS.FAILED,
+						}),
+					);
+				}
+			})
+			.catch(err => callback(err));
+	};

@@ -16,10 +16,10 @@ import {
 	setCardMonthExpiry,
 	setCardNumber,
 	setCardYearExpiry,
+	setPaymentError,
 	setPromoCode,
 	setUserDetails,
 	setUserNameComplete,
-	setPaymentError,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -32,10 +32,10 @@ import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
-	getGooglePayMerchantId,
-	getGooglePaySignedJwt,
 	getDomainConfig,
 	getGeolocationCurrency,
+	getGooglePayMerchantId,
+	getGooglePaySignedJwt,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
 	getOrderStatusConfirmationStatus,
@@ -48,21 +48,16 @@ import {
 	getProduct,
 	getProductTags,
 	getReservationKeyFetchingStatus,
+	getSandboxID,
 	getSelectedSeatsValidationDetails,
 	getTicketMap,
 	getUser,
 	getUserGeoLocation,
 	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
 	isBot as isBotfromStateUtils,
-	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
-	getSandboxID,
 } from './stateUtils';
 import { getCardBin, getCardNumber } from './cardUtils';
-import {
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-} from './productUtils';
+import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
 import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
@@ -352,12 +347,6 @@ export const mapStateToProps = (state, ownProps) => {
 	const selectedSeatsValidationDetails =
 		getSelectedSeatsValidationDetails(state);
 	const productTags = getProductTags(state, id, booking);
-	const isSelfCreditProduct =
-		isSelfCreditProductfromProductUtils(productTags);
-	const isGiftCreditProduct =
-		isGiftCreditProductfromProductUtils(productTags);
-	const isSingleTourDiscountedFuture =
-		isSingleTourDiscountedFuturefromStateUtils(state);
 	const isDigitalExperienceProduct =
 		isDigitalExperienceProductfromProductUtils(product);
 	const domainConfig = getDomainConfig(state);
@@ -382,8 +371,6 @@ export const mapStateToProps = (state, ownProps) => {
 		googlePayMerchantId,
 		googlePaySignedJwt,
 		isCardCheckRequired,
-		isSelfCreditProduct,
-		isGiftCreditProduct,
 		hasAssociatedPaymentGateway,
 		currentCity,
 		currentCityCode,
@@ -408,7 +395,6 @@ export const mapStateToProps = (state, ownProps) => {
 		selectedSeatsValidationDetails,
 		productTags,
 		isDigitalExperienceProduct,
-		isSingleTourDiscountedFuture,
 		geolocationCurrency,
 		domainConfig,
 		isPriceFetchInProgress,

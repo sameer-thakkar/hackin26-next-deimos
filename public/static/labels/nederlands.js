@@ -77,7 +77,6 @@ export const NL = {
 	CT_HEADER: 'Topsteden',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: 'Van',
 	BBC_BEST_DISCOUNT: 'Tot {0}% korting',
 	BBC_SAVE_DISCOUNT: 'Je bespaart {0}%',
@@ -107,7 +106,6 @@ export const NL = {
 	PPSC_CONTACT_TITLE: 'Vragen?',
 	PPSC_CONTACT_DESC: 'Onze klantenservice is 24x7 beschikbaar',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1:
 		'Betrouwbaar platform dat maandelijks door 100K+ mensen wordt gebruikt',
 	PPHP_PITCH_2: 'Krijg de laagste prijzen en last minute beschikbaarheid',
@@ -279,7 +277,7 @@ export const NL = {
 	VPVS_CLOSES_AT: 'Sluit om: {0}',
 	VPVS_OPERATING_HOURS: 'openingstijden:\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: 'Bespaar {0}%',
 	SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
 
@@ -904,13 +902,11 @@ export const NL = {
 	CMN_SEE_ALL: 'Bekijk Alles',
 	CMN_EDIT: 'BEWERK',
 	CMN_HEADOUT_CREDITS: 'Headout Credits',
-	CMN_HEADOUT_GIFT_CREDITS: 'Headout Cadeaubon',
 	CMN_MODIFY: 'Wijzig',
 	CMN_PROMO_CODE: 'Promotiecode',
 	CMN_HEADOUT_DISCOUNT: 'Headout Korting',
 	CMN_HEADOUT_WALLET: 'Headout Portemonnee',
 	CMN_FB_SIGN_IN: 'Log in om sneller te reserveren',
-	CMN_CONTIUE_AS_GUEST: 'Of ga verder als Gast',
 	CMN_LIVE_CHAT: 'Heb je een vraag? Live chat 24/7 met onze experts',
 	CMN_NEED_HELP: 'HULP NODIG?',
 	CMN_NEWLY_ARRIVED: 'Nieuw',
@@ -1258,12 +1254,7 @@ export const NL = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Bekijk Attractie Status',
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: 'Verveeld binnen? Geen zorgen.',
-		DESC: 'We hebben een manier gevonden om van huis te gaan en de wereld vanaf je bank te zien.',
-		CTA: 'NEEM ME MEE',
-	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Betaling Bevestigd',
 			SUB_HEADING: 'Je hebt een reservering gekocht',
@@ -1271,118 +1262,6 @@ export const NL = {
 	},
 	TOTAL_PAID: 'Totaal Betaald',
 	FAQ: 'Veelgestelde vragen',
-	PURCHASE_AND_GIFT_CREDITS: {
-		HEADING:
-			'Headout Credits is de gemakkelijkste manier om de wereld opnieuw te ervaren met alle flexibiliteit en besparing die je maar wilt.',
-		IS_GIFT_CREDITS: 'Is dit een Cadeau?',
-		SELECT_CURRENCY: 'Kies je valuta en bedrag',
-		CHAT_SECTION: {
-			HEADING: 'Chat met ons',
-			SUB_TEXT: 'Als je vragen hebt',
-		},
-		CHAT_WITH_US: 'chat hier met ons.',
-		TOP_EXPERIENCES: 'Ervaringen wachten op je als je er klaar voor bent',
-		TOP_CITIES: 'Gebruik je credits wereldwijd',
-		SLAB_TABS: {
-			PRICE_GET: 'Koop {0}',
-			PRICE_PAY: 'voor {0}',
-			BOOSTER_TEXT: 'Meest populair',
-			DISCOUNT_FIXED: 'Bespaar {0}%',
-			DISCOUNT_CUSTOM: 'Bespaar tot 20%',
-			SELECT_AMOUNT: 'Kies een bedrag',
-			SELECT_AMOUNT_MODAL: 'Voer het bedrag in dat je wilt ontvangen',
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Bespaar 20% omdat je dat verdient',
-				SUB_TEXT:
-					'We weten dat je niet kunt wachten om er op uit te gaan. Laten we je nog een reden geven. Voor de komende 7 dagen kun je onze credits kopen met 20% korting. Laten we gaan!',
-			},
-			VALIDITY: {
-				HEADING: 'We houden van flexibel en gemakkelijk',
-				SUB_TEXT:
-					'Eenmaal gekocht, kunnen je credits worden gebruikt wanneer je maar wilt voor absoluut elke ervaring waar ook ter wereld.',
-			},
-			GIFT: {
-				HEADING: 'Het perfecte cadeau voor jezelf of anderen',
-				SUB_TEXT:
-					'Met Headout credits kun je jezelf of een geliefde een mooiere toekomst vol ongelooflijke ervaringen schenken. We hebben tenslotte allemaal iets nodig om naar uit te kijken.',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Ontvang je credits',
-				SUB_TEXT:
-					'Zodra je aankoop is voltooid, ontvang je een e-mail om te bevestigen dat het bedrag is toegevoegd aan je Headout-account',
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Kies een ervaring',
-				SUB_TEXT:
-					'Als je klaar bent om op pad te gaan, kun je elke mogelijke ervaring kiezen. Je credits zijn voor altijd geldig.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Bespaar geld & geniet',
-				SUB_TEXT:
-					'Tijdens het afrekenen worden je credits automatisch gebruikt voor je aankoop en kun je op avontuur gaan',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'Wat is Headout?',
-				ANSWER: 'Het ervaren van de wereld waarin we leven is van fundamenteel belang voor ons collectieve geluk. Headout is een online ervaringenplatform en het is onze missie om deze wereld van geluk toegankelijk te maken. Dat doen we door hoogwaardige ervaringen te verbinden met mensen over de hele wereld, waardoor ze de kans krijgen om te worden vermaakt en geïnspireerd.',
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'Hoe kun je je credits inwisselen of gebruiken?',
-				ANSWER: 'Wanneer je credits koopt, ontvang je een e-mail met instructies hoe je deze in kunt wisselen. De credits worden onmiddellijk aan je account toegevoegd en kunnen worden gebruikt om overal en altijd elke ervaring te kopen. Vrij van voorwaarden.',
-			},
-			SEND_AS_GIFT: {
-				QUESTION:
-					'Als ik het als cadeau verstuur, hoe wordt het dan bezorgd?',
-				ANSWER: 'Als je de cadeau-optie kiest, kun je de naam en het e-mailadres toevoegen van de persoon aan wie je deze cadeau wilt doen. Ze ontvangen een e-mail van Headout met de cadeaugegevens en instructies voor het gebruik ervan. Jij ontvangt een e-mail ter bevestiging van de aankoop en levering van het geschenk.',
-			},
-			EXPIRY: {
-				QUESTION: 'Verlopen deze credits?',
-				ANSWER: 'Nee, je kunt ze op elk moment inwisselen en gebruiken.',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: 'Wat zijn de voorwaarden?',
-				ANSWER: 'Geen. Het enige waar je op moet letten, is dat je je credits pas vanaf 4 weken na aankoop kunt inwisselen.',
-			},
-			CHAT: {
-				QUESTION: 'Waar kan ik meer antwoorden vinden?',
-				ANSWER: 'Dat is eenvoudig, ga simpelweg naar',
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: 'Voer het bedrag in dat je wilt ontvangen',
-				SUB_TEXT:
-					'Je krijgt tot 20% korting op het bedrag dat je moet betalen',
-			},
-			GIFT_CREDIT: {
-				HEADING: 'Voer het bedrag in dat je wilt ontvangen',
-				SUB_TEXT:
-					'U krijgt tot 20% korting op het bedrag dat u moet betalen',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'Je betaalt',
-				GIFT_CREDIT: 'Je betaalt',
-				TO_GET: 'Om te ontvangen',
-				DISCOUNT_PERCENT: '. Dat is {0}% besparing!',
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Ontvang Headout Credits',
-			BUY_NOW: 'Betaal Nu',
-		},
-		BANNER: {
-			HEADING:
-				'We zullen weer reizen in de toekomst. Spaar vandaag voor dat prachtige moment straks.',
-			SUB_TEXT:
-				'Krijg tot 20% korting op Headout-credits. Gebruik ze altijd voor elke ervaring waar ook ter wereld. Vrij van voorwaarden.',
-			CTA: 'Buy Headout Credits',
-		},
-	},
 	WALLET_PAGE_BUY_CREDITS: {
 		HEADING: 'Ontvang 25% bonus credits!',
 		SUB_TEXT:
@@ -1390,136 +1269,6 @@ export const NL = {
 		CTA_TEXT: 'Koop Nu',
 		BASE_CURRENCY: 'Ter waarde van',
 		VALIDITY: 'Je credits zijn voor altijd geldig',
-	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Reserveer nu, bespaar geld en ga wanneer jij dat wilt',
-		INFO_SUBHEADING:
-			'Koop afgeprijsde vouchers en gebruik deze op elk gewenst moment tot {0}. Bespaar geld en steun de reisbranche!',
-		HEADING: 'Reserveer nu, ervaar wanneer je maar wilt',
-		KNOW_MORE: 'Lees Meer',
-		CTA_TEXT: 'Reserveer nu, ervaar wanneer je maar wilt',
-		BOOK_NOW_GO: 'Reserveer nu, ervaar wanneer je maar wilt',
-		CTA_GET_THIS: 'Koop Dit',
-		BANNER_HEADING: 'Twijfel je over je data?',
-		BANNER_SUBHEADING:
-			'Reserveer nu, bespaar tot {0}% en ga wanneer jij dat wilt.',
-		BANNER_DESCRIPTION:
-			'Reserveer deze ervaring met korting en maak gebruik van de vrijheid om later een exacte datum te kiezen. Geldt voor elk beschikbare dag na de volgende datum: {0}. Voucher is geldig tot de volgende datum: {1}',
-		CHECK_AVAILABILITY: 'Check Beschikbaarheid',
-		SELECT_DATE_TIME: 'Kies een specifieke datum voor je reservering',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'Je kunt gaan wanneer je maar wilt',
-				SUB_TEXT:
-					'We weten dat het in deze tijden moeilijk is om ver vooruit te plannen. Daarom kun je deze vouchers op elk moment gebruiken tot: {0}.',
-			},
-			SAVE_MONEY: {
-				HEADING: 'Bespaar geld omdat je het verdient',
-				SUB_TEXT:
-					'De hoge kortingen die je hier ziet, zijn bedoeld om je te helpen geld te besparen en alle reden te geven om binnenkort weer te willen reizen',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Zet vinkjes op je bucket list',
-				SUB_TEXT:
-					'We hebben altijd al de wereld over willen reizen. De komende jaren is de beste tijd om deze droom te realiseren. Laten we dit doen!',
-			},
-		},
-		GO_WHENEVER: 'Koop nu, bespaar geld en ga wanneer jij dat wilt',
-		BANNER: {
-			TEXT: 'Reserveer nu, ga wanneer jij dat wilt.',
-			CTA: 'Meer Info',
-		},
-		HOW_IT_WORKS: {
-			HEADING: 'Hoe werkt het?',
-			INFORMATION: {
-				PICK: {
-					HEADING: 'Kies de ervaring die je altijd al wilde hebben',
-					SUB_TEXT:
-						'We hebben altijd al de wereld over willen reizen. De komende jaren is de beste tijd om deze droom te realiseren. Laten we dit doen!',
-				},
-				VOUCHER: {
-					HEADING: 'Koop je voucher',
-					SUB_TEXT:
-						"Alle ervaringen die onder de optie 'Reserveer nu, ga wanneer jij dat wilt' vallen, kunnen worden gekocht als een flexibele voucher met een flinke korting en kunnen op elk moment vóór {0} worden ingewisseld.",
-				},
-				REDEEM: {
-					HEADING: 'Wissel in en reserveer wanneer je maar wilt',
-					SUB_TEXT:
-						'Je hebt volledige controle over je reservering en kunt een datum/tijd op Headout reserveren wanneer je plannen definitief zijn.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING: 'De wereld wacht - laten we snel weer op pad gaan',
-		},
-		HAVE_QUESTION: 'Heb je vragen?',
-		CHAT_US: 'Chat met ons',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION:
-						'Wat houdt de optie "Reserveer nu, ga wanneer jij dat wilt" in?',
-					ANSWER: 'Headout biedt je nu het comfort om je favoriete ervaringen, attracties en entertainmentkaartjes te reserveren zonder dat je je aan de datum en tijd hoeft te houden. Je kunt nu de in aanmerking komende producten kopen op Headout.com en ervoor kiezen om de ervaring te hebben op een toekomstige datum tot 31 december 2021. Alle producten onder deze optie hebben speciale kortingen. Als je eenmaal klaar bent om te reizen en de gekochte producten te ervaren, kun je de reservering gebruiken door een specifieke datum en tijd te kiezen voor de betreffende ervaring via Headout.com.',
-				},
-				DATE_TIME: {
-					QUESTION:
-						'Hoe kan ik de optie "Reserveer nu, ga wanneer jij dat wilt" op Headout.com kopen of gebruiken? Welke producten komen in aanmerking voor deze optie? ',
-					ANSWER: 'Voor in aanmerking komende producten op Headout.com kunt u op de website de optie “Reserveer nu, ga wanneer jij dat wilt” kiezen. Je hoeft niet meteen de datum en tijd van je bezoek te selecteren. Je kunt altijd op een later tijdstip elke gewenste tijd en datum kiezen.',
-				},
-				USAGE: {
-					QUESTION:
-						'Wanneer kan ik de optie "Reserveer nu, ga wanneer jij dat wilt"-reserveringen gebruiken?',
-					ANSWER: 'Je kunt gebruik maken van deze reserveringen door de datum en het tijdstip van je bezoek op elk gewenst moment na 30 dagen vanaf de aankoopdatum of de openingsdatum van de locatie vast te leggen.',
-				},
-				CANCEL: {
-					QUESTION:
-						'Wat is het annuleringsbeleid voor deze reserveringen?',
-					ANSWER: 'Je kunt de reserveringen die zijn gemaakt onder de optie "Reserveer nu, ga wanneer jij dat wilt" niet wijzigen of annuleren.',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Gelden er beperkingen of limieten voor de aankoop of het gebruik van de "Reserveer nu, ga wanneer jij dat wilt"-reserveringen? ',
-					ANSWER: [
-						'Vouchers/codes zijn niet van toepassing op "Reserveer nu, ga wanneer jij dat wilt"-aankopen.',
-						'Cashback of Headout-credits in je Headout-portemonnee kunnen niet worden gebruikt om een ervaring te reserveren of kopen onder de "Reserveer nu, ga wanneer jij dat wilt"-optie.',
-						'Zodra je deze reservering gebruikt door een datum en tijd er voor te kiezen, kun je de reservering niet wijzigen of annuleren. Uitgevoerde reserveringen komen ook niet in aanmerking voor restitutie.',
-					],
-				},
-				EXERCISE: {
-					QUESTION: 'Hoe gebruik ik deze reserveringen?',
-					ANSWER: [
-						'Na succesvolle afronding van de betaling ontvang je een ontvangstbewijs en een voucher van je reservering voor het gekozen product.',
-						'Zodra de locatie of het gekozen product voor bezoek is geopend, ontvang je een reserveringslink per e-mail. Met behulp van deze link kun je jouw gewenste datum en tijd voor de reservering kiezen, d.w.z. de reservering gebruiken met de "Reserveer nu, ga wanneer jij dat wilt"-optie. ',
-						'Zodra je de gewenste datum en tijd hebt gekozen en daarmee de reservering gebruikt, ontvang je een bevestigingsvoucher en kaartje hiervoor via e-mail.  ',
-						'Bezoek de locatie op de gekozen datum en tijd en geniet van de ervaring die je hebt gekozen.',
-					],
-				},
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Reserveer Nu',
-			SUB_TEXT: 'Kies een datum of tijd om je ervaring te reserveren.',
-		},
-		LEARN_MORE: 'Meer Info',
-		CONFIRMATION_PAGE: {
-			VISIT: 'Bezoek elk moment tot {0}.',
-			BANNER: 'We sturen je een e-mail met een link om een datum en tijd te kiezen binnen de komende 30 dagen of nadat de locatie opengaat voor bezoekers.',
-			NEXT_STEPS: 'Vervolgstappen',
-			PITCH: {
-				LINK: {
-					HEADING:
-						'We sturen je een e-mail met een link om een datum en tijd te kiezen binnen de komende 30 dagen of nadat de locatie opengaat voor bezoekers',
-				},
-				TIMING: {
-					HEADING: 'Kies je gewenste datum en tijd',
-				},
-				VISIT: {
-					HEADING: 'Bezoek de locatie',
-				},
-			},
-		},
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {

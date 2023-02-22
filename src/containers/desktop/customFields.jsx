@@ -43,7 +43,6 @@ import {
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
 } from 'Utils/analytics';
-import { showUserFieldsPlaceholder } from 'Utils/checkoutScreenUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -345,9 +344,7 @@ class CustomFields extends React.Component {
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =
-			customerIndex === 0 &&
-			(showUserFieldsPlaceholder(productTags) ||
-				name === FIELD_NAME.EMAIL)
+			customerIndex === 0 && name === FIELD_NAME.EMAIL
 				? getUserFieldSubText({ name, userCountryCode })
 				: '';
 

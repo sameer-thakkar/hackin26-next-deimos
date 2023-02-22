@@ -2,31 +2,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import {
-	getBooking,
-	getPricing,
-	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
-} from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { formatPrice } from 'Utils/gen';
 
-const FromPriceItem = ({
-	booking,
-	pricing,
-	tourId,
-	isDiscountedFutureProductType,
-	inventory,
-}) => {
+const FromPriceItem = ({ booking, pricing, tourId }) => {
 	const { selectedDate } = booking;
 	let bookingDate = selectedDate;
-	if (!selectedDate && !isDiscountedFutureProductType)
-		return <span>Select a date.</span>;
-	if (isDiscountedFutureProductType) {
-		bookingDate = inventory?.startDate;
-	}
+	if (!selectedDate) return <span>Select a date.</span>;
 	const timeSlots = pricing?.inventoryMap?.[bookingDate]?.[tourId];
 	const { currency } = pricing;
 	let showFrom = false;
@@ -78,7 +64,6 @@ FromPriceItem.propTypes = {
 	pricing: PropTypes.object.isRequired,
 	booking: PropTypes.object.isRequired,
 	tourId: PropTypes.string.isRequired,
-	isDiscountedFutureProductType: PropTypes.bool,
 	inventory: PropTypes.object,
 };
 
@@ -86,16 +71,13 @@ const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const isDiscountedFutureProductType =
-		isDiscountedFutureProductTypefromStateUtils(state);
 	return {
 		id,
 		booking,
 		pricing,
-		isDiscountedFutureProductType,
 	};
 };
 
-const fromPrice = withRouter(connect(mapStateToProps)(FromPriceItem));
+const FromPrice = withRouter(connect(mapStateToProps)(FromPriceItem));
 
-export default fromPrice;
+export default FromPrice;

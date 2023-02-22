@@ -25,9 +25,11 @@ export const shouldAllowBooking = (pricing, booking) => {
 		selectedTourId: tourId,
 	} = booking;
 	const timeSlot = getTimeSlot(pricing, { date, time, tourId });
+
 	if (!timeSlot) return true;
 
-	const { isLimited, seatsLeft } = timeSlot?.availability;
+	const { isLimited, seatsLeft } = timeSlot?.availability || {};
+
 	return !(isLimited && seatsLeft < 6);
 };
 

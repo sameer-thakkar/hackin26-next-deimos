@@ -28,7 +28,7 @@ import {
 } from 'Utils/stylingUtils';
 
 /* Components */
-import Accordion from 'Components/common/productPageRevamped/accordion';
+import Accordion from 'Components/common/accordion';
 import Calendar from 'Containers/common/calendar';
 import TimeSelector from 'Components/mobile/timeSelector';
 import BroadwaySeatmapSelector from 'Components/common/broadwaySeatmapSelector';
@@ -43,14 +43,14 @@ import BookingDetailsBox from 'Components/common/bookingDetailsBox';
 
 /* Constants */
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	BROADWAY_ACCORDION,
 	BROADWAY_MAX_PAX,
-	PAGE_TYPE,
 	BROADWAY_TIMER_DEFAULT,
-	RESERVATION_SESSION_STORAGE_KEY,
-	ANALYTICS_FLOW_TYPE,
 	CALENDAR_CONSTS,
+	PAGE_TYPE,
+	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';

@@ -15,8 +15,8 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import {
-	BLOG_POSTS_TYPE,
 	BLOG_PAGE_TYPE,
+	BLOG_POSTS_TYPE,
 	BROADWAY_COLLECTION_ID,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,

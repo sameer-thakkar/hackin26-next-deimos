@@ -6,7 +6,7 @@ import SeatmapTourBase from '../common/seatmapTour';
 import { setBookingVariantId } from 'Actions/booking';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_PROPERTIES, ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {

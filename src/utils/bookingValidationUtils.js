@@ -18,7 +18,7 @@ import {
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
 } from 'Utils/validationUtils';
-import { isEmptyString, flatten } from 'Utils/gen';
+import { flatten, isEmptyString } from 'Utils/gen';
 import { validatePaxSelections } from './pricingUtils';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {

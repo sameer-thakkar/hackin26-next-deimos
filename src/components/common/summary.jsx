@@ -1,14 +1,27 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import ReadMoreBox from './readMoreBox';
 import HtmlSection from './htmlSection';
 import PlatformUtils from 'Utils/platformUtils';
+import Conditional from './conditional';
+import AccordionContentSection from './accordionContentSection';
+
+const SummaryWrapper = styled.div`
+	#pre-data {
+		margin-bottom: 4em;
+	}
+	#pre-data-mobile {
+		margin-bottom: 3em;
+	}
+`;
 
 class Summary extends React.PureComponent {
 	static propTypes = {
 		sectionMaxHeights: PropTypes.number, // height in px
 		content: PropTypes.string,
 		disableTranslate: PropTypes.bool,
+		trackSectionViews: PropTypes.func,
+		isAccordionPanelOpen: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -57,10 +70,12 @@ class Summary extends React.PureComponent {
 
 	render() {
 		const { preData, data } = this.formattedData;
-		const { disableTranslate, sectionMaxHeights } = this.props;
+		const { disableTranslate, trackSectionViews, isAccordionPanelOpen } =
+			this.props;
 		const isDesktop = PlatformUtils.isDesktop();
+		const headings = data?.map(d => d.title?.match(/<h2>(.*?)<\/h2>/)[1]);
 		return (
-			<div className='summary-wrapper'>
+			<SummaryWrapper>
 				{preData ? (
 					<HtmlSection
 						id={isDesktop ? 'pre-data' : 'pre-data-mobile'}
@@ -68,21 +83,19 @@ class Summary extends React.PureComponent {
 						disableTranslate={disableTranslate}
 					/>
 				) : null}
-				{data.map(({ title, content }, index) => (
-					<div className='summary-sub-section' key={index}>
-						<HtmlSection
-							htmlContent={title}
+				<Conditional if={headings}>
+					{data.map(({ content }, index) => (
+						<AccordionContentSection
+							key={index}
+							heading={headings[index]}
+							htmlContent={content}
 							disableTranslate={disableTranslate}
+							trackSectionViews={trackSectionViews}
+							isAccordionPanelOpen={isAccordionPanelOpen}
 						/>
-						<ReadMoreBox height={sectionMaxHeights}>
-							<HtmlSection
-								htmlContent={content}
-								disableTranslate={disableTranslate}
-							/>
-						</ReadMoreBox>
-					</div>
-				))}
-			</div>
+					))}
+				</Conditional>
+			</SummaryWrapper>
 		);
 	}
 }

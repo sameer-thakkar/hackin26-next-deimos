@@ -341,7 +341,6 @@ class ProductCardComponentElements extends React.Component {
 			cancellationPolicy,
 			combo,
 			productURL,
-			discountedFuturesListingPrice,
 			descriptors,
 			listingAvailability,
 			primarySubCategory,
@@ -527,7 +526,6 @@ class ProductCardComponentElements extends React.Component {
 								listingPrice={listingPrice}
 								showSavings={true}
 								cashback={cashback}
-								hasDf={!!discountedFuturesListingPrice}
 								addOfferMetaData={
 									!(isListPageUrl(pathname) || isCityPageUrl)
 								}

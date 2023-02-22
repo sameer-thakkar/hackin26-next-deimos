@@ -4,13 +4,43 @@ import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import { setFingerprintVisitorDetails } from 'Actions/booking';
-import { getFingerprintVisitorId } from 'Utils/bookingUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
+import {
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+	setFingerprintVisitorDetails,
+} from 'Actions/booking';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getBooking,
+	getHost,
+	getPricing,
+	getProduct,
+	getSandboxID,
+} from 'Utils/stateUtils';
+import withCookies from 'HOC/withCookies';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getFlowType as getProductFlowType } from 'Utils/productUtils';
+/* Constants */
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	HSID_DEFAULT_VALUE,
+	NORMAL_BOOKING_FLOW,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
@@ -131,38 +161,6 @@ const ReservationSelectScreen = dynamic(
 		loading: PageLoader,
 	},
 );
-
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import {
-	getHost,
-	getProduct,
-	getPricing,
-	getSandboxID,
-	getBooking,
-} from 'Utils/stateUtils';
-import withCookies from 'HOC/withCookies';
-import { isWhitelabel } from 'Utils/hostUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getFlowType as getProductFlowType } from 'Utils/productUtils';
-import {
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-	setBookingDate,
-	setBookingSlot,
-} from 'Actions/booking';
-/* Constants */
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	HSID_DEFAULT_VALUE,
-	NORMAL_BOOKING_FLOW,
-} from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const BookingFlowRouteScreen = ({
 	location: { href, query },

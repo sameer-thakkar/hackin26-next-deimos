@@ -4,8 +4,8 @@ import PropTypes from 'prop-types';
 import {
 	Button,
 	Dropdown,
-	Input,
 	getFontDetailsByLabel,
+	Input,
 	TextBlock,
 } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';

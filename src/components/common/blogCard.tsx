@@ -20,8 +20,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
 import {
-	BLOG_PAGE_TYPE,
 	BLOG_FALLBACK_IMAGE,
+	BLOG_PAGE_TYPE,
 	BLOG_POSTS_TYPE,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';

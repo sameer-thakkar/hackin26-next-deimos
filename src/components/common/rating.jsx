@@ -1,53 +1,51 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import Star from './star';
-import { StartIcon } from 'Constants/descriptorSvg';
+import { StarIcon } from 'Constants/descriptorSvg';
 
-export default class Rating extends React.Component {
-	static propTypes = {
-		value: PropTypes.number,
-		fillColor: PropTypes.string,
-		emptyColor: PropTypes.string,
-		isMobile: PropTypes.bool,
-	};
-	shouldComponentUpdate(nextProps) {
+const RatingContainer = styled.div`
+	display: flex;
+`;
+
+const Rating = ({ value, fillColor, emptyColor, isMobile }) => {
+	if (isMobile)
 		return (
-			nextProps.value !== this.props.value ||
-			nextProps.fillColor !== this.props.fillColor ||
-			nextProps.emptyColor !== this.props.emptyColor
+			<RatingContainer isMobile={isMobile}>
+				<StarIcon />
+			</RatingContainer>
 		);
-	}
-	getStars() {
-		const { value, fillColor, emptyColor } = this.props;
-		const stars = [];
-		for (let i = 1; i <= 5; i++) {
-			let star = 0;
-			if (value >= i) {
-				star = 1;
-			} else if (value < i - 1) {
-				star = 0;
-			} else {
-				star = value - i + 1;
-			}
-			stars.push(star);
+
+	const stars = [];
+	for (let i = 1; i <= 5; i++) {
+		let star = 0;
+		if (value >= i) {
+			star = 1;
+		} else if (value < i - 1) {
+			star = 0;
+		} else {
+			star = value - i + 1;
 		}
-		return stars.map((val, index) => (
-			<Star
-				fillValue={val}
-				key={index}
-				fillColor={fillColor}
-				emptyColor={emptyColor}
-			/>
-		));
+		stars.push(star);
 	}
-	render() {
-		const { isMobile } = this.props;
-		if (isMobile)
-			return (
-				<div className='rating-container'>
-					<StartIcon />
-				</div>
-			);
-		return <div className='rating-container'>{this.getStars()}</div>;
-	}
-}
+
+	return (
+		<RatingContainer>
+			{stars.map((val, index) => (
+				<Star
+					fillValue={val}
+					key={index}
+					fillColor={fillColor}
+					emptyColor={emptyColor}
+				/>
+			))}
+		</RatingContainer>
+	);
+};
+
+Rating.propTypes = {
+	value: PropTypes.number,
+	isMobile: PropTypes.bool,
+};
+
+export default React.memo(Rating);

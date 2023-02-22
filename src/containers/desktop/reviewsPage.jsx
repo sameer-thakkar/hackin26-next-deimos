@@ -13,7 +13,7 @@ import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 
-import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
+import SideBarAlert from 'Components/desktop/sideBarAlert';
 
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { getURLSlugForEntity } from 'Utils/productUtils';
@@ -23,9 +23,9 @@ import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
 import fonts from 'Static/typography/fonts';
 import { LeftArrowSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
-import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
-import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
-import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
+import ReviewSection from 'Components/desktop/reviewSection';
+import BookButtonCard from 'Components/desktop/bookButtonCard';
+import HeadoutPitch from 'Containers/common/headoutPitch';
 
 const ReviewsPageWrapper = styled.div`
 	width: 120rem;
@@ -111,13 +111,9 @@ class ReviewsPageElements extends ReviewsPageBase {
 			return <PageLoader />;
 		}
 
-		const { id, name, discountedFuturesListingPrice, listingPrice, city } =
-			product;
+		const { id, name, listingPrice, city } = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
-		const isDiscountedFuturesAvailable = Boolean(
-			discountedFuturesListingPrice,
-		);
 		const productLink = getURLSlugForEntity({
 			product,
 			paramLang: params.lang,
@@ -176,8 +172,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 									/>
 								</Conditional>
 
-								{isInventoryAvailable ||
-								isDiscountedFuturesAvailable ? (
+								{isInventoryAvailable ? (
 									''
 								) : (
 									<SideBarAlert

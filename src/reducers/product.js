@@ -1,6 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
 import { combineUnique, customMergeDeep } from 'Utils/gen';
-import { getDiscountedFuturesExpiryDate } from 'Utils/productUtils';
 
 const initialState = {
 	byId: {},
@@ -74,18 +73,11 @@ export const productStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
-			const { id, variants } = productJson;
-			const discountedFuturesExpiryDate = getDiscountedFuturesExpiryDate(
-				variants,
-			);
+			const { id } = productJson;
 			const productMap = state?.byId;
-			const productObj = {
-				...productJson,
-				discountedFuturesExpiryDate,
-			};
 			return {
 				...state,
-				byId: { ...productMap, [String(id)]: productObj },
+				byId: { ...productMap, [String(id)]: productJson },
 				status: {
 					...state.status,
 					isFetching: {

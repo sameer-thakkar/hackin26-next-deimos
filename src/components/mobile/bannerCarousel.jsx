@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import Banner from 'Components/mobile/banner';
 import StaticBanner from 'Components/common/staticBanner';
-import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
+import { BANNER_HOMEPAGE_MOBILE, PAGE_TYPE } from 'Constants/constants';
 
 const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
 

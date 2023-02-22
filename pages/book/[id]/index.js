@@ -8,7 +8,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
-	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
@@ -43,7 +42,6 @@ import {
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import {
-	getBaseUrl,
 	getCouponCodeFromUrl,
 	getCurrentUrl,
 	getDateFromUrl,
@@ -101,8 +99,6 @@ import { fetchCalendarInventories } from 'Thunks/calendar';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import SmartLook from 'Components/common/smartLook';
 
 const getSelectionInfoFromUrl = location => ({

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, forwardRef } from 'react';
+import React, { forwardRef, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
@@ -11,10 +11,10 @@ import {
 	getCurrentPage,
 } from 'Utils/stateUtils';
 import {
-	PAGE_TYPE,
 	BANNER_HOMEPAGE,
 	BANNER_IMAGE_URLS,
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	PAGE_TYPE,
 } from 'Constants/constants';
 import { debounce } from 'Utils/gen';
 

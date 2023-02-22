@@ -6,8 +6,6 @@ import { strings } from 'Constants/strings';
 import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
-import Conditional from 'Components/common/conditional';
-import { showCreditsTermsAndCondition } from 'Utils/checkoutScreenUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';

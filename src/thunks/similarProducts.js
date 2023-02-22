@@ -14,34 +14,30 @@ import {
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 
-const commonFetchSimilarProducts = ({
-	id,
-	count = 6,
-	useSeatmapPrices = false,
-	lang = 'en',
-	req,
-}) => (dispatch, getState) => {
-	dispatch(requestSimilarProducts({ id }));
-	const currencyCode = getCurrentCurrency(getState());
-	const currencyParam = getApiCurrencyParameter(currencyCode);
-	const langParam = getApiLanguageParameter(lang);
-	const url = `${getApiCDNBaseUrl({
-		state: getState(),
-	})}/api/v6/tour-groups/${id}/similar-products?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
-	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+const commonFetchSimilarProducts =
+	({ id, count = 6, useSeatmapPrices = false, lang = 'en', req }) =>
+	(dispatch, getState) => {
+		dispatch(requestSimilarProducts({ id }));
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v6/tour-groups/${id}/similar-products?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
-	return fetch(url, options)
-		.then(response => response.json())
-		.then(json => {
-			const items = json.items;
-			dispatch(receiveSimilarProducts({ id, items }));
-		})
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			notify.showNetworkError(err);
-		});
-};
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				const items = json.items;
+				dispatch(receiveSimilarProducts({ id, items }));
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
 
 export const fetchSimilarProducts = ({ id, count, lang, req }) =>
 	commonFetchSimilarProducts({

@@ -78,7 +78,6 @@ export const IT = {
 	CT_HEADER: 'Le Migliori Città',
 
 	/* ************* Product Page *************** */
-	// bookButtonCard.jsx
 	BBC_FROM: 'da',
 	BBC_BEST_DISCOUNT: 'fino a {0}% di sconto',
 	BBC_SAVE_DISCOUNT: '{0}% di risparmio',
@@ -109,7 +108,6 @@ export const IT = {
 	PPSC_CONTACT_DESC:
 		'Non esitare a contattare il nostro servizio clienti operativo 24 su 24, 7 giorni su 7',
 
-	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1:
 		'Piattaforma affidabile, utilizzata ogni mese da più di 100.000 persone',
 	PPHP_PITCH_2:
@@ -286,7 +284,7 @@ export const IT = {
 	VPVS_CLOSES_AT: 'Chiude alle: {0}',
 	VPVS_OPERATING_HOURS: 'Orari di servizio:\n{0} - {1}',
 
-	// fromPrice.jsx
+	// FromPrice.jsx
 	SAVE_PERCENT: 'Risparmia il {0}%',
 	SAVE_UPTO_PERCENT: 'Risparmia fino al {0}%',
 
@@ -934,13 +932,11 @@ export const IT = {
 	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
 	CMN_SEE_ALL: 'Visualizza tutto',
 	CMN_EDIT: 'MODIFICA',
-	CMN_HEADOUT_GIFT_CREDITS: 'Carta Regalo Headout',
 	CMN_MODIFY: 'Modifica',
 	CMN_PROMO_CODE: 'Codice promozionale',
 	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
 	CMN_HEADOUT_WALLET: 'Headout Wallet',
 	CMN_FB_SIGN_IN: 'Accedi al tuo account per prenotare più velocemente',
-	CMN_CONTIUE_AS_GUEST: 'Oppure continua come Ospite',
 	CMN_LIVE_CHAT:
 		'Hai dei dubbi? Chatta in diretta con i nostri esperti 24 ore su 24, 7 giorni su 7',
 	CMN_NEED_HELP: 'HAI BISOGNO DIAIUTO?',
@@ -1300,12 +1296,7 @@ export const IT = {
 		LIVE: 'Aggiornamenti di Stato in Tempo Reale',
 		TRACK_ATTRACTION: "Controlla Lo Stato Dell'Attrazione",
 	},
-	HEADOUT_FROM_HOME: {
-		TITLE: 'Stare sempre a casa ti annoia?',
-		DESC: 'Beh, smetti pure di sbuffare: abbiamo trovato la soluzione che ti permetterà di esplorare il mondo senza doverti alzare dal divano.',
-		CTA: 'PARTIAMO!',
-	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Pagamento confermato',
 			SUB_HEADING: 'Hai acquistato una prenotazione',
@@ -1313,120 +1304,6 @@ export const IT = {
 	},
 	TOTAL_PAID: 'Totale pagato',
 	FAQ: 'Domande Frequenti',
-	PURCHASE_AND_GIFT_CREDITS: {
-		TOP_CITIES: 'Usa i tuoi Crediti in tutto il mondo',
-		HEADING:
-			"L'acquisto di Crediti Headout è il modo più semplice per ricominciare a scoprire il resto del mondo con tutta la flessibilità e la convenienza che desideri.",
-		IS_GIFT_CREDITS: 'Vuoi regalare questi Crediti a qualcuno?',
-		SELECT_CURRENCY: "Seleziona la tua valuta e l'importo",
-		CHAT_SECTION: {
-			HEADING: 'Chatta con noi',
-			SUB_TEXT: 'Per qualsiasi domanda',
-		},
-		CHAT_WITH_US: 'chattare con noi qui.',
-		TOP_EXPERIENCES: 'Le Esperienze Migliori',
-		SLAB_TABS: {
-			PRICE_GET: 'Ottieni Crediti per {0}',
-			PRICE_PAY: 'al prezzo di {0}',
-			BOOSTER_TEXT: 'Il Più Venduto',
-			DISCOUNT_FIXED: 'Risparmi il {0}%',
-			DISCOUNT_CUSTOM: 'Risparmi fino al 20%',
-			SELECT_AMOUNT: 'Scegli un importo',
-			SELECT_AMOUNT_MODAL: "Inserisci l'importo che vuoi acquistare",
-		},
-		PITCH: {
-			SAVE_MONEY: {
-				HEADING: 'Goditi un meritato sconto del 20%',
-				SUB_TEXT:
-					"Sappiamo bene che non vedi l'ora di uscire per ricominciare a esplorare il globo. Ecco un'altro motivo valido per organizzare oggi le tue vacanze: per i prossimi 7 giorni, puoi acquistare i nostri Crediti con uno sconto del 20%. Preparati a partire!",
-			},
-			VALIDITY: {
-				HEADING:
-					"Comfort e flessibilità sono le nostre parole d'ordine",
-				SUB_TEXT:
-					'Una volta acquistati, i tuoi crediti possono essere utilizzati in qualsiasi momento per partecipare a qualsiasi esperienza in qualsiasi parte del mondo.',
-			},
-			GIFT: {
-				HEADING: 'Il regalo perfetto da fare a se stessi o agli amici',
-				SUB_TEXT:
-					'Acquistando Crediti Headout puoi regalare a te stesso o a una persona cara un futuro più luminoso e pieno di esperienze incredibili. In fin dei conti, abbiamo tutti bisogno di qualcosa da aspettare con trepidazione.',
-			},
-		},
-		REDEEM: {
-			SUNGLASSES_FACE: {
-				HEADING: '1. Aggiungi i tuoi Crediti',
-				SUB_TEXT:
-					"Una volta effettuato l'acquisto, riceverai un'e-mail di conferma per l’aggiunta dell'importo in Crediti sul tuo conto Headout.",
-			},
-			EXPLODING_HEAD: {
-				HEADING: '2. Scegli l’esperienza che preferisci',
-				SUB_TEXT:
-					'Quando ti senti in vena di partire, scegli un’esperienza qualsiasi dal nostro catalogo. I tuoi Crediti Headout rimarranno validi per sempre.',
-			},
-			MONEY_MOUTH: {
-				HEADING: '3. Risparmia alla grande & goditi la tua vacanza',
-				SUB_TEXT:
-					'Durante la prenotazione, i tuoi Crediti verranno applicati automaticamente al tuo acquisto e non dovrai fare altro che goderti la tua esperienza.',
-			},
-		},
-		FAQ_QUESTIONS: {
-			WHAT_IS_HEADOUT: {
-				QUESTION: 'Cosa è Headout?',
-				ANSWER: "Fare esperienze nel mondo in cui viviamo è un'esigenza fondamentale di ogni società che vuole raggiungere uno stato di felicità collettiva. Headout è una piattaforma che propone al pubblico un catalogo online di esperienze che permettono di divertirsi e di imparare nuove cose su ogni angolo del mondo.",
-			},
-			REDEEM_CREDITS: {
-				QUESTION: 'Come si riscattano e si utilizzano i Crediti?',
-				ANSWER: "Al momento dell'acquisto dei crediti, riceverai un'e-mail con le istruzioni su come riscattarli. I Crediti verranno aggiunti immediatamente al tuo account e potranno essere utilizzati per acquistare esperienze per qualsiasi destinazione e in qualsiasi momento. Non viene applicata nessuna condizione.",
-			},
-			SEND_AS_GIFT: {
-				QUESTION:
-					'Se decido di inviare i Crediti a qualcuno come regalo, come verranno consegnati?',
-				ANSWER: "Se si seleziona l'opzione regalo, è possibile aggiungere il nome e l'indirizzo e-mail della persona a cui si desidera spedire i Crediti. Questa persona riceverà un'e-mail da Headout con i dettagli del regalo e le istruzioni su come utilizzarlo. Riceverai un'e-mail di conferma dell'acquisto e della consegna del regalo.",
-			},
-			EXPIRY: {
-				QUESTION:
-					"C'è un termine di tempo oltre il quale questi Crediti perdono validità?",
-				ANSWER: 'I Crediti non perdono mai la loro validità! Puoi riscattarli e utilizzarli quando preferisci',
-			},
-			TERMS_AND_CONDITION: {
-				QUESTION: "Quali sono i termini e le condizioni d'uso?",
-				ANSWER: "Non ci sono condizioni di utilizzo. L'unica cosa di cui tener conto è la seguente: ti sarà possibile riscattare i crediti solo a partire da 4 settimane dopo il loro acquisto.",
-			},
-			CHAT: {
-				QUESTION: 'Dove posso trovare altre risposte alle mie domande?',
-				ANSWER: 'È facile, basta',
-			},
-		},
-		CUSTOM_AMOUNT_SECTION: {
-			SELF_CREDIT: {
-				HEADING: "Inserisci l'importo che vuoi acquistare",
-				SUB_TEXT:
-					'Riceverai fino al 20% di sconto sulla somma che devi pagare',
-			},
-			GIFT_CREDIT: {
-				HEADING: "Inserisci l'importo che vuoi ricevere",
-				SUB_TEXT:
-					'Riceverai fino al 20% di sconto sulla somma che devi pagare',
-			},
-			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'Pagherai',
-				GIFT_CREDIT: 'Pagherai',
-				TO_GET: 'per ricevere',
-				DISCOUNT_PERCENT: '. Risparmi il {0}%!',
-			},
-		},
-		CTA_TEXT: {
-			GET_CREDITS: 'Acquista Crediti Headout',
-			BUY_NOW: 'Paga Adesso',
-		},
-		BANNER: {
-			HEADING:
-				'Presto torneremo tutti a viaggiare. Risparmia oggi per regalarti un domani emozionante.',
-			SUB_TEXT:
-				"Approfitta subito dei nuovi sconti fino al 20% per l'acquisto di Crediti Headout. Potrai usare questi Crediti quando preferisci per acquistare qualsiasi esperienza in qualsiasi parte del mondo. Non viene applicata nessuna condizione.",
-			CTA: 'Acquista Crediti Headout',
-		},
-	},
 	WALLET_PAGE_BUY_CREDITS: {
 		BASE_CURRENCY: 'Il valore è di ',
 		VALIDITY: 'I tuoi Crediti sono validi per sempre.',
