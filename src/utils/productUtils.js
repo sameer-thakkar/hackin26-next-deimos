@@ -123,12 +123,15 @@ export const isNoIndex = ({
 	isCityDiscoverable,
 }) => {
 	if (!product) return false;
-	if (!isCityDiscoverable) return true;
-	const { noIndex, supportedLanguages } = product;
-	if (!supportedLanguages?.includes(paramLang?.toUpperCase?.() || 'EN'))
-		return true;
-	if (noIndex === true) return true;
-	return false;
+
+	const { noIndex, supportedLanguages = [] } = product;
+	const formattedLang = paramLang?.toUpperCase?.() || 'EN';
+
+	return (
+		!isCityDiscoverable ||
+		!supportedLanguages.includes(formattedLang) ||
+		!!noIndex
+	);
 };
 
 export const isProductSupportedInCurrentLanguage = ({

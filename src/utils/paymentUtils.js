@@ -38,6 +38,8 @@ export const fetchPaymentToken = bookingRequest => {
 };
 
 export const identifyCardProvider = number => {
+	if (!number) return '';
+
 	// visa
 	let re = new RegExp('^4');
 	if (number.match(re) != null) return 'visa';

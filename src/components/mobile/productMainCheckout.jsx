@@ -380,31 +380,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		if (paymentDetailsValidity && didPaymentDetailsUpdate) {
 			this.debouncedTrackPaymentDetailsAdded({
-				pricing,
-				id,
-				cartValue,
 				paymentMethod,
 				paymentCard,
 			});
 		}
 	}
-
-	debouncedTrackPaymentDetailsAdded = debounce(
-		({ pricing, id, cartValue, paymentMethod, paymentCard }) => {
-			trackEvent({
-				eventName: 'Checkout Payment Details Added',
-				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
-				'Cart Value': cartValue,
-				'Payment Type': paymentMethod,
-				...(paymentMethod === PAYMENT_METHOD.CARD && {
-					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
-					'Name On Card': paymentCard?.cardHolderName,
-				}),
-			});
-		},
-		500,
-	);
 
 	handleResize = () => {
 		this.setState({

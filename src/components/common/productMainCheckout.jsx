@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
 import styled from 'styled-components';
-import { formatPrice } from 'Utils/gen';
+import { debounce, formatPrice } from 'Utils/gen';
 import {
 	getAddressAsString,
 	getTourCityCode,
@@ -50,15 +50,15 @@ import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
 	COUNTRY_CODES,
+	EXPRESS_CHECKOUT_OPTIONS,
+	GOOGLE_PAY,
+	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
-	EXPRESS_CHECKOUT_OPTIONS,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
-	GOOGLE_PAY,
-	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
@@ -78,31 +78,20 @@ import PlatformUtils from 'Utils/platformUtils';
 import { error } from 'Utils/logUtils';
 import {
 	confirmPayment,
-	validateApplePayMerchant,
 	getGooglePayClient,
 	getGooglePayTokenizationSpecifications,
+	identifyCardProvider,
+	validateApplePayMerchant,
 } from 'Utils/paymentUtils';
 import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
 import {
 	getQueryFromURLByName,
 	removeMultiplePageQueries,
 } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
 import { getTour } from 'Utils/pricingUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-
-const SectionHeading = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	color: ${colors.GREY['44']};
-`;
-
-const HeadingBlock = styled.div`
-	display: grid;
-	grid-row-gap: 0.4rem;
-	margin-bottom: 3.2rem;
-`;
 
 const TotalPayableBlock = styled.div`
 	display: grid;
@@ -525,6 +514,27 @@ export class ProductMainCheckout extends React.Component {
 
 	getBookButtonLockStatus = () => this.props.booking?.isBookButtonLocked;
 
+	debouncedTrackPaymentDetailsAdded = debounce(
+		({ paymentMethod, paymentCard }) => {
+			const { pricing, booking } = this.props;
+			const { id } = booking;
+			const breakup = getBreakupObject(booking);
+			const cartValue = getRetailPriceInUSD(breakup);
+			trackEvent({
+				eventName: 'Checkout Payment Details Added',
+				'Tour Group ID': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+				'Cart Value': cartValue,
+				'Payment Type': paymentMethod,
+				...(paymentMethod === PAYMENT_METHOD.CARD && {
+					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
+					'Name On Card': paymentCard?.cardHolderName,
+				}),
+			});
+		},
+		500,
+	);
+
 	getPaymentSection = () => {
 		const {
 			host,
@@ -554,6 +564,9 @@ export class ProductMainCheckout extends React.Component {
 					setFieldValue={onSettingCustomPaymentFieldValue}
 					customFieldValues={customPaymentFieldValues}
 					forceValidate={forceValidate}
+					trackPaymentDetailsAdded={
+						this.debouncedTrackPaymentDetailsAdded
+					}
 					renderCardDetails={() => (
 						<BookingPaymentDetails forceValidate={forceValidate} />
 					)}

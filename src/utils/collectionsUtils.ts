@@ -187,7 +187,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 		categoriesByCityCode.map(id => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
 			const { name, subCategories, urlSlugs, displayName, heading } =
-				categoryInfoById;
+				categoryInfoById || {};
 			const categoryUrlAsPath = getCategoryUrlAsPath({
 				urlSlugs,
 				lang,
@@ -217,14 +217,14 @@ export const getCategoriesAndSubCategoriesInfo = (
 					categoryId: id,
 				});
 			}
-			subCategories.forEach(subCategory => {
+			subCategories?.forEach(subCategory => {
 				const subCategoryInfoById = getSubCategoriesInfoById(
 					state,
 					subCategory,
 					cityCode,
 				);
 				const { name, urlSlugs, displayName, heading } =
-					subCategoryInfoById;
+					subCategoryInfoById || {};
 				const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
 					urlSlugs,
 					lang,

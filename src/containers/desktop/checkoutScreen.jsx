@@ -436,27 +436,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 	}
 
-	debouncedTrackPaymentDetailsAdded = debounce(
-		({ paymentMethod, paymentCard }) => {
-			const { pricing, booking } = this.props;
-			const { id } = booking;
-			const breakup = getBreakupObject(booking);
-			const cartValue = getRetailPriceInUSD(breakup);
-			trackEvent({
-				eventName: 'Checkout Payment Details Added',
-				'Tour Group ID': id,
-				'Flow Type': getAnalyticsFlowType(pricing),
-				'Cart Value': cartValue,
-				'Payment Type': paymentMethod,
-				...(paymentMethod === PAYMENT_METHOD.CARD && {
-					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
-					'Name On Card': paymentCard?.cardHolderName,
-				}),
-			});
-		},
-		500,
-	);
-
 	getChildrenProps() {
 		const {
 			finalProfilePersons,
