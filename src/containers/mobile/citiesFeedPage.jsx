@@ -52,7 +52,7 @@ import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Components/Containers */
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -335,7 +335,7 @@ const CitiesPageElements = ({
 							</a>
 						</Link>
 					</HeadingSection>
-					<ProductCardGrid
+					<RevampedProductCardGrid
 						productIds={availableRecommendedProductIds}
 						showCityName={false}
 						horizontal={true}

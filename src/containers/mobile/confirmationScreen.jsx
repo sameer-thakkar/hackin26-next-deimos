@@ -8,7 +8,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import moment from 'moment';
 import Image from 'Components/common/image';
 import Heading from 'Components/common/heading';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import { formatPrice } from 'Utils/gen';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
@@ -534,11 +534,13 @@ const ProductConfirmWrapper = styled.div`
 			}
 		}
 	}
+	
 	.pinned-section-content {
-		.html-content {
+		.content-html {
 			margin: 0 2rem;
 		}
 	}
+	
 	.confirm-ticket-heading .heading h2{
 			margin: 0 2rem;
 			color: ${colors.GREY_DS.G2};
@@ -835,7 +837,7 @@ class ConfirmationPage extends React.Component {
 					<h2>{strings.DPCP_HANDPICK_ACTIVIY.description}</h2>
 				</Heading>
 			</div>
-			<ProductCardGrid
+			<RevampedProductCardGrid
 				productIds={this.props.trendingProductIds}
 				showCityName={false}
 				showViewAllLink={false}

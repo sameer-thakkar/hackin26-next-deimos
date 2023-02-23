@@ -31,7 +31,7 @@ import {
 import CustomHeader from 'Components/mobile/customHeader';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import ContentBookButton from 'Components/mobile/contentBookButton';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
 import Summary from 'Components/common/summary';
@@ -74,6 +74,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import BoosterPosition from 'Components/common/boosterPosition';
 import { Chevron } from 'Assets/commonSvgs';
+import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -924,14 +925,13 @@ class ProductPageElements extends ProductPageBase {
 							<FeedSectionHeader>
 								{strings.SIMILAR_EXPERIENCES}
 							</FeedSectionHeader>
-							<ProductCardGrid
+							<ProductPageCardGrid
 								productIds={similarProductIds}
 								showCityName={false}
 								showMoreText=''
 								showMoreLink=''
 								shoeMoreLinkHref=''
 								horizontal={true}
-								isProductPage
 							/>
 						</FeedSectionContainer>
 					</Conditional>

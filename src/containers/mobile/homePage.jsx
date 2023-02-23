@@ -12,7 +12,7 @@ import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -171,7 +171,7 @@ class HomePage extends React.Component {
 								{strings.CTP_CFP_HEADOUT_PICKS.title}
 							</LH2>
 						</Heading>
-						<ProductCardGrid
+						<RevampedProductCardGrid
 							productIds={headoutPicksProductIds}
 							showCityName={false}
 							horizontal={true}

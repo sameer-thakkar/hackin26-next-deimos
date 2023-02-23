@@ -12,7 +12,7 @@ import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
-import ProductCardGridMobile from 'Components/mobile/productCardGrid';
+import ProductCardGridMobile from 'Components/mobile/revampedProductCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import ReadMoreBox from 'Components/common/readMoreBox';

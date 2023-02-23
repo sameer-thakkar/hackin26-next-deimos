@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
 import Heading from 'Components/common/heading';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import CityCardList from 'Components/mobile/cityCardList';
 import ReferralBanner from './referralBanner';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
@@ -15,7 +15,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 class ReferralElements extends ReferralPageBase {
 	getProductList = () => (
-		<ProductCardGrid
+		<RevampedProductCardGrid
 			productIds={this.props.productIds}
 			showCityName={false}
 			showMoreText=''

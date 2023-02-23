@@ -4,18 +4,68 @@ import { withRouter } from 'next/router';
 import DangerousHTML from './dangerousHTML';
 import Conditional from './conditional';
 import styled from 'styled-components';
+import fonts from 'Static/typography/fonts';
 
 const HtmlSectionWrapper = styled.div`
 	width: 90%;
+
 	.content-html p {
 		font-size: 1.7rem;
 		line-height: 1.7em;
 	}
+
 	@media (max-width: 768px) {
 		width: 100%;
-		.content-html p {
+		font-size: 1rem;
+
+		h2 {
+			margin-top: 1rem;
+			font-family: ${fonts.HALYARD.DISPLAY};
+			font-weight: 600;
+			font-size: 1.6rem;
+			color: #121212;
+		}
+
+		h3 {
+			margin-top: 1rem;
+			font-family: ${fonts.HALYARD.DISPLAY};
+			font-weight: 600;
+			font-size: 1.6rem;
+			color: #121212;
+		}
+
+		ul {
+			padding: 0 0 0 1.8em;
+			margin-top: 1rem;
+			list-style: disc;
+
+			li {
+				line-height: 1.7;
+				font-size: 1.5em;
+			}
+		}
+
+		.sub-header {
+			margin: 0;
+		}
+
+		a,
+		p,
+		a:not(.block):not(sup),
+		p:not(.block):not(sup) {
+			line-height: 1.7;
 			font-size: 1.5rem;
-			line-height: 2.4rem;
+			margin-top: 1em;
+			margin-bottom: 0;
+		}
+
+		strong {
+			color: #121212;
+			font-weight: 500;
+		}
+
+		img {
+			width: 100%;
 		}
 	}
 `;
@@ -31,9 +81,9 @@ const HtmlSectionFragment = props => {
 	const className = disableTranslate ? 'notranslate' : 'translate';
 	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
 	return (
-		<HtmlSectionWrapper id={id}>
+		<HtmlSectionWrapper className='html-section' id={id}>
 			<Conditional if={heading}>
-				<div>
+				<div className='sub-header'>
 					<h2>{heading}</h2>
 				</div>
 			</Conditional>
