@@ -560,6 +560,8 @@ export const getAMCustomerUser = ({ booking }) => {
 				value: field?.value,
 				required: field?.required,
 			};
+			if (field?.name === FIELD_NAME.PHONE)
+				fieldObj.countryDialCode = field?.countryDialCode;
 			singleUserFields.push(fieldObj);
 		});
 		if (singleUserFields.length) {
@@ -588,6 +590,8 @@ export const getTourUserDetails = ({ booking, tourId }) => {
 				value: field?.value,
 				required: field?.required,
 			};
+			if (field?.name === FIELD_NAME.PHONE)
+				fieldObj.countryDialCode = field?.countryDialCode;
 			singleUserFields.push(fieldObj);
 		});
 		if (singleUserFields.length) {
