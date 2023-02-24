@@ -249,16 +249,19 @@ const FooterPage = styled.div`
 
 function PaymentProofPage({ booking, itineraryId }) {
 	const isCombo = booking.bookingResponse.bookings.length > 1 ? true : false;
-
 	const paymentData = {
-		name: booking.bookingResponse.bookings[0].bookingUserFields[0][0].value,
-		id: isCombo ? itineraryId : booking.bookingId,
-		date: moment(booking.bookingResponse.inventoryLocalDate).format(
+		name: booking?.bookingResponse?.bookings[0]?.bookingUserFields[0][0]
+			?.value,
+		id: isCombo ? itineraryId : booking?.bookingId,
+		date: moment(booking?.bookingResponse?.inventoryLocalDate).format(
 			'MMM Do, YYYY',
 		),
-		currency: booking.bookingResponse.pricePayableClientCurrencySymbol,
-		bookings: booking.bookingResponse.bookings,
-		totalPrice: booking.bookingResponse.pricePayable,
+		creationDate: moment(
+			booking?.bookingResponse?.bookings[0]?.creationDateTime,
+		).format('MMM Do, YYYY'),
+		currency: booking?.bookingResponse?.pricePayableClientCurrencySymbol,
+		bookings: booking?.bookingResponse?.bookings,
+		totalPrice: booking?.bookingResponse?.pricePayable,
 	};
 
 	return (
@@ -282,7 +285,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 							<SubHeading>
 								{strings.PAYMENT_PROOF_DATE}
 							</SubHeading>
-							<SubInfo>{paymentData.date}</SubInfo>
+							<SubInfo>{paymentData.creationDate}</SubInfo>
 						</div>
 						<div>
 							<SubHeading>
@@ -324,7 +327,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 									<BookingHeading>{`Booking ID ${id}`}</BookingHeading>
 									<BookingInfo>{`Experience: ${tourGroupName}`}</BookingInfo>
 									<BookingInfo>{`Option: ${tourName}`}</BookingInfo>
-									<BookingInfo>{`Experinece Date: ${moment(
+									<BookingInfo>{`Experience Date: ${moment(
 										inventoryLocalDate,
 									).format('MMM Do, YYYY')}`}</BookingInfo>
 									<BookingInfoNoMargin>{`Participants: ${getParticipantsInfo(
