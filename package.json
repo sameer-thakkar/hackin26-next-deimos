@@ -19,6 +19,7 @@
 		"buildCss:critical": "cross-env node src/utils/buildCriticalCss.js",
 		"buildCss:nonAmp": "node src/utils/buildNonAmpCss.js",
 		"commit": "cz",
+		"bundlesize": "bundlesize",
 		"prepare": "husky install",
 		"lint": "next lint"
 	},
@@ -133,6 +134,7 @@
 		"babel-plugin-module-resolver": "^4.1.0",
 		"babel-plugin-react-native-web": "^0.17.5",
 		"babel-plugin-styled-components": "^2.0.6",
+		"bundlesize": "^0.18.1",
 		"commitizen": "^4.2.4",
 		"cross-env": "^7.0.3",
 		"cssnano": "^5.1.5",
@@ -162,5 +164,15 @@
 		"commitizen": {
 			"path": "./node_modules/cz-conventional-changelog"
 		}
-	}
+	},
+	"bundlesize": [
+		{
+			"path": "./.next/static/chunks/pages/_app-*.js",
+			"maxSize": "900KB"
+		},
+		{
+			"path": "./.next/static/chunks/**/[!_app-]*.js",
+			"maxSize": "300KB"
+		}
+	]
 }
