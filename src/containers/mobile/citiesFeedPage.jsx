@@ -64,7 +64,6 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
-import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
@@ -83,6 +82,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
@@ -496,11 +496,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
-			}),
-		);
-		dispatch(
-			fetchBlogPosts({
-				city: cityCode,
 			}),
 		);
 	},

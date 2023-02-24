@@ -1,24 +1,19 @@
 // @ts-nocheck
 /* Node Dependencies */
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
-import { connect, useDispatch } from 'react-redux';
-import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
+import { connect, useDispatch } from 'react-redux';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import ProductCardGrid from 'Components/common/productCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
-import ProductCardGridMobile from 'Components/mobile/revampedProductCardGrid';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import ReadMoreBox from 'Components/common/readMoreBox';
 import BreadCrumb from 'Components/common/breadCrumb';
-import ProductCard from 'Components/common/productCardComponent';
-import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -53,6 +48,19 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
+const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
+const ProductCard = dynamic(
+	() => import('Components/common/productCardComponent'),
+);
+const SectionsTabCarousel = dynamic(
+	() => import('Components/mobile/sectionsTabCarousel'),
+);
+const RevampedProductCardGrid = dynamic(
+	() => import('Components/mobile/revampedProductCardGrid'),
+);
+const ProductCardGrid = dynamic(
+	() => import('Components/common/productCardGrid'),
+);
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const DescriptiveProductCards = dynamic(
 	() => import('Containers/mobile/descriptiveProductCards'),
@@ -60,7 +68,6 @@ const DescriptiveProductCards = dynamic(
 const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
 );
-
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
@@ -233,7 +240,6 @@ const CollectionsPage = ({
 	productListInfo,
 	pageType,
 	blogPosts,
-	onFetchBlogPosts,
 	nearByCityCodes,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
@@ -283,10 +289,6 @@ const CollectionsPage = ({
 		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
-
-	useEffect(() => {
-		onFetchBlogPosts({ id });
-	}, [id, onFetchBlogPosts]);
 
 	const getCollectionRating = () => (
 		<p className={'collection-ratings'}>
@@ -361,7 +363,7 @@ const CollectionsPage = ({
 									headingType={'h2'}
 									newDesignSystem
 								/>
-								<ProductCardGridMobile
+								<RevampedProductCardGrid
 									productIds={tourGroupIds}
 									showCityName={false}
 									renderImagesInServer={false}

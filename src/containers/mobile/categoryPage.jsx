@@ -9,7 +9,6 @@ import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import FloatingButton from 'Components/common/floatingButton';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -17,7 +16,6 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import SubCategoryCarousel from 'Components/mobile/subCategoryCarousel';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
-import ProductCardGrid from 'Components/common/productCardGrid';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
@@ -27,8 +25,7 @@ import {
 	HeadingSection,
 } from 'Containers/mobile/categoriesPage';
 import SortOrders from 'Components/mobile/sortOrders';
-import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
-import BlogsSection from 'Components/common/blogsSection';
+
 /* Constants */
 import {
 	CATEGORY_TYPE,
@@ -53,7 +50,6 @@ import { getProductListDetails } from 'Utils/categoryUtils';
 import {
 	getFilters,
 	getStringifiedQueryFromObject,
-	getUrlWithBase,
 	removePageQuery,
 	replacePageQuery,
 } from 'Utils/urlUtils';
@@ -74,7 +70,6 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
-	getCategoryUrlAsPath,
 } from 'Utils/collectionsUtils';
 import { getStructuredFilters } from 'Utils/productUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -89,11 +84,21 @@ import { SortIconSvg } from 'Assets/svg/sortIcon';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
+const ProductCardGrid = dynamic(() =>
+	import('Components/common/productCardGrid'),
 );
+const TopAttractionCarousel = dynamic(() =>
+	import('Components/mobile/topAttractionCarousel'),
+);
+const FloatingButton = dynamic(() =>
+	import('Components/common/floatingButton'),
+);
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const HorizontalCityCardList = dynamic(() =>
 	import('Components/mobile/horizontalCityCardList'),
+);
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
 );
 
 /* Styled Components */
@@ -313,7 +318,6 @@ const CategoryPageElements = ({
 	prismicLongFormContent,
 	collectionIds,
 	blogPosts,
-	onFetchBlogPosts,
 	nearByCityCodes,
 	citiesMap,
 	...props
@@ -417,7 +421,6 @@ const CategoryPageElements = ({
 		displayName: name,
 		heading,
 		name: nameFromEntityInfo,
-		urlSlugs: entityUrlSlugs,
 	} = entityDetails;
 
 	let categoryUrlSlugs;
@@ -498,32 +501,8 @@ const CategoryPageElements = ({
 	const categoryPageWrapperClass = classNames({
 		'tourlist-wrapper': true,
 	});
-	const categoryUrlWithFiltersOpen =
-		pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-			? ''
-			: `${getUrlWithBase(
-					getCategoryUrlAsPath({
-						urlSlugs: entityUrlSlugs,
-						lang,
-					}),
-			  )}?${QUERY_PARAM.OPEN_FILTER_TRAY}=1`;
-	const categoryUrlWithCategoriesOpen =
-		pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-			? ''
-			: `${getUrlWithBase(
-					getCategoryUrlAsPath({
-						urlSlugs: entityUrlSlugs,
-						lang,
-					}),
-			  )}?${QUERY_PARAM.OPEN_CATEGORIES_TRAY}=1`;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-
-	useEffect(() => {
-		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-			onFetchBlogPosts({ categoryId, subCategoryId, cityCode });
-		}
-	}, [categoryId, cityCode, onFetchBlogPosts, subCategoryId]);
 
 	const showNearbyCities =
 		nearByCityCodes?.length &&
@@ -855,11 +834,6 @@ const mapDispatchToProps = (dispatch, ownProps) => {
 					limit: NEXT_NEW_PRODUCTS_PAGINATION,
 					lang,
 				}),
-			);
-		},
-		onFetchBlogPosts({ cityCode, categoryId, subCategoryId }) {
-			dispatch(
-				fetchBlogPosts({ categoryId, subCategoryId, city: cityCode }),
 			);
 		},
 	};

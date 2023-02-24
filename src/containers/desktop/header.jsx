@@ -9,7 +9,6 @@ import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Conditional from 'Components/common/conditional';
 import Loader from 'Components/common/loader';
@@ -18,6 +17,7 @@ import CurrencySelector from 'Containers/desktop/currencySelector';
 import LanguageSelector from 'Containers/desktop/languageSelector';
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
+
 /* Redux Store */
 import { changeCity } from 'Actions/city';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
@@ -85,6 +85,9 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
+const UniversalSearchStrip = dynamic(() =>
+	import('Components/common/universalSearchStrip'),
+);
 const CategoriesDropdownInformation = dynamic(
 	() => import('Containers/desktop/categoriesDropdownInformation'),
 	{

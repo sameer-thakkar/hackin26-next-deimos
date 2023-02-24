@@ -53,7 +53,6 @@ import {
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-import Error from 'pages/_error';
 
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
@@ -67,6 +66,7 @@ const CategoryPageMobile = dynamic(
 		loading: PageLoader,
 	},
 );
+const Error = dynamic(() => import('pages/_error'));
 
 const CategoryPage = props => {
 	if (props.error) return <Error statusCode={props.statusCode} />;

@@ -14,7 +14,6 @@ import { fetchBanners } from 'Thunks/banner';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
-import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import {
@@ -67,7 +66,6 @@ import CityCardList from 'Components/common/cityCardListV2';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNERS_PLATFORM,
@@ -78,6 +76,7 @@ import {
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
@@ -412,11 +411,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
-			}),
-		);
-		dispatch(
-			fetchBlogPosts({
-				city: cityCode,
 			}),
 		);
 	},

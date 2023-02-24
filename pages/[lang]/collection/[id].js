@@ -233,15 +233,17 @@ CollectionsPage.getInitialProps = async ({
 		id,
 		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
 	});
-	await store.dispatch(changePage(PAGE_TYPE.COLLECTION));
-	await store.dispatch(
-		fetchCollectionsInfoById({
-			id,
-			params: paginationParams,
-			lang,
-			limit: NEXT_NEW_PRODUCTS_PAGINATION,
-		}),
-	);
+	await Promise.all([
+		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
+		store.dispatch(
+			fetchCollectionsInfoById({
+				id,
+				params: paginationParams,
+				lang,
+				limit: NEXT_NEW_PRODUCTS_PAGINATION,
+			}),
+		),
+	]);
 	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
 	if (collectionInfo && collectionInfo.apiError) {
 		const {

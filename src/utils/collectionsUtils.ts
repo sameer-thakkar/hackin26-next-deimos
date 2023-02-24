@@ -93,10 +93,6 @@ export const mapDispatchToProps = dispatch => {
 					}),
 				);
 		},
-
-		onFetchBlogPosts({ id }) {
-			dispatch(fetchBlogPosts({ collectionId: id }));
-		},
 	};
 };
 
