@@ -749,8 +749,7 @@ class HeaderElements extends React.Component {
 			doesCurrentRouteIncludeString('bilink-generator', location) ||
 			doesCurrentRouteIncludeString('/confirmation', location) ||
 			doesCurrentRouteIncludeString('/alts-cancel', location) ||
-			doesCurrentRouteIncludeString('/audio-guide', location) ||
-			doesCurrentRouteIncludeString('/membership', location)
+			doesCurrentRouteIncludeString('/audio-guide', location)
 		);
 	};
 

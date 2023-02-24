@@ -33,12 +33,7 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import {
-	getCitiesHref,
-	getCitiesUrl,
-	getCity,
-	shouldShowMembershipBanner,
-} from 'Utils/cityUtils';
+import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
@@ -64,13 +59,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-const MembershipBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-		),
-);
-
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
@@ -277,8 +265,6 @@ const CollectionsPage = ({
 		ratingsCount,
 	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	useEffect(() => {
 		const query = location?.query;
 		dispatch(changeCity({ cityCode }));
@@ -357,12 +343,6 @@ const CollectionsPage = ({
 							/>
 						</ImageWrapper>
 					</HeadingSection>
-				</Conditional>
-				<Conditional if={showMembershipBanner}>
-					<MembershipBanner
-						isOnCollectionPage
-						isNotInBetweenCarouselSections
-					/>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>

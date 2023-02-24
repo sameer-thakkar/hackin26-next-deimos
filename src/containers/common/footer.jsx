@@ -271,8 +271,6 @@ const FooterElements = props => {
 		const isMobileSearchPage =
 			!PlatformUtils.isDesktop() &&
 			doesCurrentRouteIncludeString('/search/', location);
-		const isMobileMembershipPage =
-			isMobile && doesCurrentRouteIncludeString('/membership', location);
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app' ||
@@ -295,8 +293,7 @@ const FooterElements = props => {
 			isInWebviewMode ||
 			isSupplyPartnerPage ||
 			isBiLinkGeneratorPage ||
-			isMobileSearchPage ||
-			isMobileMembershipPage
+			isMobileSearchPage
 		);
 	};
 

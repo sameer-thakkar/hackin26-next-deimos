@@ -611,10 +611,6 @@ class AppElements extends App {
 		} = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isMembershipPage = doesCurrentRouteIncludeString(
-			'/membership',
-			location,
-		);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -662,8 +658,7 @@ class AppElements extends App {
 			location,
 		);
 
-		const hideDesktopFooter =
-			isAudioGuidePage || isPaymentProofPage || isMembershipPage;
+		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
@@ -683,17 +678,13 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage ||
-				isMembershipPage
+				isSupplyPartnerPage
 			),
 		});
 		const headerClassMobile = classNames({
 			'content-main': true,
 			'no-padding':
-				!showStickyHeaderFooter ||
-				isCreditsPage ||
-				isPostCovid19Page ||
-				isMembershipPage,
+				!showStickyHeaderFooter || isCreditsPage || isPostCovid19Page,
 			'bg-white': isHelpPage,
 		});
 		return (

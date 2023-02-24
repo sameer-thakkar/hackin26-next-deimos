@@ -28,7 +28,6 @@ import {
 	getCitiesUrl,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
-	shouldShowMembershipBanner,
 } from 'Utils/cityUtils';
 import {
 	getAvailableProductIds,
@@ -78,12 +77,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
 
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
@@ -206,8 +199,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	return (
 		<div className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
@@ -276,9 +267,6 @@ const CitiesPageElements = ({
 						)}
 					/>
 					<SpaceBlock space={7.2} />
-					<Conditional if={showMembershipBanner}>
-						<MembershipBanner isOnCityPage />
-					</Conditional>
 					{sections.map(section => (
 						<div
 							className='core-column-container'

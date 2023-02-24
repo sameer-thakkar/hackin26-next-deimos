@@ -33,7 +33,7 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getCity, shouldShowMembershipBanner } from 'Utils/cityUtils';
+import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
@@ -59,12 +59,6 @@ const DescriptiveProductCards = dynamic(
 );
 const HorizontalCityCardList = dynamic(
 	() => import('Components/mobile/horizontalCityCardList'),
-);
-const MembershipBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-		),
 );
 
 const LongFormContent = dynamic(
@@ -290,8 +284,6 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	useEffect(() => {
 		onFetchBlogPosts({ id });
 	}, [id, onFetchBlogPosts]);
@@ -329,14 +321,6 @@ const CollectionsPage = ({
 					</ReadMoreBox>
 				</Conditional>
 			</HeadingSection>
-
-			<Conditional if={showMembershipBanner}>
-				<MembershipBanner
-					isOnCollectionPage
-					isNotInBetweenCarouselSections
-					isMobile
-				/>
-			</Conditional>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
 					<FeedSectionHeader

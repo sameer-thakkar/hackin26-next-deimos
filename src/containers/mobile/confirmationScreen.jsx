@@ -96,14 +96,6 @@ import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { getImgixImageUrl } from 'Utils/imageUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import fonts from 'Static/typography/fonts';
-import dynamic from 'next/dynamic';
-import { shouldShowMembershipBanner } from 'Utils/cityUtils';
-
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
 
 const ProductConfirmWrapper = styled.div`
 	padding-bottom: 2.4rem;
@@ -1222,11 +1214,6 @@ class ConfirmationPage extends React.Component {
 			bookingId: bookingIdForPolicyContent,
 		});
 
-		const showMembershipBanner = shouldShowMembershipBanner({
-			tgid: id,
-			cityCode: currentCity?.cityCode,
-		});
-
 		return (
 			<ProductConfirmWrapper className=' product-confirm-wrapper'>
 				<div className='product-confirm-top'>
@@ -1266,9 +1253,6 @@ class ConfirmationPage extends React.Component {
 							currenciesMap={currenciesMap}
 						/>
 					</div>
-				</Conditional>
-				<Conditional if={showMembershipBanner}>
-					<MembershipBanner isOnPostPurchasePage isMobile />
 				</Conditional>
 				{getStatusText(orderStatusConfirmation, bookingStatus) !==
 				ORDER_STATUS_TYPES.COMPLETED ? (
