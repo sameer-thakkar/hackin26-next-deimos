@@ -140,7 +140,7 @@ const CollectionsPage = props => {
 				];
 			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
 			const carouselSections =
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 			// #REVERT: add IS_PINNED_CARD_PRESENT back here
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.IS_COMPARISON_CARD_PRESENT,

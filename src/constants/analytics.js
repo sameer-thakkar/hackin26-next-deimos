@@ -175,7 +175,6 @@ export const ANALYTICS_EVENTS = {
 		MY_BOOKINGS: 'My Bookings',
 		WHATSAPP: 'Whatsapp',
 	},
-
 	VIDEO: {
 		AUTOPLAY_STARTED: 'Video Autoplay Started',
 		AUTOPLAY_FAILED: 'Video Autoplay Failed',
@@ -185,25 +184,24 @@ export const ANALYTICS_EVENTS = {
 		PAUSED: 'Video Paused',
 		VIDEO_BANNER_CLICKED: 'Video Banner Clicked',
 		DEAD_CLICK: 'Video Dead Click',
-
-		CAROUSEL: {
-			CHEVRON_CLICKED: 'Chevron Clicked',
+	},
+	CAROUSEL: {
+		CHEVRON_CLICKED: 'Chevron Clicked',
+	},
+	BROWSE_BY_THEMES: {
+		VIEWED: 'Browse By Themes Section Viewed',
+		THEME_TAB: 'Theme Tab Clicked',
+		THEME_SELECTED: 'Theme Selected',
+	},
+	MEMBERSHIP: {
+		BANNER: {
+			VIEWED: 'Membership Banner Viewed',
+			CLICKED: 'Membership Banner CTA Clicked',
 		},
-		BROWSE_BY_THEMES: {
-			VIEWED: 'Browse By Themes Section Viewed',
-			THEME_TAB: 'Theme Tab Clicked',
-			THEME_SELECTED: 'Theme Selected',
-		},
-		MEMBERSHIP: {
-			BANNER: {
-				VIEWED: 'Membership ProductBanner Viewed',
-				CLICKED: 'Membership ProductBanner CTA Clicked',
-			},
-			BENEFITS: {
-				VIEWED: 'Membership Benefits Viewed',
-				CLOSED: 'Membership Benefits Closed',
-				CLICKED: 'Membership Benefits CTA Clicked',
-			},
+		BENEFITS: {
+			VIEWED: 'Membership Benefits Viewed',
+			CLOSED: 'Membership Benefits Closed',
+			CLICKED: 'Membership Benefits CTA Clicked',
 		},
 	},
 };
