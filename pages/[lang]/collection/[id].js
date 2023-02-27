@@ -140,17 +140,8 @@ const CollectionsPage = props => {
 				];
 			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
 			const carouselSections =
-				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
-			const pinnedCardsInfo =
-				collectionSectionProductMap[
-					COLLECTION_PAGE_SECTIONS.PINNED_CARDS
-				];
-			const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
-
-			sendVariableToDataLayer({
-				name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
-				value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
-			});
+				collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSAL];
+			// #REVERT: add IS_PINNED_CARD_PRESENT back here
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.IS_COMPARISON_CARD_PRESENT,
 				value: isDesktop

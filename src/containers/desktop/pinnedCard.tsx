@@ -6,6 +6,9 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import dynamic from 'next/dynamic';
+
+/* Utilities */
 import { truncateNumber } from 'Utils/gen';
 import {
 	getDescriptorList,
@@ -33,6 +36,9 @@ import {
 	Ratings,
 	Reviews,
 } from 'Components/common/productCardComponent';
+const ProductCardMediaCarousel = dynamic(
+	() => import('Components/common/mediaCarousel'),
+);
 
 const PinnedCardWrapper = styled.div`
 	display: grid;
@@ -54,10 +60,9 @@ const ProductImage = styled.div`
 	grid-template-areas: 'image';
 	height: 25.6em;
 	width: 38.4em;
-	img {
-		border-top-left-radius: 1.6rem;
-		border-bottom-left-radius: 1.6rem;
-	}
+
+	border-radius: 1.6rem 0 0 1.6rem;
+	overflow: hidden;
 `;
 
 const ProductContentSection = styled.div`
@@ -149,8 +154,13 @@ interface Props {
 	hsid: any;
 }
 
+const PINNED_IMAGE = {
+	WIDTH: 384,
+	HEIGHT: 256,
+};
+
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo, lang } = props;
+	const { productCardInfo, lang, isMediaUpgrade } = props;
 	const {
 		id,
 		name,
@@ -162,6 +172,7 @@ const PinnedCardComponent = (props: Props) => {
 		listingAvailability,
 		cancellationPolicy,
 		eagerLoadImage = false,
+		media: { productImages },
 	} = productCardInfo;
 
 	const ctaRef = useRef();
@@ -231,14 +242,23 @@ const PinnedCardComponent = (props: Props) => {
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
 			</Conditional>
 			<ProductImage>
-				<Image
-					className='product-image'
-					alt={name}
-					src={imageUrl}
-					width={384}
-					height={256}
-					priority={eagerLoadImage}
-				/>
+				{isMediaUpgrade ? (
+					<ProductCardMediaCarousel
+						images={productImages}
+						width={PINNED_IMAGE.WIDTH}
+						height={PINNED_IMAGE.HEIGHT}
+						id={id}
+					/>
+				) : (
+					<Image
+						className='product-image'
+						alt={name}
+						src={imageUrl}
+						width={PINNED_IMAGE.WIDTH}
+						height={PINNED_IMAGE.HEIGHT}
+						priority={eagerLoadImage}
+					/>
+				)}
 			</ProductImage>
 			<ProductContentSection>
 				<Link prefetch={false} href={productUrl} passHref>

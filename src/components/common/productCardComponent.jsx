@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -46,6 +47,8 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+
+const ProductCardMediaCarousel = dynamic(() => import('./mediaCarousel'));
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -106,7 +109,8 @@ const CardContainer = styled.div`
 
 const ProductImage = styled.div`
 	overflow: hidden;
-	border-radius: 0.4em;
+	isolation: isolate;
+	border-radius: ${({ $carousel }) => ($carousel ? '0.8rem' : '0.4rem')};
 	${({ isTopPicks }) =>
 		isTopPicks &&
 		`
@@ -130,7 +134,8 @@ const ProductImage = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		min-height: 16.8rem;
+		min-height: ${({ $isPinnedCard }) =>
+			$isPinnedCard ? '20.4rem' : '16.8rem'};
 	}
 `;
 
@@ -330,8 +335,12 @@ class ProductCardComponentElements extends React.Component {
 			isProductPage,
 			pageType,
 			router,
+			video,
+			carousel = false,
+			isPinnedCard,
 		} = this.props;
 		const {
+			id,
 			name,
 			imageUrl,
 			listingPrice,
@@ -345,6 +354,7 @@ class ProductCardComponentElements extends React.Component {
 			listingAvailability,
 			primarySubCategory,
 			primaryCategory,
+			media: { productImages },
 		} = productCard;
 		let l2Booster;
 		const cityName = city?.['displayName'] || '';
@@ -453,18 +463,30 @@ class ProductCardComponentElements extends React.Component {
 						<L1Booster boosterText={l1Booster} />
 					</Conditional>
 					<ProductImage
+						$carousel={carousel}
+						$isPinnedCard={isPinnedCard}
 						isTopPicks={isTopPicks}
 						isComparisonTable={isComparisonTable}
 					>
-						<Image
-							className='product-image'
-							alt={name}
-							src={imageUrl}
-							width={336}
-							height={210}
-							layout={'responsive'}
-							priority={priority}
-						/>
+						{carousel ? (
+							<ProductCardMediaCarousel
+								images={productImages}
+								video={video}
+								width={327}
+								height={204}
+								id={id}
+							/>
+						) : (
+							<Image
+								className='product-image'
+								alt={name}
+								src={imageUrl}
+								width={327}
+								height={204}
+								layout={'responsive'}
+								priority={priority}
+							/>
+						)}
 					</ProductImage>
 					<ProductContent
 						hasDescriptors={hasDescriptors}
@@ -549,6 +571,7 @@ ProductCardComponentElements.propTypes = {
 	isComparisonTable: PropTypes.bool,
 	fullWidthCards: PropTypes.bool,
 	isTopPicks: PropTypes.bool,
+	video: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => {

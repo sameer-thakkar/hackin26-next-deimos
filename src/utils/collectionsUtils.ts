@@ -12,6 +12,7 @@ import {
 	getCurrentPage,
 	getFetchingStatus,
 	getNearByCityCodes,
+	getSandboxID,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
@@ -66,6 +67,7 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	pageType: getCurrentPage(state),
 	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 	nearByCityCodes: getNearByCityCodes(state),
+	hsid: getSandboxID(state),
 });
 
 export const mapDispatchToProps = dispatch => {

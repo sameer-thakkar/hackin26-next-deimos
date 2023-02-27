@@ -1,9 +1,10 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React, { useEffect } from 'react';
+
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import { connect, useDispatch } from 'react-redux';
-import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -32,8 +33,12 @@ import {
 import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { storeLastVisitedCollection } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	storeLastVisitedCollection,
+} from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -47,10 +52,13 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import PlatformUtils from 'Utils/platformUtils';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
 const SectionsTabCarousel = dynamic(
@@ -71,6 +79,7 @@ const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
+const Video = dynamic(() => import('Components/common/video'));
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -105,61 +114,73 @@ const CollectionWrapper = styled.div`
 	}
 `;
 
-const SpaceBlock = styled.div`
+const SpaceBlock = styled.div<{ size: number }>`
 	width: 100%;
-	height: 1.6em;
+	height: ${({ size }) => size || 1.6}rem;
 `;
 
 const HeadingSection = styled.div`
 	display: grid;
-	grid-template-areas: 'heading collection-image' 'ratings collection-image' 'subheading collection-image';
-	grid-template-rows: 1fr auto 1fr;
+	grid-template-areas: 'content collection-image';
+	grid-template-rows: 1fr;
+	grid-template-columns: 1fr 1fr;
+	grid-column-gap: 1.5rem;
 	width: 100%;
 	max-width: 120rem;
 	min-width: 100rem;
 	margin: 2.4rem auto 0 auto;
-
-	.collection-name {
-		grid-area: heading;
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-		justify-self: start;
-		align-self: end;
-	}
-
-	.collection-ratings {
-		grid-area: ratings;
+	.content-container {
+		grid-area: content;
 		display: flex;
-		align-items: center;
-		column-gap: 0.4rem;
-		margin: 1.2rem 0;
-
-		.average-rating {
-			color: ${colors.CANDY_PINK};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		.collection-name {
+			color: ${colors.GREY['44']};
+			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 		}
 
-		.ratings-count {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		}
-	}
+		.collection-ratings {
+			display: flex;
+			align-items: center;
+			column-gap: 0.4rem;
+			margin-top: 0.8rem;
+			svg {
+				margin-top: 0.26rem;
+			}
 
-	.collection-desc {
-		grid-area: subheading;
-		justify-self: start;
-		align-self: start;
-		color: ${colors.GREY_DS.G2};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-		margin: 1.2rem 2.4rem 0 0;
+			.average-rating {
+				color: ${colors.CANDY_PINK};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+			}
+
+			.ratings-count {
+				color: ${colors.GREY.G3};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+			}
+		}
+
+		.collection-desc {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+			margin: 2.4rem 2.4rem 0 0;
+			max-width: 510px;
+		}
 	}
 `;
 
 const ImageWrapper = styled.div`
 	grid-area: collection-image;
-	justify-self: end;
 	display: flex;
-	img {
-		border-radius: 0.4em;
+	justify-self: end;
+	box-shadow: 0px 12px 40px 20px rgba(0, 0, 0, 0.2);
+	border-radius: 1.2rem;
+	overflow: hidden;
+
+	img,
+	video {
+		border-radius: 1.2rem;
+		overflow: hidden;
 	}
 `;
 
@@ -170,11 +191,12 @@ const BreadCrumbContainer = styled.div`
 	margin: 3.2rem auto 0;
 `;
 
-const SectionContainer = styled.div`
+const SectionContainer = styled.div<{ $marginTop: number }>`
 	max-width: 120em;
 	min-width: 100em;
 	display: flex;
 	margin: 0 auto;
+	margin-top: ${({ $marginTop }) => `${$marginTop}rem`};
 	flex-direction: column;
 	width: 100%;
 
@@ -219,6 +241,25 @@ const StyledDivider = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
+const isMobile = !PlatformUtils.isDesktop();
+export const getIsMediaUpgradeExperiment = (
+	collectionVideo,
+	pinnedCardsId,
+	hsid,
+) => {
+	if (isMobile && pinnedCardsId?.length !== 1) return false;
+
+	if (collectionVideo || pinnedCardsId?.length === 1) {
+		return (
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.MEDIA_UPGRADE,
+				hsid,
+			) === VARIANTS.MEDIA_UPGRADE_COLLECTION
+		);
+	} else {
+		return false;
+	}
+};
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -235,9 +276,11 @@ const CollectionsPage = ({
 	blogPosts,
 	pageType,
 	nearByCityCodes,
+	hsid,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
+	const [mediaUpgrade, setMediaUpgrade] = useState(false);
 
 	const {
 		id,
@@ -247,6 +290,7 @@ const CollectionsPage = ({
 		subtext,
 		heroImageUrl,
 		ratingsInfo,
+		collectionVideo,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
@@ -279,6 +323,21 @@ const CollectionsPage = ({
 
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
+			value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
+			value: !!collectionVideo,
+		});
+
+		const isMediaUpgrade = getIsMediaUpgradeExperiment(
+			collectionVideo,
+			pinnedCardsId,
+			hsid,
+		);
+		setMediaUpgrade(isMediaUpgrade);
 	}, []);
 
 	if (isDistributionPartner && isFetching) {
@@ -322,29 +381,50 @@ const CollectionsPage = ({
 				</BreadCrumbContainer>
 				<Conditional if={!subtext}>
 					<HeadingSection>
-						<LH1 className={'collection-name'}>
-							{collectionDisplayName}
-						</LH1>
-						{getCollectionRating()}
+						<div className='content-container'>
+							<LH1 className={'collection-name'}>
+								{collectionDisplayName}
+							</LH1>
+							{getCollectionRating()}
+							<SpaceBlock size={4} />
+						</div>
 					</HeadingSection>
 				</Conditional>
 				<Conditional if={subtext}>
 					<HeadingSection>
-						<LH1 className={'collection-name'}>
-							{collectionDisplayName}
-						</LH1>
-						{getCollectionRating()}
-						<LSpan className={'collection-desc'}>{subtext}</LSpan>
+						<div className='content-container'>
+							<LH1 className={'collection-name'}>
+								{collectionDisplayName}
+							</LH1>
+							{getCollectionRating()}
+							<LSpan className={'collection-desc'}>
+								{subtext}
+							</LSpan>
+						</div>
 						<ImageWrapper>
-							<Image
-								alt={collectionDisplayName}
-								src={heroImageUrl}
-								layout={'intrinsic'}
-								width={484}
-								height={302}
-								density={1}
-								priority
-							/>
+							{mediaUpgrade && collectionVideo ? (
+								<Video
+									url={collectionVideo}
+									fallbackImage={{
+										url: heroImageUrl,
+										altText: collectionDisplayName,
+									}}
+									width={588}
+									height={300}
+									shouldVideoPlay={true}
+									isBanner={true}
+								/>
+							) : (
+								<Image
+									alt={collectionDisplayName}
+									src={heroImageUrl}
+									layout={'responsive'}
+									width={588}
+									height={300}
+									density={1}
+									priority
+								/>
+							)}
 						</ImageWrapper>
 					</HeadingSection>
 				</Conditional>
@@ -356,6 +436,7 @@ const CollectionsPage = ({
 							newDesignSystem
 						/>
 						<PinnedCard
+							isMediaUpgrade={mediaUpgrade}
 							id={pinnedCardsId[0]}
 							eagerLoadImage={!subtext}
 						/>
@@ -365,6 +446,7 @@ const CollectionsPage = ({
 					className={
 						pinnedCardsId.length === 0 ? 'section-top-spacer' : ''
 					}
+					$marginTop={2.4}
 				>
 					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel

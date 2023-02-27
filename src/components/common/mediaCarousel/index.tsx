@@ -1,0 +1,127 @@
+import React, { useEffect, useState } from 'react';
+import Carousel from 'nuka-carousel';
+import Image from '../image';
+// #TODO: Lazy load Video when using for product cards across the page
+import Video from '../video';
+import SwiperIndicator from '../swiperIndicator';
+import { trackEvent } from 'Utils/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ChevronRightSvg } from 'Assets/svg/feedPage';
+import { StyledArrowButton, StyledContainer } from './style';
+
+const stopPropagation = fn => {
+	return e => {
+		e.stopPropagation();
+		fn(e);
+	};
+};
+
+type ImageObj = {
+	url: string;
+	altText?: string;
+	alt?: string;
+	title?: string;
+};
+type Props = {
+	id: string | number;
+	images: Array<ImageObj>;
+	video: {
+		url: string;
+		fallbackImage: ImageObj;
+	};
+	width?: number;
+	height?: number;
+};
+
+const ProductCardMediaCarousel = ({
+	id,
+	images,
+	video,
+	width,
+	height,
+}: Props) => {
+	const [currentIndex, setCurrentIndex] = useState(0);
+	useEffect(() => {
+		if (!currentIndex && !video?.url) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.VIDEO.PRODUCT_CARD_IMAGE_VIEWED,
+				Ranking: 1,
+				[ANALYTICS_PROPERTIES.TOUR_GROUP_ID]: id,
+			});
+		}
+	}, []);
+
+	const onSlide = index => {
+		setCurrentIndex(index);
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.VIDEO.PRODUCT_CARD_IMAGE_VIEWED,
+			Ranking: index + 1,
+			[ANALYTICS_PROPERTIES.TOUR_GROUP_ID]: id,
+		});
+	};
+
+	return (
+		<StyledContainer onClick={e => e.stopPropagation()}>
+			<Carousel
+				renderCenterRightControls={({ nextSlide }) => {
+					return (
+						<StyledArrowButton onClick={stopPropagation(nextSlide)}>
+							<ChevronRightSvg />
+						</StyledArrowButton>
+					);
+				}}
+				renderCenterLeftControls={({ previousSlide }) => {
+					return (
+						<StyledArrowButton
+							className='prev-button'
+							onClick={stopPropagation(previousSlide)}
+						>
+							<ChevronRightSvg />
+						</StyledArrowButton>
+					);
+				}}
+				renderBottomCenterControls={({ currentSlide }) => (
+					<SwiperIndicator
+						activeIndex={currentSlide}
+						total={images.length}
+						size={1}
+						limit={Math.min(5, images.length)}
+					/>
+				)}
+				dragThreshold={0.2}
+				slidesToShow={1}
+				cellSpacing={0}
+				wrapAround
+				afterSlide={onSlide}
+			>
+				{images.map((image, i) =>
+					video?.url && i === 0 ? (
+						<Video
+							key={'video-0'}
+							url={video.url}
+							fallbackImage={video.fallbackImage}
+							width={width}
+							height={height}
+							currentlyPlaying={currentIndex === 0}
+						/>
+					) : (
+						<Image
+							key={`image-${i}`}
+							className='core-carousel-image'
+							src={image.url}
+							width={width}
+							height={height}
+							alt={image?.altText || image?.alt}
+							title={image?.title}
+							layout={'responsive'}
+							priority={!video?.url && i === 0}
+						/>
+					),
+				)}
+			</Carousel>
+		</StyledContainer>
+	);
+};
+
+export default ProductCardMediaCarousel;

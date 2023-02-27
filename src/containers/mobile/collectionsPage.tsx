@@ -1,9 +1,9 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import styled, { css } from 'styled-components';
 import { connect, useDispatch } from 'react-redux';
-import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -30,7 +30,10 @@ import {
 } from 'Utils/collectionsUtils';
 import { getCity } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { storeLastVisitedCollection } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	storeLastVisitedCollection,
+} from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 
 /* Redux Store */
@@ -47,6 +50,9 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { COLORS } from '@headout/fresh-aer';
+import { getIsMediaUpgradeExperiment } from 'Containers/desktop/collectionsPage';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
 const ProductCard = dynamic(
@@ -109,10 +115,29 @@ const ExploreSectionContainer = styled.div`
 	}
 `;
 
-const PinnedSection = styled.div`
+const CONTROL_STYLES = `
 	margin-top: 2.4em;
 	padding: 2.4em;
 	background-color: ${colors.GREY['F8']};
+`;
+const TREATMENT_MEDIAUPGRADE_STYLES = `
+	padding: 3.2rem 2.4rem 2.4rem;
+	position: relative;
+	
+	&::after {
+		position: absolute;
+		left: 2.4rem;
+		right: 2.4rem;
+		bottom: -1rem;
+		content: '';
+		display: block;
+		border-bottom: 1px solid ${COLORS.GRAY.G6};
+		height: 0;
+	}
+`;
+const PinnedSection = styled.div<{ $isMediaUpgrade: boolean }>`
+	${({ $isMediaUpgrade }) =>
+		$isMediaUpgrade ? TREATMENT_MEDIAUPGRADE_STYLES : CONTROL_STYLES}
 `;
 
 const HeadingSection = styled.div`
@@ -127,10 +152,10 @@ const HeadingSection = styled.div`
 	.collection-ratings {
 		display: flex;
 		align-items: center;
-		margin-top: 1.2rem;
+		margin-top: 0.8rem;
 
 		.rating-star {
-			margin-top: 0.1rem;
+			margin-top: 0.2rem;
 		}
 
 		.average-rating {
@@ -140,6 +165,7 @@ const HeadingSection = styled.div`
 		}
 
 		.ratings-count {
+			color: ${colors.GREY_DS.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}
 	}
@@ -150,13 +176,13 @@ const HeadingSection = styled.div`
 	}
 
 	.collection-desc {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		color: ${colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 
 	.core-read-more-container {
 		padding-bottom: 0;
-		margin-top: 1.6rem;
+		margin-top: 1.2rem;
 	}
 
 	.core-read-more-text {
@@ -166,8 +192,8 @@ const HeadingSection = styled.div`
 	}
 
 	.expanded-read-more-text-content {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 `;
 
@@ -241,9 +267,12 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	nearByCityCodes,
+	hsid,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
+	const [mediaUpgrade, setMediaUpgrade] = useState(false);
+
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -251,6 +280,8 @@ const CollectionsPage = ({
 		cityCode,
 		subtext,
 		ratingsInfo,
+		collectionVideo,
+		heroImageUrl,
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
@@ -302,6 +333,28 @@ const CollectionsPage = ({
 		</p>
 	);
 
+	const collectionVideoInfo = {
+		url: collectionVideo,
+		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
+	};
+
+	useEffect(() => {
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
+			value: !!(pinnedCardsId?.length && pinnedCardsId.length === 1),
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
+			value: !!collectionVideo,
+		});
+		const isMediaUpgrade = getIsMediaUpgradeExperiment(
+			collectionVideo,
+			pinnedCardsId,
+			hsid,
+		);
+		setMediaUpgrade(isMediaUpgrade);
+	}, []);
+
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -324,7 +377,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
-				<PinnedSection>
+				<PinnedSection $isMediaUpgrade={mediaUpgrade}>
 					<FeedSectionHeader
 						title={strings.CTP_CFP_BESTSELLERS.title}
 						headingType={'h2'}
@@ -334,6 +387,8 @@ const CollectionsPage = ({
 					<ProductCard
 						id={pinnedCardsId[0]}
 						key={pinnedCardsId[0]}
+						video={collectionVideoInfo}
+						carousel={mediaUpgrade}
 						fullWidthCards
 						renderImageInServer
 						isMobile

@@ -109,6 +109,13 @@ export const ANALYTICS_PROPERTIES = {
 	SUGGESTION_STATE: 'Suggestion State',
 	USER_QUERY: 'User Query',
 	RESULT_TYPE: 'Result Type',
+
+	AUTOPLAY_LOAD_TIME: 'Autoplay Load Time',
+	POSITION: 'Position',
+	TOUR_GROUP_ID: 'Tour Group Id',
+	BANNER: 'Banner',
+	PRODUCT_CARD: 'Product Card',
+
 	BROWSE_BY_THEMES: {
 		LABEL: 'Label',
 	},
@@ -168,23 +175,35 @@ export const ANALYTICS_EVENTS = {
 		MY_BOOKINGS: 'My Bookings',
 		WHATSAPP: 'Whatsapp',
 	},
-	CAROUSEL: {
-		CHEVRON_CLICKED: 'Chevron Clicked',
-	},
-	BROWSE_BY_THEMES: {
-		VIEWED: 'Browse By Themes Section Viewed',
-		THEME_TAB: 'Theme Tab Clicked',
-		THEME_SELECTED: 'Theme Selected',
-	},
-	MEMBERSHIP: {
-		BANNER: {
-			VIEWED: 'Membership ProductBanner Viewed',
-			CLICKED: 'Membership ProductBanner CTA Clicked',
+
+	VIDEO: {
+		AUTOPLAY_STARTED: 'Video Autoplay Started',
+		AUTOPLAY_FAILED: 'Video Autoplay Failed',
+		PRODUCT_CARD_IMAGE_VIEWED: 'Product Card Image Viewed',
+		BANNER_VIDEO_PLAYED: 'Banner Video Played',
+		PLAYED: 'Video Played',
+		PAUSED: 'Video Paused',
+		VIDEO_BANNER_CLICKED: 'Video Banner Clicked',
+		DEAD_CLICK: 'Video Dead Click',
+
+		CAROUSEL: {
+			CHEVRON_CLICKED: 'Chevron Clicked',
 		},
-		BENEFITS: {
-			VIEWED: 'Membership Benefits Viewed',
-			CLOSED: 'Membership Benefits Closed',
-			CLICKED: 'Membership Benefits CTA Clicked',
+		BROWSE_BY_THEMES: {
+			VIEWED: 'Browse By Themes Section Viewed',
+			THEME_TAB: 'Theme Tab Clicked',
+			THEME_SELECTED: 'Theme Selected',
+		},
+		MEMBERSHIP: {
+			BANNER: {
+				VIEWED: 'Membership ProductBanner Viewed',
+				CLICKED: 'Membership ProductBanner CTA Clicked',
+			},
+			BENEFITS: {
+				VIEWED: 'Membership Benefits Viewed',
+				CLOSED: 'Membership Benefits Closed',
+				CLICKED: 'Membership Benefits CTA Clicked',
+			},
 		},
 	},
 };

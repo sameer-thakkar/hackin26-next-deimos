@@ -9,6 +9,10 @@ export const VARIANTS = {
 	DISABLE_GOOGLE_PAY: 'Control',
 	SELECT_PAX_ON_CHECKOUT_SCREEN: 'Control',
 	SELECT_PAX_ON_SELECT_SCREEN: 'Treatment',
+
+	STANDARD_COLLECTION: 'Control',
+	MEDIA_UPGRADE_COLLECTION: 'Treatment',
+
 	HIDE_HOLIDAY_BANNER: 'Control',
 	SHOW_HOLIDAY_BANNER: 'Treatment',
 	SHOW_REVIEW_MEDIA: 'Treatment',
@@ -22,6 +26,9 @@ export const VARIANTS = {
 export const EXPERIMENT_NAMES = {
 	GOOGLE_PAY: 'Google Pay',
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
+
+	MEDIA_UPGRADE: 'Collection Page Media Upgrade',
+
 	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
 	PINNED_CARD: 'Pinned Card CTA experiment',
@@ -65,5 +72,10 @@ export const EXPERIMENTS = {
 		EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
 		[VARIANTS.SHOW_REVIEW_MEDIA, VARIANTS.HIDE_REVIEW_MEDIA],
 		[100, 0],
+	),
+	[EXPERIMENT_NAMES.MEDIA_UPGRADE]: new Experiment(
+		EXPERIMENT_NAMES.MEDIA_UPGRADE,
+		[VARIANTS.STANDARD_COLLECTION, VARIANTS.MEDIA_UPGRADE_COLLECTION],
+		[50, 50],
 	),
 };
