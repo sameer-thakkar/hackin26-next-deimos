@@ -334,21 +334,23 @@ const HorizontalTabs = ({ categories, className, city, isMobile }: Props) => {
 			isOnScreen &&
 			!isViewedEventTracked
 		) {
-			trackEvent({ eventName: ANALYTICS_EVENTS.BROWSE_BY_THEMES.VIEWED });
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.VIDEO.BROWSE_BY_THEMES.VIEWED,
+			});
 			setIsViewedEventTracked(true);
 		}
 	}, [isOnScreen, categoriesAndSubCategories, activeCategory]);
 
 	const trackClickCategory = (name: string) => {
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.BROWSE_BY_THEMES.THEME_TAB,
+			eventName: ANALYTICS_EVENTS.VIDEO.BROWSE_BY_THEMES.THEME_TAB,
 			[ANALYTICS_PROPERTIES.BROWSE_BY_THEMES.LABEL]: name,
 		});
 	};
 
 	const trackClickSubCategory = (name: string) => {
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.BROWSE_BY_THEMES.THEME_SELECTED,
+			eventName: ANALYTICS_EVENTS.VIDEO.BROWSE_BY_THEMES.THEME_SELECTED,
 			[ANALYTICS_PROPERTIES.BROWSE_BY_THEMES.LABEL]: name,
 		});
 	};
