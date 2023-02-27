@@ -37,14 +37,20 @@ const Descriptor = styled.div`
 	}
 `;
 
-const TourDescriptor = ({ icon, label, onClick }) => (
-	<Conditional if={descriptorSvg[icon]}>
-		<Descriptor onClick={onClick}>
-			<div>{descriptorSvg[icon]}</div>
-			<LSpan className='label'>{label}</LSpan>
-		</Descriptor>
-	</Conditional>
-);
+const TourDescriptor = ({ icon, label, onClick }) => {
+	const DescriptorSVG = descriptorSvg[icon];
+
+	return (
+		<Conditional if={DescriptorSVG}>
+			<Descriptor onClick={onClick}>
+				<div>
+					<DescriptorSVG />
+				</div>
+				<LSpan className='label'>{label}</LSpan>
+			</Descriptor>
+		</Conditional>
+	);
+};
 
 TourDescriptor.propTypes = {
 	icon: PropTypes.string,

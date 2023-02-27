@@ -43,16 +43,12 @@ import {
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
-	shouldShowMembershipBanner,
-} from 'Utils/cityUtils';
+import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Components/Containers */
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -68,7 +64,6 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
-import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
@@ -87,12 +82,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
-
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
@@ -278,8 +268,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -335,7 +323,7 @@ const CitiesPageElements = ({
 							</a>
 						</Link>
 					</HeadingSection>
-					<ProductCardGrid
+					<RevampedProductCardGrid
 						productIds={availableRecommendedProductIds}
 						showCityName={false}
 						horizontal={true}
@@ -351,9 +339,6 @@ const CitiesPageElements = ({
 					)}
 				/>
 				<SpaceBlock spaceHeight={2.4} />
-				<Conditional if={showMembershipBanner}>
-					<MembershipBanner isOnCityPage isMobile />
-				</Conditional>
 				{sections.map(section => (
 					<ExpandedCategoryView
 						key={section?.title}
@@ -511,11 +496,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
-			}),
-		);
-		dispatch(
-			fetchBlogPosts({
-				city: cityCode,
 			}),
 		);
 	},

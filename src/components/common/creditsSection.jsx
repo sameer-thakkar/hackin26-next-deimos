@@ -27,7 +27,7 @@ import { fetchProductList } from 'Thunks/productList';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
-import ProductCardGrid from '../mobile/productCardGrid';
+import RevampedProductCardGrid from '../mobile/revampedProductCardGrid';
 import CoinSVG from '../../assets/svg/Coin';
 import styled from 'styled-components';
 
@@ -221,7 +221,7 @@ class CreditsSectionElements extends React.Component {
 				<div className='credits-subsection'>
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.BROWSE}</LH3>
 					{isMobile ? (
-						<ProductCardGrid
+						<RevampedProductCardGrid
 							productIds={bestSellerProductIds}
 							showCityName={true}
 							horizontal={true}

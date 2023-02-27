@@ -20,8 +20,7 @@ const StickyHeaderFooter = dynamic(() =>
 const shouldShowStickyHeaderFooter = location =>
 	getSourceFromUrl(location) !== 'ios_app' &&
 	getSourceFromUrl(location) !== 'android_app' &&
-	!doesCurrentRouteIncludeString('/profile/booking', location) &&
-	!doesCurrentRouteIncludeString('/membership', location);
+	!doesCurrentRouteIncludeString('/profile/booking', location);
 
 const shouldHideDesktopHeader = ({ currentPage, location }) =>
 	(isBookingFlowPage({ currentPage, location }) &&
@@ -34,8 +33,7 @@ const shouldHideDesktopHeader = ({ currentPage, location }) =>
 		location,
 	) ||
 	doesCurrentRouteIncludeString('supply-partner', location) ||
-	doesCurrentRouteIncludeString('/payment/payment-proof', location) ||
-	doesCurrentRouteIncludeString('/membership', location);
+	doesCurrentRouteIncludeString('/payment/payment-proof', location);
 
 const CommonHeader = props => {
 	const {

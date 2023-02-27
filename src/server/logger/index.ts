@@ -15,7 +15,12 @@ export const sendLog = async ({
 }: ILogData) => {
 	if (typeof window !== 'undefined') return;
 	const [{ getCoralogixLoggerInstance, getCoralogixSeverity }, { Log }] =
-		await Promise.all([import('./coralogix'), import('coralogix-logger')]);
+		await Promise.all([
+			import(/* webpackChunkName: 'coralogix-module' */ './coralogix'),
+			import(
+				/* webpackChunkName: 'coralogix-logger' */ 'coralogix-logger'
+			),
+		]);
 
 	let text = message;
 	if (err instanceof Error) {

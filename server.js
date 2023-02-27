@@ -1,4 +1,3 @@
-require('newrelic');
 const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');

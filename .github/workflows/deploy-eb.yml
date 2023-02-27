@@ -58,6 +58,8 @@ jobs:
         run: yarn build
         env:
           RELEASE_VERSION: ${{ env.GIT_VERSION }}
+      - name: Check Bundle-sizes
+        run: yarn bundlesize
   deploy:
     name: "Deploy"
     needs: build

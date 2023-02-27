@@ -9,7 +9,7 @@
 		"local-build": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 next build",
 		"local-start": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 node server.js",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
-		"start": "NODE_OPTIONS=--max-old-space-size=10240 node server.js",
+		"start": "NODE_OPTIONS=--max-old-space-size=10240 node -r @newrelic/next server.js",
 		"analyze": "cross-env ANALYZE=true yarn build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server yarn build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser yarn build",
@@ -19,6 +19,7 @@
 		"buildCss:critical": "cross-env node src/utils/buildCriticalCss.js",
 		"buildCss:nonAmp": "node src/utils/buildNonAmpCss.js",
 		"commit": "cz",
+		"bundlesize": "bundlesize",
 		"prepare": "husky install",
 		"lint": "next lint"
 	},
@@ -27,6 +28,7 @@
 		"@headout/aer": "headout/aer#aa4ac04a779bc78cc8d9515b7c002733c33b7228",
 		"@headout/aqua": "1.14.1",
 		"@headout/fresh-aer": "2.0.0",
+		"@newrelic/next": "^0.4.0",
 		"@next/bundle-analyzer": "^12.1.0",
 		"@sentry/integrations": "^6.19.2",
 		"@sentry/nextjs": "7.14.2",
@@ -133,6 +135,7 @@
 		"babel-plugin-module-resolver": "^4.1.0",
 		"babel-plugin-react-native-web": "^0.17.5",
 		"babel-plugin-styled-components": "^2.0.6",
+		"bundlesize": "^0.18.1",
 		"commitizen": "^4.2.4",
 		"cross-env": "^7.0.3",
 		"cssnano": "^5.1.5",
@@ -162,5 +165,15 @@
 		"commitizen": {
 			"path": "./node_modules/cz-conventional-changelog"
 		}
-	}
+	},
+	"bundlesize": [
+		{
+			"path": "./.next/static/chunks/pages/_app-*.js",
+			"maxSize": "900KB"
+		},
+		{
+			"path": "./.next/static/chunks/**/[!_app-]*.js",
+			"maxSize": "300KB"
+		}
+	]
 }

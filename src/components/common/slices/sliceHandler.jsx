@@ -1,15 +1,24 @@
 // Node Modules
 import React from 'react';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
-// Slices
-import TabWrapper from 'Components/common/slices/tabWrapper';
-import Tab from 'Components/common/slices/tab';
-import LegacyAccordion from 'Components/common/slices/legacyAccordion';
-import RichTextBox from 'Components/common/slices/richTextBox';
-import AccordionSection from 'Components/common/slices/accordionSection';
-import FaqRow from 'Components/common/slices/faqRow';
+
 // Constants
 import { LFC_SLICE_TYPES } from 'Constants/constants';
+
+// Slices
+const TabWrapper = dynamic(() => import('Components/common/slices/tabWrapper'));
+const Tab = dynamic(() => import('Components/common/slices/tab'));
+const LegacyAccordion = dynamic(() =>
+	import('Components/common/slices/legacyAccordion'),
+);
+const RichTextBox = dynamic(() =>
+	import('Components/common/slices/richTextBox'),
+);
+const AccordionSection = dynamic(() =>
+	import('Components/common/slices/accordionSection'),
+);
+const FaqRow = dynamic(() => import('Components/common/slices/faqRow'));
 
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;

@@ -1,48 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import styled from 'styled-components';
+import classNames from 'classnames';
 import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
-const ListWrapper = styled.div`
-	overflow: visible;
-	position: relative;
-	margin: 0 -2.4rem;
-`;
-
-const GridWrapper = styled.div`
-	display: flex;
-	overflow-x: auto;
-	-webkit-overflow-scrolling: touch;
-	padding: 1.2rem 0.8rem 2.4rem 2.4rem;
-	transform: translateZ(0);
-
-	scroll-snap-type: x mandatory;
-	scroll-padding: 2.4rem;
-
-	.product-card-on-visible {
-		scroll-snap-align: start;
-	}
-
-	&::-webkit-scrollbar {
-		display: none;
-		height: 0;
-	}
-`;
-
-class ProductCardGrid extends React.PureComponent {
+class RevampedProductCardGrid extends React.PureComponent {
 	static propTypes = {
 		showMoreText: PropTypes.string,
 		showMoreLink: PropTypes.string,
 		className: PropTypes.string,
 		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
-		showMoreLinkHref: PropTypes.string,
-		isProductPage: PropTypes.bool,
+		fullWidthCards: PropTypes.bool,
+		showAsVerticalList: PropTypes.bool,
 	};
 
 	onContainerMount = el => {
@@ -64,7 +38,9 @@ class ProductCardGrid extends React.PureComponent {
 
 	ProductCard = wrapWithOnVisible(ProductCardComp, {
 		percent: -20,
-		className: 'product-card-on-visible',
+		className: `product-card-on-visible ${
+			this.props.fullWidthCards ? 'full-width-mobile-wrapper' : ''
+		}`,
 		registerOnContainerMount: this.props.horizontal
 			? this.registerOnMountListener
 			: null,
@@ -72,15 +48,9 @@ class ProductCardGrid extends React.PureComponent {
 	});
 
 	mapProductIdToProps = productId => {
-		const { showCityName, isProductPage } = this.props;
+		const { showCityName } = this.props;
 		const renderImageInServer = true;
-
-		return {
-			id: productId,
-			showCityName,
-			renderImageInServer,
-			isProductPage,
-		};
+		return { id: productId, showCityName, renderImageInServer };
 	};
 
 	render() {
@@ -89,41 +59,64 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreLink,
 			className,
 			showMoreText,
-			showMoreLinkHref,
+			showAsVerticalList,
+			fullWidthCards,
+			showViewAllLink = true,
 		} = this.props;
-		const ProductCard = this.ProductCard;
 		let productCardComps = productIds
 			.map(this.mapProductIdToProps)
-			.map(props => <ProductCard key={props.id} {...props} />);
+			.map(props => (
+				<this.ProductCard
+					className={classNames({
+						'full-width-mobile-card': fullWidthCards,
+					})}
+					key={props.id}
+					{...props}
+					fullWidthCards={fullWidthCards}
+				/>
+			));
+
 		if (productCardComps.length === 0) {
 			productCardComps = [0, 1].map(i => (
 				<DummyProductCard key={i} position={i} />
 			));
 		}
 		const viewAllLink = showMoreLink ? (
-			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
+			<Link prefetch={false} href={showMoreLink}>
 				<a className='show-more'>
-					<LSpan>{showMoreText}</LSpan>
-					<ChevronRightSvg />
+					<div className={'show-more-container-mobile'}>
+						<LSpan className={'view-all-text'}>
+							{showMoreText}
+						</LSpan>
+						<ChevronRightSvg />
+					</div>
 				</a>
 			</Link>
 		) : (
 			''
 		);
 
+		const productGripWrapperClass = classNames({
+			'product-grid-wrapper': true,
+			'vertical-list': showAsVerticalList,
+		});
+
 		return (
-			<ListWrapper className={`${className || ''}`}>
-				<GridWrapper
+			<div className={`product-list-wrapper ${className || ''}`}>
+				<div
 					ref={el => {
 						this.onContainerMount(el);
 					}}
+					className={productGripWrapperClass}
 				>
 					{productCardComps}
-				</GridWrapper>
-				{productCardComps.length > 1 ? viewAllLink : null}
-			</ListWrapper>
+				</div>
+				{productCardComps.length > 1 && showViewAllLink
+					? viewAllLink
+					: null}
+			</div>
 		);
 	}
 }
 
-export default ProductCardGrid;
+export default RevampedProductCardGrid;

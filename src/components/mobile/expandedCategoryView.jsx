@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 
 /* Components/Containers */
 import Heading from 'Components/common/heading';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
@@ -49,7 +49,7 @@ const ExpandedCategoryViewElements = ({
 					}`}</h2>
 				</Heading>
 			</TrackScrollIntoView>
-			<ProductCardGrid
+			<RevampedProductCardGrid
 				productIds={productIds.slice(0, 12)}
 				showCityName={false}
 				showMoreText={<LSpan>{strings.CMN_SEE_ALL}</LSpan>}

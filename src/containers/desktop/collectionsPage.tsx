@@ -1,28 +1,24 @@
 // @ts-nocheck
 /* Node Dependencies */
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
-import { connect, useDispatch } from 'react-redux';
-import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
+import { connect, useDispatch } from 'react-redux';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import BreadCrumb from 'Components/common/breadCrumb';
-import PinnedCard from 'Containers/desktop/pinnedCard';
-import ProductCardList from 'Components/common/productCardList';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ComparisonTable from 'Containers/desktop/comparisonTable';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import withCookies from 'HOC/withCookies';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import ProductCardGrid from 'Components/common/productCardGrid';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Image from 'Components/common/image';
+
 /* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
@@ -33,12 +29,7 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import {
-	getCitiesHref,
-	getCitiesUrl,
-	getCity,
-	shouldShowMembershipBanner,
-} from 'Utils/cityUtils';
+import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
@@ -61,16 +52,22 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
+const SectionsTabCarousel = dynamic(
+	() => import('Components/desktop/sectionsTabCarousel'),
+);
+const ProductCardList = dynamic(
+	() => import('Components/common/productCardList'),
+);
+const ProductCardGrid = dynamic(
+	() => import('Components/common/productCardGrid'),
+);
+const ComparisonTable = dynamic(
+	() => import('Containers/desktop/comparisonTable'),
+);
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
-const MembershipBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-		),
-);
-
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
@@ -237,7 +234,6 @@ const CollectionsPage = ({
 	isFetching,
 	blogPosts,
 	pageType,
-	onFetchBlogPosts,
 	nearByCityCodes,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
@@ -277,8 +273,6 @@ const CollectionsPage = ({
 		ratingsCount,
 	}: { averageRating: number; ratingsCount: number } = ratingsInfo;
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	useEffect(() => {
 		const query = location?.query;
 		dispatch(changeCity({ cityCode }));
@@ -286,10 +280,6 @@ const CollectionsPage = ({
 		onMountDispatch({ id, lang, query, isDistributionPartner });
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
-
-	useEffect(() => {
-		onFetchBlogPosts({ id });
-	}, [id, onFetchBlogPosts]);
 
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
@@ -357,12 +347,6 @@ const CollectionsPage = ({
 							/>
 						</ImageWrapper>
 					</HeadingSection>
-				</Conditional>
-				<Conditional if={showMembershipBanner}>
-					<MembershipBanner
-						isOnCollectionPage
-						isNotInBetweenCarouselSections
-					/>
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>

@@ -1,12 +1,11 @@
 /* Node Dependencies */
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Components/Containers */
 import Image from 'Components/common/image';
@@ -14,9 +13,6 @@ import Conditional from 'Components/common/conditional';
 
 /* Utilities */
 import { getBannerDimensions } from 'Utils/gen';
-import { trackEvent } from 'Utils/analytics';
-
-import useOnScreen from 'Hooks/useOnScreen';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -68,32 +64,6 @@ const Banner = ({
 	};
 	const height = getBannerDimensions(pageType).height;
 	const width = getBannerDimensions(pageType).width;
-	const ref = useRef();
-	const isOnScreen = useOnScreen({ ref, options: { threshold: 0.25 } });
-	const [viewingTracked, setViewingTracked] = useState(false);
-
-	const isMembershipBanner = redirectUrl?.includes('membership');
-
-	useEffect(() => {
-		if (isMembershipBanner && !viewingTracked && isOnScreen) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.VIEWED,
-				[ANALYTICS_PROPERTIES.BANNER_TYPE]:
-					'City Carousel ProductBanner',
-			});
-			setViewingTracked(true);
-		}
-	}, [viewingTracked, isOnScreen]);
-
-	const trackMembershipClick = () => {
-		if (isMembershipBanner)
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.MEMBERSHIP.BANNER.CLICKED,
-				[ANALYTICS_PROPERTIES.BANNER_TYPE]:
-					'City Carousel ProductBanner',
-			});
-		trackClick?.();
-	};
 
 	return (
 		<SliderImageWrapper
@@ -103,8 +73,7 @@ const Banner = ({
 			rel={redirectUrl ? 'noreferrer noopener' : null}
 			target={redirectUrl ? '_blank' : null}
 			className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
-			onClick={trackMembershipClick}
-			ref={isMembershipBanner ? ref : null}
+			onClick={trackClick}
 		>
 			<Conditional if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}>
 				<BannerTextContainer>

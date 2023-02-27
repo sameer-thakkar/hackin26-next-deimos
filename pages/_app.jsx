@@ -12,9 +12,6 @@ import { Provider } from 'react-redux';
 import { StyleSheetManager } from 'styled-components';
 import rtlPlugin from 'stylis-plugin-rtl';
 
-/* Pages */
-import Error from './_error';
-
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
@@ -130,7 +127,6 @@ import AlgoliaSearchContextProvider, {
 import Footer from 'Containers/common/footer';
 import CommonHeader from 'Containers/common/commonHeader';
 import Notifications from 'Components/common/notify';
-import LiveChat from 'Components/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -158,6 +154,10 @@ const GoogleOneTapSignin = dynamic(
 );
 const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
+const LiveChat = dynamic(() => import('Components/common/liveChat'), {
+	ssr: false,
+});
+const Error = dynamic(() => import('pages/_error'));
 
 const Clarity = ({ cookies }) => {
 	React.useEffect(() => {
@@ -611,10 +611,6 @@ class AppElements extends App {
 		} = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isMembershipPage = doesCurrentRouteIncludeString(
-			'/membership',
-			location,
-		);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -662,8 +658,7 @@ class AppElements extends App {
 			location,
 		);
 
-		const hideDesktopFooter =
-			isAudioGuidePage || isPaymentProofPage || isMembershipPage;
+		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
@@ -683,17 +678,13 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage ||
-				isMembershipPage
+				isSupplyPartnerPage
 			),
 		});
 		const headerClassMobile = classNames({
 			'content-main': true,
 			'no-padding':
-				!showStickyHeaderFooter ||
-				isCreditsPage ||
-				isPostCovid19Page ||
-				isMembershipPage,
+				!showStickyHeaderFooter || isCreditsPage || isPostCovid19Page,
 			'bg-white': isHelpPage,
 		});
 		return (

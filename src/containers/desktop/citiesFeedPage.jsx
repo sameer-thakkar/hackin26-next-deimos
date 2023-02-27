@@ -14,7 +14,6 @@ import { fetchBanners } from 'Thunks/banner';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
-import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import {
@@ -28,7 +27,6 @@ import {
 	getCitiesUrl,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
-	shouldShowMembershipBanner,
 } from 'Utils/cityUtils';
 import {
 	getAvailableProductIds,
@@ -68,7 +66,6 @@ import CityCardList from 'Components/common/cityCardListV2';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import BlogsSection from 'Components/common/blogsSection';
 /* Constants */
 import {
 	BANNERS_PLATFORM,
@@ -79,12 +76,7 @@ import {
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 
-const MembershipBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'MembershipBanner' */ 'Containers/common/membershipBanner'
-	),
-);
-
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
@@ -206,8 +198,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const showMembershipBanner = shouldShowMembershipBanner({ cityCode });
-
 	return (
 		<div className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
@@ -276,9 +266,6 @@ const CitiesPageElements = ({
 						)}
 					/>
 					<SpaceBlock space={7.2} />
-					<Conditional if={showMembershipBanner}>
-						<MembershipBanner isOnCityPage />
-					</Conditional>
 					{sections.map(section => (
 						<div
 							className='core-column-container'
@@ -424,11 +411,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
-			}),
-		);
-		dispatch(
-			fetchBlogPosts({
-				city: cityCode,
 			}),
 		);
 	},

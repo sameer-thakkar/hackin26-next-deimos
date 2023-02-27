@@ -1,34 +1,28 @@
 /* Node Dependencies */
 import React, { useCallback, useEffect, useMemo } from 'react';
-import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import dynamic from 'next/dynamic';
-import classNames from 'classnames';
 import withCookies from 'HOC/withCookies';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import ProductsNotFound from 'Components/desktop/productsNotFound';
 import { SortOrders } from 'Components/desktop/sortOrders';
-import ProductCardGrid from 'Components/common/productCardGrid';
-import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
-import BlogsSection from 'Components/common/blogsSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+
 /* Redux Store */
 import {
 	fetchProductList,
 	fetchProductListByCategoryId,
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
-import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -65,11 +59,24 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-const LongFormContent = dynamic(() =>
-	import('Components/common/longFormContent'),
+const TopAttractionCarousel = dynamic(() =>
+	import('Components/desktop/topAttractionCarousel'),
+);
+const ProductCardGrid = dynamic(() =>
+	import('Components/common/productCardGrid'),
+);
+const ProductsNotFound = dynamic(() =>
+	import('Components/desktop/productsNotFound'),
 );
 const CityCardList = dynamic(() => import('Components/common/cityCardListV2'));
 const ViewAllLink = dynamic(() => import('Components/desktop/viewAllLink'));
+const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const LongFormContent = dynamic(() =>
+	import('Components/common/longFormContent'),
+);
+const SubCategoryCarousel = dynamic(() =>
+	import('Components/desktop/subCategoryCarousel'),
+);
 
 /* Styled Components */
 const CategoryPageWrapper = styled.div`
@@ -169,7 +176,6 @@ const CategoryPageElements = ({
 	collectionIds,
 	pageSortingParams: pageSortingParamsProp,
 	blogPosts,
-	onFetchBlogPosts,
 	nearByCityCodes,
 }) => {
 	const [pageSortingParams, setPageSortingParams] = React.useState(
@@ -249,18 +255,12 @@ const CategoryPageElements = ({
 	});
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
-	const wrapperClassNames = classNames('tourlist-wrapper', {
-		'full-width': productsNotFound,
-	});
+	const wrapperClassNames = `tourlist-wrapper ${
+		productsNotFound ? 'full-width' : ''
+	}`;
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 	const showNearbyCities = nearByCityCodes?.length && city && !isTourListPage;
 	const isNoIndex = inferredPageNo ? true : helmetFunctions?.isNoIndex;
-
-	useEffect(() => {
-		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-			onFetchBlogPosts({ categoryId, subCategoryId, cityCode });
-		}
-	}, [categoryId, cityCode, onFetchBlogPosts, subCategoryId]);
 
 	return (
 		<>
@@ -510,11 +510,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => {
 					limit: NEXT_NEW_PRODUCTS_PAGINATION,
 					lang,
 				}),
-			);
-		},
-		onFetchBlogPosts({ cityCode, categoryId, subCategoryId }) {
-			dispatch(
-				fetchBlogPosts({ categoryId, subCategoryId, city: cityCode }),
 			);
 		},
 	};
