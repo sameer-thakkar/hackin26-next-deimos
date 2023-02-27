@@ -545,9 +545,6 @@ export const getAMPeopleProfile = ({ selectionMap, groupSize }) => {
 	};
 };
 
-export const getFormattedPhoneNumber = ({ countryDialCode, value }) =>
-	value.replace(countryDialCode, `${countryDialCode}-`);
-
 export const getAMCustomerUser = ({ booking }) => {
 	const keyValueUserDetails = [];
 	booking?.userFields.forEach((user, index) => {
@@ -560,10 +557,7 @@ export const getAMCustomerUser = ({ booking }) => {
 				tourUserCustomFieldType: field?.customFieldType,
 				customerNumber: index + 1,
 				name: field?.displayName,
-				value:
-					field?.name === FIELD_NAME.PHONE
-						? getFormattedPhoneNumber(field)
-						: field?.value,
+				value: field?.value,
 				required: field?.required,
 			};
 			singleUserFields.push(fieldObj);
@@ -591,10 +585,7 @@ export const getTourUserDetails = ({ booking, tourId }) => {
 				tourUserCustomFieldType: field?.customFieldType,
 				customerNumber: index + 1,
 				name: field?.displayName,
-				value:
-					field?.name === FIELD_NAME.PHONE
-						? getFormattedPhoneNumber(field)
-						: field?.value,
+				value: field?.value,
 				required: field?.required,
 			};
 			singleUserFields.push(fieldObj);
