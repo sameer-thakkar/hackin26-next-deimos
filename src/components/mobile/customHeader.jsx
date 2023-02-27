@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
+import { ChevronBack } from 'Assets/commonSvgs';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
@@ -139,7 +140,6 @@ class CustomHeader extends React.Component {
 			experienceLink,
 			instantCheckout,
 		} = this.props;
-		const cancelIcon = icon || <CancelSvg />;
 		const { href, as } = experienceLink || {};
 
 		return (
@@ -155,10 +155,10 @@ class CustomHeader extends React.Component {
 					>
 						{experienceLink ? (
 							<Link href={href} as={as}>
-								{cancelIcon}
+								{icon || <CancelSvg />}
 							</Link>
 						) : (
-							cancelIcon
+							<ChevronBack />
 						)}
 					</CloseButtonWrapper>
 				</Conditional>
