@@ -353,7 +353,7 @@ class CustomFields extends React.Component {
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =
-			customerIndex === 0 && name === FIELD_NAME.EMAIL
+			customerIndex === 0
 				? getUserFieldSubText({ name, userCountryCode })
 				: '';
 
