@@ -36,11 +36,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
-import {
-	getLeftForContainerInPixels,
-	getNodeFromClassName,
-	getWidthForContainerInPixels,
-} from 'Utils/gen';
 import { getBaseHost, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -184,36 +179,6 @@ class SvgTourWrapperElement extends React.Component {
 		highlightedTourId: 0,
 		hoveredItemData: null,
 	};
-
-	componentDidMount() {
-		const elem = this.selfRef.current;
-		if (elem) {
-			elem.style.left = `${
-				getWidthForContainerInPixels(
-					getNodeFromClassName('tour-slots-scrolling-wrapper'),
-				) +
-				getLeftForContainerInPixels(
-					getNodeFromClassName('tour-slots-scrolling-wrapper'),
-				) +
-				8
-			}px`;
-		}
-	}
-
-	componentDidUpdate() {
-		const elem = this.selfRef.current;
-		if (elem) {
-			elem.style.left = `${
-				getWidthForContainerInPixels(
-					getNodeFromClassName('tour-slots-scrolling-wrapper'),
-				) +
-				getLeftForContainerInPixels(
-					getNodeFromClassName('tour-slots-scrolling-wrapper'),
-				) +
-				8
-			}px`;
-		}
-	}
 
 	onSvgClick = tourId => {
 		const {
@@ -361,8 +326,6 @@ class SvgTourWrapperElement extends React.Component {
 
 	seatIcon = (<SeatIconSvg />);
 
-	selfRef = React.createRef();
-
 	render() {
 		const {
 			product,
@@ -447,7 +410,7 @@ class SvgTourWrapperElement extends React.Component {
 						</Conditional>
 					</div>
 					<Conditional if={seatSVG}>
-						<div className='seat-map-wrapper' ref={this.selfRef}>
+						<div className='seat-map-wrapper'>
 							<SvgMapDisplay
 								svg={seatSVG}
 								className='seat-svg'
