@@ -43,6 +43,7 @@ import { changeCity } from 'Actions/city';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
+	HSID_DEFAULT_VALUE,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -271,7 +272,7 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const [mediaUpgrade, setMediaUpgrade] = useState(false);
+	const [mediaUpgrade, setMediaUpgrade] = useState(null);
 
 	const {
 		id,
@@ -347,13 +348,18 @@ const CollectionsPage = ({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
 			value: !!collectionVideo,
 		});
+	}, []);
+
+	useEffect(() => {
+		if (mediaUpgrade !== null || hsid === HSID_DEFAULT_VALUE) return;
+
 		const isMediaUpgrade = getIsMediaUpgradeExperiment(
 			collectionVideo,
 			pinnedCardsId,
 			hsid,
 		);
 		setMediaUpgrade(isMediaUpgrade);
-	}, []);
+	}, [collectionVideo, hsid, mediaUpgrade, pinnedCardsId]);
 
 	return (
 		<CollectionWrapper>

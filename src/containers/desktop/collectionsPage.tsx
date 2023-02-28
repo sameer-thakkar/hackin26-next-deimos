@@ -48,6 +48,7 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
 	LTD_COLLECTION_ID,
 	UserProfileTypes,
 } from 'Constants/constants';
@@ -280,7 +281,7 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const [mediaUpgrade, setMediaUpgrade] = useState(false);
+	const [mediaUpgrade, setMediaUpgrade] = useState(null);
 
 	const {
 		id,
@@ -331,6 +332,10 @@ const CollectionsPage = ({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
 			value: !!collectionVideo,
 		});
+	}, []);
+
+	useEffect(() => {
+		if (mediaUpgrade !== null || hsid === HSID_DEFAULT_VALUE) return;
 
 		const isMediaUpgrade = getIsMediaUpgradeExperiment(
 			collectionVideo,
@@ -338,7 +343,7 @@ const CollectionsPage = ({
 			hsid,
 		);
 		setMediaUpgrade(isMediaUpgrade);
-	}, []);
+	}, [collectionVideo, hsid, mediaUpgrade, pinnedCardsId]);
 
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
