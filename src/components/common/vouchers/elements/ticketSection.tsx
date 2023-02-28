@@ -111,7 +111,7 @@ const TicketContainer = styled.div`
 
 	.grid-container.barcode {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 24px;
+		gap: 0px;
 	}
 
 	.multi-ticket-margin {
@@ -127,7 +127,7 @@ const TicketContainer = styled.div`
 
 	.bar-img-container {
 		img {
-			height: 50px;
+			height: auto;
 			width: 172px;
 		}
 	}
@@ -188,7 +188,7 @@ const TicketContainer = styled.div`
 			.button-container {
 				button {
 					width: 327px;
-					height: 48px;
+					height: auto;
 					padding: 11px 16px 13px 16px;
 				}
 			}
@@ -196,7 +196,7 @@ const TicketContainer = styled.div`
 
 		.bar-img-container {
 			img {
-				height: 94px;
+				height: auto;
 				width: 327px;
 			}
 		}
