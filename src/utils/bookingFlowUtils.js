@@ -1408,7 +1408,11 @@ export const isTourAvailableAtFilteredTime = tourDetails => {
 };
 
 export const isTourGroupOpenDated = product =>
-	product?.variants?.every(variant => variant.openDated);
+	product?.variants?.every(
+		variant =>
+			variant.openDated &&
+			!isComboVariantFromProduct(product, variant.id),
+	);
 
 export const getVariantId = (pricing, tourId) => {
 	return pricing.tourMap[String(tourId)][0].variantId;
