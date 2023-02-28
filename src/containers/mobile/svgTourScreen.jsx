@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
 import BookPageBanner from 'Components/common/bookPageBanner';
@@ -56,10 +56,18 @@ const ScreenWrapper = styled.div`
 		}
 	`}
 
-	.selection {
-		${({ $isArabianGPProduct }) =>
-			$isArabianGPProduct ? 'padding: 0 !important' : ''}
-	}
+	${({ $isArabianGPProduct }) =>
+		$isArabianGPProduct &&
+		css`
+			.selection {
+				padding: 0 !important;
+			}
+
+			.after-date-wrapper {
+				min-height: auto !important;
+				margin-bottom: 2.4rem;
+			}
+		`};
 `;
 
 const ImageBannerWrapper = styled.div`
