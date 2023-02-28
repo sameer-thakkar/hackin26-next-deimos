@@ -1688,6 +1688,51 @@ export const PT = {
 			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
 		RESCHEDULE_SHEET_CTA: 'Confirmar',
 	},
+	// ****************** Voucher Page ************************
+	DUMMY_CALLOUT_COPY:
+		'Este ingresso foi gerado apenas para testes internos e não é válido para uso.',
+	VOUCHER_BOOKING_ID: 'NÃºmero da reserva',
+	VOUCHER_DOWNLOAD_AND_SHOW: 'Baixe e apresente o ingresso',
+	VOUCHER_YOUR_TICKET: 'Seu(s) ingresso(s)',
+	VOUCHER_CONFIRMATION_NUMBER: 'Show Confirmation Number',
+	VOUCHER_SCAN_TICKETS: 'CÃ³digo para leitura',
+	VOUCHER_DOWNLOAD_TICKETS: 'Baixar ingressos',
+	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
+		'Baixe estes ingressos e apresente-os no local.',
+	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
+		TITLE: 'AtenÃ§Ã£o!',
+		PARAGRAPH:
+			'Quando chegar, dirija-se ao ponto de encontro, nÃ£o ao local da experiÃªncia. Nosso representante te acompanharÃ¡ a partir de lÃ¡! Abaixo estÃ£o os dados do ponto de encontro.',
+	},
+	VOUCHER_BOOKING_DETAILS: 'Dados da reserva',
+	VOUCHER_IMPORTANT_INSTRUCTIONS: 'InstruÃ§Ãµes importantes',
+	VOUCHER_CANCELATION_POLICY: 'PolÃ­tica de cancelamento',
+	VOUCHER_NEED_HELP: 'Precisa de ajuda?',
+	VOUCHER_VISIT_HELP_PAGE: 'Visite a nossa pÃ¡gina de ajuda.',
+	VOUCHER_URGENT_CALLS: 'Contato 24 horas para questÃµes urgentes',
+	VOUCHER_SCAN_CODES: 'FaÃ§a a leitura do cÃ³digo',
+	VOUCHER_GRID_PURCHASED_BY: 'Nome',
+	VOUCHER_GRID_GUEST: 'NÂ° de visitantes',
+	VOUCHER_GRID_SEATS: 'Assentos',
+	VOUCHER_GRID_EXPERIENCE_DATE: 'Data da experiÃªncia',
+	VOUCHER_GRID_DURATION: 'DuraÃ§Ã£o',
+	VOUCHER_GRID_START_TIME: 'HorÃ¡rio de inÃ­cio',
+	VOUCHER_GRID_END_TIME: 'HorÃ¡rio de encerramento',
+	VOUCHER_GRID_VALID_UNTIL: 'VÃ¡lido atÃ©',
+	VOUCHER_GRID_LOCATION_REACH_HERE: 'Ponto de encontro',
+	VOUCHER_GRID_DIRECTIONS: 'Direções para ochegar',
+	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Dados do representante local',
+	VOUCHER_GRID_PARTNER_REF_NUMBER: 'CÃ³digo do representante',
+	VOUCHER_COMMON_HELP_NOTE:
+		'Note que: se vocÃª tiver qualquer dÃºvida sobre esta atividade ou perguntas relacionadas a sua reserva, por favor, visite nossa',
+	VOUCHER_COMMON_HELP_CENTER: 'central de atendimento.',
+	VOUCHER_PENDING_EVENT_DETAILS: 'Detalhes da reserva',
+	VOUCHER_PENDING_STATUS_PENDING: 'Status: pendente',
+	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
+		'A reserva estÃ¡ sendo processada. Seus ingressos serÃ£o enviados por e-mail em instantes.',
+	VOUCHER_PENDING_KINDLY_REFRESH:
+		'Por favor, atualize esta pÃ¡gina para ver seus ingressos.',
+	VOUCHER_CANCEL_RESERVATION_PENDING: 'Sua reserva estÃ¡ cancelada',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} em {1}',
 		VIEW_ALL_CATEGORY: 'Ver todas as experiências',

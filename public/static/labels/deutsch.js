@@ -1681,6 +1681,52 @@ export const DE = {
 			'Unser Reservierungsteam bearbeitet Ihre Anfrage. Innerhalb von einer Stunde werden Sie ein Update erhalten. Hier sind Ihre gewünschten Änderungen:',
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
+	// ****************** Voucher Page ************************
+	DUMMY_CALLOUT_COPY:
+		'Dieses Ticket ist nur für interne Testzwecke gedacht. Nicht verfügbar für den Gebrauch.',
+	VOUCHER_BOOKING_ID: 'Buchungsnummer',
+	VOUCHER_DOWNLOAD_AND_SHOW: 'Ticket herunterladen und vorzeigen',
+	VOUCHER_YOUR_TICKET: 'Ihr Ticket',
+	VOUCHER_CONFIRMATION_NUMBER: 'BestÃ¤tigungsnummer anzeigen',
+	VOUCHER_SCAN_TICKETS: 'Codes scannen',
+	VOUCHER_DOWNLOAD_TICKETS: 'Tickets herunterladen',
+	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
+		'Laden Sie diese Tickets herunter und zeigen Sie sie vor Ort vor.',
+	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
+		TITLE: 'Wichtig',
+		PARAGRAPH:
+			'Gehen Sie zum Treffpunkt und nicht zum Veranstaltungsort. Ihr Gastgeber vor Ort wird dann alles Weitere veranlassen. Angaben zum Treffpunkt finden Sie weiter unten.',
+	},
+	VOUCHER_BOOKING_DETAILS: 'Buchungsangaben',
+	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Wichtiger Hinweis',
+	VOUCHER_CANCELATION_POLICY: 'Stornierungsfrist',
+	VOUCHER_NEED_HELP: 'Brauchen Sie Hilfe?',
+	VOUCHER_VISIT_HELP_PAGE: 'Besuchen Sie unsere Hilfeseite',
+	VOUCHER_URGENT_CALLS:
+		'Dringende Fragen? Wir sind rund um die Uhr erreichbar.',
+	VOUCHER_SCAN_CODES: 'Codes scannen',
+	VOUCHER_GRID_PURCHASED_BY: 'TicketkÃ¤ufe',
+	VOUCHER_GRID_GUEST: 'GÃ¤ste',
+	VOUCHER_GRID_SEATS: 'Sitzplätze',
+	VOUCHER_GRID_EXPERIENCE_DATE: 'Erlebnisdatum',
+	VOUCHER_GRID_DURATION: 'Dauer',
+	VOUCHER_GRID_START_TIME: 'Beginn',
+	VOUCHER_GRID_END_TIME: 'Ende',
+	VOUCHER_GRID_VALID_UNTIL: 'GÃ¼ltigkeitsende',
+	VOUCHER_GRID_LOCATION_REACH_HERE: 'Standort (bitte hier erscheinen)',
+	VOUCHER_GRID_DIRECTIONS: 'Wegbeschreibung',
+	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Lokaler Partner',
+	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partnerreferenznummer',
+	VOUCHER_COMMON_HELP_NOTE:
+		'Hinweis: Bei Fragen zu dieser AktivitÃ¤t oder Ihrer Reservierung wenden Sie sich bitte an unser',
+	VOUCHER_COMMON_HELP_CENTER: 'Hilfecenter',
+	VOUCHER_PENDING_EVENT_DETAILS: 'Erlebnisangaben',
+	VOUCHER_PENDING_STATUS_PENDING: 'Status: ausstehend',
+	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
+		'Die Reservierung wird bearbeitet. Sie erhalten in KÃ¼rze eine E-Mail mit Ihren Tickets.',
+	VOUCHER_PENDING_KINDLY_REFRESH:
+		'Aktualisieren Sie diese Seite, um Ihre Tickets zu sehen.',
+	VOUCHER_CANCEL_RESERVATION_PENDING: 'Ihre Reservierung wurde abgebrochen',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'Alle {0} anzeigen',

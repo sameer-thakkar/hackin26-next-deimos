@@ -649,6 +649,10 @@ class AppElements extends App {
 			'/payment/payment-proof',
 			location,
 		);
+		const isVoucherPage = doesCurrentRouteIncludeString(
+			'/voucher',
+			location,
+		);
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
@@ -657,6 +661,11 @@ class AppElements extends App {
 			'bilink-generator',
 			location,
 		);
+		// to hide footer
+		const hideCommonFooter = isPaymentProofPage || isVoucherPage;
+
+		// to hide Header
+		const hideCommonHeader = isVoucherPage;
 
 		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
 
@@ -678,13 +687,17 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage
+				isSupplyPartnerPage ||
+				isVoucherPage
 			),
 		});
 		const headerClassMobile = classNames({
 			'content-main': true,
 			'no-padding':
-				!showStickyHeaderFooter || isCreditsPage || isPostCovid19Page,
+				!showStickyHeaderFooter ||
+				isCreditsPage ||
+				isPostCovid19Page ||
+				isVoucherPage,
 			'bg-white': isHelpPage,
 		});
 		return (
@@ -719,7 +732,7 @@ class AppElements extends App {
 							<PageLoader />
 						</Conditional>
 						<Notifications key='notifications' />
-						<Conditional if={pageLoaded}>
+						<Conditional if={pageLoaded && !hideCommonHeader}>
 							<CommonHeader
 								currentPage={currentPage}
 								setFetchNearbyCities={() =>
@@ -781,7 +794,7 @@ class AppElements extends App {
 						{/* <FacebookSDK key='fb-sdk' /> */}
 
 						<HasOffers key='has-offers' />
-						<Conditional if={pageLoaded && !hideDesktopFooter}>
+						<Conditional if={pageLoaded && !hideCommonFooter}>
 							<WhyHeadoutStrip key='whyHeadoutStrip' />
 							<Footer />
 						</Conditional>
@@ -880,7 +893,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 					context: ctx,
 				}),
 			);
-			if (paramLang === 'en') {
+			// causing problems in dummy voucher so added a exception below
+			if (paramLang === 'en' && !location.pathname.includes('/voucher')) {
 				return redirectTo(
 					res,
 					`${location.asPath.replace(`/${paramLang}/`, '/')}`,

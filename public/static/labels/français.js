@@ -1704,6 +1704,51 @@ export const FR = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Notre équipe de réservation est sur le coup. Vous devriez recevoir une mise à jour dans l'heure qui suit. Voici les changements que vous avez demandés.`,
 		RESCHEDULE_SHEET_CTA: `D'accord`,
 	},
+	// ****************** Voucher Page ************************
+	DUMMY_CALLOUT_COPY:
+		'Ce billet est uniquement prévu pour des tests en interne. Ne peut être utilisé.',
+	VOUCHER_BOOKING_ID: 'NumÃ©ro de rÃ©servation',
+	VOUCHER_DOWNLOAD_AND_SHOW: 'TÃ©lÃ©chargez et montrez votre billet',
+	VOUCHER_YOUR_TICKET: 'Votre billet',
+	VOUCHER_CONFIRMATION_NUMBER: 'Montrez le numÃ©ro de confirmation',
+	VOUCHER_SCAN_TICKETS: 'Scannez les billets',
+	VOUCHER_DOWNLOAD_TICKETS: 'TÃ©lÃ©charger le billet',
+	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
+		'TÃ©lÃ©chargez et montrez ces billets sur place.',
+	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
+		TITLE: 'Important',
+		PARAGRAPH:
+			'Rendez-vous Ã  votre point de rencontre (et non de rendez-vous) une fois sur place. Votre hÃ´te prendra le relais ! Faites dÃ©filer la page pour les dÃ©tails du point de rencontre.',
+	},
+	VOUCHER_BOOKING_DETAILS: 'DÃ©tails de la rÃ©servation',
+	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Informations importantes',
+	VOUCHER_CANCELATION_POLICY: `Politique d'annulation`,
+	VOUCHER_NEED_HELP: `Besoin d'aide ?`,
+	VOUCHER_VISIT_HELP_PAGE: `Visitez notre page d'aide`,
+	VOUCHER_URGENT_CALLS: `ProblÃ¨mes urgents ? Appelez-nous 24/7`,
+	VOUCHER_SCAN_CODES: 'Scannez les codes',
+	VOUCHER_GRID_PURCHASED_BY: 'AchetÃ© par',
+	VOUCHER_GRID_GUEST: 'Participants',
+	VOUCHER_GRID_SEATS: 'Sièges',
+	VOUCHER_GRID_EXPERIENCE_DATE: `Date de l'expÃ©rience`,
+	VOUCHER_GRID_DURATION: 'DurÃ©e',
+	VOUCHER_GRID_START_TIME: 'DÃ©but',
+	VOUCHER_GRID_END_TIME: 'Fin',
+	VOUCHER_GRID_VALID_UNTIL: `Valable jusqu'au`,
+	VOUCHER_GRID_LOCATION_REACH_HERE: 'Adresse',
+	VOUCHER_GRID_DIRECTIONS: `Comment s'y rendre`,
+	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'CoordonnÃ©es du partenaire local',
+	VOUCHER_GRID_PARTNER_REF_NUMBER: 'NumÃ©ro de rÃ©fÃ©rence du partenaire',
+	VOUCHER_COMMON_HELP_NOTE:
+		'Remarque : Si vous avez des questions concernant cette activitÃ© ou toute autre question relative Ã  votre rÃ©servation, veuillez consulter notre page de',
+	VOUCHER_COMMON_HELP_CENTER: 'service client.',
+	VOUCHER_PENDING_EVENT_DETAILS: `DÃ©tails de l'expÃ©rience`,
+	VOUCHER_PENDING_STATUS_PENDING: 'Statut : En attente',
+	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
+		'La rÃ©servation est en cours. Vos billets vous seront envoyÃ©s par e-mail sous peu.',
+	VOUCHER_PENDING_KINDLY_REFRESH:
+		'Veuillez rafraÃ®chir cette page pour voir vos billets.',
+	VOUCHER_CANCEL_RESERVATION_PENDING: 'Votre rÃ©servation est annulÃ©e',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} à {1}',
 		VIEW_ALL_CATEGORY: 'Voir toutes les expériences',

@@ -1674,6 +1674,51 @@ export const NL = {
 			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
+	// ****************** Voucher Page ************************
+	DUMMY_CALLOUT_COPY:
+		'Dit ticket is alleen voor interne testdoeleinden. Niet beschikbaar voor gebruik.',
+	VOUCHER_BOOKING_ID: 'Bestellings-ID',
+	VOUCHER_DOWNLOAD_AND_SHOW: 'Download je ticket en laat het zien',
+	VOUCHER_YOUR_TICKET: 'Jouw ticket',
+	VOUCHER_CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
+	VOUCHER_SCAN_TICKETS: 'Scan Tickets',
+	VOUCHER_DOWNLOAD_TICKETS: 'Download ticket',
+	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
+		'Download en laat tickets op locatie zien',
+	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
+		TITLE: 'Belangrijk',
+		PARAGRAPH:
+			'Ga zodra je aankomt naar je ontmoetingspunt, niet naar de locatie. Je plaatselijke host neemt het daarna over! Scroll voor meer informatie over de ontmoetingsplaats.',
+	},
+	VOUCHER_BOOKING_DETAILS: 'Details boeking',
+	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Important Instructions',
+	VOUCHER_CANCELATION_POLICY: 'Annuleringsbeleid',
+	VOUCHER_NEED_HELP: 'Hulp nodig?',
+	VOUCHER_VISIT_HELP_PAGE: 'Bezoek onze hulp pagina',
+	VOUCHER_URGENT_CALLS: 'Heb je een probleem? Bel ons 24x7',
+	VOUCHER_SCAN_CODES: 'Scan Codes',
+	VOUCHER_GRID_PURCHASED_BY: 'Gekocht door',
+	VOUCHER_GRID_GUEST: 'Gasten',
+	VOUCHER_GRID_SEATS: 'Zitplaatsen',
+	VOUCHER_GRID_EXPERIENCE_DATE: 'Datum van ervaring',
+	VOUCHER_GRID_DURATION: 'duurt',
+	VOUCHER_GRID_START_TIME: 'Starttijd',
+	VOUCHER_GRID_END_TIME: 'Eindtijd',
+	VOUCHER_GRID_VALID_UNTIL: 'Geldig tot',
+	VOUCHER_GRID_LOCATION_REACH_HERE: 'Locatie (Hier bekijken)',
+	VOUCHER_GRID_DIRECTIONS: 'Routebeschrijving',
+	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Lokale partner details',
+	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partner referentie nummer',
+	VOUCHER_COMMON_HELP_NOTE:
+		'Let op: als je vragen hebt over deze activiteit of vragen over je reservering, bezoek dan ons',
+	VOUCHER_COMMON_HELP_CENTER: 'Hulpcentrum.',
+	VOUCHER_PENDING_EVENT_DETAILS: 'Eventinformatie',
+	VOUCHER_PENDING_STATUS_PENDING: 'Status: In afwachting',
+	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
+		'De reservering wordt verwerkt. Je kaartjes worden binnenkort naar je mail gestuurd.',
+	VOUCHER_PENDING_KINDLY_REFRESH:
+		'Refresh deze pagina om je kaartjes te zien.',
+	VOUCHER_CANCEL_RESERVATION_PENDING: 'Je reservering is geannuleerd',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'Laat alle {0} zien',

@@ -39,6 +39,7 @@ import { categoriesStore } from 'Reducers/categories';
 import { calendarInvsStore } from 'Reducers/calendar';
 import { blogPostsStore } from 'Reducers/blogs';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
+import { voucherReducer } from './voucher';
 
 const rootReducer = combineReducers({
 	city,
@@ -48,6 +49,7 @@ const rootReducer = combineReducers({
 	user: userStore,
 	cityStore: cityReducer,
 	languageStore: languageReducer,
+	voucherData: voucherReducer,
 	deviceStore,
 	serverStatus,
 	fetchStore,

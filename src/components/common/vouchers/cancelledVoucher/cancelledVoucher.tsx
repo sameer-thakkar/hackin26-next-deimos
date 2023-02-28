@@ -1,0 +1,23 @@
+import React from 'react';
+import Logo from 'Containers/common/logo';
+import HelpSection from '../elements/helpSection';
+import { CancelledVoucherContainer } from './styles';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import { strings } from 'Constants/strings';
+
+export default function CancelledVoucher({ language }) {
+	return (
+		<CancelledVoucherContainer>
+			<div className='voucher-logo-container'>
+				<Logo clickUrl={'/'} />
+			</div>
+			<LH2 className='voucher-cancel-heading'>
+				{strings.VOUCHER_CANCEL_RESERVATION_PENDING}
+			</LH2>
+			<HelpSection
+				className='voucher-cancel-content'
+				language={language}
+			/>
+		</CancelledVoucherContainer>
+	);
+}

@@ -511,12 +511,8 @@ const VoucherConfirmation = ({
 
 			if (!selectionState) return null;
 
-			const {
-				bookingId,
-				tourSelectionMap,
-				tourGroupSize,
-				selectedTourDate,
-			} = selectionState;
+			const { bookingId, tourSelectionMap, tourGroupSize } =
+				selectionState;
 			const ticketUrl = ticketMap?.[String(bookingId)]?.url;
 			const ticketValidity = ticketValidityMap?.[bookingId] ?? {};
 

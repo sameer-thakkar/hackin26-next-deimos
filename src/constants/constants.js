@@ -175,6 +175,7 @@ export const PAGE_TYPE = {
 	ATTRACTIONS: 'Attractions Page',
 	SEATS: 'Seats Page',
 	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
+	VOUCHER: 'Vouchers',
 };
 
 export const COLLECTION_TYPE = {
@@ -1672,6 +1673,15 @@ export const PARTNERS_IMAGE_PATHS = [
 	'partner-31.png',
 	'partner-32.png',
 ];
+
+export const HEADOUT_HELP_NUMBERS = {
+	AUS: '+61370663969',
+	USA: '+1 347 897 0100',
+	FR: '+33644632370',
+	UK: '(+44) 0 203 828 9198',
+	ES: '+34518890338',
+	UAE: '+9718000321171',
+};
 
 export const COUPON_TYPE = {
 	BNGN: 'BNGN',

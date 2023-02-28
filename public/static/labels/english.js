@@ -1777,6 +1777,51 @@ export const EN = {
 	},
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
+	// ****************** Voucher Page ************************
+	DUMMY_CALLOUT_COPY:
+		'This ticket is for internal testing purpose only. Not available for use.',
+	VOUCHER_BOOKING_ID: 'BOOKING ID',
+	VOUCHER_DOWNLOAD_AND_SHOW: 'Download & show ticket',
+	VOUCHER_YOUR_TICKET: 'Your ticket',
+	VOUCHER_CONFIRMATION_NUMBER: 'Show confirmation number',
+	VOUCHER_SCAN_TICKETS: 'Scan tickets',
+	VOUCHER_DOWNLOAD_TICKETS: 'Download Ticket',
+	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
+		'Download and show these tickets at the venue.',
+	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
+		TITLE: 'Important',
+		PARAGRAPH:
+			'Head to your meeting point - not the venue - once you get there. Your local host will then take it from there! Scroll down for meeting point details.',
+	},
+	VOUCHER_BOOKING_DETAILS: 'Booking details',
+	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Important instructions',
+	VOUCHER_CANCELATION_POLICY: 'Cancellation policy',
+	VOUCHER_NEED_HELP: 'Need help?',
+	VOUCHER_VISIT_HELP_PAGE: 'Visit our help page',
+	VOUCHER_URGENT_CALLS: 'Urgent issues? Call us 24x7',
+	VOUCHER_SCAN_CODES: 'Scan codes',
+	VOUCHER_GRID_PURCHASED_BY: 'Purchased by',
+	VOUCHER_GRID_GUEST: 'Guests',
+	VOUCHER_GRID_SEATS: 'Seats',
+	VOUCHER_GRID_EXPERIENCE_DATE: 'Experience date',
+	VOUCHER_GRID_DURATION: 'Duration',
+	VOUCHER_GRID_START_TIME: 'Start time',
+	VOUCHER_GRID_END_TIME: 'End time',
+	VOUCHER_GRID_VALID_UNTIL: 'Valid until',
+	VOUCHER_GRID_LOCATION_REACH_HERE: 'Location (Reach here)',
+	VOUCHER_GRID_DIRECTIONS: 'Directions',
+	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Local partner details',
+	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partner ref number',
+	VOUCHER_COMMON_HELP_NOTE:
+		'Note: If you have any questions concerning this activity or any queries regarding your reservation, please visit our',
+	VOUCHER_COMMON_HELP_CENTER: 'Help center.',
+	VOUCHER_PENDING_EVENT_DETAILS: 'Event details',
+	VOUCHER_PENDING_STATUS_PENDING: 'Status: Pending',
+	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
+		'The reservation is under progress. Your tickets will be emailed to you shortly.',
+	VOUCHER_PENDING_KINDLY_REFRESH:
+		'Kindly refresh this page in sometime to see your tickets.',
+	VOUCHER_CANCEL_RESERVATION_PENDING: 'Your reservation has been Cancelled',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'View all {0}',
