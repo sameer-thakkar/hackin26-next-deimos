@@ -1,12 +1,11 @@
 /* Node Dependencies */
-import { getFontDetailsByLabel } from '@headout/aer';
-import classNames from 'classnames';
-import Router from 'next/router';
-import PropTypes from 'prop-types';
 import React from 'react';
+import Router from 'next/router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import Link from 'next/link';
+import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utilities */
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
@@ -21,10 +20,7 @@ import {
 	getCitiesMap,
 	getCloseByCityCodes,
 	getCurrentCity,
-	getCurrentCityCode,
-	getCurrentPage,
 	getDiscoverableCityCodes,
-	getUser,
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
@@ -42,11 +38,7 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Constants */
-import {
-	PAGE_TYPE,
-	SEARCH_DEBOUNCE_DELAY,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_DEBOUNCE_DELAY } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -113,7 +105,7 @@ const UniversalSearchResultsDropdown = styled.div`
 	position: absolute;
 	top: 7.2rem;
 	left: 0;
-	right: 0rem;
+	right: 0;
 	width: ${props =>
 		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
 	border-radius: 0.8em;
@@ -122,65 +114,6 @@ const UniversalSearchResultsDropdown = styled.div`
 	padding: 1.6em 0 1.2em 0;
 	filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
 		drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
-
-	&.top-modified {
-		top: 7.2rem;
-	}
-
-	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0;' : '')}
-`;
-
-export const NoResultsSection = styled.div`
-	display: flex;
-	align-items: center;
-	padding: 1.6em;
-	cursor: pointer;
-
-	&:hover {
-		background: ${colors.GREY['F8']};
-	}
-
-	.digital-icon {
-		width: 1.6em;
-		height: 1.6em;
-		margin-right: 0.8em;
-	}
-
-	.explore-dex-text {
-		font-size: 1.4em;
-		font-family: ${fonts.HALYARD.DISPLAY};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		color: ${colors.GREY['88']};
-		line-height: 1.14em;
-	}
-
-	.mobile-search {
-		padding-top: 4em;
-	}
-`;
-
-const SearchContainer = styled.div`
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 12.7rem;
-	height: 5.2rem;
-	background-color: ${colors.PURPS};
-	border-radius: 6px;
-	position: absolute;
-	right: 0.5rem;
-	cursor: pointer;
-	transition: all 0.3s ease-in-out;
-
-	span.search-icon {
-		margin-top: -0.1rem;
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	}
-
-	&:hover {
-		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
-	}
 `;
 
 const SearchResultLinks = styled.a`
@@ -279,8 +212,6 @@ const RECENTLY_SEARCHED = 'Recently Searched';
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
-		currentCityCode: PropTypes.string,
-		currentPage: PropTypes.string,
 		onCitySelected: PropTypes.func,
 		shallNotTransit: PropTypes.bool,
 		location: PropTypes.object,
@@ -674,10 +605,6 @@ class UniversalSelectorElements extends React.Component {
 		}
 		const { universalInputValue, isUniversalSearchInputFocused } =
 			this.state;
-		const citySearchDropdownClass = classNames({
-			'top-modified': searchLocation === SEARCH_LOCATION.MID,
-			'universal-dropdown-container': true,
-		});
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
 			closeByCityCodes &&
@@ -717,18 +644,6 @@ class UniversalSelectorElements extends React.Component {
 						onKeyDown={this.handleKeyBoardKeys}
 						onMouseEnter={this.handleCloseByCities}
 					/>
-					<Conditional if={searchLocation === SEARCH_LOCATION.MID}>
-						<SearchContainer
-							className={'search-button-container'}
-							onClick={() =>
-								this.handleSearchButton(searchPageUrl)
-							}
-						>
-							<span className={'search-icon'}>
-								{strings.STICKY_FOOTER.HEADING.SEARCH}
-							</span>
-						</SearchContainer>
-					</Conditional>
 					<Conditional
 						if={
 							searchBarDropdownStatus === searchLocation &&
@@ -736,7 +651,7 @@ class UniversalSelectorElements extends React.Component {
 						}
 					>
 						<UniversalSearchResultsDropdown
-							className={citySearchDropdownClass}
+							className={'universal-dropdown-container'}
 						>
 							<Conditional if={showCloseByCities}>
 								<SearchResults
@@ -765,7 +680,7 @@ class UniversalSelectorElements extends React.Component {
 									searchLocation={searchLocation}
 								/>
 							</Conditional>
-							{universalInputValue.length > 0 ? (
+							<Conditional if={universalInputValue.length > 0}>
 								<SearchResults
 									title={null}
 									results={this.getCombinedResults()}
@@ -775,7 +690,7 @@ class UniversalSelectorElements extends React.Component {
 									handleResultsClick={this.handleResultsClick}
 									searchLocation={searchLocation}
 								/>
-							) : null}
+							</Conditional>
 							<Conditional if={universalInputValue}>
 								<Link
 									as={searchPageUrl}
@@ -798,7 +713,7 @@ class UniversalSelectorElements extends React.Component {
 										<div
 											className={'search-item-container'}
 										>
-											<h2 className='input-text search-text '>
+											<h2 className='input-text search-text'>
 												{
 													strings.STICKY_FOOTER
 														.HEADING.SEARCH
@@ -811,13 +726,6 @@ class UniversalSelectorElements extends React.Component {
 									</SearchResultLinks>
 								</Link>
 							</Conditional>
-							<Conditional if={false}>
-								<NoResultsSection className='explore-digital-experiences-section'>
-									<span className='explore-dex-text'>
-										{strings.CITY_SEARCH_PAGE.SEARCHING}
-									</span>
-								</NoResultsSection>
-							</Conditional>
 						</UniversalSearchResultsDropdown>
 					</Conditional>
 				</UniversalSearchWrapper>
@@ -829,11 +737,8 @@ class UniversalSelectorElements extends React.Component {
 const mapStateToProps = state => ({
 	citiesMap: getCitiesMap(state),
 	cityCodes: getDiscoverableCityCodes(state),
-	currentCityCode: getCurrentCityCode(state),
 	closeByCityCodes: getCloseByCityCodes(state),
 	currentCity: getCurrentCity(state),
-	currentPage: getCurrentPage(state),
-	user: getUser(state),
 });
 
 const UniversalSearch = connect(mapStateToProps)(

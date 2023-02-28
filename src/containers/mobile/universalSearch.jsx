@@ -1,16 +1,16 @@
 /* Node Modules */
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
 import Link from 'next/link';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import classNames from 'classnames';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
 import Conditional from 'Components/common/conditional';
-import { NoResultsSection } from 'Components/common/universalSearch';
 
 /* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
@@ -31,8 +31,6 @@ import {
 	getCollectionsMap,
 	getCurrentCity,
 	getDiscoverableCityCodes,
-	getHost,
-	getUser,
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
@@ -50,7 +48,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { debounce } from 'Utils/gen';
 import SearchResults from 'Components/common/searchResults';
-import { withRouter } from 'next/router';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
@@ -215,9 +212,7 @@ class UniversalSearchElements extends Component {
 		closeByCityCodes: PropTypes.object,
 		onMountDispatch: PropTypes.func,
 		onCitySelected: PropTypes.func,
-		user: PropTypes.object,
 		params: PropTypes.object,
-		host: PropTypes.string,
 		cookies: PropTypes.object,
 		lang: PropTypes.string,
 		searchLocation: PropTypes.string,
@@ -374,6 +369,7 @@ class UniversalSearchElements extends Component {
 			);
 		}
 	};
+
 	debouncedFetchSuggestions = debounce(
 		this.fetchSuggestions,
 		SEARCH_DEBOUNCE_DELAY,
@@ -649,7 +645,7 @@ class UniversalSearchElements extends Component {
 						</Conditional>
 					</SearchResultsWrapper>
 				</Conditional>
-				{universalInputValue.length > 0 ? (
+				<Conditional if={universalInputValue.length}>
 					<SearchResultsWrapper>
 						<SearchResults
 							title={null}
@@ -660,7 +656,7 @@ class UniversalSearchElements extends Component {
 							handleResultsClick={this.handleResultsClick}
 						/>
 					</SearchResultsWrapper>
-				) : null}
+				</Conditional>
 				<Conditional if={universalInputValue}>
 					<Link as={searchPageUrl} href={searchPageUrl} passHref>
 						<SearchResultLinks
@@ -687,13 +683,6 @@ class UniversalSearchElements extends Component {
 						</SearchResultLinks>
 					</Link>
 				</Conditional>
-				<Conditional if={false}>
-					<NoResultsSection className='explore-digital-experiences-section'>
-						<span className='explore-dex-text mobile-search'>
-							{strings.CITY_SEARCH_PAGE.SEARCHING}
-						</span>
-					</NoResultsSection>
-				</Conditional>
 			</UniversalSearchWrapper>
 		);
 	}
@@ -703,11 +692,9 @@ const mapStateToProps = state => ({
 	citiesMap: getCitiesMap(state),
 	cityCodes: getDiscoverableCityCodes(state),
 	closeByCityCodes: getCloseByCityCodes(state),
-	user: getUser(state),
 	currentCity: getCurrentCity(state),
 	collectionsMap: getCollectionsMap(state),
 	collectionIds: getAllCollectionIds(state),
-	host: getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -86,7 +86,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const UniversalSearchStrip = dynamic(() =>
-	import('Components/common/universalSearchStrip'),
+	import('Components/desktop/universalSearchStrip'),
 );
 const CategoriesDropdownInformation = dynamic(
 	() => import('Containers/desktop/categoriesDropdownInformation'),

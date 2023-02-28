@@ -3,7 +3,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 
 /* Components/Containers */
-import UniversalSearch from 'Components/common/universalSearch';
+import UniversalSearch from 'Components/desktop/universalSearch';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
