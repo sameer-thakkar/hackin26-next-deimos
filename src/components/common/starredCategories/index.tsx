@@ -21,12 +21,19 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 			<SubCategoriesContainer $isActive $isExperiencePage ref={ref}>
 				{starredCategoriesAndSubcategories?.map(
 					({
-						entityDetails: { name, id, as, href, actualName },
+						entityDetails: {
+							name,
+							id,
+							as,
+							href,
+							actualName,
+							isCategory,
+						},
 						rank,
 					}) => {
 						const svgUrl = getCategoryIconUrl({
 							entityId: id,
-							isCategory: false,
+							isCategory,
 						});
 
 						const finalName = name ?? actualName;
