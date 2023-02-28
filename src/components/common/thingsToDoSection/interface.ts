@@ -1,0 +1,38 @@
+import { TStarredCategoryOrSubCategory } from 'ReduxTypes/categories';
+
+interface IEntity {
+	id: number;
+	isCategory: boolean;
+	categoryId?: number;
+	actualName: string;
+	name?: string;
+	heading?: string;
+	as?: string;
+	href?: string;
+	subCategories?: Array<number>;
+}
+
+export interface IThingsToDoSectionProps {
+	cityDisplayName: string;
+	categoryId: Number;
+	categoriesAndSubCategoriesInfo: Array<IEntity>;
+	isMobile?: boolean;
+	starredCategoriesInfo?: Array<TStarredCategoryOrSubCategory>;
+	isOnExperiencePage?: boolean;
+	onScrollIntoView: () => void;
+}
+
+export interface ICategoriesAndSubCategories {
+	entityDetails: IEntity;
+	subCategories?: Array<IEntity>;
+}
+
+export type TCategoriesAndSubCategoriesMap = Map<
+	number,
+	ICategoriesAndSubCategories
+>;
+
+export type TStarredCategoriesAndSubCategoriesList = Array<{
+	entityDetails: IEntity;
+	rank: number;
+}>;

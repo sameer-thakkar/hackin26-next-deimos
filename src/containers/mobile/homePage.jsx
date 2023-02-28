@@ -201,6 +201,7 @@ class HomePage extends React.Component {
 						5,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
+					isMobile
 				/>
 				<DownloadSection />
 				<WhyHeadoutStrip />

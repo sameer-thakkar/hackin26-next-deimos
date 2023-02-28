@@ -528,6 +528,13 @@ export const getCategoriesInfoByCityCode = (
 	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
 
+export const getStarredCategoriesInfoByCityCode = ({ state, cityCode }) =>
+	cityCode
+		? state?.categoriesStore?.starredCategoriesAndSubCategoriesByCityCode?.[
+				cityCode
+		  ]
+		: [];
+
 export const getProductListByCityCode = (
 	state,
 	cityCode = GLOBAL_CITY_CODE,

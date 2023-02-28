@@ -22,4 +22,13 @@ export type CategoriesStoreType = {
 	categories: any;
 	subCategories: any;
 	sections: any;
+	starredCategoriesAndSubCategoriesByCityCode: {
+		[key: string]: TStarredCategoryOrSubCategory;
+	};
+};
+
+export type TStarredCategoryOrSubCategory = {
+	id: number;
+	isCategory: boolean;
+	rank: number;
 };

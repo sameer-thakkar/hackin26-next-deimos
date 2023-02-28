@@ -525,6 +525,8 @@ const CollectionsPage = ({
 				cityDisplayName={displayName}
 				cityCode={cityCode}
 				lang={lang}
+				isOnCollectionPage
+				isMobile
 			/>
 			<Conditional if={slices}>
 				<LongFormContent

@@ -963,6 +963,7 @@ class ProductPageElements extends ProductPageBase {
 								lang={lang}
 								primaryCategory={primaryCategoryId}
 								isOnExperiencePage
+								isMobile
 							/>
 						</Conditional>
 					</Conditional>

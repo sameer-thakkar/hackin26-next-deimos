@@ -384,6 +384,7 @@ const CitiesPageElements = ({
 					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 					CITY_PAGE.BROWSE_BY_THEMES,
 				)}
+				isMobile
 			/>
 			<div className='feed-container no-top-padding margin-bottom'>
 				<TrackScrollIntoView

@@ -12,6 +12,8 @@ import {
 	getCurrentPage,
 	getFetchingStatus,
 	getNearByCityCodes,
+	getHost,
+	getStarredCategoriesInfoByCityCode,
 	getSandboxID,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
@@ -56,6 +58,7 @@ type OwnPropsType = {
 	subCategoryCarousel?: boolean;
 	lang?: string;
 	isExperiencePage?: boolean;
+	isOnCollectionPage?: boolean;
 	primaryCategory?: string | number;
 };
 
@@ -103,6 +106,10 @@ export const thingsToDoProps = (state: object, ownProps: OwnPropsType) => ({
 		state,
 		ownProps,
 	),
+	starredCategoriesInfo: getStarredCategoriesInfoByCityCode({
+		state,
+		cityCode: ownProps.cityCode,
+	}),
 });
 
 export const categoryDropdownProps = (
@@ -139,20 +146,10 @@ export const getCategoriesAndSubCategoriesInfo = (
 		isFilters,
 		subCategoryCarousel,
 		lang,
-		primaryCategory,
-		isExperiencePage,
 	} = ownProps;
 	let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
 	const cityId = getCityIdByCityCode(state, cityCode);
 	let categoriesAndSubCategoriesInfo = [];
-
-	if (isExperiencePage && primaryCategory) {
-		const primaryCategoryIndex =
-			categoriesByCityCode?.indexOf(primaryCategory);
-		categoriesByCityCode?.splice(primaryCategoryIndex, 1);
-		categoriesByCityCode?.unshift(primaryCategory);
-		categoriesByCityCode = categoriesByCityCode?.slice(0, 6);
-	}
 
 	if (isHeaderDropdown) {
 		categoriesAndSubCategoriesInfo.push({

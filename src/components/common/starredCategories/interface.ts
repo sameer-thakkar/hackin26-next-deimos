@@ -1,0 +1,7 @@
+import { TStarredCategoriesAndSubCategoriesList } from 'Components/common/thingsToDoSection/interface';
+
+export interface IStarredCategoriesProps {
+	city?: string;
+	starredCategoriesAndSubcategories: TStarredCategoriesAndSubCategoriesList;
+	trackClick?: ({ name, rank }: { name: string; rank?: number }) => void;
+}

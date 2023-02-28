@@ -668,6 +668,7 @@ const CategoryPageElements = ({
 					cityCode={cityCode}
 					lang={lang}
 					categoryId={Number(categoryId)}
+					isMobile
 				/>
 				<Conditional if={slices}>
 					<LongFormContent

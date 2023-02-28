@@ -1,5 +1,8 @@
 import { ActionTypes } from 'Actions/actions';
-import { CategoriesStoreType } from 'ReduxTypes/categories';
+import {
+	CategoriesStoreType,
+	TStarredCategoryOrSubCategory,
+} from 'ReduxTypes/categories';
 
 const initialState: CategoriesStoreType = {
 	byCityCode: {},
@@ -7,6 +10,7 @@ const initialState: CategoriesStoreType = {
 	subCategories: {},
 	sections: {},
 	status: {},
+	starredCategoriesAndSubCategoriesByCityCode: {},
 };
 
 export const categoriesStore = (state = initialState, action) => {
@@ -23,12 +27,15 @@ export const categoriesStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_CATEGORIES_AND_SUBCATEGORIES: {
 			const { cityCode, data } = action;
-			let categories = {};
+			const { categories, starredCategoriesAndSubCategories } = data;
+			let updatedCategories = {};
 			let subCategoriesInfo = {};
 			let categoryIdsByCityCode = [];
-			data.categories.forEach(category => {
+			const starredCategoriesAndSubCategoriesForCity: Array<TStarredCategoryOrSubCategory> =
+				[];
+			categories.forEach(category => {
 				const { id, subCategories, ...otherProperties } = category;
-				categories[id] = {
+				updatedCategories[id] = {
 					id,
 					subCategories: subCategories.map(({ id }) => id),
 					...otherProperties,
@@ -40,6 +47,14 @@ export const categoriesStore = (state = initialState, action) => {
 					};
 				});
 				categoryIdsByCityCode.push(id);
+			});
+			starredCategoriesAndSubCategories.forEach(item => {
+				const { categoryId, subCategoryId, rank } = item;
+				starredCategoriesAndSubCategoriesForCity.push({
+					id: categoryId ?? subCategoryId,
+					isCategory: !!categoryId,
+					rank,
+				});
 			});
 			return {
 				...state,
@@ -54,8 +69,12 @@ export const categoriesStore = (state = initialState, action) => {
 				},
 				categories: {
 					...state.categories,
-					[cityCode]: { ...categories },
-					...categories,
+					[cityCode]: { ...updatedCategories },
+					...updatedCategories,
+				},
+				starredCategoriesAndSubCategoriesByCityCode: {
+					...state.starredCategoriesAndSubCategoriesByCityCode,
+					[cityCode]: [...starredCategoriesAndSubCategoriesForCity],
 				},
 			};
 		}

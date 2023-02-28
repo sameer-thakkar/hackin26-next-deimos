@@ -118,6 +118,7 @@ export const ANALYTICS_PROPERTIES = {
 
 	BROWSE_BY_THEMES: {
 		LABEL: 'Label',
+		RANK: 'Rank',
 	},
 	PLACEMENT: 'Placement',
 	CTA_TYPE: 'CTA Type',
