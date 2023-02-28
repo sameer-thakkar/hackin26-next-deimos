@@ -14,8 +14,10 @@ import { strings } from 'Constants/strings';
 import { COLORS } from '@headout/fresh-aer';
 import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getIsGpMotors } from 'Utils/productUtils';
+import {
+	checkIfGrandPrixProduct,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 
 const TourSlotsListWrapper = styled.div`
 	padding: 0 2.4rem;
@@ -99,6 +101,7 @@ const TourSlotsListWrapper = styled.div`
 		}
 	}
 `;
+
 const StyledNextBtnBottomBar = styled.div`
 	position: fixed;
 	bottom: 0;
@@ -266,14 +269,8 @@ class TourSlotsList extends TourSlotsListBase {
 
 	getTourSlotsComponents() {
 		return this.sortedTourSlotsProps.map((tourSlotsProps, index) => {
-			const {
-				id,
-				onStageChange,
-				seatSelection,
-				onTourHover,
-				pricing,
-				isGpMotors,
-			} = this.props;
+			const { id, onStageChange, seatSelection, onTourHover, pricing } =
+				this.props;
 			const { tour } = tourSlotsProps;
 			const isAvailable =
 				this.isTourAvailableAtFilteredTime(tourSlotsProps);
@@ -295,14 +292,14 @@ class TourSlotsList extends TourSlotsListBase {
 						this.scrollToSlot(index);
 					}}
 					pricing={pricing}
-					showChevron={!isGpMotors}
+					showChevron={!checkIfGrandPrixProduct(id)}
 				/>
 			);
 		});
 	}
 
 	render() {
-		const { isGpMotors } = this.props;
+		const { id } = this.props;
 
 		return (
 			<TourSlotsListWrapper
@@ -311,7 +308,12 @@ class TourSlotsList extends TourSlotsListBase {
 				}`}
 			>
 				{this.getTourSlotsComponents()}
-				<Conditional if={isGpMotors && !!this.props.highlightedTourId}>
+				<Conditional
+					if={
+						checkIfGrandPrixProduct(id) &&
+						!!this.props.highlightedTourId
+					}
+				>
 					<StyledNextBtnBottomBar>
 						<StyledNextBtn onClick={this.onNextBtnClick}>
 							{strings.NEXT}
@@ -323,11 +325,10 @@ class TourSlotsList extends TourSlotsListBase {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps;
+const mapStateToProps = state => {
 	const { name } = getDomainConfig(state);
-	const isGpMotors = getIsGpMotors(id);
-	return { mbName: name, isGpMotors };
+
+	return { mbName: name };
 };
 
 export default connect(mapStateToProps, null)(TourSlotsList);

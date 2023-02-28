@@ -12,14 +12,26 @@ import { trackPageView } from 'Utils/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	GRAND_PRIX,
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { getDateWeekRange } from 'Utils/pricingUtils';
-import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
+import {
+	bookingFlowPush,
+	bookingFlowReplace,
+	checkIfArabianGrandPrixProduct,
+	checkIfBahrainGrandPrixProduct,
+	checkIfSaudiGrandPrixProduct,
+} from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getBookPageInstructions } from 'Utils/productUtils';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { getImgixUrl } from 'Utils/imageUtils';
+import Conditional from 'Components/common/conditional';
+import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
+import LfcCardSection from 'Components/common/lfcCardSection';
 
-const ProductPageWrapper = styled.div`
+const ScreenWrapper = styled.div`
 	${({ hasBookPageInstructions }) =>
 		hasBookPageInstructions &&
 		`
@@ -43,6 +55,27 @@ const ProductPageWrapper = styled.div`
 			margin: 1.6rem 0 3.2rem;
 		}
 	`}
+
+	.selection {
+		${({ $isArabianGPProduct }) =>
+			$isArabianGPProduct ? 'padding: 0 !important' : ''}
+	}
+`;
+
+const ImageBannerWrapper = styled.div`
+	margin-bottom: 2.8rem;
+	width: 100%;
+
+	img {
+		width: 100%;
+		height: 100%;
+	}
+`;
+
+const SectionWrapper = styled.div`
+	margin-bottom: 4rem;
+	padding: 0 1.6rem;
+	width: 100%;
 `;
 
 class SvgTourScreen extends React.Component {
@@ -191,10 +224,36 @@ class SvgTourScreen extends React.Component {
 		const hasBookPageInstructions = !!bookPageInstructions;
 
 		return (
-			<ProductPageWrapper
+			<ScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
 				className='product-page-wrapper product-booking-wrapper'
+				$isArabianGPProduct={checkIfArabianGrandPrixProduct(id)}
 			>
+				<ImageBannerWrapper>
+					<RenderOneOf
+						positionalConditions={[
+							checkIfBahrainGrandPrixProduct(id),
+							checkIfSaudiGrandPrixProduct(id),
+						]}
+					>
+						<img
+							alt='Bahrain GP Banner'
+							src={getImgixUrl({
+								url: GRAND_PRIX.BAHRAIN_GP.BANNER_IMAGE_URL
+									.MOBILE,
+								width: 900,
+							})}
+						/>
+						<img
+							alt='Saudi GP Banner'
+							src={getImgixUrl({
+								url: GRAND_PRIX.SAUDI_GP.BANNER_IMAGE_URL
+									.MOBILE,
+								width: 900,
+							})}
+						/>
+					</RenderOneOf>
+				</ImageBannerWrapper>
 				{hasBookPageInstructions && (
 					<BookPageBanner markdown={bookPageInstructions} />
 				)}
@@ -218,7 +277,15 @@ class SvgTourScreen extends React.Component {
 					)}
 				</div>
 				{children}
-			</ProductPageWrapper>
+				<Conditional if={checkIfArabianGrandPrixProduct(id)}>
+					<SectionWrapper>
+						<LfcCarouselGallery id={String(id)} />
+					</SectionWrapper>
+					<SectionWrapper>
+						<LfcCardSection id={String(id)} />
+					</SectionWrapper>
+				</Conditional>
+			</ScreenWrapper>
 		);
 	}
 }

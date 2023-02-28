@@ -32,6 +32,7 @@ import Conditional from 'Components/common/conditional';
 import {
 	bookingFlowPush,
 	bookingFlowReplace,
+	checkIfGrandPrixProduct,
 	getVariantId,
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
@@ -39,9 +40,8 @@ import { CashbackBlock } from 'Components/common/cashbackBlock';
 import { getBaseHost, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';
 import TYPE_LABELS from 'Static/typography/labels';
-
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
-import { getFlowType, getIsGpMotors } from 'Utils/productUtils';
+import { getFlowType } from 'Utils/productUtils';
 
 const NewTourTimeSelectionWrapper = styled.div`
 	.cashback-info-section {
@@ -85,6 +85,7 @@ const StyledSvgTourWrapper = styled.div`
 		max-width: 544px;
 		max-height: 544px;
 		flex-grow: 1;
+
 		.svg-map-display-wrapper {
 			height: 100%;
 			width: 100%;
@@ -181,21 +182,15 @@ class SvgTourWrapperElement extends React.Component {
 	};
 
 	onSvgClick = tourId => {
-		const {
-			booking,
-			pricing,
-			id,
-			onTourClick,
-			onVariantChange,
-			isGpMotors,
-		} = this.props;
+		const { booking, pricing, id, onTourClick, onVariantChange } =
+			this.props;
 		const { selectedTime } = booking;
 		this.setState({
 			highlightedTourId: Number(tourId),
 			hoveredItemData: this.getHoveredItemData(tourId),
 		});
 
-		if (isGpMotors) {
+		if (checkIfGrandPrixProduct(id)) {
 			const variantId = getVariantId(pricing, tourId);
 			onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 			onVariantChange({
@@ -207,20 +202,14 @@ class SvgTourWrapperElement extends React.Component {
 	};
 
 	onTourItemClick = (tourId, variantId) => {
-		const {
-			booking,
-			pricing,
-			id,
-			onTourClick,
-			onVariantChange,
-			isGpMotors,
-		} = this.props;
+		const { booking, pricing, id, onTourClick, onVariantChange } =
+			this.props;
 		const { selectedTime } = booking;
 
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 		onVariantChange({ id: Number(id), variantId, defaultSelection: false });
 
-		if (isGpMotors) {
+		if (checkIfGrandPrixProduct(id)) {
 			this.setState({
 				highlightedTourId: Number(tourId),
 				hoveredItemData: this.getHoveredItemData(tourId),
@@ -338,7 +327,6 @@ class SvgTourWrapperElement extends React.Component {
 			cookies,
 			host,
 			domainConfig,
-			isGpMotors,
 		} = this.props;
 		const { highlightedTourId, hoveredItemData } = this.state;
 		const {
@@ -356,6 +344,8 @@ class SvgTourWrapperElement extends React.Component {
 		if (selectedTourId) selectedTour = getTour(pricing, selectedTourId);
 		const bookingFlowType = getFlowType(pricing, id);
 		const isHeadout = getBaseHost() === 'www.headout.com';
+		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
+		const { variantName } = highlightedTour || selectedTour || {};
 
 		return (
 			<NewTourTimeSelectionWrapper className='new-tour-time-selection-wrapper'>
@@ -385,7 +375,7 @@ class SvgTourWrapperElement extends React.Component {
 							selectedVariantId={selectedVariantId}
 							selectedTourId={selectedTourId}
 						/>
-						<Conditional if={isGpMotors && !!booking}>
+						<Conditional if={isGrandPrixProduct && !!booking}>
 							<TourSelectionBar
 								id={id}
 								selectedTourId={selectedTourId}
@@ -427,14 +417,11 @@ class SvgTourWrapperElement extends React.Component {
 							<div className='tour-name'>
 								<Conditional
 									if={
-										isGpMotors &&
+										isGrandPrixProduct &&
 										(highlightedTour || selectedTour)
 									}
 								>
-									<span>
-										{highlightedTour?.variantName ||
-											selectedTour?.variantName}
-									</span>
+									<span>{variantName}</span>
 								</Conditional>
 							</div>
 						</div>
@@ -467,7 +454,6 @@ const mapStateToProps = (state, ownProps) => {
 		seatMap: state?.seatMap?.id ? state?.seatMap?.id : null,
 		host: getHost(state),
 		domainConfig: getDomainConfig(state),
-		isGpMotors: getIsGpMotors(id),
 	};
 };
 

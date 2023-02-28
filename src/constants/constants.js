@@ -1687,10 +1687,47 @@ export const COUPON_TYPE = {
 	BNGN: 'BNGN',
 };
 
-export const GP_MOTORS_TGIDS = [
-	20014, 20157, 20015, 20018, 19708, 20158, 20016, 20017, 12041, 12040, 20159,
-	19873, 20021, 20026, 20160, 20161, 17637, 17292, 20949, 19877, 6735,
-];
+export const GRAND_PRIX = {
+	BAHRAIN_GP: {
+		TGID: '20014',
+		BANNER_IMAGE_URL: {
+			DESKTOP:
+				'https://cdn-s3.headout.com/assets/images/banner/BahrainGP-hires-desktop.jpg',
+			MOBILE: 'https://cdn-s3.headout.com/assets/images/banner/BahrainGP-hires-mobile.jpg',
+		},
+	},
+	SAUDI_GP: {
+		TGID: '20157',
+		BANNER_IMAGE_URL: {
+			DESKTOP:
+				'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-desktop.jpg',
+			MOBILE: 'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-mobile.jpg',
+		},
+	},
+	ALL_TGIDS: [
+		'20014',
+		'20157',
+		'20015',
+		'20018',
+		'19708',
+		'20158',
+		'20016',
+		'20017',
+		'12041',
+		'12040',
+		'20159',
+		'19873',
+		'20021',
+		'20026',
+		'20160',
+		'20161',
+		'17637',
+		'17292',
+		'20949',
+		'19877',
+		'6735',
+	],
+};
 
 export const MEMBERSHIP = {
 	TARGET_CITIES: ['DUBAI', 'ABU_DHABI', 'SHARJAH'],

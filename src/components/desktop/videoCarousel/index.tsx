@@ -12,9 +12,9 @@ import {
 	VideoCarouselPlayWrapper,
 	VideoCarouselWrapper,
 	VideoWrapper,
-} from 'src/components/desktop/videoCarousel/style';
+} from 'Components/desktop/videoCarousel/style';
 
-import { IVideoCarousel } from 'src/components/desktop/videoCarousel/interface';
+import { IVideoCarousel } from 'Components/desktop/videoCarousel/interface';
 
 const Youtube = dynamic(() => import('Components/common/youtubeVideo'));
 

@@ -1,0 +1,232 @@
+import React from 'react';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+import LfcTitleTextCombo from 'Components/common/lfcTitleTextCombo';
+import TYPE_LABELS from 'Static/typography/labels';
+import { checkIfSaudiGrandPrixProduct } from 'Utils/bookingFlowUtils';
+
+const CardGrid = styled.div`
+	display: flex;
+
+	@media (max-width: 768px) {
+		overflow: scroll;
+		padding-bottom: 2rem;
+	}
+`;
+
+const CardSectionWrapper = styled.div`
+	display: flex;
+	width: 100%;
+
+	.card-content {
+		display: grid;
+		position: relative;
+		align-content: start;
+		background: rgb(255, 255, 255);
+		box-shadow: rgb(0 0 0 / 7%) 0px 12px 20px;
+		border: 1px solid rgb(240, 240, 240);
+		border-radius: 8px;
+		overflow: hidden;
+		grid-template-columns: 100%;
+		text-decoration: none;
+		height: 100%;
+		width: 100%;
+		margin-right: 2.4rem;
+	}
+
+	.card-content-section {
+		padding: 1.6rem 1.6rem 2.4rem;
+	}
+
+	h3 {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+
+		&.section-heading {
+			margin-bottom: 1.6rem;
+		}
+
+		&.section-spacing {
+			margin-top: 2rem;
+		}
+	}
+
+	h4 {
+		font-style: italic;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+		margin-bottom: 1.2rem;
+
+		&.subsection-heading {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+			margin-top: 1.2rem;
+		}
+
+		&.info {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+			margin-top: 1.2rem;
+		}
+	}
+
+	li {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		list-style-type: disc;
+		margin-left: 1.6rem;
+		margin-top: 0.8rem;
+	}
+
+	@media (max-width: 768px) {
+		width: max-content;
+		flex-shrink: 0;
+	}
+`;
+
+type CardSectionProps = {
+	id: string;
+};
+
+const LfcCardSection: React.FC<CardSectionProps> = ({ id }) => {
+	const isSaudiGP = checkIfSaudiGrandPrixProduct(id);
+	const title = isSaudiGP
+		? 'Saudi Arabia GP 2023 Schedule'
+		: 'Bahrain GP 2023 Schedule';
+
+	const EntrySection = (
+		<LfcTitleTextCombo>
+			<h2>{title}</h2>
+			<p>All timings mentioned are according to track time.</p>
+		</LfcTitleTextCombo>
+	);
+
+	const getSaudiGPContent = () => (
+		<>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 1 - Friday</h3>
+					<h4>
+						<em>17th March</em>
+					</h4>
+					<h3 className='section-heading'>FP1 &amp; FP2&nbsp;</h3>
+					<h4 className='subsection-heading'>Free Practice 1 </h4>
+					<ul>
+						<li>16:30-17:30</li>
+					</ul>
+					<h4 className='subsection-heading'>Free Practice 2 </h4>
+					<ul>
+						<li>20:00-21:00</li>
+					</ul>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 2 - Saturday</h3>
+					<h4>
+						<em>18th March</em>
+					</h4>
+					<h3 className='section-heading'>FP3 &amp; Qualifying </h3>
+					<h4 className='subsection-heading'>Free Practice 3 </h4>
+					<ul>
+						<li>16:30-17:30</li>
+					</ul>
+					<h4 className='subsection-heading'>Qualifying </h4>
+					<ul>
+						<li>20:00-21:00</li>
+					</ul>
+					<p></p>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 3 - Sunday</h3>
+					<h4>
+						<em>19th March</em>
+					</h4>
+					<h3>Drivers' Parade</h3>
+					<ul>
+						<li>Don't miss the Drivers' parade before the race</li>
+					</ul>
+					<h3 className='section-spacing'>Race Day</h3>
+					<ul>
+						<li>20:00-22:00</li>
+					</ul>
+				</div>
+			</div>
+		</>
+	);
+
+	const getBahrainGPContent = () => (
+		<>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 1 - Friday</h3>
+					<h4>
+						<em>3rd March </em>
+					</h4>
+					<h3 className='section-heading'>FP1 &amp; FP2&nbsp;</h3>
+					<h4 className='subsection-heading'>Free Practice 1 </h4>
+					<ul>
+						<li>14:30-15:30</li>
+					</ul>
+					<h4 className='subsection-heading'>Free Practice 2 </h4>
+					<ul>
+						<li>18:00-19:00</li>
+					</ul>
+					<h4 className='info'>
+						<em>
+							<strong>Concerts</strong>: DJ Snake will be
+							performing on Friday night, 3 March.
+						</em>
+					</h4>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 2 - Saturday</h3>
+					<h4>
+						<em>4th March </em>
+					</h4>
+					<h3 className='section-heading'>FP3 &amp; Qualifying </h3>
+					<h4 className='subsection-heading'>Free Practice 3 </h4>
+					<ul>
+						<li>14:30-15:30</li>
+					</ul>
+					<h4 className='subsection-heading'>Qualifying </h4>
+					<ul>
+						<li>
+							18:00-19:00
+							<br />
+						</li>
+					</ul>
+					<p></p>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>Day 3 - Sunday</h3>
+					<h4>
+						<em>5th March </em>
+					</h4>
+					<h3>Drivers' Parade</h3>
+					<ul>
+						<li>16:00-16:30</li>
+					</ul>
+					<h3 className='section-spacing'>Race Day</h3>
+					<ul>
+						<li>18:00-20:00</li>
+					</ul>
+				</div>
+			</div>
+		</>
+	);
+
+	return (
+		<>
+			{EntrySection}
+			<CardGrid>
+				<CardSectionWrapper>
+					{isSaudiGP ? getSaudiGPContent() : getBahrainGPContent()}
+				</CardSectionWrapper>
+			</CardGrid>
+		</>
+	);
+};
+
+export default LfcCardSection;

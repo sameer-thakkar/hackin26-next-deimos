@@ -5,7 +5,6 @@ import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-
 import {
 	getBooking,
 	getDomainConfig,
@@ -18,7 +17,7 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
-import { getBookPageInstructions, getIsGpMotors } from 'Utils/productUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
@@ -29,18 +28,29 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	checkIfArabianGrandPrixProduct,
+	checkIfBahrainGrandPrixProduct,
+	checkIfGrandPrixProduct,
+	checkIfSaudiGrandPrixProduct,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { trackPageLoaded } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
+import { GRAND_PRIX, PAGE_TYPE } from 'Constants/constants';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
+import { getImgixUrl } from 'Utils/imageUtils';
+import LfcCardSection from 'Components/common/lfcCardSection';
+import Conditional from 'Components/common/conditional';
 
-const SvgTourScrennWrapper = styled.div`
-	.instructions-banner {
-		.markdown-container {
-			margin-left: 3rem;
-		}
+const SvgTourScreenWrapper = styled.div`
+	.tour-wrap {
+		max-width: 120rem;
+		margin: 0 auto;
+		padding-top: 2rem;
 	}
 `;
 
@@ -53,7 +63,7 @@ const DateTimeWrapper = styled.div`
 		align-content: flex-start;
 		max-width: 120em;
 		margin: 0 auto;
-		padding: 1em 1em 0 3em;
+		padding: 1em 1em 0 0;
 
 		.date-wrap,
 		.time-wrap {
@@ -94,6 +104,22 @@ const DateTimeWrapper = styled.div`
 	}
 `;
 
+const BannerWrapper = styled.div`
+	margin: 2rem auto 3.2rem;
+	max-width: 120rem;
+
+	img {
+		width: 100%;
+		max-width: 120rem;
+		height: 100%;
+	}
+`;
+
+const GalleryWrapper = styled.div`
+	margin: 8rem auto 0;
+	max-width: 120rem;
+`;
+
 class SvgTourScreen extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
@@ -131,6 +157,7 @@ class SvgTourScreen extends React.Component {
 		});
 		if (pricing && product) {
 			if (!pricing || !product) return; // pageLoader condition.
+
 			this.setState({ pageLoadTracked: true });
 			if (!this.state.pageLoadTracked) {
 				trackPageLoaded({
@@ -149,19 +176,43 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, isPriceFetchInProgress, product, isGpMotors } = this.props;
+		const { id, isPriceFetchInProgress, product } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
 
 		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
-			<SvgTourScrennWrapper
-				className={`desktop-booking-flow-entry-wrapper pad-top`}
-			>
+			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>
 				<BookingFlowHeader />
 				<div className='desktop-svg-select-screen-page-container'>
 					<div className='desktop-svg-select-screen-page-wrapper'>
+						<BannerWrapper>
+							<RenderOneOf
+								positionalConditions={[
+									checkIfBahrainGrandPrixProduct(id),
+									checkIfSaudiGrandPrixProduct(id),
+								]}
+							>
+								<img
+									alt='Bahrain GP Banner'
+									src={getImgixUrl({
+										url: GRAND_PRIX.BAHRAIN_GP
+											.BANNER_IMAGE_URL.DESKTOP,
+										width: 1600,
+									})}
+								/>
+								<img
+									alt='Saudi GP Banner'
+									src={getImgixUrl({
+										url: GRAND_PRIX.SAUDI_GP
+											.BANNER_IMAGE_URL.DESKTOP,
+										width: 1600,
+									})}
+								/>
+							</RenderOneOf>
+						</BannerWrapper>
 						{hasBookPageInstructions && (
 							<BookPageBanner markdown={bookPageInstructions} />
 						)}
@@ -170,30 +221,30 @@ class SvgTourScreen extends React.Component {
 							className='date-time-wrapper'
 						>
 							<div className='date-time-content'>
-								<div className='wrap-with-title date-wrap'>
+								<div className='date-wrap'>
 									<TitleSelectScreen
 										text={strings.SCREEN_TITLE.DATE}
 									/>
 									<DateSelector />
 								</div>
-								<div className='wrap-with-title time-wrap'>
+								<div className='time-wrap'>
 									<TitleSelectScreen
 										text={
-											isGpMotors
+											isGrandPrixProduct
 												? strings.SCREEN_TITLE
 														.START_TIME
 												: strings.SCREEN_TITLE.SHOWTIME
 										}
 									/>
 									<TimeSelectorWrapper
-										disableCursor={isGpMotors}
+										disableCursor={isGrandPrixProduct}
 										id={id}
 									/>
 								</div>
 							</div>
 						</DateTimeWrapper>
 						<div className='preference-wrapper'>
-							<div className='wrap-with-title tour-wrap'>
+							<div className='tour-wrap'>
 								<TitleSelectScreen
 									text={strings.SCREEN_TITLE.PREFERENCE}
 								/>
@@ -201,10 +252,17 @@ class SvgTourScreen extends React.Component {
 							</div>
 						</div>
 					</div>
-
+					<Conditional if={checkIfArabianGrandPrixProduct(id)}>
+						<GalleryWrapper>
+							<LfcCarouselGallery id={String(id)} />
+						</GalleryWrapper>
+						<GalleryWrapper>
+							<LfcCardSection id={String(id)} />
+						</GalleryWrapper>
+					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
-			</SvgTourScrennWrapper>
+			</SvgTourScreenWrapper>
 		);
 	}
 }
@@ -220,7 +278,6 @@ const mapStateToProps = (state, ownProps) => {
 		isPriceFetchInProgress: getPriceFetchingStatus(state, id),
 		host: getHost(state),
 		domainConfig: getDomainConfig(state),
-		isGpMotors: getIsGpMotors(id),
 	};
 };
 

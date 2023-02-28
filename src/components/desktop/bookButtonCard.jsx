@@ -279,9 +279,7 @@ class BookButtonCardElements extends React.Component {
 						openDateCalendar={this.onClickGetTickets}
 						scrollToVariantSection={scrollToVariantSection}
 					/>
-					<Conditional>
-						<BestPriceGuaranteed />
-					</Conditional>
+					<BestPriceGuaranteed />
 				</BookerBottomWrapper>
 			</BookNowCard>
 		);

@@ -5,7 +5,6 @@ import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
-	GP_MOTORS_TGIDS,
 	MAX_DESCRIPTORS_DISPLAYED,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
@@ -1296,5 +1295,3 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 			return getMomentLocaleAndHumanReadableDate(nextAvailableDate, lang);
 	}
 };
-
-export const getIsGpMotors = tgid => GP_MOTORS_TGIDS.includes(Number(tgid));

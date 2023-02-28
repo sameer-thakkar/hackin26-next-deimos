@@ -25,6 +25,7 @@ import {
 	CURRENCY_CODES,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
+	GRAND_PRIX,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
 	INVENTORY_STRUCTURE,
@@ -1470,3 +1471,15 @@ export const getCheckoutMetadataRequestObject = ({ booking, pricing }) => {
 
 	return { id, requestArray };
 };
+
+export const checkIfGrandPrixProduct = id =>
+	GRAND_PRIX.ALL_TGIDS.includes(String(id));
+
+export const checkIfBahrainGrandPrixProduct = id =>
+	String(id) === GRAND_PRIX.BAHRAIN_GP.TGID;
+
+export const checkIfSaudiGrandPrixProduct = id =>
+	String(id) === GRAND_PRIX.SAUDI_GP.TGID;
+
+export const checkIfArabianGrandPrixProduct = id =>
+	checkIfBahrainGrandPrixProduct(id) || checkIfSaudiGrandPrixProduct(id);
