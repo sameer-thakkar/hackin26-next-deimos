@@ -10,7 +10,7 @@ const CardGrid = styled.div`
 
 	@media (max-width: 768px) {
 		overflow: scroll;
-		padding-bottom: 2rem;
+		padding-bottom: 4rem;
 	}
 `;
 

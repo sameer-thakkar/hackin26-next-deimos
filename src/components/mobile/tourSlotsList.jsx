@@ -111,6 +111,7 @@ const StyledNextBtnBottomBar = styled.div`
 	padding: 1.4rem 2.4rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	z-index: 4;
 `;
 
 const StyledNextBtn = styled.button`

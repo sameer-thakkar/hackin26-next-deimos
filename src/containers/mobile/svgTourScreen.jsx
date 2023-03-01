@@ -80,8 +80,14 @@ const ImageBannerWrapper = styled.div`
 	}
 `;
 
-const SectionWrapper = styled.div`
+const GalleryWrapper = styled.div`
 	margin-bottom: 4rem;
+	padding: 0 1.6rem;
+	width: 100%;
+`;
+
+const SectionWrapper = styled.div`
+	margin-bottom: 8rem;
 	padding: 0 1.6rem;
 	width: 100%;
 `;
@@ -286,9 +292,9 @@ class SvgTourScreen extends React.Component {
 				</div>
 				{children}
 				<Conditional if={checkIfArabianGrandPrixProduct(id)}>
-					<SectionWrapper>
+					<GalleryWrapper>
 						<LfcCarouselGallery id={String(id)} />
-					</SectionWrapper>
+					</GalleryWrapper>
 					<SectionWrapper>
 						<LfcCardSection id={String(id)} />
 					</SectionWrapper>
