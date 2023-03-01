@@ -67,7 +67,11 @@ const ThingsToDoSection = ({
 		[];
 	if (isOnExperiencePage) {
 		starredCategoriesInfo.forEach(({ id, rank }) => {
-			const { entityDetails } = categoriesAndSubCategoriesMap.get(id);
+			const entityData = categoriesAndSubCategoriesMap.get(id);
+			// If category/subcategory doesn't have any active product
+			if (!entityData) return;
+
+			const { entityDetails } = entityData;
 			starredCategoriesAndSubCategoriesList.push({
 				entityDetails,
 				rank,
