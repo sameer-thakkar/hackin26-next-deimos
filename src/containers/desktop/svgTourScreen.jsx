@@ -194,6 +194,7 @@ class SvgTourScreen extends React.Component {
 									checkIfBahrainGrandPrixProduct(id),
 									checkIfSaudiGrandPrixProduct(id),
 								]}
+								noDefault
 							>
 								<img
 									alt='Bahrain GP Banner'
