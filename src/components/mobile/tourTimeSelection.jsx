@@ -15,6 +15,7 @@ import {
 import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
+	checkIfArabianGrandPrixProduct,
 	getBookingFlowUrl,
 	isSingleTimeProduct,
 } from 'Utils/bookingFlowUtils';
@@ -24,9 +25,11 @@ import { CalendarIcon } from 'Assets/svg/bookingPage';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import Conditional from 'Components/common/conditional';
 
 const SelectionSummary = styled.div`
-	display: grid;
+	display: ${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct ? 'none' : 'grid'};
 	grid-template-columns: 1fr auto;
 	justify-content: space-between;
 	padding: 1.6rem 2.4rem;
@@ -164,6 +167,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 			return list;
 		}, []);
 		const showScheduleInfo = uniqueScheduleInfos.length === 1;
+		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 		const tourSlotsListProps = {
 			pricing,
@@ -205,7 +209,9 @@ class TourTimeSelection extends TourTimeSelectionBase {
 				}`}
 			>
 				<div className='seat-time-selector-wrapper'>
-					<SelectionSummary>
+					<SelectionSummary
+						$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
+					>
 						<IconTextWrapper $threeColumn>
 							<CalendarIcon />
 							<LSpan>{getSelectedDateTime()}</LSpan>
@@ -231,6 +237,9 @@ class TourTimeSelection extends TourTimeSelectionBase {
 							seatmapData={seatmapData}
 							onSvgClick={this.onSvgClick}
 							onSvgHover={this.onSvgHover}
+							isArabianGrandPrixProduct={
+								isArabianGrandPrixProduct
+							}
 						/>
 					) : null}
 				</div>

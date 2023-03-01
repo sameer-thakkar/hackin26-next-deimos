@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { getFontDetailsByLabel, Image } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
@@ -32,6 +32,7 @@ import Conditional from 'Components/common/conditional';
 import {
 	bookingFlowPush,
 	bookingFlowReplace,
+	checkIfArabianGrandPrixProduct,
 	checkIfGrandPrixProduct,
 	getVariantId,
 } from 'Utils/bookingFlowUtils';
@@ -150,6 +151,17 @@ const StyledSvgTourWrapper = styled.div`
 			opacity: 0;
 		}
 	}
+
+	${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct &&
+		css`
+			justify-content: flex-start;
+
+			.seat-map-wrapper {
+				margin-top: 0;
+				max-width: 100%;
+			}
+		`};
 `;
 
 class SvgTourWrapperElement extends React.Component {
@@ -296,7 +308,7 @@ class SvgTourWrapperElement extends React.Component {
 		const { inventoryMapByDateTime } = pricing;
 		const inventoryListForParticularDateTime =
 			inventoryMapByDateTime?.[selectedDate]?.[selectedTime];
-		const index = inventoryListForParticularDateTime.findIndex(
+		const index = inventoryListForParticularDateTime?.findIndex(
 			item => item?.tourId === Number(tourId),
 		);
 		return index > -1 ? inventoryListForParticularDateTime?.[index] : null;
@@ -357,7 +369,12 @@ class SvgTourWrapperElement extends React.Component {
 						user={user}
 					/>
 				</div>
-				<StyledSvgTourWrapper $isMB={!isHeadout}>
+				<StyledSvgTourWrapper
+					$isMB={!isHeadout}
+					$isArabianGrandPrixProduct={checkIfArabianGrandPrixProduct(
+						id,
+					)}
+				>
 					<div>
 						<SvgTourSlotList
 							tourGroupId={id}

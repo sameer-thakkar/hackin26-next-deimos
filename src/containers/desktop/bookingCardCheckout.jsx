@@ -49,6 +49,7 @@ import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
+	checkIfGrandPrixProduct,
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
@@ -632,22 +633,24 @@ class BookingCardCheckout extends React.Component {
 							{capitalizeOnlyFirstLetter(slotDesc)}
 						</SlotDescription>
 					</StyledContainerItem>
-					<StyledContainerItem>
-						<Link
-							prefetch={false}
-							as={dateEditURL}
-							href={dateEditRoute}
-						>
-							<EditLink
-								className='edit-text block'
-								onClick={() =>
-									this.sendAnalyticsEvent('Datetime')
-								}
+					<Conditional if={!checkIfGrandPrixProduct(id)}>
+						<StyledContainerItem>
+							<Link
+								prefetch={false}
+								as={dateEditURL}
+								href={dateEditRoute}
 							>
-								{strings.CMN_EDIT}
-							</EditLink>
-						</Link>
-					</StyledContainerItem>
+								<EditLink
+									className='edit-text block'
+									onClick={() =>
+										this.sendAnalyticsEvent('Datetime')
+									}
+								>
+									{strings.CMN_EDIT}
+								</EditLink>
+							</Link>
+						</StyledContainerItem>
+					</Conditional>
 				</StyledContainer>
 			</Conditional>
 		);

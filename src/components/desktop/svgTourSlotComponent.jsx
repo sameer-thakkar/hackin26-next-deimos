@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from '../common/localizedTags/localizedSpan';
 import Button from '../common/button';
@@ -11,7 +11,10 @@ import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	checkIfArabianGrandPrixProduct,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EN } from 'Static/labels/english';
 import { AVAILABILITY_TYPE } from 'Constants/constants';
@@ -51,7 +54,6 @@ const SvgTourItemContent = styled.div`
 	justify-content: space-between;
 	height: 10.4em;
 	min-width: 61.2rem;
-	padding: 0 2em;
 	background: ${colors.WHITE};
 	padding: 2.4rem 1.6rem 1.6rem;
 
@@ -174,6 +176,12 @@ const SvgTourItemContent = styled.div`
 	.tour-card-price-details {
 		justify-content: end;
 	}
+
+	${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct &&
+		css`
+			min-width: 52rem;
+		`};
 `;
 
 export default class SvgTourSlotComponent extends React.Component {
@@ -284,6 +292,7 @@ export default class SvgTourSlotComponent extends React.Component {
 			inventory,
 			isHighlighted,
 			tourId,
+			tourGroupId,
 			onTourHover,
 			isSelected = false,
 		} = this.props;
@@ -310,7 +319,12 @@ export default class SvgTourSlotComponent extends React.Component {
 				onClick={isAvailable ? this.onClick : null}
 				onMouseEnter={() => onTourHover(tourId)}
 			>
-				<SvgTourItemContent className='svg-tours-item-content'>
+				<SvgTourItemContent
+					className='svg-tours-item-content'
+					$isArabianGrandPrixProduct={checkIfArabianGrandPrixProduct(
+						tourGroupId,
+					)}
+				>
 					<div className='name-and-seats-left-wrapper'>
 						<div className='name'>
 							<span>{name}</span>

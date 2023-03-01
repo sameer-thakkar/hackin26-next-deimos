@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import groupBy from 'lodash.groupby';
 import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
@@ -40,6 +40,13 @@ const SeatingChartWrapper = styled.div`
 				font-family: ${fonts.HALYARD.TEXT};
 				fill: #444;
 			}
+
+			${({ $isArabianGrandPrixProduct }) =>
+				$isArabianGrandPrixProduct &&
+				css`
+					max-height: 100%;
+					padding: 1rem;
+				`};
 		}
 	}
 
@@ -288,6 +295,9 @@ export default class SeatingChart extends React.Component {
 				ref={node => {
 					this.seatingChartWrapper = node;
 				}}
+				$isArabianGrandPrixProduct={
+					this.props.isArabianGrandPrixProduct
+				}
 			>
 				<div
 					className={`seating-chart-svg ${

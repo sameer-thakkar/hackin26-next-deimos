@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourSlotsComponent from './tourSlotsComponent';
 import TourSlotsListBase from '../common/tourSlotsList';
@@ -25,7 +25,12 @@ const TourSlotsListWrapper = styled.div`
 	.tour-slots-wrapper {
 		border: 1px solid ${colors.GREY_DS.G6};
 		border-radius: 0.6rem;
-		margin-bottom: 1.1rem;
+		margin-bottom: 1.2rem;
+		${({ $isArabianGrandPrixProduct }) =>
+			$isArabianGrandPrixProduct &&
+			css`
+				margin: 0 2rem 1.2rem;
+			`};
 
 		&.highlighted {
 			background-color: ${colors.PURPS_LEVEL_10};
@@ -307,6 +312,7 @@ class TourSlotsList extends TourSlotsListBase {
 				className={`tour-slots-list-wrapper ${
 					this.props.seatSelection ? 'selection' : ''
 				}`}
+				$isArabianGrandPrixProduct={checkIfGrandPrixProduct(id)}
 			>
 				{this.getTourSlotsComponents()}
 				<Conditional

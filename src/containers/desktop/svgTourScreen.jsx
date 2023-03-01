@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import {
 	getBooking,
@@ -51,12 +51,24 @@ const SvgTourScreenWrapper = styled.div`
 		max-width: 120rem;
 		margin: 0 auto;
 		padding-top: 2rem;
+
+		.select-screen-title {
+			span {
+				${({ $isArabianGrandPrixProduct }) =>
+					$isArabianGrandPrixProduct &&
+					css`
+						${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+					`};
+			}
+		}
 	}
 `;
 
 const DateTimeWrapper = styled.div`
 	margin: ${({ hasBookPageInstructions }) =>
 		hasBookPageInstructions ? '3rem 0 3.6rem' : '5rem 0 3.6rem'};
+	display: ${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct ? 'none' : 'block'};
 
 	.date-time-content {
 		display: flex;
@@ -105,7 +117,7 @@ const DateTimeWrapper = styled.div`
 `;
 
 const BannerWrapper = styled.div`
-	margin: 2rem auto 3.2rem;
+	margin: 2rem auto 0;
 	max-width: 120rem;
 
 	img {
@@ -115,7 +127,7 @@ const BannerWrapper = styled.div`
 	}
 `;
 
-const GalleryWrapper = styled.div`
+const SectionWrapper = styled.div`
 	margin: 8rem auto 0;
 	max-width: 120rem;
 `;
@@ -180,11 +192,15 @@ class SvgTourScreen extends React.Component {
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
+		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
-			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>
+			<SvgTourScreenWrapper
+				className='desktop-booking-flow-entry-wrapper pad-top'
+				$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
+			>
 				<BookingFlowHeader />
 				<div className='desktop-svg-select-screen-page-container'>
 					<div className='desktop-svg-select-screen-page-wrapper'>
@@ -214,12 +230,18 @@ class SvgTourScreen extends React.Component {
 								/>
 							</RenderOneOf>
 						</BannerWrapper>
-						{hasBookPageInstructions && (
-							<BookPageBanner markdown={bookPageInstructions} />
-						)}
+						<Conditional if={hasBookPageInstructions}>
+							<BookPageBanner
+								id={id}
+								markdown={bookPageInstructions}
+							/>
+						</Conditional>
 						<DateTimeWrapper
 							hasBookPageInstructions={hasBookPageInstructions}
 							className='date-time-wrapper'
+							$isArabianGrandPrixProduct={
+								isArabianGrandPrixProduct
+							}
 						>
 							<div className='date-time-content'>
 								<div className='date-wrap'>
@@ -247,19 +269,23 @@ class SvgTourScreen extends React.Component {
 						<div className='preference-wrapper'>
 							<div className='tour-wrap'>
 								<TitleSelectScreen
-									text={strings.SCREEN_TITLE.PREFERENCE}
+									text={
+										isArabianGrandPrixProduct
+											? 'Select Grandstand'
+											: strings.SCREEN_TITLE.PREFERENCE
+									}
 								/>
-								<SvgTourWrapper />
+								<SvgTourWrapper id={id} />
 							</div>
 						</div>
 					</div>
-					<Conditional if={checkIfArabianGrandPrixProduct(id)}>
-						<GalleryWrapper>
+					<Conditional if={isArabianGrandPrixProduct}>
+						<SectionWrapper>
 							<LfcCarouselGallery id={String(id)} />
-						</GalleryWrapper>
-						<GalleryWrapper>
+						</SectionWrapper>
+						<SectionWrapper>
 							<LfcCardSection id={String(id)} />
-						</GalleryWrapper>
+						</SectionWrapper>
 					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>

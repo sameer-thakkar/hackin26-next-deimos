@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import ReactMarkdown from 'react-markdown';
 import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -7,11 +7,13 @@ import { Info } from 'Assets/commonSvgs';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
+import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
 
 const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
 	clampText: boolean;
 	isSingleItem: boolean;
+	$isArabianGrandPrixProduct: boolean;
 }>`
 	width: 100%;
 	max-width: 120rem;
@@ -50,7 +52,7 @@ const StyledBanner = styled.div<{
 		}
 	}
 
-	@media (max-width: 700px) {
+	@media (max-width: 768px) {
 		max-width: auto;
 		margin-top: 0;
 
@@ -91,9 +93,29 @@ const StyledBanner = styled.div<{
 			}
 		}
 	}
+
+	${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct &&
+		css`
+			margin-top: 1.2rem;
+
+			.markdown-container {
+				width: 100%;
+			}
+
+			@media (max-width: 768px) {
+				margin-top: 0 !important;
+				margin-bottom: 1.2rem !important;
+
+				.markdown-container {
+					padding: 1.6rem 2.6rem;
+				}
+			}
+		`};
 `;
 
 const BookPageBanner = ({
+	id,
 	markdown,
 	showHeading = true,
 	showPromoBanner = false,
@@ -102,6 +124,7 @@ const BookPageBanner = ({
 	const Markdown: any = ReactMarkdown;
 	const [clampText, setClampText] = React.useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = React.useState(false);
+	const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 	const unClampText = () => setClampText(false);
 
@@ -122,9 +145,10 @@ const BookPageBanner = ({
 			clampText={clampText}
 			className='instructions-banner'
 			isSingleItem={isSingleItem}
+			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 		>
 			<div className='markdown-container'>
-				{showHeading && (
+				{showHeading && !isArabianGrandPrixProduct && (
 					<LSpan className='banner-heading'>
 						<Info /> {strings.IMPORTANT_INFORMATION}
 					</LSpan>

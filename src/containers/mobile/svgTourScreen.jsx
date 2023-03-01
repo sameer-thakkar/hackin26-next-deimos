@@ -34,30 +34,31 @@ import LfcCardSection from 'Components/common/lfcCardSection';
 const ScreenWrapper = styled.div`
 	${({ hasBookPageInstructions }) =>
 		hasBookPageInstructions &&
-		`
-		overflow-x: unset;
+		css`
+			overflow-x: unset;
 
-		.tour-time-selection-wrapper {
-			postion: relative;
+			.tour-time-selection-wrapper {
+				position: relative;
 
-			.seat-time-selector-wrapper {
-				position: sticky;
-				top: 5.6rem;
+				.seat-time-selector-wrapper {
+					position: sticky;
+					top: 5.6rem;
+					height: fit-content;
+				}
+
+				.times-wrapper {
+					padding-top: 0;
+					margin-top: 3rem;
+				}
 			}
 
-			.times-wrapper {
-				padding-top: 0;
-				margin-top: 3rem;
+			.instructions-banner {
+				margin: 1.6rem 0 3.2rem;
 			}
-		}
+		`}
 
-		.instructions-banner {
-			margin: 1.6rem 0 3.2rem;
-		}
-	`}
-
-	${({ $isArabianGPProduct }) =>
-		$isArabianGPProduct &&
+	${({ $isArabianGrandPrixProduct }) =>
+		$isArabianGrandPrixProduct &&
 		css`
 			.selection {
 				padding: 0 !important;
@@ -67,11 +68,14 @@ const ScreenWrapper = styled.div`
 				min-height: auto !important;
 				margin-bottom: 2.4rem;
 			}
+
+			.seat-time-selector-wrapper {
+				height: fit-content;
+			}
 		`};
 `;
 
 const ImageBannerWrapper = styled.div`
-	margin-bottom: 2.8rem;
 	width: 100%;
 
 	img {
@@ -236,12 +240,13 @@ class SvgTourScreen extends React.Component {
 		const { seatingChartUpload } = pricing;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 		return (
 			<ScreenWrapper
 				hasBookPageInstructions={hasBookPageInstructions}
 				className='product-page-wrapper product-booking-wrapper'
-				$isArabianGPProduct={checkIfArabianGrandPrixProduct(id)}
+				$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			>
 				<ImageBannerWrapper>
 					<RenderOneOf
@@ -270,7 +275,7 @@ class SvgTourScreen extends React.Component {
 					</RenderOneOf>
 				</ImageBannerWrapper>
 				{hasBookPageInstructions && (
-					<BookPageBanner markdown={bookPageInstructions} />
+					<BookPageBanner id={id} markdown={bookPageInstructions} />
 				)}
 				<div className='after-date-wrapper'>
 					{this.hasSingleTour() ? (
@@ -292,7 +297,7 @@ class SvgTourScreen extends React.Component {
 					)}
 				</div>
 				{children}
-				<Conditional if={checkIfArabianGrandPrixProduct(id)}>
+				<Conditional if={isArabianGrandPrixProduct}>
 					<GalleryWrapper>
 						<LfcCarouselGallery id={String(id)} />
 					</GalleryWrapper>

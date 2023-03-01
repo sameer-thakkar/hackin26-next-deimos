@@ -35,6 +35,7 @@ import {
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import {
+	checkIfArabianGrandPrixProduct,
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
@@ -1077,14 +1078,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			<IconTextWrapper threeColumn>
 				<CalendarIconMin />
 				<LSpan className='block'>{this.getDateTime()}</LSpan>
-				<Link href={dateEditRoute} as={dateEditURL} passHref>
-					<EditLink
-						onClick={() => this.sendAnalyticsEvent('Datetime')}
-						className='block'
-					>
-						{strings.CMN_EDIT}
-					</EditLink>
-				</Link>
+				<Conditional if={!checkIfArabianGrandPrixProduct(id)}>
+					<Link href={dateEditRoute} as={dateEditURL} passHref>
+						<EditLink
+							onClick={() => this.sendAnalyticsEvent('Datetime')}
+							className='block'
+						>
+							{strings.CMN_EDIT}
+						</EditLink>
+					</Link>
+				</Conditional>
 			</IconTextWrapper>
 		);
 	};

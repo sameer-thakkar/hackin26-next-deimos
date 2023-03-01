@@ -39,6 +39,7 @@ export default class TourSlotsComponent extends React.Component {
 			);
 		}
 		const isFixedStart = this.isFixedStart();
+
 		return (
 			<div className='time-slot-wrapper unavailable'>
 				{showTour ? <div className='dummy-tour-wrapper' /> : null}
@@ -58,12 +59,15 @@ export default class TourSlotsComponent extends React.Component {
 		const { time } = timeSlot;
 		const isSoldOut = isSoldOutfromTimeSlotUtils(timeSlot);
 		const isFixedStart = this.isFixedStart();
+
 		if (filteredTime && filteredTime !== time) {
 			return null;
 		}
+
 		const wrapperClassName = `time-slot-wrapper ${
 			isSoldOut ? 'sold-out' : ''
 		}`;
+
 		return (
 			<div
 				className={wrapperClassName}
@@ -104,6 +108,7 @@ export default class TourSlotsComponent extends React.Component {
 
 	isFixedStart() {
 		const { inventoryType } = this.props.tour;
+
 		return (
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
@@ -112,10 +117,12 @@ export default class TourSlotsComponent extends React.Component {
 
 	isAvailableAtFilteredTime = () => {
 		const { filteredTime, timeSlots } = this.props;
+
 		if (filteredTime) {
 			return timeSlots.filter(timeSlot => timeSlot?.time === filteredTime)
 				.length;
 		}
+
 		return timeSlots.length;
 	};
 
@@ -131,6 +138,7 @@ export default class TourSlotsComponent extends React.Component {
 		} = this.props;
 		const { name, tourInfo } = tour;
 		const isAvailable = this.isAvailableAtFilteredTime();
+
 		return (
 			<div
 				ref={node => (this.wrapper = node)}
