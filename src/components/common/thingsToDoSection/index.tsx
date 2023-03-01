@@ -5,7 +5,6 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HorizontalTabs from 'Components/common/horizontalTabs';
 
 import { thingsToDoProps } from 'Utils/collectionsUtils';
-import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -27,7 +26,9 @@ const ThingsToDoSection = ({
 	isMobile,
 }: IThingsToDoSectionProps) => {
 	let entitiesInfo = [...categoriesAndSubCategoriesInfo];
-	let showStarredCategories = isOnExperiencePage;
+	const showStarredCategories = Boolean(
+		isOnExperiencePage && starredCategoriesInfo.length,
+	);
 
 	if (categoryId) {
 		entitiesInfo = entitiesInfo.filter(entity =>
@@ -47,10 +48,11 @@ const ThingsToDoSection = ({
 		if (isCategory) {
 			categoriesAndSubCategoriesMap.set(id, {
 				entityDetails: category,
-				subCategories: !isOnExperiencePage && [],
+				subCategories:
+					(!isOnExperiencePage || !showStarredCategories) && [],
 			});
 		} else {
-			if (isOnExperiencePage)
+			if (showStarredCategories)
 				categoriesAndSubCategoriesMap.set(id, {
 					entityDetails: category,
 				});
@@ -71,9 +73,6 @@ const ThingsToDoSection = ({
 				rank,
 			});
 		});
-
-		showStarredCategories =
-			starredCategoriesAndSubCategoriesList.length > 0;
 	}
 
 	return (

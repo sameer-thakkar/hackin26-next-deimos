@@ -47,6 +47,10 @@ export const ThingsToDoSectionWrapper = styled.div<{
 			.core-section-header {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			}
+
+			.horizontalTabSection {
+				margin-left: -2.4rem;
+			}
 		`}
 
 		details {
