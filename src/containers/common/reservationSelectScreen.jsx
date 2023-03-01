@@ -258,7 +258,7 @@ const Button = styled.button`
 		disabled
 			? colors.GREY_DS.G5
 			: isSecondary
-			? colors.PURPS_LEVEL_10
+			? colors.PURPS_LEVEL[10]
 			: colors.PURPS};
 	color: ${({ isSecondary, disabled }) =>
 		disabled ? colors.WHITE : isSecondary ? colors.PURPS : colors.WHITE};

@@ -90,7 +90,7 @@ const MoreDetailsSection = styled.div`
 	margin: 0.8rem 1.2rem 1.2rem;
 	padding: 1.1rem 0 1.3rem;
 	border-radius: 0.8rem;
-	background: ${colors.PURPS_LEVEL_10};
+	background: ${colors.PURPS_LEVEL[10]};
 	justify-content: center;
 	align-items: center;
 	cursor: pointer;

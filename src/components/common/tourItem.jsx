@@ -57,11 +57,11 @@ const PriceWrapper = styled.div`
 const Button = styled.button`
 	padding: 1rem 1rem;
 	border: 0.1rem solid
-		${props => (props.selected ? colors.PURPS_LEVEL_10 : colors.PURPS)};
+		${props => (props.selected ? colors.PURPS_LEVEL[10] : colors.PURPS)};
 	border-radius: 4px;
 	cursor: pointer;
 	background-color: ${props =>
-		props.selected ? colors.PURPS_LEVEL_10 : colors.WHITE};
+		props.selected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	color: ${colors.PURPS};
 	text-align: center;
 	display: grid;
@@ -69,26 +69,31 @@ const Button = styled.button`
 	grid-auto-flow: column;
 	justify-content: center;
 	align-items: center;
+
 	@media (min-width: 768px) {
 		&:hover {
-			background-color: ${colors.PURPS_LEVEL_10};
+			background-color: ${colors.PURPS_LEVEL[10]};
 			color: ${colors.PURPS};
 		}
 	}
+
 	&:disabled {
 		background-color: ${colors.GREY_DS.G7};
 		color: ${colors.GREY_DS.G4a};
 		border-color: ${colors.GREY_DS.G7};
 	}
+
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		text-transform: capitalize;
 		border: none;
 	}
+
 	.tick-svg {
 		width: 1.6rem;
 		height: 1.6rem;
 		display: ${props => (props.selected ? 'initial' : 'none')};
+
 		path {
 			stroke: ${colors.PURPS};
 		}

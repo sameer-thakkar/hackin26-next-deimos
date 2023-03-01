@@ -97,8 +97,8 @@ const SubCategoryCardContainer = styled.a`
 	}
 
 	&.selected {
-		background: ${colors.PURPS_LEVEL_10};
-		border: 1px solid ${colors.PURPS_LEVEL_10};
+		background: ${colors.PURPS_LEVEL[10]};
+		border: 1px solid ${colors.PURPS_LEVEL[10]};
 
 		.sub-category-name {
 			color: ${colors.PURPS};

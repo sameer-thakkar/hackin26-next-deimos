@@ -24,7 +24,7 @@ const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.4rem;
-	background-color: ${colors.PURPS_LEVEL_10};
+	background-color: ${colors.PURPS_LEVEL[10]};
 
 	.date-label span,
 	.price {

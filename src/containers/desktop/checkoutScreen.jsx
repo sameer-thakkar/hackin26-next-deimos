@@ -156,7 +156,7 @@ const Button = styled.button`
 			isDesktop,
 		)}
 	background-color:${({ isSecondary }) =>
-		isSecondary ? colors.PURPS_LEVEL_10 : colors.PURPS};
+		isSecondary ? colors.PURPS_LEVEL[10] : colors.PURPS};
 	color: ${({ isSecondary }) => (isSecondary ? colors.PURPS : colors.WHITE)};
 	border-radius: 8px;
 	width: 100%;

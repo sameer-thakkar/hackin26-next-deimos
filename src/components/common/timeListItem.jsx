@@ -116,7 +116,7 @@ const TimeListWrapper = styled.div`
 	${({ isActive, isSelectedOption }) =>
 		isActive && !isSelectedOption
 			? `
-      background: ${colors.PURPS_LEVEL_10};
+      background: ${colors.PURPS_LEVEL[10]};
       border-radius: .4rem;
       border-bottom-color: transparent;
       &:not(.single-time-slot-mode) {
@@ -206,7 +206,7 @@ const TimeListWrapper = styled.div`
 		${({ isActive }) =>
 			isActive
 				? `
-			background: ${colors.PURPS_LEVEL_10};
+			background: ${colors.PURPS_LEVEL[10]};
 			color: ${colors.PURPS};
 			border-color: transparent;
 			

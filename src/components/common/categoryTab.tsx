@@ -44,12 +44,12 @@ const TabContainer = styled.div<{
 
 	&:hover,
 	&.selected {
-		background: ${colors.PURPS_LEVEL_10};
+		background: ${colors.PURPS_LEVEL[10]};
 		border: ${({ $shouldHighlightCategory }) =>
 			`1px solid ${
 				$shouldHighlightCategory
 					? colors.PURPS_LIGHT
-					: colors.PURPS_LEVEL_10
+					: colors.PURPS_LEVEL[10]
 			}`};
 
 		.category-name {

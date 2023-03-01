@@ -18,17 +18,32 @@ import {
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EN } from 'Static/labels/english';
 import { AVAILABILITY_TYPE } from 'Constants/constants';
+import { TickSvg } from 'Assets/svg/selectScreen';
 
 const SvgToursSlotWrapper = styled.div`
 	margin-bottom: 0;
+	border-bottom: solid 1px #eeeff2;
+	border-radius: 2px;
 
 	&.highlighted {
 		.svg-tours-item-content {
 			background-color: ${colors.GREY.FLOATING};
+
+			.select-cta {
+				.button-wrapper {
+					.core-button {
+						color: ${colors.PURPS};
+						background: ${colors.PURPS_LEVEL[10]};
+						border-color: ${colors.PURPS_LEVEL[10]};
+					}
+				}
+			}
 		}
 	}
 
 	&.is-unavailable {
+		opacity: 0.5;
+
 		.name span,
 		.final-price,
 		.original-price {
@@ -126,6 +141,9 @@ const SvgTourItemContent = styled.div`
 
 	.select-cta {
 		.button-wrapper {
+			display: flex;
+			align-items: center;
+
 			.core-button {
 				color: ${colors.PURPS};
 				background: ${colors.WHITE};
@@ -136,8 +154,22 @@ const SvgTourItemContent = styled.div`
 				padding: 1.1rem 2.3rem 1.3rem;
 				text-transform: capitalize;
 				min-width: 11.4rem;
+
 				span {
 					${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+				}
+			}
+
+			.tick-svg {
+				width: 1.6rem;
+				height: 1.6rem;
+				margin-right: 0.8rem;
+				display: ${({ $isSelected }) =>
+					$isSelected ? 'initial' : 'none'};
+				transform: translateY(-1.5px);
+
+				path {
+					stroke: ${colors.PURPS};
 				}
 			}
 		}
@@ -324,6 +356,7 @@ export default class SvgTourSlotComponent extends React.Component {
 					$isArabianGrandPrixProduct={checkIfArabianGrandPrixProduct(
 						tourGroupId,
 					)}
+					$isSelected={isSelected}
 				>
 					<div className='name-and-seats-left-wrapper'>
 						<div className='name'>
@@ -357,6 +390,7 @@ export default class SvgTourSlotComponent extends React.Component {
 						>
 							<div className='button-wrapper'>
 								<Button styleClassName='tour-select-button'>
+									<TickSvg className='tick-svg' />
 									{isSelected
 										? strings.SELECTED
 										: isAvailable

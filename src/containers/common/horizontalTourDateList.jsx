@@ -42,7 +42,7 @@ const MoreDatesButtonWrapper = styled.div`
 	margin-top: 1.2rem;
 	border: 1px solid ${colors.WHITE};
 	background-color: ${props =>
-		props.isSelected ? colors.PURPS_LEVEL_10 : colors.WHITE};
+		props.isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	cursor: pointer;
 	border-radius: 8px;
 	position: relative;

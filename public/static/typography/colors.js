@@ -6,7 +6,6 @@ const colors = {
 	PURPS: '#8000ff', // Purps
 	PURPS_DARK: '#6600cc',
 	PURPS_LIGHT: '#9933ff',
-	PURPS_LEVEL_10: '#F3E9FF',
 	HEADOUT_CANDY: {
 		DARK_TONE: '#660031',
 	},

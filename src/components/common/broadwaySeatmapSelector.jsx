@@ -54,8 +54,8 @@ const TourSlotsWrapper = styled.div`
 	${props =>
 		props.isHighlighted
 			? `
-			border-color:${colors.PURPS_LEVEL_10};
-			background-color:${colors.PURPS_LEVEL_10}`
+			border-color:${colors.PURPS_LEVEL[10]};
+			background-color:${colors.PURPS_LEVEL[10]}`
 			: ''}
 	${props => (!props.isAvailable ? `pointer-events:none;` : '')};
 	.tour-description-wrapper {

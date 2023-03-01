@@ -22,7 +22,7 @@ const DateBlockContainer = styled.div`
 	cursor: pointer;
 
 	&:hover {
-		background-color: ${colors.PURPS_LEVEL_10};
+		background-color: ${colors.PURPS_LEVEL[10]};
 
 		.text {
 			color: ${colors.PURPS};

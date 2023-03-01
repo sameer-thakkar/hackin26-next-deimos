@@ -288,8 +288,8 @@ const TimeListDropdown = styled.div`
 			}
 
 			&.active {
-				border: 0.1rem solid ${colors.PURPS_LEVEL_10};
-				background: ${colors.PURPS_LEVEL_10};
+				border: 0.1rem solid ${colors.PURPS_LEVEL[10]};
+				background: ${colors.PURPS_LEVEL[10]};
 			}
 		}
 	}

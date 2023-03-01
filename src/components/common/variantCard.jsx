@@ -90,7 +90,7 @@ const Button = styled.div`
 	border-radius: 4px;
 	margin: 0 1.6rem 0 0;
 	background-color: ${props =>
-		props.selected ? colors.PURPS_LEVEL_10 : colors.WHITE};
+		props.selected ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	min-width: 7.5rem;
 	height: 3.35rem;
 	text-align: center;

@@ -33,7 +33,7 @@ const TourSlotsListWrapper = styled.div`
 			`};
 
 		&.highlighted {
-			background-color: ${colors.PURPS_LEVEL_10};
+			background-color: ${colors.PURPS_LEVEL[10]};
 
 			.tour-name span,
 			.time-slot-original-price,
@@ -116,7 +116,7 @@ const StyledNextBtnBottomBar = styled.div`
 	padding: 1.4rem 2.4rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
-	z-index: 4;
+	z-index: 99;
 `;
 
 const StyledNextBtn = styled.button`
