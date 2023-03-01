@@ -45,6 +45,7 @@ import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
 import { getImgixUrl } from 'Utils/imageUtils';
 import LfcCardSection from 'Components/common/lfcCardSection';
 import Conditional from 'Components/common/conditional';
+import { isWhitelabel as isWhitelabelHost } from 'Utils/hostUtils';
 
 const SvgTourScreenWrapper = styled.div`
 	.tour-wrap {
@@ -188,11 +189,12 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, isPriceFetchInProgress, product } = this.props;
+		const { id, isPriceFetchInProgress, product, host } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
 		const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
+		const isWhitelabel = isWhitelabelHost({ host });
 
 		if (isPriceFetchInProgress) return <PageLoader />;
 
@@ -286,6 +288,9 @@ class SvgTourScreen extends React.Component {
 						<SectionWrapper>
 							<LfcCardSection id={String(id)} />
 						</SectionWrapper>
+						<Conditional if={isWhitelabel}>
+							<div style={{ height: '8rem' }} />
+						</Conditional>
 					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
