@@ -326,7 +326,7 @@ const VoucherBody = ({
 							? dayjs(bookingCreationDate).format('MMM DD, YYYY')
 							: undefined
 					}
-					ticket={tickets[0]}
+					ticket={tickets?.[0]}
 				/>
 			</Conditional>
 		</VoucherContainer>
