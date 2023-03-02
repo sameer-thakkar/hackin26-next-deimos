@@ -189,7 +189,7 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, isPriceFetchInProgress, product, host } = this.props;
+		const { id, lang, isPriceFetchInProgress, product, host } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
@@ -283,10 +283,10 @@ class SvgTourScreen extends React.Component {
 					</div>
 					<Conditional if={isArabianGrandPrixProduct}>
 						<SectionWrapper>
-							<LfcCarouselGallery id={String(id)} />
+							<LfcCarouselGallery id={String(id)} lang={lang} />
 						</SectionWrapper>
 						<SectionWrapper>
-							<LfcCardSection id={String(id)} />
+							<LfcCardSection id={String(id)} lang={lang} />
 						</SectionWrapper>
 						<Conditional if={isWhitelabel}>
 							<div style={{ height: '8rem' }} />
@@ -300,10 +300,11 @@ class SvgTourScreen extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.router.query;
+	const { id, lang } = ownProps.router.query;
 
 	return {
 		id,
+		lang,
 		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 		booking: getBooking(state, id),

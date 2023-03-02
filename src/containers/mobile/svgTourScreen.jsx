@@ -227,6 +227,7 @@ class SvgTourScreen extends React.Component {
 	render() {
 		const {
 			id,
+			lang,
 			seatSVG,
 			pricing,
 			booking,
@@ -301,10 +302,10 @@ class SvgTourScreen extends React.Component {
 				{children}
 				<Conditional if={isArabianGrandPrixProduct}>
 					<GalleryWrapper>
-						<LfcCarouselGallery id={String(id)} />
+						<LfcCarouselGallery id={String(id)} lang={lang} />
 					</GalleryWrapper>
 					<SectionWrapper>
-						<LfcCardSection id={String(id)} />
+						<LfcCardSection id={String(id)} lang={lang} />
 					</SectionWrapper>
 				</Conditional>
 			</ScreenWrapper>

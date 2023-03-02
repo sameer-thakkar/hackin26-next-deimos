@@ -81,13 +81,16 @@ const CardSectionWrapper = styled.div`
 
 type CardSectionProps = {
 	id: string;
+	lang?: string;
 };
 
-const LfcCardSection: React.FC<CardSectionProps> = ({ id }) => {
+const LfcCardSection: React.FC<CardSectionProps> = ({ id, lang }) => {
 	const isSaudiGP = checkIfSaudiGrandPrixProduct(id);
-	const title = isSaudiGP
-		? 'Saudi Arabia GP 2023 Schedule'
-		: 'Bahrain GP 2023 Schedule';
+	const bahrainGPTitle =
+		lang === 'ar'
+			? 'تقويم سباق جائزة البحرين الكبرى 2023'
+			: 'Bahrain GP 2023 Schedule';
+	const title = isSaudiGP ? 'Saudi Arabia GP 2023 Schedule' : bahrainGPTitle;
 
 	const EntrySection = (
 		<LfcTitleTextCombo>
@@ -152,7 +155,7 @@ const LfcCardSection: React.FC<CardSectionProps> = ({ id }) => {
 		</>
 	);
 
-	const getBahrainGPContent = () => (
+	const getBahrainGPEnglishContent = () => (
 		<>
 			<div className='card-content'>
 				<div className='card-content-section'>
@@ -216,6 +219,74 @@ const LfcCardSection: React.FC<CardSectionProps> = ({ id }) => {
 			</div>
 		</>
 	);
+
+	const getBahrainGPArabicContent = () => (
+		<>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>اليوم الأول - الجمعة</h3>
+					<h4>
+						<em>3 مارس</em>
+					</h4>
+					<h3 className='section-heading'>
+						التدريب المجاني الأول والثاني
+					</h3>
+					<h4 className='subsection-heading'>
+						التدريب المجاني الأول
+					</h4>
+					<ul>
+						<li>14:30-15:30</li>
+					</ul>
+					<h4 className='subsection-heading'>
+						التدريب المجاني الثاني
+					</h4>
+					<ul>
+						<li>18:00-19:00</li>
+					</ul>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>اليوم الثاني - السبت</h3>
+					<h4>
+						<em>4 مارس</em>
+					</h4>
+					<h3 className='section-heading'>
+						التدريب المجاني الثالث والتأهيل
+					</h3>
+					<h4 className='subsection-heading'>
+						التدريب المجاني الثالث
+					</h4>
+					<ul>
+						<li>14:30-15:30</li>
+					</ul>
+					<h4 className='subsection-heading'>السباق التأهيلي</h4>
+					<ul>
+						<li>
+							18:00-19:00
+							<br />
+						</li>
+					</ul>
+					<p></p>
+				</div>
+			</div>
+			<div className='card-content'>
+				<div className='card-content-section'>
+					<h3>اليوم الثالث - الأحد</h3>
+					<h4>
+						<em>5 مارس</em>
+					</h4>
+					<h3 className='section-spacing'>يوم السباق</h3>
+					<ul>
+						<li>18:00-20:00</li>
+					</ul>
+				</div>
+			</div>
+		</>
+	);
+
+	const getBahrainGPContent =
+		lang === 'ar' ? getBahrainGPArabicContent : getBahrainGPEnglishContent;
 
 	return (
 		<>

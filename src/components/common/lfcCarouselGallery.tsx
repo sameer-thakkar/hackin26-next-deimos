@@ -514,7 +514,7 @@ const { images: saudiGPImages, heading: saudiGPHeading } = {
 	],
 	heading: 'Saudi Arabian GP 2023 Seating Plan',
 };
-const { images: bahrainGPImages, heading: bahrainGPHeading } = {
+const { images: bahrainGPImagesEN, heading: bahrainGPHeadingEN } = {
 	images: [
 		{
 			linked_image: {
@@ -854,8 +854,152 @@ const { images: bahrainGPImages, heading: bahrainGPHeading } = {
 	],
 	heading: 'Bahrain GP 2023 Seating Plan',
 };
+const { images: bahrainGPImagesAR, heading: bahrainGPHeadingAR } = {
+	images: [
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/183062198e60abeb6bba87561d0a8329-Batelco.png',
+			},
+			image_alt: 'منصة بتيلكو ',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'منصة بتيلكو     ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'مع اطلالة المنعطفات من 7 إلى 10، وقليلًا من المنعطف 11، تضمن لك   المقاعد في منصة بتيلكو أفضل رؤية للسيارات المشحونة على طول الحلبة.    ',
+					spans: [],
+				},
+				{
+					type: 'paragraph',
+					text: 'بالإضافة إلى ذلك، إذا كنت مصورًا ناشئًا، فهذا هو المكان المناسب   لك تمامًا!    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Web',
+				url: 'https://www.gpmotorsportstickets.com/formula-1/bahrain-grand-prix-tickets/seating-plan/',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/bce83e495b2cbee47a9ff02047bee519-Main%20Grandstand.png',
+			},
+			image_alt: 'المنصة الرئيسية ',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المنصة الرئيسية     ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'في المقدمة، تماماً مقابل نقطة الإنطلاق في السباق، هي المنصة   الرئيسية. عادةً ما تكون أغلى التذاكر المعروضة - لسبب وجيه بالطبع - هذه   المقاعد مثالية للحصول على معلومات حول أنشطة ما قبل السباق وبداية السباق   ونهايته المثيرة دائمًا.    ',
+					spans: [],
+				},
+				{
+					type: 'paragraph',
+					text: 'إذا كنت من الأشخاص الذين يرغبون في رؤية الكثير من الكثير من   الحركة على المضمار، فقد لا تكون هذه مناسبة لك.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Web',
+				url: 'https://www.gpmotorsportstickets.com/formula-1/bahrain-grand-prix-tickets/seating-plan/',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/bad2c6017baa01a9989167e053c5edfc-Turn%201%20Grandstand.png',
+			},
+			image_alt: 'منصة المنعطف الأول',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'منصة المنعطف الأول    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'رخيصة الثمن، مع مناظر رائعة من مقدمة السيارة. تعد منصة المنعطف   الأول بإحداث حركة سريعة الخطى، وتجاوزات وإطلالات رائعة على المنعطفات 1 و 2 و   3.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Web',
+				url: 'https://www.gpmotorsportstickets.com/formula-1/bahrain-grand-prix-tickets/seating-plan/',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/62eca400e561b32a2115aac8edc4b1a6-University%20Grandstand.png',
+			},
+			image_alt: 'منصة الجامعة ',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'منصة الجامعة     ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'يقع هذا المدرج تمامًا بمقابل للانعطافين 2 و 3، ولكنه يوفر أيضًا   إطلالات على المنعطفات 1 و 9 و 10! إذا كنت شخصًا يريد أن يكون مدركًا تمامًا   لما يحدث ولا يريد الاعتماد على التلفزيون العملاق أمامك مباشرةً، فهذا من أجلك!    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Web',
+				url: 'https://www.gpmotorsportstickets.com/formula-1/bahrain-grand-prix-tickets/seating-plan/',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/212a83e7bbcc94581db4b3f859a9cc8e-Victory%20Grandstand.png',
+			},
+			image_alt: 'منصة الفوز',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'منصة الفوز    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'إذا كانت مشاهدة الفائز بالسباق وهو يفوز وينهي السباق بأناقة هو   تعريفك لقضاء وقت ممتع، فإن منصة الفوز تناسبك. كما يوحي الاسم، غالبًا ما تكون   منصة الفوز  2 هو الخيار المفضل لأنه   يوفر إطلالات على المنعطف الأخير نحو النهاية.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Web',
+				url: 'https://www.gpmotorsportstickets.com/formula-1/bahrain-grand-prix-tickets/seating-plan/',
+			},
+		},
+	],
+	heading: 'خطة المقاعد في سباق جائزة البحرين الكبرى 2023',
+};
 
-const LfcCarouselGallery: React.FC<CarouselGalleryProps> = ({ id }) => {
+const LfcCarouselGallery: React.FC<CarouselGalleryProps> = ({ id, lang }) => {
+	const bahrainGPImages =
+		lang === 'ar' ? bahrainGPImagesAR : bahrainGPImagesEN;
+	const bahrainGPHeading =
+		lang === 'ar' ? bahrainGPHeadingAR : bahrainGPHeadingEN;
 	const images = checkIfSaudiGrandPrixProduct(id)
 		? saudiGPImages
 		: bahrainGPImages;

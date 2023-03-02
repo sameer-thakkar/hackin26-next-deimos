@@ -24,6 +24,7 @@ const SvgToursSlotWrapper = styled.div`
 	margin-bottom: 0;
 	border-bottom: solid 1px #eeeff2;
 	border-radius: 2px;
+	cursor: pointer;
 
 	&.highlighted {
 		.svg-tours-item-content {
@@ -43,6 +44,7 @@ const SvgToursSlotWrapper = styled.div`
 
 	&.is-unavailable {
 		opacity: 0.5;
+		cursor: auto;
 
 		.name span,
 		.final-price,
@@ -59,6 +61,7 @@ const SvgToursSlotWrapper = styled.div`
 			color: ${colors.GREY_DS.G4a} !important;
 			border-color: ${colors.GREY['9F']} !important;
 			background-color: ${colors.WHITE} !important;
+			cursor: auto !important;
 		}
 	}
 `;
