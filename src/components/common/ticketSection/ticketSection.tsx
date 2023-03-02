@@ -1,0 +1,139 @@
+/* eslint-disable @next/next/no-img-element */
+import React from 'react';
+import { LineDivider } from 'Components/common/vouchers/commonStyles';
+import Conditional from 'Components/common/conditional';
+import { strings } from 'Constants/strings';
+import classNames from 'classnames';
+import { TicketContainer } from './style';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
+export default function TicketSection({
+	ticketType,
+	multipleTickets,
+	isDummy,
+}) {
+	const { pdf, qr, barcode, text } = ticketType;
+	return (
+		<TicketContainer>
+			<div>
+				<Conditional if={pdf?.length >= 1}>
+					<div
+						className={classNames({
+							'grid-container': true,
+							external: true,
+							'dummy-blur': isDummy,
+						})}
+					>
+						{pdf.map((ticket, idx) => (
+							<div className='grid-element' key={`pdf-${idx}`}>
+								<div className='button-container'>
+									<a
+										className={classNames({
+											'w-full': true,
+											'disable-a': isDummy,
+										})}
+										href={ticket.url}
+										target='_blank'
+										rel='noopener noreferrer'
+									>
+										<button>{`${
+											strings.VOUCHER.DOWNLOAD_TICKETS
+										} ${ticket.name ? ticket.name : ''} ${
+											pdf?.length > 1 ? idx + 1 : ''
+										}`}</button>
+									</a>
+								</div>
+							</div>
+						))}
+					</div>
+				</Conditional>
+				<Conditional if={multipleTickets}>
+					<div>
+						<LineDivider />
+						<LP className='ticket-subheading'>
+							{strings.VOUCHER.SCAN_CODES}
+						</LP>
+					</div>
+				</Conditional>
+			</div>
+
+			<Conditional if={qr?.length >= 1}>
+				<div
+					className={classNames({
+						'grid-container': true,
+						qrcode: true,
+						'dummy-blur': isDummy,
+					})}
+				>
+					{qr.map((ticket, idx) => (
+						<div className='grid-element' key={`qr-${idx}`}>
+							<div className='qr-container'>
+								<img
+									width='100%'
+									height='100%'
+									src={ticket.url}
+									alt='qrCode'
+								/>
+								<div className='qr-ticket-type text-center'>
+									{ticket.id}
+								</div>
+								{ticket.name && (
+									<div className='ticket-name text-center'>
+										{ticket.name}
+									</div>
+								)}
+							</div>
+						</div>
+					))}
+				</div>
+			</Conditional>
+			<Conditional if={barcode?.length >= 1}>
+				<div
+					className={classNames({
+						'grid-container': true,
+						barcode: true,
+						'multi-ticket-margin':
+							multipleTickets || qr?.length >= 1,
+						'dummy-blur': isDummy,
+					})}
+				>
+					{barcode.map((ticket, idx) => (
+						<div className='grid-element' key={`bar-${idx}`}>
+							<div className='bar-img-container'>
+								<img
+									src={ticket.url}
+									alt='barCode'
+									width='100%'
+									height='100%'
+								/>
+							</div>
+							{ticket.name && (
+								<div className='ticket-name text-center'>
+									{ticket.name}
+								</div>
+							)}
+						</div>
+					))}
+				</div>
+			</Conditional>
+			<Conditional if={text?.length >= 1}>
+				<div
+					className={classNames({
+						'grid-container': true,
+						'multi-ticket-margin': multipleTickets,
+						'dummy-blur': isDummy,
+					})}
+				>
+					{text.map((ticket, idx) => (
+						<div className='grid-element' key={`text-${idx}`}>
+							<div className='text-ticket-container'>
+								<div className='text-ticket'>{ticket.id}</div>
+								<div className='ticket-name'>{ticket.name}</div>
+							</div>
+						</div>
+					))}
+				</div>
+			</Conditional>
+		</TicketContainer>
+	);
+}

@@ -3,7 +3,7 @@ import VoucherWrapper from 'Containers/common/voucherWrapper';
 import { fetchDummyVoucherData } from 'Thunks/voucher';
 
 /* Utilities */
-import { getQueryString } from 'Utils/vouchers/voucherUtils';
+import { getQueryString } from 'Utils/voucherUtils';
 import { PAGE_TYPE } from 'Constants/constants';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';

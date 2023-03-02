@@ -1,0 +1,140 @@
+export enum BOOKING_STATUS {
+	PENDING = 'PENDING',
+	COMPLETED = 'COMPLETED',
+	CANCELLED = 'CANCELLED',
+	REFUNDED = 'REFUNDED',
+	UNCAPTURED = 'UNCAPTURED',
+}
+
+export enum InventoryType {
+	FIXED_START_FIXED_DURATION = 'FIXED_START_FIXED_DURATION',
+	FIXED_START_FLEXIBLE_DURATION = 'FIXED_START_FLEXIBLE_DURATION',
+	FLEXIBLE_START_FIXED_DURATION = 'FLEXIBLE_START_FIXED_DURATION',
+	FLEXIBLE_START_FLEXIBLE_DURATION = 'FLEXIBLE_START_FLEXIBLE_DURATION',
+}
+
+export enum COUNTRY_CODES {
+	USA = 'US',
+	AUS = 'AU',
+	UAE = 'AE',
+	FRANCE = 'FR',
+	UK = 'GB',
+	SPAIN = 'ES',
+}
+
+export enum TicketUIType {
+	IMAGE = 'IMAGE',
+	TICKET_NUMBER = 'TICKET_NUMBER',
+	PDF = 'PDF',
+	NONE = 'NONE',
+}
+
+export enum TicketType {
+	QRCODE = 'QRCODE',
+	BARCODE = 'BARCODE',
+	TEXT = 'TEXT',
+	PDF = 'PDF_URL',
+	HTML = 'HTML_URL',
+}
+
+export enum TicketRedemptionMethods {
+	DIRECT_ENTRY = 'DIRECT_ENTRY',
+	ESCORTED_ENTRY = 'ESCORTED_ENTRY',
+	EXCHANGE_FOR_TICKET = 'EXCHANGE_FOR_TICKET',
+}
+
+export enum TicketVisibilityOverride {
+	HIDE = 'HIDE',
+	SHOW_DEFAULT = 'SHOW_DEFAULT',
+}
+
+export module MVoucher {
+	export interface IPaxDetail {
+		guestType: string;
+		displayName: string;
+		pluralDisplayName: string;
+		paxCount: number;
+		paxPrice: number;
+	}
+
+	export interface ITour {
+		parentTourGroupName: string;
+		tourName: string;
+		variantName: string;
+		tourGroupName: string;
+		tourGroupId: string;
+		meetingPointAddress?: any;
+		tourAddress: string;
+		meetingPointLatitude?: any;
+		meetingPointLongitude?: any;
+	}
+
+	export interface IVendor {
+		name: string;
+		imageUrl: string;
+		vendorContactInfo: string;
+	}
+
+	export interface ISeatDetails {
+		section: string;
+		row: string;
+		seatNumber: string;
+		seatCode: string;
+	}
+
+	export interface ISeatmapDetails {
+		sectionName: string;
+		seatDetails: ISeatDetails[];
+	}
+
+	export interface ITicket {
+		url?: string;
+		id?: string;
+		ticketUIType: TicketUIType;
+		ticketType: TicketType;
+		ticketLocalCacheURL?: string;
+		expiryDate?: string;
+		name?: string;
+	}
+}
+
+export interface TVoucherData {
+	bookingDetails: {
+		extraInformationHtml: string;
+		bookingID: string;
+		bookingCreationDate: string;
+		customerName: string;
+		paxDetails: MVoucher.IPaxDetail[];
+		tour: MVoucher.ITour;
+		tourDuration: number;
+		tourStartTime: string;
+		tourEndTime: string;
+		tourInventoryType: InventoryType;
+		partnerReferenceNumber: string;
+		validity: string;
+		tourDate: string;
+		seatmapDetails: MVoucher.ISeatmapDetails[];
+		vendor: MVoucher.IVendor;
+		tickets: MVoucher.ITicket[];
+		calloutVisibilityOverride: TicketVisibilityOverride;
+		ticketRedemptionMethod: TicketRedemptionMethods;
+		cancellationPolicy: string;
+		experienceCountry: string;
+		cardCountry: string;
+		isOpenDated: boolean;
+		isWanderfestBooking: boolean;
+		slotSubmissionLink: string;
+		availableSlotsLink: string;
+		bookingAdvanceHour: string;
+		isDisneyVoucher: boolean;
+		multiplePage: boolean;
+		paxIndividualDetails: {
+			paxString: string;
+			paxPrice: number;
+		};
+		bookingCurrencyCode: string;
+	};
+	isDummy: boolean;
+	pages?: number;
+	currentPage?: number;
+}

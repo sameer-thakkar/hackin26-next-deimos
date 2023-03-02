@@ -1,104 +1,10 @@
 /* eslint-disable no-control-regex */
+import {
+	InventoryType,
+	MVoucher,
+	TicketType,
+} from 'Components/common/vouchers/voucher/interface';
 import { duration, utc } from 'moment';
-
-export enum BOOKING_STATUS {
-	PENDING = 'PENDING',
-	COMPLETED = 'COMPLETED',
-	CANCELLED = 'CANCELLED',
-	REFUNDED = 'REFUNDED',
-	UNCAPTURED = 'UNCAPTURED',
-}
-
-export enum InventoryType {
-	FIXED_START_FIXED_DURATION = 'FIXED_START_FIXED_DURATION',
-	FIXED_START_FLEXIBLE_DURATION = 'FIXED_START_FLEXIBLE_DURATION',
-	FLEXIBLE_START_FIXED_DURATION = 'FLEXIBLE_START_FIXED_DURATION',
-	FLEXIBLE_START_FLEXIBLE_DURATION = 'FLEXIBLE_START_FLEXIBLE_DURATION',
-}
-
-export enum COUNTRY_CODES {
-	USA = 'US',
-	AUS = 'AU',
-	UAE = 'AE',
-	FRANCE = 'FR',
-	UK = 'GB',
-	SPAIN = 'ES',
-}
-
-export enum TicketUIType {
-	IMAGE = 'IMAGE',
-	TICKET_NUMBER = 'TICKET_NUMBER',
-	PDF = 'PDF',
-	NONE = 'NONE',
-}
-
-export enum TicketType {
-	QRCODE = 'QRCODE',
-	BARCODE = 'BARCODE',
-	TEXT = 'TEXT',
-	PDF = 'PDF_URL',
-	HTML = 'HTML_URL',
-}
-
-export enum TicketRedemptionMethods {
-	DIRECT_ENTRY = 'DIRECT_ENTRY',
-	ESCORTED_ENTRY = 'ESCORTED_ENTRY',
-	EXCHANGE_FOR_TICKET = 'EXCHANGE_FOR_TICKET',
-}
-
-export enum TicketVisibilityOverride {
-	HIDE = 'HIDE',
-	SHOW_DEFAULT = 'SHOW_DEFAULT',
-}
-
-export module MVoucher {
-	export interface IPaxDetail {
-		guestType: string;
-		displayName: string;
-		pluralDisplayName: string;
-		paxCount: number;
-	}
-
-	export interface ITour {
-		parentTourGroupName: string;
-		tourName: string;
-		variantName: string;
-		tourGroupName: string;
-		tourGroupId: string;
-		meetingPointAddress?: any;
-		tourAddress: string;
-		meetingPointLatitude?: any;
-		meetingPointLongitude?: any;
-	}
-
-	export interface IVendor {
-		name: string;
-		imageUrl: string;
-		vendorContactInfo: string;
-	}
-
-	export interface ISeatDetails {
-		section: string;
-		row: string;
-		seatNumber: string;
-		seatCode: string;
-	}
-
-	export interface ISeatmapDetails {
-		sectionName: string;
-		seatDetails: ISeatDetails[];
-	}
-
-	export interface ITicket {
-		url?: string;
-		id?: string;
-		ticketUIType: TicketUIType;
-		ticketType: TicketType;
-		ticketLocalCacheURL?: string;
-		expiryDate?: string;
-		name?: string;
-	}
-}
 
 const getGrammarCorrectedPaxString = (paxDetail: MVoucher.IPaxDetail) => {
 	if (paxDetail.paxCount > 1) {
@@ -111,7 +17,7 @@ const getGrammarCorrectedPaxString = (paxDetail: MVoucher.IPaxDetail) => {
 export const getPaxDetailString = (paxDetails: Array<MVoucher.IPaxDetail>) => {
 	let paxDetailString = '';
 
-	paxDetails.forEach((item, index) => {
+	paxDetails.map((item, index) => {
 		if (index === 0) {
 			paxDetailString = `${getGrammarCorrectedPaxString(item)}`;
 		} else
@@ -215,11 +121,29 @@ export const getQueryString = (query): string => {
 	return searchObject.toString();
 };
 
+const getIndividualPaxDetails = (paxDetails, index) => {
+	let paxIndividualDetails = [];
+	paxDetails.forEach(pax => {
+		let details = {
+			paxString: `1 ${pax.displayName}`,
+			paxPrice: pax.paxPrice,
+		};
+		for (let i = 0; i < pax.paxCount; i++) {
+			paxIndividualDetails.push(details);
+		}
+	});
+	return paxIndividualDetails[index];
+};
+
 export const getVoucherBookingList = bookingDetails => {
-	const { tickets } = bookingDetails;
-	const bookingDetailsList = tickets?.map(ticket => {
+	const { tickets, paxDetails } = bookingDetails;
+	const bookingDetailsList = tickets?.map((ticket, idx) => {
 		let bookingData = { ...bookingDetails };
 		bookingData.tickets = [ticket];
+		bookingData.paxIndividualDetails = getIndividualPaxDetails(
+			paxDetails,
+			idx,
+		);
 		return bookingData;
 	});
 	return bookingDetailsList;

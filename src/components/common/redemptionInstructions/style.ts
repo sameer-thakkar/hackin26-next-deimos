@@ -1,5 +1,3 @@
-import React from 'react';
-import DOMPurify from 'isomorphic-dompurify';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -11,16 +9,16 @@ export const RedemptionContainer = styled.div`
 		p > strong {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 			color: ${colors.GREY_DS.G2};
-			margin-top: 24px;
-			margin-bottom: 8px;
+			margin-top: 2.4rem;
+			margin-bottom: 0.8rem;
 		}
 
 		h3,
 		b {
 			font-family: halyard-text;
 			font-weight: 400;
-			font-size: 14px;
-			line-height: 20px;
+			font-size: 1.4rem;
+			line-height: 2rem;
 			color: ${colors.GREY_DS.G2};
 		}
 
@@ -31,12 +29,12 @@ export const RedemptionContainer = styled.div`
 		}
 
 		img {
-			margin: 24px 0;
+			margin: 2.4rem 0;
 		}
 
 		a {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-			margin-top: 8px;
+			margin-top: 0.8rem;
 		}
 
 		p > strong,
@@ -47,25 +45,14 @@ export const RedemptionContainer = styled.div`
 		ul,
 		ol {
 			margin: 0px;
-			padding-left: 20px;
+			padding-left: 2rem;
 			list-style: square;
 		}
 
 		ul ::marker,
 		ol::marker {
-			font-size: 8px;
+			font-size: 0.8rem;
 			text-align: center;
 		}
 	}
 `;
-
-export default function RedemptionInstruction({ data }) {
-	return (
-		<RedemptionContainer>
-			<div
-				className='footer-instructions'
-				dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(data) }}
-			/>
-		</RedemptionContainer>
-	);
-}

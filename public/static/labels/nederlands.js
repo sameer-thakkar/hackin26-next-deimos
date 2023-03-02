@@ -1675,50 +1675,78 @@ export const NL = {
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
 	// ****************** Voucher Page ************************
-	DUMMY_CALLOUT_COPY:
-		'Dit ticket is alleen voor interne testdoeleinden. Niet beschikbaar voor gebruik.',
-	VOUCHER_BOOKING_ID: 'Bestellings-ID',
-	VOUCHER_DOWNLOAD_AND_SHOW: 'Download je ticket en laat het zien',
-	VOUCHER_YOUR_TICKET: 'Jouw ticket',
-	VOUCHER_CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
-	VOUCHER_SCAN_TICKETS: 'Scan Tickets',
-	VOUCHER_DOWNLOAD_TICKETS: 'Download ticket',
-	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
-		'Download en laat tickets op locatie zien',
-	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
-		TITLE: 'Belangrijk',
-		PARAGRAPH:
-			'Ga zodra je aankomt naar je ontmoetingspunt, niet naar de locatie. Je plaatselijke host neemt het daarna over! Scroll voor meer informatie over de ontmoetingsplaats.',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'Dit ticket is alleen voor interne testdoeleinden. Niet beschikbaar voor gebruik.',
+		BOOKING_ID: 'Bestellings-ID',
+		DOWNLOAD_AND_SHOW: 'Download je ticket en laat het zien',
+		YOUR_TICKET: 'Jouw ticket',
+		CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
+		SCAN_TICKETS: 'Scan Tickets',
+		DOWNLOAD_TICKETS: 'Download ticket',
+		DOWNLOAD_AND_SHOW_PARAGRAPH: 'Download en laat tickets op locatie zien',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'Belangrijk',
+			PARAGRAPH:
+				'Ga zodra je aankomt naar je ontmoetingspunt, niet naar de locatie. Je plaatselijke host neemt het daarna over! Scroll voor meer informatie over de ontmoetingsplaats.',
+		},
+		BOOKING_DETAILS: 'Details boeking',
+		IMPORTANT_INSTRUCTIONS: 'Important Instructions',
+		CANCELATION_POLICY: 'Annuleringsbeleid',
+		NEED_HELP: 'Hulp nodig?',
+		VISIT_HELP_PAGE: 'Bezoek onze hulp pagina',
+		URGENT_CALLS: 'Heb je een probleem? Bel ons 24x7',
+		SCAN_CODES: 'Scan Codes',
+		GRID: {
+			PURCHASED_BY: 'Gekocht door',
+			GUEST: 'Gasten',
+			SEATS: 'Zitplaatsen',
+			EXPERIENCE_DATE: 'Datum van ervaring',
+			DURATION: 'duurt',
+			START_TIME: 'Starttijd',
+			END_TIME: 'Eindtijd',
+			VALID_UNTIL: 'Geldig tot',
+			LOCATION_REACH_HERE: 'Locatie (Hier bekijken)',
+			DIRECTIONS: 'Routebeschrijving',
+			LOCAL_PARTNER_DETAILS: 'Lokale partner details',
+			PARTNER_REF_NUMBER: 'Partner referentie nummer',
+		},
+		COMMON_HELP_NOTE:
+			'Let op: als je vragen hebt over deze activiteit of vragen over je reservering, bezoek dan ons',
+		COMMON_HELP_CENTER: 'Hulpcentrum.',
+		PENDING: {
+			EVENT_DETAILS: 'Eventinformatie',
+			STATUS_PENDING: 'Status: In afwachting',
+			RESERVATION_UNDER_PROGRESS:
+				'De reservering wordt verwerkt. Je kaartjes worden binnenkort naar je mail gestuurd.',
+			KINDLY_REFRESH: 'Refresh deze pagina om je kaartjes te zien.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Boek een tijdslot voor uw bezoek',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'om uw voorkeursslots te reserveren ten minste',
+				HOURS_BEFORE: 'uur voorafgaand aan',
+				SECOND_HALF: 'uw geplande bezoek.',
+			},
+			CHECK_SLOT_MESSAGE: 'om de beschikbare slots te controleren.',
+			CLICK_HERE: 'Klik hier',
+		},
+		CANCEL_RESERVATION_PENDING: 'Je reservering is geannuleerd',
+		TICKET_PAX_COUNT: 'Ticket {0} van {1}',
+		PURCHASE_DATE: 'Aankoopdatum',
+		DISCLAIMER_HEADING: 'Disclaimer',
+		PRICE: 'Prijs',
+		DISCLAIMER_PARAGRAPH:
+			'Dit ticket geeft één persoon toegang tot het(de) park(en) of het hierboven aangegeven evenement. ' +
+			'Het is alleen geldig voor de aangegeven datum(s). Een ticket zonder datum geeft geen garantie op ' +
+			'toegang tot het(de) park(en) indien het park op die dag druk bezocht is. De persoon is verplicht zich ' +
+			'in elke zone aan het reglement te houden. Het is verboden om het ticket door te verkopen zonder ' +
+			'toestemming. Bovendien mogen de tickets, tenzij anders overeengekomen, niet worden aangeboden of ' +
+			'gebruikt voor reclame- of promotiedoeleinden, d.w.z. voor loterijgebruik. Een ticket zonder ' +
+			'Disneyland® Paris-serienummer is ongeldig. EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - ' +
+			'RCS MEAUX - € 2.875.978.999,40 - Licenties L-D-2019-335, L-R -2022-678, 681, 684, 686, 689, 695, ' +
+			'696, 700, 702, 707, 712, 725, 730, 731 en 4484, LD-2022-3405, 3420, 3421, 3422 en 3454.',
 	},
-	VOUCHER_BOOKING_DETAILS: 'Details boeking',
-	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Important Instructions',
-	VOUCHER_CANCELATION_POLICY: 'Annuleringsbeleid',
-	VOUCHER_NEED_HELP: 'Hulp nodig?',
-	VOUCHER_VISIT_HELP_PAGE: 'Bezoek onze hulp pagina',
-	VOUCHER_URGENT_CALLS: 'Heb je een probleem? Bel ons 24x7',
-	VOUCHER_SCAN_CODES: 'Scan Codes',
-	VOUCHER_GRID_PURCHASED_BY: 'Gekocht door',
-	VOUCHER_GRID_GUEST: 'Gasten',
-	VOUCHER_GRID_SEATS: 'Zitplaatsen',
-	VOUCHER_GRID_EXPERIENCE_DATE: 'Datum van ervaring',
-	VOUCHER_GRID_DURATION: 'duurt',
-	VOUCHER_GRID_START_TIME: 'Starttijd',
-	VOUCHER_GRID_END_TIME: 'Eindtijd',
-	VOUCHER_GRID_VALID_UNTIL: 'Geldig tot',
-	VOUCHER_GRID_LOCATION_REACH_HERE: 'Locatie (Hier bekijken)',
-	VOUCHER_GRID_DIRECTIONS: 'Routebeschrijving',
-	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Lokale partner details',
-	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partner referentie nummer',
-	VOUCHER_COMMON_HELP_NOTE:
-		'Let op: als je vragen hebt over deze activiteit of vragen over je reservering, bezoek dan ons',
-	VOUCHER_COMMON_HELP_CENTER: 'Hulpcentrum.',
-	VOUCHER_PENDING_EVENT_DETAILS: 'Eventinformatie',
-	VOUCHER_PENDING_STATUS_PENDING: 'Status: In afwachting',
-	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
-		'De reservering wordt verwerkt. Je kaartjes worden binnenkort naar je mail gestuurd.',
-	VOUCHER_PENDING_KINDLY_REFRESH:
-		'Refresh deze pagina om je kaartjes te zien.',
-	VOUCHER_CANCEL_RESERVATION_PENDING: 'Je reservering is geannuleerd',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'Laat alle {0} zien',

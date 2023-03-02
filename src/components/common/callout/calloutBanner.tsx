@@ -1,5 +1,5 @@
 import WarningIcon from 'Assets/svg/warningIcon';
-import { DummyCallout, VoucherCallout } from '../voucher/styles';
+import { DummyCallout, VoucherCallout } from '../vouchers/voucher/styles';
 import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { InfoIcon } from 'Assets/svg/infoIcon';
@@ -17,7 +17,7 @@ const CalloutBanner = ({
 			return (
 				<DummyCallout>
 					<WarningIcon />
-					<LP>{strings.DUMMY_CALLOUT_COPY}</LP>
+					<LP>{strings.VOUCHER.DUMMY_CALLOUT_COPY}</LP>
 				</DummyCallout>
 			);
 		case 'isEscortedEntry':
@@ -26,21 +26,21 @@ const CalloutBanner = ({
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER_ESCORTED_ENTRY_CALLOUT.TITLE}
+							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
 						</LH3>
 					</div>
 					<LP className='callout-message'>
-						{strings.VOUCHER_ESCORTED_ENTRY_CALLOUT.PARAGRAPH}
+						{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.PARAGRAPH}
 					</LP>
 				</VoucherCallout>
 			);
-		case 'isWanderfestBooking':
+		case 'isPseudoOpenDated':
 			return (
 				<VoucherCallout>
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER.WANDERFEST_CALLOUT_HEADING}
+							{strings.VOUCHER.PSEUDO_OPEN_DATED.HEADING}
 						</LH3>
 					</div>
 					{availableSlotsLink ? (
@@ -54,10 +54,14 @@ const CalloutBanner = ({
 										rel='noopener noreferrer'
 									>
 										<LSpan>
-											{strings.VOUCHER.CLICK_HERE}
+											{
+												strings.VOUCHER
+													.PSEUDO_OPEN_DATED
+													.CLICK_HERE
+											}
 										</LSpan>
 									</a>
-									{` ${strings.VOUCHER.WANDERFEST_CALLOUT_CHECK_SLOT_MESSAGE}`}
+									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.CHECK_SLOT_MESSAGE}`}
 								</>
 							</LP>
 							<LP className='callout-message'>
@@ -69,14 +73,18 @@ const CalloutBanner = ({
 										rel='noopener noreferrer'
 									>
 										<LSpan>
-											{strings.VOUCHER.CLICK_HERE}
+											{
+												strings.VOUCHER
+													.PSEUDO_OPEN_DATED
+													.CLICK_HERE
+											}
 										</LSpan>
 									</a>
-									{` ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.FIRST_HALF}`}
+									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF}`}
 									<LSpan className='highlight'>
-										{` ${bookingAdvanceHour} ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.HOURS_BEFORE}`}
+										{` ${bookingAdvanceHour} ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE}`}
 									</LSpan>
-									{` ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.SECOND_HALF}`}
+									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF}`}
 								</>
 							</LP>
 						</div>
@@ -88,13 +96,18 @@ const CalloutBanner = ({
 									target='_blank'
 									rel='noopener noreferrer'
 								>
-									<LSpan>{strings.VOUCHER.CLICK_HERE}</LSpan>
+									<LSpan>
+										{
+											strings.VOUCHER.PSEUDO_OPEN_DATED
+												.CLICK_HERE
+										}
+									</LSpan>
 								</a>
-								{` ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.FIRST_HALF}`}
+								{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF}`}
 								<LSpan className='highlight'>
-									{` ${bookingAdvanceHour} ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.HOURS_BEFORE}`}
+									{` ${bookingAdvanceHour} ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE}`}
 								</LSpan>
-								{` ${strings.VOUCHER.WANDERFEST_CALLOUT_RESERVE_MESSAGE.SECOND_HALF}`}
+								{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF}`}
 							</>
 						</LP>
 					)}

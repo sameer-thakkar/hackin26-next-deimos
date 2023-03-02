@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import { getParsedHtml } from 'Utils/vouchers/voucherUtils';
+import { getParsedHtml } from 'Utils/voucherUtils';
 
 export const voucherReducer = (state = {}, action) => {
 	switch (action.type) {

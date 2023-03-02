@@ -5,7 +5,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 export const PendingVoucherContainer = styled.div`
 	width: 594px;
-	padding: 32px 24px 48px 24px;
+	padding: 3.2rem 2.4rem 4.8rem 2.4rem;
 	margin: 0 auto;
 
 	.flex-container {
@@ -15,19 +15,19 @@ export const PendingVoucherContainer = styled.div`
 	}
 
 	.status {
-		margin: 16px 0;
+		margin: 1.6rem 0;
 		background: ${colors.FADED_PALE};
-		border-radius: 12px;
-		padding: 16px 20px;
+		border-radius: 1.2rem;
+		padding: 1.6rem 2rem;
 		display: flex;
 		align-items: flex-start;
 
 		svg {
-			margin-top: 4px;
+			margin-top: 0.4rem;
 		}
 
 		div {
-			margin-left: 10px;
+			margin-left: 1rem;
 
 			p {
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
@@ -39,7 +39,7 @@ export const PendingVoucherContainer = styled.div`
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${colors.GREY_DS.G2};
-		margin-bottom: 8px;
+		margin-bottom: 0.8rem;
 	}
 
 	h3 {
@@ -55,7 +55,7 @@ export const PendingVoucherContainer = styled.div`
 	.voucher-pending-note {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		color: ${colors.GREY_DS.G2};
-		margin-top: 8px;
+		margin-top: 0.8rem;
 
 		a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};

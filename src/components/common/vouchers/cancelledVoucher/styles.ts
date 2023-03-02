@@ -5,12 +5,12 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 export const CancelledVoucherContainer = styled.div`
 	width: 594px;
-	padding: 32px 24px 48px 24px;
+	padding: 3.2rem 2.4rem 4.8rem 2.4rem;
 	margin: 0 auto;
 
 	hr {
-		margin: 16px 0 24px 0;
-		border-top: 1px solid #6f6f6f;
+		margin: 1.6rem 0 2.4rem 0;
+		border-top: 0.1rem solid #6f6f6f;
 	}
 
 	a {
@@ -22,12 +22,12 @@ export const CancelledVoucherContainer = styled.div`
 	.voucher-cancel-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${colors.GREY_DS.G2};
-		margin-top: 32px;
+		margin-top: 3.2rem;
 	}
 
 	.voucher-cancel-content {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2};
-		margin-top: 16px;
+		margin-top: 1.6rem;
 	}
 `;

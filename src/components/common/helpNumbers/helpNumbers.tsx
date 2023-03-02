@@ -1,20 +1,7 @@
 import { HEADOUT_HELP_NUMBERS } from 'Constants/constants';
-import { COUNTRY_CODES } from 'Utils/vouchers/voucherUtils';
-import styled from 'styled-components';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { COUNTRY_CODES } from 'Components/common/vouchers/voucher/interface';
+import { HelpNumbersParagraph } from './style';
 
-export const HelpNumbersParagraph = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-	color: ${colors.GREY_DS.G2};
-
-	.helpPageLink {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-		color: ${colors.GREY_DS.G2};
-		text-decoration: none !important;
-	}
-`;
 export default function HelpNumbers({ experienceCountry, cardCountry }) {
 	const isAUS =
 		experienceCountry == COUNTRY_CODES.AUS ||

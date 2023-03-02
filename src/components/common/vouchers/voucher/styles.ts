@@ -358,16 +358,44 @@ export const VoucherCancellationPolicy = styled.div`
 	}
 `;
 
+export const PageIndicator = styled.div`
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	padding: 0.8rem 1.2rem;
+	gap: 0.8rem;
+	width: fit-content;
+	height: 3.6rem;
+	background: ${colors.FADED_GREEN};
+	border: 0.1rem solid ${colors.OKAY_GREEN};
+	border-radius: 0.4rem;
+	margin: 2.4rem 0 3.2rem 0;
+
+	.page-count {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		color: ${colors.OKAY_GREEN};
+	}
+
+	@media only screen and (max-width: 640px), print {
+		margin: 1.6rem 0 2.4rem 0;
+
+		.page-count {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		}
+	}
+`;
+
 export const VoucherHelpSection = styled.div`
 	h3 {
 		color: ${colors.GREY_DS.G2};
-		margin-bottom: 16px;
+		margin-bottom: 1.6rem;
 	}
 
-	.helpSectionP {
+	.help-section-paragraph {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
-		margin-bottom: 2px;
+		margin-bottom: 0.2rem;
 	}
 
 	.help-page-link a {
@@ -375,7 +403,7 @@ export const VoucherHelpSection = styled.div`
 	}
 
 	.help-page-link {
-		margin-bottom: 16px;
+		margin-bottom: 1.6rem;
 	}
 
 	/* for desktop & prints */
@@ -390,5 +418,15 @@ export const VoucherHelpSection = styled.div`
 		h3 {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
+	}
+`;
+
+export const PageBreakHR = styled.div`
+	width: 100vw;
+	margin: 6.4rem 0 1.6rem 0;
+	border-top: 0.1rem solid ${colors.GREY_DS.G5};
+
+	@media print {
+		display: none;
 	}
 `;

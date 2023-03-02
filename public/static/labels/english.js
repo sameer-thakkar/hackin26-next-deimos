@@ -1778,50 +1778,81 @@ export const EN = {
 	PLEASE_SELECT_DATE: 'Please select a date to continue',
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates with special offers',
 	// ****************** Voucher Page ************************
-	DUMMY_CALLOUT_COPY:
-		'This ticket is for internal testing purpose only. Not available for use.',
-	VOUCHER_BOOKING_ID: 'BOOKING ID',
-	VOUCHER_DOWNLOAD_AND_SHOW: 'Download & show ticket',
-	VOUCHER_YOUR_TICKET: 'Your ticket',
-	VOUCHER_CONFIRMATION_NUMBER: 'Show confirmation number',
-	VOUCHER_SCAN_TICKETS: 'Scan tickets',
-	VOUCHER_DOWNLOAD_TICKETS: 'Download Ticket',
-	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
-		'Download and show these tickets at the venue.',
-	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
-		TITLE: 'Important',
-		PARAGRAPH:
-			'Head to your meeting point - not the venue - once you get there. Your local host will then take it from there! Scroll down for meeting point details.',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'This ticket is for internal testing purpose only. Not available for use.',
+		BOOKING_ID: 'BOOKING ID',
+		DOWNLOAD_AND_SHOW: 'Download & show ticket',
+		YOUR_TICKET: 'Your ticket',
+		CONFIRMATION_NUMBER: 'Show confirmation number',
+		SCAN_TICKETS: 'Scan tickets',
+		DOWNLOAD_TICKETS: 'Download Ticket',
+		DOWNLOAD_AND_SHOW_PARAGRAPH:
+			'Download and show these tickets at the venue.',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'Important',
+			PARAGRAPH:
+				'Head to your meeting point - not the venue - once you get there. Your local host will then take it from there! Scroll down for meeting point details.',
+		},
+		BOOKING_DETAILS: 'Booking details',
+		IMPORTANT_INSTRUCTIONS: 'Important instructions',
+		CANCELATION_POLICY: 'Cancellation policy',
+		NEED_HELP: 'Need help?',
+		VISIT_HELP_PAGE: 'Visit our help page',
+		URGENT_CALLS: 'Urgent issues? Call us 24x7',
+		SCAN_CODES: 'Scan codes',
+		GRID: {
+			PURCHASED_BY: 'Purchased by',
+			GUEST: 'Guests',
+			SEATS: 'Seats',
+			EXPERIENCE_DATE: 'Experience date',
+			DURATION: 'Duration',
+			START_TIME: 'Start time',
+			END_TIME: 'End time',
+			VALID_UNTIL: 'Valid until',
+			LOCATION_REACH_HERE: 'Location (Reach here)',
+			DIRECTIONS: 'Directions',
+			LOCAL_PARTNER_DETAILS: 'Local partner details',
+			PARTNER_REF_NUMBER: 'Partner ref number',
+		},
+		COMMON_HELP_NOTE:
+			'Note: If you have any questions concerning this activity or any queries regarding your reservation, please visit our',
+		COMMON_HELP_CENTER: 'Help center.',
+		PENDING: {
+			EVENT_DETAILS: 'Event details',
+			STATUS_PENDING: 'Status: Pending',
+			RESERVATION_UNDER_PROGRESS:
+				'The reservation is under progress. Your tickets will be emailed to you shortly.',
+			KINDLY_REFRESH:
+				'Kindly refresh this page in sometime to see your tickets.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Book a slot for your visit',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'to reserve your preferred slot at least',
+				HOURS_BEFORE: 'hours before',
+				SECOND_HALF: 'you plan to visit.',
+			},
+			CHECK_SLOT_MESSAGE: 'to check the available slots.',
+			CLICK_HERE: 'Click here',
+		},
+		CANCEL_RESERVATION_PENDING: 'Your reservation has been Cancelled',
+		TICKET_PAX_COUNT: 'Ticket {0} of {1}',
+		PURCHASE_DATE: 'Purchase date',
+		DISCLAIMER_HEADING: 'Disclaimer',
+		PRICE: 'Price',
+		DISCLAIMER_PARAGRAPH:
+			'This ticket gives one person entry to the park(s) or the event indicated above.' +
+			'It is only valid for the indicated date(s).An non- dated ticket does not guarantee' +
+			'access to the park(s) in the event that the park is crowded on that day.The person' +
+			'undertakes responsibility to comply with the Rules of Procedure of each zone posted at' +
+			'the entrance.It is prohibited to resell the ticket unless authorised.Furthermore, unless' +
+			'otherwise agreed, the tickets must not be offered or used for any advertising or promotional' +
+			'purposes, i.e.lottery usage.A ticket that does not have a Disneyland® Paris serial number will' +
+			'be invalid.EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2, 875, 978, 999.40 -' +
+			'Licences L - D - 2019 - 335, L - R - 2022 - 678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712,' +
+			'725, 730, 731 and 4484, L - D - 2022 - 3405, 3420, 3421, 3422 and 3454.',
 	},
-	VOUCHER_BOOKING_DETAILS: 'Booking details',
-	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Important instructions',
-	VOUCHER_CANCELATION_POLICY: 'Cancellation policy',
-	VOUCHER_NEED_HELP: 'Need help?',
-	VOUCHER_VISIT_HELP_PAGE: 'Visit our help page',
-	VOUCHER_URGENT_CALLS: 'Urgent issues? Call us 24x7',
-	VOUCHER_SCAN_CODES: 'Scan codes',
-	VOUCHER_GRID_PURCHASED_BY: 'Purchased by',
-	VOUCHER_GRID_GUEST: 'Guests',
-	VOUCHER_GRID_SEATS: 'Seats',
-	VOUCHER_GRID_EXPERIENCE_DATE: 'Experience date',
-	VOUCHER_GRID_DURATION: 'Duration',
-	VOUCHER_GRID_START_TIME: 'Start time',
-	VOUCHER_GRID_END_TIME: 'End time',
-	VOUCHER_GRID_VALID_UNTIL: 'Valid until',
-	VOUCHER_GRID_LOCATION_REACH_HERE: 'Location (Reach here)',
-	VOUCHER_GRID_DIRECTIONS: 'Directions',
-	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Local partner details',
-	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partner ref number',
-	VOUCHER_COMMON_HELP_NOTE:
-		'Note: If you have any questions concerning this activity or any queries regarding your reservation, please visit our',
-	VOUCHER_COMMON_HELP_CENTER: 'Help center.',
-	VOUCHER_PENDING_EVENT_DETAILS: 'Event details',
-	VOUCHER_PENDING_STATUS_PENDING: 'Status: Pending',
-	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
-		'The reservation is under progress. Your tickets will be emailed to you shortly.',
-	VOUCHER_PENDING_KINDLY_REFRESH:
-		'Kindly refresh this page in sometime to see your tickets.',
-	VOUCHER_CANCEL_RESERVATION_PENDING: 'Your reservation has been Cancelled',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'View all {0}',

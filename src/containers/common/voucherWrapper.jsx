@@ -5,8 +5,10 @@ import { withRouter } from 'next/router';
 import { BOOKING_STATUS } from '@headout/aqua';
 import CancelledVoucher from 'Components/common/vouchers/cancelledVoucher/cancelledVoucher';
 import PendingVoucher from 'Components/common/vouchers/pendingVoucher/pendingVoucher';
-import { getVoucherBookingList } from 'Utils/vouchers/voucherUtils';
+import { getVoucherBookingList } from 'Utils/voucherUtils';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
+import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
+import Conditional from 'Components/common/conditional';
 
 function VoucherWrapper({ voucherData, isDummy = false }) {
 	const isMultiPage = voucherData.multiplePage;
@@ -28,16 +30,23 @@ function VoucherWrapper({ voucherData, isDummy = false }) {
 			/>
 		);
 
-	if (isMultiPage && voucherData.tickets.length > 1) {
+	if (isMultiPage && voucherData?.tickets?.length > 1) {
 		const voucherDataList = getVoucherBookingList(voucherData);
 		return (
 			<div className='multi-page-voucher'>
 				{voucherDataList.map((voucher, idx) => (
-					<VoucherBody
-						bookingDetails={voucher}
-						isDummy={isDummy}
-						key={`voucher-${idx}`}
-					/>
+					<>
+						<VoucherBody
+							bookingDetails={voucher}
+							isDummy={isDummy}
+							pages={voucherData.tickets.length}
+							currentPage={idx + 1}
+							key={`voucher-${idx}`}
+						/>
+						<Conditional if={idx + 1 < voucherDataList?.length}>
+							<PageBreakHR />
+						</Conditional>
+					</>
 				))}
 			</div>
 		);

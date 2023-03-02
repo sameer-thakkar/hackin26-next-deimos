@@ -5,13 +5,13 @@ import { strings } from 'Constants/strings';
 const HelpSection = ({ className, language }) => {
 	return (
 		<LP className={className}>
-			{strings.VOUCHER_COMMON_HELP_NOTE}{' '}
+			{strings.VOUCHER.COMMON_HELP_NOTE}{' '}
 			<a
 				href={`/${language ?? 'en'}/help`}
 				target='_blank'
 				rel='noreferrer'
 			>
-				<LSpan>{strings.VOUCHER_COMMON_HELP_CENTER}</LSpan>
+				<LSpan>{strings.VOUCHER.COMMON_HELP_CENTER}</LSpan>
 			</a>
 		</LP>
 	);

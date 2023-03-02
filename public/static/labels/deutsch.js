@@ -1682,51 +1682,81 @@ export const DE = {
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
 	// ****************** Voucher Page ************************
-	DUMMY_CALLOUT_COPY:
-		'Dieses Ticket ist nur für interne Testzwecke gedacht. Nicht verfügbar für den Gebrauch.',
-	VOUCHER_BOOKING_ID: 'Buchungsnummer',
-	VOUCHER_DOWNLOAD_AND_SHOW: 'Ticket herunterladen und vorzeigen',
-	VOUCHER_YOUR_TICKET: 'Ihr Ticket',
-	VOUCHER_CONFIRMATION_NUMBER: 'BestÃ¤tigungsnummer anzeigen',
-	VOUCHER_SCAN_TICKETS: 'Codes scannen',
-	VOUCHER_DOWNLOAD_TICKETS: 'Tickets herunterladen',
-	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
-		'Laden Sie diese Tickets herunter und zeigen Sie sie vor Ort vor.',
-	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
-		TITLE: 'Wichtig',
-		PARAGRAPH:
-			'Gehen Sie zum Treffpunkt und nicht zum Veranstaltungsort. Ihr Gastgeber vor Ort wird dann alles Weitere veranlassen. Angaben zum Treffpunkt finden Sie weiter unten.',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'Dieses Ticket ist nur für interne Testzwecke gedacht. Nicht verfügbar für den Gebrauch.',
+		BOOKING_ID: 'Buchungsnummer',
+		DOWNLOAD_AND_SHOW: 'Ticket herunterladen und vorzeigen',
+		YOUR_TICKET: 'Ihr Ticket',
+		CONFIRMATION_NUMBER: 'BestÃ¤tigungsnummer anzeigen',
+		SCAN_TICKETS: 'Codes scannen',
+		DOWNLOAD_TICKETS: 'Tickets herunterladen',
+		DOWNLOAD_AND_SHOW_PARAGRAPH:
+			'Laden Sie diese Tickets herunter und zeigen Sie sie vor Ort vor.',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'Wichtig',
+			PARAGRAPH:
+				'Gehen Sie zum Treffpunkt und nicht zum Veranstaltungsort. Ihr Gastgeber vor Ort wird dann alles Weitere veranlassen. Angaben zum Treffpunkt finden Sie weiter unten.',
+		},
+		BOOKING_DETAILS: 'Buchungsangaben',
+		IMPORTANT_INSTRUCTIONS: 'Wichtiger Hinweis',
+		CANCELATION_POLICY: 'Stornierungsfrist',
+		NEED_HELP: 'Brauchen Sie Hilfe?',
+		VISIT_HELP_PAGE: 'Besuchen Sie unsere Hilfeseite',
+		URGENT_CALLS: 'Dringende Fragen? Wir sind rund um die Uhr erreichbar.',
+		SCAN_CODES: 'Codes scannen',
+		GRID: {
+			PURCHASED_BY: 'TicketkÃ¤ufe',
+			GUEST: 'GÃ¤ste',
+			SEATS: 'Sitzplätze',
+			EXPERIENCE_DATE: 'Erlebnisdatum',
+			DURATION: 'Dauer',
+			START_TIME: 'Beginn',
+			END_TIME: 'Ende',
+			VALID_UNTIL: 'GÃ¼ltigkeitsende',
+			LOCATION_REACH_HERE: 'Standort (bitte hier erscheinen)',
+			DIRECTIONS: 'Wegbeschreibung',
+			LOCAL_PARTNER_DETAILS: 'Lokaler Partner',
+			PARTNER_REF_NUMBER: 'Partnerreferenznummer',
+		},
+		COMMON_HELP_NOTE:
+			'Hinweis: Bei Fragen zu dieser AktivitÃ¤t oder Ihrer Reservierung wenden Sie sich bitte an unser',
+		COMMON_HELP_CENTER: 'Hilfecenter',
+		PENDING: {
+			EVENT_DETAILS: 'Erlebnisangaben',
+			STATUS_PENDING: 'Status: ausstehend',
+			RESERVATION_UNDER_PROGRESS:
+				'Die Reservierung wird bearbeitet. Sie erhalten in KÃ¼rze eine E-Mail mit Ihren Tickets.',
+			KINDLY_REFRESH:
+				'Aktualisieren Sie diese Seite, um Ihre Tickets zu sehen.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Buchen Sie einen Slot für Ihren Besuch',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'um Ihren bevorzugten Slot mindestens',
+				HOURS_BEFORE: 'Stunden vorher zu reservieren,',
+				SECOND_HALF: 'an dem Sie Ihren Besuch planen.',
+			},
+			CHECK_SLOT_MESSAGE: 'um die verfügbaren Slots zu überprüfen.',
+			CLICK_HERE: 'Klicken Sie hier',
+		},
+		CANCEL_RESERVATION_PENDING: 'Ihre Reservierung wurde abgebrochen',
+		TICKET_PAX_COUNT: 'Ticket {0} von {1}',
+		PURCHASE_DATE: 'Kaufdatum',
+		DISCLAIMER_HEADING: 'Haftungsausschluss',
+		PRICE: 'Preis',
+		DISCLAIMER_PARAGRAPH:
+			'Dieses Ticket berechtigt eine Person zum Eintritt in den/die Park(s) oder zu den oben angegebenen' +
+			'Veranstaltungen. Es ist nur am angegebenen Datum gültig. Bei besonders hohem Besucherandrang kann' +
+			'ein Ticket mit offenem Datum keinen Zugang zu dem/den Park(s) garantieren. Die Besucher stimmen zu,' +
+			' die am Eingang ausgehängte Geschäftsordnung der jeweiligen Zone einzuhalten. Es ist verboten, ' +
+			'Eintrittstickets ohne Genehmigung weiterzuverkaufen. Außerdem dürfen Eintrittstickets, sofern nicht' +
+			'anders vereinbart, nicht zu Werbe- oder Verkaufsförderungszwecken angeboten oder verwendet werden, d.' +
+			'h. nicht für eine Lotterie. Ein Ticket ohne Seriennummer von Disneyland® Paris ist ungültig. EURO DISNEY' +
+			'ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 2.875.978.999, 40 € - Lizenzen L-D - 2019 - 335, L - R - ' +
+			'2022 - 678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 und 4484, L - D - 2022 - 3405, ' +
+			'3420, 3421, 3422 und 3454.',
 	},
-	VOUCHER_BOOKING_DETAILS: 'Buchungsangaben',
-	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Wichtiger Hinweis',
-	VOUCHER_CANCELATION_POLICY: 'Stornierungsfrist',
-	VOUCHER_NEED_HELP: 'Brauchen Sie Hilfe?',
-	VOUCHER_VISIT_HELP_PAGE: 'Besuchen Sie unsere Hilfeseite',
-	VOUCHER_URGENT_CALLS:
-		'Dringende Fragen? Wir sind rund um die Uhr erreichbar.',
-	VOUCHER_SCAN_CODES: 'Codes scannen',
-	VOUCHER_GRID_PURCHASED_BY: 'TicketkÃ¤ufe',
-	VOUCHER_GRID_GUEST: 'GÃ¤ste',
-	VOUCHER_GRID_SEATS: 'Sitzplätze',
-	VOUCHER_GRID_EXPERIENCE_DATE: 'Erlebnisdatum',
-	VOUCHER_GRID_DURATION: 'Dauer',
-	VOUCHER_GRID_START_TIME: 'Beginn',
-	VOUCHER_GRID_END_TIME: 'Ende',
-	VOUCHER_GRID_VALID_UNTIL: 'GÃ¼ltigkeitsende',
-	VOUCHER_GRID_LOCATION_REACH_HERE: 'Standort (bitte hier erscheinen)',
-	VOUCHER_GRID_DIRECTIONS: 'Wegbeschreibung',
-	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Lokaler Partner',
-	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Partnerreferenznummer',
-	VOUCHER_COMMON_HELP_NOTE:
-		'Hinweis: Bei Fragen zu dieser AktivitÃ¤t oder Ihrer Reservierung wenden Sie sich bitte an unser',
-	VOUCHER_COMMON_HELP_CENTER: 'Hilfecenter',
-	VOUCHER_PENDING_EVENT_DETAILS: 'Erlebnisangaben',
-	VOUCHER_PENDING_STATUS_PENDING: 'Status: ausstehend',
-	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
-		'Die Reservierung wird bearbeitet. Sie erhalten in KÃ¼rze eine E-Mail mit Ihren Tickets.',
-	VOUCHER_PENDING_KINDLY_REFRESH:
-		'Aktualisieren Sie diese Seite, um Ihre Tickets zu sehen.',
-	VOUCHER_CANCEL_RESERVATION_PENDING: 'Ihre Reservierung wurde abgebrochen',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} in {1}',
 		VIEW_ALL_CATEGORY: 'Alle {0} anzeigen',

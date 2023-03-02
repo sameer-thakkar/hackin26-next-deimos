@@ -1,23 +1,21 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import dayjs from 'dayjs';
-import VoucherGridDetails from '../elements/voucherGridDetails';
-import TicketSection from '../elements/ticketSection';
+import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
+import TicketSection from 'Components/common/ticketSection/ticketSection';
 import Logo from 'Containers/common/logo';
-import RedemptionInstruction from '../elements/redemptionInstruction';
+import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
 import Conditional from 'Components/common/conditional';
 import {
 	getPaxDetailString,
 	getSeatmapDetailString,
 	getTicket,
-	TicketRedemptionMethods,
-	TicketVisibilityOverride,
 	timeConversion,
 	getIsDurationFixed,
-} from 'Utils/vouchers/voucherUtils';
-import HelpNumbers from '../elements/helpNumbers';
+} from 'Utils/voucherUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
+	PageIndicator,
 	VendorImage,
 	VoucherCancellationPolicy,
 	VoucherContainer,
@@ -33,14 +31,27 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import CalloutBanner from '../elements/calloutBanner';
+import CalloutBanner from 'Components/common/callout/calloutBanner';
+import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
+import {
+	TicketRedemptionMethods,
+	TicketVisibilityOverride,
+	TVoucherData,
+} from './interface';
+import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
 
-const VoucherBody = ({ bookingDetails, isDummy }) => {
+const VoucherBody = ({
+	bookingDetails,
+	isDummy,
+	pages,
+	currentPage,
+}: TVoucherData) => {
 	const [isFooterOpen, setIsFooterOpen] = useState<boolean>(true);
 
 	const {
 		extraInformationHtml,
 		bookingID,
+		bookingCreationDate,
 		customerName,
 		paxDetails,
 		tour: {
@@ -66,26 +77,31 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 		experienceCountry: experience,
 		cardCountry: card,
 		isOpenDated,
-		isWanderfestBooking,
 		slotSubmissionLink,
 		availableSlotsLink,
 		bookingAdvanceHour,
+		multiplePage,
+		isDisneyVoucher,
+		paxIndividualDetails,
+		bookingCurrencyCode,
 	} = bookingDetails;
-
 	const escortedEntry: boolean =
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
 	const { ticketType, multipleTickets } = getTicket(tickets);
 	const hideAttachments: boolean =
 		calloutVisibilityOverride === TicketVisibilityOverride.HIDE ||
 		escortedEntry ||
-		slotSubmissionLink ||
+		slotSubmissionLink?.length > 0 ||
 		!tickets ||
 		tickets?.length < 1;
 	const experienceCountry: string = experience;
 	const cardCountry: string = card;
 	const cancellationPolicy: string = cancellation;
 	const isDurationFixed = getIsDurationFixed(tourInventoryType);
-
+	const paxSellingPrice =
+		multiplePage && bookingCurrencyCode && paxIndividualDetails
+			? `${bookingCurrencyCode} ${paxIndividualDetails?.paxPrice}`
+			: null;
 	return (
 		<VoucherContainer>
 			<VoucherLogoContainer>
@@ -94,10 +110,27 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 			<Conditional if={isDummy}>
 				<CalloutBanner type='isDummy' />
 			</Conditional>
+			<Conditional if={multiplePage}>
+				<PageIndicator>
+					<Image
+						width={12}
+						height={14}
+						alt='Ticket Icon'
+						src='https://cdn-imgix-open.headout.com/voucher/ticketIcon.svg'
+					/>
+					<p className='page-count'>
+						{strings.formatString(
+							strings.VOUCHER.TICKET_PAX_COUNT,
+							currentPage ?? 1,
+							pages ?? 1,
+						)}
+					</p>
+				</PageIndicator>
+			</Conditional>
 			<VoucherHeaderContainer>
 				<div>
 					<LH3>
-						{strings.VOUCHER_BOOKING_ID} {bookingID}
+						{strings.VOUCHER.BOOKING_ID} {bookingID}
 					</LH3>
 					<h2>{tourGroupName}</h2>
 					<p className='tour-name'>{tourName}</p>
@@ -126,21 +159,21 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 					<div className='voucher-ticket-header'>
 						<LH2>
 							{multipleTickets || ticketType.pdf?.length >= 1
-								? strings.VOUCHER_YOUR_TICKET
+								? strings.VOUCHER.YOUR_TICKET
 								: ticketType.text?.length >= 1
-								? strings.VOUCHER_CONFIRMATION_NUMBER
-								: strings.VOUCHER_SCAN_TICKETS}
+								? strings.VOUCHER.CONFIRMATION_NUMBER
+								: strings.VOUCHER.SCAN_TICKETS}
 						</LH2>
 						<Conditional if={multipleTickets}>
 							<LP className='ticket-subheading'>
-								{strings.VOUCHER_DOWNLOAD_AND_SHOW}
+								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
 							</LP>
 						</Conditional>
 						<Conditional
 							if={ticketType.pdf?.length >= 1 && !multipleTickets}
 						>
 							<LP className='ticket-subheading'>
-								{strings.VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH}
+								{strings.VOUCHER.DOWNLOAD_AND_SHOW_PARAGRAPH}
 							</LP>
 						</Conditional>
 					</div>
@@ -149,9 +182,9 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 				<Conditional if={escortedEntry}>
 					<CalloutBanner type='isEscortedEntry' />
 				</Conditional>
-				<Conditional if={isWanderfestBooking && slotSubmissionLink}>
+				<Conditional if={slotSubmissionLink}>
 					<CalloutBanner
-						type='isWanderfestBooking'
+						type='isPseudoOpenDated'
 						availableSlotsLink={availableSlotsLink}
 						bookingAdvanceHour={bookingAdvanceHour}
 						slotSubmissionLink={slotSubmissionLink}
@@ -167,7 +200,7 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 				</Conditional>
 			</VoucherTicketContainer>
 			<VoucherPaxDetails>
-				<LH2>{strings.VOUCHER_BOOKING_DETAILS}</LH2>
+				<LH2>{strings.VOUCHER.BOOKING_DETAILS}</LH2>
 				<VoucherGridDetails
 					customerName={customerName}
 					meetingPointAddress={meetingPointAddress}
@@ -207,7 +240,12 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 					seatmapDetails={getSeatmapDetailString(seatmapDetails)}
 					vendorName={vendorName}
 					vendorContactInfo={vendorContactInfo}
-					paxString={getPaxDetailString(paxDetails)}
+					paxPrice={paxSellingPrice}
+					paxString={
+						multiplePage
+							? paxIndividualDetails?.paxString
+							: getPaxDetailString(paxDetails)
+					}
 				/>
 			</VoucherPaxDetails>
 			<Conditional if={extraInformationHtml}>
@@ -218,7 +256,7 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 						open
 					>
 						<summary className='flex-row'>
-							<LH1>{strings.VOUCHER_IMPORTANT_INSTRUCTIONS}</LH1>
+							<LH1>{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}</LH1>
 							<div
 								className={`arrow-icon ${
 									isFooterOpen ? 'rotate' : ''
@@ -251,16 +289,16 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 				<div>
 					<hr />
 					<VoucherCancellationPolicy>
-						<LH3>{strings.VOUCHER_CANCELATION_POLICY}</LH3>
+						<LH3>{strings.VOUCHER.CANCELATION_POLICY}</LH3>
 						<p>{cancellationPolicy}</p>
 					</VoucherCancellationPolicy>
 				</div>
 			</Conditional>
 			<VoucherHelpSection>
 				<hr />
-				<LH3>{strings.VOUCHER_NEED_HELP}</LH3>
-				<LP className='helpSectionP'>
-					{strings.VOUCHER_VISIT_HELP_PAGE}
+				<LH3>{strings.VOUCHER.NEED_HELP}</LH3>
+				<LP className='help-section-paragraph'>
+					{strings.VOUCHER.VISIT_HELP_PAGE}
 				</LP>
 				<div className='help-page-link'>
 					<a
@@ -271,7 +309,9 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 						{`${getBaseUrl()}/help`}
 					</a>
 				</div>
-				<LP className='helpSectionP'>{strings.VOUCHER_URGENT_CALLS}</LP>
+				<LP className='help-section-paragraph'>
+					{strings.VOUCHER.URGENT_CALLS}
+				</LP>
 
 				<HelpNumbers
 					experienceCountry={experienceCountry}
@@ -279,6 +319,16 @@ const VoucherBody = ({ bookingDetails, isDummy }) => {
 				/>
 			</VoucherHelpSection>
 			<hr />
+			<Conditional if={isDisneyVoucher && multiplePage}>
+				<DisneyVoucherDetails
+					bookingPurchaseDate={
+						bookingCreationDate
+							? dayjs(bookingCreationDate).format('MMM DD, YYYY')
+							: undefined
+					}
+					ticket={tickets[0]}
+				/>
+			</Conditional>
 		</VoucherContainer>
 	);
 };

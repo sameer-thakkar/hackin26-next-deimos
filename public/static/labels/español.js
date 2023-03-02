@@ -1725,50 +1725,81 @@ export const ES = {
 		RESCHEDULE_SHEET_CTA: 'Vale',
 	},
 	// ****************** Voucher Page ************************
-	DUMMY_CALLOUT_COPY:
-		'Esta entrada se ha generado para pruebas internas. No es válida para su uso.',
-	VOUCHER_BOOKING_ID: 'No. de reserva',
-	VOUCHER_DOWNLOAD_AND_SHOW: 'descargar y presentar la entrada',
-	VOUCHER_YOUR_TICKET: 'Tu entrada',
-	VOUCHER_CONFIRMATION_NUMBER: 'Ver nÃºmero de confirmaciÃ³n',
-	VOUCHER_SCAN_TICKETS: 'escanear el cÃ³digo',
-	VOUCHER_DOWNLOAD_TICKETS: 'Descargar la entrada',
-	VOUCHER_DOWNLOAD_AND_SHOW_PARAGRAPH:
-		'Descarga y presenta estas entradas en el recinto.',
-	VOUCHER_ESCORTED_ENTRY_CALLOUT: {
-		TITLE: 'InformaciÃ³n importante',
-		PARAGRAPH:
-			'DirÃ­gete al punto de encuentro y no a la atracciÃ³n. A partir de ahÃ­, Â¡tu anfitriÃ³n se encargarÃ¡ del resto! DesplÃ¡zate hacia abajo para ver los detalles del punto de encuentro.',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'Esta entrada se ha generado para pruebas internas. No es válida para su uso.',
+		BOOKING_ID: 'No. de reserva',
+		DOWNLOAD_AND_SHOW: 'descargar y presentar la entrada',
+		YOUR_TICKET: 'Tu entrada',
+		CONFIRMATION_NUMBER: 'Ver nÃºmero de confirmaciÃ³n',
+		SCAN_TICKETS: 'escanear el cÃ³digo',
+		DOWNLOAD_TICKETS: 'Descargar la entrada',
+		DOWNLOAD_AND_SHOW_PARAGRAPH:
+			'Descarga y presenta estas entradas en el recinto.',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'InformaciÃ³n importante',
+			PARAGRAPH:
+				'DirÃ­gete al punto de encuentro y no a la atracciÃ³n. A partir de ahÃ­, Â¡tu anfitriÃ³n se encargarÃ¡ del resto! DesplÃ¡zate hacia abajo para ver los detalles del punto de encuentro.',
+		},
+		BOOKING_DETAILS: 'Detalles de la reserva',
+		IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
+		CANCELATION_POLICY: 'PolÃ­tica de cancelaciÃ³n',
+		NEED_HELP: 'ÃÂ¿Necesitas ayuda?',
+		VISIT_HELP_PAGE: 'Visita nuestra PÃÂ¡gina de ayuda',
+		URGENT_CALLS: 'ÃÂ¿AlgÃÂºn problema urgente? ContÃÂ¡ctanos 24/7',
+		SCAN_CODES: 'escanear el cÃ³digo',
+		GRID: {
+			PURCHASED_BY: 'Compra realizada por',
+			GUEST: 'Participantes',
+			SEATS: 'Asientos',
+			EXPERIENCE_DATE: 'Fecha de la experiencia',
+			DURATION: 'Indicaciones para llegar',
+			START_TIME: 'Inicio',
+			END_TIME: 'Fin',
+			VALID_UNTIL: 'VÃÂ¡lido hasta',
+			LOCATION_REACH_HERE: 'PresÃÂ©ntate en',
+			DIRECTIONS: 'Directions',
+			LOCAL_PARTNER_DETAILS: 'Socio local - Nombre y contacto',
+			PARTNER_REF_NUMBER: 'Socio local - NÃÂºm. de referencia',
+		},
+		COMMON_HELP_NOTE:
+			'Nota: si tienes alguna pregunta sobre esta experiencia o alguna duda sobre tu reserva, por favor ponte en contacto con nuestro',
+		COMMON_HELP_CENTER: 'centro de atenciÃ³n al cliente',
+		PENDING: {
+			PENDING_EVENT_DETAILS: 'Detalles de tu reserva',
+			PENDING_STATUS_PENDING: 'Estatus: Pendiente',
+			PENDING_RESERVATION_UNDER_PROGRESS:
+				'Tu reserva estÃ¡ siendo procesada. Te enviaremos tus entradas por correo electrÃ³nico en breve.',
+			PENDING_KINDLY_REFRESH:
+				'Por favor, actualiza esta pÃ¡gina para ver tus entradas.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Reserva un horario para tu visita',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'para reservar tu horario preferido al menos',
+				HOURS_BEFORE: 'horas antes de',
+				SECOND_HALF: 'que planeas visitar.',
+			},
+			CHECK_SLOT_MESSAGE: 'para verificar los horarios disponibles.',
+			CLICK_HERE: 'Haz clic aquí',
+		},
+		CANCEL_RESERVATION_PENDING: 'Tu reserva ha sido cancelada',
+		TICKET_PAX_COUNT: 'Entrada {0} de {1}',
+		PURCHASE_DATE: 'Fecha de compra',
+		DISCLAIMER_HEADING: 'Aviso legal',
+		PRICE: 'Precio',
+		DISCLAIMER_PARAGRAPH:
+			'Esta entrada da acceso a una persona al parque o parques o al evento indicado anteriormente. ' +
+			'Solo es válida para la(s) fecha(s) indicada(s). Una entrada sin fecha no garantiza el acceso ' +
+			'al/los parque(s) en caso de que el parque esté lleno ese día. La persona se responsabiliza de ' +
+			'cumplir el Reglamento de cada zona del parque. Dicho Reglamento se encuentra en el punto de entrada ' +
+			'a cada zona. Está prohibida la reventa de la entrada, salvo autorización expresa. Además, a menos ' +
+			'que se acuerde lo contrario, las entradas no deben ofrecerse ni utilizarse con fines publicitarios ' +
+			'o promocionales, por ejemplo en loterías. Una entrada que no tenga un número de serie de Disneyland® ' +
+			'Paris no será válida. EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2.875.978.999,40 - ' +
+			'Licencias L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 y ' +
+			'4484, L-D-2022-3405, 3420, 3421, 3422 y 3454.',
 	},
-	VOUCHER_BOOKING_DETAILS: 'Detalles de la reserva',
-	VOUCHER_IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
-	VOUCHER_CANCELATION_POLICY: 'PolÃ­tica de cancelaciÃ³n',
-	VOUCHER_NEED_HELP: 'ÃÂ¿Necesitas ayuda?',
-	VOUCHER_VISIT_HELP_PAGE: 'Visita nuestra PÃÂ¡gina de ayuda',
-	VOUCHER_URGENT_CALLS: 'ÃÂ¿AlgÃÂºn problema urgente? ContÃÂ¡ctanos 24/7',
-	VOUCHER_SCAN_CODES: 'escanear el cÃ³digo',
-	VOUCHER_GRID_PURCHASED_BY: 'Compra realizada por',
-	VOUCHER_GRID_GUEST: 'Participantes',
-	VOUCHER_GRID_SEATS: 'Asientos',
-	VOUCHER_GRID_EXPERIENCE_DATE: 'Fecha de la experiencia',
-	VOUCHER_GRID_DURATION: 'Indicaciones para llegar',
-	VOUCHER_GRID_START_TIME: 'Inicio',
-	VOUCHER_GRID_END_TIME: 'Fin',
-	VOUCHER_GRID_VALID_UNTIL: 'VÃÂ¡lido hasta',
-	VOUCHER_GRID_LOCATION_REACH_HERE: 'PresÃÂ©ntate en',
-	VOUCHER_GRID_DIRECTIONS: 'Directions',
-	VOUCHER_GRID_LOCAL_PARTNER_DETAILS: 'Socio local - Nombre y contacto',
-	VOUCHER_GRID_PARTNER_REF_NUMBER: 'Socio local - NÃÂºm. de referencia',
-	VOUCHER_COMMON_HELP_NOTE:
-		'Nota: si tienes alguna pregunta sobre esta experiencia o alguna duda sobre tu reserva, por favor ponte en contacto con nuestro',
-	VOUCHER_COMMON_HELP_CENTER: 'centro de atenciÃ³n al cliente',
-	VOUCHER_PENDING_EVENT_DETAILS: 'Detalles de tu reserva',
-	VOUCHER_PENDING_STATUS_PENDING: 'Estatus: Pendiente',
-	VOUCHER_PENDING_RESERVATION_UNDER_PROGRESS:
-		'Tu reserva estÃ¡ siendo procesada. Te enviaremos tus entradas por correo electrÃ³nico en breve.',
-	VOUCHER_PENDING_KINDLY_REFRESH:
-		'Por favor, actualiza esta pÃ¡gina para ver tus entradas.',
-	VOUCHER_CANCEL_RESERVATION_PENDING: 'Tu reserva ha sido cancelada',
 	BROWSE_BY_THEMES: {
 		CATEGORY_SUB_IN_CITY: '{0} en {1}',
 		VIEW_ALL_CATEGORY: 'Ver todas las experiencias',
