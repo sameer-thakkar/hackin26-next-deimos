@@ -67,6 +67,8 @@ const ScreenWrapper = styled.div`
 			.after-date-wrapper {
 				min-height: auto !important;
 				margin-bottom: 2.4rem;
+				position: relative;
+				z-index: 1;
 			}
 
 			.seat-time-selector-wrapper {
