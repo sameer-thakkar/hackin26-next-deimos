@@ -77,12 +77,12 @@ export default function TicketSection({
 								<div className='qr-ticket-type text-center'>
 									{ticket.id}
 								</div>
-								{ticket.name && (
-									<div className='ticket-name text-center'>
-										{ticket.name}
-									</div>
-								)}
 							</div>
+							<Conditional if={ticket?.name}>
+								<div className='ticket-name qr text-center'>
+									{ticket?.name}
+								</div>
+							</Conditional>
 						</div>
 					))}
 				</div>

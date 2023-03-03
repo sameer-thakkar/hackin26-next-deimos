@@ -54,8 +54,9 @@ export const TicketContainer = styled.div`
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 					color: ${colors.GREY_DS.G2};
 					position: absolute;
-					top: 78%;
+					top: 86%;
 					left: 50%;
+					width: 100px;
 					-webkit-transform: translateX(-50%);
 					transform: translateX(-50%);
 				}
@@ -145,12 +146,6 @@ export const TicketContainer = styled.div`
 
 			.grid-element {
 				.qr-container {
-					.ticket-name {
-						${getFontDetailsByLabel(
-							TYPE_LABELS.MISC_OVERLINE_LARGE,
-						)};
-					}
-
 					.qr-ticket-type {
 						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 					}
@@ -158,6 +153,10 @@ export const TicketContainer = styled.div`
 						height: 20rem;
 						width: 20rem;
 					}
+				}
+
+				.ticket-name.qr {
+					${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
 				}
 			}
 		}
