@@ -137,6 +137,7 @@ import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { isMultiVariantProduct } from 'Utils/productUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -851,6 +852,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const isCritical = isCriticalPath(ctx);
 	const isCriticalEnabled = isCriticalEnabledPath(pathname);
 	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+	const { host } = req ? req.headers : window.location;
 
 	if (cookieHSID) {
 		store.dispatch(setSandboxID({ hsid: cookieHSID }));
@@ -935,12 +937,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		return redirectTo(res, `/${cookieLang}${location.asPath}`);
 	}
 
-	if (isServer) {
-		const host = req.headers.host;
-
+	if (isWhitelabel({ host })) {
+		const path = req ? req.path : window.location.pathname;
 		if (
-			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(
-				route => req && req.path && req.path.includes(`/${route}/`),
+			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
+				path?.includes(`/${route}/`),
 			)
 		) {
 			if (host.startsWith('book.')) {
@@ -953,7 +954,9 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				return redirectTo(res, BARCELONA_PASS_URL);
 			}
 		}
+	}
 
+	if (isServer) {
 		try {
 			await initCookies(req, res, ctx);
 		} catch (e) {
@@ -1053,7 +1056,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	//Redirects for evanevans.headout.com and other affiliate specific sub-domains
 	const state = store.getState();
 	const currentPage = getCurrentPage(state);
-	const host = getHost(state);
 	const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
 	if (whitelistedCategoryUrl) {
 		switch (currentPage) {
