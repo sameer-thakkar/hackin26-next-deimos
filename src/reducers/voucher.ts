@@ -8,9 +8,8 @@ export const voucherReducer = (state = {}, action) => {
 
 			// parsing html for redemption instructions
 			voucherData.extraInformationHtml = getParsedHtml(
-				voucherData.extraInformationHtml,
+				voucherData.extraInformationHtml ?? '',
 			);
-
 			return {
 				...state,
 				...voucherData,

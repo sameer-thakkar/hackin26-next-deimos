@@ -106,6 +106,7 @@ export const TicketContainer = styled.div`
 	.grid-container.barcode {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0px;
+		row-gap: 16px;
 	}
 
 	.multi-ticket-margin {
