@@ -96,6 +96,7 @@ const BannerCarousel = ({
 	className,
 	cityDisplayName,
 	trackClick,
+	searchBarProps,
 }) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
@@ -156,6 +157,7 @@ const BannerCarousel = ({
 				pageType={pageType}
 				banner={BANNER_HOMEPAGE_MOBILE}
 				renderImage={true}
+				searchBarProps={searchBarProps}
 			/>
 		);
 	}

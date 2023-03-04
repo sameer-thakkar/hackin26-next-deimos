@@ -7,7 +7,6 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
-import SearchBox from 'Components/common/searchBox';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
@@ -42,6 +41,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { SpaceBlock } from 'Containers/desktop/homePage';
+import WhyHeadoutSection from 'Components/common/homePageRevamp/whyHeadoutSection';
 
 /* Styled Components */
 const HomePageWrapper = styled.div`
@@ -118,10 +119,15 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
+			location,
+			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 
 		if (!citiesMap) return <PageLoader />;
-
+		const { query } = location;
+		const { lang } = query;
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -131,13 +137,18 @@ class HomePage extends React.Component {
 					pageType={PAGE_TYPE.HOME}
 					isMobile
 					trackClick={this.trackBannerClick}
+					searchBarProps={{
+						searchLocation: SEARCH_LOCATION.LEFT,
+						location,
+						lang,
+						setFetchNearbyCities,
+						handleSearchBarDropdown,
+						searchBarDropdownStatus,
+						autoScrollOnFocus: true,
+					}}
 				/>
-				<div className='feed-container search-feed-container'>
-					<SearchBox
-						currentPage={PAGE_TYPE.HOME}
-						searchLocation={SEARCH_LOCATION.MID}
-					/>
-				</div>
+				<div id='home-page-content' />
+				<WhyHeadoutSection />
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(
 						1,

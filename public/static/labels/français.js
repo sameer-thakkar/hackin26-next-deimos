@@ -1813,4 +1813,19 @@ export const FR = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'Less is more',
+	LESS_IS_MORE_TEXT:
+		'At Headout, you only find the best. We do the dirty work so you don’t have to.',
+	GREED_IS_GOOD_TITLE: 'Greed is good',
+	GREED_IS_GOOD_TEXT:
+		'With quality, you also get lowest prices, last-minute availability and 24x7 support.',
+	WE_DONT_JUDGE_TITLE: 'We don’t judge',
+	WE_DONT_JUDGE_TEXT:
+		'Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'No pain, only gain',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
+	HOME_PAGE_BANNER_HEADING:
+		"The world's best experiences curated just for you",
 };

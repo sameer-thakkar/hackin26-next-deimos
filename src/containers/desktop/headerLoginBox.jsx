@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -27,11 +27,33 @@ import { openLoginModal } from 'Actions/user';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-const LoginText = styled.span`
+const SecondaryButtonCSS = css`
+	height: 3.6em;
+	padding: 1rem 1.2rem;
+	border: 1px solid ${colors.GREY_DS.G2};
 	color: ${colors.GREY_DS.G2};
-
-	&.login-text-span {
+	.login-text-span {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+	}
+	&:hover {
+		background: ${colors.PURPS};
+		border: 1px solid ${colors.PURPS};
+		span {
+			color: ${colors.WHITE};
+		}
+	}
+`;
+const PrimaryButtonCSS = css`
+	height: 4rem;
+	padding: 0.8rem 1.2rem;
+	border: none;
+	color: ${colors.WHITE};
+	background: ${colors.PURPS};
+	.login-text-span {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+	}
+	&:hover {
+		background: ${colors.PURPS_DARK};
 	}
 `;
 
@@ -42,24 +64,13 @@ const HeaderLoginBoxWrapper = styled.div`
 	align-items: center;
 
 	.login-text {
-		border: 1px solid ${colors.GREY_DS.G2};
 		cursor: pointer;
 		display: flex;
+		justify-content: center;
 		align-items: center;
 		border-radius: 0.4em;
-		justify-content: center;
-		height: 3.6em;
-		padding: 1rem 1.2rem;
-
-		&:hover {
-			background: ${colors.PURPS};
-			border: 1px solid ${colors.PURPS};
-
-			span {
-				color: ${colors.WHITE};
-			}
-		}
-
+		${({ primaryButton }) =>
+			primaryButton ? PrimaryButtonCSS : SecondaryButtonCSS}
 		svg {
 			width: 1em;
 			height: 1em;
@@ -162,6 +173,7 @@ const HeaderLogin = ({
 	openModal,
 	checkoutFlow,
 	ignoreWishList,
+	primaryButton,
 }) => {
 	React.useEffect(() => {
 		onFetchUserDetails({ cookies });
@@ -187,11 +199,12 @@ const HeaderLogin = ({
 	}
 
 	return !isUserInfoLoading ? (
-		<HeaderLoginBoxWrapper className='header-login-box-wrapper'>
+		<HeaderLoginBoxWrapper
+			primaryButton={primaryButton}
+			className='header-login-box-wrapper'
+		>
 			<div className='login-text' onClick={handleSignInButtonClick}>
-				<LoginText className='login-text-span'>
-					{strings.CMN_SIGN_IN}
-				</LoginText>
+				<span className='login-text-span'>{strings.CMN_SIGN_IN}</span>
 			</div>
 		</HeaderLoginBoxWrapper>
 	) : (
@@ -205,7 +218,6 @@ HeaderLogin.propTypes = {
 	wishlistCount: PropTypes.number,
 	onSignOut: PropTypes.func,
 	checkoutFlow: PropTypes.bool,
-	showWishlist: PropTypes.bool,
 	onFetchUserDetails: PropTypes.func,
 	isFetchingUser: PropTypes.bool,
 	cookies: PropTypes.object,
