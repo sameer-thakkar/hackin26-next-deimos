@@ -30,7 +30,6 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 	isExperiencePageUrl,
-	isHomePageUrl,
 } from 'Utils/urlUtils';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
@@ -59,8 +58,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { Chevron } from 'Assets/commonSvgs';
 
-const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
-const StyledMobileHeader = styled.div`
+const MobileHeader = styled.div`
 	&.mobile-header {
 		position: fixed;
 		top: 0;
@@ -68,10 +66,7 @@ const StyledMobileHeader = styled.div`
 		justify-content: space-between;
 		width: 100%;
 		height: 5.6rem;
-		background-color: ${({ $transparentBg }) =>
-			!$transparentBg && colors.WHITE};
-		background: ${({ $transparentBg }) =>
-			$transparentBg && transparentBgGradient};
+		background-color: ${colors.WHITE};
 		z-index: ${({ currentPage }) =>
 			currentPage === PAGE_TYPE.SEARCH_LIST ? `100` : `100001`};
 		padding: 0 2.4em;
@@ -222,17 +217,9 @@ const HeaderElementSection = styled.div`
 
 	.elementText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		color: ${({ $whiteText }) =>
-			$whiteText ? colors.WHITE : colors.GREY['44']};
+		color: ${colors.GREY['44']};
 		margin-left: 0.4rem;
 	}
-	${({ $whiteText }) =>
-		$whiteText &&
-		`
-			svg{
-				stroke: ${colors.WHITE} !important;
-			}
-		`}
 
 	.no-margin {
 		margin-left: 0;
@@ -468,8 +455,6 @@ class HeaderElements extends React.Component {
 			languageCode,
 			currenciesMap,
 			router,
-			homePageTransparentBar,
-			location,
 		} = this.props;
 		if (!languageMap) return;
 		const currency =
@@ -484,14 +469,10 @@ class HeaderElements extends React.Component {
 				?.code.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-		const isTransparentBar =
-			homePageTransparentBar && isHomePageUrl(location.pathname);
-
 		return (
-			<StyledMobileHeader
+			<MobileHeader
 				currentPage={currentPage}
 				className='mobile-header'
-				$transparentBg={isTransparentBar}
 				ref={this.selfRef}
 			>
 				<div className='left confirmation-header'>
@@ -502,17 +483,11 @@ class HeaderElements extends React.Component {
 					</Conditional>
 
 					<Conditional if={!this.shouldShowBackButton()}>
-						<Logo
-							forceFullyWhitewash={homePageTransparentBar}
-							clickUrl='/'
-						/>
+						<Logo clickUrl='/' />
 					</Conditional>
 				</div>
 				<div className='right'>
-					<HeaderElementSection
-						$whiteText={isTransparentBar}
-						onClick={this.changeLanguageOnClick}
-					>
+					<HeaderElementSection onClick={this.changeLanguageOnClick}>
 						<Conditional
 							if={
 								!isErrorPage &&
@@ -523,7 +498,6 @@ class HeaderElements extends React.Component {
 							<GlobeIcon
 								isMobile={true}
 								className='descriptionIcon'
-								stroke={isTransparentBar && colors.WHITE}
 							/>
 							<span className='elementText'>{languageText}</span>
 						</Conditional>
@@ -535,7 +509,6 @@ class HeaderElements extends React.Component {
 						}
 					>
 						<HeaderElementSection
-							$whiteText={isTransparentBar}
 							onClick={this.changeCurrencyOnClick}
 						>
 							<span className='elementText no-margin currency-local-symbol'>
@@ -556,7 +529,7 @@ class HeaderElements extends React.Component {
 					(!isStudentDiscountPage || this.showHeaderLanguageOnly()) &&
 					this.getLanguageSelectorModal()}
 				{!isStudentDiscountPage && this.getCurrencySelectorModal()}
-			</StyledMobileHeader>
+			</MobileHeader>
 		);
 	}
 }

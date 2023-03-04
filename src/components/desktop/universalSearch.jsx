@@ -22,7 +22,7 @@ import {
 	getCurrentCity,
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
-import { getWebPathString, isHomePageUrl } from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
 /* Components/Containers */
 import SearchResults from 'Components/common/searchResults';
@@ -38,29 +38,25 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Constants */
-import {
-	PAGE_TYPE,
-	SEARCH_DEBOUNCE_DELAY,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_DEBOUNCE_DELAY } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /* Styled Components */
-const StyledUniversalSearchStrip = styled.div`
+const UniversalSearchStripStyled = styled.div`
 	position: relative;
-	top: ${({ $justifyLeft }) => ($justifyLeft ? '0' : '0.4rem')};
+	top: 0.4rem;
 	z-index: 10;
 	margin: 0 0 0.8rem;
 	display: flex;
-	justify-content: ${({ $justifyLeft }) =>
-		$justifyLeft ? 'flex-start' : 'center'};
+	justify-content: center;
+
 	.top-modified {
 		top: 6.4rem !important;
 	}
 
 	.universal-dropdown-container {
-		top: ${({ $justifyLeft }) => ($justifyLeft ? '6.6' : '5.6rem')};
+		top: 5.6rem;
 	}
 
 	&:focus-within {
@@ -70,22 +66,14 @@ const StyledUniversalSearchStrip = styled.div`
 	}
 `;
 
-const StyledUniversalSearchWrapper = styled.div`
+const UniversalSearchWrapper = styled.div`
 	padding: 0 0.6rem 0 0;
-
 	position: relative;
 	display: flex;
 	align-items: center;
 	background: ${colors.GREY_DS.G8};
 	border: 1px solid ${colors.GREY_DS.G6};
-	height: ${({ $newLayout }) => ($newLayout ? '6.4rem' : '4.8rem')};
-	${({ $newLayout }) =>
-		$newLayout &&
-		`
-		background: ${colors.WHITE};
-		padding-left: 2rem;
-		filter: drop-shadow(0px -1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.12));`}
-
+	height: 4.8rem;
 	width: 40.8rem;
 	border-radius: 0.8rem;
 
@@ -93,14 +81,6 @@ const StyledUniversalSearchWrapper = styled.div`
 		width: 2rem;
 		height: 2rem;
 		margin-left: 1.6rem;
-		${({ $newLayout }) =>
-			$newLayout &&
-			`
-		width: 2.4rem;
-		height: 2.4rem;
-		position: absolute;
-		right: 20px;
-		`}
 	}
 
 	input {
@@ -229,7 +209,6 @@ const SearchResultLinks = styled.a`
 
 const TOP_DESTINATIONS = 'Top Destinations';
 const RECENTLY_SEARCHED = 'Recently Searched';
-const SEARCH_PLACEHOLDER = 'Where are you heading?';
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -406,17 +385,12 @@ class UniversalSelectorElements extends React.Component {
 			handleSearchBarDropdown,
 			searchLocation,
 			autoScrollOnFocus,
-			location,
 		} = this.props;
 		this.setState({
 			isUniversalSearchInputFocused: true,
 		});
-		const isHomePage = isHomePageUrl(location.pathname);
 		if (autoScrollOnFocus)
-			scrollElementToBelowDesktopHeader(
-				this.containerRef.current,
-				isHomePage ? 80 : 5,
-			);
+			scrollElementToBelowDesktopHeader(this.containerRef.current, 5);
 		let initialState;
 		if (this.showCloseByCities) {
 			initialState = TOP_DESTINATIONS;
@@ -652,12 +626,8 @@ class UniversalSelectorElements extends React.Component {
 		)}`;
 
 		return (
-			<StyledUniversalSearchStrip
-				$justifyLeft={searchLocation === SEARCH_LOCATION.LEFT}
-				className={'universal-search-strip'}
-			>
-				<StyledUniversalSearchWrapper
-					$newLayout={searchLocation === SEARCH_LOCATION.LEFT}
+			<UniversalSearchStripStyled className={'universal-search-strip'}>
+				<UniversalSearchWrapper
 					className='city-selector-wrapper'
 					ref={this.containerRef}
 				>
@@ -669,11 +639,7 @@ class UniversalSelectorElements extends React.Component {
 						autoComplete='off'
 						value={universalInputValue}
 						onChange={this.handleUniversalSearchInput}
-						placeholder={
-							searchLocation === SEARCH_LOCATION.LEFT
-								? SEARCH_PLACEHOLDER
-								: strings.CITY_SEARCH_PAGE.HEADING
-						}
+						placeholder={strings.CITY_SEARCH_PAGE.HEADING}
 						onFocus={this.handleCitySearchFocus}
 						onKeyDown={this.handleKeyBoardKeys}
 						onMouseEnter={this.handleCloseByCities}
@@ -762,8 +728,8 @@ class UniversalSelectorElements extends React.Component {
 							</Conditional>
 						</UniversalSearchResultsDropdown>
 					</Conditional>
-				</StyledUniversalSearchWrapper>
-			</StyledUniversalSearchStrip>
+				</UniversalSearchWrapper>
+			</UniversalSearchStripStyled>
 		);
 	}
 }

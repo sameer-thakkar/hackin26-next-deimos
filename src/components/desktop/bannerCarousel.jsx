@@ -95,7 +95,6 @@ const BannerCarouselElements = ({
 	currentPage,
 	cityDisplayName,
 	trackClick,
-	searchBarProps,
 }) => {
 	const slider = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
@@ -146,7 +145,6 @@ const BannerCarouselElements = ({
 				pageType={currentPage}
 				banner={BANNER_HOMEPAGE}
 				renderImage
-				searchBarProps={searchBarProps}
 			/>
 		);
 	}

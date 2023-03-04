@@ -8,7 +8,6 @@ import { fetchSearchResults } from 'Thunks/search';
 import { getApiString } from './urlUtils';
 import { trackEvent } from './analytics';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
 
 const backClick = () => {
 	Router.back();
@@ -26,8 +25,6 @@ const getTotalUnavailableResults = products => {
 	});
 	return totalUnavailableResults;
 };
-export const checkIfSearchPage = currentPage =>
-	currentPage === PAGE_TYPE.SEARCH;
 
 const getListOfIds = searchItems => {
 	if (!searchItems) {

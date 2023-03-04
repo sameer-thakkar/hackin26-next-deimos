@@ -171,26 +171,25 @@ class SearchBoxElements extends React.PureComponent {
 					},
 				},
 			);
-		} else {
-			Router.replace(
-				{
-					pathname: `${lang ? `/[lang]` : ''}/search`,
-					query: {
-						c: getWebPathString(String(cityCode)),
-						q: value,
-						lang,
-					},
-				},
-				{
-					pathname: `${lang ? `/${lang}` : ''}/search`,
-					query: {
-						c: getWebPathString(String(cityCode)),
-						q: value,
-						lang,
-					},
-				},
-			);
 		}
+		Router.replace(
+			{
+				pathname: `${lang ? `/[lang]` : ''}/search`,
+				query: {
+					c: getWebPathString(String(cityCode)),
+					q: value,
+					lang,
+				},
+			},
+			{
+				pathname: `${lang ? `/${lang}` : ''}/search`,
+				query: {
+					c: getWebPathString(String(cityCode)),
+					q: value,
+					lang,
+				},
+			},
+		);
 	};
 
 	render = () => (

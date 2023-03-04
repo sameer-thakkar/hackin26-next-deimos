@@ -2,7 +2,6 @@ import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentCountryCode,
-	getCurrentPage,
 	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromTag,
@@ -47,7 +46,7 @@ export const getCanonicalUrl = ({ params: { lang } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
 	return `${getBaseUrl()}${langPrefix}`;
 };
-export const checkIsHomePage = currentPage => currentPage === PAGE_TYPE.HOME;
+
 export const sendHomePageViewEvent = () => {
 	trackPageView({
 		pageType: PAGE_TYPE.HOME,

@@ -335,7 +335,7 @@ export const filterPredicateFactory = () => {
 		}
 		const filteredList = list.filter(listElement => {
 			const { selectionText } = listElement;
-			return selectionText?.toLowerCase().includes(query.toLowerCase());
+			return selectionText.toLowerCase().includes(query.toLowerCase());
 		});
 		searchResultsByQuery[query] = filteredList;
 		return filteredList;
@@ -416,39 +416,6 @@ export const throttle = (func, delay) => {
 			setTimeout(() => {
 				flag = true;
 			}, delay);
-		}
-	};
-};
-
-export const throttleAdv = (
-	func,
-	wait,
-	option = { leading: true, trailing: true },
-) => {
-	if (!option.leading && !option.trailing) return () => null;
-	let waiting = false;
-	let lastArgs;
-	let timeoutId = null;
-	const timeoutFn = context => {
-		timeoutId = setTimeout(() => {
-			if (option.trailing && lastArgs) {
-				func.apply(context, lastArgs);
-				lastArgs = null;
-				if (timeoutId) timeoutId = null;
-				timeoutFn(context);
-			} else {
-				waiting = false;
-			}
-		}, wait);
-	};
-
-	return function () {
-		if (!waiting) {
-			waiting = true;
-			if (option.leading) func.apply(this, arguments);
-			timeoutFn(this);
-		} else {
-			lastArgs = [...arguments];
 		}
 	};
 };

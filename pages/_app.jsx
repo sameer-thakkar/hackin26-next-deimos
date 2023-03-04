@@ -72,7 +72,6 @@ import {
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
-	isHomePageUrl,
 	removeMultiplePageQueries,
 	saveAffiliateParamsToCookies,
 } from 'Utils/urlUtils';
@@ -138,7 +137,6 @@ import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { isMultiVariantProduct } from 'Utils/productUtils';
-import { checkIsHomePage } from 'Utils/homePage';
 import { isWhitelabel } from 'Utils/hostUtils';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
@@ -614,7 +612,6 @@ class AppElements extends App {
 		} = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isHomePage = checkIsHomePage(currentPage);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -692,12 +689,11 @@ class AppElements extends App {
 				isCreditsPage ||
 				isPostCovid19Page ||
 				isSupplyPartnerPage ||
-				isVoucherPage ||
-				isHomePage
+				isVoucherPage
 			),
 		});
 		const headerClassMobile = classNames({
-			'content-main': !isHomePageUrl(location.pathname),
+			'content-main': true,
 			'no-padding':
 				!showStickyHeaderFooter ||
 				isCreditsPage ||

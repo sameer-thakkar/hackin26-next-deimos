@@ -916,7 +916,6 @@ export const SEARCH_LOCATION = {
 	MID: 'mid',
 	TAB: 'tab',
 	NONE: 'none',
-	LEFT: 'left',
 };
 
 export const SEARCHBAR_TYPES = {
@@ -1285,7 +1284,7 @@ export const CARD_NUMBER_PLACEHOLDER = 'XXXX XXXX XXXX XXXX';
 export const SECURITY_COMPLIANCE_SVG =
 	'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg';
 
-export const SEARCHABLE_MODAL_MIN_ITEMS = 10;
+export const SEARCHABLE_MODAL_MIN_ITEMS = 5;
 
 export const REWRITE_NORMALISED_HREF_MAP = {
 	EXPERIENCE_PAGE: '/:lang/:slug/(.*)e-:id(\\d+)/',
@@ -1844,12 +1843,3 @@ export const MEMBERSHIP = {
 		},
 	},
 };
-
-export const HOME_PAGE_VIDEO_BANNER_DWEB =
-	'https://cdn-imgix-open.headout.com/home/video-banner/dWeb.mp4';
-
-export const HOME_PAGE_VIDEO_BANNER_MWEB =
-	'https://cdn-imgix-open.headout.com/home/video-banner/mWebV2.mp4';
-
-export const HOME_PAGE_FALLBACK_BANNER =
-	'https://cdn-imgix-open.headout.com/home/video-banner/HotAirBalloon_fallback.jpg';

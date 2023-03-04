@@ -33,7 +33,7 @@ import { CloseIcon } from 'Assets/svg/checkout';
 
 const CurrencySelectorStyled = styled.div`
 	height: 100%;
-	padding-top: 2rem;
+	padding-top: 1.2rem;
 
 	.selector-header {
 		display: flex;
@@ -79,13 +79,7 @@ class CurrencySelectorElements extends React.Component {
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
-
 			return {
-				htmlText: (
-					<>
-						<span>{symbolString}</span> • {currencyName}
-					</>
-				),
 				selectionText: `${currencyName} (${symbolString})`,
 				selectionCode: code,
 			};

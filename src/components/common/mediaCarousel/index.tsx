@@ -104,7 +104,6 @@ const ProductCardMediaCarousel = ({
 							width={width}
 							height={height}
 							currentlyPlaying={currentIndex === 0}
-							eventTracking={true}
 						/>
 					) : (
 						<Image
