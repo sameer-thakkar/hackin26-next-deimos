@@ -1737,9 +1737,9 @@ export const ES = {
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
 			'Descarga y presenta estas entradas en el recinto.',
 		ESCORTED_ENTRY_CALLOUT: {
-			TITLE: 'InformaciÃ³n importante',
+			TITLE: 'Información importante',
 			PARAGRAPH:
-				'DirÃ­gete al punto de encuentro y no a la atracciÃ³n. A partir de ahÃ­, Â¡tu anfitriÃ³n se encargarÃ¡ del resto! DesplÃ¡zate hacia abajo para ver los detalles del punto de encuentro.',
+				'Dirígete al punto de encuentro y no al lugar del evento. A partir de ahí, ¡tu anfitrión se encargará del resto! Desplázate hacia abajo para ver los detalles del punto de encuentro.',
 		},
 		BOOKING_DETAILS: 'Detalles de la reserva',
 		IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
