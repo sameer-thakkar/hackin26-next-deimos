@@ -21,8 +21,8 @@ import { ChevronRight } from 'Assets/svg/productCard';
 
 /* Utilities */
 import {
-	getAllAttractionsAsPath,
-	getAllAttractionsHref,
+	getAllPlacesToVisitAsPath,
+	getAllPlacesToVisitHref,
 } from 'Utils/collectionsUtils';
 
 /* Typography */
@@ -120,8 +120,8 @@ const TopAttractionSection = ({
 							</LH2>
 							<Conditional if={isCityBasedEntity}>
 								<Link
-									href={getAllAttractionsHref({ lang })}
-									as={getAllAttractionsAsPath({
+									href={getAllPlacesToVisitHref({ lang })}
+									as={getAllPlacesToVisitAsPath({
 										lang,
 										cityCode,
 									})}

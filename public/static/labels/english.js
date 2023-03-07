@@ -1454,7 +1454,10 @@ export const EN = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top things to do Worldwide',
 		CITY: 'Top things to do in {0}',
-		ALL: 'All attractions in {0}',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: 'Places to visit in {0}',
+		SLUG: 'places-to-visit',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Browse By Themes',

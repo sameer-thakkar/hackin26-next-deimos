@@ -162,8 +162,8 @@ export const getCategoriesAndSubCategoriesInfo = (
 					  ),
 			id: ALL_COLLECTIONS,
 			isCategory: true,
-			href: getAllAttractionsHref({ lang }),
-			as: getAllAttractionsAsPath({ lang, cityCode }),
+			href: getAllPlacesToVisitHref({ lang }),
+			as: getAllPlacesToVisitAsPath({ lang, cityCode }),
 		});
 	}
 
@@ -273,16 +273,16 @@ export const getSubCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
-export const getAllAttractionsAsPath = ({ lang, cityCode }) =>
+export const getAllPlacesToVisitAsPath = ({ lang, cityCode }) =>
 	cityCode &&
 	`${
 		lang && lang !== 'en' ? `/${lang}` : ''
-	}/attractions/${replaceNotAlphaNumbericWithHyphen(
+	}/places-to-visit/${replaceNotAlphaNumbericWithHyphen(
 		cityCode?.toLowerCase(),
 	)}/`;
 
-export const getAllAttractionsHref = ({ lang }) =>
-	`${lang && lang !== 'en' ? '/[lang]' : ''}/attractions/[city]/`;
+export const getAllPlacesToVisitHref = ({ lang }) =>
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/places-to-visit/[city]/`;
 
 export const getTourListPageAsPath = ({ lang, cityCode }) =>
 	cityCode &&

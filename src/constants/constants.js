@@ -172,7 +172,7 @@ export const PAGE_TYPE = {
 	SCHOLARSHIP: 'Scholarship Page',
 	ERROR: 'Error Page',
 	NOT_FOUND: 'Page Not Found',
-	ATTRACTIONS: 'Attractions Page',
+	PLACES_TO_VISIT: 'Places to visit Page',
 	SEATS: 'Seats Page',
 	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
 	VOUCHER: 'Vouchers',

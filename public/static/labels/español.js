@@ -1491,8 +1491,11 @@ export const ES = {
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',
-		CITY: ' Las mejores cosas que hacer en {0}',
-		ALL: 'Todas las atracciones en {0}',
+		CITY: 'Las mejores cosas que hacer en {0}',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: 'Lugares para visitar en {0}',
+		SLUG: 'lugares-para-visitar',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Buscar por categorías',

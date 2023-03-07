@@ -12,10 +12,14 @@ import { PAGE_TYPE } from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl } from 'Utils/urlUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { isNoIndex } from 'Utils/collectionsUtils';
-import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+import {
+	getCurrentLanguageCode,
+	getDiscoverableCityCodes,
+} from 'Utils/stateUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
@@ -52,6 +56,8 @@ CityCollectionsPage.getInitialProps = async ({
 	req,
 	localizedStrings,
 	asPath,
+	res,
+	pathname,
 }) => {
 	const { city, lang } = query;
 	const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
@@ -59,6 +65,8 @@ CityCollectionsPage.getInitialProps = async ({
 	const currentCityCode = getSanitizedCityName(city);
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const currentLanguage = getCurrentLanguageCode(store.getState());
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -66,8 +74,23 @@ CityCollectionsPage.getInitialProps = async ({
 		});
 	}
 
+	const placesToVisitPath = asPath.split('?')[0].split('/')[
+		lang !== 'en' ? 2 : 1
+	];
+	const localizedPlacesToVisitPath = `${strings.formatString(
+		strings.PLACES_TO_VISIT.SLUG,
+	)}-pv-${city}`;
+
+	if (
+		lang !== currentLanguage ||
+		placesToVisitPath !== localizedPlacesToVisitPath
+	) {
+		const localizedPath = `/${currentLanguage}/${localizedPlacesToVisitPath}${location.search}`;
+		redirectTo(res, localizedPath, 301);
+	}
+
 	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.ATTRACTIONS)),
+		store.dispatch(changePage(PAGE_TYPE.PLACES_TO_VISIT)),
 		store.dispatch(changeCity({ cityCode: currentCityCode })),
 		store.dispatch(
 			fetchCollections({

@@ -16,8 +16,8 @@ import { strings } from 'Constants/strings';
 
 /* Utilities */
 import {
-	getAllAttractionsAsPath,
-	getAllAttractionsHref,
+	getAllPlacesToVisitAsPath,
+	getAllPlacesToVisitHref,
 } from 'Utils/collectionsUtils';
 import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 
@@ -85,8 +85,11 @@ const TopAttractionSection = ({
 							if={!isGlobalHomePage && collectionIds.length > 6}
 						>
 							<ViewAllLink
-								href={getAllAttractionsHref({ lang })}
-								to={getAllAttractionsAsPath({ lang, cityCode })}
+								href={getAllPlacesToVisitHref({ lang })}
+								to={getAllPlacesToVisitAsPath({
+									lang,
+									cityCode,
+								})}
 								text={strings.CMN_SEE_ALL}
 							/>
 						</Conditional>

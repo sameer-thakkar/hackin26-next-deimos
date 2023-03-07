@@ -484,7 +484,7 @@ class HeaderElements extends React.Component {
 		onFetchCollections({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
 			lang: paramLang,
-			limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
+			limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
 		});
 		const elem = this.selfRef.current;
 		if (!isServer()) {
@@ -548,7 +548,7 @@ class HeaderElements extends React.Component {
 			onFetchCollections({
 				cityCode: currentCityCode,
 				lang: paramLang,
-				limit: currentPage === PAGE_TYPE.ATTRACTIONS ? 100 : 20,
+				limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
 			});
 		}
 		if (

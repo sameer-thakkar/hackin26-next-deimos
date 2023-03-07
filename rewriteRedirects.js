@@ -104,6 +104,15 @@ const internalRewrites = [
 		source: '/:lang/(.*)city-:city(\\D+)',
 		destination: '/:lang/cities/:city',
 	},
+	// Places to Visit pages
+	{
+		source: '/:lang/(.*)-pv-:city(\\D+)',
+		destination: '/:lang/places-to-visit/:city',
+	},
+	{
+		source: '/(.*)-pv-:city(\\D+)',
+		destination: '/en/places-to-visit/:city?isRWFallbackLang=true',
+	},
 	{
 		source: '/(.*)-city-:city(\\D+)',
 		destination: '/en/cities/:city?isRWFallbackLang=true',
@@ -284,6 +293,21 @@ const redirects = [
 	{
 		source: '/r/:slug*/',
 		destination: 'https://links.headout.com/:slug*',
+		permanent: true,
+	},
+	{
+		source: '/attractions/:slug*/',
+		destination: '/places-to-visit/:slug*',
+		permanent: true,
+	},
+	{
+		source: '/:lang/attractions/:slug*/',
+		destination: '/:lang/places-to-visit/:slug*',
+		permanent: true,
+	},
+	{
+		source: '/places-to-visit',
+		destination: '/cities',
 		permanent: true,
 	},
 ];

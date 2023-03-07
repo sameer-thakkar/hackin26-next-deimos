@@ -51,7 +51,7 @@ import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
-import { getAllAttractionsAsPath } from './collectionsUtils';
+import { getAllPlacesToVisitAsPath } from './collectionsUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1012,7 +1012,7 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 				),
 			]);
 			linkUrls = linkUrls.concat([
-				getAllAttractionsAsPath({ lang, cityCode }),
+				getAllPlacesToVisitAsPath({ lang, cityCode }),
 			]);
 			linkTypes.push('Attractions Page');
 		}

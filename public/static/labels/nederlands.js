@@ -1444,7 +1444,10 @@ export const NL = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top attracties en bezienswaardigheden',
 		CITY: 'Top dingen om te doen in de {0}',
-		ALL: 'Alle attracties in {0}',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: 'Bezienswaardigheden in {0}',
+		SLUG: 'bezienswaardigheden',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Zoek op thema',

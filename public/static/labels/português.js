@@ -1456,7 +1456,10 @@ export const PT = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Melhores coisas para fazer no mundo',
 		CITY: 'Melhores coisas para fazer em {0}',
-		ALL: 'Todas as atrações em {0}',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: 'Lugares para visitar em {0}',
+		SLUG: 'lugares-para-visitar',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Busque nas categorias',

@@ -110,7 +110,7 @@ const CityCollectionsPage = (props: Props) => {
 			<HeadingSection>
 				<LH1 className={'collection-name'}>
 					{strings.formatString(
-						strings.TOP_ATTRACTION.ALL,
+						strings.PLACES_TO_VISIT.TITLE,
 						cityDisplayName,
 					)}
 				</LH1>

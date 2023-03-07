@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, MouseEventHandler, useState } from 'react';
 
 import Link from 'next/link';
 
@@ -62,9 +62,14 @@ const CategoriesAndSubCategories = forwardRef<
 								city,
 						  )
 						: name;
-					const onClick = () => {
+					const onClick: MouseEventHandler<HTMLDivElement> = e => {
 						trackClickCategory(actualName);
 						changeActiveCategory(id);
+						e.currentTarget.scrollIntoView({
+							behavior: 'smooth',
+							block: 'nearest',
+							inline: 'center',
+						});
 					};
 
 					return (

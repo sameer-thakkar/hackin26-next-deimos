@@ -32,10 +32,10 @@ const getCityDisplayName = ({ store }) => {
 };
 
 const getTitle = ({ store, lang }) =>
-	getLocalizedMetaTags(lang, 'COLLECTIONS.TITLE')(
-		getCityDisplayName({ store }),
-		new Date().getFullYear(),
-	);
+	getLocalizedMetaTags(
+		lang,
+		'PLACES_TO_VISIT.TITLE',
+	)(getCityDisplayName({ store }));
 
 const getCanonicalUrl = ({ lang = 'en', store }) => {
 	const urlSlug = getCurrentCity(store.getState())?.urlSlugs?.[
@@ -47,7 +47,7 @@ const getCanonicalUrl = ({ lang = 'en', store }) => {
 const getMetaDescription = ({ store, lang }) =>
 	getLocalizedMetaTags(
 		lang,
-		'COLLECTIONS.DESCRIPTION',
+		'PLACES_TO_VISIT.DESCRIPTION',
 	)(getCityDisplayName({ store }));
 
 const getMetaTags = ({ params }) => {
@@ -57,13 +57,15 @@ const getMetaTags = ({ params }) => {
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${
 				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
-			}/attractions/${getWebPathString(params.city)}/`,
+			}/places-to-visit/${getWebPathString(params.city)}/`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}/attractions/${getWebPathString(params.city)}/`,
+		href: `${getBaseUrl()}/places-to-visit/${getWebPathString(
+			params.city,
+		)}/`,
 	});
 	return tags;
 };
