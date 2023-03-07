@@ -1,0 +1,135 @@
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { checkIfStudentDiscountPage } from 'Utils/gen';
+import { getApiString } from 'Utils/urlUtils';
+import { LANGUAGE_FLAGS } from 'Assets/svg/header';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
+import { connect } from 'react-redux';
+import { changeLanguage } from 'Actions/language';
+import { getPageDataFromLocation } from 'Utils/appUtils';
+
+const StyledPickerItem = styled.div<{ $isActive: boolean }>`
+	padding: 0.8rem;
+	width: 100%;
+	border-radius: 4px;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+
+	color: ${({ $isActive }) =>
+		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
+	background-color: ${({ $isActive }) => $isActive && colors.GREY.FLOATING};
+	&:hover {
+		background-color: ${colors.GREY_DS.G8};
+	}
+`;
+const StyledAnchor = styled.a`
+	display: flex;
+	flex-direction: row;
+	justify-items: flex-start;
+	gap: 8px;
+	align-items: center;
+`;
+
+const LanguageList = props => {
+	const router = useRouter();
+	const {
+		urlSlugsLanguageMap,
+		supportedLanguages,
+		languageMap,
+		paramLang,
+		currentPage,
+		onChangeLanguage,
+		languageCode,
+		location,
+	} = props;
+
+	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
+
+	const onLanguageItemClick = ({ isFallback, languageCode, url }) => {
+		onChangeLanguage({
+			code: languageCode,
+		});
+
+		if (isFallback) router.push(url);
+	};
+	const getLanguageUrl = (paramLang = 'en', code) => {
+		// If we have URl slug map, return URL Slug for particular language.
+		// This is computed on backend
+		if (urlSlugsLanguageMap) {
+			return urlSlugsLanguageMap?.[getApiString(code)];
+		}
+
+		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
+		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
+			return `/${code}${location.asPath}`;
+		}
+		return `${location.asPath}`.replace(`/${paramLang}/`, `/${code}/`);
+	};
+
+	const sortedLangCodes = Array.from(
+		new Set([languageCode, ...LANGUAGE_SORT_ORDER]),
+	);
+	languageMap.sort(
+		(aL, bL) =>
+			sortedLangCodes.indexOf(aL.code) - sortedLangCodes.indexOf(bL.code),
+	);
+
+	return languageMap.map(language => {
+		const { code, displayName } = language;
+		const isFallback = !isStudentDiscountPage
+			? !supportedLanguages?.includes(code?.toUpperCase?.())
+			: false;
+		const url = getLanguageUrl(paramLang, code);
+		const Icon = LANGUAGE_FLAGS[code];
+		return (
+			<StyledPickerItem
+				onClick={() =>
+					onLanguageItemClick({
+						isFallback,
+						url,
+						languageCode: code,
+					})
+				}
+				key={code}
+				$isActive={code === languageCode}
+			>
+				<StyledAnchor
+					href={isFallback ? null : url}
+					as={isFallback ? 'div' : 'a'}
+					className='core-language-link'
+				>
+					<span>{Icon ? <Icon className='icon' /> : null}</span>
+					{displayName}
+				</StyledAnchor>
+			</StyledPickerItem>
+		);
+	});
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const { location } = ownProps;
+	const languageMap = state?.languageStore?.languages;
+	const pageData = getPageDataFromLocation(state, location);
+	const currentPage = state?.page?.currentPage;
+
+	return {
+		urlSlugsLanguageMap: pageData?.urlSlugs,
+		supportedLanguages: pageData?.supportedLanguages,
+		languageMap,
+		paramLang: ownProps.paramLang,
+		currentPage,
+	};
+};
+
+const mapDispatchToProps = {
+	onChangeLanguage: changeLanguage,
+};
+
+const LanguageSelectorList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(LanguageList);
+
+export default LanguageSelectorList;

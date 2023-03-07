@@ -1815,4 +1815,19 @@ export const IT = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'Solo le migliori esperienze',
+	LESS_IS_MORE_TEXT:
+		'Su Headout trovi solo il top. Cerchiamo noi le esperienze migliori per te.',
+	GREED_IS_GOOD_TITLE: 'La massima convenienza',
+	GREED_IS_GOOD_TEXT:
+		'Esperienze di qualità ma ai prezzi migliori, disponibilità last minute e assistenza 24/7.',
+	WE_DONT_JUDGE_TITLE: 'Per tutti i gusti',
+	WE_DONT_JUDGE_TEXT:
+		'Dalle esperienze popolari a quelle meno note: abbiamo tour, spettacoli, giochi e musei.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Garanzia di soddisfazione',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		"Non ti è piaciuta l'esperienza? Ti rimborseremo. Questa è la nostra garanzia.",
+	HOME_PAGE_BANNER_HEADING:
+		"The world's best experiences curated just for you",
 };

@@ -15,20 +15,21 @@ type ImageObj = {
 
 interface VideoTypeProps {
 	url: string;
-	fallbackImage: ImageObj;
+	fallbackImage?: ImageObj;
 	isMuted?: boolean;
 	shouldAutoPlay?: boolean;
 	isLooped?: boolean;
-	imageQuality?: number;
-	imageId?: string;
-	width: number;
-	height: number;
+	width?: number;
+	height?: number;
 	currentlyPlaying?: boolean;
 	isBanner?: boolean;
+	responsive?: boolean;
+	eventTracking: boolean;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
 let autoPlayTracked = false;
+let appMountTime = null;
 const Video: React.FC<VideoTypeProps> = ({
 	url,
 	fallbackImage,
@@ -39,32 +40,16 @@ const Video: React.FC<VideoTypeProps> = ({
 	width,
 	height,
 	isBanner,
+	responsive,
+	eventTracking,
 }) => {
 	const videoRef = useRef(null as HTMLVideoElement);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
-	const [isPaused, setIsPaused] = useState(false);
+	const [isPaused, setIsPaused] = useState(true);
 	const [videoLoaded, setVideoLoaded] = useState(false);
 
 	useEffect(() => {
-		const appMountTime = new Date().getTime();
-		const videoElement = videoRef.current;
-
-		const trackAutoPlay = () => {
-			if (autoPlayTracked) return;
-			autoPlayTracked = true;
-			setIsPaused(false);
-			const videoStartTime = new Date().getTime();
-			const videoAutoPlayTime = videoStartTime - appMountTime;
-
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.VIDEO.AUTOPLAY_STARTED,
-				[ANALYTICS_PROPERTIES.AUTOPLAY_LOAD_TIME]:
-					videoAutoPlayTime / 1000,
-			});
-		};
-
-		videoElement.addEventListener('play', trackAutoPlay);
-		return () => videoElement.removeEventListener('play', trackAutoPlay);
+		appMountTime = new Date().getTime();
 	}, []);
 
 	useEffect(() => {
@@ -74,53 +59,70 @@ const Video: React.FC<VideoTypeProps> = ({
 		const videoSource = videoElement.children[0] as HTMLSourceElement;
 		videoSource.src = videoSource.dataset.src;
 		videoElement.load();
-		setVideoLoaded(true);
-	}, [videoLoaded]);
 
-	useEffect(() => {
-		const videoElement: HTMLVideoElement = videoRef.current;
+		const trackAutoPlay = () => {
+			if (autoPlayTracked && !isAutoplayDisabled) return;
+			autoPlayTracked = true;
 
-		if (currentlyPlaying) {
-			handleAutoVideoPlay(videoElement);
-		} else {
-			videoElement.pause();
-			setIsPaused(true);
-		}
-	}, [currentlyPlaying]);
+			const videoStartTime = new Date().getTime();
+			const videoAutoPlayTime = videoStartTime - appMountTime;
 
-	const handleAutoVideoPlay = async (videoElement: HTMLVideoElement) => {
-		try {
-			await videoElement.play();
-			setIsPaused(false);
-			setIsAutoplayDisabled(false);
-		} catch (error) {
-			setIsAutoplayDisabled(true);
-			setIsPaused(true);
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.VIDEO.AUTOPLAY_FAILED,
-			});
-		}
-	};
+			eventTracking &&
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.VIDEO.AUTOPLAY_STARTED,
+					[ANALYTICS_PROPERTIES.AUTOPLAY_LOAD_TIME]:
+						videoAutoPlayTime / 1000,
+				});
+		};
+
+		const startVideoAutoPlay = async e => {
+			setVideoLoaded(true);
+
+			try {
+				if (currentlyPlaying) {
+					await e.target.play();
+					setIsPaused(false);
+					setIsAutoplayDisabled(false);
+					trackAutoPlay();
+				}
+			} catch (error) {
+				setIsAutoplayDisabled(true);
+				setIsPaused(true);
+				eventTracking &&
+					trackEvent({
+						eventName: ANALYTICS_EVENTS.VIDEO.AUTOPLAY_FAILED,
+					});
+			}
+		};
+
+		videoElement.addEventListener('loadeddata', startVideoAutoPlay);
+		return () =>
+			videoElement.removeEventListener('loadeddata', startVideoAutoPlay);
+	}, [currentlyPlaying, eventTracking, isAutoplayDisabled, videoLoaded]);
 
 	const handleVideoClick = e => {
 		e.stopPropagation();
 
 		if (isPaused) {
 			setIsPaused(false);
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.VIDEO.PLAYED,
-				[ANALYTICS_PROPERTIES.POSITION]: isBanner
-					? ANALYTICS_PROPERTIES.BANNER
-					: ANALYTICS_PROPERTIES.PRODUCT_CARD,
-			});
+			eventTracking &&
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.VIDEO.PLAYED,
+					[ANALYTICS_PROPERTIES.POSITION]: isBanner
+						? ANALYTICS_PROPERTIES.BANNER
+						: ANALYTICS_PROPERTIES.PRODUCT_CARD,
+				});
 		} else {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.VIDEO.DEAD_CLICK,
-			});
+			eventTracking &&
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.VIDEO.DEAD_CLICK,
+				});
 		}
 	};
 
-	const { url: fallbackImageUrl, altText: imageAltText } = fallbackImage;
+	const { url: fallbackImageUrl, altText: imageAltText } =
+		fallbackImage ?? {};
+
 	return (
 		<VideoContainer
 			className={'video-container'}
@@ -128,6 +130,7 @@ const Video: React.FC<VideoTypeProps> = ({
 			$isDesktop={isDesktop}
 			width={width}
 			height={height}
+			$responsive={responsive}
 		>
 			<Conditional if={!!fallbackImage}>
 				<Image
@@ -136,7 +139,7 @@ const Video: React.FC<VideoTypeProps> = ({
 					height={height}
 					alt={imageAltText}
 					onClick={handleVideoClick}
-					layout={'responsive'}
+					layout={responsive ? undefined : 'responsive'}
 					priority={true}
 				/>
 				<Conditional if={isAutoplayDisabled && isPaused}>
@@ -148,13 +151,13 @@ const Video: React.FC<VideoTypeProps> = ({
 			<StyledVideo
 				ref={videoRef}
 				autoPlay={shouldAutoPlay}
-				onPause={() => setIsPaused(true)}
 				muted={isMuted}
 				playsInline
 				onClick={handleVideoClick}
 				loop={isLooped}
 				width={width}
 				height={height}
+				$responsive={responsive}
 			>
 				<source data-src={url} type={'video/mp4'} />
 			</StyledVideo>

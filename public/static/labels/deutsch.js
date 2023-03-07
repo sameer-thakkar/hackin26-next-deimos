@@ -1792,4 +1792,18 @@ export const DE = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'Die Crème de la Crème',
+	LESS_IS_MORE_TEXT:
+		'Bei Headout finden Sie nur das Beste. Wir übernehmen die harte Arbeit. Sie genießen.',
+	GREED_IS_GOOD_TITLE: 'Mehr ist mehr',
+	GREED_IS_GOOD_TEXT:
+		'Neben Qualität bieten wir Bestpreise, Last-Minute-Verfügbarkeiten und 24-Std. Support',
+	WE_DONT_JUDGE_TITLE: 'Erlebnisse für jeden Geschmack',
+	WE_DONT_JUDGE_TEXT:
+		'Ausgefallenes oder Mainstream, Touren, Shows, Spiele, Museen – bei uns werden Sie fündig.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Pures Vergnügen, ohne Arbeit',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Nicht zufrieden? Dann gibts das Geld zurück. Wir sind nicht übermütig. Bloß überzeugt.',
+	HOME_PAGE_BANNER_HEADING: 'Die weltbesten Erlebnisse für Sie',
 };

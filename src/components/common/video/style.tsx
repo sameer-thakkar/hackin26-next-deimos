@@ -19,6 +19,7 @@ const fadeInCSS = css`
 export const VideoContainer = styled.div<{
 	$fadeInVideo: boolean;
 	$isDesktop: boolean;
+	$responsive?: boolean;
 	width: number;
 	height: number;
 }>`
@@ -26,8 +27,6 @@ export const VideoContainer = styled.div<{
 	display: grid;
 	justify-items: end;
 	width: 100%;
-	max-width: 58.8rem;
-	max-height: 30rem;
 	img {
 		z-index: 1;
 	}
@@ -39,17 +38,23 @@ export const VideoContainer = styled.div<{
 	${({ $fadeInVideo }) => $fadeInVideo && fadeInCSS}
 
 	@media (min-width: 768px) {
-		width: ${({ width }) => (width ? width + 'px' : '100%')};
+		width: ${({ width, $responsive }) =>
+			!$responsive && width ? width + 'px' : '100%'};
 		height: ${({ height }) => (height ? height + 'px' : '100%')};
 	}
 `;
 
-export const StyledVideo = styled.video<{ width: number; height: number }>`
+export const StyledVideo = styled.video<{
+	width: number;
+	height: number;
+	$responsive?: boolean;
+}>`
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	@media (min-width: 768px) {
-		width: ${({ width }) => (width ? width + 'px' : '100%')};
+		width: ${({ width, $responsive }) =>
+			width && !$responsive ? width + 'px' : '100%'};
 		height: ${({ height }) => (height ? height + 'px' : '100%')};
 	}
 `;

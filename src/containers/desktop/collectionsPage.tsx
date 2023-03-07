@@ -418,6 +418,7 @@ const CollectionsPage = ({
 									height={300}
 									shouldVideoPlay={true}
 									isBanner={true}
+									eventTracking={true}
 								/>
 							) : (
 								<Image

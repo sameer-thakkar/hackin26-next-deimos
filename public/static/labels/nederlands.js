@@ -1780,4 +1780,19 @@ export const NL = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'Het allerbeste',
+	LESS_IS_MORE_TEXT:
+		'Bij Headout vind je alleen het beste. Laat het harde werk aan ons over.',
+	GREED_IS_GOOD_TITLE: 'We denken aan je portemonnee',
+	GREED_IS_GOOD_TEXT:
+		'Naast kwaliteit ook de laagste prijzen, last-minute beschikbaarheid en 24/7 ondersteuning.',
+	WE_DONT_JUDGE_TITLE: 'Prikkel je zintuigen',
+	WE_DONT_JUDGE_TEXT:
+		'Apart of mainstream, tour of show, spel of museum - voor ieder wat wils.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Geen pijn, enkel gewin',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Vond je het niet leuk? Geld terug. Niet verwaand, gewoon zelfzeker.',
+	HOME_PAGE_BANNER_HEADING:
+		"'s Werelds beste ervaringen speciaal voor jou samengesteld",
 };

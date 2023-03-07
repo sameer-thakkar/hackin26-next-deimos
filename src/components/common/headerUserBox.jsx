@@ -64,7 +64,7 @@ const HeaderUserBoxWrapper = styled.div`
 
 		&.hovered {
 			z-index: 9999;
-			top: 3.8em;
+			top: 6rem;
 			max-height: 50em;
 			transform: scaleY(1);
 			opacity: 1;

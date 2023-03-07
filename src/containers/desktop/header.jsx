@@ -13,8 +13,6 @@ import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import Conditional from 'Components/common/conditional';
 import Loader from 'Components/common/loader';
 import HoverLink from 'Components/desktop/hoverLink';
-import CurrencySelector from 'Containers/desktop/currencySelector';
-import LanguageSelector from 'Containers/desktop/languageSelector';
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
@@ -39,6 +37,7 @@ import { error } from 'Utils/logUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getWebPathString,
+	isHomePageUrl,
 } from 'Utils/urlUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -84,6 +83,8 @@ import {
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { checkIfSearchPage } from 'Utils/searchListPage';
+import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
 
 const UniversalSearchStrip = dynamic(() =>
 	import('Components/desktop/universalSearchStrip'),
@@ -107,11 +108,17 @@ const OverflowAnimation = keyframes`
 	}
 `;
 
+const transparentBgGradient = `
+	background: linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);
+`;
+
 const HeaderWrapperStyled = styled.div`
 	position: fixed;
 	top: 0;
 	width: 100%;
-	background-color: ${colors.WHITE};
+	background-color: ${({ $transparentBg }) =>
+		!$transparentBg && colors.WHITE};
+	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
 	z-index: 100;
 	transform: translateZ(0);
 	border-bottom: ${props =>
@@ -308,7 +315,6 @@ const HeaderElementSection = styled.div`
 	cursor: pointer;
 	padding: 0.9rem 1.2rem 1.1rem;
 	position: relative;
-	background: ${colors.WHITE};
 	align-items: center;
 	justify-content: center;
 
@@ -319,6 +325,8 @@ const HeaderElementSection = styled.div`
 
 	.elementText {
 		color: ${colors.GREY['66']};
+		color: ${({ $whiteText }) =>
+			$whiteText ? colors.WHITE : colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4rem;
 	}
@@ -329,7 +337,8 @@ const HeaderElementSection = styled.div`
 
 	&:hover,
 	&.selected {
-		background: ${colors.GREY['F8']};
+		background: ${({ $whiteText }) =>
+			$whiteText ? '#00000034' : colors.GREY['F8']};
 		border-radius: 0.4em;
 	}
 
@@ -365,10 +374,15 @@ const DropdownContainer = styled.div`
 	z-index: 99999;
 	max-height: 60em;
 	overflow-y: auto;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 
-	&.language-selector {
-		width: 18rem;
+	&.currency-language-selector {
+		padding: initial;
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
+		border-radius: 8px;
+		top: 6rem;
+		transform: translateX(min(-68%, -400px));
+		max-height: initial;
 	}
 
 	&.fixed-width {
@@ -736,7 +750,7 @@ class HeaderElements extends React.Component {
 			onCitySelected,
 			onCityChange,
 		} = this.props;
-		const isSearchPage = this.checkIfSearchPage(this.props);
+		const isSearchPage = checkIfSearchPage(this.props.currentPage);
 		if (isSearchPage && prevCityCode !== nextCityCode) {
 			onCitySelected({ cityCode: nextCityCode });
 		} else {
@@ -746,7 +760,9 @@ class HeaderElements extends React.Component {
 
 	hideHeaderSecondRow = () => {
 		const { location } = this.props;
+
 		return (
+			isHomePageUrl(location.pathname) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('/cities', location) ||
 			doesCurrentRouteIncludeString('bilink-generator', location) ||
@@ -760,8 +776,6 @@ class HeaderElements extends React.Component {
 		const { location } = this.props;
 		return doesCurrentRouteIncludeString('/audio-guide', location);
 	};
-
-	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
 
 	selfRef = React.createRef();
 
@@ -790,6 +804,7 @@ class HeaderElements extends React.Component {
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
 			currentPage,
+			homePageTransparentBar,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -804,19 +819,25 @@ class HeaderElements extends React.Component {
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
+		const isHomePage =
+			homePageTransparentBar && isHomePageUrl(location.pathname);
 		const shouldShowSearchStrip =
+			!isHomePage &&
 			showSearch &&
 			!doesCurrentRouteIncludeString('/audio-guide', location);
-
 		return (
 			<HeaderWrapperStyled
 				currentPage={currentPage}
 				className='header-wrapper'
+				$transparentBg={isHomePage}
 				ref={this.selfRef}
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						<Logo clickUrl={landingUrl || '/'} />
+						<Logo
+							forceFullyWhitewash={isHomePage}
+							clickUrl={landingUrl || '/'}
+						/>
 						<Conditional if={shouldShowSearchStrip}>
 							<UniversalSearchStrip
 								searchLocation={SEARCH_LOCATION.TOP}
@@ -842,6 +863,7 @@ class HeaderElements extends React.Component {
 							</Conditional>
 							<Conditional if={!isErrorPage}>
 								<HeaderElementSection
+									$whiteText={isHomePage}
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
@@ -849,23 +871,22 @@ class HeaderElements extends React.Component {
 										this.setShowLanguageDropdown()
 									}
 								>
-									<GlobeIcon className='descriptionIcon' />
 									<span className='elementText'>
-										{languageText}
+										{languageText} / {currency}
 									</span>
 
 									<DropdownContainer
-										className={`language-selector ${
+										className={`currency-language-selector ${
 											!showLanguageDropdown
 												? 'hidden'
 												: ''
 										}`}
 									>
-										<LanguageSelector
+										<LanguageCurrencyPicker
 											location={location}
-											query={query}
 											paramLang={paramLang}
 											languageCode={languageCode}
+											currencyCode={currency}
 											onCloseModal={() =>
 												this.setShowLanguageDropdown(
 													false,
@@ -876,47 +897,6 @@ class HeaderElements extends React.Component {
 								</HeaderElementSection>
 							</Conditional>
 							<Conditional if={!this.showHeaderLanguageOnly()}>
-								<Conditional if={!isStudentDiscountPage}>
-									<HeaderElementSection
-										className={
-											showCurrencyDropdown
-												? 'selected'
-												: ''
-										}
-										onClick={() =>
-											this.setShowCurrencyDropdown()
-										}
-									>
-										<span className='elementText no-margin'>
-											{currencyLocalSymbol}
-										</span>
-										<Conditional
-											if={
-												currencyLocalSymbol.trim() !==
-												currency.trim()
-											}
-										>
-											<span className='elementText'>
-												{currency}
-											</span>
-										</Conditional>
-										<Conditional if={showCurrencyDropdown}>
-											<DropdownContainer
-												className={'scrollable'}
-											>
-												<CurrencySelector
-													location={location}
-													query={query}
-													paramLang={paramLang}
-													currencyCode={currency}
-													onCloseModal={() =>
-														this.setShowCurrencyDropdown()
-													}
-												/>
-											</DropdownContainer>
-										</Conditional>
-									</HeaderElementSection>
-								</Conditional>
 								<Link
 									href={`${paramLang ? `/[lang]` : ''}/help`}
 									as={`${
@@ -932,15 +912,20 @@ class HeaderElements extends React.Component {
 											})
 										}
 									>
-										<HeaderElementSection>
-											<HelpIcon className='helpIcon' />
+										<HeaderElementSection
+											$whiteText={isHomePage}
+										>
+											<HelpIcon
+												stroke={isHomePage && '#fff'}
+												className='helpIcon'
+											/>
 											<span className='elementText'>
 												{strings.CMN_CONTACT.help}
 											</span>
 										</HeaderElementSection>
 									</a>
 								</Link>
-								<HeaderLoginBox showWishlist={true} />
+								<HeaderLoginBox primaryButton={isHomePage} />
 								<Loader fetchingStatus={fetchingStatus} />
 							</Conditional>
 						</div>

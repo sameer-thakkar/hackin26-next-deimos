@@ -1813,4 +1813,20 @@ export const FR = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'La crème de la crème',
+	LESS_IS_MORE_TEXT:
+		'Vous ne trouverez que le meilleur sur Headout. Nous nous chargeons de tout à votre place.',
+	GREED_IS_GOOD_TITLE: 'La cupidité a parfois du bon',
+	GREED_IS_GOOD_TEXT:
+		'Nous vous offrons un service de qualité, les prix les plus bas, une disponibilité de dernière minute et une assistance 24/7.',
+	WE_DONT_JUDGE_TITLE: 'Touchez à tout',
+	WE_DONT_JUDGE_TEXT:
+		"Que ce soit pour une excursion ou un spectacle, un jeu ou un musée, nous avons tout ce qu'il faut.",
+	NO_PAIN_ONLY_GAIN_TITLE: 'Vous gagnez au change',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		"Vous n'avez pas aimé ? Nous vous remboursons. Et nous nous y engageons.",
+
+	HOME_PAGE_BANNER_HEADING:
+		'Les meilleures expériences au monde choisies avec soin',
 };

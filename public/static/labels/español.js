@@ -1833,4 +1833,19 @@ export const ES = {
 		},
 	},
 	B1G1: 'Buy 1 Get 1 Free',
+
+	LESS_IS_MORE_TITLE: 'Lo mejor',
+	LESS_IS_MORE_TEXT:
+		'En Headout, solo encontrarás lo mejor. Nosotros nos encargamos de todo.',
+	GREED_IS_GOOD_TITLE: 'Pensamos en ti',
+	GREED_IS_GOOD_TEXT:
+		'Productos de alta calidad al mejor precio, disponibilidad de última hora y asistencia 24/7.',
+	WE_DONT_JUDGE_TITLE: 'Tenemos de todo',
+	WE_DONT_JUDGE_TEXT:
+		'Desde excursiones y espectáculos hasta juegos y museos.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Solo ganancias',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'¿No te ha gustado? Te devolvemos el dinero. No es chulería, solo confianza.',
+	HOME_PAGE_BANNER_HEADING:
+		'Las mejores experiencias del mundo seleccionadas solo para ti',
 };

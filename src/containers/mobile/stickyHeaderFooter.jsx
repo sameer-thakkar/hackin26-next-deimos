@@ -4,9 +4,23 @@ import StickyFooter from './stickyFooter';
 import Header from './header';
 import Conditional from 'Components/common/conditional';
 
-const StickyHeaderFooter = ({ show, cookies }) => (
+const StickyHeaderFooter = ({
+	show,
+	cookies,
+
+	setFetchNearbyCities,
+	handleSearchBarDropdown,
+	searchBarDropdownStatus,
+	homePageTransparentBar,
+}) => (
 	<Conditional if={show}>
-		<Header cookies={cookies} />
+		<Header
+			setFetchNearbyCities={setFetchNearbyCities}
+			searchBarDropdownStatus={searchBarDropdownStatus}
+			handleSearchBarDropdown={handleSearchBarDropdown}
+			homePageTransparentBar={homePageTransparentBar}
+			cookies={cookies}
+		/>
 		<StickyFooter />
 	</Conditional>
 );

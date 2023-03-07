@@ -30,10 +30,11 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { CloseIcon } from 'Assets/svg/checkout';
+import { LANGUAGE_FLAGS } from 'Assets/svg/header';
 
 const LanguageSelectorStyled = styled.div`
 	height: 100%;
-	padding-top: 1.2rem;
+	padding-top: 2.4rem;
 
 	.selector-header {
 		display: flex;
@@ -65,6 +66,7 @@ class LanguageSelectorElements extends React.Component {
 			selectionText: language?.displayName,
 			selectionCode: language?.code,
 			selectionLink: this.getLanguageUrl(paramLang, language?.code),
+			Icon: LANGUAGE_FLAGS[language.code],
 		}));
 
 	getLanguageHref = languageCode => {

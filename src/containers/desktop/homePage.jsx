@@ -29,11 +29,16 @@ import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
 
 /* Constants */
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
-import { BANNERS_PLATFORM, GLOBAL_CITY_CODE } from 'Constants/constants';
+import {
+	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import WhyHeadoutSection from 'Components/common/homePageRevamp/whyHeadoutSection';
 
 /* Styled Components */
-const SpaceBlock = styled.div`
+export const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
 `;
 
@@ -76,6 +81,10 @@ class HomePage extends React.Component {
 			headoutPicksProductIds,
 			location,
 			helmetFunctions,
+
+			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 
 		if (inTransition) return null;
@@ -89,8 +98,19 @@ class HomePage extends React.Component {
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					trackClick={this.trackBannerClick}
+					searchBarProps={{
+						searchLocation: SEARCH_LOCATION.LEFT,
+						location,
+						lang,
+						setFetchNearbyCities,
+						handleSearchBarDropdown,
+						searchBarDropdownStatus,
+						autoScrollOnFocus: true,
+					}}
 				/>
-				<SpaceBlock space={7.2} />
+				<SpaceBlock id='home-page-content' space={6.4} />
+				<WhyHeadoutSection />
+				<SpaceBlock space={6.4} />
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}
