@@ -90,7 +90,6 @@ const VoucherBody = ({
 	const { ticketType, multipleTickets } = getTicket(tickets);
 	const hideAttachments: boolean =
 		calloutVisibilityOverride === TicketVisibilityOverride.HIDE ||
-		escortedEntry ||
 		slotSubmissionLink?.length > 0 ||
 		!tickets ||
 		tickets?.length < 1;
