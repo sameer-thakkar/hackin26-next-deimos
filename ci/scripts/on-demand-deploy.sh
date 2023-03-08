@@ -23,7 +23,9 @@ if [ -z "${KUBE_NAMESPACE_EXISTS}" ]; then
 fi
 
 echo "deploying next-deimos .."
-helm upgrade -i next-deimos ${HELM_REPOSITORY}/next-deimos  -n ${DEPLOY_NAMESPACE}  --set image.repository="999499138329.dkr.ecr.us-east-1.amazonaws.com/headout/next-deimos" --set image.tag=${NEXT_DEIMOS_V} \
+helm pull  ${HELM_REPOSITORY}/next-deimos
+tar -xvf next-deimos-0.1.0.tgz
+helm upgrade -i next-deimos ${HELM_REPOSITORY}/next-deimos  -n ${DEPLOY_NAMESPACE} -f next-deimos/config/ondemand-values.yaml  --set image.repository="999499138329.dkr.ecr.us-east-1.amazonaws.com/headout/next-deimos" --set image.tag=${NEXT_DEIMOS_V} \
   --set environmentVariables.NEXT_PUBLIC_API_BASE_URL=https://${DEPLOY_NAMESPACE}.test-headout.com \
   --set environmentVariables.NEXT_PUBLIC_API_BASE_URL_INTERNAL=http://calipso.${DEPLOY_NAMESPACE}.svc.cluster.local \
   --set environmentVariables.NEXT_PUBLIC_API_CDN_BASE_URL=https://${DEPLOY_NAMESPACE}.api.test-headout.com \
