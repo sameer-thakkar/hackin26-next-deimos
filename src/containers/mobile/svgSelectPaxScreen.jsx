@@ -12,7 +12,7 @@ import {
 	MWEB_DRAWER_TYPES,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { getPriceProfile } from 'Utils/bookingUtils';
+import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -111,7 +111,7 @@ class SvgSelectPaxScreen extends React.Component {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		fetchBreakup: PropTypes.func,
+		onFetchBreakup: PropTypes.func,
 		selectedDate: PropTypes.string,
 		selectedTime: PropTypes.string,
 		profileType: PropTypes.string,
@@ -132,7 +132,7 @@ class SvgSelectPaxScreen extends React.Component {
 			booking,
 			pricing,
 			params,
-			fetchBreakup,
+			onFetchBreakup,
 			onFetchCheckoutMetadata,
 		} = this.props;
 		const lang = params && params.lang;
@@ -141,12 +141,20 @@ class SvgSelectPaxScreen extends React.Component {
 			resetBookingFlow({ id, lang, pricing });
 		}
 		this.sendAnalyticsEvent();
-		fetchBreakup({ id, booking, pricing });
+		onFetchBreakup({ id, booking, pricing });
 		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
 			booking,
 			pricing,
 		});
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
+	}
+
+	componentDidUpdate(prevProps) {
+		const { id, booking, pricing, onFetchBreakup } = this.props;
+
+		if (hasCustomerCountChanged(booking, prevProps.booking)) {
+			onFetchBreakup({ id, booking, pricing });
+		}
 	}
 
 	onPaxSelectionClose = () => {
@@ -357,7 +365,7 @@ const mapDispatchToProps = dispatch => ({
 	setBookingTour(id, tourId) {
 		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
-	fetchBreakup({ id, booking, pricing }) {
+	onFetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing, applyingPromo: false }));
 	},
 	onFetchCheckoutMetadata({ id, requestArray }) {
