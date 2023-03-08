@@ -317,7 +317,7 @@ const stringIdfy = (string: string) => {
 };
 
 // Adding all this here since this is a temporary component using hard coded data
-const { images: saudiGPImages, heading: saudiGPHeading } = {
+const { images: saudiGPImagesEN, heading: saudiGPHeadingEN } = {
 	images: [
 		{
 			linked_image: {
@@ -994,12 +994,211 @@ const { images: bahrainGPImagesAR, heading: bahrainGPHeadingAR } = {
 	],
 	heading: 'خطة المقاعد في سباق جائزة البحرين الكبرى 2023',
 };
+const { images: saudiGPImagesAR, heading: saudiGPHeadingAR } = {
+	images: [
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/d2b9859cbdb9a12c6aed883ec03794e2-Central%20Grandstand%20A.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المنصة المركزية أ    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'يوفر المنعطفان الخامس والعشرون على جانبي المسار الضيق رؤية جيدة   للحركة حيث يتنافس السائقون على المراكز في الأجزاء الحاسمة من أسرع حلبة شوارع   في العالم. تمنحك تذكرتك أيضًا الدخول إلى كل من الحفلات الموسيقية التي تتصدر   العناوين الليلية بعد السباقات    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/df29f439d727dd3bcd77eab3ed94c8a4-Central%20Grandstand%20B.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المنصة المركزية ب    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'تتيح المنصة المركزية ب للمشاهدين الاستمتاع بالسباق مرتين حيث   تتسابق كل سيارة مرتين في لفة واحدة، حيث تخرج من المنعطف 5 إلى المنعطفات 6 و 7   و 8، بالإضافة إلى قسم عالي السرعة بين المنعطفات 19 و 20، على الجانب الآخر من   المضمار، حيث يقوم سائقو الفورمولا وان بالفرملة بسرعات مذهلة تزيد عن 200 كم /   ساعة.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/07e6afdf74da2e8dab31f49067abf6d3-Main%20Grandstand%20A.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المنصة المركزية أ    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'أفضل المقاعد لمشاهدة السباق من بدايته ومحطات التوقف في المدرج   الرئيسي أ. مع رؤية واضحة للخطوط الرئيسية المستقيمة والبداية والنهاية، يمكن أن   يكون المدرج الرئيسي أ هو المكان المناسب لمرتادي السباق لأول مرة بسبب العرض   الذي يقدمه.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/7cd14a771277969a3e1594731ae90b9c-Main%20Grandstand%20B.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المنصة المركزية ب    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'قد يكون المدرج الرئيسي ب الجديد، الذي يوفر إطلالات على أول ركنين   مع تجاوز كبير عند بداية السباق بالإضافة إلى منظور بعيد لخط البداية والنهاية   والحفر، أفضل المدرجات لمشاهدة أغلب أنشطة السباق.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/f6e5f9a7833b5001a375d74cb9cf7bd5-general%20Admission.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'مقاعد الضيافة    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'هناك خياران للضيافة على جانب المسار في جدة: نادي الفورمولا وان   الأكثر تكلفة و 3 أيام في مقاعد الضيافة المميزة الواقعة على الجسر عبر المسار.   يوفر كلا الخيارين مناظر لا مثيل لها ومزايا متميزة إضافية.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/78c206c663d2495a1b898d007a3706a8-Premium%20Hospitality.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'مقاعد الضيافة المميزة    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'كما يوحي الاسم، فإن مقاعد الضيافة المتميزة في سباق جائزة   السعودية الكبرى للفورمولا وان هي تجربة لا تُنسى. يمكن للضيوف الاستمتاع بوصول   كبار الشخصيات إلى سباق الجائزو الكبرى، مع إطلالات خلابة على السباق من جناح   خاص يطل على المسار وجميع الأحداث عليه.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/c449f01108d7affa35ad48afa9b340c5-Central%20Grandstand%20C.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المدرج المركزي ج    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'يقع المدرج المركزي ج في سباق جائزة السعودية الكبرى للفورمولا وان   في موقع رئيسي بجوار خط البداية / النهاية. يتمتع المتفرجون هنا بمناظر خلابة   ممتازة للمسار مباشرة، عبر  حيل الطريق   وفي كل زاوية.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+		{
+			linked_image: {
+				link_type: 'Web',
+				url: 'https://cdn-imgix.headout.com/media/images/12634089fbe044d8e17d125c86c743b5-Central%20Grandstand%20D.png',
+			},
+			image_alt: 'Formula 1 Saudi Arabian Grand Prix Seating Plan',
+			heading: [
+				{
+					type: 'heading3',
+					text: 'المدرج المركزي د    ',
+					spans: [],
+				},
+			],
+			content: [
+				{
+					type: 'paragraph',
+					text: 'يوفر المدرج المركزي د مناظر رائعة لأجزاء أخرى من الحلبة مثل   المنعطفات 7 الى 20. تظهر هذه المنعطفات بسرعة وتتطلب قيادة دقيقة لتجاوزها   بكفاءة أكبر.    ',
+					spans: [],
+				},
+			],
+			cta_link: {
+				link_type: 'Any',
+			},
+		},
+	],
+	heading: 'خطة المقاعد في سباق جائزة السعودية الكبرى',
+};
 
 const LfcCarouselGallery: React.FC<CarouselGalleryProps> = ({ id, lang }) => {
 	const bahrainGPImages =
 		lang === 'ar' ? bahrainGPImagesAR : bahrainGPImagesEN;
 	const bahrainGPHeading =
 		lang === 'ar' ? bahrainGPHeadingAR : bahrainGPHeadingEN;
+	const saudiGPImages = lang === 'ar' ? saudiGPImagesAR : saudiGPImagesEN;
+	const saudiGPHeading = lang === 'ar' ? saudiGPHeadingAR : saudiGPHeadingEN;
 	const images = checkIfSaudiGrandPrixProduct(id)
 		? saudiGPImages
 		: bahrainGPImages;
