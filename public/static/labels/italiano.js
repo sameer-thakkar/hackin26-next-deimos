@@ -1756,7 +1756,7 @@ export const IT = {
 			EVENT_DETAILS: `Dettagli dell'esperienza`,
 			STATUS_PENDING: 'Stato: in elaborazione',
 			RESERVATION_UNDER_PROGRESS:
-				'La prenotazione Ã¨ in corso di elaborazione. I biglietti ti saranno inviati via e-mail a breve.',
+				'La prenotazione è in corso di elaborazione. I biglietti ti saranno inviati via e-mail a breve.',
 			KINDLY_REFRESH:
 				'Ti preghiamo di aggiornare questa pagina per visualizzare i tuoi biglietti.',
 		},

@@ -1691,7 +1691,7 @@ export const DE = {
 		BOOKING_ID: 'Buchungsnummer',
 		DOWNLOAD_AND_SHOW: 'Ticket herunterladen und vorzeigen',
 		YOUR_TICKET: 'Ihr Ticket',
-		CONFIRMATION_NUMBER: 'BestÃ¤tigungsnummer anzeigen',
+		CONFIRMATION_NUMBER: 'Bestätigungsnummer anzeigen',
 		SCAN_TICKETS: 'Codes scannen',
 		DOWNLOAD_TICKETS: 'Tickets herunterladen',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:
@@ -1709,27 +1709,27 @@ export const DE = {
 		URGENT_CALLS: 'Dringende Fragen? Wir sind rund um die Uhr erreichbar.',
 		SCAN_CODES: 'Codes scannen',
 		GRID: {
-			PURCHASED_BY: 'TicketkÃ¤ufe',
-			GUEST: 'GÃ¤ste',
+			PURCHASED_BY: 'Ticketkäufe',
+			GUEST: 'Gäste',
 			SEATS: 'Sitzplätze',
 			EXPERIENCE_DATE: 'Erlebnisdatum',
 			DURATION: 'Dauer',
 			START_TIME: 'Beginn',
 			END_TIME: 'Ende',
-			VALID_UNTIL: 'GÃ¼ltigkeitsende',
+			VALID_UNTIL: 'Gültigkeitsende',
 			LOCATION_REACH_HERE: 'Standort (bitte hier erscheinen)',
 			DIRECTIONS: 'Wegbeschreibung',
 			LOCAL_PARTNER_DETAILS: 'Lokaler Partner',
 			PARTNER_REF_NUMBER: 'Partnerreferenznummer',
 		},
 		COMMON_HELP_NOTE:
-			'Hinweis: Bei Fragen zu dieser AktivitÃ¤t oder Ihrer Reservierung wenden Sie sich bitte an unser',
+			'Hinweis: Bei Fragen zu dieser Aktivität oder Ihrer Reservierung wenden Sie sich bitte an unser',
 		COMMON_HELP_CENTER: 'Hilfecenter',
 		PENDING: {
 			EVENT_DETAILS: 'Erlebnisangaben',
 			STATUS_PENDING: 'Status: ausstehend',
 			RESERVATION_UNDER_PROGRESS:
-				'Die Reservierung wird bearbeitet. Sie erhalten in KÃ¼rze eine E-Mail mit Ihren Tickets.',
+				'Die Reservierung wird bearbeitet. Sie erhalten in Kürze eine E-Mail mit Ihren Tickets.',
 			KINDLY_REFRESH:
 				'Aktualisieren Sie diese Seite, um Ihre Tickets zu sehen.',
 		},
