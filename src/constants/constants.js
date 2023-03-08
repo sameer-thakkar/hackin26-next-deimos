@@ -703,6 +703,7 @@ export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	'zh-hant',
 	'ar',
 	'pl',
+	'id',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
