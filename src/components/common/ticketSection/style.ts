@@ -26,6 +26,7 @@ export const TicketContainer = styled.div`
 			text-transform: uppercase;
 			display: flex;
 			justify-content: center;
+			word-break: break-word;
 		}
 
 		.text-ticket-container {
@@ -49,16 +50,11 @@ export const TicketContainer = styled.div`
 
 		.grid-element {
 			.qr-container {
-				position: relative;
 				.qr-ticket-type {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 					color: ${colors.GREY_DS.G2};
-					position: absolute;
-					top: 86%;
-					left: 50%;
-					width: 100px;
-					-webkit-transform: translateX(-50%);
-					transform: translateX(-50%);
+					margin-top: -14px;
+					word-break: break-word;
 				}
 			}
 			.text-center {
