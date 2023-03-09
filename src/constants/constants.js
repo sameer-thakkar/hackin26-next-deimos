@@ -684,6 +684,9 @@ export const CURRENCY_CODES = [
 	'CHF',
 	'TWD',
 	'THB',
+	'SAR',
+	'AZN',
+	'BHD',
 ];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [

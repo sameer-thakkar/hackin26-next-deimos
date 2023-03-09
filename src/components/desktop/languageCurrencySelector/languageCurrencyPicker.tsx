@@ -10,7 +10,7 @@ import CurrencyPicker from './currencyPickerList';
 
 const StyledContainer = styled.div`
 	width: 88.4rem;
-	max-height: 41.6rem;
+	max-height: 43.6rem;
 	padding: 2rem;
 	background-color: ${colors.WHITE};
 	display: grid;

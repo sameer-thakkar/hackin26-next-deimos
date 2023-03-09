@@ -897,12 +897,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7426,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 2237,
-	},
-	{
-		cityId: 7426,
 		targetId: 2,
 		targetPage: 'Category',
 		id: 2239,

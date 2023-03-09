@@ -63,7 +63,9 @@ class CurrencySelectorElements extends React.Component {
 	getSelectionList = () => {
 		const { currenciesMap, geolocationCurrency } = this.props;
 		let currencyCodesList;
-		currencyCodesList = CURRENCY_CODES.join(',').split(',');
+		currencyCodesList = [
+			...new Set([...CURRENCY_CODES, ...Object.keys(currenciesMap)]),
+		];
 		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
 			currencyCodesList.splice(
 				currencyCodesList.indexOf(geolocationCurrency),

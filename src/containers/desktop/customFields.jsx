@@ -92,7 +92,7 @@ class CustomFields extends React.Component {
 		}
 	}
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidUpdate(prevProps) {
 		const { user, booking } = this.props;
 		const { booking: prevBooking } = prevProps;
 		let userFields;
@@ -312,13 +312,8 @@ class CustomFields extends React.Component {
 	};
 
 	getFieldHTML = (field, index, customerIndex) => {
-		const {
-			forceValidate,
-			productTags,
-			booking,
-			onSetUserDetails,
-			userGeoLocation,
-		} = this.props;
+		const { forceValidate, booking, onSetUserDetails, userGeoLocation } =
+			this.props;
 		const { userCountryCode } = userGeoLocation;
 		let userFields;
 		if (this.isCombo) {
@@ -344,7 +339,7 @@ class CustomFields extends React.Component {
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =
-			customerIndex === 0 && name === FIELD_NAME.EMAIL
+			customerIndex === 0
 				? getUserFieldSubText({ name, userCountryCode })
 				: '';
 
