@@ -68,12 +68,10 @@ const LanguageList = props => {
 		return `${location.asPath}`.replace(`/${paramLang}/`, `/${code}/`);
 	};
 
-	const sortedLangCodes = Array.from(
-		new Set([languageCode, ...LANGUAGE_SORT_ORDER]),
-	);
 	languageMap.sort(
 		(aL, bL) =>
-			sortedLangCodes.indexOf(aL.code) - sortedLangCodes.indexOf(bL.code),
+			LANGUAGE_SORT_ORDER.indexOf(aL.code) -
+			LANGUAGE_SORT_ORDER.indexOf(bL.code),
 	);
 
 	return languageMap.map(language => {

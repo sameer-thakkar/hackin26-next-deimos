@@ -53,14 +53,8 @@ const CurrencyPickerList = props => {
 		onCurrencySelected,
 		onChange,
 	} = props;
-	let currencyCodesList;
-
-	currencyCodesList = Array.from(
-		new Set([
-			currentCurrencyCode,
-			...CURRENCY_CODES,
-			...Object.keys(currenciesMap),
-		]),
+	let currencyCodesList = Array.from(
+		new Set([...CURRENCY_CODES, ...Object.keys(currenciesMap)]),
 	);
 
 	if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {

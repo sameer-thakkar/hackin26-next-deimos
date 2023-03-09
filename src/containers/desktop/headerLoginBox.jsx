@@ -28,7 +28,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const SecondaryButtonCSS = css`
-	height: 3.6em;
+	height: 4rem;
 	padding: 1rem 1.2rem;
 	border: 1px solid ${colors.GREY_DS.G2};
 	color: ${colors.GREY_DS.G2};
@@ -43,17 +43,17 @@ const SecondaryButtonCSS = css`
 		}
 	}
 `;
-const PrimaryButtonCSS = css`
+const TertiaryButtonCSS = css`
 	height: 4rem;
 	padding: 0.8rem 1.2rem;
-	border: none;
 	color: ${colors.WHITE};
-	background: ${colors.PURPS};
+	border: 1px solid ${colors.WHITE};
 	.login-text-span {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 	}
 	&:hover {
-		background: ${colors.PURPS_DARK};
+		background: ${colors.PURPS};
+		border-color: ${colors.PURPS};
 	}
 `;
 
@@ -68,9 +68,9 @@ const HeaderLoginBoxWrapper = styled.div`
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		border-radius: 0.4em;
-		${({ primaryButton }) =>
-			primaryButton ? PrimaryButtonCSS : SecondaryButtonCSS}
+		border-radius: 0.4rem;
+		${({ tertiaryButton }) =>
+			tertiaryButton ? TertiaryButtonCSS : SecondaryButtonCSS}
 		svg {
 			width: 1em;
 			height: 1em;
@@ -173,7 +173,7 @@ const HeaderLogin = ({
 	openModal,
 	checkoutFlow,
 	ignoreWishList,
-	primaryButton,
+	tertiaryButton,
 }) => {
 	React.useEffect(() => {
 		onFetchUserDetails({ cookies });
@@ -200,7 +200,7 @@ const HeaderLogin = ({
 
 	return !isUserInfoLoading ? (
 		<HeaderLoginBoxWrapper
-			primaryButton={primaryButton}
+			tertiaryButton={tertiaryButton}
 			className='header-login-box-wrapper'
 		>
 			<div className='login-text' onClick={handleSignInButtonClick}>

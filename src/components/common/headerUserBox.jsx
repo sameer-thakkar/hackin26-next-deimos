@@ -23,6 +23,8 @@ const HeaderUserBoxWrapper = styled.div`
 	margin-left: 12px;
 	display: flex;
 	align-items: center;
+	border: 1px solid ${colors.WHITE};
+	border-radius: 50%;
 
 	.user-info-wrapper {
 		height: 100%;
@@ -38,6 +40,7 @@ const HeaderUserBoxWrapper = styled.div`
 
 			svg,
 			img {
+				user-drag: none;
 				width: 100%;
 				height: 100%;
 				object-fit: cover;

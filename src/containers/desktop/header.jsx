@@ -810,8 +810,6 @@ class HeaderElements extends React.Component {
 			currencyCode ||
 			citiesMap?.[currentCityCode]?.country?.currency?.code ||
 			'USD';
-		const currencyLocalSymbol =
-			currenciesMap?.[currency]?.localSymbol || '$';
 		const languageText =
 			languageMap.find(({ code }) => code === languageCode)
 				?.displayName || strings.LANGUAGE;
@@ -819,23 +817,23 @@ class HeaderElements extends React.Component {
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-		const isHomePage =
+		const isTransparentHeader =
 			homePageTransparentBar && isHomePageUrl(location.pathname);
 		const shouldShowSearchStrip =
-			!isHomePage &&
+			!isTransparentHeader &&
 			showSearch &&
 			!doesCurrentRouteIncludeString('/audio-guide', location);
 		return (
 			<HeaderWrapperStyled
 				currentPage={currentPage}
 				className='header-wrapper'
-				$transparentBg={isHomePage}
+				$transparentBg={isTransparentHeader}
 				ref={this.selfRef}
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
 						<Logo
-							forceFullyWhitewash={isHomePage}
+							forceFullyWhitewash={isTransparentHeader}
 							clickUrl={landingUrl || '/'}
 						/>
 						<Conditional if={shouldShowSearchStrip}>
@@ -863,7 +861,7 @@ class HeaderElements extends React.Component {
 							</Conditional>
 							<Conditional if={!isErrorPage}>
 								<HeaderElementSection
-									$whiteText={isHomePage}
+									$whiteText={isTransparentHeader}
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
@@ -913,10 +911,13 @@ class HeaderElements extends React.Component {
 										}
 									>
 										<HeaderElementSection
-											$whiteText={isHomePage}
+											$whiteText={isTransparentHeader}
 										>
 											<HelpIcon
-												stroke={isHomePage && '#fff'}
+												stroke={
+													isTransparentHeader &&
+													'#fff'
+												}
 												className='helpIcon'
 											/>
 											<span className='elementText'>
@@ -925,7 +926,9 @@ class HeaderElements extends React.Component {
 										</HeaderElementSection>
 									</a>
 								</Link>
-								<HeaderLoginBox primaryButton={isHomePage} />
+								<HeaderLoginBox
+									tertiaryButton={isTransparentHeader}
+								/>
 								<Loader fetchingStatus={fetchingStatus} />
 							</Conditional>
 						</div>

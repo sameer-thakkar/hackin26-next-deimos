@@ -415,7 +415,7 @@ class UniversalSelectorElements extends React.Component {
 		if (autoScrollOnFocus)
 			scrollElementToBelowDesktopHeader(
 				this.containerRef.current,
-				isHomePage ? 80 : 5,
+				isHomePage ? 150 : 5,
 			);
 		let initialState;
 		if (this.showCloseByCities) {
