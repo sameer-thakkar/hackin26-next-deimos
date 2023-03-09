@@ -1832,5 +1832,5 @@ export const IT = {
 	NO_PAIN_ONLY_GAIN_TEXT:
 		"Non ti è piaciuta l'esperienza? Ti rimborseremo. Questa è la nostra garanzia.",
 	HOME_PAGE_BANNER_HEADING:
-		"The world's best experiences curated just for you",
+		'Le migliori esperienze in tutto il mondo, scelte per te',
 };

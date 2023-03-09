@@ -106,7 +106,6 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 	top: 0;
 	right: 0;
 	bottom: 0;
-	z-index: 0;
 	filter: blur(40px);
 	opacity: 0.2;
 

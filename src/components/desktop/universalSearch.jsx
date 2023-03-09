@@ -71,8 +71,8 @@ const StyledUniversalSearchStrip = styled.div`
 `;
 
 const StyledUniversalSearchWrapper = styled.div`
-	padding: 0 0.6rem 0 0;
-
+	padding: 0;
+	overflow: hidden;
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -83,7 +83,6 @@ const StyledUniversalSearchWrapper = styled.div`
 		$leftLayout &&
 		`
 		background: ${colors.WHITE};
-		padding-left: 2rem;
 		filter: drop-shadow(0px -1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.12));`}
 
 	width: 40.8rem;
@@ -104,13 +103,14 @@ const StyledUniversalSearchWrapper = styled.div`
 	}
 
 	input {
-		width: calc(100% - 4.4rem);
+		padding-right: 4.5rem;
+		width: 100%;
 		margin-left: ${({ $leftLayout }) => ($leftLayout ? '0' : '0.8rem')};
 		height: 100%;
 		background: inherit;
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-
+		padding-left: ${({ $leftLayout }) => $leftLayout && '2rem'};
 		&::placeholder {
 			color: ${colors.GREY_DS.G4};
 		}
@@ -440,10 +440,14 @@ class UniversalSelectorElements extends React.Component {
 		}
 	};
 
-	handleClickOutside = () => {
-		this.setState({
-			isUniversalSearchInputFocused: false,
-		});
+	handleClickOutside = e => {
+		if (this.containerRef.current?.contains(document.activeElement)) {
+			return;
+		} else {
+			this.setState({
+				isUniversalSearchInputFocused: false,
+			});
+		}
 	};
 
 	handleSearchButton = (searchPageUrl, isKeyboard = false) => {
@@ -655,11 +659,11 @@ class UniversalSelectorElements extends React.Component {
 			<StyledUniversalSearchStrip
 				$leftLayout={searchLocation === SEARCH_LOCATION.LEFT}
 				className={'universal-search-strip'}
+				ref={this.containerRef}
 			>
 				<StyledUniversalSearchWrapper
 					$leftLayout={searchLocation === SEARCH_LOCATION.LEFT}
 					className='city-selector-wrapper'
-					ref={this.containerRef}
 				>
 					<SmallSearchIconSvg className={'location-pin-icon'} />
 					<input
@@ -678,91 +682,86 @@ class UniversalSelectorElements extends React.Component {
 						onKeyDown={this.handleKeyBoardKeys}
 						onMouseEnter={this.handleCloseByCities}
 					/>
-					<Conditional
-						if={
-							searchBarDropdownStatus === searchLocation &&
-							isUniversalSearchInputFocused
-						}
-					>
-						<UniversalSearchResultsDropdown
-							className={'universal-dropdown-container'}
-						>
-							<Conditional if={showCloseByCities}>
-								<SearchResults
-									title={
-										strings.CITY_SEARCH_PAGE.CLOSE_CITIES
-									}
-									results={getDetailedCityData(
-										closeByCityCodes,
-										citiesMap,
-									)}
-									numberOfResults={3}
-									isNearBy={true}
-									handleResultsClick={this.handleResultsClick}
-									searchLocation={searchLocation}
-								/>
-							</Conditional>
-							<Conditional if={showRecentSearches}>
-								<SearchResults
-									title={
-										strings.CITY_SEARCH_PAGE.RECENT_SEARCHES
-									}
-									results={recentCitySearches}
-									numberOfResults={5}
-									isRecentSearches={true}
-									handleResultsClick={this.handleResultsClick}
-									searchLocation={searchLocation}
-								/>
-							</Conditional>
-							<Conditional if={universalInputValue.length > 0}>
-								<SearchResults
-									title={null}
-									results={this.getCombinedResults()}
-									numberOfResults={5}
-									isNearBy={false}
-									isSearchResults={true}
-									handleResultsClick={this.handleResultsClick}
-									searchLocation={searchLocation}
-								/>
-							</Conditional>
-							<Conditional if={universalInputValue}>
-								<Link
-									as={searchPageUrl}
-									href={searchPageUrl}
-									passHref
-								>
-									<SearchResultLinks
-										className='city-link-desktop'
-										href={searchPageUrl}
-										onClick={() =>
-											this.handleResultsClick({
-												searchType:
-													ANALYTICS_PROPERTIES.SEARCH_QUERY,
-											})
-										}
-									>
-										<div className={'icon-container'}>
-											<SmallSearchIconSvg className='digital-icon' />
-										</div>
-										<div
-											className={'search-item-container'}
-										>
-											<h2 className='input-text search-text'>
-												{
-													strings.STICKY_FOOTER
-														.HEADING.SEARCH
-												}
-											</h2>
-											<h2 className='input-text query-text'>
-												{universalInputValue}
-											</h2>
-										</div>
-									</SearchResultLinks>
-								</Link>
-							</Conditional>
-						</UniversalSearchResultsDropdown>
-					</Conditional>
 				</StyledUniversalSearchWrapper>
+
+				<Conditional
+					if={
+						searchBarDropdownStatus === searchLocation &&
+						isUniversalSearchInputFocused
+					}
+				>
+					<UniversalSearchResultsDropdown
+						className={'universal-dropdown-container'}
+					>
+						<Conditional if={showCloseByCities}>
+							<SearchResults
+								title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
+								results={getDetailedCityData(
+									closeByCityCodes,
+									citiesMap,
+								)}
+								numberOfResults={3}
+								isNearBy={true}
+								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
+							/>
+						</Conditional>
+						<Conditional if={showRecentSearches}>
+							<SearchResults
+								title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
+								results={recentCitySearches}
+								numberOfResults={5}
+								isRecentSearches={true}
+								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
+							/>
+						</Conditional>
+						<Conditional if={universalInputValue.length > 0}>
+							<SearchResults
+								title={null}
+								results={this.getCombinedResults()}
+								numberOfResults={5}
+								isNearBy={false}
+								isSearchResults={true}
+								handleResultsClick={this.handleResultsClick}
+								searchLocation={searchLocation}
+							/>
+						</Conditional>
+						<Conditional if={universalInputValue}>
+							<Link
+								as={searchPageUrl}
+								href={searchPageUrl}
+								passHref
+							>
+								<SearchResultLinks
+									className='city-link-desktop'
+									href={searchPageUrl}
+									onClick={() =>
+										this.handleResultsClick({
+											searchType:
+												ANALYTICS_PROPERTIES.SEARCH_QUERY,
+										})
+									}
+								>
+									<div className={'icon-container'}>
+										<SmallSearchIconSvg className='digital-icon' />
+									</div>
+									<div className={'search-item-container'}>
+										<h2 className='input-text search-text'>
+											{
+												strings.STICKY_FOOTER.HEADING
+													.SEARCH
+											}
+										</h2>
+										<h2 className='input-text query-text'>
+											{universalInputValue}
+										</h2>
+									</div>
+								</SearchResultLinks>
+							</Link>
+						</Conditional>
+					</UniversalSearchResultsDropdown>
+				</Conditional>
 			</StyledUniversalSearchStrip>
 		);
 	}

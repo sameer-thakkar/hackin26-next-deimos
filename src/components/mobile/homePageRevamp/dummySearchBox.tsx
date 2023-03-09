@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { SearchBoxIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackEvent } from 'Utils/analytics';
@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 
 const StyledSearchInputWrapper = styled.div`
 	position: relative;
+	width: 100%;
 	max-width: 100%;
 	height: 52px;
 	background-color: ${colors.WHITE};

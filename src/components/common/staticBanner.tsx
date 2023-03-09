@@ -40,6 +40,7 @@ const BannerTextContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
+	align-items: flex-start;
 	width: 100%;
 	height: 100%;
 	max-width: 120rem;
@@ -48,11 +49,8 @@ const BannerTextContainer = styled.div`
 	gap: 4.2rem;
 
 	@media (max-width: 768px) {
-		top: initial;
-		left: 2.4rem;
-		right: 2.4rem;
-		bottom: 24px;
 		align-items: left;
+		width: 100%;
 		max-width: 100%;
 		padding: 2.4rem;
 		gap: 2.4rem;
@@ -61,15 +59,17 @@ const BannerTextContainer = styled.div`
 
 const BannerHeading = styled.h1`
 	color: ${colors.WHITE};
+	letter-spacing: 0.6px;
 	font-family: halyard-display, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 		Roboto, Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: 500;
-	font-size: 6.4rem;
+	font-size: 4.8rem;
+	line-height: 54px;
 	line-height: 72px;
 	letter-spacing: 0.822222px;
 	text-shadow: 0px 0px 54.8148px #000000;
-	max-width: 56rem;
+	max-width: 60rem;
 	z-index: 1;
 
 	@media (max-width: 768px) {
