@@ -66,7 +66,6 @@ const BannerHeading = styled.h1`
 	font-weight: 500;
 	font-size: 4.8rem;
 	line-height: 54px;
-	line-height: 72px;
 	letter-spacing: 0.822222px;
 	text-shadow: 0px 0px 54.8148px #000000;
 	max-width: 60rem;
@@ -74,7 +73,7 @@ const BannerHeading = styled.h1`
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)}
-		max-width: 31rem;
+		max-width: 100%;
 		text-align: left;
 	}
 `;
