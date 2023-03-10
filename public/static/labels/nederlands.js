@@ -1446,6 +1446,7 @@ export const NL = {
 		CITY: 'Top dingen om te doen in de {0}',
 	},
 	PLACES_TO_VISIT: {
+		NAME: 'Bezienswaardigheden',
 		TITLE: 'Bezienswaardigheden in {0}',
 		SLUG: 'bezienswaardigheden',
 	},

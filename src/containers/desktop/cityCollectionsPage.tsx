@@ -91,7 +91,7 @@ const CityCollectionsPage = (props: Props) => {
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
-		strings.formatString(strings.CITY_TOURIST_ATTRACTIONS, cityDisplayName),
+		strings.formatString(strings.PLACES_TO_VISIT.TITLE, cityDisplayName),
 	];
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),

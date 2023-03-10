@@ -1494,6 +1494,7 @@ export const ES = {
 		CITY: 'Las mejores cosas que hacer en {0}',
 	},
 	PLACES_TO_VISIT: {
+		NAME: 'Lugares para visitar',
 		TITLE: 'Lugares para visitar en {0}',
 		SLUG: 'lugares-para-visitar',
 	},

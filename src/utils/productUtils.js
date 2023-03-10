@@ -1004,10 +1004,10 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }) => {
 
 	if (primaryCategory) {
 		if (primaryCategory?.displayName === TICKETS_CATEGORY) {
-			linkTexts = linkTexts.concat([strings.TOURIST_ATTRACTIONS]);
+			linkTexts = linkTexts.concat([strings.PLACES_TO_VISIT.NAME]);
 			linkTitles = linkTitles.concat([
 				strings.formatString(
-					strings.CITY_TOURIST_ATTRACTIONS,
+					strings.PLACES_TO_VISIT.TITLE,
 					cityDisplayName,
 				),
 			]);

@@ -1453,6 +1453,7 @@ export const DE = {
 		CITY: 'Top-Erlebnisse in {0}',
 	},
 	PLACES_TO_VISIT: {
+		NAME: 'Top-Attraktionen',
 		TITLE: 'Top-Attraktionen in {0}',
 		SLUG: 'sehenswuerdigkeiten',
 	},
