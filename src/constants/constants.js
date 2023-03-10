@@ -176,6 +176,7 @@ export const PAGE_TYPE = {
 	SEATS: 'Seats Page',
 	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
 	VOUCHER: 'Vouchers',
+	MANAGE_BOOKING: 'Manage Booking',
 };
 
 export const COLLECTION_TYPE = {

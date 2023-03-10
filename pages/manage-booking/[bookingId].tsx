@@ -1,4 +1,6 @@
 import { ManageBookingScreen } from '@headout/aqua';
+import { changePage } from 'Actions/page';
+import { PAGE_TYPE } from 'Constants/constants';
 import { useRouter } from 'next/router';
 import fonts from 'Static/typography/fonts';
 import styled from 'styled-components';
@@ -153,6 +155,10 @@ const ManageBookings = () => {
 			/>
 		</ManageBookingsWrapper>
 	);
+};
+
+ManageBookings.getInitialProps = async ({ store }) => {
+	await store.dispatch(changePage(PAGE_TYPE.MANAGE_BOOKING));
 };
 
 export default ManageBookings;

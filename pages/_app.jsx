@@ -657,6 +657,7 @@ class AppElements extends App {
 			'/voucher',
 			location,
 		);
+
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
