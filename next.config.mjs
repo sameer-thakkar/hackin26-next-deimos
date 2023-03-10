@@ -143,7 +143,7 @@ const moduleExports = withTM(
 					ignoreDuringBuilds: true,
 				},
 				experimental: {
-					esmExternals: false
+					esmExternals: false,
 				},
 				images: {
 					disableStaticImages: true,
@@ -168,7 +168,7 @@ const moduleExports = withTM(
 					}
 
 					config.module.rules.push({
-						test: /\.css$/,
+						test: /(desktopStyles|mobileStyles|.*-critical-styles)\.css$/,
 						use: 'raw-loader',
 					});
 
@@ -225,6 +225,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

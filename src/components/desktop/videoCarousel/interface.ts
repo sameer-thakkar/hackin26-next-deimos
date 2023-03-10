@@ -13,3 +13,8 @@ export interface IVideoCarousel {
 	trackExperienceVideoViewed: () => void;
 	trackExperienceImageScrolled: (index: number) => void;
 }
+
+export interface IImageCarouselProps {
+	onIndexChange: (index: number, deliberate?: boolean) => void;
+	imageComps: JSX.Element[];
+}

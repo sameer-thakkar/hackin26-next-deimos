@@ -75,6 +75,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import BoosterPosition from 'Components/common/boosterPosition';
 import { Chevron } from 'Assets/commonSvgs';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
+import PRODUCT_VIDEOS from 'Constants/productVideos';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -710,6 +711,7 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 		} = product;
+		const videoId = PRODUCT_VIDEOS[id];
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
@@ -748,6 +750,7 @@ class ProductPageElements extends ProductPageBase {
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
 							pageType={PAGE_TYPE.EXPERIENCE}
+							videoId={videoId}
 						/>
 					</BannerContainer>
 				</Conditional>

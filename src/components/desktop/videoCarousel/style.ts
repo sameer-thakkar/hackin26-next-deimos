@@ -15,6 +15,28 @@ export const VideoCarouselWrapper = styled.div`
 		width: 100%;
 		padding-bottom: 33.67%;
 	}
+
+	.video-loader.page-loader {
+		height: 100%;
+
+		.spinning-loader {
+			top: 40%;
+		}
+
+		.spinning-loader:before,
+		.spinning-loader:after {
+			border-top-color: white;
+		}
+
+		.spinning-loader:before {
+			z-index: 100;
+			animation: spin 1s infinite;
+		}
+
+		.spinning-loader:after {
+			border: 6px solid #d8dadf;
+		}
+	}
 `;
 
 export const isActive = css`
@@ -22,7 +44,7 @@ export const isActive = css`
 	z-index: 2;
 `;
 
-export const CarouselWrapper = styled.div<{ showVideo: boolean }>`
+export const CarouselWrapper = styled.div`
 	border-radius: 0.8rem;
 
 	position: absolute;
@@ -31,7 +53,6 @@ export const CarouselWrapper = styled.div<{ showVideo: boolean }>`
 	width: 100%;
 	height: 100%;
 	transition: all 0.7s ease;
-	${props => props.showVideo && isActive}
 `;
 
 export const VideoCarouselPlayWrapper = styled.div`
@@ -64,8 +85,6 @@ export const VideoWrapper = styled.div<{ showVideo: boolean }>`
 	opacity: 0;
 	z-index: -1;
 	transition: all 0.7s ease;
-	div {
-		height: 100%;
-	}
+
 	${props => props.showVideo && isActive}
 `;

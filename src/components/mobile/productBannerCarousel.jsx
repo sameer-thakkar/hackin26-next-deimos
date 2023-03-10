@@ -4,6 +4,19 @@ import styled from 'styled-components';
 import ProductBanner from './productBanner';
 import colors from 'Static/typography/colors';
 import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
+import dynamic from 'next/dynamic';
+import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+const YoutubeVideo = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'Youtube' */ 'Components/common/youtubeVideo'
+		),
+	{
+		loading: () => <PageLoader className='video-loader' />,
+	},
+);
 
 const BannerWrapper = styled.div`
 	position: relative;
@@ -49,6 +62,7 @@ const ProductBannerCarousel = ({
 	className,
 	isOverlay,
 	onSwipe,
+	videoId,
 }) => {
 	const [curIndex, setIndex] = React.useState(0);
 	const bannerRef = React.useRef(null);
@@ -154,10 +168,23 @@ const ProductBannerCarousel = ({
 	};
 
 	return (
-		<BannerWrapper className={className} onClick={onClick} ref={bannerRef}>
-			{getBannerComponents()}
-			{createPagination()}
-		</BannerWrapper>
+		<RenderOneOf positionalConditions={[!videoId, videoId]}>
+			<BannerWrapper className={className} ref={bannerRef}>
+				{getBannerComponents()}
+				{createPagination()}
+			</BannerWrapper>
+			<YoutubeVideo
+				videoId={videoId}
+				loop={1}
+				fullscreenOnPlay={true}
+				isMobile
+			>
+				<BannerWrapper className={className} ref={bannerRef}>
+					{getBannerComponents()}
+					{createPagination()}
+				</BannerWrapper>
+			</YoutubeVideo>
+		</RenderOneOf>
 	);
 };
 
@@ -167,6 +194,7 @@ ProductBannerCarousel.propTypes = {
 	onClick: PropTypes.func,
 	pageType: PropTypes.string,
 	isOverlay: PropTypes.bool,
+	videoId: PropTypes.string,
 };
 
 export default ProductBannerCarousel;
