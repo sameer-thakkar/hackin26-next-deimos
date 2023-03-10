@@ -12,6 +12,7 @@ import {
 	getTicket,
 	timeConversion,
 	getIsDurationFixed,
+	getValidity,
 } from 'Utils/voucherUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
@@ -84,7 +85,9 @@ const VoucherBody = ({
 		isDisneyVoucher,
 		paxIndividualDetails,
 		bookingCurrencyCode,
+		language,
 	} = bookingDetails;
+
 	const escortedEntry: boolean =
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
 	const { ticketType, multipleTickets } = getTicket(tickets);
@@ -101,6 +104,7 @@ const VoucherBody = ({
 		multiplePage && bookingCurrencyCode && paxIndividualDetails
 			? `${bookingCurrencyCode} ${paxIndividualDetails?.paxPrice}`
 			: null;
+
 	return (
 		<VoucherContainer>
 			<VoucherLogoContainer>
@@ -225,11 +229,7 @@ const VoucherBody = ({
 							: undefined
 					}
 					partnerReferenceNumber={partnerReferenceNumber}
-					validity={
-						validity
-							? dayjs(validity).format('MMM DD, YYYY')
-							: undefined
-					}
+					validity={getValidity(validity, language)}
 					tourDate={
 						tourDate
 							? dayjs(tourDate).format('MMM DD, YYYY')

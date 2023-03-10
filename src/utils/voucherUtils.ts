@@ -3,8 +3,10 @@ import {
 	InventoryType,
 	MVoucher,
 	TicketType,
+	TLanguage,
 } from 'Components/common/vouchers/voucher/interface';
 import { duration, utc } from 'moment';
+import dayjs from 'dayjs';
 
 const getGrammarCorrectedPaxString = (paxDetail: MVoucher.IPaxDetail) => {
 	if (paxDetail.paxCount > 1) {
@@ -180,4 +182,13 @@ export const getIsDurationFixed = (tourInventoryType: string) => {
 		tourInventoryType === InventoryType.FIXED_START_FIXED_DURATION ||
 		tourInventoryType === InventoryType.FLEXIBLE_START_FIXED_DURATION
 	);
+};
+
+export const getValidity = (validity: string, language: TLanguage): string => {
+	if (!validity) return undefined;
+	const skipParsing =
+		dayjs(validity).format('MMM DD, YYYY') === 'Invalid Date' &&
+		language !== 'EN';
+	if (skipParsing) return validity;
+	return dayjs(validity).format('MMM DD, YYYY');
 };

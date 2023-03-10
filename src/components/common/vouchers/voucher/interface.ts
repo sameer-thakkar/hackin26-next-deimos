@@ -98,6 +98,8 @@ export module MVoucher {
 	}
 }
 
+export type TLanguage = 'EN' | 'DE' | 'PT' | 'ES' | 'FR' | 'NL' | 'IT';
+
 export interface TVoucherData {
 	bookingDetails: {
 		extraInformationHtml: string;
@@ -133,6 +135,7 @@ export interface TVoucherData {
 			paxPrice: number;
 		};
 		bookingCurrencyCode: string;
+		language: TLanguage;
 	};
 	isDummy: boolean;
 	pages?: number;
