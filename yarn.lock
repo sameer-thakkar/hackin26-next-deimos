@@ -1521,10 +1521,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.14.1":
-  version "1.14.1"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.14.1/08663bf3a0a491906be120144a24f036111e2f3c#08663bf3a0a491906be120144a24f036111e2f3c"
-  integrity sha512-OGAJ732fB6+kxl78aasF77ll/AviO2yzhonijFJeS8MNAu+xRmP8nr+JDNoZnUphbo4B3MM4REwXsMAmip7KLg==
+"@headout/aqua@1.16.0":
+  version "1.16.0"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.16.0/a35b012d1e6ae95d16ce05ceba24dc07b7cc1855#a35b012d1e6ae95d16ce05ceba24dc07b7cc1855"
+  integrity sha512-971CRlHlQtUMV480e7Qay9ntsWHL2FKQeeKbZcw4Y7eJzTrsJdyO/gAzZgS0HsuXY71j8JJy0Llz7/F7UbKZGQ==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.0.10"
@@ -9186,14 +9186,14 @@ loose-envify@^1.0.0, loose-envify@^1.1.0, loose-envify@^1.3.1, loose-envify@^1.4
   dependencies:
     js-tokens "^3.0.0 || ^4.0.0"
 
-lottie-react@2.3.0:
-  version "2.3.0"
-  resolved "https://registry.yarnpkg.com/lottie-react/-/lottie-react-2.3.0.tgz#2783d6e707161baa4ed7eb1881de308d6cfc08ce"
-  integrity sha512-zf4XCZ6uttAL+7q/vnnrh0r/C7LTO1hBGvAiOEPgNV4l6y8xUPCKT494aV51lafRt7nMjdVrkCdEGOBbpxSPwA==
+lottie-react@2.3.1:
+  version "2.3.1"
+  resolved "https://registry.yarnpkg.com/lottie-react/-/lottie-react-2.3.1.tgz#697060417bab027edb57ed45bda9d62e920d4040"
+  integrity sha512-8cxd6XZZtECT6LoAhCftRdYrEpHxiouvB5EPiYA+TtCG5LHNYAdMS9IVIHcxKtWnpo7x16QfCLj1XLXZpaN81A==
   dependencies:
-    lottie-web "^5.8.1"
+    lottie-web "^5.9.4"
 
-lottie-web@5.10.0, lottie-web@^5.1.3, lottie-web@^5.8.1:
+lottie-web@5.10.0, lottie-web@^5.1.3, lottie-web@^5.9.4:
   version "5.10.0"
   resolved "https://registry.yarnpkg.com/lottie-web/-/lottie-web-5.10.0.tgz#72563f22efdcf2b8f7e8359743514930ebaf5f8c"
   integrity sha512-q2hfqKrGXNkwjSSZjKxf3fWMi0e3ZBc03qBkVWoGbwUJ7BcG+9YXjMPtmmhitzk8Nc6VQ5PRnh9yInPdfq0PZg==

@@ -118,6 +118,9 @@ export const getBookingFlowRoute = ({
 					trackConversion,
 				}),
 			...(source && { source }),
+			...(stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+				showPaymentDetails: true,
+			}),
 		},
 		{ sort: false },
 	);
@@ -315,7 +318,8 @@ export const hideMobileStickyFooter = ({ currentPage, location }) =>
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location) ||
-	doesCurrentRouteIncludeString('/audio-guide', location);
+	doesCurrentRouteIncludeString('/audio-guide', location) ||
+	doesCurrentRouteIncludeString('/confirmation', location);
 
 export const getTitle = ({ store, params }) => {
 	getProductPageTitle(getProduct(store.getState(), params.id));

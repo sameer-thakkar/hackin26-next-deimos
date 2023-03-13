@@ -1,5 +1,10 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+
+import { useRouter } from 'next/router';
+
+import { ConfirmationScreen } from '@headout/aqua';
+import styled from 'styled-components';
 
 /* Components/Containers */
 import ConfirmationPageDesktop from 'Containers/desktop/confirmationScreen';
@@ -7,12 +12,79 @@ import ConfirmationPageMobile from 'Containers/mobile/confirmationScreen';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
-const ConfirmationPage = () =>
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
+
+import cookies from 'nookies';
+import PageLoader from 'Components/common/pageLoader';
+
+const DeimosConfirmationPage = () =>
 	PlatformUtils.isDesktop() ? (
 		<ConfirmationPageDesktop />
 	) : (
 		<ConfirmationPageMobile />
 	);
+
+const ConfirmationPageWrapper = styled.div`
+	@media (min-width: 700px) {
+		padding-top: 8em;
+	}
+
+	.desktop-gift-banner {
+		border-radius: 8px;
+	}
+`;
+
+const AquaConfirmationPage = () => {
+	const router = useRouter();
+	const { piid, showPaymentDetails } = router.query;
+
+	useEffect(() => {
+		router.beforePopState(({ url, as, options }) => {
+			router.replace('/');
+
+			return false;
+		});
+	}, []);
+
+	return (
+		<ConfirmationPageWrapper>
+			<ConfirmationScreen
+				piid={piid}
+				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
+			/>
+		</ConfirmationPageWrapper>
+	);
+};
+
+const ConfirmationPage = () => {
+	const [nameExperimentVariant, setNameExperimentVariant] = useState();
+
+	useEffect(() => {
+		const cookie = cookies.get();
+		const hsid = cookie[COOKIE.SANDBOX_ID];
+		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
+			const variant = getABTestingVariant(
+				EXPERIMENT_NAMES.NEW_BOOKINGS_CONFIRMATION_PAGE,
+				cookie,
+			);
+			setNameExperimentVariant(variant);
+		}
+	}, []);
+
+	if (!nameExperimentVariant) {
+		return <PageLoader />;
+	}
+
+	if (
+		nameExperimentVariant === VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE
+	) {
+		return <AquaConfirmationPage />;
+	}
+
+	return <DeimosConfirmationPage />;
+};
 
 export default ConfirmationPage;
