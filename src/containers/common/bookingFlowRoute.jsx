@@ -245,8 +245,6 @@ const BookingFlowRouteScreen = ({
 		}
 	}, [calculatedLocationFromQuery]);
 
-	if (hsid === HSID_DEFAULT_VALUE) return <PageLoader />;
-
 	const getDesktopSelectStage = () => {
 		switch (true) {
 			case isCombo:
