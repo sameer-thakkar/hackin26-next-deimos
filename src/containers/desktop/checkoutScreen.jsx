@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components';
-import isEqual from 'lodash.isequal';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
@@ -270,15 +269,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			flowType,
 		} = this.props;
-		const { id, breakup, fetchingBreakup } = booking;
+		const { id } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
-
-		if (!fetchingBreakup && !breakup) {
-			isSeatmap
-				? onFetchSeatmapBreakup({ id, booking, pricing })
-				: onFetchBreakup({ id, booking, pricing });
-		}
+		isSeatmap
+			? onFetchSeatmapBreakup({ id, booking, pricing })
+			: onFetchBreakup({ id, booking, pricing });
 		this.setState({
 			isBroadwaySessionExpired: isReservedSessionExpired({
 				product,
@@ -362,10 +358,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			}
 		}
 		if (
-			!(
-				isEqual(selectionMap, prevBooking?.selectionMap) &&
-				Object.keys(selectionMap).length > 0
-			) ||
+			(selectionMap !== prevBooking?.selectionMap &&
+				Object.keys(selectionMap).length > 0) ||
 			groupSize !== prevBooking?.groupSize
 		) {
 			onFetchBreakup({ id, booking, pricing });
@@ -616,6 +610,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserCountSelection = childrenProps => {
 		const {
+			productTags,
 			flowType,
 			checkoutMetadata,
 			booking: { selectedTourId },

@@ -390,7 +390,6 @@ class BookingCardCheckout extends React.Component {
 			booking,
 			pricing,
 			fetchingStatus,
-			breakup,
 			onFetchBreakup,
 			onFetchSeatmapBreakup,
 			flowType,
@@ -400,12 +399,7 @@ class BookingCardCheckout extends React.Component {
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
-		if (
-			!breakup &&
-			!fetchingStatus &&
-			this.areSelectionsValid() &&
-			selectionMap
-		) {
+		if (!fetchingStatus && this.areSelectionsValid() && selectionMap) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: onFetchBreakup({ id, booking, pricing });
@@ -434,6 +428,7 @@ class BookingCardCheckout extends React.Component {
 
 		if (
 			this.hasUserChanged(prevProps) ||
+			this.hasCustomerCountChanged(prevProps) ||
 			this.shallApplyPromoCode(this.props) ||
 			this.haveComboSelectionsChanged(prevProps)
 		) {
@@ -1113,6 +1108,7 @@ class BookingCardCheckout extends React.Component {
 			breakup,
 			showCashbackInfo,
 			cookies,
+			productTags,
 			isOnSelectPage,
 			isPaxOnSelectPage,
 			booking,
