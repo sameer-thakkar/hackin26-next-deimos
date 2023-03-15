@@ -39,7 +39,7 @@ const ConfirmationPageWrapper = styled.div`
 	}
 `;
 
-const AquaConfirmationPage = ({ orderCompletionParams }) => {
+const AquaConfirmationPage = ({ analyticsParams }) => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
 
@@ -56,7 +56,7 @@ const AquaConfirmationPage = ({ orderCompletionParams }) => {
 			<ConfirmationScreen
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
-				analyticsParams={orderCompletionParams}
+				analyticsParams={analyticsParams}
 			/>
 		</ConfirmationPageWrapper>
 	);
@@ -65,14 +65,32 @@ const AquaConfirmationPage = ({ orderCompletionParams }) => {
 const ConfirmationPage = props => {
 	const { booking, product, pricing } = props;
 	const [nameExperimentVariant, setNameExperimentVariant] = useState();
-	let orderCompletionParams = {};
+	let analyticsParams = {};
 
 	if (booking && product && pricing) {
-		orderCompletionParams = getOrderCompletionParams({
+		const orderCompletionParams = getOrderCompletionParams({
 			booking: booking ?? {},
 			pricing: pricing ?? {},
 			product: product ?? {},
 		});
+
+		analyticsParams = {
+			'Tour Group ID': orderCompletionParams?.id,
+			'Flow Type': orderCompletionParams?.flowType,
+			'Is Group': orderCompletionParams?.profileType,
+			'Order Value': orderCompletionParams?.orderValue,
+			'Itinerary Id': orderCompletionParams?.itineraryId,
+			'Coupon Code': orderCompletionParams?.couponCode,
+			'Primary Collection Id': orderCompletionParams?.primaryCollectionId,
+			'Primary Collection Name':
+				orderCompletionParams?.primaryCollectionName,
+			'Primary Category Id': orderCompletionParams?.primaryCategoryId,
+			'Primary Category Name': orderCompletionParams?.primaryCategoryName,
+			'Primary Subcategory Id':
+				orderCompletionParams?.primarySubCategoryId,
+			'Primary Subcategory Name':
+				orderCompletionParams?.primarySubCategoryName,
+		};
 	}
 
 	useEffect(() => {
@@ -94,11 +112,7 @@ const ConfirmationPage = props => {
 	if (
 		nameExperimentVariant === VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE
 	) {
-		return (
-			<AquaConfirmationPage
-				orderCompletionParams={orderCompletionParams}
-			/>
-		);
+		return <AquaConfirmationPage analyticsParams={analyticsParams} />;
 	}
 
 	return <DeimosConfirmationPage />;
