@@ -78,10 +78,10 @@ class UserWishlistPageElements extends React.Component {
 			productCardStore,
 			params: { userId },
 		} = this.props;
-		const { isFetching } = wishlistStore?.status;
+		const { isFetching } = wishlistStore?.status ?? {};
 
 		const { ids: userWishlistIds } = wishlistStore?.byUserId?.[userId]
-			? wishlistStore?.byUserId?.[userId]
+			? wishlistStore?.byUserId?.[userId] ?? {}
 			: { ids: [] };
 
 		const userWishlists = userWishlistIds.map(
@@ -100,7 +100,7 @@ class UserWishlistPageElements extends React.Component {
 					const defaultImageUrl =
 						'https://cdn-imgix.headout.com/assets/images/wishlist/Placeholder.png';
 					const { imageUrl } = productCardStore?.w?.tourGroupIds?.[0]
-						? productCardStore?.[w?.tourGroupIds?.[0]]
+						? productCardStore?.[w?.tourGroupIds?.[0]] ?? {}
 						: { imageUrl: defaultImageUrl };
 					return (
 						<div key={i} className='wishlist-grid-item'>
@@ -119,7 +119,7 @@ class UserWishlistPageElements extends React.Component {
 
 	render() {
 		const { userStore, wishlistStore } = this.props;
-		const { isCreating } = wishlistStore?.status;
+		const { isCreating } = wishlistStore?.status ?? {};
 
 		return (
 			<div className='core-column-container core-content-container-pad wishlist-wrapper'>

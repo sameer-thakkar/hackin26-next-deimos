@@ -1,3 +1,4 @@
+//Actions
 import {
 	applyPromoCode,
 	resetBookingStore,
@@ -24,6 +25,12 @@ import {
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
+import {
+	setUrgencyBannerCouponApplied,
+	setShouldRemoveUrgencyBanner,
+} from 'Actions/biLink';
+
+//Utils
 import {
 	getBooking,
 	getCardCheckFlag,
@@ -58,11 +65,15 @@ import {
 } from './stateUtils';
 import { getCardBin, getCardNumber } from './cardUtils';
 import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
+
+//Constants
 import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
+
+//Thunks
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
@@ -282,6 +293,12 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onFetchCheckoutMetadata({ id, requestArray }) {
 		dispatch(fetchCheckoutMetadata({ id, requestArray }));
+	},
+	onUrgencyBannerRemove(val) {
+		dispatch(setShouldRemoveUrgencyBanner(val));
+	},
+	onUrgencyBannerCouponApplied(val) {
+		dispatch(setUrgencyBannerCouponApplied(val));
 	},
 });
 

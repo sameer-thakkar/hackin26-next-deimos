@@ -29,10 +29,12 @@ const StaticBannerStyled = styled.div`
 	width: 100%;
 	height: ${MWEB_HEIGHT}px;
 	background: transparent;
+	margin-top: -5.6rem;
 	@media (min-width: 768px) {
 		position: relative;
 		height: ${DWEB_HEIGHT}px;
 		margin: 0;
+		margin-top: -8rem;
 	}
 `;
 

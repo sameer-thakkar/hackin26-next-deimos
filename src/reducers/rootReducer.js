@@ -39,6 +39,7 @@ import { categoriesStore } from 'Reducers/categories';
 import { calendarInvsStore } from 'Reducers/calendar';
 import { blogPostsStore } from 'Reducers/blogs';
 import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
+import { biLinkStore } from './biLink';
 import { voucherReducer } from './voucher';
 
 const rootReducer = combineReducers({
@@ -84,6 +85,7 @@ const rootReducer = combineReducers({
 	calendarInvsStore,
 	blogPostsStore,
 	checkoutMetadataStore,
+	biLinkStore,
 });
 
 export default rootReducer;

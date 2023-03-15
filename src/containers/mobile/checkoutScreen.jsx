@@ -20,6 +20,7 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getIsApplied } from 'Utils/promoUtils';
+import { read } from 'Utils/localStorageUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -33,6 +34,8 @@ function propsGetterWrapper(WrappedComponent) {
 			onFetchPricing: PropTypes.func,
 			product: PropTypes.object,
 			location: PropTypes.object,
+			onUrgencyBannerRemove: PropTypes.func,
+			onUrgencyBannerCouponApplied: PropTypes.func,
 		};
 		state = { autoApplied: false };
 
@@ -72,13 +75,20 @@ function propsGetterWrapper(WrappedComponent) {
 		};
 
 		componentDidUpdate(prevProps) {
-			const { booking, instantCheckout, router } = this.props;
+			const {
+				booking,
+				instantCheckout,
+				router,
+				onUrgencyBannerCouponApplied,
+				onUrgencyBannerRemove,
+			} = this.props;
 			const { booking: prevBooking } = prevProps;
 			const { stage, bookingResponse } = booking;
 			const { couponCode } = router.query;
 			const bookingStatus = this.getBookingStatus(booking);
 			const prevBookingStatus = this.getBookingStatus(prevBooking);
 			const hasBookingStatusChanged = prevBookingStatus !== bookingStatus;
+			const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 
 			if (hasBookingStatusChanged) {
 				if (bookingStatus === BOOKING_STATUS.PENDING)
@@ -88,6 +98,15 @@ function propsGetterWrapper(WrappedComponent) {
 
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
+				if (
+					urgencyBannerInfoFromStore?.c &&
+					booking.promoObject.appliedPromoCode ===
+						urgencyBannerInfoFromStore?.c
+				) {
+					//remove the biLink banner from localStorage
+					onUrgencyBannerRemove(true);
+					onUrgencyBannerCouponApplied(false);
+				}
 				this.disableRouteChangeConfirmation();
 				bookingFlowPush({
 					stage,
@@ -113,6 +132,23 @@ function propsGetterWrapper(WrappedComponent) {
 					onSetPromoCode(couponCode);
 					onPromoCodeApply({ id, booking });
 				});
+			}
+
+			const { type: urgencyBannerType, c: urgencyBannerCoupon } =
+				urgencyBannerInfoFromStore ?? {};
+			if (
+				urgencyBannerCoupon &&
+				urgencyBannerType === 'PROMO_AUTO' &&
+				!this.state.autoApplied &&
+				!location?.pathname.includes('/checkout/pax') &&
+				breakup &&
+				!isApplied
+			) {
+				this.setState({ autoApplied: true }, () => {
+					onSetPromoCode(urgencyBannerInfoFromStore.c);
+					onPromoCodeApply({ id, booking });
+				});
+				onUrgencyBannerCouponApplied(true);
 			}
 		}
 

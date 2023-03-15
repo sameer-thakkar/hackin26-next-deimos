@@ -14,6 +14,7 @@ import PageLoader from 'Components/common/pageLoader';
 import CheckoutScreen from './checkoutScreen';
 import { getBreakupObject } from 'Utils/breakupUtils';
 import { getIsApplied } from 'Utils/promoUtils';
+import { read } from 'Utils/localStorageUtils';
 
 class CheckoutWrapper extends React.Component {
 	static propTypes = {
@@ -50,6 +51,8 @@ class CheckoutWrapper extends React.Component {
 		orderStatusConfirmation: PropTypes.object,
 		paymentGateway: PropTypes.string,
 		onAddressChange: PropTypes.func.isRequired,
+		onUrgencyBannerRemove: PropTypes.func,
+		onUrgencyBannerCouponApplied: PropTypes.func,
 	};
 	state = { autoApplied: false };
 
@@ -65,18 +68,40 @@ class CheckoutWrapper extends React.Component {
 
 	componentDidUpdate() {
 		this.triggerStageChange();
-		const { booking, onSetPromoCode, onPromoCodeApply, router } =
-			this.props;
+		const {
+			booking,
+			onSetPromoCode,
+			onPromoCodeApply,
+			router,
+			onUrgencyBannerCouponApplied,
+		} = this.props;
 		const { id } = booking;
 		const breakup = getBreakupObject(booking);
 		const { couponCode } = router.query;
 		const isApplied = getIsApplied(booking);
+		const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 
 		if (couponCode && !this.state.autoApplied && breakup && !isApplied) {
 			this.setState({ autoApplied: true }, () => {
 				onSetPromoCode(couponCode);
 				onPromoCodeApply({ id, booking });
 			});
+		}
+
+		const { type: urgencyBannerType, c: urgencyBannerCoupon } =
+			urgencyBannerInfoFromStore ?? {};
+		if (
+			urgencyBannerCoupon &&
+			urgencyBannerType === 'PROMO_AUTO' &&
+			!this.state.autoApplied &&
+			breakup &&
+			!isApplied
+		) {
+			this.setState({ autoApplied: true }, () => {
+				onSetPromoCode(urgencyBannerInfoFromStore.c);
+				onPromoCodeApply({ id, booking });
+			});
+			onUrgencyBannerCouponApplied(true);
 		}
 	}
 
@@ -107,13 +132,30 @@ class CheckoutWrapper extends React.Component {
 		const {
 			product,
 			booking,
+			onUrgencyBannerRemove,
+			onUrgencyBannerCouponApplied,
 			router: {
 				query: { lang, couponCode },
 			},
 		} = this.props;
 		const { id } = product;
 		const { stage, bookingResponse, instantCheckout } = booking;
+		const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 		if (this.hasStageChanged(booking)) {
+			/**
+			 * Checking if the applied coupon code is the urgencyBanner coupon code
+			 * If yes, dispatch an action to remove it from localStorage before moving to confirmation page
+			 */
+			if (
+				urgencyBannerInfoFromStore?.c &&
+				booking.promoObject.appliedPromoCode ===
+					urgencyBannerInfoFromStore?.c
+			) {
+				//remove the biLink banner from localStorage
+				onUrgencyBannerRemove(true);
+				onUrgencyBannerCouponApplied(false);
+			}
+
 			const { secureId } = bookingResponse;
 			bookingFlowPush({
 				id,

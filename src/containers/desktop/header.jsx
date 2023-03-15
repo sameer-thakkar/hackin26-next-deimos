@@ -113,7 +113,8 @@ const transparentBgGradient = `
 `;
 
 const HeaderWrapperStyled = styled.div`
-	position: fixed;
+	position: sticky;
+	padding-bottom: 0.1px;
 	top: 0;
 	width: 100%;
 	background-color: ${({ $transparentBg }) =>

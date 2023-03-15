@@ -62,7 +62,7 @@ import { Chevron } from 'Assets/commonSvgs';
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.div`
 	&.mobile-header {
-		position: fixed;
+		position: sticky;
 		top: 0;
 		display: flex;
 		justify-content: space-between;

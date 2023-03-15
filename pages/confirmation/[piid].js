@@ -1,10 +1,16 @@
 /* Node Dependencies */
 import React, { useEffect, useState } from 'react';
+import { connect } from 'react-redux';
 
-import { useRouter } from 'next/router';
+import { getOrderCompletionParams } from 'Utils/analytics';
+
+import { withRouter, useRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 
 import { ConfirmationScreen } from '@headout/aqua';
 import styled from 'styled-components';
+
+import { mapStateToProps, mapDispatchToProps } from 'Utils/confirmationScreen';
 
 /* Components/Containers */
 import ConfirmationPageDesktop from 'Containers/desktop/confirmationScreen';
@@ -28,16 +34,12 @@ const DeimosConfirmationPage = () =>
 	);
 
 const ConfirmationPageWrapper = styled.div`
-	@media (min-width: 700px) {
-		padding-top: 8em;
-	}
-
 	.desktop-gift-banner {
 		border-radius: 8px;
 	}
 `;
 
-const AquaConfirmationPage = () => {
+const AquaConfirmationPage = ({ orderCompletionParams }) => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
 
@@ -54,13 +56,24 @@ const AquaConfirmationPage = () => {
 			<ConfirmationScreen
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
+				analyticsParams={orderCompletionParams}
 			/>
 		</ConfirmationPageWrapper>
 	);
 };
 
-const ConfirmationPage = () => {
+const ConfirmationPage = props => {
+	const { booking, product, pricing } = props;
 	const [nameExperimentVariant, setNameExperimentVariant] = useState();
+	let orderCompletionParams = {};
+
+	if (booking && product && pricing) {
+		orderCompletionParams = getOrderCompletionParams({
+			booking: booking ?? {},
+			pricing: pricing ?? {},
+			product: product ?? {},
+		});
+	}
 
 	useEffect(() => {
 		const cookie = cookies.get();
@@ -81,10 +94,16 @@ const ConfirmationPage = () => {
 	if (
 		nameExperimentVariant === VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE
 	) {
-		return <AquaConfirmationPage />;
+		return (
+			<AquaConfirmationPage
+				orderCompletionParams={orderCompletionParams}
+			/>
+		);
 	}
 
 	return <DeimosConfirmationPage />;
 };
 
-export default ConfirmationPage;
+export default withCookies(
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
+);

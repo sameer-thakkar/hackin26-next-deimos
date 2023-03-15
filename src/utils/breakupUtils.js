@@ -98,7 +98,7 @@ export const getDiscount = breakup => {
 	if (!breakup) return null;
 	const pricePayableBreakup = getPricePayableBreakup(breakup);
 	const discountObj = pricePayableBreakup
-		? pricePayableBreakup.find(item => item?.type === 'COUPON_DISCOUNT')
+		? pricePayableBreakup?.find(item => item?.type === 'COUPON_DISCOUNT')
 		: null;
 	return discountObj ? discountObj?.value * -1 : null;
 };

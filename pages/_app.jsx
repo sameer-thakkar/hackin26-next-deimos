@@ -1,5 +1,5 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { createRef } from 'react';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
 import Router from 'next/router';
@@ -11,6 +11,7 @@ import withRedux from 'next-redux-wrapper';
 import { Provider } from 'react-redux';
 import { StyleSheetManager } from 'styled-components';
 import rtlPlugin from 'stylis-plugin-rtl';
+import { read } from 'Utils/localStorageUtils';
 
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
@@ -662,6 +663,7 @@ class AppElements extends App {
 			'supply-partner',
 			location,
 		);
+
 		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
 			'bilink-generator',
 			location,
@@ -684,28 +686,13 @@ class AppElements extends App {
 
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
-			'header-spacing': !(
-				isBookingFlowPage({ currentPage, location }) ||
-				isBookingPage ||
-				isConfirmationPage ||
-				isChooseAlternativePage ||
-				isHelpPage ||
-				isCreditsPage ||
-				isPostCovid19Page ||
-				isSupplyPartnerPage ||
-				isVoucherPage ||
-				isHomePage
-			),
 		});
 		const headerClassMobile = classNames({
 			'content-main': !isHomePageUrl(location.pathname),
-			'no-padding':
-				!showStickyHeaderFooter ||
-				isCreditsPage ||
-				isPostCovid19Page ||
-				isVoucherPage,
+			'no-padding': true,
 			'bg-white': isHelpPage,
 		});
+
 		return (
 			<StyleSheetManager
 				stylisPlugins={
@@ -738,6 +725,14 @@ class AppElements extends App {
 							<PageLoader />
 						</Conditional>
 						<Notifications key='notifications' />
+						<Conditional if={!isBiLinkGeneratorPage && pageLoaded}>
+							<BiLinkBanner
+								setShowTimerPopUp={this.setShowTimerPopUp}
+								location={location}
+								currentPage={currentPage}
+								isDesktop={PlatformUtils.isDesktop()}
+							/>
+						</Conditional>
 						<Conditional if={pageLoaded && !hideCommonHeader}>
 							<CommonHeader
 								currentPage={currentPage}
@@ -805,17 +800,7 @@ class AppElements extends App {
 							<Footer />
 						</Conditional>
 						<ServiceWorker key='service-worker' />
-						<Conditional if={!isBiLinkGeneratorPage}>
-							<BiLinkBanner
-								callback={() =>
-									this.setPaddingForMainContainer()
-								}
-								pageNode={this.selfRef.current}
-								setShowTimerPopUp={this.setShowTimerPopUp}
-								location={location}
-								currentPage={currentPage}
-							/>
-						</Conditional>
+
 						<LoginModal location={location} />
 						<AlgoliaSearchContext.Consumer>
 							{algoliaSearchIndexes => (

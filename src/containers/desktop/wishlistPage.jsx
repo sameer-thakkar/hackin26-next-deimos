@@ -47,7 +47,7 @@ class WishlistPageElements extends React.Component {
 		const { wishlistStore, productCardStore } = this.props;
 		const { wishlistId } = this.props.params;
 		const wishlist = wishlistStore?.byId?.[wishlistId];
-		const { isFetching } = wishlistStore?.status;
+		const { isFetching } = wishlistStore?.status ?? {};
 
 		const renderProductIds = wishlist?.tourGroupIds.filter(
 			id => productCardStore?.[id],

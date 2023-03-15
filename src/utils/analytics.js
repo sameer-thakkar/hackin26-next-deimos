@@ -238,15 +238,14 @@ export const sendUserVariablesToDataLayer = ({ name, userId }) => {
 	});
 };
 
-export const trackOrderCompletion = ({ booking, pricing, product }) => {
-	const { bookingResponse: response } = booking;
-	const { id } = booking;
+export const getOrderCompletionParams = ({ booking, pricing, product }) => {
+	const { bookingResponse: response } = booking ?? {};
 	const breakup = getBreakupObject(booking);
-	const pricePayable = Number(response.pricePayable);
+	const pricePayable = Number(response?.pricePayable);
 	const discount =
-		getDiscount(breakup) || Number(response.priceCouponDiscount);
+		getDiscount(breakup) || Number(booking?.response?.priceCouponDiscount);
 	const orderValue = pricePayable + discount;
-	const itineraryId = response.id;
+	const itineraryId = response?.id;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const { priceProfileType: profileType } = priceProfile ?? {};
 	const primaryCollectionId = getPrimaryCollectionId(product);
@@ -257,14 +256,46 @@ export const trackOrderCompletion = ({ booking, pricing, product }) => {
 	const primarySubCategoryName = getPrimarySubCategoryName(product);
 	let flowType = getAnalyticsFlowType(pricing, product);
 
+	return {
+		id: booking.id,
+		flowType,
+		profileType: profileType === PROFILE_TYPE.PER_GROUP,
+		orderValue,
+		itineraryId,
+		couponCode: response?.coupon ? response?.coupon?.code : null,
+		primaryCollectionId,
+		primaryCollectionName,
+		primaryCategoryId,
+		primaryCategoryName,
+		primarySubCategoryId,
+		primarySubCategoryName,
+	};
+};
+
+export const trackOrderCompletion = ({ booking, pricing, product }) => {
+	const {
+		id,
+		flowType,
+		profileType,
+		orderValue,
+		itineraryId,
+		couponCode,
+		primaryCollectionId,
+		primaryCollectionName,
+		primaryCategoryId,
+		primaryCategoryName,
+		primarySubCategoryId,
+		primarySubCategoryName,
+	} = getOrderCompletionParams({ booking, pricing, product });
+
 	trackEvent({
 		eventName: 'Order Completed',
 		'Tour Group ID': id,
 		'Flow Type': flowType,
-		'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
+		'Is Group': profileType,
 		'Order Value': orderValue,
 		'Itinerary Id': itineraryId,
-		'Coupon Code': response.coupon ? response.coupon.code : null,
+		'Coupon Code': couponCode,
 		'Primary Collection Id': primaryCollectionId,
 		'Primary Collection Name': primaryCollectionName,
 		'Primary Category Id': primaryCategoryId,

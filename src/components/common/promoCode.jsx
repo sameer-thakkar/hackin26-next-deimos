@@ -37,6 +37,11 @@ import { getBreakupFetchingStatus } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import Conditional from 'Components/common/conditional';
 import { openLoginModal } from 'Actions/user';
+import {
+	setShouldRemoveUrgencyBanner,
+	setUrgencyBannerCouponApplied,
+} from 'Actions/biLink';
+import { read } from 'Utils/localStorageUtils';
 
 const ShowInputPromoCodeWrapper = styled.div``;
 
@@ -140,6 +145,7 @@ class PromoCode extends React.Component {
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 		openModal: PropTypes.object,
+		onUrgencyBannerCouponApplied: PropTypes.func,
 	};
 
 	state = { showPromoInput: false, autoApplyAttempted: false };
@@ -149,6 +155,7 @@ class PromoCode extends React.Component {
 		const { id, autoAppliedCoupon } = booking;
 		const { autoApplyAttempted } = this.state;
 		const breakup = getBreakupObject(booking);
+
 		if (breakup !== getBreakupObject(prevProps.booking)) {
 			this.sendAnalyticsEvent();
 		}
@@ -244,10 +251,25 @@ class PromoCode extends React.Component {
 	}
 
 	clearPromoCode = () => {
-		const { booking, onPromoCodeApply, onPromoCodeInputChange } =
-			this.props;
+		const {
+			booking,
+			onPromoCodeApply,
+			onPromoCodeInputChange,
+			onUrgencyBannerRemove,
+			onUrgencyBannerCouponApplied,
+		} = this.props;
 		onPromoCodeInputChange('');
 		onPromoCodeApply({ id: booking?.id, booking });
+
+		const urgencyBannerInfoFromStore = read('@UrgencyBanner');
+		if (
+			urgencyBannerInfoFromStore?.c &&
+			booking.promoObject.appliedPromoCode ===
+				urgencyBannerInfoFromStore?.c
+		) {
+			onUrgencyBannerRemove(true);
+			onUrgencyBannerCouponApplied(false);
+		}
 	};
 
 	sendAnalyticsEvent = () => {
@@ -484,6 +506,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = {
 	openModal: openLoginModal,
+	onUrgencyBannerCouponApplied: setUrgencyBannerCouponApplied,
+	onUrgencyBannerRemove: setShouldRemoveUrgencyBanner,
 };
 
 export default withCookies(
