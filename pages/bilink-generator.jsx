@@ -12,8 +12,9 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { isServer } from 'Utils/envUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
+	BiLinkPropMissingError,
 	decodeBiLink,
-	defaultBiLinkConfigObj,
+	defaultBiLinkConfig,
 	encodeBiLink,
 	getExpandedBiLinkObject,
 	getMinifiedBiLinkObject,
@@ -205,7 +206,7 @@ const BiLinkGenerator = () => {
 	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] =
 		React.useState('');
 	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = React.useState('');
-	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfigObj);
+	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfig);
 	const [showEditor, setShowEditor] = React.useState(false);
 	const [biLink, setBiLink] = React.useState('');
 	const [isCodeEditorLoaded, setIsCodeEditorLoaded] = React.useState(false);
@@ -214,8 +215,11 @@ const BiLinkGenerator = () => {
 			notify.show('This is not a valid object', 'error', 3000);
 		const emptyObjectError = () =>
 			notify.show('Enter a object to encode', 'error', 3000);
+		const fieldMissingError = message =>
+			notify.show(message, 'error', 3000);
 		const successfulGenerated = () =>
 			notify.show('BiLink Generated Successfully', 'success', 3000);
+
 		if (biLinkObj && !showEditor) {
 			try {
 				const biLinkInfoObj = getMinifiedBiLinkObject(biLinkObj);
@@ -227,7 +231,9 @@ const BiLinkGenerator = () => {
 					setBiLink(encodeBiLink(biLinkInfoObj, false));
 				}
 			} catch (e) {
-				inValidObjectError();
+				e?.message
+					? fieldMissingError(e.message)
+					: inValidObjectError();
 			}
 		} else if (biLinkObjFromCodeEditor && showEditor) {
 			try {
@@ -236,8 +242,16 @@ const BiLinkGenerator = () => {
 					typeof biLinkInfoObj === 'object' &&
 					!Array.isArray(biLinkInfoObj)
 				) {
-					successfulGenerated();
-					setBiLinkFromCodeEditor(encodeBiLink(biLinkInfoObj, true));
+					if (!biLinkInfoObj.t) {
+						fieldMissingError('Title is missing');
+					} else if (!biLinkInfoObj.desc) {
+						fieldMissingError('Desc is missing');
+					} else {
+						successfulGenerated();
+						setBiLinkFromCodeEditor(
+							encodeBiLink(biLinkInfoObj, true),
+						);
+					}
 				}
 			} catch (e) {
 				inValidObjectError();

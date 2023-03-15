@@ -121,13 +121,32 @@ export const encodeBiLink = (biLinkObj, isEditor) =>
 		? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t')))
 		: btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
 
-export const defaultBiLinkConfigObj = [
+interface IBiLinkConfigDetail {
+	keyProp: string;
+	valueProp: string | boolean;
+	description: string;
+	enabled: boolean;
+	type: 'input' | 'dropdown' | 'checkbox';
+	options?: Array<string | boolean>;
+	isRequired: boolean;
+}
+
+export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 	{
 		keyProp: 't',
 		valueProp: '',
-		description: 'Heading of the banner',
+		description: 'Heading of the banner (required)',
 		enabled: true,
 		type: 'input',
+		isRequired: true,
+	},
+	{
+		keyProp: 'desc',
+		valueProp: '',
+		description: 'Description/Sub Heading of the banner (required)',
+		type: 'input',
+		enabled: true,
+		isRequired: true,
 	},
 	{
 		keyProp: 'c',
@@ -135,27 +154,53 @@ export const defaultBiLinkConfigObj = [
 		description: 'Coupon Code',
 		type: 'input',
 		enabled: true,
+		isRequired: false,
 	},
 	{
-		keyProp: 'desc',
-		valueProp: '',
-		description: 'Description/Sub Heading of the banner',
-		type: 'input',
-		enabled: false,
+		keyProp: 'type',
+		valueProp: 'PROMO_MANUAL',
+		description:
+			'Type of the banner Auto apply, Manual apply, Form and Information Banner.',
+		enabled: true,
+		type: 'dropdown',
+		options: ['PROMO_MANUAL', 'PROMO_AUTO', 'FORM', 'INFORMATION'],
+		isRequired: false,
 	},
 	{
-		keyProp: 'shortDesc',
+		keyProp: 'subText',
 		valueProp: '',
-		description: 'Short Description/Heading of the banner',
+		description:
+			'Short Description/Heading of the banner - To be used for sticky banner',
 		type: 'input',
 		enabled: false,
+		isRequired: false,
+	},
+	{
+		keyProp: 'successTitle',
+		valueProp: '',
+		description:
+			'Success title of the banner after the coupon has been auto-applied',
+		type: 'input',
+		enabled: false,
+		isRequired: false,
+	},
+	{
+		keyProp: 'successText',
+		valueProp: '',
+		description:
+			'Success description text after the coupon has been auto-applied',
+		type: 'input',
+		enabled: false,
+		isRequired: false,
 	},
 	{
 		keyProp: 'd',
 		valueProp: '',
-		description: 'Timestamp when this coupon code will expire',
+		description:
+			'UNIX Timestamp (in miliseconds) when this coupon code will expire.',
 		type: 'input',
 		enabled: false,
+		isRequired: false,
 	},
 	{
 		keyProp: 'wildCard',
@@ -165,15 +210,41 @@ export const defaultBiLinkConfigObj = [
 		enabled: false,
 		type: 'dropdown',
 		options: ['MONTHLY', 'WEEKLY', 'DAILY', 'FORTNIGHTLY'],
+		isRequired: false,
 	},
 	{
-		keyProp: 'type',
-		valueProp: 'COUPON',
+		keyProp: 'background:url',
+		valueProp: '',
+		description: 'Background Image Url',
+		enabled: false,
+		type: 'input',
+		isRequired: false,
+	},
+	{
+		keyProp: 'actionPrimary:text',
+		valueProp: '',
+		description: 'The primary CTA Text',
+		enabled: false,
+		type: 'input',
+		isRequired: false,
+	},
+	{
+		keyProp: 'isDismissiable',
+		valueProp: true,
 		description:
-			'Type of the banner Coupon, Timer Urgency, Input Form, Dual CTA banner.',
+			'Should user be allowed to close the banner. Default is true',
 		enabled: false,
 		type: 'dropdown',
-		options: ['COUPON', 'ACTION', 'FORM', 'INFORMATION'],
+		options: [true, false],
+		isRequired: false,
+	},
+	{
+		keyProp: 'tnc',
+		valueProp: '',
+		description: 'Terms and condition for the Popup ',
+		enabled: false,
+		type: 'input',
+		isRequired: false,
 	},
 	{
 		keyProp: 'size',
@@ -182,27 +253,7 @@ export const defaultBiLinkConfigObj = [
 			'Size of the desktop popup banner. Mention width*height in pixels. Eg. 300*500',
 		enabled: false,
 		type: 'input',
-	},
-	{
-		keyProp: 'background:url',
-		valueProp: '',
-		description: 'Background Image Url',
-		enabled: false,
-		type: 'input',
-	},
-	{
-		keyProp: 'background:color',
-		valueProp: '',
-		description: 'Background Color Hexcode(include # as well). eg #8000ff',
-		enabled: false,
-		type: 'input',
-	},
-	{
-		keyProp: 'actionPrimary:text',
-		valueProp: '',
-		description: 'The primary CTA Text',
-		enabled: false,
-		type: 'input',
+		isRequired: false,
 	},
 	{
 		keyProp: 'displayType',
@@ -212,6 +263,7 @@ export const defaultBiLinkConfigObj = [
 		enabled: false,
 		type: 'dropdown',
 		options: ['PARTIAL', 'FULL', 'TOP', 'BOTTOM'],
+		isRequired: false,
 	},
 	{
 		keyProp: 'onClose',
@@ -221,6 +273,7 @@ export const defaultBiLinkConfigObj = [
 		enabled: false,
 		type: 'dropdown',
 		options: ['BOTTOM', 'TOP', 'NONE'],
+		isRequired: false,
 	},
 	{
 		keyProp: 'platform',
@@ -230,6 +283,7 @@ export const defaultBiLinkConfigObj = [
 		enabled: false,
 		type: 'dropdown',
 		options: ['ALL', 'MOBILE', 'DESKTOP'],
+		isRequired: false,
 	},
 	{
 		keyProp: 'isBannerSticky',
@@ -238,6 +292,7 @@ export const defaultBiLinkConfigObj = [
 			'Decides whether you want the banner to be sticky or not. If false we show cross button on the sticky banner to close it.',
 		enabled: false,
 		type: 'checkbox',
+		isRequired: false,
 	},
 	{
 		keyProp: 'enableGeoLocationDiscount',
@@ -245,13 +300,7 @@ export const defaultBiLinkConfigObj = [
 		description: 'Enable Geolocation Discounts feature',
 		enabled: false,
 		type: 'checkbox',
-	},
-	{
-		keyProp: 'tnc',
-		valueProp: '',
-		description: 'Terms and condition for the Popup ',
-		enabled: false,
-		type: 'input',
+		isRequired: false,
 	},
 ];
 
@@ -264,20 +313,32 @@ export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
 	return biLinkObj;
 };
 
+class BiLinkPropMissingError extends Error {
+	constructor(message: string) {
+		super();
+		this.message = message;
+	}
+}
+
 export const getMinifiedBiLinkObject = biLinkObj => {
 	let modifiedBiLink = {};
-	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
+	biLinkObj.forEach(({ keyProp, valueProp, enabled, isRequired }) => {
 		const keyPropArray = keyProp.split(':');
 		if (enabled) {
 			const result = keyPropArray
 				.reverse()
 				.reduce((res, key) => ({ [key]: res }), valueProp);
+
+			if (isRequired && !result[keyProp]) {
+				throw new BiLinkPropMissingError(`${keyProp} is missing`);
+			}
 			modifiedBiLink = {
 				...modifiedBiLink,
 				...result,
 			};
 		}
 	});
+
 	return modifiedBiLink;
 };
 
@@ -295,7 +356,7 @@ const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {
 };
 
 export const getExpandedBiLinkObject = minifiedBiLink => {
-	let expandedBiLinkObject = [...defaultBiLinkConfigObj];
+	let expandedBiLinkObject = [...defaultBiLinkConfig];
 	expandedBiLinkObject.forEach(configObject => {
 		const { keyProp } = configObject;
 		const keyPropArray = keyProp.split(':');

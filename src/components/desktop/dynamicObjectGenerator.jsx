@@ -3,7 +3,7 @@ import React from 'react';
 import styled from 'styled-components';
 /* Utils */
 import {
-	defaultBiLinkConfigObj,
+	defaultBiLinkConfig,
 	modifyBiLinkState,
 } from 'Utils/biLinkHelperUtils';
 /* Typography */
@@ -157,6 +157,7 @@ const Row = ({
 	header,
 	type,
 	options,
+	isRequired,
 	setBiLinkObject,
 	biLinkObject,
 }) => {
@@ -240,18 +241,23 @@ const Row = ({
 				);
 		}
 	};
+
 	return (
 		<RowContainer className={`${header ? 'header-row' : ''}`}>
 			<CheckBoxContainer>
 				{header ? (
 					<span className='text'>ENABLE</span>
 				) : (
-					<input
-						type='checkbox'
-						checked={enabled}
-						value={enabled}
-						onChange={onChangeEnableInput}
-					/>
+					<>
+						{!isRequired ? (
+							<input
+								type='checkbox'
+								checked={enabled}
+								value={enabled}
+								onChange={onChangeEnableInput}
+							/>
+						) : null}
+					</>
 				)}
 			</CheckBoxContainer>
 			<KeyContainer>
@@ -286,13 +292,14 @@ const DynamicObjectGenerator = ({ setBiLinkObject, biLinkObject }) => {
 	return (
 		<MainContainer>
 			<HeaderRow />
-			{defaultBiLinkConfigObj.map(
-				({ keyProp, description, type, options }) => (
+			{defaultBiLinkConfig.map(
+				({ keyProp, description, type, options, isRequired }) => (
 					<Row
 						key={keyProp}
 						keyProp={keyProp}
 						description={description}
 						type={type}
+						isRequired={isRequired}
 						options={options}
 						biLinkObject={biLinkObject}
 						setBiLinkObject={setBiLinkObject}
