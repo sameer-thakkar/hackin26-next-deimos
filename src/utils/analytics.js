@@ -415,6 +415,17 @@ export const clearLastVisitedCollectionId = () =>
 export const clearLastVisitedCollectionValue = () =>
 	remove(ANALYTICS_PROPERTIES.COLLECTION_NAME);
 
+export const getFireAdwordConversionParams = ({
+	pricePayableUsd,
+	itineraryId,
+}) => {
+	return {
+		adwords_conversion_value: pricePayableUsd,
+		adwords_currency_code: 'USD',
+		adwords_order_id: itineraryId,
+	};
+};
+
 export const trackConversion = ({
 	product,
 	pricePayableUsd,
@@ -437,13 +448,15 @@ export const trackConversion = ({
 			extraCharges,
 		},
 	);
+	const adWordConversionParams = getFireAdwordConversionParams({
+		pricePayableUsd,
+		itineraryId,
+	});
 
 	// fire AdWords conversion event
 	trackEvent({
 		eventName: 'fireAdwordsConversion',
-		adwords_conversion_value: pricePayableUsd,
-		adwords_currency_code: 'USD',
-		adwords_order_id: itineraryId,
+		...adWordConversionParams,
 	});
 
 	// send BingAds conversion event

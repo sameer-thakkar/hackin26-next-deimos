@@ -2,7 +2,10 @@
 import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 
-import { getOrderCompletionParams } from 'Utils/analytics';
+import {
+	getFireAdwordConversionParams,
+	getOrderCompletionParams,
+} from 'Utils/analytics';
 
 import { withRouter, useRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -39,7 +42,7 @@ const ConfirmationPageWrapper = styled.div`
 	}
 `;
 
-const AquaConfirmationPage = ({ analyticsParams }) => {
+const AquaConfirmationPage = ({ analyticsParams, adWordConversionParams }) => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
 
@@ -57,6 +60,7 @@ const AquaConfirmationPage = ({ analyticsParams }) => {
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
 				analyticsParams={analyticsParams}
+				adWordConversionParams={adWordConversionParams}
 			/>
 		</ConfirmationPageWrapper>
 	);
@@ -66,6 +70,7 @@ const ConfirmationPage = props => {
 	const { booking, product, pricing } = props;
 	const [nameExperimentVariant, setNameExperimentVariant] = useState();
 	let analyticsParams = {};
+	let adWordConversionParams = {};
 
 	if (booking && product && pricing) {
 		const orderCompletionParams = getOrderCompletionParams({
@@ -91,6 +96,11 @@ const ConfirmationPage = props => {
 			'Primary Subcategory Name':
 				orderCompletionParams?.primarySubCategoryName,
 		};
+
+		adWordConversionParams = getFireAdwordConversionParams({
+			pricePayableUsd: booking?.bookingResponse?.pricePayableUsd,
+			itineraryId: booking?.bookingResponse?.id,
+		});
 	}
 
 	useEffect(() => {
@@ -112,7 +122,12 @@ const ConfirmationPage = props => {
 	if (
 		nameExperimentVariant === VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE
 	) {
-		return <AquaConfirmationPage analyticsParams={analyticsParams} />;
+		return (
+			<AquaConfirmationPage
+				analyticsParams={analyticsParams}
+				adWordConversionParams={adWordConversionParams}
+			/>
+		);
 	}
 
 	return <DeimosConfirmationPage />;
