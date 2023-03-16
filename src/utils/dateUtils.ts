@@ -10,7 +10,7 @@ import { strings } from 'Constants/strings';
  * @param formatAsString reference: https://github.com/felixge/node-dateformat
  * @param timeZone City Timezone, pass 'true' for UTC
  */
-export const format = (date, formatAsString, timeZone) => {
+export const format = (date, formatAsString, timeZone?: boolean) => {
 	return dateFormat(date, formatAsString, timeZone);
 };
 
@@ -193,21 +193,19 @@ export const datetimeStrToTimezone = ({
 	};
 };
 
-export const getDateAfterXDays = days => {
-	return format(dayjs().add(days, 'days'), 'mmmm d, yyyy');
-};
-
 export const getCancellationDayAndTime = ({
 	selectedDate,
 	selectedTime,
 	durationInHours,
+}: {
+	selectedDate: string;
+	selectedTime: string;
+	durationInHours: number;
 }) => {
 	const cancellationDateTimeObj = localDateTimeToDayJSDate(
 		selectedDate,
 		selectedTime,
-	).subtract({
-		hours: durationInHours,
-	});
+	).subtract(durationInHours, 'hour');
 	return {
 		date: cancellationDateTimeObj.format('D'),
 		time: cancellationDateTimeObj.format('LT'),
@@ -263,7 +261,7 @@ export const checkIfDateInBetweenDateRange = ({ date, startDate, endDate }) => {
 };
 
 export const sortDateArray = dates =>
-	dates.sort((a, b) => new Date(a) - new Date(b));
+	dates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
 
 export const isDateValid = date => dayjs(date).isValid();
 
