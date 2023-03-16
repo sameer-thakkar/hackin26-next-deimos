@@ -1,97 +1,18 @@
 import React from 'react';
-import styled, { css } from 'styled-components';
 import groupBy from 'lodash.groupby';
-import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
-const SeatingChartWrapper = styled.div`
-	.seating-chart-svg {
-		svg {
-			max-height: 22rem;
-			margin: auto;
-			padding: 1rem 2.4rem;
-			width: 100%;
+import { ISeatingChartMobile } from './interface';
 
-			circle,
-			ellipse,
-			line,
-			path,
-			polygon,
-			polyline,
-			rect,
-			use {
-				cursor: pointer;
+import { SeatingChartWrapper } from './style';
 
-				&.selected {
-					fill: ${colors.PURPS};
-					stroke: #8090a0;
-				}
-
-				&.stage {
-					fill: rgb(255, 187, 88, 37%);
-					stroke: rgb(255, 187, 88, 30%);
-				}
-			}
-
-			text {
-				font-family: ${fonts.HALYARD.TEXT};
-				fill: #444;
-			}
-
-			${({ $isArabianGrandPrixProduct }) =>
-				$isArabianGrandPrixProduct &&
-				css`
-					max-height: 100%;
-					padding: 1rem;
-				`};
-		}
-	}
-
-	#availableSeats {
-		background: ${colors.WHITE};
-		max-width: 20rem;
-		z-index: 2;
-		display: none;
-		position: absolute;
-		font-size: 1.2rem;
-		font-weight: 500;
-		border-radius: 0.1rem;
-		overflow-wrap: break-word;
-		line-height: 1.8rem;
-		pointer-events: none;
-
-		.seatmapWrapper {
-			padding: 1rem;
-			.bestSeats {
-				margin-bottom: 0.4rem;
-				font-weight: bold;
-				font-size: 1.1rem;
-			}
-			.outerDiv {
-				margin-bottom: 0.4rem;
-				.timeSlot {
-					font-weight: 600;
-				}
-			}
-		}
-	}
-`;
-
-export default class SeatingChart extends React.Component {
-	static propTypes = {
-		svg: PropTypes.string,
-		className: PropTypes.string,
-		onRefreshCallback: PropTypes.func,
-		onSvgClick: PropTypes.func,
-		onSvgHover: PropTypes.func,
-		selectedTourId: PropTypes.number,
-		tourIds: PropTypes.array,
-		seatmapData: PropTypes.object,
-		dynamicallySetHeight: PropTypes.bool,
-	};
+export default class SeatingChart extends React.Component<
+	ISeatingChartMobile,
+	Record<string, undefined>
+> {
+	private svgSeatingChartContainer: any;
+	private seatingChartWrapper: HTMLDivElement;
 
 	componentDidMount() {
 		this.refreshSvg();
@@ -115,6 +36,7 @@ export default class SeatingChart extends React.Component {
 
 		return {
 			text: `${items?.[beginIndex]?.code}-${
+				// @ts-ignore
 				items?.beginIndex + (maxCount - 1)?.code
 			}`,
 			maxContSeats: maxCount,
@@ -205,11 +127,6 @@ export default class SeatingChart extends React.Component {
 		}
 	};
 
-	setSvgMaxHeight() {
-		const svgElement = this.seatingChartWrapper.firstChild.firstChild;
-		svgElement.style.maxHeight = this.seatingChartWrapper.offsetHeight;
-	}
-
 	createLinearGradientCode = svgDocument => {
 		let defsElm = svgDocument.querySelector('defs');
 		const linearGradient =
@@ -288,6 +205,9 @@ export default class SeatingChart extends React.Component {
 	};
 
 	render() {
+		const { svg } = this.props,
+			dangerouslySetInnerHTML = svg ? { __html: svg } : undefined;
+
 		const availableSeatsDivData = this.getAvailableSeats();
 		return (
 			<SeatingChartWrapper
@@ -307,6 +227,7 @@ export default class SeatingChart extends React.Component {
 					ref={node => {
 						this.svgSeatingChartContainer = node;
 					}}
+					dangerouslySetInnerHTML={dangerouslySetInnerHTML}
 				/>
 				<div id='availableSeats'>{availableSeatsDivData}</div>
 			</SeatingChartWrapper>

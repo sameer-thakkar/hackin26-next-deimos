@@ -112,7 +112,10 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 	};
 
 	render() {
+		const { svg } = this.props,
+			dangerouslySetInnerHTML = svg ? { __html: svg } : undefined;
 		const hoverCardData = this.getHoverCardData();
+
 		return (
 			<SvgMapDisplayWrapper
 				className='svg-map-display-wrapper'
@@ -128,6 +131,7 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 					ref={node => {
 						this.svgSeatingChartContainer = node;
 					}}
+					dangerouslySetInnerHTML={dangerouslySetInnerHTML}
 				/>
 				<div id='availableSeats'>
 					<div className='content-inside'>{hoverCardData}</div>
