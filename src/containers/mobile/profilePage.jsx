@@ -42,7 +42,7 @@ import LoadingDots from 'Components/common/loadingDots';
 import HelmetUtilities from 'Utils/helmetUtils';
 import SocialMedia from 'Components/common/socialMedia';
 import PopUpSlide from 'Components/mobile/popUpSlide';
-import { formatPrice } from 'Utils/gen';
+import { convertibleFormatPrice } from 'Utils/gen';
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 import {
 	DefaultUserImageSvg,
@@ -439,7 +439,7 @@ class ProfilePageElements extends React.Component {
 		const { user, params } = this.props;
 		const { lang } = params;
 		if (!user) return null;
-		const { walletCredits, walletCurrency } = user;
+
 		return (
 			<Link
 				href={`${lang ? '/[lang]' : ''}/profile/[profileTypePage]`}
@@ -454,9 +454,7 @@ class ProfilePageElements extends React.Component {
 						</div>
 						<div className='right-side'>
 							<div className='wallet-credits'>
-								<span>
-									{formatPrice(walletCredits, walletCurrency)}
-								</span>
+								<span>{convertibleFormatPrice(user)}</span>
 							</div>
 						</div>
 					</div>

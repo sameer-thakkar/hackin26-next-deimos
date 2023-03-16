@@ -5,11 +5,10 @@ import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { formatPrice } from 'Utils/gen';
+import { convertibleFormatPrice } from 'Utils/gen';
 import LH1 from './localizedTags/localizedHeading1';
 import LH2 from './localizedTags/localizedHeading2';
 import LH3 from './localizedTags/localizedHeading3';
-import LH4 from './localizedTags/localizedHeading4';
 import LP from './localizedTags/localizedParagraph';
 import CityCardList from './cityCardListV2';
 import ProductCardList from './productCardList';
@@ -109,14 +108,8 @@ class CreditsSectionElements extends React.Component {
 		if (!user || !hasUpdatedUserInfo) return <PageLoader />;
 
 		const { lang } = params;
-		const {
-			walletCredits,
-			walletCurrency,
-			baseCurrency,
-			walletToBaseCurrencyConversionRate,
-		} = user;
-		const { code } = walletCurrency;
-		const { code: baseCurrencyCode } = baseCurrency;
+		const { walletCredits } = user;
+
 		return (
 			<div
 				style={{ padding: `${isMobile ? '0' : '0 36px'}` }}
@@ -148,26 +141,10 @@ class CreditsSectionElements extends React.Component {
 						className='credits-value'
 					>
 						<CreditText>
-							{formatPrice(walletCredits, walletCurrency)}
+							{convertibleFormatPrice(user)}
 							<CoinSVG />
 						</CreditText>
 					</div>
-					<Conditional
-						if={walletCredits > 0 && code !== baseCurrencyCode}
-					>
-						<div className='total-credits-title'>
-							<LH4>
-								{`${
-									strings.WALLET_PAGE_BUY_CREDITS
-										.BASE_CURRENCY
-								} ${formatPrice(
-									walletCredits *
-										walletToBaseCurrencyConversionRate,
-									baseCurrency,
-								)}`}
-							</LH4>
-						</div>
-					</Conditional>
 					{walletCredits > 0 ? (
 						<div className='total-credits-note'>
 							<LSpan style={{ color: '#444444' }}>

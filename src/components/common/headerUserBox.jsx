@@ -9,7 +9,7 @@ import {
 	PROFILE_PAGE_TAB,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
@@ -311,19 +311,10 @@ class HeaderUserBox extends React.Component {
 				query: { lang },
 			},
 		} = this.props;
-		const {
-			name,
-			email,
-			walletCredits,
-			walletCurrency,
-			userProfileType,
-			affiliateDetails,
-		} = user;
+		const { name, email, userProfileType, affiliateDetails } = user;
+
 		const { markUpEnabled } = affiliateDetails ?? {};
-		const formattedWalletAmount = formatPrice(
-			walletCredits,
-			walletCurrency,
-		);
+		const formattedWalletAmount = convertibleFormatPrice(user);
 
 		const langURLPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 

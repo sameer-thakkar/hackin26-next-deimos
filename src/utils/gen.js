@@ -84,6 +84,25 @@ export const formatPrice = (
 	)}${trailingSymbol}`;
 };
 
+export const convertibleFormatPrice = user => {
+	const {
+		walletCredits,
+		walletCurrency,
+		baseCurrency,
+		walletToBaseCurrencyConversionRate,
+	} = user;
+	const { code } = walletCurrency;
+	const { code: baseCurrencyCode } = baseCurrency;
+
+	if (walletCredits > 0 && code !== baseCurrencyCode) {
+		return formatPrice(
+			walletCredits * walletToBaseCurrencyConversionRate,
+			baseCurrency,
+		);
+	}
+	return formatPrice(walletCredits, walletCurrency);
+};
+
 export const floorPrice = price => {
 	return Math.floor(parseFloat(price));
 };
