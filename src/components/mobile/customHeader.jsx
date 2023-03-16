@@ -15,7 +15,7 @@ import { CancelSvg } from 'Assets/svg/product';
 
 const CustomHeaderContainer = styled.div`
 	z-index: 102;
-	position: fixed;
+	position: sticky;
 	top: 0;
 	width: 100%;
 	display: flex;
