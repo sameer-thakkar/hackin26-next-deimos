@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -166,7 +166,7 @@ const MonthViewStyled = styled.div`
 `;
 
 const getWeekDays = () =>
-	moment.weekdaysMin().map((wd, index) => (
+	dayjs.weekdaysMin().map((wd, index) => (
 		<div key={index} className='week-day'>
 			<DayText className={'week-text'}>{wd}</DayText>
 		</div>
@@ -182,8 +182,8 @@ const getDate = (date, className = '', onDateClick) => {
 			<DateText className={'day-text'}>{format(date, 'd')}</DateText>
 			<Conditional
 				if={
-					moment(date).format('MMMM Do YYYY') ===
-					moment().format('MMMM Do YYYY')
+					dayjs(date).format('MMMM Do YYYY') ===
+					dayjs().format('MMMM Do YYYY')
 				}
 			>
 				<div className={'today-date'} />

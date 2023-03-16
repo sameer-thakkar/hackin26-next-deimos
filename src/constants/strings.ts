@@ -1,4 +1,4 @@
-import { strings as AquaStrings } from '@headout/aqua';
+import { strings as AquaStrings } from '@headout/aqua/strings';
 
 const strings: any = AquaStrings;
 

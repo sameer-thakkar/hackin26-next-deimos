@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -126,7 +126,7 @@ const SeatmapBottomBarElements = ({
 		if (isFlexiStart(getTourFromTourId(selectedTourId))) {
 			return null;
 		}
-		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
+		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
 		return localDateTime.format('LT');
 	};
 
@@ -145,7 +145,7 @@ const SeatmapBottomBarElements = ({
 		if (isFlexStart) {
 			return null;
 		}
-		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
+		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
 		return hasSingleTour
 			? localDateTime.format('LT')
 			: localDateTime.format('ddd, MMM D, YYYY');

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import PropTypes from 'prop-types';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
@@ -101,9 +101,9 @@ const TourSelectionSummary = ({
 			const selectionState = getTourSelectionState(booking, tourId);
 			if (selectionState && index + 1 < currentStep) {
 				const { selectedTourDate, selectedTourTime } = selectionState;
-				const momentDate = moment(selectedTourDate);
-				const day = getDayName(momentDate);
-				const formattedDate = momentDate.format('D MMMM, YYYY');
+				const dayJSDate = dayjs(selectedTourDate);
+				const day = getDayName(dayJSDate);
+				const formattedDate = dayJSDate.format('D MMMM, YYYY');
 				if (selectedTourTime === FLEXIBLE_START_TIME) {
 					tourSelectionText = `${day}, ${formattedDate}`;
 				} else {

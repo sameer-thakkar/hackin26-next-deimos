@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 import styled from 'styled-components';
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -714,7 +714,7 @@ class TimeList extends React.Component {
 
 	getFirstAvailableTimeKey = () =>
 		Object.keys(groupBy(this.timeInventoryMap, 'startTime')).sort(
-			(a, b) => moment(a, 'H:m:s').unix() - moment(b, 'H:m:s').unix(),
+			(a, b) => dayjs(a, 'H:m:s').unix() - dayjs(b, 'H:m:s').unix(),
 		)?.[0];
 
 	computeTimeInventoryMap(nextProps) {

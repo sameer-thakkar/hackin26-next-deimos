@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 
 const Wrapper = styled.div`
 	margin: 0 auto;
@@ -68,7 +68,7 @@ const InternationalBannerContent: React.FC<{
 			<BannerIntroduction>{introduction}</BannerIntroduction>
 			<LiveUpdates />
 			<LastUpated>
-				Last updated - {moment().format('MMMM D, YYYY')}
+				Last updated - {dayjs().format('MMMM D, YYYY')}
 			</LastUpated>
 		</Wrapper>
 	);

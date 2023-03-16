@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment-timezone';
+import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -80,8 +80,8 @@ class DateFilter extends React.Component {
 			localeCode = 'zh-tw';
 		}
 		// Set language from moment JS
-		moment.locale(localeCode);
-		return moment(this.state.currentDate)?.format('MMMM YYYY') || '';
+		dayjs.locale(localeCode);
+		return dayjs(this.state.currentDate)?.format('MMMM YYYY') || '';
 	};
 
 	isPrevMonthEnabled = () => {

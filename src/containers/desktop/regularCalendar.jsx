@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { getFontDetailsByLabel } from '@headout/aer';
 import styled from 'styled-components';
-import moment from 'moment';
 import { connect } from 'react-redux';
 
 /* Utils */
@@ -13,6 +12,7 @@ import {
 } from 'Utils/stateUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { floorPrice } from 'Utils/gen';
+import dayjs from 'Utils/dayjsUtil';
 
 /* Components, Containers */
 import Modal from 'Components/common/modalRevamped';
@@ -221,7 +221,7 @@ const RegularCalendar = ({
 	};
 
 	const getDaysDiv = () => {
-		const dayInitials = moment.weekdaysShort();
+		const dayInitials = dayjs.weekdaysShort();
 		const divArray = dayInitials.map((day, index) => (
 			<div className='day-wrapper' key={index}>
 				<LSpan>{day}</LSpan>
@@ -374,8 +374,8 @@ const RegularCalendar = ({
 		let isUpcoming = false,
 			firstMonth = null,
 			secondMonth = null;
-		const monthsList = moment.months().map(x => x.toLowerCase());
-		const monthsShortList = moment.monthsShort();
+		const monthsList = dayjs.months().map(x => x.toLowerCase());
+		const monthsShortList = dayjs.monthsShort();
 		let prevIndex,
 			nextIndex,
 			rangeStr = '',

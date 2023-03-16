@@ -1,9 +1,13 @@
-import { ManageBookingScreen } from '@headout/aqua';
 import { changePage } from 'Actions/page';
 import { PAGE_TYPE } from 'Constants/constants';
 import { useRouter } from 'next/router';
 import fonts from 'Static/typography/fonts';
 import styled from 'styled-components';
+import dynamic from 'next/dynamic';
+
+const ManageBookingScreen = dynamic(() =>
+	import('@headout/aqua').then(module => module.ManageBookingScreen),
+);
 
 const ManageBookingsWrapper = styled.div`
 	.aqua-html-content-section {
@@ -149,6 +153,7 @@ const ManageBookings = () => {
 
 	return (
 		<ManageBookingsWrapper>
+			{/* @ts-ignore */}
 			<ManageBookingScreen
 				bookingId={bookingId ? Number(bookingId) : null}
 				emailId={emailId ? (emailId as string) : null}

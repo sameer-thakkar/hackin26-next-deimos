@@ -45,8 +45,12 @@ import { getTourSelectionState } from 'Utils/bookingUtils';
 import { Sheet } from '@headout/fresh-aer';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
 import { RightArrowIconSvg } from 'Assets/svg/product';
-import moment from 'moment';
-import { Lottie } from '@headout/aqua';
+import dayjs from 'Utils/dayjsUtil';
+import dynamic from 'next/dynamic';
+
+const Lottie = dynamic(() =>
+	import('@headout/aqua').then(module => module.Lottie),
+);
 
 const PageWrapper = styled.div`
 	display: grid;
@@ -566,19 +570,19 @@ const ChooseAlternativePage = ({
 						<SheetDate>
 							<CalendarIcon color='#444' />
 							<SheetOldDateTime>
-								{moment(originalDate).format('MMM DD')}
+								{dayjs(originalDate).format('MMM DD')}
 							</SheetOldDateTime>
 							<ChevronIconContainer>
 								<RightArrowIconSvg width={12} height={12} />
 							</ChevronIconContainer>
 							<SheetNewDateTime>
-								{moment(selectedDateForUi).format('MMM DD')}
+								{dayjs(selectedDateForUi).format('MMM DD')}
 							</SheetNewDateTime>
 						</SheetDate>
 						<SheetDate>
 							<ClockIcon />
 							<SheetOldDateTime>
-								{moment(
+								{dayjs(
 									`${originalDate}T${originalTime}`,
 								).format('hh:mm A')}
 							</SheetOldDateTime>
@@ -586,7 +590,7 @@ const ChooseAlternativePage = ({
 								<RightArrowIconSvg width={12} height={12} />
 							</ChevronIconContainer>
 							<SheetNewDateTime>
-								{moment(
+								{dayjs(
 									`${selectedDateForUi}T${selectedTimeForUi}`,
 								).format('hh:mm A')}
 							</SheetNewDateTime>

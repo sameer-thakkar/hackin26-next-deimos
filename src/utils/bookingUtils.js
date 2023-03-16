@@ -29,11 +29,11 @@ import {
 	datetimeStrToTimezone,
 	formatDurationToHoursMinutes,
 	formatTime,
-	formatUsingMoment,
+	formatUsingDayJS,
 	getLocalTimezone,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
-	localDateTimetoMomentDate,
+	localDateTimeToDayJSDate,
 } from 'Utils/dateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
@@ -211,10 +211,10 @@ export const getSelectSlotDateTime = (
 	const isDigitalExperienceProduct =
 		product && isDigitalExperienceProductfromProductUtils(product);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
-	const dateTime = localDateTimetoMomentDate(selectedDate, selectedTime);
+	const dateTime = localDateTimeToDayJSDate(selectedDate, selectedTime);
 
-	const date = formatUsingMoment(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
-	const time = formatUsingMoment(dateTime, 'LT');
+	const date = formatUsingDayJS(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
+	const time = formatUsingDayJS(dateTime, 'LT');
 	const timezoneSuffix = isDigitalExperienceProduct
 		? getLocalTimezoneSuffix()
 		: '';
@@ -252,10 +252,10 @@ export const isFixedStart = tour => {
 export const getConstructedDateTimeData = (booking, pricing) => {
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
-	const expandedDate = formatUsingMoment(dateTime, 'ddd, Do MMM, yyyy');
-	let timeWithoutSeconds = formatUsingMoment(dateTime, 'LT');
-	const monthName = formatUsingMoment(dateTime, 'mmm');
-	const dateOfMonth = formatUsingMoment(dateTime, 'dd');
+	const expandedDate = formatUsingDayJS(dateTime, 'ddd, Do MMM, YYYY');
+	let timeWithoutSeconds = formatUsingDayJS(dateTime, 'LT');
+	const monthName = formatUsingDayJS(dateTime, 'mmm');
+	const dateOfMonth = formatUsingDayJS(dateTime, 'dd');
 
 	// Handle case of embedded seat maps - if no tour selected then simple return the time.
 	if (tourId) {

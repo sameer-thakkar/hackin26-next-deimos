@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import moment from 'moment-timezone';
+import dayjs from 'Utils/dayjsUtil';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -239,7 +239,7 @@ export default function ReviewElement({
 	reviewMedias,
 	experimentVariant,
 }) {
-	const getReviewTime = moment(reviewTime).format('MMM, YYYY');
+	const getReviewTime = dayjs(reviewTime).format('MMM, YYYY');
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
 	const [showStoryCarousel, setShowStoryCarousel] = useState(false);

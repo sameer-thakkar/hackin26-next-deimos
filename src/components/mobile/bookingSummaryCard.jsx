@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import Router, { withRouter } from 'next/router';
 import Link from 'next/link';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import 'Utils/envUtils';
@@ -772,9 +772,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 		let editSectionText = '';
 		if (selectionState) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const day = getDayName(momentDate);
-			const formattedDate = momentDate.format('D MMMM, YYYY');
+			const dayJSDate = dayjs(selectedTourDate);
+			const day = getDayName(dayJSDate);
+			const formattedDate = dayJSDate.format('D MMMM, YYYY');
 			if (selectedTourTime === FLEXIBLE_START_TIME || !selectedTourTime) {
 				editSectionText = `${day}, ${formattedDate}`;
 			} else {

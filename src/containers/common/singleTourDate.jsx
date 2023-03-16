@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { setTourDate, setTourTime } from 'Actions/booking';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -63,7 +63,7 @@ const SingleTourDateSection = ({
 	}, [id, tourId, date, time, changeTourDate, changeTourTime]);
 
 	const getDateTimeText = () => {
-		const dateTime = time ? moment(`${date} ${time}`) : moment(date);
+		const dateTime = time ? dayjs(`${date} ${time}`) : dayjs(date);
 		return isSingleTime
 			? dateTime.format(`ddd, D MMM YYYY, h:mm`)
 			: dateTime.format('ddd, D MMM YYYY');

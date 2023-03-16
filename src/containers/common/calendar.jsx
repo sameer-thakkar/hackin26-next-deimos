@@ -2,7 +2,7 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 
 /* Utils, Actions, Hooks */
 import {
@@ -396,7 +396,7 @@ const Calendar = ({
 			const minInventory = minInventoryMap.get(dateString);
 			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
 			const key = index + emptyObjects.length;
-			const day = formatToDay(moment(date));
+			const day = formatToDay(dayjs(date));
 			datePriceList.push({
 				isDummy: false,
 				isEmpty: false,
@@ -436,7 +436,7 @@ const Calendar = ({
 				datesList = [];
 			}
 			const key = date;
-			const day = formatToDay(moment(date));
+			const day = formatToDay(dayjs(date));
 
 			datesList.push({
 				date,

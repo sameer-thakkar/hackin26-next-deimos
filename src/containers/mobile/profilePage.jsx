@@ -51,7 +51,6 @@ import {
 } from 'Assets/svg/profilePage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackAccountPageOptionClicked } from '@headout/aqua';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const ProfilePageWrapper = styled.div`
@@ -323,11 +322,13 @@ class ProfilePageElements extends React.Component {
 		location: PropTypes.object,
 	};
 
+	trackAccountPageOptionClicked = undefined;
+
 	state = {
 		activeModal: PROFILE_PAGE_MODAL.NONE,
 	};
 
-	componentDidMount() {
+	async componentDidMount() {
 		const { onFetchUserDetails, onMountDispatch, cookies, location } =
 			this.props;
 		onMountDispatch({ cookies });
@@ -346,7 +347,20 @@ class ProfilePageElements extends React.Component {
 				removePageQuery(QUERY_PARAM.SELECTOR);
 			}
 		}
+
+		await import('@headout/aqua').then(module => {
+			this.trackAccountPageOptionClicked =
+				module.trackAccountPageOptionClicked;
+		});
 	}
+
+	trackPageEventHandler = eventName => {
+		if (!this.trackAccountPageOptionClicked) {
+			return;
+		}
+
+		this.trackAccountPageOptionClicked(eventName);
+	};
 
 	getCrossIconSvg = () => <CrossIconSvg />;
 
@@ -461,7 +475,7 @@ class ProfilePageElements extends React.Component {
 			<div
 				className='profile-page-item city'
 				onClick={() =>
-					trackAccountPageOptionClicked(
+					this.trackPageEventHandler(
 						ANALYTICS_EVENTS.PROFILE_PAGE.CITY,
 					)
 				}
@@ -518,7 +532,7 @@ class ProfilePageElements extends React.Component {
 					<div className='left-side'>
 						<LSpan
 							onClick={() => {
-								trackAccountPageOptionClicked(
+								this.trackPageEventHandler(
 									ANALYTICS_EVENTS.PROFILE_PAGE.SIGN_OUT,
 								);
 								onSignOut({ cookies });
@@ -538,7 +552,7 @@ class ProfilePageElements extends React.Component {
 			<div
 				className='profile-page-item'
 				onClick={() =>
-					trackAccountPageOptionClicked(
+					this.trackPageEventHandler(
 						ANALYTICS_EVENTS.PROFILE_PAGE.CHAT_WITH_US,
 					)
 				}
@@ -564,7 +578,7 @@ class ProfilePageElements extends React.Component {
 					rel='noopener noreferrer'
 					className='left-side'
 					onClick={() =>
-						trackAccountPageOptionClicked(
+						this.trackPageEventHandler(
 							ANALYTICS_EVENTS.PROFILE_PAGE.WHATSAPP,
 						)
 					}
@@ -581,7 +595,7 @@ class ProfilePageElements extends React.Component {
 				<a
 					className='profile-page-item'
 					onClick={() =>
-						trackAccountPageOptionClicked(
+						this.trackPageEventHandler(
 							ANALYTICS_EVENTS.PROFILE_PAGE.FAQS,
 						)
 					}
@@ -607,7 +621,7 @@ class ProfilePageElements extends React.Component {
 				`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
 				true,
 				() =>
-					trackAccountPageOptionClicked(
+					this.trackPageEventHandler(
 						ANALYTICS_EVENTS.PROFILE_PAGE.PRIVACY_POLICY,
 					),
 			)}
@@ -618,7 +632,7 @@ class ProfilePageElements extends React.Component {
 				`${lang ? '/[lang]' : ''}/terms-of-use`,
 				true,
 				() =>
-					trackAccountPageOptionClicked(
+					this.trackPageEventHandler(
 						ANALYTICS_EVENTS.PROFILE_PAGE.TERMS_OF_USAGE,
 					),
 			)}
@@ -705,7 +719,7 @@ class ProfilePageElements extends React.Component {
 					<div
 						className='profile-page-item'
 						onClick={() =>
-							trackAccountPageOptionClicked(
+							this.trackPageEventHandler(
 								ANALYTICS_EVENTS.PROFILE_PAGE.PRICE_MARKUP,
 							)
 						}
@@ -777,7 +791,7 @@ class ProfilePageElements extends React.Component {
 	};
 
 	changeCurrencyOnClick = () => {
-		trackAccountPageOptionClicked(ANALYTICS_EVENTS.PROFILE_PAGE.CURRENCY);
+		this.trackPageEventHandler(ANALYTICS_EVENTS.PROFILE_PAGE.CURRENCY);
 		changePageQuery(
 			{
 				[QUERY_PARAM.SELECTOR]:
@@ -791,7 +805,7 @@ class ProfilePageElements extends React.Component {
 	};
 
 	changeLanguageOnClick = () => {
-		trackAccountPageOptionClicked(ANALYTICS_EVENTS.PROFILE_PAGE.LANGUAGE);
+		this.trackPageEventHandler(ANALYTICS_EVENTS.PROFILE_PAGE.LANGUAGE);
 		changePageQuery(
 			{
 				[QUERY_PARAM.SELECTOR]:
@@ -855,7 +869,7 @@ class ProfilePageElements extends React.Component {
 								}/profile/[profileTypePage]`,
 								true,
 								() =>
-									trackAccountPageOptionClicked(
+									this.trackPageEventHandler(
 										ANALYTICS_EVENTS.PROFILE_PAGE
 											.MY_BOOKINGS,
 									),

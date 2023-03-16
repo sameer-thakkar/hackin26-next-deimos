@@ -1,16 +1,17 @@
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import defaultsDeep from 'lodash/defaultsDeep';
-import 'moment/locale/fr';
-import 'moment/locale/es';
-import 'moment/locale/de';
-import 'moment/locale/it';
-import 'moment/locale/pt';
-import 'moment/locale/nl';
-import 'moment/locale/ja';
-import 'moment/locale/ko';
-import 'moment/locale/zh-cn';
-import 'moment/locale/zh-tw';
-import 'moment/locale/ar';
+
+import 'dayjs/locale/fr';
+import 'dayjs/locale/es';
+import 'dayjs/locale/de';
+import 'dayjs/locale/it';
+import 'dayjs/locale/pt';
+import 'dayjs/locale/nl';
+import 'dayjs/locale/ja';
+import 'dayjs/locale/ko';
+import 'dayjs/locale/zh-cn';
+import 'dayjs/locale/zh-tw';
+import 'dayjs/locale/ar';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
@@ -26,14 +27,14 @@ export const initGlobalLocale = ({ lang, cookies }) => {
 	if (!localeCode) {
 		return;
 	}
-	// Moment does not recognize zh-hans & zh-hant as locale codes
+	// dayJS does not recognize zh-hans & zh-hant as locale codes
 	if (localeCode === 'zh-hans') {
 		localeCode = 'zh-cn';
 	} else if (localeCode === 'zh-hant') {
 		localeCode = 'zh-tw';
 	}
-	// Set language from moment JS
-	moment.locale(localeCode);
+	// Set language from dayJS
+	dayjs.locale(localeCode);
 };
 
 const langExportNameMap = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 /* Utils */
 import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
 import { format } from 'Utils/dateUtils';
@@ -50,7 +50,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	}
 
 	getDaysDiv = () => {
-		const dayInitials = moment.weekdaysMin();
+		const dayInitials = dayjs.weekdaysMin();
 		const divArray = dayInitials.map((day, index) => (
 			<div className='day-wrapper' key={index}>
 				<LSpan>{day}</LSpan>

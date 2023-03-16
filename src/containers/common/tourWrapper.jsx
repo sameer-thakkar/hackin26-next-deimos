@@ -36,7 +36,7 @@ import {
 } from 'Utils/pricingUtils';
 import { takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import ScrollableCardList, {
 	CardSlider,
 } from 'Components/common/scrollableCardList';
@@ -230,7 +230,7 @@ const TourWrapper = ({
 		);
 		if (closestAvailableDate) {
 			return {
-				closestAvailableDate: moment(
+				closestAvailableDate: dayjs(
 					localDateToJsDate(closestAvailableDate),
 				).format('Do MMM'),
 				closestAvailableInventory: getClosestAvailableInventory(

@@ -4,7 +4,7 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -255,7 +255,7 @@ class HorizontalDateList extends React.PureComponent {
 	static shouldShowMonth(prevDate, currDate) {
 		if (!PlatformUtils.isDesktop()) return false;
 		if (!prevDate) return true; // First element always show month
-		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		if (dayjs(prevDate).month() !== dayjs(currDate).month()) return true; // Month changed, assuming sorted.
 		return false;
 	}
 
@@ -482,7 +482,7 @@ class HorizontalDateList extends React.PureComponent {
 					id={dateStr}
 					key={dateStr}
 					showMonth={showMonth}
-					date={moment(dateStr)}
+					date={dayjs(dateStr)}
 					isAvailable={Boolean(inventory)}
 					isSoldOut={isSoldOut}
 					onClick={() =>
@@ -526,14 +526,12 @@ class HorizontalDateList extends React.PureComponent {
 		const { isComparisonTable, inventoryData } = this.props;
 		let firstDateInView;
 		if (toStartDate) {
-			firstDateInView = moment(toStartDate);
+			firstDateInView = dayjs(toStartDate);
 		} else {
 			const { sortedInventoryDates } = inventoryData;
 			const firstAvailDate = sortedInventoryDates[0];
 			// If no date available, let firstAvail Date be today.
-			firstDateInView = firstAvailDate
-				? moment(firstAvailDate)
-				: moment();
+			firstDateInView = firstAvailDate ? dayjs(firstAvailDate) : dayjs();
 		}
 		const datesToDisplay = [
 			...Array(
@@ -585,8 +583,8 @@ class HorizontalDateList extends React.PureComponent {
 		const {
 			inventoryData: { sortedInventoryDates },
 		} = this.props;
-		const toStartDate = moment(selectedDate).subtract(2, 'days');
-		if (toStartDate.isAfter(moment(sortedInventoryDates[0]))) {
+		const toStartDate = dayjs(selectedDate).subtract(2, 'days');
+		if (toStartDate.isAfter(dayjs(sortedInventoryDates[0]))) {
 			return HorizontalDateList.getDateStrFromMomentDate(toStartDate);
 		}
 		return sortedInventoryDates[0];

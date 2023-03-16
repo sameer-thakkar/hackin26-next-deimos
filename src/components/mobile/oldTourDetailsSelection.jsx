@@ -3,7 +3,7 @@ import Router from 'next/router';
 import styled from 'styled-components';
 import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import Conditional from 'Components/common/conditional';
@@ -157,8 +157,8 @@ const TourDetailsSelection = ({
 		let tourSelectionText = '';
 		if (selectionState) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const formattedDate = momentDate.format('MMM D');
+			const dayJSDate = dayjs(selectedTourDate);
+			const formattedDate = dayJSDate.format('MMM D');
 			if (selectedTourTime === FLEXIBLE_START_TIME) {
 				tourSelectionText = formattedDate;
 			} else {

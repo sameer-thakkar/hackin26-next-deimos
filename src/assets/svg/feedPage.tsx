@@ -1,34 +1,5 @@
 import * as React from 'react';
 
-export const LeftArrowSvg = props => {
-	return (
-		<svg viewBox='0 0 60 60' {...props}>
-			<g transform='translate(0,-992.3622)'>
-				<path
-					style={{
-						textIndent: 0,
-						textTransform: 'none',
-						direction: 'ltr',
-						// blockProgression: 'tb',
-						writingMode: 'horizontal-tb',
-						baselineShift: 'baseline',
-						color: '#000000',
-						// enableBackground: 'accumulate',
-					}}
-					d='m 11.0001,1022.3622 c 0,0.4628 0.2799,1.0773 0.5639,1.3755 l 15.9998,17.0003 c 0.747,0.7723 1.9572,0.8618 2.828,0.078 0.7787,-0.7007 0.798,-2.0673 0.078,-2.8282 l -12.8434,-13.6252 29.3735,0 c 1.1045,0 2,-0.8954 2,-2 0,-1.1046 -0.8955,-2.0001 -2,-2.0001 l -29.3735,0 12.8434,-13.6252 c 0.72,-0.7608 0.6688,-2.0938 -0.078,-2.8281 -0.7885,-0.7752 -2.0924,-0.7062 -2.828,0.078 l -15.9998,17.0002 c -0.4701,0.4611 -0.556,0.9052 -0.5639,1.3748 z'
-					fillOpacity={1}
-					fillRule='nonzero'
-					stroke='none'
-					// marker='none'
-					visibility='visible'
-					display='inline'
-					overflow='visible'
-				/>
-			</g>
-		</svg>
-	);
-};
-
 export const StarSvg = props => {
 	return (
 		<svg
@@ -331,25 +302,6 @@ export const WishListFlagSvgNew = ({ strokeColor, otherProps }) => {
 		</svg>
 	);
 };
-
-export const SearchIcon = props => (
-	<svg
-		xmlns='http://www.w3.org/2000/svg'
-		width='16'
-		height='16'
-		fill='none'
-		viewBox='0 0 16 16'
-		{...props}
-	>
-		<path
-			stroke='#444'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-			strokeWidth='1.4'
-			d='M7.333 12.667A5.333 5.333 0 107.333 2a5.333 5.333 0 000 10.667zM14 14l-2.9-2.9'
-		></path>
-	</svg>
-);
 
 export const CloseSVGIcon = props => (
 	<svg

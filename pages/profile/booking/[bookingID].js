@@ -1,4 +1,8 @@
-import { Voucher } from '@headout/aqua';
+import dynamic from 'next/dynamic';
+
+const Voucher = dynamic(() =>
+	import('@headout/aqua').then(module => module.Voucher),
+);
 
 const Booking = () => {
 	return (

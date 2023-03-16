@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
@@ -1268,9 +1268,9 @@ class BookingCardCheckout extends React.Component {
 		let editSectionText = '';
 		if (selectionState) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const day = getDayName(momentDate);
-			const formattedDate = momentDate.format('D MMMM, YYYY');
+			const dayjsDate = dayjs(selectedTourDate);
+			const day = getDayName(dayjsDate);
+			const formattedDate = dayjsDate.format('D MMMM, YYYY');
 
 			if (selectedTourTime === FLEXIBLE_START_TIME) {
 				editSectionText = `${day}, ${formattedDate}`;

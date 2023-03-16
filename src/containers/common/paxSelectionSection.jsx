@@ -15,7 +15,7 @@ import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { getTour } from 'Utils/pricingUtils';
 import colors from 'Static/typography/colors';
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { trackEvent } from 'Utils/analytics';

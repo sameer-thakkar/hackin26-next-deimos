@@ -1,14 +1,13 @@
-import moment from 'moment';
 import {
-	FIELD_DESCRIPTION,
 	FIELD_LEVEL,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	PAYMENT_FIELD_NAME,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
-import { isEmptyString } from './gen';
 import { strings } from 'Constants/strings';
+
+import dayjs from 'Utils/dayjsUtil';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';
@@ -74,52 +73,6 @@ export const checkAmount = amount => {
 	return regex.test(amount) && Number(amount) > 0;
 };
 
-export const checkAlphaNumeric = value => {
-	let trimmedValue;
-	if (value) {
-		trimmedValue = value.trim();
-		const regex = /^[0-9a-zA-Z\s]+$/;
-		return regex.test(trimmedValue);
-	}
-	return false;
-};
-
-/**
- * @param name the user field or just the name of the user field as an object
- * @returns {function} the validation function for that user field
- */
-export const getUserFieldValidationFunc = ({ name }) => {
-	switch (name) {
-		case FIELD_NAME.NAME:
-			return checkFullName;
-		case FIELD_NAME.EMAIL:
-			return checkEmail;
-		case FIELD_NAME.PHONE:
-			return checkPhone;
-		case FIELD_NAME.WEIGHT:
-			return isEmptyString;
-		default:
-			return isEmptyString;
-	}
-};
-
-export const validatePaymentField = (name, value) => {
-	switch (name) {
-		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return isEmptyString(value);
-		case PAYMENT_FIELD_NAME.CARD_NUMBER:
-			return checkCardDetail(value, 1, 19, null, null);
-		case PAYMENT_FIELD_NAME.MONTH:
-			return checkCardDetail(value, 1, 2, 1, 12);
-		case PAYMENT_FIELD_NAME.YEAR:
-			return checkCardDetail(value, 2, 2, 16, 99);
-		case PAYMENT_FIELD_NAME.CVV:
-			return checkCardDetail(value, 3, 4, null, null);
-		default:
-			return isEmptyString(value);
-	}
-};
-
 export const getUserFieldErrorMessage = field => {
 	const { name } = field;
 	switch (name) {
@@ -133,28 +86,6 @@ export const getUserFieldErrorMessage = field => {
 			return strings.CPUD_ERROR_WEIGHT;
 		default:
 			return strings.CPUD_ERROR_VALUE;
-	}
-};
-
-export const getUserFieldDescription = ({ name }) => {
-	switch (name) {
-		case FIELD_NAME.PHONE:
-			return FIELD_DESCRIPTION.PHONE;
-		default:
-			return '';
-	}
-};
-
-export const getUserFieldType = ({ name }) => {
-	switch (name) {
-		case FIELD_NAME.EMAIL:
-			return 'email';
-		case FIELD_NAME.PHONE:
-			return 'tel';
-		case FIELD_NAME.WEIGHT:
-			return 'number';
-		default:
-			return 'text';
 	}
 };
 
@@ -174,36 +105,6 @@ export const getFieldId = ({ name }) => {
 			return INPUT_FIELD_IDS.PAYMENT_FIELD_EXP_YEAR;
 		case PAYMENT_FIELD_NAME.CVV:
 			return INPUT_FIELD_IDS.PAYMENT_FIELD_CVV;
-		default:
-			return '';
-	}
-};
-
-export const getUserFieldAutocompleteText = ({ name }) => {
-	switch (name) {
-		case FIELD_NAME.NAME:
-			return 'name';
-		case FIELD_NAME.EMAIL:
-			return 'email';
-		case FIELD_NAME.PHONE:
-			return 'tel';
-		default:
-			return '';
-	}
-};
-
-export const getPaymentFieldErrorMessage = name => {
-	switch (name) {
-		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return strings.CPUD_CARD_ERROR_NAME;
-		case PAYMENT_FIELD_NAME.CARD_NUMBER:
-			return strings.CPUD_CARD_ERROR_NUMBER;
-		case PAYMENT_FIELD_NAME.MONTH:
-			return strings.CPUD_CARD_ERROR_MONTH;
-		case PAYMENT_FIELD_NAME.YEAR:
-			return strings.CPUD_CARD_ERROR_YEAR;
-		case PAYMENT_FIELD_NAME.CVV:
-			return strings.CPUD_CARD_ERROR_CVV;
 		default:
 			return '';
 	}
@@ -245,16 +146,14 @@ export const validateCardDetailsInBookingData = cardDetails => {
 };
 
 export const validateDate = dateString => {
-	const dateMoment = moment(dateString, 'YYYY-MM-DD');
-	const yesterdayMoment = moment().subtract(1, 'days').startOf('day');
-	return (
-		dateMoment.isValid() && dateMoment.isSameOrAfter(yesterdayMoment, 'd')
-	);
+	const dateDayJS = dayjs(dateString, 'YYYY-MM-DD');
+	const yesterdayDayJS = dayjs().subtract(1, 'days').startOf('day');
+	return dateDayJS.isValid() && dateDayJS.isSameOrAfter(yesterdayDayJS, 'd');
 };
 
 export const validateTime = timeString =>
-	moment(timeString, 'HH:mm:ss').isValid() ||
-	moment(timeString, 'HH:mm').isValid();
+	dayjs(timeString, 'HH:mm:ss').isValid() ||
+	dayjs(timeString, 'HH:mm').isValid();
 
 export const isValidAmount = amount => {
 	const regex = /^\d*(\.\d{0,2})?$/;

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { getFontDetailsByLabel } from '@headout/aer';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import { connect } from 'react-redux';
 
 /* Utils */
@@ -214,7 +214,7 @@ const RegularCalendarForBroadway = ({
 	};
 
 	const getDaysDiv = () => {
-		const dayInitials = moment.weekdaysShort();
+		const dayInitials = dayjs.weekdaysShort();
 		const divArray = dayInitials.map((day, index) => (
 			<div className='day-wrapper' key={index} isDesktop={isDesktop}>
 				<LSpan>{day}</LSpan>

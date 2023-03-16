@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import Router from 'next/router';
-import moment from 'moment';
+import { COLORS } from '@headout/fresh-aer';
 import { getFontDetailsByLabel } from '@headout/aer';
+import type { Duration } from 'dayjs/plugin/duration';
+
 import { makeTwoDigit } from 'Utils/gen';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { isServer } from 'Utils/envUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+import dayjs from 'Utils/dayjsUtil';
+
 import { strings } from 'Constants/strings';
 import {
 	BANNER_PLATFORM,
@@ -12,11 +18,10 @@ import {
 	BANNER_TYPES,
 } from 'Constants/constants';
 import DangerousHTML from '../common/dangerousHTML';
-import { isServer } from 'Utils/envUtils';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { COLORS } from '@headout/fresh-aer';
+
 import Conditional from 'Components/common/conditional';
 import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
 
@@ -281,7 +286,7 @@ const TimerBanner = ({
 	onPrimaryCTAClicked,
 	lightBanner = true,
 }: Props) => {
-	const [timeRemaining, setTimeRemaining] = useState<moment.Duration>();
+	const [timeRemaining, setTimeRemaining] = useState<Duration>();
 	const [isNegativeTime, setIsNegativeTime] = useState(true);
 	const [isModalOpen, setIsModalOpen] = useState(true);
 	const [increasedPadding, setIncreasedPadding] = useState(false);
@@ -388,8 +393,8 @@ const TimerBanner = ({
 	};
 
 	const checkTimeRemaining = (duration: number) => {
-		const durationLeft = duration - moment(new Date()).valueOf();
-		const _timeRemaining = moment.duration(durationLeft);
+		const durationLeft = duration - dayjs(new Date()).valueOf();
+		const _timeRemaining = dayjs.duration(durationLeft);
 		if (durationLeft < 0) {
 			clearTimer();
 			setIsNegativeTime(true);

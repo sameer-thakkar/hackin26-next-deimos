@@ -1,5 +1,4 @@
 import groupBy from 'lodash.groupby';
-import moment from 'moment';
 import {
 	DESCRIPTORS_RANKING_LOGIC,
 	DIGITAL_EXPERIENCE_CITY_CODE,
@@ -26,7 +25,7 @@ import {
 	getDurationInDays,
 	getDurationInHours,
 	getHumanReadableDateTime,
-	getMomentLocaleAndHumanReadableDate,
+	getDayJSLocaleAndHumanReadableDate,
 	isDateValid,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
@@ -52,6 +51,7 @@ import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllPlacesToVisitAsPath } from './collectionsUtils';
+import dayjs from 'Utils/dayjsUtil';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1078,7 +1078,7 @@ export const getCancellationPolicyString = ({
 	const cancellableUptoHours = getDurationInHours(cancellableUptoMinutes);
 	const reschedulableUptoHours = getDurationInHours(reschedulableUptoMinutes);
 	const formattedValidUptoDate = isDateValid(validUptoDate)
-		? moment(validUptoDate).format('D MMM, YYYY')
+		? dayjs(validUptoDate).format('D MMM, YYYY')
 		: null;
 
 	let amendableTime, amendableDate;
@@ -1103,7 +1103,7 @@ export const getCancellationPolicyString = ({
 				: reschedulableUptoHours,
 		});
 		amendableTime = time;
-		amendableDate = moment(`${date} ${month}, ${year}`).format(
+		amendableDate = dayjs(`${date} ${month}, ${year}`).format(
 			'MMM DD, YYYY',
 		);
 	}
@@ -1204,7 +1204,7 @@ export const getTicketValidityString = ({ ticketValidity = {} }) => {
 		? parseInt(validUptoDays / 30)
 		: 0;
 	const formattedValidUptoDate = isDateValid(validUptoDate)
-		? moment(validUptoDate).format('D MMM, YYYY')
+		? dayjs(validUptoDate).format('D MMM, YYYY')
 		: null;
 
 	switch (validityType) {
@@ -1251,8 +1251,8 @@ export const getFormattedValidUntilDate = ({
 	const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
 
 	return validityType === VALIDITY_TYPES.UNTIL_DATE
-		? moment(validUptoDate).format('D MMM, YYYY')
-		: moment(addDay(creationDateTime, validUptoDays)).format('D MMM, YYYY');
+		? dayjs(validUptoDate).format('D MMM, YYYY')
+		: dayjs(addDay(creationDateTime, validUptoDays)).format('D MMM, YYYY');
 };
 
 export const getOpenDatedValidity = ({
@@ -1283,8 +1283,8 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 	nextAvailableDate,
 	lang,
 }) => {
-	const today = moment().format('YYYY-MM-DD');
-	const tomorrow = moment().add(1, 'days').format('YYYY-MM-DD');
+	const today = dayjs().format('YYYY-MM-DD');
+	const tomorrow = dayjs().add(1, 'days').format('YYYY-MM-DD');
 
 	switch (true) {
 		case nextAvailableDate === today:
@@ -1292,6 +1292,6 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 		case nextAvailableDate === tomorrow:
 			return strings.VPDB_TOM;
 		default:
-			return getMomentLocaleAndHumanReadableDate(nextAvailableDate, lang);
+			return getDayJSLocaleAndHumanReadableDate(nextAvailableDate, lang);
 	}
 };

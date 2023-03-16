@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import moment from 'moment';
+import type { Duration } from 'dayjs/plugin/duration';
 import Router from 'next/router';
 import { makeTwoDigit } from 'Utils/gen';
 import {
@@ -12,6 +12,7 @@ import {
 import Modal from '../common/modal';
 import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
@@ -302,7 +303,7 @@ const TimerPopup = ({
 	onCTAClicked,
 	shouldNotUseAnalytics,
 }: Props) => {
-	const [timeRemaining, setTimeRemaining] = useState<moment.Duration>();
+	const [timeRemaining, setTimeRemaining] = useState<Duration>();
 	const [isNegativeTime, setIsNegativeTime] = useState(true);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -701,8 +702,8 @@ const TimerPopup = ({
 	const clearTimer = () => window.clearInterval(timer);
 
 	const checkTimeRemaining = (duration: number) => {
-		const durationLeft = duration - moment(new Date()).valueOf();
-		const _timeRemaining = moment.duration(durationLeft);
+		const durationLeft = duration - dayjs(new Date()).valueOf();
+		const _timeRemaining = dayjs.duration(durationLeft);
 		if (durationLeft < 0) {
 			clearTimer();
 			setIsNegativeTime(true);

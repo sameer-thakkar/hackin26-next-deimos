@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import Image from 'Components/common/image';
 import Heading from 'Components/common/heading';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
@@ -841,9 +841,9 @@ class ConfirmationPage extends React.Component {
 		let editSectionText = '';
 		if (selectionState) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const day = getDayName(momentDate);
-			const formattedDate = momentDate.format('D MMMM, YYYY');
+			const dayJSDate = dayjs(selectedTourDate);
+			const day = getDayName(dayJSDate);
+			const formattedDate = dayJSDate.format('D MMMM, YYYY');
 			if (selectedTourTime === FLEXIBLE_START_TIME) {
 				editSectionText = `${day}, ${formattedDate}`;
 			} else {

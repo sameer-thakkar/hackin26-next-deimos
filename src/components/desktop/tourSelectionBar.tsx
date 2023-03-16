@@ -1,15 +1,20 @@
 import React from 'react';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
+import { useRouter } from 'next/router';
+import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
 
-import colors from 'Static/typography/colors';
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+
 import {
 	getCheckoutMetadataById,
 	getCurrentCityTimeZone,
@@ -17,7 +22,6 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
-import { useRouter } from 'next/router';
 import {
 	getAnalyticsFlowType,
 	isFlexiDuration,
@@ -25,8 +29,6 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
-import { EN } from 'Static/labels/english';
-import Conditional from 'Components/common/conditional';
 
 const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	width: 100%;
@@ -139,8 +141,8 @@ const TourSelectionBarElements = ({
 	};
 
 	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
-	const momentDate = moment(selectedDate);
-	const momentTime = moment(selectedTime, 'HH:mm:ss');
+	const dayJSDate = dayjs(selectedDate);
+	const dayJSTime = dayjs(selectedTime, 'HH:mm:ss');
 
 	return (
 		<TourSelectionBarWrapper $marginTop={marginTop} ref={containerRef}>
@@ -166,13 +168,13 @@ const TourSelectionBarElements = ({
 							})}
 						</Conditional>
 						<Conditional if={!isOpenDated}>
-							{momentDate.isValid()
-								? momentDate.format(
+							{dayJSDate.isValid()
+								? dayJSDate.format(
 										selectedDateFormat ?? 'MMM DD',
 								  )
 								: null}
-							{momentTime.isValid() && !isFlexi
-								? momentTime.format(', hh:mm A')
+							{dayJSTime.isValid() && !isFlexi
+								? dayJSTime.format(', hh:mm A')
 								: null}
 						</Conditional>
 					</TextBlock>

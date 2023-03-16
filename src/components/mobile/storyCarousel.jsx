@@ -8,11 +8,11 @@ import Rating from 'Components/common/rating';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
-import moment from 'moment-timezone';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { CloseSvg } from 'Assets/svg/desktop/close';
+import dayjs from 'Utils/dayjsUtil';
 
 const StoryCarouselContainer = styled.div`
 	display: flex;
@@ -208,7 +208,7 @@ const StoryCarouselMobile = ({
 	const reviewContentRef = useRef(null);
 
 	const currentStory = reviewMedias[currentStoryIndex].url;
-	const getReviewTime = () => moment(reviewTime).format('MMM, YYYY');
+	const getReviewTime = () => dayjs(reviewTime).format('MMM, YYYY');
 
 	const getCapitalizedFirstName = () => {
 		return capitalizeFirstLetter(getFirstName(customerName));

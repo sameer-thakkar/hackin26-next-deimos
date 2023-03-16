@@ -10,7 +10,7 @@ import {
 import {
 	formatDurationToHoursMinutes,
 	formatTimeLocalised,
-	formatUsingMoment,
+	formatUsingDayJS,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -440,7 +440,7 @@ export const getTourList = (pricing, selectedDate) => {
 			nextAvailable = nextDatesAvailable?.[0];
 			nextAvailableJsDate = nextAvailable;
 			const dateTime = localDateToJsDate(nextAvailable);
-			nextAvailable = formatUsingMoment(dateTime, 'ddd, D MMM');
+			nextAvailable = formatUsingDayJS(dateTime, 'ddd, D MMM');
 		}
 		tourObjectList.push({
 			id: item,

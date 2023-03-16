@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
-import moment from 'moment-timezone';
 import { strings } from '@headout/aqua';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -16,6 +15,7 @@ import { ChevronRightSvg } from 'Assets/svg/desktop/chevronRight';
 import TYPE_LABELS from 'Static/typography/labels';
 import { CloseSvg } from 'Assets/svg/desktop/close';
 import { trackEvent } from 'Utils/analytics';
+import dayjs from 'Utils/dayjsUtil';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const StoryCarouselContainer = styled.div`
@@ -199,7 +199,7 @@ const StoryCarouselDesktop = ({
 	const [readMore, setReadMore] = useState(true);
 	const reviewContentRef = useRef(null);
 	const currentStory = reviewMedias[currentStoryIndex].url;
-	const getReviewTime = moment(reviewTime).format('MMM, YYYY');
+	const getReviewTime = dayjs(reviewTime).format('MMM, YYYY');
 
 	const getCapitalizedFirstName = capitalizeFirstLetter(
 		getFirstName(customerName),

@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { getLargerFacebookImage } from 'Utils/imageUtils';
@@ -42,7 +43,10 @@ import CreditsSection from 'Components/common/creditsSection';
 import PageLoader from 'Components/common/pageLoader';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
-import { MyBookingsScreen } from '@headout/aqua';
+
+const MyBookingsScreen = dynamic(() =>
+	import('@headout/aqua').then(module => module.MyBookingsScreen),
+);
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {

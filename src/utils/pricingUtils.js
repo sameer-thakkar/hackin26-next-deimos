@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import groupBy from 'lodash.groupby';
 import {
 	checkIfDateInBetweenDateRange,
@@ -54,7 +54,7 @@ export const getDateWeekRange = ({
 	sortedInventoryDates = null,
 }) => {
 	if (!selectedDate) return {};
-	const date = moment(selectedDate);
+	const date = dayjs(selectedDate);
 	let startOffset = 2; // Horizontal Date List shows 2 previous dates.
 	let endOffset = 7;
 
@@ -65,11 +65,11 @@ export const getDateWeekRange = ({
 		// Ensures selected range doesnt collide with existing inventory
 		let isStartColliding, isEndColliding;
 		do {
-			const iteratorDate = moment(selectedDate);
-			let iteratorStartRange = moment(
+			const iteratorDate = dayjs(selectedDate);
+			let iteratorStartRange = dayjs(
 				iteratorDate.subtract(startOffset, 'd'),
 			);
-			let iteratorEndRange = moment(iteratorDate.add(endOffset, 'd'));
+			let iteratorEndRange = dayjs(iteratorDate.add(endOffset, 'd'));
 			isStartColliding = checkIfDateCollide(iteratorStartRange);
 			isEndColliding = checkIfDateCollide(iteratorEndRange);
 
@@ -90,8 +90,8 @@ export const getDateWeekRange = ({
 		} while (isStartColliding || isEndColliding);
 	}
 
-	let distinctFromDate = moment(date.subtract(startOffset, 'd'));
-	let distinctToDate = moment(date.add(endOffset, 'd'));
+	let distinctFromDate = dayjs(date.subtract(startOffset, 'd'));
+	let distinctToDate = dayjs(date.add(endOffset, 'd'));
 
 	if (distinctFromDate.isSame(selectedDate))
 		// since API is not inclusive

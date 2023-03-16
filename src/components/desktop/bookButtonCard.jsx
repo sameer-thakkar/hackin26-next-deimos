@@ -17,7 +17,7 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 import { strings } from 'Constants/strings';
-import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
+import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import {
 	getAnalyticsFlowType,
@@ -211,7 +211,7 @@ class BookButtonCardElements extends React.Component {
 			dateSelected = selectedDate;
 		}
 		const text = dateSelected
-			? formatUsingMoment(dateSelected, 'ddd, D MMM YYYY')
+			? formatUsingDayJS(dateSelected, 'ddd, D MMM YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div

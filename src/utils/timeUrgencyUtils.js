@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 
 const WILDCARDS = {
 	DAILY: 'DAILY',
@@ -10,11 +10,11 @@ const WILDCARDS = {
 export const computeTimestampFromWildcard = wildCard => {
 	switch (wildCard) {
 		case WILDCARDS.DAILY: // Ends today mightnight
-			return moment().utc().endOf('day').unix() * 1000;
+			return dayjs().utc().endOf('day').unix() * 1000;
 		case WILDCARDS.WEEKLY:
-			return moment().utc().endOf('week').unix() * 1000;
+			return dayjs().utc().endOf('week').unix() * 1000;
 		case WILDCARDS.MONTHLY:
-			return moment().utc().endOf('month').unix() * 1000;
+			return dayjs().utc().endOf('month').unix() * 1000;
 		default:
 			return null;
 	}

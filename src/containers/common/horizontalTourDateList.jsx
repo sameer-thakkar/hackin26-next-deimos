@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import withCookies from 'HOC/withCookies';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -159,7 +159,7 @@ class HorizontalTourDateList extends React.Component {
 	static shouldShowMonth(prevDate, currDate) {
 		if (!PlatformUtils.isDesktop()) return false;
 		if (!prevDate) return true; // First element always show month
-		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		if (dayjs(prevDate).month() !== dayjs(currDate).month()) return true; // Month changed, assuming sorted.
 		return false;
 	}
 
@@ -312,7 +312,7 @@ class HorizontalTourDateList extends React.Component {
 				<TourDateButton
 					id={dateStr}
 					key={dateStr}
-					date={moment(dateStr)}
+					date={dayjs(dateStr)}
 					isAvailable={Boolean(invList)}
 					isSoldOut={isSoldOut}
 					showMonth={showMonth}
@@ -347,7 +347,7 @@ class HorizontalTourDateList extends React.Component {
 	getDatesToDisplay = ({ toStartDate }) => {
 		let startHorizontalListWithDate;
 		if (toStartDate) {
-			startHorizontalListWithDate = moment(toStartDate);
+			startHorizontalListWithDate = dayjs(toStartDate);
 		} else {
 			const {
 				inventoryData: { sortedInventoryDates },
@@ -355,8 +355,8 @@ class HorizontalTourDateList extends React.Component {
 			const firstAvailDate = sortedInventoryDates[0];
 			// If no date available, let firstAvail Date be today.
 			startHorizontalListWithDate = firstAvailDate
-				? moment(firstAvailDate)
-				: moment();
+				? dayjs(firstAvailDate)
+				: dayjs();
 		}
 		const datesToDisplay = [];
 		[...Array(this.SHOW_MAX_DATES)].forEach((_, i) => {
@@ -406,8 +406,8 @@ class HorizontalTourDateList extends React.Component {
 		const {
 			inventoryData: { sortedInventoryDates },
 		} = this.props;
-		const toStartDate = moment(selectedTourDate).subtract(2, 'days');
-		if (toStartDate.isAfter(moment(sortedInventoryDates?.[0]))) {
+		const toStartDate = dayjs(selectedTourDate).subtract(2, 'days');
+		if (toStartDate.isAfter(dayjs(sortedInventoryDates?.[0]))) {
 			return HorizontalTourDateList.getDateStrFromMomentDate(toStartDate);
 		}
 		return sortedInventoryDates?.[0];

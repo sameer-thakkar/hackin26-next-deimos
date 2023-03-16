@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import Router from 'next/router';
-import moment from 'moment';
-import {
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-	makeTwoDigit,
-} from 'Utils/gen';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { COLORS } from '@headout/fresh-aer';
+import { getFontDetailsByLabel } from '@headout/aer';
+import styled from 'styled-components';
+import type { Duration } from 'dayjs/plugin/duration';
+
 import {
 	BANNER_PLATFORM,
 	BANNER_POSITION,
@@ -14,16 +12,23 @@ import {
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import DangerousHTML from 'Components/common/dangerousHTML';
+import Conditional from 'Components/common/conditional';
+
 import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
+import dayjs from 'Utils/dayjsUtil';
+import {
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	makeTwoDigit,
+} from 'Utils/gen';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { isServer } from 'Utils/envUtils';
-import styled from 'styled-components';
-import { COLORS } from '@headout/fresh-aer';
-import { getFontDetailsByLabel } from '@headout/aer';
+
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
 
 const TimerSection = styled.div`
 	position: fixed;
@@ -240,7 +245,7 @@ const TimerBanner = ({
 	stayOpenOnCTAClick,
 	onPrimaryCTAClicked,
 }: Props) => {
-	const [timeRemaining, setTimeRemaining] = useState<moment.Duration>();
+	const [timeRemaining, setTimeRemaining] = useState<Duration>();
 	const [isNegativeTime, setIsNegativeTime] = useState(true);
 	const [showBanner, setShowBanner] = useState(false);
 
@@ -494,8 +499,8 @@ const TimerBanner = ({
 	};
 
 	const checkTimeRemaining = duration => {
-		const durationLeft = duration - moment(new Date()).valueOf();
-		const timeRemaining = moment.duration(durationLeft);
+		const durationLeft = duration - dayjs(new Date()).valueOf();
+		const timeRemaining = dayjs.duration(durationLeft);
 		if (durationLeft < 0) {
 			clearTimer();
 			setIsNegativeTime(true);

@@ -3,7 +3,7 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -152,10 +152,14 @@ const BottomBarElements = ({
 		const timeZone = isDigitalExperienceCity
 			? getLocalTimezoneSuffix()
 			: '';
-		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
+		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
 		return hasSingleTour
-			? localDateTime.format(`LT [${timeZone}]`)
-			: localDateTime.format(`MMM D, LT [${timeZone}]`);
+			? localDateTime.format(
+					`LT`.concat(timeZone ? ` [${timeZone}]` : ''),
+			  )
+			: localDateTime.format(
+					`MMM D, LT`.concat(timeZone ? ` [${timeZone}]` : ''),
+			  );
 	};
 
 	const getTourFromTourId = tourId => pricing?.tourMap?.[String(tourId)]?.[0];
@@ -172,7 +176,7 @@ const BottomBarElements = ({
 		}
 		if (isSingleTourProduct(pricing?.inventoryStructure)) {
 			return selectedDate && !instantCheckout
-				? moment(selectedDate).format('ddd, MMM D, YYYY')
+				? dayjs(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
 		}
 		return getTourFromTourId(selectedTourId)?.variantName;

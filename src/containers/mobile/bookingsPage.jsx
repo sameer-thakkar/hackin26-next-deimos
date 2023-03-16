@@ -1,5 +1,9 @@
 import React from 'react';
-import { MyBookingsScreen } from '@headout/aqua';
+import dynamic from 'next/dynamic';
+
+const MyBookingsScreen = dynamic(() =>
+	import('@headout/aqua').then(module => module.MyBookingsScreen),
+);
 
 class BookingsPage extends React.Component {
 	render() {

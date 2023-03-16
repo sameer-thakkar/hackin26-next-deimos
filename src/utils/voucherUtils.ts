@@ -5,8 +5,7 @@ import {
 	TicketType,
 	TLanguage,
 } from 'Components/common/vouchers/voucher/interface';
-import { duration, utc } from 'moment';
-import dayjs from 'dayjs';
+import dayjs from './dayjsUtil';
 
 const getGrammarCorrectedPaxString = (paxDetail: MVoucher.IPaxDetail) => {
 	if (paxDetail.paxCount > 1) {
@@ -58,8 +57,8 @@ export const getSeatmapDetailString = (
 };
 
 export const timeConversion = (milliseconds: number) => {
-	const hours = Math.floor(duration(milliseconds).asHours());
-	const min = parseInt(utc(milliseconds).format('mm'));
+	const hours = Math.floor(dayjs.duration(milliseconds).asHours());
+	const min = parseInt(dayjs.utc(milliseconds).format('mm'));
 	return `${hours ? `${hours} ${hours === 1 ? 'hour' : 'hours'}` : ''} ${
 		min ? `${min} min` : ''
 	}`;

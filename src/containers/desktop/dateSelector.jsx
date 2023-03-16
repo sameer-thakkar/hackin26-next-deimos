@@ -15,7 +15,7 @@ import { setBookingDate } from 'Actions/booking';
 import Calendar from 'Containers/common/calendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
+import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
@@ -99,7 +99,7 @@ class DateSelectorElement extends React.PureComponent {
 			? strings.BBC_CTA_PICK_DATE
 			: strings.BBC_CTA_SELECT_DATE;
 		const text = selectedDate
-			? formatUsingMoment(selectedDate, 'ddd, MMM D YYYY')
+			? formatUsingDayJS(selectedDate, 'ddd, MMM D YYYY')
 			: selectDateText;
 		return (
 			<div

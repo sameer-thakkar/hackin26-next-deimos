@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import {
 	getCommonTourUserFields,
 	getPeopleDisplayDescription,
@@ -465,9 +465,9 @@ const VoucherConfirmation = ({
 		let editSectionText = '';
 		if (selectionState) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
-			const momentDate = moment(selectedTourDate);
-			const day = getDayName(momentDate);
-			const formattedDate = momentDate.format('D MMMM, YYYY');
+			const dayJSDate = dayjs(selectedTourDate);
+			const day = getDayName(dayJSDate);
+			const formattedDate = dayJSDate.format('D MMMM, YYYY');
 			if (selectedTourTime === FLEXIBLE_START_TIME) {
 				editSectionText = `${day}, ${formattedDate}`;
 			} else {

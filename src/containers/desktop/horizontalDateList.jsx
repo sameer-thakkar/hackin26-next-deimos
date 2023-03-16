@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import withCookies from 'HOC/withCookies';
 import classNames from 'classnames';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -81,13 +81,13 @@ const MoreDatesBlock = styled.div`
 `;
 
 class HorizontalDateList extends React.PureComponent {
-	static getDateStrFromMomentDate(date) {
+	static getDateStrFromDayJSDate(date) {
 		return date.format('YYYY-MM-DD');
 	}
 
 	static shouldShowMonth(prevDate, currDate) {
 		if (!prevDate) return true; // First element always show month
-		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		if (dayjs(prevDate).month() !== dayjs(currDate).month()) return true; // Month changed, assuming sorted.
 		return false;
 	}
 
@@ -133,7 +133,7 @@ class HorizontalDateList extends React.PureComponent {
 			// open full calendar if auto-selecting future date
 			if (
 				!PlatformUtils.isDesktop() &&
-				!moment(firstDateToDisplay).isSame(moment(), 'day')
+				!dayjs(firstDateToDisplay).isSame(dayjs(), 'day')
 			) {
 				onClickMoreDates();
 			}
@@ -175,7 +175,7 @@ class HorizontalDateList extends React.PureComponent {
 			// open full calendar if auto-selecting future date
 			if (
 				!PlatformUtils.isDesktop() &&
-				!moment(firstDateToDisplay).isSame(moment(), 'day')
+				!dayjs(firstDateToDisplay).isSame(dayjs(), 'day')
 			) {
 				onClickMoreDates();
 			}
@@ -290,7 +290,7 @@ class HorizontalDateList extends React.PureComponent {
 					<DateBlock
 						id={dateStr}
 						key={dateStr}
-						dateObj={moment(dateStr)}
+						dateObj={dayjs(dateStr)}
 						isAvailable={Boolean(inventory)}
 						isSoldOut={isSoldOut}
 						priceAsString={priceAsString}
@@ -300,7 +300,7 @@ class HorizontalDateList extends React.PureComponent {
 					<DateButton
 						id={dateStr}
 						key={dateStr}
-						date={moment(dateStr)}
+						date={dayjs(dateStr)}
 						isAvailable={Boolean(inventory)}
 						isSoldOut={isSoldOut}
 						showMonth={showMonth}
@@ -385,14 +385,14 @@ class HorizontalDateList extends React.PureComponent {
 		const { isComparisonTable, inventoryData } = this.props;
 		let startHorizontalListWithDate;
 		if (toStartDate) {
-			startHorizontalListWithDate = moment(toStartDate);
+			startHorizontalListWithDate = dayjs(toStartDate);
 		} else {
 			const { sortedInventoryDates } = inventoryData;
 			const firstAvailDate = sortedInventoryDates[0];
 			// If no date available, let firstAvail Date be today.
 			startHorizontalListWithDate = firstAvailDate
-				? moment(firstAvailDate)
-				: moment();
+				? dayjs(firstAvailDate)
+				: dayjs();
 		}
 		const datesToDisplay = [];
 		[
@@ -446,9 +446,9 @@ class HorizontalDateList extends React.PureComponent {
 		const {
 			inventoryData: { sortedInventoryDates },
 		} = this.props;
-		const toStartDate = moment(selectedDate).subtract(2, 'days');
-		if (toStartDate.isAfter(moment(sortedInventoryDates[0]))) {
-			return HorizontalDateList.getDateStrFromMomentDate(toStartDate);
+		const toStartDate = dayjs(selectedDate).subtract(2, 'days');
+		if (toStartDate.isAfter(dayjs(sortedInventoryDates[0]))) {
+			return HorizontalDateList.getDateStrFromDayJSDate(toStartDate);
 		}
 		return sortedInventoryDates[0];
 	}

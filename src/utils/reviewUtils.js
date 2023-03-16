@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
@@ -72,7 +72,7 @@ export const getSiteMapMetaData = (product, reviews) => {
 			'@type': 'Person',
 			name: review?.nonCustomerName,
 		},
-		datePublished: moment
+		datePublished: dayjs
 			.unix(review?.reviewTime / 1000)
 			.format('YYYY-MM-DD'),
 		reviewBody: review?.content,

@@ -1,15 +1,15 @@
-import { CALENDAR } from 'Constants/constants';
+import dayjs from 'Utils/dayjsUtil';
 
-const moment = require('moment-timezone');
+import { CALENDAR } from 'Constants/constants';
 
 async function getGoogleCalendarUrl(event) {
 	let calendarUrl;
 	calendarUrl = 'https://calendar.google.com/calendar/render';
 	calendarUrl += '?action=TEMPLATE';
-	calendarUrl += `&dates=${moment(`${event.startDate}T${event.startTime}Z`)
+	calendarUrl += `&dates=${dayjs(`${event.startDate}T${event.startTime}Z`)
 		.tz(event.timeZone)
 		.format('YYYYMMDDTHHmmss')}`;
-	calendarUrl += `/${moment(`${event.startDate}T${event.startTime}Z`)
+	calendarUrl += `/${dayjs(`${event.startDate}T${event.startTime}Z`)
 		.tz(event.timeZone)
 		.add(event.duration)
 		.format('YYYYMMDDTHHmmss')}`;
@@ -22,12 +22,12 @@ async function getGoogleCalendarUrl(event) {
 async function getOutlookCalendarUrl(event) {
 	let calendarUrl = 'https://calendar.live.com/calendar/calendar.aspx?';
 	calendarUrl += '&rru=addevent';
-	calendarUrl += `&dtstart=${moment(`${event.startDate}T${event.startTime}Z`)
+	calendarUrl += `&dtstart=${dayjs(`${event.startDate}T${event.startTime}Z`)
 		.tz(event.timeZone)
 		.clone()
 		.tz('UTC')
 		.format()}`;
-	calendarUrl += `&dtend=${moment(`${event.startDate}T${event.startTime}Z`)
+	calendarUrl += `&dtend=${dayjs(`${event.startDate}T${event.startTime}Z`)
 		.tz(event.timeZone)
 		.add(event.duration)
 		.clone()
@@ -43,13 +43,13 @@ async function getDefaultCalendarUrl(event, isCrappyIE) {
 		'VERSION:2.0',
 		'BEGIN:VEVENT',
 		`URL:${document.URL}`,
-		`DTSTART:${moment(`${event.startDate}T${event.startTime}Z`)
+		`DTSTART:${dayjs(`${event.startDate}T${event.startTime}Z`)
 			.tz(event.timeZone)
 			.clone()
 			.tz('UTC')
 			.format('YYYYMMDDTHHmmssZ')
 			.replace('+00:00', 'Z')}`,
-		`DTEND:${moment(`${event.startDate}T${event.startTime}Z`)
+		`DTEND:${dayjs(`${event.startDate}T${event.startTime}Z`)
 			.tz(event.timeZone)
 			.add(event.duration)
 			.clone()

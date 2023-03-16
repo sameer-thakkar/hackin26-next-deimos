@@ -2,7 +2,7 @@ import React from 'react';
 import Logo from 'Containers/common/logo';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
 
 /* Utils */
@@ -10,7 +10,7 @@ import { getParticipantsInfo } from 'Utils/paymentProof';
 import { getBooking, getItineraryProductId } from 'Utils/stateUtils';
 
 /* Constants */
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 const Wrapper = styled.div`
 	width: 842px;
@@ -253,10 +253,10 @@ function PaymentProofPage({ booking, itineraryId }) {
 		name: booking?.bookingResponse?.bookings[0]?.bookingUserFields[0][0]
 			?.value,
 		id: isCombo ? itineraryId : booking?.bookingId,
-		date: moment(booking?.bookingResponse?.inventoryLocalDate).format(
+		date: dayjs(booking.bookingResponse.inventoryLocalDate).format(
 			'MMM Do, YYYY',
 		),
-		creationDate: moment(
+		creationDate: dayjs(
 			booking?.bookingResponse?.bookings[0]?.creationDateTime,
 		).format('MMM Do, YYYY'),
 		currency: booking?.bookingResponse?.pricePayableClientCurrencySymbol,
@@ -327,7 +327,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 									<BookingHeading>{`Booking ID ${id}`}</BookingHeading>
 									<BookingInfo>{`Experience: ${tourGroupName}`}</BookingInfo>
 									<BookingInfo>{`Option: ${tourName}`}</BookingInfo>
-									<BookingInfo>{`Experience Date: ${moment(
+									<BookingInfo>{`Experinece Date: ${dayjs(
 										inventoryLocalDate,
 									).format('MMM Do, YYYY')}`}</BookingInfo>
 									<BookingInfoNoMargin>{`Participants: ${getParticipantsInfo(

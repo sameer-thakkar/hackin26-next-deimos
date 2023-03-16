@@ -1,5 +1,5 @@
 import React from 'react';
-import moment from 'moment';
+import dayjs from 'Utils/dayjsUtil';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -683,7 +683,7 @@ const SelectScreen = ({
 								<LSpan className='block'>
 									{strings.VP_DATE_CHANGED}{' '}
 									<b>
-										{moment(selectedDate).format('MMMM Do')}
+										{dayjs(selectedDate).format('MMMM Do')}
 									</b>
 								</LSpan>
 								<CloseMin
