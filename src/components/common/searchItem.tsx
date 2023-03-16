@@ -12,8 +12,9 @@ import { truncateToWord } from 'Utils/stringUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-import { TicketSvg } from 'Assets/svg/checkout';
-import { CollectionsSvg, LocationSvg } from 'Assets/svg/feedPage';
+import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
+import { CollectionsSvg } from 'Assets/svg/feedPage/CollectionsSvg';
+import { LocationSvg } from 'Assets/svg/feedPage/LocationSvg';
 
 const SearchResultLinks = styled.a`
 	display: flex;

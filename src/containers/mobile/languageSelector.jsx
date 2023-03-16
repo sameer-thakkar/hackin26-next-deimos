@@ -29,8 +29,8 @@ import { strings } from 'Constants/strings';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { CloseIcon } from 'Assets/svg/checkout';
-import { LANGUAGE_FLAGS } from 'Assets/svg/header';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
 
 const LanguageSelectorStyled = styled.div`
 	height: 100%;

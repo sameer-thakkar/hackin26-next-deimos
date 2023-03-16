@@ -14,11 +14,11 @@ import {
 import DangerousHTML from '../common/dangerousHTML';
 import { isServer } from 'Utils/envUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { CancelIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { COLORS } from '@headout/fresh-aer';
 import Conditional from 'Components/common/conditional';
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
 
 const BannerWrapper = styled.div<{ lightBanner?: boolean; position?: string }>`
 	background: ${({ lightBanner }) =>

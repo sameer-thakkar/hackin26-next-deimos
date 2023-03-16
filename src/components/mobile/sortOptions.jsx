@@ -3,11 +3,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { Chevron } from 'Assets/commonSvgs';
-import { CloseSvg } from 'Assets/svg/alert';
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
+import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
 const SortContainer = styled.div`
 	margin-top: 3.2rem;

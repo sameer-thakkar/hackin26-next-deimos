@@ -3,7 +3,8 @@ import Link from 'next/link';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
-import { ChevronRightSvg, OnlineGiftBoxSvg } from 'Assets/svg/feedPage';
+import { OnlineGiftBoxSvg } from 'Assets/svg/feedPage';
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 const StayHomeGiftBanner = ({ lang }) => {
 	return (

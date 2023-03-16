@@ -20,8 +20,9 @@ import { strings } from 'Constants/strings';
 import { SEARCH_DEBOUNCE_DELAY, SEARCH_LOCATION } from 'Constants/constants';
 
 /* Assets */
-import { CloseSVGIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { ChevronBack } from 'Assets/commonSvgs';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
 /* Utilities */
 import {

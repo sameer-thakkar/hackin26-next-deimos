@@ -6,7 +6,7 @@ import Video from '../video';
 import SwiperIndicator from '../swiperIndicator';
 import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { ChevronRightSvg } from 'Assets/svg/feedPage';
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 import { StyledArrowButton, StyledContainer } from './style';
 
 const stopPropagation = fn => {

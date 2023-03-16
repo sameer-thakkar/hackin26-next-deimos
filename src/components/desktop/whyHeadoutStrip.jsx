@@ -11,12 +11,10 @@ import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import {
-	CustomerSupportLogoSvg,
-	FeatureMediaSvg,
-	HappyCustomersSvg,
-	TrustpilotLogoSvg,
-} from 'Assets/svg/trust';
+import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg';
+import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
+import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
+import { TrustpilotLogoSvg } from 'Assets/svg/trust/TrustpilotLogoSvg';
 
 const StripContainerStyled = styled.div`
 	display: flex;

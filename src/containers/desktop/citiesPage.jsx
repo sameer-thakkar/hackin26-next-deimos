@@ -30,11 +30,12 @@ import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 import { strings } from 'Constants/strings';
 import { PAGE_TYPE } from 'Constants/constants';
 /* Assets */
-import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { DigitalExperienceIcon } from 'Assets/svg/feedPage';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
 /* Styled Components */
 const MainContainer = styled.div`

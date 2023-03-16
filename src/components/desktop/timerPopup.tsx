@@ -20,10 +20,10 @@ import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 import { isServer } from 'Utils/envUtils';
 import { trackEvent } from 'Utils/analytics';
 import InputFieldValidated from '../common/inputFieldValidated';
-import { CancelIconSvg } from 'Assets/svg/feedPage';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import { COLORS } from '@headout/fresh-aer';
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
 
 const BannerWrapper = styled.div`
 	display: flex;

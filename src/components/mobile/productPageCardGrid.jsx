@@ -6,7 +6,7 @@ import ProductCardComp from 'Components/common/productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { ChevronRightSvg } from 'Assets/svg/feedPage';
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 const ListWrapper = styled.div`
 	overflow: visible;

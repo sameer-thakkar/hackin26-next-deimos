@@ -1,10 +1,10 @@
-import { ChevronRightSvg } from 'Assets/svg/feedPage';
-import { LeftArrowSvg } from 'Assets/svg/rcInvite';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React from 'react';
 import colors from 'Static/typography/colors';
 import styled from 'styled-components';
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+import { LeftArrowSvg } from 'Assets/svg/rcInvite/LeftArrowSvg';
 
 const StyledArrowButton = styled.div`
 	position: absolute;

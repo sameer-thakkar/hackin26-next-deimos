@@ -47,10 +47,10 @@ import {
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 import { getMobileHeaderHeight } from 'Utils/gen';
-import { AlertIconSvg } from 'Assets/svg/alert';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 const MicroauthPageContainer = styled.div`
 	.microauth-page-body {

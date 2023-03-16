@@ -15,11 +15,11 @@ import {
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
-import { NotfoundSvg } from 'Assets/svg/alert';
 import { FILTER_KEYS } from 'Constants/constants';
 import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
 const Wrapper = styled.div`
 	text-align: center;

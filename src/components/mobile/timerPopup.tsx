@@ -17,13 +17,13 @@ import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import { trackEvent } from 'Utils/analytics';
-import { CancelIconSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import { COLORS } from '@headout/fresh-aer';
 import { UrlObject } from 'url';
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
 
 const BannerWrapper = styled.div`
 	display: flex;

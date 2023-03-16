@@ -2,7 +2,7 @@ import React from 'react';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import { strings } from 'Constants/strings';
-import { NotfoundSvg } from 'Assets/svg/alert';
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
 const NotFoundElements = () => {
 	return (

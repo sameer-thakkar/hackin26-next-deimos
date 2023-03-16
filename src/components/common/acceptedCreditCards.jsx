@@ -8,7 +8,7 @@ import {
 	MastercardSvg,
 	VisaSvg,
 } from 'Assets/svg/checkout';
-import { IDealSvg } from 'Assets/svg/payment';
+import { IDealSvg } from 'Assets/svg/payment/IDealSvg';
 
 const AcceptedCreditCards = () => (
 	<div className='accepted-payment-methods'>

@@ -5,7 +5,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import Conditional from 'Components/common/conditional';
-import { CloseIcon } from 'Assets/svg/checkout';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 const DrawerWrapper = styled.div`
 	position: fixed;

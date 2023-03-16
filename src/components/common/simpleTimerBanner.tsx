@@ -3,10 +3,10 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import { Duration } from 'moment';
-import { CloseIcon } from 'Assets/svg/checkout';
 import colors from 'Static/typography/colors';
 import { makeTwoDigit } from 'Utils/gen';
 import { strings } from 'Constants/strings';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 const TimeVal = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};

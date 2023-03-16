@@ -102,7 +102,6 @@ import {
 	GreenCheck,
 	RatingStarMin,
 	SavedMoneySvg,
-	TicketSvg,
 } from 'Assets/svg/checkout';
 import { TimerSvg } from 'Assets/svg/boosters';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
@@ -129,6 +128,7 @@ import {
 	Separator,
 } from './priceSummary/styles';
 import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
+import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
 
 const TourBreakupSection = styled.div`
 	display: flex;

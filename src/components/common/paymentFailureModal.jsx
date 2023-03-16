@@ -17,7 +17,6 @@ import { setPaymentError } from 'Actions/booking';
 import { strings } from 'Constants/strings';
 
 /* Assets */
-import { AlertIconSvg } from 'Assets/svg/alert';
 import LoaderLottie from 'Assets/lottie/loader.json';
 
 /* Utils */
@@ -28,6 +27,7 @@ import PlatformUtils from 'Utils/platformUtils';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 const PaymentStatusModal = styled.div`
 	.core-modal-container .core-modal-content {

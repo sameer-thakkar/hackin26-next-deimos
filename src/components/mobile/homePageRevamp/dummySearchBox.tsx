@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { trackEvent } from 'Utils/analytics';

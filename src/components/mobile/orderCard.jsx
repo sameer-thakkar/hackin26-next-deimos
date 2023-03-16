@@ -25,7 +25,7 @@ import { Chevron } from 'Assets/commonSvgs';
 import colors from 'Static/typography/colors';
 import { formatPrice } from 'Utils/gen';
 import Conditional from 'Components/common/conditional';
-import { CloseSvg } from 'Assets/svg/alert';
+import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
 const OrderCardSection = ({
 	itineraryId,

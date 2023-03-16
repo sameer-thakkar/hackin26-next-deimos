@@ -10,7 +10,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
-import { CloseIcon } from 'Assets/svg/checkout';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 const Separator = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};

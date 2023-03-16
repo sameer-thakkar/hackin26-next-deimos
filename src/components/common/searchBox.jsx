@@ -14,7 +14,6 @@ import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
-import { SearchBoxIcon } from 'Assets/svg/feedPage';
 
 /* Constants */
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
@@ -24,6 +23,7 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
 const SearchInputWrapper = styled.div`
 	border-radius: 8px;

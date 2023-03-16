@@ -1,5 +1,6 @@
 import React from 'react';
-import { NotfoundSvg } from 'Assets/svg/alert';
+
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
 const NotFound = () => (
 	<div id='not-found-page'>

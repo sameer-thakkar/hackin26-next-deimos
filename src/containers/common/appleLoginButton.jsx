@@ -17,11 +17,11 @@ import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
-import { AppleLogoSvg } from 'Assets/svg/trust';
 import { error } from 'Utils/logUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import Conditional from 'Components/common/conditional';
 import { trackEvent } from 'Utils/analytics';
+import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
 const AppleButton = styled.div`
 	display: flex;

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { checkIfStudentDiscountPage } from 'Utils/gen';
 import { getApiString } from 'Utils/urlUtils';
-import { LANGUAGE_FLAGS } from 'Assets/svg/header';
+import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { LANGUAGE_SORT_ORDER } from 'Constants/constants';

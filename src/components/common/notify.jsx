@@ -5,9 +5,10 @@ import { isServer } from 'Utils/envUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { CloseIcon, WarningSvg } from 'Assets/svg/checkout';
 import { UNKNOWN } from 'Utils/resolveResponse';
 import colors from 'Static/typography/colors';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+import { WarningSvg } from 'Assets/svg/checkout/WarningSvg';
 
 const defaultTimeout = 8000; // ms
 // const animationDuration = 300; // ms

@@ -5,7 +5,7 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
 
-import { ErrorSvg } from 'Assets/svg/alert';
+import { ErrorSvg } from 'Assets/svg/alert/ErrorSvg';
 
 const ErrorElements = ({ errorInfo }) => (
 	<div id='error-page'>

@@ -61,7 +61,6 @@ import {
 	GreenCheck,
 	RatingStarMin,
 	SavedMoneySvg,
-	TicketSvg,
 } from 'Assets/svg/checkout';
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 import colors from 'Static/typography/colors';
@@ -81,6 +80,7 @@ import {
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
 
 const BookingSummaryWrapper = styled.div``;
 

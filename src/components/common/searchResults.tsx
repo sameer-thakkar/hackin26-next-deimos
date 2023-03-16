@@ -14,6 +14,8 @@ import Conditional from 'Components/common/conditional';
 /* Constants */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
 import SearchItem from './searchItem';
 
 /* Styled Components */

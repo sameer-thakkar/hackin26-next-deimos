@@ -30,7 +30,6 @@ import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 /* Assets */
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -45,6 +44,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
 /* Styled Components */
 const StyledUniversalSearchStrip = styled.div`

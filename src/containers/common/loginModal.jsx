@@ -15,9 +15,9 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { closeLoginModal } from 'Actions/user';
 import { getUser, isLoginModalOpen } from 'Utils/stateUtils';
-import { CloseSvg } from 'Assets/svg/alert';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
 const LoginModalWrapper = styled.div`
 	.core-modal-container {

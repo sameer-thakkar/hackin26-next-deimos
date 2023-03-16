@@ -64,6 +64,8 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
@@ -74,7 +76,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 /* Typography */
 import colors from 'Static/typography/colors';

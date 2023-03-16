@@ -21,11 +21,11 @@ import HeaderLoginBox from './headerLoginBox';
 import Logo from 'Containers/common/logo';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import { HelpIcon } from 'Assets/svg/header';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 const HeaderElementSection = styled.div`
 	display: flex;

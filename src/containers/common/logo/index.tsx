@@ -10,9 +10,8 @@ import Image from 'Components/common/image';
 
 import { ILogoSection, IMapStateToProps } from './interface';
 
-import { PoweredByHeadout } from 'Assets/svg/header';
-
 import { LogoWrapper } from './__style';
+import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
 
 const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	logo,

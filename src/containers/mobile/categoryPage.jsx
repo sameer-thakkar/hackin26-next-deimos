@@ -76,13 +76,13 @@ import { isBlogSupportedLang } from 'Utils/gen';
 
 /* Assets */
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
-import { NotfoundSvg } from 'Assets/svg/alert';
 import { CrossSvg } from 'Assets/svg/crossIcon';
 import { SortIconSvg } from 'Assets/svg/sortIcon';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
 const ProductCardGrid = dynamic(() =>
 	import('Components/common/productCardGrid'),

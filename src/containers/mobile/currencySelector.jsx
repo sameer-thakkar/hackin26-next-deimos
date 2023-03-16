@@ -29,7 +29,7 @@ import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { CloseIcon } from 'Assets/svg/checkout';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 const CurrencySelectorStyled = styled.div`
 	height: 100%;

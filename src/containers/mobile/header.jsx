@@ -43,7 +43,8 @@ import {
 } from 'Utils/gen';
 
 /* Assets */
-import { GlobeIcon } from 'Assets/svg/header';
+import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
+import { Chevron } from 'Assets/commonSvgs';
 
 /* Constants */
 import { EXPERIMENTS } from 'Constants/experiments';
@@ -57,7 +58,6 @@ import {
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { Chevron } from 'Assets/commonSvgs';
 
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.div`

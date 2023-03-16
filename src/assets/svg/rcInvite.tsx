@@ -360,32 +360,6 @@ export const ReasonThreeSvg = props => {
 	);
 };
 
-export const LeftArrowSvg = props => {
-	return (
-		<svg width={12} height={20} viewBox='0 0 12 20' {...props}>
-			<path
-				fill='#BABABA'
-				fillRule='evenodd'
-				stroke='#BABABA'
-				d='M11 18.14l-1.094 1.146L1 9.643 9.906 0 11 1.145 3.187 9.643z'
-			/>
-		</svg>
-	);
-};
-
-export const RightArrowSvg = props => {
-	return (
-		<svg width={12} height={20} viewBox='0 0 12 20' {...props}>
-			<path
-				fill='#BABABA'
-				fillRule='evenodd'
-				stroke='#BABABA'
-				d='M1 18.14l1.094 1.146L11 9.643 2.094 0 1 1.145l7.813 8.498z'
-			/>
-		</svg>
-	);
-};
-
 export const DownloadSvg = props => {
 	return (
 		<svg width={11} height={14} viewBox='0 0 11 14' {...props}>

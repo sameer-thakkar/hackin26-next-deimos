@@ -72,19 +72,17 @@ import {
 import { isServer } from 'Utils/envUtils';
 import { trackEvent } from 'Utils/analytics';
 
-/* Assets */
-import {
-	AppIconSvg,
-	GlobeIcon,
-	HamburgerIcon,
-	HelpIcon,
-} from 'Assets/svg/header';
-
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { checkIfSearchPage } from 'Utils/searchListPage';
 import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
+
+/* Assets */
+import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
+import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
 const UniversalSearchStrip = dynamic(() =>
 	import('Components/desktop/universalSearchStrip'),
