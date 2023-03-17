@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { connect } from 'react-redux';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { getUserGeoLocation } from 'Utils/stateUtils';
@@ -9,7 +9,7 @@ import {
 	getUrgencyBannerSettingFromStore,
 	updateUrgencyBannerSetting,
 } from '@headout/aqua';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+import { checkRouteMatch } from 'Utils/urlUtils';
 import {
 	setUrgencyBannerCouponApplied,
 	setShouldRemoveUrgencyBanner,
@@ -26,25 +26,30 @@ const BiLinkPopup = ({
 	onUrgencyBannerCouponApplied,
 }) => {
 	const { href } = location;
-	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
+	const [showTimerBanner, setShowTimerBanner] = useState(true);
 	const [biLink, setBiLink] = useState(location.query.bi);
 	let bannerInfoFromBiLink = getBannerInfo(location, city);
-	const isConfirmationScreen =
-		location?.asPath.includes('confirmation') ||
-		location?.pathname.includes('confirmation');
 	const { applyUtfDecoding } = bannerInfoFromBiLink;
 	if (applyUtfDecoding) {
 		bannerInfoFromBiLink = decodeUtf8BiLink(location);
 	}
 
-	React.useEffect(() => {
+	const removePopup =
+		checkRouteMatch('confirmation', location) ||
+		checkRouteMatch('help', location) ||
+		checkRouteMatch('voucher', location) ||
+		checkRouteMatch('manage-booking', location) ||
+		checkRouteMatch('profile', location) ||
+		checkRouteMatch('search', location);
+
+	useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
 		if (!enableGeoLocationDiscount) {
 			setShowTimerBanner(true);
 		}
 	}, []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (userGeoLocation) {
 			const { isUserCountrySameAsCurrentCountryCode } = userGeoLocation;
 			const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
@@ -58,19 +63,16 @@ const BiLinkPopup = ({
 		}
 	}, [userGeoLocation]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		(async () => {
 			const biParam = await shouldActivateBiLinkSetup();
-			if (
-				biParam &&
-				!doesCurrentRouteIncludeString('confirmation', location)
-			) {
+			if (biParam && !checkRouteMatch('confirmation', location)) {
 				setBiLink(biParam);
 			}
 		})();
 	}, [location]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		onShouldRemoveUrgencyBanner(false);
 		onUrgencyBannerCouponApplied(false);
 
@@ -81,7 +83,7 @@ const BiLinkPopup = ({
 			const { coupon, shouldActivate, biParam, promotionType } =
 				urgencyBannerSetting ?? {};
 
-			if (shouldActivate && biParam && !isConfirmationScreen) {
+			if (shouldActivate && biParam && !removePopup) {
 				updateUrgencyBannerSetting(false, coupon, promotionType);
 				setBiLink(biParam);
 			}

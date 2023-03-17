@@ -78,8 +78,6 @@ const VoucherWrapper = styled.div`
 `;
 
 const ProductBookingWrapper = styled.div`
-	margin-top: 9.8rem;
-
 	.confirm-page-heading {
 		.heading > h2 {
 			color: ${colors.GREY_DS.G2};

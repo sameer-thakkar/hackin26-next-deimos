@@ -699,3 +699,9 @@ export const isHelpPage = location =>
 
 export const getSearchPageUrl = lang =>
 	`${lang ? `/${lang}/search` : `/search`}`;
+
+export const checkRouteMatch = (routeToCheck, location) => {
+	const { asPath, pathname } = location;
+
+	return asPath?.includes(routeToCheck) || pathname?.includes(routeToCheck);
+};

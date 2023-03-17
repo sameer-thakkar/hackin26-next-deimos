@@ -729,8 +729,6 @@ class AppElements extends App {
 							<BiLinkBanner
 								setShowTimerPopUp={this.setShowTimerPopUp}
 								location={location}
-								currentPage={currentPage}
-								isDesktop={PlatformUtils.isDesktop()}
 							/>
 						</Conditional>
 						<Conditional if={pageLoaded && !hideCommonHeader}>

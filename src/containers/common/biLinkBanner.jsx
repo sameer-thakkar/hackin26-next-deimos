@@ -1,36 +1,33 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { UrgencyBannerSticky } from '@headout/aqua';
+import { checkRouteMatch } from 'Utils/urlUtils';
 
 const BiLinkBanner = ({
 	location,
 	setShowTimerPopUp,
 	isBiLinkCouponApplied,
 	shouldRemoveUrgencyBanner,
-	isDesktop,
 }) => {
-	const shouldShowBannerMobile =
-		!doesCurrentRouteIncludeString('help', location) ||
-		!doesCurrentRouteIncludeString('profile', location) ||
-		!doesCurrentRouteIncludeString('search', location);
+	const removeSticky =
+		checkRouteMatch('confirmation', location) ||
+		checkRouteMatch('help', location) ||
+		checkRouteMatch('voucher', location) ||
+		checkRouteMatch('manage-booking', location) ||
+		checkRouteMatch('profile', location) ||
+		checkRouteMatch('search', location);
 
-	return isDesktop ? (
+	if (removeSticky) {
+		return null;
+	}
+
+	return (
 		<UrgencyBannerSticky
 			biLink={location.query.bi}
 			setShowTimerPopUp={setShowTimerPopUp}
 			shouldRemoveUrgencyBanner={shouldRemoveUrgencyBanner}
 			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
 		/>
-	) : (
-		shouldShowBannerMobile && (
-			<UrgencyBannerSticky
-				biLink={location.query.bi}
-				setShowTimerPopUp={setShowTimerPopUp}
-				shouldRemoveUrgencyBanner={shouldRemoveUrgencyBanner}
-				isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
-			/>
-		)
 	);
 };
 
