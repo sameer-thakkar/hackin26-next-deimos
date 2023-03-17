@@ -1618,7 +1618,7 @@ export const LFC_SLICE_TYPES = {
 	FAQ_ROW: 'faq_row',
 };
 
-export const PAYPAL_FRAUD_PRONE_IDS = ['10209', '10338', '3394'];
+export const PAYPAL_FRAUD_PRONE_IDS = ['10209', '10338', '3394', '11790'];
 
 export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
 
