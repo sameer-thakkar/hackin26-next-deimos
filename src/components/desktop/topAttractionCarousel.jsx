@@ -24,19 +24,24 @@ const TopAttractionCarouselElement = ({
 	isCategoryPage,
 	showPrice,
 	collectionIds,
+	showAllCards,
 }) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
-	const collectionCards = collectionIds
+	let collectionCards = collectionIds
 		.filter(collectionId => currentCollectionId !== collectionId)
 		.map((collectionId, index) => (
 			<CollectionCard
 				key={collectionId}
-				collectionNamePrefix={isCategoryPage ? index + 1 : null}
+				collectionNamePrefix={isCategoryPage && index + 1}
 				id={collectionId}
 				showPrice={showPrice}
 			/>
-		))
-		.splice(0, TOP_ATTRACTIONS_COUNT);
+		));
+
+	if (!showAllCards) {
+		collectionCards = collectionCards.slice(0, TOP_ATTRACTIONS_COUNT);
+	}
+
 	const settings = {
 		className: 'cities-card-list',
 		elementsToSlide: 5,

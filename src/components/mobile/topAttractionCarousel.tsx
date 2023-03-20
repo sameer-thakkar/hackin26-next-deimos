@@ -38,20 +38,23 @@ const TopAttractionCarouselElement = ({
 	isCategoryPage,
 	showPrice = true,
 	collectionIds,
+	showAllCards = false,
 }) => {
-	const collectionCards = collectionIds
-		.map((collectionId, index) =>
-			currentCollectionId !== collectionId ? (
-				<CollectionCard
-					collectionNamePrefix={isCategoryPage ? index + 1 : null}
-					key={collectionId}
-					id={collectionId}
-					showPrice={showPrice}
-				/>
-			) : null,
-		)
+	let collectionCards = collectionIds
+		.filter(collectionId => collectionId !== currentCollectionId)
+		.map((collectionId, index) => (
+			<CollectionCard
+				collectionNamePrefix={isCategoryPage && index + 1}
+				key={collectionId}
+				id={collectionId}
+				showPrice={showPrice}
+			/>
+		));
 
-		.splice(0, TOP_ATTRACTIONS_COUNT);
+	if (!showAllCards) {
+		collectionCards = collectionCards.slice(0, TOP_ATTRACTIONS_COUNT);
+	}
+
 	return (
 		<TopAttractionCarouselWrapper
 			className={'top-attractions-carousel-wrapper'}

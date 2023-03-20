@@ -147,6 +147,7 @@ const TopAttractionSection = ({
 						cityCode={cityCode || GLOBAL_CITY_CODE}
 						isCategoriesPage={isCategoriesPage}
 						currentCollectionId={currentCollectionId}
+						showAllCards={isGlobalHomePage}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

@@ -56,7 +56,7 @@ CategoriesPage.getInitialProps = async ({
 			fetchCollections({
 				cityCode: currentCityCode || GLOBAL_CITY_CODE,
 				lang,
-				limit: 20,
+				limit: 10,
 			}),
 		),
 		store.dispatch(

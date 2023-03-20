@@ -98,6 +98,7 @@ const TopAttractionSection = ({
 						lang={lang}
 						cityCode={cityCode}
 						currentCollectionId={currentCollectionId}
+						showAllCards={isGlobalHomePage}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>

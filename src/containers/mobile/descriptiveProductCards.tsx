@@ -50,7 +50,7 @@ const NextAvailabilityDate = styled.div`
 `;
 
 const ShortSummarySection = styled.div`
-	margin: 2.4em 1.2rem 0 1.2rem;
+	margin: 0 1.2rem 0 1.2rem;
 
 	#short-summary-section .html-content p {
 		margin-top: 0;

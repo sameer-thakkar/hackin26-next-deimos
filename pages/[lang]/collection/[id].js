@@ -274,7 +274,7 @@ CollectionsPage.getInitialProps = async ({
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	await Promise.all([
 		store.dispatch(changeCity({ cityCode })),
-		store.dispatch(fetchCollections({ cityCode, lang, limit: 20 })),
+		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(fetchBlogPosts({ collectionId: id })),
 		store.dispatch(

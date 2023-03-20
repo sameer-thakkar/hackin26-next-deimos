@@ -192,7 +192,7 @@ CityPage.getInitialProps = async ({
 			fetchCollections({
 				cityCode: currentCityCode,
 				lang,
-				limit: 20,
+				limit: 10,
 			}),
 		),
 		store.dispatch(
