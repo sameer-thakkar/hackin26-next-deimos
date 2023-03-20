@@ -184,6 +184,10 @@ const externalRewrites = [
 		source: '/careers/',
 		destination: 'https://headout.framer.website/',
 	},
+	{
+		source: '/spring-theatre-fest-london/',
+		destination: 'https://flexibility-gather-628431.framer.app/',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
