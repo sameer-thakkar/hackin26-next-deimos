@@ -62,7 +62,8 @@ const ProductBannerCarousel = ({
 	className,
 	isOverlay,
 	onSwipe,
-	videoId,
+	videoUrl,
+	trackExperienceVideoViewed,
 }) => {
 	const [curIndex, setIndex] = React.useState(0);
 	const bannerRef = React.useRef(null);
@@ -168,16 +169,17 @@ const ProductBannerCarousel = ({
 	};
 
 	return (
-		<RenderOneOf positionalConditions={[!videoId, videoId]}>
+		<RenderOneOf positionalConditions={[!videoUrl, videoUrl]}>
 			<BannerWrapper className={className} ref={bannerRef}>
 				{getBannerComponents()}
 				{createPagination()}
 			</BannerWrapper>
 			<YoutubeVideo
-				videoId={videoId}
+				videoUrl={videoUrl}
 				loop={1}
 				fullscreenOnPlay={true}
 				isMobile
+				onStart={trackExperienceVideoViewed}
 			>
 				<BannerWrapper className={className} ref={bannerRef}>
 					{getBannerComponents()}

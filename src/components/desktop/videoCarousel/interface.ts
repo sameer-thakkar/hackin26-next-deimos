@@ -5,7 +5,7 @@ interface ICarouselImage {
 }
 
 export interface IVideoCarousel {
-	videoId?: string;
+	videoUrl?: string;
 	images: ICarouselImage[];
 	className?: string;
 	width?: number;

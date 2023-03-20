@@ -31,7 +31,6 @@ import {
 import CustomHeader from 'Components/mobile/customHeader';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import ContentBookButton from 'Components/mobile/contentBookButton';
-import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
 import Summary from 'Components/common/summary';
@@ -75,7 +74,6 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import BoosterPosition from 'Components/common/boosterPosition';
 import { Chevron } from 'Assets/commonSvgs';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
-import PRODUCT_VIDEOS from 'Constants/productVideos';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -652,6 +650,12 @@ class ProductPageElements extends ProductPageBase {
 			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};
+	trackExperienceVideoViewed = () => {
+		trackEvent({
+			eventName: 'Experience Page Video Viewed',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
 
 	isInWebviewMode = () => {
 		const { location } = this.props;
@@ -710,8 +714,9 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
+			experienceVideo = {},
 		} = product;
-		const videoId = PRODUCT_VIDEOS[id];
+		const videoUrl = experienceVideo?.url;
 		const isDigitalExperienceProduct =
 			isDigitalExperienceProductfromProductUtils(product);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
@@ -743,14 +748,16 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</BoosterPosition>
 						</Conditional>
-
 						<ProductBannerCarousel
 							onSwipe={this.trackExperienceImageScrolled}
+							trackExperienceVideoViewed={
+								this.trackExperienceVideoViewed
+							}
 							banners={this.getBanners()}
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
 							pageType={PAGE_TYPE.EXPERIENCE}
-							videoId={videoId}
+							videoUrl={videoUrl}
 						/>
 					</BannerContainer>
 				</Conditional>

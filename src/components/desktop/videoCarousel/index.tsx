@@ -44,7 +44,7 @@ const ImageCarousel = ({ onIndexChange, imageComps }: IImageCarouselProps) => {
 
 const VideoCarousel: React.FC<IVideoCarousel> = props => {
 	const {
-		videoId,
+		videoUrl,
 		images,
 		className,
 		width,
@@ -79,13 +79,13 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 
 	return (
 		<VideoCarouselWrapper className={className}>
-			<RenderOneOf positionalConditions={[!videoId, videoId]} noDefault>
+			<RenderOneOf positionalConditions={[!videoUrl, videoUrl]} noDefault>
 				<ImageCarousel
 					onIndexChange={onIndexChange}
 					imageComps={imageComps}
 				/>
 				<YoutubeVideo
-					videoId={videoId}
+					videoUrl={videoUrl}
 					loop
 					onStart={trackExperienceVideoViewed}
 				>

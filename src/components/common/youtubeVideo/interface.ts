@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 
 export interface IYoutubeVideoProps {
-	videoId: string;
+	videoUrl: string;
 	isMobile?: boolean;
 	children?: ReactNode;
 	loop?: boolean;

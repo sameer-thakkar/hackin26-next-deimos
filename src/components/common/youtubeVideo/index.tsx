@@ -12,7 +12,7 @@ import {
 } from './style';
 
 const YoutubeVideo = ({
-	videoId,
+	videoUrl,
 	loop,
 	children,
 	fullscreenOnPlay,
@@ -46,7 +46,7 @@ const YoutubeVideo = ({
 			type: 'video',
 			sources: [
 				{
-					src: `https://www.youtube.com/watch?v=${videoId}`,
+					src: videoUrl,
 					provider: 'youtube',
 				},
 			],

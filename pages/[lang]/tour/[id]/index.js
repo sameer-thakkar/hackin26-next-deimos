@@ -62,7 +62,6 @@ import {
 	TOUR_TYPE,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import PRODUCT_VIDEOS from 'Constants/productVideos';
 
 /* Components/Containers */
 import embedStructuredData from 'Components/common/embedStructuredData';
@@ -88,13 +87,12 @@ class ProductPageElements extends ProductPageBase {
 		const { product, lang, error } = this.props;
 		if (error) return;
 		super.componentDidMount();
-		const { id, name, urlSlugs, city, imageUploads } = product;
-		if (PlatformUtils.isDesktop()) {
-			sendVariableToDataLayer({
-				name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
-				value: id && !!PRODUCT_VIDEOS[id],
-			});
-		}
+		const { id, name, urlSlugs, city, imageUploads, experienceVideo } =
+			product;
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
+			value: !!experienceVideo?.url,
+		});
 		let flowType;
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (isOpenDated) {

@@ -71,7 +71,6 @@ import { smoothScroll } from 'Utils/scrollUtils';
 
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
-import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
@@ -218,7 +217,11 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getColumnWidthCarousel = () => {
-		const { id, imageUploads = [] } = this.props.product;
+		const {
+			id,
+			imageUploads = [],
+			experienceVideo = {},
+		} = this.props.product;
 		const trackExperienceVideoViewed = () => {
 			trackEvent({
 				eventName: 'Experience Page Video Viewed',
@@ -240,7 +243,7 @@ class ProductPageElements extends ProductPageBase {
 					width={800}
 					height={500}
 					images={imageUploads}
-					videoId={PRODUCT_VIDEOS[id]}
+					videoUrl={experienceVideo?.url}
 					trackExperienceVideoViewed={trackExperienceVideoViewed}
 					trackExperienceImageScrolled={trackExperienceImageScrolled}
 				/>
