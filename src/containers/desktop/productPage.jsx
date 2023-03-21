@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
 import { getFontDetailsByLabel } from '@headout/aer';
+import cookies from 'nookies';
 
 /* Components/Containers */
 import ProductPageBase, {
@@ -68,6 +69,7 @@ import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
@@ -75,9 +77,12 @@ import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
 	QUERY_PARAM,
+	HSID_DEFAULT_VALUE,
+	COOKIE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -173,11 +178,16 @@ const ProductImageWrapper = styled.div`
 `;
 
 class ProductPageElements extends ProductPageBase {
-	state = { isCalendarOpen: false };
+	state = {
+		isCalendarOpen: false,
+		isNameExperimentTracked: false,
+		nameExperimentVariant: null,
+	};
 
 	componentDidMount() {
 		super.componentDidMount();
 		const { location, product } = this.props;
+
 		if (product) {
 			this.preCalculate();
 		}
@@ -194,6 +204,21 @@ class ProductPageElements extends ProductPageBase {
 		super.componentDidUpdate(prevProps, prevState);
 		const { product, inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
+		const { isNameExperimentTracked } = this.state;
+
+		const cookie = cookies.get();
+		const hsid = cookie[COOKIE.SANDBOX_ID];
+		if (hsid && hsid !== HSID_DEFAULT_VALUE && !isNameExperimentTracked) {
+			const variant = getABTestingVariant(
+				EXPERIMENT_NAMES.EXPERIENCE_NAME_POSITION,
+				cookie,
+			);
+			this.setState({
+				nameExperimentVariant: variant,
+				isNameExperimentTracked: true,
+			});
+		}
+
 		if (
 			inventoryData &&
 			inventoryData?.flowType !== prevInventoryData?.flowType
@@ -453,6 +478,7 @@ class ProductPageElements extends ProductPageBase {
 			nearByCityCodes,
 			categoriesAndSubCategoriesInfo,
 		} = this.props;
+		const { nameExperimentVariant } = this.state;
 
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -521,21 +547,28 @@ class ProductPageElements extends ProductPageBase {
 					/>
 					<ProductWrapperTop>
 						<ProductWrapper>
-							<ProductTitleRatingsWrapper>
-								<ProductNameWrapper>
-									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
-								</ProductNameWrapper>
-								<Conditional if={ratingsCount > 0}>
-									<ProductRating
-										reviewsCount={reviewsCount}
-										numRatings={ratingsCount}
-										avgRating={averageRating}
-										trackRatingsWidgetClicks={
-											this.trackRatingsWidgetClicks
-										}
-									/>
-								</Conditional>
-							</ProductTitleRatingsWrapper>
+							<Conditional
+								if={
+									nameExperimentVariant ===
+									VARIANTS.NAME_AT_TOP
+								}
+							>
+								<ProductTitleRatingsWrapper>
+									<ProductNameWrapper>
+										<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
+									</ProductNameWrapper>
+									<Conditional if={ratingsCount > 0}>
+										<ProductRating
+											reviewsCount={reviewsCount}
+											numRatings={ratingsCount}
+											avgRating={averageRating}
+											trackRatingsWidgetClicks={
+												this.trackRatingsWidgetClicks
+											}
+										/>
+									</Conditional>
+								</ProductTitleRatingsWrapper>
+							</Conditional>
 							<Conditional if={imageUploads.length}>
 								<ProductImageWrapper>
 									<Conditional
@@ -553,6 +586,29 @@ class ProductPageElements extends ProductPageBase {
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
 							</Conditional>
+							<Conditional
+								if={
+									nameExperimentVariant ===
+									VARIANTS.NAME_AT_BOTTOM
+								}
+							>
+								<ProductTitleRatingsWrapper>
+									<ProductNameWrapper>
+										<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
+									</ProductNameWrapper>
+									<Conditional if={ratingsCount > 0}>
+										<ProductRating
+											reviewsCount={reviewsCount}
+											numRatings={ratingsCount}
+											avgRating={averageRating}
+											trackRatingsWidgetClicks={
+												this.trackRatingsWidgetClicks
+											}
+										/>
+									</Conditional>
+								</ProductTitleRatingsWrapper>
+							</Conditional>
+
 							<ProductOverview
 								product={product}
 								disableTranslate={disableTranslate}
