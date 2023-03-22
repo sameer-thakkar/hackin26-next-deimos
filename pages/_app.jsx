@@ -163,9 +163,9 @@ const LiveChat = dynamic(() => import('Components/common/liveChat'), {
 });
 const Error = dynamic(() => import('pages/_error'));
 
-const Clarity = ({ cookies }) => {
+const Clarity = () => {
 	React.useEffect(() => {
-		let clarityProjectId = cookies[COOKIE.CLARITY_PROJECT_ID];
+		let clarityProjectId = Cookies.get(COOKIE.CLARITY_PROJECT_ID);
 		if (!clarityProjectId?.length) {
 			clarityProjectId = initClarityProjectId();
 		}
@@ -173,7 +173,7 @@ const Clarity = ({ cookies }) => {
 		if (isProductionEnvironment()) {
 			initializeClarity(clarityProjectId);
 		}
-	}, [cookies]);
+	}, []);
 
 	return null;
 };
@@ -817,7 +817,7 @@ class AppElements extends App {
 						<HeadoutSessionIdSetterComponent />
 					</Conditional>
 					<div id='modal-root' />
-					<Clarity cookies={cookies} />
+					<Clarity />
 				</Provider>
 			</StyleSheetManager>
 		);
