@@ -7,6 +7,7 @@ import styled from 'styled-components';
 /* Components/Containers */
 import ConfirmationPageDesktop from 'Containers/desktop/confirmationScreen';
 import ConfirmationPageMobile from 'Containers/mobile/confirmationScreen';
+import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -34,6 +35,7 @@ const ConfirmationPageWrapper = styled.div`
 const AquaConfirmationPage = () => {
 	const router = useRouter();
 	const { piid, showPaymentDetails } = router.query;
+	const isMobile = !PlatformUtils.isDesktop();
 
 	useEffect(() => {
 		router.beforePopState(({ url, as, options }) => {
@@ -49,6 +51,7 @@ const AquaConfirmationPage = () => {
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
 			/>
+			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
 	);
 };
