@@ -4,7 +4,11 @@ import dynamic from 'next/dynamic';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getDiscoverableCityCodes, getProductCard } from 'Utils/stateUtils';
+import {
+	getCollectionCardById,
+	getDiscoverableCityCodes,
+	getProductCard,
+} from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -40,7 +44,11 @@ import {
 /* Redux Store */
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
-import { fetchCollections, fetchCollectionsInfoById } from 'Thunks/collections';
+import {
+	fetchCollectionBasicsByIds,
+	fetchCollections,
+	fetchCollectionsInfoById,
+} from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchNearByCities } from 'Thunks/city';
@@ -60,6 +68,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+import useCSRLongform from 'Hooks/useCSRLongform';
 
 const getCollectionImageData = ({ state, id }) => {
 	const collectionData = state.collectionsStore?.byCardIds?.[id];
@@ -95,9 +104,26 @@ const CollectionsMobilePage = dynamic(
 );
 
 const CollectionsPage = props => {
-	const { collectionInfo, id, query = {}, error, statusCode } = props;
+	const {
+		collectionInfo,
+		id,
+		query = {},
+		error,
+		statusCode,
+		prismicLongFormUID,
+	} = props;
+	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
 	const isDesktop = PlatformUtils.isDesktop();
+
+	const prismicLongFormContent = useCSRLongform(
+		prismicLongFormUID,
+		serverPrismicLongFormContent,
+	);
+	const componentProps = {
+		...pagePropsWithoutLFC,
+		prismicLongFormContent,
+	};
 
 	useEffect(() => {
 		if (id && collectionInfo) {
@@ -167,9 +193,9 @@ const CollectionsPage = props => {
 	if (error) return <Error statusCode={statusCode} />;
 
 	return isDesktop ? (
-		<CollectionsDesktopPage {...props} />
+		<CollectionsDesktopPage {...componentProps} />
 	) : (
-		<CollectionsMobilePage {...props} />
+		<CollectionsMobilePage {...componentProps} />
 	);
 };
 
@@ -186,7 +212,13 @@ CollectionsPage.getInitialProps = async ({
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
-	const { lang, id, isRWFallbackLang: _filteredRWFallbackLang, ...restQueryParams } = query;
+	const isServer = !!req;
+	const {
+		lang,
+		id,
+		isRWFallbackLang: _filteredRWFallbackLang,
+		...restQueryParams
+	} = query;
 	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
 	if (localizedStrings) {
 		strings.setContent({
@@ -234,33 +266,40 @@ CollectionsPage.getInitialProps = async ({
 		id,
 		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
 	});
-	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
-		store.dispatch(
-			fetchCollectionsInfoById({
-				id,
-				params: paginationParams,
-				lang,
-				limit: NEXT_NEW_PRODUCTS_PAGINATION,
-			}),
-		),
-	]);
-	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
-	if (collectionInfo && collectionInfo.apiError) {
+	const earlyCollectionFetchPromise = store.dispatch(
+		fetchCollectionsInfoById({
+			id,
+			params: paginationParams,
+			lang,
+			limit: NEXT_NEW_PRODUCTS_PAGINATION,
+		}),
+	);
+	store.dispatch(changePage(PAGE_TYPE.COLLECTION));
+	await store.dispatch(
+		fetchCollectionBasicsByIds({
+			collectionIds: id,
+			lang,
+		}),
+	);
+
+	const collectionBasicInfo = getCollectionCardById(store.getState(), id);
+	if (collectionBasicInfo && collectionBasicInfo.apiError) {
 		const {
 			apiError: { statusCode },
 		} = collectionInfo;
 		return renderError(res, statusCode);
 	}
+
 	const {
+		noIndex,
 		cityCode,
+		urlSlugs: urlSlugsMutable,
+		supportedLanguages: unFormattedSupportedLanguages,
 		title,
 		metaDescription,
-		urlSlugs: urlSlugsMutable,
-		noIndex,
-		supportedLanguages: unFormattedSupportedLanguages,
 		ratingsInfo,
-	} = collectionInfo;
+	} = collectionBasicInfo;
+
 	const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
 	const cityLatitude = currentCity?.latitude;
 	const cityLongitude = currentCity?.longitude;
@@ -269,16 +308,7 @@ CollectionsPage.getInitialProps = async ({
 	);
 	const overrideNoIndexForOldQueryParams =
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
-	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
-	if (redirectedTourId) {
-		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
-			?.urlSlugs?.[getApiString(lang) || 'EN'];
-		return redirectTo(
-			res,
-			addQueryParamsToUrl(tourUrlSlug, restQueryParams),
-			301,
-		);
-	}
+
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
 		return redirectTo(
@@ -290,7 +320,8 @@ CollectionsPage.getInitialProps = async ({
 	const urlSlugs = urlSlugsMutable;
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
-	await Promise.all([
+	const pagePromisesList = [
+		earlyCollectionFetchPromise,
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
@@ -302,17 +333,42 @@ CollectionsPage.getInitialProps = async ({
 				cityCode,
 			}),
 		),
-	]);
+	];
+	let prismicLongFormUID = `c-${id}`;
+	if (isServer) {
+		pagePromisesList.push(
+			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+		);
+	}
+
+	const promiseResponsesList = await Promise.all(pagePromisesList);
+	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
+	if (collectionInfo && collectionInfo.apiError) {
+		const {
+			apiError: { statusCode },
+		} = collectionInfo;
+		return renderError(res, statusCode);
+	}
+
+	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
+	if (redirectedTourId) {
+		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
+			?.urlSlugs?.[getApiString(lang) || 'EN'];
+		return redirectTo(
+			res,
+			addQueryParamsToUrl(tourUrlSlug, restQueryParams),
+			301,
+		);
+	}
+
+	const serverPrismicLongFormContent =
+		promiseResponsesList.find(result => !!result?.slices) ?? {};
+	const { slices } = serverPrismicLongFormContent;
+
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
 	);
-	const {
-		slices,
-		entityHeadingOverride,
-		entitySubtextOverride,
-		lfcSuffixOverride,
-		wrapInFAQSchema,
-	} = await getPrismicSlicesForEntity({ id: `c-${id}`, lang, req });
+
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -327,13 +383,8 @@ CollectionsPage.getInitialProps = async ({
 		cityCode,
 		paginationParams,
 		collectionInfo,
-		prismicLongFormContent: {
-			slices,
-			entityHeadingOverride,
-			entitySubtextOverride,
-			lfcSuffixOverride,
-			wrapInFAQSchema,
-		},
+		prismicLongFormUID,
+		serverPrismicLongFormContent,
 		helmetFunctions: {
 			title,
 			metaDescription,

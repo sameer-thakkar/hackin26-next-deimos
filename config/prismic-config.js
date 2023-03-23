@@ -15,6 +15,7 @@ export const PrismicClient = (req = null) => {
 		...(req && { req }),
 		...(accessToken && { accessToken }),
 	};
+	frontClient = Prismic.client(apiEndpoint, options);
 	// Connects to the given repository to facilitate data queries
-	return Prismic.client(apiEndpoint, options);
+	return frontClient;
 };

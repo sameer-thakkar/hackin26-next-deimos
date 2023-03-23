@@ -53,6 +53,7 @@ import { fetchBlogPosts } from 'Thunks/blogs';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import Error from 'pages/_error';
+import useCSRLongform from 'Hooks/useCSRLongform';
 
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPage'),
@@ -69,6 +70,17 @@ const CitiesFeedPageMobile = dynamic(
 
 const CityPage = props => {
 	const { cityCode, error, statusCode } = props;
+	const { prismicLongFormUID } = props;
+	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+
+	const prismicLongFormContent = useCSRLongform(
+		prismicLongFormUID,
+		serverPrismicLongFormContent,
+	);
+	const componentProps = {
+		...pagePropsWithoutLFC,
+		prismicLongFormContent,
+	};
 
 	React.useEffect(() => {
 		if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE && cityCode) {
@@ -90,9 +102,9 @@ const CityPage = props => {
 	if (error) return <Error statusCode={statusCode} />;
 
 	return PlatformUtils.isDesktop() ? (
-		<CitiesFeedPageDesktop {...props} />
+		<CitiesFeedPageDesktop {...componentProps} />
 	) : (
-		<CitiesFeedPageMobile {...props} />
+		<CitiesFeedPageMobile {...componentProps} />
 	);
 };
 
@@ -154,7 +166,7 @@ CityPage.getInitialProps = async ({
 	/* PrePush Server Functions */
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
-
+	const isServer = !!req;
 	if (!citiesMap?.[cityCode]) {
 		return renderError(res, 404);
 	}
@@ -179,9 +191,10 @@ CityPage.getInitialProps = async ({
 	}
 
 	const currentCityCode = getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPE.CITY));
-	await store.dispatch(changeCity({ cityCode: currentCityCode }));
-	await Promise.all([
+	store.dispatch(changePage(PAGE_TYPE.CITY));
+	store.dispatch(changeCity({ cityCode: currentCityCode }));
+
+	const pagePromisesList = [
 		store.dispatch(
 			fetchCategoryFeed({
 				cityCode: currentCityCode,
@@ -224,15 +237,23 @@ CityPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
-	]);
+	];
+
+	const prismicLongFormUID = `city-${cityCode}`;
+	if (isServer) {
+		pagePromisesList.push(
+			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+		);
+	}
+
+	const promiseResponsesList = await Promise.all(pagePromisesList);
+
+	const serverPrismicLongFormContent =
+		promiseResponsesList.find(result => !!result?.slices) ?? {};
+	const { slices } = serverPrismicLongFormContent;
+
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const {
-		slices,
-		entityHeadingOverride,
-		entitySubtextOverride,
-		lfcSuffixOverride,
-		wrapInFAQSchema,
-	} = await getPrismicSlicesForEntity({ id: `city-${cityCode}`, lang, req });
+
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -242,13 +263,8 @@ CityPage.getInitialProps = async ({
 	return {
 		params: query,
 		cityCode,
-		prismicLongFormContent: {
-			slices,
-			entityHeadingOverride,
-			entitySubtextOverride,
-			lfcSuffixOverride,
-			wrapInFAQSchema,
-		},
+		serverPrismicLongFormContent,
+		prismicLongFormUID,
 		helmetFunctions: {
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),

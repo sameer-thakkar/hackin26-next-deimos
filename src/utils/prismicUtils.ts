@@ -185,7 +185,20 @@ export const convertRichTextToAccordion = (slice, fallbackHeading) => {
 	Sub Category Page(Global) - `glsc-1001`
 	Collection Page - `c-189`
  */
-export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
+export const getPrismicSlicesForEntity = async ({
+	id,
+	lang,
+	req,
+}): Promise<{
+	slices?: Array<any>;
+	metaDescriptionOverride?: string;
+	metaTitleOverride?: string;
+	entityHeadingOverride?: string;
+	entitySubtextOverride?: string;
+	lfcSuffixOverride?: string;
+	wrapInFAQSchema?: boolean;
+	id?: string;
+}> =>
 	(await PrismicClient(req)
 		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id?.toLowerCase(), {
 			lang: PRISMIC_LOCALE_MAP[lang || 'en'] || PRISMIC_LOCALE_MAP.en,
@@ -220,6 +233,7 @@ export const getPrismicSlicesForEntity = async ({ id, lang, req }) =>
 					entitySubtextOverride,
 					lfcSuffixOverride,
 					wrapInFAQSchema,
+					id,
 				};
 			}
 		})

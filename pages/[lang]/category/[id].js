@@ -53,6 +53,7 @@ import {
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+import useCSRLongform from 'Hooks/useCSRLongform';
 
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
@@ -69,12 +70,24 @@ const CategoryPageMobile = dynamic(
 const Error = dynamic(() => import('pages/_error'));
 
 const CategoryPage = props => {
+	const { prismicLongFormUID } = props;
+	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+
+	const prismicLongFormContent = useCSRLongform(
+		prismicLongFormUID,
+		serverPrismicLongFormContent,
+	);
+	const componentProps = {
+		...pagePropsWithoutLFC,
+		prismicLongFormContent,
+	};
+
 	if (props.error) return <Error statusCode={props.statusCode} />;
 
 	return PlatformUtils.isDesktop() ? (
-		<CategoryPageDesktop {...props} />
+		<CategoryPageDesktop {...componentProps} />
 	) : (
-		<CategoryPageMobile {...props} />
+		<CategoryPageMobile {...componentProps} />
 	);
 };
 
@@ -89,6 +102,7 @@ CategoryPage.getInitialProps = async ({
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
+	const isServer = !!req;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang, id, cityId } = query;
 	if (localizedStrings) {
@@ -112,12 +126,15 @@ CategoryPage.getInitialProps = async ({
 		categoryId: id,
 		...addFilterAndSortingKeys(query),
 	});
+
+	const pagePromisesList = [];
+
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
 		const cityLatitude = currentCity?.latitude;
 		const cityLongitude = currentCity?.longitude;
 
-		await Promise.all([
+		pagePromisesList.push(
 			store.dispatch(changeCity({ cityCode })),
 			store.dispatch(fetchBlogPosts({ categoryId: id, city: cityCode })),
 			store.dispatch(
@@ -127,9 +144,9 @@ CategoryPage.getInitialProps = async ({
 					cityCode,
 				}),
 			),
-		]);
+		);
 	}
-	await Promise.all([
+	pagePromisesList.push(
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY)),
 
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
@@ -153,7 +170,21 @@ CategoryPage.getInitialProps = async ({
 				limit: 10,
 			}),
 		),
-	]);
+	);
+	const prismicLongFormUID =
+		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
+	if (isServer) {
+		pagePromisesList.push(
+			getPrismicSlicesForEntity({ id: prismicLongFormUID, lang, req }),
+		);
+	}
+
+	const promiseResponsesList = await Promise.all(pagePromisesList);
+
+	const serverPrismicLongFormContent =
+		promiseResponsesList.find(result => !!result?.slices) ?? {};
+	const { slices } = serverPrismicLongFormContent;
+
 	const categoryInfo = getCategoriesInfoById(store.getState(), id, cityCode);
 	if (!categoryInfo) {
 		return renderError(res, 404);
@@ -169,15 +200,7 @@ CategoryPage.getInitialProps = async ({
 	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 		getQueryParamsFromPath(asPath),
 	);
-	const longFormContentId =
-		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
-	const {
-		slices,
-		entityHeadingOverride,
-		entitySubtextOverride,
-		lfcSuffixOverride,
-		wrapInFAQSchema,
-	} = await getPrismicSlicesForEntity({ id: longFormContentId, lang, req });
+
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -192,13 +215,8 @@ CategoryPage.getInitialProps = async ({
 		cityCode,
 		isCategoryPage: true,
 		pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
-		prismicLongFormContent: {
-			slices,
-			entityHeadingOverride,
-			entitySubtextOverride,
-			lfcSuffixOverride,
-			wrapInFAQSchema,
-		},
+		prismicLongFormUID,
+		serverPrismicLongFormContent,
 		helmetFunctions: {
 			title: metaTitle,
 			metaDescription,

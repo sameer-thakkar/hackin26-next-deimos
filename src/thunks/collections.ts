@@ -39,6 +39,11 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
 
+type FetchCollectionBasicArgs = {
+	lang?: string;
+	collectionIds: number | Array<number>;
+};
+
 export const fetchCollectionsInfoById =
 	({
 		id,
@@ -212,6 +217,49 @@ export const fetchCollections =
 				}
 			})
 			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchCollectionBasicsByIds =
+	({ lang = 'en', collectionIds }: FetchCollectionBasicArgs) =>
+	(dispatch, getState) => {
+		const langParam = getApiLanguageParameter(lang);
+		const currentCurrencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
+
+		const collectionIdParam =
+			typeof collectionIds === 'object'
+				? collectionIds.join()
+				: collectionIds;
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v1/collection?ids[]=${collectionIdParam}${langParam}${currencyParam}`;
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				const { collections } = json;
+				collections.forEach(collection => {
+					const { id } = collection;
+					dispatch(receiveCollectionCardById(id, collection));
+				});
+			})
+			.catch(err => {
+				dispatch(
+					receiveCollectionById(
+						Number(id),
+						{
+							apiError: {
+								statusCode: err.status,
+							},
+						},
+						url,
+					),
+				);
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				notify.showNetworkError(err);
