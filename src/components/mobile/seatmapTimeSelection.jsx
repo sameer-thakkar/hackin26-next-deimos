@@ -336,6 +336,18 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			prevProps.selectedSeatsValidationDetails
 		) {
 			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+				const { invalidBookableFromSelectedSeats } =
+					selectedSeatsValidationDetails;
+				const errorSeat = Object.keys(
+					invalidBookableFromSelectedSeats ?? {},
+				)[0];
+				const { unvalidityReason } =
+					invalidBookableFromSelectedSeats[errorSeat];
+				const errorMessage =
+					strings.SEATMAP_SEATS_SELECTION[
+						unvalidityReason ?? 'ERROR_MESSAGE'
+					];
+
 				this.setState(
 					{
 						toastMessageShown: true,
@@ -344,14 +356,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					() => {
 						trackEvent({
 							eventName: 'Error Viewed',
-							'Error Message':
-								strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE,
+							'Error Message': errorMessage,
 						});
-						notify.show(
-							strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE,
-							'error',
-							4000,
-						);
+						notify.show(errorMessage, 'error', 4000);
 					},
 				);
 			}
