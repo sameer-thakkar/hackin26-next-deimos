@@ -11,6 +11,7 @@ import {
 	getLocationObjectFromRouter,
 	getLowerCaseLangCodes,
 	getStringifiedQueryFromObject,
+	addQueryParamsToUrl,
 } from 'Utils/urlUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
@@ -185,7 +186,7 @@ CollectionsPage.getInitialProps = async ({
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
-	const { lang, id } = query;
+	const { lang, id, isRWFallbackLang: _filteredRWFallbackLang, ...restQueryParams } = query;
 	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
 	if (localizedStrings) {
 		strings.setContent({
@@ -199,19 +200,28 @@ CollectionsPage.getInitialProps = async ({
 			case 'Category':
 				return redirectTo(
 					res,
-					`/${lang ? `${lang}/` : ''}-ca-${targetId}~${cityId}/`,
+					addQueryParamsToUrl(
+						`/${lang ? `${lang}/` : ''}-ca-${targetId}~${cityId}/`,
+						restQueryParams,
+					),
 					301,
 				);
 			case 'SubCategory':
 				return redirectTo(
 					res,
-					`/${lang ? `${lang}/` : ''}-sc-${targetId}~${cityId}/`,
+					addQueryParamsToUrl(
+						`/${lang ? `${lang}/` : ''}-sc-${targetId}~${cityId}/`,
+						restQueryParams,
+					),
 					301,
 				);
 			case 'Collection':
 				return redirectTo(
 					res,
-					`/${lang ? `${lang}/` : ''}-c-${targetId}/`,
+					addQueryParamsToUrl(
+						`/${lang ? `${lang}/` : ''}-c-${targetId}/`,
+						restQueryParams,
+					),
 					301,
 				);
 			default:
@@ -263,11 +273,19 @@ CollectionsPage.getInitialProps = async ({
 	if (redirectedTourId) {
 		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
 			?.urlSlugs?.[getApiString(lang) || 'EN'];
-		return redirectTo(res, tourUrlSlug, 301);
+		return redirectTo(
+			res,
+			addQueryParamsToUrl(tourUrlSlug, restQueryParams),
+			301,
+		);
 	}
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
-		return redirectTo(res, `${correctUrlSlug}`, 301);
+		return redirectTo(
+			res,
+			addQueryParamsToUrl(correctUrlSlug, restQueryParams),
+			301,
+		);
 	}
 	const urlSlugs = urlSlugsMutable;
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());

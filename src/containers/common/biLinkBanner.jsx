@@ -10,12 +10,12 @@ const BiLinkBanner = ({
 	shouldRemoveUrgencyBanner,
 }) => {
 	const removeSticky =
-		checkRouteMatch('confirmation', location) ||
-		checkRouteMatch('help', location) ||
-		checkRouteMatch('voucher', location) ||
-		checkRouteMatch('manage-booking', location) ||
-		checkRouteMatch('profile', location) ||
-		checkRouteMatch('search', location);
+		checkRouteMatch('/confirmation', location) ||
+		checkRouteMatch('/help', location) ||
+		checkRouteMatch('/voucher', location) ||
+		checkRouteMatch('/manage-booking', location) ||
+		checkRouteMatch('/profile', location) ||
+		checkRouteMatch('/search', location);
 
 	if (removeSticky) {
 		return null;

@@ -73,7 +73,9 @@ const ConfirmationPage = props => {
 	}
 
 	if (
-		nameExperimentVariant === VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE
+		nameExperimentVariant ===
+			VARIANTS.SHOW_NEW_BOOKINGS_CONFIRMATION_PAGE ||
+		cookies.get()[COOKIE.SANDBOX_ID] === 'confirmation_treatment'
 	) {
 		return <AquaConfirmationPage />;
 	}

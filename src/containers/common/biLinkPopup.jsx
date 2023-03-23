@@ -35,12 +35,12 @@ const BiLinkPopup = ({
 	}
 
 	const removePopup =
-		checkRouteMatch('confirmation', location) ||
-		checkRouteMatch('help', location) ||
-		checkRouteMatch('voucher', location) ||
-		checkRouteMatch('manage-booking', location) ||
-		checkRouteMatch('profile', location) ||
-		checkRouteMatch('search', location);
+		checkRouteMatch('/confirmation', location) ||
+		checkRouteMatch('/help', location) ||
+		checkRouteMatch('/voucher', location) ||
+		checkRouteMatch('/manage-booking', location) ||
+		checkRouteMatch('/profile', location) ||
+		checkRouteMatch('/search', location);
 
 	useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
@@ -64,12 +64,7 @@ const BiLinkPopup = ({
 	}, [userGeoLocation]);
 
 	useEffect(() => {
-		(async () => {
-			const biParam = await shouldActivateBiLinkSetup();
-			if (biParam && !checkRouteMatch('confirmation', location)) {
-				setBiLink(biParam);
-			}
-		})();
+		setBiLink(location.query.bi);
 	}, [location]);
 
 	useEffect(() => {
