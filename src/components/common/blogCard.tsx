@@ -57,10 +57,13 @@ const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 	
 	@media (min-width: 768px) {
 		margin-top: 1.2rem;
+		position: relative;
+		top: 0;
 
 		&:hover {
-			transform: translateY(-0.3em);
-			transition: all 0.2s ease-in-out 0s;
+			position: relative;
+			top: -0.3rem;
+			transition: top 0.2s ease-in-out 0s;
 		}
 	}`}
 

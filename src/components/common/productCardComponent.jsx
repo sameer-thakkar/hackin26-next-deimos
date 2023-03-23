@@ -87,7 +87,7 @@ export const ProductCard = styled.div`
 
 	@media (min-width: 768px) {
 		&:hover {
-			top: -0.3em;
+			top: -0.3rem;
 			transition: top 0.2s ease-in-out 0s;
 		}
 	}

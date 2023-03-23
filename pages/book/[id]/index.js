@@ -302,9 +302,7 @@ BookingFlow.getInitialProps = async ctx => {
 		}
 		const isCombo = isComboVariantFromProduct(product, variantId);
 
-		let calendarAPIFetchPromises = [
-			store.dispatch(fetchCalendarInventories({ id })),
-		];
+		let calendarAPIFetchPromises = [];
 		if (isCombo) {
 			const comboVariants = product.variants.filter(
 				variant => variant.tours?.length > 1,
@@ -321,6 +319,9 @@ BookingFlow.getInitialProps = async ctx => {
 					store.dispatch(fetchCalendarInventories({ id, tourId })),
 				);
 		}
+		calendarAPIFetchPromises.push(
+			store.dispatch(fetchCalendarInventories({ id })),
+		);
 		await Promise.all(calendarAPIFetchPromises);
 
 		if (instantCheckout) {

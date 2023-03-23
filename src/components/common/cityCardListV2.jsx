@@ -18,6 +18,12 @@ import {
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
 
+const CitiesCardListWrapper = styled.div`
+	.arrow-button-wrapper {
+		top: 10.8rem;
+	}
+`;
+
 const AllCardsContainer = styled.div`
 	display: flex;
 	flex-wrap: wrap;
@@ -80,7 +86,7 @@ class CityCardListElements extends Component {
 		};
 
 		return (
-			<div
+			<CitiesCardListWrapper
 				className={`horizontal-scroll-wrapper cities-list-v2-scroll-wrapper ${
 					isCardsArrowsRequired ? '' : 'no-arrow-button-city-search'
 				}`}
@@ -91,7 +97,7 @@ class CityCardListElements extends Component {
 					<LateralCarousel {...settings}>{cityCards}</LateralCarousel>
 					<AllCardsContainer>{cityCards}</AllCardsContainer>
 				</RenderOneOf>
-			</div>
+			</CitiesCardListWrapper>
 		);
 	}
 

@@ -25,6 +25,7 @@ export const receivePricingForRange = ({
 	isDigitalExperience,
 	variants,
 	currenciesMap,
+	inventoryStructure,
 }) => ({
 	type: pricingActions.RECEIVE_PRICING_FOR_RANGE,
 	payload: {
@@ -35,6 +36,7 @@ export const receivePricingForRange = ({
 		isDigitalExperience,
 		variants,
 		currenciesMap,
+		inventoryStructure,
 	},
 });
 

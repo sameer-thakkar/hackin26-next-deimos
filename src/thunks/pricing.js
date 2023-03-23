@@ -1,4 +1,5 @@
 import {
+	getCalendarInventories,
 	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getCurrentCurrency,
@@ -55,6 +56,7 @@ export const fetchPricingForRange =
 		);
 		const variants = getProductVariants({ productId, state: getState() });
 		const currenciesMap = getCurrenciesMap(getState());
+		const { inventoryStructure } = getCalendarInventories(state, productId);
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
 
@@ -80,6 +82,7 @@ export const fetchPricingForRange =
 						isDigitalExperience: isDigitalExperienceCity,
 						variants,
 						currenciesMap,
+						inventoryStructure,
 					}),
 				);
 				if (pricingJson.seatingChartUpload) {
