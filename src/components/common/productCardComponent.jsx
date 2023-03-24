@@ -233,7 +233,7 @@ export const Reviews = styled.span`
 `;
 
 export const PriceContainer = styled.div`
-	margin-top: ${({ isPinnedCard }) => (isPinnedCard ? '3.2rem' : '0.8rem')};
+	margin-top: ${({ $isPinnedCard }) => ($isPinnedCard ? '3.2rem' : '0.8rem')};
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;

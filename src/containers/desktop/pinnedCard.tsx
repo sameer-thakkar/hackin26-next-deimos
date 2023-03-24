@@ -344,8 +344,9 @@ const PinnedCardComponent = (props: Props) => {
 			<ProductDescriptorsSection>
 				<Divider />
 				<div className='content'>
-					<PriceContainer isPinnedCard>
+					<PriceContainer $isPinnedCard>
 						<PriceBlock
+							isPinnedCard
 							listingPrice={listingPrice}
 							showSavings={true}
 							cashback={cashback}

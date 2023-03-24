@@ -17,7 +17,7 @@ import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-export const StyledPriceBlock = styled.div`
+export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	display: grid;
 	grid-template-columns: max-content auto;
 	justify-content: left;
@@ -30,13 +30,19 @@ export const StyledPriceBlock = styled.div`
 	.tour-price {
 		grid-column: 1 / 2;
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		${({ $isPinnedCard }) =>
+			$isPinnedCard
+				? getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)
+				: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	}
 
 	.tour-scratch-price {
 		grid-column: 1 / 2;
 		color: ${colors.GREY['88']};
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+		${({ $isPinnedCard }) =>
+			$isPinnedCard
+				? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)
+				: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 		text-transform: lowercase;
 
 		& > span {
@@ -84,6 +90,7 @@ const PriceBlock = ({
 	saveStringOverride = '',
 	noPriceFallback = null,
 	addOfferMetaData = false,
+	isPinnedCard = false,
 }: {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -93,6 +100,7 @@ const PriceBlock = ({
 	saveStringOverride?: string;
 	noPriceFallback?: React.Component | null;
 	addOfferMetaData?: boolean;
+	isPinnedCard: boolean;
 }) => {
 	if (!listingPrice) return noPriceFallback ?? <UnavailableTag />;
 
@@ -129,6 +137,7 @@ const PriceBlock = ({
 				className='tour-price'
 				currencyCode={currencyCode}
 				amount={finalPrice}
+				$isPinnedCard={isPinnedCard}
 			/>
 			<Conditional
 				if={
@@ -145,13 +154,14 @@ const PriceBlock = ({
 			itemScope
 			itemProp='offers'
 			itemType='https://schema.org/Offer'
+			$isPinnedCard={isPinnedCard}
 		>
 			<meta itemProp='price' content={finalPrice} />
 			<meta itemProp='priceCurrency' content={currencyCode} />
 			{getStyledPriceBlockInternalMarkup()}
 		</StyledPriceBlock>
 	) : (
-		<StyledPriceBlock>
+		<StyledPriceBlock $isPinnedCard={isPinnedCard}>
 			{getStyledPriceBlockInternalMarkup()}
 		</StyledPriceBlock>
 	);
