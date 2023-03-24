@@ -1799,4 +1799,5 @@ export const NL = {
 		'Vond je het niet leuk? Geld terug. Niet verwaand, gewoon zelfzeker.',
 	HOME_PAGE_BANNER_HEADING:
 		"'s Werelds beste ervaringen speciaal voor jou samengesteld",
+	SPECIAL_OFFER: 'Speciale aanbieding',
 };

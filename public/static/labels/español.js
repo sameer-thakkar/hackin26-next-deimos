@@ -1852,4 +1852,5 @@ export const ES = {
 		'¿No te ha gustado? Te devolvemos el dinero. No es chulería, solo confianza.',
 	HOME_PAGE_BANNER_HEADING:
 		'Las mejores experiencias del mundo seleccionadas solo para ti',
+	SPECIAL_OFFER: 'Oferta especial',
 };

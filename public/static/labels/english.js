@@ -1906,4 +1906,5 @@ export const EN = {
 		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
 	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
+	SPECIAL_OFFER: 'Special Offer',
 };

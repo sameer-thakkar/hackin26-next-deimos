@@ -976,6 +976,20 @@ export const productCardBoosterOrder = ({
 		: [];
 };
 
+export const productHasSpecialOffer = ({ microBrandsHighlight }) => {
+	const specialOfferExists =
+		microBrandsHighlight?.includes('Special Offer :');
+	const specialOfferDateRegex =
+		/Closing Date Special Offer\s*(\d{4}-\d{2}-\d{2})/;
+	const match = specialOfferDateRegex.exec(microBrandsHighlight);
+
+	if (!match) return specialOfferExists;
+
+	const closingDate = match[1];
+	const offerStillValid = new Date(closingDate).getTime() > Date.now();
+	return offerStillValid && specialOfferExists;
+};
+
 export const getBookPageInstructions = product =>
 	product?.selectPageInstructions;
 

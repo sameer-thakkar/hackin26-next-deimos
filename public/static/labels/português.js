@@ -1813,4 +1813,5 @@ export const PT = {
 		'Não amou? Devolvemos o seu dinheiro. Simples assim.',
 	HOME_PAGE_BANNER_HEADING:
 		'As melhores experiências do mundo selecionadas especialmente para você',
+	SPECIAL_OFFER: 'Oferta especial',
 };

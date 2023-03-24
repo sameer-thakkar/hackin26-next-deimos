@@ -1833,4 +1833,5 @@ export const FR = {
 
 	HOME_PAGE_BANNER_HEADING:
 		'Les meilleures expériences au monde choisies avec soin',
+	SPECIAL_OFFER: 'Offre spéciale',
 };

@@ -16,6 +16,7 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 	productCardBoosterOrder,
+	productHasSpecialOffer,
 } from 'Utils/productUtils';
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -355,6 +356,7 @@ class ProductCardComponentElements extends React.Component {
 			primarySubCategory,
 			primaryCategory,
 			media: { productImages },
+			microBrandsHighlight,
 		} = productCard;
 		let l2Booster;
 		const cityName = city?.['displayName'] || '';
@@ -442,6 +444,13 @@ class ProductCardComponentElements extends React.Component {
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
 		const { pathname } = router;
+		const hasSpecialOffer =
+			!!listingPrice &&
+			productHasSpecialOffer({
+				microBrandsHighlight,
+			});
+		const isLttProduct = primaryCollection?.id === 167;
+
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
@@ -461,6 +470,11 @@ class ProductCardComponentElements extends React.Component {
 				>
 					<Conditional if={l1Booster}>
 						<L1Booster boosterText={l1Booster} />
+					</Conditional>
+					<Conditional if={hasSpecialOffer && isLttProduct}>
+						<L1Booster
+							boosterText={'🤑 ' + strings.SPECIAL_OFFER}
+						/>
 					</Conditional>
 					<ProductImage
 						$carousel={carousel}
