@@ -1876,3 +1876,90 @@ export const HOME_PAGE_VIDEO_BANNER_MWEB =
 
 export const HOME_PAGE_FALLBACK_BANNER =
 	'https://cdn-imgix-open.headout.com/home/video-banner/HotAirBalloon_fallback.jpg';
+
+export const CITY_MEDIA = {
+	LONDON: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/London+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/London+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/London+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/London+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+	DUBAI: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Dubai+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Dubai+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Dubai+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Dubai+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+	PARIS: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Paris+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Paris+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Paris+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Paris+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+	NEW_YORK: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/NYC+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/NYC+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/NYC+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/NYC+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+	ROME: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Rome+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Rome+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Rome+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Rome+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+	SINGAPORE: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Singapore+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Singapore+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Singapore+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Singapore+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
+};

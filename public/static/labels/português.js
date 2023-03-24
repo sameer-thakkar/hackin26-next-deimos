@@ -989,6 +989,7 @@ export const PT = {
 		PLACEHOLDER: 'Buscar experiências',
 		SELECT: 'Selecionar cidade',
 	},
+	WHERE_HEADING: 'Para onde você vai?',
 
 	// User Profile Page
 	UPP_TABS: {
@@ -1576,6 +1577,7 @@ export const PT = {
 	},
 	BANNER_CITY: {
 		HEADING: 'As melhores coisas para fazer em {0}.',
+		VIDEO_HEADING: 'Descubra as melhores coisas para fazer em {0}',
 		SUB_HEADING:
 			'Encontre o que de melhor {0} tem para oferecer em uma seleção feita por especialistas. Ofertas de última hora, ingressos imediatos, cashback e muito mais.',
 	},

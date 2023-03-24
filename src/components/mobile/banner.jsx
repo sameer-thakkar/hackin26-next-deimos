@@ -19,6 +19,7 @@ import { getBannerDimensions } from 'Utils/gen';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import Video from 'Components/common/video';
 
 const BannerTextContainer = styled.div`
 	display: flex;
@@ -27,6 +28,13 @@ const BannerTextContainer = styled.div`
 	top: 3.2rem;
 	left: 3.2em;
 	right: 3.2rem;
+	${({ isVideo }) =>
+		isVideo &&
+		`
+		top: 2.4rem;
+		left: 2.4em;
+		right: 2.6rem;
+	`}
 	z-index: 1;
 `;
 
@@ -44,6 +52,9 @@ const Banner = ({
 	cityDisplayName,
 	bannerIndex,
 	trackClick,
+	isVideo,
+	videoMedia,
+	isActive,
 }) => {
 	const { imageUrl, imageHtml, alt, redirectUrl } = banner;
 
@@ -54,39 +65,68 @@ const Banner = ({
 			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
 
 		return (
-			<div
-				className={`banner-image ${heightOverrideClass}${
-					swipeOnly ? ' visible' : ''
-				}`}
-				style={style}
-				onClick={trackClick}
-			>
-				<Conditional
-					if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
+			<div>
+				<div
+					className={`banner-image ${heightOverrideClass}${
+						swipeOnly ? ' visible' : ''
+					}`}
+					style={style}
+					onClick={trackClick}
 				>
-					<BannerTextContainer>
-						<BannerHeading>
-							{strings.formatString(
-								strings.BANNER_CITY.HEADING,
-								cityDisplayName,
-							)}
-						</BannerHeading>
-					</BannerTextContainer>
-				</Conditional>
-				<Image
-					src={imageUrl}
-					alt={alt || imageUrl}
-					width={width}
-					height={height}
-					priority={bannerIndex === 0}
-					role='presentation'
-				/>
-				<Conditional if={imageHtml}>
-					<DangerousHTML
-						className='banner-content'
-						html={imageHtml}
-					/>
-				</Conditional>
+					<Conditional
+						if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
+					>
+						<BannerTextContainer isVideo={isVideo}>
+							<BannerHeading>
+								{strings.formatString(
+									isVideo
+										? strings.BANNER_CITY.VIDEO_HEADING
+										: strings.BANNER_CITY.HEADING,
+									cityDisplayName,
+								)}
+							</BannerHeading>
+						</BannerTextContainer>
+					</Conditional>
+					{isVideo ? (
+						<Video
+							url={videoMedia.videoUrl}
+							isLooped
+							isMuted
+							shouldAutoPlay={true}
+							currentlyPlaying={isActive}
+							isBanner
+							width={width}
+							height={height}
+							fallbackImage={{
+								url: videoMedia.imageUrl,
+								altText:
+									alt ||
+									strings.formatString(
+										strings.BANNER_CITY.SUB_HEADING,
+										cityDisplayName,
+									),
+							}}
+							responsive={true}
+							eventTracking={false}
+							useVideoPoster
+						/>
+					) : (
+						<Image
+							src={imageUrl}
+							alt={alt || imageUrl}
+							width={width}
+							height={height}
+							priority={bannerIndex === 0}
+							role='presentation'
+						/>
+					)}
+					<Conditional if={imageHtml}>
+						<DangerousHTML
+							className='banner-content'
+							html={imageHtml}
+						/>
+					</Conditional>
+				</div>
 			</div>
 		);
 	};

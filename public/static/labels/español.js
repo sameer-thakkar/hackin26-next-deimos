@@ -1024,7 +1024,7 @@ export const ES = {
 		PLACEHOLDER: 'Encuentra tu experiencia',
 		SELECT: 'Selecciona una ciudad',
 	},
-
+	WHERE_HEADING: '¿Cuál es tu próximo destino?',
 	// User Profile Page
 	UPP_TABS: {
 		SIGN_OUT: 'Cerrar sesión',
@@ -1612,6 +1612,7 @@ export const ES = {
 	},
 	BANNER_CITY: {
 		HEADING: 'Las mejores cosas que hacer en {0}',
+		VIDEO_HEADING: 'Descubre las mejores cosas que hacer en {0}',
 		SUB_HEADING:
 			'Descubre las mejores atracciones de {0}, seleccionadas por expertos. Consigue descuentos de última hora, entradas al instante, cashback y mucho más.',
 	},

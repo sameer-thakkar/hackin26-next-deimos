@@ -1,11 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
 import Image from 'Components/common/image';
 import Conditional from '../conditional';
+import { PlayButton, StyledVideo, VideoContainer } from './style';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PlaySvg } from 'Assets/commonSvgs';
-import { PlayButton, StyledVideo, VideoContainer } from './style';
 
 type ImageObj = {
 	url?: string;
@@ -25,6 +25,7 @@ interface VideoTypeProps {
 	isBanner?: boolean;
 	responsive?: boolean;
 	eventTracking: boolean;
+	useVideoPoster?: boolean;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -42,6 +43,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	isBanner,
 	responsive,
 	eventTracking,
+	useVideoPoster = false,
 }) => {
 	const videoRef = useRef(null as HTMLVideoElement);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
@@ -100,6 +102,17 @@ const Video: React.FC<VideoTypeProps> = ({
 			videoElement.removeEventListener('loadeddata', startVideoAutoPlay);
 	}, [currentlyPlaying, eventTracking, isAutoplayDisabled, videoLoaded]);
 
+	useEffect(() => {
+		if (!videoLoaded) return;
+
+		if (currentlyPlaying) {
+			videoRef.current.play();
+		} else {
+			videoRef.current.pause();
+		}
+		setIsPaused(!currentlyPlaying);
+	}, [currentlyPlaying, videoLoaded]);
+
 	const handleVideoClick = e => {
 		e.stopPropagation();
 
@@ -126,13 +139,13 @@ const Video: React.FC<VideoTypeProps> = ({
 	return (
 		<VideoContainer
 			className={'video-container'}
-			$fadeInVideo={!isPaused}
+			$fadeInVideo={videoLoaded}
 			$isDesktop={isDesktop}
 			width={width}
 			height={height}
 			$responsive={responsive}
 		>
-			<Conditional if={!!fallbackImage}>
+			<Conditional if={!!fallbackImage && !useVideoPoster}>
 				<Image
 					src={fallbackImageUrl}
 					width={width}
@@ -142,21 +155,23 @@ const Video: React.FC<VideoTypeProps> = ({
 					layout={responsive ? undefined : 'responsive'}
 					priority={true}
 				/>
-				<Conditional if={isAutoplayDisabled && isPaused}>
-					<PlayButton onClick={handleVideoClick}>
-						<PlaySvg />
-					</PlayButton>
-				</Conditional>
+			</Conditional>
+			<Conditional if={isAutoplayDisabled && isPaused}>
+				<PlayButton onClick={handleVideoClick}>
+					<PlaySvg />
+				</PlayButton>
 			</Conditional>
 			<StyledVideo
 				ref={videoRef}
 				autoPlay={shouldAutoPlay}
 				muted={isMuted}
 				playsInline
+				disablePictureInPicture
 				onClick={handleVideoClick}
 				loop={isLooped}
 				width={width}
 				height={height}
+				poster={useVideoPoster && fallbackImageUrl}
 				$responsive={responsive}
 			>
 				<source data-src={url} type={'video/mp4'} />

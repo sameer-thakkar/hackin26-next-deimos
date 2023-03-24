@@ -15,7 +15,6 @@ import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
-import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Utilities */
 import {
@@ -279,6 +278,7 @@ const CitiesPageElements = ({
 				isMobile
 				cityDisplayName={cityDisplayName}
 				trackClick={trackBannerClick}
+				cityCode={cityCode}
 			/>
 			<div className='feed-container search-feed-container'>
 				<SearchBox

@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import Banner from './banner';
 import StaticBanner from 'Components/common/staticBanner';
-import Conditional from 'Components/common/conditional';
+
 import {
 	getBanners as getBannersfromStateUtils,
 	getCurrentPage,
@@ -14,35 +14,37 @@ import {
 	BANNER_HOMEPAGE,
 	BANNER_IMAGE_URLS,
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	CITY_MEDIA,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { debounce } from 'Utils/gen';
+import { Paginator } from 'Components/common/slickWrapper/paginator';
+import ArrowButtonList from 'Components/common/arrowButtonList';
 
-const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
-const Slider = forwardRef(function Slider(props, ref) {
+const SlickSlider = dynamic(() =>
+	import('Components/common/slickWrapper/slider'),
+);
+const Slider = forwardRef(function SliderComponent(props, ref) {
 	return <SlickSlider {...props} sliderRef={ref} />;
 });
 
 const slideWidth = 120,
-	marginX = 1.2;
+	marginX = 0;
 
 const FeedPageBanner = styled.div`
+	position: relative;
 	width: 100%;
 	height: 50rem;
 	position: relative;
 	margin-top: 0.8rem;
 
-	.slick-track {
-		display: inline-flex;
-		transform: translate3d(
-			calc(
-				-${slideWidth + 2 * marginX}rem * ${({ noOfSlides }) =>
-						noOfSlides} + ((100vw - ${slideWidth + 2 * marginX}rem) /
-							2)
-			),
-			0,
-			0
-		);
+	.slick-slider.center .slick-center .slider-image-wrapper {
+		transform: scale(1);
+	}
+	.slick-slider .slider-image-wrapper {
+		transform: scale(0.9) translateX(4.6rem);
+	}
+	.slick-slider.center .slick-center + .slick-slide .slider-image-wrapper {
+		transform: scale(0.9) translateX(-4.6rem);
 	}
 
 	.slider-image-wrapper {
@@ -50,91 +52,89 @@ const FeedPageBanner = styled.div`
 		width: ${slideWidth}rem;
 		position: relative;
 		height: 50rem;
+		overflow: hidden;
+		border-radius: 1.2rem;
+		transition: transform 0.3s ease;
+		.video-container {
+			img,
+			video {
+				width: 100%;
+				border-radius: 1.2rem;
+				object-fit: cover;
+			}
+			img {
+				height: 50rem;
+			}
+		}
 
-		img {
-			border-radius: 1.2rem;
-			object-fit: cover;
+		.video-container::after {
+			content: '';
+			position: absolute;
+			z-index: 0;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(
+				0deg,
+				rgba(0, 0, 0, 0.2),
+				rgba(0, 0, 0, 0.2)
+			);
 		}
 	}
 
 	.slick-list {
 		overflow: hidden !important;
 	}
-
-	#pager {
-		padding: 0;
-		position: absolute;
-		z-index: 12;
-		bottom: 1.6rem;
-		right: ${({ dotsPosition }) => `calc(${dotsPosition}px + 2.8rem)`};
-
-		li {
-			padding: 0;
-			margin-left: 0.8rem;
-			width: 1rem;
-			height: 1rem;
-			list-style: none;
-			float: left;
-			cursor: pointer;
-			background: rgba(255, 255, 255, 0.6);
-			border-radius: 30px;
-
-			&:hover {
-				opacity: 0.9;
-			}
-		}
-
-		.active {
-			background: rgba(255, 255, 255, 1);
-		}
+	.next-button-wrapper {
+		top: 25rem;
+	}
+	.prev-button-wrapper {
+		top: 25rem;
 	}
 `;
-
+const StyledArrowButtonContainer = styled.div`
+	z-index: 20;
+	max-width: 120rem;
+	margin: 0 auto;
+	position: relative;
+`;
 const BannerCarouselElements = ({
 	banners,
 	currentPage,
 	cityDisplayName,
 	trackClick,
 	searchBarProps,
+	cityCode,
 }) => {
-	const slider = useRef(null);
+	const sliderRef = useRef(null);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
-	const [dotsPosition, setDotsPosition] = React.useState(null);
+	const [currentPaginatorIndex, setCurrentPaginatorIndex] = React.useState(0);
+	const isMediaUpgradeCity = !!CITY_MEDIA[cityCode];
+	const videoMedia = isMediaUpgradeCity
+		? {
+				...banners?.[0],
+				...CITY_MEDIA[cityCode]?.dweb,
+		  }
+		: null;
 
 	const sliderSettings = {
+		className: 'center',
+		arrows: false,
 		infinite: true,
 		slidesToShow: 1,
 		centerMode: true,
 		variableWidth: true,
+		swipe: false,
 		centerPadding: '0px',
-		arrows: false,
 		autoplay: true,
 		pauseOnHover: false,
-		autoplaySpeed: 5000,
+		autoplaySpeed: currentIndex === 0 ? 15000 : 5000,
+		beforeChange: (_, newIndex) => setCurrentPaginatorIndex(newIndex),
 		afterChange: index => setCurrentIndex(index),
 	};
-
-	// to calculate dots position according to the size of the viewport
-	const setPagerPosition = debounce(() => {
-		const slickListWidth =
-				document.querySelector('.slick-list')?.offsetWidth,
-			centerSlideWidth =
-				document.querySelector('.slick-center')?.offsetWidth;
-		const position = (slickListWidth - centerSlideWidth) / 2;
-		setDotsPosition(position);
-	}, 200);
-
-	useEffect(() => {
-		const slickList = document.querySelector('.slick-list');
-		if (slickList) {
-			setPagerPosition();
-			window.addEventListener('resize', setPagerPosition);
-		}
-
-		return () => {
-			window.removeEventListener('resize', setPagerPosition);
-		};
-	}, [setPagerPosition]);
 
 	const singleBannerStyles = {
 		margin: 'auto',
@@ -158,6 +158,8 @@ const BannerCarouselElements = ({
 					isActive={true}
 					pageType={currentPage}
 					banner={banners?.[0]}
+					isVideo={isMediaUpgradeCity}
+					videoMedia={videoMedia}
 					renderImage={true}
 					singleBannerStyles={singleBannerStyles}
 					cityDisplayName={cityDisplayName}
@@ -172,14 +174,21 @@ const BannerCarouselElements = ({
 		<FeedPageBanner
 			id='to-get-li-width'
 			className='feed-page-banner'
-			dotsPosition={dotsPosition}
 			noOfSlides={banners.length}
 		>
-			<Slider ref={slider} {...sliderSettings}>
+			<StyledArrowButtonContainer>
+				<ArrowButtonList
+					onNext={sliderRef.current?.slickNext}
+					onPrev={sliderRef.current?.slickPrev}
+				/>
+			</StyledArrowButtonContainer>
+			<Slider ref={sliderRef} {...sliderSettings}>
 				{banners.map((banner, i) => (
 					<Banner
 						key={i}
 						isActive={currentIndex === i}
+						isVideo={isMediaUpgradeCity && i === 0}
+						videoMedia={videoMedia}
 						pageType={currentPage}
 						banner={banner}
 						renderImage={true}
@@ -189,19 +198,14 @@ const BannerCarouselElements = ({
 					/>
 				))}
 			</Slider>
-			<Conditional if={dotsPosition}>
-				<ul id='pager'>
-					{banners.map((_, index) => (
-						<li
-							className={`${
-								index === currentIndex ? 'active' : ''
-							}`}
-							key={index}
-							onClick={() => slider.current.slickGoTo(index)}
-						/>
-					))}
-				</ul>
-			</Conditional>
+			<Paginator
+				tabSize={3.6}
+				dotSize={0.8}
+				totalCount={banners.length}
+				activeIndex={currentPaginatorIndex}
+				onDotClick={index => sliderRef.current.slickGoTo(index)}
+				bottom={1.6}
+			/>
 		</FeedPageBanner>
 	);
 };

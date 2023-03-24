@@ -987,7 +987,7 @@ export const EN = {
 		PLACEHOLDER: 'Search for experiences',
 		SELECT: 'Select City',
 	},
-
+	WHERE_HEADING: 'Where are you heading?',
 	// User Profile Page
 	UPP_TABS: {
 		RESERVATIONS: 'My Bookings',
@@ -1572,6 +1572,7 @@ export const EN = {
 	},
 	BANNER_CITY: {
 		HEADING: 'Best things to do in {0}',
+		VIDEO_HEADING: 'Discover the best things to do in {0}',
 		SUB_HEADING:
 			'Find the best {0} has to offer curated by experts. Get last-minute discounts, instant tickets, cashback and so much more.',
 	},

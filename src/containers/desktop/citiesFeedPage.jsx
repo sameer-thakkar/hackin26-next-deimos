@@ -206,6 +206,7 @@ const CitiesPageElements = ({
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					cityDisplayName={cityDisplayName}
 					trackClick={trackBannerClick}
+					cityCode={cityCode}
 				/>
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>

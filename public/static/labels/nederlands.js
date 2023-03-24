@@ -978,6 +978,7 @@ export const NL = {
 		PLACEHOLDER: 'Zoek naar ervaringen',
 		SELECT: 'Selecteer Stad',
 	},
+	WHERE_HEADING: 'Waar ga je heen?',
 
 	// User Profile Page
 	UPP_TABS: {
@@ -1564,6 +1565,7 @@ export const NL = {
 	},
 	BANNER_CITY: {
 		HEADING: 'De beste ervaringen in {0} wachten op jou',
+		VIDEO_HEADING: 'Ontdek de leukste bezienswaardigheden in {0}',
 		SUB_HEADING:
 			'Ontdek de beste aanbiedingen in {0}, samengesteld door experts. Ontvang last-minute kortingen, directe tickets, cashback en nog veel meer.',
 	},

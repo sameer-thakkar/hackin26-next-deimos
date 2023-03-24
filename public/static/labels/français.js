@@ -1003,6 +1003,7 @@ export const FR = {
 		PLACEHOLDER: 'Rechercher une expérience',
 		SELECT: 'Sélectionner une ville',
 	},
+	WHERE_HEADING: 'Où allez-vous ?',
 
 	// User Profile Page
 	UPP_TABS: {
@@ -1596,6 +1597,7 @@ export const FR = {
 	},
 	BANNER_CITY: {
 		HEADING: 'Meilleures expériences à faire à {0}',
+		VIDEO_HEADING: 'Découvrez les meilleures choses à faire à {0}',
 		SUB_HEADING:
 			'Découvrez ce que {0} a de mieux à offrir, selon des spécialistes. Profitez de réductions de dernière minute, de cashback, recevez vos billets immédiatement et bien plus.',
 	},

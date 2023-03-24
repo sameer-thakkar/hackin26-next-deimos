@@ -173,7 +173,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 				{!PlatformUtils.isDesktop() ? (
 					<DummySearchBox
 						searchLocation={SEARCH_LOCATION.MID}
-						placeholder={'Where are you heading?'}
+						placeholder={strings.WHERE_HEADING}
 					/>
 				) : (
 					<UniversalSearchStrip {...searchBarProps} />

@@ -3,7 +3,12 @@ import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import Banner from 'Components/mobile/banner';
 import StaticBanner from 'Components/common/staticBanner';
-import { BANNER_HOMEPAGE_MOBILE, PAGE_TYPE } from 'Constants/constants';
+import {
+	BANNER_HOMEPAGE_MOBILE,
+	CITY_MEDIA,
+	PAGE_TYPE,
+} from 'Constants/constants';
+import { Paginator } from 'Components/common/slickWrapper/paginator';
 
 const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
 
@@ -39,13 +44,15 @@ const SliderWrapper = styled.div`
 	}
 
 	.banner-image {
-		width: ${slideWidth}rem;
+		width: ${slideWidth}rem !important;
 		height: 40rem;
 		margin: ${({ isSingleBanner }) => (isSingleBanner ? 'auto' : '0')};
 		background-size: cover;
 		background-position: center;
 		position: relative;
 		width: ${slideWidth}rem;
+		border-radius: 1.2rem;
+		overflow: hidden;
 
 		img {
 			border-radius: 1.2rem;
@@ -57,33 +64,33 @@ const SliderWrapper = styled.div`
 		overflow: hidden !important;
 	}
 
-	.paginator-wrapper {
-		list-style: none;
-		text-align: center;
-		display: inline-block;
-		position: absolute;
-		bottom: 3.2rem;
-		margin: 0;
-		padding: 0;
-		left: 0;
-		right: 0;
-
-		.paginator {
-			background: transparent;
-			width: 8px;
-			height: 8px;
-			background: rgba(255, 255, 255, 0.5);
-			border-radius: 50%;
-			display: inline-block;
-			margin: 0 3px;
-			transition: 0.2s ease-in-out;
-			cursor: pointer;
-			opacity: 0.5;
-
-			&.active {
-				background: white;
-				opacity: 1;
-			}
+	overflow: hidden;
+	.video-container {
+		height: 100%;
+		img,
+		video {
+			width: 100%;
+			border-radius: 1.2rem;
+			object-fit: cover;
+		}
+		img {
+			height: 50rem;
+		}
+		&::after {
+			content: '';
+			position: absolute;
+			z-index: 0;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(
+				155.27deg,
+				rgba(0, 0, 0, 0.95) 2.2%,
+				rgba(0, 0, 0, 0) 85.02%
+			);
 		}
 	}
 `;
@@ -92,52 +99,23 @@ const BannerCarousel = ({
 	onClick,
 	banners,
 	pageType,
-	isMobile,
+	isMobile = true,
 	className,
 	cityDisplayName,
 	trackClick,
 	searchBarProps,
+	cityCode,
 }) => {
 	const slider = useRef(null);
+	const [currentPaginatorIndex, setCurrentPaginatorIndex] = React.useState(0);
 	const [currentIndex, setCurrentIndex] = React.useState(0);
-
-	const getBannerComponents = () => {
-		return banners.map((banner, i) => (
-			<Banner
-				key={i}
-				banner={banner}
-				swipeOnly={true}
-				renderImage={true}
-				pageType={pageType}
-				isMobile={isMobile}
-				cityDisplayName={cityDisplayName}
-				bannerIndex={i}
-				trackClick={trackClick}
-			/>
-		));
-	};
-
-	const createPagination = () => {
-		const size = banners.length;
-		if (size <= 1) {
-			return '';
-		}
-		const paginator = [];
-		[...Array(size)].map((x, i) => {
-			paginator.push(
-				<li
-					className={
-						i === currentIndex ? 'paginator active' : 'paginator'
-					}
-					key={i}
-					data-num={i}
-					onClick={() => slider.current.slickGoTo(i)}
-				/>,
-			);
-			return true;
-		});
-		return <ul className='paginator-wrapper'>{paginator}</ul>;
-	};
+	const isMediaUpgradeCity = !!CITY_MEDIA[cityCode];
+	const videoMedia = isMediaUpgradeCity
+		? {
+				...banners?.[0],
+				...CITY_MEDIA[cityCode]?.mweb,
+		  }
+		: null;
 
 	const sliderSettings = {
 		infinite: true,
@@ -147,7 +125,8 @@ const BannerCarousel = ({
 		centerPadding: '0px',
 		arrows: false,
 		autoplay: true,
-		autoplaySpeed: 5000,
+		autoplaySpeed: currentIndex === 0 ? 15000 : 5000,
+		beforeChange: (_, index) => setCurrentPaginatorIndex(index),
 		afterChange: index => setCurrentIndex(index),
 	};
 
@@ -170,6 +149,8 @@ const BannerCarousel = ({
 					renderImage={true}
 					pageType={pageType}
 					isMobile={isMobile}
+					isVideo={isMediaUpgradeCity}
+					videoMedia={videoMedia}
 					cityDisplayName={cityDisplayName}
 					bannerIndex={0}
 					trackClick={trackClick}
@@ -186,9 +167,31 @@ const BannerCarousel = ({
 				ref={slider}
 				{...sliderSettings}
 			>
-				{getBannerComponents()}
+				{banners.map((banner, i) => (
+					<Banner
+						key={i}
+						banner={banner}
+						isActive={currentIndex === i}
+						isVideo={isMediaUpgradeCity && i === 0}
+						videoMedia={videoMedia}
+						swipeOnly={true}
+						renderImage={true}
+						pageType={pageType}
+						isMobile={isMobile}
+						cityDisplayName={cityDisplayName}
+						bannerIndex={i}
+						trackClick={trackClick}
+					/>
+				))}
 			</Slider>
-			{createPagination()}
+			<Paginator
+				tabSize={2.4}
+				dotSize={0.6}
+				bottom={3}
+				totalCount={banners.length}
+				activeIndex={currentPaginatorIndex}
+				onDotClick={index => slider.current?.slickGoTo(index)}
+			/>
 		</SliderWrapper>
 	);
 };

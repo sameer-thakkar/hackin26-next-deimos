@@ -9,6 +9,7 @@ import { strings } from 'Constants/strings';
 
 /* Components/Containers */
 import Image from 'Components/common/image';
+import Video from 'Components/common/video';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
@@ -17,6 +18,7 @@ import { getBannerDimensions } from 'Utils/gen';
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import classNames from 'classnames';
 
 const BannerTextContainer = styled.div`
 	display: flex;
@@ -24,12 +26,22 @@ const BannerTextContainer = styled.div`
 	position: absolute;
 	top: 16.6rem;
 	left: 7.8rem;
+	${({ isVideo }) =>
+		isVideo &&
+		`
+		width: 53rem;
+		top: 4.2rem;
+		left: 4.2rem;
+	`}
 	z-index: 1;
 `;
 
 const BannerHeading = styled.h1`
 	color: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_REGULAR)};
+	${({ isVideo }) =>
+		getFontDetailsByLabel(
+			isVideo ? TYPE_LABELS.DISPLAY_LARGE : TYPE_LABELS.DISPLAY_REGULAR,
+		)};
 	max-width: 15.5em;
 `;
 
@@ -55,6 +67,8 @@ const Banner = ({
 	cityDisplayName,
 	bannerIndex,
 	trackClick,
+	isVideo,
+	videoMedia,
 }) => {
 	const { imageUrl, redirectUrl } = banner;
 	const style = {
@@ -65,6 +79,10 @@ const Banner = ({
 	const height = getBannerDimensions(pageType).height;
 	const width = getBannerDimensions(pageType).width;
 
+	const sliderClassNames = classNames({
+		active: isActive,
+	});
+
 	return (
 		<SliderImageWrapper
 			style={style}
@@ -72,36 +90,63 @@ const Banner = ({
 			href={redirectUrl ? redirectUrl : null}
 			rel={redirectUrl ? 'noreferrer noopener' : null}
 			target={redirectUrl ? '_blank' : null}
-			className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
+			className={`slider-image-wrapper ${sliderClassNames}`}
 			onClick={trackClick}
 		>
 			<Conditional if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}>
-				<BannerTextContainer>
-					<BannerHeading>
+				<BannerTextContainer isVideo={isVideo}>
+					<BannerHeading isVideo={isVideo}>
 						{strings.formatString(
-							strings.BANNER_CITY.HEADING,
+							isVideo
+								? strings.BANNER_CITY.VIDEO_HEADING
+								: strings.BANNER_CITY.HEADING,
 							cityDisplayName,
 						)}
 					</BannerHeading>
-					<BannerSubHeading className='subheading'>
-						{strings.formatString(
-							strings.BANNER_CITY.SUB_HEADING,
-							cityDisplayName,
-						)}
-					</BannerSubHeading>
+					{!isVideo && (
+						<BannerSubHeading className='subheading'>
+							{strings.formatString(
+								strings.BANNER_CITY.SUB_HEADING,
+								cityDisplayName,
+							)}
+						</BannerSubHeading>
+					)}
 				</BannerTextContainer>
 			</Conditional>
-			<Image
-				src={imageUrl}
-				height={height}
-				width={width}
-				layout={'responsive'}
-				priority={renderImage}
-				alt={strings.formatString(
-					strings.BANNER_CITY.SUB_HEADING,
-					cityDisplayName,
-				)}
-			/>
+			{isVideo ? (
+				<Video
+					url={videoMedia.videoUrl}
+					isLooped
+					isMuted
+					shouldAutoPlay={true}
+					currentlyPlaying={isActive}
+					isBanner
+					width={width}
+					height={500}
+					fallbackImage={{
+						url: videoMedia.imageUrl,
+						altText: strings.formatString(
+							strings.BANNER_CITY.SUB_HEADING,
+							cityDisplayName,
+						),
+					}}
+					responsive={true}
+					eventTracking={false}
+					useVideoPoster
+				/>
+			) : (
+				<Image
+					src={imageUrl}
+					height={height}
+					width={width}
+					layout={'responsive'}
+					priority={renderImage}
+					alt={strings.formatString(
+						strings.BANNER_CITY.SUB_HEADING,
+						cityDisplayName,
+					)}
+				/>
+			)}
 		</SliderImageWrapper>
 	);
 };

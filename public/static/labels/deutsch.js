@@ -994,6 +994,7 @@ export const DE = {
 		PLACEHOLDER: 'Nach Erlebnissen suchen',
 		SELECT: 'Stadt auswählen',
 	},
+	WHERE_HEADING: 'Wohin geht die Reise?',
 
 	// User Profile Page
 	UPP_TABS: {
@@ -1569,6 +1570,7 @@ export const DE = {
 	},
 	BANNER_CITY: {
 		HEADING: 'Die besten Erlebnisse in {0} warten auf Sie',
+		VIDEO_HEADING: 'Entdecken Sie die besten Erlebnisse in {0}',
 		SUB_HEADING:
 			'Finden Sie die besten Angebote in {0} – von Experten empfohlen und mit Last-Minute-Rabatten, Soforttickets, Cashback und noch so viel mehr.',
 	},
