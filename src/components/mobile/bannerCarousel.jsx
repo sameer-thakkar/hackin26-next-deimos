@@ -53,6 +53,7 @@ const SliderWrapper = styled.div`
 		width: ${slideWidth}rem;
 		border-radius: 1.2rem;
 		overflow: hidden;
+		isolation: isolate;
 
 		img {
 			border-radius: 1.2rem;
@@ -64,7 +65,6 @@ const SliderWrapper = styled.div`
 		overflow: hidden !important;
 	}
 
-	overflow: hidden;
 	.video-container {
 		height: 100%;
 		img,
