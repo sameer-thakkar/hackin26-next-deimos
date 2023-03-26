@@ -60,7 +60,9 @@ import {
 	COLLECTION_TYPE,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	OLD_LAYOUT_COLLECTION_IDS,
 	PAGE_TYPE,
+	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -266,12 +268,21 @@ CollectionsPage.getInitialProps = async ({
 		id,
 		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
 	});
+	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
+		Number(id),
+	);
 	const earlyCollectionFetchPromise = store.dispatch(
 		fetchCollectionsInfoById({
 			id,
 			params: paginationParams,
 			lang,
-			limit: NEXT_NEW_PRODUCTS_PAGINATION,
+			limit: isOldLayoutCollection
+				? NEXT_NEW_PRODUCTS_PAGINATION
+				: PRODUCTS_GRID_DEFAULT_COUNT,
+			...(isOldLayoutCollection && {
+				includeUnavailable: true,
+				includeCarouselSections: true,
+			}),
 		}),
 	);
 	store.dispatch(changePage(PAGE_TYPE.COLLECTION));

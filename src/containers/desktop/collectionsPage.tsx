@@ -50,6 +50,9 @@ import {
 	COOKIE,
 	HSID_DEFAULT_VALUE,
 	LTD_COLLECTION_ID,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	OLD_LAYOUT_COLLECTION_IDS,
+	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -295,6 +298,9 @@ const CollectionsPage = ({
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
+	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
+		Number(id),
+	);
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 	const dispatch = useDispatch();
@@ -320,9 +326,21 @@ const CollectionsPage = ({
 
 	useEffect(() => {
 		const query = location?.query;
-		dispatch(changeCity({ cityCode }));
 
-		onMountDispatch({ id, lang, query, isDistributionPartner });
+		dispatch(changeCity({ cityCode }));
+		onMountDispatch({
+			id,
+			lang,
+			query,
+			isDistributionPartner,
+			limit: isOldLayoutCollection
+				? NEXT_NEW_PRODUCTS_PAGINATION
+				: PRODUCTS_GRID_DEFAULT_COUNT,
+			...(isOldLayoutCollection && {
+				includeUnavailable: true,
+				includeCarouselSections: true,
+			}),
+		});
 		storeLastVisitedCollection(collectionsInfo);
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
@@ -494,7 +512,7 @@ const CollectionsPage = ({
 						return null;
 					})}
 				</SectionContainer>
-				<Conditional if={totalItems}>
+				<Conditional if={genericSection.tourGroupIds.length}>
 					<SectionContainer className='section-top-spacer'>
 						<FeedSectionHeader
 							title={

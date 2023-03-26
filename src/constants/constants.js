@@ -1359,6 +1359,7 @@ export const PRODUCT_CARD_TYPE = {
 };
 
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
+export const PRODUCTS_GRID_DEFAULT_COUNT = 8;
 export const HEADOUT_PICKS_EXPERIENCES = 20;
 export const TOP_DESTINATIONS_COUNT = 25;
 export const TOP_ATTRACTIONS_COUNT = 10;
@@ -1963,3 +1964,10 @@ export const CITY_MEDIA = {
 		},
 	},
 };
+
+export const OLD_LAYOUT_COLLECTION_IDS = [
+	167, 24, 262, 3742, 383, 337, 388, 424, 261, 110, 190, 3567, 1875, 2520,
+	1577, 3682, 2826,
+];
+
+export const MAX_PRODUCT_IN_COLLECTION_GRID = 8;

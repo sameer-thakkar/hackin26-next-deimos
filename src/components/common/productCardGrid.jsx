@@ -19,6 +19,7 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	OLD_LAYOUT_COLLECTION_IDS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -99,6 +100,14 @@ const ProductCardGrid = props => {
 	const onShowMoreClick = e => {
 		e.preventDefault();
 		setPageSortingParams(nextPageAPIQuery);
+
+		let isOldLayoutCollection;
+		if (collectionId) {
+			isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
+				Number(collectionId),
+			);
+		}
+
 		!isCollectionGrid
 			? showMoreClickCallback({
 					cityCode,
@@ -111,6 +120,10 @@ const ProductCardGrid = props => {
 					id: collectionId,
 					lang,
 					params: nextPageAPIQuery,
+					...(isOldLayoutCollection && {
+						includeUnavailable: true,
+						includeCarouselSections: true,
+					}),
 			  });
 		trackEvent({
 			eventName: 'Pagination Clicked',

@@ -36,8 +36,17 @@ import { notify } from 'Components/common/notify';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	GLOBAL_CITY_CODE,
-	NEXT_NEW_PRODUCTS_PAGINATION,
+	PRODUCTS_GRID_DEFAULT_COUNT,
 } from 'Constants/constants';
+
+type FetchCollectionInfoByIdArgs = {
+	id: number;
+	params?: string;
+	lang?: string;
+	limit?: number;
+	includeUnavailable?: boolean;
+	includeCarouselSections?: boolean;
+};
 
 type FetchCollectionBasicArgs = {
 	lang?: string;
@@ -49,19 +58,42 @@ export const fetchCollectionsInfoById =
 		id,
 		params,
 		lang,
-		limit = NEXT_NEW_PRODUCTS_PAGINATION,
-	}): ThunkAction<void, any, unknown, Action<string>> =>
+		limit = PRODUCTS_GRID_DEFAULT_COUNT,
+		includeUnavailable = false,
+		includeCarouselSections = false,
+	}: FetchCollectionInfoByIdArgs): ThunkAction<
+		void,
+		any,
+		unknown,
+		Action<string>
+	> =>
 	(dispatch, getState) => {
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `&limit=${limit}`;
-		const unavailableTours = '&include-unavailable=true';
-		const sectionCarousel = `&include-carousel-sections=1`;
+		const unavailableTours = includeUnavailable
+			? '&include-unavailable=true'
+			: '';
+		const sectionCarousel = includeCarouselSections
+			? `&include-carousel-sections=1`
+			: '';
 		const useSeatMap = `&use-seatmap-prices=1`;
+
+		const queryParams = [
+			params,
+			currencyParam,
+			langParam,
+			limitParam,
+			unavailableTours,
+			sectionCarousel,
+			useSeatMap,
+		];
+		const queryString = queryParams.filter(query => !!query).join('&');
+
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}${sectionCarousel}${useSeatMap}`;
+		})}/api/v1/collection/${id}/sections?${queryString}`;
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());

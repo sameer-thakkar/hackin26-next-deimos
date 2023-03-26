@@ -435,7 +435,7 @@ const CollectionsPage = ({
 					return null;
 				})}
 			</CarouselSectionContainer>
-			<Conditional if={productIds.length}>
+			<Conditional if={genericSection.tourGroupIds.length}>
 				<ExploreSectionContainer className='explore-collections'>
 					<Conditional if={totalItems || isLoading}>
 						<>

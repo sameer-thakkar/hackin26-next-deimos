@@ -34,7 +34,6 @@ import {
 
 /* Redux */
 import { fetchCollectionsInfoById } from 'Thunks/collections';
-import { fetchBlogPosts } from 'Thunks/blogs';
 
 /* Constants */
 import {
@@ -75,17 +74,34 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 
 export const mapDispatchToProps = dispatch => {
 	return {
-		onFetchCollectionsInfoById({ id, lang, params }) {
+		onFetchCollectionsInfoById({
+			id,
+			lang,
+			params,
+			includeCarouselSections,
+			includeUnavailable,
+		}) {
 			dispatch(
 				fetchCollectionsInfoById({
 					id,
 					lang,
 					params,
+					...(includeCarouselSections && {
+						includeCarouselSections,
+					}),
+					...(includeUnavailable && { includeUnavailable }),
 				}),
 			);
 		},
 
-		onMountDispatch({ id, lang, isDistributionPartner }) {
+		onMountDispatch({
+			id,
+			lang,
+			limit,
+			isDistributionPartner,
+			includeCarouselSections,
+			includeUnavailable,
+		}) {
 			// Prices Markup works based on h-at, so we need to refresh API call on Client Side.
 			// to show markedup prices for Distribution Partner.
 			if (isDistributionPartner)
@@ -94,7 +110,11 @@ export const mapDispatchToProps = dispatch => {
 						id,
 						params: null,
 						lang,
-						limit: NEXT_NEW_PRODUCTS_PAGINATION,
+						limit,
+						...(includeCarouselSections && {
+							includeCarouselSections,
+						}),
+						...(includeUnavailable && { includeUnavailable }),
 					}),
 				);
 		},
