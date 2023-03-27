@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* Node Dependencies */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 import { connect, useDispatch } from 'react-redux';
@@ -38,7 +38,6 @@ import {
 	storeLastVisitedCollection,
 } from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -48,7 +47,6 @@ import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	COOKIE,
-	HSID_DEFAULT_VALUE,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	OLD_LAYOUT_COLLECTION_IDS,
@@ -56,12 +54,10 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import PlatformUtils from 'Utils/platformUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
@@ -245,25 +241,6 @@ const StyledDivider = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
-const isMobile = !PlatformUtils.isDesktop();
-export const getIsMediaUpgradeExperiment = (
-	collectionVideo,
-	pinnedCardsId,
-	hsid,
-) => {
-	if (isMobile && pinnedCardsId?.length !== 1) return false;
-
-	if (collectionVideo || pinnedCardsId?.length === 1) {
-		return (
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.MEDIA_UPGRADE,
-				hsid,
-			) === VARIANTS.MEDIA_UPGRADE_COLLECTION
-		);
-	} else {
-		return false;
-	}
-};
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -280,11 +257,9 @@ const CollectionsPage = ({
 	blogPosts,
 	pageType,
 	nearByCityCodes,
-	hsid,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const [mediaUpgrade, setMediaUpgrade] = useState(null);
 
 	const {
 		id,
@@ -352,17 +327,6 @@ const CollectionsPage = ({
 		});
 	}, []);
 
-	useEffect(() => {
-		if (mediaUpgrade !== null || hsid === HSID_DEFAULT_VALUE) return;
-
-		const isMediaUpgrade = getIsMediaUpgradeExperiment(
-			collectionVideo,
-			pinnedCardsId,
-			hsid,
-		);
-		setMediaUpgrade(isMediaUpgrade);
-	}, [collectionVideo, hsid, mediaUpgrade, pinnedCardsId]);
-
 	if (isDistributionPartner && isFetching) {
 		return <PageLoader />;
 	}
@@ -425,7 +389,7 @@ const CollectionsPage = ({
 							</LSpan>
 						</div>
 						<ImageWrapper>
-							{mediaUpgrade && collectionVideo ? (
+							{collectionVideo ? (
 								<Video
 									url={collectionVideo}
 									fallbackImage={{
@@ -460,7 +424,6 @@ const CollectionsPage = ({
 							newDesignSystem
 						/>
 						<PinnedCard
-							isMediaUpgrade={mediaUpgrade}
 							id={pinnedCardsId[0]}
 							eagerLoadImage={!subtext}
 						/>

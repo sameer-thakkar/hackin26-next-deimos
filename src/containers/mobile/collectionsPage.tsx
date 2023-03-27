@@ -1,8 +1,8 @@
 // @ts-nocheck
 /* Node Dependencies */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { connect, useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -43,7 +43,6 @@ import { changeCity } from 'Actions/city';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
-	HSID_DEFAULT_VALUE,
 	LTD_COLLECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -52,7 +51,6 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { COLORS } from '@headout/fresh-aer';
-import { getIsMediaUpgradeExperiment } from 'Containers/desktop/collectionsPage';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
@@ -116,15 +114,10 @@ const ExploreSectionContainer = styled.div`
 	}
 `;
 
-const CONTROL_STYLES = `
-	margin-top: 2.4em;
-	padding: 2.4em;
-	background-color: ${colors.GREY['F8']};
-`;
-const TREATMENT_MEDIAUPGRADE_STYLES = `
+const PinnedSection = styled.div`
 	padding: 3.2rem 2.4rem 2.4rem;
 	position: relative;
-	
+
 	&::after {
 		position: absolute;
 		left: 2.4rem;
@@ -135,10 +128,6 @@ const TREATMENT_MEDIAUPGRADE_STYLES = `
 		border-bottom: 1px solid ${COLORS.GRAY.G6};
 		height: 0;
 	}
-`;
-const PinnedSection = styled.div<{ $isMediaUpgrade: boolean }>`
-	${({ $isMediaUpgrade }) =>
-		$isMediaUpgrade ? TREATMENT_MEDIAUPGRADE_STYLES : CONTROL_STYLES}
 `;
 
 const HeadingSection = styled.div`
@@ -272,7 +261,6 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-	const [mediaUpgrade, setMediaUpgrade] = useState(null);
 
 	const {
 		id,
@@ -350,17 +338,6 @@ const CollectionsPage = ({
 		});
 	}, []);
 
-	useEffect(() => {
-		if (mediaUpgrade !== null || hsid === HSID_DEFAULT_VALUE) return;
-
-		const isMediaUpgrade = getIsMediaUpgradeExperiment(
-			collectionVideo,
-			pinnedCardsId,
-			hsid,
-		);
-		setMediaUpgrade(isMediaUpgrade);
-	}, [collectionVideo, hsid, mediaUpgrade, pinnedCardsId]);
-
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -383,7 +360,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
-				<PinnedSection $isMediaUpgrade={mediaUpgrade}>
+				<PinnedSection>
 					<FeedSectionHeader
 						title={strings.CTP_CFP_BESTSELLERS.title}
 						headingType={'h2'}
@@ -394,7 +371,7 @@ const CollectionsPage = ({
 						id={pinnedCardsId[0]}
 						key={pinnedCardsId[0]}
 						video={collectionVideoInfo}
-						carousel={mediaUpgrade}
+						carousel
 						fullWidthCards
 						renderImageInServer
 						isMobile

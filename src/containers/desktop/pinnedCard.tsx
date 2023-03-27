@@ -18,7 +18,6 @@ import {
 import { getCity, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
-import Image from 'Components/common/image';
 import PriceBlock from 'Components/common/priceBlock';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -36,6 +35,7 @@ import {
 	Ratings,
 	Reviews,
 } from 'Components/common/productCardComponent';
+
 const ProductCardMediaCarousel = dynamic(
 	() => import('Components/common/mediaCarousel'),
 );
@@ -160,7 +160,7 @@ const PINNED_IMAGE = {
 };
 
 const PinnedCardComponent = (props: Props) => {
-	const { productCardInfo, lang, isMediaUpgrade } = props;
+	const { productCardInfo, lang } = props;
 	const {
 		id,
 		name,
@@ -171,7 +171,6 @@ const PinnedCardComponent = (props: Props) => {
 		productURL,
 		listingAvailability,
 		cancellationPolicy,
-		eagerLoadImage = false,
 		media: { productImages },
 	} = productCardInfo;
 
@@ -242,23 +241,12 @@ const PinnedCardComponent = (props: Props) => {
 				<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
 			</Conditional>
 			<ProductImage>
-				{isMediaUpgrade ? (
-					<ProductCardMediaCarousel
-						images={productImages}
-						width={PINNED_IMAGE.WIDTH}
-						height={PINNED_IMAGE.HEIGHT}
-						id={id}
-					/>
-				) : (
-					<Image
-						className='product-image'
-						alt={name}
-						src={imageUrl}
-						width={PINNED_IMAGE.WIDTH}
-						height={PINNED_IMAGE.HEIGHT}
-						priority={eagerLoadImage}
-					/>
-				)}
+				<ProductCardMediaCarousel
+					images={productImages}
+					width={PINNED_IMAGE.WIDTH}
+					height={PINNED_IMAGE.HEIGHT}
+					id={id}
+				/>
 			</ProductImage>
 			<ProductContentSection>
 				<Link prefetch={false} href={productUrl} passHref>
