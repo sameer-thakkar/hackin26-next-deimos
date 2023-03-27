@@ -1,24 +1,25 @@
 name: Pull Request
 on:
-    pull_request:
-        types: ['opened', 'edited', 'reopened', 'synchronize']
+  pull_request:
+    types: ['opened', 'edited', 'reopened', 'synchronize']
 
 jobs:
-    name-lint:
-        name: Name Lint
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v2
-              with: 
-                  persist-credentials: false
-            - name: Cache node modules
-              uses: actions/cache@v2
-              with:
-                  path: '**/node_modules'
-                  key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
-            - name: Install node modules
-              run: |
-                git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-                yarn --frozen-lockfile
-            - uses: JulienKode/pull-request-name-linter-action@v0.2.0
+  name-lint:
+    name: Name Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR Name
+        run: |
+          RES=$(curl --silent \
+            --request POST \
+            --header 'x-api-key: ${{ secrets.AWS_CONVENTION_COMMIT_API_KEY }}' \
+            --header 'content-type: application/json' \
+            --url '${{ secrets.AWS_CONVENTION_COMMIT_API_ENDPOINT }}' \
+            --data '{"message": "${{ github.event.pull_request.title }}" }')
+          if [ "$RES" != "OK" ];then
+            echo "::error::type-enum:type must be one of [build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test]"
+            echo "::error::$RES"
+            exit 1
+          else
+              echo "SUCCESS"
+          fi
