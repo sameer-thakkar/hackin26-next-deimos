@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
@@ -13,10 +14,22 @@ import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+const ReviewsSection = dynamic(
+	() => import('Components/mobile/globalReviewSection'),
+	{
+		ssr: false,
+	},
+);
+const PartnersSection = dynamic(
+	() => import('Components/common/partnersSection'),
+	{
+		ssr: false,
+	},
+);
 
 /* Utilities */
 import {
@@ -41,8 +54,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import { SpaceBlock } from 'Containers/desktop/homePage';
-import WhyHeadoutSection from 'Components/common/homePageRevamp/whyHeadoutSection';
+import Conditional from 'Components/common/conditional';
 
 /* Styled Components */
 const HomePageWrapper = styled.div`
@@ -198,18 +210,28 @@ class HomePage extends React.Component {
 						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
 				/>
+				<Conditional if={!lang || lang === 'en'}>
+					<ReviewsSection
+						lang={lang}
+						onScrollIntoView={this.trackSectionViews(
+							4,
+							HOME_PAGE.REVIEWS,
+						)}
+					/>
+				</Conditional>
 				<PartnersSection
 					onScrollIntoView={this.trackSectionViews(
-						4,
+						5,
 						HOME_PAGE.BEST_PARTNERS,
 					)}
+					isMobile={true}
 				/>
 				<ThingsToDoSection
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={paramLang}
 					onScrollIntoView={this.trackSectionViews(
-						5,
+						6,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile

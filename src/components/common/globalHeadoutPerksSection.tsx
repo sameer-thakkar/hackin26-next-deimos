@@ -5,25 +5,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import PlatformUtils from 'Utils/platformUtils';
-
-const WHY_HEADOUT_LIST_DATA = [
-	{
-		color: '#00C4EB',
-		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/gemstone.json',
-	},
-	{
-		color: '#088943',
-		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/money.json',
-	},
-	{
-		color: '#E5006E',
-		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/heart.json',
-	},
-	{
-		color: '#FFF266',
-		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/sunglasses.json',
-	},
-];
+import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
 
 const StyledContainer = styled.section`
 	min-height: 13.2rem;
@@ -146,9 +128,9 @@ const WhyHeadoutSection = () => {
 		});
 	}, []);
 	const playAnimation = index => () =>
-		lottieWebAnimations.current[index].play();
+		lottieWebAnimations.current[index]?.play();
 	const stopAnimation = index => () =>
-		lottieWebAnimations.current[index].stop();
+		lottieWebAnimations.current[index]?.stop();
 
 	return (
 		<StyledContainer ref={lottieContainerRef}>

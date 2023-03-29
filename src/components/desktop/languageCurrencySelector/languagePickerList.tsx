@@ -10,6 +10,7 @@ import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
 import { connect } from 'react-redux';
 import { changeLanguage } from 'Actions/language';
 import { getPageDataFromLocation } from 'Utils/appUtils';
+import Conditional from 'Components/common/conditional';
 
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	padding: 0.8rem;
@@ -98,7 +99,11 @@ const LanguageList = props => {
 					as={isFallback ? 'div' : 'a'}
 					className='core-language-link'
 				>
-					<span>{Icon ? <Icon className='icon' /> : null}</span>
+					<Conditional if={Icon}>
+						<span>
+							<Icon clipPathId={'aldmsdzza'} className='icon' />
+						</span>
+					</Conditional>
 					{displayName}
 				</StyledAnchor>
 			</StyledPickerItem>

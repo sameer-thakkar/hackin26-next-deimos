@@ -23,6 +23,7 @@ import ArrowButtonList from 'Components/common/arrowButtonList';
 const SlickSlider = dynamic(() =>
 	import('Components/common/slickWrapper/slider'),
 );
+
 const Slider = forwardRef(function SliderComponent(props, ref) {
 	return <SlickSlider {...props} sliderRef={ref} />;
 });

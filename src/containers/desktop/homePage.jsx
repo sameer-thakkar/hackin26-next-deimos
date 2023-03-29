@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
+import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
@@ -14,9 +15,21 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import PartnersSection from 'Components/common/partnersSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+const ReviewsSection = dynamic(
+	() => import('Components/desktop/globalReviewSection'),
+	{
+		ssr: false,
+	},
+);
+const PartnersSection = dynamic(
+	() => import('Components/common/partnersSection'),
+	{
+		ssr: false,
+	},
+);
 
 /* Utils */
 import {
@@ -35,7 +48,7 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import WhyHeadoutSection from 'Components/common/homePageRevamp/whyHeadoutSection';
+import Conditional from 'Components/common/conditional';
 
 /* Styled Components */
 export const SpaceBlock = styled.div`
@@ -159,9 +172,18 @@ class HomePage extends React.Component {
 						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
 				/>
+				<Conditional if={!lang || lang === 'en'}>
+					<ReviewsSection
+						lang={lang}
+						onScrollIntoView={this.trackSectionViews(
+							4,
+							HOME_PAGE.REVIEWS,
+						)}
+					/>
+				</Conditional>
 				<PartnersSection
 					onScrollIntoView={this.trackSectionViews(
-						4,
+						5,
 						HOME_PAGE.BEST_PARTNERS,
 					)}
 				/>
@@ -170,7 +192,7 @@ class HomePage extends React.Component {
 					cityCode={GLOBAL_CITY_CODE}
 					lang={lang}
 					onScrollIntoView={this.trackSectionViews(
-						5,
+						6,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
 				/>

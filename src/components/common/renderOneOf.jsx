@@ -13,7 +13,7 @@
  *  </RenderOneOf>
  */
 
-const RenderOneOf = ({ children, positionalConditions, noDefault }) => {
+const RenderOneOf = ({ children, positionalConditions, noDefault = false }) => {
 	const indexOfFirstTrueChild = positionalConditions
 		.map(condition => !!condition)
 		.indexOf(true);

@@ -532,3 +532,20 @@ export const requestInterval = (fn, delay) => {
 
 export const checkIfStudentDiscountPage = pageType =>
 	pageType === PAGE_TYPE.STUDENT_GRADUATE_DISCOUNT;
+
+export const generateRandomArray = range => {
+	let currentIndex = range,
+		randomIndex;
+	const array = Array.from({ length: range }).map((_, i) => i);
+	while (currentIndex != 0) {
+		randomIndex = Math.floor(Math.random() * currentIndex);
+		currentIndex--;
+
+		[array[currentIndex], array[randomIndex]] = [
+			array[randomIndex],
+			array[currentIndex],
+		];
+	}
+
+	return array;
+};

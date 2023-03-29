@@ -8,7 +8,7 @@ const RatingContainer = styled.div`
 	display: flex;
 `;
 
-const Rating = ({ value, fillColor, emptyColor, isMobile }) => {
+const Rating = ({ value, fillColor, isMobile }) => {
 	if (isMobile)
 		return (
 			<RatingContainer isMobile={isMobile}>
@@ -32,12 +32,7 @@ const Rating = ({ value, fillColor, emptyColor, isMobile }) => {
 	return (
 		<RatingContainer>
 			{stars.map((val, index) => (
-				<Star
-					fillValue={val}
-					key={index}
-					fillColor={fillColor}
-					emptyColor={emptyColor}
-				/>
+				<Star fillValue={val} key={index} fillColor={fillColor} />
 			))}
 		</RatingContainer>
 	);

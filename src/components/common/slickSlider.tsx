@@ -5,7 +5,8 @@ import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
 
 type SlickSliderTypes = {
 	sliderRef: MutableRefObject<any>;
-	props: Object;
+	props?: Object;
+	children: React.ReactNode;
 };
 
 // Workaround to Fix: https://github.com/vercel/next.js/issues/4957

@@ -210,6 +210,7 @@ export const HOME_PAGE = {
 	TOP_DESTINATIONS: 'Top Destinations',
 	TOP_RECOMMENDATIONS: 'Top Recommendations',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Top Things To Do Worldwide',
+	REVIEWS: 'Reviews',
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 };

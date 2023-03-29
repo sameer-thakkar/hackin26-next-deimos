@@ -16,7 +16,7 @@ import {
 	HOME_PAGE_VIDEO_BANNER_MWEB,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import DummySearchBox from 'Components/mobile/homePageRevamp/dummySearchBox';
+import DummySearchBox from 'Components/mobile/dummySearchBox';
 import UniversalSearchStrip from 'Components/desktop/universalSearchStrip';
 
 const DWEB_WIDTH = 1440;

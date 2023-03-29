@@ -1878,6 +1878,30 @@ export const HOME_PAGE_VIDEO_BANNER_MWEB =
 export const HOME_PAGE_FALLBACK_BANNER =
 	'https://cdn-imgix-open.headout.com/home/video-banner/HotAirBalloon_fallback.jpg';
 
+export const HEART_URL =
+	'https://cdn-imgix-open.headout.com/home/lottie-json/heart.json';
+export const FLAGS_FOLDER_URL =
+	'https://cdn-imgix-open.headout.com/home/country-flags/4x3';
+
+export const WHY_HEADOUT_LIST_DATA = [
+	{
+		color: '#00C4EB',
+		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/gemstone.json',
+	},
+	{
+		color: '#088943',
+		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/money.json',
+	},
+	{
+		color: '#E5006E',
+		url: HEART_URL,
+	},
+	{
+		color: '#FFF266',
+		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/sunglasses.json',
+	},
+];
+
 export const CITY_MEDIA = {
 	LONDON: {
 		dweb: {

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-const ENGLISH_FLAG = () => (
+export const EnglishFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -8,7 +8,7 @@ const ENGLISH_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56194)'>
+		<g>
 			<path
 				d='M19.6556 16.5517H0.345331C0.154902 16.5517 0.000488281 16.3973 0.000488281 16.2068V3.79308C0.000488281 3.60266 0.154902 3.44824 0.345331 3.44824H19.6556C19.846 3.44824 20.0004 3.60266 20.0004 3.79308V16.2068C20.0004 16.3973 19.846 16.5517 19.6556 16.5517Z'
 				fill='#41479B'
@@ -38,14 +38,10 @@ const ENGLISH_FLAG = () => (
 				fill='#FF4B55'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56194'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const SPANISH_FLAG = () => (
+
+const SpanishFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -53,7 +49,7 @@ const SPANISH_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56140)'>
+		<g>
 			<path
 				d='M0.345331 16.5517H19.6556C19.8461 16.5517 20.0005 16.3973 20.0005 16.2069V3.79309C20.0005 3.60266 19.8461 3.44824 19.6556 3.44824H0.345331C0.154902 3.44828 0.000488281 3.60266 0.000488281 3.79309V16.2069C0.000488281 16.3973 0.154902 16.5517 0.345331 16.5517Z'
 				fill='#C8414B'
@@ -202,14 +198,10 @@ const SPANISH_FLAG = () => (
 				fill='#C8414B'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56140'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const FRENCH_FLAG = () => (
+
+export const FrenchFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -217,7 +209,7 @@ const FRENCH_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56128)'>
+		<g>
 			<path
 				d='M6.66668 16.5515H0.344844C0.154414 16.5515 0 16.3971 0 16.2066V3.79284C0 3.60241 0.154414 3.448 0.344844 3.448H6.66668V16.5515Z'
 				fill='#41479B'
@@ -231,14 +223,10 @@ const FRENCH_FLAG = () => (
 				fill='#FF4B55'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56128'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const ITALIAN_FLAG = () => (
+
+const ItalianFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -246,7 +234,7 @@ const ITALIAN_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56131)'>
+		<g>
 			<path
 				d='M6.66619 16.5515H0.344355C0.153926 16.5515 -0.000488281 16.3971 -0.000488281 16.2066V3.79284C-0.000488281 3.60241 0.153926 3.448 0.344355 3.448H6.66619V16.5515Z'
 				fill='#73AF00'
@@ -260,14 +248,10 @@ const ITALIAN_FLAG = () => (
 				fill='#FF4B55'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56131'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const GERMAN_FLAG = () => (
+
+export const GermanFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -275,7 +259,7 @@ const GERMAN_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56134)'>
+		<g>
 			<path
 				d='M20.0005 7.81609H0.000488281V3.79309C0.000488281 3.60266 0.154902 3.44824 0.345331 3.44824H19.6556C19.8461 3.44824 20.0005 3.60266 20.0005 3.79309L20.0005 7.81609Z'
 				fill='#464655'
@@ -289,14 +273,9 @@ const GERMAN_FLAG = () => (
 				fill='#FF4B55'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56134'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const PORTUGUESE_FLAG = () => (
+const PortugueseFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -304,7 +283,7 @@ const PORTUGUESE_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56137)'>
+		<g>
 			<path
 				d='M19.6556 16.5517H0.345331C0.154902 16.5517 0.000488281 16.3973 0.000488281 16.2069V3.79309C0.000488281 3.60266 0.154902 3.44824 0.345331 3.44824H19.6556C19.8461 3.44824 20.0005 3.60266 20.0005 3.79309V16.2069C20.0005 16.3973 19.846 16.5517 19.6556 16.5517Z'
 				fill='#FF4B55'
@@ -374,14 +353,9 @@ const PORTUGUESE_FLAG = () => (
 				fill='#41479B'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56137'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
-const DUTCH_FLAG = () => (
+export const DutchFlag = () => (
 	<svg
 		width='20'
 		height='20'
@@ -389,7 +363,7 @@ const DUTCH_FLAG = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<g clipPath='url(#clip0_200_56190)'>
+		<g>
 			<path
 				d='M19.9995 7.81609H-0.000488281V3.79309C-0.000488281 3.60266 0.153925 3.44824 0.344355 3.44824H19.6547C19.8451 3.44824 19.9995 3.60266 19.9995 3.79309L19.9995 7.81609Z'
 				fill='#FF4B55'
@@ -403,19 +377,14 @@ const DUTCH_FLAG = () => (
 				fill='#F5F5F5'
 			/>
 		</g>
-		<defs>
-			<clipPath id='clip0_200_56190'>
-				<rect width='20' height='20' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
 export const LANGUAGE_FLAGS = {
-	en: ENGLISH_FLAG,
-	es: SPANISH_FLAG,
-	fr: FRENCH_FLAG,
-	it: ITALIAN_FLAG,
-	de: GERMAN_FLAG,
-	pt: PORTUGUESE_FLAG,
-	nl: DUTCH_FLAG,
+	en: EnglishFlag,
+	es: SpanishFlag,
+	fr: FrenchFlag,
+	it: ItalianFlag,
+	de: GermanFlag,
+	pt: PortugueseFlag,
+	nl: DutchFlag,
 };

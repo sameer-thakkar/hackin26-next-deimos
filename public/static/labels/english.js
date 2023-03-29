@@ -1674,6 +1674,7 @@ export const EN = {
 		LOADER_TEXT: 'Please do not close or refresh this page.',
 	},
 	PARTNERS_SECTION_HEADING: 'We Have the Best Partners',
+	OUR_PARTNERS_WORLDWIDE: 'Our Trusted Partners Worldwide',
 	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
 	CANCELLATION_POLICY: {
 		HEADING: 'Amendment Policy',

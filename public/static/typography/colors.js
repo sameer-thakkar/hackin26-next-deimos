@@ -119,6 +119,8 @@ const colors = {
 	CONFIRMATION_GREEN: '#34a853',
 	SUCCESS_GREEN: '#55ca92',
 	BANNER_ORANGE_TEXT: '#e8862b',
+	DARK_BLOB_BG: '#FF007A',
+	DARK_PURPLE_AVATAR_BG: '#231429',
 };
 
 export default colors;
