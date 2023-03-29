@@ -9,15 +9,16 @@ const BiLinkBanner = ({
 	isBiLinkCouponApplied,
 	shouldRemoveUrgencyBanner,
 }) => {
-	const removeSticky =
+	const canCurrentPageShowSticky = !(
 		checkRouteMatch('/confirmation', location) ||
 		checkRouteMatch('/help', location) ||
 		checkRouteMatch('/voucher', location) ||
 		checkRouteMatch('/manage-booking', location) ||
 		checkRouteMatch('/profile', location) ||
-		checkRouteMatch('/search', location);
+		checkRouteMatch('/search', location)
+	);
 
-	if (removeSticky) {
+	if (!canCurrentPageShowSticky) {
 		return null;
 	}
 

@@ -787,7 +787,6 @@ class AppElements extends App {
 								showTimerPopUp={showTimerPopUp}
 								setShowTimerPopUp={this.setShowTimerPopUp}
 								location={location}
-								currentPage={currentPage}
 							/>
 						</Conditional>
 						{/* <FacebookSDK key='fb-sdk' /> */}

@@ -20,13 +20,10 @@ const BiLinkPopup = ({
 	city,
 	showTimerPopUp,
 	setShowTimerPopUp,
-	userGeoLocation,
 	isBiLinkCouponApplied,
 	onShouldRemoveUrgencyBanner,
 	onUrgencyBannerCouponApplied,
 }) => {
-	const { href } = location;
-	const [showTimerBanner, setShowTimerBanner] = useState(true);
 	const [biLink, setBiLink] = useState(location.query.bi);
 	let bannerInfoFromBiLink = getBannerInfo(location, city);
 	const { applyUtfDecoding } = bannerInfoFromBiLink;
@@ -34,38 +31,14 @@ const BiLinkPopup = ({
 		bannerInfoFromBiLink = decodeUtf8BiLink(location);
 	}
 
-	const removePopup =
+	const canCurrentPageShowPopup = !(
 		checkRouteMatch('/confirmation', location) ||
 		checkRouteMatch('/help', location) ||
 		checkRouteMatch('/voucher', location) ||
 		checkRouteMatch('/manage-booking', location) ||
 		checkRouteMatch('/profile', location) ||
-		checkRouteMatch('/search', location);
-
-	useEffect(() => {
-		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
-		if (!enableGeoLocationDiscount) {
-			setShowTimerBanner(true);
-		}
-	}, []);
-
-	useEffect(() => {
-		if (userGeoLocation) {
-			const { isUserCountrySameAsCurrentCountryCode } = userGeoLocation;
-			const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
-			if (
-				isUserCountrySameAsCurrentCountryCode === false &&
-				enableGeoLocationDiscount &&
-				href !== '/'
-			) {
-				setShowTimerBanner(true);
-			}
-		}
-	}, [userGeoLocation]);
-
-	useEffect(() => {
-		setBiLink(location.query.bi);
-	}, [location]);
+		checkRouteMatch('/search', location)
+	);
 
 	useEffect(() => {
 		onShouldRemoveUrgencyBanner(false);
@@ -78,12 +51,13 @@ const BiLinkPopup = ({
 			const { coupon, shouldActivate, biParam, promotionType } =
 				urgencyBannerSetting ?? {};
 
-			if (shouldActivate && biParam && !removePopup) {
+			if (shouldActivate && biParam && canCurrentPageShowPopup) {
 				updateUrgencyBannerSetting(false, coupon, promotionType);
 				setBiLink(biParam);
 			}
 		};
 
+		setBiLink(location.query.bi);
 		handleUrgencyBanner();
 	}, [location]);
 
@@ -93,6 +67,7 @@ const BiLinkPopup = ({
 			setShowTimerPopUp={setShowTimerPopUp}
 			showTimerPopUp={showTimerPopUp}
 			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
+			canCurrentPageShowPopup={canCurrentPageShowPopup}
 		/>
 	);
 };
