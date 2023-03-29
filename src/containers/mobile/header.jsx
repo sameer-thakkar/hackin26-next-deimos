@@ -1,8 +1,10 @@
 /* Node Dependencies */
 import React from 'react';
+import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -24,15 +26,20 @@ import {
 	getCurrentPage,
 	getHost,
 	getLanguages,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
+	getSearchPageUrl,
 	getSourceFromUrl,
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
-import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
+import {
+	getABTestingVariantBySandboxId,
+	getExperimentVariables,
+} from 'Utils/experiments/experimentUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	checkIfClassNameExistsInList,
@@ -40,34 +47,42 @@ import {
 	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
+	throttle,
 } from 'Utils/gen';
+import { trackEvent } from 'Utils/analytics';
 
 /* Assets */
 import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
+import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 import { Chevron } from 'Assets/commonSvgs';
 
 /* Constants */
-import { EXPERIMENTS } from 'Constants/experiments';
+import { EXPERIMENTS, EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import {
 	BOOKING_FLOW_STAGE,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
+	SEARCH_LOCATION,
 } from 'Constants/constants';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
+const DummySearchBox = dynamic(() =>
+	import('Components/mobile/dummySearchBox'),
+);
+
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.div`
 	&.mobile-header {
 		position: sticky;
 		top: 0;
-		display: flex;
-		justify-content: space-between;
 		width: 100%;
-		height: 5.6rem;
+		/* height: 5.6rem; */
 		background-color: ${({ $transparentBg }) =>
 			!$transparentBg && colors.WHITE};
 		background: ${({ $transparentBg }) =>
@@ -94,8 +109,7 @@ const StyledMobileHeader = styled.div`
 		}
 
 		.left,
-		.right,
-		.center {
+		.right {
 			height: 5.6rem;
 		}
 
@@ -200,11 +214,54 @@ const StyledMobileHeader = styled.div`
 			}
 		}
 	}
+
+	${({ $showSearchBar }) => $showSearchBar && SearchEfficacy_TreatmentStyles}
+
+	${({ $showSearchBar, $isUpScroll }) =>
+		$showSearchBar &&
+		$isUpScroll &&
+		`
+		&.mobile-header {
+			top: 0;
+		}`}
+`;
+
+const SearchEfficacy_TreatmentStyles = css`
+	&.mobile-header {
+		top: -5rem;
+		transition: all 0.2s ease-in-out;
+
+		.header-first-row {
+			height: 5rem;
+			align-items: center;
+
+			.left,
+			.right {
+				height: 5rem;
+			}
+		}
+	}
+`;
+
+const HeaderFirstRow = styled.div`
+	display: flex;
+	justify-content: space-between;
+`;
+
+const HeaderSecondRow = styled.div`
+	background: ${colors.WHITE};
+	padding-bottom: 1.2rem;
+
+	${({ $isSticky }) =>
+		$isSticky &&
+		`
+		padding: 1.2rem 0;
+	`}
 `;
 
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 1.2rem;
+	margin-left: 0.8rem;
 	cursor: pointer;
 	position: relative;
 	justify-content: center;
@@ -258,6 +315,17 @@ const HeaderElementSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
 	}
+
+	&.search-icon {
+		width: 3.2rem;
+		height: 100%;
+		margin-right: 0.4rem;
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+	}
 `;
 
 class HeaderElements extends React.Component {
@@ -276,10 +344,14 @@ class HeaderElements extends React.Component {
 	state = {
 		hideSearchInHeader: false,
 		activeModal: PROFILE_PAGE_MODAL.NONE,
+		searchEfficacyExperimentVariant: null,
+		scrollPosition: 0,
+		isHeaderFirstRowSticky: false,
 	};
 
 	componentDidMount() {
 		const { gtm } = this.props;
+		this.appMountTime = Date.now();
 		// If hideSearchInHeader already in store, pick it.
 		const { hideSearchInHeader } =
 			typeof data !== 'undefined' && gtm.hideSearchInHeader
@@ -333,6 +405,9 @@ class HeaderElements extends React.Component {
 				characterData: false,
 			});
 		}
+
+		this.getSearchExperimentVariant();
+		window.addEventListener('scroll', throttle(this.scrollHandler, 200));
 	}
 
 	componentDidUpdate(_prevProps, prevState) {
@@ -363,6 +438,34 @@ class HeaderElements extends React.Component {
 			}, 25);
 		}
 	}
+
+	componentWillUnmount() {
+		window.removeEventListener('scroll', throttle(this.scrollHandler, 200));
+	}
+
+	scrollHandler = () => {
+		const { scrollPosition } = this.state;
+		const verticalScroll = window.pageYOffset;
+		const isUpScroll = scrollPosition > verticalScroll;
+
+		this.setState({
+			scrollPosition: verticalScroll,
+			isHeaderFirstRowSticky: isUpScroll,
+		});
+	};
+
+	getSearchExperimentVariant = () => {
+		const { searchEfficacyExperimentVariant } = this.state;
+		const { hsid } = this.props;
+
+		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SEARCH_EFFICACY,
+				hsid,
+			);
+			this.setState({ searchEfficacyExperimentVariant: variant });
+		}
+	};
 
 	hideOnBookingFlow = (currentPage, location) =>
 		currentPage === PAGE_TYPE.BOOKING &&
@@ -456,6 +559,13 @@ class HeaderElements extends React.Component {
 		);
 	}
 
+	searchIconClicked = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
+			Placement: SEARCH_LOCATION.TOP,
+		});
+	};
+
 	render() {
 		if (this.shouldHideHeader()) return null;
 		const {
@@ -471,6 +581,11 @@ class HeaderElements extends React.Component {
 			homePageTransparentBar,
 			location,
 		} = this.props;
+		const {
+			searchEfficacyExperimentVariant,
+			scrollPosition,
+			isHeaderFirstRowSticky,
+		} = this.state;
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
@@ -486,76 +601,125 @@ class HeaderElements extends React.Component {
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 		const isTransparentBar =
 			homePageTransparentBar && isHomePageUrl(location.pathname);
+		const isTreatment =
+			searchEfficacyExperimentVariant ===
+			VARIANTS.SEARCH_EFFICACY_TREATMENT;
+		const hideSearchIcon =
+			isTreatment &&
+			(currentPage === PAGE_TYPE.HOME ||
+				currentPage === PAGE_TYPE.CITY ||
+				currentPage === PAGE_TYPE.COLLECTION) &&
+			!doesCurrentRouteIncludeString('search', location);
+		const showSearchBar =
+			currentPage === PAGE_TYPE.HOME
+				? hideSearchIcon && !homePageTransparentBar
+				: hideSearchIcon;
 
 		return (
 			<StyledMobileHeader
 				currentPage={currentPage}
 				className='mobile-header'
 				$transparentBg={isTransparentBar}
+				$showSearchBar={showSearchBar}
+				$isUpScroll={isHeaderFirstRowSticky}
 				ref={this.selfRef}
 			>
-				<div className='left confirmation-header'>
-					<Conditional if={this.shouldShowBackButton()}>
-						<button onClick={() => router.back()}>
-							<Chevron orientation='left' />
-						</button>
-					</Conditional>
-
-					<Conditional if={!this.shouldShowBackButton()}>
-						<Logo
-							forceFullyWhitewash={homePageTransparentBar}
-							clickUrl='/'
-						/>
-					</Conditional>
-				</div>
-				<div className='right'>
-					<HeaderElementSection
-						$whiteText={isTransparentBar}
-						onClick={this.changeLanguageOnClick}
-					>
-						<Conditional
-							if={
-								!isErrorPage &&
-								(!isStudentDiscountPage ||
-									this.showHeaderLanguageOnly())
-							}
-						>
-							<GlobeIcon
-								isMobile={true}
-								className='descriptionIcon'
-								stroke={isTransparentBar && colors.WHITE}
-							/>
-							<span className='elementText'>{languageText}</span>
+				<HeaderFirstRow className={'header-first-row'}>
+					<div className='left confirmation-header'>
+						<Conditional if={this.shouldShowBackButton()}>
+							<button onClick={() => router.back()}>
+								<Chevron orientation='left' />
+							</button>
 						</Conditional>
-					</HeaderElementSection>
-					<Conditional
-						if={
-							!isStudentDiscountPage &&
-							!this.showHeaderLanguageOnly()
-						}
-					>
+
+						<Conditional if={!this.shouldShowBackButton()}>
+							<Logo
+								forceFullyWhitewash={homePageTransparentBar}
+								clickUrl='/'
+							/>
+						</Conditional>
+					</div>
+					<div className='right'>
+						<Conditional if={!hideSearchIcon}>
+							<Link href={getSearchPageUrl(lang)} passHref>
+								<HeaderElementSection
+									as={'a'}
+									className={'search-icon'}
+									onClick={this.searchIconClicked}
+								>
+									<SearchIcon
+										stroke={
+											!isTransparentBar &&
+											colors.GREY_DS.G2
+										}
+									/>
+								</HeaderElementSection>
+							</Link>
+						</Conditional>
 						<HeaderElementSection
 							$whiteText={isTransparentBar}
-							onClick={this.changeCurrencyOnClick}
+							onClick={this.changeLanguageOnClick}
 						>
-							<span className='elementText no-margin currency-local-symbol'>
-								{currencyLocalSymbol}
-							</span>
 							<Conditional
 								if={
-									currencyLocalSymbol.trim() !==
-									currency.trim()
+									!isErrorPage &&
+									(!isStudentDiscountPage ||
+										this.showHeaderLanguageOnly())
 								}
 							>
-								<span className='elementText'>{currency}</span>
+								<GlobeIcon
+									isMobile={true}
+									className='descriptionIcon'
+									stroke={isTransparentBar && colors.WHITE}
+								/>
+								<span className='elementText'>
+									{languageText}
+								</span>
 							</Conditional>
 						</HeaderElementSection>
-					</Conditional>
-				</div>
-				{!isErrorPage &&
-					(!isStudentDiscountPage || this.showHeaderLanguageOnly()) &&
-					this.getLanguageSelectorModal()}
-				{!isStudentDiscountPage && this.getCurrencySelectorModal()}
+						<Conditional
+							if={
+								!isStudentDiscountPage &&
+								!this.showHeaderLanguageOnly()
+							}
+						>
+							<HeaderElementSection
+								$whiteText={isTransparentBar}
+								onClick={this.changeCurrencyOnClick}
+							>
+								<span className='elementText no-margin currency-local-symbol'>
+									{currencyLocalSymbol}
+								</span>
+								<Conditional
+									if={
+										currencyLocalSymbol.trim() !==
+										currency.trim()
+									}
+								>
+									<span className='elementText'>
+										{currency}
+									</span>
+								</Conditional>
+							</HeaderElementSection>
+						</Conditional>
+					</div>
+					{!isErrorPage &&
+						(!isStudentDiscountPage ||
+							this.showHeaderLanguageOnly()) &&
+						this.getLanguageSelectorModal()}
+					{!isStudentDiscountPage && this.getCurrencySelectorModal()}
+				</HeaderFirstRow>
+				<Conditional if={showSearchBar}>
+					<HeaderSecondRow
+						$isSticky={scrollPosition && !isHeaderFirstRowSticky}
+						className={'header-second-row'}
+					>
+						<DummySearchBox
+							isSticky
+							appMountTime={this.appMountTime}
+						/>
+					</HeaderSecondRow>
+				</Conditional>
 			</StyledMobileHeader>
 		);
 	}
@@ -580,6 +744,7 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		location,
 		pathname,
+		hsid: getSandboxID(state),
 	};
 };
 

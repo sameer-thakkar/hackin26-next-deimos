@@ -2,13 +2,14 @@
 import React from 'react';
 import Router from 'next/router';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import PropTypes from 'prop-types';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utilities */
-import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
+import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getCityCountryName,
@@ -21,32 +22,63 @@ import {
 	getCloseByCityCodes,
 	getCurrentCity,
 	getDiscoverableCityCodes,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import { getWebPathString, isHomePageUrl } from 'Utils/urlUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { doesCityMatchesQuery } from 'Utils/searchUtils';
 
 /* Components/Containers */
 import SearchResults from 'Components/common/searchResults';
 import Conditional from 'Components/common/conditional';
-import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import SearchPlaceholder from 'Components/common/searchPlaceholder';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Assets */
+import { CloseSVGIcon } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
+import { Arrow } from 'Assets/svg/homePage';
 
 /* Typography */
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Constants */
 import {
+	DESKTOP_HEADER_Z_INDEX,
+	HSID_DEFAULT_VALUE,
+	MAX_RESULTS_SEARCH_DROPDOWN,
 	PAGE_TYPE,
 	SEARCH_DEBOUNCE_DELAY,
+	SEARCH_ENTITY_TYPE,
+	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SEARCH_EFFICACY_EXP_VALUES,
+} from 'Constants/analytics';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+
+const NoSearchResults = dynamic(
+	() => import('Components/common/noSearchResults'),
+	{ ssr: false },
+);
 
 /* Styled Components */
+const fadeInAnimation = $finalTopValue => keyframes`
+	0% {
+		top: 0;
+		opacity: 0;
+	}
+	100% {
+		top: ${$finalTopValue};
+		opacity: 1;
+	}
+`;
+
 const StyledUniversalSearchStrip = styled.div`
 	position: relative;
 	top: ${({ $leftLayout }) => ($leftLayout ? '0' : '0.4rem')};
@@ -55,19 +87,6 @@ const StyledUniversalSearchStrip = styled.div`
 	display: flex;
 	justify-content: ${({ $leftLayout }) =>
 		$leftLayout ? 'flex-start' : 'center'};
-	.top-modified {
-		top: 6.4rem !important;
-	}
-
-	.universal-dropdown-container {
-		top: ${({ $leftLayout }) => ($leftLayout ? '6.6' : '5.6rem')};
-	}
-
-	&:focus-within {
-		.city-selector-wrapper {
-			border: 1px solid ${colors.GREY_DS.G5};
-		}
-	}
 `;
 
 const StyledUniversalSearchWrapper = styled.div`
@@ -79,38 +98,41 @@ const StyledUniversalSearchWrapper = styled.div`
 	background: ${colors.GREY_DS.G8};
 	border: 1px solid ${colors.GREY_DS.G6};
 	height: ${({ $leftLayout }) => ($leftLayout ? '6.4rem' : '4.8rem')};
+	width: 40.8rem;
+	border-radius: 0.8rem;
+
 	${({ $leftLayout }) =>
 		$leftLayout &&
 		`
 		background: ${colors.WHITE};
-		filter: drop-shadow(0px -1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.12));`}
+		filter: drop-shadow(0px -1px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.12));
+	`}
 
-	width: 40.8rem;
-	border-radius: 0.8rem;
-
-	.location-pin-icon {
+	.search-helper-icon {
 		width: 2rem;
 		height: 2rem;
-		margin-left: 1.6rem;
+		position: absolute;
+		right: 1.6rem;
+		cursor: pointer;
+
 		${({ $leftLayout }) =>
 			$leftLayout &&
 			`
 		width: 2.4rem;
 		height: 2.4rem;
-		position: absolute;
-		right: 20px;
+		right: 2rem;
 		`}
 	}
 
 	input {
-		padding-right: 4.5rem;
 		width: 100%;
-		margin-left: ${({ $leftLayout }) => ($leftLayout ? '0' : '0.8rem')};
 		height: 100%;
 		background: inherit;
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		padding-left: ${({ $leftLayout }) => $leftLayout && '2rem'};
+		padding: ${({ $leftLayout }) =>
+			$leftLayout ? ' 0 2rem 0 1.6rem' : '0 1.6rem 0'};
+
 		&::placeholder {
 			color: ${colors.GREY_DS.G4};
 		}
@@ -119,117 +141,82 @@ const StyledUniversalSearchWrapper = styled.div`
 			outline: none;
 		}
 	}
+
+	${({ $isSearchFocused }) =>
+		$isSearchFocused &&
+		`
+			background: ${colors.WHITE};
+			border: 1px solid ${colors.WHITE};
+			box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+				0px 2px 8px rgba(0, 0, 0, 0.1);
+			width: 50.8rem;
+			transition: width 0.2s ease-in-out;
+			z-index: 1001;
+	`}
 `;
 
 const UniversalSearchResultsDropdown = styled.div`
 	position: absolute;
-	top: 7.2rem;
-	left: 0;
-	right: 0;
+	top: 0;
 	width: ${props =>
-		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
-	border-radius: 0.8em;
+		props.pageType === PAGE_TYPE.CITIES ? '38.4rem' : '50.8rem'};
+	border-radius: 0.8rem;
 	background: ${colors.WHITE};
-	z-index: 99;
-	padding: 1.6em 0 1.2em 0;
+	z-index: ${({ $isSearchFocused }) => ($isSearchFocused ? 1000 : 99)};
+	padding: 1.6rem 0 1.6rem 0;
 	filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
 		drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
+	animation: ${({ $leftLayout }) =>
+			fadeInAnimation($leftLayout ? '7.4rem' : '5.6rem')}
+		0.4s ease-in-out forwards;
 `;
 
 const SearchResultLinks = styled.a`
 	display: flex;
-	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.6rem 1.6rem;
 
-	img {
-		border-radius: 4px;
-		max-width: fit-content;
-	}
-
-	&.city-link-desktop {
-		padding: 0.8rem 1.6rem;
-		font-size: 1rem;
-
-		&:hover,
-		&.hovered {
-			background: ${colors.GREY['F8']};
-		}
-	}
-
-	&.city-link {
-		padding: 0.8rem 1.6rem;
-		font-size: 1rem;
-	}
-
-	.icon-container {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		width: 4.4rem;
-		height: 4.4rem;
-		border: 1px solid ${colors.GREY.E2};
-		background-color: ${colors.GREY.F8};
-		border-radius: 0.4rem;
-		flex-shrink: 0;
-
-		svg {
-			width: 1.8rem;
-			height: 1.8rem;
-		}
-	}
-
-	.city-description {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		margin-left: 1.2em;
-		font-size: 10px;
-
-		.city-name {
-			color: ${colors.GREY['44']};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		}
-
-		.country-name {
-			margin-top: 0.2rem;
-
-			color: ${colors.GREY['88']};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		}
+	&:hover,
+	&.hovered {
+		background: ${colors.GREY['F8']};
 	}
 
 	.search-item-container {
 		display: flex;
-		font-size: 10px;
-		margin-left: 1.2em;
-		justify-content: center;
-		align-items: center;
-
-		.input-text {
-			font-size: 1.4em;
-			font-family: ${fonts.HALYARD.DISPLAY};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-			color: ${colors.GREY['44']};
-			line-height: 1.2857142857em;
-
-			&.query-text {
-				word-break: break-all;
-				display: -webkit-box;
-				-webkit-line-clamp: 1;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-			}
-		}
 
 		.search-text {
-			color: ${colors.GREY['88']};
-			margin-right: 0.4em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			color: ${colors.GREY_DS.G4};
+		}
+
+		.query-text {
+			word-break: break-all;
+			display: -webkit-box;
+			-webkit-line-clamp: 1;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			margin-left: 0.4rem;
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
 `;
 
+const ModalContainer = styled.div`
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.4);
+	width: 100%;
+	height: 100vh;
+	z-index: 999;
+`;
+
 const TOP_DESTINATIONS = 'Top Destinations';
 const RECENTLY_SEARCHED = 'Recently Searched';
-const SEARCH_PLACEHOLDER = 'Where are you heading?';
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -251,8 +238,12 @@ class UniversalSelectorElements extends React.Component {
 		topProductSearchCodeResults: [],
 		topCollectionsSearchCodeResults: [],
 		hoveredItem: 0,
+		searchEfficacyExperimentVariant: null,
+		isPlaceholderAnimationTracked: false,
 	};
+
 	containerRef = React.createRef();
+	inputRef = React.createRef();
 
 	sendAnalyticsEvent = ({ query, loadTime }) => {
 		const { searchLocation } = this.props;
@@ -280,7 +271,22 @@ class UniversalSelectorElements extends React.Component {
 		});
 	};
 
-	componentDidUpdate(prevProps, prevState) {
+	componentDidMount() {
+		const { searchLocation } = this.props;
+		this.appMountTime = Date.now();
+
+		if (searchLocation === SEARCH_LOCATION.TOP) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SEARCH_EFFICACY,
+				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
+					SEARCH_EFFICACY_EXP_VALUES.STICKY_SEARCH,
+			});
+		}
+	}
+
+	componentDidUpdate(_prevProps, prevState) {
 		const {
 			universalInputValue,
 			isFetchingCityResults,
@@ -290,6 +296,8 @@ class UniversalSelectorElements extends React.Component {
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
 		} = this.state;
+		const { universalInputValue: prevUniversalInputValue } = prevState;
+
 		if (
 			!isFetchingCollectionsResults &&
 			!isFetchingExperiencesResults &&
@@ -304,14 +312,80 @@ class UniversalSelectorElements extends React.Component {
 			this.onSuggestionsRendered?.();
 		}
 
-		if (prevState.universalInputValue !== this.state.universalInputValue) {
-			this.debouncedFetchSuggestions(this.state.universalInputValue);
+		switch (true) {
+			case !prevUniversalInputValue && !!universalInputValue:
+				this.fetchSuggestions(universalInputValue);
+				break;
+			case prevUniversalInputValue !== universalInputValue:
+				this.debouncedFetchSuggestions(universalInputValue);
+				break;
+			default:
+				break;
 		}
+
+		this.getSearchExperimentVariant();
 	}
 
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
+		this.onSearchFocusOut();
 	}
+
+	setIsPlaceholderAnimationTracked = isAnimationTracked =>
+		this.setState({ isPlaceholderAnimationTracked: isAnimationTracked });
+
+	onSearchFocus = () => {
+		const { searchLocation } = this.props;
+
+		this.inputRef.current.focus();
+
+		const body = document.querySelector('body');
+		body.style.overflow = 'hidden';
+
+		// Header was overlapping the modal because of the DOM structure.
+		if (searchLocation === SEARCH_LOCATION.LEFT) {
+			const header = document.querySelector('.header-wrapper');
+			header.style.zIndex = 0;
+		}
+	};
+
+	onSearchFocusOut = () => {
+		const { searchLocation } = this.props;
+
+		const body = document.querySelector('body');
+		const header = document.querySelector('.header-wrapper');
+
+		body.style.overflow = 'auto';
+
+		if (searchLocation === SEARCH_LOCATION.LEFT && header) {
+			header.style.zIndex = DESKTOP_HEADER_Z_INDEX; // header's default z-index value.
+		}
+
+		this.setState({
+			isUniversalSearchInputFocused: false,
+			universalInputValue: '',
+		});
+	};
+
+	handleClearInput = () => {
+		this.setState({
+			universalInputValue: '',
+		});
+		this.inputRef.current.focus();
+	};
+
+	getSearchExperimentVariant = () => {
+		const { searchEfficacyExperimentVariant } = this.state;
+		const { hsid } = this.props;
+
+		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SEARCH_EFFICACY,
+				hsid,
+			);
+			this.setState({ searchEfficacyExperimentVariant: variant });
+		}
+	};
 
 	calculateLoadTime = ({ query, startTime }) => {
 		const onSuggestionsRendered = () => {
@@ -325,7 +399,12 @@ class UniversalSelectorElements extends React.Component {
 	fetchSuggestions = query => {
 		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
 			this.props;
-		if (query.length > 0) {
+		const { searchEfficacyExperimentVariant } = this.state;
+		const isTreatment =
+			searchEfficacyExperimentVariant ===
+			VARIANTS.SEARCH_EFFICACY_TREATMENT;
+
+		if (query.length) {
 			this.onSuggestionsRendered = this.calculateLoadTime({
 				query,
 				startTime: Date.now(),
@@ -337,53 +416,41 @@ class UniversalSelectorElements extends React.Component {
 					isFetchingExperiencesResults: true,
 				},
 				() => {
-					citySearchIndex
-						.search(
-							query,
-							getAlgoliaIndexSetting(
-								[
-									'displayName',
-									'country.displayName',
-									'timeZone',
-								],
-								1,
-								true,
-							),
-						)
-						.then(({ hits }) => {
-							this.setState({
-								topCitySearchCodeResults: hits,
-								isFetchingCityResults: false,
-							});
+					getSearchResultsForIndex({
+						searchIndex: citySearchIndex,
+						query,
+						indexSetting: SEARCH_INDEX_SETTINGS.CITY,
+					}).then(cityHits => {
+						this.setState({
+							topCitySearchCodeResults: cityHits,
+							isFetchingCityResults: false,
 						});
+					});
 
-					productSearchIndex
-						.search(
-							query,
-							getAlgoliaIndexSetting(
-								['name', 'summary', 'highlights'],
-								2,
-								false,
-							),
-						)
-						.then(({ hits }) => {
-							this.setState({
-								topProductSearchCodeResults: hits,
-								isFetchingExperiencesResults: false,
-							});
+					getSearchResultsForIndex({
+						searchIndex: productSearchIndex,
+						query,
+						indexSetting: {
+							...SEARCH_INDEX_SETTINGS.PRODUCT,
+							...(isTreatment && { hitsPerPage: 3 }),
+						},
+					}).then(productHits => {
+						this.setState({
+							topProductSearchCodeResults: productHits,
+							isFetchingExperiencesResults: false,
 						});
+					});
 
-					collectionSearchIndex
-						.search(
-							query,
-							getAlgoliaIndexSetting(['displayName'], 2, false),
-						)
-						.then(({ hits }) => {
-							this.setState({
-								topCollectionsSearchCodeResults: hits,
-								isFetchingCollectionsResults: false,
-							});
+					getSearchResultsForIndex({
+						searchIndex: collectionSearchIndex,
+						query,
+						indexSetting: SEARCH_INDEX_SETTINGS.COLLECTION,
+					}).then(collectionHits => {
+						this.setState({
+							topCollectionsSearchCodeResults: collectionHits,
+							isFetchingCollectionsResults: false,
 						});
+					});
 				},
 			);
 		}
@@ -431,22 +498,13 @@ class UniversalSelectorElements extends React.Component {
 		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
 		}
+		this.onSearchFocus();
 	};
 
 	handleCloseByCities = () => {
 		const { setFetchNearbyCities } = this.props;
 		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
-		}
-	};
-
-	handleClickOutside = e => {
-		if (this.containerRef.current?.contains(document.activeElement)) {
-			return;
-		} else {
-			this.setState({
-				isUniversalSearchInputFocused: false,
-			});
 		}
 	};
 
@@ -466,18 +524,19 @@ class UniversalSelectorElements extends React.Component {
 		const { searchLocation } = this.props;
 
 		switch (searchType) {
-			case 'city':
+			case SEARCH_ENTITY_TYPE.CITY:
 				suggestionType = ANALYTICS_PROPERTIES.CITY;
 				break;
-			case 'collections':
+			case SEARCH_ENTITY_TYPE.COLLECTION:
 				suggestionType = ANALYTICS_PROPERTIES.COLLECTION;
 				break;
-			case 'product':
+			case SEARCH_ENTITY_TYPE.PRODUCT:
 				suggestionType = ANALYTICS_PROPERTIES.EXPERIENCE;
 				break;
 			default:
 				break;
 		}
+
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTION_CLICKED,
 			[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType,
@@ -491,13 +550,17 @@ class UniversalSelectorElements extends React.Component {
 
 	handleKeyBoardKeys = event => {
 		const { which } = event;
-		const { hoveredItem } = this.state;
-		const searchDropdownItems =
-			document.querySelectorAll('.city-link-desktop');
+		const { hoveredItem, universalInputValue } = this.state;
+		const searchDropdownItems = document.querySelectorAll(
+			'.result-link-desktop',
+		);
 		let newHoveredItem = hoveredItem;
 		const currentHoveredElement = document.querySelectorAll(
-			'.city-link-desktop.hovered',
+			'.result-link-desktop.hovered',
 		);
+		const hasResults = universalInputValue
+			? this.getCombinedResults().length > 0
+			: true;
 		if (which === 40) {
 			newHoveredItem =
 				hoveredItem === searchDropdownItems.length
@@ -528,7 +591,7 @@ class UniversalSelectorElements extends React.Component {
 				}
 				currentDropdownItem.classList.add('hovered');
 			}
-		} else if (which === 13) {
+		} else if (which === 13 && hasResults) {
 			const { lang, currentCity } = this.props;
 			let cityDisplayName = '';
 			if (currentCity) {
@@ -561,32 +624,42 @@ class UniversalSelectorElements extends React.Component {
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
+			searchEfficacyExperimentVariant,
+			universalInputValue,
 		} = this.state;
 
-		const labelResults = ({ arr, key, val }) => {
+		const labelResults = ({ arr, key = 'searchType', val }) => {
 			return arr.map(item => {
 				item[key] = val;
 				return item;
 			});
 		};
 
-		const combinedResults = [
-			...labelResults({
-				arr: topCollectionsSearchCodeResults,
-				key: 'searchType',
-				val: 'collections',
-			}),
-			...labelResults({
-				arr: topProductSearchCodeResults,
-				key: 'searchType',
-				val: 'product',
-			}),
-			...labelResults({
-				arr: topCitySearchCodeResults,
-				key: 'searchType',
-				val: 'city',
-			}),
-		];
+		const collectionResults = labelResults({
+			arr: topCollectionsSearchCodeResults,
+			val: SEARCH_ENTITY_TYPE.COLLECTION,
+		});
+		const productResults = labelResults({
+			arr: topProductSearchCodeResults,
+			val: SEARCH_ENTITY_TYPE.PRODUCT,
+		});
+		const cityResults = labelResults({
+			arr: topCitySearchCodeResults,
+			val: SEARCH_ENTITY_TYPE.CITY,
+		});
+
+		const isTreatment =
+			searchEfficacyExperimentVariant ===
+			VARIANTS.SEARCH_EFFICACY_TREATMENT;
+		const doesCityQueryMatches = doesCityMatchesQuery({
+			query: universalInputValue,
+			cityResult: topCitySearchCodeResults?.[0],
+		});
+		const combinedResults = isTreatment
+			? doesCityQueryMatches
+				? [...cityResults, ...productResults, ...collectionResults]
+				: [...productResults, ...collectionResults, ...cityResults]
+			: [...collectionResults, ...productResults, ...cityResults];
 
 		combinedResults.forEach(results => {
 			const { cityCode, urlSlugs, id, cityName, searchType } = results;
@@ -633,8 +706,15 @@ class UniversalSelectorElements extends React.Component {
 		if (currentCity) {
 			cityDisplayName = currentCity?.displayName;
 		}
-		const { universalInputValue, isUniversalSearchInputFocused } =
-			this.state;
+		const {
+			universalInputValue,
+			isUniversalSearchInputFocused,
+			searchEfficacyExperimentVariant,
+			isFetchingCityResults,
+			isFetchingCollectionsResults,
+			isFetchingExperiencesResults,
+			isPlaceholderAnimationTracked,
+		} = this.state;
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
 			closeByCityCodes &&
@@ -654,34 +734,80 @@ class UniversalSelectorElements extends React.Component {
 		}/search?q=${universalInputValue}&c=${getWebPathString(
 			cityDisplayName,
 		)}`;
+		const combinedSearchResults = this.getCombinedResults();
+		const isFetchingResults =
+			isFetchingCityResults &&
+			isFetchingExperiencesResults &&
+			isFetchingCollectionsResults;
+		const showSearchResultsPageLink =
+			universalInputValue && combinedSearchResults.length;
+		const noResultsFound =
+			universalInputValue &&
+			!isFetchingResults &&
+			!combinedSearchResults.length;
+		const isLeftLayout = searchLocation === SEARCH_LOCATION.LEFT;
+		const isTreatment =
+			searchEfficacyExperimentVariant ===
+			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 
 		return (
 			<StyledUniversalSearchStrip
-				$leftLayout={searchLocation === SEARCH_LOCATION.LEFT}
-				className={'universal-search-strip'}
+				$leftLayout={isLeftLayout}
 				ref={this.containerRef}
 			>
+				<Conditional if={isUniversalSearchInputFocused}>
+					<ModalContainer onClick={this.onSearchFocusOut} />
+				</Conditional>
 				<StyledUniversalSearchWrapper
-					$leftLayout={searchLocation === SEARCH_LOCATION.LEFT}
+					$isSearchFocused={isUniversalSearchInputFocused}
+					$leftLayout={isLeftLayout}
 					className='city-selector-wrapper'
 				>
-					<SmallSearchIconSvg className={'location-pin-icon'} />
+					<Conditional
+						if={
+							!isUniversalSearchInputFocused &&
+							!universalInputValue
+						}
+					>
+						<SearchPlaceholder
+							isLeftLayout={isLeftLayout}
+							itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+							noTrack
+							appMountTime={this.appMountTime}
+							isPlaceholderAnimationTracked={
+								isPlaceholderAnimationTracked
+							}
+							isParentExperimentVariantResolved={
+								searchEfficacyExperimentVariant
+							}
+							setIsPlaceholderAnimationTracked={
+								this.setIsPlaceholderAnimationTracked
+							}
+						/>
+					</Conditional>
 					<input
 						id='universal-search-input'
-						className='universal-search-input-field'
 						type='search'
 						autoComplete='off'
 						value={universalInputValue}
 						onChange={this.handleUniversalSearchInput}
-						placeholder={
-							searchLocation === SEARCH_LOCATION.LEFT
-								? SEARCH_PLACEHOLDER
-								: strings.CITY_SEARCH_PAGE.HEADING
-						}
 						onFocus={this.handleCitySearchFocus}
 						onKeyDown={this.handleKeyBoardKeys}
 						onMouseEnter={this.handleCloseByCities}
+						ref={this.inputRef}
 					/>
+					<Conditional if={!universalInputValue}>
+						<SmallSearchIconSvg
+							onClick={this.handleCitySearchFocus}
+							className={'search-helper-icon'}
+						/>
+					</Conditional>
+					<Conditional if={universalInputValue}>
+						<CloseSVGIcon
+							onClick={this.handleClearInput}
+							className={'search-helper-icon close-icon'}
+						/>
+					</Conditional>
 				</StyledUniversalSearchWrapper>
 
 				<Conditional
@@ -691,6 +817,8 @@ class UniversalSelectorElements extends React.Component {
 					}
 				>
 					<UniversalSearchResultsDropdown
+						$leftLayout={isLeftLayout}
+						$isSearchFocused={isUniversalSearchInputFocused}
 						className={'universal-dropdown-container'}
 					>
 						<Conditional if={showCloseByCities}>
@@ -701,9 +829,10 @@ class UniversalSelectorElements extends React.Component {
 									citiesMap,
 								)}
 								numberOfResults={3}
-								isNearBy={true}
+								isNearBy
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
+								isTreatment={isTreatment}
 							/>
 						</Conditional>
 						<Conditional if={showRecentSearches}>
@@ -711,31 +840,32 @@ class UniversalSelectorElements extends React.Component {
 								title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
 								results={recentCitySearches}
 								numberOfResults={5}
-								isRecentSearches={true}
+								isRecentSearches
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
+								isTreatment={isTreatment}
 							/>
 						</Conditional>
-						<Conditional if={universalInputValue.length > 0}>
+						<Conditional if={universalInputValue.length}>
 							<SearchResults
-								title={null}
-								results={this.getCombinedResults()}
-								numberOfResults={5}
+								title={strings.SEARCH_RESULTS}
+								results={combinedSearchResults}
+								numberOfResults={MAX_RESULTS_SEARCH_DROPDOWN}
 								isNearBy={false}
 								isSearchResults={true}
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
+								isTreatment={isTreatment}
 							/>
 						</Conditional>
-						<Conditional if={universalInputValue}>
+						<Conditional if={showSearchResultsPageLink}>
 							<Link
 								as={searchPageUrl}
 								href={searchPageUrl}
 								passHref
 							>
 								<SearchResultLinks
-									className='city-link-desktop'
-									href={searchPageUrl}
+									className='result-link-desktop'
 									onClick={() =>
 										this.handleResultsClick({
 											searchType:
@@ -743,22 +873,23 @@ class UniversalSelectorElements extends React.Component {
 										})
 									}
 								>
-									<div className={'icon-container'}>
-										<SmallSearchIconSvg className='digital-icon' />
-									</div>
 									<div className={'search-item-container'}>
-										<h2 className='input-text search-text'>
+										<LSpan className='search-text'>
 											{
 												strings.STICKY_FOOTER.HEADING
 													.SEARCH
 											}
-										</h2>
-										<h2 className='input-text query-text'>
+										</LSpan>
+										<LSpan className='query-text'>
 											{universalInputValue}
-										</h2>
+										</LSpan>
 									</div>
+									<Arrow />
 								</SearchResultLinks>
 							</Link>
+						</Conditional>
+						<Conditional if={noResultsFound}>
+							<NoSearchResults />
 						</Conditional>
 					</UniversalSearchResultsDropdown>
 				</Conditional>
@@ -772,10 +903,9 @@ const mapStateToProps = state => ({
 	cityCodes: getDiscoverableCityCodes(state),
 	closeByCityCodes: getCloseByCityCodes(state),
 	currentCity: getCurrentCity(state),
+	hsid: getSandboxID(state),
 });
 
-const UniversalSearch = connect(mapStateToProps)(
-	enhanceWithClickOutside(UniversalSelectorElements),
-);
+const UniversalSearch = connect(mapStateToProps)(UniversalSelectorElements);
 
 export default UniversalSearch;

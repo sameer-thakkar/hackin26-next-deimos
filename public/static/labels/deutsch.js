@@ -1813,5 +1813,7 @@ export const DE = {
 		'Nicht zufrieden? Dann gibts das Geld zurück. Wir sind nicht übermütig. Bloß überzeugt.',
 	HOME_PAGE_BANNER_HEADING:
 		'Die weltbesten Erlebnisse speziell für Sie ausgewählt',
+	SEARCH_RESULTS: 'Suchergebnisse',
+	SEE_MORE_RESULTS_FOR: 'Weitere Ergebnisse für',
 	SPECIAL_OFFER: 'Sonderangebot',
 };

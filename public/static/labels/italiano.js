@@ -1836,5 +1836,7 @@ export const IT = {
 		"Non ti è piaciuta l'esperienza? Ti rimborseremo. Questa è la nostra garanzia.",
 	HOME_PAGE_BANNER_HEADING:
 		'Le migliori esperienze in tutto il mondo, scelte per te',
+	SEARCH_RESULTS: 'Risultati di ricerca',
+	SEE_MORE_RESULTS_FOR: 'Vedi altri risultati per',
 	SPECIAL_OFFER: 'Offerta speciale',
 };

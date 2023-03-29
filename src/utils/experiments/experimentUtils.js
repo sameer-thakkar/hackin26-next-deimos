@@ -49,16 +49,3 @@ export const getABTestingVariantBySandboxId = (
 
 export const getExperimentVariables = experimentName =>
 	(window && window.experiments && window.experiments[experimentName]) || {};
-
-export const getSearchAdoptionExperimentVariant = ({
-	hsid,
-	noTrack = false,
-}) => {
-	if (hsid !== HSID_DEFAULT_VALUE) {
-		return getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SEARCH_ADOPTION,
-			hsid,
-			noTrack,
-		);
-	}
-};

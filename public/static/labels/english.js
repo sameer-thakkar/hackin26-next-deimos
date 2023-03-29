@@ -1140,9 +1140,8 @@ export const EN = {
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
 		NOTHING_FOUND: 'Nothing Found for {0}',
-		NO_RESULT_FOUND: 'No Result Found',
-		NO_RESULT_SUBTEXT:
-			'We could not find any experiences matching your search.',
+		NO_RESULT_FOUND: 'Hmm, no results found.',
+		NO_RESULT_SUBTEXT: 'We couldn’t find anything. Try something else?',
 		GO_HOME: 'Go Home',
 	},
 	// Browser not supported popup
@@ -1908,5 +1907,8 @@ export const EN = {
 		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
 	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
+	SEARCH_RESULTS: 'Search Results',
+	SEE_MORE_RESULTS_FOR: 'See more results for',
+	COUNT_EXPERIENCES: '{0} experiences',
 	SPECIAL_OFFER: 'Special Offer',
 };

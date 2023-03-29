@@ -16,7 +16,11 @@ import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
 
 /* Constants */
-import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	SEARCH_LOCATION,
+	SEARCH_PLACEHOLDER_CONTROL,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
@@ -28,6 +32,9 @@ import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 const SearchInputWrapper = styled.div`
 	border-radius: 8px;
 	background: ${colors.WHITE};
+	display: flex;
+	align-items: center;
+
 	${props =>
 		props.searchLocation === SEARCH_LOCATION.MID
 			? 'margin: 0 0.4em!important;'
@@ -76,14 +83,6 @@ const SearchInputWrapper = styled.div`
 			color: ${colors.GREY['9F']};
 		}
 	}
-
-	input {
-		&:focus {
-			&::placeholder {
-				color: ${colors.GREY['9F']};
-			}
-		}
-	}
 `;
 
 class SearchBoxElements extends React.PureComponent {
@@ -112,7 +111,12 @@ class SearchBoxElements extends React.PureComponent {
 
 	getSearchSvg = () => <SearchBoxIcon className='search-svg' />;
 
-	getPlaceholder = () => strings.CITY_SEARCH_PAGE.HEADING_MOBILE;
+	getPlaceholder = () => {
+		const { currentPage } = this.props;
+		return currentPage === PAGE_TYPE.SEARCH
+			? strings.CITY_SEARCH_PAGE.HEADING_MOBILE
+			: SEARCH_PLACEHOLDER_CONTROL;
+	};
 
 	checkEnter = target => {
 		if (target.charCode === 13) {

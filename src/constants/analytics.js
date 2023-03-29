@@ -221,3 +221,8 @@ export const CITY_PAGE = {
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	NEARBY_CITIES: 'Nearby Cities',
 };
+
+export const SEARCH_EFFICACY_EXP_VALUES = {
+	STICKY_SEARCH: 'Sticky Search Bar',
+	PROMPT_ANIMATION: 'Prompt Animation',
+};

@@ -1,0 +1,82 @@
+import { useEffect, useRef } from 'react';
+import styled from 'styled-components';
+import Lottie from 'lottie-web';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
+import { DINO_LOTTIE_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const StyledContainer = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	margin-bottom: 0.8rem;
+	color: ${colors.GREY_DS.G2};
+
+	.dino-lottie {
+		width: 20rem;
+		height: 20rem;
+	}
+
+	.no-results-heading {
+		margin: 0.8rem 0 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+
+	.no-results-subtext {
+		color: ${colors.GREY_DS.G4};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+
+	@media (max-width: 768px) {
+		margin: 3.2rem 2.4rem 0;
+
+		.dino-lottie {
+			width: 30rem;
+			height: 30rem;
+		}
+
+		.no-results-heading {
+			margin: 1.2rem 0 0.8rem;
+		}
+
+		.no-results-subtext {
+			text-align: center;
+		}
+	}
+`;
+
+const NoSearchResults = () => {
+	const lottieContainerRef = useRef(null);
+
+	useEffect(() => {
+		if (!lottieContainerRef.current) return;
+
+		Lottie.loadAnimation({
+			autoplay: true,
+			loop: true,
+			path: DINO_LOTTIE_URL,
+			container: lottieContainerRef.current,
+		});
+	}, []);
+
+	return (
+		<StyledContainer>
+			<div className='dino-lottie' ref={lottieContainerRef} />
+			<LP className='no-results-heading'>
+				{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+			</LP>
+			<LSpan className='no-results-subtext'>
+				{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
+			</LSpan>
+		</StyledContainer>
+	);
+};
+
+export default NoSearchResults;

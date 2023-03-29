@@ -12,12 +12,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 
 /* Assets */
-import {
-	AccountSvg,
-	CollectionsGridSvg,
-	ExploreSvg,
-	SearchIconSvg,
-} from 'Assets/svg/footer';
+import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
 
 /* Utilities */
 import { getWebPathString } from 'Utils/urlUtils';
@@ -27,17 +22,14 @@ import {
 	getCurrentPage,
 	getHost,
 } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { SEARCH_LOCATION } from 'Constants/constants';
 
 /* Styled Components */
 const StickyFooterWrapper = styled.div`
@@ -94,14 +86,6 @@ const StickyFooterWrapper = styled.div`
 				}
 			}
 		}
-		&.search-tab {
-			svg {
-				path {
-					stroke: ${colors.GREY['22']};
-					stroke-width: 2;
-				}
-			}
-		}
 	}
 `;
 
@@ -117,7 +101,6 @@ class StickyFooterElements extends React.Component {
 	};
 
 	state = {
-		showSearchInStickyFooter: false,
 		hideFooter: false,
 	};
 
@@ -162,18 +145,6 @@ class StickyFooterElements extends React.Component {
 		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
 	};
 
-	handleSearchTabClick = e => {
-		this.sendAnalyticsEvent();
-		this.switchActiveTab(e);
-	};
-
-	sendAnalyticsEvent = () => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
-			Placement: SEARCH_LOCATION.TAB,
-		});
-	};
-
 	removeActiveTab = () => {
 		const node = this.stickyFooterNode.current;
 		if (node) {
@@ -207,9 +178,6 @@ class StickyFooterElements extends React.Component {
 		} = this.props;
 		this.removeActiveTab();
 		switch (true) {
-			case pathname.includes('/search'):
-				this.activateTab('search-tab');
-				break;
 			case pathname.includes('/categories'):
 				this.activateTab('categories-tab');
 				break;
@@ -278,21 +246,6 @@ class StickyFooterElements extends React.Component {
 							</LSpan>
 						</div>
 					</div>
-					<Link href={this.getClickUrl('search')}>
-						<a
-							className={'tile search-tab'}
-							onClick={this.handleSearchTabClick}
-						>
-							<div className='icon'>
-								<SearchIconSvg />
-							</div>
-							<div className='footer-element-text'>
-								<LSpan className={'text'}>
-									{strings.STICKY_FOOTER.HEADING.SEARCH}
-								</LSpan>
-							</div>
-						</a>
-					</Link>
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}

@@ -1,15 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import SearchPlaceholder from 'Components/common/searchPlaceholder';
+
+import { trackEvent } from 'Utils/analytics';
+import { getSandboxID } from 'Utils/stateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { useRouter } from 'next/router';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SEARCH_EFFICACY_EXP_VALUES,
+} from 'Constants/analytics';
+import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
-const StyledSearchInputWrapper = styled.div`
+const StyledSearchInputWrapper = styled.div<{ $isSticky: boolean }>`
 	position: relative;
 	width: 100%;
 	max-width: 100%;
@@ -20,6 +32,8 @@ const StyledSearchInputWrapper = styled.div`
 	overflow: hidden;
 	z-index: 10;
 	display: flex;
+	align-items: center;
+
 	input {
 		display: flex;
 		align-items: center;
@@ -28,6 +42,7 @@ const StyledSearchInputWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 		padding: 0 1.6rem;
 	}
+
 	svg {
 		position: absolute;
 		right: 1.6rem;
@@ -36,9 +51,43 @@ const StyledSearchInputWrapper = styled.div`
 		width: 20px;
 		height: 20px;
 	}
+
+	${({ $isSticky }) =>
+		$isSticky &&
+		` 
+		height: 4rem;
+		box-shadow: none;
+		border-radius: 0.8rem;
+		border: 1px solid ${colors.GREY_DS.G6};
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+	`}
 `;
-const DummySearchBox = ({ searchLocation, placeholder }) => {
+
+type DummySearchBoxProps = {
+	searchLocation: string;
+	isSticky?: boolean;
+	appMountTime?: number;
+};
+
+const DummySearchBox = ({
+	searchLocation,
+	isSticky,
+	appMountTime,
+}: DummySearchBoxProps) => {
 	const router = useRouter();
+	const hsid = useSelector(state => getSandboxID(state));
+	const [componentMountTime, setComponentMountTime] = useState<number>(0);
+	const [
+		searchEfficacyExperimentVariant,
+		setSearchEfficacyExperimentVariant,
+	] = useState<string | null>(null);
+	const [isPlaceholderAnimationTracked, setIsPlaceholderAnimationTracked] =
+		useState<boolean>(false);
+
 	const onSearchClick = () => {
 		const {
 			query: { lang },
@@ -54,9 +103,49 @@ const DummySearchBox = ({ searchLocation, placeholder }) => {
 		return;
 	};
 
+	useEffect(() => {
+		if (componentMountTime) return;
+
+		setComponentMountTime(Date.now());
+	}, []);
+
+	useEffect(() => {
+		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SEARCH_EFFICACY,
+				hsid,
+				true,
+			);
+			setSearchEfficacyExperimentVariant(variant);
+
+			if (variant === VARIANTS.SEARCH_EFFICACY_TREATMENT && isSticky) {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
+					[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+						EXPERIMENT_NAMES.SEARCH_EFFICACY,
+					[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
+						SEARCH_EFFICACY_EXP_VALUES.STICKY_SEARCH,
+					[ANALYTICS_PROPERTIES.LOAD_TIME]: Date.now() - appMountTime,
+				});
+			}
+		}
+	}, [appMountTime, hsid, isSticky, searchEfficacyExperimentVariant]);
+
 	return (
-		<StyledSearchInputWrapper onClick={onSearchClick}>
-			<input type='text' placeholder={placeholder || 'Search'} />
+		<StyledSearchInputWrapper $isSticky={isSticky} onClick={onSearchClick}>
+			<input type='text' />
+			<SearchPlaceholder
+				itemFontLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+				noTrack
+				appMountTime={appMountTime ?? componentMountTime}
+				isParentExperimentVariantResolved={
+					!!searchEfficacyExperimentVariant
+				}
+				isPlaceholderAnimationTracked={isPlaceholderAnimationTracked}
+				setIsPlaceholderAnimationTracked={
+					setIsPlaceholderAnimationTracked
+				}
+			/>
 			<SmallSearchIconSvg className={'location-pin-icon'} />
 		</StyledSearchInputWrapper>
 	);

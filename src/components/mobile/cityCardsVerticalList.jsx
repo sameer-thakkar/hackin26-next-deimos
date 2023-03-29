@@ -83,6 +83,7 @@ const renderVerticalCityCard = ({
 				key={cityCode}
 				as={getCityUrl({ city: cityDetails, paramLang: lang })}
 				href={getCityPageHref({ city: cityDetails, paramLang: lang })}
+				passHref
 			>
 				<CityCardLink
 					onClick={() => onCityClick(cityDetails, onCitySelected)}

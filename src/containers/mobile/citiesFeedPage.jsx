@@ -1,5 +1,5 @@
 /* Node Modules */
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { withRouter } from 'next/router';
@@ -39,12 +39,14 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
+	getSandboxID,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { isBlogSupportedLang } from 'Utils/gen';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
 /* Components/Containers */
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
@@ -63,12 +65,14 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
 import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SECTION_CONSTRUCTOR_PREFIX,
@@ -80,7 +84,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
@@ -198,7 +202,13 @@ const CitiesPageElements = ({
 	recommendedProductIds,
 	pageType,
 	blogPosts,
+	hsid,
 }) => {
+	const [
+		searchEfficacyExperimentVariant,
+		setSearchEfficacyExperimentVariant,
+	] = useState(null);
+
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -215,6 +225,17 @@ const CitiesPageElements = ({
 	useDidUpdateEffect(() => {
 		onCityChange({ cityCode });
 	}, [cityCode]);
+
+	useEffect(() => {
+		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
+			const variant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SEARCH_EFFICACY,
+				hsid,
+				true,
+			);
+			setSearchEfficacyExperimentVariant(variant);
+		}
+	}, [hsid, searchEfficacyExperimentVariant]);
 
 	const componentName = 'cities-page';
 
@@ -268,6 +289,9 @@ const CitiesPageElements = ({
 		});
 	};
 
+	const isTreatment =
+		searchEfficacyExperimentVariant === VARIANTS.SEARCH_EFFICACY_TREATMENT;
+
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -280,12 +304,14 @@ const CitiesPageElements = ({
 				trackClick={trackBannerClick}
 				cityCode={cityCode}
 			/>
-			<div className='feed-container search-feed-container'>
-				<SearchBox
-					currentPage={PAGE_TYPE.CITY}
-					searchLocation={SEARCH_LOCATION.MID}
-				/>
-			</div>
+			<Conditional if={!isTreatment}>
+				<div className='feed-container search-feed-container'>
+					<SearchBox
+						currentPage={PAGE_TYPE.CITY}
+						searchLocation={SEARCH_LOCATION.MID}
+					/>
+				</div>
+			</Conditional>
 			<div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
@@ -474,6 +500,7 @@ const mapStateToProps = (state, ownProps) => {
 		sections,
 		pageType,
 		blogPosts,
+		hsid: getSandboxID(state),
 	};
 };
 

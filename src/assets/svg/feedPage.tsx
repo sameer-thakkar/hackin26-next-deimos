@@ -372,3 +372,19 @@ export const ChevronRightCitiesPage = () => (
 		></path>
 	</svg>
 );
+
+export const DividerDotSvg = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='3'
+		height='3'
+		fill='none'
+		viewBox='0 0 3 3'
+		{...props}
+	>
+		<path
+			fill='#888'
+			d='M.152 2.804H2.06c.036 0 .06-.024.06-.072V.788c0-.048-.024-.084-.06-.084H.152C.116.704.08.74.08.788v1.944c0 .048.024.072.072.072z'
+		></path>
+	</svg>
+);

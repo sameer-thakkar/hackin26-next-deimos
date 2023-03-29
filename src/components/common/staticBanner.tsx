@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -16,8 +17,13 @@ import {
 	HOME_PAGE_VIDEO_BANNER_MWEB,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import DummySearchBox from 'Components/mobile/dummySearchBox';
-import UniversalSearchStrip from 'Components/desktop/universalSearchStrip';
+
+const DummySearchBox = dynamic(
+	() => import('Components/mobile/dummySearchBox'),
+);
+const UniversalSearchStrip = dynamic(
+	() => import('Components/desktop/universalSearchStrip'),
+);
 
 const DWEB_WIDTH = 1440;
 const DWEB_HEIGHT = 640;
@@ -170,11 +176,8 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 				<BannerHeading>
 					{strings.HOME_PAGE_BANNER_HEADING}
 				</BannerHeading>
-				{!PlatformUtils.isDesktop() ? (
-					<DummySearchBox
-						searchLocation={SEARCH_LOCATION.MID}
-						placeholder={strings.WHERE_HEADING}
-					/>
+				{isMobile ? (
+					<DummySearchBox searchLocation={SEARCH_LOCATION.MID} />
 				) : (
 					<UniversalSearchStrip {...searchBarProps} />
 				)}

@@ -25,6 +25,7 @@ import { fetchCollections } from 'Thunks/collections';
 import { strings } from 'Constants/strings';
 import {
 	ALL_COLLECTIONS,
+	DESKTOP_HEADER_Z_INDEX,
 	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
@@ -65,7 +66,6 @@ import { showCategories } from 'Utils/categoryUtils';
 import {
 	checkIfClassNameExistsInList,
 	checkIfErrorPage,
-	checkIfStudentDiscountPage,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
@@ -81,7 +81,6 @@ import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/
 /* Assets */
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
-import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
 const UniversalSearchStrip = dynamic(() =>
@@ -96,9 +95,6 @@ const CategoriesDropdownInformation = dynamic(
 
 const OverflowAnimation = keyframes`
 	0% {
-		overflow: hidden;
-	}
-	99% {
 		overflow: hidden;
 	}
 	100% {
@@ -118,7 +114,7 @@ const HeaderWrapperStyled = styled.div`
 	background-color: ${({ $transparentBg }) =>
 		!$transparentBg && colors.WHITE};
 	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
-	z-index: 100;
+	z-index: ${DESKTOP_HEADER_Z_INDEX};
 	transform: translateZ(0);
 	border-bottom: ${props =>
 		props.currentPage === PAGE_TYPE.HOME ||
@@ -195,7 +191,7 @@ const HeaderWrapperStyled = styled.div`
 			align-items: start;
 			height: 4.8rem;
 			transition: all 0.3s linear 0s;
-			animation: ${OverflowAnimation} 300ms 1;
+			animation: ${OverflowAnimation} 0.3s 1;
 
 			.categories-dropdown-header {
 				.categories-dropdown-small-text {
@@ -779,11 +775,7 @@ class HeaderElements extends React.Component {
 	selfRef = React.createRef();
 
 	render() {
-		const {
-			showLanguageDropdown,
-			showCurrencyDropdown,
-			showAppDownloadDropdown,
-		} = this.state;
+		const { showLanguageDropdown, showAppDownloadDropdown } = this.state;
 		const {
 			landingUrl,
 			host,
@@ -798,7 +790,6 @@ class HeaderElements extends React.Component {
 			currencyCode,
 			languageMap,
 			languageCode,
-			currenciesMap,
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
@@ -815,7 +806,6 @@ class HeaderElements extends React.Component {
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
-		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 		const isTransparentHeader =
 			homePageTransparentBar && isHomePageUrl(location.pathname);
 		const shouldShowSearchStrip =

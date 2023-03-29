@@ -14,7 +14,6 @@ import Conditional from 'Components/common/conditional';
 /* Constants */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
 import SearchItem from './searchItem';
 
@@ -29,13 +28,13 @@ const ResultsItem = styled.div`
 	flex-direction: column;
 `;
 
-const ResultSectionHeading = styled.div`
+export const ResultSectionHeading = styled.div`
 	color: ${colors.GREY['66']};
-	margin: 0.8rem 2.4rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	margin: 0.8rem 2.4rem 0.4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 
 	@media (min-width: 768px) {
-		margin: 0.6666666667rem 1.3333333333rem;
+		margin: 0 1.6rem 0.4rem;
 	}
 `;
 
@@ -50,6 +49,7 @@ const SearchResultsElements = ({
 	handleResultsClick,
 	lang,
 	citiesMap,
+	isTreatment,
 }) => {
 	const onSearchItemClick = ({ rank, searchType }) => {
 		handleResultsClick({
@@ -59,7 +59,7 @@ const SearchResultsElements = ({
 		});
 	};
 
-	if (!results) return;
+	if (!results.length) return null;
 
 	const resultSectionClassName = classNames({
 		'nearby-cities-section': isNearBy,
@@ -89,6 +89,7 @@ const SearchResultsElements = ({
 							id,
 							urlSlugs,
 							urlSlug,
+							countExperiences, // only valid for collections
 						} = result;
 						let { imageUrl } = result;
 						let countryName,
@@ -157,9 +158,10 @@ const SearchResultsElements = ({
 						}
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
-							pageLinkAs = citiesMap?.[cityCode]?.urlSlugs?.lang
-								? lang.toUpperCase()
-								: 'EN';
+							pageLinkAs =
+								citiesMap?.[cityCode]?.urlSlugs?.[
+									lang ? lang.toUpperCase() : 'EN'
+								];
 							pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 								displayName || recentSearchDisplayName,
 							)}&lang=${lang ? lang : 'en'}`;
@@ -197,6 +199,8 @@ const SearchResultsElements = ({
 								name={name}
 								rank={index + 1}
 								onSearchItemClick={onSearchItemClick}
+								countExperiences={countExperiences}
+								isTreatment={isTreatment}
 							/>
 						);
 					})}

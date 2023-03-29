@@ -1815,5 +1815,7 @@ export const PT = {
 		'Não amou? Devolvemos o seu dinheiro. Simples assim.',
 	HOME_PAGE_BANNER_HEADING:
 		'As melhores experiências do mundo selecionadas especialmente para você',
+	SEARCH_RESULTS: 'Resultados da busca',
+	SEE_MORE_RESULTS_FOR: 'Ver mais resultados para',
 	SPECIAL_OFFER: 'Oferta especial',
 };

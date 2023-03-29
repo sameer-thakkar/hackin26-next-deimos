@@ -1995,3 +1995,50 @@ export const OLD_LAYOUT_COLLECTION_IDS = [
 ];
 
 export const MAX_PRODUCT_IN_COLLECTION_GRID = 8;
+
+export const SEARCH_ENTITY_TYPE = {
+	CITY: 'city',
+	PRODUCT: 'product',
+	COLLECTION: 'collections',
+};
+
+export const SEARCH_INDEX_SETTINGS = {
+	CITY: {
+		searchableAttributes: [
+			'displayName',
+			'country.displayName',
+			'timeZone',
+		],
+		hitsPerPage: 1,
+		isLocationSpecificSearchResults: true,
+	},
+	PRODUCT: {
+		searchableAttributes: ['name', 'summary', 'highlights'],
+		hitsPerPage: 2,
+		isLocationSpecificSearchResults: false,
+	},
+	COLLECTION: {
+		searchableAttributes: ['displayName'],
+		hitsPerPage: 2,
+		isLocationSpecificSearchResults: false,
+	},
+};
+
+export const SEARCH_PLACEHOLDER = 'Search for ';
+
+export const SEARCH_PLACEHOLDER_CONTROL = 'Search for experiences and cities';
+
+export const SEARCH_PLACEHOLDER_ITEMS = [
+	'experiences and cities',
+	'Burj Khalifa',
+	'Dubai',
+	'Vatican Museums',
+	'Rome',
+	'Eiffel Tower',
+	'Paris',
+	'experiences and cities',
+];
+
+export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
+
+export const DESKTOP_HEADER_Z_INDEX = 100;
