@@ -1,14 +1,19 @@
 import React from 'react';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import sliceHandler from './sliceHandler';
 import { RichText } from 'prismic-reactjs';
-import Accordion from 'Components/common/slices/accordion';
-import RichContent, { H2, TitleTextCombo } from './richContent';
 import PropTypes from 'prop-types';
-import Conditional from '../conditional';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Accordion from 'Components/common/slices/accordion';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from '../conditional';
+
+import RichContent, { H2, TitleTextCombo } from './richContent';
+import sliceHandler from './sliceHandler';
 
 const StyledTabWrapper = styled.div`
 	display: grid;

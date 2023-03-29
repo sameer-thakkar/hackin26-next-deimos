@@ -1,17 +1,20 @@
 import React from 'react';
 import Link from 'next/link';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourTimeSelectionBase from 'Components/common/tourTimeSelection';
 import SeatingChart from 'Components/mobile/seatingChart';
 import TourSlotsList from 'Components/mobile/tourSlotsList';
-import TourTimeSelectionBase from 'Components/common/tourTimeSelection';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import {
-	getConstructedDateTimeData,
-	getScheduleInfoList,
-} from 'Utils/bookingUtils';
+
+import { CalendarIcon } from 'Assets/svg/bookingPage';
+
 import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
@@ -19,13 +22,17 @@ import {
 	getBookingFlowUrl,
 	isSingleTimeProduct,
 } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import { CalendarIcon } from 'Assets/svg/bookingPage';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
+import {
+	getConstructedDateTimeData,
+	getScheduleInfoList,
+} from 'Utils/bookingUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import Conditional from 'Components/common/conditional';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SelectionSummary = styled.div`
 	display: ${({ $isArabianGrandPrixProduct }) =>

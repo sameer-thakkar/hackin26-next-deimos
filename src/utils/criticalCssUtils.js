@@ -1,20 +1,20 @@
-import { parseCookies, setCookie } from 'nookies';
-import { COOKIE, TIME } from 'Constants/constants';
-
-import mobileCollectionsCriticalCSS from '!!raw-loader!../../public/static/css/critical/collections-mobile-critical-styles.css';
-import desktopCollectionsCriticalCSS from '!!raw-loader!../../public/static/css/critical/collections-desktop-critical-styles.css';
+import desktopBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-desktop-critical-styles.css';
+import mobileBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-mobile-critical-styles.css';
+import desktopCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/category-desktop-critical-styles.css';
+import mobileCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/category-mobile-critical-styles.css';
 import desktopCityCriticalCSS from '!!raw-loader!../../public/static/css/critical/city-desktop-critical-styles.css';
 import mobileCityCriticalCSS from '!!raw-loader!../../public/static/css/critical/city-mobile-critical-styles.css';
-import mobileCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/category-mobile-critical-styles.css';
-import desktopCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/category-desktop-critical-styles.css';
-import mobileSubCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/sub-category-mobile-critical-styles.css';
-import desktopSubCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/sub-category-desktop-critical-styles.css';
-import mobileHomepageCriticalCSS from '!!raw-loader!../../public/static/css/critical/homepage-mobile-critical-styles.css';
-import desktopHomepageCriticalCSS from '!!raw-loader!../../public/static/css/critical/homepage-desktop-critical-styles.css';
-import mobileExperienceCriticalCSS from '!!raw-loader!../../public/static/css/critical/experience-mobile-critical-styles.css';
+import desktopCollectionsCriticalCSS from '!!raw-loader!../../public/static/css/critical/collections-desktop-critical-styles.css';
+import mobileCollectionsCriticalCSS from '!!raw-loader!../../public/static/css/critical/collections-mobile-critical-styles.css';
 import desktopExperienceCriticalCSS from '!!raw-loader!../../public/static/css/critical/experience-desktop-critical-styles.css';
-import mobileBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-mobile-critical-styles.css';
-import desktopBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-desktop-critical-styles.css';
+import mobileExperienceCriticalCSS from '!!raw-loader!../../public/static/css/critical/experience-mobile-critical-styles.css';
+import desktopHomepageCriticalCSS from '!!raw-loader!../../public/static/css/critical/homepage-desktop-critical-styles.css';
+import mobileHomepageCriticalCSS from '!!raw-loader!../../public/static/css/critical/homepage-mobile-critical-styles.css';
+import desktopSubCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/sub-category-desktop-critical-styles.css';
+import mobileSubCategoryCriticalCSS from '!!raw-loader!../../public/static/css/critical/sub-category-mobile-critical-styles.css';
+import { parseCookies, setCookie } from 'nookies';
+
+import { COOKIE, TIME } from 'Constants/constants';
 
 const criticalCSSEnabledPaths = [
 	'/[lang]/collection/[id]',

@@ -3,28 +3,33 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import Calendar from 'Containers/common/calendar';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	handleCachedDateExpiry,
+	validateDateSelection,
+} from 'Utils/bookingFlowUtils';
+import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
+import { readDateSelection } from 'Utils/localStorageUtils';
+import { getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import { getTourCityCode } from 'Utils/productUtils';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import { setBookingDate } from 'Actions/booking';
-import Calendar from 'Containers/common/calendar';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
-import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
-import {
-	getAnalyticsFlowType,
-	handleCachedDateExpiry,
-	validateDateSelection,
-} from 'Utils/bookingFlowUtils';
-import { readDateSelection } from 'Utils/localStorageUtils';
+import { setBookingDate } from 'Actions/booking';
+
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const DateSelectorStyled = styled.div`
 	.calendar-main-wrapper {

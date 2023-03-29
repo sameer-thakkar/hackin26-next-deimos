@@ -1,11 +1,3 @@
-import { ActionTypes } from 'Actions/actions';
-import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
-import {
-	changePageQuery,
-	getSanitizedPaxQuery,
-	getSanitizedTourPaxQuery,
-	removePageQuery,
-} from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
 import {
 	storeDateSelection,
@@ -14,6 +6,16 @@ import {
 	storeTourTimeSelection,
 	write,
 } from 'Utils/localStorageUtils';
+import {
+	changePageQuery,
+	getSanitizedPaxQuery,
+	getSanitizedTourPaxQuery,
+	removePageQuery,
+} from 'Utils/urlUtils';
+
+import { ActionTypes } from 'Actions/actions';
+
+import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
 
 export const resetBookingStore = ({ id }) => ({
 	id: String(id),

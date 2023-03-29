@@ -1,14 +1,31 @@
+/* eslint-disable import/namespace */
+/* eslint-disable import/no-unresolved */
 import React from 'react';
-import * as Sentry from '@sentry/nextjs';
+import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
+import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
+import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
+import * as Sentry from '@sentry/nextjs';
 import { ServerStyleSheet } from 'styled-components';
+
+import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
+
 import {
-	APP_DEEP_LINKS,
-	DEVICE_TYPE,
-	NEWRELIC_RUM_CONFIG,
-	RTL_LANGUAGE_CODES,
-} from 'Constants/constants';
-import PlatformUtils from 'Utils/platformUtils';
+	initializeNoScriptGTM,
+	newRelicPerformanceMonitoring,
+} from 'Server/initializeTrackingScripts';
+
+import Conditional from 'Components/common/conditional';
+import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
+
+import {
+	getCriticalCSSFileForPath,
+	initCriticalPath,
+	isCriticalEnabledPath,
+	isCriticalPath,
+} from 'Utils/criticalCssUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	getFBAppId,
 	getFBPageId,
@@ -17,27 +34,17 @@ import {
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
-import {
-	initializeNoScriptGTM,
-	newRelicPerformanceMonitoring,
-} from 'Server/initializeTrackingScripts';
-import { isWhitelabel } from 'Utils/hostUtils';
-import { getConfigs, getHost } from 'Utils/stateUtils';
-import desktopCss from '!!raw-loader!../public/static/css/desktopStyles.css';
-import mobileCss from '!!raw-loader!../public/static/css/mobileStyles.css';
-import { getSEOLanguageLabel } from 'Utils/urlUtils';
-import {
-	getCriticalCSSFileForPath,
-	initCriticalPath,
-	isCriticalEnabledPath,
-	isCriticalPath,
-} from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
-import Conditional from 'Components/common/conditional';
-import { AppRegistry } from 'react-native';
-import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
-import { InlineFontFace, PreloadFontLinks } from 'Components/common/font';
+import PlatformUtils from 'Utils/platformUtils';
+import { getConfigs, getHost } from 'Utils/stateUtils';
+import { getSEOLanguageLabel } from 'Utils/urlUtils';
+
+import {
+	APP_DEEP_LINKS,
+	DEVICE_TYPE,
+	NEWRELIC_RUM_CONFIG,
+	RTL_LANGUAGE_CODES,
+} from 'Constants/constants';
 
 process.on('unhandledRejection', unhandledRejection => {
 	// eslint-disable-next-line no-console

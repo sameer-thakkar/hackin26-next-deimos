@@ -1,10 +1,25 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import Router from 'next/router';
+import PropTypes from 'prop-types';
+
 import withCookies from 'HOC/withCookies';
+
+import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
+import CreditsSection from 'Components/common/creditsSection';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import ResetPassword from 'Components/desktop/resetPassword';
+import VerticalProductCards from 'Components/desktop/verticalProductCards';
+import WishlistModal from 'Components/desktop/wishlistModal';
+
+import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
+
+import { trackPageView } from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import { getLargerFacebookImage } from 'Utils/imageUtils';
 import {
 	getCurrenciesMap,
@@ -14,7 +29,18 @@ import {
 	getResetPassword,
 	getUser,
 } from 'Utils/stateUtils';
-import { trackPageView } from 'Utils/analytics';
+import { getWebPathString } from 'Utils/urlUtils';
+
+import { fetchCurrencies } from 'Thunks/currency';
+import { fetchProductList } from 'Thunks/productList';
+import {
+	fetchUserDetails,
+	resetAffiliatePassword,
+	signOut,
+	updateAffiliateDetails,
+} from 'Thunks/user';
+import { changePage } from 'Actions/page';
+
 import {
 	CITIES,
 	COOKIE,
@@ -22,27 +48,7 @@ import {
 	PROFILE_PAGE_TAB,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { getWebPathString } from 'Utils/urlUtils';
-import { changePage } from 'Actions/page';
-import { fetchProductList } from 'Thunks/productList';
-import { fetchCurrencies } from 'Thunks/currency';
-import {
-	fetchUserDetails,
-	resetAffiliatePassword,
-	signOut,
-	updateAffiliateDetails,
-} from 'Thunks/user';
-import VerticalProductCards from 'Components/desktop/verticalProductCards';
-import ResetPassword from 'Components/desktop/resetPassword';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import HelmetUtilities from 'Utils/helmetUtils';
-import CreditsSection from 'Components/common/creditsSection';
-import PageLoader from 'Components/common/pageLoader';
-import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
-import { DefaultUserImageSvg } from 'Assets/svg/profilePage';
 
 const MyBookingsScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.MyBookingsScreen),

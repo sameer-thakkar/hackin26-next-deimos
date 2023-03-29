@@ -1,20 +1,23 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
-import styled from 'styled-components';
+import ReactMarkdown from 'react-markdown';
 import htmlParser from 'react-markdown/plugins/html-parser';
 import { connect } from 'react-redux';
-import TourSchedule from 'Components/desktop/tourSchedule';
-import Conditional from 'Components/common/conditional';
-import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
-import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
-import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
-import PriceBlock from 'Components/common/priceBlock';
-import ReactMarkdown from 'react-markdown';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import PriceBlock from 'Components/common/priceBlock';
+import TourSchedule from 'Components/desktop/tourSchedule';
+
+import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
+
+import useOnScreen from 'Hooks/useOnScreen';
+import useWindowSize from 'Hooks/useWindowSize';
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
+import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPricing,
 	getProduct,
@@ -22,10 +25,12 @@ import {
 	getTourOrdering,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import { getListingPrice } from 'Utils/pricingUtils';
-import useWindowSize from 'Hooks/useWindowSize';
-import useOnScreen from 'Hooks/useOnScreen';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourItemWrapper = styled.div`
 	padding: 1.6rem;

@@ -1,22 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { resetBookingStore } from 'Actions/booking';
-import { changeCity } from 'Actions/city';
+import PropTypes from 'prop-types';
+
 import { notFound, redirect } from 'Server/errors';
-import { fetchCities } from 'Thunks/city';
-import { fetchProduct } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import {
-	getBooking,
-	getCitiesMap,
-	getHost,
-	getProduct,
-	getUser,
-} from 'Utils/stateUtils';
+
+import embedStructuredData from 'Components/common/embedStructuredData';
+
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import {
@@ -26,8 +15,24 @@ import {
 	getReviewsPageTitle,
 	getSiteMapMetaData,
 } from 'Utils/reviewUtils';
+import {
+	getBooking,
+	getCitiesMap,
+	getHost,
+	getProduct,
+	getUser,
+} from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import embedStructuredData from 'Components/common/embedStructuredData';
+import { fetchCities } from 'Thunks/city';
+import { fetchProduct } from 'Thunks/product';
+import { fetchReviewsByTgid } from 'Thunks/review';
+import { resetBookingStore } from 'Actions/booking';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
 
 class ReviewsPageElements extends React.Component {
 	static propTypes = {
@@ -202,4 +207,4 @@ const serverFunctions = {
 const connectReviewsPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReviewsPageElements;
-export { serverFunctions, connectReviewsPage };
+export { connectReviewsPage,serverFunctions };

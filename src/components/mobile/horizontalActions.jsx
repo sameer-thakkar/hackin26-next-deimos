@@ -1,12 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import 'Utils/envUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import {
 	AddToCalendarActionSvg,
 	ShareExperienceActionSvg,
 } from 'Assets/svg/product';
+
+import { strings } from 'Constants/strings';
+
+import 'Utils/envUtils';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const HorizontalAction = ({ addToCalendar, shareExperience }) => {
 	return (

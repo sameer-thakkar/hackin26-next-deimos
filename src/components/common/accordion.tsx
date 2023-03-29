@@ -1,8 +1,12 @@
 import React, { ReactElement } from 'react';
 import styled from 'styled-components';
-import { Chevron } from 'Assets/svg/productPage';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
 import Conditional from 'Components/common/conditional';
+
+import { Chevron } from 'Assets/svg/productPage';
+
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
 import colors from 'Static/typography/colors';
 
 const AccordionWrapper = styled.section<{

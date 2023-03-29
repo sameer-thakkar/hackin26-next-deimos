@@ -1,9 +1,28 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
+
+import DateList from 'Containers/common/horizontalDateList';
+import SingleDateBlock from 'Containers/common/singleDate';
+
+import BookingFlowTitle from 'Components/common/bookingFlowTitle';
+import BookPageBanner from 'Components/common/bookPageBanner';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import LeftRightContent from 'Components/mobile/leftRightContent';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	isSingleDateProduct as isSingleDateProductFromBookingUtils,
+	isUnavailableProduct,
+} from 'Utils/bookingFlowUtils';
+import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -14,32 +33,20 @@ import {
 	getProduct,
 	getSandboxID,
 } from 'Utils/stateUtils';
+
 import {
 	setBookingDate,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import LeftRightContent from 'Components/mobile/leftRightContent';
-import BookingFlowTitle from 'Components/common/bookingFlowTitle';
-import SingleDateBlock from 'Containers/common/singleDate';
-import TimeList from './timeList';
-import PageLoader from 'Components/common/pageLoader';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateList from 'Containers/common/horizontalDateList';
-import SeatmapBottomBar from './seatmapBottomBar';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
-import {
-	getAnalyticsFlowType,
-	isSingleDateProduct as isSingleDateProductFromBookingUtils,
-	isUnavailableProduct,
-} from 'Utils/bookingFlowUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import SeatmapBottomBar from './seatmapBottomBar';
+import TimeList from './timeList';
 
 const SelectScreenPageWrapper = styled.div`
 	.instructions-banner {

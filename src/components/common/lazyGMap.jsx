@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import wrapWithOnVisible from './wrapWithOnVisible';
 
 export class GMap extends React.PureComponent {

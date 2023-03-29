@@ -1,25 +1,29 @@
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+
 import { InlineLoader } from 'Components/common/pageLoader';
-import {
-	getBooking,
-	getPriceFetchingStatus,
-	getPricing,
-} from 'Utils/stateUtils';
-import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
+import TimeListItem from 'Components/common/timeListItem';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
 	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { getOpenCloseTime } from 'Utils/tourUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { trackEvent } from 'Utils/analytics';
+import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
+import {
+	getBooking,
+	getPriceFetchingStatus,
+	getPricing,
+} from 'Utils/stateUtils';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
+
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
-import TimeListItem from 'Components/common/timeListItem';
 
 const TimeListWrapper = styled.div`
 	display: grid;

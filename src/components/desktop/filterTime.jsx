@@ -1,14 +1,17 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getDistinctTimes } from 'Utils/pricingUtils';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
 import { formatTime, getHumanReadableTime } from 'Utils/dateUtils';
-import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
-import HorizontalScroll from '../common/horizontalScroll';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
-import { notify } from '../common/notify';
+import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
+
 import { strings } from 'Constants/strings';
+
+import HorizontalScroll from '../common/horizontalScroll';
+import { notify } from '../common/notify';
 
 class FilterTime extends React.Component {
 	static propTypes = {

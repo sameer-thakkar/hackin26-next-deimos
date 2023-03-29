@@ -1,13 +1,28 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
-import { setBookingDate } from 'Actions/booking';
-import ContentBookButton from './contentBookButton';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import BestPriceGuaranteed from 'Components/common/bestPriceGuaranteed';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import withCookies from 'HOC/withCookies';
+
 import Calendar from 'Containers/common/calendar';
+
+import BestPriceGuaranteed from 'Components/common/bestPriceGuaranteed';
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
+import { CashbackBlock } from 'Components/common/cashbackBlock';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
+
+import { trackDateSelected } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
+import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
+import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -16,24 +31,17 @@ import {
 	getPricing,
 	getUser,
 } from 'Utils/stateUtils';
-import { strings } from 'Constants/strings';
-import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
-import Conditional from 'Components/common/conditional';
-import {
-	getAnalyticsFlowType,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
-import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
-import { trackDateSelected } from 'Utils/analytics';
-import TourBasicPriceWrapper from './tourBasicPriceWrapper';
 
-import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
-import styled from 'styled-components';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
-import { CashbackBlock } from 'Components/common/cashbackBlock';
-import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
+import { setBookingDate } from 'Actions/booking';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+import ContentBookButton from './contentBookButton';
+import TourBasicPriceWrapper from './tourBasicPriceWrapper';
 
 const BookNowCard = styled.div`
 	font-family: ${fonts.HALYARD.TEXT};

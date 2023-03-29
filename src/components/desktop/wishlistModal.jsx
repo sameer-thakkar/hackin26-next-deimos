@@ -1,7 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Modal from '../common/modal';
+import PropTypes from 'prop-types';
+
+import { CloseSvg } from 'Assets/svg/productCard';
+
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { getUser } from 'Utils/stateUtils';
+
 import {
 	addProductsToWishlist,
 	createAndAddToWishlist,
@@ -9,12 +14,12 @@ import {
 	removeProductsFromWishlist,
 } from 'Thunks/wishlist';
 import { addPendingWishlistProduct, hideWishlistModal } from 'Actions/wishlist';
-import { getUser } from 'Utils/stateUtils';
-import { notify } from '../common/notify';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+
 import { strings } from 'Constants/strings';
+
 import LoginWrapper from '../common/loginWrapper';
-import { CloseSvg } from 'Assets/svg/productCard';
+import Modal from '../common/modal';
+import { notify } from '../common/notify';
 
 class WishlistModalElements extends React.Component {
 	state = {

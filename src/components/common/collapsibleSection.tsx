@@ -1,21 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Assets */
-import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
-
-/* Components */
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const CollapsibleWrapper = styled.div`
 	padding: 0;
 	.collapsible-section-header {

@@ -1,14 +1,22 @@
-/* Node Dependencies */
 import React from 'react';
-import Router from 'next/router';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
-import styled, { keyframes } from 'styled-components';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import Router from 'next/router';
 import PropTypes from 'prop-types';
+import styled, { keyframes } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utilities */
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SearchPlaceholder from 'Components/common/searchPlaceholder';
+import SearchResults from 'Components/common/searchResults';
+
+import { CloseSVGIcon } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
+import { Arrow } from 'Assets/svg/homePage';
+
 import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -16,7 +24,9 @@ import {
 	getDetailedCityData,
 	getRecentEntitiesFromLocalStore,
 } from 'Utils/cityUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, scrollElementToBelowDesktopHeader } from 'Utils/gen';
+import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
 	getCitiesMap,
 	getCloseByCityCodes,
@@ -25,25 +35,12 @@ import {
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { getWebPathString, isHomePageUrl } from 'Utils/urlUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { doesCityMatchesQuery } from 'Utils/searchUtils';
 
-/* Components/Containers */
-import SearchResults from 'Components/common/searchResults';
-import Conditional from 'Components/common/conditional';
-import SearchPlaceholder from 'Components/common/searchPlaceholder';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-/* Assets */
-import { CloseSVGIcon } from 'Assets/svg/feedPage';
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
-import { Arrow } from 'Assets/svg/homePage';
-
-/* Typography */
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-/* Constants */
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SEARCH_EFFICACY_EXP_VALUES,
+} from 'Constants/analytics';
 import {
 	DESKTOP_HEADER_Z_INDEX,
 	HSID_DEFAULT_VALUE,
@@ -54,20 +51,17 @@ import {
 	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	SEARCH_EFFICACY_EXP_VALUES,
-} from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const NoSearchResults = dynamic(
 	() => import('Components/common/noSearchResults'),
 	{ ssr: false },
 );
 
-/* Styled Components */
 const fadeInAnimation = $finalTopValue => keyframes`
 	0% {
 		top: 0;

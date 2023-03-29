@@ -1,7 +1,9 @@
 import React from 'react';
-import Modal from './modal';
-import LSpan from './localizedTags/localizedSpan';
+
 import { strings } from 'Constants/strings';
+
+import LSpan from './localizedTags/localizedSpan';
+import Modal from './modal';
 
 const NotSupportedPopUp = () => (
 	<div>

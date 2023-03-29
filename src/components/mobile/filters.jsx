@@ -1,40 +1,35 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import Conditional from 'Components/common/conditional';
+import DateFilter from 'Components/common/dateFilter';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PriceFilter from 'Components/common/priceFilter';
+import TimeFilter from 'Components/common/timeFilter';
 import wrapFilters from 'Components/common/wrapFilters';
 import SortOrders from 'Components/mobile/sortOrders';
-import TimeFilter from 'Components/common/timeFilter';
-import DateFilter from 'Components/common/dateFilter';
-import PriceFilter from 'Components/common/priceFilter';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import Conditional from 'Components/common/conditional';
 
-/* Utilities */
+import { trackEvent } from 'Utils/analytics';
+import { localDateToJsDate } from 'Utils/dateUtils';
+import { getStructuredFilters } from 'Utils/productUtils';
 import { capitalizeFirstLetter, getArrayFromString } from 'Utils/stringUtils';
 import {
 	getFilters,
 	getStringifiedQueryFromObject,
 	replacePageQuery,
 } from 'Utils/urlUtils';
-import { localDateToJsDate } from 'Utils/dateUtils';
-import { trackEvent } from 'Utils/analytics';
-import { getStructuredFilters } from 'Utils/productUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import { FILTER_AND_SORT_KEYS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const FilterWrapper = styled.div`
 	height: calc(100vh - 12.1em);
 

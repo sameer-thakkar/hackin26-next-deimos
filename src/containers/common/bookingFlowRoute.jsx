@@ -1,9 +1,29 @@
-/* Node Dependencies */
 import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
-import PropTypes from 'prop-types';
 import { connect, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import withCookies from 'HOC/withCookies';
+
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getFlowType as getProductFlowType } from 'Utils/productUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import {
+	getBooking,
+	getHost,
+	getPricing,
+	getProduct,
+	getSandboxID,
+} from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -13,25 +33,6 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import { notify } from 'Components/common/notify';
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import {
-	getBooking,
-	getHost,
-	getPricing,
-	getProduct,
-	getSandboxID,
-} from 'Utils/stateUtils';
-import withCookies from 'HOC/withCookies';
-import { isWhitelabel } from 'Utils/hostUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getFlowType as getProductFlowType } from 'Utils/productUtils';
-/* Constants */
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -39,7 +40,6 @@ import {
 	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),

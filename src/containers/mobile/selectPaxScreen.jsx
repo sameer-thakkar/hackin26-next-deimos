@@ -1,18 +1,35 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import { setBookingTourId } from 'Actions/booking';
-import { fetchBreakup } from 'Thunks/breakup';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import BottomBar from 'Containers/mobile/bottomBar';
+import GroupSelection from 'Containers/mobile/groupSelection';
+import PersonSelection, {
+	CorePersonSelection,
+} from 'Containers/mobile/personSelection';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import CustomHeader from 'Components/mobile/customHeader';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+
+import { RightArrowSvg } from 'Assets/svg/product';
+
+import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
-	BOOKING_FLOW_STAGE,
-	MWEB_DRAWER_TYPES,
-	PROFILE_TYPE,
-	TOUR_FLOW_TYPE,
-} from 'Constants/constants';
+	bookingFlowReplace,
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
+	getCurrentBookingStage,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
 import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import {
 	getBooking,
 	getBreakup,
@@ -28,36 +45,26 @@ import {
 	getSelectedVariantId,
 	getSelectionMap,
 } from 'Utils/stateUtils';
-import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import { strings } from 'Constants/strings';
-import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
-import {
-	bookingFlowReplace,
-	getAnalyticsFlowType,
-	getBookingFlowRoute,
-	getBookingFlowUrl,
-	getCheckoutMetadataRequestObject,
-	getCurrentBookingStage,
-	isSingleTourProduct,
-} from 'Utils/bookingFlowUtils';
-import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import Conditional from 'Components/common/conditional';
-import CustomHeader from 'Components/mobile/customHeader';
-import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import colors from 'Static/typography/colors';
-import PersonSelection, {
-	CorePersonSelection,
-} from 'Containers/mobile/personSelection';
-import GroupSelection from 'Containers/mobile/groupSelection';
-import BottomBar from 'Containers/mobile/bottomBar';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { RightArrowSvg } from 'Assets/svg/product';
 import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
+
+import { fetchBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { setBookingTourId } from 'Actions/booking';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	MWEB_DRAWER_TYPES,
+	PROFILE_TYPE,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 
 const PaxSelectionWrapper = styled.div`
 	${CorePersonSelection} {

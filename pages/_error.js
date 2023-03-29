@@ -1,31 +1,27 @@
-/* Node Dependencies */
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { captureException } from '@sentry/nextjs';
 
-/* Components/Containers */
-import MobileNotFound from 'Containers/mobile/notFound';
-import MobileError from 'Containers/mobile/error';
-import DesktopNotFound from 'Containers/desktop/notFound';
-import DesktopError from 'Containers/desktop/error';
+import { sendLog } from 'Server/logger';
 
-/* Utilities */
+import DesktopError from 'Containers/desktop/error';
+import DesktopNotFound from 'Containers/desktop/notFound';
+import MobileError from 'Containers/mobile/error';
+import MobileNotFound from 'Containers/mobile/notFound';
+
+import { isProductionEnvironment } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
 
-/*Redux Thunks/Actions */
-import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
+import { changePage } from 'Actions/page';
 
-/* Constants */
 import {
 	LOG_CATEGORIES,
 	PAGE_TYPE,
 	SENTRY_TAGS,
 	UNKNOWN_ERROR,
 } from 'Constants/constants';
-import { sendLog } from 'Server/logger';
 
 const ErrorPage = props => {
 	const { statusCode, err } = props;

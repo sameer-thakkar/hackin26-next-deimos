@@ -1,20 +1,23 @@
-/* Node Modules */
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
 import classNames from 'classnames';
-/* Components */
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-/* Actions */
-import { changeCity } from 'Actions/city';
-/* Utilities */
+
+import { DigitalExperienceIcon } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
+
+import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCitiesMap,
 	getCloseByCityCodes,
@@ -23,21 +26,17 @@ import {
 	getDiscoverableCityCodes,
 	getUser,
 } from 'Utils/stateUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
 import { getApiString, getQueryObject, getWebPathString } from 'Utils/urlUtils';
-import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
-/* Constants */
-import { strings } from 'Constants/strings';
-import { PAGE_TYPE } from 'Constants/constants';
-/* Assets */
-import { DigitalExperienceIcon } from 'Assets/svg/feedPage';
 
-/* Typography */
+/* Actions */
+import { changeCity } from 'Actions/city';
+
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
-/* Styled Components */
 const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;

@@ -1,5 +1,6 @@
-import { ActionTypes } from 'Actions/actions';
 import { combineUnique, customMergeDeep } from 'Utils/gen';
+
+import { ActionTypes } from 'Actions/actions';
 
 const initialState = {
 	byId: {},

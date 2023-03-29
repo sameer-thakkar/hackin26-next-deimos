@@ -1,22 +1,19 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import InputRange from 'react-input-range';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-
-/* Components */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { formatPrice } from 'Utils/gen';
 
-/* Styled Components */
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const InputPriceSection = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
 	width: 13.3em;

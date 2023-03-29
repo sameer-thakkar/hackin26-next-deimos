@@ -1,5 +1,7 @@
 import React from 'react';
+
 import { ListItem, UIList } from 'Containers/desktop/languageSelector';
+
 import { strings } from 'Constants/strings';
 
 const MoreElementsSelector = ({ lang }) => {

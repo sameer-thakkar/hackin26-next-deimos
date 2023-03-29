@@ -1,8 +1,11 @@
-import Conditional from 'Components/common/conditional';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import React from 'react';
 import styled from 'styled-components';
+
+import Conditional from 'Components/common/conditional';
+
 import { trackMwebDrawer } from 'Utils/analytics';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const GenericDrawerWrapper = styled.div`
 	position: fixed;

@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 import styled, { css } from 'styled-components';
+
+import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
+
 import colors from 'Static/typography/colors';
 
 const CoreCarouselWrapper = styled.div`

@@ -1,14 +1,13 @@
-import cardValidator from 'card-validator';
 import * as Sentry from '@sentry/nextjs';
-import fetch from './fetchWrapper';
-import { error } from './logUtils';
-import { getPatchRequest, getPostRequest } from './fetchUtils';
-import { getApiBaseUrl } from './urlUtils';
-import {
-	fetchCheckoutToken,
-	loadCheckoutLibrary,
-	removeCheckoutLoadListener,
-} from './checkoutUtils';
+import cardValidator from 'card-validator';
+import { setCookie } from 'nookies';
+
+import { sendVariableToDataLayer } from 'Utils/analytics';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { shouldEnableApplePay } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
 import {
 	APPLE_PAY,
 	GOOGLE_PAY,
@@ -16,13 +15,17 @@ import {
 	PAYMENT_METHOD_ICONS,
 	SENTRY_TAGS,
 } from 'Constants/constants';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
-import { isProductionEnvironment, isServer } from 'Utils/envUtils';
-import { sendVariableToDataLayer } from 'Utils/analytics';
-import { shouldEnableApplePay } from 'Utils/stateUtils';
-import { setCookie } from 'nookies';
-import PlatformUtils from 'Utils/platformUtils';
+
+import {
+	fetchCheckoutToken,
+	loadCheckoutLibrary,
+	removeCheckoutLoadListener,
+} from './checkoutUtils';
+import { getPatchRequest, getPostRequest } from './fetchUtils';
+import fetch from './fetchWrapper';
+import { error } from './logUtils';
+import { getApiBaseUrl } from './urlUtils';
 
 export const fetchPaymentToken = bookingRequest => {
 	const { paymentGatewayType } = bookingRequest;

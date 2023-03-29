@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
-import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
 import styled, { css } from 'styled-components';
 
-/* Utils */
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import { format } from 'Utils/dateUtils';
 import { floorPrice, formatPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';

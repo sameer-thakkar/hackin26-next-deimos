@@ -1,10 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import Conditional from 'Components/common/conditional';
-import LSpan from './localizedTags/localizedSpan';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const StyledRibbon = styled.div`
 	padding: 0.3333em 0.66666em;

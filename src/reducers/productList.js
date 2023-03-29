@@ -1,6 +1,8 @@
-import { ActionTypes } from 'Actions/actions';
-import { DATA_SOURCE_TYPE } from 'Constants/constants';
 import { combineUnique } from 'Utils/gen';
+
+import { ActionTypes } from 'Actions/actions';
+
+import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
 export const productList = (state = {}, action) => {
 	switch (action.type) {

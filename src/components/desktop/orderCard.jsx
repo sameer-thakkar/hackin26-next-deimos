@@ -1,39 +1,48 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import AnimateHeight from 'react-animate-height';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { Image } from '@headout/aer';
+
+import OrderDetails from 'Containers/desktop/orderDetails';
+
+import Conditional from 'Components/common/conditional';
+
+import { Chevron } from 'Assets/commonSvgs';
+import { BackIconSvg } from 'Assets/svg/desktop/bookingPage';
+import {
+	CrossIconSvg,
+	MailIconSvg,
+	WaitIconSvg,
+} from 'Assets/svg/orderStatusSection';
+
+import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import {
 	format,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
 	toLocalDateTime,
 } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
-import OrderDetails from 'Containers/desktop/orderDetails';
+import { getPrimaryImageUrl } from 'Utils/productUtils';
+import { getOrderDetails, getProduct } from 'Utils/stateUtils';
+
+import { fetchOrderDetails } from 'Thunks/order';
+import { fetchProduct } from 'Thunks/product';
+
 import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	ORDER_STATUS_TYPES,
 } from 'Constants/constants';
-import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import {
-	CrossIconSvg,
-	MailIconSvg,
-	WaitIconSvg,
-} from 'Assets/svg/orderStatusSection';
-import { BackIconSvg } from 'Assets/svg/desktop/bookingPage';
-import { fetchProduct } from 'Thunks/product';
-import { getOrderDetails, getProduct } from 'Utils/stateUtils';
-import { getPrimaryImageUrl } from 'Utils/productUtils';
-import { formatPrice } from 'Utils/gen';
-import { fetchOrderDetails } from 'Thunks/order';
-import Conditional from 'Components/common/conditional';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { Chevron } from 'Assets/commonSvgs';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const TourReservationsWrapper = styled.div`
 	display: flex;

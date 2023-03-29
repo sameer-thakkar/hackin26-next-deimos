@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getPriceTag } from 'Utils/pricingUtils';
+
 import { formatPrice } from 'Utils/gen';
+import { getPriceTag } from 'Utils/pricingUtils';
+
 import { strings } from 'Constants/strings';
 
 const TourCardPrice = ({ inventory, currency }) => {

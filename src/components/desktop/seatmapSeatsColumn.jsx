@@ -1,18 +1,24 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled, { keyframes } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import SeatmapSeatDetails from './seatmapSeatDetails';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { getTotalPriceOfSeats } from 'Utils/breakupUtils';
 import {
 	getOrderedSeatSelection,
 	getSeatSelectionInfo,
 } from 'Utils/seatmapUtils';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
+
+import SeatmapSeatDetails from './seatmapSeatDetails';
 
 const spinningAnimation = keyframes`
     0% {

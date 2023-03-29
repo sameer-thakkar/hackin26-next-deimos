@@ -1,9 +1,11 @@
 import React from 'react';
-import styled from 'styled-components';
-import sliceHandler from './sliceHandler';
 import PropTypes from 'prop-types';
-import fonts from 'Static/typography/fonts';
+import styled from 'styled-components';
+
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+import sliceHandler from './sliceHandler';
 
 const StyledTabPanel = styled.div`
 	position: relative;

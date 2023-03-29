@@ -1,12 +1,20 @@
 import { combineReducers } from 'redux';
 
-/* Redux Store/Thunks */
 import { banners } from 'Reducers/banner';
+import { blogPostsStore } from 'Reducers/blogs';
 import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
+import { calendarInvsStore } from 'Reducers/calendar';
+import { categoriesStore } from 'Reducers/categories';
+import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
 import { city, cityReducer } from 'Reducers/city';
+import { collectionsStore } from 'Reducers/collections';
 import { currencies } from 'Reducers/currency';
+import { deviceStore } from 'Reducers/device';
+import { domainConfig } from 'Reducers/domainConfig';
 import { faqStore } from 'Reducers/faq';
 import { fetchingStatus, fetchStore } from 'Reducers/fetch';
+import { gtm } from 'Reducers/gtm';
+import { languageReducer } from 'Reducers/language';
 import {
 	orderDetails,
 	orderList,
@@ -14,31 +22,23 @@ import {
 } from 'Reducers/order';
 import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
+import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { pricingStore } from 'Reducers/pricing';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
 import { referralStore } from 'Reducers/referral';
 import { reviewStore } from 'Reducers/review';
 import { searchResults } from 'Reducers/search';
+import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
 import { serverStatus } from 'Reducers/serverStatus';
 import { slotsStore } from 'Reducers/slots';
 import { thunkErrorStore } from 'Reducers/thunkErrors';
+import { ticketStore } from 'Reducers/ticket';
 import { ugcUploads } from 'Reducers/ugcUploads';
 import { userStore } from 'Reducers/user';
-import { deviceStore } from 'Reducers/device';
-import { languageReducer } from 'Reducers/language';
-import { wishlistStore } from 'Reducers/wishlist';
-import { ticketStore } from 'Reducers/ticket';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { paymentGatewayStore } from 'Reducers/paymentGateway';
-import { gtm } from 'Reducers/gtm';
-import { domainConfig } from 'Reducers/domainConfig';
-import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
-import { collectionsStore } from 'Reducers/collections';
-import { categoriesStore } from 'Reducers/categories';
-import { calendarInvsStore } from 'Reducers/calendar';
-import { blogPostsStore } from 'Reducers/blogs';
-import { checkoutMetadataStore } from 'Reducers/checkoutMetadata';
+import { wishlistStore } from 'Reducers/wishlist';
+
 import { biLinkStore } from './biLink';
 import { voucherReducer } from './voucher';
 

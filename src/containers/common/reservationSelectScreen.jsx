@@ -1,47 +1,54 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import { withRouter } from 'next/router';
-import { getFontDetailsByLabel } from '@headout/aer';
 import Image from 'next/image';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
 
-/* Utilities */
-import { trackEvent, trackPageLoaded, trackPageView } from 'Utils/analytics';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Calendar from 'Containers/common/calendar';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import GenericDrawer from 'Containers/mobile/genericDrawer';
+
+import Accordion from 'Components/common/accordion';
+import BookingDetailsBox from 'Components/common/bookingDetailsBox';
+import BroadwaySeatmapSelector from 'Components/common/broadwaySeatmapSelector';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
+import Timer from 'Components/common/timer';
+import SlimModal from 'Components/desktop/genericSlimModal';
+import TimeSelector from 'Components/mobile/timeSelector';
+
 import {
-	getSelectedNumberFromMap,
-	getSelectSlotDateTimeString,
-} from 'Utils/bookingUtils';
-import { getHumanReadableTime } from 'Utils/dateUtils';
+	CalendarIcon,
+	ChairIcon,
+	ClockIcon,
+	TicketIcon,
+} from 'Assets/svg/bookingPage';
+import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
+
+import { trackEvent, trackPageLoaded, trackPageView } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getDefaultPaxType,
 	getValidBroadwayPax,
 } from 'Utils/bookingFlowUtils';
-import { getSanitizedPaxQuery } from 'Utils/urlUtils';
-import { read, remove } from 'Utils/sessionStoreUtil';
+import {
+	getSelectedNumberFromMap,
+	getSelectSlotDateTimeString,
+} from 'Utils/bookingUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { smoothScroll } from 'Utils/scrollUtils';
+import { read, remove } from 'Utils/sessionStoreUtil';
 import {
 	getRemValueForAllScreenSizes,
 	getRemValuesForStyling,
 } from 'Utils/stylingUtils';
+import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
-/* Components */
-import Accordion from 'Components/common/accordion';
-import Calendar from 'Containers/common/calendar';
-import TimeSelector from 'Components/mobile/timeSelector';
-import BroadwaySeatmapSelector from 'Components/common/broadwaySeatmapSelector';
-import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
-import PageLoader from 'Components/common/pageLoader';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import SlimModal from 'Components/desktop/genericSlimModal';
-import GenericDrawer from 'Containers/mobile/genericDrawer';
-import Conditional from 'Components/common/conditional';
-import Timer from 'Components/common/timer';
-import BookingDetailsBox from 'Components/common/bookingDetailsBox';
-
-/* Constants */
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -52,20 +59,11 @@ import {
 	PAGE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-/* Assets */
-import colors from 'Static/typography/colors';
 import loaderCouch from 'Static/svg/loader-couch.svg';
-import {
-	CalendarIcon,
-	ChairIcon,
-	ClockIcon,
-	TicketIcon,
-} from 'Assets/svg/bookingPage';
-import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const AccordionHeading = styled.div`
 	${({ isDesktop, isFirst }) => {

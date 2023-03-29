@@ -1,9 +1,27 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
+
+import Calendar from 'Containers/common/calendar';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourDateButton from 'Components/common/tourDateButton';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { trackDateSelected } from 'Utils/analytics';
+import { validateTourDateSelection } from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { formatPrice } from 'Utils/gen';
+import { readTourDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCalendarInventories,
@@ -13,23 +31,14 @@ import {
 	getPricing,
 	getSelectedTourDate,
 } from 'Utils/stateUtils';
+
 import { setTourDate } from 'Actions/booking';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import TourDateButton from 'Components/common/tourDateButton';
-import colors from 'Static/typography/colors';
-import Calendar from 'Containers/common/calendar';
-import { validateTourDateSelection } from 'Utils/bookingFlowUtils';
-import { trackDateSelected } from 'Utils/analytics';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import { formatPrice } from 'Utils/gen';
+
 import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
-import { readTourDateSelection } from 'Utils/localStorageUtils';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;

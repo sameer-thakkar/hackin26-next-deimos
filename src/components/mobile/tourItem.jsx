@@ -1,23 +1,29 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import LeftRightContent from './leftRightContent';
+
 import FromPrice from 'Containers/mobile/fromPrice';
-import DangerousHTML from '../common/dangerousHTML';
-import ReadMore from './readMore';
-import DurationText from './durationText';
-import OpenCloseTime from './openCloseTime';
-import TourDetails from './tourDetails';
-import LSpan from '../common/localizedTags/localizedSpan';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
 	isSingleTimeMultiTourProduct,
 } from 'Utils/bookingFlowUtils';
+
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
+
 import colors from 'Static/typography/colors';
+
+import DangerousHTML from '../common/dangerousHTML';
+import LSpan from '../common/localizedTags/localizedSpan';
+
+import DurationText from './durationText';
+import LeftRightContent from './leftRightContent';
+import OpenCloseTime from './openCloseTime';
+import ReadMore from './readMore';
+import TourDetails from './tourDetails';
 
 const CtaTourCard = styled.div`
 	display: flex;

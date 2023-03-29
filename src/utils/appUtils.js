@@ -1,4 +1,5 @@
-import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
+import { getCityFromLocationObject } from 'Utils/categoryUtils';
+import { getProductIdFromLocation } from 'Utils/productUtils';
 import {
 	getCategoriesInfoById,
 	getCity,
@@ -7,8 +8,8 @@ import {
 	getProduct,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { getCityFromLocationObject } from 'Utils/categoryUtils';
-import { getProductIdFromLocation } from 'Utils/productUtils';
+
+import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 
 export const getAppMetaTags = () => {
 	let tags = [];

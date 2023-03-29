@@ -1,5 +1,7 @@
 import { Icon } from '@headout/aer';
+
 import glasses from 'Static/svg/glasses.svg';
+
 export const Diamond = () => (
 	<svg
 		version='1.1'

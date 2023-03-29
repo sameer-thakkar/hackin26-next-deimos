@@ -1,13 +1,14 @@
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import PageLoader from '../common/pageLoader';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import DateBig from 'Containers/common/dateBig';
+
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { setBookingDate } from 'Actions/booking';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	addDay,
 	format,
@@ -15,7 +16,7 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { floorPrice } from 'Utils/gen';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -25,11 +26,17 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import { floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import DateBig from 'Containers/common/dateBig';
-import DatePickerBigMonth from './datePickerBigMonth';
+
+import { setBookingDate } from 'Actions/booking';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
 import colors from 'Static/typography/colors';
+
+import PageLoader from '../common/pageLoader';
+
+import DatePickerBigMonth from './datePickerBigMonth';
 
 const dateItemWidth = 8,
 	dateItemMargin = 2,

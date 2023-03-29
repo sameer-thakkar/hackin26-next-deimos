@@ -1,11 +1,5 @@
-import { ActionTypes } from 'Actions/actions';
-import {
-	BOOKING_STATUS,
-	DATA_SOURCE_TYPE,
-	FIELD_NAME,
-	MICROAUTH_STATUS,
-	THUNK_ERROR_CODES,
-} from 'Constants/constants';
+import cloneDeep from 'lodash.clonedeep';
+
 import {
 	getBookingId,
 	getTourSelectionState,
@@ -14,14 +8,23 @@ import {
 	initialBookingState,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
+import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
+import { error } from 'Utils/logUtils';
 import {
 	getInventoriesForTuple,
 	getPeopleSelectionsFromProduct,
 } from 'Utils/pricingUtils';
-import { error } from 'Utils/logUtils';
-import { customMergeDeep } from 'Utils/gen';
-import cloneDeep from 'lodash.clonedeep';
+
+import { ActionTypes } from 'Actions/actions';
+
+import {
+	BOOKING_STATUS,
+	DATA_SOURCE_TYPE,
+	FIELD_NAME,
+	MICROAUTH_STATUS,
+	THUNK_ERROR_CODES,
+} from 'Constants/constants';
 
 export const bookings = (state = getAllBookingsFromStore(), action) => {
 	switch (action.type) {

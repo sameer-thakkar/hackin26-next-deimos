@@ -1,10 +1,11 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+
 import { getGoogleAppClientId } from 'Utils/keyUtils';
+import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
 
 import embedScript from './embedScript';
-import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
-import { connect } from 'react-redux';
 
 class GoogleAuth extends React.Component {
 	static propTypes = {

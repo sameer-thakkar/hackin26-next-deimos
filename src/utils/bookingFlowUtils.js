@@ -1,19 +1,44 @@
 import Router from 'next/router';
 import groupBy from 'lodash.groupby';
-import { getProduct } from 'Utils/stateUtils';
-import {
-	getProductMetaDescription,
-	getProductPageTitle,
-	getURLSlugForEntity,
-	hasComboVariantsInPricing,
-} from 'Utils/productUtils';
+
+import { notify } from 'Components/common/notify';
+
+import { trackEvent } from 'Utils/analytics';
+import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
+import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
 import {
 	formatDurationToHoursMinutes,
 	formatTimeLocalised,
 	formatUsingDayJS,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
+import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
+import { removeFromCache } from 'Utils/localStorageUtils';
+import {
+	getAvailableDates,
+	getAvailableInventory,
+	getDistinctTimes,
+	getInventoryWithMinPrice,
+	getListingPriceFromPriceProfile,
+	getTour,
+	validatePaxSelections,
+} from 'Utils/pricingUtils';
+import {
+	getProductMetaDescription,
+	getProductPageTitle,
+	getURLSlugForEntity,
+	hasComboVariantsInPricing,
+} from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import { getProduct } from 'Utils/stateUtils';
+import {
+	doesCurrentRouteIncludeString,
+	getCouponCodeFromUrl,
+	getQueryFromURLByName,
+	getStringifiedQueryFromObject,
+} from 'Utils/urlUtils';
+
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_FLOW_TYPE,
@@ -38,29 +63,7 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
 } from 'Constants/constants';
-import {
-	getAvailableDates,
-	getAvailableInventory,
-	getDistinctTimes,
-	getInventoryWithMinPrice,
-	getListingPriceFromPriceProfile,
-	getTour,
-	validatePaxSelections,
-} from 'Utils/pricingUtils';
-import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
-import {
-	doesCurrentRouteIncludeString,
-	getCouponCodeFromUrl,
-	getQueryFromURLByName,
-	getStringifiedQueryFromObject,
-} from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
-import { getFlowTypeFromCalInv } from 'Utils/calendarUtils';
-import { notify } from 'Components/common/notify';
-import { trackEvent } from 'Utils/analytics';
-import { removeFromCache } from 'Utils/localStorageUtils';
-import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
 
 export const getSelectionStateQuery = ({
 	date,

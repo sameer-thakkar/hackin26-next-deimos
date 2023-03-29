@@ -1,58 +1,46 @@
-/* Node Dependencies */
 import React, { useEffect, useMemo } from 'react';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import dynamic from 'next/dynamic';
 
-/* Components/Containers */
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import PopUpSlide from 'Components/mobile/popUpSlide';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import SubCategoryCarousel from 'Components/mobile/subCategoryCarousel';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
-import BreadCrumb from 'Components/common/breadCrumb';
-import DownloadSection from 'Components/mobile/downloadSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
 import {
 	CategoriesGridSection,
 	CategoryBlock,
 	HeadingSection,
 } from 'Containers/mobile/categoriesPage';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import DownloadSection from 'Components/mobile/downloadSection';
+import PopUpSlide from 'Components/mobile/popUpSlide';
 import SortOrders from 'Components/mobile/sortOrders';
+import SubCategoryCarousel from 'Components/mobile/subCategoryCarousel';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
-/* Constants */
-import {
-	CATEGORY_TYPE,
-	FILTER_VIEW_PAGE_TYPE,
-	GLOBAL_CITY_CODE,
-	NEXT_NEW_PRODUCTS_PAGINATION,
-	PAGE_TYPE,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
+import { CrossSvg } from 'Assets/svg/crossIcon';
+import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
+import { SortIconSvg } from 'Assets/svg/sortIcon';
 
-/* Redux Store / Actions */
-import {
-	fetchProductList,
-	fetchProductListByCategoryId,
-	fetchProductListBySubCategoryId,
-} from 'Thunks/productList';
-import { fetchBlogPosts } from 'Thunks/blogs';
-
-/* Utilities */
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import {
-	getFilters,
-	getStringifiedQueryFromObject,
-	removePageQuery,
-	replacePageQuery,
-} from 'Utils/urlUtils';
+	getBreadCrumbsForFilterViewPage,
+	getCategoriesAndSubCategoriesInfo,
+} from 'Utils/collectionsUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
+import { getStructuredFilters } from 'Utils/productUtils';
 import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
@@ -65,24 +53,33 @@ import {
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { trackEvent, trackPageView } from 'Utils/analytics';
-import HelmetUtilities from 'Utils/helmetUtils';
 import {
-	getBreadCrumbsForFilterViewPage,
-	getCategoriesAndSubCategoriesInfo,
-} from 'Utils/collectionsUtils';
-import { getStructuredFilters } from 'Utils/productUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+	getFilters,
+	getStringifiedQueryFromObject,
+	removePageQuery,
+	replacePageQuery,
+} from 'Utils/urlUtils';
 
-/* Assets */
-import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
-import { CrossSvg } from 'Assets/svg/crossIcon';
-import { SortIconSvg } from 'Assets/svg/sortIcon';
+import { fetchBlogPosts } from 'Thunks/blogs';
+/* Redux Store / Actions */
+import {
+	fetchProductList,
+	fetchProductListByCategoryId,
+	fetchProductListBySubCategoryId,
+} from 'Thunks/productList';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import {
+	CATEGORY_TYPE,
+	FILTER_VIEW_PAGE_TYPE,
+	GLOBAL_CITY_CODE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
-import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardGrid = dynamic(() =>
 	import('Components/common/productCardGrid'),
@@ -101,7 +98,6 @@ const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 
-/* Styled Components */
 const GlobalStyle = createGlobalStyle`
   body {
     overflow: ${({ showModal }) => (showModal ? 'hidden' : 'visible')};

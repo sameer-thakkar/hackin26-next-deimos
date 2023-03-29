@@ -1,16 +1,15 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { strings } from 'Constants/strings';
 
 /* Colors, Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-/* Constants */
-import { strings } from 'Constants/strings';
 
 const spinAnimation = keyframes`
 	0% { transform: rotate(0deg); }

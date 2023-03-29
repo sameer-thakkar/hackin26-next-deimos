@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import smoothScroll from 'smoothscroll';
-import ReviewCard from './reviewCard';
+
 import PlatformUtils from 'Utils/platformUtils';
+
 import { DEVICE_TYPE } from 'Constants/constants';
+
+import ReviewCard from './reviewCard';
 
 class TopReviews extends React.Component {
 	static propTypes = {

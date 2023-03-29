@@ -1,3 +1,21 @@
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+
+import { fetchBanners } from 'Thunks/banner';
+import { fetchProductListByTag } from 'Thunks/productList';
+import { changePage } from 'Actions/page';
+
+import {
+	BANNER_NON_CITY_KEY,
+	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	GLOBAL_HEADOUT_PICKS_TAG,
+	HEADOUT_PICKS_EXPERIENCES,
+	PAGE_TYPE,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
+
+import { trackPageView } from './analytics';
+import PlatformUtils from './platformUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
@@ -9,21 +27,6 @@ import {
 	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
-import {
-	BANNER_NON_CITY_KEY,
-	BANNERS_PLATFORM,
-	GLOBAL_CITY_CODE,
-	GLOBAL_HEADOUT_PICKS_TAG,
-	HEADOUT_PICKS_EXPERIENCES,
-	PAGE_TYPE,
-	SEO_INDEXABLE_LANGUAGE_CODES,
-} from 'Constants/constants';
-import { changePage } from 'Actions/page';
-import { fetchProductListByTag } from 'Thunks/productList';
-import { fetchBanners } from 'Thunks/banner';
-import PlatformUtils from './platformUtils';
-import { trackPageView } from './analytics';
-import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 export const getMetaTags = () => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {

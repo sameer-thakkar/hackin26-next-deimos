@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { resolveBucket } from '../experimentUtils';
 
 class Experiment extends React.Component {

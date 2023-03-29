@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import Carousel from 'nuka-carousel';
+
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
 import Image from '../image';
+import SwiperIndicator from '../swiperIndicator';
 // #TODO: Lazy load Video when using for product cards across the page
 import Video from '../video';
-import SwiperIndicator from '../swiperIndicator';
-import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
 import { StyledArrowButton, StyledContainer } from './style';
 
 const stopPropagation = fn => {

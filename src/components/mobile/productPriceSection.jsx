@@ -1,12 +1,16 @@
-import Conditional from 'Components/common/conditional';
-import { formatPrice } from 'Utils/gen';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import fonts from 'Static/typography/fonts';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { formatPrice } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const PriceWrapper = styled.div``;
 

@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { openChat } from 'Utils/chatUtils';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import {
 	CalendarIconSvg,
 	ChatIconSvg,
@@ -10,6 +8,12 @@ import {
 	RightArrowIconSvg,
 	ShareIconSvg,
 } from 'Assets/svg/mobile/needToKnow';
+
+import { openChat } from 'Utils/chatUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const NeedToKnow = ({ addToCalendar, shareExperience }) => (
 	<div className='need-to-know-content-wrapper'>

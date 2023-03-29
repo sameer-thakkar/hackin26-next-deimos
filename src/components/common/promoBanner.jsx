@@ -1,9 +1,11 @@
 import React from 'react';
-import colors from 'Static/typography/colors';
 import styled from 'styled-components';
-import fonts from 'Static/typography/fonts';
-import { SmileSvg } from 'Assets/svg/smile';
+
 import { CrossSvg } from 'Assets/svg/crossIcon';
+import { SmileSvg } from 'Assets/svg/smile';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const StyledPromoCodeStrip = styled.div`
 	width: 100%;

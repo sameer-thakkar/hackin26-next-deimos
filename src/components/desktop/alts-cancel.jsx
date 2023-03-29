@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
-import { strings } from 'Constants/strings';
+
 import fetch from 'Utils/fetchWrapper';
+
+import { strings } from 'Constants/strings';
 
 const MessageWrapper = styled.div`
 	font-size: 30px;

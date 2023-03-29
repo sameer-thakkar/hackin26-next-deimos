@@ -1,11 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { isProductionEnvironment } from 'Utils/envUtils';
-import { getErrorInfo } from 'Utils/stateUtils';
+import PropTypes from 'prop-types';
+
 import Conditional from 'Components/common/conditional';
 
 import { ErrorSvg } from 'Assets/svg/alert/ErrorSvg';
+
+import { isProductionEnvironment } from 'Utils/envUtils';
+import { getErrorInfo } from 'Utils/stateUtils';
 
 const ErrorElements = ({ errorInfo }) => (
 	<div id='error-page'>

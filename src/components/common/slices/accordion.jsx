@@ -1,7 +1,9 @@
 import React, { forwardRef, useRef } from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { Chevron } from 'Assets/svg/productPage';
+
 import colors from 'Static/typography/colors';
 
 const StyledAccordion = styled.details`

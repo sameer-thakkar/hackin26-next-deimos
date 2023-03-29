@@ -1,9 +1,12 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import ArrowButtonList from './arrowButtonList';
+import styled from 'styled-components';
+
 import VariantCard from 'Components/common/variantCard';
+
 import PlatformUtils from 'Utils/platformUtils';
+
+import ArrowButtonList from './arrowButtonList';
 
 const VariantCardSliderWrapper = styled.div`
 	.arrow-button-wrapper {

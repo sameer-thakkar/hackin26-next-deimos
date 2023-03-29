@@ -1,8 +1,11 @@
 import Cookies from 'nookies';
-import { ActionTypes } from 'Actions/actions';
+
 import { sendVariableToDataLayer } from 'Utils/analytics';
-import { COOKIE, DATA_SOURCE_TYPE } from 'Constants/constants';
+
+import { ActionTypes } from 'Actions/actions';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { COOKIE, DATA_SOURCE_TYPE } from 'Constants/constants';
 
 export const requestCurrencies = () => ({
 	type: ActionTypes.REQUEST_CURRENCIES,

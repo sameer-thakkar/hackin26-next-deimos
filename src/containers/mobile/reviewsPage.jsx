@@ -5,15 +5,19 @@ import styled from 'styled-components';
 import ReviewsPageBase, {
 	connectReviewsPage,
 } from 'Containers/common/reviewsPage';
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import PageLoader from 'Components/common/pageLoader';
-import { getURLSlugForEntity } from 'Utils/productUtils';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import ReviewSection from 'Components/mobile/reviewSection';
+
+import { LeftArrowSvg } from 'Assets/svg/product';
+
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getURLSlugForEntity } from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { LeftArrowSvg } from 'Assets/svg/product';
-import ReviewSection from 'Components/mobile/reviewSection';
 
 const ReviewsPageWrapper = styled.div`
 	padding: 2.4rem;

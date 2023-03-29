@@ -1,6 +1,8 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import { COOKIE, HEADER, TIME } from 'Constants/constants';
+
 import { getApiBaseUrl, getBaseHost } from 'Utils/urlUtils';
+
+import { COOKIE, HEADER, TIME } from 'Constants/constants';
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	const { cookies: reqCookies } = req;

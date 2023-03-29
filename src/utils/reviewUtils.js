@@ -1,10 +1,12 @@
 import dayjs from 'Utils/dayjsUtil';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
+
+import { DEFAULT_REVIEWER_DP } from 'Constants/constants';
+
 import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from './productUtils';
-import { DEFAULT_REVIEWER_DP } from 'Constants/constants';
-import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 export const getReviewsWithImageUrls = (tgId, reviews) => {
 	if (!reviews) return null;

@@ -1,16 +1,12 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Assets */
+import Conditional from 'Components/common/conditional';
+
 import {
 	CalendarIcon,
 	ChairIcon,
@@ -19,21 +15,21 @@ import {
 	UserIcon,
 } from 'Assets/svg/bookingPage';
 
-/* Utils */
+import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import {
 	getSelectedNumberFromMap,
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
-import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-/* Constants */
 import { TICKET, TICKETS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Components */
-import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 import { getListingPriceFromPriceProfile } from '../../utils/pricingUtils';
 
 const BookingBox = styled.div`

@@ -1,4 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
+
 import { INVENTORY_STRUCTURE } from 'Constants/constants';
 
 const initialState = {

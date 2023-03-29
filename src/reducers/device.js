@@ -1,4 +1,5 @@
 import PlatformUtils from 'Utils/platformUtils';
+
 /* eslint-disable new-cap */
 import { deviceActions } from 'Actions/device';
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { selectTextInNode } from 'Utils/gen';
 import { error } from 'Utils/logUtils';
 

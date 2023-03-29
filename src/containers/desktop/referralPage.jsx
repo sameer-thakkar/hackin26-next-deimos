@@ -1,16 +1,22 @@
 import React from 'react';
-import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
-import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
+
+import withCookies from 'HOC/withCookies';
+
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ViewAllLink from 'Components/desktop/viewAllLink';
-import ReferralBanner from './referralBanner';
 import HeadoutDescription from 'Components/common/headoutDescription';
 import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
-import ReasonsWhySection from 'Components/common/reasonsWhy';
 import ProductCardList from 'Components/common/productCardList';
-import { strings } from 'Constants/strings';
+import ReasonsWhySection from 'Components/common/reasonsWhy';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+
 import HelmetUtilities from 'Utils/helmetUtils';
+
+import { strings } from 'Constants/strings';
+
+import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
+
+import ReferralBanner from './referralBanner';
 
 class ReferralElements extends ReferralPageBase {
 	getCitiesAsArray() {

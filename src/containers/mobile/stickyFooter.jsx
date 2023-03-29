@@ -1,37 +1,31 @@
-/* Node Dependencies */
 import React from 'react';
-import Router, { withRouter } from 'next/router';
-import Link from 'next/link';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import Link from 'next/link';
+import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Assets */
 import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
 
-/* Utilities */
-import { getWebPathString } from 'Utils/urlUtils';
+import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentPage,
 	getHost,
 } from 'Utils/stateUtils';
-import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-
-/* Constants */
 import { strings } from 'Constants/strings';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const StickyFooterWrapper = styled.div`
 	position: fixed;
 	bottom: 0;

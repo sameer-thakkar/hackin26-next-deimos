@@ -1,9 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, Link } from '@headout/aer';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import Logo from 'Containers/common/logo';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
+
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getBooking,
 	getCurrentCity,
@@ -15,17 +26,14 @@ import {
 	getProduct,
 	getUserLandingUrl,
 } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
-import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
-import HeaderLoginBox from './headerLoginBox';
-import Logo from 'Containers/common/logo';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
+import HeaderLoginBox from './headerLoginBox';
 
 const HeaderElementSection = styled.div`
 	display: flex;

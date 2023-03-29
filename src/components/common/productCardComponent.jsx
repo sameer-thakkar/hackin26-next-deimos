@@ -1,16 +1,28 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
-import dynamic from 'next/dynamic';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import withCookies from 'HOC/withCookies';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utilities */
+import withCookies from 'HOC/withCookies';
+
+import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
+import L1Booster from 'Components/common/l1Booster';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import PriceBlock from 'Components/common/priceBlock';
+
+import { StarSvg } from 'Assets/svg/feedPage';
+import { InstantConfirmationSvg } from 'Assets/svg/product';
+
+import { trackEvent } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getDescriptorByType,
 	getProductCardClickUrl,
@@ -19,35 +31,19 @@ import {
 	productHasSpecialOffer,
 } from 'Utils/productUtils';
 import { getCity, getCurrentPage, getProductCard } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
-import PlatformUtils from 'Utils/platformUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
 
-/* Components/Containers */
-import Image from 'Components/common/image';
-import L1Booster from 'Components/common/l1Booster';
-import PageLoader from 'Components/common/pageLoader';
-import PriceBlock from 'Components/common/priceBlock';
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-/* Constants */
-import { strings } from 'Constants/strings';
 import {
 	DESCRIPTORS,
 	PAGE_TYPE,
 	PRODUCT_CARD_TYPE,
 	PRODUCT_CARD_TYPES,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Assets */
-import { StarSvg } from 'Assets/svg/feedPage';
-import { InstantConfirmationSvg } from 'Assets/svg/product';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardMediaCarousel = dynamic(() => import('./mediaCarousel'));
 

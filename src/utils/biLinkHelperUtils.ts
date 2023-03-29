@@ -1,7 +1,8 @@
-import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
-import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
+import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
+
+import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
 
 export const getValidBannerInfoFromLocalStore = (
 	location,

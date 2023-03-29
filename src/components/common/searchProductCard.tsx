@@ -1,7 +1,9 @@
 import React from 'react';
+
 import ProductCard from 'Components/common/productCardComponent';
-import PlatformUtils from 'Utils/platformUtils';
+
 import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 

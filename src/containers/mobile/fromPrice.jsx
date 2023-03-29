@@ -1,13 +1,16 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { getBooking, getPricing } from 'Utils/stateUtils';
-import { getMinPriceTag } from 'Utils/pricingUtils';
-import LeftRightContent from 'Components/mobile/leftRightContent';
+import PropTypes from 'prop-types';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+import LeftRightContent from 'Components/mobile/leftRightContent';
+
 import { formatPrice } from 'Utils/gen';
+import { getMinPriceTag } from 'Utils/pricingUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
 
 const FromPriceItem = ({ booking, pricing, tourId }) => {
 	const { selectedDate } = booking;

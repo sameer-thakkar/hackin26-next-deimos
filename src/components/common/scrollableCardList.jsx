@@ -1,9 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
-import PlatformUtils from 'Utils/platformUtils';
-import ArrowButton from './arrowButton';
-import colors from 'Static/typography/colors';
+
 import useWindowSize from 'Hooks/useWindowSize';
+import PlatformUtils from 'Utils/platformUtils';
+
+import colors from 'Static/typography/colors';
+
+import ArrowButton from './arrowButton';
 
 const CardSliderWrapper = styled.div`
 	.prev-button {

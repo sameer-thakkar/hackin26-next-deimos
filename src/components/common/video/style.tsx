@@ -1,5 +1,6 @@
-import { COLORS } from '@headout/fresh-aer';
 import styled, { css, keyframes } from 'styled-components';
+
+import { COLORS } from '@headout/fresh-aer';
 
 const fadeOutAnimation = keyframes`
 0% {

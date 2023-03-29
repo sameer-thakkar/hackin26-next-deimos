@@ -1,9 +1,12 @@
 import React from 'react';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
+
 import Image from '../image';
-import { getFontDetailsByLabel } from '@headout/aer';
 import RenderOneOf from '../renderOneOf';
 
 function getInitials(name: string) {

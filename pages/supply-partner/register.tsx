@@ -1,6 +1,7 @@
-import Container from 'Components/common/supplyPartnerWrapper';
-import HelmetUtilities from 'Utils/helmetUtils';
 import EmbedTypeform from 'Components/common/embedTypeform';
+import Container from 'Components/common/supplyPartnerWrapper';
+
+import HelmetUtilities from 'Utils/helmetUtils';
 
 const getTitle = () => 'Headout - Supply Partner Onboarding';
 

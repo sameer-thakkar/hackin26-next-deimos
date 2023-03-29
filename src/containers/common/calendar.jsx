@@ -1,9 +1,32 @@
 import React from 'react';
-import { withRouter } from 'next/router';
-import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
-import dayjs from 'Utils/dayjsUtil';
+import dynamic from 'next/dynamic';
+import { withRouter } from 'next/router';
 
+import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
+
+import { notify } from 'Components/common/notify';
+
+import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+import { trackEvent } from 'Utils/analytics';
+import { arrayMedian } from 'Utils/arrayUtils';
+import {
+	getAnalyticsFlowType,
+	isSingleTourProduct,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import {
+	addDay,
+	format,
+	formatInMonthTitleFormat,
+	formatToDay,
+	getLastAndFirstDayOfMonthAndYear,
+	localDateToJsDate,
+} from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import PlatformUtils from 'Utils/platformUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
 	getBooking,
@@ -14,25 +37,7 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import {
-	addDay,
-	format,
-	formatInMonthTitleFormat,
-	formatToDay,
-	getLastAndFirstDayOfMonthAndYear,
-	localDateToJsDate,
-} from 'Utils/dateUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import { arrayMedian } from 'Utils/arrayUtils';
-import {
-	getAnalyticsFlowType,
-	isSingleTourProduct,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { trackEvent } from 'Utils/analytics';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
-import { hasComboVariants } from 'Utils/productUtils';
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
 import {
 	setBookingDate,
 	setBookingTime,
@@ -40,14 +45,10 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-/* Constants */
-import { CALENDAR_CONSTS } from 'Constants/constants';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
-import { notify } from 'Components/common/notify';
+import { CALENDAR_CONSTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Components/Containers */
 const RegularCalendar = dynamic(() =>
 	import('Containers/desktop/regularCalendar'),
 );

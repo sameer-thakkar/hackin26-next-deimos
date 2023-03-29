@@ -1,20 +1,26 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import PlatformUtils from 'Utils/platformUtils';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { getDomainConfig, getHost } from 'Utils/stateUtils';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg';
 import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
 import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
 import { TrustpilotLogoSvg } from 'Assets/svg/trust/TrustpilotLogoSvg';
+
+import PlatformUtils from 'Utils/platformUtils';
+import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const StripContainerStyled = styled.div`
 	display: flex;

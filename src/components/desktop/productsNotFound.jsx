@@ -1,10 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
+
+import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 import {
 	constructCityURL,
 	getFilters,
@@ -12,14 +17,14 @@ import {
 	removeKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
 
 import { FILTER_KEYS } from 'Constants/constants';
-import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const Wrapper = styled.div`
 	text-align: center;

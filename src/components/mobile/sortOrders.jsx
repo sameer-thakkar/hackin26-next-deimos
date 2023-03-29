@@ -1,20 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Constants */
 import { SORT_ORDER, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
 
-/* Styled Components */
 const SortTypeText = styled.span`
 	&.sort-type-text {
 		color: ${colors.GREY['44']};

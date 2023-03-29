@@ -1,20 +1,25 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import DangerousHTML from '../common/dangerousHTML';
+
+import Conditional from 'Components/common/conditional';
+
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
 import {
 	formatOriginalPrice,
 	formatTimeSlotPrice,
 	getDiscountText,
 	hasDiscount,
 } from 'Utils/timeSlotUtils';
-import { INVENTORY_TYPE } from 'Constants/constants';
-import ReadMore from './readMore';
-import { trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import Conditional from 'Components/common/conditional';
+import { INVENTORY_TYPE } from 'Constants/constants';
+
+import DangerousHTML from '../common/dangerousHTML';
+
+import ReadMore from './readMore';
 
 // TODO: refactor this and its parents until TourTimeSelection
 class TourSlotsComponent extends React.Component {

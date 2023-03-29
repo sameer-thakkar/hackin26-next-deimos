@@ -1,12 +1,14 @@
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
-import { getGooglePayClient } from 'Utils/paymentUtils';
-import { PAYMENT_METHOD } from 'Constants/constants';
-import { disablePaymentMethod } from 'Actions/paymentGateway';
-import { getSandboxID } from 'Utils/stateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getGooglePayClient } from 'Utils/paymentUtils';
+import { getSandboxID } from 'Utils/stateUtils';
+
+import { disablePaymentMethod } from 'Actions/paymentGateway';
+
+import { PAYMENT_METHOD } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const GooglePayButtonWrapper = styled.div`

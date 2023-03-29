@@ -1,10 +1,7 @@
-/* Node Dependencies */
 import React from 'react';
 
-/* Components/Containers */
 import TermsOfUsePage from 'Containers/common/termsOfUsePage';
 
-/* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 

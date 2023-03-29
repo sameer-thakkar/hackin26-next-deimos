@@ -1,8 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from '../common/localizedTags/localizedSpan';
-import Conditional from '../common/conditional';
+
 import { CancelSvg } from 'Assets/svg/product';
+
+import Conditional from '../common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SelectScreenPopupHeader = ({ heading, onClose, isFullWidthSlider }) => {
 	return (

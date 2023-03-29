@@ -1,36 +1,33 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-	getWebPathString,
-} from 'Utils/urlUtils';
+import PageLoader from 'Components/common/pageLoader';
+
+import { isServer } from 'Utils/envUtils';
 import { getMetaDescription, getMetaTags, getTitle } from 'Utils/homePage';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCurrentCityCode,
 	getUserLandingUrl,
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
-import { redirectTo } from 'Utils/redirectUtils';
-import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
-import { isServer } from 'Utils/envUtils';
+import {
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+	getWebPathString,
+} from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
-import { fetchCities } from 'Thunks/city';
-import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
-import { fetchCollections } from 'Thunks/collections';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
-
+import { fetchCities } from 'Thunks/city';
+import { fetchCollections } from 'Thunks/collections';
+import { fetchProductListByTag } from 'Thunks/productList';
 /* Actions */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
-/* Constants */
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
@@ -38,9 +35,6 @@ import {
 	GLOBAL_HEADOUT_PICKS_TAG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
 
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
 	loading: () => <PageLoader />,

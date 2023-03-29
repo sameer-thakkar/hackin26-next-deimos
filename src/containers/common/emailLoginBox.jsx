@@ -1,21 +1,27 @@
 import React from 'react';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
+
 import InputFieldValidated from 'Components/common/inputFieldValidated';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import { checkEmail } from 'Utils/validationUtils';
-import { requestEmailLoginLink } from 'Thunks/user';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
+
+import { trackEvent } from 'Utils/analytics';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { checkEmail } from 'Utils/validationUtils';
+
+import { requestEmailLoginLink } from 'Thunks/user';
+
 import { LOGIN_OPTION, QUERY_PARAM } from 'Constants/constants';
-import { trackEvent } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

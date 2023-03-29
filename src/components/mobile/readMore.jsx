@@ -1,9 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Comp */
-import LSpan from '../common/localizedTags/localizedSpan';
+
 /* Const */
 import { strings } from 'Constants/strings';
+
+/* Comp */
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ReadMore extends React.PureComponent {
 	static propTypes = {

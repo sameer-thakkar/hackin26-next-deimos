@@ -1,16 +1,35 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import PageLoader from 'Components/common/pageLoader';
-import VoucherConfirmation from 'Components/common/voucherConfirmation';
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import MicroauthVerification from 'Components/common/microauthVerification';
 import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import VoucherConfirmation from 'Components/common/voucherConfirmation';
+
+import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
+
+import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
+import {
+	bookingFlowPush,
+	bookingFlowReplace,
+	resetBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import {
+	getBookingStage,
+	getMicroauthDetails,
+	getMicroauthVerificationStatus,
+} from 'Utils/bookingUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { error, warn } from 'Utils/logUtils';
 import {
 	changeStageToMicroauth,
 	handleBookingStage,
@@ -22,34 +41,21 @@ import {
 	shakeInputFieldWrapper,
 } from 'Utils/microauthScreen';
 import {
-	bookingFlowPush,
-	bookingFlowReplace,
-	resetBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { error, warn } from 'Utils/logUtils';
+	isParsedAmountValid,
+	isValidAmount,
+	parseValidatedAmount,
+} from 'Utils/validationUtils';
+
 import {
 	BOOKING_FLOW_STAGE,
 	MICROAUTH_EVENT,
 	MICROAUTH_STATUS,
 } from 'Constants/constants';
-import MicroauthVerification from 'Components/common/microauthVerification';
-import {
-	isParsedAmountValid,
-	isValidAmount,
-	parseValidatedAmount,
-} from 'Utils/validationUtils';
-import Conditional from 'Components/common/conditional';
-import {
-	getBookingStage,
-	getMicroauthDetails,
-	getMicroauthVerificationStatus,
-} from 'Utils/bookingUtils';
-import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
-import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 const MicroauthPageContainer = styled.div`
 	.microauth-page-body {

@@ -1,21 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
-import TourTimeSelection from 'Components/mobile/tourTimeSelection';
-import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
+
 import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LfcCardSection from 'Components/common/lfcCardSection';
+import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
 import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
+import TourTimeSelection from 'Components/mobile/tourTimeSelection';
+
 import { requestFullScreen } from 'Utils/addressBarCollapseUtils';
 import { trackPageView } from 'Utils/analytics';
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	GRAND_PRIX,
-	PAGE_TYPE,
-} from 'Constants/constants';
-import { getDateWeekRange } from 'Utils/pricingUtils';
 import {
 	bookingFlowPush,
 	bookingFlowReplace,
@@ -23,13 +22,17 @@ import {
 	checkIfBahrainGrandPrixProduct,
 	checkIfSaudiGrandPrixProduct,
 } from 'Utils/bookingFlowUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { getBookPageInstructions } from 'Utils/productUtils';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { getImgixUrl } from 'Utils/imageUtils';
-import Conditional from 'Components/common/conditional';
-import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
-import LfcCardSection from 'Components/common/lfcCardSection';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getDateWeekRange } from 'Utils/pricingUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	GRAND_PRIX,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 const ScreenWrapper = styled.div`
 	${({ hasBookPageInstructions }) =>

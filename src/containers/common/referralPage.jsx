@@ -1,31 +1,35 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
+import PropTypes from 'prop-types';
+
 import { notFound } from 'Server/errors';
-import { QUERY_PARAM, REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
-import { fetchProductList } from 'Thunks/productList';
-import { fetchUserDetails } from 'Thunks/user';
-import { fetchCities } from 'Thunks/city';
-import {
-	fetchReferralInformation,
-	getReferralUsageInformation,
-	resetReferralUsageInformation,
-} from 'Thunks/referral';
+
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+import { write } from 'Utils/localStorageUtils';
 import {
 	getCitiesMap,
 	getProductIdListFromState,
 	getUser,
 } from 'Utils/stateUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import {
 	getApiBaseUrl,
 	getCreditCashbackFlagFromUrl,
 	getLocationObjectFromRouter,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { write } from 'Utils/localStorageUtils';
-import { getFirstName } from 'Utils/stringUtils';
-import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+
+import { fetchCities } from 'Thunks/city';
+import { fetchProductList } from 'Thunks/productList';
+import {
+	fetchReferralInformation,
+	getReferralUsageInformation,
+	resetReferralUsageInformation,
+} from 'Thunks/referral';
+import { fetchUserDetails } from 'Thunks/user';
+
+import { QUERY_PARAM, REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
 
 class ReferralPageElements extends React.PureComponent {
 	static propTypes = {
@@ -217,4 +221,4 @@ const connectReferralPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReferralPageElements;
 
-export { serverFunctions, connectReferralPage };
+export { connectReferralPage,serverFunctions };

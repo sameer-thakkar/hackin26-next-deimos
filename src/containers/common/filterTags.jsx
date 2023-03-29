@@ -1,10 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { format } from 'Utils/dateUtils';
-import { getApiString, replacePageQuery } from 'Utils/urlUtils';
-import { clone } from 'Utils/gen';
+import PropTypes from 'prop-types';
+
 import { CancelSvg } from 'Assets/svg/product';
+
+import { format } from 'Utils/dateUtils';
+import { clone } from 'Utils/gen';
+import { getApiString, replacePageQuery } from 'Utils/urlUtils';
 
 class FilterTagsElements extends React.PureComponent {
 	static propTypes = {

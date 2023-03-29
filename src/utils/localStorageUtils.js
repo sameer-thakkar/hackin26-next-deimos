@@ -1,12 +1,14 @@
-import * as store from 'store';
-import lscache from 'lscache';
 import * as Sentry from '@sentry/nextjs';
+import lscache from 'lscache';
+import * as store from 'store';
+
+import { trackEvent } from 'Utils/analytics';
+
 import {
 	BOOKING_SELECTION_LSCACHE_EXPIRY,
 	LSCACHE_PARAM,
 	STORE_ENTITY_TYPE,
 } from 'Constants/constants';
-import { trackEvent } from 'Utils/analytics';
 
 export const isEnabled = () => {
 	return store.enabled;

@@ -1,14 +1,19 @@
 import React from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
 import styled from 'styled-components';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
-import colors from 'Static/typography/colors';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { truncateNumber } from 'Utils/gen';
+
 import { StarIcon } from 'Constants/descriptorSvg';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import { truncateNumber } from 'Utils/gen';
 
 const Wrapper = styled.div`
 	.ratings-count {

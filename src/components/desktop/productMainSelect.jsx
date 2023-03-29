@@ -1,32 +1,39 @@
 import React from 'react';
 import Router from 'next/router';
-import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import DatePickerBig from './datePickerBig';
-import BookingCardBooking from '../common/bookingCardBooking';
-import SupportCard from './supportCard';
+
+import withCookies from 'HOC/withCookies';
+
 import HeadoutPitch from 'Containers/common/headoutPitch';
-import {
-	getAddressAsString,
-	getBookPageInstructions,
-} from 'Utils/productUtils';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import PageLoader from 'Components/common/pageLoader';
+
+import { trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	skipDateSelection,
 } from 'Utils/bookingFlowUtils';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { trackPageLoaded } from 'Utils/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import PageLoader from 'Components/common/pageLoader';
+import {
+	getAddressAsString,
+	getBookPageInstructions,
+} from 'Utils/productUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import BookingCardBooking from '../common/bookingCardBooking';
+import LSpan from '../common/localizedTags/localizedSpan';
+
+import DatePickerBig from './datePickerBig';
+import SupportCard from './supportCard';
 
 const ProductBookingWrapper = styled.div`
 	.instructions-banner {

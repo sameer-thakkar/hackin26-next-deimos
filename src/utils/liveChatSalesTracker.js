@@ -1,4 +1,5 @@
 import { SALES_TRACKER_ID } from 'Constants/constants';
+
 import { loadChat } from './chatUtils';
 
 const liveChatSalesTracker = (id, amount, isMobile) => {

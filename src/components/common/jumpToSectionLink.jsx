@@ -1,6 +1,7 @@
 import React from 'react';
-import { Link } from '@headout/aer';
 import { scroller } from 'react-scroll';
+
+import { Link } from '@headout/aer';
 
 const JumpToSectionLink = ({ title, to, size = 1 }) => {
 	return (

@@ -1,15 +1,17 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import {
-	getBooking,
-	getCitiesMap,
-	getPricing,
-	getProduct,
-	getSelectedTourDate,
-	getSelectedTourTime,
-} from 'Utils/stateUtils';
+
+import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+
+import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourTimeListItem from 'Components/common/tourTimeListItem';
+
+import { Chevron } from 'Assets/commonSvgs';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getInventoryType,
@@ -23,27 +25,32 @@ import {
 	computeDaysTillExperienceWithTime,
 	timeComparator,
 } from 'Utils/dateUtils';
-import { getPriceTag, getTour } from 'Utils/pricingUtils';
-import { setTourTime } from 'Actions/booking';
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import TourTimeListItem from 'Components/common/tourTimeListItem';
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
-import { Chevron } from 'Assets/commonSvgs';
-import PlatformUtils from 'Utils/platformUtils';
-import { trackEvent } from 'Utils/analytics';
-import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
-import { getOpenCloseTime } from 'Utils/tourUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import { getTourCityCode } from 'Utils/productUtils';
 import {
 	readTourDateSelection,
 	readTourTimeSelection,
 } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getPriceTag, getTour } from 'Utils/pricingUtils';
+import { getTourCityCode } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCitiesMap,
+	getPricing,
+	getProduct,
+	getSelectedTourDate,
+	getSelectedTourTime,
+} from 'Utils/stateUtils';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
+import { setTourTime } from 'Actions/booking';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourTimeDropdownWrapper = styled.div`
 	.single-time-single-tour-wrapper {

@@ -1,21 +1,22 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
-import SearchHeader from 'Components/mobile/searchHeader';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SearchHeader from 'Components/mobile/searchHeader';
 
-import PlatformUtils from 'Utils/platformUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
 import { DINO_LOTTIE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const GoHomeButton = styled.button`
 	width: 87.5%;

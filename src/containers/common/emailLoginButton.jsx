@@ -1,16 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import { openLoginModal } from 'Actions/user';
 
 import { EmailIconSvg } from 'Assets/svg/signIn';
 
+import { openLoginModal } from 'Actions/user';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
 
 const EmailButton = styled.div`
 	&.email-login-button {

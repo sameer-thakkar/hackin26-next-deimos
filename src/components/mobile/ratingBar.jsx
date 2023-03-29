@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
+import { strings } from 'Constants/strings';
+
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
-/* Constants */
-import { strings } from 'Constants/strings';
 // import {RATING_LEVEL} from 'Constants/constants';
 
 export default class RatingBar extends React.Component {

@@ -1,11 +1,13 @@
-import { getCurrentCurrency } from 'Utils/stateUtils';
-import { receiveSlots, requestSlots } from 'Actions/slots';
-import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { receiveSlots, requestSlots } from 'Actions/slots';
 
 export const fetchSlots = ({ id: productId, forDays = 10 }) => (
 	dispatch,

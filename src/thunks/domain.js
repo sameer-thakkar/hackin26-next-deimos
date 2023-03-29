@@ -1,11 +1,14 @@
+import { notify } from 'Components/common/notify';
+
+import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
+
 import { setDomainConfig } from 'Actions/domainConfig';
-import { CUSTOM_HEADER } from 'Constants/constants';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
+
+import { CUSTOM_HEADER } from 'Constants/constants';
 
 export const getDomainConfig = domain => (dispatch, getState) => {
 	const url = `${getApiCDNBaseUrl({

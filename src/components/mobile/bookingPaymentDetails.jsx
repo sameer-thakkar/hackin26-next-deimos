@@ -1,10 +1,8 @@
 import React from 'react';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
-import PaymentCardComponentBase from '../common/paymentCardComponent';
-import { strings } from 'Constants/strings';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+
 import {
 	Container,
 	ContainerItem,
@@ -13,22 +11,29 @@ import {
 	Input,
 	TextBlock as Text,
 } from '@headout/aer';
-import creditFront from 'Static/svg/desktop/credit-front.svg';
-import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
-import mastercard from 'Static/svg/desktop/mastercard.svg';
-import visa from 'Static/svg/desktop/visa.svg';
-import diners from 'Static/svg/desktop/diners.svg';
-import amex from 'Static/svg/desktop/amex.svg';
-import discover from 'Static/svg/desktop/discover.svg';
-import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+
+import { trackPaymentFieldAdded } from 'Utils/analytics';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import amex from 'Static/svg/desktop/amex.svg';
+import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
+import creditFront from 'Static/svg/desktop/credit-front.svg';
+import diners from 'Static/svg/desktop/diners.svg';
+import discover from 'Static/svg/desktop/discover.svg';
+import mastercard from 'Static/svg/desktop/mastercard.svg';
+import visa from 'Static/svg/desktop/visa.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackPaymentFieldAdded } from 'Utils/analytics';
+
+import PaymentCardComponentBase from '../common/paymentCardComponent';
 
 const PaddingContainer = styled.div`
 	height: 4rem;

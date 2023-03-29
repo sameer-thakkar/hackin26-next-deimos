@@ -1,23 +1,25 @@
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import ButtonSpinner from 'Components/common/buttonSpinner';
+import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import SearchCardGrid from 'Components/common/searchCardGrid';
 import SearchCollectionCardList from 'Components/desktop/searchCategoryCardList';
-import ButtonSpinner from 'Components/common/buttonSpinner';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	filterSearchResults,
 	getTotalUnavailableResults,
 } from 'Utils/searchListPage';
-import PlatformUtils from 'Utils/platformUtils';
 
 import { SEARCH_RESULT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ShowMoreButton = styled.button`
 	display: flex;

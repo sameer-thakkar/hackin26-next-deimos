@@ -1,6 +1,8 @@
 import React from 'react';
-import { getImgixUrl } from 'Utils/imageUtils';
+
 import { Image } from '@headout/aer';
+
+import { getImgixUrl } from 'Utils/imageUtils';
 
 export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 	let transform = '';

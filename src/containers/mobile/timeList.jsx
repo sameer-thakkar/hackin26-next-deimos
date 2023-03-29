@@ -1,31 +1,35 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import { setBookingSlot, setBookingTime } from 'Actions/booking';
-import {
-	getBooking,
-	getPricing,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
-import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import TimeListItem from 'Components/common/timeListItem';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
 	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { trackEvent } from 'Utils/analytics';
-import PageLoader from 'Components/common/pageLoader';
-import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
-import TimeListItem from 'Components/common/timeListItem';
-import { getOpenCloseTime } from 'Utils/tourUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
+import {
+	getBooking,
+	getPricing,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+} from 'Utils/stateUtils';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
+import { setBookingSlot, setBookingTime } from 'Actions/booking';
+
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const TimeListWrapper = styled.div`
 	display: grid;

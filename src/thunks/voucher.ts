@@ -1,11 +1,13 @@
-import { decrementAPICount } from 'Actions/apiCount';
+import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/common/notify';
-import { setVoucherData } from 'Actions/voucher';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { decrementAPICount } from 'Actions/apiCount';
 import { changeLanguage } from 'Actions/language';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { setVoucherData } from 'Actions/voucher';
 
 export const fetchVoucherData =
 	(secureBookingId: string, lang: string) => dispatch => {

@@ -1,8 +1,12 @@
 import React from 'react';
-import SplitDescription from './splitDescription';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { Split1Svg, Split2Svg, Split3Svg } from 'Assets/svg/aboutUs';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
+
+import SplitDescription from './splitDescription';
 
 class ThreeSplitDescription extends React.PureComponent {
 	constructor(props, context) {

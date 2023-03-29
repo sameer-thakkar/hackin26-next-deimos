@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { clone } from 'Utils/gen';
 import styled from 'styled-components';
+
+import { clone } from 'Utils/gen';
 
 import colors from 'Static/typography/colors';
 

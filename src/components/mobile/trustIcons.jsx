@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { strings } from 'Constants/strings';
+
 import LSpan from '../common/localizedTags/localizedSpan';
 
 const TrustIcons = () => (

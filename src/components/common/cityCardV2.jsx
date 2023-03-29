@@ -1,17 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import Image from 'Components/common/image';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CityDisplayName = styled.div`
 	&.city-display-name {

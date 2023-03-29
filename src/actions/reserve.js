@@ -1,5 +1,6 @@
-import { ActionTypes } from 'Actions/actions';
 import { read, write } from 'Utils/sessionStoreUtil';
+
+import { ActionTypes } from 'Actions/actions';
 
 export const reserveSeats = ({
 	id,

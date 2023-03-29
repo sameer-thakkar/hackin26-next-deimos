@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { EmojiCrySvg } from 'Assets/svg/checkout';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ContextualErrorCard extends React.Component {
 	static propTypes = {

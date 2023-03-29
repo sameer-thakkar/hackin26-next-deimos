@@ -1,18 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Utilities */
-import { getCitiesMap, getProduct } from 'Utils/stateUtils';
-import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
+import BreadCrumb from 'Components/common/breadCrumb';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
-/* Components */
-import BreadCrumb from 'Components/common/breadCrumb';
+import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
+import { getCitiesMap, getProduct } from 'Utils/stateUtils';
 
 const BreadCrumbWrapper = styled.div`
 	margin: 0.8rem 0;

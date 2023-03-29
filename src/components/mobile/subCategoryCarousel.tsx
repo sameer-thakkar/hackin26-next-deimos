@@ -1,30 +1,25 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
+import Link from 'next/link';
 import classNames from 'classnames';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import Link from 'next/link';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Utilities */
 import {
 	getCategoriesAndSubCategoriesInfo,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
-/* Constants */
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const SubCategoryCarouselContainer = styled.div`
 	display: flex;
 	overflow-x: scroll;

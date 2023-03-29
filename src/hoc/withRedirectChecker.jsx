@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { BOOKING_STATUS } from 'Constants/constants';
 
 export default Component =>

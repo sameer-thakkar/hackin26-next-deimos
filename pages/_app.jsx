@@ -1,34 +1,79 @@
-/* Node Dependencies */
 import React, { createRef } from 'react';
+import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
-import Router from 'next/router';
 import Head from 'next/head';
-import cookie, { setCookie } from 'nookies';
-import Cookies from 'js-cookie';
-import classNames from 'classnames';
+import Router from 'next/router';
 import withRedux from 'next-redux-wrapper';
-import { Provider } from 'react-redux';
+import classNames from 'classnames';
+import Cookies from 'js-cookie';
+import cookie, { setCookie } from 'nookies';
 import { StyleSheetManager } from 'styled-components';
 import rtlPlugin from 'stylis-plugin-rtl';
+
+import { ErrorCode, renderError } from 'Server/errors';
+import { initializeClarity } from 'Server/initializeTrackingScripts';
+
+import CloseByCities from 'Containers/common/closeByIndices';
+import CommonHeader from 'Containers/common/commonHeader';
+import Footer from 'Containers/common/footer';
+import StickyBanner from 'Containers/common/stickyBanners';
+
+import Conditional from 'Components/common/conditional';
+import HasOffers from 'Components/common/hasOffers';
+import Notifications from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import ServiceWorker from 'Components/common/serviceWorker';
+import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
+
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
+import {
+	getLastVisitedCollectionId,
+	getLastVisitedCollectionName,
+	sendVariableToDataLayer,
+	setCustomDimensions,
+	trackEvent,
+} from 'Utils/analytics';
+import {
+	hasValidCurrencyCode,
+	hasValidLanguageCode,
+	isBookingFlowPage,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { initClarityProjectId } from 'Utils/clarityUtils';
+import {
+	initCriticalPath,
+	isCriticalEnabledPath,
+	isCriticalPath,
+	loadCSSAsynchronously,
+} from 'Utils/criticalCssUtils';
+import {
+	isProductionEnvironment,
+	isServer as isServerfromEnvUtils,
+} from 'Utils/envUtils';
+import { waitForEventWithTimeout } from 'Utils/eventUtils';
+import {
+	checkTimerBannerStrip,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	isErrorStatusCode,
+} from 'Utils/gen';
+import { checkIsHomePage } from 'Utils/homePage';
+import { isWhitelabel } from 'Utils/hostUtils';
+import initCookies from 'Utils/initialiseCookies';
+import {
+	getFirstValidLocale,
+	getLocalizationLabels,
+	initGlobalLocale,
+} from 'Utils/localizationUtils';
 import { read } from 'Utils/localStorageUtils';
-
-/* Redux Store/Thunks */
-import { setServerPageStatus } from 'Actions/serverStatus';
-import { fetchCities } from 'Thunks/city';
-import { fetchCurrencies } from 'Thunks/currency';
-import { fetchLanguages } from 'Thunks/language';
-import { setUserAgent } from 'Actions/device';
-import { changeCity } from 'Actions/city';
-import { changeCurrency } from 'Actions/currency';
-import { changeLanguage } from 'Actions/language';
-import { changeUserProfileType, setSandboxID } from 'Actions/user';
-import { getDomainConfig } from 'Thunks/domain';
-import { configureStore } from 'Store/configureStore';
-import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { changePage } from 'Actions/page';
-
-/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { isMultiVariantProduct } from 'Utils/productUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getAPIServerError,
 	getCalendarInventories,
@@ -41,32 +86,6 @@ import {
 	getSubCategoryInfo,
 	getUser,
 } from 'Utils/stateUtils';
-import { waitForEventWithTimeout } from 'Utils/eventUtils';
-import initCookies from 'Utils/initialiseCookies';
-import {
-	getFirstValidLocale,
-	getLocalizationLabels,
-	initGlobalLocale,
-} from 'Utils/localizationUtils';
-import {
-	hasValidCurrencyCode,
-	hasValidLanguageCode,
-	isBookingFlowPage,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import {
-	checkTimerBannerStrip,
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-	isErrorStatusCode,
-} from 'Utils/gen';
-import {
-	isProductionEnvironment,
-	isServer as isServerfromEnvUtils,
-} from 'Utils/envUtils';
-import { initializeClarity } from 'Server/initializeTrackingScripts';
-import { initClarityProjectId } from 'Utils/clarityUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
@@ -77,26 +96,23 @@ import {
 	removeMultiplePageQueries,
 	saveAffiliateParamsToCookies,
 } from 'Utils/urlUtils';
-import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getLastVisitedCollectionId,
-	getLastVisitedCollectionName,
-	sendVariableToDataLayer,
-	setCustomDimensions,
-	trackEvent,
-} from 'Utils/analytics';
-import { ErrorCode, renderError } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
-import {
-	initCriticalPath,
-	isCriticalEnabledPath,
-	isCriticalPath,
-	loadCSSAsynchronously,
-} from 'Utils/criticalCssUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 
-/* Constants */
+import { configureStore } from 'Store/configureStore';
+import { fetchCities } from 'Thunks/city';
+import { fetchCurrencies } from 'Thunks/currency';
+import { getDomainConfig } from 'Thunks/domain';
+import { fetchLanguages } from 'Thunks/language';
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
+import { changeCity } from 'Actions/city';
+import { changeCurrency } from 'Actions/currency';
+import { setUserAgent } from 'Actions/device';
+import { changeLanguage } from 'Actions/language';
+import { changePage } from 'Actions/page';
+import { setServerPageStatus } from 'Actions/serverStatus';
+import { changeUserProfileType, setSandboxID } from 'Actions/user';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ALGOLIA_SEARCH_INDEXES,
@@ -120,27 +136,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Context */
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
-
-/* Components/Containers */
-import Footer from 'Containers/common/footer';
-import CommonHeader from 'Containers/common/commonHeader';
-import Notifications from 'Components/common/notify';
-import StickyBanner from 'Containers/common/stickyBanners';
-import HasOffers from 'Components/common/hasOffers';
-import ServiceWorker from 'Components/common/serviceWorker';
-import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
-import Conditional from 'Components/common/conditional';
-import CloseByCities from 'Containers/common/closeByIndices';
-import PageLoader from 'Components/common/pageLoader';
 import { ArabicGlobalStyle } from 'Static/globalStyles/arabic';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { isMultiVariantProduct } from 'Utils/productUtils';
-import { checkIsHomePage } from 'Utils/homePage';
-import { isWhitelabel } from 'Utils/hostUtils';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,

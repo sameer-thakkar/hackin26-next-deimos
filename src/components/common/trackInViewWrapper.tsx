@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { useScrollIntoView } from 'Hooks/useScrollIntoView';
 import PlatformUtils from 'Utils/platformUtils';
 

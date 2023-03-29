@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import ProductCardComponent from 'Components/common/productCardComponent';
-import LateralCarousel from 'Components/common/lateralCarousel';
+
 import DummyProductCard from 'Components/common/dummyProductCard';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import ProductCardComponent from 'Components/common/productCardComponent';
 
 const ListWrapper = styled.div`
 	width: 120em;

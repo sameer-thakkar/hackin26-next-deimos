@@ -1,20 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-// Utils
+
+import { TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
+
 import {
 	getInventoryType,
 	getSchedule,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+
+import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
+
 import 'Utils/envUtils';
-// Components
+
 import AvailabilityText from './availabilityText';
 import DurationText from './durationText';
 import OpenCloseTime from './openCloseTime';
-// Constants
-import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
-import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
-import { TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class TourDetails extends React.Component {
 	static propTypes = {

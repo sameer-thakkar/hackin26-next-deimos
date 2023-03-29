@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { getSandboxID } from 'Utils/stateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { trackEvent } from 'Utils/analytics';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getSandboxID } from 'Utils/stateUtils';
 
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SEARCH_EFFICACY_EXP_VALUES,
+} from 'Constants/analytics';
 import {
 	HSID_DEFAULT_VALUE,
 	SEARCH_PLACEHOLDER,
@@ -17,11 +20,9 @@ import {
 	SEARCH_PLACEHOLDER_ITEMS,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	SEARCH_EFFICACY_EXP_VALUES,
-} from 'Constants/analytics';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Container = styled.div`
 	position: absolute;

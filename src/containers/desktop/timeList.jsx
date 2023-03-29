@@ -1,22 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import dayjs from 'Utils/dayjsUtil';
-import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
-import styled from 'styled-components';
 import { animateScroll as reactScroll } from 'react-scroll';
 import groupBy from 'lodash.groupby';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Utils */
-import {
-	getBooking,
-	getPricing,
-	getProduct,
-	isDigitalExperienceCity,
-} from 'Utils/stateUtils';
-import { takeOutKeys } from 'Utils/gen';
-import { getOpenCloseTime } from 'Utils/tourUtils';
-import { getMinPriceTag } from 'Utils/pricingUtils';
+import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourTimeListItem from 'Components/common/timeListItem';
+import TimeButton from 'Components/desktop/timeButton';
+
+import { Chevron } from 'Assets/commonSvgs';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getFlexiTours,
@@ -29,26 +27,26 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { takeOutKeys } from 'Utils/gen';
+import { getMinPriceTag } from 'Utils/pricingUtils';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
+import { getOpenCloseTime } from 'Utils/tourUtils';
 
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 
-/* Components */
-import TimeButton from 'Components/desktop/timeButton';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
-import TourTimeListItem from 'Components/common/timeListItem';
-
-/* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { Chevron } from 'Assets/commonSvgs';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackEvent } from 'Utils/analytics';
 
 const TimeListDropdown = styled.div`
 	padding: 0;

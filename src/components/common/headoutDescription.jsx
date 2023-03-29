@@ -1,7 +1,11 @@
 import React from 'react';
-import { getImgixImageUrl } from 'Utils/imageUtils';
+
 import { CheckboxSvg, IllustrationSvg } from 'Assets/svg/rcInvite';
+
+import { getImgixImageUrl } from 'Utils/imageUtils';
+
 import { strings } from 'Constants/strings';
+
 import LSpan from './localizedTags/localizedSpan';
 
 class HeadoutDescription extends React.PureComponent {

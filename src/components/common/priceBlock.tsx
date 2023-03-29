@@ -1,21 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import Price from 'Components/common/price';
 import Conditional from 'Components/common/conditional';
+import Price from 'Components/common/price';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-
-/* Utilities */
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	display: grid;

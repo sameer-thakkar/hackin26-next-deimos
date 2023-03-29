@@ -1,4 +1,9 @@
-/* Utilities */
+import {
+	getCityUrlAsPath,
+	getCityUrlHref,
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+} from 'Utils/cityUtils';
 import {
 	getBlogsByCollectionId,
 	getCategoriesInfoByCityCode,
@@ -11,31 +16,24 @@ import {
 	getCurrenciesMap,
 	getCurrentPage,
 	getFetchingStatus,
-	getNearByCityCodes,
 	getHost,
-	getStarredCategoriesInfoByCityCode,
-	getSandboxID,
+	getNearByCityCodes,
 	getProductListByCityCode,
+	getSandboxID,
+	getStarredCategoriesInfoByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
+import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 import {
 	getApiString,
 	getBaseUrl,
 	getSEOLanguageLabel,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
-import {
-	getCityUrlAsPath,
-	getCityUrlHref,
-	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
-} from 'Utils/cityUtils';
 
 /* Redux */
 import { fetchCollectionsInfoById } from 'Thunks/collections';
 
-/* Constants */
 import {
 	ALL_COLLECTIONS,
 	ALL_SUB_CATEGORIES,
@@ -47,6 +45,7 @@ import {
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
 
 type OwnPropsType = {

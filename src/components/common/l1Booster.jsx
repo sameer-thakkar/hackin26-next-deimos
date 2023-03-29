@@ -1,16 +1,13 @@
-/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Constants */
-/* Components */
 import Conditional from 'Components/common/conditional';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BoosterText = styled.div`
 	position: absolute;

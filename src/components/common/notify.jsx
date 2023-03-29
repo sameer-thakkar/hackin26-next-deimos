@@ -1,14 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { isServer } from 'Utils/envUtils';
-import LSpan from './localizedTags/localizedSpan';
-import { trackEvent } from 'Utils/analytics';
-import PlatformUtils from 'Utils/platformUtils';
-import { UNKNOWN } from 'Utils/resolveResponse';
-import colors from 'Static/typography/colors';
+
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { WarningSvg } from 'Assets/svg/checkout/WarningSvg';
+
+import { trackEvent } from 'Utils/analytics';
+import { isServer } from 'Utils/envUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { UNKNOWN } from 'Utils/resolveResponse';
+
+import colors from 'Static/typography/colors';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const defaultTimeout = 8000; // ms
 // const animationDuration = 300; // ms

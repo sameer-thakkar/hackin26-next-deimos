@@ -1,11 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Rating from 'Components/common/rating';
-import { getFirstName } from 'Utils/stringUtils';
+
 import Image from 'Components/common/image';
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Rating from 'Components/common/rating';
+
+import { getFirstName } from 'Utils/stringUtils';
+
+import { strings } from 'Constants/strings';
 
 class ReviewCard extends React.PureComponent {
 	static propTypes = {

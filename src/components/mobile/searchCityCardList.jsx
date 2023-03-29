@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import CityCard from './cityCard';
+
 import { getWebPathString } from 'Utils/urlUtils';
+
+import CityCard from './cityCard';
 
 /*
  * city cards shown in a list

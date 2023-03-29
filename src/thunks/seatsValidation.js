@@ -1,13 +1,15 @@
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { notify } from 'Components/common/notify';
+
+import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	receiveSeatSelectionValidation,
 	requestSeatSelectionValidation,
 } from 'Actions/seatSelectionValidation';
-import { getPostRequest } from 'Utils/fetchUtils';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchSelectedSeatsValidationDetails = seatsData => dispatch => {

@@ -1,25 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import Image from 'Components/common/image';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Rating from 'Components/common/rating';
-import LateralCarousel from 'Components/common/lateralCarousel';
+
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Modal from 'Components/common/modal';
+import Rating from 'Components/common/rating';
 import StoryCarouselDesktop from 'Components/desktop/storyCarousel';
 import StoryCarouselMobile from 'Components/mobile/storyCarousel';
-import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+
+import { trackEvent } from 'Utils/analytics';
+import dayjs from 'Utils/dayjsUtil';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { trackEvent } from 'Utils/analytics';
-import { strings } from 'Constants/strings';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ReviewWrapper = styled.div`
 	position: relative;

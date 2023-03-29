@@ -1,5 +1,5 @@
-import { getFBAppId } from './keyUtils';
 import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
+import { getFBAppId } from './keyUtils';
 
 export const reloadFbSDK = () => {
 	if (window.FB) {

@@ -1,8 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import enhanceWithClickOutside from './outsideClickHoc';
-import EmbedSvg from './embedSVG';
+
 import Conditional from './conditional';
+import EmbedSvg from './embedSVG';
+import enhanceWithClickOutside from './outsideClickHoc';
 
 /**
  * Note that the children must be plain JS arrays and **NOT** custom types

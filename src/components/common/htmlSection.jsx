@@ -1,10 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import DangerousHTML from './dangerousHTML';
-import Conditional from './conditional';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import fonts from 'Static/typography/fonts';
+
+import Conditional from './conditional';
+import DangerousHTML from './dangerousHTML';
 
 const HtmlSectionWrapper = styled.div`
 	width: 90%;

@@ -1,10 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
 import { getCityUrl } from 'Utils/cityUtils';
-import CityCard from './cityCard';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
+
+import CityCard from './cityCard';
 
 class CityCardListElements extends React.PureComponent {
 	static propTypes = {

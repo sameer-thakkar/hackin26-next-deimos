@@ -1,10 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
 
 import { OnlineGiftBoxSvg } from 'Assets/svg/feedPage';
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
+import { strings } from 'Constants/strings';
 
 const StayHomeGiftBanner = ({ lang }) => {
 	return (

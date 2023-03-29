@@ -1,10 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import withCookies from 'HOC/withCookies';
-import { getPhoneNumber, isAffiliate } from 'Utils/conciergeUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { CallSvg } from 'Assets/svg/product';
+
+import { getPhoneNumber, isAffiliate } from 'Utils/conciergeUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SupportCard = ({ currentCity, cookies }) => {
 	return (

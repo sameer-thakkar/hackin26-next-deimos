@@ -1,24 +1,24 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import Conditional from 'Components/common/conditional';
+/* Containers, Components */
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import CollectionCard from 'Components/common/mustDoThingsCollectionCard';
+
 import {
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
 
-/* Containers, Components */
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import CollectionCard from 'Components/common/mustDoThingsCollectionCard';
-import Conditional from 'Components/common/conditional';
-
-/* Constants */
-import { strings } from 'Constants/strings';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SectionContainer = styled.div`
 	min-width: 100em;

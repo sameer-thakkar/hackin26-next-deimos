@@ -1,12 +1,13 @@
 /**
  * Generic constants used throughout
  */
-import { strings } from './strings';
 import { ApplePaySvg } from 'Assets/svg/checkout/ApplePaySvg';
 import { GooglePaySvg } from 'Assets/svg/checkout/GooglePaySvg';
 import { CardSvg } from 'Assets/svg/payment/CardSvg';
-import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
 import { IDealSvg } from 'Assets/svg/payment/IDealSvg';
+import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
+
+import { strings } from './strings';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when

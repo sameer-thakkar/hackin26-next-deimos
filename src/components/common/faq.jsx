@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import DangerousHTML from './dangerousHTML';
 
 class Faq extends React.Component {

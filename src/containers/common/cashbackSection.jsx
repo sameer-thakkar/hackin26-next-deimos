@@ -1,20 +1,27 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import withCookies from 'HOC/withCookies';
-import { getBreakupObject, getCashbackAmount } from 'Utils/breakupUtils';
-import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
-import { formatPriceValue } from 'Utils/gen';
-import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
+
 import CashbackMissed from 'Components/common/cashbackMissed';
-import { strings } from 'Constants/strings';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import { getDomainConfig } from 'Utils/stateUtils';
-import { connect } from 'react-redux';
-import { isNormalUser } from 'Utils/userUtils';
+
 import { WalletColoredSvg } from 'Assets/svg/product';
+
+import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
+import { getBreakupObject, getCashbackAmount } from 'Utils/breakupUtils';
+import { formatPriceValue } from 'Utils/gen';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { isNormalUser } from 'Utils/userUtils';
+
 import { openLoginModal } from 'Actions/user';
+
+import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

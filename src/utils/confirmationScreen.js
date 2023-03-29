@@ -1,5 +1,32 @@
 import Router from 'next/router';
+
+import { trackEvent } from 'Utils/analytics';
 import { getTourCityCode } from 'Utils/productUtils';
+
+import { fetchItineraryDetails } from 'Thunks/itinerary';
+import { fetchOrderStatusConfirmation } from 'Thunks/order';
+import { fetchProductList } from 'Thunks/productList';
+import { fetchTickets } from 'Thunks/ticket';
+import { setBookingStage, setInstantCheckoutType } from 'Actions/booking';
+
+import {
+	BOOKING_FLOW_STAGE,
+	INVENTORY_TYPE,
+	MICROAUTH_STATUS,
+	SORT_TYPE,
+	VALIDITY_TYPES,
+} from 'Constants/constants';
+
+import { bookingFlowReplace, getCurrentBookingStage } from './bookingFlowUtils';
+import {
+	getAddressLine,
+	getMicroauthDetails,
+	getPeopleDescription,
+	getTicketDescription,
+} from './bookingUtils';
+import { getPricePayableUsd } from './breakupUtils';
+import liveChatSalesTracker from './liveChatSalesTracker';
+import { getTour } from './pricingUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -16,30 +43,7 @@ import {
 	getTicketMap,
 	getUser,
 } from './stateUtils';
-import liveChatSalesTracker from './liveChatSalesTracker';
-import { setBookingStage, setInstantCheckoutType } from 'Actions/booking';
-import { fetchProductList } from 'Thunks/productList';
-import { fetchTickets } from 'Thunks/ticket';
-import { fetchItineraryDetails } from 'Thunks/itinerary';
-import { bookingFlowReplace, getCurrentBookingStage } from './bookingFlowUtils';
-import {
-	getAddressLine,
-	getMicroauthDetails,
-	getPeopleDescription,
-	getTicketDescription,
-} from './bookingUtils';
-import {
-	BOOKING_FLOW_STAGE,
-	INVENTORY_TYPE,
-	MICROAUTH_STATUS,
-	SORT_TYPE,
-	VALIDITY_TYPES,
-} from 'Constants/constants';
-import { getTour } from './pricingUtils';
-import { getPricePayableUsd } from './breakupUtils';
 import { getLocationObjectFromRouter, getWebPathString } from './urlUtils';
-import { fetchOrderStatusConfirmation } from 'Thunks/order';
-import { trackEvent } from 'Utils/analytics';
 
 export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;

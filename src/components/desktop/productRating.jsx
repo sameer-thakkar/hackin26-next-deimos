@@ -1,11 +1,16 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { smoothScroll } from 'Utils/scrollUtils';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
+import { smoothScroll } from 'Utils/scrollUtils';
+
 import { StarIcon } from 'Constants/descriptorSvg';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

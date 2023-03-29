@@ -1,5 +1,6 @@
-import { read, write } from './localStorageUtils';
 import { SESSION_TIME, TIME } from 'Constants/constants';
+
+import { read, write } from './localStorageUtils';
 
 export const getSessionDuration = () => {
 	return Date.now() - Number(read(SESSION_TIME.START_TIME), 10);

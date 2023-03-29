@@ -1,14 +1,20 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { TickSvg } from 'Assets/svg/productPage';
-import Conditional from 'Components/common/conditional';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { TickSvg } from 'Assets/svg/productPage';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
 import PriceBlock, { SavedTag, StyledPriceBlock } from './priceBlock';
 
 const VariantCardWrapper = styled.div`

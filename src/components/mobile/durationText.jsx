@@ -1,8 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { getDuration } from 'Utils/tourUtils';
 import { ClockCircleSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { getDuration } from 'Utils/tourUtils';
 
 class DurationText extends React.PureComponent {
 	static propTypes = {

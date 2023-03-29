@@ -2,14 +2,54 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
+
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import { GMap } from 'Components/common/lazyGMap';
+import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+
+import AccordionContentSection from 'Components/common/accordionContentSection';
+import Alert from 'Components/common/alert';
+import BoosterPosition from 'Components/common/boosterPosition';
+import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import HtmlSection from 'Components/common/htmlSection';
+import { GMap } from 'Components/common/lazyGMap';
+import MapSection from 'Components/common/mapSection';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import PageLoader from 'Components/common/pageLoader';
+import Summary from 'Components/common/summary';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import VariantCardList from 'Components/common/variantCardList';
+import ContentBookButton from 'Components/mobile/contentBookButton';
+import CustomHeader from 'Components/mobile/customHeader';
+import DownloadSection from 'Components/mobile/downloadSection';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
+import ProductOverview from 'Components/mobile/productOverview';
+import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
+import SimpleHeader from 'Components/mobile/simpleHeader';
+import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+
+import { Chevron } from 'Assets/commonSvgs';
+import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
+
+import {
+	getExperiencePageEventCommonProperties,
+	sendVariableToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { truncateNumber } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
@@ -22,58 +62,27 @@ import {
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
-import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
-import {
-	ANALYTICS_FLOW_TYPE,
-	PAGE_TYPE,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import CustomHeader from 'Components/mobile/customHeader';
-import SimpleHeader from 'Components/mobile/simpleHeader';
-import ContentBookButton from 'Components/mobile/contentBookButton';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import PageLoader from 'Components/common/pageLoader';
-import Summary from 'Components/common/summary';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
-import DownloadSection from 'Components/mobile/downloadSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import { strings } from 'Constants/strings';
-import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getExperiencePageEventCommonProperties,
-	sendVariableToDataLayer,
-	trackEvent,
-} from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
-import { updateUserAttributes } from 'Actions/user';
-import Alert from 'Components/common/alert';
-import Conditional from 'Components/common/conditional';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
-import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
-import ProductOverview from 'Components/mobile/productOverview';
-import fonts from 'Static/typography/fonts';
-import AccordionContentSection from 'Components/common/accordionContentSection';
-import MapSection from 'Components/common/mapSection';
-import colors from 'Static/typography/colors';
-import VariantCardList from 'Components/common/variantCardList';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
 import {
 	getSourceFromUrl,
 	getVariantFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { updateUserAttributes } from 'Actions/user';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import BoosterPosition from 'Components/common/boosterPosition';
-import { Chevron } from 'Assets/commonSvgs';
-import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
+import {
+	ANALYTICS_FLOW_TYPE,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductPageWrapper = styled.div`
 	position: relative;

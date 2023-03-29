@@ -1,17 +1,14 @@
-/* Node Dependencies */
 import React from 'react';
-/* Components/Containers */
+
 import WishlistPage from 'Containers/desktop/wishlistPage';
-/* Utilities */
+
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
-import { changePage } from 'Actions/page';
 import { fetchUserWishlists } from 'Thunks/wishlist';
+import { changePage } from 'Actions/page';
 
-/* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

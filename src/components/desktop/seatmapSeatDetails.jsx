@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
+
 import { CrossSvg } from 'Assets/svg/product';
+
+import { strings } from 'Constants/strings';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {

@@ -1,8 +1,12 @@
 import React from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
 import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
+
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

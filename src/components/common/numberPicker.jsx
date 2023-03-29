@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { MinusIcon, PlusIcon } from 'Assets/svg/mobile/bookingPage';
 
 class NumberPicker extends React.Component {

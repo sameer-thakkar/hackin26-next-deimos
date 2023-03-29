@@ -1,22 +1,27 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
-import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { getDomainConfig, getHost } from 'Utils/stateUtils';
+
 import {
 	PAGE_TYPE,
 	PROFILE_PAGE_TAB,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
-import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from './conditional';
-import { getDomainConfig, getHost } from 'Utils/stateUtils';
-import LinkWrapper from './linkWrapper';
-import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
 import colors from 'Static/typography/colors';
+
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
+import LinkWrapper from './linkWrapper';
 
 const HeaderUserBoxWrapper = styled.div`
 	position: relative;

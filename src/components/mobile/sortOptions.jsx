@@ -1,13 +1,20 @@
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { Chevron } from 'Assets/commonSvgs';
+
 import GenericDrawer from 'Containers/mobile/genericDrawer';
-import { trackEvent } from 'Utils/analytics';
+
 import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
+
+import { Chevron } from 'Assets/commonSvgs';
 import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
+
+import { trackEvent } from 'Utils/analytics';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SortContainer = styled.div`
 	margin-top: 3.2rem;

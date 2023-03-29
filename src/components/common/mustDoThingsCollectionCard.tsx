@@ -1,21 +1,21 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
+
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Components, Assets */
-import Image from 'Components/common/image';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
-
-/* Constants */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledCard = styled.div`
 	display: flex;

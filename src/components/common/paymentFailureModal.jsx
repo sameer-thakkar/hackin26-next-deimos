@@ -1,33 +1,30 @@
-/* Node Dependencies */
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
-import { Button, getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+import Lottie from 'react-lottie';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
 
-/* Components/Containers */
+import { Button, getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+
 import Modal from 'Components/common/modal';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import Conditional from './conditional';
-import Lottie from 'react-lottie';
 
-/* Constants */
-import { BOOKING_STATUS, MODAL_CLOSE_REASON } from 'Constants/constants';
-import { setPaymentError } from 'Actions/booking';
-import { strings } from 'Constants/strings';
-
-/* Assets */
 import LoaderLottie from 'Assets/lottie/loader.json';
+import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
-/* Utils */
-import { getBooking } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getBooking } from 'Utils/stateUtils';
 
-/* Typography */
+import { setPaymentError } from 'Actions/booking';
+
+import { BOOKING_STATUS, MODAL_CLOSE_REASON } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
+
+import Conditional from './conditional';
 
 const PaymentStatusModal = styled.div`
 	.core-modal-container .core-modal-content {

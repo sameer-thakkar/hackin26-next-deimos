@@ -1,14 +1,20 @@
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import Conditional from 'Components/common/conditional';
-import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
-import { requestWishlist } from 'Thunks/wishlist';
+
 import { WishListFlagSvgNew as WishListFlagSvg } from 'Assets/svg/feedPage';
+
+import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
+
+import { requestWishlist } from 'Thunks/wishlist';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { strings } from 'Constants/strings';
 
 const WishListButtonWrapper = styled.div`
 	align-self: baseline;

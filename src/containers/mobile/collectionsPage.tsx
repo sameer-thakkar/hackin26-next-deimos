@@ -1,45 +1,44 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React, { useEffect } from 'react';
+import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
-import { connect, useDispatch } from 'react-redux';
-import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
+
+import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import BreadCrumb from 'Components/common/breadCrumb';
-import DownloadSection from 'Components/mobile/downloadSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Assets */
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import DownloadSection from 'Components/mobile/downloadSection';
+import TopAttractionSection from 'Components/mobile/topAttractionSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+
 import { StarSvg } from 'Assets/svg/feedPage';
 
-/* Utilities */
+import {
+	sendVariableToDataLayer,
+	storeLastVisitedCollection,
+} from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
+import { getCity } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getCity } from 'Utils/cityUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	sendVariableToDataLayer,
-	storeLastVisitedCollection,
-} from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Redux Store */
 import { changeCity } from 'Actions/city';
 
-/* Constants */
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
@@ -47,11 +46,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { COLORS } from '@headout/fresh-aer';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
 const ProductCard = dynamic(
@@ -77,7 +73,6 @@ const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
 
-/* Styled Components */
 const CollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

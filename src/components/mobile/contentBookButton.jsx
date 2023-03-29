@@ -1,35 +1,38 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import {
+	getExperiencePageEventCommonProperties,
+	trackEvent,
+} from 'Utils/analytics';
 import {
 	getBookingFlowUrl,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import {
+	hasComboVariants,
+	isMultiVariantComboProduct,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-/* Utilities */
-import {
-	getExperiencePageEventCommonProperties,
-	trackEvent,
-} from 'Utils/analytics';
-import {
-	hasComboVariants,
-	isMultiVariantComboProduct,
-	isMultiVariantProduct,
-} from 'Utils/productUtils';
-import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 
 const BookNowButton = styled.div`
 	background: ${colors.PURPS};

@@ -1,13 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import SvgTourSlotComponent from './svgTourSlotComponent';
+
 import {
 	format,
 	getHumanReadableTime,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { getListingPriceFromInventory } from 'Utils/pricingUtils';
 import { takeOutKeys } from 'Utils/gen';
+import { getListingPriceFromInventory } from 'Utils/pricingUtils';
+
+import SvgTourSlotComponent from './svgTourSlotComponent';
 
 class SvgTourSlotList extends React.Component {
 	static propTypes = {

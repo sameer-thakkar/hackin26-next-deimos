@@ -1,20 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { ORDER_STATUS_TYPES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import Conditional from 'Components/common/conditional';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { handleViewTickets } from 'Utils/confirmationScreen';
+
 import {
 	CrossIconSvg,
 	MailIconSvg,
 	TickIconSvg,
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
+
+import { handleViewTickets } from 'Utils/confirmationScreen';
+
+import { ORDER_STATUS_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const OrderStatusSectionWrapper = styled.div`
 	padding-bottom: 4.8rem;

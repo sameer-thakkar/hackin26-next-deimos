@@ -1,15 +1,17 @@
-import { getCurrentCurrency } from 'Utils/stateUtils';
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
-import { receiveSearchResults, requestSearchResults } from 'Actions/search';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { receiveSearchResults, requestSearchResults } from 'Actions/search';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchSearchResults =
 	({

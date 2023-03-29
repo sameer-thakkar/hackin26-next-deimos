@@ -1,14 +1,14 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import { APP_VENDOR_ICONS, IPHONE_MOCKUP_IMAGE_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

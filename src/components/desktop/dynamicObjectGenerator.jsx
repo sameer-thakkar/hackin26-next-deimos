@@ -1,16 +1,14 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
-/* Utils */
+
 import {
 	defaultBiLinkConfig,
 	modifyBiLinkState,
 } from 'Utils/biLinkHelperUtils';
-/* Typography */
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
 const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;

@@ -2,22 +2,29 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TourSlotsComponent from './tourSlotsComponent';
-import TourSlotsListBase from '../common/tourSlotsList';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { getDomainConfig } from 'Utils/stateUtils';
-import { INVENTORY_TYPE } from 'Constants/constants';
-import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
 import { COLORS } from '@headout/fresh-aer';
+
+import Conditional from 'Components/common/conditional';
+
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	checkIfGrandPrixProduct,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { INVENTORY_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import TourSlotsListBase from '../common/tourSlotsList';
+
+import TourSlotsComponent from './tourSlotsComponent';
 
 const TourSlotsListWrapper = styled.div`
 	padding: 0 2.4rem;

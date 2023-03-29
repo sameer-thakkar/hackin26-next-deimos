@@ -1,17 +1,13 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Constants */
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const LoadingButtonContainer = styled.a`
 	&.loader-button-container {
 		border-radius: 0.8rem;

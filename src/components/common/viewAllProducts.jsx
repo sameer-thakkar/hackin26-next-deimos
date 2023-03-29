@@ -1,8 +1,9 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
-import { strings } from 'Constants/strings';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import { strings } from 'Constants/strings';
 
 const ViewMore = styled.div`
 	border: 0.2em solid #da394b;

@@ -1,29 +1,40 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Router from 'next/router';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
-import SeatmapTourBase from '../common/seatmapTour';
-import SeatmapTimeSelection from './seatmapTimeSelection';
-import { notify } from '../common/notify';
+
 import HorizontalDateList from 'Containers/common/horizontalDateList';
-import { format, localDateToJsDate } from 'Utils/dateUtils';
-import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
-import { bookingFlowPush, getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { VerticalLineSvg } from 'Assets/svg/bookingPage';
+
+import { trackEvent } from 'Utils/analytics';
+import { bookingFlowPush, getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { isLttShow } from 'Utils/bookingUtils';
+import { format, localDateToJsDate } from 'Utils/dateUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+
 import { setBookingVariantId } from 'Actions/booking';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getDomainConfig } from 'Utils/stateUtils';
-import { isLttShow } from 'Utils/bookingUtils';
+
+import { notify } from '../common/notify';
+import SeatmapTourBase from '../common/seatmapTour';
+
+import FilterTime from './filterTime';
+import SeatmapTimeSelection from './seatmapTimeSelection';
 
 const BookingPageHeader = styled.div`
 	background-color: ${colors.GREY_DS.G2};

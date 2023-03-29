@@ -1,14 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { smoothScroll } from 'Utils/scrollUtils';
 import styled from 'styled-components';
+
 /* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constants */
 import Rating from 'Components/common/rating';
+
 import { truncateNumber } from 'Utils/gen';
-import fonts from 'Static/typography/fonts';
+import { smoothScroll } from 'Utils/scrollUtils';
+
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const RatingWrapper = styled.div`
 	display: flex;

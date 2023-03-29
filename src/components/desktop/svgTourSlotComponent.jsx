@@ -1,24 +1,30 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import LSpan from '../common/localizedTags/localizedSpan';
-import Button from '../common/button';
-import { strings } from 'Constants/strings';
-import { getPriceTag } from 'Utils/pricingUtils';
-import { formatPrice } from 'Utils/gen';
+
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+import { TickSvg } from 'Assets/svg/selectScreen';
+
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import {
 	checkIfArabianGrandPrixProduct,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
+import { formatPrice } from 'Utils/gen';
+import { getPriceTag } from 'Utils/pricingUtils';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { EN } from 'Static/labels/english';
 import { AVAILABILITY_TYPE } from 'Constants/constants';
-import { TickSvg } from 'Assets/svg/selectScreen';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Button from '../common/button';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SvgToursSlotWrapper = styled.div`
 	margin-bottom: 0;

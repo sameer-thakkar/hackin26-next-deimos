@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { APPLE_PAY } from 'Constants/constants';
 
 const Button = styled.button`

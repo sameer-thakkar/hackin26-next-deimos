@@ -1,8 +1,11 @@
 import React from 'react';
-import { strings } from 'Constants/strings';
+
+import Conditional from 'Components/common/conditional';
 import LH4 from 'Components/common/localizedTags/localizedHeading4';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
+
+import { strings } from 'Constants/strings';
+
 import {
 	LineDivider,
 	SpanFourResponsiveContainer,

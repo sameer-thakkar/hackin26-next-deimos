@@ -1,14 +1,17 @@
-import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
-import fetch from 'Utils/fetchWrapper';
-import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
-import { error } from 'Utils/logUtils';
-import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import { notify } from 'Components/common/notify';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { getApiLanguageParameter } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
 import {
 	getApplePaySupportType,
 	getGooglePaySupportType,
 } from 'Utils/paymentUtils';
+import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
+
+import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import { CUSTOM_HEADER, PAYPAL_FRAUD_PRONE_IDS } from 'Constants/constants';
 
 export const fetchPaymentGateway =

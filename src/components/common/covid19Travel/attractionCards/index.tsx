@@ -1,6 +1,10 @@
 import React from 'react';
-import AttractionContent from './attractionContent';
+
 import Image from 'Components/common/image';
+
+import { Chevron, CLOSE } from 'Assets/commonSvgs';
+
+import AttractionContent from './attractionContent';
 import {
 	Card,
 	CardBG,
@@ -11,7 +15,6 @@ import {
 	StyledCardRow,
 	ViewMoreButton,
 } from './elements';
-import { Chevron, CLOSE } from 'Assets/commonSvgs';
 
 const ActiveCardContext = React.createContext(null);
 

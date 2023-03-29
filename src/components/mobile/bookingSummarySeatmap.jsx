@@ -1,7 +1,8 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
 import { getSlotDescription, getTicketDescription } from 'Utils/seatmapUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 

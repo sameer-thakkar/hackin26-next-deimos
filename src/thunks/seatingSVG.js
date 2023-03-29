@@ -1,12 +1,15 @@
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
 import { read, write } from 'Utils/localStorageUtils';
+import { error } from 'Utils/logUtils';
 import { cleanSeatMapSvg } from 'Utils/svgUtils';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveSeatingSVG, requestSeatingSVG } from 'Actions/booking';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
 
 export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 	dispatch(requestSeatingSVG(id));

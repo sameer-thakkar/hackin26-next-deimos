@@ -2,11 +2,12 @@ import {
 	EXIT_INTENT_EXPERIMENT_KEY,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
-import { read, write } from './localStorageUtils';
-import { isServer } from './envUtils';
-import { getImgixImageUrlFixed } from './imageUtils';
+
 import { copyTextToClipboard } from './clipboardUtils';
+import { isServer } from './envUtils';
 import { isExternalWhitelabel } from './hostUtils';
+import { getImgixImageUrlFixed } from './imageUtils';
+import { read, write } from './localStorageUtils';
 
 const DISCOUNT_COUPON_URL =
 	'https://cdn-imgix-open.headout.com/pop-up/Exit+Popup+-+8%25+discount+cap+12.png';

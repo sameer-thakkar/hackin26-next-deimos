@@ -1,8 +1,37 @@
 import React from 'react';
 import { connect, useDispatch } from 'react-redux';
-import styled from 'styled-components';
+import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
+import { Sheet } from '@headout/fresh-aer';
+
+import TimeListWrapper from 'Containers/common/tourTimeList';
+import DesktopTimeList from 'Containers/desktop/timeList';
+import MobileTimeList from 'Containers/mobile/timeList';
+
+import Conditional from 'Components/common/conditional';
+import DateList from 'Components/common/dateListWrapper';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import TourDateListWrapper from 'Components/common/tourDateListWrapper';
+
+import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
+import { RightArrowIconSvg } from 'Assets/svg/product';
+
+import {
+	bookingFlowPush,
+	getFirstAvailableTimeInTourDate,
+	isComboVariant,
+} from 'Utils/bookingFlowUtils';
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import dayjs from 'Utils/dayjsUtil';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	doesTourHaveSingleTimeSlot,
+	getDateWeekRange,
+} from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -10,43 +39,22 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 import {
 	confirmAlternateSlot,
 	fetchItineraryDetails,
 	rescheduleBooking,
 } from 'Thunks/itinerary';
-import PageLoader from 'Components/common/pageLoader';
-import DesktopTimeList from 'Containers/desktop/timeList';
-import MobileTimeList from 'Containers/mobile/timeList';
-import {
-	doesTourHaveSingleTimeSlot,
-	getDateWeekRange,
-} from 'Utils/pricingUtils';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import DateList from 'Components/common/dateListWrapper';
-import TourDateListWrapper from 'Components/common/tourDateListWrapper';
-import TimeListWrapper from 'Containers/common/tourTimeList';
-import PlatformUtils from 'Utils/platformUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import fonts from 'Static/typography/fonts';
-import {
-	bookingFlowPush,
-	getFirstAvailableTimeInTourDate,
-	isComboVariant,
-} from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
-import { notify } from 'Components/common/notify';
 import { fetchPricingForRange } from 'Thunks/pricing';
-import { getTourSelectionState } from 'Utils/bookingUtils';
-import { Sheet } from '@headout/fresh-aer';
-import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
-import { RightArrowIconSvg } from 'Assets/svg/product';
-import dayjs from 'Utils/dayjsUtil';
-import dynamic from 'next/dynamic';
+
+import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Lottie = dynamic(() =>
 	import('@headout/aqua').then(module => module.Lottie),

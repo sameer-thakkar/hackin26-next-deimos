@@ -1,13 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { ChevronDownSvg } from 'Assets/svg/product';
-import { strings } from 'Constants/strings';
 import Modal from 'Components/common/modal';
 import SelectorModal from 'Components/mobile/selectorModal';
+
+import { ChevronDownSvg } from 'Assets/svg/product';
+
 import { filterPredicateFactory } from 'Utils/gen';
+
 import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const SelectionModal = ({
 	className,

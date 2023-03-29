@@ -1,15 +1,18 @@
 import groupBy from 'lodash.groupby';
-import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import { getClientCurrency, getTour } from './pricingUtils';
-import { getAMGroupProfile } from './bookingUtils';
-import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
-import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
-import { getMaxSubarrayIncreasingByN } from './arrayUtils';
-import { capitalizeFirstLetter } from './stringUtils';
-import { strings } from 'Constants/strings';
+
 import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
-import { getSmartLookUrl } from './smartLookUtils';
+
+import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { getMaxSubarrayIncreasingByN } from './arrayUtils';
+import { getAMGroupProfile } from './bookingUtils';
+import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
 import { getClarityUrl } from './clarityUtils';
+import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
+import { getClientCurrency, getTour } from './pricingUtils';
+import { getSmartLookUrl } from './smartLookUtils';
+import { capitalizeFirstLetter } from './stringUtils';
 
 export const getAMPeopleProfile = ({ groupSize, seatMapInfo }) => {
 	const type =

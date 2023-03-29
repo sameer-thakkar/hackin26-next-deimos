@@ -1,29 +1,27 @@
-/* Node Modules */
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
+import Link from 'next/link';
 import classNames from 'classnames';
-/* Components/Containers */
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
+
 import Conditional from 'Components/common/conditional';
-import CityCardsVerticalList from 'Components/mobile/cityCardsVerticalList';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import CityCardsVerticalList from 'Components/mobile/cityCardsVerticalList';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-/* Action Redux Store/Thunks */
-import { changeCity } from 'Actions/city';
-import { changePage } from 'Actions/page';
-import { fetchCities } from 'Thunks/city';
-/* Constants */
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-/* Assets */
+
 import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { ChevronRight } from 'Assets/svg/productCard';
-/* Utilities */
+
+import { trackPageView } from 'Utils/analytics';
+import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
+import { sortObjectAlphabetically } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCitiesMap,
 	getCloseByCityCodes,
@@ -31,15 +29,18 @@ import {
 	getHost,
 	getUser,
 } from 'Utils/stateUtils';
-import { sortObjectAlphabetically } from 'Utils/gen';
-import { trackPageView } from 'Utils/analytics';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
-/* Typography */
+
+import { fetchCities } from 'Thunks/city';
+/* Action Redux Store/Thunks */
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const CitySearchWrapper = styled.div`
 	.fixed-container {
 		width: 100%;

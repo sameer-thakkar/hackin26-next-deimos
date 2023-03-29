@@ -1,6 +1,8 @@
-import { ActionTypes } from 'Actions/actions';
-import { customMergeDeep, fromEntries } from 'Utils/gen';
 import groupBy from 'lodash.groupby';
+
+import { customMergeDeep, fromEntries } from 'Utils/gen';
+
+import { ActionTypes } from 'Actions/actions';
 
 export const ticketStore = (state = {}, action) => {
 	switch (action.type) {

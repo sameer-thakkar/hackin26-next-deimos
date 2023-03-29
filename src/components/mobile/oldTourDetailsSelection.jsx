@@ -1,28 +1,37 @@
 import React from 'react';
-import Router from 'next/router';
-import styled from 'styled-components';
 import { useSelector } from 'react-redux';
+import Router from 'next/router';
 import PropTypes from 'prop-types';
-import dayjs from 'Utils/dayjsUtil';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TourDateListWrapper from 'Components/common/tourDateListWrapper';
-import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
-import { strings } from 'Constants/strings';
-import TimeListWrapper from 'Containers/common/tourTimeList';
-import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import TimeListWrapper from 'Containers/common/tourTimeList';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import TourDateListWrapper from 'Components/common/tourDateListWrapper';
+
+import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
+import { formatTime } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { truncateWithEllipsis } from 'Utils/gen';
+import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
 	changePageQuery,
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
 	pushPageQuery,
 } from 'Utils/urlUtils';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -32,15 +41,12 @@ import {
 	QUERY_PARAM,
 	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
-import { notify } from 'Components/common/notify';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { truncateWithEllipsis } from 'Utils/gen';
-import { getCalendarInventories } from 'Utils/stateUtils';
-import { formatTime } from 'Utils/dateUtils';
-import { validateTourPaxSelections } from 'Utils/validationUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
+
 import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;

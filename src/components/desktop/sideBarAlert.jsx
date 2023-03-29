@@ -1,17 +1,23 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { checkEmail } from 'Utils/validationUtils';
-import { updateUserAttributes } from 'Actions/user';
-import { strings } from 'Constants/strings';
+
 import { EmailBoxSvg } from 'Assets/svg/alert/EmailBoxSvg';
 import { RightTickGreenSvg } from 'Assets/svg/alert/RightTickGreenSvg';
+
+import { checkEmail } from 'Utils/validationUtils';
+
+import { updateUserAttributes } from 'Actions/user';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
 
 const Wrapper = styled.div`
 	border-radius: 0.8rem;

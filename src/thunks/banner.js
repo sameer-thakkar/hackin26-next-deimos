@@ -1,9 +1,11 @@
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { shouldFetch } from 'Utils/stateUtils';
-import { notify } from 'Components/common/notify';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveBanners, requestBanners } from 'Actions/banner';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 

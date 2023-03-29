@@ -1,16 +1,23 @@
+import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+
+import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
+
+import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfStudentDiscountPage } from 'Utils/gen';
 import { getApiString } from 'Utils/urlUtils';
-import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
+
+import { changeLanguage } from 'Actions/language';
+
+import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
-import { connect } from 'react-redux';
-import { changeLanguage } from 'Actions/language';
-import { getPageDataFromLocation } from 'Utils/appUtils';
-import Conditional from 'Components/common/conditional';
 
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	padding: 0.8rem;

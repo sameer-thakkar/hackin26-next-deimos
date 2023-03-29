@@ -1,31 +1,35 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import {
-	isTourGroupOpenDated,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import {
-	getBooking,
-	getCalendarInventories,
-	getProduct,
-} from 'Utils/stateUtils';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
 import {
+	isTourGroupOpenDated,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getProduct,
+} from 'Utils/stateUtils';
+
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const BookNowButton = styled.div`
 	text-align: center;

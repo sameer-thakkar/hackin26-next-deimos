@@ -1,26 +1,23 @@
-/* Node Dependencies */
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import { getSandboxID } from 'Utils/stateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const SectionsTabCarouselContainer = styled.div`
 	display: flex;
 	overflow-x: scroll;

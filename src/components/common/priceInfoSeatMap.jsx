@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { formatPrice } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 	if (!priceTag) {

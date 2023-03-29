@@ -1,8 +1,10 @@
 import React from 'react';
-import styled from 'styled-components';
 import nukaCarousel from 'nuka-carousel';
-import OverflowScroll from './overflowScroll';
+import styled from 'styled-components';
+
 import { CHEVRON_BUTTON } from 'Assets/commonSvgs';
+
+import OverflowScroll from './overflowScroll';
 
 const CountryCard = styled.a`
 	height: 72px;

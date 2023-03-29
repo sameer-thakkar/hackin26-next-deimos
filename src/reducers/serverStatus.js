@@ -1,4 +1,5 @@
 import { isServer } from 'Utils/envUtils';
+
 import { ActionTypes } from 'Actions/actions';
 
 const initialState = {

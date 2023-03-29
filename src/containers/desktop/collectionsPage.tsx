@@ -1,48 +1,45 @@
 // @ts-nocheck
-/* Node Dependencies */
 
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
-import dynamic from 'next/dynamic';
 import { connect, useDispatch } from 'react-redux';
+import dynamic from 'next/dynamic';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import withCookies from 'HOC/withCookies';
+
 import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import Image from 'Components/common/image';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
-import withCookies from 'HOC/withCookies';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import Image from 'Components/common/image';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
 
-/* Assets */
 import { StarSvg } from 'Assets/svg/feedPage';
 
-/* Utilities */
+import {
+	sendVariableToDataLayer,
+	storeLastVisitedCollection,
+} from 'Utils/analytics';
+import { getProductListDetails } from 'Utils/categoryUtils';
+import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
 import {
 	getBreadcrumbsForCollectionPage,
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { getCitiesHref, getCitiesUrl, getCity } from 'Utils/cityUtils';
-import { getProductListDetails } from 'Utils/categoryUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	sendVariableToDataLayer,
-	storeLastVisitedCollection,
-} from 'Utils/analytics';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Redux Store */
 import { changeCity } from 'Actions/city';
 
-/* Constants */
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
@@ -55,10 +52,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
 const SectionsTabCarousel = dynamic(
@@ -81,7 +76,6 @@ const LongFormContent = dynamic(
 );
 const Video = dynamic(() => import('Components/common/video'));
 
-/* Styled Components */
 const CollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

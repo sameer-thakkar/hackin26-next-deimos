@@ -1,5 +1,6 @@
-import { startsWith } from './stringUtils';
 import { CARD_BIN_LENGTH } from 'Constants/constants';
+
+import { startsWith } from './stringUtils';
 
 const AMERICAN_EXPRESS = 'American Express';
 const DISCOVER = 'Discover';

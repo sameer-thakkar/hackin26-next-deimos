@@ -1,18 +1,52 @@
 import React, { useEffect } from 'react';
-import dayjs from 'Utils/dayjsUtil';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
-import dynamic from 'next/dynamic';
-import styled from 'styled-components';
 import { animateScroll as reactScroll } from 'react-scroll';
+import dynamic from 'next/dynamic';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
-import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
-import DateListWrapper from 'Components/common/dateListWrapper';
-import ImageModal from 'Components/desktop/imageModal';
-import TimeListWrapper from 'Containers/desktop/timeList';
+
+import PaxSelectionSection from 'Containers/common/paxSelectionSection';
+import TourWrapper from 'Containers/common/tourWrapper';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import TimeListWrapper from 'Containers/desktop/timeList';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import DateListWrapper from 'Components/common/dateListWrapper';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import ImageModal from 'Components/desktop/imageModal';
+
+import { CloseMin, InfoIcon } from 'Assets/svg/selectScreen';
+
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackPageLoaded,
+} from 'Utils/analytics';
+import {
+	bookingFlowPush,
+	getAnalyticsFlowType,
+	getCurrentBookingStage,
+	getFirstSlotForSelectedTour,
+	isSingleDateProduct,
+	isSingleTimeProduct,
+	isSingleTourProduct,
+	validateTimeSelection,
+} from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { getAvailableInventory } from 'Utils/pricingUtils';
+import { getBookPageInstructions, getFlowType } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -24,58 +58,33 @@ import {
 	getSandboxID,
 	getSelectedTourId,
 } from 'Utils/stateUtils';
-import {
-	bookingFlowPush,
-	getAnalyticsFlowType,
-	getCurrentBookingStage,
-	getFirstSlotForSelectedTour,
-	isSingleDateProduct,
-	isSingleTimeProduct,
-	isSingleTourProduct,
-	validateTimeSelection,
-} from 'Utils/bookingFlowUtils';
 import { getVariantList } from 'Utils/tourUtils';
-import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
+import {
+	getLocationObjectFromRouter,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
+
 import {
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import TourWrapper from 'Containers/common/tourWrapper';
-import { strings } from 'Constants/strings';
-import { getAvailableInventory } from 'Utils/pricingUtils';
-import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
-import BookPageBanner from 'Components/common/bookPageBanner';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	FLEXIBLE_START_TIME,
 	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { CloseMin, InfoIcon } from 'Assets/svg/selectScreen';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import {
-	trackBookingFlowCTAClick,
-	trackEvent,
-	trackPageLoaded,
-} from 'Utils/analytics';
-import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getBookPageInstructions, getFlowType } from 'Utils/productUtils';
-import {
-	getLocationObjectFromRouter,
-	getSanitizedPaxQuery,
-} from 'Utils/urlUtils';
-import PaxSelectionSection from 'Containers/common/paxSelectionSection';
-import BookingCardCheckout from './bookingCardCheckout';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
-import { isWhitelabel } from 'Utils/hostUtils';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import BookingCardCheckout from './bookingCardCheckout';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 

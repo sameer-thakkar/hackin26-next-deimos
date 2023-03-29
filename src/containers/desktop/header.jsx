@@ -1,45 +1,42 @@
-/* Node Dependencies */
 import React from 'react';
-import Router from 'next/router';
-import dynamic from 'next/dynamic';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
-import styled, { keyframes } from 'styled-components';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import styled, { keyframes } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import Conditional from 'Components/common/conditional';
-import Loader from 'Components/common/loader';
-import HoverLink from 'Components/desktop/hoverLink';
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
-/* Redux Store */
-import { changeCity } from 'Actions/city';
-import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchCollections } from 'Thunks/collections';
+import Conditional from 'Components/common/conditional';
+import Loader from 'Components/common/loader';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import HoverLink from 'Components/desktop/hoverLink';
+import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
 
-/* Constants */
-import { strings } from 'Constants/strings';
+import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
+import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
+import { trackEvent } from 'Utils/analytics';
+import { showCategories } from 'Utils/categoryUtils';
 import {
-	ALL_COLLECTIONS,
-	DESKTOP_HEADER_Z_INDEX,
-	GLOBAL_CITY_CODE,
-	HEADOUT_SUPPORT_LINE,
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-	SORT_TYPE,
-} from 'Constants/constants';
-
-/* Utilities */
+	getCollectionUrlAsPath,
+	getCollectionUrlHref,
+	getTopCollectionCardInfoByCityCode,
+} from 'Utils/collectionsUtils';
+import { isServer } from 'Utils/envUtils';
+import {
+	checkIfClassNameExistsInList,
+	checkIfErrorPage,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+} from 'Utils/gen';
 import { error } from 'Utils/logUtils';
-import {
-	doesCurrentRouteIncludeString,
-	getWebPathString,
-	isHomePageUrl,
-} from 'Utils/urlUtils';
+import { checkIfSearchPage } from 'Utils/searchListPage';
 import {
 	getCategoriesInfoByCityCode,
 	getCitiesMap,
@@ -58,30 +55,28 @@ import {
 	isBot,
 } from 'Utils/stateUtils';
 import {
-	getCollectionUrlAsPath,
-	getCollectionUrlHref,
-	getTopCollectionCardInfoByCityCode,
-} from 'Utils/collectionsUtils';
-import { showCategories } from 'Utils/categoryUtils';
+	doesCurrentRouteIncludeString,
+	getWebPathString,
+	isHomePageUrl,
+} from 'Utils/urlUtils';
+
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollections } from 'Thunks/collections';
+import { changeCity } from 'Actions/city';
+
 import {
-	checkIfClassNameExistsInList,
-	checkIfErrorPage,
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-} from 'Utils/gen';
-import { isServer } from 'Utils/envUtils';
-import { trackEvent } from 'Utils/analytics';
+	ALL_COLLECTIONS,
+	DESKTOP_HEADER_Z_INDEX,
+	GLOBAL_CITY_CODE,
+	HEADOUT_SUPPORT_LINE,
+	PAGE_TYPE,
+	SEARCH_LOCATION,
+	SORT_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { checkIfSearchPage } from 'Utils/searchListPage';
-import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
-
-/* Assets */
-import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
-import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const UniversalSearchStrip = dynamic(() =>
 	import('Components/desktop/universalSearchStrip'),

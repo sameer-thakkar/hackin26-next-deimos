@@ -1,15 +1,17 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import cookie from 'nookies';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import cookie from 'nookies';
+import PropTypes from 'prop-types';
+
+import { error } from 'Utils/logUtils';
+
 import {
 	HASOFFER_OFFER_ID_COOKIE_KEY,
 	HASOFFER_OFFER_ID_KEY,
 	HASOFFER_TRANSACTION_ID_COOKIE_KEY,
 	HASOFFER_TRANSACTION_ID_KEY,
 } from 'Constants/constants';
-import { error } from 'Utils/logUtils';
 
 const TIME_ONE_MONTH = 30 * 24 * 3600; // in secs
 

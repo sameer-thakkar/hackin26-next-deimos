@@ -1,14 +1,17 @@
 import groupBy from 'lodash.groupby';
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	setUGCUploadsByCategory,
 	setUGCUploadsByTourGroup,
 } from 'Actions/ugcUploads';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchUGCUploadsByCategory =
 	({ categoryId, params }) =>

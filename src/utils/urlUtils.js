@@ -1,11 +1,10 @@
 import Router from 'next/router';
-import queryParser from 'query-string';
-import { isServer } from './envUtils';
 import { setCookie } from 'nookies';
-import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
-import { validateDate, validateTime } from './validationUtils';
-import { customMergeDeep, fromEntries } from './gen';
-import { formatToInventoryTime } from './dateUtils';
+import queryParser from 'query-string';
+
+import { getCookie } from 'Utils/cookieUtils';
+import { read } from 'Utils/localStorageUtils';
+
 import {
 	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
@@ -17,10 +16,14 @@ import {
 	REWRITE_NORMALISED_HREF_MAP,
 	UserProfileTypes,
 } from 'Constants/constants';
+
 import { hasValidPax } from './bookingFlowUtils';
+import { formatToInventoryTime } from './dateUtils';
+import { isServer } from './envUtils';
+import { customMergeDeep, fromEntries } from './gen';
 import { getUserProfileType } from './stateUtils';
-import { read } from 'Utils/localStorageUtils';
-import { getCookie } from 'Utils/cookieUtils';
+import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
+import { validateDate, validateTime } from './validationUtils';
 
 export const getWebPathString = str =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());

@@ -1,9 +1,27 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import dayjs from 'Utils/dayjsUtil';
+
+import Image from 'Components/common/image';
+
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+import {
+	CalendarSvgNew,
+	LocationSvg,
+	PaxSvgNew,
+	ScheduleSvg,
+	TicketSvg,
+} from 'Assets/svg/product';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	isComboVariant,
+	isSeatmap,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
 	getPeopleDisplayDescription,
@@ -12,48 +30,37 @@ import {
 	getTourSelectionState,
 } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
-import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import { handleViewTickets } from 'Utils/confirmationScreen';
+import { formatTime, getDayName } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { formatPrice } from 'Utils/gen';
 import { getImgixImageUrl } from 'Utils/imageUtils';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import Conditional from './conditional';
-import Image from 'Components/common/image';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getAddressAsString,
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
 import {
-	isComboVariant,
-	isSeatmap,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
-import {
 	getPeopleDescription,
 	getSlotDescription as getSlotDescriptionfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
-import {
-	CalendarSvgNew,
-	LocationSvg,
-	PaxSvgNew,
-	ScheduleSvg,
-	TicketSvg,
-} from 'Assets/svg/product';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import TYPE_LABELS from 'Static/typography/labels';
-import PlatformUtils from 'Utils/platformUtils';
-import { formatTime, getDayName } from 'Utils/dateUtils';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+
 import {
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { handleViewTickets } from 'Utils/confirmationScreen';
-import { getPrefixedTourName } from 'Utils/tourUtils';
-import { trackEvent } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
 
 const DesktopVoucherWrapper = styled.div`
 	.voucher-wrapper {

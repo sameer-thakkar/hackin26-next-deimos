@@ -1,31 +1,31 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import Calendar from 'Containers/common/calendar';
+import DynamicTimeList from 'Containers/mobile/dynamicTimeList';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
 	isSingleTimeProduct,
 } from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 
-/* Components */
-import Calendar from 'Containers/common/calendar';
-import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-/* Constants */
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import DynamicTimeList from 'Containers/mobile/dynamicTimeList';
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

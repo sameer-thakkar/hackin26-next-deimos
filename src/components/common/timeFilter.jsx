@@ -1,15 +1,11 @@
-/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-/* Components */
 import TimeRange from 'Components/common/timeRange';
 
-/* Constants */
 import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 
 const TimeFilterStyled = styled.div`

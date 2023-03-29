@@ -1,5 +1,6 @@
-import { isServer } from './envUtils';
 import { COOKIE } from 'Constants/constants';
+
+import { isServer } from './envUtils';
 
 export const checkIfIE = cookies => {
 	if (isServer()) {

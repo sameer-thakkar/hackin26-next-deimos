@@ -1,17 +1,18 @@
 import React from 'react';
-import classNames from 'classnames';
 import { connect } from 'react-redux';
-import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
+import classNames from 'classnames';
 
-import LinkWrapper from 'Components/common/linkWrapper';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LinkWrapper from 'Components/common/linkWrapper';
 
-import { ILogoSection, IMapStateToProps } from './interface';
+import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
+
+import { isWhitelabel } from 'Utils/hostUtils';
+import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 
 import { LogoWrapper } from './__style';
-import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
+import { ILogoSection, IMapStateToProps } from './interface';
 
 const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	logo,

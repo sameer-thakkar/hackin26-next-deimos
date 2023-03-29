@@ -1,24 +1,25 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import wrapFilters from 'Components/common/wrapFilters';
 import CollapsibleSection from 'Components/common/collapsibleSection';
+import Conditional from 'Components/common/conditional';
+import DateFilter from 'Components/common/dateFilter';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PriceFilter from 'Components/common/priceFilter';
 import Sticky from 'Components/common/sticky';
 import TimeFilter from 'Components/common/timeFilter';
-import DateFilter from 'Components/common/dateFilter';
-import PriceFilter from 'Components/common/priceFilter';
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import wrapFilters from 'Components/common/wrapFilters';
 
-/* Utilities */
+import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { localDateToJsDate } from 'Utils/dateUtils';
 import { getStructuredFilters } from 'Utils/productUtils';
 import { getHost, getSubCategoriesInfoById } from 'Utils/stateUtils';
 import { getArrayFromString } from 'Utils/stringUtils';
@@ -28,23 +29,17 @@ import {
 	getStringifiedQueryFromObject,
 	replacePageQuery,
 } from 'Utils/urlUtils';
-import { localDateToJsDate } from 'Utils/dateUtils';
-import { trackEvent } from 'Utils/analytics';
-import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import {
 	ALL_COLLECTIONS,
 	FILTER_KEYS,
 	FILTER_VIEW_PAGE_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const FilterSection = styled.div`
 	margin-top: 0.8em;
 `;

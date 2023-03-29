@@ -1,16 +1,21 @@
 import React from 'react';
-import colors from 'Static/typography/colors';
 import styled from 'styled-components';
-import Image from './image';
-import Rating from './rating';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import { truncateWithEllipsis } from 'Utils/gen';
+import { getBaseHost } from 'Utils/urlUtils';
+
+import { FLAGS_FOLDER_URL } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
 import LH4 from './localizedTags/localizedHeading4';
 import LP from './localizedTags/localizedParagraph';
-import { truncateWithEllipsis } from 'Utils/gen';
 import Avatar from './avatar';
-import { getBaseHost } from 'Utils/urlUtils';
-import { FLAGS_FOLDER_URL } from 'Constants/constants';
+import Image from './image';
+import Rating from './rating';
 
 const StyledCardContainer = styled.div`
 	position: relative;

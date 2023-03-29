@@ -1,18 +1,20 @@
-import { getCurrentCurrency } from 'Utils/stateUtils';
-import {
-	receiveSimilarProducts,
-	requestSimilarProducts,
-} from 'Actions/product';
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
-import PlatformUtils from 'Utils/platformUtils';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import {
+	receiveSimilarProducts,
+	requestSimilarProducts,
+} from 'Actions/product';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const commonFetchSimilarProducts =
 	({ id, count = 6, useSeatmapPrices = false, lang = 'en', req }) =>

@@ -1,24 +1,36 @@
 import React from 'react';
-import styled from 'styled-components';
-import { withRouter } from 'next/router';
-import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
-import {
-	setBookingDate,
-	setBookingSlot,
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-	setTourOrdering,
-} from 'Actions/booking';
-import { strings } from 'Constants/strings';
-import TourItem from 'Components/common/tourItem';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+import withCookies from 'HOC/withCookies';
+
 import Button from 'Components/common/button';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ScrollableCardList, {
+	CardSlider,
+} from 'Components/common/scrollableCardList';
+import TourItem from 'Components/common/tourItem';
+
+import { ChevronBordered } from 'Assets/commonSvgs';
+
+import { trackEvent } from 'Utils/analytics';
 import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	FLEXIBLE_START_TIME,
-} from 'Constants/constants';
+	bookingFlowPush,
+	getFirstAvailableTimeAcrossTours,
+	isSingleDateProduct,
+	isSingleTimeProduct,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
+import { localDateToJsDate } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { takeOutKeys } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+} from 'Utils/pricingUtils';
 import {
 	getCalendarInventories,
 	getHost,
@@ -29,28 +41,22 @@ import {
 	getSelectedVariantId,
 	getTourOrdering,
 } from 'Utils/stateUtils';
-import { localDateToJsDate } from 'Utils/dateUtils';
+
 import {
-	getListingPriceFromPriceProfile,
-	getPriceTag,
-} from 'Utils/pricingUtils';
-import { takeOutKeys } from 'Utils/gen';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import dayjs from 'Utils/dayjsUtil';
-import ScrollableCardList, {
-	CardSlider,
-} from 'Components/common/scrollableCardList';
-import { ChevronBordered } from 'Assets/commonSvgs';
-import Conditional from 'Components/common/conditional';
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+	setTourOrdering,
+} from 'Actions/booking';
+
 import {
-	bookingFlowPush,
-	getFirstAvailableTimeAcrossTours,
-	isSingleDateProduct,
-	isSingleTimeProduct,
-	isSingleTourProduct,
-} from 'Utils/bookingFlowUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import { trackEvent } from 'Utils/analytics';
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	FLEXIBLE_START_TIME,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const StyledWrapper = styled.div`
 	.next-button,

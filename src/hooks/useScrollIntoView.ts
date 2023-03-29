@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+
 import { debounce } from 'Utils/gen';
 
 export const useScrollIntoView = (callback, options) => {

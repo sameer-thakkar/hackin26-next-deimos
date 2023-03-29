@@ -1,22 +1,27 @@
 import React, { Component } from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
+
+import LateralCarousel from 'Components/common/lateralCarousel';
+import RenderOneOf from 'Components/common/renderOneOf';
+
 import { getCityUrl } from 'Utils/cityUtils';
-import CityCard from './cityCardV2';
+import { sortObjectAlphabetically } from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
-import { sortObjectAlphabetically } from 'Utils/gen';
+
 import { fetchCities } from 'Thunks/city';
-import LateralCarousel from 'Components/common/lateralCarousel';
-import RenderOneOf from 'Components/common/renderOneOf';
+
 import {
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
+
+import CityCard from './cityCardV2';
 
 const CitiesCardListWrapper = styled.div`
 	.arrow-button-wrapper {

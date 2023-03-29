@@ -1,4 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
+
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
 export const currencies = (

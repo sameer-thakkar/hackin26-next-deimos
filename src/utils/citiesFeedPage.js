@@ -1,8 +1,6 @@
-/* Utilities */
-import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 
-/* Constants */
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const getCityDisplayName = ({ store }) => {
@@ -52,4 +50,4 @@ const getMetaTags = ({ store }) => {
 	return tags;
 };
 
-export { getTitle, getMetaDescription, getCanonicalUrl, getMetaTags };
+export { getCanonicalUrl, getMetaDescription, getMetaTags,getTitle };

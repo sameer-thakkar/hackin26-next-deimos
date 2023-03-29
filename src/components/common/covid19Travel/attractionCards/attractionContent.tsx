@@ -1,9 +1,12 @@
 import React from 'react';
-import SafetyMeasureTag from './safetyMeasureTag';
-import LinkCTA from '../linkCta';
-import { Markdown } from '../elements';
+
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import { Markdown } from '../elements';
+import LinkCTA from '../linkCta';
+
 import { Content, ContentHeading, SafetyMeasureTagWrapper } from './elements';
+import SafetyMeasureTag from './safetyMeasureTag';
 
 const AttractionContent = ({
 	reopeningDate,

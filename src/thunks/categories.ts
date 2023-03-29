@@ -1,9 +1,16 @@
-/* Node Dependencies */
-import { ThunkAction } from 'redux-thunk';
 import { Action } from 'redux';
+import { ThunkAction } from 'redux-thunk';
 
-/* Components */
 import { notify } from 'Components/common/notify';
+
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 /* Actions */
 import {
@@ -11,20 +18,9 @@ import {
 	receiveCategorySections,
 	requestCategories,
 } from 'Actions/categories';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProducts } from 'Actions/product';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-/* Utilities */
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import {
-	getApiCurrencyParameter,
-	getApiLanguageParameter,
-} from 'Utils/fetchUtils';
-
-/* Constants */
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 export const fetchCategoriesByCityCode =

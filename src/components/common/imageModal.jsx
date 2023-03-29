@@ -1,4 +1,5 @@
 import React from 'react';
+
 import PopupModal from './popupModal';
 
 const ImageModal = () => (

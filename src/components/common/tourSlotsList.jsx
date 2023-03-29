@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getDistinctTimes } from 'Utils/pricingUtils';
+
 import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 
 class TourSlotsList extends React.PureComponent {
 	static propTypes = {

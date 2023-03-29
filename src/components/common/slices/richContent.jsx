@@ -1,9 +1,10 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { RichText } from 'prismic-reactjs';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

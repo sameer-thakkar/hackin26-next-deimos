@@ -1,12 +1,14 @@
-import { HSID_DEFAULT_VALUE, UserProfileTypes } from 'Constants/constants';
 import {
 	identifyUser,
 	sendVariableToDataLayer,
 	trackUserLogout,
 } from 'Utils/analytics';
 import { formatPrice } from 'Utils/gen';
+
 import { ActionTypes } from 'Actions/actions';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { HSID_DEFAULT_VALUE, UserProfileTypes } from 'Constants/constants';
 
 const initialStateReducer = {
 	hsid: HSID_DEFAULT_VALUE,

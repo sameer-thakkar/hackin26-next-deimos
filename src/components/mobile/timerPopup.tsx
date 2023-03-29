@@ -1,30 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
-import styled from 'styled-components';
 import Router from 'next/router';
 import type { Duration } from 'dayjs/plugin/duration';
+import styled from 'styled-components';
+import { UrlObject } from 'url';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+
+import { trackEvent } from 'Utils/analytics';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { makeTwoDigit } from 'Utils/gen';
+import { read, write } from 'Utils/localStorageUtils';
+import { log } from 'Utils/logUtils';
+
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,
 	BANNER_TYPES,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
-import Modal from '../common/modal';
-import { read, write } from 'Utils/localStorageUtils';
-import { log } from 'Utils/logUtils';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import dayjs from 'Utils/dayjsUtil';
-import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
-import Conditional from '../common/conditional';
-import { trackEvent } from 'Utils/analytics';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
-import { COLORS } from '@headout/fresh-aer';
-import { UrlObject } from 'url';
-import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+
+import Conditional from '../common/conditional';
+import DangerousHTML from '../common/dangerousHTML';
+import Modal from '../common/modal';
 
 const BannerWrapper = styled.div`
 	display: flex;

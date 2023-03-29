@@ -1,11 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import PropTypes from 'prop-types';
+
 import SeatmapTour from 'Components/desktop/seatmapTour';
+
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {

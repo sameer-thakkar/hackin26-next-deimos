@@ -1,15 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { GreenTickSvg } from 'Assets/svg/productPage';
+
 import { getDomainConfig } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { GreenTickSvg } from 'Assets/svg/productPage';
 
 const Wrapper = styled.div`
 	margin-top: 2.4em;

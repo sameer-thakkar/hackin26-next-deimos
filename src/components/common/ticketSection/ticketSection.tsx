@@ -1,11 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
-import { LineDivider } from 'Components/common/vouchers/commonStyles';
-import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
 import classNames from 'classnames';
-import { TicketContainer } from './style';
+
+import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import { LineDivider } from 'Components/common/vouchers/commonStyles';
+
+import { strings } from 'Constants/strings';
+
+import { TicketContainer } from './style';
 
 export default function TicketSection({
 	ticketType,

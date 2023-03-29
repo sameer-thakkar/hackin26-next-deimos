@@ -1,4 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
+
 import { PAGE_TYPE } from 'Constants/constants';
 
 export const page = (state = { currentPage: PAGE_TYPE.HOME }, action) => {

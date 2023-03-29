@@ -1,40 +1,46 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import Header, {
-	HeaderDropdown,
-	HeaderLink,
-} from 'Components/common/covid19Travel/header';
-import JumpLink from 'Components/common/covid19Travel/jumpLink';
-import Tabs, { TabPane } from 'Components/common/covid19Travel/tabs';
-import AttractionCards from 'Components/common/covid19Travel/attractionCards';
+
+import { Dropdown as Select } from '@headout/aer';
+
 import Accordion from 'Components/common/covid19Travel/accordion';
-import PlatformUtils from 'Utils/platformUtils';
-import chevronDown from 'Static/svg/desktop/chevronDown.svg';
+import AttractionCards from 'Components/common/covid19Travel/attractionCards';
+import Banner from 'Components/common/covid19Travel/banner';
+import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import {
 	ContentWrapper,
 	FilterWrapper,
 	H2,
 	Markdown,
 } from 'Components/common/covid19Travel/elements';
-import { Dropdown as Select } from '@headout/aer';
+import GlobalMap from 'Components/common/covid19Travel/globalMap';
+import Header, {
+	HeaderDropdown,
+	HeaderLink,
+} from 'Components/common/covid19Travel/header';
+import InternationalBannerContent, {
+	LiveUpdates,
+} from 'Components/common/covid19Travel/internationalBannerContent';
+import JumpLink from 'Components/common/covid19Travel/jumpLink';
+import LinkCTA from 'Components/common/covid19Travel/linkCta';
+import MoreReadsCarousel from 'Components/common/covid19Travel/moreReadsCarousel';
+import ShareBar from 'Components/common/covid19Travel/shareBar';
+import ShareButtons from 'Components/common/covid19Travel/shareButtons';
+import Tabs, { TabPane } from 'Components/common/covid19Travel/tabs';
+
+import { CLOSE } from 'Assets/commonSvgs';
+
+import HelmetUtilities from 'Utils/helmetUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
+
 import {
 	AIRTABLE_BASE_LINK,
 	ATTRACTION_TRACKER_AIRTABLE_LINK,
 	COVID_PAGES_MORE_READS,
 } from 'Constants/constants';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-import GlobalMap from 'Components/common/covid19Travel/globalMap';
-import ShareBar from 'Components/common/covid19Travel/shareBar';
-import ShareButtons from 'Components/common/covid19Travel/shareButtons';
-import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
-import Banner from 'Components/common/covid19Travel/banner';
-import InternationalBannerContent, {
-	LiveUpdates,
-} from 'Components/common/covid19Travel/internationalBannerContent';
-import LinkCTA from 'Components/common/covid19Travel/linkCta';
-import MoreReadsCarousel from 'Components/common/covid19Travel/moreReadsCarousel';
-import { CLOSE } from 'Assets/commonSvgs';
+
+import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import fonts from 'Static/typography/fonts';
 
 const SubHeader = styled.div`

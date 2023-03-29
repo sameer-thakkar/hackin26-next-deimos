@@ -1,13 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Carousel from 'nuka-carousel';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import Modal from 'Components/common/modalRevamped';
 import HtmlSection from 'Components/common/htmlSection';
-import { strings } from 'Constants/strings';
+import Modal from 'Components/common/modalRevamped';
 
 import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

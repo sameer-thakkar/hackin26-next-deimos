@@ -1,12 +1,10 @@
-/* Node Modules */
 import { withSentry } from '@sentry/nextjs';
 
-/* Utils */
-import { confirmPayment } from 'Utils/paymentUtils';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { confirmPayment } from 'Utils/paymentUtils';
 
-/* Constants */
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+
 import redirectToLandingPage from '../../../../src/html/redirect3DS';
 
 function handler(req, res) {

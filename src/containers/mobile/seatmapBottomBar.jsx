@@ -1,30 +1,31 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import dayjs from 'Utils/dayjsUtil';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-/* Utils */
-import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
+
+import Button from 'Components/common/button';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
 	isFlexiStart,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-/* Components */
-import Button from 'Components/common/button';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constant */
-import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { trackBookingFlowCTAClick } from 'Utils/analytics';
-import { EN } from 'Static/labels/english';
+import dayjs from 'Utils/dayjsUtil';
+import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;

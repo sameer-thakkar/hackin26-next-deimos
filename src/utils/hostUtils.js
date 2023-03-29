@@ -1,5 +1,7 @@
-import { HEADOUT_DOMAIN, LTD_COLLECTION_ID } from 'Constants/constants';
 import { isAffiliate } from 'Utils/conciergeUtils';
+
+import { HEADOUT_DOMAIN, LTD_COLLECTION_ID } from 'Constants/constants';
+
 import { isDevelopmentEnvironment } from './envUtils';
 import { getBaseUrl } from './urlUtils';
 

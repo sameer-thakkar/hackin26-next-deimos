@@ -1,27 +1,27 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React from 'react';
-import Router from 'next/router';
 import { connect } from 'react-redux';
+import Router from 'next/router';
 import classNames from 'classnames';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Utilities */
+import { ChevronRight } from 'Assets/svg/productCard';
+
+import { getCityDisplayName } from 'Utils/cityUtils';
 import {
 	categoryDropdownProps,
 	getCollectionUrlAsPath,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
-import { getCityDisplayName } from 'Utils/cityUtils';
 import { formatPrice } from 'Utils/gen';
 
-/* Constants */
 import {
 	ALL_COLLECTIONS,
 	GLOBAL_CITY_CODE,
@@ -29,14 +29,9 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Assets */
-import { ChevronRight } from 'Assets/svg/productCard';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const CategoriesDropdownWrapper = styled.div`
 	width: 100vw;
 	height: 51.3em;

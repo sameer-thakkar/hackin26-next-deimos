@@ -1,18 +1,24 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { ContainerItem } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import Checkbox from 'Components/common/checkbox';
+
 import TermsSection from 'Containers/common/termsSection';
-import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
-import { connect } from 'react-redux';
-import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+
+import Checkbox from 'Components/common/checkbox';
+import Conditional from 'Components/common/conditional';
+
 import { isWhatsAppUser } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
+
+import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};

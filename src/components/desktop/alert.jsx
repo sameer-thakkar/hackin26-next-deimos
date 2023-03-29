@@ -1,10 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Modal from '../common/modal';
 import Carousel from 'nuka-carousel';
-import { strings } from 'Constants/strings';
+import PropTypes from 'prop-types';
 
 import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
+
+import { strings } from 'Constants/strings';
+
+import Modal from '../common/modal';
 
 class Alert extends React.Component {
 	static propTypes = {

@@ -1,15 +1,18 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
 import { Gmaps, Marker } from 'react-gmaps';
-import { format } from 'Utils/dateUtils';
-import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';
-import LineLoader from 'Components/common/lineLoader';
-import OrderStatusSection from 'Components/mobile/orderStatusSection';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+import Link from 'next/link';
+import PropTypes from 'prop-types';
+
 import Conditional from 'Components/common/conditional';
+import LineLoader from 'Components/common/lineLoader';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import OrderStatusSection from 'Components/mobile/orderStatusSection';
+
+import { openChatWithCustomMessage } from 'Utils/chatUtils';
+import { format } from 'Utils/dateUtils';
+
+import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const OrderDetails = ({
 	orderDetails,

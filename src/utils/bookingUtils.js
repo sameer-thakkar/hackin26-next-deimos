@@ -1,4 +1,47 @@
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
+
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import {
+	getFirstAvailableTimeAcrossTours,
+	getFirstAvailableTimeInTourDate,
+	isComboVariant,
+	isSeatmap,
+} from 'Utils/bookingFlowUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
+import {
+	datetimeStrToTimezone,
+	formatDurationToHoursMinutes,
+	formatTime,
+	formatUsingDayJS,
+	getLocalTimezone,
+	getLocalTimezoneSuffix,
+	localDateTimeToDayJSDate,
+	localDateTimetoJSDate,
+} from 'Utils/dateUtils';
+import { isWhatsAppUser } from 'Utils/gen';
+import { log } from 'Utils/logUtils';
+import {
+	getAvailableInventory,
+	getClientCurrency,
+	getInventoriesForTuple,
+	getMinPriceTag,
+	getTour,
+} from 'Utils/pricingUtils';
+import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
+import {
+	isReservationFlow,
+	isReservedSessionExpired,
+} from 'Utils/reserveUtils';
+import {
+	filterSeatMapBySlot,
+	getSeatmapBookingDetails,
+} from 'Utils/seatmapUtils';
+import { read } from 'Utils/sessionStoreUtil';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
@@ -18,50 +61,10 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import {
-	getAvailableInventory,
-	getClientCurrency,
-	getInventoriesForTuple,
-	getMinPriceTag,
-	getTour,
-} from 'Utils/pricingUtils';
-import {
-	datetimeStrToTimezone,
-	formatDurationToHoursMinutes,
-	formatTime,
-	formatUsingDayJS,
-	getLocalTimezone,
-	getLocalTimezoneSuffix,
-	localDateTimetoJSDate,
-	localDateTimeToDayJSDate,
-} from 'Utils/dateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
-import {
-	filterSeatMapBySlot,
-	getSeatmapBookingDetails,
-} from 'Utils/seatmapUtils';
-import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
-import { log } from 'Utils/logUtils';
 import { strings } from 'Constants/strings';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
-import {
-	getFirstAvailableTimeAcrossTours,
-	getFirstAvailableTimeInTourDate,
-	isComboVariant,
-	isSeatmap,
-} from 'Utils/bookingFlowUtils';
-import { getAppliedPromoCode } from 'Utils/promoUtils';
-import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
-import { isWhatsAppUser } from 'Utils/gen';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getSmartLookUrl } from './smartLookUtils';
+
 import { getClarityUrl } from './clarityUtils';
-import {
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
-import { read } from 'Utils/sessionStoreUtil';
+import { getSmartLookUrl } from './smartLookUtils';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;

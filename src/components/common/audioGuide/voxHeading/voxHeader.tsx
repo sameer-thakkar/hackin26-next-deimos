@@ -1,7 +1,10 @@
 import React from 'react';
+
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import { strings } from 'Constants/strings';
+
 import { AudioGuideHeader } from './style';
 
 const VoxHeader = () => {

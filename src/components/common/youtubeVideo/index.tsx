@@ -1,14 +1,18 @@
 /* eslint-disable jsx-a11y/media-has-caption */
-import { PlaySvg } from 'Assets/commonSvgs';
-import Plyr from 'plyr';
-import 'plyr/dist/plyr.css';
 import { useEffect, useRef, useState } from 'react';
+import Plyr from 'plyr';
+
+import { PlaySvg } from 'Assets/commonSvgs';
+
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import 'plyr/dist/plyr.css';
+
 import { IYoutubeVideoProps } from './interface';
 import {
-	StyledVideoContainer,
-	StyledCarouselContainer,
 	StyledBigPlayButton,
+	StyledCarouselContainer,
+	StyledVideoContainer,
 } from './style';
 
 const YoutubeVideo = ({

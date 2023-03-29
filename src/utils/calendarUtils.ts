@@ -1,5 +1,6 @@
-import { getCalendarInventories } from 'Utils/stateUtils';
 import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,

@@ -1,9 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { INVENTORY_TYPE } from 'Constants/constants';
-import { getOpenCloseTime } from 'Utils/tourUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
+import { INVENTORY_TYPE } from 'Constants/constants';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const OpenCloseTime = ({
 	startTime,

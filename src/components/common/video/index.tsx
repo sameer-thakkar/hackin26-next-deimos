@@ -1,11 +1,17 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
 import Image from 'Components/common/image';
-import Conditional from '../conditional';
-import { PlayButton, StyledVideo, VideoContainer } from './style';
+
+import { PlaySvg } from 'Assets/commonSvgs';
+
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PlaySvg } from 'Assets/commonSvgs';
+
+import Conditional from '../conditional';
+
+import { PlayButton, StyledVideo, VideoContainer } from './style';
 
 type ImageObj = {
 	url?: string;

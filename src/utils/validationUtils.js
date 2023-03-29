@@ -1,3 +1,5 @@
+import dayjs from 'Utils/dayjsUtil';
+
 import {
 	FIELD_LEVEL,
 	FIELD_NAME,
@@ -6,8 +8,6 @@ import {
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { strings } from 'Constants/strings';
-
-import dayjs from 'Utils/dayjsUtil';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';

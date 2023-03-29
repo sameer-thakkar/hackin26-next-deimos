@@ -1,22 +1,8 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import withCookies from 'HOC/withCookies';
-import { formatPrice } from 'Utils/gen';
 import styled from 'styled-components';
-import {
-	getBreakupObject,
-	getCouponCashbackAmount,
-	getCouponError,
-	getDiscount,
-} from 'Utils/breakupUtils';
-import {
-	getAppliedPromoCode,
-	getIsApplied,
-	getPromoCode,
-} from 'Utils/promoUtils';
-import { isAffiliate } from 'Utils/conciergeUtils';
-import { trackEvent } from 'Utils/analytics';
-import { strings } from 'Constants/strings';
+
 import {
 	Button,
 	Container,
@@ -25,23 +11,46 @@ import {
 	Input,
 	TextBlock as Text,
 } from '@headout/aer';
-import Close from 'Static/svg/desktop/close.svg';
-import LoginWrapper from '../common/loginWrapper';
-import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { InlineLoader } from 'Components/common/pageLoader';
-import { getBreakupFetchingStatus } from 'Utils/stateUtils';
-import { connect } from 'react-redux';
+
+import withCookies from 'HOC/withCookies';
+
 import Conditional from 'Components/common/conditional';
-import { openLoginModal } from 'Actions/user';
+import { InlineLoader } from 'Components/common/pageLoader';
+
+import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
+
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getBreakupObject,
+	getCouponCashbackAmount,
+	getCouponError,
+	getDiscount,
+} from 'Utils/breakupUtils';
+import { isAffiliate } from 'Utils/conciergeUtils';
+import { formatPrice } from 'Utils/gen';
+import { read } from 'Utils/localStorageUtils';
+import {
+	getAppliedPromoCode,
+	getIsApplied,
+	getPromoCode,
+} from 'Utils/promoUtils';
+import { getBreakupFetchingStatus } from 'Utils/stateUtils';
+
 import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
-import { read } from 'Utils/localStorageUtils';
+import { openLoginModal } from 'Actions/user';
+
+import { strings } from 'Constants/strings';
+
+import Close from 'Static/svg/desktop/close.svg';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LoginWrapper from '../common/loginWrapper';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
 const ShowInputPromoCodeWrapper = styled.div``;
 

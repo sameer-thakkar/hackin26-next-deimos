@@ -1,15 +1,18 @@
 import React, { forwardRef, useEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
 import dynamic from 'next/dynamic';
-import Banner from './banner';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import ArrowButtonList from 'Components/common/arrowButtonList';
+import { Paginator } from 'Components/common/slickWrapper/paginator';
 import StaticBanner from 'Components/common/staticBanner';
 
 import {
 	getBanners as getBannersfromStateUtils,
 	getCurrentPage,
 } from 'Utils/stateUtils';
+
 import {
 	BANNER_HOMEPAGE,
 	BANNER_IMAGE_URLS,
@@ -17,8 +20,8 @@ import {
 	CITY_MEDIA,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { Paginator } from 'Components/common/slickWrapper/paginator';
-import ArrowButtonList from 'Components/common/arrowButtonList';
+
+import Banner from './banner';
 
 const SlickSlider = dynamic(() =>
 	import('Components/common/slickWrapper/slider'),

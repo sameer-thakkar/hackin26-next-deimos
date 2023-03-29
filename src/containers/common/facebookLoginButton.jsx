@@ -1,23 +1,31 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
-import { fetchUserDetails, signInUser } from 'Thunks/user';
-import { getFBAppId } from 'Utils/keyUtils';
+
+import embedScript from 'Components/common/embedScript';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
-import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
-import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
-import embedScript from 'Components/common/embedScript';
+
 import { FbIconSvg } from 'Assets/svg/signIn';
-import { getUser } from 'Utils/stateUtils';
-import { error as logError } from 'Utils/logUtils';
-import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
+
+import { trackEvent } from 'Utils/analytics';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { getFBAppId } from 'Utils/keyUtils';
+import { error as logError } from 'Utils/logUtils';
+import { getUser } from 'Utils/stateUtils';
+
+import { fetchUserDetails, signInUser } from 'Thunks/user';
+
+import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const FacebookButton = styled.div`
 	&.fb-login-button {

@@ -1,12 +1,14 @@
-import { read, write } from 'Utils/localStorageUtils';
-import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
+import { read, write } from 'Utils/localStorageUtils';
+import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
+
 import {
 	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
-import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
+
+import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 
 export const getCity = (citiesMap, cityCode) => citiesMap?.[cityCode];
 

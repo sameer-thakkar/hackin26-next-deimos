@@ -1,13 +1,19 @@
 import React from 'react';
 import styled from 'styled-components';
-import PlatformUtils from 'Utils/platformUtils';
-import Tooltip from './toolTip';
-import Conditional from './conditional';
-import { InfoIconSvg } from 'Assets/svg/checkout';
-import { trackEvent } from 'Utils/analytics';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import Drawer from 'Components/mobile/drawer';
+
+import { InfoIconSvg } from 'Assets/svg/checkout';
+
+import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from './conditional';
+import Tooltip from './toolTip';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 

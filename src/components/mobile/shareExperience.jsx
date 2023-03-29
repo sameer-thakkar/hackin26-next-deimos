@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import {
 	CopyIconSvg,
 	CrossIconSvg,
@@ -10,6 +8,12 @@ import {
 	FbIconSvg,
 	TwitterIconSvg,
 } from 'Assets/svg/shareItems';
+
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ShareExperience extends React.Component {
 	constructor(props, context) {

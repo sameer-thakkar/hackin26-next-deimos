@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
-import styled from 'styled-components';
 import Lottie from 'lottie-web';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { DINO_LOTTIE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

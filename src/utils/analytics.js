@@ -1,8 +1,7 @@
 /* eslint-disable no-console */
-import { isServer } from 'Utils/envUtils';
-import { getCookie } from 'Utils/cookieUtils';
-import { HSID_COOKIE_NAME, PROFILE_TYPE } from 'Constants/constants';
-import defer from 'Utils/deferUtils';
+import SmartLook from 'Components/common/smartLook';
+
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {
 	getNameFromUserFields,
 	getPhoneNumberFromUserFields,
@@ -14,7 +13,11 @@ import {
 	getDiscount,
 	getPricePayable,
 } from 'Utils/breakupUtils';
-import { getAppliedPromoCode } from 'Utils/promoUtils';
+import { getCookie } from 'Utils/cookieUtils';
+import defer from 'Utils/deferUtils';
+import { isServer } from 'Utils/envUtils';
+import { jsonEquals } from 'Utils/gen';
+import { read, remove, write } from 'Utils/localStorageUtils';
 import {
 	getExtraCharges,
 	getPaxDetails,
@@ -26,12 +29,11 @@ import {
 	getPrimarySubCategoryName,
 	getProductPropertiesForConversionEvent,
 } from 'Utils/productUtils';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { getFirstLastName } from 'Utils/stringUtils';
-import { read, remove, write } from 'Utils/localStorageUtils';
-import SmartLook from 'Components/common/smartLook';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { jsonEquals } from 'Utils/gen';
+import { HSID_COOKIE_NAME, PROFILE_TYPE } from 'Constants/constants';
 
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {

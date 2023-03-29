@@ -1,10 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import {
 	getNameFromUserFields,
 	getUserEmailFromUserFields,
 } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
+
 import embedScript from './embedScript';
 
 class GoogleMerchantSurvey extends React.PureComponent {

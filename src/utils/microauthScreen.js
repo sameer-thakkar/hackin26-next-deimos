@@ -1,9 +1,21 @@
+import { notify } from 'Components/common/notify';
+
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { fetchItineraryDetails } from 'Thunks/itinerary';
+import { verifyMicroauth } from 'Thunks/microauth';
+import { resetBookingStore, setBookingStage } from 'Actions/booking';
+import { changeMicroauthStatus } from 'Actions/microauth';
+
 import { BOOKING_FLOW_STAGE, MICROAUTH_SOURCE } from 'Constants/constants';
+
+import { trackEvent } from './analytics';
 import {
 	bookingFlowReplace,
 	isFirstVisitToSecureLink,
 	resetBookingFlow,
 } from './bookingFlowUtils';
+import { getMicroauthDetails } from './bookingUtils';
 import {
 	getBooking,
 	getCurrenciesMap,
@@ -11,14 +23,6 @@ import {
 	getPricing,
 	getProduct,
 } from './stateUtils';
-import { resetBookingStore, setBookingStage } from 'Actions/booking';
-import { fetchItineraryDetails } from 'Thunks/itinerary';
-import { changeMicroauthStatus } from 'Actions/microauth';
-import { verifyMicroauth } from 'Thunks/microauth';
-import { getMicroauthDetails } from './bookingUtils';
-import { trackEvent } from './analytics';
-import { notify } from 'Components/common/notify';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 export const changeStageToMicroauth = (id, changeStage) => {
 	changeStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH });

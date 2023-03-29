@@ -1,18 +1,41 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import withCookies from 'HOC/withCookies';
+
+import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/common/pageLoader';
-import { fetchCalendarInventories } from 'Thunks/calendar';
-import { fetchProduct } from 'Thunks/product';
-import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import CustomHeader from 'Components/mobile/customHeader';
+
+import { RightArrowSvg } from 'Assets/svg/product';
+
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
-	setBookingDate,
-	setBookingLang,
-	setBookingTime,
-	setBookingTourId,
-} from 'Actions/booking';
+	getAnalyticsFlowType,
+	getCurrentBookingStage,
+	getSelectedInventoryDiscount,
+	getUpdatedPaxDetails,
+	hasValidPax,
+} from 'Utils/bookingFlowUtils';
+import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
+import { isCalendarDataAvailable } from 'Utils/calendarUtils';
+import {
+	computeDaysTillExperience,
+	computeDaysTillExperienceWithTime,
+} from 'Utils/dateUtils';
+import { write } from 'Utils/localStorageUtils';
+import { loadPaymentGateway } from 'Utils/paymentUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getProductPageTitle,
+	getTourCityCode,
+	getTourCountryCode,
+	hasComboVariants,
+} from 'Utils/productUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -25,45 +48,28 @@ import {
 	getProduct,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-
-import { loadPaymentGateway } from 'Utils/paymentUtils';
-import {
-	getProductPageTitle,
-	getTourCityCode,
-	getTourCountryCode,
-	hasComboVariants,
-} from 'Utils/productUtils';
 import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
-import { write } from 'Utils/localStorageUtils';
-import PlatformUtils from 'Utils/platformUtils';
+
+import { fetchCalendarInventories } from 'Thunks/calendar';
+import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import { fetchProduct } from 'Thunks/product';
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import {
-	getAnalyticsFlowType,
-	getCurrentBookingStage,
-	getSelectedInventoryDiscount,
-	getUpdatedPaxDetails,
-	hasValidPax,
-} from 'Utils/bookingFlowUtils';
-import 'Utils/gen';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import {
-	computeDaysTillExperience,
-	computeDaysTillExperienceWithTime,
-} from 'Utils/dateUtils';
-import { isCalendarDataAvailable } from 'Utils/calendarUtils';
+	setBookingDate,
+	setBookingLang,
+	setBookingTime,
+	setBookingTourId,
+} from 'Actions/booking';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-import CustomHeader from 'Components/mobile/customHeader';
-import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import withCookies from 'HOC/withCookies';
-import { RightArrowSvg } from 'Assets/svg/product';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
-import embedScript from 'Components/common/embedScript';
+
+import 'Utils/gen';
 
 class BookingFlowData extends React.Component {
 	state = {

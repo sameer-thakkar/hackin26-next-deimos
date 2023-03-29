@@ -1,8 +1,11 @@
 import React from 'react';
-import styled from 'styled-components';
 import animateHeight from 'react-animate-height';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import { Chevron } from 'Assets/commonSvgs';
+
 import TYPE_LABELS from 'Static/typography/labels';
 
 /**

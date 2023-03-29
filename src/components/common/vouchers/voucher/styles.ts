@@ -1,7 +1,9 @@
 import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getFontDetailsByLabel } from '@headout/aer';
 
 export const VoucherContainer = styled.div`
 	-moz-column-break-after: page;

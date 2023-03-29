@@ -1,33 +1,47 @@
-/* Node Modules */
 import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import { withRouter } from 'next/router';
-import { getFontDetailsByLabel } from '@headout/aer';
-import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
-import { changeCity } from 'Actions/city';
-import { fetchBanners } from 'Thunks/banner';
-import { fetchCategoryFeed } from 'Thunks/categories';
-import { fetchProductList } from 'Thunks/productList';
-import { changePage } from 'Actions/page';
-import { updateUserAttributes } from 'Actions/user';
 
-/* Utilities */
-import {
-	getApiString,
-	getLocationObjectFromRouter,
-	getWebPathString,
-} from 'Utils/urlUtils';
+import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import Heading from 'Components/common/heading';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SearchBox from 'Components/common/searchBox';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import BannerCarousel from 'Components/mobile/bannerCarousel';
+import DownloadSection from 'Components/mobile/downloadSection';
+import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
+import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
+import TopAttractionSection from 'Components/mobile/topAttractionSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
 	trackEvent,
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
+import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
 	getBanners as getBannersfromStateUtils,
@@ -42,33 +56,20 @@ import {
 	getSandboxID,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
-import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
-import { isBlogSupportedLang } from 'Utils/gen';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import {
+	getApiString,
+	getLocationObjectFromRouter,
+	getWebPathString,
+} from 'Utils/urlUtils';
 
-/* Components/Containers */
-import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
-import BannerCarousel from 'Components/mobile/bannerCarousel';
-import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import SearchBox from 'Components/common/searchBox';
-import Heading from 'Components/common/heading';
-import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import Conditional from 'Components/common/conditional';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import BreadCrumb from 'Components/common/breadCrumb';
-import DownloadSection from 'Components/mobile/downloadSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
-import SectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+import { fetchBanners } from 'Thunks/banner';
+import { fetchCategoryFeed } from 'Thunks/categories';
+import { fetchProductList } from 'Thunks/productList';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+import { updateUserAttributes } from 'Actions/user';
 
-/* Constants */
+import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
@@ -78,20 +79,17 @@ import {
 	SECTION_CONSTRUCTOR_PREFIX,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 
-/* Styled Components */
 const CityPageWrapper = styled.div`
 	.heading-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

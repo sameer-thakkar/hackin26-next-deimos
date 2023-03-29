@@ -1,6 +1,8 @@
-import { ACTIVITY_TYPES } from 'Constants/constants';
 import React from 'react';
+
 import { debounce } from 'Utils/gen';
+
+import { ACTIVITY_TYPES } from 'Constants/constants';
 
 const useActivityObserver = (ref = null, debounceTime = 250) => {
 	const getActivityObject = type => {

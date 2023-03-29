@@ -1,12 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import AppleLoginButton from 'Containers/common/appleLoginButton';
+import EmailLoginButton from 'Containers/common/emailLoginButton';
 // import FacebookLoginButton from 'Containers/common/facebookLoginButton';
 import GoogleLoginButton from 'Containers/common/googleLoginButton';
-import EmailLoginButton from 'Containers/common/emailLoginButton';
+
 import Conditional from 'Components/common/conditional';
+
 import colors from 'Static/typography/colors';
-import AppleLoginButton from 'Containers/common/appleLoginButton';
 
 const LoginButtonContainer = styled.div`
 	width: 100%;

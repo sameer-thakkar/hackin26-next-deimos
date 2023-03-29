@@ -1,20 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utilities */
-import { range } from 'Utils/gen';
-import { addDay, format } from 'Utils/dateUtils';
-
-/* Components */
 import Conditional from 'Components/common/conditional';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { addDay, format } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { range } from 'Utils/gen';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const DayText = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR_HEAVY)};

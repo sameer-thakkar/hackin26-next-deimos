@@ -1,9 +1,7 @@
-import dayjs from 'Utils/dayjsUtil';
 import groupBy from 'lodash.groupby';
-import {
-	checkIfDateInBetweenDateRange,
-	localDateTimetoJSDate,
-} from './dateUtils';
+
+import dayjs from 'Utils/dayjsUtil';
+
 import {
 	AVAILABILITY_TYPE,
 	INVENTORY_TYPE,
@@ -11,12 +9,18 @@ import {
 	PRICE_RANGE_DELIMETER,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
-import { formatPrice } from './gen';
+
+import { EN } from 'Static/labels/english';
+
+import {
+	checkIfDateInBetweenDateRange,
+	localDateTimetoJSDate,
+} from './dateUtils';
 import fetchWrapper from './fetchWrapper';
-import { getBaseUrl } from './urlUtils';
+import { formatPrice } from './gen';
 import { log } from './logUtils';
+import { getBaseUrl } from './urlUtils';
 
 export const getAvailableDates = pricing => {
 	const availabilities = pricing?.availabilities;

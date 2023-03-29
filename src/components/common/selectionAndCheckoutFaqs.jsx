@@ -1,23 +1,19 @@
-/* Node Dependencies */
 import React from 'react';
 import { useRouter } from 'next/router';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
-/* Components/Containers */
-import Accordion from 'Components/common/covid19Travel/accordion';
 import Conditional from 'Components/common/conditional';
+import Accordion from 'Components/common/covid19Travel/accordion';
 
-/* Utilities */
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Constants */
 import getFaqsById from 'Constants/faqContent';
 import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

@@ -1,21 +1,23 @@
-import { getFontDetailsByLabel } from '@headout/aer';
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import dayjs from 'Utils/dayjsUtil';
-import Router from 'next/router';
-import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
-import colors from 'Static/typography/colors';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
+
+import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isFlexiStart,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -25,11 +27,14 @@ import {
 	getPricing,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import { notify } from 'Components/common/notify';
-import { trackBookingFlowCTAClick } from 'Utils/analytics';
-import { EN } from 'Static/labels/english';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledBottomBar = styled.div`
 	width: 100%;

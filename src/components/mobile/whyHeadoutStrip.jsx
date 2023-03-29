@@ -2,17 +2,22 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import { getDomainConfig } from 'Utils/stateUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+
 import {
 	CustomerSupportMobile,
 	FeatureMediaMobile,
 	HappyCustomersMobile,
 	TrustPilotLogoMobile,
 } from 'Assets/svg/trust';
+
+import { getDomainConfig } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const WhyHeadoutContainer = styled.div`
 	margin: 4.8rem 2.4rem;

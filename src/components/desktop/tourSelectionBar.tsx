@@ -1,26 +1,15 @@
 import React from 'react';
-import dayjs from 'Utils/dayjsUtil';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { animateScroll as reactScroll } from 'react-scroll';
-import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
-import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel,TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
-import { EN } from 'Static/labels/english';
-import colors from 'Static/typography/colors';
-
-import {
-	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -28,7 +17,20 @@ import {
 	isFlexiStart,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { getOpenDatedValidity } from 'Utils/productUtils';
+import {
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
 	width: 100%;

@@ -1,17 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import { getCategoriesMap, getCategoryIds } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getCategoriesMap, getCategoryIds } from 'Utils/stateUtils';
-import { getCategoryUrl } from 'Utils/categoryUtils';
-import Sidebar from '../common/sidebar';
-import { strings } from 'Constants/strings';
+
 import { SORT_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import Sidebar from '../common/sidebar';
 
 class SidebarListElements extends React.PureComponent {
 	getSidebarBrowseItems = () => [

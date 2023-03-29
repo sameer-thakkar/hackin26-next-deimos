@@ -1,24 +1,31 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getHumanReadableTime } from 'Utils/dateUtils';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import styled from 'styled-components';
 import PriceInfo from 'Components/common/priceInfo';
-import colors from 'Static/typography/colors';
+import TourSchedule from 'Components/desktop/tourSchedule';
+
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
+import { ClockMin } from 'Assets/svg/selectScreen';
+
+import { getHumanReadableTime } from 'Utils/dateUtils';
+
 import {
 	AVAILABILITY_TYPE,
 	FLEXIBLE_START_TIME,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import TourSchedule from 'Components/desktop/tourSchedule';
-import { LightningSvg } from 'Assets/svg/desktop/lightning';
-import { ClockMin } from 'Assets/svg/selectScreen';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const TimeListWrapper = styled.div`
 	display: grid;

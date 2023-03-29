@@ -1,4 +1,33 @@
 import { destroyCookie, parseCookies } from 'nookies';
+
+import { notify } from 'Components/common/notify';
+
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackOrderFailure,
+} from 'Utils/analytics';
+import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import {
+	error as errorfromLogUtils,
+	logClientMessages,
+	warn,
+} from 'Utils/logUtils';
+import { fetchPaymentToken } from 'Utils/paymentUtils';
+import { UNKNOWN } from 'Utils/resolveResponse';
+import {
+	getCurrentCityTimeZone,
+	getOriginalPricingObject,
+	getSandboxID,
+	getUser,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+} from 'Utils/stateUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	madeBooking,
 	makingBooking,
@@ -8,8 +37,9 @@ import {
 	setExtraInformation,
 	setPaymentError,
 } from 'Actions/booking';
-import { getPostRequest } from 'Utils/fetchUtils';
-import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { setThunkErrorByCategory } from 'Actions/thunkErrors';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
@@ -21,33 +51,8 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import fetch from 'Utils/fetchWrapper';
-import {
-	error as errorfromLogUtils,
-	logClientMessages,
-	warn,
-} from 'Utils/logUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
-import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
-import {
-	sendVariableToDataLayer,
-	trackEvent,
-	trackOrderFailure,
-} from 'Utils/analytics';
-import { notify } from 'Components/common/notify';
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-import { setThunkErrorByCategory } from 'Actions/thunkErrors';
-import { fetchPaymentToken } from 'Utils/paymentUtils';
+
 import { enterMicroauthFlow } from './microauth';
-import {
-	getCurrentCityTimeZone,
-	getOriginalPricingObject,
-	getSandboxID,
-	getUser,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
-import { UNKNOWN } from 'Utils/resolveResponse';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 /**
  * Returns onBookingSuccess function. See usage

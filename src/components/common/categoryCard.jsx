@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { getImgixCategoryCardImageUrl } from 'Utils/imageUtils';
 
 const CollectionCard = ({

@@ -1,47 +1,7 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
-/* Components/Containers */
-import ProductCard from 'Components/common/productCardComponent';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
-import ShimmerBlock from 'Components/desktop/shimmerBlock';
-import DateListWrapper from 'Containers/desktop/dateListWrapper';
-import ReadMoreBox from 'Components/common/readMoreBox';
-import DangerousHTML from 'Components/common/dangerousHTML';
-
-/* Assets */
-import {
-	ClockSvg,
-	CrossCircleSvg,
-	TickCircleSvg,
-	TickSvg,
-} from 'Assets/svg/collections';
-import { ChevronRight } from 'Assets/svg/productCard';
-
-/* Utilities */
-import { getCalendarInventories, getProductCard } from 'Utils/stateUtils';
-import { trackButtonClick } from 'Utils/analytics';
-import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
-import { getApiString } from 'Utils/urlUtils';
-import { getCancellationPolicyString } from 'Utils/productUtils';
-
-/* Redux Store */
-import { fetchCalendarInventories } from 'Thunks/calendar';
-import { resetBookingStore } from 'Actions/booking';
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import { EN } from 'Static/labels/english';
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_TYPE,
-	CANCELLATION_POLICY,
-} from 'Constants/constants';
-
-/* Styled Components */
 import {
 	AvailabilityContainer,
 	AvailabilitySection,
@@ -57,6 +17,40 @@ import {
 	TableRowSection,
 	TableText,
 } from 'Containers/desktop/comparisonTableStyles';
+import DateListWrapper from 'Containers/desktop/dateListWrapper';
+
+import Conditional from 'Components/common/conditional';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ProductCard from 'Components/common/productCardComponent';
+import ReadMoreBox from 'Components/common/readMoreBox';
+import ShimmerBlock from 'Components/desktop/shimmerBlock';
+
+import {
+	ClockSvg,
+	CrossCircleSvg,
+	TickCircleSvg,
+	TickSvg,
+} from 'Assets/svg/collections';
+import { ChevronRight } from 'Assets/svg/productCard';
+
+import { trackButtonClick } from 'Utils/analytics';
+import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
+import { getCancellationPolicyString } from 'Utils/productUtils';
+import { getCalendarInventories, getProductCard } from 'Utils/stateUtils';
+import { getApiString } from 'Utils/urlUtils';
+
+import { fetchCalendarInventories } from 'Thunks/calendar';
+import { resetBookingStore } from 'Actions/booking';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	CANCELLATION_POLICY,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
 
 const BookNowLink = ({ lang, id, flowType }) => {
 	let substageRoute = '';

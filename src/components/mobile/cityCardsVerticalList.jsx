@@ -1,19 +1,18 @@
-/* Node Dependencies */
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Link from 'next/link';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-/* Components/Containers */
+
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-/* Utilities */
+
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
-/* Typography */
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
 
-/* Styled Components */
 const CardListWrapper = styled.div`
 	margin-bottom: 4.8em;
 `;

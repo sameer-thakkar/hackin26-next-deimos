@@ -1,11 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import TourSlotsList from './tourSlotsList';
-import { getScheduleInfoList } from 'Utils/bookingUtils';
-import TimesHeader from './timesHeader';
-import { smoothScroll } from 'Utils/scrollUtils';
-import { log } from 'Utils/logUtils';
+
 import { DownArrowSvg } from 'Assets/svg/product';
+
+import { getScheduleInfoList } from 'Utils/bookingUtils';
+import { log } from 'Utils/logUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
+
+import TimesHeader from './timesHeader';
+import TourSlotsList from './tourSlotsList';
 
 class SlotSelection extends React.PureComponent {
 	static propTypes = {

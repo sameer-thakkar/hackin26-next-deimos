@@ -1,8 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+
 import HorizontalTourDateList from 'Containers/common/horizontalTourDateList';
 import SingleTourDate from 'Containers/common/singleTourDate';
+
 import { trackEvent } from 'Utils/analytics';
 import { getCalendarInventories } from 'Utils/stateUtils';
 

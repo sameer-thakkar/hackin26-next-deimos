@@ -1,11 +1,33 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
+
+import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
+import Conditional from 'Components/common/conditional';
+import LoadingDots from 'Components/common/loadingDots';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LoginWrapper from 'Components/common/loginWrapper';
+import Modal from 'Components/common/modal';
+import SocialMedia from 'Components/common/socialMedia';
+import PopUpSlide from 'Components/mobile/popUpSlide';
+
+import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
+import {
+	DefaultUserImageSvg,
+	GiftSvg,
+	RightNoTailArrow,
+} from 'Assets/svg/profilePage';
+
+import { trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
+import { convertibleFormatPrice } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -19,7 +41,12 @@ import {
 	getSelectorModalFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { trackPageView } from 'Utils/analytics';
+
+import { fetchCurrencies } from 'Thunks/currency';
+import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
+import { changePage } from 'Actions/page';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	COOKIE,
 	PAGE_TYPE,
@@ -27,31 +54,13 @@ import {
 	PROFILE_PAGE_TAB,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { changePage } from 'Actions/page';
-import { fetchCurrencies } from 'Thunks/currency';
-import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
-import Modal from 'Components/common/modal';
-import CurrencySelector from './currencySelector';
-import LanguageSelector from './languageSelector';
-import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/common/conditional';
-import LoadingDots from 'Components/common/loadingDots';
-import HelmetUtilities from 'Utils/helmetUtils';
-import SocialMedia from 'Components/common/socialMedia';
-import PopUpSlide from 'Components/mobile/popUpSlide';
-import { convertibleFormatPrice } from 'Utils/gen';
-import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
-import {
-	DefaultUserImageSvg,
-	GiftSvg,
-	RightNoTailArrow,
-} from 'Assets/svg/profilePage';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+
+import CurrencySelector from './currencySelector';
+import LanguageSelector from './languageSelector';
 
 const ProfilePageWrapper = styled.div`
 	margin-bottom: 5em;

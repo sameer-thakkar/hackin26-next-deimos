@@ -1,12 +1,16 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import ProductBanner from './productBanner';
-import colors from 'Static/typography/colors';
-import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
-import dynamic from 'next/dynamic';
+
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
+
+import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
+
+import ProductBanner from './productBanner';
 
 const YoutubeVideo = dynamic(
 	() =>

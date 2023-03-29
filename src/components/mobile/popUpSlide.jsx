@@ -1,15 +1,16 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { CancelSvg } from 'Assets/svg/product';
 import Conditional from 'Components/common/conditional';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { CancelSvg } from 'Assets/svg/product';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CorePopupSlideStyled = styled.div`
 	${({ isSelectorModal }) =>

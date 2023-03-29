@@ -1,13 +1,22 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+
 import withCookies from 'HOC/withCookies';
-import { notify } from 'Components/common/notify';
+
 import embedScript from 'Components/common/embedScript';
-import { signInUser } from 'Thunks/user';
+import { notify } from 'Components/common/notify';
+
 import { trackEvent } from 'Utils/analytics';
-import { showGoogleLoginButton } from 'Utils/stateUtils';
+import { isDevelopmentEnvironment } from 'Utils/envUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
+import { error as logError } from 'Utils/logUtils';
+import { showGoogleLoginButton } from 'Utils/stateUtils';
+import { isSignedIn } from 'Utils/userUtils';
+
+import { signInUser } from 'Thunks/user';
+
 import {
 	GOOGLE_ONE_TAP,
 	GOOGLE_ONE_TAP_SCRIPT,
@@ -15,10 +24,6 @@ import {
 	LOGIN_OPTION,
 	LOGIN_RECIPES,
 } from 'Constants/constants';
-import { isSignedIn } from 'Utils/userUtils';
-import { error as logError } from 'Utils/logUtils';
-import { isDevelopmentEnvironment } from 'Utils/envUtils';
-import { getPostRequest } from 'Utils/fetchUtils';
 
 class GoogleOneTapSigninHandler extends React.Component {
 	constructor(props) {

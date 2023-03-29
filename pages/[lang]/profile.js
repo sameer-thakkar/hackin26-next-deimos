@@ -1,11 +1,8 @@
-/* Node Dependencies */
 import React from 'react';
 import cookie from 'nookies';
-/* Components/Containers */
+
 import ProfilePageMobile from 'Containers/mobile/profilePage';
-/* Constants */
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
-/* Utilities */
+
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -13,9 +10,11 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-/* Redux Store/Thunks */
+
 import { fetchUserDetails } from 'Thunks/user';
 import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 
 const ProfilePageElements = props => {
 	return PlatformUtils.isDesktop() ? null : <ProfilePageMobile {...props} />;

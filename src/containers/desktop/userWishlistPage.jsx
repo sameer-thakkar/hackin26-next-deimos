@@ -1,17 +1,22 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
 import { connect } from 'react-redux';
-import { changePage } from 'Actions/page';
-import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
-import { fetchCities } from 'Thunks/city';
-import { PAGE_TYPE } from 'Constants/constants';
-import SectionHeader from 'Components/common/sectionHeader';
+import Link from 'next/link';
+import PropTypes from 'prop-types';
+
 import Button from 'Components/common/button';
+import SectionHeader from 'Components/common/sectionHeader';
 import TextInputBox from 'Components/common/textInputBox';
 import WishlistCard from 'Components/common/wishlistCard';
-import { getUser } from 'Utils/stateUtils';
+
 import { EmptySvg } from 'Assets/svg/wishlistEmpty';
+
+import { getUser } from 'Utils/stateUtils';
+
+import { fetchCities } from 'Thunks/city';
+import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 class UserWishlistPageElements extends React.Component {

@@ -1,17 +1,16 @@
 import React, { forwardRef } from 'react';
-
 import Link from 'next/link';
+
+import {
+	CategorySubCategoryIcon,
+	SubCategoriesContainer,
+	SubCategory,
+} from 'Components/common/categoriesAndSubCategories/style';
+import { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
 
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { strings } from 'Constants/strings';
-
-import {
-	CategorySubCategoryIcon,
-	SubCategory,
-	SubCategoriesContainer,
-} from 'Components/common/categoriesAndSubCategories/style';
-import { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
 
 const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 	({ city, starredCategoriesAndSubcategories, trackClick }, ref) => {

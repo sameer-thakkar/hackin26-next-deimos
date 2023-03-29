@@ -1,13 +1,17 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import classNames from 'classnames';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import { audioGuideStepType } from 'Utils/audio-guide';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import { useMediaQuery } from 'Hooks/useMediaQuery';
+import { audioGuideStepType } from 'Utils/audio-guide';
+
 import { APP_VENDOR_ICONS } from 'Constants/constants';
+
 import { DownloadAppIcons, StepContainer, StepContainerDetails } from './style';
 
 const StepCard = ({ step, description }: audioGuideStepType) => {

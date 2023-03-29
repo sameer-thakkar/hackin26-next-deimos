@@ -1,19 +1,17 @@
 /* Packages */
 import React, { useEffect, useRef, useState } from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
 import styled from 'styled-components';
 
-/* Constants */
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import Conditional from 'Components/common/conditional';
 
-/* Utils */
-import { requestInterval } from 'Utils/gen';
 import { calculateTimeLeft, getHumanReadableDuration } from 'Utils/dateUtils';
+import { requestInterval } from 'Utils/gen';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 type CommonStyleProps = {
 	isDesktop: boolean;

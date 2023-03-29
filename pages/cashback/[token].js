@@ -1,21 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
 import cookie from 'nookies';
 
-/* Components/Containers */
+import { serverFunctions } from 'Containers/common/referralPage';
 import ReferralPageDesktop from 'Containers/desktop/referralPage';
 import ReferralPageMobile from 'Containers/mobile/referralPage';
-import { serverFunctions } from 'Containers/common/referralPage';
 
-/* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
-import { fetchProductList } from 'Thunks/productList';
-import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
+import { fetchProductList } from 'Thunks/productList';
 import { fetchReferralInformation } from 'Thunks/referral';
+import { fetchUserDetails } from 'Thunks/user';
 
 const ReferralElements = props => {
 	return PlatformUtils.isDesktop() ? (

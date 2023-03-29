@@ -1,11 +1,8 @@
-/* Node Dependencies */
 import Script from 'next/script';
 import styled from 'styled-components';
 
-/* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Constants */
 import { STUDENTBEANS_CONNECT_LINK } from 'Constants/constants';
 
 const StyledStudentAndGraduateSection = styled.div`

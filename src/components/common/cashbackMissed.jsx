@@ -1,12 +1,17 @@
 import React from 'react';
 import styled from 'styled-components';
-import { strings } from 'Constants/strings';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { MoneyIllustrationSvg } from 'Assets/svg/product';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
 import LoginWrapper from 'Components/common/loginWrapper';
+
+import { MoneyIllustrationSvg } from 'Assets/svg/product';
+
 import { trackEvent } from 'Utils/analytics';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const CashbackMissedWrapper = styled.div`
 	display: flex;

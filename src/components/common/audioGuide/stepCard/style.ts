@@ -1,7 +1,9 @@
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 export const StepContainer = styled.div`
 	border: 0.1rem solid ${colors.GREY_DS.G6};

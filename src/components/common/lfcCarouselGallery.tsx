@@ -4,13 +4,17 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 import type { SwiperProps } from 'swiper/react';
 import type { Swiper } from 'swiper/types';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import RichContent from 'Components/common/lfcRichContent';
+
 import Conditional from 'Components/common/conditional';
 import LfcGalleryImage from 'Components/common/lfcGalleryImage';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import RichContent from 'Components/common/lfcRichContent';
+
 import { checkIfSaudiGrandPrixProduct } from 'Utils/bookingFlowUtils';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SwiperCarousel = dynamic(
 	() => import(/* webpackChunkName: "Swiper" */ 'Components/common/swiper'),

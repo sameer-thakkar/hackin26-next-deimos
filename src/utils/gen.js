@@ -1,4 +1,7 @@
 import Router from 'next/router';
+
+import { format, localDateToJsDate } from 'Utils/dateUtils';
+
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
@@ -12,14 +15,14 @@ import {
 	TRAILING_CURRENCY_SYMBOLS_LANGS,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import { clear, read, write } from './localStorageUtils';
 import {
 	isAlphabeticString,
 	replaceDotByComma,
 	stripUnnecessaryDecimals,
 } from './stringUtils';
-import { strings } from 'Constants/strings';
-import { format, localDateToJsDate } from 'Utils/dateUtils';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {

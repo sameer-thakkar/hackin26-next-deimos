@@ -1,31 +1,26 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import classNames from 'classnames';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
+import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Components/Containers */
-import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
-/* Utilities */
 import {
 	getCategoriesAndSubCategoriesInfo,
 	getSubCategoriesInfoByCategoryId,
 } from 'Utils/collectionsUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
-/* Constants */
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const SubCategoryCarouselContainer = styled.div`
 	margin: 2.4em 0 3.2em 0;
 

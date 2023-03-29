@@ -1,19 +1,31 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel, Image } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
-import { withRouter } from 'next/router';
+
+import { CashbackBlock } from 'Components/common/cashbackBlock';
+import Conditional from 'Components/common/conditional';
+import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
+import SvgTourSlotList from 'Components/desktop/svgTourSlotList';
+import TourSelectionBar from 'Components/desktop/tourSelectionBar';
+
+import { SeatIconSvg } from 'Assets/svg/productPage';
+
 import {
-	setBookingDate,
-	setBookingSeatMap,
-	setBookingSlot,
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-} from 'Actions/booking';
+	bookingFlowPush,
+	bookingFlowReplace,
+	checkIfArabianGrandPrixProduct,
+	checkIfGrandPrixProduct,
+	getVariantId,
+} from 'Utils/bookingFlowUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { getTour } from 'Utils/pricingUtils';
+import { getFlowType } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCurrentCity,
@@ -25,24 +37,20 @@ import {
 	getSelectedTime,
 	getUser,
 } from 'Utils/stateUtils';
-import { getTour } from 'Utils/pricingUtils';
-import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
-import SvgTourSlotList from 'Components/desktop/svgTourSlotList';
-import Conditional from 'Components/common/conditional';
-import {
-	bookingFlowPush,
-	bookingFlowReplace,
-	checkIfArabianGrandPrixProduct,
-	checkIfGrandPrixProduct,
-	getVariantId,
-} from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { CashbackBlock } from 'Components/common/cashbackBlock';
 import { getBaseHost, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { SeatIconSvg } from 'Assets/svg/productPage';
+
+import {
+	setBookingDate,
+	setBookingSeatMap,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+
 import TYPE_LABELS from 'Static/typography/labels';
-import TourSelectionBar from 'Components/desktop/tourSelectionBar';
-import { getFlowType } from 'Utils/productUtils';
 
 const NewTourTimeSelectionWrapper = styled.div`
 	.cashback-info-section {

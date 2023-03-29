@@ -1,24 +1,20 @@
-/* Node Dependencies */
 import React from 'react';
+import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import classNames from 'classnames';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import { READ_MORE_BOX_MAX_HEIGHT } from 'Constants/constants';
-
-/* Assets */
 import { ChevronDownSvg, ChevronUpSvg } from 'Assets/svg/productPage';
 
-/* Typography */
+import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
+
+import { READ_MORE_BOX_MAX_HEIGHT } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { trackEvent } from 'Utils/analytics';
 
 const MoreInclusionsSection = styled.div`
 	display: flex;

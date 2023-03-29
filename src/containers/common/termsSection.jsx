@@ -1,14 +1,18 @@
 import React from 'react';
-import Link from 'next/link';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
-import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
-import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
+import Link from 'next/link';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+
 import PlatformUtils from 'Utils/platformUtils';
-import TYPE_LABELS from 'Static/typography/labels';
+import { getDomainConfig } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTermsSection = styled.div`
 	&& a {

@@ -1,35 +1,37 @@
 import React, { useEffect } from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
-/* Utils */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import DateBig from 'Containers/common/dateBig';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+/* Components, Containers */
+import Modal from 'Components/common/modalRevamped';
+import DummyCalendar from 'Components/desktop/dummyCalendar';
+
+import { CalendarNewSvg } from 'Assets/svg/calendar';
+import { InfoIcon } from 'Assets/svg/infoIcon';
+import { RightArrowSvgThicker } from 'Assets/svg/productPage';
+import { PromoIcon } from 'Assets/svg/promoIcon';
+
+import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { floorPrice } from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
 	getCurrentCityCode,
 	getCurrentCurrency,
 } from 'Utils/stateUtils';
-import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
-import dayjs from 'Utils/dayjsUtil';
 
-/* Components, Containers */
-import Modal from 'Components/common/modalRevamped';
-import DateBig from 'Containers/common/dateBig';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DummyCalendar from 'Components/desktop/dummyCalendar';
-import { PromoIcon } from 'Assets/svg/promoIcon';
-import { InfoIcon } from 'Assets/svg/infoIcon';
-/* Assets */
-import { RightArrowSvgThicker } from 'Assets/svg/productPage';
-import { CalendarNewSvg } from 'Assets/svg/calendar';
-
+import { CALENDAR_CONSTS } from 'Constants/constants';
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { CALENDAR_CONSTS } from 'Constants/constants';
 
 const { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } = CALENDAR_CONSTS;
 

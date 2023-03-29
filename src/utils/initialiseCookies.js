@@ -1,8 +1,11 @@
-import 'isomorphic-fetch';
 import cookies from 'nookies';
+
 import { COOKIE, TIME } from 'Constants/constants';
-import { getQueryObjectFromUrl } from './urlUtils';
+
+import 'isomorphic-fetch';
+
 import { log } from './logUtils';
+import { getQueryObjectFromUrl } from './urlUtils';
 
 /**
  * initiates the cookies in response from request

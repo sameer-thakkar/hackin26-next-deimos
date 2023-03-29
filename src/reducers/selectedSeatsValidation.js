@@ -1,5 +1,6 @@
-import { ActionTypes } from 'Actions/actions';
 import { getSeatSelectionValidationData } from 'Utils/seatmapUtils';
+
+import { ActionTypes } from 'Actions/actions';
 
 const initialState = {
 	isFetching: null,

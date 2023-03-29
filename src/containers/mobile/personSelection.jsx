@@ -1,14 +1,25 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
-import { setBookingPeople } from 'Actions/booking';
+
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import NumberPicker from 'Components/common/numberPicker';
+import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
+
+import { trackEvent } from 'Utils/analytics';
+import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import {
 	getPriceProfile,
 	getSelectedInventory,
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
+import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
 	getBooking,
@@ -17,20 +28,16 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import { formatPrice, getProfileText } from 'Utils/gen';
-import NumberPicker from 'Components/common/numberPicker';
-import { strings } from 'Constants/strings';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import { trackEvent } from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { setBookingPeople } from 'Actions/booking';
+
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
-import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
 
 export const CorePersonSelection = styled.div`
 	position: relative;

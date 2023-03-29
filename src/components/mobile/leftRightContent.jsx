@@ -4,7 +4,6 @@
 	-> Child components will have space in between, both left and right aligned.
 */
 
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 

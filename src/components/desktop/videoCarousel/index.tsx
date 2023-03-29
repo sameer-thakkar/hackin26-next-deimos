@@ -1,21 +1,19 @@
 import React, { FunctionComponent } from 'react';
 import dynamic from 'next/dynamic';
 
-import Carousel from 'Components/desktop/carousel';
 import Image from 'Components/common/image';
-
-import {
-	CarouselWrapper,
-	VideoCarouselWrapper,
-} from 'Components/desktop/videoCarousel/style';
-
+import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { IYoutubeVideoProps } from 'Components/common/youtubeVideo/interface';
+import Carousel from 'Components/desktop/carousel';
 import {
 	IImageCarouselProps,
 	IVideoCarousel,
 } from 'Components/desktop/videoCarousel/interface';
-import PageLoader from 'Components/common/pageLoader';
-import RenderOneOf from 'Components/common/renderOneOf';
-import { IYoutubeVideoProps } from 'Components/common/youtubeVideo/interface';
+import {
+	CarouselWrapper,
+	VideoCarouselWrapper,
+} from 'Components/desktop/videoCarousel/style';
 
 const YoutubeVideo = dynamic(
 	() =>

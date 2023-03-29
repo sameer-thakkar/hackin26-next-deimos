@@ -1,49 +1,56 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
-import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { withRouter } from 'next/router';
 import cookies from 'nookies';
+import styled from 'styled-components';
 
-/* Components/Containers */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import HeadoutPitch from 'Containers/common/headoutPitch';
-import SideBarAlert from 'Components/desktop/sideBarAlert';
-import HtmlSection from 'Components/common/htmlSection';
-import ProductCardList from 'Components/common/productCardList';
-import AccordionContentSection from 'Components/common/accordionContentSection';
-import Summary from 'Components/common/summary';
-import ReviewSection from 'Components/desktop/reviewSection';
-import MapSection from 'Components/common/mapSection';
-import PageLoader from 'Components/common/pageLoader';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
-import Alert from 'Components/common/alert';
-import BreadCrumb from 'Components/desktop/breadCrumb';
-import BookButtonCard from 'Components/desktop/bookButtonCard';
-import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
-import VariantCardList from 'Components/common/variantCardList';
-import Conditional from 'Components/common/conditional';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import RenderOneOf from 'Components/common/renderOneOf';
-import ProductOverview from 'Components/desktop/productOverview';
-import VideoCarousel from 'Components/desktop/videoCarousel';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import ViewAllLink from 'Components/desktop/viewAllLink';
-import CityCardList from 'Components/common/cityCardListV2';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ProductRating from 'Components/desktop/productRating';
-import BoosterPosition from 'Components/common/boosterPosition';
 
-/* Utilities */
+import AccordionContentSection from 'Components/common/accordionContentSection';
+import Alert from 'Components/common/alert';
+import BoosterPosition from 'Components/common/boosterPosition';
+import CityCardList from 'Components/common/cityCardListV2';
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import HtmlSection from 'Components/common/htmlSection';
+import MapSection from 'Components/common/mapSection';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import PageLoader from 'Components/common/pageLoader';
+import ProductCardList from 'Components/common/productCardList';
+import RenderOneOf from 'Components/common/renderOneOf';
+import Summary from 'Components/common/summary';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import VariantCardList from 'Components/common/variantCardList';
+import BookButtonCard from 'Components/desktop/bookButtonCard';
+import BreadCrumb from 'Components/desktop/breadCrumb';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import ProductOverview from 'Components/desktop/productOverview';
+import ProductRating from 'Components/desktop/productRating';
+import ReviewSection from 'Components/desktop/reviewSection';
+import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
+import SideBarAlert from 'Components/desktop/sideBarAlert';
+import VideoCarousel from 'Components/desktop/videoCarousel';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+
 import {
 	getExperiencePageEventCommonProperties,
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
+import {
+	isTourGroupOpenDated,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
 	getBreadcrumbsForProductPage,
@@ -58,33 +65,24 @@ import {
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
-import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	isTourGroupOpenDated,
-	routeToBookingFlow,
-} from 'Utils/bookingFlowUtils';
-import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
-import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
-import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { sendAlertData } from 'Utils/subscriptionUtils';
+import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 
-/* Constants */
 import { updateUserAttributes } from 'Actions/user';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
-	QUERY_PARAM,
-	HSID_DEFAULT_VALUE,
 	COOKIE,
+	HSID_DEFAULT_VALUE,
+	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';

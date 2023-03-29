@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import {
 	Button,
 	Container,
@@ -7,15 +8,18 @@ import {
 	Icon,
 	TextBlock as Text,
 } from '@headout/aer';
-import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
-import lock from 'Static/svg/desktop/lock.svg';
-import colors from 'Static/typography/colors';
+
+import ApplePayButton from 'Components/common/applePayButton';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
-import ApplePayButton from 'Components/common/applePayButton';
 import PayPalButton from 'Components/common/payPalButton';
+
+import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import lock from 'Static/svg/desktop/lock.svg';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TextWrapper = styled.div`
 	margin-left: 8px;

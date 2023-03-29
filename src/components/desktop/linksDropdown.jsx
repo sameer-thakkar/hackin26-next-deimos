@@ -1,10 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
+
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
-import Conditional from '../common/conditional';
+
 import { strings } from 'Constants/strings';
+
+import Conditional from '../common/conditional';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 class LinksDropdown extends React.PureComponent {

@@ -1,6 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import fetch from 'Utils/fetchWrapper';
+
 import { getPostRequest } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	try {

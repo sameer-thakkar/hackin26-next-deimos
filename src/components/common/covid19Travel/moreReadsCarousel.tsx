@@ -1,8 +1,11 @@
 import React from 'react';
-import styled from 'styled-components';
 import nukaCarousel from 'nuka-carousel';
+import styled from 'styled-components';
+
 import Image from 'Components/common/image';
+
 import { CHEVRON_BUTTON } from 'Assets/commonSvgs';
+
 import OverflowScroll from './overflowScroll';
 
 const CarouselItem = styled.div`

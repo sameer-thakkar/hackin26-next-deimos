@@ -1,18 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import colors from 'Static/typography/colors';
+import Image from 'next/image';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import styled from 'styled-components';
-import TYPE_LABELS from 'Static/typography/labels';
-import { MEMBERSHIP } from 'Constants/constants';
-import Accordion from 'Components/common/slices/accordion';
-import { CrossIconSvg } from 'Assets/svg/shareItems';
 import Conditional from 'Components/common/conditional';
+import Accordion from 'Components/common/slices/accordion';
+
+import { CrossIconSvg } from 'Assets/svg/shareItems';
+
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import Image from 'next/image';
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getImgixImageUrlFixed, getImgixUrl } from 'Utils/imageUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { MEMBERSHIP } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const FixedPositionerWrapper = styled.div<{ $isPage?: boolean }>`
 	${({ $isPage }) =>

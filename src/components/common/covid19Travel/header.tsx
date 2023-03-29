@@ -1,9 +1,13 @@
 import React, { useRef } from 'react';
 import styled from 'styled-components';
+
 import Logo from 'Containers/common/logo';
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import JumpLink from './jumpLink';
+
 import { Chevron, HAMBURGER } from 'Assets/commonSvgs';
+
+import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
+import JumpLink from './jumpLink';
 
 const HeaderInternal = styled.div`
 	max-width: 1200px;

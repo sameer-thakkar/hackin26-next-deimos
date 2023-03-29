@@ -1,10 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
+import PropTypes from 'prop-types';
 
-import SearchHeader from 'Components/mobile/searchHeader';
+import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
+import SearchHeader from 'Components/mobile/searchHeader';
+
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	checkSearchListResults,
 	hasSearchResults,
@@ -13,8 +16,6 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
-import HelmetUtilities from 'Utils/helmetUtils';
-import Conditional from 'Components/common/conditional';
 
 const ProductSection = dynamic(() =>
 	import('Containers/common/productCollectionSection'),

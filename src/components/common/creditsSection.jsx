@@ -1,18 +1,15 @@
 import React from 'react';
-import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+import styled from 'styled-components';
+
+import withCookies from 'HOC/withCookies';
+
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+
 import { convertibleFormatPrice } from 'Utils/gen';
-import LH1 from './localizedTags/localizedHeading1';
-import LH2 from './localizedTags/localizedHeading2';
-import LH3 from './localizedTags/localizedHeading3';
-import LP from './localizedTags/localizedParagraph';
-import CityCardList from './cityCardListV2';
-import ProductCardList from './productCardList';
-import Conditional from './conditional';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCitiesMap,
 	getDiscoverableCityCodes,
@@ -20,19 +17,28 @@ import {
 	getUser,
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
-import { COOKIE, SORT_TYPE } from 'Constants/constants';
-import { fetchUserDetails } from 'Thunks/user';
+
 import { fetchProductList } from 'Thunks/productList';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import PageLoader from './pageLoader';
-import PlatformUtils from 'Utils/platformUtils';
-import RevampedProductCardGrid from '../mobile/revampedProductCardGrid';
+import { fetchUserDetails } from 'Thunks/user';
+
+import { COOKIE, SORT_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import CoinSVG from '../../assets/svg/Coin';
-import styled from 'styled-components';
+import RevampedProductCardGrid from '../mobile/revampedProductCardGrid';
+
+import LH1 from './localizedTags/localizedHeading1';
+import LH2 from './localizedTags/localizedHeading2';
+import LH3 from './localizedTags/localizedHeading3';
+import LP from './localizedTags/localizedParagraph';
+import LSpan from './localizedTags/localizedSpan';
+import CityCardList from './cityCardListV2';
+import Conditional from './conditional';
+import PageLoader from './pageLoader';
+import ProductCardList from './productCardList';
 
 const isDesktop = PlatformUtils.isDesktop();
 
-/* Styled Components */
 const CreditText = styled.div`
 	display: flex;
 	align-items: center;

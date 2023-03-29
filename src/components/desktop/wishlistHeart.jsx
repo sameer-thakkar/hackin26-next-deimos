@@ -1,9 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
-import { requestWishlist } from 'Thunks/wishlist';
+import PropTypes from 'prop-types';
+
 import { WishlistFlagSvg } from 'Assets/svg/feedPage';
+
+import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
+
+import { requestWishlist } from 'Thunks/wishlist';
 
 class WishlistHeartElements extends React.PureComponent {
 	constructor(...args) {

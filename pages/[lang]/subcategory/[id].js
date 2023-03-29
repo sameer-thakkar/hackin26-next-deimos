@@ -1,11 +1,26 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { strings } from 'Constants/strings';
 
-/* Utilities */
-import { changePage } from 'Actions/page';
+import { renderError } from 'Server/errors';
+
+import PageLoader from 'Components/common/pageLoader';
+
+import useCSRLongform from 'Hooks/useCSRLongform';
+import {
+	getLangAlternateTags,
+	getQueryParamsFromPath,
+	getSubCategoryCanonicalUrl,
+	isNoIndex,
+	isOldQueryParameter,
+	removeCategoryDefaultParamsKeys,
+} from 'Utils/collectionsUtils';
+import {
+	getFaqSlicesScriptMeta,
+	getListPageScriptMeta,
+} from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCityCodeFromCityId,
 	getDiscoverableCityCodes,
@@ -18,31 +33,15 @@ import {
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import {
-	getLangAlternateTags,
-	getQueryParamsFromPath,
-	getSubCategoryCanonicalUrl,
-	isNoIndex,
-	isOldQueryParameter,
-	removeCategoryDefaultParamsKeys,
-} from 'Utils/collectionsUtils';
-import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import {
-	getFaqSlicesScriptMeta,
-	getListPageScriptMeta,
-} from 'Utils/metaTagUtils';
 
-/* Redux Store */
-import { fetchProductListBySubCategoryId } from 'Thunks/productList';
-import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchCollections } from 'Thunks/collections';
 import { fetchBlogPosts } from 'Thunks/blogs';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
+import { fetchCollections } from 'Thunks/collections';
+import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
 
-/* Constants */
 import {
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
@@ -50,10 +49,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import useCSRLongform from 'Hooks/useCSRLongform';
+import { strings } from 'Constants/strings';
 
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),

@@ -1,34 +1,28 @@
-/* Node Dependencies */
 import React, { useCallback, useEffect, useMemo } from 'react';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 
-/* Components/Containers */
+import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import { SortOrders } from 'Components/desktop/sortOrders';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import Conditional from 'Components/common/conditional';
-import BreadCrumb from 'Components/common/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import { SortOrders } from 'Components/desktop/sortOrders';
 
-/* Redux Store */
-import {
-	fetchProductList,
-	fetchProductListByCategoryId,
-	fetchProductListBySubCategoryId,
-} from 'Thunks/productList';
-
-/* Utilities */
+import { trackPageView } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
-import { getFilters } from 'Utils/urlUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
@@ -40,12 +34,14 @@ import {
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
-import { trackPageView } from 'Utils/analytics';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { getFilters } from 'Utils/urlUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
+import {
+	fetchProductList,
+	fetchProductListByCategoryId,
+	fetchProductListBySubCategoryId,
+} from 'Thunks/productList';
+
 import {
 	CATEGORY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
@@ -54,10 +50,10 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TopAttractionCarousel = dynamic(() =>
 	import('Components/desktop/topAttractionCarousel'),
@@ -78,7 +74,6 @@ const SubCategoryCarousel = dynamic(() =>
 	import('Components/desktop/subCategoryCarousel'),
 );
 
-/* Styled Components */
 const CategoryPageWrapper = styled.div`
 	&.tourlist-wrapper {
 		padding: 3.2rem 0 0;

@@ -1,5 +1,6 @@
 import React from 'react';
 import DOMPurify from 'isomorphic-dompurify';
+
 import { RedemptionContainer } from './style';
 
 export default function RedemptionInstruction({ data }) {

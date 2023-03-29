@@ -1,13 +1,17 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+
 import Button from 'Components/common/button';
 import Conditional from 'Components/common/conditional';
-import LoginWrapper from 'Components/common/loginWrapper';
-import { getUser } from 'Utils/stateUtils';
-import { DownloadSvg } from 'Assets/svg/rcInvite';
-import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LoginWrapper from 'Components/common/loginWrapper';
+
+import { DownloadSvg } from 'Assets/svg/rcInvite';
+
+import { getUser } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
 
 class ReferralBannerElements extends React.Component {
 	static propTypes = {

@@ -1,27 +1,26 @@
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
-/* Utilities */
-import { getApiString } from 'Utils/urlUtils';
+import { TickSvg } from 'Assets/commonSvgs';
+
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfStudentDiscountPage } from 'Utils/gen';
+import { getApiString } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
 import { changeLanguage } from 'Actions/language';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { TickSvg } from 'Assets/commonSvgs';
 import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledSpan = styled.span`
 	&.text-element {

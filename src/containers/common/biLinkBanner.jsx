@@ -1,6 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
+
 import { UrgencyBannerSticky } from '@headout/aqua';
+
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 const BiLinkBanner = ({

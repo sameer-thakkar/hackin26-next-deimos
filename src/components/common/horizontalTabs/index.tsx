@@ -1,16 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import CategoriesAndSubCategories from 'Components/common/categoriesAndSubCategories';
+import { IHorizontalTabsProps } from 'Components/common/horizontalTabs/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
-
-import { trackEvent } from 'Utils/analytics';
+import StarredCategories from 'Components/common/starredCategories';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
-import { IHorizontalTabsProps } from 'Components/common/horizontalTabs/interface';
-import StarredCategories from 'Components/common/starredCategories';
-import CategoriesAndSubCategories from 'Components/common/categoriesAndSubCategories';
 
 const HorizontalTabs = ({
 	categoriesAndSubcategories,

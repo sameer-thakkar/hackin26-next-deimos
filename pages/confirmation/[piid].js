@@ -1,23 +1,21 @@
-/* Node Dependencies */
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { ConfirmationScreen } from '@headout/aqua';
+import cookies from 'nookies';
 import styled from 'styled-components';
 
-/* Components/Containers */
+import { ConfirmationScreen } from '@headout/aqua';
+
 import ConfirmationPageDesktop from 'Containers/desktop/confirmationScreen';
 import ConfirmationPageMobile from 'Containers/mobile/confirmationScreen';
+
+import PageLoader from 'Components/common/pageLoader';
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-
-import cookies from 'nookies';
-import PageLoader from 'Components/common/pageLoader';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DeimosConfirmationPage = () =>
 	PlatformUtils.isDesktop() ? (

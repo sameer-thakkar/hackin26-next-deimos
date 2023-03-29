@@ -1,11 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getFirstName } from 'Utils/stringUtils';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
-import LoginWrapper from '../common/loginWrapper';
+
 import { WalletColoredSvg } from 'Assets/svg/product';
+
+import { getFirstName } from 'Utils/stringUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
+import LoginWrapper from '../common/loginWrapper';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
 const CashbackEligible = ({ user, cashbackAsString }) => {
 	const cashbackText = strings.formatString(

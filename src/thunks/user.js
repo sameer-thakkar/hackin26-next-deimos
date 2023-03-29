@@ -1,5 +1,24 @@
 import Cookies from 'nookies';
+
+import { notify } from 'Components/common/notify';
+
+import {
+	identifyUser,
+	sendUserVariablesToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
+import {
+	getDeleteRequest,
+	getPostRequest,
+	getPutRequest,
+} from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
+
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	deleteUserDetails,
 	handleLoginFailure,
@@ -9,29 +28,15 @@ import {
 	requestAffiliateResetPassword,
 	requestUserDetails,
 } from 'Actions/user';
+
 import {
 	COOKIE,
 	CUSTOM_HEADER,
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { getBaseUrl } from 'Utils/urlUtils';
-import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
-import { notify } from 'Components/common/notify';
-import fetch from 'Utils/fetchWrapper';
-import {
-	getDeleteRequest,
-	getPostRequest,
-	getPutRequest,
-} from 'Utils/fetchUtils';
+
 import { fetchUserWishlists } from './wishlist';
-import {
-	identifyUser,
-	sendUserVariablesToDataLayer,
-	trackEvent,
-} from 'Utils/analytics';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
 	if (userProfileType === UserProfileTypes.DISTRIBUTION_PARTNER) {

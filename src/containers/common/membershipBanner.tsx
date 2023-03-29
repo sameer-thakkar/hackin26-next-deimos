@@ -1,17 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import colors from 'Static/typography/colors';
+import Image from 'next/image';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import Conditional from 'Components/common/conditional';
-import MembershipPopup from './membershipPopup';
+import RenderOneOf from 'Components/common/renderOneOf';
+
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import Image from 'next/image';
-import { MEMBERSHIP } from 'Constants/constants';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { getImgixUrl } from 'Utils/imageUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { MEMBERSHIP } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import MembershipPopup from './membershipPopup';
 
 const Container = styled.div<{
 	$isOnCityPage?: boolean;

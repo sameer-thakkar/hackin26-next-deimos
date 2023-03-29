@@ -2,7 +2,9 @@ import React, { ReactNode, useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 
 import ArrowButtonList from 'Components/common/arrowButtonList';
+
 import { trackEvent } from 'Utils/analytics';
+
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 const BlurEffectStyle = css`

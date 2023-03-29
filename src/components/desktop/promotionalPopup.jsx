@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 
 import { read, write } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
+
 import ImageModal from './imageModal';
 
 class PromotionalPopup extends React.PureComponent {

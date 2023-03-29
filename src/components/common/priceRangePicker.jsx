@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { formatPrice } from 'Utils/gen';
 
 class PriceRangePicker extends React.PureComponent {

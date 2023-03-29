@@ -1,6 +1,7 @@
 import React from 'react';
-import { log } from 'Utils/logUtils';
+
 import { isDevelopmentEnvironment } from 'Utils/envUtils';
+import { log } from 'Utils/logUtils';
 
 /* eslint-disable */
 

@@ -1,10 +1,12 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import HtmlSection from './htmlSection';
+import styled from 'styled-components';
+
 import PlatformUtils from 'Utils/platformUtils';
-import Conditional from './conditional';
+
 import AccordionContentSection from './accordionContentSection';
+import Conditional from './conditional';
+import HtmlSection from './htmlSection';
 
 const SummaryWrapper = styled.div`
 	#pre-data {

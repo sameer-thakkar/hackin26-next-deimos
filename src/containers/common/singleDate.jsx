@@ -1,20 +1,26 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import dayjs from 'Utils/dayjsUtil';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import dayjs from 'Utils/dayjsUtil';
 import {
 	getCalendarInventories,
 	getInventory,
 	getInventoryStructure,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
+
+import { setBookingDate, setBookingTime } from 'Actions/booking';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SingleTourDateSectionWrapper = styled.div`
 	width: 40rem;

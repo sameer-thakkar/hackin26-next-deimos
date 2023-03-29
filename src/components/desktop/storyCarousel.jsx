@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { strings } from '@headout/aqua';
-import { getFontDetailsByLabel } from '@headout/aer';
 
-import Rating from 'Components/common/rating';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { strings } from '@headout/aqua';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Rating from 'Components/common/rating';
 
-import colors from 'Static/typography/colors';
-import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 import { ChevronLeftSvg } from 'Assets/svg/desktop/chevronLeft';
 import { ChevronRightSvg } from 'Assets/svg/desktop/chevronRight';
-import TYPE_LABELS from 'Static/typography/labels';
 import { CloseSvg } from 'Assets/svg/desktop/close';
+
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StoryCarouselContainer = styled.div`
 	display: flex;

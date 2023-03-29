@@ -1,12 +1,15 @@
-import { changeCurrency } from 'Actions/currency';
-import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
-import Cookies from 'nookies';
-
 import React from 'react';
 import { connect } from 'react-redux';
+import Cookies from 'nookies';
 import styled from 'styled-components';
-import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
+
+import { changeCurrency } from 'Actions/currency';
+
+import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

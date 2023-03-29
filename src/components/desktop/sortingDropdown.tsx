@@ -1,23 +1,20 @@
-/* Node Dependencies */
 import React from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { TickMarkSvg } from 'Assets/svg/tickMark';
-import { SortIconSvg } from 'Assets/svg/sortIcon';
 
-/* Constants */
+import { SortIconSvg } from 'Assets/svg/sortIcon';
+import { TickMarkSvg } from 'Assets/svg/tickMark';
+
 import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const DropdownContainer = styled.div`
 	display: flex;
 	position: relative;

@@ -1,31 +1,30 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
-import withCookies from 'HOC/withCookies';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import withCookies from 'HOC/withCookies';
+
 import HeaderUserBox from 'Components/common/headerUserBox';
 import LoadingDots from 'Components/common/loadingDots';
-import { strings } from 'Constants/strings';
 
-/* Utilities */
+import { trackEvent } from 'Utils/analytics';
 import {
 	getCurrentPage,
 	getUser,
 	getUserFetchStatus,
 	getWishlistCount,
 } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
 
-/* Redux Store */
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import { openLoginModal } from 'Actions/user';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SecondaryButtonCSS = css`
 	height: 4rem;

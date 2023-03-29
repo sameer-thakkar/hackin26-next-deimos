@@ -1,5 +1,5 @@
-import Slider from 'react-slick';
 import { MutableRefObject, useEffect, useRef } from 'react';
+import Slider from 'react-slick';
 
 import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
 

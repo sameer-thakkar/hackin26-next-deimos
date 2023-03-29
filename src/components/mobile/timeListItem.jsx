@@ -1,13 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Components */
-import PriceInfo from '../common/priceInfo';
-import TourDetails from './tourDetails';
-import LSpan from '../common/localizedTags/localizedSpan';
+
+import { getHumanReadableTime } from 'Utils/dateUtils';
+
 /* Const */
 import { strings } from 'Constants/strings';
-/* Utils */
-import { getHumanReadableTime } from 'Utils/dateUtils';
+
+import LSpan from '../common/localizedTags/localizedSpan';
+import PriceInfo from '../common/priceInfo';
+
+import TourDetails from './tourDetails';
 
 class TimeListItem extends React.PureComponent {
 	static propTypes = {

@@ -1,9 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import LfcTitleTextCombo from 'Components/common/lfcTitleTextCombo';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import { checkIfSaudiGrandPrixProduct } from 'Utils/bookingFlowUtils';
+
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CardGrid = styled.div`
 	display: flex;

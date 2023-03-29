@@ -1,10 +1,18 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 
-import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 import PageLoader from 'Components/common/pageLoader';
+import ProductMainCheckout from 'Components/mobile/productMainCheckout';
+
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { getBreakupObject } from 'Utils/breakupUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+import { read } from 'Utils/localStorageUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import PlatformUtils from 'Utils/platformUtils';
+import { getIsApplied } from 'Utils/promoUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
@@ -13,14 +21,6 @@ import {
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import PlatformUtils from 'Utils/platformUtils';
-import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
-import { getBreakupObject } from 'Utils/breakupUtils';
-import { getIsApplied } from 'Utils/promoUtils';
-import { read } from 'Utils/localStorageUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {

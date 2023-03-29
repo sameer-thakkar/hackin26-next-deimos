@@ -4,15 +4,63 @@
 		"plugin:prettier/recommended",
 		"plugin:react/recommended",
 		"plugin:jsx-a11y/recommended",
-		"next/core-web-vitals"
+		"next/core-web-vitals",
+		"plugin:import/errors",
+		"plugin:import/warnings",
+		"plugin:import/typescript"
 	],
 	"plugins": [
 		"@typescript-eslint",
 		"prettier",
 		"react",
-		"jsx-a11y"
+		"jsx-a11y",
+		"simple-import-sort"
 	],
 	"rules": {
+		"import/extensions": [
+			"warn",
+			{
+				".js|.ts": "never"
+			}
+		],
+		"simple-import-sort/imports": [
+			"error",
+			{
+				"groups": [
+					// Packages `react` and `next` and node related packages come first.
+					["^react", "^next", "^(?!@headout)", "^@?\\w"],
+					// internal packages
+					["^@headout", "^(/.*|$)"],
+					["^Server", "^(/.*|$)"],
+					["^HOC", "^(/.*|$)"],
+					["^Containers", "^(/.*|$)"],
+					["^Components", "^(/.*|$)"],
+					["^Assets", "^(/.*|$)"],
+					["^Hooks", "^Contexts", "^Utils", "^(/.*|$)"],
+					[
+						"^Store",
+						"^Thunks",
+						"^Actions",
+						"^Reducers",
+						"^ReduxTypes",
+						"^(/.*|$)"
+					],
+					["^Constants", "^(/.*|$)"],
+					["^Static", "^(/.*|$)"],
+					["^Less", "^(/.*|$)"],
+					// Side effect imports.
+					["^\\u0000"],
+					// Parent imports. Put `..` last.
+					["^\\.\\.(?!/?$)", "^\\.\\./?$"],
+					// Other relative imports. Put same-folder imports and `.` last.
+					["^\\./(?=.*/)(?!/?$)", "^\\.(?!/?$)", "^\\./?$"]
+				]
+			}
+		],
+		"simple-import-sort/exports": "error",
+		"import/first": "error",
+		"import/newline-after-import": "error",
+		"import/no-duplicates": "error",
 		"@typescript-eslint/no-unused-vars": [
 			"warn",
 			{
@@ -43,13 +91,13 @@
 		"jsx-a11y/alt-text": "warn"
 	},
 	"overrides": [
-    {
-      "files": ["*.ts", "*.tsx"],
-      "rules": {
-        "no-undef": "off"
-      }
-    }
-  ],
+		{
+			"files": ["*.ts", "*.tsx"],
+			"rules": {
+				"no-undef": "off"
+			}
+		}
+	],
 	"parser": "@typescript-eslint/parser",
 	"parserOptions": {
 		"sourceType": "module",

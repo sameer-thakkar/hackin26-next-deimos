@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LoginWrapper from '../common/loginWrapper';
+
 import { EmojiHeartEyesSvg } from 'Assets/svg/product';
+
+import LoginWrapper from '../common/loginWrapper';
 
 const CreditsShare = ({ priceString, user }) => {
 	return (

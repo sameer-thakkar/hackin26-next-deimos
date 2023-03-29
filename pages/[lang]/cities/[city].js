@@ -1,9 +1,45 @@
 /* eslint-disable  react/display-name */
-/* Node Dependencies */
+
 import React from 'react';
 import dynamic from 'next/dynamic';
+import Error from 'pages/_error';
 
-/* Constants */
+import { renderError } from 'Server/errors';
+
+import PageLoader from 'Components/common/pageLoader';
+
+import useCSRLongform from 'Hooks/useCSRLongform';
+import {
+	getCanonicalUrl,
+	getMetaDescription,
+	getMetaTags,
+	getTitle,
+} from 'Utils/citiesFeedPage';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import { getSanitizedCityName } from 'Utils/gen';
+import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { redirectTo } from 'Utils/redirectUtils';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
+import {
+	getApiString,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+} from 'Utils/urlUtils';
+
+import { fetchBanners } from 'Thunks/banner';
+import { fetchBlogPosts } from 'Thunks/blogs';
+import {
+	fetchCategoriesByCityCode,
+	fetchCategoryFeed,
+} from 'Thunks/categories';
+import { fetchNearByCities } from 'Thunks/city';
+import { fetchCollections } from 'Thunks/collections';
+import { fetchProductList } from 'Thunks/productList';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
@@ -15,45 +51,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import {
-	getApiString,
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-} from 'Utils/urlUtils';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
-import { getSanitizedCityName } from 'Utils/gen';
-import {
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	getTitle,
-} from 'Utils/citiesFeedPage';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
-
-/* Redux Store/Thunks */
-import { fetchProductList } from 'Thunks/productList';
-import { fetchBanners } from 'Thunks/banner';
-import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
-import { fetchCollections } from 'Thunks/collections';
-import {
-	fetchCategoriesByCityCode,
-	fetchCategoryFeed,
-} from 'Thunks/categories';
-import { fetchNearByCities } from 'Thunks/city';
-import { fetchBlogPosts } from 'Thunks/blogs';
-
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import Error from 'pages/_error';
-import useCSRLongform from 'Hooks/useCSRLongform';
 
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPage'),

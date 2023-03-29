@@ -1,5 +1,6 @@
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { strings } from 'Constants/strings';
 
 const HelpSection = ({ className, language }) => {

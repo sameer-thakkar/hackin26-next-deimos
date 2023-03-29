@@ -1,33 +1,45 @@
-/* Node Dependencies */
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import { withRouter } from 'next/router';
-import withCookies from 'HOC/withCookies';
-import exitIntentDetector from 'ouibounce';
 import dynamic from 'next/dynamic';
+import { withRouter } from 'next/router';
+import exitIntentDetector from 'ouibounce';
+import styled from 'styled-components';
 
-/* Redux Store */
-import { changeCity } from 'Actions/city';
-import { fetchCategoryFeed } from 'Thunks/categories';
-import { fetchBanners } from 'Thunks/banner';
-import { fetchProductList } from 'Thunks/productList';
-import { changePage } from 'Actions/page';
-import { updateUserAttributes } from 'Actions/user';
+import withCookies from 'HOC/withCookies';
 
-/* Utilities */
+import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
+import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+import CityCardList from 'Components/common/cityCardListV2';
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import ProductCardList from 'Components/common/productCardList';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import BannerCarousel from 'Components/desktop/bannerCarousel';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
+import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+import WishlistModal from 'Components/desktop/wishlistModal';
+
+import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
-	getApiString,
-	getCategoryParams,
-	getLocationObjectFromRouter,
-	getWebPathString,
-} from 'Utils/urlUtils';
+	getExitIntentConfiguration,
+	getTopProductIds,
+	trackEvent,
+	trackPageView,
+	trackSectionViews,
+} from 'Utils/analytics';
 import {
 	getCitiesHref,
 	getCitiesUrl,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
 	getBlogsByCityCode,
@@ -40,33 +52,20 @@ import {
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import {
-	getExitIntentConfiguration,
-	getTopProductIds,
-	trackEvent,
-	trackPageView,
-	trackSectionViews,
-} from 'Utils/analytics';
-import HelmetUtilities from 'Utils/helmetUtils';
-import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
-import { isBlogSupportedLang } from 'Utils/gen';
+	getApiString,
+	getCategoryParams,
+	getLocationObjectFromRouter,
+	getWebPathString,
+} from 'Utils/urlUtils';
 
-/* Components/Containers */
-import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
-import ProductCardList from 'Components/common/productCardList';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ViewAllLink from 'Components/desktop/viewAllLink';
-import BannerCarousel from 'Components/desktop/bannerCarousel';
-import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import Conditional from 'Components/common/conditional';
-import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import CityCardList from 'Components/common/cityCardListV2';
-import BreadCrumb from 'Components/common/breadCrumb';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-/* Constants */
+import { fetchBanners } from 'Thunks/banner';
+import { fetchCategoryFeed } from 'Thunks/categories';
+import { fetchProductList } from 'Thunks/productList';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+import { updateUserAttributes } from 'Actions/user';
+
+import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
@@ -74,14 +73,12 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(() =>
 	import('Components/common/longFormContent'),
 );
 
-/* Styled Components */
 const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
 `;

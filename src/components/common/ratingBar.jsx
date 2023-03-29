@@ -1,12 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import Rating from 'Components/common/rating';
+
+import { truncateNumber } from 'Utils/gen';
+
 /* Const */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { truncateNumber } from 'Utils/gen';
 
 const RatingWrapper = styled.div`
 	display: flex;

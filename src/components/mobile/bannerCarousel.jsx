@@ -1,14 +1,16 @@
 import React, { forwardRef, useRef } from 'react';
-import styled from 'styled-components';
 import dynamic from 'next/dynamic';
-import Banner from 'Components/mobile/banner';
+import styled from 'styled-components';
+
+import { Paginator } from 'Components/common/slickWrapper/paginator';
 import StaticBanner from 'Components/common/staticBanner';
+import Banner from 'Components/mobile/banner';
+
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	CITY_MEDIA,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { Paginator } from 'Components/common/slickWrapper/paginator';
 
 const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
 

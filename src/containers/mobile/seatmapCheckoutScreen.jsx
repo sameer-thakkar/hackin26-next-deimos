@@ -1,11 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import PropTypes from 'prop-types';
+
 import PageLoader from 'Components/common/pageLoader';
+import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
+
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+
 import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
 
 function propsGetterWrapper(WrappedComponent) {

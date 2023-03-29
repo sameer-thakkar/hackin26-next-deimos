@@ -1,5 +1,6 @@
-import { COLORS } from '@headout/fresh-aer';
 import styled, { css } from 'styled-components';
+
+import { COLORS } from '@headout/fresh-aer';
 
 const hide = css`
 	opacity: 0;

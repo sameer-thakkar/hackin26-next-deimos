@@ -1,23 +1,31 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import Modal from 'Components/common/modal';
-import LoginWrapper from 'Components/common/loginWrapper';
-import { strings } from 'Constants/strings';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import EmailLoginBox from './emailLoginBox';
-import LoginEmailSent from 'Components/common/loginEmailSent';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import PlatformUtils from 'Utils/platformUtils';
+
 import Conditional from 'Components/common/conditional';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { closeLoginModal } from 'Actions/user';
+import LoginEmailSent from 'Components/common/loginEmailSent';
+import LoginWrapper from 'Components/common/loginWrapper';
+import Modal from 'Components/common/modal';
+
+import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
+
+import PlatformUtils from 'Utils/platformUtils';
 import { getUser, isLoginModalOpen } from 'Utils/stateUtils';
+
+import { closeLoginModal } from 'Actions/user';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
+
+import EmailLoginBox from './emailLoginBox';
 
 const LoginModalWrapper = styled.div`
 	.core-modal-container {

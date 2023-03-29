@@ -1,23 +1,28 @@
 import React from 'react';
+import cookies from 'nookies';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import cookies from 'nookies';
+
 import Conditional from 'Components/common/conditional';
-import SortOptions from 'Components/mobile/sortOptions';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import ReviewElement from 'Components/common/reviewElement';
 import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import ReviewElement from 'Components/common/reviewElement';
+import SortOptions from 'Components/mobile/sortOptions';
+
 import { trackEvent } from 'Utils/analytics';
-import TYPE_LABELS from 'Static/typography/labels';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Wrapper = styled.div`
 	margin: 0.8rem 0;

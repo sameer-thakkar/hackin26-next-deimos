@@ -1,23 +1,19 @@
-/* Node Dependencies */
 import React from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
 
-/* Utilities */
 import { debounce } from 'Utils/gen';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const SectionsTabCarouselContainer = styled.div`
 	width: 100%;
 	margin: 3.2rem auto 2.4rem;

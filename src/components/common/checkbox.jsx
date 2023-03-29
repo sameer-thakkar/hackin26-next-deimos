@@ -1,14 +1,17 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import LSpan from './localizedTags/localizedSpan';
-import Conditional from './conditional';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import { CheckMarkSvg } from 'Assets/svg/tourListPage';
+
 import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
 
 const CheckboxWrapper = styled.div`
 	margin-top: 2rem;

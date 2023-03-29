@@ -1,6 +1,6 @@
-import { LOG_LEVELS } from 'Constants/constants';
-
 import { CoralogixLogger, LoggerConfig, Severity } from 'coralogix-logger';
+
+import { LOG_LEVELS } from 'Constants/constants';
 
 export const getCoralogixLoggerInstance = (): CoralogixLogger => {
 	if (global['coralogixLoggerInstance'])

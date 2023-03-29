@@ -1,10 +1,12 @@
-import { decrementAPICount } from 'Actions/apiCount';
+import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/common/notify';
-import { receiveTickets } from 'Actions/ticket';
+
+import { decrementAPICount } from 'Actions/apiCount';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { receiveTickets } from 'Actions/ticket';
 
 export const fetchTickets = ({ secureId }) => dispatch => {
 	const url = `${getApiBaseUrl()}/api/v3/orders/secure/${secureId}/tickets`;

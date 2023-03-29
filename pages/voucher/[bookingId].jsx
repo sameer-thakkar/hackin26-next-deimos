@@ -1,15 +1,15 @@
 import React from 'react';
-import VoucherWrapper from 'Containers/common/voucherWrapper';
-import { fetchVoucherData } from 'Thunks/voucher';
 
-/* Utilities */
-import { PAGE_TYPE } from 'Constants/constants';
+import VoucherWrapper from 'Containers/common/voucherWrapper';
+
+import HelmetUtilities from 'Utils/helmetUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Redux Store */
+import { fetchVoucherData } from 'Thunks/voucher';
 import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
 
 const getTitle = () => 'Voucher';
 

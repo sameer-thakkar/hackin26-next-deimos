@@ -1,6 +1,8 @@
-import { LOG_CATEGORIES } from 'Constants/constants';
 import { NextApiRequest, NextApiResponse } from 'next';
+
 import { sendLog } from 'Server/logger';
+
+import { LOG_CATEGORIES } from 'Constants/constants';
 
 // Proxy api to log error to papertrail from browser
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {

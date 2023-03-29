@@ -1,22 +1,28 @@
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+
 import withCookies from 'HOC/withCookies';
-import TourTimeSelectionBase from '../common/tourTimeSelection';
+
+import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { log } from 'Utils/logUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
-import PageLoader from '../common/pageLoader';
-import SeatmapSeatsColumn from './seatmapSeatsColumn';
-import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
-import { notify } from '../common/notify';
-import { strings } from 'Constants/strings';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { EN } from 'Static/labels/english';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
-import fonts from 'Static/typography/fonts';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+import { notify } from '../common/notify';
+import PageLoader from '../common/pageLoader';
+import TourTimeSelectionBase from '../common/tourTimeSelection';
+
+import SeatmapSeatsColumn from './seatmapSeatsColumn';
 
 const SeatmapTimesWrapper = styled.div`
 	.seatmap-wrapper {

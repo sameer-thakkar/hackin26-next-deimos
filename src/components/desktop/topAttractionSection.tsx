@@ -1,31 +1,26 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import ViewAllLink from 'Components/desktop/viewAllLink';
+import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
-import Conditional from 'Components/common/conditional';
+import ViewAllLink from 'Components/desktop/viewAllLink';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-
-/* Utilities */
 import {
 	getAllPlacesToVisitAsPath,
 	getAllPlacesToVisitHref,
 } from 'Utils/collectionsUtils';
 import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { strings } from 'Constants/strings';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const TopAttractionSectionWrapper = styled.div`
 	margin-top: 6rem;
 	width: 100%;

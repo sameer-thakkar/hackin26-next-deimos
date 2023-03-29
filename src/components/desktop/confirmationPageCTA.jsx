@@ -1,9 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { openChat } from 'Utils/chatUtils';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { CallSvg, ChatSvg, EmailSvg } from 'Assets/svg/confirmationPageCta';
+
+import { openChat } from 'Utils/chatUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const ConfirmationPageCTA = ({ phoneNumber, email }) => {
 	return (

@@ -1,21 +1,21 @@
 import styled, { keyframes } from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import SliderWrapper from './slickWrapper/slider';
 
-/* Utils */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import Image from 'Components/common/image';
+
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Components */
-import Image from 'Components/common/image';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
 import {
 	PARTNERS_IMAGE_FOLDER_LINK,
 	PARTNERS_IMAGE_PATHS,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+import SliderWrapper from './slickWrapper/slider';
 import { SpaceBlock } from './spaceBlock';
 
 const SectionContainer = styled.div`

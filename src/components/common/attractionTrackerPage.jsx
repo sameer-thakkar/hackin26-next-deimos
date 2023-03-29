@@ -1,15 +1,19 @@
 import React from 'react';
-import Header, { HeaderDropdown, HeaderLink } from './covid19Travel/header';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { strings } from 'Constants/strings';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+
 import Conditional from 'Components/common/conditional';
-import PlatformUtils from 'Utils/platformUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-import { ATTRACTION_TRACKER_AIRTABLE_LINK } from 'Constants/constants';
 import ShareBar from 'Components/common/covid19Travel/shareBar';
 import ShareButtons from 'Components/common/covid19Travel/shareButtons';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
+import HelmetUtilities from 'Utils/helmetUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
+
+import { ATTRACTION_TRACKER_AIRTABLE_LINK } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import Header, { HeaderDropdown, HeaderLink } from './covid19Travel/header';
 
 const AttractionTrackerPage = ({
 	isMobile,

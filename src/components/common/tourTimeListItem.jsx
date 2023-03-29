@@ -1,16 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getHumanReadableTime } from 'Utils/dateUtils';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import styled from 'styled-components';
 import PriceInfo from 'Components/common/priceInfo';
-import colors from 'Static/typography/colors';
+
+import { getHumanReadableTime } from 'Utils/dateUtils';
+
 import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const TourTimeList = styled.div`
 	display: grid;

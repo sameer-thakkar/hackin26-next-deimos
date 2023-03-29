@@ -1,8 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import colors from 'Static/typography/colors';
 import { CALENDAR_CONSTS } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
 
 const {
 	CAL_TYPES,

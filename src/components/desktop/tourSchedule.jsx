@@ -1,16 +1,23 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { TextBlock } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+
+import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
+
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getDuration, getOpenCloseTime } from 'Utils/tourUtils';
+
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
-import Conditional from 'Components/common/conditional';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const Boosters = styled.div`
 	display: grid;

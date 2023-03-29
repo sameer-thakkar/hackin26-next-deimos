@@ -1,24 +1,20 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
 
-/* Components/Containers */
 import CollectionCard from 'Components/mobile/collectionCard';
 
-/* Utilities */
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
-/* Constants */
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
-/* Styled Components */
 const TopAttractionCarouselWrapper = styled.div`
 	display: flex;
 	overflow: scroll;

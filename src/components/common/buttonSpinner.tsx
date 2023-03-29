@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import colors from 'Static/typography/colors';
 
 const StyledSpinner = styled.div<{ $size }>`

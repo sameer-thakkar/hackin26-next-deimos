@@ -1,9 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LineLoader from './lineLoader';
+import PropTypes from 'prop-types';
+
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+
 import { strings } from 'Constants/strings';
+
+import LineLoader from './lineLoader';
 
 const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 	const { tourGroupIds } = wishlist;

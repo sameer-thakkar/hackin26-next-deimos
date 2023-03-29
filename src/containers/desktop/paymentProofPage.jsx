@@ -1,15 +1,14 @@
 import React from 'react';
-import Logo from 'Containers/common/logo';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import dayjs from 'Utils/dayjsUtil';
 import styled from 'styled-components';
 
-/* Utils */
+import Logo from 'Containers/common/logo';
+
+import dayjs from 'Utils/dayjsUtil';
 import { getParticipantsInfo } from 'Utils/paymentProof';
 import { getBooking, getItineraryProductId } from 'Utils/stateUtils';
 
-/* Constants */
 import { strings } from 'Constants/strings';
 
 const Wrapper = styled.div`

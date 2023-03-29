@@ -1,35 +1,36 @@
 import React, { useEffect } from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
-import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
-/* Utils */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import DateBig from 'Containers/common/dateBig';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+/* Components, Containers */
+import Modal from 'Components/common/modalRevamped';
+import DummyCalendar from 'Components/desktop/dummyCalendar';
+
+import { RightArrowSvgThicker } from 'Assets/svg/productPage';
+
+import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { floorPrice } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
 	getCurrentCityCode,
 	getCurrentCurrency,
 } from 'Utils/stateUtils';
-import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
-
-/* Components, Containers */
-import Modal from 'Components/common/modalRevamped';
-import DateBig from 'Containers/common/dateBig';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DummyCalendar from 'Components/desktop/dummyCalendar';
-
-/* Assets */
-import { RightArrowSvgThicker } from 'Assets/svg/productPage';
+import { getRemValueForAllScreenSizes } from 'Utils/stylingUtils';
 
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import Conditional from 'Components/common/conditional';
-import PlatformUtils from 'Utils/platformUtils';
-import { getRemValueForAllScreenSizes } from 'Utils/stylingUtils';
 
 const ModalWrapper = styled.div``;
 

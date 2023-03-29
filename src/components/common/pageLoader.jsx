@@ -1,12 +1,14 @@
 import React from 'react';
-import styled, { keyframes } from 'styled-components';
-import PropTypes from 'prop-types';
-import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import styled, { keyframes } from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PageLoaderContainer = styled.div`
 	width: 100%;

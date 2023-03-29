@@ -1,8 +1,8 @@
 /**
  * Created by shivam on 9/13/17.
  */
-import sessionStore from 'sessionstorage';
 import * as Sentry from '@sentry/nextjs';
+import sessionStore from 'sessionstorage';
 
 /* Note:
  * Session storage gives at max 5mb, and is supported in mordern browsers only.

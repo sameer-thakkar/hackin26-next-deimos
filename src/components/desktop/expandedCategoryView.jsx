@@ -1,20 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
 
-/* Components/Containers */
+import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardList from 'Components/common/productCardList';
 import ViewAllLink from 'Components/desktop/viewAllLink';
-import Conditional from 'Components/common/conditional';
 
-/* Utilities */
-import { getCityIdByCityCode } from 'Utils/stateUtils';
 import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
+import { getCityIdByCityCode } from 'Utils/stateUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const ExpandedCategoryViewElements = ({
 	lang,

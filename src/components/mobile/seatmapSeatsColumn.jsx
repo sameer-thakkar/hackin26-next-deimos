@@ -1,20 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import SeatmapSeatDetails from './seatmapSeatDetails';
-import Conditional from '../common/conditional';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { COLORS } from '@headout/fresh-aer';
+
 import { CrossSvg } from 'Assets/svg/product';
+
 import { trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
-import { COLORS } from '@headout/fresh-aer';
+import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from '../common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
+
+import SeatmapSeatDetails from './seatmapSeatDetails';
 
 const SeatsOverlayWrapper = styled.div`
 	.bottom-bar {

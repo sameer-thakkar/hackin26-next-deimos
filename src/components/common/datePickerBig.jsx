@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import DateBig from 'Containers/common/dateBig';
-import { setBookingDate } from 'Actions/booking';
+
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	addDay,
 	format,
@@ -10,7 +11,7 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { floorPrice } from 'Utils/gen';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -18,8 +19,9 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import { floorPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { setBookingDate } from 'Actions/booking';
 
 export class DatePickerBig extends React.Component {
 	static propTypes = {

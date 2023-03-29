@@ -1,8 +1,10 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import Star from './star';
+import styled from 'styled-components';
+
 import { StarIcon } from 'Constants/descriptorSvg';
+
+import Star from './star';
 
 const RatingContainer = styled.div`
 	display: flex;

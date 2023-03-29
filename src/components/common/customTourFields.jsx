@@ -1,24 +1,29 @@
 import React from 'react';
+import cloneDeep from 'lodash.clonedeep';
 import styled from 'styled-components';
+
 import {
 	Dropdown,
 	FormElement,
 	getFontDetailsByLabel,
 	Input,
 } from '@headout/aer';
-import { strings } from 'Constants/strings';
-import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
+
+import Conditional from 'Components/common/conditional';
+
 import {
 	getGuestList,
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import Conditional from 'Components/common/conditional';
+
 import { FIELD_NAME } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import colors from 'Static/typography/colors';
-import cloneDeep from 'lodash.clonedeep';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CustomTourFieldsWrapper = styled.div`
 	width: 100%;

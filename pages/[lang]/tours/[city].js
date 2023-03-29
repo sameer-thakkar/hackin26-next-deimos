@@ -1,11 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { strings } from 'Constants/strings';
+import Error from 'pages/_error';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
+import PageLoader from 'Components/common/pageLoader';
+
 import { getCityDisplayName } from 'Utils/cityUtils';
+import { isNoIndex } from 'Utils/collectionsUtils';
+import {
+	getLocalizedMetaTags,
+	getLocalizedSelfCanonicalUrl,
+} from 'Utils/localizationUtils';
+import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
@@ -15,30 +21,19 @@ import {
 	getStringifiedQueryFromObject,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { isNoIndex } from 'Utils/collectionsUtils';
-import {
-	getLocalizedMetaTags,
-	getLocalizedSelfCanonicalUrl,
-} from 'Utils/localizationUtils';
-import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 
-/* Redux Store */
-import { fetchProductList } from 'Thunks/productList';
-import { changePage } from 'Actions/page';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
 
-/* Constants */
 import {
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import Error from 'pages/_error';
+import { strings } from 'Constants/strings';
 
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),

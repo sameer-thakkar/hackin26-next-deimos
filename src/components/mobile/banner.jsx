@@ -1,25 +1,21 @@
-/* Node Dependencies */
 import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
-import Conditional from 'Components/common/conditional';
+import Video from 'Components/common/video';
 
-/* Constants */
+import { getBannerDimensions } from 'Utils/gen';
+
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Utilities */
-import { getBannerDimensions } from 'Utils/gen';
-
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import Video from 'Components/common/video';
 
 const BannerTextContainer = styled.div`
 	display: flex;

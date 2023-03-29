@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
+
 import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 
 class CouponCodeBanner extends React.Component {
 	static propTypes = {

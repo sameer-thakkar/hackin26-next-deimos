@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import wrapWithOnVisible from './wrapWithOnVisible';
+
 import LoadingDots from './loadingDots';
+import wrapWithOnVisible from './wrapWithOnVisible';
 
 class LazyFeedComponent extends React.PureComponent {
 	render() {

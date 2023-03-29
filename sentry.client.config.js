@@ -1,5 +1,5 @@
-/* Node Dependencies */
 import * as Sentry from '@sentry/nextjs';
+
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 
 Sentry.init({

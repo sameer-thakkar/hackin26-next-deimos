@@ -1,17 +1,21 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import Conditional from 'Components/common/conditional';
+
 import { ChevronBack } from 'Assets/commonSvgs';
+import { CancelSvg } from 'Assets/svg/product';
+
+import { isServer } from 'Utils/envUtils';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { isServer } from 'Utils/envUtils';
-import Conditional from 'Components/common/conditional';
+
 import colors from 'Static/typography/colors';
-import { CancelSvg } from 'Assets/svg/product';
 
 const CustomHeaderContainer = styled.div`
 	z-index: 102;

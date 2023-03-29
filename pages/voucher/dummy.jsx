@@ -1,16 +1,16 @@
 import React from 'react';
-import VoucherWrapper from 'Containers/common/voucherWrapper';
-import { fetchDummyVoucherData } from 'Thunks/voucher';
 
-/* Utilities */
-import { getQueryString } from 'Utils/voucherUtils';
-import { PAGE_TYPE } from 'Constants/constants';
+import VoucherWrapper from 'Containers/common/voucherWrapper';
+
+import HelmetUtilities from 'Utils/helmetUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
+import { getQueryString } from 'Utils/voucherUtils';
 
-/* Redux Store */
+import { fetchDummyVoucherData } from 'Thunks/voucher';
 import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
 
 const getTitle = () => 'Dummy Voucher';
 

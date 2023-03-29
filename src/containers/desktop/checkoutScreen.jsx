@@ -1,8 +1,8 @@
 import React from 'react';
-import styled from 'styled-components';
-import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
+import styled from 'styled-components';
+
 import {
 	Container,
 	ContainerItem,
@@ -10,50 +10,46 @@ import {
 	Icon,
 	TextBlock as Text,
 } from '@headout/aer';
-import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
-import { notify } from 'Components/common/notify';
-import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
-import GroupSelection from 'Components/common/groupSelection';
-import PersonSelection from 'Components/desktop/personSelection';
-import PromoCode from 'Components/common/promoCode';
-import BookingEditSection from 'Components/common/bookingEditSection';
-import ImageModal from 'Components/desktop/imageModal';
-import CustomFieldsContainer from 'Containers/desktop/customFields';
-import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
-import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
-import Conditional from 'Components/common/conditional';
+
+import withCookies from 'HOC/withCookies';
+
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
-import CheckoutInformationalBanner from 'Components/common/informationalBanner';
-import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import CustomFieldsContainer from 'Containers/desktop/customFields';
+
+import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import Timer from 'Components/common/timer';
+import Conditional from 'Components/common/conditional';
+import GroupSelection from 'Components/common/groupSelection';
+import CheckoutInformationalBanner from 'Components/common/informationalBanner';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
+import { notify } from 'Components/common/notify';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
+import PromoCode from 'Components/common/promoCode';
+import Timer from 'Components/common/timer';
+import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
+import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
-import {
-	AVAILABILITY_TYPE,
-	BOOKING_FLOW_TYPE,
-	BOOKING_STATUS,
-	EXPRESS_CHECKOUT_OPTIONS,
-	INFORMATION_BANNER_TYPE,
-	NORMAL_BOOKING_FLOW,
-	PAYMENT_METHOD,
-	PROFILE_TYPE,
-	RESERVATION_SESSION_STORAGE_KEY,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import ImageModal from 'Components/desktop/imageModal';
+import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
+import PersonSelection from 'Components/desktop/personSelection';
+
+import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
+
 import {
 	identifyGuestUser,
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookButtonText,
+	isComboVariant,
+} from 'Utils/bookingFlowUtils';
 import {
 	getPrimaryUserTraitsFromBooking,
 	getSelectedInventory,
@@ -71,33 +67,45 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import {
-	getExitIntentPopupProps,
-	getOnMouseExitBehaviourConfig,
-} from 'Utils/exitIntentExperimentUtils';
-import {
-	getAnalyticsFlowType,
-	getBookButtonText,
-	isComboVariant,
-} from 'Utils/bookingFlowUtils';
-import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
-import { hasComboVariants } from 'Utils/productUtils';
-import { read, remove } from 'Utils/sessionStoreUtil';
-import {
 	getCancellationPolicyByTourId,
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { getSeatNumbers } from 'Utils/checkoutUtils';
+import {
+	getExitIntentPopupProps,
+	getOnMouseExitBehaviourConfig,
+} from 'Utils/exitIntentExperimentUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 import {
 	getSelectPageURL,
 	isReservationFlow,
 	isReservedSessionExpired,
 } from 'Utils/reserveUtils';
+import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	AVAILABILITY_TYPE,
+	BOOKING_FLOW_TYPE,
+	BOOKING_STATUS,
+	EXPRESS_CHECKOUT_OPTIONS,
+	INFORMATION_BANNER_TYPE,
+	NORMAL_BOOKING_FLOW,
+	PAYMENT_METHOD,
+	PROFILE_TYPE,
+	RESERVATION_SESSION_STORAGE_KEY,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
 import Lightning from 'Static/svg/desktop/lightning.svg';
-import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
-import { getSeatNumbers } from 'Utils/checkoutUtils';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {

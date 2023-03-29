@@ -1,5 +1,17 @@
-import dayjs from 'Utils/dayjsUtil';
 import defaultsDeep from 'lodash/defaultsDeep';
+
+import dayjs from 'Utils/dayjsUtil';
+import { getBaseUrl } from 'Utils/urlUtils';
+
+import {
+	ACTIVE_LANGUAGE_CODES,
+	COOKIE,
+	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
+
+import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
+import { EN } from 'Static/labels/english';
 
 import 'dayjs/locale/fr';
 import 'dayjs/locale/es';
@@ -12,15 +24,6 @@ import 'dayjs/locale/ko';
 import 'dayjs/locale/zh-cn';
 import 'dayjs/locale/zh-tw';
 import 'dayjs/locale/ar';
-import {
-	ACTIVE_LANGUAGE_CODES,
-	COOKIE,
-	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
-	SEO_NON_INDEXABLE_LANGUAGE_CODES,
-} from 'Constants/constants';
-import { EN } from 'Static/labels/english';
-import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
-import { getBaseUrl } from 'Utils/urlUtils';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
 	let localeCode = lang || cookies[COOKIE.CONTENT_LANG];

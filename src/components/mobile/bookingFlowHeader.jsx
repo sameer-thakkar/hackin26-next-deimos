@@ -1,21 +1,26 @@
 import React from 'react';
-import Link from 'next/link';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { truncateWithEllipsis } from 'Utils/gen';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import { getDomainConfig } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
+
 import Conditional from 'Components/common/conditional';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
+
+import { trackEvent } from 'Utils/analytics';
+import { truncateWithEllipsis } from 'Utils/gen';
+import { getDomainConfig } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const HeaderTitle = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};

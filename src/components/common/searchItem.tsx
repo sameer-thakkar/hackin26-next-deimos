@@ -1,22 +1,24 @@
 import Link from 'next/link';
-import styled from 'styled-components';
 import classNames from 'classnames';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import SearchItemImage from 'Components/common/searchItemImage';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SearchItemImage from 'Components/common/searchItemImage';
 
 import { DividerDotSvg } from 'Assets/svg/feedPage';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchResultLinks = styled.a`
 	display: flex;

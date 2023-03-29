@@ -1,4 +1,3 @@
-/* Constants */
 import {
 	CDN_IMGIX_BASE_SERVER,
 	CDN_IMGIX_OPEN_BASE_SERVER,

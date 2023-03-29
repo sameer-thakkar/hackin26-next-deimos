@@ -1,12 +1,17 @@
 import React from 'react';
 import styled from 'styled-components';
+
+import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
+
 import { openChat } from 'Utils/chatUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import LSpan from './localizedTags/localizedSpan';
+
 import { strings } from 'Constants/strings';
-import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const Wrapper = styled.div`
 	display: flex;

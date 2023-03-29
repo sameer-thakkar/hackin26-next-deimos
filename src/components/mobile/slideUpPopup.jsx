@@ -1,12 +1,17 @@
-import { TextBlock } from '@headout/aer';
-import { CloseMin } from 'Assets/svg/selectScreen';
-import Conditional from 'Components/common/conditional';
-import PropTypes from 'prop-types';
 import React from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { TextBlock } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+
+import { CloseMin } from 'Assets/svg/selectScreen';
+
+import { MODAL_CLOSE_REASON } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
-import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
 const DrawerContainer = styled.div`
 	position: fixed;

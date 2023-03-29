@@ -1,9 +1,10 @@
 // @ts-nocheck
-import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'pris... Remove this comment to see the full error message
 import { RichText } from 'prismic-reactjs';
-import fonts from 'Static/typography/fonts';
+import styled from 'styled-components';
+
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const StyledRichContent = styled.div`
 	font-family: ${fonts.HALYARD.DISPLAY};

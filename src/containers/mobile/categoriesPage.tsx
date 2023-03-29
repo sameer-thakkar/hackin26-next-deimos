@@ -1,31 +1,27 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React from 'react';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
 import Link from 'next/link';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TopAttractionSection from 'Components/mobile/topAttractionSection';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
-
-/* Utilities */
-import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Styled Components */
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const CityCollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

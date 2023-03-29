@@ -1,9 +1,28 @@
 import React, { useEffect } from 'react';
+import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import Router, { withRouter } from 'next/router';
-import dynamic from 'next/dynamic';
+
+import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
+
+import { trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getTourTimeFromInventory,
+} from 'Utils/bookingFlowUtils';
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCheckoutMetadataById,
@@ -11,16 +30,10 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import PageLoader from 'Components/common/pageLoader';
-import {
-	getTourSelectionState,
-	triggerSelectPageEvents,
-} from 'Utils/bookingUtils';
-import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
-import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { getBookPageInstructions } from 'Utils/productUtils';
 import { removePageQuery } from 'Utils/urlUtils';
+
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	COMBO_SUBSTEP,
@@ -29,14 +42,6 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import { trackPageLoaded } from 'Utils/analytics';
-import {
-	getAnalyticsFlowType,
-	getTourTimeFromInventory,
-} from 'Utils/bookingFlowUtils';
-import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 

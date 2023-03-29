@@ -1,19 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-
-/* Assets */
 import { ChevronRightSvgNew } from 'Assets/svg/feedPage';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ViewAllLinkContainer = styled.div`
 	svg {

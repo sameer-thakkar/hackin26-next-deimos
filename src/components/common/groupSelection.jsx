@@ -1,20 +1,26 @@
 import React from 'react';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import { formatPrice } from 'Utils/gen';
-import { strings } from 'Constants/strings';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { InfoIconSvg } from 'Assets/svg/checkout';
-import colors from 'Static/typography/colors';
+
 import {
 	RadioButtonSelected,
 	RadioButtonUnselected,
 } from 'Assets/svg/bookingPage';
-import Conditional from 'Components/common/conditional';
-import TYPE_LABELS from 'Static/typography/labels';
-import { PAX_TYPES } from 'Constants/constants';
+import { InfoIconSvg } from 'Assets/svg/checkout';
+
+import { formatPrice } from 'Utils/gen';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
+
+import { PAX_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const GroupSelectionWrapper = styled.div`
 	width: 100%;

@@ -1,34 +1,19 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { fetchBreakup } from 'Thunks/breakup';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_TYPE,
-	MWEB_DRAWER_TYPES,
-	PROFILE_TYPE,
-} from 'Constants/constants';
-import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
-import {
-	getBooking,
-	getBreakup,
-	getCheckoutMetadataById,
-	getDomainConfig,
-	getHost,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
-import { isServer } from 'Utils/envUtils';
-import { setBookingTourId } from 'Actions/booking';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import GroupSelection from './groupSelection';
-import PersonSelection from './personSelection';
-import BottomBar from './bottomBar';
-import { strings } from 'Constants/strings';
+
+import { RightArrowSvg } from 'Assets/svg/product';
+
 import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
@@ -38,19 +23,42 @@ import {
 	getCheckoutMetadataRequestObject,
 	resetBookingFlow,
 } from 'Utils/bookingFlowUtils';
+import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { isServer } from 'Utils/envUtils';
+import {
+	getBooking,
+	getBreakup,
+	getCheckoutMetadataById,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import Conditional from 'Components/common/conditional';
-import CustomHeader from 'Components/mobile/customHeader';
-import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+
+import { fetchBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { setBookingTourId } from 'Actions/booking';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	MWEB_DRAWER_TYPES,
+	PROFILE_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { RightArrowSvg } from 'Assets/svg/product';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+import BottomBar from './bottomBar';
+import GroupSelection from './groupSelection';
+import PersonSelection from './personSelection';
 
 const SVGSelectPaxScreenContainer = styled.div`
 	.slideup-popup-content-wrapper {

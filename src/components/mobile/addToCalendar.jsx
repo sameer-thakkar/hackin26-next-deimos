@@ -1,14 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { CALENDAR } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { buildCalendarUrl } from 'Utils/buildCalendarUrl';
+
 import {
 	AppleIconSvg,
 	CrossIconSvg,
 	GoogleIconSvg,
 } from 'Assets/svg/shareItems';
+
+import { buildCalendarUrl } from 'Utils/buildCalendarUrl';
+
+import { CALENDAR } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class AddToCalendar extends React.Component {
 	constructor(props, context) {

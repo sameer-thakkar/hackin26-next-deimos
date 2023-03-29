@@ -1,8 +1,11 @@
 import React from 'react';
-import ReviewCard from './reviewCard';
+
 import PlatformUtils from 'Utils/platformUtils';
+
 import { DEVICE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import ReviewCard from './reviewCard';
 
 class HeadoutReviewSection extends React.PureComponent {
 	constructor(props) {

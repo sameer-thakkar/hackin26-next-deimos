@@ -1,10 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from './localizedTags/localizedSpan';
-import LeftRightContent from '../mobile/leftRightContent';
-import { strings } from 'Constants/strings';
+
 import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+
+import { strings } from 'Constants/strings';
+
+import LeftRightContent from '../mobile/leftRightContent';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const PriceInfo = ({ hasSingleTour, priceTag, showFrom }) => {
 	if (!priceTag) return null;

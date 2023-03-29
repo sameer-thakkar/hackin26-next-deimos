@@ -1,7 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
-import { strings } from 'Constants/strings';
+
 import Conditional from 'Components/common/conditional';
+
+import { strings } from 'Constants/strings';
+
 import { StyleWrapper } from './style';
 
 const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }) => (

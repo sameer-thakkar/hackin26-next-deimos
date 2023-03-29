@@ -1,13 +1,19 @@
 import React, { useEffect } from 'react';
-import styled, { css } from 'styled-components';
 import ReactMarkdown from 'react-markdown';
+import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { Info } from 'Assets/commonSvgs';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
+
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledBanner = styled.div<{
 	showPromoBanner: boolean;

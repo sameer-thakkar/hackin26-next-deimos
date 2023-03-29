@@ -1,27 +1,25 @@
 import React, { forwardRef, MouseEventHandler, useState } from 'react';
-
 import Link from 'next/link';
 
-import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
-import RenderOneOf from 'Components/common/renderOneOf';
-
-import { getCategoryIconUrl } from 'Utils/imageUtils';
-import { trackEvent } from 'Utils/analytics';
-
-import { strings } from 'Constants/strings';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
+import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
 	CategorySubCategoryIcon,
+	HorizontalTabSection,
+	Spacer,
+	SubCategoriesContainer,
+	SubCategory,
 	Tab,
 	TabSectionMobile,
-	HorizontalTabSection,
-	SubCategory,
-	SubCategoriesContainer,
-	Spacer,
 } from 'Components/common/categoriesAndSubCategories/style';
-import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import Conditional from 'Components/common/conditional';
+import RenderOneOf from 'Components/common/renderOneOf';
+import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
+
+import { trackEvent } from 'Utils/analytics';
+import { getCategoryIconUrl } from 'Utils/imageUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
 
 const CategoriesAndSubCategories = forwardRef<
 	HTMLDivElement,

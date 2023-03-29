@@ -1,22 +1,38 @@
-/* Node Dependencies */
 import React from 'react';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
-import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
-import styled, { css } from 'styled-components';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import Logo from 'Containers/common/logo';
 import CurrencySelector from 'Containers/mobile/currencySelector';
 import LanguageSelector from 'Containers/mobile/languageSelector';
+
 import Conditional from 'Components/common/conditional';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
-/* Utilities */
+import { Chevron } from 'Assets/commonSvgs';
+import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
+import { SearchIcon } from 'Assets/svg/header/SearchIcon';
+
+import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
+import {
+	getABTestingVariantBySandboxId,
+	getExperimentVariables,
+} from 'Utils/experiments/experimentUtils';
+import {
+	checkIfClassNameExistsInList,
+	checkIfErrorPage,
+	checkIfStudentDiscountPage,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	throttle,
+} from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -36,28 +52,10 @@ import {
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
-import {
-	getABTestingVariantBySandboxId,
-	getExperimentVariables,
-} from 'Utils/experiments/experimentUtils';
+
 import { setGTMExperimentData } from 'Thunks/gtm';
-import {
-	checkIfClassNameExistsInList,
-	checkIfErrorPage,
-	checkIfStudentDiscountPage,
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-	throttle,
-} from 'Utils/gen';
-import { trackEvent } from 'Utils/analytics';
 
-/* Assets */
-import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
-import { SearchIcon } from 'Assets/svg/header/SearchIcon';
-import { Chevron } from 'Assets/commonSvgs';
-
-/* Constants */
-import { EXPERIMENTS, EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	HSID_DEFAULT_VALUE,
@@ -65,12 +63,11 @@ import {
 	PROFILE_PAGE_MODAL,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { EXPERIMENT_NAMES, EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const DummySearchBox = dynamic(() =>
 	import('Components/mobile/dummySearchBox'),

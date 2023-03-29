@@ -1,25 +1,20 @@
-/* Node Dependencies */
 import React from 'react';
 
-/* Components/Containers */
 import CitiesPageDesktop from 'Containers/desktop/citiesPage';
 import CitiesPageMobile from 'Containers/mobile/citiesPage';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import {
 	getLocalizedMetaTags,
 	getLocalizedSelfCanonicalUrl,
 } from 'Utils/localizationUtils';
 import { getHrefLangTags } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-/* Context */
-import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import { changePage } from 'Actions/page';
 
-/* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

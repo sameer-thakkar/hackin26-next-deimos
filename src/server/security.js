@@ -1,6 +1,7 @@
 // TODO: Implement this elsewhere
-import { CURRENCY_CODES } from 'Constants/constants';
 import { getCitiesList } from 'Utils/cityUtils';
+
+import { CURRENCY_CODES } from 'Constants/constants';
 
 class Security {
 	//Check if cookie is valid, matches again enum values

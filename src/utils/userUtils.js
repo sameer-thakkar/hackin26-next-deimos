@@ -1,4 +1,5 @@
 import { COOKIE } from 'Constants/constants';
+
 import { isAffiliate } from './conciergeUtils';
 
 export const isNormalUser = cookies => !isAffiliate(cookies);

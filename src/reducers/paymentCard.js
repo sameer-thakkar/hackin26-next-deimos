@@ -1,6 +1,7 @@
-import { ActionTypes } from 'Actions/actions';
-import { checkFullName } from 'Utils/validationUtils';
 import { customMergeDeep } from 'Utils/gen';
+import { checkFullName } from 'Utils/validationUtils';
+
+import { ActionTypes } from 'Actions/actions';
 
 export const paymentCard = (
 	state = {

@@ -1,33 +1,34 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
-import { withRouter } from 'next/router';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { AVAILABILITY_TYPE, BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import {
-	getBooking,
-	getBreakup,
-	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
-	getDomainConfig,
-	getHost,
-	getPricing,
-	getProduct,
-	getUser,
-} from 'Utils/stateUtils';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, Image } from '@headout/aer';
-import { formatPrice } from 'Utils/gen';
+
+import withCookies from 'HOC/withCookies';
+
+import PromoCode from 'Components/common/promoCode';
+
+import {
+	CalendarIconMin,
+	GreenCheck,
+	RatingStarMin,
+	SavedMoneySvg,
+} from 'Assets/svg/checkout';
+import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
 import {
 	getConstructedDateTimeData,
 	shouldShowValidity,
 } from 'Utils/bookingUtils';
-import {
-	getPricesWithSelections,
-	getTicketDescription,
-} from 'Utils/seatmapUtils';
-import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -44,43 +45,52 @@ import {
 	getProductCashbackAmount,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { fetchSeatmapBreakup } from 'Thunks/breakup';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
-import PromoCode from 'Components/common/promoCode';
-import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
-import styled from 'styled-components';
-import LP from '../common/localizedTags/localizedParagraph';
-import AvailabilityText from './availabilityText';
-import LSpan from '../common/localizedTags/localizedSpan';
-import LoginWrapper from '../common/loginWrapper';
-import Conditional from '../common/conditional';
-import { setPromoCode } from 'Actions/booking';
-import { isNormalUser } from 'Utils/userUtils';
-import {
-	CalendarIconMin,
-	GreenCheck,
-	RatingStarMin,
-	SavedMoneySvg,
-} from 'Assets/svg/checkout';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { getImgixUrl } from 'Utils/imageUtils';
-import {
-	getBookingFlowRoute,
-	getBookingFlowUrl,
-	getCheckoutMetadataRequestObject,
-} from 'Utils/bookingFlowUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
+import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	getCancellationPolicyString,
 	getFormattedValidUntilDate,
 } from 'Utils/productUtils';
-import { getCurrentDateInTimezone } from 'Utils/dateUtils';
-import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
+import {
+	getPricesWithSelections,
+	getTicketDescription,
+} from 'Utils/seatmapUtils';
+import {
+	getBooking,
+	getBreakup,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+	getUser,
+} from 'Utils/stateUtils';
+import { isNormalUser } from 'Utils/userUtils';
+
+import { fetchSeatmapBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { setPromoCode } from 'Actions/booking';
+
+import { AVAILABILITY_TYPE, BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from '../common/conditional';
+import LP from '../common/localizedTags/localizedParagraph';
+import LSpan from '../common/localizedTags/localizedSpan';
+import LoginWrapper from '../common/loginWrapper';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
+
+import AvailabilityText from './availabilityText';
 
 const BookingSummaryWrapper = styled.div``;
 

@@ -1,8 +1,11 @@
 import React from 'react';
+
+import { MoneyIllustrationSvg } from 'Assets/svg/product';
+
 import { strings } from 'Constants/strings';
+
 import LSpan from '../common/localizedTags/localizedSpan';
 import LoginWrapper from '../common/loginWrapper';
-import { MoneyIllustrationSvg } from 'Assets/svg/product';
 
 const AskForLogin = () => {
 	return (

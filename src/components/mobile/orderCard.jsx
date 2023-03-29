@@ -1,31 +1,38 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import {
-	format,
-	getLocalTimezoneSuffix,
-	localDateTimetoJSDate,
-} from 'Utils/dateUtils';
-import { truncateToWord } from 'Utils/stringUtils';
+import PropTypes from 'prop-types';
+
 import OrderDetails from 'Containers/mobile/orderDetails';
-import {
-	DIGITAL_EXPERIENCE_CITY_CODE,
-	ORDER_STATUS_TYPES,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
+
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { Chevron } from 'Assets/commonSvgs';
+import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 import {
 	CrossIconSvg,
 	MailIconSvg,
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
-import { getOrderDetails } from 'Utils/stateUtils';
-import { fetchOrderDetails } from 'Thunks/order';
-import { Chevron } from 'Assets/commonSvgs';
-import colors from 'Static/typography/colors';
+
+import {
+	format,
+	getLocalTimezoneSuffix,
+	localDateTimetoJSDate,
+} from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
-import Conditional from 'Components/common/conditional';
-import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
+import { getOrderDetails } from 'Utils/stateUtils';
+import { truncateToWord } from 'Utils/stringUtils';
+
+import { fetchOrderDetails } from 'Thunks/order';
+
+import {
+	DIGITAL_EXPERIENCE_CITY_CODE,
+	ORDER_STATUS_TYPES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 
 const OrderCardSection = ({
 	itineraryId,

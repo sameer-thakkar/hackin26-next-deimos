@@ -1,33 +1,24 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
+import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import {
-	getBooking,
-	getDomainConfig,
-	getHost,
-	getPriceFetchingStatus,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
-import {
-	getExitIntentPopupProps,
-	getOnMouseExitBehaviourConfig,
-} from 'Utils/exitIntentExperimentUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LfcCardSection from 'Components/common/lfcCardSection';
+import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
+import PageLoader from 'Components/common/pageLoader';
+import RenderOneOf from 'Components/common/renderOneOf';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
-import TimeSelectorWrapper from './timeSelectorWrapper';
-import DateSelector from './dateSelector';
-import SvgTourWrapper from './svgTourWrapper';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { trackPageLoaded } from 'Utils/analytics';
 import {
 	checkIfArabianGrandPrixProduct,
 	checkIfBahrainGrandPrixProduct,
@@ -36,16 +27,32 @@ import {
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import { trackPageLoaded } from 'Utils/analytics';
+import {
+	getExitIntentPopupProps,
+	getOnMouseExitBehaviourConfig,
+} from 'Utils/exitIntentExperimentUtils';
+import { isWhitelabel as isWhitelabelHost } from 'Utils/hostUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getHost,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GRAND_PRIX, PAGE_TYPE } from 'Constants/constants';
-import PageLoader from 'Components/common/pageLoader';
-import RenderOneOf from 'Components/common/renderOneOf';
-import LfcCarouselGallery from 'Components/common/lfcCarouselGallery';
-import { getImgixUrl } from 'Utils/imageUtils';
-import LfcCardSection from 'Components/common/lfcCardSection';
-import Conditional from 'Components/common/conditional';
-import { isWhitelabel as isWhitelabelHost } from 'Utils/hostUtils';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import DateSelector from './dateSelector';
+import SvgTourWrapper from './svgTourWrapper';
+import TimeSelectorWrapper from './timeSelectorWrapper';
 
 const SvgTourScreenWrapper = styled.div`
 	.tour-wrap {

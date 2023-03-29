@@ -1,31 +1,29 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
+
 import { renderError } from 'Server/errors';
 
-/* Constants */
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { serverFunctions } from 'Containers/common/reviewsPage';
 
-/* Utilities */
+import PageLoader from 'Components/common/pageLoader';
+
+import { log } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getApiCDNBaseUrl,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import { log } from 'Utils/logUtils';
-import { redirectTo } from 'Utils/redirectUtils';
 
-/* Redux Store/Thunks */
-import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
+import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import dynamic from 'next/dynamic';
-import PageLoader from 'Components/common/pageLoader';
 
-/* Components/Containers */
-import { serverFunctions } from 'Containers/common/reviewsPage';
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const ReviewsPageDesktop = dynamic(
 	() => import('Containers/desktop/reviewsPage'),

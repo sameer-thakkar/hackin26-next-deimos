@@ -1,5 +1,7 @@
 import React from 'react';
+
 import TourSlotsListBase from '../common/tourSlotsList';
+
 import TourSlotsComponent from './tourSlotsComponent';
 
 export default class TourSlotsList extends TourSlotsListBase {

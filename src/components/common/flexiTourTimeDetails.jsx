@@ -1,16 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { getOpenCloseTime } from 'Utils/tourUtils';
+
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { HourGlassSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
+
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getTour } from 'Utils/pricingUtils';
-import Conditional from 'Components/common/conditional';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
 import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const FlexiTimeDetailsWrapper = styled.div`

@@ -1,11 +1,14 @@
 import React from 'react';
+
+import { initializeGTM } from 'Server/initializeTrackingScripts';
+
 import {
 	getExternalGTMKey,
 	getGTMAuth,
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
-import { initializeGTM } from 'Server/initializeTrackingScripts';
+
 import { DEVICE_TYPE } from 'Constants/constants';
 
 const Analytics = ({ host }) => {

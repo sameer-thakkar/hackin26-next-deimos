@@ -1,10 +1,13 @@
 import React, { Component } from 'react';
-import styled, { css } from 'styled-components';
 import mapboxgl from 'mapbox-gl';
-import Conditional from '../conditional';
-import StatusText from './statusText';
+import styled, { css } from 'styled-components';
+
 import { Chevron, CLOSE } from 'Assets/commonSvgs';
+
+import Conditional from '../conditional';
+
 import { Markdown } from './elements';
+import StatusText from './statusText';
 
 const StyledContainer = styled.div`
 	a {

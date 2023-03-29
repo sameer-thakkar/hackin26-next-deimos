@@ -1,9 +1,11 @@
 import { notify } from 'Components/common/notify';
+
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { error } from 'Utils/logUtils';
+
 import {
 	receiveCalendarInventories,
 	requestCalendarInventories,

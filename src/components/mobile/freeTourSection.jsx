@@ -1,14 +1,17 @@
 import React from 'react';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { getBaseUrl } from 'Utils/urlUtils';
-import { strings } from 'Constants/strings';
-import { formatPrice } from 'Utils/gen';
-import { trackEvent } from 'Utils/analytics';
-import { CITIES } from 'Constants/constants';
 
 import { GiftWrapperMobileSvg } from 'Assets/svg/giftWrapper';
+
+import { trackEvent } from 'Utils/analytics';
+import { formatPrice } from 'Utils/gen';
+import { getBaseUrl } from 'Utils/urlUtils';
+
+import { CITIES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class FreeTourSection extends React.Component {
 	static propTypes = {

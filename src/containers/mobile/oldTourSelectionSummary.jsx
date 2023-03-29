@@ -1,17 +1,22 @@
 import React from 'react';
-import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import colors from 'Static/typography/colors';
-import { COMBO_SUBSTEP, FLEXIBLE_START_TIME } from 'Constants/constants';
+
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+import dayjs from 'Utils/dayjsUtil';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+
+import { COMBO_SUBSTEP, FLEXIBLE_START_TIME } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelectionsWrapper = styled.div`
 	width: 100%;

@@ -1,11 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getPrimaryImageUrl } from 'Utils/productUtils';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+
 import { trackPageView } from 'Utils/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { getPrimaryImageUrl } from 'Utils/productUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export default class SeatmapTour extends React.Component {
 	state = {

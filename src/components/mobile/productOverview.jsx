@@ -1,22 +1,29 @@
 import React from 'react';
-import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import ProductRating from './productRating';
+
+import withCookies from 'HOC/withCookies';
+
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import Conditional from 'Components/common/conditional';
 import ProductPageDescriptors from 'Components/common/productPageDescriptors';
-import ProductPriceSection from './productPriceSection';
-import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
-import { getSuffixNameFromTag } from 'Utils/productUtils';
+
 import { PeopleWatchingSvg } from 'Assets/svg/boosters';
-import { strings } from 'Constants/strings';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getSuffixNameFromTag } from 'Utils/productUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+import ProductPriceSection from './productPriceSection';
+import ProductRating from './productRating';
 
 const ProductName = styled.h1`
 	font-family: ${fonts.HALYARD.DISPLAY};

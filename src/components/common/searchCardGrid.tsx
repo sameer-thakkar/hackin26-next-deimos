@@ -1,12 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import SearchProductCard from 'Components/common/searchProductCard';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCitiesMap } from 'Utils/stateUtils';
-
-import { useRouter } from 'next/router';
 
 type SearchCardGridProps = {
 	showCityName: boolean;

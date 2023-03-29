@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import { strings } from 'Constants/strings';
+
 import { useMediaQuery } from 'Hooks/useMediaQuery';
+
+import { strings } from 'Constants/strings';
+
 import { AudioGuideContainer } from './style';
 
 const VoxBanner = () => {

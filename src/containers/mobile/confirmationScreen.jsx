@@ -1,61 +1,58 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import withCookies from 'HOC/withCookies';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import dayjs from 'Utils/dayjsUtil';
-import Image from 'Components/common/image';
+
+import withCookies from 'HOC/withCookies';
+
+import CashbackSection from 'Containers/common/cashbackSection';
+
+import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
-import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
-import { formatPrice } from 'Utils/gen';
-import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
-import OrderStatusSection from 'Components/mobile/orderStatusSection';
-import {
-	getApiString,
-	getBaseUrl,
-	getConversionTrackingParameterFromUrl,
-	removePageQuery,
-} from 'Utils/urlUtils';
-import FreeTourSection from 'Components/mobile/freeTourSection';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import {
-	getTourSelectionState,
-	getUserEmailFromUserFields,
-} from 'Utils/bookingUtils';
-import PopUpFooter from 'Components/mobile/popUpFooter';
-import ShareExperience from 'Components/mobile/shareExperience';
-import AddToCalendar from 'Components/mobile/addToCalendar';
-import {
-	BOOKING_FLOW_STAGE,
-	FIELD_NAME,
-	FLEXIBLE_START_TIME,
-	INSTANT_CHECKOUT_TOUR_IDS,
-	ORDER_STATUS_API_POLLING_INTERVAL,
-	ORDER_STATUS_TYPES,
-	PAGE_TYPE,
-	QUERY_PARAM,
-	SORT_TYPE,
-	VALIDITY_TYPES,
-} from 'Constants/constants';
-import ReadMoreBox from 'Components/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
-import { strings } from 'Constants/strings';
+import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
+import ReadMoreBox from 'Components/common/readMoreBox';
+import VoucherConfirmation from 'Components/common/voucherConfirmation';
+import AddToCalendar from 'Components/mobile/addToCalendar';
+import DownloadSection from 'Components/mobile/downloadSection';
+import FreeTourSection from 'Components/mobile/freeTourSection';
+import OrderStatusSection from 'Components/mobile/orderStatusSection';
+import PopUpFooter from 'Components/mobile/popUpFooter';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
+import ShareExperience from 'Components/mobile/shareExperience';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+import {
+	CalendarSvgNew,
+	PaxSvgNew,
+	PinIconSvg,
+	RightArrowIconSvg,
+} from 'Assets/svg/product';
+
+import {
+	sendVariableToDataLayer,
+	setBookingFlowVariablesInDataLayer,
+	trackConversion,
+	trackOrderCompletion,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import Conditional from 'Components/common/conditional';
 import {
-	getCancellationPolicyContent,
-	getFormattedValidUntilDate,
-	getTourCityCode,
-} from 'Utils/productUtils';
-import CashbackSection from 'Containers/common/cashbackSection';
+	getTourSelectionState,
+	getUserEmailFromUserFields,
+} from 'Utils/bookingUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import {
 	getCorrectBookingIdForPolicyContent,
 	getEventDetails,
@@ -69,33 +66,43 @@ import {
 	shouldDisableTranslate,
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
-import {
-	sendVariableToDataLayer,
-	setBookingFlowVariablesInDataLayer,
-	trackConversion,
-	trackOrderCompletion,
-	trackPageView,
-} from 'Utils/analytics';
-import { notify } from 'Components/common/notify';
-import DownloadSection from 'Components/mobile/downloadSection';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import { formatTime, getDayName } from 'Utils/dateUtils';
-
-import {
-	CalendarSvgNew,
-	PaxSvgNew,
-	PinIconSvg,
-	RightArrowIconSvg,
-} from 'Assets/svg/product';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import { read, write } from 'Utils/localStorageUtils';
-import { getPrefixedTourName } from 'Utils/tourUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import VoucherConfirmation from 'Components/common/voucherConfirmation';
+import dayjs from 'Utils/dayjsUtil';
+import { formatPrice } from 'Utils/gen';
 import { getImgixImageUrl } from 'Utils/imageUtils';
+import { read, write } from 'Utils/localStorageUtils';
+import {
+	getCancellationPolicyContent,
+	getFormattedValidUntilDate,
+	getTourCityCode,
+} from 'Utils/productUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+import {
+	getApiString,
+	getBaseUrl,
+	getConversionTrackingParameterFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	FIELD_NAME,
+	FLEXIBLE_START_TIME,
+	INSTANT_CHECKOUT_TOUR_IDS,
+	ORDER_STATUS_API_POLLING_INTERVAL,
+	ORDER_STATUS_TYPES,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SORT_TYPE,
+	VALIDITY_TYPES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductConfirmWrapper = styled.div`
 	padding-bottom: 2.4rem;

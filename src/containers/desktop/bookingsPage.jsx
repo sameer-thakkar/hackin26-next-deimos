@@ -1,15 +1,19 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import { getCitiesMap, getOrderList } from 'Utils/stateUtils';
-import { PROFILE_PAGE_TAB, RESERVATION_TYPE } from 'Constants/constants';
-import OrderCard from 'Components/desktop/orderCard';
-import NoBookingsFound from 'Components/common/noBookingsFound';
-import { strings } from 'Constants/strings';
+import PropTypes from 'prop-types';
+
 import Conditional from 'Components/common/conditional';
-import { fetchOrderList } from 'Thunks/order';
+import NoBookingsFound from 'Components/common/noBookingsFound';
+import OrderCard from 'Components/desktop/orderCard';
+
 import { getSortedOrderList } from 'Utils/orderUtils';
+import { getCitiesMap, getOrderList } from 'Utils/stateUtils';
+
+import { fetchOrderList } from 'Thunks/order';
+
+import { PROFILE_PAGE_TAB, RESERVATION_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const BookingsPageElements = ({
 	orderList,

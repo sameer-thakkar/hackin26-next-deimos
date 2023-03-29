@@ -1,6 +1,7 @@
 import React from 'react';
 import Select from 'react-select';
 import PropTypes from 'prop-types';
+
 import { DownArrowSvg } from 'Assets/svg/product';
 
 class DropdownField extends React.Component {

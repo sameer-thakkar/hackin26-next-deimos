@@ -3,51 +3,58 @@ import React from 'react';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import withCookies from 'HOC/withCookies';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
-import BookingSummaryCard from './bookingSummaryCard';
-import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import PageLoader from 'Components/common/pageLoader';
-import { notify } from 'Components/common/notify';
-import ContextualErrorCard from './contextualErrorCard';
+/* Higher Order Components */
+import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
+import withCookies from 'HOC/withCookies';
+
 import BookingUserDetails from 'Containers/mobile/customFields';
-import Button from 'Components/common/button';
-import WhyHeadoutStrip from './whyHeadoutStrip';
-import Conditional from 'Components/common/conditional';
-import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import GooglePayButton from 'Components/common/googlePayButton';
+import GenericDrawer from 'Containers/mobile/genericDrawer';
+
 import ApplePayButton from 'Components/common/applePayButton';
+import Button from 'Components/common/button';
+import Conditional from 'Components/common/conditional';
+import GooglePayButton from 'Components/common/googlePayButton';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import PayPalButton from 'Components/common/payPalButton';
+import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
 
-/* Utils */
-import {
-	getBreakupObject,
-	getHeadoutDiscountPercentage,
-	getPricePayable,
-	getRetailPriceInUSD,
-} from 'Utils/breakupUtils';
-import {
-	getUpdatedUserFieldCount,
-	validateBookingData,
-	validateUserFieldsInBookingData,
-} from 'Utils/bookingValidationUtils';
-import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
-import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
+import {
+	getUpdatedUserFieldCount,
+	validateBookingData,
+	validateUserFieldsInBookingData,
+} from 'Utils/bookingValidationUtils';
+import {
+	getBreakupObject,
+	getHeadoutDiscountPercentage,
+	getPricePayable,
+	getRetailPriceInUSD,
+} from 'Utils/breakupUtils';
+import { getSeatNumbers } from 'Utils/checkoutUtils';
 import { hasComboVariants } from 'Utils/productUtils';
+import {
+	getSelectPageURL,
+	isReservationFlow,
+	isReservedSessionExpired,
+} from 'Utils/reserveUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
@@ -57,20 +64,14 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
 
-/* Higher Order Components */
-import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
-import {
-	getSelectPageURL,
-	isReservationFlow,
-	isReservedSessionExpired,
-} from 'Utils/reserveUtils';
-import GenericDrawer from 'Containers/mobile/genericDrawer';
 import colors from 'Static/typography/colors';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
-import { getSeatNumbers } from 'Utils/checkoutUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import BookingSummaryCard from './bookingSummaryCard';
+import ContextualErrorCard from './contextualErrorCard';
+import WhyHeadoutStrip from './whyHeadoutStrip';
 
 const ButtonContainer = styled.div`
 	display: flex;

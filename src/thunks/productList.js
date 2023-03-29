@@ -1,15 +1,18 @@
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { decrementAPICount } from 'Actions/apiCount';
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
-import { receiveProductList, requestProductList } from 'Actions/product';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount } from 'Actions/apiCount';
+import { receiveProductList, requestProductList } from 'Actions/product';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 export const fetchProductList =

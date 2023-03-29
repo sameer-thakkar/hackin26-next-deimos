@@ -1,3 +1,10 @@
+import { notify } from 'Components/common/notify';
+
+import { getPostRequest } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
+
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	receiveReferralInformation,
@@ -6,11 +13,6 @@ import {
 	requestReferralInformation,
 	requestReferralUsageInformation,
 } from 'Actions/referral';
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
-import { getPostRequest } from 'Utils/fetchUtils';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchReferralInformation = ({ token, req }) => dispatch => {

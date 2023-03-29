@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect,useState } from 'react';
 import { connect } from 'react-redux';
-import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { getUserGeoLocation } from 'Utils/stateUtils';
-import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
+
 import {
-	UrgencyBannerPopup,
-	shouldActivateBiLinkSetup,
 	getUrgencyBannerSettingFromStore,
+	shouldActivateBiLinkSetup,
 	updateUrgencyBannerSetting,
+	UrgencyBannerPopup,
 } from '@headout/aqua';
+
+import { decodeUtf8BiLink, getBannerInfo } from 'Utils/biLinkHelperUtils';
+import { getUserGeoLocation } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
+
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import {
-	setUrgencyBannerCouponApplied,
 	setShouldRemoveUrgencyBanner,
+	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 
 const BiLinkPopup = ({

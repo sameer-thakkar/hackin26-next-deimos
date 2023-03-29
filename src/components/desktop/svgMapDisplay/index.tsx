@@ -1,6 +1,7 @@
 import React from 'react';
-import { SvgMapDisplayWrapper } from 'Components/desktop/svgMapDisplay/style';
+
 import { ISvgMapDisplay } from 'Components/desktop/svgMapDisplay/interface';
+import { SvgMapDisplayWrapper } from 'Components/desktop/svgMapDisplay/style';
 
 export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 	private svgSeatingChartContainer: any;

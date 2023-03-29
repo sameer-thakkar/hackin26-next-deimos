@@ -1,12 +1,18 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
-import dayjs from 'Utils/dayjsUtil';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { setTourDate, setTourTime } from 'Actions/booking';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import dayjs from 'Utils/dayjsUtil';
+
+import { setTourDate, setTourTime } from 'Actions/booking';
+
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

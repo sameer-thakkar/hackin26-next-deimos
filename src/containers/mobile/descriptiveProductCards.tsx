@@ -1,36 +1,32 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import Conditional from 'Components/common/conditional';
+import htmlSection from 'Components/common/htmlSection';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ProductCardComp, {
 	Descriptor,
 } from 'Components/common/productCardComponent';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import htmlSection from 'Components/common/htmlSection';
-import Conditional from 'Components/common/conditional';
+
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
-/* Utilities */
-import { getProductCard } from 'Utils/stateUtils';
 import { trackButtonClick } from 'Utils/analytics';
 import { getHumanReadableDate } from 'Utils/dateUtils';
-import { getApiString } from 'Utils/urlUtils';
 import { getDescriptorByType } from 'Utils/productUtils';
+import { getProductCard } from 'Utils/stateUtils';
+import { getApiString } from 'Utils/urlUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import { EN } from 'Static/labels/english';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { DESCRIPTORS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Styled Components */
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const DescriptiveProductCardWrapper = styled.div`
 	display: flex;
 	flex-direction: column;

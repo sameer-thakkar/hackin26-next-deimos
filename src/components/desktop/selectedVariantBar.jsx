@@ -1,13 +1,18 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { formatPrice } from 'Utils/gen';
-import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { formatPrice } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BarWrapper = styled.div`
 	background-color: ${colors.WHITE};

@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import Conditional from 'Components/common/conditional';
-import { MODAL_CLOSE_REASON } from 'Constants/constants';
+
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
 const CloseButton = styled.div`
 	height: 2.4rem;

@@ -1,10 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SelectScreenTitle = styled.div`
 	margin: 0 0 1em;

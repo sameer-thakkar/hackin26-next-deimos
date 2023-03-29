@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import UniversalSearch from 'Containers/mobile/universalSearch';
 
+import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import { trackEvent } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 
-import { SEARCH_LOCATION } from 'Constants/constants';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { SEARCH_LOCATION } from 'Constants/constants';
 
 function SearchBarPage({ helmetFunctions, lang }) {
 	const handleSearchBarDropdown = ({ initialState }) => {

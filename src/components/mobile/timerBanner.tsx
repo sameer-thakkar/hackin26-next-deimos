@@ -1,9 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import Router from 'next/router';
-import { COLORS } from '@headout/fresh-aer';
-import { getFontDetailsByLabel } from '@headout/aer';
-import styled from 'styled-components';
 import type { Duration } from 'dayjs/plugin/duration';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
+
+import Conditional from 'Components/common/conditional';
+import DangerousHTML from 'Components/common/dangerousHTML';
+
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { isServer } from 'Utils/envUtils';
+import {
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	makeTwoDigit,
+} from 'Utils/gen';
+import { read, write } from 'Utils/localStorageUtils';
+import { log } from 'Utils/logUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import {
 	BANNER_PLATFORM,
@@ -12,21 +28,6 @@ import {
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import DangerousHTML from 'Components/common/dangerousHTML';
-import Conditional from 'Components/common/conditional';
-
-import { read, write } from 'Utils/localStorageUtils';
-import { log } from 'Utils/logUtils';
-import dayjs from 'Utils/dayjsUtil';
-import {
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-	makeTwoDigit,
-} from 'Utils/gen';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { isServer } from 'Utils/envUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 

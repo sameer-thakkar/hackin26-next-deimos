@@ -1,9 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
 
-// Utils
+import Conditional from 'Components/common/conditional';
+import SelectionDropdown from 'Components/common/selectionDropdown';
+
+import {
+	RadioButtonSelected,
+	RadioButtonUnselected,
+} from 'Assets/svg/bookingPage';
+
 import {
 	trackCheckoutDropdownClicked,
 	trackPaymentFieldAdded,
@@ -14,20 +22,12 @@ import {
 	getPaymentOptions,
 } from 'Utils/paymentUtils';
 
-// Constants
-import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { DROPDOWN_TYPES, PAYMENT_METHOD } from 'Constants/constants';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	RadioButtonSelected,
-	RadioButtonUnselected,
-} from 'Assets/svg/bookingPage';
+import { DROPDOWN_TYPES, PAYMENT_METHOD } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-// Components
-import SelectionDropdown from 'Components/common/selectionDropdown';
-import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledPaymentMethodCard = styled.div`
 	cursor: pointer;

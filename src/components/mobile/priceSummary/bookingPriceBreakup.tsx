@@ -1,7 +1,12 @@
 import React, { Fragment } from 'react';
+
+import BookingFeeSection from 'Containers/common/bookingFeeSection';
+
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { SavedMoneySvg } from 'Assets/svg/checkout';
-import { strings } from 'Constants/strings';
+
 import {
 	getBillableCurrency,
 	getCouponCashbackAmount,
@@ -14,7 +19,11 @@ import {
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import BookingFeeSection from 'Containers/common/bookingFeeSection';
+import { isCouponTypeBOGO } from 'Utils/promoUtils';
+
+import { strings } from 'Constants/strings';
+
+import ExtraChargesList from './extraChargesList';
 import {
 	BreakupLabel,
 	BreakupRow,
@@ -23,9 +32,6 @@ import {
 	Separator,
 	TotalPayableWrapper,
 } from './styles';
-import ExtraChargesList from './extraChargesList';
-import { isCouponTypeBOGO } from 'Utils/promoUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const BookingPriceBreakup = props => {
 	const { breakup, isStickyVariant, host, isCombo, booking } = props;

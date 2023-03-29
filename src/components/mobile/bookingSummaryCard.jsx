@@ -1,25 +1,43 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
-import Router, { withRouter } from 'next/router';
 import Link from 'next/link';
-import dayjs from 'Utils/dayjsUtil';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import 'Utils/envUtils';
+
+import { getFontDetailsByLabel, Image } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
+import Conditional from 'Components/common/conditional';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LoginWrapper from 'Components/common/loginWrapper';
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import PromoCode from 'Components/common/promoCode';
+
+import { CashWings } from 'Assets/commonSvgs';
+import { TimerSvg } from 'Assets/svg/boosters';
 import {
-	getBooking,
-	getBreakup,
-	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
-	getDomainConfig,
-	getHost,
-	getPricing,
-	getProduct,
-	getProductTags,
-	getUser,
-} from 'Utils/stateUtils';
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+	CalendarIconMin,
+	GreenCheck,
+	RatingStarMin,
+	SavedMoneySvg,
+} from 'Assets/svg/checkout';
+import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
+import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	checkIfArabianGrandPrixProduct,
+	getBookingFlowRoute,
+	getBookingFlowRoutes,
+	getBookingFlowUrl,
+	getFlowType,
+	isSeatmap,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import {
 	getConstructedDateTimeData,
 	getPeopleDescription,
@@ -30,20 +48,6 @@ import {
 	isBroadwayShow,
 	shouldShowValidity,
 } from 'Utils/bookingUtils';
-import {
-	getPricesWithSelections,
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
-} from 'Utils/seatmapUtils';
-import {
-	checkIfArabianGrandPrixProduct,
-	getBookingFlowRoute,
-	getBookingFlowRoutes,
-	getBookingFlowUrl,
-	getFlowType,
-	isSeatmap,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
-import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -62,9 +66,55 @@ import {
 	getProductCashbackAmount,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
+import {
+	getCancellationPolicyByTourId,
+	getTicketValidityByTourId,
+} from 'Utils/checkoutMetadata';
+import {
+	formatTime,
+	getCurrentDateInTimezone,
+	getDayName,
+	getLocalTimezoneSuffix,
+} from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { getImgixUrl } from 'Utils/imageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
+import {
+	getCancellationPolicyString,
+	getFormattedValidUntilDate,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+} from 'Utils/productUtils';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
+import {
+	getPricesWithSelections,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
+} from 'Utils/seatmapUtils';
+import {
+	getBooking,
+	getBreakup,
+	getCheckoutMetadataById,
+	getCurrentCityTimeZone,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+	getProductTags,
+	getUser,
+} from 'Utils/stateUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
+import { isNormalUser } from 'Utils/userUtils';
+
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import PromoCode from 'Components/common/promoCode';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import {
+	setBookingTourId,
+	setBookingVariantId,
+	setPromoCode,
+} from 'Actions/booking';
+
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -73,53 +123,14 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import AvailabilityText from './availabilityText';
-import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/common/conditional';
-import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import { strings } from 'Constants/strings';
-import {
-	setBookingTourId,
-	setBookingVariantId,
-	setPromoCode,
-} from 'Actions/booking';
-import {
-	getCancellationPolicyString,
-	getFormattedValidUntilDate,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-} from 'Utils/productUtils';
-import { isNormalUser } from 'Utils/userUtils';
-import {
-	formatTime,
-	getCurrentDateInTimezone,
-	getDayName,
-	getLocalTimezoneSuffix,
-} from 'Utils/dateUtils';
-import {
-	CalendarIconMin,
-	GreenCheck,
-	RatingStarMin,
-	SavedMoneySvg,
-} from 'Assets/svg/checkout';
-import { TimerSvg } from 'Assets/svg/boosters';
-import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
+
 import colors from 'Static/typography/colors';
-import { getQueryObjectFromUrl } from 'Utils/urlUtils';
-import { getFontDetailsByLabel, Image } from '@headout/aer';
-import PlatformUtils from 'Utils/platformUtils';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getPrefixedTourName } from 'Utils/tourUtils';
-import { getImgixUrl } from 'Utils/imageUtils';
-import { CashWings } from 'Assets/commonSvgs';
-import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
-import { trackEvent } from 'Utils/analytics';
-import { isReservationFlow } from 'Utils/reserveUtils';
-import {
-	getCancellationPolicyByTourId,
-	getTicketValidityByTourId,
-} from 'Utils/checkoutMetadata';
+
+import 'Utils/envUtils';
+
+import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
 import {
 	BreakupLabel,
 	BreakupRow,
@@ -127,8 +138,7 @@ import {
 	SavedBooster,
 	Separator,
 } from './priceSummary/styles';
-import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
-import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
+import AvailabilityText from './availabilityText';
 
 const TourBreakupSection = styled.div`
 	display: flex;

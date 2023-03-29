@@ -1,9 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+
 import ReviewCard from 'Components/common/reviewCard';
 
 import { fetchReviewsByCategoryId } from 'Thunks/review';
+
 import { strings } from 'Constants/strings';
 
 class CategoryReviewSectionElems extends React.PureComponent {

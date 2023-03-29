@@ -1,18 +1,17 @@
-/* Node Dependencies */
 import React, { useEffect, useState } from 'react';
-import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
-/* Utilities */
+import { withRouter } from 'next/router';
+
+import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+
 import { PAGE_TYPE } from 'Constants/constants';
 
-/* Components/Containers */
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(() =>
 	import('Containers/mobile/stickyHeaderFooter'),

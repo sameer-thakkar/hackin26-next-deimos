@@ -1,6 +1,7 @@
-import { error, log } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
+
 import { getPostRequest } from 'Utils/fetchUtils';
+import { error, log } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 /**

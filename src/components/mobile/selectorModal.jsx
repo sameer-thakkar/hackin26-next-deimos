@@ -1,16 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
-import Conditional from '../common/conditional';
-import LP from '../common/localizedTags/localizedParagraph';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
 import { ClearSvg } from 'Assets/svg/profilePage';
+
 import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from '../common/conditional';
+import LP from '../common/localizedTags/localizedParagraph';
 
 const Separator = styled.div`
 	border-top: 1px solid ${colors.GREY_DS.G6};

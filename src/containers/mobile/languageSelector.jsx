@@ -1,36 +1,34 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
 
-/* Components */
-import SelectorModal from 'Components/mobile/selectorModal';
-import { notify } from 'Components/common/notify';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
+import SelectorModal from 'Components/mobile/selectorModal';
 
-/* Utilities */
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
+
+import { getPageDataFromLocation } from 'Utils/appUtils';
+import { filterPredicateFactory } from 'Utils/gen';
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 import {
 	getApiString,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import { filterPredicateFactory } from 'Utils/gen';
-import { getLocalizationLabels } from 'Utils/localizationUtils';
-import { changeLanguage } from 'Actions/language';
-import { getPageDataFromLocation } from 'Utils/appUtils';
 
-/* Constants */
+import { changeLanguage } from 'Actions/language';
+
 import { strings } from 'Constants/strings';
 
-/* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
-import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
 
 const LanguageSelectorStyled = styled.div`
 	height: 100%;

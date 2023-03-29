@@ -1,7 +1,8 @@
 import React from 'react';
-import LSpan from '../common/localizedTags/localizedSpan';
-/* Constant */
+
 import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const Press = () => (
 	<div className='press-wrapper'>

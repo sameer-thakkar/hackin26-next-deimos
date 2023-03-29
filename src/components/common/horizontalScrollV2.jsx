@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import NoTailArrow from './noTailArrow';
+
 import { smoothScroll } from 'Utils/scrollUtils';
+
+import NoTailArrow from './noTailArrow';
 
 class HorizontalScroll extends React.Component {
 	static propTypes = {

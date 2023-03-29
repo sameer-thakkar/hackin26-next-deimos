@@ -1,11 +1,7 @@
-import { strings } from 'Constants/strings';
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
-import {
-	FIELD_NAME,
-	MAX_LENGTH_FOR_PHONE_NUMBER,
-	PAYMENT_METHOD,
-} from 'Constants/constants';
+
 import { getCommonTourUserFields } from 'Utils/bookingUtils';
+import { flatten, isEmptyString } from 'Utils/gen';
 import {
 	checkEmail,
 	checkFullName,
@@ -18,7 +14,14 @@ import {
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
 } from 'Utils/validationUtils';
-import { flatten, isEmptyString } from 'Utils/gen';
+
+import {
+	FIELD_NAME,
+	MAX_LENGTH_FOR_PHONE_NUMBER,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import { validatePaxSelections } from './pricingUtils';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {

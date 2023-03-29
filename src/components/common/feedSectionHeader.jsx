@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+
 import SectionHeader from './sectionHeader';
 import { TrackScrollIntoView } from './trackInViewWrapper';
 

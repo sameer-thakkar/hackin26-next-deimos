@@ -1,14 +1,27 @@
 /* eslint-disable react/display-name */
-/* Node Dependencies */
+
 import React from 'react';
-import { strings } from 'Constants/strings';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
+import Error from 'pages/_error';
+
+import { renderError } from 'Server/errors';
+
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
 
-/* Utilities */
+import embedStructuredData from 'Components/common/embedStructuredData';
+import PageLoader from 'Components/common/pageLoader';
+
+import {
+	getExperiencePageEventCommonProperties,
+	sendVariableToDataLayer,
+	trackPageView,
+} from 'Utils/analytics';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import fetch from 'Utils/fetchWrapper';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getProductMetaDescription,
@@ -19,6 +32,12 @@ import {
 	isMultiVariantProduct,
 	isNoIndex as isNoIndexfromProductUtils,
 } from 'Utils/productUtils';
+import { redirectTo } from 'Utils/redirectUtils';
+import {
+	getDiscoverableCityCodes,
+	getProduct,
+	getSlots,
+} from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrl,
 	getApiString,
@@ -27,47 +46,26 @@ import {
 	getLocationObjectFromRouter,
 	isNumericProductId,
 } from 'Utils/urlUtils';
-import {
-	getDiscoverableCityCodes,
-	getProduct,
-	getSlots,
-} from 'Utils/stateUtils';
-import fetch from 'Utils/fetchWrapper';
-import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import {
-	getExperiencePageEventCommonProperties,
-	sendVariableToDataLayer,
-	trackPageView,
-} from 'Utils/analytics';
 
-/* Redux Store/Thunks */
-import { changePage } from 'Actions/page';
-import { resetBookingStore } from 'Actions/booking';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCities, fetchNearByCities } from 'Thunks/city';
+import { fetchCollections } from 'Thunks/collections';
 import { fetchProduct } from 'Thunks/product';
+import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchSlots } from 'Thunks/slots';
-import { fetchReviewsByTgid } from 'Thunks/review';
-import { fetchCities, fetchNearByCities } from 'Thunks/city';
+import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
-import { fetchCollections } from 'Thunks/collections';
-import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { changePage } from 'Actions/page';
 
-/* Constants */
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	TOUR_TYPE,
 } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
-/* Components/Containers */
-import embedStructuredData from 'Components/common/embedStructuredData';
-import PageLoader from 'Components/common/pageLoader';
-import Error from 'pages/_error';
-import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { strings } from 'Constants/strings';
 
 const ProductPageDesktop = dynamic(
 	() => import('Containers/desktop/productPage'),

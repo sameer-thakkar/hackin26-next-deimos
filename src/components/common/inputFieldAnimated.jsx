@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Conditional from './conditional';
+
 import { PREFIX_TOGGLE_CLASS } from 'Constants/constants';
+
+import Conditional from './conditional';
 
 class InputFieldAnimated extends React.Component {
 	static propTypes = {

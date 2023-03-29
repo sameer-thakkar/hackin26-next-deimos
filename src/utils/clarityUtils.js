@@ -1,5 +1,5 @@
-import { isServer } from './envUtils';
-import { getCookie } from './cookieUtils';
+import { setCookie } from 'nookies';
+
 import {
 	CLARITY_PLAYER_URL,
 	CLARITY_PROJECT_ID_1,
@@ -7,7 +7,9 @@ import {
 	CLARITY_PROJECT_ID_SESSION_STORAGE_KEY,
 	COOKIE,
 } from 'Constants/constants';
-import { setCookie } from 'nookies';
+
+import { getCookie } from './cookieUtils';
+import { isServer } from './envUtils';
 
 export const getClarityUrl = () => {
 	if (isServer()) {

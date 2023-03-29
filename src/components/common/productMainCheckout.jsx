@@ -1,14 +1,27 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Router from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { debounce, formatPrice } from 'Utils/gen';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import CheckoutFootnote from 'Containers/common/checkoutFootnote';
+
+import Conditional from 'Components/common/conditional';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
+import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
+
 import {
-	getAddressAsString,
-	getTourCityCode,
-	getTourCountryCode,
-} from 'Utils/productUtils';
-import { getSeatDetails } from 'Utils/seatmapUtils';
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookButtonText,
+	isComboVariant,
+} from 'Utils/bookingFlowUtils';
 import {
 	getCustomerEmail,
 	getPeopleSelections,
@@ -34,18 +47,37 @@ import {
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import {
-	sendVariableToDataLayer,
-	trackEvent,
-	trackPageView,
-} from 'Utils/analytics';
-import { getCustomFieldEmail } from 'Utils/userFieldUtils';
-import { checkEmail } from 'Utils/validationUtils';
+	computeDaysTillExperience,
+	experienceDateTimeToUTC,
+} from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { debounce, formatPrice } from 'Utils/gen';
+import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
+import { error } from 'Utils/logUtils';
+import {
+	confirmPayment,
+	getGooglePayClient,
+	getGooglePayTokenizationSpecifications,
+	identifyCardProvider,
+	validateApplePayMerchant,
+} from 'Utils/paymentUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getTour } from 'Utils/pricingUtils';
+import {
+	getAddressAsString,
+	getTourCityCode,
+	getTourCountryCode,
+} from 'Utils/productUtils';
+import { getSeatDetails } from 'Utils/seatmapUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import {
-	getAnalyticsFlowType,
-	getBookButtonText,
-	isComboVariant,
-} from 'Utils/bookingFlowUtils';
+	getQueryFromURLByName,
+	removeMultiplePageQueries,
+} from 'Utils/urlUtils';
+import { getCustomFieldEmail } from 'Utils/userFieldUtils';
+import { checkEmail } from 'Utils/validationUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
@@ -60,38 +92,13 @@ import {
 	SURVEY,
 	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
-import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
-import CheckoutFootnote from 'Containers/common/checkoutFootnote';
-import {
-	computeDaysTillExperience,
-	experienceDateTimeToUTC,
-} from 'Utils/dateUtils';
-import { getFontDetailsByLabel } from '@headout/aer';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
 import BreakupItemTooltip from './priceBreakupItemWithTooltip';
-import PlatformUtils from 'Utils/platformUtils';
-import { error } from 'Utils/logUtils';
-import {
-	confirmPayment,
-	getGooglePayClient,
-	getGooglePayTokenizationSpecifications,
-	identifyCardProvider,
-	validateApplePayMerchant,
-} from 'Utils/paymentUtils';
-import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
-import {
-	getQueryFromURLByName,
-	removeMultiplePageQueries,
-} from 'Utils/urlUtils';
-import { getTour } from 'Utils/pricingUtils';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const TotalPayableBlock = styled.div`
 	display: grid;

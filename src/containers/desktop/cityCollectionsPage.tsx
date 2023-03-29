@@ -1,35 +1,31 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { mapStateToProps } from 'Containers/common/cityCollectionsPage';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import CollectionCard from 'Components/desktop/collectionCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import BreadCrumb from 'Components/common/breadCrumb';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-
-/* Utilities */
-import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCityUrlAsPath,
 	getCityUrlHref,
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Redux Store/Thunks */
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const CityCollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

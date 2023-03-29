@@ -1,11 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
 import classNames from 'classnames';
-import ProductCardComp from 'Components/common/productCardComponent';
+import PropTypes from 'prop-types';
+
 import DummyProductCard from 'Components/common/dummyProductCard';
-import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ProductCardComp from 'Components/common/productCardComponent';
+import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
+
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 class RevampedProductCardGrid extends React.PureComponent {

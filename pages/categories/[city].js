@@ -1,23 +1,19 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-/* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-/* Constants */
-import { strings } from 'Constants/strings';
-import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
-/* Utilities */
+import { getSanitizedCityName } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
-import { getSanitizedCityName } from 'Utils/gen';
 
-/* Redux Store/Thunks */
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollections } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { fetchCollections } from 'Thunks/collections';
-import { fetchCategoriesByCityCode } from 'Thunks/categories';
+
+import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const CategoriesPageMobile = dynamic(
 	() => import('Containers/mobile/categoriesPage'),

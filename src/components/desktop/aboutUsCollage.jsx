@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
 import { showModal } from 'Utils/modalUtils';
 

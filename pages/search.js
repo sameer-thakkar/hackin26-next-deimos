@@ -1,20 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-/* Constants */
-import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
-/* Utilities */
+import SearchBarPage from 'Containers/mobile/searchBarPage';
+
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getCurrentCity } from 'Utils/stateUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
 import { fetchCollections } from 'Thunks/collections';
 import { changePage } from 'Actions/page';
 
-/* Components/Containers */
-import SearchBarPage from 'Containers/mobile/searchBarPage';
+import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
 const SearchListPageDesktop = dynamic(() =>
 	import('Containers/desktop/searchListPage'),

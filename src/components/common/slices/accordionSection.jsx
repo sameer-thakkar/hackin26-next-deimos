@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
-import RichContent from './richContent';
-import Accordion from './accordion';
 import styled from 'styled-components';
+
+import Accordion from './accordion';
+import RichContent from './richContent';
 import RichTextBox from './richTextBox';
 
 const Wrapper = styled.div`

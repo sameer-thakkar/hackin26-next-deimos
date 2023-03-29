@@ -1,4 +1,12 @@
+import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getUser } from 'Utils/stateUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	receiveAddProductsToWishlist,
 	receiveCreateWishlist,
@@ -11,14 +19,10 @@ import {
 	requestUserWishlists,
 	showWishlistModal,
 } from 'Actions/wishlist';
-import { fetchProductCards } from './product';
-import { error } from 'Utils/logUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
-import { getUser } from 'Utils/stateUtils';
-import { notify } from 'Components/common/notify';
-import fetch from 'Utils/fetchWrapper';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
 import { strings } from 'Constants/strings';
+
+import { fetchProductCards } from './product';
 
 export const createWishlist = (userId, title) => dispatch => {
 	dispatch(incrementAPICount());

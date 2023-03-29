@@ -1,8 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

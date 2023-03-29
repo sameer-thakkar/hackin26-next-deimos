@@ -1,9 +1,12 @@
-import { changePage } from 'Actions/page';
-import { PAGE_TYPE } from 'Constants/constants';
-import { useRouter } from 'next/router';
-import fonts from 'Static/typography/fonts';
-import styled from 'styled-components';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
+
+import fonts from 'Static/typography/fonts';
 
 const ManageBookingScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.ManageBookingScreen),

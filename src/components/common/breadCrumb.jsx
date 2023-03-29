@@ -1,19 +1,17 @@
-/* Node Dependencies */
 import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import Conditional from 'Components/common/conditional';
 
-/* Utilities */
-import { clone } from 'Utils/gen';
 import { ChevronRight } from 'Assets/svg/productCard';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { clone } from 'Utils/gen';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BreadCrumbWrapper = styled.div`
 	&.bread-crumb-wrapper {

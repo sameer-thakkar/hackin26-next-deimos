@@ -1,9 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPE } from 'Constants/constants';
+import PropTypes from 'prop-types';
+
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
 
 class PrivacyPolicyElements extends React.Component {
 	componentDidMount() {

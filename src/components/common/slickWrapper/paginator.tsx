@@ -1,6 +1,7 @@
 import React, { ComponentPropsWithoutRef } from 'react';
-import colors from 'Static/typography/colors';
 import styled from 'styled-components';
+
+import colors from 'Static/typography/colors';
 
 interface Props {
 	tabSize?: number;

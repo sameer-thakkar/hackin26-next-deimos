@@ -1,39 +1,34 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
-
-/* Utilities */
+import { getCityDisplayName } from 'Utils/cityUtils';
+import {
+	getCollectionUrlAsPath,
+	getCollectionUrlHref,
+} from 'Utils/collectionsUtils';
+import { formatPrice } from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCollectionCardById,
 	getCurrenciesMap,
 	getCurrentCityCode,
 } from 'Utils/stateUtils';
-import {
-	getCollectionUrlAsPath,
-	getCollectionUrlHref,
-} from 'Utils/collectionsUtils';
-import { getCityDisplayName } from 'Utils/cityUtils';
-import { formatPrice } from 'Utils/gen';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const CollectionContainerWrapper = styled.div`
 	display: flex;
 	margin: 1.2em 0.8em;

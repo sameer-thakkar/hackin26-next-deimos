@@ -1,10 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LH2 from './localizedTags/localizedHeading2';
-import LP from './localizedTags/localizedParagraph';
-import { strings } from 'Constants/strings';
 
 import { EmailSentSvg } from 'Assets/svg/alert/EmailSentSvg';
+
+import { strings } from 'Constants/strings';
+
+import LH2 from './localizedTags/localizedHeading2';
+import LP from './localizedTags/localizedParagraph';
 
 const LoginEmailSent = ({ email }) => (
 	<div className='email-sent-wrapper'>

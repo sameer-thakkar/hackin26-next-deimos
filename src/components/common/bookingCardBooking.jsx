@@ -1,11 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Rating from './rating';
-import { format, localDateToJsDate } from 'Utils/dateUtils';
-import BestPriceGuaranteed from './bestPriceGuaranteed';
-import LSpan from './localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { LocationSvg } from 'Assets/svg/product';
+
+import { format, localDateToJsDate } from 'Utils/dateUtils';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from './localizedTags/localizedSpan';
+import BestPriceGuaranteed from './bestPriceGuaranteed';
+import Rating from './rating';
 
 const BookingCardBooking = ({
 	name,

@@ -1,35 +1,32 @@
-/* Node Dependencies */
 import React from 'react';
+import { connect } from 'react-redux';
 import Cookies from 'nookies';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
-/* Components */
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import SelectorModal from 'Components/mobile/selectorModal';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Utilities */
-import { changeCurrency } from 'Actions/currency';
+import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { filterPredicateFactory } from 'Utils/gen';
 import {
 	getCurrenciesMap,
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
-import { filterPredicateFactory } from 'Utils/gen';
 
-/* Constants */
-import { strings } from 'Constants/strings';
+import { changeCurrency } from 'Actions/currency';
+
 import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 const CurrencySelectorStyled = styled.div`
 	height: 100%;

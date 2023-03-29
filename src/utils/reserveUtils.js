@@ -2,6 +2,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
 } from 'Constants/constants';
+
 import { read } from './sessionStoreUtil';
 
 export const isReservedSessionExpired = ({ product, booking }) => {

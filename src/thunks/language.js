@@ -1,8 +1,10 @@
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
 import { shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import { receiveLanguages, requestLanguages } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 

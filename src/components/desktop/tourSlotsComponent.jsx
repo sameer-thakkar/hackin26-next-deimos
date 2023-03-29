@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { INVENTORY_TYPE } from 'Constants/constants';
+
 import { formatTime } from 'Utils/dateUtils';
-import DangerousHTML from '../common/dangerousHTML';
 import {
 	formatOriginalPrice,
 	formatTimeSlotPrice,
@@ -11,7 +10,11 @@ import {
 	hasDiscount,
 	isSoldOut as isSoldOutfromTimeSlotUtils,
 } from 'Utils/timeSlotUtils';
+
+import { INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import DangerousHTML from '../common/dangerousHTML';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 export default class TourSlotsComponent extends React.Component {

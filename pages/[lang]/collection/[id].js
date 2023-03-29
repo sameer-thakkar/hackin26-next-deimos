@@ -1,25 +1,14 @@
-/* Node Dependencies */
 import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import Error from 'pages/_error';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCollectionCardById,
-	getDiscoverableCityCodes,
-	getProductCard,
-} from 'Utils/stateUtils';
-import {
-	getApiString,
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-	getLowerCaseLangCodes,
-	getStringifiedQueryFromObject,
-	addQueryParamsToUrl,
-} from 'Utils/urlUtils';
-import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
-import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import { renderError } from 'Server/errors';
+
+import PageLoader from 'Components/common/pageLoader';
+
+import useCSRLongform from 'Hooks/useCSRLongform';
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import {
 	getCollectionCanonicalUrl,
 	getLangAlternateTags,
@@ -32,29 +21,41 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getBannerImage,
 	getCollectionRatingsScriptMeta,
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
+import { redirectTo } from 'Utils/redirectUtils';
+import {
+	getCollectionCardById,
+	getDiscoverableCityCodes,
+	getProductCard,
+} from 'Utils/stateUtils';
+import {
+	addQueryParamsToUrl,
+	getApiString,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+	getLowerCaseLangCodes,
+	getStringifiedQueryFromObject,
+} from 'Utils/urlUtils';
 
-/* Redux Store */
-import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
+import { fetchBlogPosts } from 'Thunks/blogs';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchNearByCities } from 'Thunks/city';
 import {
 	fetchCollectionBasicsByIds,
 	fetchCollections,
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
-import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchBlogPosts } from 'Thunks/blogs';
-import { fetchNearByCities } from 'Thunks/city';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
 
-/* Constants */
-import { strings } from 'Constants/strings';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
@@ -65,12 +66,7 @@ import {
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import Error from 'pages/_error';
-import useCSRLongform from 'Hooks/useCSRLongform';
+import { strings } from 'Constants/strings';
 
 const getCollectionImageData = ({ state, id }) => {
 	const collectionData = state.collectionsStore?.byCardIds?.[id];

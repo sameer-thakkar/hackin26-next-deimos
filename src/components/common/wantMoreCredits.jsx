@@ -1,14 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { isServer } from 'Utils/envUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
+
 import {
 	CopyIconSvg,
 	EmailIconSvg,
 	FbIconSvg,
 	TwitterIconSvg,
 } from 'Assets/svg/shareItems';
+
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { isServer } from 'Utils/envUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 if (!isServer()) {
 	require('Less/common/want-more-credits.less');

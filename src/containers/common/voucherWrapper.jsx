@@ -1,14 +1,17 @@
 import React from 'react';
-import { getVoucherData } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+
 import { BOOKING_STATUS } from '@headout/aqua';
+
+import Conditional from 'Components/common/conditional';
 import CancelledVoucher from 'Components/common/vouchers/cancelledVoucher/cancelledVoucher';
 import PendingVoucher from 'Components/common/vouchers/pendingVoucher/pendingVoucher';
-import { getVoucherBookingList } from 'Utils/voucherUtils';
-import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
-import Conditional from 'Components/common/conditional';
+import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
+
+import { getVoucherData } from 'Utils/stateUtils';
+import { getVoucherBookingList } from 'Utils/voucherUtils';
 
 function VoucherWrapper({ voucherData, isDummy = false }) {
 	const isMultiPage = voucherData.multiplePage;

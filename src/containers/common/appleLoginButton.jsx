@@ -1,27 +1,35 @@
 import React from 'react';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
-import withCookies from 'HOC/withCookies';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import Conditional from 'Components/common/conditional';
+import embedScript from 'Components/common/embedScript';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
+
+import { trackEvent } from 'Utils/analytics';
+import { getPostRequest } from 'Utils/fetchUtils';
+import { error } from 'Utils/logUtils';
+import { getUser, showAppleLoginButton } from 'Utils/stateUtils';
+
 import { signInUser } from 'Thunks/user';
+
 import {
 	APPLE_SIGN_IN,
 	LOCALE_MAP,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 } from 'Constants/constants';
-import { getUser, showAppleLoginButton } from 'Utils/stateUtils';
-import embedScript from 'Components/common/embedScript';
-import colors from 'Static/typography/colors';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { error } from 'Utils/logUtils';
-import { getPostRequest } from 'Utils/fetchUtils';
-import Conditional from 'Components/common/conditional';
-import { trackEvent } from 'Utils/analytics';
-import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
 const AppleButton = styled.div`
 	display: flex;

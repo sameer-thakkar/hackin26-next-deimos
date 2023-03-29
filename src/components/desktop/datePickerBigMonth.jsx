@@ -1,6 +1,8 @@
 import React from 'react';
+
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const DatePickerBigMonth = ({ month, ranking, id, flowType, mbName }) => {

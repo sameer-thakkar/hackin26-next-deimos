@@ -1,25 +1,33 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import withCookies from 'HOC/withCookies';
-import { fetchUserDetails, signInUser } from 'Thunks/user';
+
+import Conditional from 'Components/common/conditional';
+import embedScript from 'Components/common/embedScript';
+import GoogleAuth from 'Components/common/googleAuth';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
-import { strings } from 'Constants/strings';
-import { trackEvent } from 'Utils/analytics';
-import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
-import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
-import Conditional from 'Components/common/conditional';
-import GoogleAuth from 'Components/common/googleAuth';
-import embedScript from 'Components/common/embedScript';
-import { getGoogleAppClientId } from 'Utils/keyUtils';
+
 import { GoogleIconSvg } from 'Assets/svg/signIn';
-import { error as logError } from 'Utils/logUtils';
-import colors from 'Static/typography/colors';
-import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import styled from 'styled-components';
+
+import { trackEvent } from 'Utils/analytics';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { getGoogleAppClientId } from 'Utils/keyUtils';
+import { error as logError } from 'Utils/logUtils';
+import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
+
+import { fetchUserDetails, signInUser } from 'Thunks/user';
+
+import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const GoogleButton = styled.div`
 	&.google-login-button {

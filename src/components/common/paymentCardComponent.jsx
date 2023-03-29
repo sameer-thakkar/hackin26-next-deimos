@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { checkCardDetail } from 'Utils/validationUtils';
+
 import {
 	formatCardNumber,
 	formatExpiryText,
@@ -9,11 +9,13 @@ import {
 	normalizeCardNumber,
 	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
-import { getTourCountryCode } from 'Utils/productUtils';
 import {
 	isCardNumberPotentiallyValid,
 	isValidCardNo,
 } from 'Utils/paymentUtils';
+import { getTourCountryCode } from 'Utils/productUtils';
+import { checkCardDetail } from 'Utils/validationUtils';
+
 import { strings } from 'Constants/strings';
 
 export default class PaymentCardComponent extends React.Component {

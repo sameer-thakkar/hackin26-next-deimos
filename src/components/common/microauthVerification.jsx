@@ -1,13 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { strings } from 'Constants/strings';
+
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { isValidAmount } from 'Utils/validationUtils';
-import LSpan from './localizedTags/localizedSpan';
+
+import { strings } from 'Constants/strings';
+
 import LH3 from './localizedTags/localizedHeading3';
 import LP from './localizedTags/localizedParagraph';
-import InputFieldValidated from './inputFieldValidated';
+import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import InputFieldValidated from './inputFieldValidated';
 
 const MicroauthVerification = props => {
 	const {

@@ -1,22 +1,24 @@
 import React, { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Labels, Constants */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
-import Video from './video';
 import {
 	HOME_PAGE_FALLBACK_BANNER,
 	HOME_PAGE_VIDEO_BANNER_DWEB,
 	HOME_PAGE_VIDEO_BANNER_MWEB,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+/* Labels, Constants */
+import TYPE_LABELS from 'Static/typography/labels';
+
+import Video from './video';
 
 const DummySearchBox = dynamic(
 	() => import('Components/mobile/dummySearchBox'),

@@ -1,6 +1,7 @@
 import React from 'react';
-import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import {
 	Button,
 	Dropdown,
@@ -11,13 +12,14 @@ import {
 import { COLORS } from '@headout/fresh-aer';
 
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import { notify } from 'Components/common/notify';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 
 import { CURRENCY_CODES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const MarkupWrapper = styled.div`
 	display: grid;

@@ -1,4 +1,5 @@
 import { SALES_TRACKER_ID } from 'Constants/constants';
+
 import { getLiveChatLicenceKey } from './keyUtils';
 
 const openChatPopUp = () => {

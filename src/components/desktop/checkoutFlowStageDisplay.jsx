@@ -1,30 +1,34 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import {
-	ANALYTICS_FLOW_TYPE,
-	BOOKING_FLOW_STAGE,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import PropTypes from 'prop-types';
+
 import {
 	Container,
 	ContainerItem,
 	Icon,
 	TextBlock as Text,
 } from '@headout/aer';
-import chevron from 'Static/svg/desktop/chevron.svg';
-import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
-import { truncateToWord } from 'Utils/stringUtils';
-import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
-import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowUrl,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import { trackEvent } from 'Utils/analytics';
+import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
+import { truncateToWord } from 'Utils/stringUtils';
+import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_STAGE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import chevron from 'Static/svg/desktop/chevron.svg';
+import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

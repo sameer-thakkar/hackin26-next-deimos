@@ -1,14 +1,17 @@
 import React from 'react';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { withRouter } from 'next/router';
-import { connect } from 'react-redux';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 import { formatTime } from 'Utils/dateUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTimeButton = styled.div`
 	padding: 0.8rem;

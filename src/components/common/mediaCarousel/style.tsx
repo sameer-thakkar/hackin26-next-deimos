@@ -1,4 +1,5 @@
 import styled, { keyframes } from 'styled-components';
+
 import colors from 'Static/typography/colors';
 
 export const StyledArrowButton = styled.button`

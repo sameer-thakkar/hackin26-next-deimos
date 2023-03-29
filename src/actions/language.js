@@ -1,7 +1,10 @@
 import cookie from 'nookies';
-import { ActionTypes } from 'Actions/actions';
-import { ACTIVE_LANGUAGE_CODES, COOKIE } from 'Constants/constants';
+
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import { ActionTypes } from 'Actions/actions';
+
+import { ACTIVE_LANGUAGE_CODES, COOKIE } from 'Constants/constants';
 
 export const requestLanguages = () => ({
 	type: ActionTypes.REQUEST_LANGUAGES,

@@ -1,13 +1,18 @@
 import React from 'react';
-import PersonNumberPicker from './personNumberPicker';
-import { formatPrice, getProfileText } from 'Utils/gen';
-import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
-import PersonSelectionBase from '../common/personSelection';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import Conditional from '../common/conditional';
+
 import { Container, TextBlock as Text } from '@headout/aer';
+
+import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
+import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
+
+import { strings } from 'Constants/strings';
+
+import Conditional from '../common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
+import PersonSelectionBase from '../common/personSelection';
+
+import PersonNumberPicker from './personNumberPicker';
 
 export default class PersonSelection extends PersonSelectionBase {
 	showErrorFlag = false;

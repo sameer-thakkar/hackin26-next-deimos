@@ -1,9 +1,15 @@
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-import { fetchProduct } from './product';
-import { fetchPricingForRange } from './pricing';
-import { fetchCities } from './city';
+import { notify } from 'Components/common/notify';
+
+import { getPatchRequest, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { write } from 'Utils/localStorageUtils';
+import { error } from 'Utils/logUtils';
+import { getDateWeekRange } from 'Utils/pricingUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { fetchCalendarInventories } from 'Thunks/calendar';
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	resetBookingStore,
 	setBookingDate,
@@ -23,17 +29,15 @@ import {
 	setTourUserFieldValues,
 	setUserFieldValues,
 } from 'Actions/booking';
-import { error } from 'Utils/logUtils';
-import { notify } from 'Components/common/notify';
-import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
-import { changePage } from 'Actions/page';
-import { getPricing, getProduct } from 'Utils/stateUtils';
-import { setMicroauthDetails } from 'Actions/microauth';
-import { write } from 'Utils/localStorageUtils';
 import { changeCity } from 'Actions/city';
-import { getPatchRequest, getPostRequest } from 'Utils/fetchUtils';
-import { getDateWeekRange } from 'Utils/pricingUtils';
-import { fetchCalendarInventories } from 'Thunks/calendar';
+import { setMicroauthDetails } from 'Actions/microauth';
+import { changePage } from 'Actions/page';
+
+import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
+
+import { fetchCities } from './city';
+import { fetchPricingForRange } from './pricing';
+import { fetchProduct } from './product';
 
 const hydrateNonComboApplicationState =
 	({ json, lang, piid, callback, bookingId }) =>

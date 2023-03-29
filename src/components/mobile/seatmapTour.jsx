@@ -1,12 +1,17 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import SeatmapTimeSelection from './seatmapTimeSelection';
-import SeatmapTourBase from '../common/seatmapTour';
-import { setBookingVariantId } from 'Actions/booking';
-import { getDomainConfig } from 'Utils/stateUtils';
+import PropTypes from 'prop-types';
+
 import { trackEvent } from 'Utils/analytics';
+import { getDomainConfig } from 'Utils/stateUtils';
+
+import { setBookingVariantId } from 'Actions/booking';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+import SeatmapTourBase from '../common/seatmapTour';
+
+import SeatmapTimeSelection from './seatmapTimeSelection';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {

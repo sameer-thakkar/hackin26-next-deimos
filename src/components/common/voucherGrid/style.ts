@@ -1,7 +1,10 @@
 import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getFontDetailsByLabel } from '@headout/aer';
+
 import { SpanTwoStyleProps } from './interface';
 
 export const VoucherGridContainer = styled.div`

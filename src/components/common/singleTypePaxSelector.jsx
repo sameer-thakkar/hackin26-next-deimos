@@ -1,9 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
-import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectorWrapper = styled.div`
 	display: flex;

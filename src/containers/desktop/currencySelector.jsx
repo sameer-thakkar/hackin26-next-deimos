@@ -1,28 +1,27 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Cookies from 'nookies';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import { ListItem, UIList } from 'Containers/desktop/languageSelector';
+
+import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+import { TickSvg } from 'Assets/commonSvgs';
+
+import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
 
 /* Redux */
 import { changeCurrency } from 'Actions/currency';
 
-/* Constants */
 import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-
-/* Utilities */
-import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
-import Conditional from 'Components/common/conditional';
-import { TickSvg } from 'Assets/commonSvgs';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledSpan = styled.span`
 	&.text-element {

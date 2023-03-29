@@ -1,10 +1,14 @@
 import React from 'react';
+
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+
 import { getCurrency, getExtraChargesList } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
-import { BreakupLabel, BreakupRow, BreakupValue } from './styles';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+
 import { strings } from 'Constants/strings';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+
+import { BreakupLabel, BreakupRow, BreakupValue } from './styles';
 
 const ExtraChargesList = props => {
 	const { breakup } = props;

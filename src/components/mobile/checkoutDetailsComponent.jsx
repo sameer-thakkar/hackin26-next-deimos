@@ -1,10 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { PROFILE_TYPE } from 'Constants/constants';
-import { formatPrice } from 'Utils/gen';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { DiscountAppliedSvg, DownArrowSvg } from 'Assets/svg/product';
+
+import { formatPrice } from 'Utils/gen';
+
+import { PROFILE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class CheckoutDetailsComponent extends React.PureComponent {
 	static propTypes = {

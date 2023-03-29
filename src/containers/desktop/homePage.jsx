@@ -1,23 +1,40 @@
-/* Node Modules */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import exitIntentDetector from 'ouibounce';
-import styled from 'styled-components';
 import dynamic from 'next/dynamic';
+import exitIntentDetector from 'ouibounce';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Components/Containers */
 import withCookies from 'HOC/withCookies';
+
 import CityCardList from 'Components/common/cityCardListV2';
-import ProductCardList from 'Components/common/productCardList';
+import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ViewAllLink from 'Components/desktop/viewAllLink';
-import BannerCarousel from 'Components/desktop/bannerCarousel';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+import ProductCardList from 'Components/common/productCardList';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import BannerCarousel from 'Components/desktop/bannerCarousel';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+import WishlistModal from 'Components/desktop/wishlistModal';
+
+import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+import {
+	mapDispatchToProps,
+	mapStateToProps,
+	sendHomePageViewEvent,
+} from 'Utils/homePage';
+
+import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
+import {
+	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 const ReviewsSection = dynamic(
 	() => import('Components/desktop/globalReviewSection'),
 	{
@@ -31,26 +48,6 @@ const PartnersSection = dynamic(
 	},
 );
 
-/* Utils */
-import {
-	mapDispatchToProps,
-	mapStateToProps,
-	sendHomePageViewEvent,
-} from 'Utils/homePage';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
-
-/* Constants */
-import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
-import {
-	BANNERS_PLATFORM,
-	GLOBAL_CITY_CODE,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-
-/* Styled Components */
 export const SpaceBlock = styled.div`
 	height: ${props => props.space}rem;
 `;

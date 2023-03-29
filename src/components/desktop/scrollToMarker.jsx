@@ -1,6 +1,8 @@
 import React from 'react';
-import { smoothScroll } from 'Utils/scrollUtils';
+
 import { DownArrowSvg } from 'Assets/svg/product';
+
+import { smoothScroll } from 'Utils/scrollUtils';
 
 const ScrollToMarker = () => {
 	return (

@@ -1,20 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
 
-/* Components/Containers */
 import Heading from 'Components/common/heading';
-import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-/* Utilities */
-import { getCityIdByCityCode } from 'Utils/stateUtils';
-import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
+
+import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
+import { getCityIdByCityCode } from 'Utils/stateUtils';
+
+import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const ExpandedCategoryViewElements = ({
 	lang,

@@ -1,17 +1,12 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import cookie from 'nookies';
+import PropTypes from 'prop-types';
 
-/* Components/Containers */
 import ProfilePageDesktop from 'Containers/desktop/profilePage';
 import ProfileBookingPage from 'Containers/mobile/bookingsPage';
+
 import ProfileCreditsPage from 'Components/common/creditsSection';
 
-/* Constants */
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
-
-/* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBaseUrl,
@@ -19,10 +14,11 @@ import {
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
-import { fetchUserDetails } from 'Thunks/user';
 import { fetchOrderList } from 'Thunks/order';
+import { fetchUserDetails } from 'Thunks/user';
 import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 
 const ProfileTypePageElements = props => {
 	const { profileTypePage } = props.params;

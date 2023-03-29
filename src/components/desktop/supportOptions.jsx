@@ -1,12 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
+import { ChatIconSvg, EmailIconSvg } from 'Assets/svg/support';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+
 import { openChat } from 'Utils/chatUtils';
-import HoverLink from './hoverLink';
+
 import { strings } from 'Constants/strings';
+
 import LSpan from '../common/localizedTags/localizedSpan';
 
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
-import { ChatIconSvg, EmailIconSvg } from 'Assets/svg/support';
+import HoverLink from './hoverLink';
 
 class SupportOptionsDropdown extends React.PureComponent {
 	static propTypes = {

@@ -1,12 +1,14 @@
-/* Node Modules */
-import 'isomorphic-fetch';
-import resolveResponse from './resolveResponse';
+import { sendLog } from 'Server/logger';
 
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
-import { logClientMessages } from './logUtils';
-import { sendLog } from 'Server/logger';
+
 import { LOG_CATEGORIES } from 'Constants/constants';
+
+import 'isomorphic-fetch';
+
+import { logClientMessages } from './logUtils';
+import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {
 	credentials: 'include',

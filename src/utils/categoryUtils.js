@@ -1,5 +1,5 @@
-import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 
 export const getParams = category => {
 	if (!category) return ``;

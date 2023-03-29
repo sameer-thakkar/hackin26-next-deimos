@@ -1,13 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
 
-import { PAGE_TYPE } from 'Constants/constants';
 import { getBannerDimensions } from 'Utils/gen';
+
+import { PAGE_TYPE } from 'Constants/constants';
 
 const BannerImage = styled.div`
 	&.banner-image {

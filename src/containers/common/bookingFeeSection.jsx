@@ -1,19 +1,25 @@
 import React from 'react';
-import { withRouter } from 'next/router';
-import { connect } from 'react-redux';
-import styled from 'styled-components';
 import AnimateHeight from 'react-animate-height';
-import { strings } from 'Constants/strings';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+import { ChevronDownSvg } from 'Assets/svg/productPage';
+
 import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
-import colors from 'Static/typography/colors';
-import { ChevronDownSvg } from 'Assets/svg/productPage';
-import Conditional from 'Components/common/conditional';
 import { getBreakup, getPricing, getProduct } from 'Utils/stateUtils';
-import { getFontDetailsByLabel } from '@headout/aer';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 const BreakupContainer = styled.div`
 	margin: 1.2rem -16px 0;

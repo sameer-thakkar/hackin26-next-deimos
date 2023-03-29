@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { InfoSvg } from 'Assets/svg/product';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SeatsInfo = ({ seats }) => {
 	return (

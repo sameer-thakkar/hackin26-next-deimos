@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import ProductCardComp from '../common/productCardComponent';
 
 class VerticalProductCards extends React.PureComponent {

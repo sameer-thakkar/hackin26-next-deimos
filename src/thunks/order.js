@@ -1,13 +1,15 @@
+import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
 import {
 	fetchedOrderDetails,
 	fetchedOrderList,
 	fetchedOrderStatusConfirmation,
 	fetchingOrderStatusConfirmation,
 } from 'Actions/order';
-import fetch from 'Utils/fetchWrapper';
-import { getApiBaseUrl } from 'Utils/urlUtils';
-import { error } from 'Utils/logUtils';
-import { notify } from 'Components/common/notify';
 
 export const fetchOrderDetails = itineraryId => dispatch =>
 	fetch(`${getApiBaseUrl()}/api/v3/orders/${itineraryId}`)

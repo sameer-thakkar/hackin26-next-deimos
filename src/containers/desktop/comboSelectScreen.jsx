@@ -1,10 +1,39 @@
 import React, { useEffect } from 'react';
-import Router, { withRouter } from 'next/router';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { connect } from 'react-redux';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
+
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
+import {
+	getBreakupObject,
+	getCurrency,
+	getPricePayable,
+} from 'Utils/breakupUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { formatPrice } from 'Utils/gen';
+import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCheckoutMetadataById,
@@ -13,18 +42,15 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import PageLoader from 'Components/common/pageLoader';
-import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
-import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import {
-	getTourSelectionState,
-	triggerSelectPageEvents,
-} from 'Utils/bookingUtils';
 import {
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
 	removePageQuery,
 } from 'Utils/urlUtils';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
@@ -32,31 +58,12 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import { strings } from 'Constants/strings';
-import { validateTourPaxSelections } from 'Utils/validationUtils';
-import { notify } from 'Components/common/notify';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
-import {
-	getAnalyticsFlowType,
-	getBookingFlowRoutes,
-	getCheckoutMetadataRequestObject,
-} from 'Utils/bookingFlowUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import {
-	getBreakupObject,
-	getCurrency,
-	getPricePayable,
-} from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
-import fonts from 'Static/typography/fonts';
-import Conditional from 'Components/common/conditional';
+
 import { EN } from 'Static/labels/english';
-import { getBookPageInstructions } from 'Utils/productUtils';
-import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 

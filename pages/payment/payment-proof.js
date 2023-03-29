@@ -1,5 +1,5 @@
-/* Components/Containers */
 import PaymentProofPage from 'Containers/desktop/paymentProofPage';
+
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 
 const PaymentProof = props => {

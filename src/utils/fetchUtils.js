@@ -1,7 +1,8 @@
-import { getCurrencyFromUrl, getLanguageFromUrl } from './urlUtils';
+import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
+
 import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
 import { isServer } from './envUtils';
-import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
+import { getCurrencyFromUrl, getLanguageFromUrl } from './urlUtils';
 
 export const getPostRequest = (postData = {}, headers = {}) => ({
 	method: 'POST',

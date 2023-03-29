@@ -1,7 +1,8 @@
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/common/notify';
 
 export const pingSession = () => (_dispatch, _getState) => {
 	const url = `${getApiBaseUrl()}/api/v1/session/ping`;

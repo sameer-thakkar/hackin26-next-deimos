@@ -1,12 +1,17 @@
 import React, { useRef } from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
-import LanguageSelectorList from './languagePickerList';
+
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 import CurrencyPicker from './currencyPickerList';
+import LanguageSelectorList from './languagePickerList';
 
 const StyledContainer = styled.div`
 	width: 88.4rem;

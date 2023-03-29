@@ -1,10 +1,14 @@
 import PropTypes from 'prop-types';
-import { getFontDetailsByLabel } from '@headout/aer';
-import RichContent, { TitleTextCombo } from './richContent';
-import Accordion from './accordion';
 import styled from 'styled-components';
-import Conditional from '../conditional';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from '../conditional';
+
+import Accordion from './accordion';
+import RichContent, { TitleTextCombo } from './richContent';
 
 const Wrapper = styled.div`
 	width: 100%;

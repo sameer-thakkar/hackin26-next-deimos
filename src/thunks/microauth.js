@@ -1,15 +1,17 @@
+import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { fetchPaymentToken } from 'Utils/paymentUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { setBookingStage } from 'Actions/booking';
 import {
 	handleMicroauthAttemptFailure,
 	setMicroauthDetails,
 	setMicroauthResponseData,
 } from 'Actions/microauth';
-import { fetchPaymentToken } from 'Utils/paymentUtils';
-import { setBookingStage } from 'Actions/booking';
+
 import { BOOKING_FLOW_STAGE, MICROAUTH_STATUS } from 'Constants/constants';
-import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 
 export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 	const { paymentTransactionId } = data;

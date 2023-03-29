@@ -1,15 +1,13 @@
 import React from 'react';
 import styled from 'styled-components';
 
-/* Components, Assets */
 import Modal from 'Components/common/modalRevamped';
+
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
-/* Colors */
-import colors from 'Static/typography/colors';
-
-/* Constants */
 import { CALENDAR_CONSTS } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
 
 const {
 	CAL_TYPES,

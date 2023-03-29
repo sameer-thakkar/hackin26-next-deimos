@@ -1,14 +1,16 @@
 import React from 'react';
-import PersonNumberPickerBase from 'Components/common/personNumberPicker';
-import NumberPicker from 'Components/common/numberPicker';
-import Conditional from 'Components/common/conditional';
 
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
 
+import Conditional from 'Components/common/conditional';
+import NumberPicker from 'Components/common/numberPicker';
+import PersonNumberPickerBase from 'Components/common/personNumberPicker';
+
 import { isBroadwayShow } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
-import TYPE_LABELS from 'Static/typography/labels';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
 	onChange = selectedItem => {

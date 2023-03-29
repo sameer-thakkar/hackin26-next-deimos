@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { descriptorSvg } from 'Constants/descriptorSvg';
+
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { descriptorSvg } from 'Constants/descriptorSvg';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

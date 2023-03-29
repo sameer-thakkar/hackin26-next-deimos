@@ -1,24 +1,20 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { useRouter } from 'next/router';
+import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Utilities */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import { CheckMarkSvg } from 'Assets/svg/tourListPage';
+
 import { formatTimeLocalised } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Assets */
-import { CheckMarkSvg } from 'Assets/svg/tourListPage';
-
-/* Constants */
 import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TimeRangeHeading = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};

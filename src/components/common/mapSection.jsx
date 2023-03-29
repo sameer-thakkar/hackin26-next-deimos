@@ -1,8 +1,12 @@
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { MapIconSvgNew } from 'Assets/svg/product';
+
 import Conditional from 'Components/common/conditional';
 import LazyGMap from 'Components/common/lazyGMap';
+
+import { MapIconSvgNew } from 'Assets/svg/product';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

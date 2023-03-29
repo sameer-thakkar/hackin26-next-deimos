@@ -1,14 +1,18 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import withCookies from 'HOC/withCookies';
+
+import { isAffiliate } from 'Utils/conciergeUtils';
 import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import InputFieldAnimated from './inputFieldAnimated';
-import { isAffiliate } from 'Utils/conciergeUtils';
 import { getBooking } from 'Utils/stateUtils';
+
 import { setItineraryComment } from 'Actions/booking';
+
+import InputFieldAnimated from './inputFieldAnimated';
 
 if (!isServer()) {
 	if (PlatformUtils.isDesktop()) {

@@ -1,12 +1,14 @@
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { getCurrentCountryCode, shouldFetch } from 'Utils/stateUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { setGeoLocationCurrency } from 'Actions/currency';
 import {
 	receivedUserCountry,
 	requestUserCountry,
 } from 'Actions/userGeoLocation';
-import { setGeoLocationCurrency } from 'Actions/currency';
-import { getCurrentCountryCode, shouldFetch } from 'Utils/stateUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+
 import { CURRENCY_CODES } from 'Constants/constants';
 
 export const fetchUserGeoLocation = () => (dispatch, getState) => {

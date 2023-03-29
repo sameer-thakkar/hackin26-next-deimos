@@ -1,20 +1,22 @@
+import { notify } from 'Components/common/notify';
+
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveProduct,
 	receiveProducts,
 	requestProduct,
 	requestProducts,
 } from 'Actions/product';
-import { decrementAPICount } from 'Actions/apiCount';
-import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import {
-	getApiCurrencyParameter,
-	getApiLanguageParameter,
-} from 'Utils/fetchUtils';
 
 export const fetchProductCards =
 	({ productIds, useSeatmapPrices = false, lang = 'en', req }) =>

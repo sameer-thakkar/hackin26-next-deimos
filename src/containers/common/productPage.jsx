@@ -1,22 +1,16 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import {
-	resetBookingStore,
-	setBookingStage,
-	setBookingVariantId,
-} from 'Actions/booking';
-import { changeCity } from 'Actions/city';
-import { fetchSimilarProducts } from 'Thunks/similarProducts';
-import { fetchProduct } from 'Thunks/product';
-import { fetchCalendarInventories } from 'Thunks/calendar';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPE } from 'Constants/constants';
+import PropTypes from 'prop-types';
+
+import { sendVariableToDataLayer } from 'Utils/analytics';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { formatPrice } from 'Utils/gen';
 import {
 	getPrimaryCategoryId,
 	getProductPageTitle,
 	getTourCityCode,
 } from 'Utils/productUtils';
+import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -29,11 +23,20 @@ import {
 	getSelectedVariantId,
 	getUser,
 } from 'Utils/stateUtils';
-import { getReviewsFromStore } from 'Utils/reviewUtils';
-import { formatPrice } from 'Utils/gen';
-import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
-import { sendVariableToDataLayer } from 'Utils/analytics';
+
+import { fetchCalendarInventories } from 'Thunks/calendar';
+import { fetchProduct } from 'Thunks/product';
+import { fetchSimilarProducts } from 'Thunks/similarProducts';
+import {
+	resetBookingStore,
+	setBookingStage,
+	setBookingVariantId,
+} from 'Actions/booking';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -197,4 +200,4 @@ const serverFunctions = {};
 
 export default ProductPageElements;
 
-export { serverFunctions, connectProductPage };
+export { connectProductPage,serverFunctions };

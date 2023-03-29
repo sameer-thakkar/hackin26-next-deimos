@@ -1,16 +1,11 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
 import dynamic from 'next/dynamic';
+import styled from 'styled-components';
 
-/* Components */
 import Conditional from 'Components/common/conditional';
-import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
 import { notify } from 'Components/common/notify';
-/* Utilities */
-import HelmetUtilities from 'Utils/helmetUtils';
-import { isServer } from 'Utils/envUtils';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
+
 import {
 	BiLinkPropMissingError,
 	decodeBiLink,
@@ -19,16 +14,17 @@ import {
 	getExpandedBiLinkObject,
 	getMinifiedBiLinkObject,
 } from 'Utils/biLinkHelperUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { isServer } from 'Utils/envUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Typography */
-import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
 	ssr: false,
 });
 
-/* Styled Components */
 const HeadingText = styled.h1`
 	font-size: 32px;
 	font-family: ${fonts.GRAPHIK};

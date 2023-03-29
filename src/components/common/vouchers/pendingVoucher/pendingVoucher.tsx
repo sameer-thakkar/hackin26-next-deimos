@@ -1,16 +1,22 @@
 import React from 'react';
-import Logo from 'Containers/common/logo';
 import Image from 'next/image';
-import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
 import dayjs from 'dayjs';
-import { InfoIcon } from 'Assets/svg/infoIcon';
-import { LineDivider } from '../commonStyles';
+
+import Logo from 'Containers/common/logo';
+
 import HelpSection from 'Components/common/helpSection/helpSection';
-import { PendingVoucherContainer } from './styles';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import { strings } from 'Constants/strings';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
+
+import { InfoIcon } from 'Assets/svg/infoIcon';
+
+import { strings } from 'Constants/strings';
+
+import { LineDivider } from '../commonStyles';
+
+import { PendingVoucherContainer } from './styles';
 
 export default function PendingVoucher({ bookingDetails, language }) {
 	const {

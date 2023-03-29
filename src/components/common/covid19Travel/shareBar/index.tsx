@@ -1,7 +1,10 @@
 import React from 'react';
 import { FacebookShareButton, TwitterShareButton } from 'react-share';
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
 import { CLOSE, CODE, FACEBOOK, SHARE, TWITTER } from 'Assets/commonSvgs';
+
+import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+
 import {
 	Button,
 	CopiedText,

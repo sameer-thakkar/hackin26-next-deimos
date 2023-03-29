@@ -1,12 +1,16 @@
 import React, { useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { useRouter } from 'next/router';
-import { trackEvent } from 'Utils/analytics';
-import { debounce } from 'Utils/gen';
+
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Accordion from 'Components/common/slices/accordion';
+
+import { trackEvent } from 'Utils/analytics';
+import { debounce } from 'Utils/gen';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

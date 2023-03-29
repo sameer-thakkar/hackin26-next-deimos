@@ -1,33 +1,27 @@
-/* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-/* Utilities */
-import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import { PAGE_TYPE } from 'Constants/constants';
+import PageLoader from 'Components/common/pageLoader';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getSanitizedCityName } from 'Utils/gen';
 import { isNoIndex } from 'Utils/collectionsUtils';
+import { getSanitizedCityName } from 'Utils/gen';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCurrentLanguageCode,
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
-import { redirectTo } from 'Utils/redirectUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-/* Redux Store/Thunks */
+import { fetchCollections } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
-import { fetchCollections } from 'Thunks/collections';
 
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const CityCollectionsPageDesktop = dynamic(
 	() => import('Containers/desktop/cityCollectionsPage'),

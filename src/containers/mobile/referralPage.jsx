@@ -1,17 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
+
 import withCookies from 'HOC/withCookies';
-import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
+
 import Heading from 'Components/common/heading';
-import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
-import CityCardList from 'Components/mobile/cityCardList';
-import ReferralBanner from './referralBanner';
-import ReasonsWhySection from 'Components/common/reasonsWhy';
 import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
-import { strings } from 'Constants/strings';
-import HelmetUtilities from 'Utils/helmetUtils';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import ReasonsWhySection from 'Components/common/reasonsWhy';
+import CityCardList from 'Components/mobile/cityCardList';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
+
+import HelmetUtilities from 'Utils/helmetUtils';
+
+import { strings } from 'Constants/strings';
+
+import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
+
+import ReferralBanner from './referralBanner';
 
 class ReferralElements extends ReferralPageBase {
 	getProductList = () => (

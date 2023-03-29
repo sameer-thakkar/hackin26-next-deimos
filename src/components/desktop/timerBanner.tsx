@@ -1,29 +1,32 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
 import Router from 'next/router';
-import { COLORS } from '@headout/fresh-aer';
-import { getFontDetailsByLabel } from '@headout/aer';
 import type { Duration } from 'dayjs/plugin/duration';
+import styled from 'styled-components';
 
-import { makeTwoDigit } from 'Utils/gen';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
+
+import Conditional from 'Components/common/conditional';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { isServer } from 'Utils/envUtils';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { isServer } from 'Utils/envUtils';
+import { makeTwoDigit } from 'Utils/gen';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
-import { strings } from 'Constants/strings';
 import {
 	BANNER_PLATFORM,
 	BANNER_POSITION,
 	BANNER_TYPES,
 } from 'Constants/constants';
-import DangerousHTML from '../common/dangerousHTML';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import Conditional from 'Components/common/conditional';
-import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+import DangerousHTML from '../common/dangerousHTML';
 
 const BannerWrapper = styled.div<{ lightBanner?: boolean; position?: string }>`
 	background: ${({ lightBanner }) =>

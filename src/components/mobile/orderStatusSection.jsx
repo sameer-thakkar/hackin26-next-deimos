@@ -1,19 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { ORDER_STATUS_TYPES } from 'Constants/constants';
-import { openChat } from 'Utils/chatUtils';
-import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import {
 	CrossIconSvg,
 	MailIconSvg,
 	TickIconSvg,
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { openChat } from 'Utils/chatUtils';
+
+import { ORDER_STATUS_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const OrderPopupStatus = styled.div`
 	padding: 0 0 3.2rem;

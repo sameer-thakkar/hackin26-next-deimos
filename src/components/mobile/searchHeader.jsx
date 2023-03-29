@@ -1,8 +1,10 @@
 import React from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
-import SearchBox from '../common/searchBox';
+
 import { PAGE_TYPE } from 'Constants/constants';
+
+import SearchBox from '../common/searchBox';
 
 const SearchHeader = ({ searched }) => (
 	<div className='search-header-container'>

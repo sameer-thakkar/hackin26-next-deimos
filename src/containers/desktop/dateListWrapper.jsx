@@ -1,16 +1,13 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 
-/* Components/Containers */
-import HorizontalDateList from 'Containers/desktop/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
+import HorizontalDateList from 'Containers/desktop/horizontalDateList';
 
-/* Utilities */
-import { getCalendarInventories } from 'Utils/stateUtils';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
 
 // whyDidYouUpdate(React, {include: /^HorizontalDateList/, exclude: /^Connect/});
 

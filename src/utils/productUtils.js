@@ -1,4 +1,11 @@
 import groupBy from 'lodash.groupby';
+
+import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
+import dayjs from 'Utils/dayjsUtil';
+import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
+import { getLocalizedPercentage } from 'Utils/localizationUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
 import {
 	DESCRIPTORS_RANKING_LOGIC,
 	DIGITAL_EXPERIENCE_CITY_CODE,
@@ -14,21 +21,10 @@ import {
 	TOUR_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { EN } from 'Static/labels/english';
-import { formatPrice } from './gen';
-import {
-	addDay,
-	format,
-	formatDurationToHoursMinutes,
-	getCancellationDayAndTime,
-	getCurrentDateInTimezone,
-	getDurationInDays,
-	getDurationInHours,
-	getHumanReadableDateTime,
-	getDayJSLocaleAndHumanReadableDate,
-	isDateValid,
-} from './dateUtils';
 import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+
 import {
 	getFlexiTours,
 	isComboVariant,
@@ -36,8 +32,23 @@ import {
 	isTourGroupOpenDated,
 } from './bookingFlowUtils';
 import { getPriceProfile } from './bookingUtils';
-import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
+import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
+import { getAllPlacesToVisitAsPath } from './collectionsUtils';
+import {
+	addDay,
+	format,
+	formatDurationToHoursMinutes,
+	getCancellationDayAndTime,
+	getCurrentDateInTimezone,
+	getDayJSLocaleAndHumanReadableDate,
+	getDurationInDays,
+	getDurationInHours,
+	getHumanReadableDateTime,
+	isDateValid,
+} from './dateUtils';
+import { formatPrice } from './gen';
+import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -45,13 +56,6 @@ import {
 	getSEOLanguageLabel,
 	getWebPathString,
 } from './urlUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
-import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
-import { getLocalizedPercentage } from 'Utils/localizationUtils';
-import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
-import { getAllPlacesToVisitAsPath } from './collectionsUtils';
-import dayjs from 'Utils/dayjsUtil';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;

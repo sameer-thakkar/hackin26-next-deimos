@@ -1,14 +1,16 @@
-import fetch from 'Utils/fetchWrapper';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { error } from 'Utils/logUtils';
+import { notify } from 'Components/common/notify';
+
 import { getPostRequest } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import {
 	receiveCheckoutMetadata,
 	requestCheckoutMetadata,
 } from 'Actions/checkoutMetadata';
-import { notify } from 'Components/common/notify';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 interface TTourIdRequestTypes {
 	tourId: number;

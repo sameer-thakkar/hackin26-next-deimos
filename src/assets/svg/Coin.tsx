@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import PlatformUtils from 'Utils/platformUtils';
 
 const CoinSVG = props => {

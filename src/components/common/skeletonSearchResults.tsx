@@ -3,6 +3,7 @@ import styled, { keyframes } from 'styled-components';
 import { ResultSectionHeading } from 'Components/common/searchResults';
 
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 
 const SkeletonAnimation = keyframes`

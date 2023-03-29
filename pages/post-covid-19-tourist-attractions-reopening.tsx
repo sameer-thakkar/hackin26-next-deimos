@@ -1,9 +1,9 @@
-/* Node Dependencies */
 import React from 'react';
-import PlatformUtils from 'Utils/platformUtils';
-/* Components/Containers */
+
 import AttractionTracker from 'Components/common/attractionTrackerPage';
-/* Constants */
+
+import PlatformUtils from 'Utils/platformUtils';
+
 import { AIRTABLE_BASE_LINK } from 'Constants/constants';
 
 const AttractionTrackerPage = props => {

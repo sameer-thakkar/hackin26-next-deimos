@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { trackEvent } from 'Utils/analytics';
+
 import LateralCarousel from 'Components/common/lateralCarousel';
 import { SearchCollectionCard } from 'Components/desktop/collectionCard';
+
+import { trackEvent } from 'Utils/analytics';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const SearchCollectionCardList = ({ collections, query }) => {

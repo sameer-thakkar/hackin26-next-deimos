@@ -1,21 +1,27 @@
 import React from 'react';
-import styled from 'styled-components';
 import { useSelector } from 'react-redux';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TourDateListWrapper from 'Components/common/tourDateListWrapper';
-import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
-import TimeListWrapper from 'Containers/common/tourTimeList';
-import { getCalendarInventories } from 'Utils/stateUtils';
-import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
+import TimeListWrapper from 'Containers/common/tourTimeList';
+
 import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import TourDateListWrapper from 'Components/common/tourDateListWrapper';
+
+import { getTourSelectionState } from 'Utils/bookingUtils';
+import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getPrefixedTourName } from 'Utils/tourUtils';
-import { getTourSelectionState } from 'Utils/bookingUtils';
-import PageLoader from 'Components/common/pageLoader';
 
 const TourDetailsWrapper = styled.div`
 	max-width: 80rem;

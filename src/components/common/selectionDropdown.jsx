@@ -1,14 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Conditional from 'Components/common/conditional';
-import { ChevronDownSvg } from 'Assets/svg/product';
-import { TickSvg } from 'Assets/svg/checkout';
-import { strings } from 'Constants/strings';
+
 import { TextBlock as Text } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from 'Components/common/conditional';
+
+import { TickSvg } from 'Assets/svg/checkout';
+import { ChevronDownSvg } from 'Assets/svg/product';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const DropdownWrapper = styled.div`
 	display: flex;

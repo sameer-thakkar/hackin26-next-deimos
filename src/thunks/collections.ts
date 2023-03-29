@@ -1,8 +1,20 @@
 //@ts-nocheck
-/* Node Dependencies */
-import { ThunkAction } from 'redux-thunk';
-import { Action } from 'redux';
 
+import { Action } from 'redux';
+import { ThunkAction } from 'redux-thunk';
+
+import { notify } from 'Components/common/notify';
+
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 /* Actions */
 import {
 	receiveCollectionByCategoryId,
@@ -15,24 +27,9 @@ import {
 	requestCollectionById,
 	requestCollectionBySubcategoryId,
 } from 'Actions/collections';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { receiveProductList, receiveProducts } from 'Actions/product';
-import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-/* Utilities */
-import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
-import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import {
-	getApiCurrencyParameter,
-	getApiLanguageParameter,
-} from 'Utils/fetchUtils';
-
-/* Components */
-import { notify } from 'Components/common/notify';
-
-/* Constants */
 import {
 	COLLECTION_PAGE_SECTIONS,
 	GLOBAL_CITY_CODE,

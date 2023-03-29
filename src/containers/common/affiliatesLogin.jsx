@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+
 import withCookies from 'HOC/withCookies';
+
 import Logo from 'Containers/common/logo';
-import { strings } from 'Constants/strings';
+
 import Button from 'Components/common/button';
-import { authenticateAffiliate } from 'Thunks/user';
+
 import { getCitiesMap } from 'Utils/stateUtils';
+
+import { authenticateAffiliate } from 'Thunks/user';
+
+import { strings } from 'Constants/strings';
 
 const AffiliatesLogin = ({ authenticate, cookies }) => {
 	const [email, setEmail] = useState('');

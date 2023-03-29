@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { notify } from 'Components/common/notify';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { getDayName } from 'Utils/dateUtils';
+
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
+
+import { getDayName } from 'Utils/dateUtils';
+
 import { strings } from 'Constants/strings';
 
 const DateButton = ({

@@ -1,21 +1,18 @@
-/* Node Dependencies */
 import React from 'react';
 import classNames from 'classnames';
 
+import LoadingButton from 'Components/common/loadingButton';
 /* Components/common/ */
 import ProductCard from 'Components/common/productCardComponent';
-import LoadingButton from 'Components/common/loadingButton';
 
-/* Utilities */
+import { trackEvent } from 'Utils/analytics';
 import {
 	getQueryObject,
 	getStringifiedQueryFromObject,
 	keepKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
-import { trackEvent } from 'Utils/analytics';
 
-/* Constants */
 import {
 	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
 	NEXT_NEW_PRODUCTS_PAGINATION,

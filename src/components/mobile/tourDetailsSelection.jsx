@@ -1,43 +1,50 @@
 import React from 'react';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { useSelector } from 'react-redux';
-import TourDateListWrapper from 'Components/common/tourDateListWrapper';
-import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
-import TimeListWrapper from 'Containers/common/tourTimeList';
-import {
-	doesTourDateHaveSingleTimeSlot,
-	doesTourHaveSingleTimeSlot,
-} from 'Utils/pricingUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-import { getPrefixedTourName } from 'Utils/tourUtils';
+import TimeListWrapper from 'Containers/common/tourTimeList';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Modal from 'Components/common/modal';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import TourDateListWrapper from 'Components/common/tourDateListWrapper';
+
+import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
+
+import {
+	trackBookingFlowCTAClick,
+	trackEvent,
+	trackMwebDrawer,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getTourPaxDescription,
 } from 'Utils/bookingFlowUtils';
-import Modal from 'Components/common/modal';
+import { formatTime } from 'Utils/dateUtils';
+import {
+	doesTourDateHaveSingleTimeSlot,
+	doesTourHaveSingleTimeSlot,
+} from 'Utils/pricingUtils';
+import { getCalendarInventories } from 'Utils/stateUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	MWEB_DRAWER_TYPES,
 	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
-import fonts from 'Static/typography/fonts';
-import { getCalendarInventories } from 'Utils/stateUtils';
-import { formatTime } from 'Utils/dateUtils';
-import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
-import { notify } from 'Components/common/notify';
-import {
-	trackBookingFlowCTAClick,
-	trackEvent,
-	trackMwebDrawer,
-} from 'Utils/analytics';
+import { strings } from 'Constants/strings';
+
 import { EN } from 'Static/labels/english';
-import PageLoader from 'Components/common/pageLoader';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;

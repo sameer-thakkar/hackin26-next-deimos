@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { NotificationSvg } from 'Assets/svg/product';
 
 const PushNotificationPermission = ({ onClick }) => {

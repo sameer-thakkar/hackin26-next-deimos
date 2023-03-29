@@ -1,17 +1,15 @@
-/* Utils */
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import {
+	getCollectionCardIdsByCityCode,
+	getCurrentCity,
+} from 'Utils/stateUtils';
 import {
 	getApiString,
 	getBaseUrl,
 	getSEOLanguageLabel,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import {
-	getCollectionCardIdsByCityCode,
-	getCurrentCity,
-} from 'Utils/stateUtils';
-import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
-/* Constants */
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
 const mapStateToProps = (state, ownProps) => {
@@ -77,4 +75,4 @@ const serverFunctions = {
 	getMetaDescription,
 };
 
-export { serverFunctions, mapStateToProps };
+export { mapStateToProps,serverFunctions };

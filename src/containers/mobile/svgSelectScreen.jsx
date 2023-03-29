@@ -1,9 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import PropTypes from 'prop-types';
+
 import ProductMainSelect from 'Components/mobile/productMainSelect';
+
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {

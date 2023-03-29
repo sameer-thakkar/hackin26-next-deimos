@@ -1,30 +1,32 @@
 import React, { Fragment, useEffect } from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import DateBig from 'Containers/common/dateBig';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Modal from 'Components/common/modalRevamped';
+import DummyCalendar from 'Components/desktop/dummyCalendar';
+
+import { RightArrowSvgThicker } from 'Assets/svg/productPage';
+
+import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
+import { floorPrice } from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
 	getCurrentCityCode,
 	getCurrentCurrency,
 } from 'Utils/stateUtils';
-import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
 
-/* Components, Assets */
-import Modal from 'Components/common/modalRevamped';
-import DateBig from 'Containers/common/dateBig';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DummyCalendar from 'Components/desktop/dummyCalendar';
-import { RightArrowSvgThicker } from 'Assets/svg/productPage';
-
+import { CALENDAR_CONSTS } from 'Constants/constants';
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { CALENDAR_CONSTS } from 'Constants/constants';
 
 const { SEVEN_DAY_CAL } = CALENDAR_CONSTS;
 const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL;

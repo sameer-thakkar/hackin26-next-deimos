@@ -1,30 +1,30 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
-import { trackEvent } from 'Utils/analytics';
-import useOnScreen from 'Hooks/useOnScreen';
-import useExtractStringFromHTML from 'Hooks/useExtractStringFromHTML';
-
-/* Components */
+import { TBlogPostType } from 'Components/common/blogsSection';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
-import { TBlogPostType } from 'Components/common/blogsSection';
+
 import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
-/* Constants */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
+import useExtractStringFromHTML from 'Hooks/useExtractStringFromHTML';
+import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BLOG_FALLBACK_IMAGE,
 	BLOG_PAGE_TYPE,
 	BLOG_POSTS_TYPE,
 } from 'Constants/constants';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 interface TStyledComponentsPropTypes {
 	isFullWidth?: boolean;

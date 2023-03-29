@@ -1,3 +1,15 @@
+import { notify } from 'Components/common/notify';
+
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import {
+	getPriceFetchingStatusForDate,
+	getPriceStoreStatus,
+} from 'Utils/pricingUtils';
 import {
 	getCalendarInventories,
 	getCurrenciesMap,
@@ -6,25 +18,17 @@ import {
 	getProductVariants,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import { fetchSeatingSVG } from './seatingSVG';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import {
 	receivePricingForRange,
 	requestPricingForRange,
 } from 'Actions/pricing';
-import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import {
-	getApiCurrencyParameter,
-	getApiLanguageParameter,
-} from 'Utils/fetchUtils';
+
 import { PRICE_FETCH_STATUS } from 'Constants/constants';
-import {
-	getPriceFetchingStatusForDate,
-	getPriceStoreStatus,
-} from 'Utils/pricingUtils';
+
+import { fetchSeatingSVG } from './seatingSVG';
 
 export const fetchPricingForRange =
 	({

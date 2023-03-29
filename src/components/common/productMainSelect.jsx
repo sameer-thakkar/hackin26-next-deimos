@@ -1,10 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { trackPageLoaded } from 'Utils/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export default class ProductMainSelect extends React.Component {
 	static propTypes = {

@@ -1,24 +1,25 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import { connect } from 'react-redux';
 
-/* Utils */
-import { formatPrice } from 'Utils/gen';
-import { isAlphabeticString } from 'Utils/stringUtils';
-import { getCurrenciesMap } from 'Utils/stateUtils';
-
-/* Components */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { PromoIcon } from 'Assets/svg/promoIcon';
+
+import { formatPrice } from 'Utils/gen';
+import { getCurrenciesMap } from 'Utils/stateUtils';
+import { isAlphabeticString } from 'Utils/stringUtils';
+
+import { CALENDAR_CONSTS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 /* Colors, Labels, Constants */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
-import { CALENDAR_CONSTS } from 'Constants/constants';
-import { PromoIcon } from 'Assets/svg/promoIcon';
 
 const { FADED_DATE_PRICE_LEN } = CALENDAR_CONSTS;
 

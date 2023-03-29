@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import InputFieldAnimated from './inputFieldAnimated';
 
 class InputFieldValidated extends React.Component {

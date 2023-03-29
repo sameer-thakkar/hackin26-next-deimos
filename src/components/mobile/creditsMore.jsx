@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import ShareLink from '../common/shareLink';
-import { getBaseUrl } from 'Utils/urlUtils';
+
 import { EmailSvg, TextSvg, TwitterSvg } from 'Assets/svg/mobile/share';
+
+import { getBaseUrl } from 'Utils/urlUtils';
+
+import ShareLink from '../common/shareLink';
 
 class CreditsMore extends React.Component {
 	constructor(props) {

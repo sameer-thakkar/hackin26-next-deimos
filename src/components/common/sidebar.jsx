@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import SidebarComponent from './sidebarComponent';
 
 // TODO: Sidebar object should be a proper model written somewhere so that they know what all props to pass in

@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { StyledDot1, StyledDotsContainer, StyledDotsList } from './style';
 
 const getLimitDelta = limit => {

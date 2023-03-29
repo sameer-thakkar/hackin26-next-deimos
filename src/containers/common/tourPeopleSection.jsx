@@ -1,8 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { FLEXIBLE_START_TIME, PROFILE_TYPE } from 'Constants/constants';
+import PropTypes from 'prop-types';
+
+import TourGroupSelection from 'Components/common/groupSelection';
 import TourPersonSelection from 'Components/common/tourPersonSelection';
+
+import { trackEvent } from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getPeopleSelectionsFromProduct } from 'Utils/pricingUtils';
 import {
 	getPricing,
@@ -12,10 +16,10 @@ import {
 	getTourGroupSize,
 	getTourSelectionMap,
 } from 'Utils/stateUtils';
+
 import { setTourPeople } from 'Actions/booking';
-import TourGroupSelection from 'Components/common/groupSelection';
-import { trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+
+import { FLEXIBLE_START_TIME, PROFILE_TYPE } from 'Constants/constants';
 
 const TourPeopleSection = ({
 	id,

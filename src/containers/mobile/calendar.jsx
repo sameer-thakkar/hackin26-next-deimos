@@ -1,29 +1,29 @@
 import React, { Fragment, useEffect } from 'react';
-import { getFontDetailsByLabel } from '@headout/aer';
-import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 
-/* Utils */
-import { getProduct } from 'Utils/stateUtils';
-import { format } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import DateBig from 'Containers/common/dateBig';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/mobile/dummyCalendar';
 
-/* Assets */
 import { CalendarNewSvg } from 'Assets/svg/calendar';
-import { PromoIcon } from 'Assets/svg/promoIcon';
 import { InfoIcon } from 'Assets/svg/infoIcon';
+import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import { format } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { floorPrice } from 'Utils/gen';
+import { getProduct } from 'Utils/stateUtils';
+
+import { CALENDAR_CONSTS } from 'Constants/constants';
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { CALENDAR_CONSTS } from 'Constants/constants';
 
 const {
 	CAL_TYPES,

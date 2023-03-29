@@ -1,10 +1,13 @@
 import React from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
+
+import { isEmptyString } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
 import InputFieldValidated from '../common/inputFieldValidated';
 import { notify } from '../common/notify';
-import { strings } from 'Constants/strings';
-import { isEmptyString } from 'Utils/gen';
 
 class ResetPassword extends React.PureComponent {
 	static propTypes = {

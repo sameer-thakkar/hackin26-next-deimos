@@ -1,29 +1,30 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import groupBy from 'lodash.groupby';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 
-/* Utils */
-import { getBooking, getPricing } from 'Utils/stateUtils';
-import { getMinPriceTag } from 'Utils/pricingUtils';
+import TimeListItem from 'Components/common/timeListItem';
+import TourTimeButton from 'Components/desktop/TourTimeButton';
+
+import { Chevron } from 'Assets/commonSvgs';
+
 import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 import { flatten } from 'Utils/gen';
+import { getMinPriceTag } from 'Utils/pricingUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 
-/* Components */
-import TimeListItem from 'Components/common/timeListItem';
-import TourTimeButton from 'Components/desktop/TourTimeButton';
-import { Chevron } from 'Assets/commonSvgs';
-/* Constants */
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TimeListDropdown = styled.div`
 	padding: 0;

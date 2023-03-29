@@ -1,16 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
+
+import { openChat } from 'Utils/chatUtils';
 import {
 	getPhoneNumber,
 	triggerBookingRequestMail,
 } from 'Utils/conciergeUtils';
-import { openChat } from 'Utils/chatUtils';
 import { getBooking, getCurrentCity, getProduct } from 'Utils/stateUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { strings } from 'Constants/strings';
-import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
+
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ConciergeOnRequestElements extends React.Component {
 	static propTypes = {

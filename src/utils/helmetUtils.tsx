@@ -1,28 +1,25 @@
-/* Node Dependencies */
 import React from 'react';
-import Head from 'next/head';
 import { connect } from 'react-redux';
+import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
-/* Utilities */
-import {
-	getWhitelistedCanonicalQueryParams,
-	replaceTestingEnvURLwithProductionURL,
-} from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
-import { getHost } from 'Utils/stateUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
 } from 'Utils/metaTagUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getHost } from 'Utils/stateUtils';
+import {
+	getWhitelistedCanonicalQueryParams,
+	replaceTestingEnvURLwithProductionURL,
+} from 'Utils/urlUtils';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const HelmetUtilities = props => {
 	const {

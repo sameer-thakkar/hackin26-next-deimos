@@ -1,13 +1,10 @@
-/* Node Modules */
 import { withSentry } from '@sentry/nextjs';
 
-/* Constants */
-import { COOKIE } from 'Constants/constants';
-
-/* Utils */
-import { getApiBaseUrl } from 'Utils/urlUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { COOKIE } from 'Constants/constants';
 
 function handler(req, res) {
 	const { token, redirectUrl } = req.query;

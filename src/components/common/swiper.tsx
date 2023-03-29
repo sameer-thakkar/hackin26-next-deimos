@@ -1,7 +1,8 @@
 // @ts-nocheck
 import React from 'react';
-import { Pagination, Navigation, Autoplay, Lazy } from 'swiper';
+import { Autoplay, Lazy,Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
+
 import Conditional from 'Components/common/conditional';
 
 import 'swiper/css';

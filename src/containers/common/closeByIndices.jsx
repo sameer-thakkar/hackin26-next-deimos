@@ -1,10 +1,11 @@
-/* Node Modules */
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+
+import { getCloseByCityCodes } from 'Utils/stateUtils';
+
 /* Actions */
 import { receiveCloseByCities } from 'Actions/city';
-import { getCloseByCityCodes } from 'Utils/stateUtils';
 
 class CloseByIndices extends Component {
 	componentDidUpdate(prevProps) {

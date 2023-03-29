@@ -1,18 +1,22 @@
 import React from 'react';
+import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { TextBlock } from '@headout/aer';
-import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
-import dynamic from 'next/dynamic';
-import {
-	getBooking,
-	getCalendarInventories,
-	getDomainConfig,
-	getPriceFetchingStatus,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
+
+import DateList from 'Containers/common/horizontalDateList';
+import TourWrapperSection from 'Containers/common/tourWrapper';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -23,19 +27,25 @@ import {
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getDomainConfig,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	setBookingTime,
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
-import SingleDateBlock from '../common/singleDate';
-import TimeList from './timeList';
-import PageLoader from 'Components/common/pageLoader';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateList from 'Containers/common/horizontalDateList';
-import BottomBar from './bottomBar';
-import { strings } from 'Constants/strings';
+
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -43,14 +53,14 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import Conditional from 'Components/common/conditional';
-import BookPageBanner from 'Components/common/bookPageBanner';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import TourWrapperSection from 'Containers/common/tourWrapper';
+import { strings } from 'Constants/strings';
+
 import TYPE_LABELS from 'Static/typography/labels';
+
+import SingleDateBlock from '../common/singleDate';
+
+import BottomBar from './bottomBar';
+import TimeList from './timeList';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 

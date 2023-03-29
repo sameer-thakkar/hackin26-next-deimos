@@ -1,12 +1,9 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
 import classNames from 'classnames';
+import styled from 'styled-components';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 
-/* Styled Components */
 const ShimmerContainer = styled.div`
 	display: flex;
 	flex-direction: column;

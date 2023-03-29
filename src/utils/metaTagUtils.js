@@ -1,13 +1,14 @@
 import { RichText } from 'prismic-reactjs';
 
-/* Constants */
-import {
-	FILTER_VIEW_PAGE_TYPE,
-	SEO_INDEXABLE_LANGUAGE_CODES,
-} from 'Constants/constants';
-import { ORGANIZATION, WEBSITE } from 'Constants/schema';
+import embedStructuredData from 'Components/common/embedStructuredData';
 
-/* Utils */
+import {
+	getBreadcrumbsForCollectionPage,
+	getBreadCrumbsForFilterViewPage,
+} from 'Utils/collectionsUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getCategoryInfo, getProductCard } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -15,16 +16,12 @@ import {
 	getSEOLanguageLabel,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
-import { getCategoryInfo, getProductCard } from 'Utils/stateUtils';
-import {
-	getBreadcrumbsForCollectionPage,
-	getBreadCrumbsForFilterViewPage,
-} from 'Utils/collectionsUtils';
-import { sanitiseURLProtocol } from 'Utils/imageUtils';
-import PlatformUtils from 'Utils/platformUtils';
 
-/* Components */
-import embedStructuredData from 'Components/common/embedStructuredData';
+import {
+	FILTER_VIEW_PAGE_TYPE,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
+import { ORGANIZATION, WEBSITE } from 'Constants/schema';
 
 export const getHrefLangTags = path => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {

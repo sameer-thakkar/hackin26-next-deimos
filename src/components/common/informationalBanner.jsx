@@ -1,17 +1,19 @@
 import React from 'react';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { withRouter } from 'next/router';
-import { getFontDetailsByLabel } from '@headout/aer';
 
-import { getCancellationPolicyString } from 'Utils/productUtils';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { getCancellationPolicyString } from 'Utils/productUtils';
+
+import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 
 const InfoBanner = styled.div`
 	display: grid;

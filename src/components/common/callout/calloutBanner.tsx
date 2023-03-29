@@ -1,10 +1,13 @@
-import WarningIcon from 'Assets/svg/warningIcon';
-import { DummyCallout, VoucherCallout } from '../vouchers/voucher/styles';
-import { strings } from 'Constants/strings';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import { InfoIcon } from 'Assets/svg/infoIcon';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { InfoIcon } from 'Assets/svg/infoIcon';
+import WarningIcon from 'Assets/svg/warningIcon';
+
+import { strings } from 'Constants/strings';
+
+import { DummyCallout, VoucherCallout } from '../vouchers/voucher/styles';
 
 const CalloutBanner = ({
 	type,

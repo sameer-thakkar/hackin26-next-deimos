@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
+
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 

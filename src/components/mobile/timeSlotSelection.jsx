@@ -1,14 +1,17 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import TimeSlot from './timeSlot';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { getDistinctTimes } from 'Utils/pricingUtils';
+import PropTypes from 'prop-types';
+
 import { getTimeSlot } from 'Utils/bookingUtils';
 import { log } from 'Utils/logUtils';
-import { setBookingSlot } from 'Actions/booking';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import { scrollTo } from 'Utils/scrollUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+
+import { setBookingSlot } from 'Actions/booking';
+
+import TimeSlot from './timeSlot';
 
 /**
  * Takes care of time slot selection after the date

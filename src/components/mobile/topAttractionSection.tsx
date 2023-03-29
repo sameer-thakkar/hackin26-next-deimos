@@ -1,42 +1,37 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 
-/* Constants */
-import { strings } from 'Constants/strings';
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
-
-/* Assets */
 import { ChevronRight } from 'Assets/svg/productCard';
 
-/* Utilities */
 import {
 	getAllPlacesToVisitAsPath,
 	getAllPlacesToVisitHref,
 } from 'Utils/collectionsUtils';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
-import { connect } from 'react-redux';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
-/* Styled Components */
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const TopAttractionSectionWrapper = styled.div`
 	margin-top: 2.4em;
 	width: 100%;

@@ -1,27 +1,32 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
+
+import { trackEvent } from 'Utils/analytics';
+import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
+import { formatPrice } from 'Utils/gen';
+import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { setBookingPeople } from 'Actions/booking';
+
 import {
 	BOOKING_FLOW_TYPE,
 	PAX_TYPES,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { setBookingPeople } from 'Actions/booking';
-import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-import { formatPrice } from 'Utils/gen';
-import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { trackEvent } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 
 const MobileGroupSelection = styled.div`
 	margin-top: -0.6rem;

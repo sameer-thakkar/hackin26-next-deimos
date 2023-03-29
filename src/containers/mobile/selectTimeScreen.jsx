@@ -1,24 +1,28 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+
+import SlideUpPopup from 'Components/mobile/slideUpPopup';
+
+import { trackMwebDrawer } from 'Utils/analytics';
+import {
+	bookingFlowReplace,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
 	getDomainConfig,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import {
-	bookingFlowReplace,
-	getAnalyticsFlowType,
-} from 'Utils/bookingFlowUtils';
-import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import TimeList from './timeList';
-import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE, MWEB_DRAWER_TYPES } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { trackMwebDrawer } from 'Utils/analytics';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE, MWEB_DRAWER_TYPES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import TimeList from './timeList';
 
 class SelectTimeScreen extends React.PureComponent {
 	static propTypes = {

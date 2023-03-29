@@ -1,10 +1,10 @@
 import React from 'react';
 import groupBy from 'lodash.groupby';
-import { formatTime } from 'Utils/dateUtils';
+
 import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
+import { formatTime } from 'Utils/dateUtils';
 
 import { ISeatingChartMobile } from './interface';
-
 import { SeatingChartWrapper } from './style';
 
 export default class SeatingChart extends React.Component<

@@ -1,4 +1,22 @@
 //Actions
+import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
+import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import { fetchOrderStatusConfirmation } from 'Thunks/order';
+import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import { fetchPricingForRange } from 'Thunks/pricing';
+import { fetchProduct } from 'Thunks/product';
+import { fetchProductList } from 'Thunks/productList';
+import { fetchReserveSessionKey } from 'Thunks/reserve';
+import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
+import { fetchSimilarProducts } from 'Thunks/similarProducts';
+import { fetchTickets } from 'Thunks/ticket';
+//Thunks
+import { fetchUserDetails } from 'Thunks/user';
+import {
+	setShouldRemoveUrgencyBanner,
+	setUrgencyBannerCouponApplied,
+} from 'Actions/biLink';
 import {
 	applyPromoCode,
 	resetBookingStore,
@@ -24,12 +42,18 @@ import {
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
+import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
-import {
-	setUrgencyBannerCouponApplied,
-	setShouldRemoveUrgencyBanner,
-} from 'Actions/biLink';
 
+//Constants
+import {
+	HEADOUT_SUPPORT_LINE,
+	PAGE_TYPE,
+	SORT_TYPE,
+} from 'Constants/constants';
+
+import { getCardBin, getCardNumber } from './cardUtils';
+import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
 //Utils
 import {
 	getBooking,
@@ -63,32 +87,7 @@ import {
 	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
 	isBot as isBotfromStateUtils,
 } from './stateUtils';
-import { getCardBin, getCardNumber } from './cardUtils';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
-
-//Constants
-import {
-	HEADOUT_SUPPORT_LINE,
-	PAGE_TYPE,
-	SORT_TYPE,
-} from 'Constants/constants';
-
-//Thunks
-import { fetchUserDetails } from 'Thunks/user';
-import { fetchProductList } from 'Thunks/productList';
-import { fetchSimilarProducts } from 'Thunks/similarProducts';
-import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
-import { fetchPaymentGateway } from 'Thunks/paymentGateway';
-import { fetchProduct } from 'Thunks/product';
-import { fetchTickets } from 'Thunks/ticket';
-import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
-import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
-import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
-import { fetchPricingForRange } from 'Thunks/pricing';
-import { fetchReserveSessionKey } from 'Thunks/reserve';
-import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {

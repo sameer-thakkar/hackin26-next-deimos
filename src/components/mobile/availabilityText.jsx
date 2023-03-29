@@ -1,15 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import Conditional from '../common/conditional';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-/* Comp */
-import LSpan from '../common/localizedTags/localizedSpan';
+
+import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { AVAILABILITY_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 /* Const */
 import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
-import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { AVAILABILITY_TYPE } from 'Constants/constants';
+
+import Conditional from '../common/conditional';
+/* Comp */
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const Booster = styled.div`
 	display: grid;

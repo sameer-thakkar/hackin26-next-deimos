@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import LoginWrapper from '../common/loginWrapper';
 
 const CreditsMoreLoggedOut = ({ priceString, user }) => (

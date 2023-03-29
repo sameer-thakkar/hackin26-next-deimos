@@ -1,7 +1,8 @@
+import { getFlexiTours } from 'Utils/bookingFlowUtils';
+import { takeOutKeys } from 'Utils/gen';
+
 import { FLEXIBLE_START_TIME, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { takeOutKeys } from 'Utils/gen';
-import { getFlexiTours } from 'Utils/bookingFlowUtils';
 
 export const getDuration = (duration, inventoryType) => {
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {

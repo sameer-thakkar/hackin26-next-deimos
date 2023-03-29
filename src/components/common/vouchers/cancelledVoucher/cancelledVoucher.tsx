@@ -1,9 +1,13 @@
 import React from 'react';
+
 import Logo from 'Containers/common/logo';
+
 import HelpSection from 'Components/common/helpSection/helpSection';
-import { CancelledVoucherContainer } from './styles';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+
 import { strings } from 'Constants/strings';
+
+import { CancelledVoucherContainer } from './styles';
 
 export default function CancelledVoucher({ language }) {
 	return (

@@ -1,15 +1,15 @@
 /* Packages */
 import React, { useState } from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Constants */
+import Conditional from 'Components/common/conditional';
+
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-/* Components */
-import Conditional from 'Components/common/conditional';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 const ModalOverlay = styled.div`
 	position: fixed;

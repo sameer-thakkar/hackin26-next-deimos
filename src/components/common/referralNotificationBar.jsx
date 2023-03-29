@@ -1,13 +1,17 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
-import { isServer } from 'Utils/envUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import EmbedSVG from './embedSVG';
-import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
-import { read, remove } from 'Utils/localStorageUtils';
-import Button from './button';
+import PropTypes from 'prop-types';
+
 import { CancelSvg } from 'Assets/svg/referralNotificationBar';
+
+import { isServer } from 'Utils/envUtils';
+import { read, remove } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+
+import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
+
+import Button from './button';
+import EmbedSVG from './embedSVG';
 
 if (!isServer()) {
 	require('Less/common/referral-notification-bar.less');

@@ -1,22 +1,18 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
 
-/* Components/Containers */
-import CollectionCard from 'Components/desktop/collectionCard';
-import LateralCarousel from 'Components/common/lateralCarousel';
 import Conditional from 'Components/common/conditional';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import CollectionCard from 'Components/desktop/collectionCard';
 
-/* Utilities */
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
-/* Constants */
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 const TopAttractionCarouselElement = ({

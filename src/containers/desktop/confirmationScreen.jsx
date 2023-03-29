@@ -1,46 +1,44 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import CashbackSection from 'Containers/common/cashbackSection';
+
+import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
+import HtmlSection from 'Components/common/htmlSection';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import ProductCardList from 'Components/common/productCardList';
+import ReadMoreBox from 'Components/common/readMoreBox';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
-import {
-	getNameFromUserFields,
-	getUserEmailFromUserFields,
-	updateBookingDateTimezone,
-} from 'Utils/bookingUtils';
-import { getFirstName } from 'Utils/stringUtils';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import ReadMoreBox from 'Components/common/readMoreBox';
-import HtmlSection from 'Components/common/htmlSection';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
+
+import {
+	sendVariableToDataLayer,
+	setBookingFlowVariablesInDataLayer,
+	trackConversion,
+	trackOrderCompletion,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import PropTypes from 'prop-types';
 import {
-	BOOKING_FLOW_STAGE,
-	INSTANT_CHECKOUT_TOUR_IDS,
-	ORDER_STATUS_API_POLLING_INTERVAL,
-	ORDER_STATUS_TYPES,
-	PAGE_TYPE,
-	QUERY_PARAM,
-	SORT_TYPE,
-} from 'Constants/constants';
-import {
-	getCancellationPolicyContent,
-	getTourCityCode,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-} from 'Utils/productUtils';
+	getNameFromUserFields,
+	getUserEmailFromUserFields,
+	updateBookingDateTimezone,
+} from 'Utils/bookingUtils';
 import {
 	getCorrectBookingIdForPolicyContent,
 	getStatusText,
@@ -52,25 +50,34 @@ import {
 	shouldDisableTranslate,
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
+import { getLocalTimezone } from 'Utils/dateUtils';
+import { read, write } from 'Utils/localStorageUtils';
 import {
-	sendVariableToDataLayer,
-	setBookingFlowVariablesInDataLayer,
-	trackConversion,
-	trackOrderCompletion,
-	trackPageView,
-} from 'Utils/analytics';
-import { notify } from 'Components/common/notify';
+	getCancellationPolicyContent,
+	getTourCityCode,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+} from 'Utils/productUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import {
 	getConversionTrackingParameterFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import { getLocalTimezone } from 'Utils/dateUtils';
-import { read, write } from 'Utils/localStorageUtils';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import CashbackSection from 'Containers/common/cashbackSection';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	INSTANT_CHECKOUT_TOUR_IDS,
+	ORDER_STATUS_API_POLLING_INTERVAL,
+	ORDER_STATUS_TYPES,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SORT_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const VoucherWrapper = styled.div`
 	position: relative;

@@ -1,15 +1,17 @@
 import React from 'react';
 import NextFutureImage from 'next/future/image';
-import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
-import { ERROR_MESSAGES } from 'Constants/constants';
-import { CustomImageProps } from './interface';
 
+import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
+import { logClientMessages } from 'Utils/logUtils';
+
+import { ERROR_MESSAGES } from 'Constants/constants';
+
+import { CustomImageProps } from './interface';
 import {
 	getLayoutAssociatedFutureImageStyle,
 	getShimmerStringSVGMarkup,
 	toBase64,
 } from './util';
-import { logClientMessages } from 'Utils/logUtils';
 
 const Image: React.FC<CustomImageProps> = ({
 	height,

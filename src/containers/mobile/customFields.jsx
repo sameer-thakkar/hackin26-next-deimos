@@ -1,8 +1,9 @@
 import React from 'react';
-import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { strings } from 'Constants/strings';
+import cloneDeep from 'lodash.clonedeep';
+import styled from 'styled-components';
+
 import {
 	Container,
 	ContainerItem,
@@ -13,7 +14,20 @@ import {
 	PhoneInput,
 	TextBlock,
 } from '@headout/aer';
-import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
+
+import withCookies from 'HOC/withCookies';
+
+import Conditional from 'Components/common/conditional';
+import CustomTourFields from 'Components/common/customTourFields';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import {
+	identifyGuestUser,
+	identifyUser,
+	trackCheckoutDropdownClicked,
+	trackCheckoutFieldAdded,
+} from 'Utils/analytics';
+import { isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
 	getNameFromUserFields,
@@ -22,12 +36,7 @@ import {
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
 } from 'Utils/bookingUtils';
-import {
-	DROPDOWN_TYPES,
-	FIELD_NAME,
-	PREFERRED_COUNTRIES_CODES,
-} from 'Constants/constants';
-import { checkEmail } from 'Utils/validationUtils';
+import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import {
 	getCurrentCountryCode,
 	getPricing,
@@ -35,23 +44,21 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import { setTourUserDetails, setUserDetails } from 'Actions/booking';
-import {
-	identifyGuestUser,
-	identifyUser,
-	trackCheckoutDropdownClicked,
-	trackCheckoutFieldAdded,
-} from 'Utils/analytics';
-import { isComboVariant } from 'Utils/bookingFlowUtils';
-import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Conditional from 'Components/common/conditional';
-import styled from 'styled-components';
+import { checkEmail } from 'Utils/validationUtils';
+
+import { setTourUserDetails, setUserDetails } from 'Actions/booking';
+
+import {
+	DROPDOWN_TYPES,
+	FIELD_NAME,
+	PREFERRED_COUNTRIES_CODES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import CustomTourFields from 'Components/common/customTourFields';
-import cloneDeep from 'lodash.clonedeep';
 
 /*
 found this chromium issue about not respecting autocomplete="off"

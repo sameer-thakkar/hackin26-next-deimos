@@ -1,31 +1,35 @@
 import React from 'react';
 import Link from 'next/link';
 import Router from 'next/router';
-import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 
+import withCookies from 'HOC/withCookies';
+
+import HeadoutPitch from 'Containers/common/headoutPitch';
 import ReviewsPageBase, {
 	connectReviewsPage,
 } from 'Containers/common/reviewsPage';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import PageLoader from 'Components/common/pageLoader';
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import Conditional from 'Components/common/conditional';
-
-import SideBarAlert from 'Components/desktop/sideBarAlert';
-
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import { getURLSlugForEntity } from 'Utils/productUtils';
-import { sendAlertData } from 'Utils/subscriptionUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
-import fonts from 'Static/typography/fonts';
-import { LeftArrowSvg } from 'Assets/svg/product';
-import colors from 'Static/typography/colors';
-import ReviewSection from 'Components/desktop/reviewSection';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
-import HeadoutPitch from 'Containers/common/headoutPitch';
+import ReviewSection from 'Components/desktop/reviewSection';
+import SideBarAlert from 'Components/desktop/sideBarAlert';
+import WishlistModal from 'Components/desktop/wishlistModal';
+
+import { LeftArrowSvg } from 'Assets/svg/product';
+
+import HelmetUtilities from 'Utils/helmetUtils';
+import { getURLSlugForEntity } from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { sendAlertData } from 'Utils/subscriptionUtils';
+
+import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const ReviewsPageWrapper = styled.div`
 	width: 120rem;

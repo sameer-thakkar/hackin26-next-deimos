@@ -1,8 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StickyFooter from './stickyFooter';
-import Header from './header';
+
 import Conditional from 'Components/common/conditional';
+
+import Header from './header';
+import StickyFooter from './stickyFooter';
 
 const StickyHeaderFooter = ({
 	show,

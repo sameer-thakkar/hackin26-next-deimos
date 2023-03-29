@@ -1,21 +1,21 @@
-/* Node Modules */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import Conditional from 'Components/common/conditional';
 
-/* Utilities */
-import { getApiString, getWebPathString } from 'Utils/urlUtils';
-import { getCurrentPage } from 'Utils/stateUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import { trackEvent } from 'Utils/analytics';
+import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
-/* Constants */
+import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
+import { getApiString, getWebPathString } from 'Utils/urlUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
 	SEARCH_LOCATION,
@@ -23,11 +23,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchInputWrapper = styled.div`
 	border-radius: 8px;

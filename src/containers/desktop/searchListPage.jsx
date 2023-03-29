@@ -1,12 +1,16 @@
-/* Node Dependencies */
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utilities */
+import Conditional from 'Components/common/conditional';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import PageLoader from 'Components/common/pageLoader';
+
+import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	checkSearchListResults,
 	hasSearchResults,
@@ -15,14 +19,9 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
-import HelmetUtilities from 'Utils/helmetUtils';
 
-/* Components/Containers */
-import PageLoader from 'Components/common/pageLoader';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import Conditional from 'Components/common/conditional';
-/* Constants */
 import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 

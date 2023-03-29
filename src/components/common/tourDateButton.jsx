@@ -1,9 +1,12 @@
 import React from 'react';
-import { DateListItem } from '@headout/aer';
-import { strings } from 'Constants/strings';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
+import { DateListItem } from '@headout/aer';
+
 import { formatToDay } from 'Utils/dateUtils';
+
+import { strings } from 'Constants/strings';
 
 const TourDateButtonContainer = styled.div`
 	background: none;

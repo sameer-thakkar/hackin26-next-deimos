@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import SearchPlaceholder from 'Components/common/searchPlaceholder';
 
-import { trackEvent } from 'Utils/analytics';
-import { getSandboxID } from 'Utils/stateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+
+import { trackEvent } from 'Utils/analytics';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getSandboxID } from 'Utils/stateUtils';
+
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
@@ -20,6 +20,9 @@ import {
 } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledSearchInputWrapper = styled.div<{ $isSticky: boolean }>`
 	position: relative;

@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import DropdownField from './dropdownField';
 
 class DropdownFieldValidated extends React.PureComponent {

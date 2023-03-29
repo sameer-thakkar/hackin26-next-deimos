@@ -1,11 +1,13 @@
+import { notify } from 'Components/common/notify';
+
 import fetch from 'Utils/fetchWrapper';
-import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
 import { error } from 'Utils/logUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import { receiveBlogPosts, requestBlogPosts } from 'Actions/blogs';
-import { notify } from 'Components/common/notify';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 interface TFetchBlogPostsTypes {
 	categoryId?: string;

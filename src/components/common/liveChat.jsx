@@ -1,11 +1,13 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import { useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
+
 import { loadChat } from 'Utils/chatUtils';
-import { LIVE_CHAT_DELAY } from 'Constants/constants';
-import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+
+import { LIVE_CHAT_DELAY } from 'Constants/constants';
 
 const LiveChat = ({ isBot, location }) => {
 	const isLiveChatDisabled = useSelector(

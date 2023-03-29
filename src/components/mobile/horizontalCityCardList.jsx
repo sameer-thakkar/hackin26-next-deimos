@@ -1,12 +1,13 @@
-/* Node Modules */
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
-/* Components */
-import HorizontalCard from 'Components/mobile/horizontalCard';
+import PropTypes from 'prop-types';
+
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Utils */
+import HorizontalCard from 'Components/mobile/horizontalCard';
+
+import { ChevronRight } from 'Assets/svg/productCard';
+
 import {
 	getCity,
 	getCityCountryName,
@@ -14,14 +15,12 @@ import {
 	getCityImage,
 	getCityUrl,
 } from 'Utils/cityUtils';
-/* Constants */
-import { strings } from 'Constants/strings';
+
 import {
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
-/* Assets */
-import { ChevronRight } from 'Assets/svg/productCard';
+import { strings } from 'Constants/strings';
 
 const HorizontalCityCardList = ({
 	cityCodes,

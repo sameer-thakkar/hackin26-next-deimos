@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+
 import useActivityObserver from 'Hooks/useActivityObserver';
 
 import { ACTIVITY_TYPES } from 'Constants/constants';

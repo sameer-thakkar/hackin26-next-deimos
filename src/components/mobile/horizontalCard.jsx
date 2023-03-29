@@ -1,18 +1,15 @@
-/* Node Modules */
 import React from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import Image from 'Components/common/image';
 
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const HorizontalCardWrapper = styled.div`
 	display: inline-block;
 	font-size: 10px;

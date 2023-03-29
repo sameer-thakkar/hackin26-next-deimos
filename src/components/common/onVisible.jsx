@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { isServer } from 'Utils/envUtils';
+
 import addPassiveEventListener from 'Utils/addPassiveEventListener';
+import { isServer } from 'Utils/envUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 const isIntersectionSupported =

@@ -1,11 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import PlatformUtils from 'Utils/platformUtils';
+
+import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { strings } from 'Constants/strings';
-import PlatformUtils from 'Utils/platformUtils';
-import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
 
 const StyledContainer = styled.section`
 	min-height: 13.2rem;

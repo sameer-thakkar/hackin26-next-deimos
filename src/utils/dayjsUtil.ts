@@ -1,14 +1,13 @@
 import dayjs from 'dayjs';
-
-import dayjsUTCPlugin from 'dayjs/plugin/utc';
-import dayjsTimezonePlugin from 'dayjs/plugin/timezone';
+import dayjsAdvancedFormatPlugin from 'dayjs/plugin/advancedFormat';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 import dayjsDurationPlugin from 'dayjs/plugin/duration';
 import dayjsIsBetweenPlugin from 'dayjs/plugin/isBetween';
+import dayjsIsSameOrAfterPlugin from 'dayjs/plugin/isSameOrAfter';
 import dayjsLocaleDataPlugin from 'dayjs/plugin/localeData';
 import dayjsLocalizedFormatPlugin from 'dayjs/plugin/localizedFormat';
-import dayjsIsSameOrAfterPlugin from 'dayjs/plugin/isSameOrAfter';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-import dayjsAdvancedFormatPlugin from 'dayjs/plugin/advancedFormat';
+import dayjsTimezonePlugin from 'dayjs/plugin/timezone';
+import dayjsUTCPlugin from 'dayjs/plugin/utc';
 
 /**
  * Plugins to allow using dayjs time-zone, locale, UTC and duration methods

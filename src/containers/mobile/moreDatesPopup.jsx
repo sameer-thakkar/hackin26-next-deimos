@@ -1,18 +1,20 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import dayjs from 'Utils/dayjsUtil';
-/* Utils */
-import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
-import { format } from 'Utils/dateUtils';
-/* Actions */
-import { setBookingDate } from 'Actions/booking';
-/* Components */
-import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
+
 import DateBig from 'Containers/common/dateBig';
+
 import DatePickerBigBase from 'Components/common/datePickerBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constants */
+import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
+
+import { format } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
+
+/* Actions */
+import { setBookingDate } from 'Actions/booking';
+
 import { strings } from 'Constants/strings';
 
 class BookingCalendarPopup extends DatePickerBigBase {

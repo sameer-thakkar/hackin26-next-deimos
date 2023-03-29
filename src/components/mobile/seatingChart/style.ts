@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

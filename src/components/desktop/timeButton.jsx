@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
 import { getHumanReadableTime } from 'Utils/dateUtils';
+
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const TimeButton = ({ isActive, timeSlot, onTimeSlotClick, timeSlotKey }) => (
 	<div

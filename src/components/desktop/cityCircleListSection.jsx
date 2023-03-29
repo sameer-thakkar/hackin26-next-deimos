@@ -1,10 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { getWebPathString } from 'Utils/urlUtils';
-import { isServer } from 'Utils/envUtils';
-import LateralCarousel from 'Components/common/lateralCarousel';
 import CityCardCircle from 'Components/common/cityCardCircle';
+import LateralCarousel from 'Components/common/lateralCarousel';
+
+import { isServer } from 'Utils/envUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
 class CityCircleListSection extends React.PureComponent {
 	static propTypes = {

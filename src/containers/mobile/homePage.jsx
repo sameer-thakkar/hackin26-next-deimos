@@ -1,24 +1,45 @@
-/* Node Modules */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import dynamic from 'next/dynamic';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 
-/* Components/Containers */
-import BannerCarousel from 'Components/mobile/bannerCarousel';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-import PageLoader from 'Components/common/pageLoader';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import PageLoader from 'Components/common/pageLoader';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import BannerCarousel from 'Components/mobile/bannerCarousel';
+import DownloadSection from 'Components/mobile/downloadSection';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
-import Conditional from 'Components/common/conditional';
+
+import { trackEvent } from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+import {
+	mapDispatchToProps,
+	mapStateToProps,
+	sendHomePageViewEvent,
+} from 'Utils/homePage';
+
+import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
+import {
+	BANNER_IMAGE_URLS_MOBILE,
+	GLOBAL_CITY_CODE,
+	PAGE_TYPE,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 const ReviewsSection = dynamic(
 	() => import('Components/mobile/globalReviewSection'),
 	{
@@ -32,31 +53,6 @@ const PartnersSection = dynamic(
 	},
 );
 
-/* Utilities */
-import {
-	mapDispatchToProps,
-	mapStateToProps,
-	sendHomePageViewEvent,
-} from 'Utils/homePage';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { trackEvent } from 'Utils/analytics';
-
-/* Constants */
-import {
-	BANNER_IMAGE_URLS_MOBILE,
-	GLOBAL_CITY_CODE,
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
-import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-
-/* Styled Components */
 const HomePageWrapper = styled.div`
 	.view-all-text {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};

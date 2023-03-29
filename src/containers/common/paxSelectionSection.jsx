@@ -1,25 +1,30 @@
 import React, { useEffect, useRef } from 'react';
-import { animateScroll as reactScroll } from 'react-scroll';
-import styled from 'styled-components';
 import { useDispatch, useSelector } from 'react-redux';
-import { getFontDetailsByLabel } from '@headout/aer';
+import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
+import styled from 'styled-components';
 
-import { setBookingPeople } from 'Actions/booking';
-import PersonSelection from 'Components/desktop/personSelection';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
 import GroupSelection from 'Components/common/groupSelection';
-import TYPE_LABELS from 'Static/typography/labels';
-import { PROFILE_TYPE } from 'Constants/constants';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import PersonSelection from 'Components/desktop/personSelection';
+
+import { trackEvent } from 'Utils/analytics';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { getTour } from 'Utils/pricingUtils';
-import colors from 'Static/typography/colors';
-import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+
+import { setBookingPeople } from 'Actions/booking';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { trackEvent } from 'Utils/analytics';
+import { PROFILE_TYPE } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectionContainer = styled.div`
 	max-width: 76.3rem;

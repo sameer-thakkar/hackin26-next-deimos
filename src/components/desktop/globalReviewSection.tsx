@@ -1,16 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { REVIEWS_DATA } from 'Static/labels/reviewsLabels/english';
-import { TrackScrollIntoView } from '../common/trackInViewWrapper';
-import ReviewCard from '../common/globalCustomerReviewCard';
-import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
-import colors from 'Static/typography/colors';
-import LH1 from '../common/localizedTags/localizedHeading1';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import TYPE_LABELS from 'Static/typography/labels';
-import SliderWrapper from '../common/slickWrapper/slider';
+
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
 import { generateRandomArray } from 'Utils/gen';
+
 import { HEART_URL } from 'Constants/constants';
+
+import { REVIEWS_DATA } from 'Static/labels/reviewsLabels/english';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import ReviewCard from '../common/globalCustomerReviewCard';
+import LH1 from '../common/localizedTags/localizedHeading1';
+import SliderWrapper from '../common/slickWrapper/slider';
+import { TrackScrollIntoView } from '../common/trackInViewWrapper';
 
 const StyledContainer = styled.div`
 	position: relative;

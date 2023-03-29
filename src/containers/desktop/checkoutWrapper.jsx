@@ -1,20 +1,24 @@
 import React from 'react';
-import { POST_CHECKOUT_STAGES } from 'Constants/constants';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import PropTypes from 'prop-types';
+
+import PageLoader from 'Components/common/pageLoader';
+
 import {
 	bookingFlowPush,
 	getCheckoutMetadataRequestObject,
 	getConfirmationStage,
 	getFlowType,
 } from 'Utils/bookingFlowUtils';
-import PropTypes from 'prop-types';
-import PageLoader from 'Components/common/pageLoader';
-import CheckoutScreen from './checkoutScreen';
 import { getBreakupObject } from 'Utils/breakupUtils';
-import { getIsApplied } from 'Utils/promoUtils';
 import { read } from 'Utils/localStorageUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getIsApplied } from 'Utils/promoUtils';
+
+import { POST_CHECKOUT_STAGES } from 'Constants/constants';
+
+import CheckoutScreen from './checkoutScreen';
 
 class CheckoutWrapper extends React.Component {
 	static propTypes = {

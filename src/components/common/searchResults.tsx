@@ -1,23 +1,19 @@
-/* Node Dependencies */
 import { connect } from 'react-redux';
-import styled from 'styled-components';
 import classNames from 'classnames';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utilities */
-import { getWebPathString } from 'Utils/urlUtils';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
-
-/* Components/Containers */
 import Conditional from 'Components/common/conditional';
 
-/* Constants */
-import TYPE_LABELS from 'Static/typography/labels';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { getWebPathString } from 'Utils/urlUtils';
+
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 import SearchItem from './searchItem';
 
-/* Styled Components */
 const ResultSection = styled.div`
 	display: flex;
 	flex-direction: column;

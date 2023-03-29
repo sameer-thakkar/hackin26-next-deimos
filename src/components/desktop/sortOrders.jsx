@@ -1,11 +1,9 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
 
-/* Components/Containers */
 import SortingDropdown from 'Components/desktop/sortingDropdown';
 
-/* Utilities */
+import { trackEvent } from 'Utils/analytics';
 import {
 	getFilters,
 	getQueryObject,
@@ -13,13 +11,11 @@ import {
 	removeKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
-import { trackEvent } from 'Utils/analytics';
 
-/* Constants */
 import { SORT_FILTER_KEYS, SORT_MODE } from 'Constants/constants';
+
 import { EN } from 'Static/labels/english';
 
-/* Styled Components */
 const SortOrdersContainer = styled.div``;
 
 const SortOrdersElements = props => {

@@ -1,9 +1,8 @@
 import React from 'react';
-import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import Cleave from 'cleave.js/react';
-import InputFieldAnimated from '../common/inputFieldAnimated';
-import InputFieldValidated from '../common/inputFieldValidated';
+
 import {
 	getType,
 	isValidCardNumber as isValidCardNumberfromCardUtils,
@@ -12,10 +11,14 @@ import {
 	isValidName,
 	normalizeCardNumber,
 } from 'Utils/cardUtils';
-import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import LSpan from '../common/localizedTags/localizedSpan';
+
 import { strings } from 'Constants/strings';
+
+import InputFieldAnimated from '../common/inputFieldAnimated';
+import InputFieldValidated from '../common/inputFieldValidated';
+import LSpan from '../common/localizedTags/localizedSpan';
+import PaymentCardComponentBase from '../common/paymentCardComponent';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	render() {

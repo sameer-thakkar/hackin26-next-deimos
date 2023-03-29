@@ -1,24 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import Link from 'next/link';
-import styled from 'styled-components';
-import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel, tokens } from '@headout/aer';
+
 import Logo from 'Containers/common/logo';
-import SocialMedia from 'Components/common/socialMedia';
+
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import {
-	AFFILIATES_PORTAL_LINK,
-	BLOG_LINK,
-	COMPANY_BLOG_LINK,
-	HUB_LINK,
-	INFLUENCER_PROGRAM_LINK,
-	JOIN_HEADOUT_LINK,
-	TOP_PERFORMING_CITIES,
-} from 'Constants/constants';
+import SocialMedia from 'Components/common/socialMedia';
+
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
 	getCurrentLanguageCode,
@@ -34,8 +30,18 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+
+import {
+	AFFILIATES_PORTAL_LINK,
+	BLOG_LINK,
+	COMPANY_BLOG_LINK,
+	HUB_LINK,
+	INFLUENCER_PROGRAM_LINK,
+	JOIN_HEADOUT_LINK,
+	TOP_PERFORMING_CITIES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import TYPE_LABELS from 'Static/typography/labels';
 
 const breakpoint = 700;

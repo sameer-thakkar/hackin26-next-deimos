@@ -1,8 +1,7 @@
-/* Node Dependencies */
 import React from 'react';
-/* Components/Containers */
+
 import AffiliatesLoginPage from 'Containers/common/affiliatesLogin';
-/* Utilities */
+
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 

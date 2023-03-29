@@ -1,12 +1,14 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Constants */
-import { strings } from 'Constants/strings';
-/* Utilities */
-import { formatPrice } from 'Utils/gen';
+
 import { CurrencyTeaseSvg } from 'Assets/svg/productPage';
+
+import { formatPrice } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 

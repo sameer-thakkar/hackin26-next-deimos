@@ -1,19 +1,15 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Utils */
+import BlogCard from 'Components/common/blogCard';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import RenderOneOf from 'Components/common/renderOneOf';
+import MobileCarousel from 'Components/mobile/mobileCarousel';
+
 import PlatformUtils from 'Utils/platformUtils';
 
-/* Components */
-import LateralCarousel from 'Components/common/lateralCarousel';
-import MobileCarousel from 'Components/mobile/mobileCarousel';
-import BlogCard from 'Components/common/blogCard';
-import RenderOneOf from 'Components/common/renderOneOf';
-
-/* Constants */
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 import {
 	BLOG_PAGE_TYPE,
 	BLOG_POSTS_TYPE,
@@ -22,6 +18,9 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BlogsContainer = styled.div<{ hasGreyBackground: boolean }>`
 	margin-top: 4.8rem;

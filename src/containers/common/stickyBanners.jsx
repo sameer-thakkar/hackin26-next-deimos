@@ -1,7 +1,9 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-import PromotionalPopup from 'Components/desktop/promotionalPopup';
+
 import CouponCodeBanner from 'Components/common/couponCodeBanner';
+import PromotionalPopup from 'Components/desktop/promotionalPopup';
+
 import PlatformUtils from 'Utils/platformUtils';
 
 const StickyBanner = ({ router: location }) => {

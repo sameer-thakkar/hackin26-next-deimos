@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { LongRightArrowSvg } from 'Assets/svg/bookingPage';
 
 class BookingEditSection extends React.PureComponent {

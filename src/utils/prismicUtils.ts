@@ -1,5 +1,6 @@
-import { PrismicClient } from '../../config/prismic-config';
 import { PRISMIC_CUSTOM_TYPES, PRISMIC_LOCALE_MAP } from 'Constants/constants';
+
+import { PrismicClient } from '../../config/prismic-config';
 
 class Stack extends Array {
 	peek() {

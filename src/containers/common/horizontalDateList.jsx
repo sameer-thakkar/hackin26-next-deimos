@@ -1,21 +1,22 @@
-/* Node Dependencies */
 import React from 'react';
+import { connect } from 'react-redux';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Calendar from 'Containers/common/calendar';
-import TourDateButton from 'Components/common/tourDateButton';
-import Conditional from 'Components/common/conditional';
-
-/* Utilities */
 import withCookies from 'HOC/withCookies';
-import PlatformUtils from 'Utils/platformUtils';
+
+import Calendar from 'Containers/common/calendar';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourDateButton from 'Components/common/tourDateButton';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
@@ -24,6 +25,12 @@ import {
 	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
+import { readDateSelection } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -31,11 +38,6 @@ import {
 	getCurrenciesMap,
 	getPricing,
 } from 'Utils/stateUtils';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
-import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
-import { readDateSelection } from 'Utils/localStorageUtils';
 
 /* Actions */
 import {
@@ -44,20 +46,15 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	CALENDAR_CONSTS,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Assets */
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const MoreDatesButtonWrapper = styled.div`
 	display: flex;

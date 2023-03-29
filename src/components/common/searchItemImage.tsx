@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import styled from 'styled-components';
 
-import Image from 'Components/common/image';
 import Conditional from 'Components/common/conditional';
-
-import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
-import colors from 'Static/typography/colors';
+import Image from 'Components/common/image';
 
 import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
 import { CollectionsSvg } from 'Assets/svg/feedPage/CollectionsSvg';
 import { LocationSvg } from 'Assets/svg/feedPage/LocationSvg';
 import { StackedCardSvg } from 'Assets/svg/feedPage/StackedCardSvg';
+
+import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
 
 const IconContainer = styled.div<{
 	$showStackedCards?: boolean;

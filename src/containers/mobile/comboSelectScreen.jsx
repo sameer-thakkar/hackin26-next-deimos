@@ -1,8 +1,23 @@
 import React, { useEffect } from 'react';
-import styled from 'styled-components';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import PageLoader from 'Components/common/pageLoader';
+import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
+import TourDetailsSelection from 'Components/mobile/tourDetailsSelection';
+
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+} from 'Utils/bookingFlowUtils';
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
 import {
 	getBooking,
 	getDomainConfig,
@@ -10,35 +25,25 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-import PageLoader from 'Components/common/pageLoader';
-import TourDetailsSelection from 'Components/mobile/tourDetailsSelection';
-import {
-	getTourSelectionState,
-	triggerSelectPageEvents,
-} from 'Utils/bookingUtils';
 import {
 	getQueryObjectFromUrl,
 	getSanitizedTourPaxQuery,
 	removePageQuery,
 } from 'Utils/urlUtils';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
-import fonts from 'Static/typography/fonts';
-import { validateTourPaxSelections } from 'Utils/validationUtils';
-import {
-	getAnalyticsFlowType,
-	getBookingFlowRoutes,
-} from 'Utils/bookingFlowUtils';
-import BookingSummaryCard from 'Components/mobile/bookingSummaryCard';
-import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+
 import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelections = styled.div`
 	padding: 2.4rem 2.4rem 0;

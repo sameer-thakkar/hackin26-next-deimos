@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
-import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPE } from 'Constants/constants';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const CompliancePageH2 = styled.h2`
 	color: #545454;

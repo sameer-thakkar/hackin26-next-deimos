@@ -1,13 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import sliceHandler from './slices/sliceHandler';
 import styled from 'styled-components';
+
 import {
 	convertRichTextToAccordion,
 	extractH2AsAccordionFromRichText,
 } from 'Utils/prismicUtils';
-import colors from 'Static/typography/colors';
+
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+
+import sliceHandler from './slices/sliceHandler';
 
 const LongformWrapper = styled.div`
 	font-size: 10px;

@@ -1,17 +1,14 @@
-/* Node Dependencies */
 import React from 'react';
 
-/* Utilities */
-import { PAGE_TYPE } from 'Constants/constants';
+import StudentAndGraduatePageElements from 'Containers/common/studentAndGraduatePage';
+
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getHrefLangTags } from 'Utils/metaTagUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
 
-/* Redux Store */
 import { changePage } from 'Actions/page';
 
-/* Components/Containers */
-import StudentAndGraduatePageElements from 'Containers/common/studentAndGraduatePage';
+import { PAGE_TYPE } from 'Constants/constants';
 
 const getTitle = () => 'Student & Graduates';
 

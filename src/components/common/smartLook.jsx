@@ -1,15 +1,12 @@
-/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 
-/* Utilities */
-import { getSmartLookKey } from 'Utils/keyUtils';
-import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { getSmartLookKey } from 'Utils/keyUtils';
+import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
 
-/* Constants */
 import { COOKIE } from 'Constants/constants';
 
 class SmartLook extends React.Component {

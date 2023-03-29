@@ -1,20 +1,38 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import dayjs from 'dayjs';
-import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
-import TicketSection from 'Components/common/ticketSection/ticketSection';
+
 import Logo from 'Containers/common/logo';
-import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
+
+import CalloutBanner from 'Components/common/callout/calloutBanner';
 import Conditional from 'Components/common/conditional';
+import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
+import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
+import TicketSection from 'Components/common/ticketSection/ticketSection';
+import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
+
+import { getBaseUrl } from 'Utils/urlUtils';
 import {
+	getIsDurationFixed,
 	getPaxDetailString,
 	getSeatmapDetailString,
 	getTicket,
-	timeConversion,
-	getIsDurationFixed,
 	getValidity,
+	timeConversion,
 } from 'Utils/voucherUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
+
+import { strings } from 'Constants/strings';
+
+import {
+	TicketRedemptionMethods,
+	TicketVisibilityOverride,
+	TVoucherData,
+} from './interface';
 import {
 	PageIndicator,
 	VendorImage,
@@ -27,19 +45,6 @@ import {
 	VoucherPaxDetails,
 	VoucherTicketContainer,
 } from './styles';
-import { strings } from 'Constants/strings';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import CalloutBanner from 'Components/common/callout/calloutBanner';
-import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
-import {
-	TicketRedemptionMethods,
-	TicketVisibilityOverride,
-	TVoucherData,
-} from './interface';
-import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
 
 const VoucherBody = ({
 	bookingDetails,

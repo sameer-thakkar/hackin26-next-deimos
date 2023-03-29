@@ -1,46 +1,53 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
-import { notify } from '../common/notify';
-import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
+
+import withCookies from 'HOC/withCookies';
+
+import BookingUserDetails from 'Containers/mobile/customFields';
+
+import ApplePayButton from 'Components/common/applePayButton';
+import Conditional from 'Components/common/conditional';
+import GooglePayButton from 'Components/common/googlePayButton';
+import PayPalButton from 'Components/common/payPalButton';
+import RenderOneOf from 'Components/common/renderOneOf';
+
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
-	BOOKING_STATUS,
-	EXPRESS_CHECKOUT_OPTIONS,
-	PAYMENT_METHOD,
-} from 'Constants/constants';
+	getAnalyticsFlowType,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
+import {
+	validateBookingData,
+	validateUserFieldsInBookingData,
+} from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import {
-	validateBookingData,
-	validateUserFieldsInBookingData,
-} from 'Utils/bookingValidationUtils';
-import Button from '../common/button';
-import BookingUserDetails from 'Containers/mobile/customFields';
-import { strings } from 'Constants/strings';
-import WhyHeadoutStrip from './whyHeadoutStrip';
-import { ProductMainCheckout } from '../common/productMainCheckout';
-import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
-import CheckoutInformationalBanner from '../common/informationalBanner';
-import Conditional from 'Components/common/conditional';
-import {
-	getAnalyticsFlowType,
-	getCheckoutMetadataRequestObject,
-} from 'Utils/bookingFlowUtils';
-import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
-import GooglePayButton from 'Components/common/googlePayButton';
-import ApplePayButton from 'Components/common/applePayButton';
-import RenderOneOf from 'Components/common/renderOneOf';
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import PayPalButton from 'Components/common/payPalButton';
+import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_STATUS,
+	EXPRESS_CHECKOUT_OPTIONS,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import Button from '../common/button';
+import CheckoutInformationalBanner from '../common/informationalBanner';
+import { notify } from '../common/notify';
+import { ProductMainCheckout } from '../common/productMainCheckout';
+
+import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
+import WhyHeadoutStrip from './whyHeadoutStrip';
 
 const ButtonContainer = styled.div`
 	display: flex;

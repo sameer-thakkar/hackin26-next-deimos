@@ -1,7 +1,6 @@
-/* Node Dependencies */
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-/* Components/Containers */
+
 import PageLoader from './pageLoader';
 
 const TransitionLoader = () => {

@@ -2,8 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-import ArrowButton from './arrowButton';
 import Conditional from 'Components/common/conditional';
+
+import ArrowButton from './arrowButton';
 
 const ArrowButtonListWrapper = styled.div`
 	position: relative;

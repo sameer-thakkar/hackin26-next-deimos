@@ -1,10 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
-import LSpan from './localizedTags/localizedSpan';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from './localizedTags/localizedSpan';
 
 const BookingFlowTitleStyled = styled.div`
 	.booking-title {

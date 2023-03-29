@@ -1,6 +1,7 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
+
 import { ALL_COLLECTIONS } from 'Constants/constants';
 
 class HoverLink extends React.Component {

@@ -1,5 +1,7 @@
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
+
 import TYPE_LABELS from 'Static/typography/labels';
 
 const LfcTitleTextCombo = styled.div`

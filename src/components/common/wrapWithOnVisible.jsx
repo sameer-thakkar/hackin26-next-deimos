@@ -1,4 +1,5 @@
 import React from 'react';
+
 import OnVisible from './onVisible';
 
 const wrapWithOnVisible = (WrappedComp, onVisibleProps) => {

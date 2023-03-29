@@ -1,17 +1,13 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
 
-/* Components/Containers */
-import UniversalSearch from 'Components/desktop/universalSearch';
-import Conditional from 'Components/common/conditional';
-
-/* Utilities */
 import withCookies from 'HOC/withCookies';
-import { getDomainConfig } from 'Utils/stateUtils';
 
-/* Context */
+import Conditional from 'Components/common/conditional';
+import UniversalSearch from 'Components/desktop/universalSearch';
+
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
+import { getDomainConfig } from 'Utils/stateUtils';
 
 const UniversalSearchStrip = ({
 	searchLocation,

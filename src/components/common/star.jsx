@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import { StarEmptySvg, StarFullSvg, StarHalfSvg } from 'Assets/svg/star';
 
 const StarContainer = styled.div`

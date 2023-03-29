@@ -1,30 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
-import type { Duration } from 'dayjs/plugin/duration';
 import Router from 'next/router';
+import type { Duration } from 'dayjs/plugin/duration';
+import styled from 'styled-components';
+
+import { COLORS } from '@headout/fresh-aer';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+
+import { trackEvent } from 'Utils/analytics';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { isServer } from 'Utils/envUtils';
 import { makeTwoDigit } from 'Utils/gen';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+import { read, write } from 'Utils/localStorageUtils';
+import { log } from 'Utils/logUtils';
+
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,
 	BANNER_TYPES,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
-import Modal from '../common/modal';
-import { read, write } from 'Utils/localStorageUtils';
-import { log } from 'Utils/logUtils';
-import dayjs from 'Utils/dayjsUtil';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
-import Conditional from '../common/conditional';
-import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
-import { isServer } from 'Utils/envUtils';
-import { trackEvent } from 'Utils/analytics';
-import InputFieldValidated from '../common/inputFieldValidated';
-import fonts from 'Static/typography/fonts';
+
 import colors from 'Static/typography/colors';
-import { COLORS } from '@headout/fresh-aer';
-import { CancelIconSvg } from 'Assets/svg/feedPage/CancelIconSvg';
+import fonts from 'Static/typography/fonts';
+
+import Conditional from '../common/conditional';
+import DangerousHTML from '../common/dangerousHTML';
+import InputFieldValidated from '../common/inputFieldValidated';
+import Modal from '../common/modal';
 
 const BannerWrapper = styled.div`
 	display: flex;

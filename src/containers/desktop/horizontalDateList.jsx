@@ -1,28 +1,35 @@
-/* Node Dependencies */
 import React from 'react';
-import Router from 'next/router';
-import dynamic from 'next/dynamic';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import styled from 'styled-components';
-import dayjs from 'Utils/dayjsUtil';
-import withCookies from 'HOC/withCookies';
+import dynamic from 'next/dynamic';
+import Router from 'next/router';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateButton from 'Components/common/dateButton';
+import withCookies from 'HOC/withCookies';
+
 import Conditional from 'Components/common/conditional';
+import DateButton from 'Components/common/dateButton';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateBlock from 'Components/desktop/dateBlocks';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
+import { CalendarSvg } from 'Assets/svg/calendar';
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	handleCachedDateExpiry,
 	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { floorPrice, formatPrice } from 'Utils/gen';
+import { readDateSelection } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -30,26 +37,15 @@ import {
 	getCurrenciesMap,
 	getPricing,
 } from 'Utils/stateUtils';
-import { trackDateSelected, trackEvent } from 'Utils/analytics';
-import { floorPrice, formatPrice } from 'Utils/gen';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
-import { readDateSelection } from 'Utils/localStorageUtils';
 
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
 
-/* Constants */
-import { strings } from 'Constants/strings';
 import { TOUR_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
-/* Assets */
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { CalendarSvg } from 'Assets/svg/calendar';
-
-/* Typography */
-import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Calendar = dynamic(() => import('Containers/common/calendar'));
 

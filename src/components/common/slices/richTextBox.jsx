@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import RichContent from './richContent';
 import styled from 'styled-components';
+
+import RichContent from './richContent';
 
 const Content = styled.div``;
 

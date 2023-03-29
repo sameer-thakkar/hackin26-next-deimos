@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import HtmlSection from 'Components/common/htmlSection';
+
 import { fetchCustomHtml } from 'Utils/categoryUtils';
 
 const CustomLandingPage = props => {

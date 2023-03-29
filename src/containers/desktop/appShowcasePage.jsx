@@ -1,8 +1,11 @@
 import React from 'react';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
+
 import CityCardList from 'Components/common/cityCardListV2';
-import HelmetUtilities from 'Utils/helmetUtils';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+
+import HelmetUtilities from 'Utils/helmetUtils';
+
 import { strings } from 'Constants/strings';
 
 const AppShowcasePage = props => (

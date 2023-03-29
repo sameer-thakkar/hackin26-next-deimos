@@ -1,4 +1,5 @@
 import groupBy from 'lodash.groupby';
+
 import { RESERVATION_TYPE } from 'Constants/constants';
 
 export const getSortedOrderList = (orderList, activeTab) => {

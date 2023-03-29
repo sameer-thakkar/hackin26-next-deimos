@@ -1,33 +1,33 @@
 import React from 'react';
-import styled from 'styled-components';
-import withCookies from 'HOC/withCookies';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
 
-/* Utils */
-import { filterInventoriesByDate } from 'Utils/pricingUtils';
-import { isFixedStart } from 'Utils/bookingUtils';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import Conditional from 'Components/common/conditional';
+
 import {
 	getSortedTourSlotsProps,
 	isTourAvailableAtFilteredTime,
 } from 'Utils/bookingFlowUtils';
+import { isFixedStart } from 'Utils/bookingUtils';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { filterInventoriesByDate } from 'Utils/pricingUtils';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import {
 	formatOriginalPrice,
 	formatTimeSlotPrice,
 	getDiscountText,
 	hasDiscount,
 } from 'Utils/timeSlotUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-/* Constants */
 import { strings } from 'Constants/strings';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 
-/* Components */
-import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SlotsWrapper = styled.div`
 	width: 100%;

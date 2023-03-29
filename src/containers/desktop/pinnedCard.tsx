@@ -1,40 +1,44 @@
 // @ts-nocheck
-/* Node Dependencies */
+
 import { useRef } from 'react';
-import Link from 'next/link';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import dynamic from 'next/dynamic';
 
-/* Utilities */
-import { truncateNumber } from 'Utils/gen';
-import {
-	getDescriptorList,
-	getProductCardClickUrl,
-	getProductCashback,
-} from 'Utils/productUtils';
-import { getCity, getProductCard } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
-import { sanitiseURLProtocol } from 'Utils/imageUtils';
-import PriceBlock from 'Components/common/priceBlock';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import L1Booster from 'Components/common/l1Booster';
-import { strings } from 'Constants/strings';
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { descriptorSvg } from 'Constants/descriptorSvg';
-import { StarSvg } from 'Assets/svg/feedPage';
-import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PriceBlock from 'Components/common/priceBlock';
 import {
 	PriceContainer,
 	ProductRatingContainer,
 	Ratings,
 	Reviews,
 } from 'Components/common/productCardComponent';
+
+import { StarSvg } from 'Assets/svg/feedPage';
+
+import { trackEvent } from 'Utils/analytics';
+import { truncateNumber } from 'Utils/gen';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import {
+	getDescriptorList,
+	getProductCardClickUrl,
+	getProductCashback,
+} from 'Utils/productUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
+
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { descriptorSvg } from 'Constants/descriptorSvg';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardMediaCarousel = dynamic(
 	() => import('Components/common/mediaCarousel'),

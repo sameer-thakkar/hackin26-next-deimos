@@ -1,8 +1,9 @@
 import fetch from 'Utils/fetchWrapper';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { error } from 'Utils/logUtils';
-import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
 import { receiveSessionKey, reserveSeats } from 'Actions/reserve';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchReserveSessionKey =
 	({

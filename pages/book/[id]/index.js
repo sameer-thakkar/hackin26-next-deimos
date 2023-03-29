@@ -1,71 +1,14 @@
 import React from 'react';
-import { strings } from 'Constants/strings';
-import cookie from 'nookies';
 import { useDispatch, useSelector } from 'react-redux';
+import cookie from 'nookies';
+
+import { renderError } from 'Server/errors';
+
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_TYPE,
-	COMBO_SUBSTEP,
-	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
-	INSTANT_CHECKOUT_TOUR_IDS,
-	PAGE_TYPE,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import { fetchCities } from 'Thunks/city';
-import { fetchProduct } from 'Thunks/product';
-import {
-	resetBookingStore,
-	setBookingDate,
-	setBookingPeople,
-	setBookingSlot,
-	setBookingTime,
-	setBookingTourId,
-	setBookingVariantId,
-	setInstantCheckoutType,
-	setTourDate,
-	setTourPeople,
-	setTourSlot,
-	setTourTime,
-} from 'Actions/booking';
-import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
-import { fetchPricingForRange } from 'Thunks/pricing';
-import { renderError } from 'Server/errors';
-import {
-	getBooking,
-	getCalendarInventories,
-	getFirstAvailableDateForAllTours,
-	getPricing,
-	getProduct,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
-import {
-	getCouponCodeFromUrl,
-	getCurrentUrl,
-	getDateFromUrl,
-	getInstantCheckoutFromUrl,
-	getLocationObjectFromRouter,
-	getPaxFromUrl,
-	getSanitizedPaxQuery,
-	getSanitizedTourPaxQuery,
-	getTimeFromUrl,
-	getTourDateFromUrl,
-	getTourFromUrl,
-	getTourPaxFromUrl,
-	getTourTimeFromUrl,
-	getVariantFromUrl,
-	isNumericProductId,
-} from 'Utils/urlUtils';
-import {
-	getAvailableVariants,
-	getProductMetaDescription,
-	getProductPageTitle,
-	getURLSlugForEntity,
-	hasComboVariants,
-	isMultiVariantComboProduct,
-} from 'Utils/productUtils';
+
+import SmartLook from 'Components/common/smartLook';
+
 import {
 	checkVariantIdValidity,
 	getBookingFlowRoutes,
@@ -91,15 +34,78 @@ import {
 	isComboVariantFromProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import PlatformUtils from 'Utils/platformUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getDateWeekRange } from 'Utils/pricingUtils';
-import { nextDateFormatted } from 'Utils/dateUtils';
-import { fetchCalendarInventories } from 'Thunks/calendar';
 import { getTourSelectionState } from 'Utils/bookingUtils';
+import { nextDateFormatted } from 'Utils/dateUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import { read, write } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { getDateWeekRange } from 'Utils/pricingUtils';
+import {
+	getAvailableVariants,
+	getProductMetaDescription,
+	getProductPageTitle,
+	getURLSlugForEntity,
+	hasComboVariants,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import SmartLook from 'Components/common/smartLook';
+import {
+	getBooking,
+	getCalendarInventories,
+	getFirstAvailableDateForAllTours,
+	getPricing,
+	getProduct,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+} from 'Utils/stateUtils';
+import {
+	getCouponCodeFromUrl,
+	getCurrentUrl,
+	getDateFromUrl,
+	getInstantCheckoutFromUrl,
+	getLocationObjectFromRouter,
+	getPaxFromUrl,
+	getSanitizedPaxQuery,
+	getSanitizedTourPaxQuery,
+	getTimeFromUrl,
+	getTourDateFromUrl,
+	getTourFromUrl,
+	getTourPaxFromUrl,
+	getTourTimeFromUrl,
+	getVariantFromUrl,
+	isNumericProductId,
+} from 'Utils/urlUtils';
+
+import { fetchCalendarInventories } from 'Thunks/calendar';
+import { fetchCities } from 'Thunks/city';
+import { fetchPricingForRange } from 'Thunks/pricing';
+import { fetchProduct } from 'Thunks/product';
+import {
+	resetBookingStore,
+	setBookingDate,
+	setBookingPeople,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+	setInstantCheckoutType,
+	setTourDate,
+	setTourPeople,
+	setTourSlot,
+	setTourTime,
+} from 'Actions/booking';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	COMBO_SUBSTEP,
+	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
+	INSTANT_CHECKOUT_TOUR_IDS,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),

@@ -1,12 +1,9 @@
-/* Node Dependencies */
 import React, { useEffect } from 'react';
 import classNames from 'classnames';
 
-/* Components/Containers */
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
 
-/* Utilities */
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 
 const DateListWrapper = ({

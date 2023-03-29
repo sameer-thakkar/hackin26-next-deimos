@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { getWebPathString } from 'Utils/urlUtils';
 import CityCard from 'Components/common/cityCardV2';
 import LateralCarousel from 'Components/common/lateralCarousel';
+
+import { getWebPathString } from 'Utils/urlUtils';
 
 /*
  * city cards shown in a list

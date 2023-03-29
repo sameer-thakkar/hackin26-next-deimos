@@ -1,16 +1,13 @@
-/* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-/* Typography */
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-/* Styled Components */
 const DateBlockContainer = styled.div`
 	display: flex;
 	flex-direction: column;

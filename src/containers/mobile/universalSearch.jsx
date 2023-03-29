@@ -1,41 +1,35 @@
-/* Node Modules */
 import React, { Component } from 'react';
-import { withRouter } from 'next/router';
-import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
+import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import classNames from 'classnames';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components/Containers */
 import withCookies from 'HOC/withCookies';
+
 import Conditional from 'Components/common/conditional';
-import SearchResults from 'Components/common/searchResults';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import SearchResults from 'Components/common/searchResults';
 
-/* Action Redux Store/Thunks */
-import { changeCity } from 'Actions/city';
-
-/* Constants */
-import { strings } from 'Constants/strings';
-import {
-	HSID_DEFAULT_VALUE,
-	MAX_RESULTS_SEARCH_DROPDOWN,
-	SEARCH_DEBOUNCE_DELAY,
-	SEARCH_ENTITY_TYPE,
-	SEARCH_INDEX_SETTINGS,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-
-/* Assets */
-import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { ChevronBack } from 'Assets/commonSvgs';
+import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
-/* Utilities */
+import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
+import { trackEvent } from 'Utils/analytics';
+import { getDetailedCollectionData } from 'Utils/categoryUtils';
+import {
+	getCityCountryName,
+	getDetailedCityData,
+	getRecentEntitiesFromLocalStore,
+} from 'Utils/cityUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { debounce } from 'Utils/gen';
+import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
 	getAllCollectionIds,
 	getCitiesMap,
@@ -45,30 +39,31 @@ import {
 	getDiscoverableCityCodes,
 	getSandboxID,
 } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
-import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
-import {
-	getCityCountryName,
-	getDetailedCityData,
-	getRecentEntitiesFromLocalStore,
-} from 'Utils/cityUtils';
-import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getWebPathString } from 'Utils/urlUtils';
-import { debounce } from 'Utils/gen';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { doesCityMatchesQuery } from 'Utils/searchUtils';
 
-/* Typography */
+/* Action Redux Store/Thunks */
+import { changeCity } from 'Actions/city';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	HSID_DEFAULT_VALUE,
+	MAX_RESULTS_SEARCH_DROPDOWN,
+	SEARCH_DEBOUNCE_DELAY,
+	SEARCH_ENTITY_TYPE,
+	SEARCH_INDEX_SETTINGS,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const NoSearchResults = dynamic(
 	() => import('Components/common/noSearchResults'),
 	{ ssr: false },
 );
 
-/* Styled Components */
 const UniversalSearchWrapper = styled.div`
 	padding-bottom: 6.2em;
 

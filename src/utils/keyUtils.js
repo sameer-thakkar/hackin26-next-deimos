@@ -1,4 +1,3 @@
-import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
 import {
 	ALGOLIA_API_KEYS,
 	DEVICE_TYPE,
@@ -13,6 +12,8 @@ import {
 	SIFT_JS_KEY,
 	SMARTLOOK_KEY,
 } from 'Constants/constants';
+
+import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
 
 export const getFBAppId = () => {
 	if (isProductionEnvironment()) {

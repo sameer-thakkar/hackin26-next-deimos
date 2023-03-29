@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { formatPrice } from 'Utils/gen';
-import PersonNumberPickerBase from '../common/personNumberPicker';
+
 import { DownArrowSvg } from 'Assets/svg/product';
+
+import { formatPrice } from 'Utils/gen';
+
+import PersonNumberPickerBase from '../common/personNumberPicker';
 
 class PersonNumberPicker extends PersonNumberPickerBase {
 	static propTypes = {

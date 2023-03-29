@@ -1,16 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { formatPrice, getProfileText } from 'Utils/gen';
-import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingUtils';
-import { strings } from 'Constants/strings';
-import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
+
+import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingUtils';
+import { formatPrice, getProfileText } from 'Utils/gen';
+import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { getFontDetailsByLabel } from '@headout/aer';
-import Conditional from 'Components/common/conditional';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourPersonSelectionWrapper = styled.div`

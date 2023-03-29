@@ -1,6 +1,6 @@
-import hoistNonReactStatic from 'hoist-non-react-statics';
 import React from 'react';
 import { findDOMNode } from 'react-dom';
+import hoistNonReactStatic from 'hoist-non-react-statics';
 
 /* eslint no-underscore-dangle: 0 */
 const enhanceWithClickOutside = function enhanceWithClickOutside(

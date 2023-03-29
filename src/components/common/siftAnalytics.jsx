@@ -1,10 +1,7 @@
-/* Node Dependencies */
 import React from 'react';
 
-/* Utilities */
 import { getSiftAPIKey } from 'Utils/keyUtils';
 
-/* Constants */
 import { HSID_COOKIE_NAME } from 'Constants/constants';
 
 const SiftAnalytics = ({ cookies }) => {

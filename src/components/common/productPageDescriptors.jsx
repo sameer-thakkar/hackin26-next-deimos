@@ -1,9 +1,12 @@
 import React from 'react';
-import styled, { css } from 'styled-components';
-import TourDescriptor from './tourDescriptor';
 import PropTypes from 'prop-types';
+import styled, { css } from 'styled-components';
+
 import { getDescriptorList } from 'Utils/productUtils';
+
 import colors from 'Static/typography/colors';
+
+import TourDescriptor from './tourDescriptor';
 
 const gridLayout = css`
 	display: grid;

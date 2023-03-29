@@ -1,10 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Modal from './modal';
+
+import { TickFilledSvg } from 'Assets/svg/modalIcon';
+
 import { checkEmail } from 'Utils/validationUtils';
+
 import Conditional from './conditional';
 import LoginWrapper from './loginWrapper';
-import { TickFilledSvg } from 'Assets/svg/modalIcon';
+import Modal from './modal';
 
 const STAGE = {
 	PITCH: 'pitch',

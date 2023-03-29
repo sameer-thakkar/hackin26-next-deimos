@@ -1,17 +1,16 @@
 import Link from 'next/link';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
+import styled from 'styled-components';
 
-/* Utils */
-import { getCategoryIconUrl } from 'Utils/imageUtils';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Components */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { getCategoryIconUrl } from 'Utils/imageUtils';
+
+import colors from 'Static/typography/colors';
 /* Constants/Labels */
 import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
 
 const TabContainer = styled.div<{
 	$shouldHighlightCategory: boolean;

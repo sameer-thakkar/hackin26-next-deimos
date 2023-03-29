@@ -1,27 +1,33 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getFontDetailsByLabel } from '@headout/aer';
-import PropTypes from 'prop-types';
 import cookies from 'nookies';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import ReviewElement from 'Components/common/reviewElement';
-import { getReviewsPageUrl } from 'Utils/productUtils';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import Conditional from 'Components/common/conditional';
-import RatingBar from 'Components/common/ratingBar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import colors from 'Static/typography/colors';
-import { Chevron } from 'Assets/commonSvgs';
+import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
-import TYPE_LABELS from 'Static/typography/labels';
+import ReviewElement from 'Components/common/reviewElement';
+
+import { Chevron } from 'Assets/commonSvgs';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getReviewsPageUrl } from 'Utils/productUtils';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Wrapper = styled.div`
 	margin-bottom: 2rem;
