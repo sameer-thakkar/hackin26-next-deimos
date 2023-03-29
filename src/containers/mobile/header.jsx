@@ -406,7 +406,6 @@ class HeaderElements extends React.Component {
 			});
 		}
 
-		this.getSearchExperimentVariant();
 		window.addEventListener('scroll', throttle(this.scrollHandler, 200));
 	}
 
@@ -437,6 +436,8 @@ class HeaderElements extends React.Component {
 				additionalPopUpHeight = newAdditionalPopUpHeight;
 			}, 25);
 		}
+
+		this.getSearchExperimentVariant();
 	}
 
 	componentWillUnmount() {
