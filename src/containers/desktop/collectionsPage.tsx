@@ -395,6 +395,7 @@ const CollectionsPage = ({
 									shouldVideoPlay={true}
 									isBanner={true}
 									eventTracking={true}
+									responsive={true}
 								/>
 							) : (
 								<Image
