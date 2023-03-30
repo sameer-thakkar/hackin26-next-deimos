@@ -408,6 +408,7 @@ class HeaderElements extends React.Component {
 
 	componentDidUpdate(_prevProps, prevState) {
 		const { additionalPopupNodeLoaded } = this.state;
+		const { currentPage, location } = this.props;
 		if (
 			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
 			additionalPopupNodeLoaded
@@ -434,7 +435,14 @@ class HeaderElements extends React.Component {
 			}, 25);
 		}
 
-		this.getSearchExperimentVariant();
+		if (
+			(currentPage === PAGE_TYPE.HOME ||
+				currentPage === PAGE_TYPE.CITY ||
+				currentPage === PAGE_TYPE.COLLECTION) &&
+			!doesCurrentRouteIncludeString('search', location)
+		) {
+			this.getSearchExperimentVariant();
+		}
 	}
 
 	componentWillUnmount() {

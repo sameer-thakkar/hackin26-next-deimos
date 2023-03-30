@@ -36,6 +36,7 @@ import {
 	getCloseByCityCodes,
 	getCollectionsMap,
 	getCurrentCity,
+	getCurrentPage,
 	getDiscoverableCityCodes,
 	getSandboxID,
 } from 'Utils/stateUtils';
@@ -48,6 +49,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	HSID_DEFAULT_VALUE,
 	MAX_RESULTS_SEARCH_DROPDOWN,
+	PAGE_TYPE,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
@@ -293,12 +295,15 @@ class UniversalSearchElements extends Component {
 
 	getSearchExperimentVariant = () => {
 		const { searchEfficacyExperimentVariant } = this.state;
-		const { hsid } = this.props;
+		const { hsid, currentPage } = this.props;
 
 		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
 			const variant = getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SEARCH_EFFICACY,
 				hsid,
+				currentPage === PAGE_TYPE.HOME ||
+					currentPage === PAGE_TYPE.CITY ||
+					currentPage === PAGE_TYPE.COLLECTION,
 			);
 			this.setState({ searchEfficacyExperimentVariant: variant });
 		}
@@ -744,6 +749,7 @@ const mapStateToProps = state => ({
 	collectionsMap: getCollectionsMap(state),
 	collectionIds: getAllCollectionIds(state),
 	hsid: getSandboxID(state),
+	currentPage: getCurrentPage(state),
 });
 
 const mapDispatchToProps = dispatch => ({

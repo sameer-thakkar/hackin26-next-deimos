@@ -1,5 +1,5 @@
-import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, EXPERIMENTS } from 'Constants/experiments';
+import { COOKIE } from 'Constants/constants';
+import { EXPERIMENTS } from 'Constants/experiments';
 
 import { trackEvent } from '../analytics';
 import { error } from '../logUtils';
