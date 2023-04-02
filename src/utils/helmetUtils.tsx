@@ -94,7 +94,7 @@ const HelmetUtilities = props => {
 		const cardURL = url ?? currentUrl;
 		const tags = getTwitterCardAndOGImageMetaTags({
 			imageData: cardImageData,
-			title: cardTitle,
+			title: cardTitle?.replaceAll('"', "'"),
 			url: cardURL,
 		});
 		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
