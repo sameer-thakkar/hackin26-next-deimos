@@ -123,7 +123,7 @@ const BannerCarouselElements = ({
 				...CITY_MEDIA[cityCode]?.dweb,
 		  }
 		: null;
-
+	const currentSlideDuration = currentIndex === 0 ? 15000 : 5000;
 	const sliderSettings = {
 		className: 'center',
 		arrows: false,
@@ -135,7 +135,7 @@ const BannerCarouselElements = ({
 		centerPadding: '0px',
 		autoplay: true,
 		pauseOnHover: false,
-		autoplaySpeed: currentIndex === 0 ? 15000 : 5000,
+		autoplaySpeed: currentSlideDuration,
 		beforeChange: (_, newIndex) => setCurrentPaginatorIndex(newIndex),
 		afterChange: index => setCurrentIndex(index),
 	};
@@ -209,6 +209,7 @@ const BannerCarouselElements = ({
 				activeIndex={currentPaginatorIndex}
 				onDotClick={index => sliderRef.current.slickGoTo(index)}
 				bottom={1.6}
+				activeSlideTimer={currentSlideDuration}
 			/>
 		</FeedPageBanner>
 	);

@@ -118,7 +118,7 @@ const BannerCarousel = ({
 				...CITY_MEDIA[cityCode]?.mweb,
 		  }
 		: null;
-
+	const currentSlideDuration = currentIndex === 0 ? 15000 : 5000;
 	const sliderSettings = {
 		infinite: true,
 		slidesToShow: 1,
@@ -127,7 +127,7 @@ const BannerCarousel = ({
 		centerPadding: '0px',
 		arrows: false,
 		autoplay: true,
-		autoplaySpeed: currentIndex === 0 ? 15000 : 5000,
+		autoplaySpeed: currentSlideDuration,
 		beforeChange: (_, index) => setCurrentPaginatorIndex(index),
 		afterChange: index => setCurrentIndex(index),
 	};
@@ -193,6 +193,7 @@ const BannerCarousel = ({
 				totalCount={banners.length}
 				activeIndex={currentPaginatorIndex}
 				onDotClick={index => slider.current?.slickGoTo(index)}
+				activeSlideTimer={currentSlideDuration}
 			/>
 		</SliderWrapper>
 	);

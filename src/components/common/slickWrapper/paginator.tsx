@@ -1,5 +1,5 @@
 import React, { ComponentPropsWithoutRef } from 'react';
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
@@ -14,6 +14,7 @@ interface Props {
 	bottom?: number;
 	currentIndexTime?: number;
 	onDotClick?: (index: number) => void;
+	activeSlideTimer?: number;
 }
 
 const PaginatorWrapper = styled.ul<Pick<Props, 'rtl' | 'isOverlay' | 'bottom'>>`
@@ -32,18 +33,50 @@ interface PaginatorButtonProps extends ComponentPropsWithoutRef<'li'> {
 	isActive: boolean;
 	dotSize: number;
 	tabSize: number;
+	activeSlideTimer?: number;
 }
+
+const progressAnimation = keyframes`
+	0%{
+		transform: translateX(-100%);
+	}
+	100%{
+		transform: translateX(0%);
+	}
+`;
+
 const PaginatorDotRectangle = styled.li<PaginatorButtonProps>`
+	position: relative;
+	overflow: hidden;
 	transition: transform 0.5s;
 	width: ${({ isActive, dotSize, tabSize }) =>
 		isActive ? tabSize : dotSize}rem;
-	opacity: ${({ isActive }) => (isActive ? 1 : 0.5)};
 	height: ${({ dotSize }) => dotSize}rem;
-	background-color: ${colors.WHITE};
+	background-color: ${colors.WHITE}80;
 	transition: width 0.5s ease;
 	border-radius: ${({ dotSize }) => dotSize}rem;
 	margin: 0 0.3rem;
 	cursor: pointer;
+	${({ activeSlideTimer, isActive }) =>
+		activeSlideTimer && isActive && progressBar}
+`;
+
+const progressBar = css<PaginatorButtonProps>`
+	&::before {
+		content: '';
+		display: inline-block;
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background-color: ${colors.WHITE};
+		border-radius: ${({ dotSize }) => dotSize}rem;
+		z-index: 10;
+		opacity: 1;
+		animation: ${progressAnimation}
+			${({ activeSlideTimer }) => activeSlideTimer}ms linear forwards;
+	}
 `;
 
 export const Paginator = ({
@@ -53,6 +86,7 @@ export const Paginator = ({
 	activeIndex,
 	onDotClick,
 	bottom = 3,
+	activeSlideTimer,
 }: Props) => {
 	if (totalCount <= 1) return null;
 	return (
@@ -68,7 +102,9 @@ export const Paginator = ({
 							isActive={isActive}
 							key={i}
 							data-num={i}
+							data-active={isActive}
 							onClick={() => onDotClick?.(i)}
+							activeSlideTimer={activeSlideTimer}
 						/>
 					</>
 				);

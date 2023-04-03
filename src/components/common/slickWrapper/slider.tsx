@@ -47,6 +47,8 @@ const StyledSlider = styled.div`
 		display: block;
 		margin-left: auto;
 		margin-right: auto;
+		max-height: 100%;
+		display: inline-flex;
 	}
 	.slick-track:before,
 	.slick-track:after {
