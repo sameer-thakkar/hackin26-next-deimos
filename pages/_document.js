@@ -205,6 +205,12 @@ class MyDocument extends Document {
 						rel='icon'
 						type='image/png'
 						href={favicon}
+						sizes='48x48'
+					/>
+					<link
+						rel='icon'
+						type='image/png'
+						href={favicon}
 						sizes='32x32'
 					/>
 					<link
@@ -230,12 +236,6 @@ class MyDocument extends Document {
 					)}
 					{isWhitelabelHost ? null : (
 						<meta name='application-name' content='Headout' />
-					)}
-					{isWhitelabelHost ? null : (
-						<meta
-							name='msapplication-config'
-							content='/static/favicons/browserconfig.xml'
-						/>
 					)}
 					{isWhitelabelHost ? null : (
 						<meta
