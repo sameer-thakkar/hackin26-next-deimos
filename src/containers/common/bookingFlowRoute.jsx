@@ -223,13 +223,13 @@ const BookingFlowRouteScreen = ({
 	React.useEffect(() => {
 		const { fingerprintVisitorDetails } = booking;
 		setBookingFlowMountTime(Date.now());
-		// const fetchAndSetFingerprintDetails = async () => {
-		// 	const details = await getFingerprintVisitorId();
-		// 	setFingerprintVisitorDetails({ id, details });
-		// };
-		// if (!fingerprintVisitorDetails && isProductionEnvironment()) {
-		// 	fetchAndSetFingerprintDetails();
-		// }
+		const fetchAndSetFingerprintDetails = async () => {
+			const details = await getFingerprintVisitorId();
+			setFingerprintVisitorDetails({ id, details });
+		};
+		if (!fingerprintVisitorDetails && isProductionEnvironment()) {
+			fetchAndSetFingerprintDetails();
+		}
 	}, []);
 
 	React.useEffect(() => {
