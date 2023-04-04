@@ -8,7 +8,7 @@ import withCookies from 'HOC/withCookies';
 
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
-
+import { isProductionEnvironment } from 'Utils/envUtils';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
