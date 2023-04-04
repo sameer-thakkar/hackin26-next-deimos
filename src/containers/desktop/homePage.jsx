@@ -31,6 +31,7 @@ import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
+	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -118,7 +119,7 @@ class HomePage extends React.Component {
 						autoScrollOnFocus: true,
 					}}
 				/>
-				<SpaceBlock id='home-page-content' space={6.4} />
+				<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
 				<WhyHeadoutSection />
 				<SpaceBlock space={6.4} />
 				<div className='core-column-container'>

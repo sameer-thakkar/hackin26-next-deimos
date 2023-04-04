@@ -117,13 +117,13 @@ export const DE = {
 	RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_MOBILE_TICKET: 'Digitale tickets',
+	PPD_MOBILE_TICKET: 'Digitale Tickets',
 	PPD_HOTEL_PICKUP: 'Hotel-Abholung',
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
 	PPD_SKIP_LINE: 'Zeitsparender schnelleinlass',
 	PPD_FLEXI_DATE: 'Flexible termine',
 	FLEXIBLE_DURATION: 'Flexible dauer',
-	PPD_FREE_CANCEL: 'Kostenfreie stornierung',
+	PPD_FREE_CANCEL: 'Kostenlose Stornierung',
 	PPD_DURATION: 'Dauer: {0}',
 	PPD_AUDIO_GUIDE: 'Audioguide',
 	PPD_GUIDED_TOUR: 'Geführte tour',

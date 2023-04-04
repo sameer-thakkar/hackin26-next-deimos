@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -10,7 +11,7 @@ import {
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import { HOME_PAGE_CONTENT_START_ID, PAGE_TYPE } from 'Constants/constants';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(() =>
@@ -57,9 +58,6 @@ const CommonHeader = props => {
 
 	useEffect(() => {
 		if (!isHomePage) return;
-		const homePageContentStart =
-			document.querySelector('#home-page-content');
-		if (!homePageContentStart) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
@@ -70,7 +68,10 @@ const CommonHeader = props => {
 				setHomePageTransparentBar(eleY > windowHeight);
 			}
 		}, options);
-		observer.observe(homePageContentStart);
+
+		deseparatelyGetDomEl(HOME_PAGE_CONTENT_START_ID, 5).then(domEl => {
+			observer.observe(domEl);
+		});
 
 		return () => {
 			observer.disconnect();

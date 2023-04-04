@@ -552,3 +552,28 @@ export const generateRandomArray = range => {
 
 	return array;
 };
+
+/**
+ * Queries the dom element multiple times over an interval (warning: should not be used commonly)
+ * @param {selector} string: DOM Selector: id, class etc.
+ * @param {tries} number: No of times we want to try
+ * @param {delay} number: Delay between each query attempt
+ */
+export const deseparatelyGetDomEl = (selector, tries = 3, delay = 500) => {
+	return new Promise((resolve, reject) => {
+		let count = 0;
+		const timerId = setInterval(() => {
+			const domEl = document.querySelector(selector);
+			if (domEl) {
+				clearInterval(timerId);
+				resolve(domEl);
+			} else {
+				if (count < tries) count++;
+				else {
+					clearInterval(timerId);
+					reject(new Error('DOM element could not be found'));
+				}
+			}
+		}, delay);
+	});
+};

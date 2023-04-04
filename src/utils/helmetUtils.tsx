@@ -136,7 +136,7 @@ const HelmetUtilities = props => {
 									}}
 								/>
 							);
-						return <link key={index} {...item} />;
+						return <link key={item.hreflang} {...item} />;
 				  })
 				: null}
 			{scripts?.length &&

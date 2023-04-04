@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
+import { AnimationItem } from 'lottie-web';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import PlatformUtils from 'Utils/platformUtils';
+import { useScrollIntoView } from 'Hooks/useScrollIntoView';
 
 import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -109,11 +110,28 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 			rgba(255, 255, 255, 0) 50%
 		)`};
 `;
-
+const rootMargin = '0px 0px -50% 0px';
 const WhyHeadoutSection = () => {
-	const isMobile = !PlatformUtils.isDesktop();
-	const lottieContainerRef = useRef(null);
-	const lottieWebAnimations = useRef([]);
+	const lottieWebAnimations = useRef([] as AnimationItem[]);
+	const toggleAllAnimations = (stop = false) => {
+		lottieWebAnimations.current?.forEach(anim => {
+			if (stop) anim.stop();
+			else anim.play();
+		});
+	};
+	const lottieContainerRef = useScrollIntoView(
+		([entry]) => {
+			if (entry.isIntersecting) {
+				toggleAllAnimations();
+			} else {
+				toggleAllAnimations(true);
+			}
+		},
+		{
+			threshold: 1,
+			rootMargin,
+		},
+	);
 
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
@@ -123,7 +141,7 @@ const WhyHeadoutSection = () => {
 			for (let i = 0; i < containerEle.children.length; i++) {
 				const animation = lottieWebInstance.default.loadAnimation({
 					autoplay: false,
-					loop: !isMobile,
+					loop: true,
 					path: WHY_HEADOUT_LIST_DATA[i].url,
 					container: containerEle.children[i].firstChild,
 				});

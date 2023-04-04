@@ -2043,3 +2043,5 @@ export const SEARCH_PLACEHOLDER_ITEMS = [
 export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
 
 export const DESKTOP_HEADER_Z_INDEX = 100;
+
+export const HOME_PAGE_CONTENT_START_ID = '#home-page-content-start';
