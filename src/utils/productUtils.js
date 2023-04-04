@@ -1121,9 +1121,10 @@ export const getCancellationPolicyString = ({
 				: reschedulableUptoHours,
 		});
 		amendableTime = time;
-		amendableDate = dayjs(`${date} ${month}, ${year}`).format(
-			'MMM DD, YYYY',
-		);
+		amendableDate = dayjs(
+			`${date} ${month}, ${year}`,
+			'D MMMM, YYYY',
+		).format('MMM DD, YYYY');
 	}
 
 	if (!cancellable && !reschedulable) {
