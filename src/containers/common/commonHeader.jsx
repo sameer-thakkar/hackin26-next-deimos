@@ -58,7 +58,7 @@ const CommonHeader = props => {
 		useState(isHomePage);
 
 	useEffect(() => {
-		if (!isHomePage || !PlatformUtils.isDesktop()) return;
+		if (!isHomePage) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {

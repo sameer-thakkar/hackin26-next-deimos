@@ -32,6 +32,7 @@ import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_IMAGE_URLS_MOBILE,
 	GLOBAL_CITY_CODE,
+	HOME_PAGE_CONTENT_START_ID,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
@@ -155,7 +156,7 @@ class HomePage extends React.Component {
 						autoScrollOnFocus: true,
 					}}
 				/>
-				<div id='home-page-content' />
+				<div id={HOME_PAGE_CONTENT_START_ID} />
 				<WhyHeadoutSection />
 				<TrackScrollIntoView
 					callback={this.trackSectionViews(
