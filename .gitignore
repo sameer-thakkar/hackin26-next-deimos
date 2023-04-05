@@ -53,3 +53,6 @@ newrelic_agent.log
 yalc.lock
 
 *.code-workspace
+
+# testing coverage reports
+coverage/

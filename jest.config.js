@@ -1,0 +1,39 @@
+// more node_modules could be part of this
+const esModules = ['@headout/aer', 'dateformat'].join('|');
+
+// jest.config.js
+const nextJest = require('next/jest');
+/** @type {import('jest').Config} */
+const customJestConfig = {};
+const createJestConfig = nextJest({
+	// Provide the path to your Next.js app to load next.config.js and .env files in your test environment
+	dir: './',
+});
+module.exports = async () => ({
+	...(await createJestConfig(customJestConfig)()),
+	collectCoverage: true,
+	collectCoverageFrom: [
+		'src/**/*.{js,jsx,ts,tsx}',
+		'!<rootDir>/node_modules/',
+	],
+	verbose: true,
+	moduleDirectories: ['node_modules', 'src', 'public'],
+	testPathIgnorePatterns: ['<rootDir>/.next/', '<rootDir>/node_modules/'],
+	setupFilesAfterEnv: [
+		'@testing-library/jest-dom/extend-expect',
+		'@testing-library/jest-dom',
+	],
+	moduleNameMapper: {
+		'\\.(scss|sass|css)$': 'identity-obj-proxy',
+	},
+	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
+	testEnvironment: 'jsdom',
+	coverageThreshold: {
+		global: {
+			branches: 0,
+			functions: 0,
+			lines: 0,
+			statements: 0,
+		},
+	},
+});
