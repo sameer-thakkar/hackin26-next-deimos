@@ -213,7 +213,7 @@ const BiLinkGenerator = () => {
 			notify.show('Enter a object to encode', 'error', 3000);
 		const fieldMissingError = message =>
 			notify.show(message, 'error', 3000);
-		const successfulGenerated = () =>
+		const showSuccessfulGenerated = () =>
 			notify.show('BiLink Generated Successfully', 'success', 3000);
 
 		if (biLinkObj && !showEditor) {
@@ -223,7 +223,7 @@ const BiLinkGenerator = () => {
 					typeof biLinkInfoObj === 'object' &&
 					!Array.isArray(biLinkInfoObj)
 				) {
-					successfulGenerated();
+					showSuccessfulGenerated();
 					setBiLink(encodeBiLink(biLinkInfoObj, false));
 				}
 			} catch (e) {
@@ -238,16 +238,8 @@ const BiLinkGenerator = () => {
 					typeof biLinkInfoObj === 'object' &&
 					!Array.isArray(biLinkInfoObj)
 				) {
-					if (!biLinkInfoObj.t) {
-						fieldMissingError('Title is missing');
-					} else if (!biLinkInfoObj.desc) {
-						fieldMissingError('Desc is missing');
-					} else {
-						successfulGenerated();
-						setBiLinkFromCodeEditor(
-							encodeBiLink(biLinkInfoObj, true),
-						);
-					}
+					showSuccessfulGenerated();
+					setBiLinkFromCodeEditor(encodeBiLink(biLinkInfoObj, true));
 				}
 			} catch (e) {
 				inValidObjectError();
@@ -257,13 +249,13 @@ const BiLinkGenerator = () => {
 		}
 	};
 	const handleDecodeBiLinkObj = () => {
-		const successfulGenerated = () =>
+		const showSuccessfulGenerated = () =>
 			notify.show('BiLink Decoded Successfully', 'success', 3000);
 		if (biLink && !showEditor) {
-			successfulGenerated();
+			showSuccessfulGenerated();
 			setBiLinkObj(getExpandedBiLinkObject(decodeBiLink(biLink)));
 		} else if (biLinkFromCodeEditor && showEditor) {
-			successfulGenerated();
+			showSuccessfulGenerated();
 			setBiLinkObjFromCodeEditor(
 				JSON.stringify(decodeBiLink(biLinkFromCodeEditor), null, '\t'),
 			);

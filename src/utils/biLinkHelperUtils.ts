@@ -150,6 +150,16 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		isRequired: true,
 	},
 	{
+		keyProp: 'type',
+		valueProp: 'PROMO_MANUAL',
+		description:
+			'Type of the banner Auto apply, Manual apply, Form and Information Banner.',
+		enabled: true,
+		type: 'dropdown',
+		options: ['PROMO_MANUAL', 'PROMO_AUTO', 'FORM', 'INFORMATION'],
+		isRequired: true,
+	},
+	{
 		keyProp: 'c',
 		valueProp: '',
 		description: 'Coupon Code',
@@ -158,20 +168,9 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		isRequired: false,
 	},
 	{
-		keyProp: 'type',
-		valueProp: 'PROMO_MANUAL',
-		description:
-			'Type of the banner Auto apply, Manual apply, Form and Information Banner.',
-		enabled: true,
-		type: 'dropdown',
-		options: ['PROMO_MANUAL', 'PROMO_AUTO', 'FORM', 'INFORMATION'],
-		isRequired: false,
-	},
-	{
 		keyProp: 'subText',
 		valueProp: '',
-		description:
-			'Short Description/Heading of the banner - To be used for sticky banner',
+		description: 'Short Description/Heading of the sticky banner',
 		type: 'input',
 		enabled: false,
 		isRequired: false,
@@ -180,7 +179,7 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		keyProp: 'successTitle',
 		valueProp: '',
 		description:
-			'Success title of the banner after the coupon has been auto-applied',
+			'Success title of the popup after the coupon has been auto-applied',
 		type: 'input',
 		enabled: false,
 		isRequired: false,
@@ -189,7 +188,7 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		keyProp: 'successText',
 		valueProp: '',
 		description:
-			'Success description text after the coupon has been auto-applied',
+			'Success description text on the popup after the coupon has been auto-applied',
 		type: 'input',
 		enabled: false,
 		isRequired: false,
@@ -230,7 +229,16 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		isRequired: false,
 	},
 	{
-		keyProp: 'isDismissiable',
+		keyProp: 'actionPrimary:action',
+		valueProp: 'CLOSE',
+		description: 'The primary CTA Action',
+		enabled: false,
+		type: 'dropdown',
+		options: ['CLOSE', 'COPY'],
+		isRequired: false,
+	},
+	{
+		keyProp: 'isDismissable',
 		valueProp: true,
 		description:
 			'Should user be allowed to close the banner. Default is true',
@@ -256,53 +264,6 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 		type: 'input',
 		isRequired: false,
 	},
-	{
-		keyProp: 'displayType',
-		valueProp: 'PARTIAL',
-		description:
-			'The size of the ProductBanner Popup. Full width or partial view.',
-		enabled: false,
-		type: 'dropdown',
-		options: ['PARTIAL', 'FULL', 'TOP', 'BOTTOM'],
-		isRequired: false,
-	},
-	{
-		keyProp: 'onClose',
-		valueProp: 'BOTTOM',
-		description:
-			'Decides whether we want to show the banner, and if yes then the position of it. Top or Bottom of the screen',
-		enabled: false,
-		type: 'dropdown',
-		options: ['BOTTOM', 'TOP', 'NONE'],
-		isRequired: false,
-	},
-	{
-		keyProp: 'platform',
-		valueProp: 'ALL',
-		description:
-			'The platform where we want to show the popup that is desktop web or mWeb or both.',
-		enabled: false,
-		type: 'dropdown',
-		options: ['ALL', 'MOBILE', 'DESKTOP'],
-		isRequired: false,
-	},
-	{
-		keyProp: 'isBannerSticky',
-		valueProp: false,
-		description:
-			'Decides whether you want the banner to be sticky or not. If false we show cross button on the sticky banner to close it.',
-		enabled: false,
-		type: 'checkbox',
-		isRequired: false,
-	},
-	{
-		keyProp: 'enableGeoLocationDiscount',
-		valueProp: false,
-		description: 'Enable Geolocation Discounts feature',
-		enabled: false,
-		type: 'checkbox',
-		isRequired: false,
-	},
 ];
 
 export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
@@ -322,25 +283,65 @@ class BiLinkPropMissingError extends Error {
 }
 
 export const getMinifiedBiLinkObject = biLinkObj => {
-	let modifiedBiLink = {};
-	biLinkObj.forEach(({ keyProp, valueProp, enabled, isRequired }) => {
+	let modifiedBiLinkObject: any = {};
+	let tempObject: any = {};
+	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
 		const keyPropArray = keyProp.split(':');
 		if (enabled) {
 			const result = keyPropArray
 				.reverse()
 				.reduce((res, key) => ({ [key]: res }), valueProp);
 
-			if (isRequired && !result[keyProp]) {
-				throw new BiLinkPropMissingError(`${keyProp} is missing`);
+			for (const key in result) {
+				if (Object.prototype.hasOwnProperty.call(result, key)) {
+					if (modifiedBiLinkObject[key] && result[key]) {
+						tempObject = {
+							...modifiedBiLinkObject[key],
+							...result[key],
+						};
+						result[key] = tempObject;
+					}
+				}
 			}
-			modifiedBiLink = {
-				...modifiedBiLink,
+
+			modifiedBiLinkObject = {
+				...modifiedBiLinkObject,
 				...result,
 			};
 		}
 	});
 
-	return modifiedBiLink;
+	/**
+	 * Testing for completion of field before generating a bilink
+	 */
+	const {
+		t: title,
+		desc: description,
+		type: bannerType,
+		c: coupon,
+	} = modifiedBiLinkObject ?? {};
+
+	if (!title) throw new BiLinkPropMissingError('Title for banner is missing');
+	if (!description)
+		throw new BiLinkPropMissingError('Description for banner is missing');
+	if (
+		!coupon &&
+		(bannerType === 'PROMO_MANUAL' || bannerType === 'PROMO_AUTO')
+	) {
+		throw new BiLinkPropMissingError(
+			`Coupon code is required with type ${bannerType}`,
+		);
+	}
+	const successTitleExists = Boolean(modifiedBiLinkObject.successTitle);
+	const successTextExists = Boolean(modifiedBiLinkObject.successText);
+
+	if (successTitleExists !== successTextExists) {
+		throw new BiLinkPropMissingError(
+			'successTitle is required with successText',
+		);
+	}
+
+	return modifiedBiLinkObject;
 };
 
 const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {

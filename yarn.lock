@@ -1867,10 +1867,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.18.14":
-  version "1.18.14"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.18.14/abc774bdf046da3d93fee488316615c16bc702de#abc774bdf046da3d93fee488316615c16bc702de"
-  integrity sha512-R1L0Z7PKgSIkmWGyNtsiuNr+pVMlnaH4L7/5J8dPe1v4FlaEHSee5S/Lbaq7wFSV0TRL7T5HSYK2jMmhCUMZEA==
+"@headout/aqua@1.18.15":
+  version "1.18.15"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.18.15/44d9f03602ee488a5d83d4df3bd12b04e3877639#44d9f03602ee488a5d83d4df3bd12b04e3877639"
+  integrity sha512-tOYKBYdMPYVfYjmJv5HxsVxGD44PwfZYyQ/63wmbLH76nANuNncf/Xmpn0JN0u4ES4Ie6XFVIrYEXlgnudrv7g==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.0.10"
@@ -1879,10 +1879,10 @@
     fuse.js "^6.6.2"
     react-native-shadow-2 "^6.0.6"
 
-"@headout/fresh-aer@2.0.0":
-  version "2.0.0"
-  resolved "https://npm.pkg.github.com/download/@headout/fresh-aer/2.0.0/951cdfb5f34abb89e0a6900b0f6018a6f65cd685#951cdfb5f34abb89e0a6900b0f6018a6f65cd685"
-  integrity sha512-OQxmFCFZzxWrErmWlImmGV3gZWlUMueGITwJHkIC5U0utAXJl1nUzWjUFOVY1iplMOSDYU6xlUMHrdYvnCbohA==
+"@headout/fresh-aer@2.1.0":
+  version "2.1.0"
+  resolved "https://npm.pkg.github.com/download/@headout/fresh-aer/2.1.0/2f3919994b9800e438aa99c2858b74bae111a3d5#2f3919994b9800e438aa99c2858b74bae111a3d5"
+  integrity sha512-rprZMvqD6FzhiKYqvKJIydqlqNq523q2eDcKpZgtp9UBGHMLo0HvthyTGyqItNuP4h37ttwppsdJD6ZB3HcgKg==
   dependencies:
     normalize-css-color "^1.0.2"
     react-native-mask-input "^1.2.0"

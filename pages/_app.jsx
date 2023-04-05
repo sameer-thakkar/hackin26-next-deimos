@@ -158,6 +158,9 @@ const LiveChat = dynamic(() => import('Components/common/liveChat'), {
 	ssr: false,
 });
 const Error = dynamic(() => import('pages/_error'));
+const NotificationToast = dynamic(() =>
+	import('Components/common/headoutToast'),
+);
 
 const Clarity = () => {
 	React.useEffect(() => {
@@ -721,6 +724,7 @@ class AppElements extends App {
 							<PageLoader />
 						</Conditional>
 						<Notifications key='notifications' />
+						<NotificationToast />
 						<Conditional if={!isBiLinkGeneratorPage && pageLoaded}>
 							<BiLinkBanner
 								setShowTimerPopUp={this.setShowTimerPopUp}
