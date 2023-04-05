@@ -9,9 +9,10 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isHomePageUrl,
 } from 'Utils/urlUtils';
 
-import { HOME_PAGE_CONTENT_START_ID, PAGE_TYPE } from 'Constants/constants';
+import { HOME_PAGE_CONTENT_START_ID } from 'Constants/constants';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(() =>
@@ -50,14 +51,14 @@ const CommonHeader = props => {
 		handleSearchBarDropdown,
 		searchBarDropdownStatus,
 	} = props;
-	const isHomePage = currentPage === PAGE_TYPE.HOME;
-	const [homePageTransparentBar, setHomePageTransparentBar] =
-		useState(isHomePage);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
+	let isHomePage = isHomePageUrl(location.pathname);
+	const [homePageTransparentBar, setHomePageTransparentBar] =
+		useState(isHomePage);
 
 	useEffect(() => {
-		if (!isHomePage) return;
+		if (!isHomePage || !PlatformUtils.isDesktop()) return;
 
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
@@ -69,9 +70,12 @@ const CommonHeader = props => {
 			}
 		}, options);
 
-		deseparatelyGetDomEl(HOME_PAGE_CONTENT_START_ID, 5).then(domEl => {
-			observer.observe(domEl);
-		});
+		deseparatelyGetDomEl('#' + HOME_PAGE_CONTENT_START_ID, 5, 500)
+			.then(domEl => {
+				observer.observe(domEl);
+			})
+			// eslint-disable-next-line no-console
+			.catch(e => console.error(e));
 
 		return () => {
 			observer.disconnect();
