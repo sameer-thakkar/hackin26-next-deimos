@@ -618,7 +618,9 @@ class HeaderElements extends React.Component {
 			!doesCurrentRouteIncludeString('search', location);
 		const showSearchBar =
 			currentPage === PAGE_TYPE.HOME
-				? hideSearchIcon && !homePageTransparentBar
+				? hideSearchIcon &&
+				  !homePageTransparentBar &&
+				  scrollPosition >= 475 // make sure the banner is not visible
 				: hideSearchIcon;
 
 		return (
