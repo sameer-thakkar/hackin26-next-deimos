@@ -83,7 +83,7 @@ const Banner = ({
 		<SliderImageWrapper
 			style={style}
 			as={redirectUrl ? 'a' : 'div'}
-			href={redirectUrl ? redirectUrl : null}
+			href={redirectUrl ? getUrlWithProtocol(redirectUrl) : null}
 			rel={redirectUrl ? 'noreferrer noopener' : null}
 			target={redirectUrl ? '_blank' : null}
 			className={`slider-image-wrapper ${sliderClassNames}`}
@@ -148,3 +148,10 @@ const Banner = ({
 };
 
 export default Banner;
+
+function getUrlWithProtocol(url) {
+	if (!url?.startsWith('https://')) {
+		url = 'https://' + url;
+	}
+	return url;
+}
