@@ -620,11 +620,11 @@ export const deseparatelyGetDomEl = (selector: any, tries = 3, delay = 500) => {
 
 export const getDecodedUrlSlugs = (urlSlugs: Record<string, any> = {}) => {
 	const decodedUrlSlugs: Record<string, any> = {};
-	const isObjectEncoded = Object.values(urlSlugs).some(urlSlug =>
+	const isObjectEncoded = Object.values(urlSlugs || {}).some(urlSlug =>
 		urlSlug.includes('#'),
 	);
 
-	if (!isObjectEncoded) return urlSlugs;
+	if (!urlSlugs || !isObjectEncoded) return urlSlugs;
 
 	Object.keys(urlSlugs).forEach(lang => {
 		decodedUrlSlugs[lang] = urlSlugs[lang].replaceAll('#', '/');

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -161,7 +160,7 @@ const UniversalSearchResultsDropdown = styled.div<{
 	position: absolute;
 	top: 0;
 	width: ${props =>
-		(props as any).pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
+		(props as any).pageType === PAGE_TYPE.CITIES ? '38.4em' : '50.8em'};
 	border-radius: 0.8em;
 	background: ${colors.WHITE};
 	z-index: ${({ $isSearchFocused }) => ($isSearchFocused ? 1000 : 99)};
