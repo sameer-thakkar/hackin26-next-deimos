@@ -14,6 +14,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -253,7 +254,6 @@ const FooterElements = props => {
 		host,
 		languageCode,
 		showCitiesList,
-		currentPage,
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -345,8 +345,9 @@ const FooterElements = props => {
 										?.toUpperCase()
 										?.replace(/-/g, '_')
 								: 'EN';
-							const url =
-								citiesMap?.[item]?.urlSlugs?.[currentLang];
+							const url = getDecodedUrlSlugs(
+								citiesMap?.[item]?.urlSlugs,
+							)?.[currentLang];
 
 							const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
 								item

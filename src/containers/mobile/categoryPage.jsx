@@ -38,7 +38,7 @@ import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
 } from 'Utils/collectionsUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { getDecodedUrlSlugs, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getStructuredFilters } from 'Utils/productUtils';
 import {
@@ -433,11 +433,11 @@ const CategoryPageElements = ({
 	let cityUrlSlugs;
 	let cityId;
 	if (city) {
-		const { displayName, cityCode: currentCityCode, urlSlugs, id } = city;
+		const { displayName, cityCode: currentCityCode, id } = city;
 		regionName = displayName;
 		cityDisplayName = displayName;
 		cityCode = currentCityCode;
-		cityUrlSlugs = urlSlugs;
+		cityUrlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =

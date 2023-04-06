@@ -9,12 +9,12 @@ import Conditional from 'Components/common/conditional';
 import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
-import { checkIfStudentDiscountPage } from 'Utils/gen';
+import { checkIfStudentDiscountPage, getDecodedUrlSlugs } from 'Utils/gen';
 import { getApiString } from 'Utils/urlUtils';
 
 import { changeLanguage } from 'Actions/language';
 
-import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
+import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -124,8 +124,15 @@ const mapStateToProps = (state, ownProps) => {
 	const pageData = getPageDataFromLocation(state, location);
 	const currentPage = state?.page?.currentPage;
 
+	let urlSlugsLanguageMap = pageData?.urlSlugs;
+
+	// check only valid for the POC, once we get clarity it'll be used for all the pages.
+	if (currentPage === PAGE_TYPE.CITY) {
+		urlSlugsLanguageMap = getDecodedUrlSlugs(pageData?.urlSlugs);
+	}
+
 	return {
-		urlSlugsLanguageMap: pageData?.urlSlugs,
+		urlSlugsLanguageMap,
 		supportedLanguages: pageData?.supportedLanguages,
 		languageMap,
 		paramLang: ownProps.paramLang,

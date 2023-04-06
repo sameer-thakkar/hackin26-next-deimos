@@ -3,6 +3,8 @@ import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
+import { getDecodedUrlSlugs } from './gen';
+
 const getCityDisplayName = ({ store }) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
 	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
@@ -23,9 +25,9 @@ const getMetaDescription = ({ store, lang }) =>
 const getCanonicalUrl = ({ store, lang }) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
 	const apiLang = getApiString(lang);
-	return store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[
-		apiLang
-	];
+	return getDecodedUrlSlugs(
+		store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs,
+	)?.[apiLang];
 };
 
 const getMetaTags = ({ store }) => {
@@ -50,4 +52,4 @@ const getMetaTags = ({ store }) => {
 	return tags;
 };
 
-export { getCanonicalUrl, getMetaDescription, getMetaTags,getTitle };
+export { getCanonicalUrl, getMetaDescription, getMetaTags, getTitle };

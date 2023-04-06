@@ -577,3 +577,18 @@ export const deseparatelyGetDomEl = (selector, tries = 3, delay = 500) => {
 		}, delay);
 	});
 };
+
+export const getDecodedUrlSlugs = (urlSlugs = {}) => {
+	const decodedUrlSlugs = {};
+	const isObjectEncoded = Object.values(urlSlugs).some(urlSlug =>
+		urlSlug.includes('#'),
+	);
+
+	if (!isObjectEncoded) return urlSlugs;
+
+	Object.keys(urlSlugs).forEach(lang => {
+		decodedUrlSlugs[lang] = urlSlugs[lang].replaceAll('#', '/');
+	});
+
+	return decodedUrlSlugs;
+};

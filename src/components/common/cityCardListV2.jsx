@@ -78,7 +78,6 @@ class CityCardListElements extends Component {
 					pageHref={getCityUrl({
 						city,
 						paramLang,
-						withBase: false,
 					})}
 					renderImageInServer={true}
 					className={showAllCards ? 'margin-to-right' : ''}

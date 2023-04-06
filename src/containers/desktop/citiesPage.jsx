@@ -17,6 +17,7 @@ import { DigitalExperienceIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCitiesMap,
@@ -310,8 +311,10 @@ class CitiesPage extends Component {
 							if (index >= numberOfResults) return;
 							const cityDetails = citiesMap && citiesMap?.[code];
 							if (!cityDetails) return null;
-							const { cityCode, displayName, urlSlugs } =
-								cityDetails;
+							const { cityCode, displayName } = cityDetails;
+							const urlSlugs = getDecodedUrlSlugs(
+								cityDetails?.urlSlugs,
+							);
 							const { q: searchQuery } = getQueryObject(location);
 							const langPrefix = lang ? `/${lang}` : '';
 							const currentLang = lang

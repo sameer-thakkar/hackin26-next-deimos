@@ -8,12 +8,13 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 
+import { getDecodedUrlSlugs } from './gen';
 import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 
 export const getCity = (citiesMap, cityCode) => citiesMap?.[cityCode];
 
-export const getCityUrl = ({ city, paramLang, withBase = false }) => {
-	const urlSlugs = city?.urlSlugs;
+export const getCityUrl = ({ city, paramLang }) => {
+	const urlSlugs = getDecodedUrlSlugs(city?.urlSlugs);
 	const currentLang = paramLang
 		? paramLang?.toUpperCase()?.replace(/-/g, '_')
 		: 'EN';
@@ -132,7 +133,7 @@ export const getCityUrlHref = ({ lang, cityCode }) =>
 	)}&lang=${lang}`;
 
 export const getCityUrlAsPath = ({ lang, urlSlugs }) =>
-	`${urlSlugs?.[getApiString(lang) || 'EN']}`;
+	`${getDecodedUrlSlugs(urlSlugs)?.[getApiString(lang) || 'EN']}`;
 
 export const getGlobalPageUrlHref = ({ lang }) =>
 	`${lang && lang !== 'en' ? '/[lang]/' : '/'}`;

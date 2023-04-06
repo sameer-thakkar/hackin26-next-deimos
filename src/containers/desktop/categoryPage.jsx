@@ -21,7 +21,7 @@ import { trackPageView } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { isBlogSupportedLang } from 'Utils/gen';
+import { getDecodedUrlSlugs, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getBlogsByCategoryId,
@@ -225,10 +225,10 @@ const CategoryPageElements = ({
 	let cityUrlSlugs;
 	let cityId;
 	if (city) {
-		const { cityCode: currentCityCode, displayName, urlSlugs, id } = city;
+		const { cityCode: currentCityCode, displayName, id } = city;
 		cityCode = currentCityCode;
 		cityDisplayName = displayName;
-		cityUrlSlugs = urlSlugs;
+		cityUrlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 		cityId = id;
 	}
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =

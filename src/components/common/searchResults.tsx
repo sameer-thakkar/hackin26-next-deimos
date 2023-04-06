@@ -6,6 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
 
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
@@ -103,10 +104,11 @@ const SearchResultsElements = ({
 								citiesMap?.[cityCode]?.displayName;
 							recentSearchCountryName =
 								citiesMap?.[cityCode]?.country?.displayName;
-							recentSearchCityAs =
+							recentSearchCityAs = getDecodedUrlSlugs(
 								citiesMap?.[cityCode]?.urlSlugs?.[
 									lang ? lang.toUpperCase() : 'EN'
-								];
+								],
+							);
 							if (searchType === 'city') {
 								recentSearchCityAndCountryName =
 									recentSearchCountryName;
@@ -154,10 +156,11 @@ const SearchResultsElements = ({
 						}
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
-							pageLinkAs =
+							pageLinkAs = getDecodedUrlSlugs(
 								citiesMap?.[cityCode]?.urlSlugs?.[
 									lang ? lang.toUpperCase() : 'EN'
-								];
+								],
+							);
 							pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 								displayName || recentSearchDisplayName,
 							)}&lang=${lang ? lang : 'en'}`;

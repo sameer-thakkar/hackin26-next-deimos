@@ -16,7 +16,6 @@ import {
 	getCurrenciesMap,
 	getCurrentPage,
 	getFetchingStatus,
-	getHost,
 	getNearByCityCodes,
 	getProductListByCityCode,
 	getSandboxID,
@@ -41,12 +40,13 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
-	NEXT_NEW_PRODUCTS_PAGINATION,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
+
+import { getDecodedUrlSlugs } from './gen';
 
 type OwnPropsType = {
 	id?: string;
@@ -378,7 +378,7 @@ export const isNoIndex = ({
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang }) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
-		urlSlugs,
+		urlSlugs: getDecodedUrlSlugs(urlSlugs),
 		lang,
 	})}`;
 
@@ -448,7 +448,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 	const cityUrlAsPath = cityDisplayName
 		? getCityUrlAsPath({
 				lang,
-				urlSlugs: cityUrlSlugs,
+				urlSlugs: getDecodedUrlSlugs(cityUrlSlugs),
 		  })
 		: '';
 	const categoryUrlHref = categoryId
@@ -598,7 +598,8 @@ export const getRedirectedExperienceId = collectionInfo => {
 };
 
 export const getBreadcrumbsForCollectionPage = ({ collection, city, lang }) => {
-	const { displayName, urlSlugs } = city;
+	const { displayName } = city;
+	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const {
 		displayName: collectionDisplayName,
 		cityCode,

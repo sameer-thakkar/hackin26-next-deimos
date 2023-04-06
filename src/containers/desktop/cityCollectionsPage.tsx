@@ -19,6 +19,7 @@ import {
 	getGlobalPageUrlAsPath,
 	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { strings } from 'Constants/strings';
@@ -83,7 +84,8 @@ const CityCollectionsPage = (props: Props) => {
 	const collectionCards = collectionIds.map(collectionId => (
 		<CollectionCard key={collectionId} id={collectionId} />
 	));
-	const { cityCode, urlSlugs } = city;
+	const { cityCode } = city;
+	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),

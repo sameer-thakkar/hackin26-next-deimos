@@ -1,10 +1,6 @@
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 import {
-	getCollectionCardIdsByCityCode,
-	getCurrentCity,
-} from 'Utils/stateUtils';
-import {
-	getApiString,
 	getBaseUrl,
 	getSEOLanguageLabel,
 	getWebPathString,
@@ -35,13 +31,6 @@ const getTitle = ({ store, lang }) =>
 		'PLACES_TO_VISIT.TITLE',
 	)(getCityDisplayName({ store }));
 
-const getCanonicalUrl = ({ lang = 'en', store }) => {
-	const urlSlug = getCurrentCity(store.getState())?.urlSlugs?.[
-		getApiString(lang)
-	];
-	return `${getBaseUrl()}${urlSlug}`;
-};
-
 const getMetaDescription = ({ store, lang }) =>
 	getLocalizedMetaTags(
 		lang,
@@ -70,9 +59,8 @@ const getMetaTags = ({ params }) => {
 
 const serverFunctions = {
 	getTitle,
-	getCanonicalUrl,
 	getMetaTags,
 	getMetaDescription,
 };
 
-export { mapStateToProps,serverFunctions };
+export { mapStateToProps, serverFunctions };

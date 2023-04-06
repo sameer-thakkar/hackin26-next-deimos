@@ -94,8 +94,7 @@ const HeaderContainer = styled.div`
 
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
-		const { currentCityCode, landingUrl, host, currentCity, lang } =
-			this.props;
+		const { landingUrl, host } = this.props;
 		if (landingUrl) {
 			return landingUrl;
 		}

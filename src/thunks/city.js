@@ -24,9 +24,19 @@ export const fetchCities = () => (dispatch, getState) => {
 
 	return fetch(url)
 		.then(response => response.json())
-		.then(json => {
-			dispatch(receiveCities(json, url));
-			dispatch(receiveCitiesV2(json, url));
+		.then(citiesList => {
+			citiesList.forEach(city => {
+				const urlSlugsObject = city.urlSlugs;
+
+				// Replacing '/' with '#' in urlSlugs to prevent crawlers from crawling the url
+				Object.keys(urlSlugsObject).forEach(lang => {
+					const urlSlug = urlSlugsObject[lang];
+					urlSlugsObject[lang] = urlSlug.replaceAll('/', '#');
+				});
+			});
+
+			dispatch(receiveCities(citiesList, url));
+			dispatch(receiveCitiesV2(citiesList, url));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

@@ -16,7 +16,7 @@ import {
 	getTitle,
 } from 'Utils/citiesFeedPage';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { getSanitizedCityName } from 'Utils/gen';
+import { getDecodedUrlSlugs, getSanitizedCityName } from 'Utils/gen';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
@@ -173,7 +173,9 @@ CityPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
-	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+	const correctLangUrl = getDecodedUrlSlugs(
+		citiesMap?.[cityCode]?.urlSlugs,
+	)?.[apiLang];
 	const cityLatitude = citiesMap?.[cityCode]?.latitude;
 	const cityLongitude = citiesMap?.[cityCode]?.longitude;
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {

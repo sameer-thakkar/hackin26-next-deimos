@@ -20,7 +20,7 @@ import {
 import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
-import { customMergeDeep, fromEntries } from './gen';
+import { customMergeDeep, fromEntries, getDecodedUrlSlugs } from './gen';
 import { getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
@@ -608,7 +608,9 @@ export const constructCityURL = ({
 	const apiLang = getApiString(lang);
 
 	if (currentCityCode) {
-		return citiesMap?.[currentCityCode]?.urlSlugs?.[apiLang];
+		return getDecodedUrlSlugs(citiesMap?.[currentCityCode]?.urlSlugs)?.[
+			apiLang
+		];
 	}
 	return '/';
 };
