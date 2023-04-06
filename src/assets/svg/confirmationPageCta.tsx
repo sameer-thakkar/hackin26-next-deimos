@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const EmailSvg = props => {
+export const EmailSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 16 12' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -23,7 +23,7 @@ export const EmailSvg = props => {
 	);
 };
 
-export const CallSvg = props => {
+export const CallSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 15 16' {...props}>
 			<g
@@ -44,7 +44,7 @@ export const CallSvg = props => {
 	);
 };
 
-export const ChatSvg = props => {
+export const ChatSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 15' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -77,7 +77,7 @@ export const ChatSvg = props => {
 	);
 };
 
-export const TicketClockSvg = props => (
+export const TicketClockSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'

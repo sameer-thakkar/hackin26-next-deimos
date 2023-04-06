@@ -1,0 +1,42 @@
+import React from 'react';
+import { connect } from 'react-redux';
+
+import { UrgencyBannerSticky } from '@headout/aqua';
+
+import { checkRouteMatch } from 'Utils/urlUtils';
+
+const BiLinkBanner = ({
+	location,
+	setShowTimerPopUp,
+	isBiLinkCouponApplied,
+	shouldRemoveUrgencyBanner,
+}: any) => {
+	const canCurrentPageShowSticky = !(
+		checkRouteMatch('/confirmation', location) ||
+		checkRouteMatch('/help', location) ||
+		checkRouteMatch('/voucher', location) ||
+		checkRouteMatch('/manage-booking', location) ||
+		checkRouteMatch('/profile', location) ||
+		checkRouteMatch('/search', location)
+	);
+
+	if (!canCurrentPageShowSticky) {
+		return null;
+	}
+
+	return (
+		<UrgencyBannerSticky
+			biLink={location.query.bi}
+			setShowTimerPopUp={setShowTimerPopUp}
+			shouldRemoveUrgencyBanner={shouldRemoveUrgencyBanner}
+			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
+		/>
+	);
+};
+
+const mapStateToProps = (state: any) => ({
+	shouldRemoveUrgencyBanner: state?.biLinkStore?.shouldRemoveUrgencyBanner,
+	isBiLinkCouponApplied: state?.biLinkStore?.isBiLinkCouponApplied,
+});
+
+export default connect(mapStateToProps, null)(BiLinkBanner);

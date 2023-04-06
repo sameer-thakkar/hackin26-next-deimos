@@ -1,6 +1,8 @@
+
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -8,6 +10,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const DateBlockContainer = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -66,7 +69,10 @@ const ElementSection = styled.div`
 	}
 `;
 
-const DateBlock = props => {
+type Props = {};
+
+const DateBlock =(props: Props) => {
+// @ts-expect-error TS(2339): Property 'dateObj' does not exist on type 'Props'.
 	const { dateObj, priceAsString, onClick } = props;
 	const dayName = dateObj.format('ddd').replace('.', '');
 	const dateNumber = dateObj.format('D');
@@ -87,7 +93,5 @@ const DateBlock = props => {
 		</DateBlockContainer>
 	);
 };
-
-DateBlock.propTypes = {};
 
 export default DateBlock;

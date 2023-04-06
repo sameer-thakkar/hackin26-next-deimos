@@ -14,7 +14,7 @@ export default function TicketSection({
 	ticketType,
 	multipleTickets,
 	isDummy,
-}) {
+}: any) {
 	const { pdf, qr, barcode, text } = ticketType;
 	return (
 		<TicketContainer>
@@ -27,7 +27,7 @@ export default function TicketSection({
 							'dummy-blur': isDummy,
 						})}
 					>
-						{pdf.map((ticket, idx) => (
+						{pdf.map((ticket: any, idx: any) => (
 							<div className='grid-element' key={`pdf-${idx}`}>
 								<div className='button-container'>
 									<a
@@ -50,6 +50,7 @@ export default function TicketSection({
 						))}
 					</div>
 				</Conditional>
+
 				<Conditional if={multipleTickets}>
 					<div>
 						<LineDivider />
@@ -68,7 +69,7 @@ export default function TicketSection({
 						'dummy-blur': isDummy,
 					})}
 				>
-					{qr.map((ticket, idx) => (
+					{qr.map((ticket: any, idx: any) => (
 						<div className='grid-element' key={`qr-${idx}`}>
 							<div className='qr-container'>
 								<img
@@ -81,6 +82,7 @@ export default function TicketSection({
 									{ticket.id}
 								</div>
 							</div>
+
 							<Conditional if={ticket?.name}>
 								<div className='ticket-name qr text-center'>
 									{ticket?.name}
@@ -90,6 +92,7 @@ export default function TicketSection({
 					))}
 				</div>
 			</Conditional>
+
 			<Conditional if={barcode?.length >= 1}>
 				<div
 					className={classNames({
@@ -100,7 +103,7 @@ export default function TicketSection({
 						'dummy-blur': isDummy,
 					})}
 				>
-					{barcode.map((ticket, idx) => (
+					{barcode.map((ticket: any, idx: any) => (
 						<div className='grid-element' key={`bar-${idx}`}>
 							<div className='bar-img-container'>
 								<img
@@ -119,6 +122,7 @@ export default function TicketSection({
 					))}
 				</div>
 			</Conditional>
+
 			<Conditional if={text?.length >= 1}>
 				<div
 					className={classNames({
@@ -127,7 +131,7 @@ export default function TicketSection({
 						'dummy-blur': isDummy,
 					})}
 				>
-					{text.map((ticket, idx) => (
+					{text.map((ticket: any, idx: any) => (
 						<div className='grid-element' key={`text-${idx}`}>
 							<div className='text-ticket-container'>
 								<div className='text-ticket'>{ticket.id}</div>

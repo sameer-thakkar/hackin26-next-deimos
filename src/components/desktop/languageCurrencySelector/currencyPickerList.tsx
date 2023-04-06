@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import Cookies from 'nookies';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
@@ -48,7 +49,7 @@ const StyledGridCol = styled.div`
 	gap: 4px;
 `;
 
-const CurrencyPickerList = props => {
+const CurrencyPickerList = (props: any) => {
 	const {
 		currenciesMap,
 		geolocationCurrency,
@@ -72,7 +73,7 @@ const CurrencyPickerList = props => {
 		geolocationCurrency,
 	);
 
-	const onCurrencyChangeClick = currencyCode => {
+	const onCurrencyChangeClick = (currencyCode: any) => {
 		if (currentCurrencyCode !== currencyCode) {
 			onCurrencySelected({ currencyCode });
 			if (onChange) onChange();
@@ -84,7 +85,7 @@ const CurrencyPickerList = props => {
 	const col2 = extraRows ? medianRowCount + extraRows-- : medianRowCount;
 	const col3 = medianRowCount;
 
-	const getCurrencyCol = (currencyCode, index) => {
+	const getCurrencyCol = (currencyCode: any, index: any) => {
 		const currency = currenciesMap?.[currencyCode];
 		if (!currency) return null;
 		const { code, currencyName, localSymbol } = currency;
@@ -122,7 +123,7 @@ const CurrencyPickerList = props => {
 	);
 };
 
-const mapStateToProps = state => {
+const mapStateToProps = (state: any) => {
 	const currenciesMap = getCurrenciesMap(state) || {};
 	return {
 		currenciesMap,
@@ -130,8 +131,8 @@ const mapStateToProps = state => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
-	onCurrencySelected: ({ currencyCode }) => {
+const mapDispatchToProps = (dispatch: any) => ({
+	onCurrencySelected: ({ currencyCode }: any) => {
 		dispatch(changeCurrency({ currencyCode }));
 		Cookies.set({}, COOKIE.CURRENT_CURRENCY, currencyCode, {
 			httpOnly: false,

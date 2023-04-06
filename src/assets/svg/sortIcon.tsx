@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const SortIconSvg = props => {
+export const SortIconSvg = (props: any) => {
 	return (
 		<svg
 			width='16'

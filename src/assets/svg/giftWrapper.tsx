@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const GiftWrapperSvg = props => {
+export const GiftWrapperSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -57,7 +57,7 @@ export const GiftWrapperSvg = props => {
 	);
 };
 
-export const GiftWrapperMobileSvg = props => {
+export const GiftWrapperMobileSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'

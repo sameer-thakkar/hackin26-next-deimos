@@ -9,7 +9,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 	if (req.method === 'POST') {
 		const errors =
 			typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-		errors.forEach(element => {
+		errors.forEach((element: any) => {
 			let message = element.title;
 			if (element.meta) {
 				message += `\n${JSON.stringify(element.meta, null, 2)}`;

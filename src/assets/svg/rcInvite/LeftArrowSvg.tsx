@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const LeftArrowSvg = props => {
+export const LeftArrowSvg = (props: any) => {
 	return (
 		<svg width={12} height={20} viewBox='0 0 12 20' {...props}>
 			<path

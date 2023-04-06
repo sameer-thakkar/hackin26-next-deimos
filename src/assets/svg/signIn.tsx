@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const DollarSvg = props => {
+export const DollarSvg = (props: any) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 60 60' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -21,7 +21,7 @@ export const DollarSvg = props => {
 	);
 };
 
-export const TimeSvg = props => {
+export const TimeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 59 59' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -54,7 +54,7 @@ export const TimeSvg = props => {
 	);
 };
 
-export const CardSvg = props => {
+export const CardSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 52 33' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -70,7 +70,7 @@ export const CardSvg = props => {
 	);
 };
 
-export const FbIconSvg = props => {
+export const FbIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 47 48' {...props}>
 			<path
@@ -81,7 +81,7 @@ export const FbIconSvg = props => {
 	);
 };
 
-export const DefaultUserIconSvg = props => {
+export const DefaultUserIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 218 218' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -102,7 +102,7 @@ export const DefaultUserIconSvg = props => {
 	);
 };
 
-export const GoogleIconSvg = props => {
+export const GoogleIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 48 48' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -135,7 +135,7 @@ export const GoogleIconSvg = props => {
 	);
 };
 
-export const EmailIconSvg = props => {
+export const EmailIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<path

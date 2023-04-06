@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 import StudentAndGraduatePageElements from 'Containers/common/studentAndGraduatePage';
@@ -12,7 +13,7 @@ import { PAGE_TYPE } from 'Constants/constants';
 
 const getTitle = () => 'Student & Graduates';
 
-const StudentAndGraduatePage = props => (
+const StudentAndGraduatePage = (props: any) => (
 	<StudentAndGraduatePageElements {...props} />
 );
 
@@ -21,7 +22,7 @@ StudentAndGraduatePage.getInitialProps = async ({
 	query,
 	asPath,
 	req,
-}) => {
+}: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const { lang } = query;
 

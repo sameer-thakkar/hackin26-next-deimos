@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'mapb... Remove this comment to see the full error message
 import mapboxgl from 'mapbox-gl';
 import styled, { css } from 'styled-components';
 
@@ -262,7 +263,7 @@ const HighlightInfo = styled.div`
 	}
 `;
 
-const Highlight = ({ icon, title, info }) => {
+const Highlight = ({ icon, title, info }: any) => {
 	return (
 		<div>
 			<HighlightIcon>{icon}</HighlightIcon>
@@ -277,10 +278,11 @@ const Highlight = ({ icon, title, info }) => {
 mapboxgl.accessToken =
 	'pk.eyJ1Ijoiamhuc21sIiwiYSI6ImNraWhrMDJ0YzA4dDcyeW1sYXpsazgzcXgifQ.wwYU47d57UyY0k6PbM5L0w';
 
+// @ts-expect-error TS(7034): Variable 'hoveredStateId' implicitly has type 'any... Remove this comment to see the full error message
 let hoveredStateId = null;
 
 class GlobalMap extends Component<any, any> {
-	mapContainer: HTMLDivElement;
+	mapContainer: HTMLDivElement | null = null;
 	state = {
 		currentCountry: null,
 		map: null,
@@ -288,7 +290,7 @@ class GlobalMap extends Component<any, any> {
 
 	componentDidMount() {
 		const { allCountries } = this.props;
-		const allCountryISO3 = allCountries.map(data => data['iso3']);
+		const allCountryISO3 = allCountries.map((data: any) => data['iso3']);
 		const map = new mapboxgl.Map({
 			container: this.mapContainer,
 			style: 'mapbox://styles/jhnsml/ckjl0rw420gim19pbgah0g1ik',
@@ -313,9 +315,9 @@ class GlobalMap extends Component<any, any> {
 				partialRestrictions,
 				completeRestrictions,
 			} = allCountries
-				.filter(data => data.name)
+				.filter((data: any) => data.name)
 				.reduce(
-					(acc, country) => {
+					(acc: any, country: any) => {
 						switch (country.status) {
 							case 'No Restrictions':
 								return {
@@ -398,11 +400,12 @@ class GlobalMap extends Component<any, any> {
 				},
 			});
 
-			map.on('mousemove', 'country-fills', function (e) {
+			map.on('mousemove', 'country-fills', function (e: any) {
 				if (
 					e.features.length > 0 &&
 					allCountryISO3.includes(e.features[0].properties['iso_a3'])
 				) {
+					// @ts-expect-error TS(7005): Variable 'hoveredStateId' implicitly has an 'any' ... Remove this comment to see the full error message
 					if (hoveredStateId) {
 						map.setFeatureState(
 							{
@@ -428,6 +431,7 @@ class GlobalMap extends Component<any, any> {
 			});
 
 			map.on('mouseleave', 'countries', function () {
+				// @ts-expect-error TS(7005): Variable 'hoveredStateId' implicitly has an 'any' ... Remove this comment to see the full error message
 				if (hoveredStateId) {
 					map.setFeatureState(
 						{
@@ -442,12 +446,12 @@ class GlobalMap extends Component<any, any> {
 				hoveredStateId = null;
 			});
 
-			map.on('click', 'countries', e => {
+			map.on('click', 'countries', (e: any) => {
 				if (
 					allCountryISO3.includes(e.features[0].properties['iso_a3'])
 				) {
 					let currentCountry = allCountries.find(
-						({ iso3 }) =>
+						({ iso3 }: any) =>
 							iso3 === e.features[0].properties['iso_a3'],
 					);
 
@@ -480,8 +484,12 @@ class GlobalMap extends Component<any, any> {
 
 					{currentCountry && (
 						<div id='country-info'>
-							<Conditional if={currentCountry.name !== ''}>
-								<h2 id='country-name'>{currentCountry.name}</h2>
+							<Conditional
+								if={(currentCountry as any).name !== ''}
+							>
+								<h2 id='country-name'>
+									{(currentCountry as any).name}
+								</h2>
 							</Conditional>
 							<div
 								className='country-info-close'
@@ -489,6 +497,7 @@ class GlobalMap extends Component<any, any> {
 									this.setState(
 										{ currentCountry: null },
 										() => {
+											// @ts-expect-error TS(2531): Object is possibly 'null'.
 											map.flyTo({
 												center: [0, 20],
 												zoom: 1.2,
@@ -503,16 +512,26 @@ class GlobalMap extends Component<any, any> {
 							>
 								{CLOSE}
 							</div>
-							<Conditional if={currentCountry.status !== ''}>
+
+							<Conditional
+								if={(currentCountry as any).status !== ''}
+							>
 								<div id='country-status'>
-									<StatusText text={currentCountry.status} />
+									<StatusText
+										text={(currentCountry as any).status}
+									/>
 								</div>
 							</Conditional>
-							<Conditional if={currentCountry.whoCanEnter !== ''}>
+
+							<Conditional
+								if={(currentCountry as any).whoCanEnter !== ''}
+							>
 								<EntryDetails>
 									<h3>Who can enter?</h3>
 									<Markdown
-										source={currentCountry.whoCanEnter}
+										source={
+											(currentCountry as any).whoCanEnter
+										}
 									/>
 								</EntryDetails>
 							</Conditional>
@@ -521,89 +540,111 @@ class GlobalMap extends Component<any, any> {
 								<ol>
 									<Conditional
 										if={
-											currentCountry.quarantineRules !==
-											''
+											(currentCountry as any)
+												.quarantineRules !== ''
 										}
 									>
 										<li>
 											<Markdown
 												source={
-													currentCountry.quarantineRules
+													(currentCountry as any)
+														.quarantineRules
 												}
 											/>
 										</li>
 									</Conditional>
-									<Conditional
-										if={currentCountry.healthCheckUp !== ''}
-									>
-										<li>
-											<Markdown
-												source={
-													currentCountry.healthCheckUp
-												}
-											/>
-										</li>
-									</Conditional>
+
 									<Conditional
 										if={
-											currentCountry.freeTextContent !==
-											''
+											(currentCountry as any)
+												.healthCheckUp !== ''
 										}
 									>
 										<li>
 											<Markdown
 												source={
-													currentCountry.freeTextContent
+													(currentCountry as any)
+														.healthCheckUp
 												}
 											/>
 										</li>
 									</Conditional>
+
 									<Conditional
 										if={
-											currentCountry.covidCertificate !==
-											''
+											(currentCountry as any)
+												.freeTextContent !== ''
 										}
 									>
 										<li>
 											<Markdown
 												source={
-													currentCountry.covidCertificate
+													(currentCountry as any)
+														.freeTextContent
 												}
 											/>
 										</li>
 									</Conditional>
-									<Conditional
-										if={currentCountry.documents !== ''}
-									>
-										<li>
-											<Markdown
-												source={
-													currentCountry.documents
-												}
-											/>
-										</li>
-									</Conditional>
+
 									<Conditional
 										if={
-											currentCountry.travelInsurance !==
-											''
+											(currentCountry as any)
+												.covidCertificate !== ''
 										}
 									>
 										<li>
 											<Markdown
 												source={
-													currentCountry.travelInsurance
+													(currentCountry as any)
+														.covidCertificate
 												}
 											/>
 										</li>
 									</Conditional>
+
 									<Conditional
-										if={currentCountry.downloadApps !== ''}
+										if={
+											(currentCountry as any)
+												.documents !== ''
+										}
 									>
 										<li>
 											<Markdown
 												source={
-													currentCountry.downloadApps
+													(currentCountry as any)
+														.documents
+												}
+											/>
+										</li>
+									</Conditional>
+
+									<Conditional
+										if={
+											(currentCountry as any)
+												.travelInsurance !== ''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													(currentCountry as any)
+														.travelInsurance
+												}
+											/>
+										</li>
+									</Conditional>
+
+									<Conditional
+										if={
+											(currentCountry as any)
+												.downloadApps !== ''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													(currentCountry as any)
+														.downloadApps
 												}
 											/>
 										</li>
@@ -613,58 +654,84 @@ class GlobalMap extends Component<any, any> {
 							<HighlightsWrapper>
 								<Conditional
 									if={
-										currentCountry.quarantineRestrictions !==
-										''
+										(currentCountry as any)
+											.quarantineRestrictions !== ''
 									}
 								>
 									<Highlight
 										icon={'🏡'}
 										title={'Quarantine'}
-										info={currentCountry.quarantineRestrictions.replace(
+										info={(
+											currentCountry as any
+										).quarantineRestrictions.replace(
 											' Quarantine',
 											'',
 										)}
 									/>
 								</Conditional>
+
 								<Conditional
-									if={currentCountry.attractions !== ''}
+									if={
+										(currentCountry as any).attractions !==
+										''
+									}
 								>
 									<Highlight
 										icon={'🏰'}
 										title={'Tourist Attractions'}
-										info={currentCountry.attractions}
+										info={
+											(currentCountry as any).attractions
+										}
 									/>
 								</Conditional>
+
 								<Conditional
-									if={currentCountry.publicTransport !== ''}
+									if={
+										(currentCountry as any)
+											.publicTransport !== ''
+									}
 								>
 									<Highlight
 										icon={'🚌'}
 										title={'Public Transport'}
-										info={currentCountry.publicTransport}
+										info={
+											(currentCountry as any)
+												.publicTransport
+										}
 									/>
 								</Conditional>
-								<Conditional if={currentCountry.dining !== ''}>
+
+								<Conditional
+									if={(currentCountry as any).dining !== ''}
+								>
 									<Highlight
 										icon={'🍻'}
 										title={'Dining & Bars'}
-										info={currentCountry.dining}
+										info={(currentCountry as any).dining}
 									/>
 								</Conditional>
+
 								<Conditional
-									if={currentCountry.landBorders !== ''}
+									if={
+										(currentCountry as any).landBorders !==
+										''
+									}
 								>
 									<Highlight
 										icon={'🚧'}
 										title={'Land Borders'}
-										info={currentCountry.landBorders}
+										info={
+											(currentCountry as any).landBorders
+										}
 									/>
 								</Conditional>
 							</HighlightsWrapper>
 							<div>
 								<a
 									id='country-page-link'
-									href={`/covid-travel-restrictions/${currentCountry.name
+									href={`/covid-travel-restrictions/${(
+										currentCountry as any
+									).name
 										.replace(/\s+/g, '-')
 										.toLowerCase()}`}
 									target='_blank'

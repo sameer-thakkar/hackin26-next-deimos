@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -59,7 +60,7 @@ const Wrapper = styled.div<TStyledWrapper>`
 	}
 `;
 
-export const BookNowTravelLaterBanner = ({ validity, isCheckoutPage }) => (
+export const BookNowTravelLaterBanner = ({ validity, isCheckoutPage }: any) => (
 	<Wrapper isCheckoutPage={isCheckoutPage}>
 		<div className='logo-wrapper'>😇</div>
 		<div className='content'>
@@ -71,6 +72,7 @@ export const BookNowTravelLaterBanner = ({ validity, isCheckoutPage }) => (
 					{strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.WITH_VALIDITY}
 					<span className='validity'> {validity}</span>
 				</Conditional>
+
 				<Conditional if={!validity}>
 					{
 						strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION

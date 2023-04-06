@@ -6,7 +6,6 @@ const HelpScreen = dynamic(() =>
 );
 
 const Help: React.FC<Record<string, any>> = () => {
-	// @ts-ignore
 	return <HelpScreen />;
 };
 

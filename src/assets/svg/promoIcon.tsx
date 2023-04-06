@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const PromoIcon = props => {
+export const PromoIcon = (props: any) => {
 	return (
 		<svg
 			width='12'

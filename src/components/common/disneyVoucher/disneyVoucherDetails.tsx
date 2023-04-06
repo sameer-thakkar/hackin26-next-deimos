@@ -7,12 +7,16 @@ import { strings } from 'Constants/strings';
 
 import { StyleWrapper } from './style';
 
-const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }) => (
+const DisneyVoucherDetails = ({
+    bookingPurchaseDate,
+    ticket
+}: any) => (
 	<StyleWrapper>
 		<h2>{strings.VOUCHER.DISCLAIMER_HEADING}</h2>
 		<p className='disclaimer-paragraph'>
 			{strings.VOUCHER.DISCLAIMER_PARAGRAPH}
 		</p>
+
 		<Conditional if={bookingPurchaseDate}>
 			<h4>{strings.VOUCHER.PURCHASE_DATE}</h4>
 			<p className='date'>{bookingPurchaseDate}</p>
@@ -21,6 +25,7 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }) => (
 			<div className='qr-container'>
 				<img width='100%' height='100%' src={ticket.url} alt='qrCode' />
 				<div className='qr-ticket-type'>{ticket.id}</div>
+
 				<Conditional if={ticket.name}>
 					<div className='ticket-name'>{ticket.name}</div>
 				</Conditional>

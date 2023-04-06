@@ -1,9 +1,11 @@
+
 import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -29,6 +31,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const CollectionContainerWrapper = styled.div`
 	display: flex;
 	margin: 1.2em 0.8em;
@@ -105,7 +108,7 @@ const CollectionCard = ({
 	currenciesMap,
 	collectionNamePrefix,
 	showPrice = true,
-}) => {
+}: any) => {
 	const { displayName, heroImageUrl, startingPrice, urlSlugs, cityCode } =
 		collectionCardInfo;
 	const collectionUrlAsPath = getCollectionUrlAsPath({
@@ -147,6 +150,7 @@ const CollectionCard = ({
 							layout={'responsive'}
 						/>
 					</ImageContainer>
+
 					<Conditional if={collectionNamePrefix}>
 						<CollectionIndex>
 							<span>{collectionNamePrefix}</span>
@@ -155,6 +159,7 @@ const CollectionCard = ({
 					<CollectionName>
 						<LSpan className='collection-name'>{displayName}</LSpan>
 					</CollectionName>
+
 					<Conditional if={showPrice}>
 						<CollectionPrice>
 							<LSpan className='collection-price'>
@@ -168,7 +173,7 @@ const CollectionCard = ({
 	);
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const {
 		id,
 		router: {

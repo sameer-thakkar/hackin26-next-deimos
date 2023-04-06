@@ -1,7 +1,7 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -75,14 +75,15 @@ const HeadingText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
-const Drawer = ({
-	closeHandler,
-	contents,
-	isActive,
-	className,
-	heading,
-	children,
-}) => {
+type Props = {
+    children?: any;
+    heading?: string;
+    className?: string;
+    show?: boolean;
+};
+
+// @ts-expect-error TS(2339): Property 'closeHandler' does not exist on type 'Pr... Remove this comment to see the full error message
+const Drawer = ({ closeHandler, contents, isActive, className, heading, children, }: Props) => {
 	const [isOpen, setIsOpen] = React.useState(isActive || false);
 	const hide = isOpen ? '' : 'hide';
 	const onClose = () => {
@@ -95,6 +96,7 @@ const Drawer = ({
 			<div className='shadow' onClick={onClose} />
 			<DrawerWrapper className={`${className || ''} ${hide}`}>
 				<HeadingContainer>
+
 					<Conditional if={heading}>
 						<HeadingText>{heading}</HeadingText>
 						<Separator />
@@ -105,13 +107,6 @@ const Drawer = ({
 			</DrawerWrapper>
 		</DrawerContainer>
 	);
-};
-
-Drawer.propTypes = {
-	children: PropTypes.object,
-	heading: PropTypes.string,
-	className: PropTypes.string,
-	show: PropTypes.bool,
 };
 
 export default Drawer;

@@ -27,10 +27,11 @@ const Image: React.FC<CustomImageProps> = ({
 	fit = null,
 	...otherProps
 }) => {
-	const sanitizedUrl = sanitiseImageUrl({ url: src });
+	const sanitizedUrl = sanitiseImageUrl({ url: src as string });
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;
+	// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
 	finalUrl = makeIMGIXUrl({ height, width, url: finalUrl, density, fit });
 	const isKnownSource = /imgix|images\.prismic/.test(finalUrl);
 
@@ -55,6 +56,7 @@ const Image: React.FC<CustomImageProps> = ({
 					src={finalUrl}
 					alt={altText}
 					{...otherProps}
+					// @ts-expect-error TS(2322): Type '"lazy" | null' is not assignable to type '"l... Remove this comment to see the full error message
 					loading={!priority ? 'lazy' : null}
 				/>
 			</picture>
@@ -73,9 +75,12 @@ const Image: React.FC<CustomImageProps> = ({
 
 	return (
 		<NextFutureImage
+			// @ts-expect-error TS(2322): Type 'number | null | undefined' is not assignable... Remove this comment to see the full error message
 			width={fill ? null : width}
+			// @ts-expect-error TS(2322): Type 'number | null | undefined' is not assignable... Remove this comment to see the full error message
 			height={fill ? null : height}
 			// fill={fill}
+			// @ts-expect-error TS(2322): Type '({ src, width, quality }: { src: any; width:... Remove this comment to see the full error message
 			loader={imgixLoader}
 			src={finalUrl}
 			alt={altText || ''}

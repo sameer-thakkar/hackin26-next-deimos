@@ -11,6 +11,7 @@ export const getRemValueForAllScreenSizes = (
 	let val: StylingObjectDesktop | number = {};
 	if (isDesktop) {
 		Object.keys(REM_VALUES.DESKTOP).map(minResolution => {
+// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			val[minResolution] = pixelValue / REM_VALUES.DESKTOP[minResolution];
 		});
 	} else val = pixelValue / REM_VALUES.MOBILE;
@@ -24,6 +25,7 @@ export const getRemValuesForStyling = (
 	let style: string = '';
 	Object.keys(stylesInPixels).map(styleName => {
 		const styleValueInRem: StylingObjectDesktop | number =
+// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			getRemValueForAllScreenSizes(stylesInPixels[styleName], isDesktop);
 		if (typeof styleValueInRem === 'number')
 			style += `${styleName}:${styleValueInRem}rem;`;

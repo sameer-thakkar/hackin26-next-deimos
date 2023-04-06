@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import PlatformUtils from 'Utils/platformUtils';
 
-const CoinSVG = props => {
+const CoinSVG = (props: any) => {
 	const isMobile = !PlatformUtils.isDesktop();
 
 	return (

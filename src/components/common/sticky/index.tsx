@@ -3,6 +3,7 @@ import React from 'react';
 import { CoreStickyWrapper } from './style';
 
 class Sticky extends React.Component<{ buffer: number }> {
+	// @ts-expect-error TS(2564): Property 'scrollY' has no initializer and is not d... Remove this comment to see the full error message
 	private scrollY: number;
 
 	componentDidMount = () => {
@@ -25,7 +26,7 @@ class Sticky extends React.Component<{ buffer: number }> {
 
 	stickyScrollHandler = () => {
 		const w = this.stickyWrapper.current; // wrapper
-		// @ts-ignore
+		// @ts-expect-error TS(2322): Type 'Element | null' is not assignable to type 'H... Remove this comment to see the full error message
 		let p: HTMLElement = document
 			? document.getElementsByClassName('core-sticky-parent')[0]
 			: null; // parent
@@ -37,10 +38,12 @@ class Sticky extends React.Component<{ buffer: number }> {
 			return;
 		}
 		if (!p) {
+			// @ts-expect-error TS(2322): Type 'HTMLElement | null' is not assignable to typ... Remove this comment to see the full error message
 			p = w.parentElement;
 			p.className = `${p.className} core-sticky-parent`;
 		}
 		const parentWidth = `${p.offsetWidth}px`;
+		// @ts-expect-error TS(2531): Object is possibly 'null'.
 		w.style.width = parentWidth;
 		coreStickyElement.style.width = parentWidth;
 		const { buffer } = this.props;
@@ -52,7 +55,9 @@ class Sticky extends React.Component<{ buffer: number }> {
 		const pBot = pTop + pHeight;
 
 		// Details for element like top, bottom and height
+		// @ts-expect-error TS(2531): Object is possibly 'null'.
 		const eRect = e.getBoundingClientRect();
+		// @ts-expect-error TS(2531): Object is possibly 'null'.
 		const eTop = e.offsetTop;
 		const eHeight = Math.abs(eRect.bottom - eRect.top);
 
@@ -151,11 +156,11 @@ class Sticky extends React.Component<{ buffer: number }> {
 		return true;
 	};
 
-	addClass = (el, c) => {
+	addClass = (el: any, c: any) => {
 		el.className = `core-sticky-element ${c}`; // eslint-disable-line no-param-reassign
 	};
 
-	addTop = (el, top) => {
+	addTop = (el: any, top: any) => {
 		if (!isNaN(parseFloat(top)) && isFinite(top)) {
 			el.style.top = `${top}px`; // eslint-disable-line no-param-reassign
 		} else {
@@ -163,7 +168,7 @@ class Sticky extends React.Component<{ buffer: number }> {
 		}
 	};
 
-	hasClass = (el, c) => el.className.indexOf(c) > -1;
+	hasClass = (el: any, c: any) => el.className.indexOf(c) > -1;
 
 	deinitializeSticky = () => {
 		if (!document) {

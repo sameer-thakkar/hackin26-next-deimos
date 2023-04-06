@@ -65,9 +65,9 @@ export const timeConversion = (milliseconds: number) => {
 	}`;
 };
 
-export const getTicket = tickets => {
+export const getTicket = (tickets: any) => {
 	const hasPdf = tickets?.find(
-		ticket =>
+		(ticket: any) =>
 			ticket.ticketType === TicketType.PDF ||
 			ticket.ticketType === TicketType.HTML,
 	);
@@ -83,13 +83,17 @@ export const getTicket = tickets => {
 		tickets && tickets?.length > 1 && isMultiTicketType(tickets);
 
 	const ticketType = {
-		qr: tickets?.filter(ticket => ticket.ticketType === TicketType.QRCODE),
-		barcode: tickets?.filter(
-			ticket => ticket.ticketType === TicketType.BARCODE,
+		qr: tickets?.filter(
+			(ticket: any) => ticket.ticketType === TicketType.QRCODE,
 		),
-		text: tickets?.filter(ticket => ticket.ticketType === TicketType.TEXT),
+		barcode: tickets?.filter(
+			(ticket: any) => ticket.ticketType === TicketType.BARCODE,
+		),
+		text: tickets?.filter(
+			(ticket: any) => ticket.ticketType === TicketType.TEXT,
+		),
 		pdf: tickets?.filter(
-			ticket =>
+			(ticket: any) =>
 				ticket.ticketType === TicketType.PDF ||
 				ticket.ticketType === TicketType.HTML,
 		),
@@ -97,7 +101,7 @@ export const getTicket = tickets => {
 	return { ticketType, multipleTickets };
 };
 
-export const getQueryString = (query): string => {
+export const getQueryString = (query: Record<string, any>): string => {
 	const {
 		ticketType,
 		count,
@@ -123,9 +127,10 @@ export const getQueryString = (query): string => {
 	return searchObject.toString();
 };
 
-const getIndividualPaxDetails = (paxDetails, index) => {
+const getIndividualPaxDetails = (paxDetails: any, index: any) => {
+	// @ts-expect-error TS(7034): Variable 'paxIndividualDetails' implicitly has typ... Remove this comment to see the full error message
 	let paxIndividualDetails = [];
-	paxDetails.forEach(pax => {
+	paxDetails.forEach((pax: any) => {
 		let details = {
 			paxString: `1 ${pax.displayName}`,
 			paxPrice: pax.paxPrice,
@@ -134,12 +139,13 @@ const getIndividualPaxDetails = (paxDetails, index) => {
 			paxIndividualDetails.push(details);
 		}
 	});
+	// @ts-expect-error TS(7005): Variable 'paxIndividualDetails' implicitly has an ... Remove this comment to see the full error message
 	return paxIndividualDetails[index];
 };
 
-export const getVoucherBookingList = bookingDetails => {
+export const getVoucherBookingList = (bookingDetails: any) => {
 	const { tickets, paxDetails } = bookingDetails;
-	const bookingDetailsList = tickets?.map((ticket, idx) => {
+	const bookingDetailsList = tickets?.map((ticket: any, idx: any) => {
 		let bookingData = { ...bookingDetails };
 		bookingData.tickets = [ticket];
 		bookingData.paxIndividualDetails = getIndividualPaxDetails(
@@ -185,6 +191,7 @@ export const getIsDurationFixed = (tourInventoryType: string) => {
 };
 
 export const getValidity = (validity: string, language: TLanguage): string => {
+	// @ts-expect-error TS(2322): Type 'undefined' is not assignable to type 'string... Remove this comment to see the full error message
 	if (!validity) return undefined;
 	const skipParsing =
 		dayjs(validity).format('MMM DD, YYYY') === 'Invalid Date' &&

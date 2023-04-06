@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const PciSvg = props => {
+export const PciSvg = (props: any) => {
 	return (
 		<svg width={42} height={17} viewBox='0 0 42 17' fill='none' {...props}>
 			<path

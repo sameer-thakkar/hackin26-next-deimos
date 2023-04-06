@@ -2,18 +2,24 @@ import React from 'react';
 
 import { StyledDot1, StyledDotsContainer, StyledDotsList } from './style';
 
-const getLimitDelta = limit => {
+const getLimitDelta = (limit: any) => {
 	return Math.floor(limit / 2);
 };
-const inFirstHalf = (index, limit) => {
+const inFirstHalf = (index: any, limit: any) => {
 	const limitDelta = getLimitDelta(limit);
 	return index <= limitDelta;
 };
-const inLastHalf = (index, limit, total) => {
+const inLastHalf = (index: any, limit: any, total: any) => {
 	const limitDelta = getLimitDelta(limit);
 	return total - index - 1 <= limitDelta;
 };
-const calcTranslateX = (activeIndex, limit, total, sizeInPx) => {
+
+const calcTranslateX = (
+	activeIndex: any,
+	limit: any,
+	total: any,
+	sizeInPx: any,
+) => {
 	const limitDelta = getLimitDelta(limit);
 
 	if (inFirstHalf(activeIndex, limit)) return 0;
@@ -23,14 +29,20 @@ const calcTranslateX = (activeIndex, limit, total, sizeInPx) => {
 
 	return (activeIndex - limitDelta) * (sizeInPx + 4);
 };
-const isAtCenter = (currentIndex, activeIndex, limit) => {
+const isAtCenter = (currentIndex: any, activeIndex: any, limit: any) => {
 	const limitDelta = getLimitDelta(limit);
 	return (
 		currentIndex > activeIndex - limitDelta &&
 		currentIndex < activeIndex + limitDelta
 	);
 };
-const isNormalScale = (currentIndex, activeIndex, limit, total) => {
+
+const isNormalScale = (
+	currentIndex: any,
+	activeIndex: any,
+	limit: any,
+	total: any,
+) => {
 	const limitDelta = getLimitDelta(limit);
 
 	if (
@@ -48,6 +60,7 @@ const isNormalScale = (currentIndex, activeIndex, limit, total) => {
 	);
 };
 
+// @ts-expect-error TS(7031): Binding element 'total' implicitly has an 'any' ty... Remove this comment to see the full error message
 const SwiperIndicator = ({ activeIndex = 0, total, limit = 5, size = 1 }) => {
 	const sizeInPx = size * 5;
 	const containerWidth = (sizeInPx + 4) * limit;

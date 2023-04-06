@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const ErrorSvg = props => {
+export const ErrorSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 512 512' {...props}>
 			<polygon

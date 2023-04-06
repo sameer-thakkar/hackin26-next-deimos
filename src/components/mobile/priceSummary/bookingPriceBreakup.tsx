@@ -33,7 +33,7 @@ import {
 	TotalPayableWrapper,
 } from './styles';
 
-const BookingPriceBreakup = props => {
+const BookingPriceBreakup = (props: any) => {
 	const { breakup, isStickyVariant, host, isCombo, booking } = props;
 	const inventoryDiscount = getInventoryDiscount(breakup);
 	const currency = getCurrency(breakup);
@@ -63,17 +63,19 @@ const BookingPriceBreakup = props => {
 					walletCreditsUsed ||
 					promoCodeDiscount ||
 					couponCashback ||
+					// @ts-expect-error TS(2531): Object is possibly 'null'.
 					inventoryDiscount > 0
 				}
 			>
 				<Separator noMargin dashed />
 			</Conditional>
 			{isCombo ? (
-				// @ts-ignore
 				<BookingFeeSection />
 			) : (
 				<ExtraChargesList breakup={breakup} />
 			)}
+
+			{/* @ts-expect-error TS(2531): Object is possibly 'null'. */}
 			<Conditional if={inventoryDiscount > 0}>
 				<BreakupRow>
 					<BreakupLabel className='block item-name tea-green'>
@@ -84,6 +86,7 @@ const BookingPriceBreakup = props => {
 					</BreakupValue>
 				</BreakupRow>
 			</Conditional>
+
 			<Conditional if={walletCreditsUsed}>
 				<BreakupRow>
 					<BreakupLabel className='block item-name tea-green'>
@@ -114,6 +117,7 @@ const BookingPriceBreakup = props => {
 			<TotalPayableWrapper>
 				<div className='payable-title'>{strings.CP_TOTAL_PAYABLE}</div>
 				<div className='payable-value'>{priceAsString}</div>
+
 				<Conditional if={isStickyVariant && priceSavedAmount > 0}>
 					<SavedBooster>
 						<SavedMoneySvg className='saved-money' />

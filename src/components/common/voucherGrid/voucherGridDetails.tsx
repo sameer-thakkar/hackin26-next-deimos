@@ -33,7 +33,7 @@ export default function VoucherGridDetails({
 	vendorName,
 	vendorContactInfo,
 	isOpenDated,
-}) {
+}: any) {
 	const partnerReferenceNumberList =
 		partnerReferenceNumber &&
 		partnerReferenceNumber.replace(/, /g, ' ').split(',');
@@ -124,6 +124,7 @@ export default function VoucherGridDetails({
 						<p className='voucher-grid-paragraph'>
 							{meetingPointAddress}
 						</p>
+
 						<Conditional if={meetingPointLatitude}>
 							<VoucherGridLink
 								href={`https://www.google.com/maps/search/?api=1&query=${meetingPointLatitude},${meetingPointLongitude}`}
@@ -146,23 +147,25 @@ export default function VoucherGridDetails({
 					<LH4>{strings.VOUCHER.GRID.LOCAL_PARTNER_DETAILS}</LH4>
 					<p className='voucher-grid-paragraph'>{vendorName}</p>
 					{vendorContactInfo &&
-						vendorContactInfoList.map((contactNumber, idx) => (
-							<div key={`contact-${idx}`}>
-								<VoucherGridLink
-									className='voucher-grid-link'
-									href={`tel:${contactNumber}`}
-								>
-									{contactNumber}
-								</VoucherGridLink>
-							</div>
-						))}
+						vendorContactInfoList.map(
+							(contactNumber: any, idx: any) => (
+								<div key={`contact-${idx}`}>
+									<VoucherGridLink
+										className='voucher-grid-link'
+										href={`tel:${contactNumber}`}
+									>
+										{contactNumber}
+									</VoucherGridLink>
+								</div>
+							),
+						)}
 				</SpanTwoContainer>
 			</Conditional>
 
 			{partnerReferenceNumber && (
 				<SpanTwoContainer>
 					<LH4>{strings.VOUCHER.GRID.PARTNER_REF_NUMBER}</LH4>
-					{partnerReferenceNumberList.map((number, idx) => (
+					{partnerReferenceNumberList.map((number: any, idx: any) => (
 						<p
 							className='voucher-grid-paragraph'
 							key={`ref-${idx}`}

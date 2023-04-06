@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const DinersSvg = props => {
+export const DinersSvg = (props: any) => {
 	return (
 		<svg width={27} height={16} viewBox='0 0 27 16' fill='none' {...props}>
 			<g clipPath='url(#clip0)'>

@@ -100,9 +100,11 @@ const DynamicWidthContentCarousel = ({
 
 	const getChildWidth = (child?: HTMLElement) => {
 		const offsetWidth = child?.offsetWidth;
+// @ts-expect-error TS(2345): Argument of type 'HTMLElement | undefined' is not ... Remove this comment to see the full error message
 		const style = getComputedStyle(child);
 		const { marginLeft, marginRight } = style;
 
+// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		return offsetWidth + parseFloat(marginLeft) + parseFloat(marginRight);
 	};
 
@@ -113,6 +115,7 @@ const DynamicWidthContentCarousel = ({
 				: Math.max(currentBreak - 1, 0);
 
 		const { current: element } = target;
+// @ts-expect-error TS(2531): Object is possibly 'null'.
 		element.style.left = `${-scrollBreaks[newBreak]}px`;
 		setCurrentBreak(newBreak);
 	};
@@ -128,6 +131,7 @@ const DynamicWidthContentCarousel = ({
 
 		if (
 			scrollWidth === clientWidth ||
+// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			scrollWidth - clientWidth < Math.abs(parseFloat(currentLeft))
 		)
 			setHideNextArrow(true);
@@ -148,6 +152,7 @@ const DynamicWidthContentCarousel = ({
 				newLeft -= childWidth;
 
 				if (Math.abs(currentLeft) <= Math.abs(newLeft)) {
+// @ts-expect-error TS(2531): Object is possibly 'null'.
 					element.style.left = `${newLeft + childWidth}px`;
 					break;
 				}
@@ -175,6 +180,7 @@ const DynamicWidthContentCarousel = ({
 				const childWidth = childrenWidths[i];
 				newLeft -= childWidth;
 				if (currentLeft > newLeft) {
+// @ts-expect-error TS(2531): Object is possibly 'null'.
 					element.style.left = `${newLeft}px`;
 					break;
 				}
@@ -191,6 +197,7 @@ const DynamicWidthContentCarousel = ({
 
 	const setBreakPoints = () => {
 		const { current: element } = target;
+// @ts-expect-error TS(2531): Object is possibly 'null'.
 		const { width } = element.getBoundingClientRect();
 		const breaks = [0];
 		let currentBreak = 1,
@@ -212,6 +219,7 @@ const DynamicWidthContentCarousel = ({
 		}
 		const lastBreak = combined - width + 100;
 		breaks.push(lastBreak);
+// @ts-expect-error TS(2345): Argument of type 'number[]' is not assignable to p... Remove this comment to see the full error message
 		setScrollBreaks(breaks);
 	};
 
@@ -226,6 +234,7 @@ const DynamicWidthContentCarousel = ({
 				(_, index) =>
 					getChildWidth(element.children[index] as HTMLElement),
 			);
+// @ts-expect-error TS(2345): Argument of type 'number[]' is not assignable to p... Remove this comment to see the full error message
 			setChildrenWidths(widthsArray);
 			onScrollChange();
 		}

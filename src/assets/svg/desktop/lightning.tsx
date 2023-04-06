@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const LightningSvg = props => {
+export const LightningSvg = (props: any) => {
 	return (
 		<svg width={12} height={14} viewBox='0 0 12 14' fill='none' {...props}>
 			<path

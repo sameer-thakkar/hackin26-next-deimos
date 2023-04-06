@@ -1,0 +1,839 @@
+/* Packages */
+import React from 'react';
+import Router, { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Higher Order Components */
+import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
+import withCookies from 'HOC/withCookies';
+
+import BookingUserDetails from 'Containers/mobile/customFields';
+import GenericDrawer from 'Containers/mobile/genericDrawer';
+
+import ApplePayButton from 'Components/common/applePayButton';
+import Button from 'Components/common/button';
+import Conditional from 'Components/common/conditional';
+import GooglePayButton from 'Components/common/googlePayButton';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import PayPalButton from 'Components/common/payPalButton';
+import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
+import RenderOneOf from 'Components/common/renderOneOf';
+import Timer from 'Components/common/timer';
+
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookButtonText,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
+import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
+import {
+	getUpdatedUserFieldCount,
+	validateBookingData,
+	validateUserFieldsInBookingData,
+} from 'Utils/bookingValidationUtils';
+import {
+	getBreakupObject,
+	getHeadoutDiscountPercentage,
+	getPricePayable,
+	getRetailPriceInUSD,
+} from 'Utils/breakupUtils';
+import { getSeatNumbers } from 'Utils/checkoutUtils';
+import { hasComboVariants } from 'Utils/productUtils';
+import {
+	getSelectPageURL,
+	isReservationFlow,
+	isReservedSessionExpired,
+} from 'Utils/reserveUtils';
+import { read, remove } from 'Utils/sessionStoreUtil';
+import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_STATUS,
+	EXPRESS_CHECKOUT_OPTIONS,
+	PAYMENT_METHOD,
+	RESERVATION_SESSION_STORAGE_KEY,
+	THUNK_ERROR_CODES,
+	THUNK_ERROR_TYPES,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import BookingSummaryCard from './bookingSummaryCard';
+import ContextualErrorCard from './contextualErrorCard';
+import WhyHeadoutStrip from './whyHeadoutStrip';
+
+const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
+	display: flex;
+	width: 100%;
+	bottom: 0;
+	background: #fff;
+	z-index: 999;
+	padding: 1.2rem 2.4rem;
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+`;
+
+const ReleaseModalWrapper = styled.div`
+	padding: 2.4rem;
+	h3 {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		margin-bottom: 0.8rem;
+		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+	p {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+`;
+
+const ModalCTASectionWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+`;
+
+const ModalCTAWrapper = styled.div`
+	width: 48%;
+	max-width: 168px;
+	&:only-child {
+		width: 100%;
+		max-width: none;
+	}
+`;
+
+const ModalConfirmButton = styled.button<{
+	isDesktop?: boolean;
+	isSecondary?: boolean;
+	isHalfWidth?: boolean;
+}>`
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	${({ isDesktop }) =>
+		getRemValuesForStyling(
+			{
+				'padding-top': 11,
+				'padding-bottom': 13,
+			},
+			isDesktop,
+		)}
+	background-color:${({ isSecondary }) =>
+		isSecondary ? colors.PURPS_LEVEL[10] : colors.PURPS};
+	color: ${({ isSecondary }) => (isSecondary ? colors.PURPS : colors.WHITE)};
+	border-radius: 8px;
+	width: 100%;
+	${({ isHalfWidth }) => isHalfWidth && 'max-width:384px;'}
+`;
+
+const TimerWrapper = styled.div`
+	position: sticky;
+	top: 56px;
+	z-index: 99;
+`;
+class ProductMainCheckout extends ProductMainCheckoutBase {
+	static propTypes = {
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		currentCity: PropTypes.object,
+		user: PropTypes.object,
+		paymentCard: PropTypes.object,
+		onDateChange: PropTypes.func,
+		onPeopleChange: PropTypes.func,
+		onUserDetailsChange: PropTypes.func,
+		onPromoCodeApply: PropTypes.func,
+		onPromoCodeInputChange: PropTypes.func,
+		onUserNameComplete: PropTypes.func,
+		onStageChange: PropTypes.func,
+		makeBooking: PropTypes.func,
+		availableSeatsMap: PropTypes.object,
+		onContinueToPay: PropTypes.func,
+		fetchUserDetails: PropTypes.func,
+		clearThunkError: PropTypes.func,
+		cookies: PropTypes.object,
+		host: PropTypes.string,
+		productTags: PropTypes.array,
+		paymentMethodsInfo: PropTypes.array,
+	};
+
+	// @ts-expect-error TS(2416): Property 'state' in type 'ProductMainCheckout' is ... Remove this comment to see the full error message
+	state = {
+		isErrorCardShown: false,
+		isBookingDetailsError: true,
+		isKeyBoardOpen: false,
+		initialWidth: typeof window !== 'undefined' ? window.innerWidth : null,
+		initialHeight:
+			typeof window !== 'undefined' ? window.innerHeight : null,
+		windowWidth: typeof window !== 'undefined' ? window.innerWidth : null,
+		windowHeight: typeof window !== 'undefined' ? window.innerHeight : null,
+		isBookNowClicked: false,
+		checkoutStarted: false,
+		paymentMethod: null,
+		showBookButton: true,
+		userSubscribed: true,
+	};
+
+	componentDidMount() {
+		super.componentDidMount();
+		const {
+			booking,
+			pricing,
+			cookies,
+			user,
+			onFetchBreakup,
+			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
+			onFetchCheckoutMetadata,
+			fetchUserDetails,
+			product,
+		} = this.props;
+		const { id } = booking;
+
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		onFetchBreakup({ id, booking, pricing });
+		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
+		if (!user) {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			fetchUserDetails({ cookies });
+		}
+		if (
+			isReservationFlow(product) &&
+			isReservedSessionExpired({
+				product,
+				booking,
+			})
+		) {
+			this.setState({
+				isReserveSessionExpired: true,
+				showBookButton: false,
+			});
+		} else {
+			this.setState({
+				isReserveSessionExpired: isReservedSessionExpired({
+					product,
+					booking,
+				}),
+			});
+		}
+		window.addEventListener('resize', this.handleResize);
+
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
+		});
+	}
+
+	componentDidUpdate(prevProps: any, prevState: any) {
+		const {
+			booking,
+			paymentCard,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+			pricing,
+		} = this.props;
+		const {
+			isBookingDetailsError,
+			windowWidth,
+			windowHeight,
+			checkoutStarted,
+			paymentMethod,
+		} = this.state;
+		const { paymentMethod: prevPaymentMethod } = prevState;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+			customPaymentFieldValues: prevCustomPaymentFieldValues,
+			paymentMethodsInfo: prevPaymentMethodsInfo,
+		} = prevProps;
+		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
+			this.getProcessedData();
+		// Avoid sending request to other payment methods for 0$ payments and switch to the default CTA
+		if (
+			paymentMethod !== PAYMENT_METHOD.CARD &&
+			pricePayable === 0 &&
+			(promoCodeDiscount !== 0 || walletCreditsUsed > 0)
+		) {
+			this.setState({
+				paymentMethod: PAYMENT_METHOD.CARD,
+			});
+		}
+		if (
+			paymentMethodsInfo &&
+			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			EXPRESS_CHECKOUT_OPTIONS.includes(
+				paymentMethodsInfo[0]?.paymentMethod,
+			)
+		) {
+			this.setState({
+				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+			});
+		}
+		const breakup = getBreakupObject(booking);
+		const finalPrice = getPricePayable(breakup);
+		const { paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
+		const bookingDataValidity = validateBookingData({
+			booking,
+			paymentCard,
+			finalPrice,
+			paymentMethod,
+			paxValidation,
+			paxAvailability,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+			isCombo: (this as any).isCombo,
+			tour,
+		});
+		if (breakup) {
+			if (breakup !== getBreakupObject(prevBooking)) {
+				sendVariableToDataLayer({
+					name: ANALYTICS_PROPERTIES.CART_VALUE,
+					value: getRetailPriceInUSD(breakup),
+				});
+
+				const headoutDiscountPercentage =
+					getHeadoutDiscountPercentage(booking);
+
+				sendVariableToDataLayer({
+					name: 'headoutDiscountPercentage',
+					value: headoutDiscountPercentage,
+				});
+			}
+			if (!checkoutStarted) {
+				this.setState({ checkoutStarted: true }, () => {
+					this.sendCheckoutStartedEvent();
+				});
+			}
+		}
+		if (isBookingDetailsError === bookingDataValidity.isValid) {
+			this.setState({
+				isBookingDetailsError: !bookingDataValidity.isValid,
+			});
+		}
+		const bookingStatus = this.getBookingStatus(booking);
+		//Re-enable the Book Button if Error Comes
+		if (
+			bookingStatus === BOOKING_STATUS.ERROR &&
+			bookingStatus !== this.getBookingStatus(prevBooking)
+		) {
+			this.setState({
+				isBookNowClicked: false,
+			});
+		}
+		this.checkIfKeyboardOpen(
+			{ newWidth: windowWidth, newHeight: windowHeight },
+			prevState.isKeyBoardOpen,
+		);
+		const userFieldsValidity = validateUserFieldsInBookingData(
+			booking,
+			(this as any).isCombo,
+		);
+		const { id } = booking;
+		const cartValue = getRetailPriceInUSD(breakup);
+		const { updatedUserCount } = getUpdatedUserFieldCount({
+			booking,
+			prevBooking,
+			isCombo: (this as any).isCombo,
+		});
+		if (userFieldsValidity.isValid && updatedUserCount > 0) {
+			const { name, email, phone } = getPrimaryUserTraitsFromBooking({
+				booking,
+				isCombo: (this as any).isCombo,
+			});
+			trackEvent({
+				eventName: 'Checkout Customer All Details Added',
+				'Tour Group ID': id,
+				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
+				'Flow Type': getAnalyticsFlowType(pricing),
+				'Cart Value': cartValue,
+				'Is Primary Guest Only':
+					userFieldsValidity.userFieldsSize === 1,
+				'User Name': name,
+				'User Email': email,
+				'User Phone': phone,
+			});
+		}
+		let didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
+		let paymentDetailsValidity;
+		if (paymentMethod === PAYMENT_METHOD.CARD) {
+			const cardValidity = validateCardDetailsInBookingData(paymentCard);
+			paymentDetailsValidity = cardValidity.isValid;
+		} else if (paymentMethod) {
+			const customFields = paymentMethodsInfo?.find(
+				({ paymentMethod: method }) => method === paymentMethod,
+			)?.customFields;
+			didPaymentDetailsUpdate =
+				paymentMethod !== prevPaymentMethod ||
+				prevCustomPaymentFieldValues !== customPaymentFieldValues;
+			paymentDetailsValidity = !(
+				customFields?.length > 0 &&
+				customFields.some(
+					({ id }: any) =>
+						!customPaymentFieldValues?.[paymentMethod]?.[id],
+				)
+			);
+		}
+		if (paymentDetailsValidity && didPaymentDetailsUpdate) {
+			// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
+			this.debouncedTrackPaymentDetailsAdded({
+				paymentMethod,
+				paymentCard,
+			});
+		}
+	}
+
+	handleResize = () => {
+		this.setState({
+			windowWidth: window.innerWidth,
+			windowHeight: window.innerHeight,
+		});
+	};
+
+	checkIfKeyboardOpen = (newDimension: any, prevStateKeyboardOpen: any) => {
+		const { newWidth, newHeight } = newDimension;
+		const { initialWidth, initialHeight } = this.state;
+		// @ts-expect-error TS(2531): Object is possibly 'null'.
+		const changeInWidth = ((initialWidth - newWidth) / initialWidth) * 100;
+		const changeInHeight =
+			// @ts-expect-error TS(2531): Object is possibly 'null'.
+			((initialHeight - newHeight) / initialHeight) * 100;
+		const keyBoardOpenStatus = !!(changeInWidth < 5 && changeInHeight > 20);
+		if (prevStateKeyboardOpen !== keyBoardOpenStatus) {
+			this.setState({
+				isKeyBoardOpen: keyBoardOpenStatus,
+			});
+		}
+	};
+
+	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
+
+	onMakeBooking = () => {
+		const {
+			booking,
+			paymentCard,
+			onStageChange,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
+		const { paymentMethod } = this.state;
+		const breakup = getBreakupObject(booking);
+		const finalPrice = getPricePayable(breakup);
+		const {
+			billableCurrency,
+			paxValidation,
+			paxAvailability,
+			tour,
+			billablePrice,
+		} = this.getProcessedData();
+		const { code } = billableCurrency;
+		const bookingDataValidity = validateBookingData({
+			booking,
+			paymentCard,
+			finalPrice,
+			paymentMethod,
+			paxValidation,
+			paxAvailability,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+			isCombo: (this as any).isCombo,
+			tour,
+		});
+		this.sendBookButtonClickedEvent({
+			isValid: bookingDataValidity.isValid,
+		});
+		if (!paymentMethod && finalPrice > 0) {
+			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			return;
+		}
+		if (bookingDataValidity.isValid) {
+			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+				this.makeApplePayBooking({
+					totalAmount: finalPrice,
+					currencyCode: code,
+					callback: (
+						onSuccess: any,
+						onFailure: any,
+						applePayInfo: any,
+					) =>
+						this.makeBooking(
+							() => {
+								onSuccess();
+								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+								onStageChange();
+							},
+							onFailure,
+							applePayInfo,
+						),
+				});
+			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+				this.makeGooglePayBooking({
+					totalAmount: billablePrice,
+					currencyCode: code,
+					callback: (onSuccess: any, onFailure: any, gPayInfo: any) =>
+						this.makeBooking(
+							() => {
+								onSuccess();
+								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+								onStageChange();
+							},
+							onFailure,
+							gPayInfo,
+						),
+				});
+			} else {
+				// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.
+				this.makeBooking(onStageChange);
+			}
+		} else {
+			// scroll to first error input field
+			const firstError = document.querySelectorAll('.input-error');
+
+			if (firstError.length) {
+				(firstError[0] as any).focus();
+				firstError[0].scrollIntoView({
+					behavior: 'smooth',
+					block: 'center',
+					inline: 'nearest',
+				});
+			}
+			notify.show(bookingDataValidity.error, 'error', 3000);
+		}
+	};
+
+	onClickBook = () => {
+		const { isBookNowClicked } = this.state;
+		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
+			this.setState(
+				{
+					isBookNowClicked: true,
+					forceValidate: true,
+				},
+				() => {
+					this.onMakeBooking();
+				},
+			);
+		}
+	};
+
+	getButtonText = () =>
+		getBookButtonText(
+			// @ts-expect-error TS(2554): Expected 0 arguments, but got 2.
+			this.props.paymentMethodsInfo,
+			this.state.paymentMethod,
+		) || strings.CPCB_CONFIRM_N_PAY;
+
+	getButtonAction = () => ({
+		callToAction: this.state.isBookingDetailsError
+			? strings.CPCB_CONFIRM_N_PAY
+			: this.getButtonText(),
+		onClickCallback: this.onClickBook,
+	});
+
+	/* Error handling HOC calls this function */
+	handleThunkError = (error: any) => {
+		if (error === THUNK_ERROR_CODES.INVENTORY_EXPIRED) {
+			this.setState({ isErrorCardShown: true });
+			window.document.body.className +=
+				window.document.body.className === ''
+					? 'overflow-hidden'
+					: ' overflow-hidden';
+			(this.props as any).clearThunkError(
+				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+			);
+		}
+	};
+
+	checkIfAlreadyMadeSuccessfulBooking = () => {
+		const { booking } = this.props;
+		const bookingStatus = this.getBookingStatus(booking);
+		const bookButtonLockStatus = this.getBookButtonLockStatus();
+		return (
+			bookingStatus === BOOKING_STATUS.SUCCESSFUL && bookButtonLockStatus
+		);
+	};
+
+	componentWillUnmount() {
+		window.removeEventListener('resize', this.handleResize);
+	}
+	dismissTimeoutModal = () => {
+		const {
+			onDateChange,
+			// @ts-expect-error TS(2339): Property 'onTimeChange' does not exist on type 'Re... Remove this comment to see the full error message
+			onTimeChange,
+			onPeopleChange,
+			// @ts-expect-error TS(2339): Property 'onTourChange' does not exist on type 'Re... Remove this comment to see the full error message
+			onTourChange,
+			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
+			onVariantChange,
+			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
+			router,
+			product,
+		} = this.props;
+		const { id } = product;
+		remove(RESERVATION_SESSION_STORAGE_KEY);
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		onDateChange({ id, date: null });
+		onTimeChange({ id, time: null, defaultSelection: true }, true);
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		onPeopleChange({
+			selectionMap: null,
+			groupSize: null,
+			defaultSelection: true,
+		});
+		onTourChange({
+			id,
+			tourId: null,
+			defaultSelection: true,
+		});
+		onVariantChange({
+			id,
+			variantId: null,
+			defaultSelection: true,
+		});
+		router.push(getSelectPageURL(id));
+	};
+	render() {
+		const {
+			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
+			lang,
+			booking,
+			host,
+			product,
+			onPromoCodeInputChange,
+			// @ts-expect-error TS(2339): Property 'domainConfig' does not exist on type 'Re... Remove this comment to see the full error message
+			domainConfig,
+			children,
+		} = this.props;
+		const { id } = product;
+		const { selectedVariantId } = booking;
+		const {
+			isKeyBoardOpen,
+			isErrorCardShown,
+			paymentMethod,
+			showBookButton,
+			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type '{... Remove this comment to see the full error message
+			forceValidate,
+			// @ts-expect-error TS(2339): Property 'isReserveSessionExpired' does not exist ... Remove this comment to see the full error message
+			isReserveSessionExpired,
+		} = this.state;
+
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		if (
+			!(this as any).isCombo &&
+			(!selectedDate || !selectedTime || !selectedTourId)
+		) {
+			return <PageLoader />;
+		}
+		const { pricePayable, profileType } = this.getProcessedData();
+		const { onClickCallback } = this.getButtonAction();
+		let { callToAction } = this.getButtonAction();
+		const bookingStatus = this.getBookingStatus(booking);
+		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
+		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
+		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
+		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
+		return (
+			<div
+				className={`product-page-wrapper ${
+					isKeyBoardOpen ? '' : 'product-checkout-wrapper'
+				}`}
+			>
+				{children}
+				<div className='checkout-page-container'>
+					<Conditional
+						if={
+							isReservationFlow(product) &&
+							!!savedSessions &&
+							!isReserveSessionExpired
+						}
+					>
+						<TimerWrapper>
+							{/* @ts-expect-error TS(2739): Type '{ expiryTime: Date; text: any; onTimeOver: (... Remove this comment to see the full error message */}
+							<Timer
+								expiryTime={
+									new Date(
+										savedSessions?.[id]?.[
+											selectedVariantId
+										].reserveSessionExpiry,
+									)
+								}
+								text={
+									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
+								}
+								onTimeOver={() => {
+									this.setState({
+										isReserveSessionExpired: true,
+										showBookButton: false,
+									});
+								}}
+							></Timer>
+						</TimerWrapper>
+					</Conditional>
+
+					<Conditional
+						if={
+							isReservationFlow(product) &&
+							isReserveSessionExpired
+						}
+					>
+						<GenericDrawer
+							content={
+								<>
+									{/* @ts-expect-error TS(2769): No overload matches this call. */}
+									<ReleaseModalWrapper isDesktop>
+										<h3 className='modal-content-heading'>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_HEADING
+											}
+										</h3>
+										<p className='modal-content-text'>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_TEXT
+											}
+										</p>
+									</ReleaseModalWrapper>
+								</>
+							}
+							cta={
+								<ModalCTASectionWrapper>
+									<ModalCTAWrapper>
+										<ModalConfirmButton
+											onClick={this.dismissTimeoutModal}
+										>
+											{
+												strings.BROADWAY_SELECT
+													.TIMEOUT_CTA_TEXT
+											}
+										</ModalConfirmButton>
+									</ModalCTAWrapper>
+								</ModalCTASectionWrapper>
+							}
+							analytics={{
+								flowType: ANALYTICS_FLOW_TYPE.RESERVE,
+								tgid: product.id,
+								type: 'Broadway Confirm Selection Drawer',
+								[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+							}}
+							// @ts-ignore
+							onDismiss={this.dismissTimeoutModal}
+						/>
+					</Conditional>
+
+					<Conditional if={!isApplePaySelected}>
+						<PaymentFailureModal bookingStatus={bookingStatus} />
+					</Conditional>
+					<BookingSummaryCard
+						// @ts-ignore
+						onPromoCodeApply={this.handlePromoCodeApply}
+						onPromoCodeInputChange={onPromoCodeInputChange}
+						isCombo={(this as any).isCombo}
+						isStickyVariant={!(this as any).isCombo}
+						seatNumbers={getSeatNumbers(
+							savedSessions,
+							id,
+							selectedVariantId,
+						)}
+					/>
+					<BookingUserDetails
+						// @ts-ignore
+						profileType={profileType}
+						isCombo={(this as any).isCombo}
+						forceValidate={forceValidate}
+					/>
+
+					<Conditional if={pricePayable}>
+						{this.getPaymentSection()}
+					</Conditional>
+					{/* @ts-expect-error TS(2322): Type '{ placement: string; host: string | undefine... Remove this comment to see the full error message */}
+					<WhyHeadoutStrip placement='bookingFlow' host={host} />
+
+					<Conditional if={showBookButton}>
+						<ButtonContainer
+							isApplePaySelected={isApplePaySelected}
+							className={`checkout-confirm-container ${
+								isKeyBoardOpen ? '' : 'fixed'
+							}`}
+						>
+							<RenderOneOf
+								positionalConditions={[
+									isApplePaySelected,
+									isPayPalSelected,
+									isGooglePaySelected,
+									true,
+								]}
+							>
+								<ApplePayButton
+									lang={lang}
+									onClick={onClickCallback}
+								/>
+								<PayPalButton
+									onClick={onClickCallback}
+									lang={lang}
+								/>
+								<GooglePayButton
+									onClick={onClickCallback}
+									lang={lang}
+								/>
+								<Button
+									primary
+									disabled={
+										bookingStatus === BOOKING_STATUS.PENDING
+									}
+									styleClassName='checkout-confirm-button'
+									onClick={onClickCallback}
+								>
+									{callToAction}
+								</Button>
+							</RenderOneOf>
+						</ButtonContainer>
+					</Conditional>
+
+					<Conditional
+						if={
+							isErrorCardShown &&
+							paymentMethod === PAYMENT_METHOD.CARD
+						}
+					>
+						<div className='full-page-error'>
+							<ContextualErrorCard
+								title={strings.CPPM_CONTEXT_ERROR_BOARD.title}
+								description={
+									strings.CPPM_CONTEXT_ERROR_BOARD.description
+								}
+								ctaText={
+									strings.CPPM_CONTEXT_ERROR_BOARD.ctxtext
+								}
+								onClickCta={Router.reload}
+								showCta={true}
+							/>
+						</div>
+					</Conditional>
+				</div>
+			</div>
+		);
+	}
+}
+
+export default withCookies(
+	withRouter(
+		// @ts-expect-error
+		enhanceWithThunkErrors(
+			ProductMainCheckout,
+			THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+		),
+	),
+);

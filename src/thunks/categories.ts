@@ -12,7 +12,6 @@ import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
-/* Actions */
 import {
 	receiveCategories,
 	receiveCategorySections,
@@ -83,7 +82,7 @@ export const fetchCategoryFeed =
 			.then(json => {
 				const { sections, city } = json;
 				const productCards = sections.reduce(
-					(acc, section) => [...acc, ...section.tourGroups],
+					(acc: any, section: any) => [...acc, ...section.tourGroups],
 					[],
 				);
 				dispatch(receiveProducts({ productCards }));

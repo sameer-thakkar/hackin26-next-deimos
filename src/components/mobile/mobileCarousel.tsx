@@ -11,7 +11,7 @@ export const MobileCarouselContainer = styled.div`
 	}
 `;
 
-const MobileCarousel = ({ children }) => {
+const MobileCarousel = ({ children }: any) => {
 	return <MobileCarouselContainer>{children}</MobileCarouselContainer>;
 };
 

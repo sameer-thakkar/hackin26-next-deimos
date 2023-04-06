@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const AppIconSvg = props => {
+export const AppIconSvg = (props: any) => {
 	return (
 		<svg
 			viewBox='0 0 16 16'

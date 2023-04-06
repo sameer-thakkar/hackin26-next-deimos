@@ -14,7 +14,7 @@ const getFetchingByStatus = ({
 	subCategoryId,
 	city,
 	value,
-}) => {
+}: any) => {
 	if (collectionId) {
 		return { [`collection-${collectionId}`]: value };
 	}
@@ -27,7 +27,7 @@ const getFetchingByStatus = ({
 	return { [`city-${city}`]: value };
 };
 
-export const blogPostsStore = (state = initialState, action) => {
+export const blogPostsStore = (state = initialState, action: any) => {
 	const { type, payload } = action;
 
 	switch (type) {

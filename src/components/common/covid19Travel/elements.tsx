@@ -2,7 +2,9 @@ import React from 'react';
 import reactMarkdown from 'react-markdown';
 import styled from 'styled-components';
 
-export const Markdown = ({ source }) => {
+export const Markdown = ({
+    source
+}: any) => {
 	const ReactMarkdown: any = reactMarkdown;
 	return (
 		<div

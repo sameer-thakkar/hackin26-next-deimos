@@ -14,8 +14,8 @@ import Video from '../video';
 
 import { StyledArrowButton, StyledContainer } from './style';
 
-const stopPropagation = fn => {
-	return e => {
+const stopPropagation = (fn: any) => {
+	return (e: any) => {
 		e.stopPropagation();
 		fn(e);
 	};
@@ -56,7 +56,7 @@ const ProductCardMediaCarousel = ({
 		}
 	}, []);
 
-	const onSlide = index => {
+	const onSlide = (index: any) => {
 		setCurrentIndex(index);
 
 		trackEvent({
@@ -118,6 +118,7 @@ const ProductCardMediaCarousel = ({
 							src={image.url}
 							width={width}
 							height={height}
+							// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 							alt={image?.altText || image?.alt}
 							title={image?.title}
 							layout={'responsive'}

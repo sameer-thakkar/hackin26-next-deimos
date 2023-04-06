@@ -14,7 +14,7 @@ import { ACTIVITY_TYPES } from 'Constants/constants';
 const useIsUserIdle = (
 	timeout: number,
 	ignoredActivities = [ACTIVITY_TYPES.BLUR],
-	isDesktop,
+	isDesktop: any,
 ) => {
 	const { lastAction } = useActivityObserver(null, 250);
 	const [isUserIdle, setIsUserIdle] = React.useState(false);
@@ -36,6 +36,7 @@ const useIsUserIdle = (
 		/**
 		 * Set a new timeout for every change in lastAction - type/timestamp
 		 */
+		// @ts-expect-error TS(2322): Type 'Timeout' is not assignable to type 'null'.
 		lastTimeoutId.current = setTimeout(() => {
 			setIsUserIdle(true);
 		}, timeout);
@@ -46,6 +47,7 @@ const useIsUserIdle = (
 				lastAction.type !== ACTIVITY_TYPES.MOUNT &&
 				!ignoredActivities.includes(lastAction.type)
 			) {
+				// @ts-expect-error TS(2769): No overload matches this call.
 				clearTimeout(lastTimeoutId.current);
 			}
 		};

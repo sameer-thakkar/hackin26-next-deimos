@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TickSvg = props => {
+export const TickSvg = (props: any) => {
 	return (
 		<svg
 			width='16'
@@ -20,7 +20,7 @@ export const TickSvg = props => {
 	);
 };
 
-export const CrossCircleSvg = props => {
+export const CrossCircleSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			width='24'
@@ -47,7 +47,7 @@ export const CrossCircleSvg = props => {
 	);
 };
 
-export const TickCircleSvg = props => {
+export const TickCircleSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			width='24'
@@ -73,7 +73,7 @@ export const TickCircleSvg = props => {
 	);
 };
 
-export const ClockSvg = props => {
+export const ClockSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			width='24'

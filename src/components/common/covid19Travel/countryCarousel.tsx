@@ -24,9 +24,9 @@ const CountryCard = styled.a`
 	}
 `;
 
-const CountryCarousel = ({ countries, isMobile }) => {
+const CountryCarousel = ({ countries, isMobile }: any) => {
 	const NukaCarousel: any = nukaCarousel;
-	const countryCards = countries.map((country, index) => {
+	const countryCards = countries.map((country: any, index: any) => {
 		let displayCountryName = country.name;
 		if (country.name === 'United Arab Emirates') displayCountryName = 'UAE';
 		else if (country.name === 'United States of America')
@@ -62,7 +62,9 @@ const CountryCarousel = ({ countries, isMobile }) => {
 			) : (
 				<NukaCarousel
 					renderCenterRightControls={({
+						// @ts-expect-error TS(7031): Binding element 'nextSlide' implicitly has an 'any... Remove this comment to see the full error message
 						nextSlide,
+						// @ts-expect-error TS(7031): Binding element 'currentSlide' implicitly has an '... Remove this comment to see the full error message
 						currentSlide,
 					}) => {
 						if (countries.length - currentSlide === 6) return null;
@@ -81,7 +83,9 @@ const CountryCarousel = ({ countries, isMobile }) => {
 						);
 					}}
 					renderCenterLeftControls={({
+						// @ts-expect-error TS(7031): Binding element 'previousSlide' implicitly has an ... Remove this comment to see the full error message
 						previousSlide,
+						// @ts-expect-error TS(7031): Binding element 'currentSlide' implicitly has an '... Remove this comment to see the full error message
 						currentSlide,
 					}) => {
 						if (currentSlide === 0) return null;

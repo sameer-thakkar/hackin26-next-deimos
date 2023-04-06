@@ -2,7 +2,7 @@ import { getParsedHtml } from 'Utils/voucherUtils';
 
 import { ActionTypes } from 'Actions/actions';
 
-export const voucherReducer = (state = {}, action) => {
+export const voucherReducer = (state = {}, action: any) => {
 	switch (action.type) {
 		case ActionTypes.SET_VOUCHER_DATA: {
 			const { voucherData } = action.payload;

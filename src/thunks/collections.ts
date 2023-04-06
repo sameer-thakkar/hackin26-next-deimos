@@ -15,7 +15,6 @@ import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-/* Actions */
 import {
 	receiveCollectionByCategoryId,
 	receiveCollectionByCityCode,

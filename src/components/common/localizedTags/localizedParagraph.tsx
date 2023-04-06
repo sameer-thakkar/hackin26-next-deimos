@@ -1,16 +1,17 @@
 import React, { ComponentPropsWithoutRef } from 'react';
-import PropTypes from 'prop-types';
+
+interface Props extends ComponentPropsWithoutRef<'p'> {
+	id?: string;
+	className?: string;
+	onClick?: (...args: any[]) => any;
+	children?: React.ReactNode;
+}
 
 /**
  * Localized paragraph component
  * Disable google-translate by default
  */
-const LP = ({
-	id,
-	className,
-	onClick,
-	children,
-}: ComponentPropsWithoutRef<'p'>) => (
+const LP = ({ id, className, onClick, children }: Props) => (
 	<p id={id} className={`notranslate ${className || ''}`} onClick={onClick}>
 		{children}
 	</p>

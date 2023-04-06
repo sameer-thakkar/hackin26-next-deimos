@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { Dropdown as Select } from '@headout/aer';
 
 import Accordion from 'Components/common/covid19Travel/accordion';
@@ -86,7 +87,7 @@ const SubHeaderInternal = styled.div`
 	}
 `;
 
-const SubHeaderItem = ({ to, children }) => {
+const SubHeaderItem = ({ to, children }: any) => {
 	return (
 		<div
 			css={`
@@ -156,9 +157,9 @@ type pageDataType = {
 	domesticTravelHeading: string;
 };
 
-const filterAttractionData = ({ attractions, filter }) => {
+const filterAttractionData = ({ attractions, filter }: any) => {
 	return {
-		open: attractions.open.filter(item => {
+		open: attractions.open.filter((item: any) => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -167,7 +168,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		reopening: attractions.reopening.filter(item => {
+		reopening: attractions.reopening.filter((item: any) => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -176,7 +177,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		closed: attractions.closed.filter(item => {
+		closed: attractions.closed.filter((item: any) => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -213,7 +214,7 @@ const InternationalPage = ({
 	},
 	attractionData,
 	covidRestrictionsData,
-}) => {
+}: any) => {
 	const [filter, setFilter] = React.useState({
 		country: { label: 'Italy', value: 'Italy' },
 		category: { label: 'All', value: 'All' },
@@ -222,7 +223,9 @@ const InternationalPage = ({
 	const headerRef = useRef(null);
 	const handleScroll = () => {
 		if (headerRef && headerRef.current) {
-			setSticky(headerRef.current.getBoundingClientRect().top <= 0);
+			setSticky(
+				(headerRef.current as any).getBoundingClientRect().top <= 0,
+			);
 		}
 	};
 
@@ -238,19 +241,21 @@ const InternationalPage = ({
 		...attractionData.attractions,
 	});
 
+	// @ts-expect-error TS(7034): Variable 'categories' implicitly has type 'any[]' ... Remove this comment to see the full error message
 	let categories = [];
-	attractionData.attractions.open.forEach(item => {
+	attractionData.attractions.open.forEach((item: any) => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.closed.forEach(item => {
+	attractionData.attractions.closed.forEach((item: any) => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.reopening.forEach(item => {
+	attractionData.attractions.reopening.forEach((item: any) => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
+	// @ts-expect-error TS(7005): Variable 'categories' implicitly has an 'any[]' ty... Remove this comment to see the full error message
 	categories = Array.from(new Set(categories.flat())).sort();
 
 	React.useEffect(() => {
@@ -271,6 +276,7 @@ const InternationalPage = ({
 
 	return (
 		<>
+			{/* @ts-expect-error TS(2322): Type '{ children: Element[]; metaDescription: any;... Remove this comment to see the full error message */}
 			<HelmetUtilities
 				metaDescription={metaDescription}
 				isNoIndex={false}
@@ -451,7 +457,7 @@ const InternationalPage = ({
 				<section>
 					<H2 id='post-covid-essentials'>{postCovidHeading}</H2>
 					<Markdown source={postCovidContent} />
-					{accordions.map((item, index) => {
+					{accordions.map((item: any, index: any) => {
 						return (
 							<Accordion
 								key={index}
@@ -473,13 +479,16 @@ const InternationalPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...attractionData.countries.map(country => ({
-									label: country,
-									value: country,
-								})),
+								...attractionData.countries.map(
+									(country: any) => ({
+										label: country,
+										value: country,
+									}),
+								),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
+							// @ts-expect-error TS(7006): Parameter 'selected' implicitly has an 'any' type.
 							handleChange={selected => {
 								setFilter({
 									country: selected,
@@ -500,6 +509,7 @@ const InternationalPage = ({
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
+							// @ts-expect-error TS(7006): Parameter 'selected' implicitly has an 'any' type.
 							handleChange={selected => {
 								setFilter({
 									country: filter.country,
@@ -603,7 +613,7 @@ InternationalPage.getInitialProps = async () => {
 		),
 	);
 
-	let topCountries = countryData.map(country => ({
+	let topCountries = countryData.map((country: any) => ({
 		name: country.fields.Country,
 		flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
 	}));
@@ -611,13 +621,15 @@ InternationalPage.getInitialProps = async () => {
 
 	const attractionDataUrl = encodeURI(
 		`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI Table?filterByFormula=OR(${topCountries.map(
-			country => {
+			(country: any) => {
 				return `Country="${country.name}"`;
 			},
 		)})`,
 	);
 
+	// @ts-expect-error TS(7034): Variable 'allCountries' implicitly has type 'any[]... Remove this comment to see the full error message
 	let allCountries = [];
+	// @ts-expect-error TS(7023): 'fetchRestrictionsRecords' implicitly has return t... Remove this comment to see the full error message
 	const fetchRestrictionsRecords = async (offset = null) => {
 		const response = await fetch(
 			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/tbl5C8Pqzu6oOMS9y?fields%5B%5D=Country&fields%5B%5D=ISO3&fields%5B%5D=Travel+Restrictions&fields%5B%5D=Who+can+enter&fields%5B%5D=Quarantine+Rule+Details&fields%5B%5D=Health+Check+Up+on+Arrival&fields%5B%5D=Free+Text+Content&fields%5B%5D=Covid+19+negative+certificate&fields%5B%5D=New+Forms%2FDocuments+Required&fields%5B%5D=Travel+Health+Insurance&fields%5B%5D=Download+Apps&fields%5B%5D=Quarantine+Restrictions&fields%5B%5D=Tourist+Attractions&fields%5B%5D=Public+Transport&fields%5B%5D=Dining+and+Bars&fields%5B%5D=Land+Borders&view=Travel+Restrictions+Master+-+DNT${
@@ -629,6 +641,7 @@ InternationalPage.getInitialProps = async () => {
 				},
 			},
 		).then(r => r.json());
+		// @ts-expect-error TS(7005): Variable 'allCountries' implicitly has an 'any[]' ... Remove this comment to see the full error message
 		allCountries = [...allCountries, ...response.records];
 		if (response.offset) {
 			return fetchRestrictionsRecords(response.offset);
@@ -636,6 +649,7 @@ InternationalPage.getInitialProps = async () => {
 	};
 	await fetchRestrictionsRecords();
 
+	// @ts-expect-error TS(7005): Variable 'allCountries' implicitly has an 'any[]' ... Remove this comment to see the full error message
 	const finalCountryData = allCountries.reduce((acc, { fields }) => {
 		return [
 			...acc,
@@ -688,7 +702,9 @@ InternationalPage.getInitialProps = async () => {
 		];
 	}, []);
 
+	// @ts-expect-error TS(7034): Variable 'attractions' implicitly has type 'any[]'... Remove this comment to see the full error message
 	let attractions = [];
+	// @ts-expect-error TS(7023): 'fetchRecords' implicitly has return type 'any' be... Remove this comment to see the full error message
 	const fetchRecords = async (offset = null) => {
 		const response: any = await fetch(
 			`${attractionDataUrl}&sort%5B0%5D%5Bfield%5D=Tripadvisor+Reviews&sort%5B0%5D%5Bdirection%5D=desc${
@@ -700,6 +716,7 @@ InternationalPage.getInitialProps = async () => {
 				},
 			},
 		).then(r => r.json());
+		// @ts-expect-error TS(7005): Variable 'attractions' implicitly has an 'any[]' t... Remove this comment to see the full error message
 		attractions = [...attractions, ...response.records];
 		if (response.offset) {
 			return fetchRecords(response.offset);
@@ -707,6 +724,7 @@ InternationalPage.getInitialProps = async () => {
 	};
 	await fetchRecords();
 
+	// @ts-expect-error TS(7005): Variable 'attractions' implicitly has an 'any[]' t... Remove this comment to see the full error message
 	attractions = attractions.filter(x => x.fields);
 
 	const countries = attractions.map(item => {
@@ -739,6 +757,7 @@ InternationalPage.getInitialProps = async () => {
 		}),
 	};
 
+	// @ts-expect-error TS(2769): No overload matches this call.
 	const accordions = Object.keys(internationalData).reduce((acc, key) => {
 		if (key.includes('Toggle'))
 			return [...acc, { heading: key, body: internationalData[key] }];
@@ -747,6 +766,7 @@ InternationalPage.getInitialProps = async () => {
 
 	const pageData: pageDataType = {
 		topCountries,
+		// @ts-expect-error TS(2322): Type 'string' is not assignable to type '{ heading... Remove this comment to see the full error message
 		accordions: accordions,
 		metaDescription: internationalData['Meta Description'],
 		seoTitle: internationalData['SEO Title'],

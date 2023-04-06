@@ -14,7 +14,7 @@ const PositionDiv = styled.div<{
 	}
 `;
 
-const BoosterPosition = ({ children, isOnBanner }) => (
+const BoosterPosition = ({ children, isOnBanner }: any) => (
 	<PositionDiv $isOnBanner={isOnBanner}>{children}</PositionDiv>
 );
 

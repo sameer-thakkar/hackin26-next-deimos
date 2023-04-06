@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const InclusionYesSvg = props => {
+export const InclusionYesSvg = (props: any) => {
 	return (
 		<svg width='11px' height='11px' viewBox='0 0 24 24' {...props}>
 			<g

@@ -1,8 +1,10 @@
+
 import React from 'react';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
@@ -12,6 +14,7 @@ import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const CollapsibleWrapper = styled.div`
 	padding: 0;
 	.collapsible-section-header {

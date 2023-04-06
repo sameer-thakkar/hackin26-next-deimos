@@ -1,10 +1,10 @@
 import * as React from 'react';
 
-export const SentSvg = props => {
+export const SentSvg = (props: any) => {
 	return (
 		<svg
 			viewBox='0 0 30 30'
-			version={1.1}
+			version={'1.1'}
 			xmlns='http://www.w3.org/2000/svg'
 			xmlnsXlink='http://www.w3.org/1999/xlink'
 			{...props}
@@ -34,11 +34,11 @@ export const SentSvg = props => {
 	);
 };
 
-export const CardSvg = props => {
+export const CardSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 31 30'
-			version={1.1}
+			version={'1.1'}
 			xmlns='http://www.w3.org/2000/svg'
 			xmlnsXlink='http://www.w3.org/1999/xlink'
 			{...props}
@@ -135,11 +135,11 @@ export const CardSvg = props => {
 	);
 };
 
-export const PencilSvg = props => {
+export const PencilSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 27 30'
-			version={1.1}
+			version={'1.1'}
 			xmlns='http://www.w3.org/2000/svg'
 			xmlnsXlink='http://www.w3.org/1999/xlink'
 			{...props}
@@ -179,13 +179,13 @@ export const PencilSvg = props => {
 	);
 };
 
-export const GiftCardSvg = props => {
+export const GiftCardSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			width='22px'
 			height='20px'
 			viewBox='0 0 28 26'
-			version={1.1}
+			version={'1.1'}
 			xmlns='http://www.w3.org/2000/svg'
 			xmlnsXlink='http://www.w3.org/1999/xlink'
 			{...props}
@@ -230,7 +230,7 @@ export const GiftCardSvg = props => {
 	);
 };
 
-export const GiftBoxSvg = props => {
+export const GiftBoxSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			enableBackground='new 0 0 128 128'

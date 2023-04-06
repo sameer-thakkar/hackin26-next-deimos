@@ -3,7 +3,9 @@ import DOMPurify from 'isomorphic-dompurify';
 
 import { RedemptionContainer } from './style';
 
-export default function RedemptionInstruction({ data }) {
+export default function RedemptionInstruction({
+    data
+}: any) {
 	return (
 		<RedemptionContainer>
 			<div

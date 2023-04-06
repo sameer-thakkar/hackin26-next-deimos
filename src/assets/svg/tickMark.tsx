@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TickMarkSvg = props => {
+export const TickMarkSvg = (props: any) => {
 	return (
 		<svg
 			width='16'

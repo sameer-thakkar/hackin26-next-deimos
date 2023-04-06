@@ -6,7 +6,7 @@ export const requestBlogPosts = ({
 	categoryId,
 	subCategoryId,
 	collectionId,
-}): BlogPostsAction => ({
+}: any): BlogPostsAction => ({
 	type: ActionTypes.REQUEST_BLOG_POSTS,
 	payload: { city, categoryId, subCategoryId, collectionId },
 });
@@ -17,7 +17,7 @@ export const receiveBlogPosts = ({
 	subCategoryId,
 	collectionId,
 	data,
-}): BlogPostsAction => ({
+}: any): BlogPostsAction => ({
 	type: ActionTypes.RECEIVE_BLOG_POSTS,
 	payload: { city, categoryId, subCategoryId, collectionId, ...data },
 });

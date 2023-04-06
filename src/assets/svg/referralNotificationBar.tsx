@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const CancelSvg = props => {
+export const CancelSvg = (props: any) => {
 	return (
 		<svg width={16} height={16} viewBox='0 0 16 16' {...props}>
 			<path
@@ -13,7 +13,7 @@ export const CancelSvg = props => {
 	);
 };
 
-export const WalletMoneySvg = props => {
+export const WalletMoneySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg width={53} height={55} viewBox='0 0 53 55' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -37,7 +37,7 @@ export const WalletMoneySvg = props => {
 	);
 };
 
-export const WalletSvg = props => {
+export const WalletSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg width={52} height={45} viewBox='0 0 52 45' {...props}>
 			<defs>

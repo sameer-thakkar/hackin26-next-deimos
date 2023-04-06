@@ -1,4 +1,4 @@
-export const TickSvg = props => (
+export const TickSvg = (props: any) => (
 	<svg viewBox='0 0 17 13' fill='none' {...props}>
 		<path
 			d='M16 1L5.6875 11.8333L1 6.90909'
@@ -10,7 +10,7 @@ export const TickSvg = props => (
 	</svg>
 );
 
-export const InfoIcon = props => (
+export const InfoIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='16'
@@ -40,7 +40,7 @@ export const InfoIcon = props => (
 	</svg>
 );
 
-export const PointFinger = props => (
+export const PointFinger = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='14'
 		height='14'
@@ -70,7 +70,7 @@ export const PointFinger = props => (
 	</svg>
 );
 
-export const HourGlass = props => (
+export const HourGlass = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='16'
@@ -88,7 +88,7 @@ export const HourGlass = props => (
 	</svg>
 );
 
-export const ClockMin = props => (
+export const ClockMin = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
@@ -112,7 +112,7 @@ export const ClockMin = props => (
 	</svg>
 );
 
-export const CloseMin = props => (
+export const CloseMin = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='20'
 		height='20'

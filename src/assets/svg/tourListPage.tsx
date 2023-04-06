@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const DownNoTailArrowSvg = props => {
+export const DownNoTailArrowSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 284.9 284.9' {...props}>
 			<path d='M282.1 76.5l-14.3-14.3c-1.9-1.9-4.1-2.9-6.6-2.9 -2.5 0-4.7 1-6.6 2.9L142.5 174.4 30.3 62.2c-1.9-1.9-4.1-2.9-6.6-2.9 -2.5 0-4.7 1-6.6 2.9L2.9 76.5C1 78.4 0 80.6 0 83.1c0 2.5 1 4.7 2.9 6.6l133 133c1.9 1.9 4.1 2.9 6.6 2.9s4.7-1 6.6-2.9L282.1 89.6c1.9-1.9 2.8-4.1 2.8-6.6C284.9 80.6 284 78.4 282.1 76.5z' />
@@ -8,7 +8,7 @@ export const DownNoTailArrowSvg = props => {
 	);
 };
 
-export const UpNoTailArrowSvg = props => {
+export const UpNoTailArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 451.8 451.8' {...props}>
 			<path d='M248.3 106.4l194.3 194.3c12.4 12.4 12.4 32.4 0 44.7 -12.4 12.4-32.4 12.4-44.7 0L225.9 173.5 54 345.4c-12.4 12.4-32.4 12.4-44.7 0 -12.4-12.4-12.4-32.4 0-44.7L203.6 106.4c6.2-6.2 14.3-9.3 22.4-9.3C234 97.1 242.1 100.2 248.3 106.4z' />
@@ -16,7 +16,7 @@ export const UpNoTailArrowSvg = props => {
 	);
 };
 
-export const LeftNoTailArrowSvg = props => {
+export const LeftNoTailArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 284.9 284.9' {...props}>
 			<path d='M110.5 142.5L222.7 30.3c1.9-1.9 2.9-4.1 2.9-6.6 0-2.5-1-4.7-2.9-6.6L208.4 2.9C206.5 1 204.3 0 201.9 0c-2.5 0-4.7 1-6.6 2.9L62.2 135.9c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l133 133c1.9 1.9 4.1 2.9 6.6 2.9 2.5 0 4.7-1 6.6-2.9l14.3-14.3c1.9-1.9 2.9-4.1 2.9-6.6 0-2.5-0.9-4.7-2.9-6.6L110.5 142.5z' />
@@ -24,7 +24,7 @@ export const LeftNoTailArrowSvg = props => {
 	);
 };
 
-export const RightNoTailArrowSvg = props => {
+export const RightNoTailArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 284.9 284.9' {...props}>
 			<path d='M222.7 135.9L89.7 2.9C87.7 1 85.6 0 83.1 0c-2.5 0-4.7 1-6.6 2.9L62.2 17.1c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l112.2 112.2L62.2 254.7c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l14.3 14.3c1.9 1.9 4.1 2.9 6.6 2.9 2.5 0 4.7-1 6.6-2.9l133-133c1.9-1.9 2.9-4.1 2.9-6.6S224.6 137.8 222.7 135.9z' />
@@ -32,7 +32,7 @@ export const RightNoTailArrowSvg = props => {
 	);
 };
 
-export const CheckMarkSvg = props => {
+export const CheckMarkSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -53,7 +53,7 @@ export const CheckMarkSvg = props => {
 	);
 };
 
-export const MORNINGSvg = props => {
+export const MORNINGSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 24 17' {...props}>
 			<g fill='none'>
@@ -65,7 +65,7 @@ export const MORNINGSvg = props => {
 	);
 };
 
-export const NOONSvg = props => {
+export const NOONSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 26 26' {...props}>
 			<g fill='none'>
@@ -77,7 +77,7 @@ export const NOONSvg = props => {
 	);
 };
 
-export const EVENINGSvg = props => {
+export const EVENINGSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 330 330' fill='#BABABA' {...props}>
 			<path d='M315 150h-35.1c0.1-1.7 0.1-3.3 0.1-5 0-63.4-51.6-115-115-115S50 81.6 50 145c0 1.7 0 3.3 0.1 5H15c-8.3 0-15 6.7-15 15s6.7 15 15 15h50c0.7 0.1 1.4 0.2 2.1 0.2 0.7 0 1.4-0.1 2-0.2h193.9c0.1 0 0.1 0 0.2 0H315c8.3 0 15-6.7 15-15S323.3 150 315 150zM80 145c0-46.9 38.1-85 85-85s85 38.1 85 85c0 1.7-0.1 3.3-0.2 5H80.2C80.1 148.3 80 146.7 80 145z' />
@@ -88,7 +88,7 @@ export const EVENINGSvg = props => {
 	);
 };
 
-export const NIGHTSvg = props => {
+export const NIGHTSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='-8 -8 72 72' {...props}>
 			<path
@@ -99,7 +99,7 @@ export const NIGHTSvg = props => {
 	);
 };
 
-export const FilterIconSvg = props => {
+export const FilterIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 65 64' {...props}>
 			<path
@@ -110,7 +110,7 @@ export const FilterIconSvg = props => {
 	);
 };
 
-export const SortIconSvg = props => {
+export const SortIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 35 34' {...props}>
 			<path
@@ -121,7 +121,7 @@ export const SortIconSvg = props => {
 	);
 };
 
-export const FilterSliderSvg = props => {
+export const FilterSliderSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			width='12'
@@ -189,7 +189,7 @@ export const FilterSliderSvg = props => {
 	);
 };
 
-export const SolidArrowSvg = props => {
+export const SolidArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 24 12' {...props}>
 			<path fill='#545454' fillRule='evenodd' d='M0 0l12 12L24 0z' />
@@ -197,7 +197,7 @@ export const SolidArrowSvg = props => {
 	);
 };
 
-export const BackButtonGreySvg = props => {
+export const BackButtonGreySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 27' {...props}>
 			<path
@@ -209,7 +209,7 @@ export const BackButtonGreySvg = props => {
 	);
 };
 
-export const ChevronDown = props => {
+export const ChevronDown = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 16 8'
@@ -227,7 +227,7 @@ export const ChevronDown = props => {
 	);
 };
 
-export const CalendarIcon = props => {
+export const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'

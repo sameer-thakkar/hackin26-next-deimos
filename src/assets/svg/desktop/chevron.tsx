@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const ChevronSvg = props => {
+export const ChevronSvg = (props: any) => {
 	return (
 		<svg width={8} height={14} viewBox='0 0 8 14' fill='none' {...props}>
 			<path

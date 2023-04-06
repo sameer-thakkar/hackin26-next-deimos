@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { trackEvent } from 'Utils/analytics';
@@ -142,7 +143,7 @@ const SearchPlaceholder = ({
 		if (!list) return;
 
 		const transformOffset = getTransformOffset(itemFontLabel);
-		let animationInterval,
+		let animationInterval: NodeJS.Timer | undefined,
 			index = 0;
 
 		animationInterval = setInterval(() => {
@@ -165,6 +166,7 @@ const SearchPlaceholder = ({
 			const currentTop = matrix.split(',')[5]; // translateY is the 6th value in the matrix
 
 			list.style.transform = `translateY(${
+				// @ts-expect-error
 				parseInt(currentTop) - transformOffset - 2
 			}px)`;
 			index++;

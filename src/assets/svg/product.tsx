@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TicketSvg = props => {
+export const TicketSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 64.828 64.828' {...props}>
 			<path
@@ -14,7 +14,7 @@ export const TicketSvg = props => {
 	);
 };
 
-export const PeopleSvg = props => {
+export const PeopleSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 561 561' {...props}>
 			<path d='M382.5 255c43.4 0 76.5-33.1 76.5-76.5S425.9 102 382.5 102 306 135.2 306 178.5 339.2 255 382.5 255zM178.5 255c43.4 0 76.5-33.1 76.5-76.5S221.9 102 178.5 102 102 135.2 102 178.5 135.2 255 178.5 255zM178.5 306C119.9 306 0 336.6 0 395.3V459h357v-63.7C357 336.6 237.2 306 178.5 306zM382.5 306c-7.6 0-15.3 0-25.5 2.6 30.6 20.4 51 51 51 86.7V459h153v-63.7C561 336.6 441.2 306 382.5 306z' />
@@ -22,7 +22,7 @@ export const PeopleSvg = props => {
 	);
 };
 
-export const LocationSvg = props => {
+export const LocationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 23 30' {...props}>
 			<g
@@ -52,7 +52,7 @@ export const LocationSvg = props => {
 	);
 };
 
-export const RoundedTickSvg = props => {
+export const RoundedTickSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 10 8' {...props}>
 			<path
@@ -65,7 +65,7 @@ export const RoundedTickSvg = props => {
 	);
 };
 
-export const HeartSvg = props => {
+export const HeartSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 492.7 492.7' {...props}>
 			<path
@@ -76,7 +76,7 @@ export const HeartSvg = props => {
 	);
 };
 
-export const RightArrowSvg2 = props => {
+export const RightArrowSvg2 = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 451.8 451.8' {...props}>
 			<path d='M345.4 248.3L151.2 442.6c-12.4 12.4-32.4 12.4-44.7 0 -12.4-12.4-12.4-32.4 0-44.7L278.3 225.9 106.4 54c-12.4-12.4-12.4-32.4 0-44.7 12.4-12.4 32.4-12.4 44.8 0l194.3 194.3c6.2 6.2 9.3 14.3 9.3 22.4C354.7 234 351.6 242.1 345.4 248.3z' />
@@ -84,7 +84,7 @@ export const RightArrowSvg2 = props => {
 	);
 };
 
-export const CallSvg = props => {
+export const CallSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 20 19' {...props}>
 			<path d='M4.3 8.1C6 10.9 8.6 13.3 11 14.8 11.5 14.4 12 14 12.4 13.6 12.6 13.4 12.8 13.2 13 13 13.3 12.8 13.5 12.7 13.8 12.8 15 13.3 16.3 13.8 17.5 14.3 17.8 14.5 18 14.8 17.9 15.1 17.7 15.8 17.5 16.5 17.3 17.1 17 17.8 16.5 18.3 15.7 18.5 15.2 18.7 14.7 18.8 14.1 18.9 13.6 19 13 18.9 12.5 18.6 11 17.7 9.4 16.7 8 15.7 5.7 14.2 3.8 12.2 2.3 9.9 1.7 8.9 1 8 0.4 7.1 0 6.4-0.1 5.6 0.2 4.9 0.3 4.5 0.4 4.2 0.6 3.9 0.8 3.3 1.3 2.8 2 2.5 2.5 2.3 3 2.1 3.6 1.9 4 1.8 4.4 1.9 4.6 2.3 5.1 3.4 5.7 4.5 6.2 5.6 6.4 5.9 6.3 6.2 6.1 6.4 5.6 6.9 5.2 7.3 4.7 7.7 4.6 7.9 4.4 8 4.3 8.1' />
@@ -95,7 +95,7 @@ export const CallSvg = props => {
 	);
 };
 
-export const CircleCancelSvg = props => {
+export const CircleCancelSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 38 42' {...props}>
 			<g
@@ -152,7 +152,7 @@ export const CircleCancelSvg = props => {
 	);
 };
 
-export const RightArrowSvg = props => {
+export const RightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 31.143 31.143' {...props}>
 			<path d='M0,15.571c0.001,1.702,1.383,3.081,3.085,3.083l17.528-0.002l-4.738,4.739c-1.283,1.284-1.349,3.301-0.145,4.507    c1.205,1.201,3.222,1.138,4.507-0.146l9.896-9.898c1.287-1.283,1.352-3.301,0.146-4.506c-0.033-0.029-0.068-0.051-0.1-0.08    c-0.041-0.043-0.07-0.094-0.113-0.139l-9.764-9.762c-1.268-1.266-3.27-1.316-4.474-0.111c-1.205,1.205-1.153,3.208,0.111,4.476    l4.755,4.754H3.085C1.381,12.485,0,13.865,0,15.571z' />
@@ -160,7 +160,7 @@ export const RightArrowSvg = props => {
 	);
 };
 
-export const LeftArrowSvg = props => {
+export const LeftArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 60 60' {...props}>
 			<g transform='translate(0,-992.3622)'>
@@ -189,7 +189,7 @@ export const LeftArrowSvg = props => {
 	);
 };
 
-export const DownArrowSvg = props => {
+export const DownArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 451.847 451.847' {...props}>
 			<path d='M225.923,354.706c-8.098,0-16.195-3.092-22.369-9.263L9.27,151.157c-12.359-12.359-12.359-32.397,0-44.751 c12.354-12.354,32.388-12.354,44.748,0l171.905,171.915l171.906-171.909c12.359-12.354,32.391-12.354,44.744,0 c12.365,12.354,12.365,32.392,0,44.751L248.292,345.449C242.115,351.621,234.018,354.706,225.923,354.706z' />
@@ -197,7 +197,7 @@ export const DownArrowSvg = props => {
 	);
 };
 
-export const ChevronDownSvg = props => (
+export const ChevronDownSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		viewBox='0 0 16 16'
 		fill='none'
@@ -225,11 +225,12 @@ export const ChevronDownSvg = props => (
 	</svg>
 );
 
-export const InstantSvg = props => {
+export const InstantSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 512 512'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 512 512',
 			}}
 			xmlSpace='preserve'
@@ -240,13 +241,14 @@ export const InstantSvg = props => {
 	);
 };
 
-export const MobileSvg = props => {
+export const MobileSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			x='0px'
 			y='0px'
 			viewBox='0 0 60 60'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 60 60',
 			}}
 			xmlSpace='preserve'
@@ -264,13 +266,14 @@ export const MobileSvg = props => {
 	);
 };
 
-export const ClockSvg = props => {
+export const ClockSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			x='0px'
 			y='0px'
 			viewBox='0 0 60 60'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 60 60',
 			}}
 			xmlSpace='preserve'
@@ -282,13 +285,14 @@ export const ClockSvg = props => {
 	);
 };
 
-export const SkipSvg2 = props => {
+export const SkipSvg2 = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			x='0px'
 			y='0px'
 			viewBox='0 0 36 32'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 60 60',
 			}}
 			xmlSpace='preserve'
@@ -334,7 +338,7 @@ export const SkipSvg2 = props => {
 	);
 };
 
-export const MoreSvg = props => {
+export const MoreSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 64 14' {...props}>
 			<g
@@ -374,7 +378,7 @@ export const MoreSvg = props => {
 	);
 };
 
-export const NotificationSvg = props => {
+export const NotificationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 94 115' {...props}>
 			<g
@@ -414,7 +418,7 @@ export const NotificationSvg = props => {
 	);
 };
 
-export const CancelSvg = props => {
+export const CancelSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 30 30' {...props}>
 			<g
@@ -436,7 +440,7 @@ export const CancelSvg = props => {
 	);
 };
 
-export const DiscountAppliedSvg = props => {
+export const DiscountAppliedSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 32 32' {...props}>
 			<g id='Page-2' stroke='none' strokeWidth={1} fillRule='evenodd'>
@@ -464,7 +468,7 @@ export const DiscountAppliedSvg = props => {
 	);
 };
 
-export const LockSvg = props => {
+export const LockSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 33 44' {...props}>
 			<g id='Page-2' stroke='none' strokeWidth={1} fillRule='evenodd'>
@@ -497,7 +501,7 @@ export const LockSvg = props => {
 	);
 };
 
-export const SecureCodeSvg = props => {
+export const SecureCodeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 385 32'
@@ -1270,7 +1274,7 @@ export const SecureCodeSvg = props => {
 	);
 };
 
-export const HundredPercentSvg = props => {
+export const HundredPercentSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 100 100'
@@ -1416,7 +1420,7 @@ export const HundredPercentSvg = props => {
 	);
 };
 
-export const WalletSvg = props => {
+export const WalletSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -1424,6 +1428,7 @@ export const WalletSvg = props => {
 			y='0px'
 			viewBox='0 0 334.877 334.877'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 334.877 334.877',
 			}}
 			xmlSpace='preserve'
@@ -1436,7 +1441,7 @@ export const WalletSvg = props => {
 	);
 };
 
-export const RightArrowThinSvg = props => {
+export const RightArrowThinSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 17 29' {...props}>
 			<g
@@ -1468,7 +1473,7 @@ export const RightArrowThinSvg = props => {
 	);
 };
 
-export const ChatSvg = props => {
+export const ChatSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 58 58' {...props}>
 			<path d='M25 9.6C11.2 9.6 0 19.6 0 32c0 4.6 1.5 8.8 4.1 12.3C3.8 48.4 2.8 54.2 0 57c0 0 8.5-1.2 14.3-4.7 0 0 0 0 0 0 1.8-1.1 3.8-2.4 4.3-2.8 0.3-0.4 0.9-0.5 1.3-0.3 0.3 0.2 0.5 0.5 0.5 0.9 0 0.6 0 0.7-3.7 3 2.6 0.8 5.4 1.3 8.2 1.3 13.8 0 25-10 25-22.4S38.8 9.6 25 9.6z' />
@@ -1489,7 +1494,7 @@ export const ChatSvg = props => {
 	);
 };
 
-export const MailSvg = props => {
+export const MailSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 14 14' {...props}>
 			<path d='M7 9L5.3 7.5l-5 4.2C0.5 11.9 0.7 12 1 12h12c0.3 0 0.5-0.1 0.7-0.3L8.7 7.5 7 9z' />
@@ -1500,7 +1505,7 @@ export const MailSvg = props => {
 	);
 };
 
-export const InfoSvg = props => {
+export const InfoSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 23.625 23.625' {...props}>
 			<path d='M11.812,0C5.289,0,0,5.289,0,11.812s5.289,11.813,11.812,11.813s11.813-5.29,11.813-11.813 S18.335,0,11.812,0z M14.271,18.307c-0.608,0.24-1.092,0.422-1.455,0.548c-0.362,0.126-0.783,0.189-1.262,0.189 c-0.736,0-1.309-0.18-1.717-0.539s-0.611-0.814-0.611-1.367c0-0.215,0.015-0.435,0.045-0.659c0.031-0.224,0.08-0.476,0.147-0.759 l0.761-2.688c0.067-0.258,0.125-0.503,0.171-0.731c0.046-0.23,0.068-0.441,0.068-0.633c0-0.342-0.071-0.582-0.212-0.717 c-0.143-0.135-0.412-0.201-0.813-0.201c-0.196,0-0.398,0.029-0.605,0.09c-0.205,0.063-0.383,0.12-0.529,0.176l0.201-0.828 c0.498-0.203,0.975-0.377,1.43-0.521c0.455-0.146,0.885-0.218,1.29-0.218c0.731,0,1.295,0.178,1.692,0.53 c0.395,0.353,0.594,0.812,0.594,1.376c0,0.117-0.014,0.323-0.041,0.617c-0.027,0.295-0.078,0.564-0.152,0.811l-0.757,2.68 c-0.062,0.215-0.117,0.461-0.167,0.736c-0.049,0.275-0.073,0.485-0.073,0.626c0,0.356,0.079,0.599,0.239,0.728 c0.158,0.129,0.435,0.194,0.827,0.194c0.185,0,0.392-0.033,0.626-0.097c0.232-0.064,0.4-0.121,0.506-0.17L14.271,18.307z  M14.137,7.429c-0.353,0.328-0.778,0.492-1.275,0.492c-0.496,0-0.924-0.164-1.28-0.492c-0.354-0.328-0.533-0.727-0.533-1.193 c0-0.465,0.18-0.865,0.533-1.196c0.356-0.332,0.784-0.497,1.28-0.497c0.497,0,0.923,0.165,1.275,0.497 c0.353,0.331,0.53,0.731,0.53,1.196C14.667,6.703,14.49,7.101,14.137,7.429z' />
@@ -1508,7 +1513,7 @@ export const InfoSvg = props => {
 	);
 };
 
-export const InfoLetterSvg = props => {
+export const InfoLetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 100 100' {...props}>
 			<path d='M62.162,0c6.696,0,10.043,4.567,10.043,9.789c0,6.522-5.814,12.555-13.391,12.555 c-6.344,0-10.045-3.752-9.869-9.947C48.945,7.176,53.35,0,62.162,0z M41.543,100c-5.287,0-9.164-3.262-5.463-17.615l6.07-25.457 c1.057-4.077,1.23-5.707,0-5.707c-1.588,0-8.451,2.816-12.51,5.59L27,52.406C39.863,41.48,54.662,35.072,61.004,35.072 c5.285,0,6.168,6.361,3.525,16.148L57.58,77.98c-1.234,4.729-0.703,6.359,0.527,6.359c1.586,0,6.787-1.963,11.896-6.041L73,82.377 C60.488,95.1,46.83,100,41.543,100z' />
@@ -1516,7 +1521,7 @@ export const InfoLetterSvg = props => {
 	);
 };
 
-export const CrossSvg = props => {
+export const CrossSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 31.112 31.112' {...props}>
 			<polygon points='31.112,1.414 29.698,0 15.556,14.142 1.414,0 0,1.414 14.142,15.556 0,29.698 1.414,31.112 15.556,16.97 29.698,31.112 31.112,29.698 16.97,15.556 ' />
@@ -1524,7 +1529,7 @@ export const CrossSvg = props => {
 	);
 };
 
-export const CalendarSvg = props => {
+export const CalendarSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 32 32' {...props}>
 			<path d='M29.334,3H25V1c0-0.553-0.447-1-1-1s-1,0.447-1,1v2h-6V1c0-0.553-0.448-1-1-1s-1,0.447-1,1v2H9V1 c0-0.553-0.448-1-1-1S7,0.447,7,1v2H2.667C1.194,3,0,4.193,0,5.666v23.667C0,30.806,1.194,32,2.667,32h26.667 C30.807,32,32,30.806,32,29.333V5.666C32,4.193,30.807,3,29.334,3z M30,29.333C30,29.701,29.701,30,29.334,30H2.667 C2.299,30,2,29.701,2,29.333V5.666C2,5.299,2.299,5,2.667,5H7v2c0,0.553,0.448,1,1,1s1-0.447,1-1V5h6v2c0,0.553,0.448,1,1,1 s1-0.447,1-1V5h6v2c0,0.553,0.447,1,1,1s1-0.447,1-1V5h4.334C29.701,5,30,5.299,30,5.666V29.333z' />
@@ -1541,7 +1546,7 @@ export const CalendarSvg = props => {
 	);
 };
 
-export const FlexidateSvg = props => {
+export const FlexidateSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 32 33' {...props}>
 			<g
@@ -1584,7 +1589,7 @@ export const FlexidateSvg = props => {
 	);
 };
 
-export const SavedMoneySvg = props => {
+export const SavedMoneySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 32 32' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -1628,7 +1633,7 @@ export const SavedMoneySvg = props => {
 	);
 };
 
-export const BondSvgSvg = props => {
+export const BondSvgSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 64 64' enableBackground='new 0 0 64 64' {...props}>
 			<g fillRule='evenodd'>
@@ -1649,7 +1654,7 @@ export const BondSvgSvg = props => {
 	);
 };
 
-export const SadSvgSvg = props => {
+export const SadSvgSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 64 64' enableBackground='new 0 0 64 64' {...props}>
 			<circle fill='#ffdd67' cx={32} cy={32} r={30} />
@@ -1684,7 +1689,7 @@ export const SadSvgSvg = props => {
 	);
 };
 
-export const HandpickedTagSvg2 = props => {
+export const HandpickedTagSvg2 = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 28 28' {...props}>
 			<g
@@ -1723,7 +1728,9 @@ export const HandpickedTagSvg2 = props => {
 	);
 };
 
-export const AddToCalendarActionSvg = props => {
+export const AddToCalendarActionSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 57 59' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1752,7 +1759,9 @@ export const AddToCalendarActionSvg = props => {
 	);
 };
 
-export const ShareExperienceActionSvg = props => {
+export const ShareExperienceActionSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 66 47' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1787,7 +1796,7 @@ export const ShareExperienceActionSvg = props => {
 	);
 };
 
-export const MoneyIllustrationSvg = props => {
+export const MoneyIllustrationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 111 116' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1811,7 +1820,7 @@ export const MoneyIllustrationSvg = props => {
 	);
 };
 
-export const TicketDetailsSvg = props => {
+export const TicketDetailsSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 29 34' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1839,7 +1848,7 @@ export const TicketDetailsSvg = props => {
 	);
 };
 
-export const CalendarIconSvg = props => {
+export const CalendarIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 106 126' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1862,7 +1871,7 @@ export const CalendarIconSvg = props => {
 	);
 };
 
-export const PinIconSvg = props => {
+export const PinIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 29 29' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -1882,7 +1891,7 @@ export const PinIconSvg = props => {
 	);
 };
 
-export const PaintedCrossSvg = props => {
+export const PaintedCrossSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 19 23' {...props}>
 			<g
@@ -1912,7 +1921,7 @@ export const PaintedCrossSvg = props => {
 	);
 };
 
-export const TickSvg = props => {
+export const TickSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 19 23' {...props}>
 			<g
@@ -1942,7 +1951,7 @@ export const TickSvg = props => {
 	);
 };
 
-export const CardVisaSvg = props => {
+export const CardVisaSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 474 474' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#F3F2F2' />
@@ -1978,7 +1987,7 @@ export const CardVisaSvg = props => {
 	);
 };
 
-export const CardMastercardSvg = props => {
+export const CardMastercardSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 473.9 473.9' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#3C80AD' />
@@ -2042,7 +2051,9 @@ export const CardMastercardSvg = props => {
 	);
 };
 
-export const CardAmericanexpressSvg = props => {
+export const CardAmericanexpressSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 473.9 473.9' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#27ADE4' />
@@ -2066,7 +2077,7 @@ export const CardAmericanexpressSvg = props => {
 	);
 };
 
-export const CardDiscoverSvg = props => {
+export const CardDiscoverSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 473.9 473.9' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#F3F2F2' />
@@ -2114,7 +2125,7 @@ export const CardDiscoverSvg = props => {
 	);
 };
 
-export const CardJcbSvg = props => {
+export const CardJcbSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 473.9 473.9' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#F3F2F2' />
@@ -2146,7 +2157,7 @@ export const CardJcbSvg = props => {
 	);
 };
 
-export const CardDinersclubSvg = props => {
+export const CardDinersclubSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 473.9 473.9' {...props}>
 			<circle cx={237} cy={237} r={237} fill='#00529E' />
@@ -2310,7 +2321,7 @@ export const CardDinersclubSvg = props => {
 	);
 };
 
-export const CardErrorSvg = props => {
+export const CardErrorSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 50 50' {...props}>
 			<circle cx={25} cy={25} r={25} fill='#D75A4A' />
@@ -2334,7 +2345,7 @@ export const CardErrorSvg = props => {
 	);
 };
 
-export const EditSvg = props => {
+export const EditSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 55.3 55.3' {...props}>
 			<path
@@ -2345,7 +2356,7 @@ export const EditSvg = props => {
 	);
 };
 
-export const SkipSvg = props => {
+export const SkipSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -2353,6 +2364,7 @@ export const SkipSvg = props => {
 			y='0px'
 			viewBox='0 0 60 60'
 			style={{
+				// @ts-ignore
 				enableBackground: 'new 0 0 60 60',
 			}}
 			xmlSpace='preserve'
@@ -2367,7 +2379,7 @@ export const SkipSvg = props => {
 	);
 };
 
-export const MapsIconSvg = props => {
+export const MapsIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg' {...props}>
 			<g
@@ -2395,6 +2407,7 @@ export const MapsIconSvg = props => {
 	);
 };
 
+// @ts-expect-error TS(7031): Binding element 'otherProps' implicitly has an 'an... Remove this comment to see the full error message
 export const MapIconSvgNew = ({ stroke = '#444444', otherProps }) => (
 	<svg
 		{...otherProps}
@@ -2423,7 +2436,7 @@ export const MapIconSvgNew = ({ stroke = '#444444', otherProps }) => (
 	</svg>
 );
 
-export const WalletColoredSvg = props => {
+export const WalletColoredSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 72 67' xmlns='http://www.w3.org/2000/svg' {...props}>
 			<g
@@ -2522,7 +2535,7 @@ export const WalletColoredSvg = props => {
 	);
 };
 
-export const PaymentConfirmSvg = props => {
+export const PaymentConfirmSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg' {...props}>
 			<g
@@ -2576,7 +2589,7 @@ export const PaymentConfirmSvg = props => {
 	);
 };
 
-export const PaxSvg = props => {
+export const PaxSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 14 12' xmlns='http://www.w3.org/2000/svg' {...props}>
 			<g
@@ -2616,7 +2629,7 @@ export const PaxSvg = props => {
 	);
 };
 
-export const PaxSvgNew = props => (
+export const PaxSvgNew = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
@@ -2634,7 +2647,7 @@ export const PaxSvgNew = props => (
 	</svg>
 );
 
-export const CalendarSvgNew = props => (
+export const CalendarSvgNew = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
@@ -2652,7 +2665,7 @@ export const CalendarSvgNew = props => (
 	</svg>
 );
 
-export const ScheduleSvg = props => {
+export const ScheduleSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 14 14' xmlns='http://www.w3.org/2000/svg' {...props}>
 			<g
@@ -2673,7 +2686,7 @@ export const ScheduleSvg = props => {
 	);
 };
 
-export const MobileHandSvg = props => {
+export const MobileHandSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 204 287' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -2825,7 +2838,7 @@ export const MobileHandSvg = props => {
 	);
 };
 
-export const HandpickedTagSvg = props => {
+export const HandpickedTagSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 28 28' {...props}>
 			<g
@@ -2864,7 +2877,7 @@ export const HandpickedTagSvg = props => {
 	);
 };
 
-export const EmojiCrySvg = props => {
+export const EmojiCrySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 45 45' xmlSpace='preserve' {...props}>
 			<defs id='defs6'>
@@ -2966,7 +2979,7 @@ export const EmojiCrySvg = props => {
 	);
 };
 
-export const EmojiHeartEyesSvg = props => {
+export const EmojiHeartEyesSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 45 45' xmlSpace='preserve' {...props}>
 			<defs id='defs6'>
@@ -3032,7 +3045,7 @@ export const EmojiHeartEyesSvg = props => {
 	);
 };
 
-export const RightArrowIconSvg = props => {
+export const RightArrowIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 129 129'
@@ -3044,7 +3057,7 @@ export const RightArrowIconSvg = props => {
 	);
 };
 
-export const RightArrowSvgSvg = props => {
+export const RightArrowSvgSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -3073,7 +3086,7 @@ export const RightArrowSvgSvg = props => {
 	);
 };
 
-export const TimerClockSvg = props => {
+export const TimerClockSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 12 12'
@@ -3097,7 +3110,7 @@ export const TimerClockSvg = props => {
 	);
 };
 
-export const GroupSvg = props => {
+export const GroupSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 16 16'
@@ -3128,7 +3141,7 @@ export const GroupSvg = props => {
 	);
 };
 
-export const SuitableSvg = props => {
+export const SuitableSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			viewBox='0 0 16 16'
@@ -3145,7 +3158,6 @@ export const SuitableSvg = props => {
 		</svg>
 	);
 };
-
 export const InstantConfirmationSvg = ({
 	strokeColor = '#666666',
 	otherProps = {},
@@ -3167,7 +3179,7 @@ export const InstantConfirmationSvg = ({
 	</svg>
 );
 
-export const FreeCancellationSvg = props => (
+export const FreeCancellationSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='16'

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -131,7 +132,7 @@ type Props = {
 	searchBarProps: any;
 };
 
-const percentageSeen = (scrollPosY, isMobile) => {
+const percentageSeen = (scrollPosY: any, isMobile: any) => {
 	const height = isMobile ? MWEB_HEIGHT : DWEB_HEIGHT;
 	return scrollPosY / height;
 };
@@ -142,10 +143,9 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 
 	useEffect(() => {
 		if (!bannerRef.current) return;
-		const videoElement = bannerRef.current.querySelector('video');
+		const videoElement = (bannerRef.current as any).querySelector('video');
 		let isVisible = false;
 		let scrollPosY = 0;
-
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				isVisible = entry.isIntersecting;
@@ -153,19 +153,15 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 			{ rootMargin: '20px 0px 0px 0px' },
 		);
 		observer.observe(bannerRef.current);
-
 		const onScroll = () => {
 			if (!isVisible) return;
-
 			scrollPosY = window.scrollY;
 			videoElement.style.transform = `scale(${Math.max(
 				1 + 0.5 * percentageSeen(scrollPosY, isMobile),
 				1,
 			)})`;
 		};
-
 		document.addEventListener('scroll', onScroll);
-
 		return () => {
 			observer.disconnect();
 			document.removeEventListener('scroll', onScroll);

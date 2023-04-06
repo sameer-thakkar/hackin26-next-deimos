@@ -1,0 +1,396 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
+
+import { getCommonTourUserFields } from 'Utils/bookingUtils';
+import { flatten, isEmptyString } from 'Utils/gen';
+import {
+	checkEmail,
+	checkFullName,
+	getCustomerCount,
+	getFieldId,
+	getInvalidCustomFields,
+	getTotalPassengersFromBooking,
+	getUserFieldErrorMessage,
+	UNKNOWN_ERROR,
+	validateCardDetailsInBookingData,
+	validatePromoCodeInBookingData,
+} from 'Utils/validationUtils';
+
+import {
+	FIELD_NAME,
+	MAX_LENGTH_FOR_PHONE_NUMBER,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { validatePaxSelections } from './pricingUtils';
+
+const isNumberExcludedFromValidation = (
+	phoneNumber: any,
+	startsWith: any,
+	minDigits: any,
+) => {
+	return !!(
+		phoneNumber.startsWith(startsWith) &&
+		phoneNumber.length >= minDigits &&
+		phoneNumber.length <= MAX_LENGTH_FOR_PHONE_NUMBER
+	);
+};
+
+export const checkPhoneNumberValidity = (field: any) => {
+	const { value, countryDialCode, phoneNumber } = field;
+	if (phoneNumber && !value && !countryDialCode) {
+		return true;
+	}
+
+	if (value === countryDialCode || !countryDialCode || !value) {
+		return false;
+	}
+	if (value.length >= 18 || value.length <= countryDialCode.length) {
+		return false;
+	}
+	const unformattedValue = value.replace(/\D+/g, '');
+
+	// Indian Exception for number starting with 6
+	if (isNumberExcludedFromValidation(unformattedValue, '916', 10)) {
+		return true;
+	}
+
+	// Argentina Exception
+	if (isNumberExcludedFromValidation(unformattedValue, '54', 10)) {
+		return true;
+	}
+
+	return value && parsePhoneNumberFromString(String(value))?.isValid();
+};
+
+/**
+ * @param name the user field or just the name of the user field as an object
+ * @returns {function} the validation function for that user field
+ */
+export const getUserFieldValidationFunc = ({ name }: any) => {
+	switch (name) {
+		case FIELD_NAME.NAME:
+			return checkFullName;
+		case FIELD_NAME.EMAIL:
+			return checkEmail;
+		case FIELD_NAME.PHONE:
+			return checkPhoneNumberValidity;
+		case FIELD_NAME.WEIGHT:
+			return isEmptyString;
+		default:
+			return isEmptyString;
+	}
+};
+
+export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
+	let userFields;
+	if (isCombo) {
+		userFields = getCommonTourUserFields(booking);
+	} else {
+		userFields = booking?.userFields;
+	}
+	// @ts-expect-error TS(7034): Variable 'errorsArray' implicitly has type 'any[]'... Remove this comment to see the full error message
+	const errorsArray = [];
+	userFields.forEach((user: any, guestIndex: any) => {
+		user.forEach((field: any) => {
+			const {
+				value: fieldValue,
+				name: fieldName,
+				countryDialCode,
+				unFormattedValue,
+				required,
+			} = field;
+
+			if (isCombo && (fieldName === FIELD_NAME.CUSTOM || guestIndex > 0))
+				return;
+
+			const fieldId = getFieldId(field);
+			const validationFunc = getUserFieldValidationFunc(field);
+			const errorMsg = getUserFieldErrorMessage(field);
+			const error = (
+				fieldValue && fieldName === FIELD_NAME.PHONE
+					? checkPhoneNumberValidity({
+							value: unFormattedValue,
+							countryDialCode,
+							phoneNumber: fieldValue,
+					  })
+					: validationFunc(fieldValue)
+			)
+				? ''
+				: errorMsg;
+			if (error && required) {
+				const isValid = !error;
+				errorsArray.push({ isValid, error, fieldId });
+			}
+		});
+	});
+	if (isCombo) {
+		const { comboSelections } = booking;
+		const invalidCustomFields = flatten(
+			Object.values(comboSelections)?.map(tourSelections =>
+				getInvalidCustomFields((tourSelections as any)?.tourUserFields),
+			),
+		);
+		invalidCustomFields.forEach(field => {
+			const {
+				value: fieldValue,
+				name: fieldName,
+				countryDialCode,
+				unFormattedValue,
+				required,
+			} = field;
+
+			const fieldId = getFieldId(field);
+			const validationFunc = getUserFieldValidationFunc(field);
+			const errorMsg = getUserFieldErrorMessage(field);
+			const error = (
+				fieldValue && fieldName === FIELD_NAME.PHONE
+					? checkPhoneNumberValidity({
+							value: unFormattedValue,
+							countryDialCode,
+							phoneNumber: fieldValue,
+					  })
+					: validationFunc(fieldValue)
+			)
+				? ''
+				: errorMsg;
+			if (error && required) {
+				const isValid = !error;
+				errorsArray.push({ isValid, error, fieldId });
+			}
+		});
+	}
+	if (errorsArray.length) {
+		// for now send first error
+		// @ts-expect-error TS(7005): Variable 'errorsArray' implicitly has an 'any[]' t... Remove this comment to see the full error message
+		return errorsArray[0];
+	}
+	return {
+		isValid: true,
+		fieldId: '',
+		error: '',
+		userFieldsSize: userFields?.length,
+	};
+};
+
+const validateBookingDataOnSelectPage = (booking: any) => {
+	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
+	const bookingIdError = () => (booking?.id ? '' : UNKNOWN_ERROR);
+	const tourIdError = () =>
+		booking?.selectedTourId ? '' : 'Please select a valid tour';
+	const dateError = () =>
+		booking?.selectedDate ? '' : 'Please select a valid date';
+	const timeError = () =>
+		booking?.selectedTime ? '' : 'Please select a valid time';
+	const error =
+		bookingError() ||
+		bookingIdError() ||
+		tourIdError() ||
+		dateError() ||
+		timeError();
+	const isValid = !error;
+	return { isValid, error };
+};
+
+const validateCombosBookingDataOnSelectPage = (booking: any) => {
+	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
+	const { comboSelections, id } = booking;
+	const bookingIdError = () => (id ? '' : UNKNOWN_ERROR);
+	const comboSelectionError = () =>
+		Object.values(comboSelections)
+			.map(tourSelections => {
+				const {
+					// @ts-expect-error TS(2339): Property 'selectedTourDate' does not exist on type... Remove this comment to see the full error message
+					selectedTourDate,
+					// @ts-expect-error TS(2339): Property 'selectedTourTime' does not exist on type... Remove this comment to see the full error message
+					selectedTourTime,
+					// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
+					tourSelectionMap,
+					// @ts-expect-error TS(2339): Property 'tourGroupSize' does not exist on type 'u... Remove this comment to see the full error message
+					tourGroupSize,
+				} = tourSelections;
+				const customerCount = getCustomerCount({
+					selectionMap: tourSelectionMap,
+					groupSize: tourGroupSize,
+				});
+				switch (true) {
+					case !selectedTourDate:
+						return 'Please select a valid date';
+					case !selectedTourTime:
+						return 'Please select a valid time';
+					case customerCount === 0:
+						return strings.PMPCMN_NO_TICKETS_ERROR;
+					default:
+						return '';
+				}
+			})
+			.find(err => !!err) || '';
+	const variantIdError = () =>
+		booking?.selectedVariantId ? '' : 'Please select a valid variant';
+	const error =
+		bookingError() ||
+		bookingIdError() ||
+		variantIdError() ||
+		comboSelectionError();
+	const isValid = !error;
+	return { isValid, error };
+};
+
+const validateBookingDataOnCheckoutPage = ({
+	booking,
+	paymentCard,
+	finalPrice,
+	paymentMethod,
+	paxValidation,
+	paxAvailability,
+	paymentMethodsInfo,
+	customPaymentFieldValues,
+	isCombo,
+	tour,
+}: any) => {
+	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
+
+	const numberOfTixError = () =>
+		isCombo || getTotalPassengersFromBooking(booking) > 0
+			? ''
+			: strings.PMPCMN_NO_TICKETS_ERROR;
+
+	const maxNumberOfBookingError = () => {
+		const { selectionMap } = booking;
+		const { isValid, invalidPaxDetails, insufficientPaxCount } =
+			validatePaxSelections({
+				selectionMap,
+				paxAvailability,
+				paxValidation,
+				isCombo,
+				tour,
+			}) ?? {};
+		const { maxPax } = invalidPaxDetails ?? {};
+		return !isCombo && !isValid && !insufficientPaxCount
+			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxPax)
+			: '';
+	};
+
+	const userFieldsError = () => {
+		const userFieldsValidity = validateUserFieldsInBookingData(
+			booking,
+			isCombo,
+		);
+		return userFieldsValidity.isValid ? '' : userFieldsValidity.error;
+	};
+
+	const promoCodeError = () => {
+		const promoCodeValidity = validatePromoCodeInBookingData(booking);
+		return promoCodeValidity.isValid ? '' : promoCodeValidity.error;
+	};
+
+	const paymentDetailsError = () => {
+		if (finalPrice === 0 || paymentMethod !== PAYMENT_METHOD.CARD)
+			return '';
+		const cardValidity = validateCardDetailsInBookingData(paymentCard);
+		return cardValidity.isValid ? '' : cardValidity.error;
+	};
+
+	const customPaymentFieldError = () => {
+		if (finalPrice === 0) return '';
+
+		const customFields = paymentMethodsInfo.find(
+			// @ts-expect-error TS(7031): Binding element 'method' implicitly has an 'any' t... Remove this comment to see the full error message
+			({ paymentMethod: method }) => method === paymentMethod,
+		)?.customFields;
+
+		return customFields?.length > 0 &&
+			customFields.some(
+				({ id }: any) =>
+					!customPaymentFieldValues?.[paymentMethod]?.[id],
+			)
+			? strings.PLEASE_SELECT
+			: '';
+	};
+
+	const error =
+		bookingError() ||
+		numberOfTixError() ||
+		maxNumberOfBookingError() ||
+		userFieldsError() ||
+		promoCodeError() ||
+		paymentDetailsError() ||
+		customPaymentFieldError();
+
+	const isValid = !error;
+	return { isValid, error };
+};
+
+export const validateBookingData = ({
+	booking,
+	paymentCard,
+	finalPrice,
+	paymentMethod,
+	paxValidation,
+	paxAvailability,
+	paymentMethodsInfo,
+	customPaymentFieldValues,
+	isCombo,
+	tour,
+}: any) => {
+	const selectPageError = () => {
+		const selectPageValidity = isCombo
+			? validateCombosBookingDataOnSelectPage(booking)
+			: validateBookingDataOnSelectPage(booking);
+		return selectPageValidity.isValid ? '' : selectPageValidity.error;
+	};
+	const checkoutPageError = () => {
+		const checkoutPageValidity = validateBookingDataOnCheckoutPage({
+			booking,
+			paymentCard,
+			finalPrice,
+			paymentMethod,
+			paxValidation,
+			paxAvailability,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+			isCombo,
+			tour,
+		});
+		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
+	};
+	const error = selectPageError() || checkoutPageError();
+	const isValid = !error;
+	return { isValid, error };
+};
+
+export const getUpdatedUserFieldCount = ({
+	booking,
+	prevBooking,
+	isCombo,
+}: any) => {
+	let userFields, prevUserFields;
+	if (isCombo) {
+		userFields = getCommonTourUserFields(booking);
+		prevUserFields = getCommonTourUserFields(prevBooking);
+	} else {
+		userFields = booking?.userFields;
+		prevUserFields = prevBooking?.userFields;
+	}
+	const jsUserFields = userFields;
+	const jsPrevUserFields = prevUserFields;
+	const updatedUserCount = jsUserFields.filter(
+		(user: any, userIndex: any) =>
+			user.filter(
+				(field: any, fieldIndex: any) =>
+					field.value !==
+						jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value &&
+					field.required,
+			).length,
+	).length;
+	const updatedOptionalFieldsCount = jsUserFields.filter(
+		(user: any, userIndex: any) =>
+			user.filter(
+				(field: any, fieldIndex: any) =>
+					field.value !==
+						jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value &&
+					!field.required,
+			).length,
+	).length;
+	return { updatedUserCount, updatedOptionalFieldsCount };
+};

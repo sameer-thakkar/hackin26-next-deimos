@@ -1,0 +1,511 @@
+import React from 'react';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import PriceInfo from 'Components/common/priceInfo';
+import TourSchedule from 'Components/desktop/tourSchedule';
+
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
+import { ClockMin } from 'Assets/svg/selectScreen';
+
+import { getHumanReadableTime } from 'Utils/dateUtils';
+
+import {
+	AVAILABILITY_TYPE,
+	FLEXIBLE_START_TIME,
+	INVENTORY_DURATION_TYPE,
+	INVENTORY_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import LSpan from './localizedTags/localizedSpan';
+
+const TimeListWrapper = styled.div<{
+	isSelectedOption?: boolean;
+	isActive?: boolean;
+}>`
+	display: grid;
+	justify-content: space-between;
+	grid-template-columns: auto auto;
+	grid-template-areas: 'timeslot price' 'info price' 'booster booster';
+	align-items: center;
+	width: 100%;
+	padding: 1.2rem 0.8rem;
+	cursor: pointer;
+	border-bottom: ${({ isSelectedOption }) =>
+		isSelectedOption ? 'none' : `1px solid ${colors.GREY_DS.G7}`};
+
+	.time-availability {
+		display: flex;
+		flex-direction: column;
+		grid-area: timeslot;
+
+		.single-time-slot {
+			margin-top: 0.8rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			color: ${colors.GREY['66']};
+		}
+
+		.time {
+			text-align: left;
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+			color: ${colors.GREY_DS.G2};
+		}
+	}
+
+	.slot-info {
+		grid-area: info;
+		margin-top: 0.4rem;
+		.slot-info-text {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+			color: ${colors.GREY_DS.G3};
+		}
+	}
+
+	&.single-time-slot-mode {
+		padding: 1.6rem 2rem;
+		border-radius: 1.2rem;
+		cursor: default;
+		background-color: ${colors.FADED_PALE};
+		.boosters-list {
+			grid-row-gap: 1rem;
+		}
+		.slot-info {
+			margin-top: 0.8rem;
+		}
+
+		.time-availability {
+			.single-time-slot {
+				margin: 0 0 0.6rem;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+				color: ${colors.PEACHY_ORANGE};
+			}
+
+			.time {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				color: ${colors.PEACHY_ORANGE};
+			}
+		}
+	}
+
+	.from-price-wrapper {
+		display: grid;
+		grid-row-gap: 0.4rem;
+
+		.left-right-content {
+			align-items: flex-end;
+		}
+
+		.discount {
+			background: ${colors.SOOTHING_GREEN};
+			color: ${colors.GREEN_3};
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+			padding: 0.2rem 0.4rem;
+			border-radius: 2px;
+			display: inline-block;
+		}
+	}
+
+	.from-price-wrapper {
+		.final-price {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+			color: ${colors.GREY_DS.G3};
+		}
+
+		.original-price {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		}
+	}
+	${({ isActive, isSelectedOption }) =>
+		isActive && !isSelectedOption
+			? `
+      background: ${colors.PURPS_LEVEL[10]};
+      border-radius: .4rem;
+      border-bottom-color: transparent;
+      &:not(.single-time-slot-mode) {
+        .slot-info {
+          .slot-info-text {
+            color: ${colors.PURPS};
+          }
+        }
+        .from-price-wrapper {
+          .discount {
+            background: ${colors.WHITE};
+            color: ${colors.PURPS};
+          }
+        }
+        .time-availability {
+          .time {
+            color: ${colors.PURPS};
+          }
+        }
+    
+        .from-price-wrapper {
+          .right-content {
+            .final-price {
+              color: ${colors.PURPS};
+            }
+          }
+        }
+				.time-slot-booster {
+					color: ${colors.PURPS};
+				}
+      }
+      `
+			: ''};
+
+	&:hover {
+		&:not(.single-time-slot-mode) {
+			${({ isActive }) =>
+				!isActive
+					? `
+          background: ${colors.GREY_DS.G8}; 
+          border-radius: .4rem;
+      `
+					: `
+      `}
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: 1.2rem;
+		border: 0.1rem solid;
+
+		.time-availability {
+			.time {
+				font-weight: 500;
+			}
+		}
+
+		.from-price-wrapper {
+			display: grid;
+			grid-row-gap: 0.4rem;
+
+			.discount {
+				background: ${colors.SOOTHING_GREEN};
+				color: ${colors.GREEN_3};
+				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+				padding: 0.2rem 0.4rem;
+				border-radius: 2px;
+				display: inline-block;
+			}
+		}
+
+		.from-price-wrapper {
+			.final-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+			}
+
+			.original-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+			}
+		}
+
+		&.single-time-slot-mode {
+			margin-top: 0;
+			width: auto;
+		}
+
+		${({ isActive }) =>
+			isActive
+				? `
+			background: ${colors.PURPS_LEVEL[10]};
+			color: ${colors.PURPS};
+			border-color: transparent;
+			
+			.time-availability {
+				.time,
+				.single-time-slot {
+					color: ${colors.PURPS};
+				}
+			}
+			
+			.from-price-wrapper {
+				.final-price,
+				.original-price {
+					color: ${colors.PURPS};
+				}
+				.discount { 
+					background:${colors.SOFT_WHITE};
+					color: ${colors.PURPS};
+				}
+			}
+			
+			&:not(.single-time-slot-mode) {
+				.slot-info {
+					.slot-info-text {
+						color: ${colors.PURPS};
+					}
+				}
+			}
+			&.single-time-slot-mode {
+				color: ${colors.PEACHY_ORANGE}
+			}
+		`
+				: `
+			border-color: ${colors.GREY['E2']};
+		`};
+
+		box-sizing: border-box;
+		border-radius: 0.6rem;
+	}
+`;
+
+const TimeListStrip = styled.div`
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 1.6rem 2rem;
+	border-radius: 1.2rem;
+	cursor: default;
+	background-color: ${colors.FADED_PALE};
+	div {
+		color: ${colors.PEACHY_ORANGE};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+	.min-clock {
+		height: 1.6rem;
+		width: 1.6rem;
+		path {
+			stroke: ${colors.PEACHY_ORANGE};
+		}
+	}
+
+	@media (max-width: 768px) {
+		align-items: start;
+		.min-clock {
+			margin-top: 0.05rem;
+		}
+	}
+`;
+
+const Time = styled.span`
+	@media (max-width: 768px) {
+		display: block;
+	}
+`;
+
+const SlotInfo = styled.div`
+	margin-bottom: 0.8rem;
+	display: flex;
+	align-items: center;
+	.booster-text {
+		color: ${colors.PEACHY_ORANGE};
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	}
+	&& svg {
+		height: 1.2rem;
+		width: 1.2rem;
+	}
+	&& svg.min-clock path {
+		stroke: ${colors.PEACHY_ORANGE};
+	}
+	&& svg.hour-glass path {
+		fill: ${colors.PEACHY_ORANGE};
+	}
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+`;
+
+const PriceBlock = styled.div`
+	display: grid;
+	align-self: start;
+	grid-area: price;
+`;
+
+const Booster = styled.div`
+	grid-area: booster;
+	color: ${colors.GREY_DS.G3};
+	margin-top: 1.2rem;
+	display: grid;
+	grid-column-gap: 0.4rem;
+	grid-template-columns: auto auto;
+	justify-content: left;
+	&,
+	&& span {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)}
+	}
+`;
+
+type Props = {
+	timeSlot?: string;
+	isActive?: boolean;
+	singleTimeSlotMode?: boolean;
+	onDropDownItemSelect?: (...args: any[]) => any;
+	priceTag?: any;
+	isSingleTour?: any;
+	duration?: any;
+	inventoryType?: any;
+	openCloseTime?: any;
+	isSelectedOption?: any;
+	inventoryStructure?: any;
+	tour?: any;
+	inventory?: any;
+};
+
+const TimeListItem = ({
+	isActive,
+	timeSlot,
+	singleTimeSlotMode,
+	onDropDownItemSelect,
+	priceTag = {},
+	isSingleTour = false,
+	duration,
+	inventoryType,
+	openCloseTime,
+	isSelectedOption,
+	inventoryStructure,
+	tour,
+	inventory,
+}: Props) => {
+	const getBooster = ({ isSingleTour, inventory }: any) => {
+		if (isSingleTour && !!inventory) {
+			const remaining = inventory?.paxAvailability?.reduce(
+				(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
+				0,
+			);
+			const availability = inventory?.paxAvailability?.[0]?.availability;
+
+			if (
+				availability === AVAILABILITY_TYPE.LIMITED &&
+				remaining < 10 &&
+				remaining > 0
+			) {
+				return (
+					<Booster className={`time-slot-booster`}>
+						<span role='img' aria-label='limited icon'>
+							<LightningSvg height='14' width='14' />
+						</span>
+						{remaining === 1
+							? strings.VPVI_TICKET_LEFT
+							: strings.formatString(
+									strings.VPVI_TICKETS_LEFT,
+									remaining,
+							  )}
+					</Booster>
+				);
+			}
+		}
+		return null;
+	};
+
+	const durationText = duration
+		? strings.formatString(strings.VPVD_FIXED, duration)
+		: null;
+
+	if (
+		singleTimeSlotMode &&
+		openCloseTime &&
+		inventory &&
+		inventoryType !== INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+	) {
+		const { startTime, endTime } = inventory;
+		return (
+			<TimeListStrip>
+				<ClockMin className='min-clock' />
+				<div className='single-time-slot'>
+					{strings.VPTLI_ENTER_INFO}
+					{': '}
+					<Time>
+						{strings.formatString(
+							'{0} - {1}',
+							getHumanReadableTime(startTime),
+							getHumanReadableTime(endTime),
+						)}
+					</Time>
+				</div>
+			</TimeListStrip>
+		);
+	}
+
+	return (
+		<TimeListWrapper
+			isActive={isActive}
+			isSelectedOption={isSelectedOption}
+			className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
+			// @ts-expect-error TS(2769): No overload matches this call.
+			onClick={
+				onDropDownItemSelect
+					? () => onDropDownItemSelect(timeSlot)
+					: null
+			}
+		>
+			<div className='time-availability'>
+				<Conditional
+					if={
+						singleTimeSlotMode &&
+						inventoryType !==
+							INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+					}
+				>
+					<LP className='single-time-slot'>
+						{openCloseTime
+							? strings.VPTLI_ENTER_INFO
+							: strings.AVAILABLE_ONLY_ON_TIME}
+					</LP>
+				</Conditional>
+
+				<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
+					<LSpan className={`time ${isActive ? 'active' : ''}`}>
+						{getHumanReadableTime(timeSlot)}
+					</LSpan>
+				</Conditional>
+			</div>
+			<div className='slot-info'>
+				<Conditional if={openCloseTime && !singleTimeSlotMode}>
+					<SlotInfo>
+						<span className='slot-info-text'>{openCloseTime}</span>
+					</SlotInfo>
+				</Conditional>
+
+				<Conditional if={singleTimeSlotMode}>
+					<SlotInfo>
+						<TourSchedule
+							// @ts-expect-error TS(2322): Type '{ inventoryStructure: any; tour: any; invent... Remove this comment to see the full error message
+							inventoryStructure={inventoryStructure}
+							tour={tour}
+							inventory={inventory}
+							singleTimeSlotMode
+						/>
+					</SlotInfo>
+				</Conditional>
+
+				<Conditional
+					if={
+						durationText &&
+						!singleTimeSlotMode &&
+						inventoryType?.endsWith(
+							INVENTORY_DURATION_TYPE.FIXED_DURATION,
+						)
+					}
+				>
+					<SlotInfo>
+						<span className='slot-info-text'>{durationText}</span>
+					</SlotInfo>
+				</Conditional>
+			</div>
+
+			<Conditional if={!singleTimeSlotMode}>
+				<PriceBlock className={isActive ? `price-block` : ``}>
+					<PriceInfo
+						priceTag={priceTag}
+						hasSingleTour={isSingleTour}
+					/>
+				</PriceBlock>
+			</Conditional>
+			{getBooster({ isSingleTour, inventory })}
+		</TimeListWrapper>
+	);
+};
+
+export default TimeListItem;

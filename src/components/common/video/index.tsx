@@ -36,6 +36,7 @@ interface VideoTypeProps {
 
 let isDesktop = PlatformUtils.isDesktop();
 let autoPlayTracked = false;
+// @ts-expect-error TS(7034): Variable 'appMountTime' implicitly has type 'any' ... Remove this comment to see the full error message
 let appMountTime = null;
 const Video: React.FC<VideoTypeProps> = ({
 	url,
@@ -51,6 +52,7 @@ const Video: React.FC<VideoTypeProps> = ({
 	eventTracking,
 	useVideoPoster = false,
 }) => {
+	// @ts-expect-error TS(2352): Conversion of type 'null' to type 'HTMLVideoElemen... Remove this comment to see the full error message
 	const videoRef = useRef(null as HTMLVideoElement);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
@@ -65,6 +67,7 @@ const Video: React.FC<VideoTypeProps> = ({
 
 		const videoElement = videoRef.current;
 		const videoSource = videoElement.children[0] as HTMLSourceElement;
+		// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 		videoSource.src = videoSource.dataset.src;
 		videoElement.load();
 
@@ -73,6 +76,7 @@ const Video: React.FC<VideoTypeProps> = ({
 			autoPlayTracked = true;
 
 			const videoStartTime = new Date().getTime();
+			// @ts-expect-error TS(7005): Variable 'appMountTime' implicitly has an 'any' ty... Remove this comment to see the full error message
 			const videoAutoPlayTime = videoStartTime - appMountTime;
 
 			eventTracking &&
@@ -83,7 +87,7 @@ const Video: React.FC<VideoTypeProps> = ({
 				});
 		};
 
-		const startVideoAutoPlay = async e => {
+		const startVideoAutoPlay = async (e: any) => {
 			setVideoLoaded(true);
 
 			try {
@@ -119,7 +123,7 @@ const Video: React.FC<VideoTypeProps> = ({
 		setIsPaused(!currentlyPlaying);
 	}, [currentlyPlaying, videoLoaded]);
 
-	const handleVideoClick = e => {
+	const handleVideoClick = (e: any) => {
 		e.stopPropagation();
 
 		if (isPaused) {
@@ -143,6 +147,7 @@ const Video: React.FC<VideoTypeProps> = ({
 		fallbackImage ?? {};
 
 	return (
+		// @ts-expect-error TS(2769): No overload matches this call.
 		<VideoContainer
 			className={'video-container'}
 			$fadeInVideo={videoLoaded}
@@ -153,9 +158,11 @@ const Video: React.FC<VideoTypeProps> = ({
 		>
 			<Conditional if={!!fallbackImage && !useVideoPoster}>
 				<Image
+					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 					src={fallbackImageUrl}
 					width={width}
 					height={height}
+					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 					alt={imageAltText}
 					onClick={handleVideoClick}
 					layout={responsive ? undefined : 'responsive'}
@@ -167,6 +174,7 @@ const Video: React.FC<VideoTypeProps> = ({
 					<PlaySvg />
 				</PlayButton>
 			</Conditional>
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<StyledVideo
 				ref={videoRef}
 				autoPlay={shouldAutoPlay}

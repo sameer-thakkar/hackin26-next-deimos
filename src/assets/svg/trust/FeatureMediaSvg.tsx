@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const FeatureMediaSvg = props => {
+export const FeatureMediaSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'

@@ -31,6 +31,7 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 				<LP className='step-count'>{step}</LP>
 				<LH3>{description}</LH3>
 			</StepContainerDetails>
+
 			<Conditional if={step.includes('1')}>
 				{isDesktop ? (
 					<Image
@@ -69,6 +70,7 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 					</DownloadAppIcons>
 				)}
 			</Conditional>
+
 			<Conditional if={step.includes('2')}>
 				<Image
 					src={
@@ -81,6 +83,7 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 					width={isDesktop ? 271 : 330}
 				/>
 			</Conditional>
+
 			<Conditional if={step.includes('3')}>
 				<Image
 					src='https://cdn-imgix-open.headout.com/audio-guide/step-3.png'
@@ -89,6 +92,7 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 					width={IMAGE_WIDTH}
 				/>
 			</Conditional>
+
 			<Conditional if={step.includes('4')}>
 				<Image
 					src='https://cdn-imgix-open.headout.com/audio-guide/step-4.png'
@@ -97,6 +101,7 @@ const StepCard = ({ step, description }: audioGuideStepType) => {
 					width={IMAGE_WIDTH}
 				/>
 			</Conditional>
+
 			<Conditional if={step.includes('5')}>
 				<Image
 					src='https://cdn-imgix-open.headout.com/audio-guide/step-5.png'

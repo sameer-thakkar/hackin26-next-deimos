@@ -1,6 +1,8 @@
+
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -8,6 +10,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const LoadingButtonContainer = styled.a`
 	&.loader-button-container {
 		border-radius: 0.8rem;

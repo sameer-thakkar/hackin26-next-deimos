@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const ChatIconSvg = props => {
+export const ChatIconSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 31 30' {...props}>
 			<path
@@ -13,7 +13,7 @@ export const ChatIconSvg = props => {
 	);
 };
 
-export const EmailIconSvg = props => {
+export const EmailIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 31 23' {...props}>
 			<path
@@ -26,7 +26,7 @@ export const EmailIconSvg = props => {
 	);
 };
 
-export const CallIconSvg = props => {
+export const CallIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 31 31' {...props}>
 			<path

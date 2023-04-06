@@ -1,11 +1,10 @@
 import styled, { keyframes } from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
-
-import PlatformUtils from 'Utils/platformUtils';
 
 import {
 	PARTNERS_IMAGE_FOLDER_LINK,
@@ -73,7 +72,8 @@ const sliderSettings = {
 	pauseOnHover: false,
 	cssEase: 'linear',
 };
-const PartnersSection = ({ onScrollIntoView, isMobile }) => {
+
+const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 	const imageWidth = !isMobile ? 160 : 100;
 	const imageHeight = !isMobile ? 100 : 60;
 

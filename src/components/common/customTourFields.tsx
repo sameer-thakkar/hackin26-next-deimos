@@ -1,0 +1,277 @@
+import React from 'react';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
+import cloneDeep from 'lodash.clonedeep';
+import styled from 'styled-components';
+
+import {
+	Dropdown,
+	FormElement,
+	getFontDetailsByLabel,
+	Input,
+	// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+} from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+
+import {
+	getGuestList,
+	getTourSelectionState,
+	getTourUserFields,
+} from 'Utils/bookingUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+
+import { FIELD_NAME } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const CustomTourFieldsWrapper = styled.div`
+	width: 100%;
+
+	@media (max-width: 768px) {
+		margin-bottom: 2.4rem;
+	}
+`;
+
+const FieldWrapper = styled.div`
+	margin-top: 4rem;
+	width: calc(50% - 12px);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+
+	&:nth-child(even) {
+		margin-right: 0;
+	}
+
+	@media (max-width: 768px) {
+		width: 100%;
+		margin-top: 2.4rem;
+		margin-right: 0;
+	}
+`;
+
+const GuestFieldsContainer = styled.div`
+	@media (min-width: 768px) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+`;
+
+const GuestTitle = styled.div`
+	margin-top: 4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	color: ${colors.GREY['44']};
+
+	@media (max-width: 768px) {
+		margin-top: 3.2rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+
+		&:first-child {
+			margin-top: 1.6rem;
+		}
+	}
+`;
+
+const CustomTourFields = ({
+	booking,
+	setUserDetails,
+	tourId,
+	forceValidate,
+}: any) => {
+	const userFields = getTourUserFields(booking, tourId);
+
+	if (!userFields) return null;
+
+	const getDisplayName = (displayName: any) => {
+		const result = capitalizeFirstLetter(displayName);
+		if (displayName === 'WEIGHT') {
+			return `${result} in kgs`;
+		}
+		return result;
+	};
+
+	const handleBlur = ({ index, guestIndex, value }: any) => {
+		const { id } = booking;
+		const newUserFields = cloneDeep(userFields);
+		newUserFields[guestIndex][index].value = value;
+		newUserFields[guestIndex][index].edited = true;
+		setUserDetails(id, tourId, newUserFields);
+	};
+
+	const getField = (field: any, index: any, guestIndex: any) => {
+		const { displayName, dataType, name, required, value } = field;
+
+		if (name !== FIELD_NAME.CUSTOM && guestIndex === 0) return null;
+
+		let displayNameLabel = getDisplayName(displayName);
+		let customID;
+		if (displayNameLabel) {
+			customID = `${displayNameLabel
+				.replace(' ', '-')
+				.toLowerCase()}-${guestIndex}`;
+		}
+
+		const checkErrorMessage = (inputValue: any) =>
+			inputValue?.length < 1 &&
+			required &&
+			forceValidate &&
+			`${displayName} is missing`;
+
+		const onBlur = (inputValue: any) => {
+			handleBlur({
+				index,
+				guestIndex,
+				value: inputValue,
+				edited: true,
+			});
+		};
+
+		const showErrorMessage = checkErrorMessage(value);
+
+		if (dataType === 'ENUM') {
+			const values = field?.tourUserCustomFieldEnumValues;
+			let selectedIndex = null;
+
+			const formattedValues = values.map((valueObject: any) => {
+				const rawValue = valueObject;
+				rawValue.label = rawValue.value;
+				return rawValue;
+			});
+
+			for (let i = 0; i < formattedValues.length; i++) {
+				if (formattedValues[i].value === value) {
+					selectedIndex = i;
+					break;
+				}
+			}
+
+			const dropDownChangeHandler = (optionObject: any) => {
+				const selectedValue = optionObject.value;
+				handleBlur({
+					index,
+					guestIndex,
+					value: selectedValue,
+				});
+			};
+
+			return (
+				<FieldWrapper key={customID}>
+					<FormElement
+						size='full'
+						title={displayNameLabel}
+						id={customID}
+						error={showErrorMessage}
+					>
+						<Dropdown
+							key={index}
+							size='full'
+							handleChange={dropDownChangeHandler}
+							iconSrc={ChevronDown}
+							value={
+								// @ts-expect-error TS(2531): Object is possibly 'null'.
+								(selectedIndex >= 0
+									? // @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
+									  formattedValues[selectedIndex]
+									: null) ??
+								value ??
+								null
+							}
+							placeholder={strings.CPUD_DROPDOWN_HELP}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+							isSearchable
+							isError={showErrorMessage}
+							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
+							options={formattedValues}
+						/>
+					</FormElement>
+				</FieldWrapper>
+			);
+		}
+
+		return (
+			<FieldWrapper>
+				<FormElement
+					size='full'
+					title={displayNameLabel}
+					error={showErrorMessage}
+				>
+					<Input
+						height={null}
+						size='full'
+						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
+						handleBlur={onBlur}
+						id={customID}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+					/>
+				</FormElement>
+			</FieldWrapper>
+		);
+	};
+
+	const getPrimaryGuestFields = () => {
+		const requiresMultipleGuestDetails = userFields.length > 1;
+		const primaryGuestFields = userFields?.[0]?.map(
+			(field: any, index: any) => getField(field, index, 0),
+		);
+		const hasPrimaryGuestFields = primaryGuestFields?.some(
+			(field: any) => !!field,
+		);
+
+		return (
+			<>
+				<Conditional
+					if={hasPrimaryGuestFields && requiresMultipleGuestDetails}
+				>
+					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
+				</Conditional>
+				<GuestFieldsContainer>
+					{primaryGuestFields}
+				</GuestFieldsContainer>
+			</>
+		);
+	};
+
+	const getRemainingGuestFields = () => {
+		if (userFields?.length <= 1 || userFields?.[1]?.length <= 0)
+			return null;
+		const selectionState = getTourSelectionState(booking, tourId);
+
+		if (!selectionState) return null;
+
+		const { tourSelectionMap, tourGroupSize } = selectionState;
+		const guestList = getGuestList({
+			selectionMap: tourSelectionMap,
+			groupSize: tourGroupSize,
+		});
+
+		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (
+			<>
+				<GuestTitle>
+					{guestList[guestIndex + 1] ||
+						strings.formatString(
+							strings.GUEST_NUMBER,
+							guestIndex + 2,
+						)}
+				</GuestTitle>
+				<GuestFieldsContainer>
+					{guest.map((field: any, index: any) =>
+						getField(field, index, guestIndex + 1),
+					)}
+				</GuestFieldsContainer>
+			</>
+		));
+	};
+
+	return (
+		<CustomTourFieldsWrapper>
+			{getPrimaryGuestFields()}
+			{getRemainingGuestFields()}
+		</CustomTourFieldsWrapper>
+	);
+};
+
+export default CustomTourFields;

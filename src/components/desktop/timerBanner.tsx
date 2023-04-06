@@ -3,6 +3,7 @@ import Router from 'next/router';
 import type { Duration } from 'dayjs/plugin/duration';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
 
@@ -191,7 +192,7 @@ const ActionSection = ({
 	getCloseIconHTML,
 	handlePrimaryBannerClick,
 	type,
-}) => {
+}: any) => {
 	let actionText: string;
 	if (actionPrimary) {
 		actionText =
@@ -199,6 +200,7 @@ const ActionSection = ({
 				? strings.FREE_TOUR_CONTENT.POPUP_COPY
 				: actionPrimary.text;
 	}
+	// @ts-expect-error TS(2454): Variable 'actionText' is used before being assigne... Remove this comment to see the full error message
 	if (!actionText) {
 		actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
 	}
@@ -464,6 +466,7 @@ const TimerBanner = ({
 			position={onClose || BANNER_POSITION.BOTTOM}
 		>
 			<Conditional if={expiryTime}>
+				{/* @ts-expect-error TS(2345): Argument of type 'Duration | undefined' is not ass... Remove this comment to see the full error message */}
 				{getTimerHTML(timeRemaining)}
 			</Conditional>
 			{getPartition(expiryTime)}
@@ -479,6 +482,7 @@ const TimerBanner = ({
 						{title}
 					</Title>
 				</Conditional>
+
 				<Conditional if={description}>
 					<DangerousHTML
 						className='description'

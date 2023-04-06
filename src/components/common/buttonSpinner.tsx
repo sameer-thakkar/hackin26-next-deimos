@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
-const StyledSpinner = styled.div<{ $size }>`
+const StyledSpinner = styled.div<{ $size: number }>`
 	position: relative;
 	${({ $size }) => `
         width: ${$size}rem;

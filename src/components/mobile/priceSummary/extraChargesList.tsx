@@ -10,13 +10,13 @@ import { strings } from 'Constants/strings';
 
 import { BreakupLabel, BreakupRow, BreakupValue } from './styles';
 
-const ExtraChargesList = props => {
+const ExtraChargesList = (props: any) => {
 	const { breakup } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
 
 	return (
-		extraChargesList?.map((item, index) => {
+		extraChargesList?.map((item: any, index: any) => {
 			const { name, value } = item;
 			let itemName = name;
 			let tooltip = null;

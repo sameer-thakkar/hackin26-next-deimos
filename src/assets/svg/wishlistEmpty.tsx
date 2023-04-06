@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const EmptySvg = props => {
+export const EmptySvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 357 160' {...props}>
 			<g stroke='#777' strokeWidth={6.4} fill='none' fillRule='evenodd'>

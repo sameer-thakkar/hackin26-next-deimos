@@ -1,4 +1,5 @@
 import { MutableRefObject, useEffect, useRef } from 'react';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import Slider from 'react-slick';
 
 import { SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD } from 'Constants/constants';
@@ -20,7 +21,7 @@ const SlickSlider = ({ sliderRef, ...props }: SlickSliderTypes) => {
 
 		const trackListElement = innerSlider.list;
 
-		const touchMoveCallback = event => {
+		const touchMoveCallback = (event: any) => {
 			const yPos = yPosRef.current;
 			if (!yPos || !sliderRef.current) return;
 			const currentY = event.touches[0].clientY;
@@ -31,7 +32,7 @@ const SlickSlider = ({ sliderRef, ...props }: SlickSliderTypes) => {
 			}
 		};
 
-		const touchStartCallback = event => {
+		const touchStartCallback = (event: any) => {
 			yPosRef.current = event.touches[0].clientY;
 		};
 

@@ -71,7 +71,7 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 	hsid: getSandboxID(state),
 });
 
-export const mapDispatchToProps = dispatch => {
+export const mapDispatchToProps = (dispatch: any) => {
 	return {
 		onFetchCollectionsInfoById({
 			id,
@@ -79,7 +79,7 @@ export const mapDispatchToProps = dispatch => {
 			params,
 			includeCarouselSections,
 			includeUnavailable,
-		}) {
+		}: any) {
 			dispatch(
 				fetchCollectionsInfoById({
 					id,
@@ -100,7 +100,7 @@ export const mapDispatchToProps = dispatch => {
 			isDistributionPartner,
 			includeCarouselSections,
 			includeUnavailable,
-		}) {
+		}: any) {
 			// Prices Markup works based on h-at, so we need to refresh API call on Client Side.
 			// to show markedup prices for Distribution Partner.
 			if (isDistributionPartner)
@@ -139,9 +139,10 @@ export const categoryDropdownProps = (
 		state,
 		ownProps.cityCode,
 	);
+	// @ts-expect-error TS(7034): Variable 'collectionInfoByCardIds' implicitly has ... Remove this comment to see the full error message
 	let collectionInfoByCardIds = [];
 	collectionCardIds &&
-		collectionCardIds.forEach(id =>
+		collectionCardIds.forEach((id: any) =>
 			collectionInfoByCardIds.push(getCollectionCardById(state, id)),
 		);
 	return {
@@ -149,6 +150,7 @@ export const categoryDropdownProps = (
 			state,
 			ownProps,
 		),
+		// @ts-expect-error TS(7005): Variable 'collectionInfoByCardIds' implicitly has ... Remove this comment to see the full error message
 		collectionInfoByCardIds,
 		citiesMap: getCitiesMap(state),
 		currenciesMap: getCurrenciesMap(state),
@@ -197,7 +199,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 	}
 
 	categoriesByCityCode &&
-		categoriesByCityCode.map(id => {
+		categoriesByCityCode.map((id: any) => {
 			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
 			const { name, subCategories, urlSlugs, displayName, heading } =
 				categoryInfoById || {};
@@ -230,7 +232,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 					categoryId: id,
 				});
 			}
-			subCategories?.forEach(subCategory => {
+			subCategories?.forEach((subCategory: any) => {
 				const subCategoryInfoById = getSubCategoriesInfoById(
 					state,
 					subCategory,
@@ -263,36 +265,44 @@ export const getCategoriesAndSubCategoriesInfo = (
 };
 
 export const getSubCategoriesInfoByCategoryId = (
-	categoriesAndSubCategoriesInfo,
-	selectedCategoryId,
+	categoriesAndSubCategoriesInfo: any,
+	selectedCategoryId: any,
 ) => {
+	// @ts-expect-error TS(7034): Variable 'subCategoryInfo' implicitly has type 'an... Remove this comment to see the full error message
 	let subCategoryInfo = [];
-	categoriesAndSubCategoriesInfo.forEach(category => {
+	categoriesAndSubCategoriesInfo.forEach((category: any) => {
 		const { categoryId } = category;
 		if (categoryId === selectedCategoryId) subCategoryInfo.push(category);
 	});
+	// @ts-expect-error TS(7005): Variable 'subCategoryInfo' implicitly has an 'any[... Remove this comment to see the full error message
 	return subCategoryInfo;
 };
 
+// @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
 export const getCollectionUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
 
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 export const getCollectionUrlHref = ({ id, lang = 'en' }) =>
 	`/[lang]/collection/[id]/?id=${id}&lang=${lang}`;
 
+// @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
 export const getCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
 
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 export const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
+// @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
 export const getSubCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
 
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
-export const getAllPlacesToVisitAsPath = ({ lang, cityCode }) =>
+export const getAllPlacesToVisitAsPath = ({ lang, cityCode }: any) =>
 	cityCode &&
 	`${
 		lang && lang !== 'en' ? `/${lang}` : ''
@@ -300,25 +310,25 @@ export const getAllPlacesToVisitAsPath = ({ lang, cityCode }) =>
 		cityCode?.toLowerCase(),
 	)}/`;
 
-export const getAllPlacesToVisitHref = ({ lang }) =>
+export const getAllPlacesToVisitHref = ({ lang }: any) =>
 	`${lang && lang !== 'en' ? '/[lang]' : ''}/places-to-visit/[city]/`;
 
-export const getTourListPageAsPath = ({ lang, cityCode }) =>
+export const getTourListPageAsPath = ({ lang, cityCode }: any) =>
 	cityCode &&
 	`${
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
-export const getTourListPageHref = ({ lang }) =>
+export const getTourListPageHref = ({ lang }: any) =>
 	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]/`;
 
-export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
+export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
 	`${getBaseUrl()}${getSubCategoryUrlAsPath({
 		urlSlugs,
 		lang,
 	})}`;
 
-export const getCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
+export const getCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
 	`${getBaseUrl()}${getCategoryUrlAsPath({
 		urlSlugs,
 		lang,
@@ -328,13 +338,16 @@ export const getCollectionCanonicalUrl = ({
 	urlSlugs,
 	lang,
 	supportedLanguages,
-}) =>
+}: any) =>
 	`${getBaseUrl()}${getCollectionUrlAsPath({
 		urlSlugs,
 		lang: supportedLanguages.includes(lang) ? lang : 'en',
 	})}`;
 
-export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
+export const getTopCollectionCardInfoByCityCode = (
+	state: any,
+	cityCode: any,
+) => {
 	const collectionIds = getCollectionCardIdsByCityCode(
 		state,
 		cityCode || GLOBAL_CITY_CODE,
@@ -344,27 +357,34 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 		collectionIds.length > 0 &&
 		collectionIds
 			.slice(0, 3)
-			.map(collectionId => getCollectionCardById(state, collectionId))
+			.map((collectionId: any) =>
+				getCollectionCardById(state, collectionId),
+			)
 	);
 };
-export const getQueryParamsFromPath = queryString => {
-	let query = {};
+export const getQueryParamsFromPath = (queryString: any) => {
+	let query: Record<string, any> = {};
 	queryString
 		.split('?')[1]
 		?.split('&')
-		.map(param => (query[param.split('=')[0]] = param.split('=')[1]));
+		.map(
+			(param: any) => (query[param.split('=')[0]] = param.split('=')[1]),
+		);
 	return query;
 };
-export const isOldQueryParameter = query => {
+export const isOldQueryParameter = (query: any) => {
 	const newQueryParamsList = [...CATEGORY_PAGE_DEFAULT_SORTING_PARAMS];
 
 	return Object.keys(query).some(key => !newQueryParamsList.includes(key));
 };
 
 export const isNoIndex = ({
+	// @ts-expect-error TS(7031): Binding element 'isCityDiscoverable' implicitly ha... Remove this comment to see the full error message
 	isCityDiscoverable,
 	overrideNoIndexForOldQueryParams = false,
+	// @ts-expect-error TS(7031): Binding element 'supportedLanguages' implicitly ha... Remove this comment to see the full error message
 	supportedLanguages,
+	// @ts-expect-error TS(7031): Binding element 'lang' implicitly has an 'any' typ... Remove this comment to see the full error message
 	lang,
 }) => {
 	if (
@@ -376,13 +396,13 @@ export const isNoIndex = ({
 	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
 };
 
-export const getCityPageCanonicalUrl = ({ urlSlugs, lang }) =>
+export const getCityPageCanonicalUrl = ({ urlSlugs, lang }: any) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
 		urlSlugs: getDecodedUrlSlugs(urlSlugs),
 		lang,
 	})}`;
 
-export const getPaginationParams = ({ query, id, type }) => {
+export const getPaginationParams = ({ query, id, type }: any) => {
 	const { limit, offset } = query;
 	return getStringifiedQueryFromObject({
 		limit,
@@ -395,15 +415,14 @@ export const getPaginationParams = ({ query, id, type }) => {
 export const getLangAlternateTags = ({
 	urlSlugs,
 	lang,
-
 	queryParamsString,
 	supportedLanguages = SEO_INDEXABLE_LANGUAGE_CODES,
-}) => {
+}: any) => {
 	let tags = [];
 
 	// Show alt-lang, only if there's atleast one non english supported language.
 	if (supportedLanguages.includes(lang) && supportedLanguages?.length > 1) {
-		supportedLanguages.forEach(lang => {
+		supportedLanguages.forEach((lang: any) => {
 			tags.push({
 				rel: 'alternate',
 				hreflang: getSEOLanguageLabel(lang),
@@ -436,9 +455,12 @@ export const getBreadCrumbsForFilterViewPage = ({
 	name,
 	categoryHeading,
 	heading,
-}) => {
+}: any) => {
+	// @ts-expect-error TS(7034): Variable 'linkTexts' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkTexts;
+	// @ts-expect-error TS(7034): Variable 'linkHrefs' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkHrefs;
+	// @ts-expect-error TS(7034): Variable 'linkUrls' implicitly has type 'any[]' in... Remove this comment to see the full error message
 	let linkUrls;
 	const globalPageHref = getGlobalPageUrlHref({ lang });
 	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
@@ -530,13 +552,16 @@ export const getBreadCrumbsForFilterViewPage = ({
 			break;
 	}
 	return {
+		// @ts-expect-error TS(7005): Variable 'linkTexts' implicitly has an 'any[]' typ... Remove this comment to see the full error message
 		linkTexts,
+		// @ts-expect-error TS(7005): Variable 'linkUrls' implicitly has an 'any[]' type... Remove this comment to see the full error message
 		linkUrls,
+		// @ts-expect-error TS(7005): Variable 'linkHrefs' implicitly has an 'any[]' typ... Remove this comment to see the full error message
 		linkHrefs,
 	};
 };
 
-export const getRedirectionCollectionToCategoryInfo = collectionId => {
+export const getRedirectionCollectionToCategoryInfo = (collectionId: any) => {
 	let targetDestinationInfo = null;
 	redirectionInfo.every(redirectInfo => {
 		const { id } = redirectInfo;
@@ -547,7 +572,7 @@ export const getRedirectionCollectionToCategoryInfo = collectionId => {
 	return targetDestinationInfo;
 };
 
-export const removeCategoryDefaultParamsKeys = query => {
+export const removeCategoryDefaultParamsKeys = (query: any) => {
 	const newQuery = Object.assign({}, query);
 	Object.keys(newQuery).forEach(key => {
 		if (!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)) {
@@ -557,9 +582,10 @@ export const removeCategoryDefaultParamsKeys = query => {
 	return newQuery;
 };
 
-export const getRedirectedExperienceId = collectionInfo => {
+export const getRedirectedExperienceId = (collectionInfo: any) => {
 	const { collectionSectionProductMap } = collectionInfo;
 	let redirectedTourGroupId = null;
+	// @ts-expect-error TS(7034): Variable 'carouselIds' implicitly has type 'any[]'... Remove this comment to see the full error message
 	let carouselIds = [];
 	const sectionTourGroupIDs = new Set();
 
@@ -573,14 +599,16 @@ export const getRedirectedExperienceId = collectionInfo => {
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
 			?.tourGroupIds;
 	collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL]?.forEach(
-		items => {
+		(items: any) => {
+			// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
 			carouselIds = carouselIds.concat(items?.tourGroupIds);
 		},
 	);
 
-	headoutPicksIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
-	genericSectionIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
-	pinnedCardsIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
+	headoutPicksIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
+	genericSectionIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
+	pinnedCardsIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
+	// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
 	carouselIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
 
 	if (sectionTourGroupIDs.size === 1) {
@@ -591,13 +619,18 @@ export const getRedirectedExperienceId = collectionInfo => {
 		} else if (pinnedCardsIds.length === 1) {
 			redirectedTourGroupId = pinnedCardsIds[0];
 		} else {
+			// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
 			redirectedTourGroupId = carouselIds[0];
 		}
 	}
 	return redirectedTourGroupId;
 };
 
-export const getBreadcrumbsForCollectionPage = ({ collection, city, lang }) => {
+export const getBreadcrumbsForCollectionPage = ({
+	collection,
+	city,
+	lang,
+}: any) => {
 	const { displayName } = city;
 	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
 	const {
@@ -620,11 +653,11 @@ export const getBreadcrumbsForCollectionPage = ({ collection, city, lang }) => {
 	if (parentCollections?.length > 0) {
 		linkTexts = linkTexts.concat(
 			parentCollections.map(
-				parentCollection => parentCollection?.displayName,
+				(parentCollection: any) => parentCollection?.displayName,
 			),
 		);
 		linkUrls = linkUrls.concat(
-			parentCollections.map(parentCollection =>
+			parentCollections.map((parentCollection: any) =>
 				parentCollection.active
 					? getCollectionUrlAsPath({
 							urlSlugs: parentCollection.urlSlugs,
@@ -634,7 +667,7 @@ export const getBreadcrumbsForCollectionPage = ({ collection, city, lang }) => {
 			),
 		);
 		linkHrefs = linkHrefs.concat(
-			parentCollections.map(parentCollection =>
+			parentCollections.map((parentCollection: any) =>
 				parentCollection.active
 					? getCollectionUrlHref({ id: parentCollection.id, lang })
 					: '',

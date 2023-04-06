@@ -13,8 +13,8 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCalendarInventories =
-	({ id, fromDate = '', toDate = '', currency, req, tourId }) =>
-	(dispatch, getState) => {
+	({ id, fromDate = '', toDate = '', currency, req, tourId }: any) =>
+	(dispatch: any, getState: any) => {
 		const currentCurrency = getCurrentCurrency(getState()) || currency;
 		const currentCurrencyParam = getApiCurrencyParameter(currentCurrency);
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';

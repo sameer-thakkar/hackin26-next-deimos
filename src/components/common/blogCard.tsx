@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { TBlogPostType } from 'Components/common/blogsSection';
@@ -246,10 +247,10 @@ const BlogCard = ({
 	const blogCardRef = useRef(null);
 	const [isVisibilityTracked, setIsVisibilityTracked] = React.useState(false);
 	const isOnScreen = useOnScreen({ ref: blogCardRef });
-	const extractedSummary = useExtractStringFromHTML(summary).slice(0, -5);
+	const extractedSummary = useExtractStringFromHTML(summary)?.slice(0, -5);
 	const extractedTitle = useExtractStringFromHTML(title);
 
-	const handleClick = e => {
+	const handleClick = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		trackEvent({
@@ -288,8 +289,8 @@ const BlogCard = ({
 			blogPageType === BLOG_PAGE_TYPE.LTD;
 		const isCityOrBroadwayLtdType = isCity || isBroadwayOrLtdCollection;
 
-		const getBlogDetails = isHeading => {
-			let content = '';
+		const getBlogDetails = (isHeading: any) => {
+			let content: string | null = '';
 
 			switch (blogPageType) {
 				case BLOG_PAGE_TYPE.CITY:
@@ -308,6 +309,7 @@ const BlogCard = ({
 						: strings.BLOG.LTD_DESCRIPTION;
 					break;
 				default:
+					// @ts-ignore
 					content = isHeading ? extractedTitle : extractedSummary;
 					break;
 			}
@@ -331,7 +333,7 @@ const BlogCard = ({
 						width={384}
 						height={240}
 						layout={'responsive'}
-						alt={extractedTitle}
+						alt={extractedTitle || ''}
 					/>
 				</BlogImage>
 				<div>
@@ -381,7 +383,7 @@ const BlogCard = ({
 					width={282}
 					height={176}
 					layout={'responsive'}
-					alt={extractedTitle}
+					alt={extractedTitle || ''}
 				/>
 			</BlogImage>
 			<Link href={url}>

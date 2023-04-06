@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const StarSvg = props => {
+export const StarSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -21,7 +21,7 @@ export const StarSvg = props => {
 	);
 };
 
-export const SearchIconMobileSvg = props => {
+export const SearchIconMobileSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 17.69 17.69' {...props}>
 			<g transform='translate(-2.3 -2.3)'>
@@ -52,7 +52,7 @@ export const SearchIconMobileSvg = props => {
 	);
 };
 
-export const HelpIconMobileSvg = props => {
+export const HelpIconMobileSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -93,7 +93,7 @@ export const HelpIconMobileSvg = props => {
 	);
 };
 
-export const OnlineGiftBoxSvg = props => {
+export const OnlineGiftBoxSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 183 158' fill='none' {...props}>
 			<path
@@ -246,7 +246,7 @@ export const OnlineGiftBoxSvg = props => {
 	);
 };
 
-export const ChevronRightSvgNew = props => {
+export const ChevronRightSvgNew = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -266,7 +266,7 @@ export const ChevronRightSvgNew = props => {
 	);
 };
 
-export const WishlistFlagSvg = props => {
+export const WishlistFlagSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 15 18' fill='none' {...props}>
 			<path
@@ -280,7 +280,7 @@ export const WishlistFlagSvg = props => {
 	);
 };
 
-export const WishListFlagSvgNew = ({ strokeColor, otherProps }) => {
+export const WishListFlagSvgNew = ({ strokeColor, otherProps }: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -303,7 +303,7 @@ export const WishListFlagSvgNew = ({ strokeColor, otherProps }) => {
 	);
 };
 
-export const CloseSVGIcon = props => (
+export const CloseSVGIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		viewBox='0 0 16 16'
 		fill='none'
@@ -325,7 +325,7 @@ export const CloseSVGIcon = props => (
 	</svg>
 );
 
-export const DigitalExperienceIcon = props => (
+export const DigitalExperienceIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		viewBox='0 0 24 24'
 		fill='none'
@@ -355,7 +355,6 @@ export const DigitalExperienceIcon = props => (
 		/>
 	</svg>
 );
-
 export const ChevronRightCitiesPage = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -373,7 +372,7 @@ export const ChevronRightCitiesPage = () => (
 	</svg>
 );
 
-export const DividerDotSvg = props => (
+export const DividerDotSvg = (props: any) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='3'

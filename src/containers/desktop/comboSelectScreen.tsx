@@ -1,0 +1,373 @@
+import React, { useEffect } from 'react';
+import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Router, { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
+import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
+
+import { trackBookingFlowCTAClick, trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+	getCheckoutMetadataRequestObject,
+} from 'Utils/bookingFlowUtils';
+import {
+	getTourSelectionState,
+	triggerSelectPageEvents,
+} from 'Utils/bookingUtils';
+import {
+	getBreakupObject,
+	getCurrency,
+	getPricePayable,
+} from 'Utils/breakupUtils';
+import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { formatPrice } from 'Utils/gen';
+import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCheckoutMetadataById,
+	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import {
+	getQueryObjectFromUrl,
+	getSanitizedTourPaxQuery,
+	removePageQuery,
+} from 'Utils/urlUtils';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_STAGE,
+	NOTIFY_TOAST_TYPES,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
+const ComboSelectScreenWrapper = styled.div``;
+
+const PageWrapper = styled.div`
+	width: 120rem;
+	margin: 0 auto;
+	display: flex;
+`;
+
+const TourSelections = styled.div`
+	margin: ${({
+		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
+		hasBookPageInstructions,
+	}) => (hasBookPageInstructions ? '4rem 0 2rem' : '3.2rem 0 2rem')};
+`;
+
+const NextButton = styled.button`
+	width: 40rem;
+	padding: 1.6rem 0;
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	font-family: ${fonts.HALYARD.DISPLAY};
+	background-color: ${({
+		// @ts-expect-error TS(2339): Property 'deactivated' does not exist on type 'Pic... Remove this comment to see the full error message
+		deactivated,
+	}) => (deactivated ? colors.GREY_DS.G5 : colors.PURPS)};
+	color: ${colors.WHITE};
+	border-radius: 4px;
+	cursor: pointer;
+`;
+
+const SidebarWrapper = styled.div`
+	width: 100%;
+	margin-top: 3.2rem;
+	margin-left: 2.4rem;
+`;
+
+const TotalPayable = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	font-family: ${fonts.HALYARD.DISPLAY};
+	margin-bottom: 4.8rem;
+`;
+
+type ComboSelectScreenProps = {
+	product?: any;
+	pricing?: any;
+	booking?: any;
+	setTime: (...args: any[]) => any;
+	host: string;
+	router?: any;
+	domainConfig?: any;
+	checkoutMetadata?: any;
+	onFetchCheckoutMetadata?: any;
+};
+
+const ComboSelectScreen = ({
+	pricing,
+	product,
+	booking,
+	router,
+	domainConfig,
+	checkoutMetadata,
+	onFetchCheckoutMetadata,
+}: ComboSelectScreenProps) => {
+	const [pageLoadTracked, setPageLoaded] = React.useState(false);
+	const { couponCode } = router.query;
+
+	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	const closePromoBanner = () => {
+		setShowPromoBanner(false);
+	};
+
+	useEffect(() => {
+		const checkoutMetadatRequestObject = getCheckoutMetadataRequestObject({
+			booking,
+			pricing,
+		});
+		onFetchCheckoutMetadata({ ...checkoutMetadatRequestObject });
+	}, [booking, onFetchCheckoutMetadata, pricing]);
+
+	useEffect(() => {
+		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
+	}, []);
+
+	useEffect(() => {
+		if (!pricing || !product || !booking) return;
+
+		setPageLoaded(true);
+
+		if (!pageLoadTracked)
+			trackPageLoaded({
+				pageType: PAGE_TYPE.SELECT,
+				'Flow Type': ANALYTICS_FLOW_TYPE.COMBO,
+			});
+	}, [pricing, product, booking, pageLoadTracked]);
+
+	useEffect(() => {
+		if (!pricing || !product) return;
+
+		const { listingPrice } = product;
+
+		if (!listingPrice) return;
+
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing, product);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+
+		triggerSelectPageEvents({
+			flowType,
+			finalPrice,
+			currencyCode,
+			toursCount,
+			id,
+			hasCurrencyParam: router.query?.currencyCode,
+			mbName,
+		});
+	}, [pricing, product]);
+
+	if (!pricing || !product || !booking) {
+		return <PageLoader />;
+	}
+
+	const { id } = product;
+	const { tourIds } = pricing;
+
+	// early return if tour details section is not ready.
+	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
+		return <PageLoader />;
+
+	const breakup = getBreakupObject(booking);
+	let totalPayable;
+	if (breakup) {
+		totalPayable = formatPrice(
+			getPricePayable(breakup),
+			getCurrency(breakup),
+		);
+	}
+	const hasInvalidSelections = () => {
+		return tourIds.some((tourId: any) => {
+			const selectionState = getTourSelectionState(booking, tourId);
+
+			if (!selectionState) return true;
+
+			const { tourSelectionMap, tourGroupSize } = selectionState;
+			return !validateTourPaxSelections(tourSelectionMap, tourGroupSize);
+		});
+	};
+
+	const handleNextClick = () => {
+		if (hasInvalidSelections()) {
+			notify.show(
+				strings.CP_VALIDATION_TEXT.SINGULAR,
+				NOTIFY_TOAST_TYPES.ERROR,
+				5000,
+			);
+			return;
+		}
+
+		trackBookingFlowCTAClick({
+			label: EN.PROCEED_TO_PAYMENT,
+			tgid: id,
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+			flowType: getAnalyticsFlowType(pricing),
+		});
+
+		const url = window?.location.href || Router.asPath;
+		const currentQuery = getQueryObjectFromUrl(url);
+
+		const query = tourIds.reduce((query: any, tourId: any) => {
+			const selectionState = getTourSelectionState(booking, tourId);
+
+			if (!selectionState) return query;
+
+			const {
+				selectedTourDate,
+				selectedTourTime,
+				tourSelectionMap,
+				tourGroupSize,
+			} = selectionState;
+			const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
+			const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
+			const people = {
+				selectionMap: tourSelectionMap,
+				groupSize: tourGroupSize,
+			};
+
+			return {
+				...query,
+				[dateQueryParam]: selectedTourDate,
+				[timeQueryParam]: selectedTourTime,
+				...getSanitizedTourPaxQuery(people, tourId),
+			};
+		}, currentQuery);
+		const { lang } = Router.query;
+		const {
+			calculatedRoute: checkoutLink,
+			calculatedPagesRoute: checkoutRoute,
+			// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: string | string... Remove this comment to see the full error message
+		} = getBookingFlowRoutes({
+			id,
+			lang,
+			query,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		});
+		Router.push(checkoutRoute, checkoutLink);
+	};
+
+	const tourLevelSelections = tourIds.map((tourId: any, index: any) => (
+		<TourDetailsSelection
+			id={id}
+			tourId={tourId}
+			key={tourId}
+			pricing={pricing}
+			index={index}
+			booking={booking}
+			paxSelectionInfo={getPaxSelectionDataByTourId({
+				checkoutMetadata,
+				tourId,
+			})}
+		/>
+	));
+
+	const bookPageInstructions = getBookPageInstructions(product);
+	const hasBookPageInstructions = !!bookPageInstructions;
+
+	return (
+		<ComboSelectScreenWrapper>
+			<BookingFlowHeader />
+			<PageWrapper>
+				<div>
+					{hasBookPageInstructions && (
+						// @ts-expect-error TS(2741): Property 'id' is missing in type '{ markdown: any;... Remove this comment to see the full error message
+						<BookPageBanner markdown={bookPageInstructions} />
+					)}
+
+					<TourSelections
+						// @ts-expect-error TS(2769): No overload matches this call.
+						hasBookPageInstructions={hasBookPageInstructions}
+					>
+						<Conditional if={showPromoBanner}>
+							<PromoBanner
+								bannerNotification={
+									strings.CPCD_PROMO_CODE_APPLIED
+								}
+								isComboSelectScreen={true}
+								onClickCloseBanner={closePromoBanner}
+							/>
+						</Conditional>
+						{tourLevelSelections}
+
+						<Conditional if={totalPayable}>
+							<TotalPayable>
+								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
+							</TotalPayable>
+						</Conditional>
+						<NextButton
+							data-qa-marker='next-button'
+							onClick={handleNextClick}
+							// @ts-expect-error TS(2769): No overload matches this call.
+							deactivated={hasInvalidSelections()}
+						>
+							{strings.PROCEED_TO_PAYMENT}
+						</NextButton>
+					</TourSelections>
+				</div>
+				<SidebarWrapper>
+					<BookingCardCheckout
+						// @ts-expect-error TS(2769): No overload matches this call.
+						onBookNowClick={handleNextClick}
+						bookButtonText={strings.PROCEED_TO_PAYMENT}
+						hasInvalidComboSelections={hasInvalidSelections()}
+						isOnSelectPage
+					/>
+				</SidebarWrapper>
+			</PageWrapper>
+		</ComboSelectScreenWrapper>
+	);
+};
+
+const mapDispatchToProps = {
+	onFetchCheckoutMetadata: fetchCheckoutMetadata,
+};
+
+const mapStateToProps = (state: any, ownProps: any) => {
+	const { id } = ownProps.router.query;
+	return {
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		host: getHost(state),
+		domainConfig: getDomainConfig(state),
+		checkoutMetadata: getCheckoutMetadataById({
+			state,
+			id,
+		}),
+	};
+};
+
+const ComboSelectPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(ComboSelectScreen),
+);
+
+export default ComboSelectPage;

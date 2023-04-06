@@ -1,7 +1,7 @@
 const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');
-
+// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 const port = parseInt(process.env.PORT, 10) || 4000;
 const dev = process.env.APP_ENV === 'development';
 const app = next({ dev });
@@ -15,6 +15,7 @@ promClient.collectDefaultMetrics({
 app.prepare().then(() => {
 	const server = express();
 
+// @ts-expect-error TS(7006): Parameter 'req' implicitly has an 'any' type.
 	server.get('/covid-travel-restrictions/*', (req, res) => {
 		res.redirect(
 			302,
@@ -25,6 +26,7 @@ app.prepare().then(() => {
 		);
 	});
 
+// @ts-expect-error TS(7006): Parameter 'req' implicitly has an 'any' type.
 	server.get('/partner/*', (req, res) => {
 		res.redirect(
 			302,
@@ -36,11 +38,13 @@ app.prepare().then(() => {
 	});
 
 	// Headout Mobile Apps
+// @ts-expect-error TS(6133): 'req' is declared but its value is never read.
 	server.get('/app', (req, res) => {
 		res.redirect(302, 'https://headout.app.link/32Zz99pJMmb');
 	});
 
 	// Embed Redirects
+// @ts-expect-error TS(7006): Parameter 'req' implicitly has an 'any' type.
 	server.get('/privacy-policy', (req, res, next) => {
 		if (
 			req.query.source === 'ios_app' ||
@@ -52,6 +56,7 @@ app.prepare().then(() => {
 		}
 	});
 
+// @ts-expect-error TS(7006): Parameter 'req' implicitly has an 'any' type.
 	server.get('/terms-of-use', (req, res, next) => {
 		if (
 			req.query.source === 'ios_app' ||
@@ -64,6 +69,7 @@ app.prepare().then(() => {
 	});
 
 	// Embed Redirects
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/attractions-tracker-table', (req, res) => {
 		if (req.query.mobile === '1') {
 			res.redirect(
@@ -78,21 +84,25 @@ app.prepare().then(() => {
 	});
 
 	// Hub
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/join', (req, res) => {
 		res.redirect(301, 'https://hub.headout.com');
 	});
 
 	// Health Check
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.all('/api/health-check', (req, res) => {
 		res.status(200).json({
 			status: 'Ok',
 		});
 	});
 
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/metrics', async (_, res) => {
 		return res.send(await registry.metrics());
 	});
 
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/:lang/*', (req, res, next) => {
 		const lang = req?.params?.lang;
 		const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
@@ -108,10 +118,12 @@ app.prepare().then(() => {
 		}
 	});
 
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.all('*', (req, res) => {
 		return handle(req, res);
 	});
 
+// @ts-expect-error TS(2304): Cannot find name 'server'.
 	const serverInstance = server.listen(port, err => {
 		if (err) throw err;
 	});

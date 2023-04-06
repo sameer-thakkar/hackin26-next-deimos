@@ -1,0 +1,727 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import Router from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import Calendar from 'Containers/common/calendar';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import TourDateButton from 'Components/common/tourDateButton';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { trackDateSelected, trackEvent } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	handleCachedDateExpiry,
+	isSingleTourProduct,
+	validateDateSelection,
+} from 'Utils/bookingFlowUtils';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
+import { readDateSelection } from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getCitiesMap,
+	getCurrenciesMap,
+	getPricing,
+} from 'Utils/stateUtils';
+
+import {
+	setBookingDate,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+
+import {
+	BOOKING_FLOW_STAGE,
+	CALENDAR_CONSTS,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const MoreDatesButtonWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+	align-items: center;
+	width: 7.8rem;
+	padding: 1rem 1rem 1.2rem;
+	border: 1px solid ${colors.WHITE};
+	background-color: ${props =>
+		(props as any).isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
+	cursor: pointer;
+	border-radius: 8px;
+	position: relative;
+	height: 100%;
+	pointer-events: ${props =>
+		(props as any).isCalendarOpen ? 'none' : 'auto'};
+
+	.more-dates-button {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+
+		.more-dates-button-text {
+			margin-top: 0.5rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		}
+	}
+
+	.booking-calendar-container-dual-month {
+		right: unset;
+
+		&.comparison-table {
+			top: 0;
+			left: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			justify-content: flex-start;
+		}
+	}
+
+	.more-dates-button-text {
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			text-decoration: underline;
+			display: inline-block;
+		}
+	}
+
+	&:hover {
+		border: 1px solid ${colors.GREY_DS.G4a};
+		border-color: ${props =>
+			(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
+	}
+
+	svg {
+		height: 2rem;
+		width: 2rem;
+
+		path {
+			stroke: ${colors.GREY['66']};
+		}
+	}
+
+	@media (min-width: 1024px) and (max-width: 1200px) {
+		svg {
+			height: 2.5rem;
+			width: 2.5rem;
+		}
+	}
+
+	${({
+		// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
+		isTourItemWhiteWashed,
+	}) =>
+		isTourItemWhiteWashed &&
+		`
+		width: 5.6rem;
+		height: 7.2rem;
+		border-color: ${colors.GREY_DS.G2};
+		background: ${colors.GREY_DS.G2};
+
+		svg {
+			path {
+				stroke: ${colors.WHITE};
+			}
+		}
+
+		.more-dates-button-text {
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+			}
+		}
+
+		&:hover {
+			border-color: ${colors.WHITE};
+		}
+	`};
+
+	@media (max-width: 768px) {
+		margin-right: 0;
+		right: 0;
+		z-index: 1;
+		width: 5.6rem;
+		height: 7.2rem;
+
+		.more-dates-button::after {
+			content: '';
+			display: block;
+			height: 100%;
+			background: white;
+			width: 1rem;
+			position: absolute;
+			right: -1.1rem;
+		}
+
+		.more-dates-button {
+			.more-dates-button-text {
+				margin-top: 0.4rem;
+
+				span {
+					color: ${colors.GREY_DS.G3};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+				}
+			}
+		}
+	}
+`;
+
+const DateListWrapper = styled.div`
+	position: relative;
+
+	.date-list-container {
+		padding: 0;
+		display: grid;
+		grid-auto-flow: column;
+		align-items: end;
+		grid-column-gap: ${({
+			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Pick<... Remove this comment to see the full error message
+			isSeatMap,
+		}) => (isSeatMap ? 0 : '1rem')};
+		grid-auto-columns: max-content;
+
+		.comparison-table {
+			padding: 0;
+			flex: 1;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.month-text {
+			display: none;
+		}
+	}
+
+	.calendar-main-wrapper {
+		right: 0;
+	}
+
+	@media (max-width: 768px) {
+		width: 100%;
+		height: 100%;
+
+		.date-list-container {
+			grid-column-gap: 0;
+			padding: 0 2rem;
+			-ms-overflow-style: none;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+			padding-bottom: 1.6rem;
+			margin-bottom: -1.6rem;
+
+			::-webkit-scrollbar {
+				width: 0;
+				background: transparent;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background: transparent;
+			}
+		}
+	}
+`;
+
+const { HORIZONTAL_DATE_LIST } = CALENDAR_CONSTS;
+const {
+	SHOW_MAX_DATES_DESKTOP,
+	SHOW_MAX_DATES_MWEB,
+	PRICE_ROUND_UP_THRESHOLD,
+} = HORIZONTAL_DATE_LIST;
+const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
+
+type HorizontalDateListProps = {
+	id?: string;
+	pricing?: any;
+	inventoryDate?: any;
+	selectedDate?: string;
+	onDateChange?: (...args: any[]) => any;
+	onClickMoreDates?: (...args: any[]) => any;
+	onClose?: (...args: any[]) => any;
+	isCalendarOpen?: boolean;
+	cookies?: any;
+	hidePrice?: boolean;
+};
+
+type HorizontalDateListState = any;
+
+class HorizontalDateList extends React.PureComponent<
+	HorizontalDateListProps,
+	HorizontalDateListState
+> {
+	static getDateStrFromMomentDate(date: any) {
+		return date.format('YYYY-MM-DD');
+	}
+
+	static shouldShowMonth(prevDate: any, currDate: any) {
+		if (!PlatformUtils.isDesktop()) return false;
+		if (!prevDate) return true; // First element always show month
+		if (dayjs(prevDate).month() !== dayjs(currDate).month()) return true; // Month changed, assuming sorted.
+		return false;
+	}
+
+	constructor(props: HorizontalDateListProps) {
+		super(props);
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { selectedDate, inventoryData, id, pricing } = this.props;
+		const toStartDate = this.getFirstDateToShow(selectedDate);
+		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
+			? SHOW_MAX_DATES_DESKTOP
+			: SHOW_MAX_DATES_MWEB;
+		// Calculate dates that actually should be displayed in horizontal date list
+		(this as any).datesToDisplay = this.getDatesToDisplay({ toStartDate });
+
+		// Compute is each date sold out or not to avoid computation
+		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
+		// Auto Select First date if available, but only if no date selected
+		const { inventoryMap } = inventoryData;
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(
+			inventoryData,
+			cachedDate,
+		);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
+		const firstDateToDisplay =
+			validCachedDate || (this as any).datesToDisplay?.[0];
+
+		// Hack for opening calendar on Desktop for specific TGIDs
+		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
+		}
+	}
+
+	state = {
+		isSingleCalendarMonth: false,
+	};
+
+	componentDidMount() {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { selectedDate, inventoryData, id, pricing } = this.props;
+		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
+
+		// Calculate dates that actually should be displayed in horizontal date list
+		(this as any).datesToDisplay = this.getDatesToDisplay({ toStartDate });
+
+		// Compute is each date sold out or not to avoid computation
+		(this as any).isDateSoldOutMap = this.computeIsDateSoldOutMap();
+		// Auto Select First date if available, but only if no date selected
+		const { inventoryMap } = inventoryData;
+		const cachedDate = readDateSelection(id);
+		const validCachedDate = validateDateSelection(
+			inventoryData,
+			cachedDate,
+		);
+		if (cachedDate && !validCachedDate)
+			handleCachedDateExpiry(id, cachedDate);
+		const firstDateToDisplay =
+			validCachedDate || (this as any).datesToDisplay?.[0];
+		// Hack for opening calendar on Desktop for specific TGIDs
+		if (inventoryMap?.[firstDateToDisplay] && !selectedDate) {
+			this.onDateBlockClick({
+				selectedDateKey: firstDateToDisplay,
+				defaultSelection: true,
+			});
+		}
+	}
+
+	UNSAFE_componentWillUpdate(nextProps: any) {
+		// If the user changed selected date via calendar, we will need to update horizontal list.
+		// In the case, list should start with the date selected => date in booking store.
+		const currSelectedDate = nextProps.selectedDate;
+		if (
+			currSelectedDate &&
+			(this as any).datesToDisplay &&
+			!(this as any).datesToDisplay.find(
+				(date: any) => date === currSelectedDate,
+			)
+		) {
+			const toStartDate = this.getFirstDateToShow(nextProps.selectedDate);
+			(this as any).datesToDisplay = this.getDatesToDisplay({
+				toStartDate,
+			});
+			(this as any).dateScroll.scrollLeft = 0;
+		} else if (!nextProps.isCalendarOpen && this.props.isCalendarOpen) {
+			const datesToDisplay = (this as any).datesToDisplay;
+			const index = datesToDisplay.indexOf(currSelectedDate);
+			const width = (this as any).dateScroll.scrollWidth;
+			(this as any).dateScroll.scrollLeft =
+				((index - 1.5) / (datesToDisplay.length + 1)) * width; // To align it to center
+			// To align it to center
+		}
+	}
+
+	onDateBlockClick = ({ selectedDateKey, defaultSelection }: any) => {
+		const {
+			id,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData,
+			onDateChange,
+			// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
+			isComparisonTable,
+			// @ts-expect-error TS(2339): Property 'onTourChange' does not exist on type 'Re... Remove this comment to see the full error message
+			onTourChange,
+			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
+			onVariantChange,
+			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Reado... Remove this comment to see the full error message
+			isSeatMap,
+			// @ts-expect-error TS(2339): Property 'onSeatMapDateChange' does not exist on t... Remove this comment to see the full error message
+			onSeatMapDateChange,
+			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
+			isAltFlow,
+		} = this.props;
+		const { inventoryMap, inventoryStructure } = inventoryData;
+		const inventory = inventoryMap?.[selectedDateKey];
+		if (!inventory) {
+			return;
+		}
+
+		if (onSeatMapDateChange) {
+			onSeatMapDateChange(selectedDateKey);
+		} else {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			onDateChange({
+				id,
+				date: selectedDateKey,
+				isComparisonTable,
+				defaultSelection,
+			});
+		}
+
+		// Clear Tour Selection on Date Change
+		// isAltFlow - Alternate flow doesn't allow variants to be changed
+		if (
+			!isSingleTourProduct(inventoryStructure) &&
+			!isSeatMap &&
+			!isAltFlow
+		) {
+			onTourChange({ id, defaultSelection: true });
+			onVariantChange({ id, defaultSelection: true });
+		}
+	};
+
+	sendComparisonTableDateSelectedEvent = (dateStr: any) => {
+		const {
+			id,
+			// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
+			citiesMap,
+			// @ts-expect-error TS(2339): Property 'comparisonTableProductInfo' does not exi... Remove this comment to see the full error message
+			comparisonTableProductInfo: { cityCode },
+			pricing,
+			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
+			booking,
+		} = this.props;
+		const { selectedTourId } = booking;
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
+		const flowType = getAnalyticsFlowType(pricing);
+		const timeZone = citiesMap?.[cityCode]?.timeZone;
+		// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message
+		trackDateSelected({
+			date: dateStr,
+			leadingDays: computeDaysTillExperience(dateStr, timeZone),
+			tgid: id,
+			flowType,
+			tourId: selectedTourId,
+		});
+	};
+
+	goToBookingFlow = (dateStr: any) => {
+		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<H... Remove this comment to see the full error message
+		const { id, lang } = this.props;
+		this.sendComparisonTableDateSelectedEvent(dateStr);
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+
+		Router.push(
+			getBookingFlowRoute({ id, lang, stage, date: dateStr }),
+			getBookingFlowUrl({ id, lang, stage, date: dateStr }),
+		);
+	};
+
+	onClickMoreDates = () => {
+		const { onClickMoreDates } = this.props;
+		if (onClickMoreDates) {
+			this.sendAnalyticsEvent();
+			onClickMoreDates();
+		}
+	};
+
+	getDateBlocks = () => {
+		const {
+			selectedDate,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData,
+			hidePrice,
+			// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
+			isTourItemWhiteWashed,
+			// @ts-expect-error TS(2339): Property 'currenciesMap' does not exist on type 'R... Remove this comment to see the full error message
+			currenciesMap,
+		} = this.props;
+		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
+		const dateBlocks = [];
+		const datesToDisplay = (this as any).datesToDisplay;
+		const { inventoryMap, currency } = inventoryData;
+		let minInventoryMap = new Map(Object.entries(inventoryMap));
+
+		datesToDisplay.forEach((dateStr: any, i: any) => {
+			const inventory = inventoryMap?.[dateStr];
+			const showMonth = HorizontalDateList.shouldShowMonth(
+				datesToDisplay[i - 1],
+				datesToDisplay[i],
+			);
+			const isSoldOut = inventory
+				? (this as any).isDateSoldOutMap?.[dateStr]
+				: false;
+			const minInventory = minInventoryMap.get(dateStr);
+			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
+			let priceAsString = 'NA';
+			if (priceTag) {
+				const { price, currency } = priceTag;
+				const priceTagCurrency = currenciesMap[currency];
+				priceAsString = formatPrice(price, priceTagCurrency, true);
+				// Round up the price when length is more than 6
+				if (priceAsString.length > PRICE_ROUND_UP_THRESHOLD) {
+					priceAsString = formatPrice(
+						toFixedWithPrecision(price, 0),
+						priceTagCurrency,
+						true,
+					);
+				}
+			}
+			dateBlocks.push(
+				<TourDateButton
+					id={dateStr}
+					key={dateStr}
+					// @ts-expect-error TS(2322): Type '{ id: any; key: any; showMonth: boolean; dat... Remove this comment to see the full error message
+					showMonth={showMonth}
+					date={dayjs(dateStr)}
+					isAvailable={Boolean(inventory)}
+					isSoldOut={isSoldOut}
+					onClick={() =>
+						this.onDateBlockClick({ selectedDateKey: dateStr })
+					}
+					isHighlighted={selectedDate === dateStr}
+					price={priceAsString}
+					hidePrice={hidePrice}
+					isWhiteWashed={isTourItemWhiteWashed}
+				/>,
+			);
+		});
+		// @ts-expect-error TS(7005): Variable 'dateBlocks' implicitly has an 'any[]' ty... Remove this comment to see the full error message
+		return dateBlocks;
+	};
+
+	setSingleCalendarMonth = (val: any) => {
+		this.setState({
+			isSingleCalendarMonth: val,
+		});
+	};
+
+	getMoreDatesButton() {
+		// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
+		const { onClickMoreDates, isTourItemWhiteWashed } = this.props;
+
+		return (
+			<MoreDatesButtonWrapper
+				onClick={onClickMoreDates}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				isTourItemWhiteWashed={isTourItemWhiteWashed}
+			>
+				<div className='more-dates-button'>
+					<CalendarIconSvg />
+					<p className='more-dates-button-text'>
+						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
+					</p>
+				</div>
+			</MoreDatesButtonWrapper>
+		);
+	}
+
+	getDatesToDisplay = ({ toStartDate }: any) => {
+		// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
+		const { isComparisonTable, inventoryData } = this.props;
+		// @ts-expect-error TS(7034): Variable 'firstDateInView' implicitly has type 'an... Remove this comment to see the full error message
+		let firstDateInView;
+		if (toStartDate) {
+			firstDateInView = dayjs(toStartDate);
+		} else {
+			const { sortedInventoryDates } = inventoryData;
+			const firstAvailDate = sortedInventoryDates[0];
+			// If no date available, let firstAvail Date be today.
+			firstDateInView = firstAvailDate ? dayjs(firstAvailDate) : dayjs();
+		}
+		const datesToDisplay = [
+			...Array(
+				isComparisonTable
+					? SHOW_MAX_DATES_COMPARISION_TABLE
+					: (this as any).SHOW_MAX_DATES,
+			),
+		].map((_, i) =>
+			// @ts-expect-error TS(7005): Variable 'firstDateInView' implicitly has an 'any'... Remove this comment to see the full error message
+			firstDateInView
+				.clone()
+				.add(i, 'days')
+				.locale('en')
+				.format('YYYY-MM-DD'),
+		);
+
+		return datesToDisplay;
+	};
+
+	/* Show more dates button if any available date not in list*/
+	shouldShowMoreDatesButton = () => {
+		// @ts-expect-error TS(2551): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { inventoryMap, sortedInventoryDates } = this.props.inventoryData;
+		if (!(this as any).datesToDisplay || !inventoryMap) {
+			return false;
+		}
+		const availableDatesInDisplay = (this as any).datesToDisplay.filter(
+			(date: any) => !!inventoryMap?.[date],
+		);
+		return availableDatesInDisplay.length < sortedInventoryDates.length;
+	};
+
+	computeIsDateSoldOutMap() {
+		const {
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { inventoryMap },
+		} = this.props;
+		return Object.keys(inventoryMap).map(date => [
+			date,
+			!Object.values(inventoryMap?.[date]).some(
+				inv => (inv as any)?.availability !== 'CLOSED',
+			),
+		]);
+	}
+
+	getFirstDateToShow(selectedDate: any) {
+		// If no selected, return nothing.
+		if (!selectedDate) {
+			return null;
+		}
+		// Else first date within selected date - 2 days is the start date.
+		const {
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { sortedInventoryDates },
+		} = this.props;
+		const toStartDate = dayjs(selectedDate).subtract(2, 'days');
+		if (toStartDate.isAfter(dayjs(sortedInventoryDates[0]))) {
+			return HorizontalDateList.getDateStrFromMomentDate(toStartDate);
+		}
+		return sortedInventoryDates[0];
+	}
+
+	sendAnalyticsEvent = () => {
+		const {
+			id,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { inventoryStructure },
+		} = this.props;
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		// Analytics Desktop Events # Calendar Viewed
+		trackEvent({
+			eventName: 'Calendar Viewed',
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
+		});
+	};
+
+	render() {
+		const {
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData,
+			id,
+			isCalendarOpen,
+			onClose,
+			hidePrice,
+			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Reado... Remove this comment to see the full error message
+			isSeatMap,
+			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
+			isAltFlow,
+			// @ts-expect-error TS(2339): Property 'isLtt' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			isLtt,
+		} = this.props;
+
+		if (!inventoryData) return null;
+
+		return (
+			// @ts-expect-error TS(2769): No overload matches this call.
+			<DateListWrapper isSeatMap={isSeatMap}>
+				<div
+					ref={node => {
+						(this as any).dateScroll = node;
+					}}
+					className='date-list-container'
+				>
+					{this.getDateBlocks()}
+					{this.shouldShowMoreDatesButton()
+						? this.getMoreDatesButton()
+						: null}
+				</div>
+
+				<Conditional if={isCalendarOpen}>
+					<Calendar
+						id={id}
+						onClose={onClose}
+						excludedClassesForClosingCalendar={[
+							'more-dates-button',
+							'more-dates-button-wrapper',
+							'more-dates-button-text',
+						]}
+						hidePrice={hidePrice}
+						isSeatmap={isSeatMap}
+						isAltFlow={isAltFlow}
+						isLtt={isLtt}
+					/>
+				</Conditional>
+			</DateListWrapper>
+		);
+	}
+}
+
+const mapStateToProps = (state: any, ownProps: any) => ({
+	id: ownProps.id,
+	pricing: getPricing(state, ownProps.id),
+	inventoryData: getCalendarInventories(state, ownProps.id),
+	citiesMap: getCitiesMap(state),
+	selectedDate: getBooking(state, ownProps.id)?.selectedDate,
+	currenciesMap: getCurrenciesMap(state),
+});
+
+const mapDispatchToProps = {
+	onDateChange: setBookingDate,
+	onTourChange: setBookingTourId,
+	onVariantChange: setBookingVariantId,
+};
+
+const DateList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(HorizontalDateList);
+
+export default withCookies(DateList);

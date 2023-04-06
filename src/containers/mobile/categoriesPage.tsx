@@ -1,5 +1,4 @@
 // @ts-nocheck
-
 import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
@@ -22,6 +21,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const CityCollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

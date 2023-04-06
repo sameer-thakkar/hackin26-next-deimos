@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const HeadoutCompleteLogoSvg = props => {
+export const HeadoutCompleteLogoSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 84 29' {...props}>
 			<g fill='none'>

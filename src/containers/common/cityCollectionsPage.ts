@@ -8,7 +8,7 @@ import {
 
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { cityCode } = ownProps;
 	const city = state?.city?.citiesMap?.[cityCode];
 	const cityDisplayName = city?.displayName;
@@ -20,24 +20,24 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const getCityDisplayName = ({ store }) => {
+const getCityDisplayName = ({ store }: any) => {
 	const currentCityCode = store.getState()?.city?.currentCityCode;
 	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
-const getTitle = ({ store, lang }) =>
+const getTitle = ({ store, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.TITLE',
 	)(getCityDisplayName({ store }));
 
-const getMetaDescription = ({ store, lang }) =>
+const getMetaDescription = ({ store, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.DESCRIPTION',
 	)(getCityDisplayName({ store }));
 
-const getMetaTags = ({ params }) => {
+const getMetaTags = ({ params }: any) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',

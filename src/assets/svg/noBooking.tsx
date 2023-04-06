@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const NoBookingsSvg = props => {
+export const NoBookingsSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 480 256' {...props}>
 			<g fill='none' fillRule='evenodd'>

@@ -1,0 +1,76 @@
+
+import React from 'react';
+import { connect } from 'react-redux';
+import styled from 'styled-components';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+
+import {
+	getExperiencePageEventCommonProperties,
+	trackEvent,
+} from 'Utils/analytics';
+import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
+import { getCitiesMap, getProduct } from 'Utils/stateUtils';
+
+const BreadCrumbWrapper = styled.div`
+	margin: 0.8rem 0;
+
+	.bread-crumb-wrapper {
+		padding: 0 2.4rem;
+	}
+`;
+
+type BreadCrumbsProps = {
+	product?: any;
+	currentPage?: string;
+	params?: any;
+	citiesMap?: any;
+};
+
+const BreadCrumbs = ({ params, product, citiesMap }: BreadCrumbsProps) => {
+	if (!product) return null;
+
+	const {
+		city: { code },
+	} = product;
+	const { lang = 'en' } = params;
+
+	const currentCity = citiesMap?.[code];
+	const { linkTexts, linkUrls, linkTitles, linkTypes } =
+		getBreadcrumbsForProductPage({
+			product,
+			city: currentCity,
+			lang,
+		});
+
+	const trackNavigationBreadcrumbsClick = (type: any) => {
+		trackEvent({
+			eventName: 'Navigation Breadcrumbs Clicked',
+			Type: type,
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
+
+	return (
+		<BreadCrumbWrapper className={'bread-crumb-container'}>
+			<BreadCrumb
+				linkTexts={linkTexts}
+				linkUrls={linkUrls}
+				linkTitles={linkTitles}
+				linkTypes={linkTypes}
+				trackNavigationBreadcrumbsClick={
+					trackNavigationBreadcrumbsClick
+				}
+			/>
+		</BreadCrumbWrapper>
+	);
+};
+
+const mapStateToProps = (state: any, ownProps: any) => ({
+	product: getProduct(state, ownProps.params.id),
+	citiesMap: getCitiesMap(state),
+});
+
+const createBreadCrumbsPage = (comp: any) => connect(mapStateToProps)(comp);
+
+export default createBreadCrumbsPage(BreadCrumbs);

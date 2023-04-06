@@ -3,7 +3,10 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { strings } from 'Constants/strings';
 
-const HelpSection = ({ className, language }) => {
+const HelpSection = ({
+    className,
+    language
+}: any) => {
 	return (
 		<LP className={className}>
 			{strings.VOUCHER.COMMON_HELP_NOTE}{' '}

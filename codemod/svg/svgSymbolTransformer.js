@@ -119,9 +119,8 @@ export default function transformer(file, api) {
 	root.find(j.VariableDeclaration)
 		.filter(path => {
 			const parentPathName = path.parentPath.name;
-			const isStartingWithSvg = path.value.declarations[0].id.name.startsWith(
-				'Svg',
-			);
+			const isStartingWithSvg =
+				path.value.declarations[0].id.name.startsWith('Svg');
 			return parentPathName && isStartingWithSvg;
 		})
 		.forEach(path => {

@@ -3,6 +3,7 @@ import Router from 'next/router';
 import type { Duration } from 'dayjs/plugin/duration';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
 
@@ -382,6 +383,7 @@ const TimerBanner = ({
 							<span>{title}</span>
 						</div>
 					</Conditional>
+
 					<Conditional if={description}>
 						<DangerousHTML
 							className={'description'}
@@ -409,6 +411,7 @@ const TimerBanner = ({
 	) => {
 		const { isValid } = bannerInfo;
 		if (!isValid) {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			callback();
 			return null;
 		}
@@ -428,6 +431,7 @@ const TimerBanner = ({
 							html={`${description.replace(/\r\n/g, '<br>')}`}
 						/>
 					</Conditional>
+
 					<Conditional if={expiryTime}>
 						{getTimerHTML(time)}
 					</Conditional>
@@ -461,7 +465,7 @@ const TimerBanner = ({
 		);
 	};
 
-	const handlePrimaryBannerClick = (type, action) => {
+	const handlePrimaryBannerClick = (type: any, action: any) => {
 		const { c: code, isBannerSticky = false } = bannerInfo;
 		switch (type) {
 			case BANNER_TYPES.COUPON:
@@ -499,7 +503,7 @@ const TimerBanner = ({
 		);
 	};
 
-	const checkTimeRemaining = duration => {
+	const checkTimeRemaining = (duration: any) => {
 		const durationLeft = duration - dayjs(new Date()).valueOf();
 		const timeRemaining = dayjs.duration(durationLeft);
 		if (durationLeft < 0) {
@@ -533,6 +537,7 @@ const TimerBanner = ({
 			return getCouponStickyStrip();
 		}
 		default: {
+			// @ts-expect-error TS(2345): Argument of type 'Duration | undefined' is not ass... Remove this comment to see the full error message
 			return getTimeUrgencyStrip(expiryTime, timeRemaining, description);
 		}
 	}

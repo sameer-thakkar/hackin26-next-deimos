@@ -1,0 +1,183 @@
+import React from 'react';
+import ReactDOM from 'react-dom';
+import styled from 'styled-components';
+
+import colors from 'Static/typography/colors';
+
+const CoreModalContainer = styled.div`
+	position: fixed;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 1;
+	z-index: 999;
+	transition: all 0.2s ease;
+
+	&.right-end-modal {
+		justify-content: flex-end;
+		align-items: flex-start;
+	}
+
+	&.core-modal-hide {
+		opacity: 0;
+		height: 0;
+		top: 50%;
+	}
+
+	&.calendar-modal-container {
+		align-items: flex-start;
+	}
+
+	.calendar-content-wrapper {
+		min-width: auto;
+		min-height: auto;
+		box-shadow: none;
+		background: none;
+		margin-top: 16.8rem;
+	}
+
+	@media (max-width: 768px) {
+		.product-alert-modal-content {
+			width: 100% !important;
+			min-height: 200px !important;
+		}
+
+		&.product-alert-modal-control {
+			align-items: flex-end !important;
+		}
+	}
+`;
+
+const CoreModalContent = styled.div`
+	overflow: auto;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 80%;
+	min-height: 50%;
+	background: ${colors.WHITE};
+	box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+	align-items: center;
+	justify-content: center;
+
+	&.display-block {
+		display: block;
+	}
+
+	&.fixed-width {
+		min-width: auto;
+		width: 37.5em;
+	}
+
+	&.large-fixed-width {
+		min-width: auto;
+		width: 60em;
+	}
+
+	&.full-width {
+		min-width: auto;
+		width: 100vw;
+	}
+
+	&.full-width-height {
+		min-width: auto;
+		width: 100vw;
+		height: 100vh;
+	}
+`;
+
+type OwnProps = {
+	containerClassName?: string;
+	containerHideClassName?: string;
+	contentClassName?: string;
+	open?: boolean;
+	onRequestClose?: (...args: any[]) => any;
+};
+
+type Props = OwnProps & typeof Modal.defaultProps;
+
+/**
+ * This is a core modal component
+ * The show/hide animation styles can be overridden via a combination of
+ * "containerClassName" and "containerHideClassName"
+ */
+class Modal extends React.Component<Props> {
+	static defaultProps = {
+		containerClassName: '',
+		containerHideClassName: '',
+		contentClassName: '',
+	};
+
+	componentDidMount() {
+		this.toggleBodyOverflow(this.props.open);
+	}
+
+	componentWillUnmount() {
+		this.toggleBodyOverflow(false);
+	}
+
+	bodyHasOverflowHidden() {
+		return window.document.body.className.includes('overflow-hidden');
+	}
+
+	// Prevents scrolling background
+	toggleBodyOverflow = (isOpen: any) => {
+		if (isOpen === true && !this.bodyHasOverflowHidden()) {
+			window.document.body.className +=
+				window.document.body.className === ''
+					? 'overflow-hidden'
+					: ' overflow-hidden';
+		} else if (!isOpen) {
+			window.document.body.className =
+				window.document.body.className.replace(
+					/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
+					'',
+				);
+		}
+	};
+	render() {
+		const {
+			open,
+			containerClassName,
+			containerHideClassName,
+			contentClassName,
+			onRequestClose,
+			children,
+		} = this.props;
+		return ReactDOM.createPortal(
+			open ? (
+				<CoreModalContainer
+					className={` ${containerClassName} ${
+						!open ? `core-modal-hide ${containerHideClassName}` : ''
+					}`}
+					onClick={e => {
+						e.preventDefault();
+						if (onRequestClose) {
+							onRequestClose(e);
+						}
+					}}
+				>
+					<CoreModalContent
+						className={` ${contentClassName}`}
+						onClick={e => {
+							// need both as one was not enough
+							e.stopPropagation();
+							e.preventDefault();
+						}}
+					>
+						{children}
+					</CoreModalContent>
+				</CoreModalContainer>
+			) : null,
+			// @ts-expect-error TS(2345): Argument of type 'HTMLElement | null' is not assig... Remove this comment to see the full error message
+			document.getElementById('modal-root'),
+		);
+	}
+}
+
+export default Modal;

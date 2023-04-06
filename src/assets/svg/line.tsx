@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const LineSvg = props => {
+export const LineSvg = (props: any) => {
 	return (
 		<svg
 			width='1'

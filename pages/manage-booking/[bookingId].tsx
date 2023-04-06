@@ -156,16 +156,15 @@ const ManageBookings = () => {
 
 	return (
 		<ManageBookingsWrapper>
-			{/* @ts-ignore */}
 			<ManageBookingScreen
-				bookingId={bookingId ? Number(bookingId) : null}
-				emailId={emailId ? (emailId as string) : null}
+				bookingId={bookingId ? Number(bookingId) : undefined}
+				emailId={emailId ? (emailId as string) : undefined}
 			/>
 		</ManageBookingsWrapper>
 	);
 };
 
-ManageBookings.getInitialProps = async ({ store }) => {
+ManageBookings.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.MANAGE_BOOKING));
 };
 

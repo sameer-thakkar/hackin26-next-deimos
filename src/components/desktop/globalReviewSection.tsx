@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
@@ -155,7 +156,7 @@ type Props = {
 	onScrollIntoView: () => void;
 };
 
-const ReviewsSection = ({ lang, onScrollIntoView }: Props) => {
+const ReviewsSection = ({ onScrollIntoView }: Props) => {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const slider = useRef(null);
 	const sliderContainer = useRef(null);
@@ -172,11 +173,13 @@ const ReviewsSection = ({ lang, onScrollIntoView }: Props) => {
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 		import('lottie-web').then(lottieWebInstance => {
-			if (lottieContainerRef.current.children.length) return;
+			// @ts-expect-error
+			if (lottieContainerRef?.current?.children.length) return;
 			lottieWebInstance.default.loadAnimation({
 				autoplay: true,
 				loop: true,
 				path: HEART_URL,
+				// @ts-expect-error
 				container: lottieContainerRef.current,
 			});
 		});
@@ -192,7 +195,7 @@ const ReviewsSection = ({ lang, onScrollIntoView }: Props) => {
 		lazyLoad: false,
 		arrows: false,
 		rtl: false,
-		afterChange: index => setCurrentIndex(index),
+		afterChange: (index: number) => setCurrentIndex(index),
 		variableWidth: true,
 		responsive: [
 			{
@@ -242,14 +245,16 @@ const ReviewsSection = ({ lang, onScrollIntoView }: Props) => {
 	};
 	const prevHandler = () => {
 		let newIndex;
-		slider.current.slickPrev();
+		// @ts-expect-error
+		slider?.current?.slickPrev();
 		if (currentIndex === 0) newIndex = slidesCount - 1;
 		else newIndex = currentIndex - 1;
 		setCurrentIndex(newIndex);
 	};
 	const nextHandler = () => {
 		let newIndex;
-		slider.current.slickNext();
+		// @ts-expect-error
+		slider?.current?.slickNext();
 		if (currentIndex === slidesCount - 1) newIndex = 0;
 		else newIndex = currentIndex + 1;
 		setCurrentIndex(newIndex);

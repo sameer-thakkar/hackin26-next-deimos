@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const BookNowGoLaterIcon = props => {
+export const BookNowGoLaterIcon = (props: any) => {
 	return (
 		<svg
 			width='16'

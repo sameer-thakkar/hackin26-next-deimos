@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 import AttractionTracker from 'Components/common/attractionTrackerPage';
@@ -6,7 +7,7 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import { AIRTABLE_BASE_LINK } from 'Constants/constants';
 
-const AttractionTrackerPage = props => {
+const AttractionTrackerPage = (props: any) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	return (
 		<>

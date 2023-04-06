@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -112,7 +113,7 @@ const LottieContainer = styled.div`
 
 const isDesktop = PlatformUtils.isDesktop();
 
-const NoSearchResultFound = ({ query, helmetFunctions }) => {
+const NoSearchResultFound = ({ query, helmetFunctions }: any) => {
 	const lottieContainerRef = useRef(null);
 
 	useEffect(() => {
@@ -121,6 +122,7 @@ const NoSearchResultFound = ({ query, helmetFunctions }) => {
 				autoplay: true,
 				loop: true,
 				path: DINO_LOTTIE_URL,
+				// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Element'.
 				container: lottieContainerRef.current,
 			});
 		});
@@ -129,6 +131,7 @@ const NoSearchResultFound = ({ query, helmetFunctions }) => {
 	return (
 		<div className='search-page-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
+
 			<Conditional if={!isDesktop}>
 				<SearchHeader searched={query} />
 			</Conditional>

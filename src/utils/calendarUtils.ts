@@ -7,7 +7,7 @@ import {
 	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 
-export const getPriceTagFromCalendarInv = (inventory, currency) => {
+export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
 	if (!inventory) return null;
 
 	const { listingPrice: price, originalPrice } = inventory;
@@ -22,7 +22,7 @@ export const getPriceTagFromCalendarInv = (inventory, currency) => {
 	};
 };
 
-export const getAnalyticsFlowTypeFromCalendarInv = inventoryData => {
+export const getAnalyticsFlowTypeFromCalendarInv = (inventoryData: any) => {
 	let { inventoryStructure, flowType } = inventoryData;
 	flowType = String(flowType).toLowerCase();
 
@@ -40,12 +40,13 @@ export const getAnalyticsFlowTypeFromCalendarInv = inventoryData => {
 	}
 };
 
-export const getFlowTypeFromCalInv = inventoryData => {
+export const getFlowTypeFromCalInv = (inventoryData: any) => {
 	const { flowType } = inventoryData;
 	if (flowType === NORMAL_BOOKING_FLOW) return '';
 	return String(flowType).toLowerCase();
 };
 
+// @ts-expect-error TS(7031): Binding element 'state' implicitly has an 'any' ty... Remove this comment to see the full error message
 export const isCalendarDataAvailable = ({ state, id, tourIds = [] }) => {
 	let isAvailable = true;
 	if (tourIds.length > 1) {

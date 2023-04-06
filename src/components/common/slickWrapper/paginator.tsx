@@ -6,7 +6,7 @@ import colors from 'Static/typography/colors';
 interface Props {
 	tabSize?: number;
 	dotSize?: number;
-	visibleCount: number;
+	visibleCount?: number;
 	totalCount: number;
 	activeIndex: number;
 	rtl?: boolean;

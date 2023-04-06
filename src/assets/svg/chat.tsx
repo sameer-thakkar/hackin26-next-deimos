@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const HeaderChatSvg = props => {
+export const HeaderChatSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 473 473' {...props}>
 			<g>

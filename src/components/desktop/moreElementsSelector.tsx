@@ -4,7 +4,9 @@ import { ListItem, UIList } from 'Containers/desktop/languageSelector';
 
 import { strings } from 'Constants/strings';
 
-const MoreElementsSelector = ({ lang }) => {
+const MoreElementsSelector = ({
+    lang
+}: any) => {
 	const moreElementsSection = [
 		{
 			label: 'AFFILIATE_LOGIN',

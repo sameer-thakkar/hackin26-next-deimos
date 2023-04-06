@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { AnimationItem } from 'lottie-web';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { useScrollIntoView } from 'Hooks/useScrollIntoView';
@@ -135,24 +136,23 @@ const WhyHeadoutSection = () => {
 
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
-
 		const containerEle = lottieContainerRef.current;
 		import('lottie-web').then(lottieWebInstance => {
-			for (let i = 0; i < containerEle.children.length; i++) {
+			for (let i = 0; i < (containerEle as any).children.length; i++) {
 				const animation = lottieWebInstance.default.loadAnimation({
 					autoplay: false,
 					loop: true,
 					path: WHY_HEADOUT_LIST_DATA[i].url,
-					container: containerEle.children[i].firstChild,
+					container: (containerEle as any).children[i].firstChild,
 				});
 				lottieWebAnimations.current.push(animation);
 			}
 		});
 	}, []);
-	const playAnimation = index => () =>
-		lottieWebAnimations.current[index]?.play();
-	const stopAnimation = index => () =>
-		lottieWebAnimations.current[index]?.stop();
+	const playAnimation = (index: any) => () =>
+		(lottieWebAnimations.current[index] as any)?.play();
+	const stopAnimation = (index: any) => () =>
+		(lottieWebAnimations.current[index] as any)?.stop();
 
 	return (
 		<StyledContainer ref={lottieContainerRef}>

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const AmexSvg = props => {
+export const AmexSvg = (props: any) => {
 	return (
 		<svg width={28} height={16} viewBox='0 0 28 16' fill='none' {...props}>
 			<g clipPath='url(#clip0)'>

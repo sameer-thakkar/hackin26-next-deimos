@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -15,6 +16,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import SearchItem from './searchItem';
 
+/* Styled Components */
 const ResultSection = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -47,8 +49,8 @@ const SearchResultsElements = ({
 	lang,
 	citiesMap,
 	isTreatment,
-}) => {
-	const onSearchItemClick = ({ rank, searchType }) => {
+}: any) => {
+	const onSearchItemClick = ({ rank, searchType }: any) => {
 		handleResultsClick({
 			rank,
 			searchType,
@@ -56,7 +58,7 @@ const SearchResultsElements = ({
 		});
 	};
 
-	if (!results.length) return null;
+	if (!results?.length) return null;
 
 	const resultSectionClassName = classNames({
 		'nearby-cities-section': isNearBy,
@@ -72,7 +74,7 @@ const SearchResultsElements = ({
 			</Conditional>
 			<ResultsItem data-qa-marker='results-item'>
 				<Conditional if={results.length}>
-					{results.map((result, index) => {
+					{results.map((result: any, index: any) => {
 						if (index >= numberOfResults || !result) return;
 
 						const {
@@ -209,11 +211,11 @@ const SearchResultsElements = ({
 	);
 };
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state: any) => ({
 	citiesMap: getCitiesMap(state),
 	cityCodes: getDiscoverableCityCodes(state),
 });
 
-const SearchResults = connect(mapStateToProps)(SearchResultsElements);
+const SearchResults = connect(mapStateToProps, null)(SearchResultsElements);
 
 export default SearchResults;

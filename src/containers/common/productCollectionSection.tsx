@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import ButtonSpinner from 'Components/common/buttonSpinner';
@@ -80,15 +81,17 @@ const ProductCollectionSection = ({
 
 	let filteredProductHits, filteredCollectionHits;
 
-	filteredProductHits = filterSearchResults(productHits)?.map(result => {
-		result.resultType = isCityBasedSearch
-			? SEARCH_RESULT_TYPE.CITY_EXPERIENCE
-			: SEARCH_RESULT_TYPE.WORLDWIDE_EXPERIENCE;
-		return result;
-	});
+	filteredProductHits = filterSearchResults(productHits)?.map(
+		(result: any) => {
+			result.resultType = isCityBasedSearch
+				? SEARCH_RESULT_TYPE.CITY_EXPERIENCE
+				: SEARCH_RESULT_TYPE.WORLDWIDE_EXPERIENCE;
+			return result;
+		},
+	);
 	if (isDesktop) {
 		filteredCollectionHits = filterSearchResults(collectionHits)?.map(
-			result => {
+			(result: any) => {
 				result.resultType = isCityBasedSearch
 					? SEARCH_RESULT_TYPE.CITY_COLLECTION
 					: SEARCH_RESULT_TYPE.WORLDWIDE_COLLECTION;
@@ -142,10 +145,12 @@ const ProductCollectionSection = ({
 				/>
 				<SearchCollectionCardList
 					collections={filteredCollectionHits}
+					// @ts-expect-error TS(2322): Type '{ collections: any; query: string; lang: str... Remove this comment to see the full error message
 					query={query}
 					lang={lang}
 				/>
 			</Conditional>
+
 			<Conditional if={!!filteredProductHits?.length}>
 				<DangerousHTML
 					className={'search-count-display'}
@@ -159,6 +164,7 @@ const ProductCollectionSection = ({
 					query={query}
 					showCityName={!!cityCode}
 				/>
+
 				<Conditional if={showMore}>
 					<ShowMoreButton onClick={onShowMoreClick}>
 						{isFetching ? (

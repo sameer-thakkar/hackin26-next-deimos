@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const EmailSentSvg = props => {
+export const EmailSentSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 32 32' fill='none' {...props}>
 			<path

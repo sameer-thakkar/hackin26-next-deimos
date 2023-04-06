@@ -1,0 +1,81 @@
+
+import React from 'react';
+import { connect } from 'react-redux';
+
+import Heading from 'Components/common/heading';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
+
+import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
+import { getCityIdByCityCode } from 'Utils/stateUtils';
+
+import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const ExpandedCategoryViewElements = ({
+	lang,
+	className,
+	gridClassName,
+	cityDisplayName,
+	section,
+	onScrollIntoView,
+}: any) => {
+	const { title, urlSlugs, tourGroups } = section;
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	const productIds = tourGroups.map(({ id }) => id);
+	if (!section || productIds.length === 0) {
+		return null;
+	}
+	const categoryUrlAsPath = getCategoryUrlAsPath({
+		urlSlugs,
+		lang,
+	});
+	const constructorId = `${SECTION_CONSTRUCTOR_PREFIX}_${title.replace(
+		/ /g,
+		'_',
+	)}`;
+
+	return (
+		<div className={className || 'expanded-category'} id={constructorId}>
+			<TrackScrollIntoView callback={onScrollIntoView}>
+				<Heading className='feed-elements-heading core-section-header-container'>
+					<h2 className={'heading-text'}>{`${title} ${
+						cityDisplayName
+							? `${strings.IN} ${cityDisplayName}`
+							: ''
+					}`}</h2>
+				</Heading>
+			</TrackScrollIntoView>
+			<RevampedProductCardGrid
+				productIds={productIds.slice(0, 12)}
+				showCityName={false}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				showMoreText={<LSpan>{strings.CMN_SEE_ALL}</LSpan>}
+				showMoreLink={categoryUrlAsPath}
+				className={gridClassName}
+				horizontal={true}
+			/>
+		</div>
+	);
+};
+
+const mapStateToProps = (state: any, ownProps: any) => {
+	const {
+		location: {
+			query: { lang },
+		},
+		cityCode,
+	} = ownProps;
+	const cityId = getCityIdByCityCode(state, cityCode);
+	return {
+		lang,
+		cityId,
+	};
+};
+
+const ExpandedCategoryView = connect(mapStateToProps)(
+	ExpandedCategoryViewElements,
+);
+
+export default ExpandedCategoryView;

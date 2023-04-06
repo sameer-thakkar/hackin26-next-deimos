@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 export const useScrollIntoView = (
-	callback,
+	callback: IntersectionObserverCallback,
 	{
 		delay = 300,
 		fireOnce = false,

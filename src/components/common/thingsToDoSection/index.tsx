@@ -27,6 +27,7 @@ const ThingsToDoSection = ({
 }: IThingsToDoSectionProps) => {
 	let entitiesInfo = [...categoriesAndSubCategoriesInfo];
 	const showStarredCategories = Boolean(
+// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		isOnExperiencePage && starredCategoriesInfo.length,
 	);
 
@@ -48,6 +49,7 @@ const ThingsToDoSection = ({
 		if (isCategory) {
 			categoriesAndSubCategoriesMap.set(id, {
 				entityDetails: category,
+// @ts-expect-error TS(2322): Type 'false | never[]' is not assignable to type '... Remove this comment to see the full error message
 				subCategories:
 					(!isOnExperiencePage || !showStarredCategories) && [],
 			});
@@ -57,7 +59,9 @@ const ThingsToDoSection = ({
 					entityDetails: category,
 				});
 			else
+// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 				categoriesAndSubCategoriesMap
+// @ts-expect-error TS(2345): Argument of type 'number | undefined' is not assig... Remove this comment to see the full error message
 					.get(categoryId)
 					.subCategories.push(category);
 		}
@@ -66,6 +70,7 @@ const ThingsToDoSection = ({
 	const starredCategoriesAndSubCategoriesList: TStarredCategoriesAndSubCategoriesList =
 		[];
 	if (isOnExperiencePage) {
+// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		starredCategoriesInfo.forEach(({ id, rank }) => {
 			const entityData = categoriesAndSubCategoriesMap.get(id);
 			// If category/subcategory doesn't have any active product
@@ -101,4 +106,5 @@ const ThingsToDoSection = ({
 	);
 };
 
+// @ts-expect-error TS(2345): Argument of type '({ cityDisplayName, categoriesAn... Remove this comment to see the full error message
 export default connect(thingsToDoProps)(ThingsToDoSection);

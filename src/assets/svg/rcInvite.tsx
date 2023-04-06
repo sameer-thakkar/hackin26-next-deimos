@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const CheckboxSvg = props => {
+export const CheckboxSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 30 30' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -15,7 +15,7 @@ export const CheckboxSvg = props => {
 	);
 };
 
-export const IllustrationSvg = props => {
+export const IllustrationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg width={354} height={178} viewBox='0 0 354 178' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -251,7 +251,7 @@ export const IllustrationSvg = props => {
 	);
 };
 
-export const ReasonOneSvg = props => {
+export const ReasonOneSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 80 80' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -297,7 +297,7 @@ export const ReasonOneSvg = props => {
 	);
 };
 
-export const ReasonTwoSvg = props => {
+export const ReasonTwoSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 80 80' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -336,7 +336,7 @@ export const ReasonTwoSvg = props => {
 	);
 };
 
-export const ReasonThreeSvg = props => {
+export const ReasonThreeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 80 80' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -360,7 +360,7 @@ export const ReasonThreeSvg = props => {
 	);
 };
 
-export const DownloadSvg = props => {
+export const DownloadSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg width={11} height={14} viewBox='0 0 11 14' {...props}>
 			<path

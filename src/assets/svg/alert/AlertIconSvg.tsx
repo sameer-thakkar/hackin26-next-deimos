@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const AlertIconSvg = props => {
+export const AlertIconSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 18.954 17' {...props}>
 			<defs>

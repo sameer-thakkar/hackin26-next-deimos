@@ -19,6 +19,7 @@ import {
 const ActiveCardContext = React.createContext(null);
 
 const CardRow: React.FC<{ data: any[] }> = ({ data }) => {
+	// @ts-expect-error TS(2339): Property 'activeCard' does not exist on type 'null... Remove this comment to see the full error message
 	const { activeCard, setActiveCard } = React.useContext(ActiveCardContext);
 	return (
 		<>
@@ -113,12 +114,15 @@ const CardRow: React.FC<{ data: any[] }> = ({ data }) => {
 	);
 };
 
-const AttractionCards = ({ isMobile, attractions }) => {
+const AttractionCards = ({ isMobile, attractions }: any) => {
 	const [activeCard, setActiveCard] = React.useState(null);
 	const [noOfCardsVisible, setNoOfCardsVisible] = React.useState(8);
 	const noOfCardColumns = isMobile ? 2 : 4;
 	const attractionRows = [];
-	const data = attractions.map((item, index) => ({ ...item, index }));
+	const data = attractions.map((item: any, index: any) => ({
+		...item,
+		index,
+	}));
 	for (let i = 0; i < data.length; i = i + noOfCardColumns) {
 		if (noOfCardColumns === 2) {
 			attractionRows.push([data[i], data[i + 1]].filter(x => x));
@@ -132,6 +136,7 @@ const AttractionCards = ({ isMobile, attractions }) => {
 	});
 	if (data.length === 0) return <p>No attractions found.</p>;
 	return (
+		// @ts-expect-error TS(2322): Type '{ activeCard: null; setActiveCard: React.Dis... Remove this comment to see the full error message
 		<ActiveCardContext.Provider value={{ activeCard, setActiveCard }}>
 			{cardRows.slice(0, noOfCardsVisible / 4)}
 			<div

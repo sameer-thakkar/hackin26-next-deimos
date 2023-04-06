@@ -1,10 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel,TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -89,6 +90,27 @@ const Button = styled.div`
 	}
 `;
 
+type TourSelectionBarElementsProps = {
+	tourName?: string;
+	product?: any;
+	onClick?: (...args: any[]) => any;
+	isFlexi?: boolean;
+	marginTop?: boolean;
+	tourGroupName?: string;
+	selectedTourId?: string;
+	selectedDate?: Date;
+	selectedTime?: Date;
+	isSelectionValid?: boolean;
+	isSingleTour?: boolean;
+	flowType: string;
+	isSingleTime?: boolean;
+	displaySelection: any;
+	selectedDateFormat: any;
+	isOpenDated: boolean;
+	checkoutMetadata: any;
+	experienceTimeZone: any;
+};
+
 const TourSelectionBarElements = ({
 	tourName,
 	tourGroupName,
@@ -107,13 +129,13 @@ const TourSelectionBarElements = ({
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
-}) => {
+}: TourSelectionBarElementsProps) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
 	const scrollToCenter = React.useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl) return;
-		const containerRect = containerEl.getBoundingClientRect();
+		const containerRect = (containerEl as any).getBoundingClientRect();
 		const scrollTopDistance = window?.scrollY + containerRect.top;
 		const screenCenterDistance = window?.innerHeight / 2;
 		const elementHeight = containerRect.height;
@@ -134,10 +156,12 @@ const TourSelectionBarElements = ({
 		const {
 			query: { id },
 		} = router;
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onClick();
 		trackBookingFlowCTAClick({
 			label: EN.NEXT,
 			tgid: id,
+			// @ts-expect-error
 			flowType,
 		});
 	};
@@ -169,6 +193,7 @@ const TourSelectionBarElements = ({
 								selectedTourId,
 							})}
 						</Conditional>
+
 						<Conditional if={!isOpenDated}>
 							{dayJSDate.isValid()
 								? dayJSDate.format(
@@ -190,17 +215,10 @@ const TourSelectionBarElements = ({
 	);
 };
 
-TourSelectionBarElements.propTypes = {
-	tourName: PropTypes.string,
-	product: PropTypes.object,
-	onClick: PropTypes.func,
-	isFlexi: PropTypes.bool,
-	marginTop: PropTypes.bool,
-};
-
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, selectedTourId, selectedDate } = ownProps;
 	const pricing = getPricing(state, id);
+	// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 	const flowType = getAnalyticsFlowType(pricing);
 	const product = getProduct(state, id);
 	const isOpenDated = isTourGroupOpenDated(product);

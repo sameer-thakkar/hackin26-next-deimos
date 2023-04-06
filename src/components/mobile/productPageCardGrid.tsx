@@ -1,0 +1,134 @@
+import React from 'react';
+import Link from 'next/link';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+import DummyProductCard from 'Components/common/dummyProductCard';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ProductCardComp from 'Components/common/productCardComponent';
+import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
+
+import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
+
+const ListWrapper = styled.div`
+	overflow: visible;
+	position: relative;
+	margin: 0 -2.4rem;
+`;
+
+const GridWrapper = styled.div`
+	display: flex;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 1.2rem 0.8rem 2.4rem 2.4rem;
+	transform: translateZ(0);
+
+	scroll-snap-type: x mandatory;
+	scroll-padding: 2.4rem;
+
+	.product-card-on-visible {
+		scroll-snap-align: start;
+	}
+
+	&::-webkit-scrollbar {
+		display: none;
+		height: 0;
+	}
+`;
+
+type Props = {
+	showMoreText?: string;
+	showMoreLink?: string;
+	className?: string;
+	showCityName?: boolean;
+	horizontal?: boolean;
+	showMoreLinkHref?: string;
+};
+
+class ProductPageCardGrid extends React.PureComponent<Props> {
+	onContainerMount = (el: any) => {
+		(this as any).container = el;
+		if ((this as any).container)
+			// @ts-expect-error TS(2349): This expression is not callable.
+			this.onMountListeners.forEach(listener => listener(el));
+		this.onMountListeners = [];
+	};
+
+	onMountListeners = [];
+
+	registerOnMountListener = (onMountListener: any) => {
+		if ((this as any).container) {
+			onMountListener((this as any).container);
+		} else {
+			// @ts-expect-error TS(2345): Argument of type 'any' is not assignable to parame... Remove this comment to see the full error message
+			this.onMountListeners.push(onMountListener);
+		}
+	};
+
+	ProductCard = wrapWithOnVisible(ProductCardComp, {
+		percent: -20,
+		className: 'product-card-on-visible',
+		registerOnContainerMount: this.props.horizontal
+			? this.registerOnMountListener
+			: null,
+		horizontal: this.props.horizontal,
+	});
+
+	mapProductIdToProps = (productId: any) => {
+		const { showCityName } = this.props;
+		const renderImageInServer = true;
+		return {
+			id: productId,
+			showCityName,
+			renderImageInServer,
+			isProductPage: true,
+		};
+	};
+
+	render() {
+		const {
+			// @ts-expect-error TS(2339): Property 'productIds' does not exist on type 'Read... Remove this comment to see the full error message
+			productIds,
+			showMoreLink,
+			className,
+			showMoreText,
+			showMoreLinkHref,
+		} = this.props;
+		const ProductCard = this.ProductCard;
+		let productCardComps = productIds
+			.map(this.mapProductIdToProps)
+			.map((props: any) => <ProductCard key={props.id} {...props} />);
+
+		if (productCardComps.length === 0) {
+			productCardComps = [0, 1].map(i => (
+				<DummyProductCard key={i} position={i} />
+			));
+		}
+		const viewAllLink = showMoreLink ? (
+			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
+				<a className='show-more'>
+					<LSpan>{showMoreText}</LSpan>
+					<ChevronRightSvg />
+				</a>
+			</Link>
+		) : (
+			''
+		);
+
+		return (
+			<ListWrapper className={`${className || ''}`}>
+				<GridWrapper
+					ref={el => {
+						this.onContainerMount(el);
+					}}
+				>
+					{productCardComps}
+				</GridWrapper>
+				{productCardComps.length > 1 ? viewAllLink : null}
+			</ListWrapper>
+		);
+	}
+}
+
+export default ProductPageCardGrid;

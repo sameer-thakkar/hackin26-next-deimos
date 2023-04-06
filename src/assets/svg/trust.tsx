@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const SecureSvg = props => {
+export const SecureSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 57 57' {...props}>
 			<path
@@ -19,7 +19,7 @@ export const SecureSvg = props => {
 	);
 };
 
-export const PaySvg = props => {
+export const PaySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 58 58' {...props}>
 			<path
@@ -38,7 +38,7 @@ export const PaySvg = props => {
 	);
 };
 
-export const HelpSvg = props => {
+export const HelpSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 512 512' {...props}>
 			<rect x={128} y={256} width={16} height={136} fill='#5C546A' />
@@ -96,7 +96,7 @@ export const HelpSvg = props => {
 	);
 };
 
-export const GoSvg = props => {
+export const GoSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 512 512' {...props}>
 			<rect x={128} y={80} width={256} height={352} fill='#FFF' />
@@ -152,7 +152,7 @@ export const GoSvg = props => {
 	);
 };
 
-export const HappyCustomersMobile = props => (
+export const HappyCustomersMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width={60}
@@ -214,7 +214,7 @@ export const HappyCustomersMobile = props => (
 	</svg>
 );
 
-export const TrustPilotLogoMobile = props => (
+export const TrustPilotLogoMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width={60}
@@ -247,7 +247,7 @@ export const TrustPilotLogoMobile = props => (
 	</svg>
 );
 
-export const FeatureMediaMobile = props => (
+export const FeatureMediaMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width={126}
@@ -287,7 +287,7 @@ export const FeatureMediaMobile = props => (
 	</svg>
 );
 
-export const CustomerSupportMobile = props => (
+export const CustomerSupportMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width={60}

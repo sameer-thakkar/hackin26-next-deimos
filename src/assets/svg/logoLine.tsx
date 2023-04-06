@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const LogoLineSvg = props => {
+export const LogoLineSvg = (props: any) => {
 	return (
 		<svg
 			id='line_logo'

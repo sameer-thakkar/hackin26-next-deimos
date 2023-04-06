@@ -5,6 +5,7 @@ import { SvgMapDisplayWrapper } from 'Components/desktop/svgMapDisplay/style';
 
 export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 	private svgSeatingChartContainer: any;
+	// @ts-expect-error TS(2564): Property 'seatingChartWrapper' has no initializer ... Remove this comment to see the full error message
 	private seatingChartWrapper: HTMLDivElement;
 
 	componentDidMount() {
@@ -15,7 +16,7 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 		this.refreshSvg();
 	}
 
-	getLinearGradientOnHover = svgDocument => {
+	getLinearGradientOnHover = (svgDocument: any) => {
 		if (svgDocument) {
 			const defsElm = this.createLinearGradientCode(svgDocument);
 			const elmToInsertBefore =
@@ -38,7 +39,7 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 		return null;
 	}
 
-	createLinearGradientCode = svgDocument => {
+	createLinearGradientCode = (svgDocument: any) => {
 		let defsElm = svgDocument.querySelector('defs');
 		const linearGradient =
 			'<linearGradient id="red_gradient" gradientTransform="rotate(109)">' +
@@ -87,9 +88,11 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 						const svgWidth = svgStyle.width / 2;
 						const svgHeight = svgStyle.height / 2;
 						// availableSeatsDiv.style.display = 'block';
+						// @ts-expect-error TS(2531): Object is possibly 'null'.
 						availableSeatsDiv.style.left = `${
 							svgStyle.left + svgWidth
 						}px`;
+						// @ts-expect-error TS(2531): Object is possibly 'null'.
 						availableSeatsDiv.style.top = `${
 							svgStyle.top + svgHeight
 						}px`;
@@ -100,13 +103,13 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 		});
 	}
 
-	handleClick = tourId => {
+	handleClick = (tourId: any) => {
 		if (this.props.onSvgClick) {
 			this.props.onSvgClick(tourId);
 		}
 	};
 
-	handleHover = tourId => {
+	handleHover = (tourId: any) => {
 		if (this.props.onSvgHover) {
 			this.props.onSvgHover(tourId);
 		}
@@ -121,6 +124,7 @@ export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {
 			<SvgMapDisplayWrapper
 				className='svg-map-display-wrapper'
 				ref={node => {
+					// @ts-expect-error TS(2322): Type 'HTMLDivElement | null' is not assignable to ... Remove this comment to see the full error message
 					this.seatingChartWrapper = node;
 				}}
 			>

@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import BlogCard from 'Components/common/blogCard';
@@ -94,6 +95,7 @@ const BlogsSection = ({
 		}
 	};
 
+	// @ts-expect-error TS(7006): Parameter 'blogPosts' implicitly has an 'any' type... Remove this comment to see the full error message
 	const getBlogsCarousel = (blogPosts, forceCarousel = false) => {
 		if (blogPosts.length === 1 && !forceCarousel)
 			return (
@@ -121,7 +123,7 @@ const BlogsSection = ({
 				noDefault={false}
 			>
 				<LateralCarousel {...carouselSettings}>
-					{blogPosts.map((post, index) => (
+					{blogPosts.map((post: any, index: any) => (
 						<BlogCard
 							blogPageType={blogPageType}
 							key={post.title}
@@ -131,7 +133,7 @@ const BlogsSection = ({
 					))}
 				</LateralCarousel>
 				<MobileCarousel>
-					{blogPosts.map((post, index) => (
+					{blogPosts.map((post: any, index: any) => (
 						<BlogCard
 							blogPageType={blogPageType}
 							key={post.title}
@@ -144,7 +146,7 @@ const BlogsSection = ({
 		);
 	};
 
-	const getBlogsDataForCityBroadwayLtd = ({ isCity, isBroadway }) => {
+	const getBlogsDataForCityBroadwayLtd = ({ isCity, isBroadway }: any) => {
 		const unorderedPosts = [...posts];
 		let blogPosts: any = {
 			blogs: [],
@@ -177,7 +179,7 @@ const BlogsSection = ({
 		return blogPosts;
 	};
 
-	const getCityOrBroadwayLTDBlogCards = ({ blogs, guide }) => {
+	const getCityOrBroadwayLTDBlogCards = ({ blogs, guide }: any) => {
 		return (
 			<>
 				{blogs && blogs.length >= 1 && getBlogsCarousel(blogs, true)}

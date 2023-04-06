@@ -1,12 +1,12 @@
 import * as React from 'react';
+import { HTMLProps } from 'react';
 import styled from 'styled-components';
 
 const ChevronRightStyle = styled.svg`
 	width: 0.85714286em;
 	height: 0.85714286em;
 `;
-
-export const CloseSvg = props => {
+export const CloseSvg = (props: Record<string, any>) => {
 	return (
 		<svg viewBox='0 0 24 24' {...props}>
 			<path
@@ -18,51 +18,7 @@ export const CloseSvg = props => {
 	);
 };
 
-export const InfoIconSvg = props => {
-	return (
-		<svg viewBox='0 0 20 20' fill='none' {...props}>
-			<path
-				d='M9.99998 1.66634C5.39761 1.66634 1.66665 5.3973 1.66665 9.99967C1.66665 14.602 5.39761 18.333 9.99998 18.333C14.6024 18.333 18.3333 14.602 18.3333 9.99967C18.3333 5.3973 14.6024 1.66634 9.99998 1.66634Z'
-				stroke='#A46E00'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M10 13.333L10 9.99967'
-				stroke='#A46E00'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M10 6.66699L9.99167 6.66699'
-				stroke='#A46E00'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
-	);
-};
-
-export const MessageIconSvg = props => {
-	return (
-		<svg viewBox='0 0 24 24' fill='none' {...props}>
-			<path
-				d='M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z'
-				stroke='#185332'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M22 6L12 13L2 6'
-				stroke='#545454'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
-	);
-};
-
-export const ChevronRight = props => {
+export const ChevronRight = (props: any) => {
 	return (
 		<ChevronRightStyle
 			viewBox='0 0 16 16'

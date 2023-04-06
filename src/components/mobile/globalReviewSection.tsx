@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { generateRandomArray } from 'Utils/gen';
@@ -89,7 +90,7 @@ const LottieContainer = styled.div`
 	max-width: 3.6rem;
 `;
 
-const ReviewsSection = ({ lang, onScrollIntoView }) => {
+const ReviewsSection = ({ onScrollIntoView }: any) => {
 	const slider = useRef(null);
 	const lottieContainerRef = useRef(null);
 	const shuffledReviews = useMemo(
@@ -102,11 +103,13 @@ const ReviewsSection = ({ lang, onScrollIntoView }) => {
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 		import('lottie-web').then(lottieWebInstance => {
-			if (lottieContainerRef.current.children.length) return;
+			// @ts-expect-error
+			if (lottieContainerRef?.current?.children?.length) return;
 			lottieWebInstance.default.loadAnimation({
 				autoplay: true,
 				loop: true,
 				path: HEART_URL,
+				// @ts-expect-error
 				container: lottieContainerRef.current,
 			});
 		});
@@ -124,7 +127,7 @@ const ReviewsSection = ({ lang, onScrollIntoView }) => {
 					</StyledHeadingContainer>
 
 					<Slider ref={slider}>
-						{shuffledReviews.map((reviewData, index) => {
+						{shuffledReviews.map(reviewData => {
 							const {
 								bookingID,
 								experienceImageUrl,

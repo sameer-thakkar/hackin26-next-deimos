@@ -1,7 +1,9 @@
+
 import React from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -15,6 +17,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const DropdownContainer = styled.div`
 	display: flex;
 	position: relative;
@@ -101,7 +104,7 @@ const SortingDropdown = (props: Props) => {
 	});
 	const sortDropdownNode = React.useRef();
 	const { label: selectedModeLabel } = selectedMode;
-	const handleOutsideClick = e => {
+	const handleOutsideClick = (e: any) => {
 		const className = e.target.className;
 		if (
 			className &&
@@ -117,12 +120,13 @@ const SortingDropdown = (props: Props) => {
 		};
 	}, [handleOutsideClick]);
 	return (
+		// @ts-expect-error TS(2769): No overload matches this call.
 		<DropdownContainer ref={sortDropdownNode}>
 			<DropdownLabelContainer
 				className={dropdownLabelContainerClass}
 				onClick={() =>
 					setIsSortDropdownOpen(
-						isSortDropdownOpen => !isSortDropdownOpen,
+						(isSortDropdownOpen: any) => !isSortDropdownOpen,
 					)
 				}
 			>
@@ -131,9 +135,10 @@ const SortingDropdown = (props: Props) => {
 					className={'label-text sorting-dropdown'}
 				>{`${strings.CPF_SORT_BY}: ${strings[selectedModeLabel]}`}</LSpan>
 			</DropdownLabelContainer>
+
 			<Conditional if={isSortDropdownOpen}>
 				<DropdownItemsContainer className={'sorting-dropdown'}>
-					{sortModesList.map(mode => {
+					{sortModesList.map((mode: any) => {
 						const { label } = mode;
 						const dropdownItemClass = classNames({
 							selected: selectedMode === mode,
@@ -148,6 +153,7 @@ const SortingDropdown = (props: Props) => {
 								<LSpan className={'item-text sorting-dropdown'}>
 									{strings[label]}
 								</LSpan>
+
 								<Conditional if={selectedMode === mode}>
 									<TickMarkSvg
 										className={'sorting-dropdown'}

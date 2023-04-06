@@ -9,10 +9,13 @@ import { strings } from 'Constants/strings';
 
 import { CancelledVoucherContainer } from './styles';
 
-export default function CancelledVoucher({ language }) {
+export default function CancelledVoucher({
+    language
+}: any) {
 	return (
 		<CancelledVoucherContainer>
 			<div className='voucher-logo-container'>
+{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
 			</div>
 			<LH2 className='voucher-cancel-heading'>

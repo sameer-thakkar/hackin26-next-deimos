@@ -15,7 +15,7 @@ const AttractionContent = ({
 	whyVisit,
 	tgid,
 	ctaText,
-}) => {
+}: any) => {
 	return (
 		<>
 			<Content>
@@ -26,7 +26,7 @@ const AttractionContent = ({
 				)}
 				{safetyMeasures && (
 					<SafetyMeasureTagWrapper>
-						{safetyMeasures.map((item, index) => (
+						{safetyMeasures.map((item: any, index: any) => (
 							<SafetyMeasureTag text={item} key={index} />
 						))}
 					</SafetyMeasureTagWrapper>

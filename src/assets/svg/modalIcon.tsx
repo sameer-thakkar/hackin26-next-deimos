@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TickFilledSvg = props => {
+export const TickFilledSvg = (props: any) => {
 	return (
 		<svg width={140} height={140} viewBox='0 0 140 140' {...props}>
 			<g fill='none' fillRule='evenodd'>

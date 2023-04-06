@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TrustElementSvg = props => {
+export const TrustElementSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 24 27' {...props}>
 			<g
@@ -68,7 +68,7 @@ export const TrustElementSvg = props => {
 	);
 };
 
-export const PeopleWatchingSvg = props => {
+export const PeopleWatchingSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 24 17' {...props}>
 			<g
@@ -101,7 +101,7 @@ export const PeopleWatchingSvg = props => {
 	);
 };
 
-export const BestSellerSvg = props => {
+export const BestSellerSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 24 23' {...props}>
 			<g
@@ -131,7 +131,7 @@ export const BestSellerSvg = props => {
 	);
 };
 
-export const FillingSeatsSvg = props => {
+export const FillingSeatsSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 13 27' {...props}>
 			<g
@@ -162,7 +162,7 @@ export const FillingSeatsSvg = props => {
 	);
 };
 
-export const TimerSvg = props => {
+export const TimerSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 23 29' {...props}>
 			<g
@@ -317,7 +317,7 @@ export const TimerSvg = props => {
 	);
 };
 
-export const SavingSvg = props => {
+export const SavingSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 30 30' {...props}>
 			<defs>
@@ -402,7 +402,7 @@ export const SavingSvg = props => {
 	);
 };
 
-export const FreeCancellationSvg = props => {
+export const FreeCancellationSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 25 25' {...props}>
 			<g
@@ -455,7 +455,7 @@ export const FreeCancellationSvg = props => {
 	);
 };
 
-export const NoAdditonalFeeSvg = props => {
+export const NoAdditonalFeeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 25 25' {...props}>
 			<g
@@ -588,7 +588,7 @@ export const NoAdditonalFeeSvg = props => {
 	);
 };
 
-export const FillingSeatsSvg2 = props => {
+export const FillingSeatsSvg2 = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 13 27' {...props}>
 			<g
@@ -619,7 +619,7 @@ export const FillingSeatsSvg2 = props => {
 	);
 };
 
-export const MTicketSvg = props => {
+export const MTicketSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 500 500' {...props}>
 			<defs>
@@ -687,7 +687,8 @@ export const MTicketSvg = props => {
 	);
 };
 
-export const OfferSvg = props => (
+// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
+export const OfferSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='12'
 		height='12'

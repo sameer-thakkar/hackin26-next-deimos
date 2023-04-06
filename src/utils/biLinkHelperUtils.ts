@@ -5,9 +5,9 @@ import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
 import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
 
 export const getValidBannerInfoFromLocalStore = (
-	location,
-	currentCity,
-	bannerDataFromLocalStore,
+	location: any,
+	currentCity: any,
+	bannerDataFromLocalStore: any,
 ) => {
 	const bannerType = bannerDataFromLocalStore.type;
 	switch (bannerType) {
@@ -28,7 +28,7 @@ export const getValidBannerInfoFromLocalStore = (
 	}
 };
 
-export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
+export const checkBannerInfoInLocalStore = (bannerInfo: any, storeValue: any) =>
 	storeValue.d === bannerInfo.d &&
 	storeValue.c === bannerInfo.c &&
 	storeValue.t === bannerInfo.t &&
@@ -49,7 +49,7 @@ export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
 	storeValue.enableGeoLocationDiscount ===
 		bannerInfo.enableGeoLocationDiscount;
 
-export const getBannerInfo = (location, city) => {
+export const getBannerInfo = (location: any, city: any) => {
 	const bannerInfoRaw = location.query.bi;
 	const currentCity = city?.currentCityCode;
 	let bannerInfo;
@@ -97,10 +97,10 @@ export const getBannerInfo = (location, city) => {
 	return validBannerInfoFromLocalStore || { isValid: false };
 };
 
-export const decodeBiLink = biLink =>
+export const decodeBiLink = (biLink: any) =>
 	JSON.parse(decodeURIComponent(atob(biLink)));
 
-export const decodeUtf8BiLink = location => {
+export const decodeUtf8BiLink = (location: any) => {
 	const bannerInfoRaw = location.query.bi;
 	if (bannerInfoRaw) {
 		let decodedBilink = atob(bannerInfoRaw);
@@ -117,7 +117,7 @@ export const decodeUtf8BiLink = location => {
 	return {};
 };
 
-export const encodeBiLink = (biLinkObj, isEditor) =>
+export const encodeBiLink = (biLinkObj: any, isEditor: any) =>
 	isEditor
 		? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t')))
 		: btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
@@ -266,9 +266,10 @@ export const defaultBiLinkConfig: Array<IBiLinkConfigDetail> = [
 	},
 ];
 
+// @ts-expect-error TS(7006): Parameter 'keyValue' implicitly has an 'any' type.
 export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
 	let modifiedProperty = biLinkObj?.find(
-		({ keyProp }) => keyValue === keyProp,
+		({ keyProp }: any) => keyValue === keyProp,
 	);
 	if (modifiedProperty)
 		modifiedProperty[modifyEnable ? 'enabled' : 'valueProp'] = value;
@@ -282,15 +283,16 @@ class BiLinkPropMissingError extends Error {
 	}
 }
 
-export const getMinifiedBiLinkObject = biLinkObj => {
+export const getMinifiedBiLinkObject = (biLinkObj: any) => {
 	let modifiedBiLinkObject: any = {};
 	let tempObject: any = {};
+	// @ts-expect-error TS(7031): Binding element 'keyProp' implicitly has an 'any' ... Remove this comment to see the full error message
 	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
 		const keyPropArray = keyProp.split(':');
 		if (enabled) {
 			const result = keyPropArray
 				.reverse()
-				.reduce((res, key) => ({ [key]: res }), valueProp);
+				.reduce((res: any, key: any) => ({ [key]: res }), valueProp);
 
 			for (const key in result) {
 				if (Object.prototype.hasOwnProperty.call(result, key)) {
@@ -344,7 +346,7 @@ export const getMinifiedBiLinkObject = biLinkObj => {
 	return modifiedBiLinkObject;
 };
 
-const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {
+const checkIfPropertyExists = (keyPropArray: any, minifiedBiLink: any) => {
 	let valueIfExists;
 	for (let i = 0; i < keyPropArray.length; i++) {
 		// eslint-disable-next-line no-prototype-builtins
@@ -357,7 +359,7 @@ const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {
 	return { isKeyExists: true, valueIfExists: valueIfExists };
 };
 
-export const getExpandedBiLinkObject = minifiedBiLink => {
+export const getExpandedBiLinkObject = (minifiedBiLink: any) => {
 	let expandedBiLinkObject = [...defaultBiLinkConfig];
 	expandedBiLinkObject.forEach(configObject => {
 		const { keyProp } = configObject;

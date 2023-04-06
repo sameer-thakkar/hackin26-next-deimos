@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const MoneySvg = props => {
+export const MoneySvg = (props: any) => {
 	return (
 		<svg width={24} height={24} viewBox='0 0 24 24' fill='none' {...props}>
 			<rect width={24} height={24} fill='url(#pattern0)' />

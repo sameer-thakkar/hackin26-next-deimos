@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -178,7 +179,7 @@ const ReviewCard = ({
 	experienceName,
 	tourGroupId,
 	lang = '',
-}) => {
+}: any) => {
 	const tgidUrl = `${getBaseHost()}${lang}/tour/${tourGroupId}`;
 	const flagUrl = FLAGS_FOLDER_URL + '/' + customerCountryCode + '.svg';
 	return (

@@ -1,8 +1,9 @@
+
 import React from 'react';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -21,6 +22,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const TopAttractionSectionWrapper = styled.div`
 	margin-top: 6rem;
 	width: 100%;
@@ -47,6 +49,16 @@ const SectionContainer = styled.div`
 	}
 `;
 
+type TopAttractionSectionProps = {
+	cityName?: string;
+	cityCode?: string;
+	lang?: string;
+	isGlobalHomePage?: boolean;
+	collectionIds?: any;
+	currentCollectionId?: any;
+	onScrollIntoView?: any;
+};
+
 const TopAttractionSection = ({
 	cityCode,
 	cityName,
@@ -55,9 +67,9 @@ const TopAttractionSection = ({
 	collectionIds,
 	currentCollectionId,
 	onScrollIntoView,
-}) => {
+}: TopAttractionSectionProps) => {
 	const updatedCollectionIds = collectionIds.filter(
-		collectionId => collectionId !== currentCollectionId,
+		(collectionId: any) => collectionId !== currentCollectionId,
 	);
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
@@ -101,15 +113,8 @@ const TopAttractionSection = ({
 	);
 };
 
-const mapStateToProps = (state, ownProps) => ({
+const mapStateToProps = (state: any, ownProps: any) => ({
 	collectionIds: getCollectionCardIdsByCityCode(state, ownProps.cityCode),
 });
-
-TopAttractionSection.propTypes = {
-	cityName: PropTypes.string,
-	cityCode: PropTypes.string,
-	lang: PropTypes.string,
-	isGlobalHomePage: PropTypes.bool,
-};
 
 export default connect(mapStateToProps)(TopAttractionSection);

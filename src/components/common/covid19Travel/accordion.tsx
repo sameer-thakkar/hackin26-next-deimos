@@ -2,6 +2,7 @@ import React from 'react';
 import animateHeight from 'react-animate-height';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { Chevron } from 'Assets/commonSvgs';
@@ -68,11 +69,12 @@ const Accordion: React.FC<{
 		setOpen(isAccordionPanelOpen);
 	}, [isAccordionPanelOpen]);
 
-	const handleClick = e => {
+	const handleClick = (e: any) => {
 		if (e.target.localName === 'button') {
 			return;
 		}
 		setOpen(c => !c);
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		clickEvent(isOpen);
 	};
 

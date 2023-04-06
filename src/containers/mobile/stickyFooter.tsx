@@ -1,0 +1,292 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import Link from 'next/link';
+import Router, { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
+
+import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
+import {
+	getCitiesMap,
+	getCurrentCityCode,
+	getCurrentPage,
+	getHost,
+} from 'Utils/stateUtils';
+import { getWebPathString } from 'Utils/urlUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+/* Styled Components */
+const StickyFooterWrapper = styled.div`
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	background-color: #fff;
+	z-index: 100;
+	border-top: 1px solid #e2e2e2;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	height: 6em;
+	.icon {
+		font-size: 10px;
+	}
+	.footer-element-text {
+		margin-top: 0.4em;
+		font-size: 10px;
+		height: 1.6em;
+		.text {
+			color: ${colors.GREY['66']};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+	}
+
+	.active-tab {
+		.text {
+			color: ${colors.GREY['22']};
+		}
+		&.feed-tab {
+			svg {
+				fill: ${colors.GREY['22']};
+			}
+			.compass {
+				stroke: ${colors.WHITE};
+				fill: ${colors.WHITE};
+			}
+		}
+		&.categories-tab {
+			svg {
+				path {
+					fill: ${colors.GREY['22']};
+					stroke: ${colors.GREY['22']};
+				}
+			}
+		}
+		&.account-tab {
+			svg {
+				fill: ${colors.GREY['22']};
+				path {
+					fill: ${colors.GREY['22']};
+					stroke: ${colors.GREY['22']};
+				}
+			}
+		}
+	}
+`;
+
+type StickyFooterElementsProps = {
+	location?: any;
+	host?: string;
+	currentPage?: string;
+	citiesMap?: any;
+	currentCityCode?: string;
+	setGTMData?: (...args: any[]) => any;
+	gtm?: any;
+};
+
+type StickyFooterElementsState = any;
+
+class StickyFooterElements extends React.Component<
+	StickyFooterElementsProps,
+	StickyFooterElementsState
+> {
+	state = {
+		hideFooter: false,
+	};
+
+	componentDidMount() {
+		this.updateActiveTab();
+		(this as any).initialInnerHeight = window.innerHeight;
+		(this as any).initialInnerWidth = window.innerWidth;
+		window.addEventListener('resize', this.toggleFooterVisiblity);
+	}
+
+	componentDidUpdate() {
+		this.updateActiveTab();
+	}
+
+	componentWillUnmount() {
+		window.removeEventListener('resize', this.toggleFooterVisiblity);
+	}
+
+	toggleFooterVisiblity = () => {
+		const hasOrientationChanged =
+			window.innerHeight === (this as any).initialInnerWidth;
+		const hasKeyboardOpened =
+			window.innerHeight < (this as any).initialInnerHeight;
+
+		if (hasKeyboardOpened && !hasOrientationChanged) {
+			this.setState({ hideFooter: true });
+		} else {
+			this.setState({ hideFooter: false });
+		}
+	};
+
+	getClickUrl = (pageType: any) => {
+		// @ts-expect-error TS(2339): Property 'paramLang' does not exist on type 'Reado... Remove this comment to see the full error message
+		const { currentCityCode, paramLang, citiesMap } = this.props;
+		if (currentCityCode && pageType === 'city') {
+			const urlSlugs = getDecodedUrlSlugs(
+				citiesMap?.[currentCityCode]?.urlSlugs,
+			);
+			return urlSlugs?.[paramLang] || urlSlugs?.['EN'];
+		}
+		if (pageType === 'categories') {
+			return `${paramLang ? `/${paramLang}` : ''}/${pageType}/${
+				getWebPathString(currentCityCode) || ''
+			}`;
+		}
+		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
+	};
+
+	removeActiveTab = () => {
+		const node = this.stickyFooterNode.current;
+		if (node) {
+			const currentActiveTab = (node as any).querySelector(
+				`.${this.activeTabClassName}`,
+			);
+			if (currentActiveTab) {
+				currentActiveTab.classList.remove(this.activeTabClassName);
+			}
+		}
+	};
+
+	switchActiveTab = (e: any) => {
+		this.removeActiveTab();
+		e.currentTarget.classList.add(this.activeTabClassName);
+	};
+
+	activateTab = (className: any) => {
+		const node = this.stickyFooterNode.current;
+		if (node) {
+			const activatedTab = (node as any).querySelector(`.${className}`);
+			if (activatedTab) {
+				activatedTab.classList.add(this.activeTabClassName);
+			}
+		}
+	};
+
+	updateActiveTab = () => {
+		const {
+			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
+			router: { pathname },
+		} = this.props;
+		this.removeActiveTab();
+		switch (true) {
+			case pathname.includes('/categories'):
+				this.activateTab('categories-tab');
+				break;
+			case pathname.includes('/profile'):
+				this.activateTab('account-tab');
+				break;
+			default:
+				this.activateTab('feed-tab');
+				break;
+		}
+	};
+
+	stickyFooterNode = React.createRef();
+
+	activeTabClassName = 'active-tab';
+
+	render() {
+		const {
+			currentPage,
+			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
+			router: location,
+			host,
+			currentCityCode,
+			// @ts-expect-error TS(2339): Property 'paramLang' does not exist on type 'Reado... Remove this comment to see the full error message
+			paramLang,
+		} = this.props;
+
+		return (
+			<Conditional
+				if={!hideMobileStickyFooter({ currentPage, location, host })}
+			>
+				<StickyFooterWrapper
+					className={`sticky-footer ${
+						this.state.hideFooter ? 'hidden' : ''
+					}`}
+					// @ts-expect-error TS(2769): No overload matches this call.
+					ref={this.stickyFooterNode}
+				>
+					<Link
+						href={this.getClickUrl(currentCityCode ? 'city' : '')}
+					>
+						<a
+							className={'tile feed-tab'}
+							onClick={this.switchActiveTab}
+						>
+							<div className='icon'>
+								<ExploreSvg />
+							</div>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{strings.STICKY_FOOTER.HEADING.EXPLORE}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
+					<div
+						className={'tile categories-tab'}
+						onClick={e => {
+							this.switchActiveTab(e);
+							Router.push(this.getClickUrl('categories'));
+						}}
+					>
+						<div className='icon'>
+							<CollectionsGridSvg />
+						</div>
+						<div className='footer-element-text'>
+							<LSpan className={'text'}>
+								{strings.STICKY_FOOTER.HEADING.CATEGORIES}
+							</LSpan>
+						</div>
+					</div>
+					<Link
+						href={`${paramLang ? '/[lang]' : ''}/profile`}
+						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
+					>
+						<a
+							className={'tile account-tab'}
+							onClick={this.switchActiveTab}
+						>
+							<div className='icon'>
+								<AccountSvg />
+							</div>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
+				</StickyFooterWrapper>
+			</Conditional>
+		);
+	}
+}
+
+const mapStateToProps = (state: any, ownProps: any) => ({
+	host: getHost(state),
+	currentPage: getCurrentPage(state),
+	citiesMap: getCitiesMap(state),
+	currentCityCode: getCurrentCityCode(state),
+	paramLang: ownProps.router.query.lang,
+});
+
+const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));
+
+export default StickyFooter;

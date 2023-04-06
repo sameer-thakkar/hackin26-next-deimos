@@ -7,7 +7,7 @@ class Stack extends Array {
 		return this[this.length - 1];
 	}
 }
-const slicesSorter = (a, b) => {
+const slicesSorter = (a: any, b: any) => {
 	if (a.slices && b.slices) return 0;
 	else if (a.slices) {
 		return 1;
@@ -15,28 +15,29 @@ const slicesSorter = (a, b) => {
 		return -1;
 	}
 };
-const genClosingSlice = sliceType => ({
+const genClosingSlice = (sliceType: any) => ({
 	slice_type: sliceType.replace(/___start$/, '___end'),
 });
-const getOpeningSlice = sliceType => ({
+const getOpeningSlice = (sliceType: any) => ({
 	slice_type: sliceType.replace(/___end$/, '___start'),
 });
-const isClosingSlice = sliceType => /___end/.exec(sliceType);
+const isClosingSlice = (sliceType: any) => /___end/.exec(sliceType);
 
-const isOpeningSlice = sliceType => /___start/.exec(sliceType);
+const isOpeningSlice = (sliceType: any) => /___start/.exec(sliceType);
 
-const isStackEmpty = stack => stack.length === 0;
+const isStackEmpty = (stack: any) => stack.length === 0;
 
-const isMatchingParentSlice = (currentSlice, sliceTracker) =>
+const isMatchingParentSlice = (currentSlice: any, sliceTracker: any) =>
 	sliceTracker.indexOf(getOpeningSlice(currentSlice).slice_type) > -1;
 
 /** Auto Closes Slices, we allow some "wrapper" (read more in groupSlice) slices to be left unclosed on prismic for convenience,
  *  these would need to be closed, for making grouping of slices easier.
  */
-const autoClose = (slices, allowImmediateNesting) => {
+const autoClose = (slices: any, allowImmediateNesting: any) => {
+	// @ts-expect-error TS(7034): Variable 'allSlices' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	const allSlices = [];
 	const sliceTracker = new Stack();
-	slices.forEach(slice => {
+	slices.forEach((slice: any) => {
 		const thisSliceType = slice.slice_type;
 		if (!isStackEmpty(sliceTracker) && !allowImmediateNesting) {
 			const isSameSliceAsParent = thisSliceType === sliceTracker.peek();
@@ -77,6 +78,7 @@ const autoClose = (slices, allowImmediateNesting) => {
 			sliceTracker.push(thisSliceType);
 		}
 	});
+	// @ts-expect-error TS(7005): Variable 'allSlices' implicitly has an 'any[]' typ... Remove this comment to see the full error message
 	return allSlices;
 };
 
@@ -89,6 +91,7 @@ const autoClose = (slices, allowImmediateNesting) => {
 	 if prismic were to introduce nested slices.
 		[continued ex:] tab_wrapper would be a new slice object with @slices property which includes
 		an array of slices that were placed between tab_wrapper___start & tab_wrapper___end */
+// @ts-expect-error TS(7006): Parameter 'slices' implicitly has an 'any' type.
 export const groupSlices = (slices, allowImmediateNesting = false) => {
 	const groups: { slices: Array<any>; parent?: any } = { slices: [] };
 	let ref = groups;
@@ -107,6 +110,7 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 			const temp = ref.parent;
 			delete ref.parent;
 			ref = temp;
+			// @ts-expect-error TS(2345): Argument of type '(a: any, b: any) => 1 | -1 | 0 |... Remove this comment to see the full error message
 			if (ref.parent) ref.slices = ref.slices.sort(slicesSorter);
 		} else {
 			ref.slices.push(slice);
@@ -115,16 +119,17 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 	return groups.slices;
 };
 
-export const stringIdfy = string => {
+export const stringIdfy = (string: any) => {
 	return string.trim().replace(/\s/g, '-').toLowerCase();
 };
 
-export const extractH2AsAccordionFromRichText = slice => {
+export const extractH2AsAccordionFromRichText = (slice: any) => {
+	// @ts-expect-error TS(7034): Variable 'slices' implicitly has type 'any[]' in s... Remove this comment to see the full error message
 	let slices = [];
 	const blockCount = slice.items.length;
-	slice.items.forEach((block, i) => {
+	slice.items.forEach((block: any, i: any) => {
 		const currentSliceStartIndex = slices.length;
-		const remainingText = block.text.reduce((acc, textLine) => {
+		const remainingText = block.text.reduce((acc: any, textLine: any) => {
 			const isBeforeSlicesContent = slices.length === 0;
 			const isH2 = textLine.type === 'heading2';
 			const hasContent = textLine?.text?.length > 0;
@@ -142,6 +147,7 @@ export const extractH2AsAccordionFromRichText = slice => {
 						.map(() => ({ text: new Array() })),
 				});
 			} else {
+				// @ts-expect-error TS(7005): Variable 'slices' implicitly has an 'any[]' type.
 				slices[slices.length - 1].items[i].text.push(textLine);
 			}
 			return acc;
@@ -155,13 +161,18 @@ export const extractH2AsAccordionFromRichText = slice => {
 				},
 			};
 
+			// @ts-expect-error TS(7005): Variable 'slices' implicitly has an 'any[]' type.
 			slices.splice(currentSliceStartIndex, 0, beforeContentSlice);
 		}
 	});
+	// @ts-expect-error TS(7005): Variable 'slices' implicitly has an 'any[]' type.
 	return slices;
 };
 
-export const convertRichTextToAccordion = (slice, fallbackHeading) => {
+export const convertRichTextToAccordion = (
+	slice: any,
+	fallbackHeading: any,
+) => {
 	return {
 		slice_type: 'accordion_row',
 		primary: {
@@ -190,7 +201,7 @@ export const getPrismicSlicesForEntity = async ({
 	id,
 	lang,
 	req,
-}): Promise<{
+}: any): Promise<{
 	slices?: Array<any>;
 	metaDescriptionOverride?: string;
 	metaTitleOverride?: string;
@@ -202,10 +213,12 @@ export const getPrismicSlicesForEntity = async ({
 }> =>
 	(await PrismicClient(req)
 		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id?.toLowerCase(), {
+			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			lang: PRISMIC_LOCALE_MAP[lang || 'en'] || PRISMIC_LOCALE_MAP.en,
 		})
-		.then(async prismicDoc => {
+		.then(async (prismicDoc: Document) => {
 			if (!prismicDoc) return;
+			// @ts-ignore
 			const { data: categoryBody } = prismicDoc;
 			if (categoryBody && categoryBody.content_framework.id) {
 				const {

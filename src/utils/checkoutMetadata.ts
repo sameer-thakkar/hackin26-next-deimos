@@ -1,11 +1,20 @@
-export const getPaxSelectionDataByTourId = ({ checkoutMetadata, tourId }) => {
+export const getPaxSelectionDataByTourId = ({
+	checkoutMetadata,
+	tourId,
+}: any) => {
 	return checkoutMetadata?.[tourId]?.paxSelectionInstructions ?? null;
 };
 
-export const getCancellationPolicyByTourId = ({ checkoutMetadata, tourId }) => {
+export const getCancellationPolicyByTourId = ({
+	checkoutMetadata,
+	tourId,
+}: any) => {
 	return checkoutMetadata?.[tourId]?.cancellationPolicy ?? {};
 };
 
-export const getTicketValidityByTourId = ({ checkoutMetadata, tourId }) => {
+export const getTicketValidityByTourId = ({
+	checkoutMetadata,
+	tourId,
+}: any) => {
 	return checkoutMetadata?.[tourId]?.ticketValidity ?? {};
 };

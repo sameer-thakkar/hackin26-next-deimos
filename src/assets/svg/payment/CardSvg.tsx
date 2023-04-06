@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const CardSvg = props => (
+export const CardSvg = (props: any) => (
 	<svg
 		viewBox='0 0 16 16'
 		fill='none'

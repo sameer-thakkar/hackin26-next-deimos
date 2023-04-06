@@ -2,6 +2,7 @@ import Link from 'next/link';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -92,7 +93,7 @@ const SearchItem = ({
 	onSearchItemClick,
 	countExperiences,
 	isTreatment,
-}) => {
+}: any) => {
 	const resultLinkClassNames = classNames({
 		'result-link': isMobile,
 		'result-link-desktop': !isMobile,

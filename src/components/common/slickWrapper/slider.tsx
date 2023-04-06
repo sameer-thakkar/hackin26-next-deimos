@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+// @ts-expect-error
 import Slider from 'react-slick';
 import styled from 'styled-components';
 
@@ -236,7 +237,7 @@ const StyledSlider = styled.div`
 	}
 `;
 
-const SliderWrapper = ({ children, sliderRef, ...settings }, ref) => {
+const SliderWrapper = ({ children, sliderRef, ...settings }: any, ref: any) => {
 	return (
 		<StyledSlider>
 			<Slider ref={ref || sliderRef} {...settings}>

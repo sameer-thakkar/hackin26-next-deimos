@@ -166,7 +166,7 @@ const Accordion = ({
 		setOpen(isAccordionPanelOpen);
 	}, [isAccordionPanelOpen]);
 
-	const handleClick = e => {
+	const handleClick = (e: any) => {
 		if (!isDisabled) {
 			if (ignoredElementsForClickBubbling.includes(e.target.localName)) {
 				return;
@@ -175,10 +175,12 @@ const Accordion = ({
 			if (openHandler) {
 				openHandler.handleSelection(openHandler.currentStep, !isOpen);
 			}
+			// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
 			clickEvent?.({ accordionState: isOpen });
 		}
 	};
 	return (
+		// @ts-expect-error TS(2769): No overload matches this call.
 		<AccordionWrapper
 			isOpen={isOpen}
 			isWholeAccordionClickable={clickableRegion === 'whole'}
@@ -194,6 +196,7 @@ const Accordion = ({
 			isDesktop={isDesktop}
 			isBroadway={isBroadway}
 		>
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
 			<HeaderWrapper
 				role='button'
 				onClick={clickableRegion === 'header' ? handleClick : null}
@@ -203,8 +206,10 @@ const Accordion = ({
 				isOpen={isOpen}
 			>
 				{header}
+
 				<Conditional if={(isBroadway && !isDisabled) || !isBroadway}>
 					<IconWrapper
+						// @ts-expect-error TS(2769): No overload matches this call.
 						isOpen={isOpen}
 						isBroadway={isBroadway}
 						isDesktop={isDesktop}
@@ -216,6 +221,7 @@ const Accordion = ({
 			</HeaderWrapper>
 
 			<ContentBlock
+				// @ts-expect-error TS(2769): No overload matches this call.
 				isOpen={isOpen}
 				isBroadway={isBroadway}
 				isDesktop={isDesktop}

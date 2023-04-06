@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const NotfoundSvg = props => {
+export const NotfoundSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 287 253' {...props}>
 			<g

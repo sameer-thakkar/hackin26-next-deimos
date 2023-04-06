@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const HelpBlackSvg = props => {
+export const HelpBlackSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<g clipPath='url(#clip0)'>
@@ -30,7 +30,7 @@ export const HelpBlackSvg = props => {
 	);
 };
 
-export const PromoSvg = props => {
+export const PromoSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 17 16' fill='none' {...props}>
 			<path
@@ -44,7 +44,7 @@ export const PromoSvg = props => {
 	);
 };
 
-export const StarSvg = props => {
+export const StarSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<path
@@ -56,7 +56,7 @@ export const StarSvg = props => {
 	);
 };
 
-export const TickSvg = props => {
+export const TickSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<path
@@ -69,7 +69,7 @@ export const TickSvg = props => {
 	);
 };
 
-export const TicketSvg = props => {
+export const TicketSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<g clipPath='url(#clip0)'>
@@ -95,7 +95,7 @@ export const TicketSvg = props => {
 	);
 };
 
-export const CalendarSvg = props => {
+export const CalendarSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 14 16' fill='none' {...props}>
 			<path

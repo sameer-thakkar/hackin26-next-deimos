@@ -81,8 +81,7 @@ const generateImageImgixUrl = (
 	blurFill: boolean,
 ): string => {
 	if (!url) {
-		// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string'.
-		return null;
+				return null;
 	}
 
 	if (url?.includes('nocompress')) {
@@ -208,8 +207,7 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 
 	mobileImageSrc = generateImageImgixUrl(
 		format,
-		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
-		mobileUrl,
+				mobileUrl,
 		calculatedWidth,
 		calculatedHeight,
 		quality,
@@ -224,8 +222,7 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 	defaultImageSrc = generateImageImgixUrl(
 		format,
 		url,
-		// @ts-expect-error TS(2345): Argument of type 'string | number | undefined' is ... Remove this comment to see the full error message
-		calculatedWidth,
+				calculatedWidth,
 		calculatedHeight,
 		quality,
 		aspectRatio,
@@ -257,10 +254,8 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 				data-srcset={`${
 					mobileUrl ? mobileImageSrc + ' 768w,' : ''
 				}${defaultImageSrc}`}
-				// @ts-expect-error TS(2322): Type 'number | null' is not assignable to type 'st... Remove this comment to see the full error message
-				width={fillImageProp ? null : Number(calculatedWidth)}
-				// @ts-expect-error TS(2322): Type 'number | null' is not assignable to type 'st... Remove this comment to see the full error message
-				height={fillImageProp ? null : Number(calculatedHeight)}
+								width={fillImageProp ? null : Number(calculatedWidth)}
+								height={fillImageProp ? null : Number(calculatedHeight)}
 				layout={fillImageProp ? 'fill' : layout}
 				alt={alt}
 				placeholder={'blur'}

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const FilledSvg = props => {
+export const FilledSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 18 14' {...props}>
 			<path
@@ -13,7 +13,7 @@ export const FilledSvg = props => {
 	);
 };
 
-export const StrokeSvg = props => {
+export const StrokeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 19 16' {...props}>
 			<path
@@ -26,7 +26,7 @@ export const StrokeSvg = props => {
 	);
 };
 
-export const GreyStrokeSvg = props => {
+export const GreyStrokeSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 19 16' {...props}>
 			<path

@@ -1,6 +1,9 @@
 import * as React from 'react';
 
-export const HelpIcon = ({ stroke, ...props }) => (
+export const HelpIcon = ({
+    stroke,
+    ...props
+}: any) => (
 	<svg
 		viewBox='0 0 16 16'
 		fill='none'

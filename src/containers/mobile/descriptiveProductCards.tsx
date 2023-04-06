@@ -1,8 +1,10 @@
+
 import React from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -27,6 +29,7 @@ import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const DescriptiveProductCardWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -97,7 +100,7 @@ const MoreDetailsSection = styled.div`
 	}
 `;
 
-const BookNowLink = ({ lang, id }) => {
+const BookNowLink = ({ lang, id }: any) => {
 	const booingFlowUrl = `/${
 		lang && lang !== 'en' ? `${lang}/` : ''
 	}book/${id}/select`;
@@ -117,7 +120,7 @@ const BookNowLink = ({ lang, id }) => {
 	);
 };
 
-const MoreDetailsLink = ({ urlSlug }) => {
+const MoreDetailsLink = ({ urlSlug }: any) => {
 	return (
 		<MoreDetailsLinkWrapper href={urlSlug}>
 			<MoreDetailsSection>
@@ -134,7 +137,7 @@ const DescriptiveProductCard = ({
 	fullWidthCards,
 	lang,
 	picksTourInfo,
-}) => {
+}: any) => {
 	const HtmlSection: any = htmlSection;
 	const tourDetails = picksTourInfo[id];
 	const urlSlug = tourDetails?.urlSlugs[getApiString(lang) || 'EN'];
@@ -152,6 +155,7 @@ const DescriptiveProductCard = ({
 	return (
 		<DescriptiveProductCardWrapper>
 			<ProductCardComp
+				// @ts-expect-error TS(2769): No overload matches this call.
 				id={id}
 				fullWidthCards={fullWidthCards}
 				isTopPicks
@@ -159,11 +163,12 @@ const DescriptiveProductCard = ({
 					'full-width-mobile-card': fullWidthCards,
 				})}
 			/>
+
 			<Conditional if={nextAvailableDate}>
 				<NextAvailabilityDate>
 					<LSpan className='next-date'>{`${
 						strings.COLLECTIONS_PAGE.COMPARISON_TABLE.NEXT_AVAILABLE
-					}, ${getHumanReadableDate(nextAvailableDate)}`}</LSpan>
+					}, ${getHumanReadableDate('')}`}</LSpan>
 				</NextAvailabilityDate>
 			</Conditional>
 			<ShortSummarySection>
@@ -174,6 +179,7 @@ const DescriptiveProductCard = ({
 					/>
 				) : null}
 			</ShortSummarySection>
+
 			<Conditional if={hasDescriptors}>
 				<Descriptors>
 					<Conditional if={hasInstantConfirmation}>
@@ -192,12 +198,13 @@ const DescriptiveProductCard = ({
 	);
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const {
 		comparisonTableInfo: { tourGroupIds: picksInfoIds },
 	} = ownProps;
 	let picksTourInfo = {};
-	picksInfoIds.forEach(id => {
+	picksInfoIds.forEach((id: any) => {
+		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 		picksTourInfo[id] = getProductCard(state, id);
 	});
 	return {

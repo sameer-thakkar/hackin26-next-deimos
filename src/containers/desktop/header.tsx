@@ -1,0 +1,1078 @@
+
+import React from 'react';
+import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import Router from 'next/router';
+import styled, { keyframes } from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Logo from 'Containers/common/logo';
+import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
+
+import Conditional from 'Components/common/conditional';
+import Loader from 'Components/common/loader';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import HoverLink from 'Components/desktop/hoverLink';
+import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
+
+import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
+import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
+import { trackEvent } from 'Utils/analytics';
+import { showCategories } from 'Utils/categoryUtils';
+import {
+	getCollectionUrlAsPath,
+	getCollectionUrlHref,
+	getTopCollectionCardInfoByCityCode,
+} from 'Utils/collectionsUtils';
+import { isServer } from 'Utils/envUtils';
+import {
+	checkIfClassNameExistsInList,
+	checkIfErrorPage,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+} from 'Utils/gen';
+import { error } from 'Utils/logUtils';
+import { checkIfSearchPage } from 'Utils/searchListPage';
+import {
+	getCategoriesInfoByCityCode,
+	getCitiesMap,
+	getCurrenciesMap,
+	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	getCurrentPage,
+	getDomainConfig,
+	getFetchingStatus,
+	getHost,
+	getLanguages,
+	getUser,
+	getUserLandingUrl,
+	isBot,
+} from 'Utils/stateUtils';
+import {
+	doesCurrentRouteIncludeString,
+	getWebPathString,
+	isHomePageUrl,
+} from 'Utils/urlUtils';
+
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollections } from 'Thunks/collections';
+import { changeCity } from 'Actions/city';
+
+import {
+	ALL_COLLECTIONS,
+	DESKTOP_HEADER_Z_INDEX,
+	GLOBAL_CITY_CODE,
+	HEADOUT_SUPPORT_LINE,
+	PAGE_TYPE,
+	SEARCH_LOCATION,
+	SORT_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const UniversalSearchStrip = dynamic(
+	() => import('Components/desktop/universalSearchStrip'),
+);
+const CategoriesDropdownInformation = dynamic(
+	() => import('Containers/desktop/categoriesDropdownInformation'),
+	{
+		ssr: false,
+	},
+);
+
+const OverflowAnimation = keyframes`
+	0% {
+		overflow: hidden;
+	}
+	100% {
+		overflow: visible;
+	}
+`;
+
+const transparentBgGradient = `
+	background: linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);
+`;
+
+const HeaderWrapperStyled = styled.div<{ $transparentBg?: boolean }>`
+	position: sticky;
+	padding-bottom: 0.1px;
+	top: 0;
+	width: 100%;
+	background-color: ${({ $transparentBg }) =>
+		!$transparentBg && colors.WHITE};
+	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
+	z-index: ${DESKTOP_HEADER_Z_INDEX};
+	transform: translateZ(0);
+	border-bottom: ${props =>
+		(props as any).currentPage === PAGE_TYPE.HOME ||
+		(props as any).currentPage === PAGE_TYPE.CITY
+			? 'none'
+			: `1px solid ${colors.GREY_DS.G6}`};
+
+	.header {
+		min-width: 100em;
+		max-width: 120em;
+		margin: 0 auto;
+		justify-content: space-between;
+		padding-top: 1.6em;
+
+		.header-first-row {
+			display: flex;
+			height: 4.8em;
+			flex: 1;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 1.6rem;
+
+			.logo-wrapper {
+				margin-right: 1.6em;
+				display: flex;
+				justify-content: center;
+				flex-direction: column;
+
+				.main-logo-wrapper {
+					height: 24px;
+
+					img {
+						&.whitewash {
+							filter: brightness(0) invert(1);
+						}
+					}
+				}
+			}
+
+			.header-element-section-wrapper {
+				display: flex;
+				align-items: center;
+			}
+
+			.sign-out-link {
+				line-height: 4em;
+				margin-left: 4em;
+
+				&:hover {
+					color: ${colors.PURPS};
+				}
+			}
+
+			.core-loading-dots {
+				margin: 0 1.2em;
+				width: auto;
+			}
+		}
+
+		.left,
+		.right {
+			display: flex;
+		}
+
+		.highlightText {
+			svg line {
+				stroke: ${colors.PURPS} !important;
+			}
+		}
+
+		.header-second-row {
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			height: 4.8rem;
+			transition: all 0.3s linear 0s;
+			animation: ${OverflowAnimation} 0.3s 1;
+
+			.categories-dropdown-header {
+				.categories-dropdown-small-text {
+					font-size: 1.2rem;
+				}
+
+				.categories-dropdown-large-text {
+					display: flex;
+					align-items: center;
+					font-size: 10px;
+
+					svg {
+						width: 1.6rem;
+						height: 1.6rem;
+						margin-right: 0.8rem;
+						transform: translateY(1.5px);
+					}
+				}
+
+				&:hover {
+					.categories-dropdown-large-text {
+						svg path {
+							stroke: ${colors.PURPS};
+						}
+
+						svg line {
+							stroke: ${colors.PURPS} !important;
+						}
+
+						color: ${colors.PURPS};
+					}
+				}
+			}
+
+			.popup-container {
+				position: absolute;
+				top: 0;
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+
+				.popup-div {
+					padding: 0;
+					transform: scaleY(0);
+					transform-origin: top;
+					overflow: hidden;
+					transition: all 0.2s ease-in-out 0s !important;
+					opacity: 0;
+
+					&.popup-center-align {
+						align-self: center;
+						left: auto;
+					}
+
+					&.popup-left-align {
+						align-self: flex-start;
+						left: auto;
+					}
+
+					&.popup-right-align {
+						align-self: flex-end;
+						right: auto;
+					}
+				}
+
+				&.show-popup {
+					.popup-div {
+						overflow: visible;
+						opacity: 1;
+						transform: scaleY(1);
+					}
+
+					.currency-popup-div {
+						overflow: auto;
+					}
+				}
+			}
+		}
+
+		.header-element-wrapper {
+			position: relative;
+			font-size: 10px;
+			margin-right: 3em;
+			cursor: pointer !important;
+			padding: 1.2rem 0;
+
+			&:hover {
+				span.header-element-text {
+					color: ${colors.PURPS} !important;
+				}
+			}
+
+			.header-element {
+				cursor: pointer;
+				white-space: nowrap;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+				&:hover {
+					color: ${colors.PURPS};
+				}
+
+				&:hover {
+					color: ${colors.PURPS};
+				}
+			}
+		}
+	}
+`;
+
+const HeaderElementSection = styled.div`
+	display: flex;
+	margin-left: 0.8rem;
+	cursor: pointer;
+	padding: 0.9rem 1.2rem 1.1rem;
+	position: relative;
+	align-items: center;
+	justify-content: center;
+
+	.descriptionIcon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+
+	.elementText {
+		color: ${colors.GREY['66']};
+		color: ${({
+			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
+			$whiteText,
+		}) => ($whiteText ? colors.WHITE : colors.GREY['44'])};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		margin-left: 0.4rem;
+	}
+
+	.no-margin {
+		margin-left: 0;
+	}
+
+	&:hover,
+	&.selected {
+		background: ${({
+			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
+			$whiteText,
+		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
+		border-radius: 0.4em;
+	}
+
+	.helpIcon {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+`;
+
+const StyledSpan = styled.span`
+	&.header-element-text {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	}
+`;
+
+const GhostViewSection = styled.div`
+	margin: 0;
+	flex: 1;
+	display: flex;
+	height: 4.8em;
+`;
+
+const DropdownContainer = styled.div`
+	display: flex;
+	position: absolute;
+	top: 4.8em;
+	background: ${colors.WHITE};
+	border-radius: 0.4em;
+	padding: 1.2em 0;
+	left: 0;
+	width: max-content;
+	z-index: 99999;
+	max-height: 60em;
+	overflow-y: auto;
+
+	&.currency-language-selector {
+		padding: initial;
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
+		border-radius: 8px;
+		top: 6rem;
+		transform: translateX(min(-68%, -400px));
+		max-height: initial;
+	}
+
+	&.fixed-width {
+		width: 14.8em;
+	}
+
+	&.full-width {
+		width: 100vw;
+	}
+
+	&.app-download-section {
+		display: flex;
+		flex: 1;
+		top: 12em;
+		height: 0;
+		border: 0;
+		padding: 0;
+		transition: height 200ms ease-in-out !important;
+		box-shadow: none;
+	}
+
+	&.show-app-section {
+		height: 38.6rem;
+		border-bottom: 1px solid ${colors.GREY['E2']};
+	}
+
+	&.scrollable {
+		&::-webkit-scrollbar-track {
+			background-color: transparent;
+		}
+
+		&::-webkit-scrollbar {
+			width: 0.2em;
+			height: 0.2em;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background-color: ${colors.GREY['75']};
+		}
+	}
+
+	&.hidden {
+		display: none;
+	}
+`;
+
+const AppDownloadSection = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1.2rem 0;
+
+	&:hover {
+		.elementText {
+			color: ${colors.PURPS};
+		}
+
+		svg path {
+			stroke: ${colors.PURPS};
+		}
+	}
+
+	.app-icon {
+		width: 1.6em;
+		height: 1.6em;
+		cursor: pointer;
+	}
+
+	.elementText {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		margin-left: 0.4rem;
+		cursor: pointer;
+	}
+`;
+
+type HeaderElementsProps = {
+	paramLang?: string;
+	currentPage?: string;
+	currentCityCode?: string;
+	currencyCode?: string;
+	languageCode?: string;
+	landingUrl?: string;
+	currentCityPhoneNumber?: string;
+	onMountDispatch?: (...args: any[]) => any;
+	onCitySelected?: (...args: any[]) => any;
+	dispatchFromNonCities?: (...args: any[]) => any;
+	booking?: any;
+	fetchingStatus?: number;
+	onCityChange?: (...args: any[]) => any;
+	categoriesByCityCode?: any[];
+	location?: any;
+	superCategories?: any;
+	languageMap?: any[];
+	citiesMap?: any;
+	host?: string;
+	showDownloadHeadoutApp?: boolean;
+	showSearch?: boolean;
+	handleSearchBarDropdown?: (...args: any[]) => any;
+	searchBarDropdownStatus?: string;
+};
+
+type HeaderElementsState = any;
+
+class HeaderElements extends React.Component<
+	HeaderElementsProps,
+	HeaderElementsState
+> {
+	state = {
+		headerClass: '',
+		showLanguageDropdown: false,
+		showCurrencyDropdown: false,
+		showMoreElementsDropdown: false,
+		showAppDownloadDropdown: false,
+		selectedCategoryId: ALL_COLLECTIONS,
+	};
+
+	componentDidMount() {
+		const {
+			currentCityCode,
+			// @ts-expect-error TS(2339): Property 'onFetchCategoriesByCityCode' does not ex... Remove this comment to see the full error message
+			onFetchCategoriesByCityCode,
+			// @ts-expect-error TS(2339): Property 'onFetchCollections' does not exist on ty... Remove this comment to see the full error message
+			onFetchCollections,
+			paramLang,
+			currentPage,
+		} = this.props;
+		onFetchCategoriesByCityCode({
+			cityCode: currentCityCode || GLOBAL_CITY_CODE,
+			lang: paramLang,
+		});
+		onFetchCollections({
+			cityCode: currentCityCode || GLOBAL_CITY_CODE,
+			lang: paramLang,
+			limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
+		});
+		const elem = this.selfRef.current;
+		if (!isServer()) {
+			const observer = new MutationObserver(
+				(mutationsList, observerRef) => {
+					mutationsList.forEach(mutation => {
+						const removedNodes = mutation.removedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
+								removedNodes,
+								'webengage-push-down',
+							)
+						) {
+							if (elem) {
+								(elem as any).style.top = '0';
+							}
+							observerRef.disconnect();
+						}
+						const addedNodes = mutation.addedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
+								addedNodes,
+								'webengage-push-down',
+							)
+						) {
+							this.setState({
+								additionalPopupNodeLoaded: true,
+							});
+						}
+					});
+				},
+			);
+			observer.observe(document, {
+				childList: true,
+				subtree: true,
+				attributes: true,
+				characterData: false,
+			});
+		}
+	}
+
+	componentDidUpdate(
+		prevProps: HeaderElementsProps,
+		prevState: HeaderElementsState,
+	) {
+		// @ts-expect-error TS(2339): Property 'additionalPopupNodeLoaded' does not exis... Remove this comment to see the full error message
+		const { additionalPopupNodeLoaded } = this.state;
+		const {
+			// @ts-expect-error TS(2339): Property 'onFetchCategoriesByCityCode' does not ex... Remove this comment to see the full error message
+			onFetchCategoriesByCityCode,
+			currentCityCode,
+			// @ts-expect-error TS(2339): Property 'onFetchCollections' does not exist on ty... Remove this comment to see the full error message
+			onFetchCollections,
+			paramLang,
+			currentPage,
+		} = this.props;
+		if (
+			typeof prevProps.currentCityCode === 'undefined' &&
+			currentCityCode
+		) {
+			onFetchCategoriesByCityCode({
+				cityCode: currentCityCode,
+				lang: paramLang,
+			});
+			onFetchCollections({
+				cityCode: currentCityCode,
+				lang: paramLang,
+				limit: currentPage === PAGE_TYPE.PLACES_TO_VISIT ? 100 : 20,
+			});
+		}
+		if (
+			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
+			additionalPopupNodeLoaded
+		) {
+			const elem = this.selfRef && this.selfRef.current;
+			const additionalPopUpNode = getNodeFromClassName(
+				'webengage-push-down',
+			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
+			const heightChangeInterval = setInterval(() => {
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
+				if (
+					newAdditionalPopUpHeight === additionalPopUpHeight &&
+					newAdditionalPopUpHeight
+				) {
+					clearInterval(heightChangeInterval);
+				}
+				if (elem) {
+					(elem as any).style.top = `${newAdditionalPopUpHeight}px`;
+				}
+				additionalPopUpHeight = newAdditionalPopUpHeight;
+			}, 25);
+		}
+	}
+
+	componentDidCatch(err: any, errInfo: any) {
+		error(err, errInfo);
+	}
+
+	setShowCurrencyDropdown = () => {
+		this.setState({
+			showCurrencyDropdown: !this.state.showCurrencyDropdown,
+			showLanguageDropdown: false,
+			showAppDownloadDropdown: false,
+		});
+	};
+
+	setShowLanguageDropdown = (languageDisplayOverrideFlag: any) => {
+		this.setState({
+			showCurrencyDropdown: false,
+			showLanguageDropdown:
+				languageDisplayOverrideFlag !== undefined
+					? languageDisplayOverrideFlag
+					: !this.state.showLanguageDropdown,
+			showAppDownloadDropdown: false,
+		});
+	};
+
+	setShowAppDownloadDropdown = (val: any) => {
+		if ((this as any).timer && val) {
+			clearTimeout((this as any).timer);
+		}
+		if (!val) {
+			(this as any).timer = setTimeout(() => {
+				this.setState({ showAppDownloadDropdown: val });
+			}, 40);
+		} else {
+			this.setState({
+				showCurrencyDropdown: false,
+				showLanguageDropdown: false,
+				showMoreElementsDropdown: false,
+				showAppDownloadDropdown: val,
+			});
+		}
+	};
+
+	getCollectionsClickUrl = () => {
+		const { paramLang, currentCityCode } = this.props;
+		const langPrefix = paramLang ? `/${paramLang}` : '';
+		return `${langPrefix}/categories/${getWebPathString(
+			currentCityCode || 'NEW_YORK',
+		)}`;
+	};
+
+	getCollectionsClickHref = () => {
+		const { paramLang } = this.props;
+		const langPrefix = paramLang && paramLang !== 'en' ? `/[lang]` : '';
+		return `${langPrefix}/categories/[city]`;
+	};
+
+	getProductClickUrl = () => {
+		const { paramLang, currentCityCode } = this.props;
+		const langPrefix = paramLang ? `/${paramLang}` : '';
+		return `${langPrefix}/tours/${getWebPathString(
+			currentCityCode || 'NEW_YORK',
+		)}?sort-type=${SORT_TYPE.POPULARITY}`;
+	};
+
+	getTopCollectionsLink = () => {
+		// @ts-expect-error TS(2339): Property 'topCollectionsInfoByCityCode' does not e... Remove this comment to see the full error message
+		const { topCollectionsInfoByCityCode, paramLang: lang } = this.props;
+		return (
+			topCollectionsInfoByCityCode &&
+			topCollectionsInfoByCityCode.map((collectionCardInfo: any) => {
+				const { id, displayName, urlSlugs } = collectionCardInfo;
+				const collectionUrlAsPath = getCollectionUrlAsPath({
+					urlSlugs,
+					lang,
+				});
+				const collectionUrlHref = getCollectionUrlHref({
+					id,
+					lang,
+				});
+				return (
+					<Link
+						href={collectionUrlHref}
+						as={collectionUrlAsPath}
+						passHref
+						key={id}
+					>
+						<a className={'header-element-wrapper'}>
+							<div className='header-element'>
+								<StyledSpan className={'header-element-text'}>
+									{displayName}
+								</StyledSpan>
+							</div>
+						</a>
+					</Link>
+				);
+			})
+		);
+	};
+
+	getHeaderLeftItems = () => {
+		const { currentCityCode, host, currentPage, paramLang } = this.props;
+		const { selectedCategoryId } = this.state;
+		const changeCategory = (category: any) => {
+			this.setState({ selectedCategoryId: category });
+		};
+		if (!showCategories({ host })) return null;
+		const text = (
+			<div className='categories-dropdown-header'>
+				<div className='categories-dropdown-large-text'>
+					<HamburgerIcon className={'menu-icon'} />
+					<StyledSpan className={'header-element-text'}>
+						{strings.ALL_CATEGORIES}
+					</StyledSpan>
+				</div>
+			</div>
+		);
+		const headoutPicks = (
+			<HoverLink
+				href={this.getCollectionsClickHref()}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				to={this.getCollectionsClickUrl()}
+				className={`header-element-wrapper headout-picks-popup-div browse-by-categories-popup ${
+					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
+				}`}
+				changeCategory={changeCategory}
+				text={text}
+				isLink={false}
+				key='headout-picks'
+				isHeaderDropdown
+			>
+				<CategoriesDropdownInformation
+					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+					lang={paramLang}
+					cityCode={currentCityCode || GLOBAL_CITY_CODE}
+					selectedCategoryId={selectedCategoryId}
+					setSelectedCategoryId={changeCategory}
+					isHeaderDropdown
+				/>
+			</HoverLink>
+		);
+		const bestSellers = (
+			<div
+				// @ts-expect-error TS(2322): Type '{ children: Element; href: string; onClick: ... Remove this comment to see the full error message
+				href={`${this.props.paramLang ? '/[lang]' : ''}/tours/[city]`}
+				onClick={() => {
+					Router.push(this.getProductClickUrl());
+				}}
+				key='best-sellers'
+			>
+				<div
+					className={`header-element-wrapper ${
+						currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
+					}`}
+				>
+					<div className='header-element'>
+						<StyledSpan className='header-element-text'>
+							{strings.HD_BEST_SELLERS}
+						</StyledSpan>
+					</div>
+				</div>
+			</div>
+		);
+
+		const topThreeCollections = this.getTopCollectionsLink();
+		return [
+			headoutPicks,
+			bestSellers,
+			topThreeCollections && [...topThreeCollections],
+		];
+	};
+
+	// @ts-expect-error TS(7031): Binding element 'nextCityCode' implicitly has an '... Remove this comment to see the full error message
+	cityChange = ({ cityCode: nextCityCode }) => {
+		const {
+			currentCityCode: prevCityCode,
+			onCitySelected,
+			onCityChange,
+		} = this.props;
+		const isSearchPage = checkIfSearchPage(this.props.currentPage);
+		if (isSearchPage && prevCityCode !== nextCityCode) {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			onCitySelected({ cityCode: nextCityCode });
+		} else {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			onCityChange({ cityCode: nextCityCode });
+		}
+	};
+
+	hideHeaderSecondRow = () => {
+		const { location } = this.props;
+
+		return (
+			isHomePageUrl(location.pathname) ||
+			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
+			doesCurrentRouteIncludeString('/cities', location) ||
+			doesCurrentRouteIncludeString('bilink-generator', location) ||
+			doesCurrentRouteIncludeString('/confirmation', location) ||
+			doesCurrentRouteIncludeString('/alts-cancel', location) ||
+			doesCurrentRouteIncludeString('/audio-guide', location)
+		);
+	};
+
+	showHeaderLanguageOnly = () => {
+		const { location } = this.props;
+		return doesCurrentRouteIncludeString('/audio-guide', location);
+	};
+
+	selfRef = React.createRef();
+
+	render() {
+		const { showLanguageDropdown, showAppDownloadDropdown } = this.state;
+		const {
+			landingUrl,
+			host,
+			fetchingStatus,
+			location,
+			// @ts-expect-error TS(2339): Property 'query' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			query,
+			paramLang,
+			currentCityCode,
+			showDownloadHeadoutApp,
+			showSearch,
+			citiesMap,
+			currencyCode,
+			languageMap,
+			languageCode,
+			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
+			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
+			currentPage,
+			// @ts-expect-error TS(2339): Property 'homePageTransparentBar' does not exist o... Remove this comment to see the full error message
+			homePageTransparentBar,
+		} = this.props;
+		const currency =
+			currencyCode ||
+			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
+			citiesMap?.[currentCityCode]?.country?.currency?.code ||
+			'USD';
+		const languageText =
+			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+			languageMap.find(({ code }) => code === languageCode)
+				?.displayName || strings.LANGUAGE;
+		const { headerClass } = this.state;
+		const showHeaderSecondRow = !this.hideHeaderSecondRow();
+		const isErrorPage = checkIfErrorPage(currentPage);
+		const isTransparentHeader =
+			homePageTransparentBar && isHomePageUrl(location.pathname);
+		const shouldShowSearchStrip =
+			!isTransparentHeader &&
+			showSearch &&
+			!doesCurrentRouteIncludeString('/audio-guide', location);
+		return (
+			<HeaderWrapperStyled
+				currentPage={currentPage}
+				className='header-wrapper'
+				$transparentBg={isTransparentHeader}
+				// @ts-expect-error TS(2769): No overload matches this call.
+				ref={this.selfRef}
+			>
+				<div className={`header ${headerClass}`.trim()}>
+					<div className='header-first-row'>
+						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
+						<Logo
+							forceFullyWhitewash={isTransparentHeader}
+							clickUrl={landingUrl || '/'}
+						/>
+
+						<Conditional if={shouldShowSearchStrip}>
+							<UniversalSearchStrip
+								// @ts-expect-error TS(2322): Type '{ searchLocation: string; onCityChange: ({ c... Remove this comment to see the full error message
+								searchLocation={SEARCH_LOCATION.TOP}
+								onCityChange={this.cityChange}
+								host={host}
+								location={location}
+								query={query}
+								lang={paramLang}
+								searchBarDropdownStatus={
+									searchBarDropdownStatus
+								}
+								handleSearchBarDropdown={
+									handleSearchBarDropdown
+								}
+								setFetchNearbyCities={setFetchNearbyCities}
+							/>
+						</Conditional>
+						<div className='header-element-section-wrapper'>
+							<Conditional
+								if={!(showSearch && showHeaderSecondRow)}
+							>
+								<GhostViewSection />
+							</Conditional>
+
+							<Conditional if={!isErrorPage}>
+								<HeaderElementSection
+									// @ts-expect-error TS(2769): No overload matches this call.
+									$whiteText={isTransparentHeader}
+									className={`notranslate ${
+										showLanguageDropdown ? 'selected' : ''
+									}`}
+									onClick={() =>
+										// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
+										this.setShowLanguageDropdown()
+									}
+								>
+									<span className='elementText'>
+										{languageText} / {currency}
+									</span>
+
+									<DropdownContainer
+										className={`currency-language-selector ${
+											!showLanguageDropdown
+												? 'hidden'
+												: ''
+										}`}
+									>
+										<LanguageCurrencyPicker
+											location={location}
+											paramLang={paramLang}
+											languageCode={languageCode}
+											currencyCode={currency}
+											onCloseModal={() =>
+												this.setShowLanguageDropdown(
+													false,
+												)
+											}
+										/>
+									</DropdownContainer>
+								</HeaderElementSection>
+							</Conditional>
+
+							<Conditional if={!this.showHeaderLanguageOnly()}>
+								<Link
+									href={`${paramLang ? `/[lang]` : ''}/help`}
+									as={`${
+										paramLang ? `/${paramLang}` : ''
+									}/help`}
+									passHref
+								>
+									<a
+										onClick={() =>
+											trackEvent({
+												eventName:
+													'Help Navbar Button Clicked',
+											})
+										}
+									>
+										<HeaderElementSection
+											// @ts-expect-error TS(2769): No overload matches this call.
+											$whiteText={isTransparentHeader}
+										>
+											<HelpIcon
+												stroke={
+													isTransparentHeader &&
+													'#fff'
+												}
+												className='helpIcon'
+											/>
+											<span className='elementText'>
+												{strings.CMN_CONTACT.help}
+											</span>
+										</HeaderElementSection>
+									</a>
+								</Link>
+								<HeaderLoginBox
+									// @ts-expect-error TS(2769): No overload matches this call.
+									tertiaryButton={isTransparentHeader}
+								/>
+								<Loader fetchingStatus={fetchingStatus} />
+							</Conditional>
+						</div>
+					</div>
+					{showHeaderSecondRow && (
+						<div className='header-second-row'>
+							<div className='left'>
+								{this.getHeaderLeftItems()}
+							</div>
+							<div className='right'>
+								<Conditional if={showDownloadHeadoutApp}>
+									<AppDownloadSection
+										onMouseEnter={() =>
+											this.setShowAppDownloadDropdown(
+												true,
+											)
+										}
+										onMouseLeave={() =>
+											this.setShowAppDownloadDropdown(
+												false,
+											)
+										}
+									>
+										<AppIconSvg className='app-icon' />
+										<span className='elementText'>
+											{strings.CMN_DOWNLOAD_APP}
+										</span>
+										<DropdownContainer
+											className={`full-width app-download-section ${
+												showAppDownloadDropdown
+													? 'show-app-section'
+													: ''
+											}`}
+										>
+											<DownloadAppSection />
+										</DropdownContainer>
+									</AppDownloadSection>
+								</Conditional>
+							</div>
+						</div>
+					)}
+				</div>
+			</HeaderWrapperStyled>
+		);
+	}
+}
+
+const mapStateToProps = (state: any, ownProps: any) => {
+	const currentCityCode = getCurrentCityCode(state);
+	const { location } = ownProps;
+	const { query } = location;
+	const { lang: paramLang } = query;
+	const user = getUser(state);
+	return {
+		currentCityCode,
+		user,
+		query,
+		paramLang,
+		location,
+		currentPage: getCurrentPage(state),
+		languageCode: getCurrentLanguageCode(state),
+		currencyCode: getCurrentCurrency(state),
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state)?.phoneNumber
+			: HEADOUT_SUPPORT_LINE,
+		fetchingStatus: getFetchingStatus(state),
+		languageMap: getLanguages(state),
+		citiesMap: getCitiesMap(state),
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		currenciesMap: getCurrenciesMap(state),
+		categoriesByCityCode: getCategoriesInfoByCityCode(
+			state,
+			currentCityCode,
+		),
+		topCollectionsInfoByCityCode: getTopCollectionCardInfoByCityCode(
+			state,
+			currentCityCode,
+		),
+		isBot: isBot(state),
+		showDownloadHeadoutApp:
+			getDomainConfig(state)?.['showDownloadHeadoutApp'],
+		showSearch: getDomainConfig(state)?.['showSearch'],
+	};
+};
+
+const mapDispatchToProps = {
+	onFetchCategoriesByCityCode: fetchCategoriesByCityCode,
+	onCitySelected: changeCity,
+	onFetchCollections: fetchCollections,
+};
+
+const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);
+
+export default Header;

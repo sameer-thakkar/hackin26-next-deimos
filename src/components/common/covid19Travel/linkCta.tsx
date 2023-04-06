@@ -24,7 +24,7 @@ const Icon = styled.span`
 	}
 `;
 
-const LinkCTA = ({ href, text }) => {
+const LinkCTA = ({ href, text }: any) => {
 	return (
 		<Anchor href={href} target='_blank' rel='noopener noreferrer'>
 			{text}

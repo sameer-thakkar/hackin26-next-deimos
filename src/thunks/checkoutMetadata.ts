@@ -25,7 +25,7 @@ interface TfetchCheckoutMetadataParams {
 
 export const fetchCheckoutMetadata =
 	({ id, requestArray }: TfetchCheckoutMetadataParams) =>
-	(dispatch, getState) => {
+	(dispatch: any, getState: any) => {
 		const lang: string = getCurrentLanguageCode(getState());
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),

@@ -1,0 +1,53 @@
+import React from 'react';
+
+import { formatPrice } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
+import LSpan from './localizedTags/localizedSpan';
+
+type Props = {
+    priceTag?: any;
+    showFrom?: boolean;
+};
+
+const PriceInfoSeatMap = ({ priceTag, showFrom }: Props) => {
+	if (!priceTag) {
+		return null;
+	}
+	const { price, originalPrice, discountInPercent, currency } = priceTag;
+	const discountValue = discountInPercent || 0;
+	return (
+		<div className='from-price-wrapper-seatmap'>
+			{showFrom ? (
+				<div className='from-text-container'>
+					<LSpan className='text from-text'>{strings.FROM}</LSpan>
+				</div>
+			) : null}
+			<div className='left-right-section'>
+				<LSpan className='text original-price'>
+					{originalPrice > price
+						? formatPrice(originalPrice, currency)
+						: ''}
+				</LSpan>
+				<span className='text final-price'>
+					{formatPrice(price, currency)}
+				</span>
+			</div>
+			<div>
+				<LSpan
+					className={`discount ${
+						discountInPercent >= 3 ? '' : 'hidden'
+					}`}
+				>
+					{strings.formatString(
+						strings.VPPI_DISCOUNT,
+						discountValue.toFixed(),
+					)}
+				</LSpan>
+			</div>
+		</div>
+	);
+};
+
+export default PriceInfoSeatMap;

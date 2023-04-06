@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const AppleLogoSvg = props => {
+export const AppleLogoSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 43 54' {...props}>
 			<g fill='#545454' fillRule='nonzero'>

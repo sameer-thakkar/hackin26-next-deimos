@@ -20,6 +20,7 @@ interface Props {
 }
 const StudentAndGraduatePageElements = (props: Props) => {
 	const { lang, helmetFunctions } = props;
+// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 	const connectLink = STUDENTBEANS_CONNECT_LINK?.[lang ?? 'en'];
 
 	return (

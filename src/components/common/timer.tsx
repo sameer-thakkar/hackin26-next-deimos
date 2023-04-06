@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -74,7 +75,9 @@ interface Interval {
 
 const Timer = ({
 	expiryTime,
+	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'String'.
 	text = null,
+	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Function'.
 	onTimeOver = null,
 	isDesktop,
 	isModal,
@@ -89,6 +92,7 @@ const Timer = ({
 	let intervalRef = useRef<Interval>();
 	const tick = () => {
 		setTimeLeft(calculateTimeLeft(expiryTime));
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		if (timeLeft <= 0) intervalRef.current.stop(intervalRef.current.value);
 	};
 	useEffect(() => {

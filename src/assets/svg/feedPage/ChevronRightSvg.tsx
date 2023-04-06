@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const ChevronRightSvg = props => {
+export const ChevronRightSvg = (props: any) => {
 	return (
 		<svg
 			viewBox='0 0 6 12'

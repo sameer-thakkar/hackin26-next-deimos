@@ -10,6 +10,7 @@ const initialState: CollectionByIdStoreType = {
 	status: {},
 };
 
+// @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
 export const collectionsStore = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_COLLECTIONS_DATA_BY_ID: {

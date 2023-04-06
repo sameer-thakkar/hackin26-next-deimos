@@ -1,4 +1,5 @@
 import dateFormat from 'dateformat';
+import type { Dayjs } from 'dayjs';
 
 import dayjs from 'Utils/dayjsUtil';
 
@@ -10,7 +11,7 @@ import { strings } from 'Constants/strings';
  * @param formatAsString reference: https://github.com/felixge/node-dateformat
  * @param timeZone City Timezone, pass 'true' for UTC
  */
-export const format = (date, formatAsString, timeZone?: boolean) => {
+export const format = (date: any, formatAsString: any, timeZone?: boolean) => {
 	return dateFormat(date, formatAsString, timeZone);
 };
 
@@ -19,13 +20,16 @@ export const format = (date, formatAsString, timeZone?: boolean) => {
  * @param timeAsString in HH:MM:SS format
  * @param formatAsString reference: https://github.com/felixge/node-dateformat
  */
-export const formatTime = (timeAsString, formatAsString = 'h:MM TT') => {
+export const formatTime = (
+	timeAsString?: string,
+	formatAsString = 'h:MM TT',
+) => {
 	const dateAsString = format(new Date(), 'yyyy-mm-dd');
 	const jsDate = localDateTimetoJSDate(dateAsString, timeAsString);
 	return format(jsDate, formatAsString);
 };
 
-export const formatDurationToHoursMinutes = durationInMillis => {
+export const formatDurationToHoursMinutes = (durationInMillis: number) => {
 	const duration = dayjs.duration(durationInMillis);
 	const days = duration.days();
 	let hours = duration.hours();
@@ -56,38 +60,44 @@ export const formatDurationToHoursMinutes = durationInMillis => {
 	return res.trim();
 };
 
-export const formatDateToYYYYMMDD = myDate => {
+export const formatDateToYYYYMMDD = (myDate: any) => {
 	return `${myDate.getFullYear()}-${`0${myDate.getMonth() + 1}`.slice(
 		-2,
 	)}-${`0${myDate.getDate()}`.slice(-2)}`;
 };
 
-export const getHumanReadableDate = formattedDate => {
+export const getHumanReadableDate = (formattedDate: string) => {
 	return dayjs(formattedDate, 'YYYY-MM-DD').format('Do MMM');
 };
 
-export const getDayJSLocaleAndHumanReadableDate = (formattedDate, lang) => {
+export const getDayJSLocaleAndHumanReadableDate = (
+	formattedDate: string,
+	lang: string,
+) => {
 	dayjs.locale(lang);
 	return getHumanReadableDate(formattedDate);
 };
 
-export const getHumanReadableTime = formattedTime => {
+export const getHumanReadableTime = (formattedTime?: string) => {
 	return dayjs(formattedTime, 'HH:mm:ss').format('LT');
 };
 
-export const getHumanReadableDateTime = inventory => {
+export const getHumanReadableDateTime = (inventory: any) => {
 	const humanReadableDate = getHumanReadableDate(inventory?.startDate);
 	const humanReadableTime = getHumanReadableTime(inventory?.startTime);
 
 	return `${humanReadableDate} at ${humanReadableTime}`;
 };
 
-export const localDateToJsDate = dateString => {
+export const localDateToJsDate = (dateString?: string) => {
 	if (!dateString) return '';
 	return dayjs(dateString, 'YYYY-MM-DD').toDate();
 };
 
-export const localDateTimetoJSDate = (dateString, timeString) => {
+export const localDateTimetoJSDate = (
+	dateString: string,
+	timeString?: string,
+) => {
 	if (!timeString) {
 		return dayjs(`${dateString}`, 'YYYY-MM-DD');
 	}
@@ -98,7 +108,10 @@ export const localDateTimetoJSDate = (dateString, timeString) => {
 	).toDate();
 };
 
-export const localDateTimeToDayJSDate = (dateString, timeString) => {
+export const localDateTimeToDayJSDate = (
+	dateString: string,
+	timeString?: string,
+) => {
 	if (!timeString) {
 		return dayjs(`${dateString}`, 'YYYY-MM-DD');
 	}
@@ -106,15 +119,18 @@ export const localDateTimeToDayJSDate = (dateString, timeString) => {
 	return dayjs(`${dateString} ${timeString ?? ''}`, 'YYYY-MM-DD HH:mm:ss');
 };
 
-export const formatUsingDayJS = (date, formatString) => {
+export const formatUsingDayJS = (
+	date: string | Date | Dayjs,
+	formatString: string,
+) => {
 	return dayjs(date).format(formatString).toString().replace('.', '');
 };
 
-export const addDay = (date, nDaysToAdd) => {
+export const addDay = (date: Date | string, nDaysToAdd: number) => {
 	return dayjs(date).add(nDaysToAdd, 'days').toDate();
 };
 
-export const timeComparator = (a, b) => {
+export const timeComparator = (a: any, b: any) => {
 	return dayjs(a.key, 'H:m:s').unix() - dayjs(b.key, 'H:m:s').unix();
 };
 
@@ -133,18 +149,26 @@ export const getLocalTimezone = () => {
 	return dayjs.tz.guess();
 };
 
-export const nextDateFormatted = (dateString, format = 'YYYY-MM-DD') => {
+export const nextDateFormatted = (
+	dateString: string | Date,
+	format = 'YYYY-MM-DD',
+) => {
 	const dateDayJS = dayjs(dateString, 'YYYY-MM-DD');
 	const nextDayDayJS = dateDayJS.add(1, 'days');
 	return nextDayDayJS.format(format);
 };
 
-export const formatInMonthTitleFormat = date => dayjs(date).format('MMMM YYYY');
+export const formatInMonthTitleFormat = (date: string) =>
+	dayjs(date).format('MMMM YYYY');
 
-export const formatToInventoryTime = time =>
+export const formatToInventoryTime = (time: string | null) =>
 	dayjs(time, 'HH:mm').format('HH:mm:ss');
 
-export const getLastAndFirstDayOfMonthAndYear = (year, month, isLastDayDate) =>
+export const getLastAndFirstDayOfMonthAndYear = (
+	year: number,
+	month: number,
+	isLastDayDate: boolean,
+) =>
 	dayjs(
 		new Date(
 			year,
@@ -153,24 +177,36 @@ export const getLastAndFirstDayOfMonthAndYear = (year, month, isLastDayDate) =>
 		),
 	).format('YYYY-MM-DD');
 
-export const computeDaysTillExperience = (experienceDate, timeZone) =>
-	dayjs(experienceDate).diff(dayjs().tz(timeZone), 'days');
+export const computeDaysTillExperience = (
+	experienceDate: string,
+	timeZone: string,
+) => dayjs(experienceDate).diff(dayjs().tz(timeZone), 'days');
 
 export const computeDaysTillExperienceWithTime = ({
 	experienceDate,
 	experienceTime,
 	timeZone,
+}: {
+	experienceDate?: string;
+	experienceTime: string;
+	timeZone: string;
 }) =>
 	dayjs(`${experienceDate} ${experienceTime}`).diff(
 		dayjs().tz(timeZone),
 		'days',
 	);
 
-export const getDurationInHours = duration => Math.round(duration / 60);
+export const getDurationInHours = (duration: number) =>
+	Math.round(duration / 60);
 
-export const getDurationInDays = duration => Math.round(duration / 1440);
+export const getDurationInDays = (duration: number) =>
+	Math.round(duration / 1440);
 
-export const toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
+export const toLocalDateTime = (
+	dateStr: string,
+	timeStr: string,
+	originalTimezone: string,
+) => {
 	const dateObj = dayjs(`${dateStr} ${timeStr}`).tz(originalTimezone).local();
 	return {
 		date: dateObj.format('YYYY-MM-DD'),
@@ -183,6 +219,11 @@ export const datetimeStrToTimezone = ({
 	timeStr,
 	targetTimezone,
 	originalTimezone,
+}: {
+	dateStr: string;
+	timeStr: string;
+	targetTimezone: string;
+	originalTimezone: string;
 }) => {
 	const dateObj = dayjs(`${dateStr} ${timeStr}`)
 		.tz(originalTimezone)
@@ -219,6 +260,11 @@ export const experienceDateTimeToUTC = ({
 	timeStr,
 	targetTimezone,
 	originalTimezone,
+}: {
+	dateStr: string;
+	timeStr: string;
+	targetTimezone: string;
+	originalTimezone: string;
 }) => {
 	const UTCDayJSObj = dayjs(`${dateStr} ${timeStr}`)
 		.tz(originalTimezone)
@@ -231,7 +277,7 @@ export const experienceDateTimeToUTC = ({
  * @param {string} timeAsString in HH:MM:SS format
  * @param {string} [locale] locale/lang - en, fr, it, de, etc.
  */
-export const formatTimeLocalised = (timeAsString, locale) => {
+export const formatTimeLocalised = (timeAsString: string, locale: string) => {
 	const localLocale = dayjs(timeAsString, 'hh:mm:ss');
 	if (locale) {
 		localLocale.locale(locale);
@@ -239,12 +285,12 @@ export const formatTimeLocalised = (timeAsString, locale) => {
 	return localLocale.format('LT');
 };
 
-export const formatToDay = dayJSDate =>
+export const formatToDay = (dayJSDate: any) =>
 	dayJSDate.format('ddd').replace('.', '');
 
 /* If the first available date is today or tomorrow, replace day with it
  * */
-export const getDayName = dayJSDate => {
+export const getDayName = (dayJSDate: any) => {
 	const today = dayjs().startOf('day');
 	const tomorrow = today.clone().add(1, 'days').startOf('day');
 	if (dayJSDate.isSame(today, 'd')) {
@@ -256,18 +302,26 @@ export const getDayName = dayJSDate => {
 	return formatToDay(dayJSDate);
 };
 
-export const checkIfDateInBetweenDateRange = ({ date, startDate, endDate }) => {
+export const checkIfDateInBetweenDateRange = ({
+	date,
+	startDate,
+	endDate,
+}: {
+	date: string;
+	startDate: string;
+	endDate: string;
+}) => {
 	return dayjs(date).isBetween(dayjs(startDate), dayjs(endDate));
 };
 
-export const sortDateArray = dates =>
+export const sortDateArray = (dates: string[]) =>
 	dates.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
 
-export const isDateValid = date => dayjs(date).isValid();
+export const isDateValid = (date: string) => dayjs(date).isValid();
 
-const getPaddedNumber = value => (value < 10 ? `0${value}` : value);
+const getPaddedNumber = (value: number) => (value < 10 ? `0${value}` : value);
 
-export const getHumanReadableDuration = durationInMilliseconds => {
+export const getHumanReadableDuration = (durationInMilliseconds: number) => {
 	const durationInSeconds = Math.floor(durationInMilliseconds / 1000);
 	const hours = Math.floor(durationInSeconds / 3600);
 	const minutes = Math.floor(durationInSeconds / 60) % 60;
@@ -279,7 +333,7 @@ export const getHumanReadableDuration = durationInMilliseconds => {
 		: `${getPaddedNumber(minutes)}:${getPaddedNumber(seconds)}`;
 };
 
-export const calculateTimeLeft = expiryTimeDateObject => {
+export const calculateTimeLeft = (expiryTimeDateObject: any) => {
 	let currentTime = new Date();
 	return (
 		Math.floor(
@@ -288,7 +342,7 @@ export const calculateTimeLeft = expiryTimeDateObject => {
 	);
 };
 
-export const getCurrentDateInTimezone = targetTimezone =>
+export const getCurrentDateInTimezone = (targetTimezone: string) =>
 	dayjs().tz(targetTimezone);
 
 export default dayjs;

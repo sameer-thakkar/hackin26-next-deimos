@@ -113,11 +113,15 @@ const VoucherBody = ({
 	return (
 		<VoucherContainer>
 			<VoucherLogoContainer>
+{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
 			</VoucherLogoContainer>
+
 			<Conditional if={isDummy}>
+{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 				<CalloutBanner type='isDummy' />
 			</Conditional>
+
 			<Conditional if={multiplePage}>
 				<PageIndicator>
 					<Image
@@ -143,6 +147,7 @@ const VoucherBody = ({
 					<h2>{tourGroupName}</h2>
 					<p className='tour-name'>{tourName}</p>
 				</div>
+
 				<Conditional if={vendorImage}>
 					<VendorImage>
 						<Image
@@ -155,6 +160,7 @@ const VoucherBody = ({
 				</Conditional>
 			</VoucherHeaderContainer>
 			<VoucherTicketContainer>
+
 				<Conditional
 					if={
 						calloutVisibilityOverride !==
@@ -163,6 +169,7 @@ const VoucherBody = ({
 				>
 					<hr />
 				</Conditional>
+
 				<Conditional if={!hideAttachments}>
 					<div className='voucher-ticket-header'>
 						<LH2>
@@ -172,11 +179,13 @@ const VoucherBody = ({
 								? strings.VOUCHER.CONFIRMATION_NUMBER
 								: strings.VOUCHER.SCAN_TICKETS}
 						</LH2>
+
 						<Conditional if={multipleTickets}>
 							<LP className='ticket-subheading'>
 								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
 							</LP>
 						</Conditional>
+
 						<Conditional
 							if={ticketType.pdf?.length >= 1 && !multipleTickets}
 						>
@@ -187,10 +196,14 @@ const VoucherBody = ({
 					</div>
 				</Conditional>
 
+
 				<Conditional if={escortedEntry}>
+{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner type='isEscortedEntry' />
 				</Conditional>
+
 				<Conditional if={slotSubmissionLink}>
+{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner
 						type='isPseudoOpenDated'
 						availableSlotsLink={availableSlotsLink}
@@ -198,6 +211,7 @@ const VoucherBody = ({
 						slotSubmissionLink={slotSubmissionLink}
 					/>
 				</Conditional>
+
 				<Conditional if={!hideAttachments}>
 					<TicketSection
 						ticketType={ticketType}
@@ -252,6 +266,7 @@ const VoucherBody = ({
 					}
 				/>
 			</VoucherPaxDetails>
+
 			<Conditional if={extraInformationHtml}>
 				<div>
 					<hr />
@@ -289,6 +304,7 @@ const VoucherBody = ({
 					</VoucherFooterSection>
 				</div>
 			</Conditional>
+
 			<Conditional if={cancellationPolicy}>
 				<div>
 					<hr />
@@ -323,6 +339,7 @@ const VoucherBody = ({
 				/>
 			</VoucherHelpSection>
 			<hr />
+
 			<Conditional if={isDisneyVoucher && multiplePage}>
 				<DisneyVoucherDetails
 					bookingPurchaseDate={

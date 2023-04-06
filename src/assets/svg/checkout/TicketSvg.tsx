@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TicketSvg = props => {
+export const TicketSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<g clipPath='url(#clip0)'>

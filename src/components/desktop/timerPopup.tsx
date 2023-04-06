@@ -376,11 +376,16 @@ const TimerPopup = ({
 		</CloseModal>
 	);
 
-	const getBannerDescriptionHTML = (title, desc, isInformationTypeBanner) => (
+	const getBannerDescriptionHTML = (
+		title: any,
+		desc: any,
+		isInformationTypeBanner: any,
+	) => (
 		<DescriptionSection isInformationTypeBanner={isInformationTypeBanner}>
 			<Conditional if={title}>
 				<Title className='block notranslate'>{title}</Title>
 			</Conditional>
+
 			<Conditional if={desc}>
 				<DangerousHTML
 					className={'description'}
@@ -398,6 +403,7 @@ const TimerPopup = ({
 					? strings.FREE_TOUR_CONTENT.POPUP_COPY
 					: actionPrimary.text;
 		}
+		// @ts-expect-error TS(2454): Variable 'actionText' is used before being assigne... Remove this comment to see the full error message
 		if (!actionText) {
 			switch (type) {
 				default:
@@ -419,6 +425,7 @@ const TimerPopup = ({
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
+
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
 						</Conditional>
@@ -437,6 +444,7 @@ const TimerPopup = ({
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
+
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
 						</Conditional>
@@ -502,6 +510,7 @@ const TimerPopup = ({
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
+
 						<Conditional if={tnc}>
 							<TermsAndCondition className='block'>{`* ${tnc}`}</TermsAndCondition>
 						</Conditional>
@@ -626,6 +635,7 @@ const TimerPopup = ({
 							? 'full-width-banner'
 							: ''
 					}`}
+					// @ts-expect-error TS(2769): No overload matches this call.
 					dimensionsStyle={dimensionsStyle}
 					onRequestClose={onModalClose}
 				>
@@ -638,14 +648,16 @@ const TimerPopup = ({
 									background={background}
 								>
 									<Conditional if={expiryTime}>
+										{/* @ts-expect-error TS(2345): Argument of type 'Duration | undefined' is not ass... Remove this comment to see the full error message */}
 										{getTimerHTML(timeRemaining)}
 									</Conditional>
+
 									<Conditional
 										if={background && background?.url}
 									>
 										<BannerDisplayImage
 											src={getImgixCompressedImageUrl(
-												background?.url,
+												background?.url || '',
 											)}
 											alt='Free Tour Image'
 										/>

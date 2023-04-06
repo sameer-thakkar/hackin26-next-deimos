@@ -1,0 +1,586 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { TextBlock } from '@headout/aer';
+
+import DateList from 'Containers/common/horizontalDateList';
+import TourWrapperSection from 'Containers/common/tourWrapper';
+
+import BookPageBanner from 'Components/common/bookPageBanner';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getCheckoutMetadataRequestObject,
+	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
+	isSingleTourProduct,
+	isUnavailableProduct,
+} from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getBookPageInstructions } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getDomainConfig,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+	PAGE_TYPE,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+import SingleDateBlock from '../common/singleDate';
+
+import BottomBar from './bottomBar';
+import TimeList from './timeList';
+
+const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
+const SelectScreenWrapper = styled.div`
+	display: flex;
+	row-gap: 4rem;
+	flex-direction: column;
+	margin: ${({
+		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message
+		hasBookPageInstructions,
+	}) => (hasBookPageInstructions ? '1.6rem auto 3.2rem' : '3.2rem auto')};
+
+	.page-loader {
+		z-index: 10;
+		position: fixed;
+	}
+`;
+
+const Section = styled.div`
+	display: flex;
+	flex-direction: column;
+	row-gap: 2.4rem;
+	& > p {
+		margin-left: 2.4rem;
+	}
+`;
+
+const SingleTourTimeList = styled.div`
+	margin: 0 2.4rem;
+	.single-time-slot-mode {
+		margin: 0;
+	}
+`;
+
+type SelectScreenProps = {
+	id?: string;
+	params?: any;
+	location?: any;
+	product?: any;
+	pricing?: any;
+	booking?: any;
+	onMountDispatch?: (...args: any[]) => any;
+	onTimeListClose?: (...args: any[]) => any;
+	selectedDate?: string;
+	selectedTourId?: number;
+	selectedVariantId?: number;
+	selectedTime?: string;
+	setBookingVariant: (...args: any[]) => any;
+	setBookingTour: (...args: any[]) => any;
+};
+
+type SelectScreenState = any;
+
+class SelectScreen extends React.Component<
+	SelectScreenProps,
+	SelectScreenState
+> {
+	state = {
+		isCalendarOpen: false,
+		calendarComp: null,
+		showLoader: false,
+		isNextAvailableDateClick: false,
+		showPromoBanner: false,
+	};
+
+	componentDidMount() {
+		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
+		const { pricing, product, router, domainConfig } = this.props;
+		const { couponCode } = router.query;
+		if (couponCode) this.setState({ showPromoBanner: true });
+		const { listingPrice, id } = product;
+		if (!listingPrice) return;
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing, product);
+
+		triggerSelectPageEvents({
+			flowType,
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+			mbName,
+		});
+	}
+
+	componentDidUpdate(prevProps: SelectScreenProps) {
+		const {
+			id,
+			selectedTourId,
+			selectedDate,
+			pricing,
+			// @ts-expect-error TS(2339): Property 'isPriceFetchInProgress' does not exist o... Remove this comment to see the full error message
+			isPriceFetchInProgress,
+			// @ts-expect-error TS(2339): Property 'clearBookingTime' does not exist on type... Remove this comment to see the full error message
+			clearBookingTime,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData,
+			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
+			isOpenDated,
+			booking,
+			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
+			onFetchCheckoutMetadata,
+		} = this.props;
+		const {
+			selectedDate: prevSelectedDate,
+			selectedTourId: prevSelectedTourId,
+		} = prevProps;
+		if (!pricing || isPriceFetchInProgress) return;
+		const { inventoryStructure } = inventoryData;
+		if (!selectedTourId && isSingleTourProduct(inventoryStructure)) {
+			this.setDefaultTour();
+		}
+		if (prevSelectedDate !== selectedDate) {
+			clearBookingTime(id);
+		}
+		if (isOpenDated && prevSelectedTourId !== selectedTourId) {
+			const checkoutMetadataRequestObject =
+				getCheckoutMetadataRequestObject({
+					booking,
+					pricing,
+				});
+			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
+		}
+
+		if (!(this.state as any).isPageLoadTracked)
+			this.setState(
+				{
+					isPageLoadTracked: true,
+				},
+				() => {
+					trackPageLoaded({
+						pageType: PAGE_TYPE.SELECT,
+						// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
+						'Flow Type': getAnalyticsFlowType(pricing),
+					});
+				},
+			);
+	}
+
+	onMoreDatesClick = () => {
+		const {
+			id,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { inventoryStructure },
+		} = this.props;
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		this.setState({ showLoader: true });
+		import(
+			/* webpackChunkName: 'MobileBookingCalendar' */ './moreDatesPopup'
+		).then(component => {
+			this.setState({
+				isCalendarOpen: true,
+				calendarComp: component.default,
+				showLoader: false,
+			});
+		});
+		trackEvent({
+			eventName: 'Calendar Viewed',
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
+		});
+	};
+
+	onCalendarClose = () => {
+		this.setState({ isCalendarOpen: false });
+	};
+
+	onClickClosestAvailableDate = (val: any) => {
+		this.setState({
+			isNextAvailableDateClick: val,
+		});
+	};
+	closePromoBanner = () => {
+		this.setState({ showPromoBanner: false });
+	};
+	setDefaultTour = () => {
+		const { id, pricing, setBookingTour, setBookingVariant } = this.props;
+		const { availabilities, tourMap } = pricing;
+		// For page to function, need to set tourId if single tour products
+		if (availabilities.length > 0) {
+			const { tourId } = availabilities?.[0] ?? {};
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = tour?.variantId;
+			setBookingVariant({ id, variantId, defaultSelection: true });
+			setBookingTour(id, tourId, true);
+		}
+	};
+
+	getMoreDatesHTML = () => {
+		const svg = <CalendarIconSvg />;
+
+		return (
+			<div className='more-dates-wrapper' onClick={this.onMoreDatesClick}>
+				{svg}
+				<a className='more-dates-text'>
+					<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
+				</a>
+			</div>
+		);
+	};
+
+	getTimeSectionHTML = () => {
+		const { id, selectedTourId, pricing, selectedDate } = this.props;
+		const { inventoryMapByTourDate } = pricing;
+		const inventoryTimeSlots =
+			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
+		const shouldAutoScroll = isSingleTime ? true : false;
+
+		return (
+			<Conditional if={!!selectedTourId}>
+				<SingleTourTimeList>
+					<TimeList
+						id={id}
+						tourId={selectedTourId}
+						shouldAutoScroll={shouldAutoScroll}
+					/>
+				</SingleTourTimeList>
+			</Conditional>
+		);
+	};
+
+	getTourTimeSectionTitle = () => {
+		const {
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData: { inventoryStructure },
+		} = this.props;
+
+		if (isUnavailableProduct(inventoryStructure)) {
+			return null;
+		}
+
+		if (isSingleTourProduct(inventoryStructure)) {
+			return strings.VP_TITLE_TIME;
+		}
+
+		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
+	};
+
+	showBottomBar = (showTimeStep: any) => {
+		const {
+			id,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			// @ts-expect-error TS(2339): Property 'subStage' does not exist on type 'Readon... Remove this comment to see the full error message
+			subStage,
+			params: { lang, couponCode },
+			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
+			isOpenDated,
+		} = this.props;
+		const stage = isOpenDated
+			? BOOKING_FLOW_STAGE.CHECKOUT
+			: BOOKING_FLOW_STAGE.SELECT;
+		const nextStage =
+			subStage === '' && showTimeStep && !isOpenDated
+				? BOOKING_FLOW_SUBSTAGE.TIME
+				: BOOKING_FLOW_SUBSTAGE.PAX;
+		let tourOrTimeError = '';
+		if (!selectedVariantId) {
+			tourOrTimeError = strings.SELECT_TICKET_TYPE;
+		} else if (!selectedTime) {
+			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
+		}
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage: nextStage,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+			subStage: nextStage,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		return (
+			<BottomBar
+				id={id}
+				show={!!selectedTourId}
+				nextRoute={nextRoute}
+				nextUrl={nextUrl}
+				drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+				error={tourOrTimeError}
+				isOpenDated={isOpenDated}
+			/>
+		);
+	};
+
+	render() {
+		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
+			this.state;
+
+		const {
+			id,
+			children,
+			pricing,
+			product,
+			// @ts-expect-error TS(2339): Property 'isPriceFetchInProgress' does not exist o... Remove this comment to see the full error message
+			isPriceFetchInProgress,
+			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+			inventoryData,
+			// @ts-expect-error TS(2339): Property 'subStage' does not exist on type 'Readon... Remove this comment to see the full error message
+			subStage,
+			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
+			isOpenDated,
+		} = this.props;
+		const { selectedDate, selectedTourId } = this.props;
+		if (isPriceFetchInProgress) return <PageLoader />;
+
+		const { inventory, inventoryMapByTourDate } = pricing;
+		const { inventoryStructure } = inventoryData;
+		const isSingleDateProduct =
+			isSingleDateProductFromBookingFlowUtils(inventoryStructure);
+		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const inventoryTimeSlots =
+			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
+			inventoryMapByTourDate?.[selectedTourId]?.[selectedDate];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
+		const timeSelectionTitle = this.getTourTimeSectionTitle();
+		const bookPageInstructions = getBookPageInstructions(product);
+		const hasBookPageInstructions = !!bookPageInstructions;
+		return (
+			<SelectScreenWrapper
+				// @ts-expect-error TS(2769): No overload matches this call.
+				hasBookPageInstructions={hasBookPageInstructions}
+				className='select-screen-page-wrapper m-b-50'
+			>
+				<Conditional if={this.state.showPromoBanner}>
+					<PromoBanner
+						bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+						onClickCloseBanner={this.closePromoBanner}
+					/>
+				</Conditional>
+				{hasBookPageInstructions && (
+					// @ts-expect-error TS(2741): Property 'id' is missing in type '{ markdown: any;... Remove this comment to see the full error message
+					<BookPageBanner markdown={bookPageInstructions} />
+				)}
+
+				<Conditional if={!isOpenDated}>
+					<Section>
+						<TextBlock
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+						>
+							{isSingleDateProduct
+								? strings.VP_TITLE_DATE
+								: strings.VP_TITLE_SELECT_DATE}
+						</TextBlock>
+						{!isSingleDateProduct ? (
+							<DateList
+								// @ts-expect-error TS(2769): No overload matches this call.
+								id={id}
+								onClickMoreDates={this.onMoreDatesClick}
+								onClickClosestAvailableDate={
+									this.onClickClosestAvailableDate
+								}
+								onClose={this.onCalendarClose}
+								isNextAvailableDateClick={
+									isNextAvailableDateClick
+								}
+								isCalendarOpen={isCalendarOpen}
+								inventoryStructure={inventoryStructure}
+							/>
+						) : (
+							<SingleDateBlock id={id} />
+						)}
+					</Section>
+				</Conditional>
+				<Section>
+					<Conditional if={timeSelectionTitle}>
+						<TextBlock
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+						>
+							{timeSelectionTitle}
+						</TextBlock>
+					</Conditional>
+					{/* {this.getTourTimeSectionHTML()} */}
+
+					<Conditional if={!isSingleTour}>
+						<TourWrapperSection
+							// @ts-expect-error TS(2322): Type '{ id: string | undefined; onClosestAvailable... Remove this comment to see the full error message
+							id={id}
+							onClosestAvailableClick={
+								this.onClickClosestAvailableDate
+							}
+							isOpenDated={isOpenDated}
+						/>
+					</Conditional>
+
+					<Conditional
+						if={
+							isSingleTour ||
+							(isSingleTime &&
+								selectedDate &&
+								selectedTourId &&
+								!isOpenDated)
+						}
+					>
+						{this.getTimeSectionHTML()}
+					</Conditional>
+				</Section>
+				{children}
+
+				<Conditional
+					if={
+						(subStage === '' ||
+							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
+						selectedTourId
+					}
+				>
+					{this.showBottomBar(!(isSingleTour || isSingleTime))}
+				</Conditional>
+				{showLoader && !isCalendarOpen && inventory ? (
+					<PageLoader className={'more-date-loader'} />
+				) : null}
+			</SelectScreenWrapper>
+		);
+	}
+}
+
+const mapStateToProps = (state: any, ownProps: any) => {
+	const { id } = ownProps.router.query;
+	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
+	const booking = getBooking(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
+		getBooking(state, id);
+	const inventoryData = getCalendarInventories(state, id);
+
+	return {
+		id,
+		params: ownProps.router.query,
+		location: getLocationObjectFromRouter(
+			ownProps.router.query,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
+		product,
+		pricing,
+		booking,
+		selectedDate,
+		selectedTourId,
+		selectedVariantId,
+		selectedTime,
+		isPriceFetchInProgress,
+		domainConfig: getDomainConfig(state),
+		inventoryData,
+	};
+};
+
+const mapDispatchToProps = (dispatch: any) => ({
+	onTimeListClose(id: any) {
+		dispatch(
+			setBookingTourId({ id, tourId: null, defaultSelection: true }),
+		);
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: null,
+				defaultSelection: true,
+			}),
+		);
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; defaultSe... Remove this comment to see the full error message
+		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
+	},
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	setBookingVariant({ id, variantId, defaultSelection }) {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: Number(variantId),
+				defaultSelection,
+			}),
+		);
+	},
+	// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
+	setBookingTour(id, tourId, defaultSelection) {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: parseInt(tourId, 10),
+				defaultSelection,
+			}),
+		);
+	},
+	clearBookingTime(id: any) {
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; }' is not... Remove this comment to see the full error message
+		dispatch(setBookingTime({ id, time: null }));
+	},
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	onFetchCheckoutMetadata({ id, requestArray }) {
+		dispatch(fetchCheckoutMetadata({ id, requestArray }));
+	},
+});
+
+const SelectPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SelectScreen),
+);
+
+export default SelectPage;

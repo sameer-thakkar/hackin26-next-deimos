@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const DiscountIconSvg = props => {
+export const DiscountIconSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -22,7 +22,7 @@ export const DiscountIconSvg = props => {
 	);
 };
 
-export const WalletIconSvg = props => {
+export const WalletIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -64,7 +64,7 @@ export const WalletIconSvg = props => {
 	);
 };
 
-export const Emoji100Svg = props => {
+export const Emoji100Svg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -81,7 +81,7 @@ export const Emoji100Svg = props => {
 	);
 };
 
-export const InfoIconSvg = props => {
+export const InfoIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 14 14' {...props}>
 			<path
@@ -93,7 +93,7 @@ export const InfoIconSvg = props => {
 	);
 };
 
-export const CurrencyTeaseSvg = props => {
+export const CurrencyTeaseSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 16 16' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -134,7 +134,7 @@ export const CurrencyTeaseSvg = props => {
 	);
 };
 
-export const DropdownArrowSolidSvg = props => {
+export const DropdownArrowSolidSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 11 6' {...props}>
 			<g
@@ -183,7 +183,7 @@ export const DropdownArrowSolidSvg = props => {
 	);
 };
 
-export const LeftArrowSvg = props => {
+export const LeftArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 12 20' {...props}>
 			<path
@@ -194,7 +194,7 @@ export const LeftArrowSvg = props => {
 	);
 };
 
-export const RightArrowSvg = props => {
+export const RightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 12 20' {...props}>
 			<path
@@ -205,7 +205,7 @@ export const RightArrowSvg = props => {
 	);
 };
 
-export const SeatIconSvg = props => {
+export const SeatIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 12 16' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -231,7 +231,7 @@ export const SeatIconSvg = props => {
 	);
 };
 
-export const SupportIconSvg = props => {
+export const SupportIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 15.059 15.058' {...props}>
 			<defs>

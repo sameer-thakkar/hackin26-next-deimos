@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import SearchPlaceholder from 'Components/common/searchPlaceholder';
@@ -24,7 +25,7 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledSearchInputWrapper = styled.div<{ $isSticky: boolean }>`
+const StyledSearchInputWrapper = styled.div<{ $isSticky?: boolean }>`
 	position: relative;
 	width: 100%;
 	max-width: 100%;
@@ -128,6 +129,7 @@ const DummySearchBox = ({
 						EXPERIMENT_NAMES.SEARCH_EFFICACY,
 					[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
 						SEARCH_EFFICACY_EXP_VALUES.STICKY_SEARCH,
+					// @ts-expect-error
 					[ANALYTICS_PROPERTIES.LOAD_TIME]: Date.now() - appMountTime,
 				});
 			}

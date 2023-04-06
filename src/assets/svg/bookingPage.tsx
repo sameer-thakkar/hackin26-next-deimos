@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const PencilEditSvg = props => {
+export const PencilEditSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 12 12' {...props}>
 			<path
@@ -12,9 +12,9 @@ export const PencilEditSvg = props => {
 	);
 };
 
-export const CrossSvg = props => {
+export const CrossSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
-		<svg viewBox='0 0 13 13' version={1.1} {...props}>
+		<svg viewBox='0 0 13 13' version={'1.1'} {...props}>
 			<path
 				fill='#FFFFFF'
 				stroke='#FFFFFF'
@@ -26,7 +26,7 @@ export const CrossSvg = props => {
 	);
 };
 
-export const LongRightArrowSvg = props => {
+export const LongRightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -38,20 +38,20 @@ export const LongRightArrowSvg = props => {
 	);
 };
 
-export const RadioButtonSelected = props => (
+export const RadioButtonSelected = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 24 24' fill='none' {...props}>
 		<circle cx='12' cy='12' r='12' fill='#8000FF' />
 		<circle cx='12.0002' cy='12.0002' r='4.8' fill='white' />
 	</svg>
 );
 
-export const RadioButtonUnselected = props => (
+export const RadioButtonUnselected = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 24 24' fill='none' {...props}>
 		<circle cx='12' cy='12' r='11.5' fill='white' stroke='#C4C4C4' />
 	</svg>
 );
 
-export const VerticalLineSvg = props => (
+export const VerticalLineSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='1'
@@ -64,7 +64,7 @@ export const VerticalLineSvg = props => (
 	</svg>
 );
 
-export const PlusSvg = props => (
+export const PlusSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 16 16' fill='none' {...props}>
 		<g clipPath='url(#clip0_4232_6680)'>
 			<path
@@ -88,7 +88,7 @@ export const PlusSvg = props => (
 	</svg>
 );
 
-export const PencilSvg = props => (
+export const PencilSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 16 16' fill='none' {...props}>
 		<path
 			d='M8 13.3333H14'
@@ -105,7 +105,8 @@ export const PencilSvg = props => (
 	</svg>
 );
 
-export const PlaysIcon = props => (
+// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
+export const PlaysIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -135,7 +136,6 @@ export const PlaysIcon = props => (
 		/>
 	</svg>
 );
-
 export const CalendarIcon = ({ color = '#666666' }) => (
 	<svg
 		width='20'
@@ -174,7 +174,6 @@ export const CalendarIcon = ({ color = '#666666' }) => (
 		/>
 	</svg>
 );
-
 export const ClockIcon = ({ color = '#444444' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -199,7 +198,6 @@ export const ClockIcon = ({ color = '#444444' }) => (
 		/>
 	</svg>
 );
-
 export const UserIcon = ({ color = '#444444' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -231,7 +229,6 @@ export const UserIcon = ({ color = '#444444' }) => (
 		</defs>
 	</svg>
 );
-
 export const ChairIcon = ({ color = '#444444' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -295,7 +292,8 @@ export const ChairIcon = ({ color = '#444444' }) => (
 	</svg>
 );
 
-export const TickIcon = props => (
+// @ts-expect-error TS(6133): 'props' is declared but its value is never read.
+export const TickIcon = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -311,7 +309,6 @@ export const TickIcon = props => (
 		/>
 	</svg>
 );
-
 export const TicketIcon = ({ color = '#666666' }) => (
 	<svg
 		width='20'

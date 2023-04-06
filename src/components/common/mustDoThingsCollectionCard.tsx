@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
+/* Components, Assets */
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -136,7 +138,7 @@ const MustDoThingsCollectionCard = ({
 	});
 	const imageUrl = isDesktop ? cardImageUrl : heroImageUrl || cardImageUrl;
 
-	const handleClick = e => {
+	const handleClick = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		router.push(collectionUrlHref);

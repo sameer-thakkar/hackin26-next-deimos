@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const NortonSvg = props => {
+export const NortonSvg = (props: any) => {
 	return (
 		<svg width={43} height={25} viewBox='0 0 43 25' fill='none' {...props}>
 			<path d='M42.5641 0H0V25H42.5641V0Z' fill='url(#pattern0)' />

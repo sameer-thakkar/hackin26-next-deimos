@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const CardVisaSvg = props => {
+export const CardVisaSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='Visa' transform='translate(-1.856 4.859)'>
@@ -58,7 +58,7 @@ export const CardVisaSvg = props => {
 	);
 };
 
-export const CardMastercardSvg = props => {
+export const CardMastercardSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='Mastercard' transform='translate(-161 160)'>
@@ -103,7 +103,9 @@ export const CardMastercardSvg = props => {
 	);
 };
 
-export const CardAmericanexpressSvg = props => {
+export const CardAmericanexpressSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='AMEX' transform='translate(-9.871 -94.486)'>
@@ -127,7 +129,7 @@ export const CardAmericanexpressSvg = props => {
 	);
 };
 
-export const CardDiscoverSvg = props => {
+export const CardDiscoverSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='Discover' transform='translate(0 60)'>
@@ -216,7 +218,7 @@ export const CardDiscoverSvg = props => {
 	);
 };
 
-export const CardJcbSvg = props => {
+export const CardJcbSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='JCB' transform='translate(-203 -239)'>
@@ -260,7 +262,7 @@ export const CardJcbSvg = props => {
 	);
 };
 
-export const CardDinersclubSvg = props => {
+export const CardDinersclubSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 100 60' {...props}>
 			<g id='Diners' transform='translate(0 59.999)'>
@@ -300,7 +302,7 @@ export const CardDinersclubSvg = props => {
 	);
 };
 
-export const CardErrorSvg = props => {
+export const CardErrorSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 50 50' {...props}>
 			<circle cx={25} cy={25} r={25} fill='#D75A4A' />
@@ -324,7 +326,7 @@ export const CardErrorSvg = props => {
 	);
 };
 
-export const EditSvg = props => {
+export const EditSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 55.3 55.3' {...props}>
 			<path
@@ -335,7 +337,7 @@ export const EditSvg = props => {
 	);
 };
 
-export const CallSvg = props => {
+export const CallSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 20 19' {...props}>
 			<path d='M4.3 8.1C6 10.9 8.6 13.3 11 14.8 11.5 14.4 12 14 12.4 13.6 12.6 13.4 12.8 13.2 13 13 13.3 12.8 13.5 12.7 13.8 12.8 15 13.3 16.3 13.8 17.5 14.3 17.8 14.5 18 14.8 17.9 15.1 17.7 15.8 17.5 16.5 17.3 17.1 17 17.8 16.5 18.3 15.7 18.5 15.2 18.7 14.7 18.8 14.1 18.9 13.6 19 13 18.9 12.5 18.6 11 17.7 9.4 16.7 8 15.7 5.7 14.2 3.8 12.2 2.3 9.9 1.7 8.9 1 8 0.4 7.1 0 6.4-0.1 5.6 0.2 4.9 0.3 4.5 0.4 4.2 0.6 3.9 0.8 3.3 1.3 2.8 2 2.5 2.5 2.3 3 2.1 3.6 1.9 4 1.8 4.4 1.9 4.6 2.3 5.1 3.4 5.7 4.5 6.2 5.6 6.4 5.9 6.3 6.2 6.1 6.4 5.6 6.9 5.2 7.3 4.7 7.7 4.6 7.9 4.4 8 4.3 8.1' />

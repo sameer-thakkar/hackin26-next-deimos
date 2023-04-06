@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const SavedMoneySvg = props => {
+export const SavedMoneySvg = (props: any) => {
 	return (
 		<svg
 			width='14'
@@ -34,7 +34,7 @@ export const SavedMoneySvg = props => {
 	);
 };
 
-export const InfoIconSvg = props => {
+export const InfoIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 20 20' {...props}>
 			<path
@@ -46,7 +46,7 @@ export const InfoIconSvg = props => {
 	);
 };
 
-export const EmojiCrySvg = props => {
+export const EmojiCrySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 120 120' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -82,7 +82,7 @@ export const EmojiCrySvg = props => {
 	);
 };
 
-export const VisaSvg = props => (
+export const VisaSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 27 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip0544)'>
 			<path d='M0 0H26.6667V16H0V0Z' fill='white' />
@@ -123,7 +123,7 @@ export const VisaSvg = props => (
 	</svg>
 );
 
-export const MastercardSvg = props => (
+export const MastercardSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 28 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip065)'>
 			<path d='M0.666992 0H27.867V16H0.666992V0Z' fill='white' />
@@ -151,7 +151,7 @@ export const MastercardSvg = props => (
 	</svg>
 );
 
-export const CirrusSvg = props => (
+export const CirrusSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 28 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip150)'>
 			<path d='M0.866211 0H27.5329V16H0.866211V0Z' fill='white' />
@@ -179,7 +179,7 @@ export const CirrusSvg = props => (
 	</svg>
 );
 
-export const MaestroSvg = props => (
+export const MaestroSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 28 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip210)'>
 			<path d='M0.533203 0H27.1999V16H0.533203V0Z' fill='white' />
@@ -207,7 +207,7 @@ export const MaestroSvg = props => (
 	</svg>
 );
 
-export const AmexSvg = props => (
+export const AmexSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 28 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip310)'>
 			<path d='M0.200195 0H27.6288V16H0.200195V0Z' fill='#26A6D1' />
@@ -229,7 +229,7 @@ export const AmexSvg = props => (
 	</svg>
 );
 
-export const DiscoverSvg = props => (
+export const DiscoverSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		viewBox='0 0 28 16'
 		fill='none'
@@ -305,7 +305,7 @@ export const DiscoverSvg = props => (
 	</svg>
 );
 
-export const DinersSvg = props => (
+export const DinersSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 27 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<g clipPath='url(#clip010)'>
 			<path d='M0.29541 0H26.9621V16H0.29541V0Z' fill='white' />
@@ -331,7 +331,7 @@ export const DinersSvg = props => (
 	</svg>
 );
 
-export const TickSvg = props => (
+export const TickSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg' {...props}>
 		<path
 			d='M14 3.33333L5.75 12L2 8.06061'
@@ -342,7 +342,7 @@ export const TickSvg = props => (
 	</svg>
 );
 
-export const CalendarIconMin = props => (
+export const CalendarIconMin = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width={14}
 		height={14}
@@ -360,7 +360,7 @@ export const CalendarIconMin = props => (
 	</svg>
 );
 
-export const RatingStarMin = props => (
+export const RatingStarMin = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width={14}
 		height={14}
@@ -395,7 +395,7 @@ export const RatingStarMin = props => (
 	</svg>
 );
 
-export const GreenCheck = props => (
+export const GreenCheck = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width={14}
 		height={14}

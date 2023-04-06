@@ -1,0 +1,233 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel, Link } from '@headout/aer';
+
+import Logo from 'Containers/common/logo';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
+
+import { HelpIcon } from 'Assets/svg/header/HelpIcon';
+
+import { trackEvent } from 'Utils/analytics';
+import {
+	getBooking,
+	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentPage,
+	getDomainConfig,
+	getHost,
+	getItineraryProductId,
+	getProduct,
+	getUserLandingUrl,
+} from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import HeaderLoginBox from './headerLoginBox';
+
+const HeaderElementSection = styled.div`
+	display: flex;
+	margin-left: 0.6rem;
+	cursor: pointer;
+	padding: 0.9rem 1.2rem 1.1rem;
+	position: relative;
+	background: ${colors.WHITE};
+	align-items: center;
+	justify-content: center;
+
+	.descriptionIcon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+
+	.elementText {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		margin-left: 0.4rem;
+	}
+
+	.no-margin {
+		margin-left: 0;
+	}
+
+	&:hover {
+		background: ${colors.GREY['F8']};
+		border-radius: 0.4rem;
+	}
+
+	.helpIcon {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+`;
+
+const CheckoutHeader = styled.div`
+	.core-loading-dots {
+		margin: 0 0 0 24px !important;
+	}
+`;
+
+const HeaderContainer = styled.div`
+	max-width: 1248px;
+	min-width: 1248px;
+	display: grid;
+	grid-template-columns: max-content auto max-content max-content;
+	grid-gap: 24px;
+	align-items: center;
+	margin: 0 auto;
+	padding: 18px 24px;
+
+	@media (min-width: 768px) {
+		min-height: 8.4em;
+	}
+`;
+
+type BookingFlowHeaderElementProps = {
+	showHeader?: boolean;
+	location: any;
+	host: string;
+	landingUrl?: string;
+	product: any;
+	currentPage: string;
+	currentCityCode?: string;
+	currentCity: any;
+	currentCityPhoneNumber?: string;
+	loginConfig: any;
+	showHelpLink: boolean;
+	isConfirmationStage?: boolean;
+};
+
+class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementProps> {
+	getFeedClickUrl = () => {
+		const { landingUrl, host } = this.props;
+		if (landingUrl) {
+			return landingUrl;
+		}
+		if (host.startsWith('book.')) {
+			return `https://${host.replace('book.', 'www.')}`;
+		}
+		return '/';
+	};
+
+	render() {
+		const {
+			product: { id, name, urlSlugs },
+			location,
+			host,
+			loginConfig,
+			showHelpLink,
+			isConfirmationStage,
+			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
+			booking: { instantCheckout },
+			// @ts-expect-error TS(2339): Property 'headerRef' does not exist on type 'Reado... Remove this comment to see the full error message
+			headerRef,
+		} = this.props;
+
+		const { showWrapper } = loginConfig ?? {};
+
+		return (
+			<CheckoutHeader
+				id='checkout-header'
+				className='border-b-default border-b border-chalk sticky z-full w-full bg-white min-width-1248'
+				style={{ top: 0, zIndex: 999 }}
+				ref={headerRef}
+			>
+				<HeaderContainer>
+					<div>
+						{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
+						<Logo clickUrl={this.getFeedClickUrl()} />
+					</div>
+					<div>
+						<Conditional
+							if={!isConfirmationStage && !instantCheckout}
+						>
+							<CheckoutFlowStageDisplay
+								id={id}
+								location={location}
+								productName={name}
+								host={host}
+								urlSlugs={urlSlugs}
+							/>
+						</Conditional>
+					</div>
+					<div>
+						<Conditional if={showHelpLink}>
+							<Link
+								prefetch={false}
+								href={'/help'}
+								as={'/help'}
+								passHref
+								target='_blank'
+							>
+								<a
+									onClick={() =>
+										trackEvent({
+											eventName:
+												'Help Navbar Button Clicked',
+										})
+									}
+								>
+									<HeaderElementSection>
+										<HelpIcon className='h-2.5 w-2 inline' />
+										<LSpan className='elementText'>
+											{strings.HELP}
+										</LSpan>
+									</HeaderElementSection>
+								</a>
+							</Link>
+						</Conditional>
+					</div>
+					<div>
+						<Conditional if={showWrapper}>
+							{/* @ts-expect-error TS(2769): No overload matches this call. */}
+							<HeaderLoginBox checkoutFlow={true} />
+						</Conditional>
+					</div>
+				</HeaderContainer>
+			</CheckoutHeader>
+		);
+	}
+}
+
+const mapStateToProps = (state: any, ownProps: any) => {
+	const { query, pathname, asPath } = ownProps.router;
+	const { id, lang = 'en' } = query;
+	return {
+		location: getLocationObjectFromRouter(query, pathname, asPath),
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		product: getProduct(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		booking: getBooking(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		currentPage: getCurrentPage(state),
+		currentCityCode: getCurrentCityCode(state),
+		currentCity: getCurrentCity(state),
+		lang,
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state)?.phoneNumber
+			: '+1 347-897-0100',
+		loginConfig: getDomainConfig(state)?.['login'],
+		showHelpLink: getDomainConfig(state)?.['showHelpLink'],
+	};
+};
+
+const BookingFlowHeader = withRouter(
+	connect(mapStateToProps, null)(BookingFlowHeaderElement),
+);
+
+export default BookingFlowHeader;

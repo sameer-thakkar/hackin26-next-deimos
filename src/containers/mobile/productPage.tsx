@@ -1,0 +1,1096 @@
+import React from 'react';
+import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import withCookies from 'HOC/withCookies';
+
+import ProductPageBase, {
+	connectProductPage,
+} from 'Containers/common/productPage';
+import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+
+import AccordionContentSection from 'Components/common/accordionContentSection';
+import Alert from 'Components/common/alert';
+import BoosterPosition from 'Components/common/boosterPosition';
+import Conditional from 'Components/common/conditional';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import HtmlSection from 'Components/common/htmlSection';
+import { GMap } from 'Components/common/lazyGMap';
+import MapSection from 'Components/common/mapSection';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import PageLoader from 'Components/common/pageLoader';
+import Summary from 'Components/common/summary';
+import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import VariantCardList from 'Components/common/variantCardList';
+import ContentBookButton from 'Components/mobile/contentBookButton';
+import CustomHeader from 'Components/mobile/customHeader';
+import DownloadSection from 'Components/mobile/downloadSection';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
+import ProductOverview from 'Components/mobile/productOverview';
+import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
+import ReviewSection from 'Components/mobile/reviewSection';
+import SimpleHeader from 'Components/mobile/simpleHeader';
+import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+
+import { Chevron } from 'Assets/commonSvgs';
+import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
+
+import {
+	getExperiencePageEventCommonProperties,
+	sendVariableToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { truncateNumber } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
+import {
+	getAddressAsString,
+	getCancellationPolicyContent,
+	getPrimaryCategoryId,
+	getPrimaryCollectionId,
+	getPrimaryCollectionName,
+	getTicketValidityContent,
+	hasComboVariants,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isMultiVariantComboProduct,
+	isMultiVariantProduct,
+} from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
+import {
+	getSourceFromUrl,
+	getVariantFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
+
+import { updateUserAttributes } from 'Actions/user';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_FLOW_TYPE,
+	PAGE_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const ProductPageWrapper = styled.div`
+	position: relative;
+	width: 100%;
+	margin: auto;
+	overflow-x: hidden;
+	background: white;
+
+	font-family: ${fonts.HALYARD.TEXT};
+	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+
+	#short-summary-section {
+		padding-bottom: 2.4rem;
+		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+
+	.bread-crumb-container {
+		margin: 0 0 2.4rem;
+	}
+`;
+
+const BannerContainer = styled.div`
+	position: relative;
+`;
+
+const PhotosBannerContainer = styled.div`
+	position: relative;
+	width: 100%;
+	margin-top: -5rem;
+`;
+
+const PhotosOverlayWrapper = styled.div`
+	height: 100%;
+	display: flex;
+	align-items: center;
+	background: #000;
+`;
+
+const ProductWrapper = styled.div`
+	border-radius: 1.6rem 1.6rem 0 0;
+	padding: 2.4rem;
+	position: relative;
+	bottom: 1.6rem;
+	background-color: white;
+
+	.top-attractions-carousel-wrapper,
+	.circular-categories-container {
+		margin: 0 -2.4rem;
+
+		.view-all-link-wrapper {
+			right: 0;
+			top: 0.4rem;
+		}
+	}
+
+	.circular-categories-container {
+		margin-top: 2.4rem;
+	}
+`;
+
+const ContentOverlay = styled.div`
+	position: fixed;
+	height: 100%;
+	width: 100%;
+	top: 0;
+	z-index: 200000;
+	background: white;
+
+	.header-title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
+
+const ContentOverlayWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+
+	.black-header {
+		color: #fff;
+		background: #000;
+		box-shadow: none;
+
+		svg {
+			fill: white;
+		}
+	}
+`;
+
+const OverlayBodyContainer = styled.div`
+	flex: 1;
+	overflow: hidden;
+	overflow-y: scroll;
+	padding-top: 5em;
+`;
+
+const OverlayFooterContainer = styled.div`
+	box-shadow: 0 -2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
+`;
+
+const ReviewOverlayWrapper = styled.div`
+	padding: 0 2.4rem 2.4rem;
+	z-index: 101;
+	background-color: white;
+`;
+
+const FeedSectionContainer = styled.div`
+	display: ${({
+		// @ts-expect-error TS(2339): Property 'isInWebviewMode' does not exist on type ... Remove this comment to see the full error message
+		isInWebviewMode,
+	}) => (isInWebviewMode ? 'none' : 'block')};
+	margin-top: 4.8rem;
+	position: relative;
+`;
+
+const FeedSectionHeader = styled.h2`
+	margin-bottom: 1.2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+`;
+
+const BookNowCTA = styled.div`
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	padding: 1.6rem 2.4rem 2rem;
+	z-index: 97;
+	background-color: ${colors.WHITE};
+	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
+`;
+
+const MapOverlayWrapper = styled.div`
+	height: calc(100vh - 5em);
+	width: 100%;
+	position: absolute;
+`;
+
+const MapSectionWrapper = styled.div`
+	position: absolute;
+	bottom: 2.4rem;
+	padding: 2.4rem;
+	width: 100%;
+`;
+
+const MapDetailsContent = styled.div`
+	width: 100%;
+	height: 100%;
+	padding: 2em;
+	background-color: #ffffff;
+	position: relative;
+	z-index: 10;
+	margin-bottom: -2em;
+	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
+	display: flex;
+	flex-direction: column;
+	border-radius: 0.4em;
+
+	p {
+		margin: 0;
+	}
+
+	.details-content-address {
+		p {
+			font-size: 1.4em;
+			text-align: left;
+		}
+	}
+
+	svg {
+		width: 1.5em;
+	}
+`;
+
+const DetailsContentMarker = styled.div`
+	margin: 0.4em 1em 0;
+	display: flex;
+	align-items: flex-start;
+
+	svg {
+		margin-top: 0.6rem;
+		margin-right: 0.8rem;
+		width: 1.5rem;
+		min-width: 1.5em;
+		height: 1.5em;
+	}
+`;
+
+const ViewInMapsWrapper = styled.div`
+	color: ${colors.BEACH};
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	font-weight: 400;
+`;
+
+const MapsIconSvgWrapper = styled.div`
+	display: inline-block;
+	height: 1.4em;
+	width: 1.4em;
+	margin-right: 1em;
+
+	svg {
+		fill: ${colors.BEACH};
+		height: 100%;
+		width: 100%;
+	}
+`;
+
+const VariantListHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	margin-bottom: 2.4rem;
+	margin-top: 2.8rem;
+	scroll-margin-top: 8rem;
+`;
+
+class ProductPageElements extends ProductPageBase {
+	static propTypes = {
+		product: PropTypes.object, // product might not exist on navigation from one product to another
+		reviews: PropTypes.object,
+		topReviews: PropTypes.object,
+		currentCity: PropTypes.object,
+		similarProductIds: PropTypes.object,
+		citiesMap: PropTypes.object,
+		params: PropTypes.object,
+		location: PropTypes.object,
+		host: PropTypes.string,
+	};
+
+	state = {
+		overlayVisible: false,
+		overlayHeader: 'header stuff',
+		overlayBody: 'body stuff',
+		overlayFooter: null,
+		overlayHeaderClass: '',
+		showPushNotification: false,
+		openNextStepModal: false,
+		nextStepCTAClicked: false,
+		showLoaderView: false,
+		showMoreReviewsClickCount: 0,
+	};
+
+	componentDidMount() {
+		super.componentDidMount();
+		const { location, product } = this.props;
+		if (getVariantFromUrl(location) === 'UNSELECTED') {
+			if (isMultiVariantComboProduct(product)) {
+				this.scrollToVariantSection();
+			}
+			removePageQuery(QUERY_PARAM.VARIANT_ID);
+		}
+		this.sendAnalyticsEvents();
+	}
+
+	componentDidUpdate(prevProps: any) {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { inventoryData } = this.props;
+		const { inventoryData: prevInventoryData } = prevProps;
+		if (
+			inventoryData &&
+			inventoryData?.flowType !== prevInventoryData?.flowType
+		)
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+				value: inventoryData
+					? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
+					: null,
+			});
+	}
+
+	componentWillUnmount() {
+		removeBodyScroll(false);
+	}
+
+	trackShowMoreReviewsClicks = () => {
+		const { product } = this.props;
+		const clickCount = this.state.showMoreReviewsClickCount + 1;
+
+		this.setState(() => ({
+			showMoreReviewsClickCount: clickCount,
+		}));
+		trackEvent({
+			eventName: 'Show More Reviews Clicked',
+			'Click Count': clickCount,
+			...getExperiencePageEventCommonProperties(product),
+		});
+	};
+
+	onOverlayCloseClick = () => {
+		removeBodyScroll(false);
+		this.setState({
+			overlayVisible: false,
+		});
+	};
+
+	handleNextStepModalClick = (val: any) => {
+		this.setState({
+			openNextStepModal: val,
+		});
+	};
+
+	getBanners = () => {
+		const { product } = this.props;
+		const { imageUploads } = product;
+		return imageUploads.map((image: any) => ({
+			imageUrl: image?.url,
+			redirectUrl: '',
+			imageHtml: '',
+			alt: image?.alt,
+		}));
+	};
+
+	setLoaderView = (val: any) => {
+		this.setState({
+			showLoaderView: val,
+		});
+	};
+
+	// @ts-expect-error TS(7006): Parameter 'header' implicitly has an 'any' type.
+	setOverlay = (header, body, footer, headerClass = '') => {
+		document.body.style.overflow = 'hidden';
+		this.setState({
+			overlayVisible: true,
+			overlayHeader: header,
+			overlayBody: body,
+			overlayFooter: footer,
+			overlayHeaderClass: headerClass,
+		});
+	};
+
+	showMapOverlay = () => {
+		const { product } = this.props;
+		// product might not exist on navigation from one product to another
+		if (!product) {
+			return;
+		}
+		const { startLocation } = product;
+		const { longitude, latitude } = startLocation;
+		const header = (
+			<SimpleHeader
+				className='header-title'
+				text={strings.PP_HEADING_WHERE}
+			/>
+		);
+		const address = getAddressAsString(product);
+		const body = (
+			<MapOverlayWrapper>
+				<GMap
+					lat={latitude}
+					lng={longitude}
+					height={'100%'}
+					zoom={14}
+					loadingMessage={''}
+					visible={true}
+					options={{
+						scrollwheel: false,
+						mapTypeControl: false,
+						fullscreenControlOptions: false,
+						zoomControlOptions: false,
+						fullscreenControl: false,
+						zoomControl: false,
+						disableDefaultUI: true,
+						gestureHandling: 'greedy', // Allow single finger scroll
+					}}
+				/>
+				<MapSectionWrapper>
+					<MapDetailsContent onClick={this.showMapOverlay}>
+						<DetailsContentMarker>
+							<LocationSvg />
+							<DangerousHTML
+								className='details-content-address'
+								html={`<p>${address}</p>`}
+							/>
+						</DetailsContentMarker>
+
+						<ViewInMapsWrapper
+							onClick={() => {
+								window.open(
+									`https://www.google.com/maps/place/${latitude}+${longitude}/@${latitude},${longitude},12z`,
+								);
+							}}
+						>
+							<MapsIconSvgWrapper>
+								<MapsIconSvg />
+							</MapsIconSvgWrapper>
+							<span>{strings.PP_LABEL_VIEW_GMAP}</span>
+						</ViewInMapsWrapper>
+					</MapDetailsContent>
+				</MapSectionWrapper>
+			</MapOverlayWrapper>
+		);
+		this.setOverlay(header, body, null);
+	};
+
+	showReviewsOverlay = () => {
+		// TODO: This is the only reason why I have to stick with review api still being fetched in common
+		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
+		const { product, reviews } = this.props;
+		this.trackShowMoreReviewsClicks();
+		// product might not exist on navigation from one product to another
+		if (!product) {
+			return;
+		}
+		const { id, reviewsDetails } = product;
+		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
+			reviewsDetails;
+		const userReviews = getReviewsWithImageUrls(id, reviews);
+		const kFormattedRatingsCount = truncateNumber(ratingsCount);
+		const header = (
+			<SimpleHeader
+				className='header-title'
+				text={strings.formatString(
+					strings.PPRS_RATINGS_AND_REVIEWS +
+						` (${kFormattedRatingsCount})`,
+				)}
+			/>
+		);
+		const body = (
+			<ReviewOverlayWrapper>
+				<ReviewSection
+					userReviews={userReviews}
+					averageRating={averageRating}
+					collapsed={false}
+					reviewsCount={reviewsCount}
+					ratingsCount={ratingsCount}
+					ratingsSplit={ratingsSplit}
+					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
+					showSortOption={true}
+					sortType={strings.RECENT}
+				/>
+			</ReviewOverlayWrapper>
+		);
+		this.setOverlay(header, body, null);
+	};
+
+	showPhotosOverlay = () => {
+		const body = (
+			<PhotosOverlayWrapper>
+				<PhotosBannerContainer>
+					<ProductBannerCarousel
+						onSwipe={this.trackExperienceImageScrolled}
+						banners={this.getBanners()}
+						className='photos-overlay-banner'
+						pageType={PAGE_TYPE.EXPERIENCE}
+						isOverlay
+					/>
+				</PhotosBannerContainer>
+			</PhotosOverlayWrapper>
+		);
+
+		const header = <SimpleHeader className='header-title' text='Photos' />;
+
+		this.setOverlay(header, body, null, 'black-header');
+	};
+
+	showAddress = (isDigitalExperienceProduct: any) => {
+		const { product } = this.props;
+		if (!product) return;
+		const { startLocation } = product;
+		const { longitude, latitude } = startLocation;
+		const address = getAddressAsString(product);
+		const disableTranslate = this.shouldDisableTranslate();
+
+		if (!address && isDigitalExperienceProduct) return;
+
+		return (
+			<AccordionContentSection
+				heading={strings.PP_HEADING_WHERE}
+				trackSectionViews={this.trackSectionViews}
+				isAccordionPanelOpen
+			>
+				<MapSection
+					disableTranslate={disableTranslate}
+					latitude={latitude}
+					longitude={longitude}
+					address={address}
+					onAddressClick={this.showMapOverlay}
+					isMobile
+				/>
+			</AccordionContentSection>
+		);
+	};
+
+	sendAnalyticsEvents = () => {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { product, currentCity, inventoryData } = this.props;
+		// product might not exist on navigation from one product to another
+		if (!product || !currentCity) {
+			return;
+		}
+		const { id } = product;
+		const { displayName: cityName } = currentCity;
+		const primaryCollectionName = getPrimaryCollectionName(product);
+		const primaryCollectionId = getPrimaryCollectionId(product);
+		const isOpenDated = isTourGroupOpenDated(product);
+		const isMultiVariant = isMultiVariantProduct(product);
+		let flowType;
+		if (isOpenDated) {
+			flowType = isMultiVariant
+				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
+		} else {
+			flowType = inventoryData
+				? getAnalyticsFlowTypeFromCalendarInv(inventoryData)
+				: null;
+		}
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_NAME,
+			value: primaryCollectionName,
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.PRIMARY_COLLECTION_ID,
+			value: primaryCollectionId,
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
+		});
+		sendVariableToDataLayer({
+			name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+			value: flowType,
+		});
+		trackEvent({
+			eventName: 'Experience Page Loaded',
+			...getExperiencePageEventCommonProperties(product),
+		});
+		updateUserAttributes({
+			lastCityViewed: cityName,
+			lastProductViewed: id,
+		});
+	};
+
+	variantSection = React.createRef();
+
+	scrollToVariantSection = () => {
+		const variantSectionNode = this.variantSection.current;
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { product, inventoryData } = this.props;
+		const { id } = product;
+		if (inventoryData)
+			trackEvent({
+				eventName: 'Select Tickets CTA Clicked',
+				'Tour Group ID': id,
+				'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+			});
+		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
+		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
+	};
+
+	trackVariantSelection = ({ id, variantId }: any) => {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
+		const { inventoryData } = this.props;
+		trackEvent({
+			eventName: 'Experience Variant Selected',
+			'Tour Group ID': id,
+			'Variant ID': variantId,
+			'Flow Type': getAnalyticsFlowTypeFromCalendarInv(inventoryData),
+		});
+	};
+
+	trackExperienceImageScrolled = (index: any) => {
+		trackEvent({
+			eventName: 'Experience Page Image Scrolled',
+			Ranking: Number(index),
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackMissingInformation = (missingInfo: any) => {
+		trackEvent({
+			eventName: 'Missing Any Information Clicked',
+			'Missing Information': missingInfo,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackSectionViews = (sectionName: any, expanded: any, index: any) => {
+		trackEvent({
+			eventName: 'Experience Page Section Viewed',
+			Section: sectionName,
+			Expanded: expanded,
+			Ranking: index,
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+	trackExperienceVideoViewed = () => {
+		trackEvent({
+			eventName: 'Experience Page Video Viewed',
+			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	isInWebviewMode = () => {
+		const { location } = this.props;
+		const isInWebviewMode = getSourceFromUrl(location) === 'app';
+
+		return isInWebviewMode;
+	};
+	render() {
+		const {
+			product,
+			lang,
+			reviews,
+			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
+			helmetFunctions,
+			similarProductIds,
+			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
+			cookies,
+			selectVariantId,
+			variantId,
+			// @ts-expect-error TS(2339): Property 'currentPage' does not exist on type 'Rea... Remove this comment to see the full error message
+			currentPage,
+			// @ts-expect-error TS(2339): Property 'query' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			query,
+			location,
+			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
+			collectionIds,
+			currentCity,
+			// @ts-expect-error TS(2339): Property 'nearByCityCodes' does not exist on type ... Remove this comment to see the full error message
+			nearByCityCodes,
+			citiesMap,
+			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
+			categoriesAndSubCategoriesInfo,
+		} = this.props;
+		const {
+			overlayVisible,
+			overlayHeaderClass,
+			overlayHeader,
+			overlayBody,
+			overlayFooter,
+			showLoaderView,
+		} = this.state;
+		if (!product || !reviews || showLoaderView) {
+			return <PageLoader />;
+		}
+		const {
+			id,
+			summary,
+			shortSummary,
+			highlights,
+			faq,
+			adhoc,
+			ticketDeliveryInfo: ticketInfo,
+			inclusions,
+			exclusions,
+			additionalInfo,
+			imageUploads = [],
+			hasFreeCancellation,
+			variants,
+			reviewsDetails,
+			vendorSanitaryInfo,
+			vendorSanitaryImages,
+			topReviews,
+			cancellationPolicyV2: cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+			experienceVideo = {},
+		} = product;
+		const videoUrl = experienceVideo?.url;
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
+		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
+		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
+			reviewsDetails;
+		const kFormattedRatingsCount = truncateNumber(ratingsCount);
+		const disableTranslate = this.shouldDisableTranslate();
+		const cancellationPolicyContent = getCancellationPolicyContent({
+			cancellationPolicy,
+			reschedulePolicy,
+			ticketValidity,
+		});
+		const ticketValidityContent = getTicketValidityContent({
+			ticketValidity,
+		});
+		const primaryCollectionId = getPrimaryCollectionId(product);
+		const primaryCategoryId = getPrimaryCategoryId(product);
+		const { cityCode, displayName: cityDisplayName } = currentCity;
+
+		return (
+			<ProductPageWrapper key='content-page'>
+				<HelmetUtilities {...helmetFunctions} />
+
+				<Conditional if={imageUploads.length > 0}>
+					<BannerContainer>
+						<Conditional if={isDigitalExperienceProduct}>
+							<BoosterPosition>
+								<FreeCancellationRibbon
+									hasFreeCancellation={hasFreeCancellation}
+								/>
+							</BoosterPosition>
+						</Conditional>
+						<ProductBannerCarousel
+							onSwipe={this.trackExperienceImageScrolled}
+							trackExperienceVideoViewed={
+								this.trackExperienceVideoViewed
+							}
+							banners={this.getBanners()}
+							className='main-page-banner'
+							onClick={this.showPhotosOverlay}
+							pageType={PAGE_TYPE.EXPERIENCE}
+							videoUrl={videoUrl}
+						/>
+					</BannerContainer>
+				</Conditional>
+				<ProductWrapper>
+					<ProductOverview
+						// @ts-expect-error TS(2769): No overload matches this call.
+						product={product}
+						disableTranslate={true}
+						cookies={cookies}
+					/>
+
+					<Conditional if={shortSummary}>
+						<HtmlSection
+							// @ts-expect-error TS(2322): Type '{ id: string; htmlContent: any; disableTrans... Remove this comment to see the full error message
+							id='short-summary-section'
+							htmlContent={shortSummary}
+							disableTranslate={disableTranslate}
+						/>
+					</Conditional>
+
+					<Conditional if={isMultiVariantComboProduct(product)}>
+						<VariantListHeading
+							// @ts-expect-error TS(2769): No overload matches this call.
+							ref={this.variantSection}
+							className='variant-selection-heading'
+						>
+							{strings.SELECT_TICKET_TYPE}
+						</VariantListHeading>
+						<VariantCardList
+							variants={variants}
+							selectVariant={selectedVariantId => {
+								this.trackVariantSelection({
+									id,
+									variantId: selectedVariantId,
+								});
+								selectVariantId({
+									id,
+									variantId: selectedVariantId,
+								});
+							}}
+							// @ts-expect-error TS(2322): Type '{ variants: any; selectVariant: (selectedVar... Remove this comment to see the full error message
+							selectedVariantId={variantId}
+						/>
+					</Conditional>
+
+					<Conditional
+						if={vendorSanitaryInfo && vendorSanitaryImages}
+					>
+						<Alert
+							info={vendorSanitaryInfo}
+							images={vendorSanitaryImages}
+						/>
+					</Conditional>
+
+					<Conditional if={highlights}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_HIGHLIGHTS}
+							htmlContent={highlights}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+
+					<Conditional if={inclusions}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_INCLUSIONS}
+							htmlContent={inclusions}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+
+					<Conditional if={exclusions}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_EXCLUSIONS}
+							htmlContent={exclusions}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+
+					<Conditional if={!highlights && summary}>
+						<Summary
+							content={summary}
+							disableTranslate={disableTranslate}
+							sectionMaxHeights={150}
+							trackSectionViews={this.trackSectionViews}
+							isAccordionPanelOpen
+						/>
+					</Conditional>
+
+					<Conditional if={cancellationPolicyContent}>
+						<AccordionContentSection
+							htmlContent={cancellationPolicyContent}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={ticketValidityContent}>
+						<AccordionContentSection
+							// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
+							htmlContent={ticketValidityContent}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={highlights && summary}>
+						<Summary
+							content={summary}
+							disableTranslate={disableTranslate}
+							sectionMaxHeights={150}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={faq}>
+						<AccordionContentSection
+							htmlContent={faq}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={ticketInfo}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_MY_TICKETS}
+							htmlContent={ticketInfo}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={topUserReviews.length > 0}>
+						<div id='reviews-section'>
+							<AccordionContentSection
+								heading={
+									strings.PPRS_RATINGS_AND_REVIEWS +
+									` (${kFormattedRatingsCount})`
+								}
+								trackSectionViews={this.trackSectionViews}
+								isAccordionPanelOpen
+							>
+								<ReviewSection
+									onShowMoreClick={this.showReviewsOverlay}
+									userReviews={topUserReviews}
+									averageRating={averageRating}
+									collapsed={true}
+									reviewsCount={reviewsCount}
+									ratingsCount={ratingsCount}
+									ratingsSplit={ratingsSplit}
+									product={product}
+									trackShowMoreReviewsClicks={
+										this.trackShowMoreReviewsClicks
+									}
+								/>
+							</AccordionContentSection>
+						</div>
+					</Conditional>
+
+					{this.showAddress(isDigitalExperienceProduct)}
+
+					<Conditional if={additionalInfo}>
+						<AccordionContentSection
+							heading={strings.PP_HEADING_ADD_INFO}
+							htmlContent={additionalInfo}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={adhoc}>
+						<AccordionContentSection
+							htmlContent={adhoc}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+						/>
+					</Conditional>
+
+					<Conditional if={!this.isInWebviewMode()}>
+						<MissingAnyInfo
+							product={product}
+							onMissingInfoClick={this.trackMissingInformation}
+						/>
+					</Conditional>
+
+					<Conditional if={similarProductIds?.length > 0}>
+						<FeedSectionContainer
+							// @ts-expect-error TS(2769): No overload matches this call.
+							isInWebviewMode={this.isInWebviewMode()}
+						>
+							<FeedSectionHeader>
+								{strings.SIMILAR_EXPERIENCES}
+							</FeedSectionHeader>
+							<ProductPageCardGrid
+								// @ts-expect-error TS(2769): No overload matches this call.
+								productIds={similarProductIds}
+								showCityName={false}
+								showMoreText=''
+								showMoreLink=''
+								shoeMoreLinkHref=''
+								horizontal={true}
+							/>
+						</FeedSectionContainer>
+					</Conditional>
+
+					<Conditional if={collectionIds?.length}>
+						<FeedSectionContainer
+							// @ts-expect-error TS(2769): No overload matches this call.
+							isInWebviewMode={this.isInWebviewMode()}
+						>
+							<FeedSectionHeader>
+								{strings.formatString(
+									strings.TOP_ATTRACTION.CITY,
+									cityDisplayName,
+								)}
+							</FeedSectionHeader>
+							<TopAttractionCarousel
+								lang={lang}
+								cityCode={cityCode}
+								currentCollectionId={primaryCollectionId}
+								showPrice={false}
+							/>
+						</FeedSectionContainer>
+					</Conditional>
+
+					<Conditional if={!this.isInWebviewMode()}>
+						<Conditional
+							if={categoriesAndSubCategoriesInfo?.length}
+						>
+							{/* @ts-expect-error TS(2322): Type '{ cityDisplayName: any; cityCode: any; lang:... Remove this comment to see the full error message */}
+							<ThingsToDoSection
+								cityDisplayName={cityDisplayName}
+								cityCode={cityCode}
+								lang={lang}
+								primaryCategory={primaryCategoryId}
+								isOnExperiencePage
+								isMobile
+							/>
+						</Conditional>
+					</Conditional>
+					<FeedSectionContainer
+						// @ts-expect-error TS(2769): No overload matches this call.
+						isInWebviewMode={this.isInWebviewMode()}
+					>
+						<FeedSectionHeader>
+							{strings.NEARBY_CITIES_TO_EXPLORE}
+						</FeedSectionHeader>
+						<HorizontalCityCardList
+							paramLang={lang}
+							cityCodes={nearByCityCodes}
+							citiesMap={citiesMap}
+							isNearbyCities
+							showViewAll
+							showChevron
+						/>
+					</FeedSectionContainer>
+				</ProductWrapper>
+
+				<Conditional if={!this.isInWebviewMode()}>
+					<BreadCrumbs
+						params={query}
+						location={location}
+						currentPage={currentPage}
+					/>
+					<DownloadSection />
+					<WhyHeadoutStrip />
+				</Conditional>
+				<BookNowCTA>
+					<ContentBookButton
+						handleNextStepModalClick={() =>
+							this.handleNextStepModalClick(true)
+						}
+						setLoaderView={this.setLoaderView}
+						scrollToVariantSection={this.scrollToVariantSection}
+					/>
+				</BookNowCTA>
+
+				<Conditional if={overlayVisible}>
+					<ContentOverlay>
+						<ContentOverlayWrapper>
+							<CustomHeader
+								className={overlayHeaderClass}
+								onSVGClick={this.onOverlayCloseClick}
+								// @ts-expect-error TS(2769): No overload matches this call.
+								icon={<Chevron orientation='left' />}
+							>
+								<div>{overlayHeader}</div>
+							</CustomHeader>
+							<OverlayBodyContainer>
+								{overlayBody}
+							</OverlayBodyContainer>
+							<OverlayFooterContainer>
+								{overlayFooter}
+							</OverlayFooterContainer>
+						</ContentOverlayWrapper>
+					</ContentOverlay>
+				</Conditional>
+			</ProductPageWrapper>
+		);
+	}
+}
+
+const ProductPage = connectProductPage(ProductPageElements);
+// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
+export default withRouter(withCookies(ProductPage));

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const HelpIconMobileSvg = props => {
+export const HelpIconMobileSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -39,7 +39,7 @@ export const HelpIconMobileSvg = props => {
 	);
 };
 
-export const MoreIconSvg = props => {
+export const MoreIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -75,7 +75,7 @@ export const MoreIconSvg = props => {
 	);
 };
 
-export const ExploreSvg = props => {
+export const ExploreSvg = (props: any) => {
 	return (
 		<svg
 			width='21'
@@ -104,7 +104,7 @@ export const ExploreSvg = props => {
 	);
 };
 
-export const CompassSvg = props => {
+export const CompassSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' {...props}>
 			<g>
@@ -114,7 +114,7 @@ export const CompassSvg = props => {
 	);
 };
 
-export const CitySvg = props => {
+export const CitySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' {...props}>
 			<g>
@@ -124,7 +124,7 @@ export const CitySvg = props => {
 	);
 };
 
-export const AccountSvg = props => {
+export const AccountSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -154,7 +154,7 @@ export const AccountSvg = props => {
 	);
 };
 
-export const CollectionsGridSvg = props => {
+export const CollectionsGridSvg = (props: any) => {
 	return (
 		<svg
 			width='21'
@@ -196,7 +196,7 @@ export const CollectionsGridSvg = props => {
 	);
 };
 
-export const SearchIconSvg = props => {
+export const SearchIconSvg = (props: any) => {
 	return (
 		<svg
 			width='21'

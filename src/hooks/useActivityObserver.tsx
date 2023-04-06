@@ -5,7 +5,7 @@ import { debounce } from 'Utils/gen';
 import { ACTIVITY_TYPES } from 'Constants/constants';
 
 const useActivityObserver = (ref = null, debounceTime = 250) => {
-	const getActivityObject = type => {
+	const getActivityObject = (type: any) => {
 		const timestamp = new Date().getTime();
 		return {
 			[type]: {

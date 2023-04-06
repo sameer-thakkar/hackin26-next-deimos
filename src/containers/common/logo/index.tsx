@@ -45,6 +45,7 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 		<LinkWrapper
 			className='logo-wrapper'
 			url={linkUrl}
+			// @ts-expect-error TS(2322): Type '{ children: Element; className: string; url:... Remove this comment to see the full error message
 			href={linkUrl}
 			linkProps={linkProps}
 		>
@@ -57,6 +58,7 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 					priority
 					layout={layout}
 				/>
+
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />
 				</Conditional>
@@ -65,7 +67,7 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 	);
 };
 
-const mapStateToProps = (state): IMapStateToProps => ({
+const mapStateToProps = (state: any): IMapStateToProps => ({
 	host: getHost(state),
 	currentPage: getCurrentPage(state),
 	logo: getDomainLogoConfig(state),

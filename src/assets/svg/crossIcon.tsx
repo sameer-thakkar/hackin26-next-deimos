@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const CrossSvg = props => {
+export const CrossSvg = (props: any) => {
 	return (
 		<svg
 			width='16'

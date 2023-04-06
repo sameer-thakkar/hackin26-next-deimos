@@ -22,7 +22,7 @@ const GPayButton = ({
 	disableGpay,
 	hsid,
 	trackGpayExperiment = true,
-}) => {
+}: any) => {
 	const gpayButtonType =
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.GOOGLE_PAY_CTA_TYPE,
@@ -31,6 +31,7 @@ const GPayButton = ({
 		) === VARIANTS.GOOGLE_PAY_CTA_TYPE_BUY
 			? 'buy'
 			: 'pay';
+	// @ts-expect-error TS(7034): Variable 'button' implicitly has type 'any' in som... Remove this comment to see the full error message
 	let button;
 	try {
 		const googlePayClient = getGooglePayClient();
@@ -50,6 +51,7 @@ const GPayButton = ({
 		<GooglePayButtonWrapper
 			ref={nodeElement => {
 				if (nodeElement && !nodeElement.children.length) {
+					// @ts-expect-error TS(7005): Variable 'button' implicitly has an 'any' type.
 					nodeElement.replaceChildren(button);
 				}
 			}}
@@ -57,12 +59,12 @@ const GPayButton = ({
 	);
 };
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch: any) => ({
 	disableGpay() {
 		dispatch(disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY));
 	},
 });
-const mapStateToProps = state => ({
+const mapStateToProps = (state: any) => ({
 	hsid: getSandboxID(state),
 });
 const GooglePayButton = connect(

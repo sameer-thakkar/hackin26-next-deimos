@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const PayPalSvg = props => (
+export const PayPalSvg = (props: any) => (
 	<svg
 		viewBox='0 0 18 18'
 		xmlns='http://www.w3.org/2000/svg'

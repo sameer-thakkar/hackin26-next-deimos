@@ -11,21 +11,21 @@ const rootMargin = PlatformUtils.isDesktop()
 let hasFiredOnce = false;
 const fireOnce = true;
 const fireOnIntersectionOnly = true;
-export const TrackScrollIntoView = <C extends unknown>({
+export const TrackScrollIntoView = ({
 	callback,
 	children,
 }: {
-	callback: (ref: any) => void;
+	callback?: (ref: any) => void;
 	children: React.ReactElement;
 }) => {
 	const ref = useScrollIntoView(
-		debounce(([entry]) => {
+		debounce(([entry]: any) => {
 			hasFiredOnce = fireOnce ? true : false;
 			if (hasFiredOnce) return;
 			if (entry.isIntersecting) {
-				callback(ref);
+				callback && callback(ref);
 			} else if (!fireOnIntersectionOnly) {
-				callback(ref);
+				callback && callback(ref);
 			}
 		}, 300),
 		{

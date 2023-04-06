@@ -13,7 +13,7 @@ const getInventoryStructure = ({
 	multiDate,
 	multiTime,
 	isAvailable,
-}) => {
+}: any) => {
 	if (!isAvailable) return INVENTORY_STRUCTURE.UNAVAILABLE;
 
 	return `${multiDate ? 'MD' : 'SD'}_${multiTour ? 'Mt' : 'St'}_${
@@ -21,12 +21,13 @@ const getInventoryStructure = ({
 	}`;
 };
 
-export const calendarInvsStore = (state = initialState, action) => {
+export const calendarInvsStore = (state = initialState, action: any) => {
 	const { type, payload } = action;
 
 	switch (type) {
 		case ActionTypes.REQUEST_CALENDAR_INVENTORIES:
 			const { id, tourId } = payload;
+			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			const fetchingStateForId = state.isFetching?.[String(id)];
 			return {
 				...state,
@@ -67,6 +68,7 @@ export const calendarInvsStore = (state = initialState, action) => {
 				sortedInventoryDates,
 				flowType,
 			};
+			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			const fetchingStateForId = state.isFetching?.[String(id)];
 			return {
 				...state,

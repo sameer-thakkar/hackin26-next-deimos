@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const TourlandishZeppelinSvg = props => {
+export const TourlandishZeppelinSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 230.97915 122.06655' {...props}>
 			<g transform='matrix(0.40078246,0,0,0.40078246,12.631734,6.6752879)'>
@@ -19,7 +19,9 @@ export const TourlandishZeppelinSvg = props => {
 	);
 };
 
-export const HeadoutLogoGroupHeadSvg = props => {
+export const HeadoutLogoGroupHeadSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 340.35801 79.746806' {...props}>
 			<g>
@@ -32,7 +34,9 @@ export const HeadoutLogoGroupHeadSvg = props => {
 	);
 };
 
-export const HeadoutLogoGroupOutSvg = props => {
+export const HeadoutLogoGroupOutSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 340.35801 79.746806' {...props}>
 			<g>
@@ -44,7 +48,9 @@ export const HeadoutLogoGroupOutSvg = props => {
 	);
 };
 
-export const HeadoutCompleteLogoSvg = props => {
+export const HeadoutCompleteLogoSvg = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
 	return (
 		<svg viewBox='0 0 184 29' {...props}>
 			<g fill='none'>

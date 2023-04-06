@@ -20,7 +20,7 @@ export const StarFullSvg = () => {
 	);
 };
 
-export const StarHalfSvg = ({ fill, otherProps }) => {
+export const StarHalfSvg = ({ fill, otherProps }: any) => {
 	return (
 		<svg viewBox='0 0 19 18' {...otherProps}>
 			<g stroke='none' strokeWidth={1} fill='none' fillRule='evenodd'>
@@ -41,7 +41,6 @@ export const StarHalfSvg = ({ fill, otherProps }) => {
 		</svg>
 	);
 };
-
 export const StarEmptySvg = () => {
 	return (
 		<svg

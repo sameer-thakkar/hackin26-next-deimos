@@ -1,6 +1,8 @@
+
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -115,6 +117,7 @@ const PriceBlock = ({
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
 				<span className='tour-scratch-price'>
 					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
+
 					<Conditional
 						if={
 							showScratchPrice &&
@@ -135,6 +138,7 @@ const PriceBlock = ({
 				amount={finalPrice}
 				$isPinnedCard={isPinnedCard}
 			/>
+
 			<Conditional
 				if={
 					(savingsPercentage >= 3 || savingsString) &&

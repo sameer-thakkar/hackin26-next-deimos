@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const BestPricesSvg = props => {
+export const BestPricesSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 35 35' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -21,7 +21,7 @@ export const BestPricesSvg = props => {
 	);
 };
 
-export const SecureSvg = props => {
+export const SecureSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 36 23' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -37,7 +37,7 @@ export const SecureSvg = props => {
 	);
 };
 
-export const SupportSvg = props => {
+export const SupportSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 32 33' {...props}>
 			<g fill='none' fillRule='evenodd'>
@@ -54,7 +54,7 @@ export const SupportSvg = props => {
 	);
 };
 
-export const CuratedDealsSvg = props => {
+export const CuratedDealsSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 34 34' {...props}>
 			<g fill='none' fillRule='evenodd'>

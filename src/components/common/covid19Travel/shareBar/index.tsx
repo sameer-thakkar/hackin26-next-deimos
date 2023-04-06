@@ -38,6 +38,7 @@ const ShareBar: React.FC<{
 		() => {
 			setShowEmbed(false);
 		},
+		// @ts-expect-error TS(2322): Type 'MutableRefObject<null>' is not assignable to... Remove this comment to see the full error message
 		[embedButtonRef],
 	);
 
@@ -45,8 +46,9 @@ const ShareBar: React.FC<{
 		setShowShare(false);
 	});
 
-	const copyToClipboard = e => {
+	const copyToClipboard = (e: any) => {
 		e.stopPropagation();
+		// @ts-expect-error TS(2531): Object is possibly 'null'.
 		textareaRef.current.select();
 		document.execCommand('copy');
 		setCopyStatus(true);

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const Split1Svg = props => {
+export const Split1Svg = (props: any) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 74 64' {...props}>
 			<g>
@@ -90,7 +90,7 @@ export const Split1Svg = props => {
 	);
 };
 
-export const Split2Svg = props => {
+export const Split2Svg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 86 81' {...props}>
 			<g>
@@ -286,7 +286,7 @@ export const Split2Svg = props => {
 	);
 };
 
-export const Split3Svg = props => {
+export const Split3Svg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg x='0px' y='0px' viewBox='0 0 81 81' {...props}>
 			<g>

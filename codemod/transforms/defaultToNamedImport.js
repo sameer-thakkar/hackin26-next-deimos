@@ -64,8 +64,8 @@ export default function transformer(file, api, options) {
 		return accum;
 	}, {});
 
-	const methodNamesCollidingWithVariableDeclarations = allMethodNamesInUse.filter(
-		methodNameInUse => {
+	const methodNamesCollidingWithVariableDeclarations =
+		allMethodNamesInUse.filter(methodNameInUse => {
 			const paths = root.find(j.VariableDeclarator, {
 				id: {
 					type: 'Identifier',
@@ -74,8 +74,7 @@ export default function transformer(file, api, options) {
 			});
 
 			return !!paths.length;
-		},
-	);
+		});
 
 	const collidingMethodNames = Object.keys(methodNameUsage)
 		.filter(

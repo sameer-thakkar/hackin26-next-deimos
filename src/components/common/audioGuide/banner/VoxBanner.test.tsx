@@ -6,7 +6,7 @@ import VoxBanner from './VoxBanner';
 
 jest.mock('next/image', () => ({
 	__esModule: true,
-	default: props => {
+	default: (props: any) => {
 		return <img {...props} />;
 	},
 }));
@@ -21,7 +21,7 @@ jest.mock('Constants/strings', () => ({
 jest.mock('Hooks/useMediaQuery');
 jest.mock('Components/common/localizedTags/localizedParagraph', () => ({
 	__esModule: true,
-	default: props => {
+	default: (props: any) => {
 		return (
 			<div data-testid='LP' {...props}>
 				{props.children}
@@ -31,7 +31,7 @@ jest.mock('Components/common/localizedTags/localizedParagraph', () => ({
 }));
 jest.mock('Components/common/localizedTags/localizedHeading2', () => ({
 	__esModule: true,
-	default: props => {
+	default: (props: any) => {
 		return (
 			<div data-testid='LH2' {...props}>
 				{props.children}
@@ -84,10 +84,10 @@ describe('Inital render', () => {
 		const localizedParagraph = screen.queryByTestId('LP');
 		const localizedHeading2 = screen.getByTestId('LH2');
 
-		expect(localizedParagraph.textContent).toEqual(
+		expect(localizedParagraph?.textContent).toEqual(
 			'WE_HOPE_YOU_ENJOY_EXPERIENCE',
 		);
-		expect(localizedParagraph.attributes.length).toEqual(1);
+		expect(localizedParagraph?.attributes.length).toEqual(1);
 		expect(localizedParagraph).toBeInTheDocument();
 
 		expect(localizedHeading2).toBeInTheDocument();

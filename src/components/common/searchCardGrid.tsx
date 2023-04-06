@@ -30,7 +30,7 @@ function SearchCardGridElements({
 	return (
 		<div className={`search-wrapper ${className}`}>
 			<div className='search-grid-wrapper'>
-				{products.map((productData, index) => {
+				{products.map((productData: any, index: any) => {
 					const {
 						id,
 						name,
@@ -70,7 +70,7 @@ function SearchCardGridElements({
 	);
 }
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state: any) => ({
 	citiesMap: getCitiesMap(state),
 });
 

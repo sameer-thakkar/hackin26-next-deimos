@@ -83,7 +83,7 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 					imageComps={imageComps}
 				/>
 				<YoutubeVideo
-					videoUrl={videoUrl}
+					videoUrl={videoUrl || ''}
 					loop
 					onStart={trackExperienceVideoViewed}
 				>

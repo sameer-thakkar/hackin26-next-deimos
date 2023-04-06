@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import styled, { css } from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -121,7 +122,9 @@ const StyledBanner = styled.div<{
 `;
 
 const BookPageBanner = ({
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	id,
+// @ts-expect-error TS(7031): Binding element 'markdown' implicitly has an 'any'... Remove this comment to see the full error message
 	markdown,
 	showHeading = true,
 	showPromoBanner = false,

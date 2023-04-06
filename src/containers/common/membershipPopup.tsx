@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -454,11 +455,14 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 			document.querySelector<HTMLElement>('.content-main');
 		if (!isPage) document.body.style.overflow = 'hidden';
 		else {
+			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			html.style.background = '#111111';
 			document.body.style.background = '#111111';
+			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			if (contentMain.style.padding !== '0') setGiveBottomMargin(false);
 		}
 		return () => {
+			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			html.style.background = 'white';
 			document.body.style.background = 'white';
 		};
@@ -468,10 +472,12 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 		trackEvent({ eventName: ANALYTICS_EVENTS.MEMBERSHIP.BENEFITS.CLOSED });
 		if (!isPage) {
 			document.body.style.overflow = 'auto';
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			closePopup();
 		}
 	};
 
+	// @ts-expect-error TS(2322): Type 'RefObject<HTMLDivElement>' is not assignable... Remove this comment to see the full error message
 	useCaptureClickOutside(ref, close, [ctaRef]);
 
 	const expand = () => {
@@ -531,6 +537,7 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 							width={GRADIENT.width}
 						/>
 					</Gradient>
+
 					<Conditional if={closePopup && !isPage}>
 						<CloseButton onClick={close}>
 							<CrossIconSvg />

@@ -1,5 +1,4 @@
 // @ts-nocheck
-
 import React, { useEffect } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -73,6 +72,7 @@ const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
 
+/* Styled Components */
 const CollectionWrapper = styled.div`
 	display: flex;
 	flex: 1;

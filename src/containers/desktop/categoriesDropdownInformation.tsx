@@ -1,5 +1,4 @@
 // @ts-nocheck
-
 import React from 'react';
 import { connect } from 'react-redux';
 import Router from 'next/router';
@@ -32,6 +31,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const CategoriesDropdownWrapper = styled.div`
 	width: 100vw;
 	height: 51.3em;

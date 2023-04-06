@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const ShareSvg = props => {
+export const ShareSvg = (props: any) => {
 	return (
 		<svg
 			viewBox='0 0 14 13'

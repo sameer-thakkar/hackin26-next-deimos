@@ -1,0 +1,55 @@
+import { COOKIE } from 'Constants/constants';
+import { EXPERIMENTS } from 'Constants/experiments';
+
+import { trackEvent } from '../analytics';
+import { error } from '../logUtils';
+import UniqueId from '../uniqueId';
+
+export const resolveBucket = (experiment: any, cookies: any) => {
+	const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
+	if (!sandboxId) {
+		error('null sandbox id', cookies, experiment.experimentName);
+	}
+	const uniqueId = sandboxId ? new UniqueId(sandboxId) : null;
+	return experiment.getBucket(uniqueId);
+};
+
+export const getABTestingVariant = (
+	EXPERIMENT_TYPE: any,
+	cookies: any,
+	noTrack = false,
+) => {
+	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
+	const variant = resolveBucket(experiment, cookies);
+	if (!noTrack)
+		trackEvent({
+			eventName: 'Experiment Viewed',
+			'Experiment Name': (experiment as any).experimentName,
+			'Experiment Variant': variant,
+		});
+	return variant;
+};
+
+export const getABTestingVariantBySandboxId = (
+	EXPERIMENT_NAME: any,
+	sandboxId: any,
+	noTrack = false,
+	additionalEventProps: any = {},
+) => {
+	const experiment = EXPERIMENTS[EXPERIMENT_NAME];
+	const variant = experiment.getBucket(new UniqueId(sandboxId));
+	if (!noTrack)
+		trackEvent({
+			eventName: 'Experiment Viewed',
+			'Experiment Name': (experiment as any).experimentName,
+			'Experiment Variant': variant,
+			...additionalEventProps,
+		});
+	return variant;
+};
+
+export const getExperimentVariables = (experimentName: any) =>
+	(window &&
+		(window as any).experiments &&
+		(window as any).experiments[experimentName]) ||
+	{};

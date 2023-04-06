@@ -51,9 +51,9 @@ export const Description = styled.div`
 	padding-top: 8px;
 `;
 
-const MoreReadsCarousel = ({ cards, isMobile }) => {
+const MoreReadsCarousel = ({ cards, isMobile }: any) => {
 	const NukaCarousel: any = nukaCarousel;
-	const tourCards = cards.map((card, index) => {
+	const tourCards = cards.map((card: any, index: any) => {
 		return (
 			<>
 				<CarouselItem
@@ -82,7 +82,9 @@ const MoreReadsCarousel = ({ cards, isMobile }) => {
 			) : (
 				<NukaCarousel
 					renderCenterRightControls={({
+						// @ts-expect-error TS(7031): Binding element 'nextSlide' implicitly has an 'any... Remove this comment to see the full error message
 						nextSlide,
+						// @ts-expect-error TS(7031): Binding element 'currentSlide' implicitly has an '... Remove this comment to see the full error message
 						currentSlide,
 					}) => {
 						if (
@@ -106,7 +108,9 @@ const MoreReadsCarousel = ({ cards, isMobile }) => {
 						);
 					}}
 					renderCenterLeftControls={({
+						// @ts-expect-error TS(7031): Binding element 'previousSlide' implicitly has an ... Remove this comment to see the full error message
 						previousSlide,
+						// @ts-expect-error TS(7031): Binding element 'currentSlide' implicitly has an '... Remove this comment to see the full error message
 						currentSlide,
 					}) => {
 						if (currentSlide === 0) return null;

@@ -7,7 +7,7 @@ type PrismicResponse = Awaited<
 	Promise<ReturnType<typeof getPrismicSlicesForEntity>>
 >;
 
-const useCSRLongform = (currentLFCUID, serverLFC) => {
+const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	const { query } = useRouter();
 	const [lfcContent, setLfcContent] = useState<PrismicResponse>(serverLFC);
 	const { lang } = query;

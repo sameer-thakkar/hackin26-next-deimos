@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -40,7 +41,7 @@ const StyledAnchor = styled.a`
 	align-items: center;
 `;
 
-const LanguageList = props => {
+const LanguageList = (props: any) => {
 	const router = useRouter();
 	const {
 		urlSlugsLanguageMap,
@@ -55,13 +56,14 @@ const LanguageList = props => {
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
-	const onLanguageItemClick = ({ isFallback, languageCode, url }) => {
+	const onLanguageItemClick = ({ isFallback, languageCode, url }: any) => {
 		onChangeLanguage({
 			code: languageCode,
 		});
 
 		if (isFallback) router.push(url);
 	};
+	// @ts-expect-error TS(7006): Parameter 'code' implicitly has an 'any' type.
 	const getLanguageUrl = (paramLang = 'en', code) => {
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend
@@ -77,17 +79,18 @@ const LanguageList = props => {
 	};
 
 	languageMap.sort(
-		(aL, bL) =>
+		(aL: any, bL: any) =>
 			LANGUAGE_SORT_ORDER.indexOf(aL.code) -
 			LANGUAGE_SORT_ORDER.indexOf(bL.code),
 	);
 
-	return languageMap.map(language => {
+	return languageMap.map((language: any) => {
 		const { code, displayName } = language;
 		const isFallback = !isStudentDiscountPage
 			? !supportedLanguages?.includes(code?.toUpperCase?.())
 			: false;
 		const url = getLanguageUrl(paramLang, code);
+		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 		const Icon = LANGUAGE_FLAGS[code];
 		return (
 			<StyledPickerItem
@@ -118,7 +121,7 @@ const LanguageList = props => {
 	});
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { location } = ownProps;
 	const languageMap = state?.languageStore?.languages;
 	const pageData = getPageDataFromLocation(state, location);

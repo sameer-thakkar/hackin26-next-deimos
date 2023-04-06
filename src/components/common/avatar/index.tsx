@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 
+// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import colors from 'Static/typography/colors';
@@ -37,7 +38,7 @@ const StyledAvatarContainer = styled.div<{
 	background-color: ${({ bgColor }) => bgColor || colors.PURPS_DARK};
 `;
 
-const TextAvatar = ({ name }) => {
+const TextAvatar = ({ name }: { name: string }) => {
 	return (
 		<div css={{ display: 'flex' }} role='img' aria-label={name}>
 			{name ? getInitials(name) : null}
@@ -78,7 +79,7 @@ const Avatar = ({
 		>
 			<RenderOneOf positionalConditions={[url, !url]}>
 				<Image
-					src={url}
+					src={url || ''}
 					width={width}
 					height={height}
 					alt={name}

@@ -1,9 +1,7 @@
 // @ts-nocheck
-
 import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -32,6 +30,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+/* Styled Components */
 const TopAttractionSectionWrapper = styled.div`
 	margin-top: 2.4em;
 	width: 100%;
@@ -79,16 +78,15 @@ const SectionContainer = styled.div`
 	flex-direction: column;
 `;
 
-const TopAttractionSection = ({
-	cityCode,
-	cityName,
-	lang,
-	isGlobalHomePage,
-	isCategoriesPage,
-	currentCollectionId,
-	collectionIds,
-	onScrollIntoView,
-}) => {
+type TopAttractionSectionProps = {
+    cityName?: string;
+    cityCode?: string;
+    lang?: string;
+    isGlobalHomePage?: boolean;
+    isCategoriesPage?: boolean;
+};
+
+const TopAttractionSection = ({ cityCode, cityName, lang, isGlobalHomePage, isCategoriesPage, currentCollectionId, collectionIds, onScrollIntoView, }: TopAttractionSectionProps) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
 		!cityCode ||
@@ -148,14 +146,6 @@ const TopAttractionSection = ({
 			</TopAttractionSectionWrapper>
 		</Conditional>
 	);
-};
-
-TopAttractionSection.propTypes = {
-	cityName: PropTypes.string,
-	cityCode: PropTypes.string,
-	lang: PropTypes.string,
-	isGlobalHomePage: PropTypes.bool,
-	isCategoriesPage: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {

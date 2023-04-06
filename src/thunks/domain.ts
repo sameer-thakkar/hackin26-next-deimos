@@ -1,0 +1,45 @@
+import { notify } from 'Components/common/notify';
+
+import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { setDomainConfig } from 'Actions/domainConfig';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+
+import { CUSTOM_HEADER } from 'Constants/constants';
+
+export const getDomainConfig = (domain: any) => (dispatch: any, getState: any) => {
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/domain/`;
+	const customHeaders = new Headers();
+	let finalDomain = null;
+	switch (true) {
+		case isDevelopmentEnvironment():
+			finalDomain = process.env.NEXT_PUBLIC_BASE_URL;
+			break;
+		case isOnDemandEnv():
+			finalDomain = `https://www.test-headout.com`;
+			break;
+		default:
+			finalDomain = domain;
+	}
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, finalDomain);
+	const requestOptions = {
+		headers: customHeaders,
+	};
+
+	return fetch(url, requestOptions)
+		.then(response => response.json())
+		.then(json => {
+			dispatch(setDomainConfig(json));
+			return json;
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			error(err);
+			notify.showNetworkError(err);
+		});
+};

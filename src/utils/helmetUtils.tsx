@@ -21,7 +21,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const HelmetUtilities = props => {
+const HelmetUtilities = (props: any) => {
 	const {
 		metaDescription: tempMetaDescription,
 		isNoIndex,
@@ -115,7 +115,7 @@ const HelmetUtilities = props => {
 				/>
 			) : null}
 			{metaDescriptionTags
-				? metaDescriptionTags.map((item, index) => (
+				? metaDescriptionTags.map((item: any, index: any) => (
 						<meta key={index} {...item} />
 				  ))
 				: null}
@@ -124,7 +124,7 @@ const HelmetUtilities = props => {
 			) : null}
 			{<meta name='robots' content={getMetaRobotsContent()} />}
 			{metaTags
-				? metaTags.map((item, index) => {
+				? metaTags.map((item: any) => {
 						/* Workaround to prevent `&` in query params encoded to `&amp;` */
 						/* TODO: replace the `head` tag with `Fragment/RawHTML` 
 						once this gets implemented by react team: https://github.com/reactjs/rfcs/pull/129 */
@@ -140,7 +140,9 @@ const HelmetUtilities = props => {
 				  })
 				: null}
 			{scripts?.length &&
-				scripts.map(script => <script key={script?.id} {...script} />)}
+				scripts.map((script: any) => (
+					<script key={script?.id} {...script} />
+				))}
 			{stringToReactElement(getOGImageAndTwitterCardMetaString())}
 			{metaTagString ? stringToReactElement(metaTagString) : null}
 			{children}
@@ -148,7 +150,7 @@ const HelmetUtilities = props => {
 	);
 };
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state: any) => ({
 	host: getHost(state),
 });
 

@@ -1,0 +1,88 @@
+import React from 'react';
+
+import {
+	BestPricesSvg,
+	CuratedDealsSvg,
+	SecureSvg,
+	SupportSvg,
+} from 'Assets/svg/highlightHeadout';
+
+type Props = {
+    className?: string;
+};
+
+class HighlightHeadout extends React.Component<Props> {
+
+	constructor(props: Props) {
+		super(props);
+	}
+
+	render() {
+		const { className } = this.props;
+		return (
+			<div
+				className={
+					className
+						? `${className} highlight-headout-section`
+						: 'highlight-headout-section'
+				}
+			>
+				<div className='content-wrap'>
+					<div className='items-wrapper'>
+						<div className='one-item'>
+							<div className='top-part'>
+								<div className='svg-image'>
+									<BestPricesSvg />
+								</div>
+								<div className='title'>Best Prices</div>
+							</div>
+							<div className='description'>
+								Our partnerships ensure you get the lowest
+								prices, right up to the very last minute.
+							</div>
+						</div>
+						<div className='one-item'>
+							<div className='top-part'>
+								<div className='svg-image'>
+									<CuratedDealsSvg />
+								</div>
+								<div className='title'>Curated Deals</div>
+							</div>
+							<div className='description'>
+								Our local team of experts constantly update each
+								collection with the best events and activities.
+							</div>
+						</div>
+						<div className='one-item'>
+							<div className='top-part'>
+								<div className='svg-image'>
+									<SecureSvg />
+								</div>
+								<div className='title'>100% Secure</div>
+							</div>
+							<div className='description'>
+								We accept all major credit and debit cards with
+								guaranteed 256-bit SSL security.
+							</div>
+						</div>
+						<div className='one-item'>
+							<div className='top-part'>
+								<div className='svg-image'>
+									<SupportSvg />
+								</div>
+								<div className='title'>24x7 Support</div>
+							</div>
+							<div className='description'>
+								Have a question? Live chat with a representative
+								or give us a call at: <br />
+								347-897-0100.
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+}
+
+export default HighlightHeadout;
