@@ -25,9 +25,8 @@ export const requestFullScreen = () => {
 // @ts-expect-error TS(2551): Property 'msRequestFullscreen' does not exist on t... Remove this comment to see the full error message
 			body.msRequestFullscreen().catch(handleFullScreenError);
 		}
-	} catch (error) {
-		(error as any)('Fullscreen mode is not supported');
+	} catch (e) {
+		error('Fullscreen mode is not supported');
 	}
 };
 
-export default { requestFullScreen, handleFullScreenError };
