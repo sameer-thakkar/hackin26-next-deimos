@@ -72,13 +72,12 @@ const VariantCardList = ({
 		availableVariants.length - elementsToShow,
 	);
 	const variantCards = availableVariants.map((variant: any) => {
-		const { id: any, name, listingPrice, variantInfo } = variant;
+		const { id, name, listingPrice, variantInfo } = variant;
 		if (!listingPrice) return null;
 		return (
 			<VariantCard
 				// @ts-expect-error TS(2322): Type '{ variantId: any; key: any; handleClick: (id... Remove this comment to see the full error message
 				variantId={id}
-				// @ts-expect-error TS(2304): Cannot find name 'id'.
 				key={id}
 				// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
 				handleClick={id => selectVariant(id)}
@@ -86,7 +85,6 @@ const VariantCardList = ({
 				desc={variantInfo}
 				desktopCardWidth={desktopVariantCardWidth}
 				cardMargin={variantCardMargin}
-				// @ts-expect-error TS(2304): Cannot find name 'id'.
 				selected={id === selectedVariantId}
 				listingPrice={listingPrice}
 			/>
