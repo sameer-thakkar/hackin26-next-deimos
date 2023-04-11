@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -210,6 +209,7 @@ const BookingFlowRouteScreen = ({
 	host,
 	flowType,
 	booking,
+	setFingerprintVisitorDetails,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	if (errorMessageToShow) {
