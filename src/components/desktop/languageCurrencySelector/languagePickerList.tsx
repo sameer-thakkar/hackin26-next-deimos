@@ -5,10 +5,6 @@ import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import Conditional from 'Components/common/conditional';
-
-import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
-
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfStudentDiscountPage, getDecodedUrlSlugs } from 'Utils/gen';
 import { getApiString } from 'Utils/urlUtils';
@@ -90,8 +86,7 @@ const LanguageList = (props: any) => {
 			? !supportedLanguages?.includes(code?.toUpperCase?.())
 			: false;
 		const url = getLanguageUrl(paramLang, code);
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		const Icon = LANGUAGE_FLAGS[code];
+
 		return (
 			<StyledPickerItem
 				onClick={() =>
@@ -109,11 +104,6 @@ const LanguageList = (props: any) => {
 					as={isFallback ? 'div' : 'a'}
 					className='core-language-link'
 				>
-					<Conditional if={Icon}>
-						<span>
-							<Icon clipPathId={'aldmsdzza'} className='icon' />
-						</span>
-					</Conditional>
 					{displayName}
 				</StyledAnchor>
 			</StyledPickerItem>

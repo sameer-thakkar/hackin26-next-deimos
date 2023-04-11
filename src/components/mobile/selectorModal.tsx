@@ -239,7 +239,7 @@ const SelectorList = (props: any) => {
 		}
 	}
 	return filteredList.map((details: any) => {
-		const { selectionText, selectionCode, Icon, selectionLink, htmlText } =
+		const { selectionText, selectionCode, selectionLink, htmlText } =
 			details;
 		if (!selectionText || !selectionCode) return null;
 		const currentSelection = selection === selectionCode;
@@ -262,7 +262,6 @@ const SelectorList = (props: any) => {
 							return false;
 						}}
 					>
-						{Icon ? <Icon className='icon' /> : null}
 						{selectionText}
 					</StyledLangLink>
 				) : (

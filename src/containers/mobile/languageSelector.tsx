@@ -13,7 +13,6 @@ import { notify } from 'Components/common/notify';
 import SelectorModal from 'Components/mobile/selectorModal';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
-import { LANGUAGE_FLAGS } from 'Assets/svg/header/LanguageSelector';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { filterPredicateFactory, getDecodedUrlSlugs } from 'Utils/gen';
@@ -66,8 +65,6 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 			selectionText: language?.displayName,
 			selectionCode: language?.code,
 			selectionLink: this.getLanguageUrl(paramLang, language?.code),
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			Icon: LANGUAGE_FLAGS[language.code],
 		}));
 
 	getLanguageHref = (languageCode: any) => {
