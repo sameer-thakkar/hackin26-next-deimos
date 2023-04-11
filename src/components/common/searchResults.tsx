@@ -107,10 +107,8 @@ const SearchResultsElements = ({
 							recentSearchCountryName =
 								citiesMap?.[cityCode]?.country?.displayName;
 							recentSearchCityAs = getDecodedUrlSlugs(
-								citiesMap?.[cityCode]?.urlSlugs?.[
-									lang ? lang.toUpperCase() : 'EN'
-								],
-							);
+								citiesMap?.[cityCode]?.urlSlugs,
+							)?.[lang ? lang.toUpperCase() : 'EN'];
 							if (searchType === 'city') {
 								recentSearchCityAndCountryName =
 									recentSearchCountryName;
@@ -123,14 +121,11 @@ const SearchResultsElements = ({
 							countryName = displayName;
 						}
 
-						let pageLinkHref, pageLinkAs;
+						let pageLinkHref;
 						switch (searchType) {
 							case 'city':
 								if (!imageUrl) imageUrl = result?.imageURL;
-								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
-									displayName || recentSearchDisplayName,
-								)}&lang=${lang ? lang : 'en'}`;
-								pageLinkAs = isRecentSearches
+								pageLinkHref = isRecentSearches
 									? recentSearchCityAs
 									: urlSlugs &&
 									  urlSlugs[
@@ -138,18 +133,12 @@ const SearchResultsElements = ({
 									  ];
 								break;
 							case 'collections':
-								pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
-									lang ? lang : 'en'
-								}`;
-								pageLinkAs = isRecentSearches
+								pageLinkHref = isRecentSearches
 									? pageAsPath
 									: urlSlug;
 								break;
 							case 'product':
-								pageLinkHref = `/[lang]/tour/[id]?id=${id}&lang=${
-									lang ? lang : 'en'
-								}`;
-								pageLinkAs = isRecentSearches
+								pageLinkHref = isRecentSearches
 									? pageAsPath
 									: urlSlug;
 								break;
@@ -158,20 +147,14 @@ const SearchResultsElements = ({
 						}
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
-							pageLinkAs = getDecodedUrlSlugs(
+							pageLinkHref = getDecodedUrlSlugs(
 								citiesMap?.[cityCode]?.urlSlugs?.[
 									lang ? lang.toUpperCase() : 'EN'
 								],
 							);
-							pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
-								displayName || recentSearchDisplayName,
-							)}&lang=${lang ? lang : 'en'}`;
 						}
 						if (isTopCollections) {
-							pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
-								lang ? lang : 'EN'
-							}`;
-							pageLinkAs =
+							pageLinkHref =
 								urlSlugs && urlSlugs?.lang
 									? lang.toUpperCase()
 									: 'EN';
@@ -179,7 +162,6 @@ const SearchResultsElements = ({
 
 						return (
 							<SearchItem
-								pageLinkAs={pageLinkAs}
 								pageLinkHref={pageLinkHref}
 								key={`${searchType}_${
 									displayName || name || ''

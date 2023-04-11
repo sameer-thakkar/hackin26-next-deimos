@@ -79,7 +79,6 @@ const ResultDescription = styled.div`
 
 const isMobile = !PlatformUtils.isDesktop();
 const SearchItem = ({
-	pageLinkAs,
 	pageLinkHref,
 	recentSearchDisplayName,
 	countryAndCityDescription,
@@ -112,7 +111,7 @@ const SearchItem = ({
 		!!countExperiences;
 
 	return (
-		<Link as={pageLinkAs} href={pageLinkHref} passHref>
+		<Link href={pageLinkHref} passHref>
 			<SearchResultLinks
 				className={resultLinkClassNames}
 				onClick={() => onSearchItemClick({ rank, searchType })}
