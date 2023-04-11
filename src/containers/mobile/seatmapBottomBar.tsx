@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Button from 'Components/common/button';
+import { getPartTwoStartTime } from 'Components/common/customHarryPotter';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
@@ -21,7 +22,6 @@ import { getBooking, getDomainConfig, getPricing } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-/* Constant */
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -133,7 +133,10 @@ const SeatmapBottomBarElements = ({
 	 */
 	const getSubtitleText = () => {
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-
+		const displayPartTwoTime = getPartTwoStartTime(
+			selectedTime,
+			String(id),
+		);
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
 		}
@@ -141,7 +144,7 @@ const SeatmapBottomBarElements = ({
 			return null;
 		}
 		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
-		return localDateTime.format('LT');
+		return `${localDateTime.format('LT')} ${displayPartTwoTime}`;
 	};
 
 	const getTourFromTourId = (tourId: any) =>

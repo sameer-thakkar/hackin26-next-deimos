@@ -1530,6 +1530,13 @@ export const NL = {
 	SELECTED: 'Geselecteerd',
 	NEXT_AVAILABLE: 'Volgende beschikbaar op',
 	PREV_AVAILABLE: 'Eerstvolgende beschikbaarheidsdatum:',
+	SHOW_TIMINGS: 'Showtijden',
+	PART_ONE: 'Deel 1',
+	PART_TWO: 'Deel 2',
+	DURATION: 'Duur',
+	SELECTED_SEATS_DESCRIPTION:
+		'De gekozen zitplaatsen gelden voor beide delen van de voorstelling',
+	HPCC_INFO: 'Deze voorstelling bestaat uit twee delen',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Gids',

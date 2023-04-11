@@ -21,7 +21,7 @@ import {
 import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
-import { customMergeDeep, fromEntries, getDecodedUrlSlugs } from './gen';
+import { fromEntries, getDecodedUrlSlugs } from './gen';
 import { getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';

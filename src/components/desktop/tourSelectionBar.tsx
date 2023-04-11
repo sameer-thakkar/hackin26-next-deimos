@@ -6,9 +6,10 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
-import { getFontDetailsByLabel,TextBlock } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
@@ -27,6 +28,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
+import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -91,6 +93,7 @@ const Button = styled.div`
 `;
 
 type TourSelectionBarElementsProps = {
+	id: string;
 	tourName?: string;
 	product?: any;
 	onClick?: (...args: any[]) => any;
@@ -98,8 +101,8 @@ type TourSelectionBarElementsProps = {
 	marginTop?: boolean;
 	tourGroupName?: string;
 	selectedTourId?: string;
-	selectedDate?: Date;
-	selectedTime?: Date;
+	selectedDate?: string;
+	selectedTime: string;
 	isSelectionValid?: boolean;
 	isSingleTour?: boolean;
 	flowType: string;
@@ -112,6 +115,7 @@ type TourSelectionBarElementsProps = {
 };
 
 const TourSelectionBarElements = ({
+	id: tgid,
 	tourName,
 	tourGroupName,
 	selectedTourId,
@@ -170,6 +174,9 @@ const TourSelectionBarElements = ({
 	const dayJSDate = dayjs(selectedDate);
 	const dayJSTime = dayjs(selectedTime, 'HH:mm:ss');
 
+	// Harry Potter Cursed Child Harcoded Time
+	const partTwoTime = hpPartTwoTime(selectedTime);
+	const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
 	return (
 		<TourSelectionBarWrapper $marginTop={marginTop} ref={containerRef}>
 			<BarContent>
@@ -201,7 +208,13 @@ const TourSelectionBarElements = ({
 								  )
 								: null}
 							{dayJSTime.isValid() && !isFlexi
-								? dayJSTime.format(', hh:mm A')
+								? `${dayJSTime.format(', hh:mm A')} ${
+										tgid === HARRY_POTTER_CURSED_CHILD_TGID
+											? partTwodayJSTime.format(
+													'& hh:mm A',
+											  )
+											: ''
+								  } `
 								: null}
 						</Conditional>
 					</TextBlock>

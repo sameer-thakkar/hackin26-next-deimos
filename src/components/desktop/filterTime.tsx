@@ -1,16 +1,52 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
+
+// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import Conditional from 'Components/common/conditional';
+import { hpPartTwoTime } from 'Components/common/customHarryPotter';
+import HorizontalScroll from 'Components/common/horizontalScroll';
+import { notify } from 'Components/common/notify';
+
+import { InfoIcon } from 'Assets/svg/selectScreen';
 
 import { formatTime, getHumanReadableTime } from 'Utils/dateUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
 
+import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import HorizontalScroll from '../common/horizontalScroll';
-import { notify } from '../common/notify';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const ShowTimes = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	align-items: center;
+	gap: 0.6rem;
+`;
+
+const ShowContent = styled.div<{ $display: boolean }>`
+	display: ${({ $display }) => ($display ? 'block' : 'none')};
+	max-width: 21.6rem;
+	position: absolute;
+	top: 131px;
+	background: ${colors.WHITE};
+	color: ${colors.GREY.G3};
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+	border-radius: 4px;
+	z-index: 100;
+	padding: 1.2rem;
+	margin-top: 0.8rem;
+	margin-left: 50px;
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+	white-space: initial;
+`;
 
 type FilterTimeProps = {
 	product?: any;
@@ -23,6 +59,10 @@ type FilterTimeProps = {
 };
 
 class FilterTime extends React.Component<FilterTimeProps> {
+	state = {
+		isHovered: false,
+	};
+
 	componentDidMount() {
 		const {
 			pricing,
@@ -68,6 +108,18 @@ class FilterTime extends React.Component<FilterTimeProps> {
 		}
 	}
 
+	handleMouseEnter = () => {
+		this.setState({
+			isHovered: true,
+		});
+	};
+
+	handleMouseLeave = () => {
+		this.setState({
+			isHovered: false,
+		});
+	};
+
 	onFilterTimeClick = ({ time, defaultSelection }: any) => {
 		const {
 			filteredTime,
@@ -84,8 +136,34 @@ class FilterTime extends React.Component<FilterTimeProps> {
 		}
 	};
 
-	getFilterTimes = (times: any) =>
-		times.map((time: any, index: any) => (
+	getFilterTimes = (times: any) => {
+		// Harry Potter hardcoded data begins
+		const {
+			product: { id },
+		} = this.props;
+		const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
+
+		if (isHarryPotterTgid) {
+			return times.map((time: any, index: any) => {
+				let partTwoTime = hpPartTwoTime(time);
+				return (
+					<div key={index} className='filter-time selected'>
+						<ShowTimes>
+							<span>
+								{formatTime(time)} & {formatTime(partTwoTime)}
+							</span>
+							<InfoIcon
+								onMouseEnter={this.handleMouseEnter}
+								onMouseLeave={this.handleMouseLeave}
+							/>
+						</ShowTimes>
+					</div>
+				);
+			});
+		}
+		// Harry Potter hardcoded data ends
+
+		return times.map((time: any, index: any) => (
 			<div
 				className={`filter-time ${
 					time === this.props.filteredTime ? 'selected' : ''
@@ -96,6 +174,7 @@ class FilterTime extends React.Component<FilterTimeProps> {
 				<span>{formatTime(time)}</span>
 			</div>
 		));
+	};
 
 	autoSelectFirstTime = (nextProps: any) => {
 		const { pricing, date } = nextProps;
@@ -122,7 +201,11 @@ class FilterTime extends React.Component<FilterTimeProps> {
 	};
 
 	render() {
-		const { pricing, date } = this.props;
+		const {
+			pricing,
+			date,
+			product: { id },
+		} = this.props;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 		const settings = {
@@ -144,6 +227,13 @@ class FilterTime extends React.Component<FilterTimeProps> {
 					<HorizontalScroll {...settings}>
 						{this.getFilterTimes(allTimes)}
 					</HorizontalScroll>
+					<Conditional
+						if={String(id) === HARRY_POTTER_CURSED_CHILD_TGID}
+					>
+						<ShowContent $display={this.state.isHovered}>
+							{strings.HPCC_INFO}
+						</ShowContent>
+					</Conditional>
 				</div>
 			</div>
 		);

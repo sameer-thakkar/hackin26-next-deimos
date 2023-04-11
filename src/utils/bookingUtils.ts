@@ -52,6 +52,7 @@ import {
 	FIELD_LEVEL,
 	FIELD_NAME,
 	FINGERPRINT_PUBLIC_API_KEY,
+	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_TYPE,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
@@ -256,7 +257,7 @@ export const isFixedStart = (tour: any) => {
 	dateOfMonth, monthName, expandedDate, timeWithoutSeconds
 */
 export const getConstructedDateTimeData = (booking: any, pricing: any) => {
-	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
+	const { id, selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
 	const expandedDate = formatUsingDayJS(dateTime, 'ddd, Do MMM, YYYY');
 	let timeWithoutSeconds = formatUsingDayJS(dateTime, 'LT');
@@ -276,6 +277,11 @@ export const getConstructedDateTimeData = (booking: any, pricing: any) => {
 			timeWithoutSeconds = null;
 		}
 	}
+
+	if (String(id) === HARRY_POTTER_CURSED_CHILD_TGID) {
+		timeWithoutSeconds = '';
+	}
+
 	return {
 		dateOfMonth,
 		monthName,

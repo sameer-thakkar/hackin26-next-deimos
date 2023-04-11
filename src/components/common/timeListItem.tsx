@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import { HpccShowTimingsSection } from 'Components/common/customHarryPotter';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceInfo from 'Components/common/priceInfo';
 import TourSchedule from 'Components/desktop/tourSchedule';
@@ -17,6 +18,7 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 import {
 	AVAILABILITY_TYPE,
 	FLEXIBLE_START_TIME,
+	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_TYPE,
 } from 'Constants/constants';
@@ -338,6 +340,7 @@ const Booster = styled.div`
 `;
 
 type Props = {
+	tgid?: string;
 	timeSlot?: string;
 	isActive?: boolean;
 	singleTimeSlotMode?: boolean;
@@ -354,6 +357,7 @@ type Props = {
 };
 
 const TimeListItem = ({
+	tgid,
 	isActive,
 	timeSlot,
 	singleTimeSlotMode,
@@ -426,6 +430,10 @@ const TimeListItem = ({
 				</div>
 			</TimeListStrip>
 		);
+	}
+
+	if (tgid === HARRY_POTTER_CURSED_CHILD_TGID) {
+		return <HpccShowTimingsSection inventory={inventory} />;
 	}
 
 	return (

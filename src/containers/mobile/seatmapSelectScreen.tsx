@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import DateList from 'Containers/common/horizontalDateList';
 import SingleDateBlock from 'Containers/common/singleDate';
+import SeatmapBottomBar from 'Containers/mobile/seatmapBottomBar';
 
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import BookPageBanner from 'Components/common/bookPageBanner';
@@ -41,10 +42,9 @@ import {
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, HARRY_POTTER_CURSED_CHILD_TGID, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import SeatmapBottomBar from './seatmapBottomBar';
 import TimeList from './timeList';
 
 const SelectScreenPageWrapper = styled.div`
@@ -96,7 +96,6 @@ const SeatmapSelectScreen = ({
 	// @ts-expect-error TS(2525): Initializer provides no value for this binding ele... Remove this comment to see the full error message
 	const { selectedDate } = { booking };
 	const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
-	const [calendarComp, setCalendarComp] = React.useState(null);
 	const [showLoader, setShowLoader] = React.useState(false);
 	const [constructorHasRun, setConstructorHasRun] = React.useState(false);
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
@@ -204,7 +203,10 @@ const SeatmapSelectScreen = ({
 	};
 
 	const getTourTimeSectionTitle = () => {
-		if (isUnavailableProduct(inventoryStructure)) {
+		if (
+			isUnavailableProduct(inventoryStructure) ||
+			id === HARRY_POTTER_CURSED_CHILD_TGID
+		) {
 			return null;
 		}
 		return strings.VP_TITLE_SHOWTIME;

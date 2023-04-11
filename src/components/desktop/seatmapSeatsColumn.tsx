@@ -10,6 +10,7 @@ import {
 	getSeatSelectionInfo,
 } from 'Utils/seatmapUtils';
 
+import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -192,7 +193,14 @@ const StyledSeatmapSeatsColumn = styled.div`
 	}
 `;
 
+const SelectedSeatsDescription = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.GREY_DS.G3};
+	margin-top: 0.4rem;
+`;
+
 type Props = {
+	tgid: string | number;
 	inventoryMap?: any;
 	selectedSeats?: any[];
 	currency?: string;
@@ -266,6 +274,7 @@ class SeatmapSeatsColumn extends React.Component<Props> {
 
 	render() {
 		const {
+			tgid,
 			selectedSeats,
 			currency,
 			inventoryMap,
@@ -273,6 +282,7 @@ class SeatmapSeatsColumn extends React.Component<Props> {
 			onNextClick,
 			nextButtonClicked,
 		} = this.props;
+
 		const totalPrice = getTotalPriceOfSeats(selectedSeats, currency);
 		let showText = strings.VPSM_YOUR_SEATS;
 		if (!inventoryMap) {
@@ -290,6 +300,13 @@ class SeatmapSeatsColumn extends React.Component<Props> {
 			>
 				<div className='no-seats-wrapper'>
 					<LSpan>{showText}</LSpan>
+					<SelectedSeatsDescription>
+						{// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+							String(tgid) === HARRY_POTTER_CURSED_CHILD_TGID &&selectedSeats.length
+								? strings.SELECTED_SEATS_DESCRIPTION
+								: ''
+						}
+					</SelectedSeatsDescription>
 				</div>
 				<div
 					className='seats-wrapper'

@@ -567,6 +567,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			tours,
 			availabilities,
 		} = this.props.pricing;
+		const { id } = this.props;
 		const { selectedTime, selectedDate, selectedTourId } =
 			this.props.booking;
 		if (!(this as any).timeInventoryMap) return null;
@@ -598,6 +599,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				);
 				return (
 					<TourTimeListItem
+						tgid={id}
 						key={timeSlot}
 						timeSlot={timeSlot}
 						isActive={isActive}
@@ -685,6 +687,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 
 	getTimeListDropDown() {
 		const {
+			id,
 			booking: { selectedTime },
 			// @ts-expect-error TS(2339): Property 'highlight' does not exist on type 'Reado... Remove this comment to see the full error message
 			highlight,

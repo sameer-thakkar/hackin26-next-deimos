@@ -9,6 +9,10 @@ import { getFontDetailsByLabel, Image } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
+import {
+	partTwoTime,
+	RenderShowPartDetailsMobile,
+} from 'Components/common/customHarryPotter';
 import PromoCode from 'Components/common/promoCode';
 
 import {
@@ -49,7 +53,10 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import {
+	getCurrentDateInTimezone,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import {
@@ -78,7 +85,11 @@ import { fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { setPromoCode } from 'Actions/booking';
 
-import { AVAILABILITY_TYPE, BOOKING_FLOW_STAGE } from 'Constants/constants';
+import {
+	AVAILABILITY_TYPE,
+	BOOKING_FLOW_STAGE,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -794,6 +805,16 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 							</EditLink>
 						</Link>
 					</IconTextWrapper>
+
+					<Conditional
+						if={String(id) === HARRY_POTTER_CURSED_CHILD_TGID}
+					>
+						{
+							<RenderShowPartDetailsMobile
+								selectedTime={selectedTime}
+							/>
+						}
+					</Conditional>
 
 					<Conditional if={ticketDescription}>
 						<IconTextWrapper threeColumn>

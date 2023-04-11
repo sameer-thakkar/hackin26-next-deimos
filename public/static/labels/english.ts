@@ -1524,6 +1524,12 @@ export const EN = {
 	ITINERARY_ID: 'Itinerary ID',
 	AVAILABLE_ONLY_ON_DATE: 'This experience is available only on this date',
 	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
+	SHOW_TIMINGS: 'SHOW TIMINGS',
+	PART_ONE: 'Part 1',
+	PART_TWO: 'Part 2',
+	DURATION: 'Duration',
+	SELECTED_SEATS_DESCRIPTION: 'Selected seats are for both parts of the show',
+	HPCC_INFO: 'This play is a two-part show.',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'This experience is available only on this date and time',
 	UNAVAILABLE_ON_DATE: 'Unavailable on this date',

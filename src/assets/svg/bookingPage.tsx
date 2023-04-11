@@ -174,11 +174,16 @@ export const CalendarIcon = ({ color = '#666666' }) => (
 		/>
 	</svg>
 );
-export const ClockIcon = ({ color = '#444444' }) => (
+
+export const ClockIcon = ({
+	width = '20',
+	height = '20',
+	color = '#444444',
+}) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
-		width='20'
-		height='20'
+		width={width}
+		height={height}
 		viewBox='0 0 20 20'
 		fill='none'
 	>

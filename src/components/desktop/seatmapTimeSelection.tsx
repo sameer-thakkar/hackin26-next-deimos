@@ -78,7 +78,6 @@ const SeatmapTimesWrapper = styled.div`
 
 		&.has-seats {
 			.no-seats-wrapper {
-				height: 6em;
 				overflow: hidden;
 			}
 
@@ -88,7 +87,6 @@ const SeatmapTimesWrapper = styled.div`
 		}
 
 		.no-seats-wrapper {
-			height: 8em;
 			transition: all 0.2s ease-out;
 			padding: 1.6rem 2em 1rem;
 		}
@@ -528,6 +526,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			selectedSeatsValidationDetails: {
 				modifiedInvalidBookableFromSelectedSeats,
 			},
+			booking: { id },
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -571,6 +570,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					)}
 					{seatmapLoaded ? (
 						<SeatmapSeatsColumn
+							tgid={id}
 							selectedSeats={seats || []}
 							inventoryMap={inventoryMap}
 							currency={

@@ -1543,6 +1543,13 @@ export const PT = {
 	SELECTED: 'Selecionada',
 	NEXT_AVAILABLE: 'Próxima disponibilidade em',
 	PREV_AVAILABLE: 'Próxima data disponível:',
+	SHOW_TIMINGS: 'HORÁRIOS DO SHOW',
+	PART_ONE: 'Parte 1',
+	PART_TWO: 'Parte 2',
+	DURATION: 'Duração',
+	SELECTED_SEATS_DESCRIPTION:
+		'Os assentos selecionados são para ambas as partes do show.',
+	HPCC_INFO: 'Este espetáculo é apresentado em duas partes.',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guia {0}',

@@ -159,6 +159,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 
 			return (
 				<TimeListItem
+					tgid={this.props.id}
 					key={index}
 					timeSlot={slotTimeKey}
 					isActive={isActive}

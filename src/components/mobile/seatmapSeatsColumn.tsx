@@ -5,14 +5,17 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
 
+import { hpPartTwoTime } from 'Components/common/customHarryPotter';
+
 import { CrossSvg } from 'Assets/svg/product';
 
 import { trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
+import dayjs, { format, localDateTimetoJSDate } from 'Utils/dateUtils';
 import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -178,6 +181,12 @@ const SeatsOverlayWrapper = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 		}
 	}
+`;
+
+const SelectedSeatsDescription = styled.p`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.GREY.G3};
+	text-align: start;
 `;
 
 type Props = {
@@ -402,7 +411,9 @@ class SeatmapSeatsColumn extends React.Component<Props, State> {
 			localDateTimetoJSDate(selectedDate, selectedTime),
 			'ddd, mmm d, hh:MM TT',
 		);
-		const { name } = product;
+		const { name, id } = product;
+		const partTwoTime = hpPartTwoTime(selectedTime);
+		const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
 		const { collapsed, peek, previousSelectedSeats } = this.state;
 		const totalPrice = this.getTotalPriceWithCurrency(
 			selectedSeats,
@@ -453,8 +464,21 @@ class SeatmapSeatsColumn extends React.Component<Props, State> {
 						<div className='seats-view partial-view'>
 							<div className='no-seats-wrapper'>
 								<LSpan>{name}</LSpan>
+								<Conditional
+									if={
+										String(id) ===
+										HARRY_POTTER_CURSED_CHILD_TGID
+									}
+								>
+									<SelectedSeatsDescription>
+										{strings.SELECTED_SEATS_DESCRIPTION}
+									</SelectedSeatsDescription>
+								</Conditional>
 								<span className='date-time-details'>
 									{dateTimeDetails}
+									{String(id) ===
+										HARRY_POTTER_CURSED_CHILD_TGID &&
+										partTwodayJSTime.format(' & hh:mm A')}
 								</span>
 							</div>
 							<div

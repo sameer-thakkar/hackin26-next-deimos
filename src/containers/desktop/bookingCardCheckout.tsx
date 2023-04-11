@@ -14,6 +14,7 @@ import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import Conditional from 'Components/common/conditional';
+import { RenderShowPartDetails } from 'Components/common/customHarryPotter';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
@@ -118,6 +119,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
+	HARRY_POTTER_CURSED_CHILD_TGID,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	VALIDITY_TYPES,
@@ -321,7 +323,7 @@ const StyledContainerItem = styled.div`
 `;
 
 const SlotDescription = styled.div`
-	margin-left: 8px;
+	margin-left: 0.8rem;
 	color: ${colors.GREY['44']};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 `;
@@ -624,20 +626,27 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	};
 
 	renderEventTimeInfo = () => {
-		const { slotDesc } = this.getBookingCardInfo();
+		let { slotDesc } = this.getBookingCardInfo();
 		const {
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router: {
 				query: { lang },
 			},
 			product: { id },
-			// @ts-expect-error TS(2339): Property 'productTags' does not exist on type 'Rea... Remove this comment to see the full error message
-			productTags,
 			booking: { instantCheckout },
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 		} = this.props;
 		let stage;
+
+		const splitSlotDesc = slotDesc.split(',');
+		const hpSlotDesc = splitSlotDesc
+			.slice(0, splitSlotDesc.length - 1)
+			.join(',');
+
+		if (String(id) === HARRY_POTTER_CURSED_CHILD_TGID) {
+			slotDesc = hpSlotDesc;
+		}
 
 		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
@@ -1171,8 +1180,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'showCashbackInfo' does not exist on type... Remove this comment to see the full error message
 			showCashbackInfo,
 			cookies,
-			// @ts-expect-error TS(2339): Property 'productTags' does not exist on type 'Rea... Remove this comment to see the full error message
-			productTags,
 			// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
 			isOnSelectPage,
 			// @ts-expect-error TS(2339): Property 'isPaxOnSelectPage' does not exist on typ... Remove this comment to see the full error message
@@ -1580,7 +1587,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'experienceTimeZone' does not exist on ty... Remove this comment to see the full error message
 			experienceTimeZone,
 		} = this.props;
-		const { selectedTourId } = booking;
+		const { selectedTourId, selectedTime } = booking;
 		const { id } = product;
 
 		const isOpenDated = isTourGroupOpenDated(product);
@@ -1609,6 +1616,12 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 					<Conditional if={!isOpenDated}>
 						{this.renderEventTimeInfo()}
+					</Conditional>
+
+					<Conditional
+						if={String(id) === HARRY_POTTER_CURSED_CHILD_TGID}
+					>
+						{<RenderShowPartDetails selectedTime={selectedTime} />}
 					</Conditional>
 					{this.renderTourInfo()}
 				</Conditional>
