@@ -27,20 +27,13 @@ import TourSlotsListBase from '../common/tourSlotsList';
 
 import TourSlotsComponent from './tourSlotsComponent';
 
-const TourSlotsListWrapper = styled.div<{
-	$isArabianGrandPrixProduct: boolean;
-}>`
+const TourSlotsListWrapper = styled.div`
 	padding: 0 2.4rem;
 
 	.tour-slots-wrapper {
 		border: 1px solid ${colors.GREY_DS.G6};
 		border-radius: 0.6rem;
 		margin-bottom: 1.2rem;
-		${({ $isArabianGrandPrixProduct }) =>
-			$isArabianGrandPrixProduct &&
-			css`
-				margin: 0 2rem 1.2rem;
-			`};
 
 		&.highlighted {
 			background-color: ${colors.PURPS_LEVEL[10]};
@@ -341,7 +334,6 @@ class TourSlotsList extends TourSlotsListBase {
 				className={`tour-slots-list-wrapper ${
 					(this.props as any).seatSelection ? 'selection' : ''
 				}`}
-				$isArabianGrandPrixProduct={checkIfGrandPrixProduct(id)}
 			>
 				{this.getTourSlotsComponents()}
 				<Conditional
