@@ -1,7 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
@@ -14,14 +13,15 @@ import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 
 import { requestFullScreen } from 'Utils/addressBarCollapseUtils';
-import { trackPageView } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	bookingFlowReplace,
 	checkIfArabianGrandPrixProduct,
 	checkIfBahrainGrandPrixProduct,
 	checkIfSaudiGrandPrixProduct,
+	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
+import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getDateWeekRange } from 'Utils/pricingUtils';
@@ -31,8 +31,8 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	GRAND_PRIX,
-	PAGE_TYPE,
 } from 'Constants/constants';
+
 
 const ScreenWrapper = styled.div`
 	${({
@@ -124,8 +124,18 @@ type Props = {
 
 class SvgTourScreen extends React.Component<Props> {
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'onFetchPricingForDateRange' does not exi... Remove this comment to see the full error message
-		const { id, onFetchPricingForDateRange, booking, pricing } = this.props;
+		const {
+			id,
+			// @ts-expect-error TS(2339): Property 'onFetchPricingForDateRange' does not exi... Remove this comment to see the full error message
+			onFetchPricingForDateRange,
+			booking,
+			pricing,
+			product,
+			// @ts-expect-error TS(2339): Property 'domainConfig' does not exist on type '... Remove this comment to see the full error message
+			domainConfig,
+			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'SvgTou... Remove this comment to see the full error message
+			router,
+		} = this.props;
 		const {
 			selectedDate,
 			selectedVariantId: variantId,
@@ -146,9 +156,25 @@ class SvgTourScreen extends React.Component<Props> {
 				lang,
 			});
 		}
-		trackPageView({
-			pageType: PAGE_TYPE.TOURS,
+		const flowType = getAnalyticsFlowType(pricing, product);
+		const mbName =
+			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		const { tours } = pricing;
+		const toursCount = tours?.length;
+
+		const { listingPrice } = product ?? {};
+		const { finalPrice, currencyCode } = listingPrice ?? {};
+
+		triggerSelectPageEvents({
+			flowType,
+			price: finalPrice,
+			currencyCode,
+			hasCurrencyParam: router.query?.currencyCode,
+			toursCount,
+			id,
+			mbName,
 		});
+
 		if (!selectedTime) this.tryAutoSelect();
 		requestFullScreen();
 		// scroll to the top to make sure book instructions banner is visible
