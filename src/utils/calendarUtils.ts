@@ -64,3 +64,18 @@ export const isCalendarDataAvailable = ({ state, id, tourIds = [] }) => {
 	}
 	return isAvailable;
 };
+
+export const getCalendarFetchStatus = ({
+	state,
+	tourId,
+	id,
+}: {
+	tourId?: number;
+	id: number;
+	state: any;
+}) => {
+	if (tourId && id) {
+		return state?.calendarInvsStore.isFetching[id][tourId];
+	}
+	return state?.calendarInvsStore.isFetching[id];
+};

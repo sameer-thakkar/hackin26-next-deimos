@@ -75,7 +75,14 @@ export const fetchProduct =
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)
 			.then(response => response.json())
-			.then(productJson => dispatch(receiveProduct({ productJson, url })))
+			.then(productJson =>
+				dispatch(
+					receiveProduct({
+						productJson,
+						url,
+					}),
+				),
+			)
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);

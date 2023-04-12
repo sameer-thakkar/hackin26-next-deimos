@@ -348,7 +348,6 @@ const ChooseAlternativePage = ({
 				sortedInventoryDates,
 			});
 			dispatch(
-				// @ts-expect-error TS(2345): Argument of type '{ fromDate?: undefined; toDate?:... Remove this comment to see the full error message
 				fetchPricingForRange({
 					productId: id,
 					variantId,

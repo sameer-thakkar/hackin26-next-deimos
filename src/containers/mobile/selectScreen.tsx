@@ -12,6 +12,7 @@ import TourWrapperSection from 'Containers/common/tourWrapper';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 
@@ -485,6 +486,7 @@ class SelectScreen extends React.Component<
 					</Conditional>
 				</Section>
 				{children}
+				<LivePriceBanner />
 
 				<Conditional
 					if={

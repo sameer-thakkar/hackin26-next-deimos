@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { connect } from 'react-redux';
 import Image from 'next/image';
@@ -30,7 +29,12 @@ import {
 } from 'Assets/svg/bookingPage';
 import { ChevronWithBoundingBox } from 'Assets/svg/productPage';
 
-import { trackEvent, trackPageLoaded, trackPageView } from 'Utils/analytics';
+import {
+	trackEvent,
+	trackMwebDrawer,
+	trackPageLoaded,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getDefaultPaxType,
@@ -1284,8 +1288,7 @@ const BroadwaySelectPage = ({
 						/>
 					) : null
 				}
-				// @ts-expect-error TS(2322): Type '() => void' is not assignable to type 'null ... Remove this comment to see the full error message
-				onDismiss={() =>
+				onClose={() =>
 					setDisplayModal(prevModal => {
 						prevModal !== false &&
 							trackEvent({
@@ -1299,7 +1302,6 @@ const BroadwaySelectPage = ({
 				{modalContent}
 			</SlimModal>
 		) : (
-			// @ts-expect-error TS(2739): Type '{ content: Element; cta: Element | null; ana... Remove this comment to see the full error message
 			<GenericDrawer
 				content={
 					<>
@@ -1340,11 +1342,14 @@ const BroadwaySelectPage = ({
 					</>
 				}
 				cta={ctaContent}
-				analytics={{
-					flowType: ANALYTICS_FLOW_TYPE.LOFI_SEATMAP,
-					tgid: product.id,
-					type: 'Broadway Confirm Selection Drawer',
-					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+				onVisibilityChange={({ isVisible }) => {
+					trackMwebDrawer({
+						isOpen: isVisible,
+						flowType: ANALYTICS_FLOW_TYPE.LOFI_SEATMAP,
+						tgid: product.id,
+						eventLabelStart: 'Broadway Confirm Selection Drawer',
+						[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+					});
 				}}
 			></GenericDrawer>
 		);

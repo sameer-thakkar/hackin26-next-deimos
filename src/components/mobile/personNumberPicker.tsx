@@ -24,11 +24,11 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 
 	getSelectionOptions = () => {
 		const { minNumber: min, maxNumber: max } = this.props;
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const options = Array.from(new Array(max - min + 1), (val, index) => (
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			<option value={index + min} key={index}>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+				{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 				{index + min}
 			</option>
 		));
@@ -37,7 +37,7 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 				className='custom-select'
 				value={this.props.selectedNumber}
 				onChange={e =>
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+					// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 					this.props.onSelectionChange(
 						this.props.personType,
 						Number(e.target.value),
@@ -54,9 +54,9 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 			displayName,
 			profileText,
 			selectedNumber,
-// @ts-expect-error TS(2339): Property 'priceNum' does not exist on type 'Readon... Remove this comment to see the full error message
+			// @ts-expect-error TS(2339): Property 'priceNum' does not exist on type 'Readon... Remove this comment to see the full error message
 			priceNum,
-// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'Readon... Remove this comment to see the full error message
+			// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'Readon... Remove this comment to see the full error message
 			currency,
 			cutPrice,
 		} = this.props;
@@ -79,7 +79,6 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 						<div className='total-price'>
 							<span>
 								{formatPrice(
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 									selectedNumber * priceNum,
 									currency,
 								)}
@@ -88,14 +87,14 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 						{cutPrice && selectedNumber !== 0 ? (
 							<div className='cutprice-text'>
 								<span>
-{/* @ts-expect-error TS(2339): Property 'strike' does not exist on type 'JSX.Intr... Remove this comment to see the full error message */}
+									{/* @ts-expect-error TS(2339): Property 'strike' does not exist on type 'JSX.Intr... Remove this comment to see the full error message */}
 									<strike>
 										{formatPrice(
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+											// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 											selectedNumber * cutPrice,
 											currency,
 										)}
-{/* @ts-expect-error TS(2339): Property 'strike' does not exist on type 'JSX.Intr... Remove this comment to see the full error message */}
+										{/* @ts-expect-error TS(2339): Property 'strike' does not exist on type 'JSX.Intr... Remove this comment to see the full error message */}
 									</strike>
 								</span>
 							</div>

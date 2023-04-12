@@ -1,6 +1,7 @@
+/* eslint-disable import/no-unresolved */
 // @ts-nocheck
 import React from 'react';
-import { Autoplay, Lazy,Navigation, Pagination } from 'swiper';
+import { Autoplay, Lazy, Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 
 import Conditional from 'Components/common/conditional';

@@ -1,0 +1,94 @@
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import styled from 'styled-components';
+
+import DismissableBanner, {
+	BannerContainer,
+} from 'Components/common/dismissableBanner';
+
+import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
+
+import { trackEvent } from 'Utils/analytics';
+import { getCurrency, getPriceDelta } from 'Utils/breakupUtils';
+import { formatPrice as formatPriceUtil } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
+import { getBreakup } from 'Utils/stateUtils';
+import { removePageQuery } from 'Utils/urlUtils';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { QUERY_PARAM } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const StyledLivePriceBanner = styled.div`
+	${BannerContainer} {
+		position: fixed;
+		bottom: 4.2rem;
+		z-index: 1001;
+		max-width: 120rem;
+		width: 100%;
+		filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
+			drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
+	}
+
+	@media (max-width: 768px) {
+		${BannerContainer} {
+			max-width: unset;
+			width: auto;
+			margin: 0 1.6rem;
+			bottom: calc(7.2rem + 1.6rem); // bottom bar + 1.6rem offset
+			filter: unset;
+			box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
+				0px 4px 8px rgba(0, 0, 0, 0.12);
+		}
+	}
+`;
+
+const LivePriceBanner = () => {
+	const isMobile = PlatformUtils.isDesktop();
+	const { query } = useRouter();
+	const { id, [QUERY_PARAM.LIVE_PRICE_DISMISS]: livePriceDismiss } = query;
+	const { priceDelta, currency } = useSelector(state => {
+		const breakup = getBreakup(state, id);
+		const priceDelta = getPriceDelta(breakup);
+		const currency = getCurrency(breakup);
+
+		return {
+			priceDelta,
+			currency,
+		};
+	});
+	const hasPriceIncreased = priceDelta > 0;
+	const formatPrice = (price: number) => formatPriceUtil(price, currency);
+
+	const trackOnClose = () => {
+		removePageQuery(QUERY_PARAM.LIVE_PRICE_DISMISS);
+		delete query[QUERY_PARAM.LIVE_PRICE_DISMISS];
+		trackEvent({
+			eventName:
+				ANALYTICS_EVENTS.CHECKOUT_PAGE.PRICE_CHANGE_BANNER_CLOSED,
+		});
+	};
+
+	if (!priceDelta || priceDelta <= 0 || !livePriceDismiss) return null;
+
+	return (
+		<StyledLivePriceBanner>
+			<DismissableBanner
+				title={strings.formatString(
+					hasPriceIncreased
+						? strings.LIVE_PRICE.PRICE_INCREASE.TITLE
+						: strings.LIVE_PRICE.PRICE_DECREASE.TITLE,
+					formatPrice(Math.abs(priceDelta)),
+				)}
+				description={strings.formatString(
+					strings.LIVE_PRICE.PRICE_INCREASE.SUB_TEXT,
+					<br />,
+				)}
+				icon={<GlobeIcon isMobile={isMobile} />}
+				onClose={trackOnClose}
+			/>
+		</StyledLivePriceBanner>
+	);
+};
+
+export default LivePriceBanner;

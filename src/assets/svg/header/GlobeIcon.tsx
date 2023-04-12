@@ -1,10 +1,6 @@
 import * as React from 'react';
 
-export const GlobeIcon = ({
-    isMobile,
-    stroke,
-    ...props
-}: any) => (
+export const GlobeIcon = ({ isMobile, stroke = null, ...props }: any) => (
 	<svg
 		viewBox='0 0 16 16'
 		fill='none'

@@ -42,4 +42,4 @@ const ErrorCode = (pageStatusCode: any, APIServerStatusCode: any) => {
 	return sanitizedPageStatusCode || sanitizedAPIStatusCode;
 };
 
-export { ErrorCode,notFound, redirect, renderError };
+export { ErrorCode, notFound, redirect, renderError };

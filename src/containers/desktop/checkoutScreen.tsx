@@ -1,4 +1,5 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
 import exitIntentDetector from 'ouibounce';
@@ -67,6 +68,7 @@ import {
 	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
+	hasUnitPricePerPaxChanged,
 } from 'Utils/breakupUtils';
 import {
 	getCancellationPolicyByTourId,
@@ -90,7 +92,7 @@ import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
@@ -108,6 +110,10 @@ import { strings } from 'Constants/strings';
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const LivePriceModal = dynamic(
+	() => import('Components/common/livePriceModal'),
+);
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -191,7 +197,7 @@ const CheckoutBookButtonWrapper = styled.div`
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
-		const { forceValidate, paymentMethod } = this.state;
+		const { forceValidate, paymentMethod, livePricingReady } = this.state;
 		if (!forceValidate) {
 			this.setState({ forceValidate: true });
 		}
@@ -204,7 +210,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
+			product,
 		} = this.props;
+		const { livePricingSupported } = product;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const {
@@ -236,6 +244,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			return;
 		}
 		if (bookingDataValidity.isValid) {
+			if (livePricingSupported && !livePricingReady) {
+				return this.performLivePriceCheck();
+			}
+
 			if (!user) {
 				identifyGuestUser(booking);
 			}
@@ -283,6 +295,44 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
+	};
+
+	performLivePriceCheck = () => {
+		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
+			this.props;
+
+		onValidateBookingLivePriceBreakup({
+			booking,
+			pricing,
+			product,
+		}).then(({ priceDelta }) => {
+			if (typeof priceDelta === 'number' && priceDelta !== 0) {
+				this.setState({
+					showLivePricePopup: true,
+					livePricingReady: true,
+				});
+			} else {
+				// If Prices have not changed, proceed to make booking.
+				this.setState(
+					{
+						livePricingReady: true,
+					},
+					this.onBookNowClick,
+				);
+			}
+		});
+	};
+
+	onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
+		if (!noTrack)
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CLOSED,
+				[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Live Pricing',
+			});
+		this.setState({
+			livePricingReady: false,
+			showLivePricePopup: false,
+		});
 	};
 
 	componentDidMount() {
@@ -333,7 +383,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethodsInfo,
 			paymentCard,
 			customPaymentFieldValues,
+			product,
 		} = this.props;
+		const { livePricingSupported } = product;
+
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
 		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
@@ -384,6 +437,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					value: headoutDiscountPercentage,
 				});
 			}
+
+			if (
+				livePricingSupported &&
+				hasUnitPricePerPaxChanged(
+					breakup,
+					getBreakupObject(prevBooking),
+				)
+			) {
+				this.setState({
+					showPriceChangeStrip: true,
+				});
+			}
+
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
 					this.sendCheckoutStartedEvent();
@@ -474,6 +540,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paxValidation,
 			paxAvailability,
 			tour,
+			product,
+			breakup,
 		} = this.getProcessedData();
 		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 		const { flowType } = this.props;
@@ -505,6 +573,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectionMap,
 			currency,
 			tour,
+			product,
+			breakup,
 		};
 		const groupSelectionProps = {
 			finalProfileGroups,
@@ -513,6 +583,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			groupSize,
 			currency,
 			tour,
+			product,
+			breakup,
 		};
 
 		return {
@@ -932,7 +1004,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderBookButton = () => {
 		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 		const { lang } = this.props;
-		const { selectionMap, profileType, groupSize } =
+		const { selectionMap, profileType, groupSize, product } =
 			this.getProcessedData();
 
 		let deactivated = false;
@@ -1029,8 +1101,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
-		const { paymentMethod, userSubscribed, isBroadwaySessionExpired } =
-			this.state;
+		const {
+			paymentMethod,
+			userSubscribed,
+			isBroadwaySessionExpired,
+			showLivePricePopup,
+			showPriceChangeStrip,
+		} = this.state;
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
 			tourId: selectedTourId,
@@ -1103,8 +1180,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<Conditional
 					if={isReservationFlowType && isBroadwaySessionExpired}
 				>
-					{/* @ts-expect-error TS(2322): Type '() => void' is not assignable to type 'null ... Remove this comment to see the full error message */}
-					<SlimModal onDismiss={dismissTimeoutModal}>
+					<SlimModal onClose={dismissTimeoutModal}>
 						{/* @ts-expect-error TS(2769): No overload matches this call. */}
 						<ReleaseModalWrapper isDesktop>
 							<h3 className='modal-content-heading'>
@@ -1171,10 +1247,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									id,
 									selectedVariantId,
 								)}
+								showPriceChangeStrip={showPriceChangeStrip}
 							/>
 						</BookingCardCheckoutWrapper>
 					</Container>
-
+					<Conditional if={showLivePricePopup}>
+						<LivePriceModal
+							id={id}
+							onCheckout={this.onBookNowClick}
+							onClose={this.onLivePriceModalClose}
+						/>
+					</Conditional>
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</ProductBookingWrapper>
 			</>

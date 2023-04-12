@@ -690,15 +690,23 @@ class BookingSummaryCardElements extends React.PureComponent<
 	};
 
 	getPaxSelectionPrices = () => {
-		const { paxSelections, priceProfile, currency, product, seatNumbers } =
-			this.props;
-		const priceProfilePersons = priceProfile?.persons;
+		const {
+			booking,
+			paxSelections,
+			currency,
+			product,
+			seatNumbers,
+			breakup,
+		} = this.props;
+		const { selectedTourId: tourId } = booking;
+		const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
+			breakup,
+			tourId,
+		);
 
 		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		return paxSelections.map(({ type, number }, index) => {
-			const originalPrice = priceProfilePersons.find(
-				(profile: any) => profile?.type === type,
-			)?.retailPrice;
+			const totalPrice = priceBreakupByPaxType?.[type]?.retailPrice;
 
 			return (
 				<BreakupRow className='breakup-item-wrapper' key={index}>
@@ -713,7 +721,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 					</BreakupLabel>
 					<BreakupValue className='block-inline-flex'>
 						<span className='block bold value'>
-							{formatPrice(originalPrice * number, currency)}
+							{formatPrice(totalPrice, currency)}
 						</span>
 					</BreakupValue>
 				</BreakupRow>

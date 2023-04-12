@@ -25,7 +25,10 @@ import {
 	isSingleTourProduct,
 	validateDateSelection,
 } from 'Utils/bookingFlowUtils';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
+import {
+	getCalendarFetchStatus,
+	getPriceTagFromCalendarInv,
+} from 'Utils/calendarUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
@@ -37,6 +40,7 @@ import {
 	getCitiesMap,
 	getCurrenciesMap,
 	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 
 import {
@@ -261,6 +265,8 @@ type HorizontalDateListProps = {
 	isCalendarOpen?: boolean;
 	cookies?: any;
 	hidePrice?: boolean;
+	isCalendarFetchInProgress: boolean,
+	product: any,
 };
 
 type HorizontalDateListState = any;
@@ -478,7 +484,13 @@ class HorizontalDateList extends React.PureComponent<
 			isTourItemWhiteWashed,
 			// @ts-expect-error TS(2339): Property 'currenciesMap' does not exist on type 'R... Remove this comment to see the full error message
 			currenciesMap,
+			isCalendarFetchInProgress,
+			product,
 		} = this.props;
+		const { livePricingSupported } = product;
+		const shouldShowLoader =
+			livePricingSupported && isCalendarFetchInProgress;
+
 		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
 		const dateBlocks = [];
 		const datesToDisplay = (this as any).datesToDisplay;
@@ -526,6 +538,7 @@ class HorizontalDateList extends React.PureComponent<
 					price={priceAsString}
 					hidePrice={hidePrice}
 					isWhiteWashed={isTourItemWhiteWashed}
+					isLoading={shouldShowLoader}
 				/>,
 			);
 		});
@@ -711,6 +724,11 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	citiesMap: getCitiesMap(state),
 	selectedDate: getBooking(state, ownProps.id)?.selectedDate,
 	currenciesMap: getCurrenciesMap(state),
+	product: getProduct(state, ownProps.id),
+	isCalendarFetchInProgress: getCalendarFetchStatus({
+		state,
+		id: ownProps.id,
+	}),
 });
 
 const mapDispatchToProps = {

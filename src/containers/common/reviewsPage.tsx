@@ -215,4 +215,4 @@ const serverFunctions = {
 const connectReviewsPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReviewsPageElements;
-export { connectReviewsPage,serverFunctions };
+export { connectReviewsPage, serverFunctions };

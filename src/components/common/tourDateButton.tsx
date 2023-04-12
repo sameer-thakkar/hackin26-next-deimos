@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { DateListItem } from '@headout/aer';
@@ -8,7 +8,50 @@ import { formatToDay } from 'Utils/dateUtils';
 
 import { strings } from 'Constants/strings';
 
-const TourDateButtonContainer = styled.div`
+import colors from 'Static/typography/colors';
+
+const shimmer = keyframes`
+	from {
+		left: -100%;
+	}
+	to {
+		left: 100%;
+	}
+`;
+
+const loadingPriceCSS = css`
+	height: 1.6rem;
+	width: 4.2rem;
+	border-radius: 0.2rem;
+	overflow: hidden;
+	background-color: var(--loader-background);
+	&:after {
+		background: linear-gradient(
+			95deg,
+			var(--gradient-primary) 0%,
+			var(--gradient-primary) 10%,
+			var(--gradient-secondary) 50.37%,
+			var(--gradient-primary) 80%,
+			var(--gradient-primary) 100%
+		);
+		transform: rotate(12deg);
+		content: '';
+		display: block;
+		height: 3.6rem;
+		width: 2rem;
+		left: 0px;
+		top: -1rem;
+		position: absolute;
+		animation: ${shimmer} 1.5s ease-in-out infinite;
+	}
+
+	@media (max-width: 768px) {
+		width: 3.5rem;
+		height: 1.2rem;
+	}
+`;
+
+const TourDateButtonContainer = styled.div<{ $isLoading: boolean, $isSelected: boolean }>`
 	background: none;
 
 	& > div {
@@ -20,19 +63,49 @@ const TourDateButtonContainer = styled.div`
 			text-transform: capitalize;
 		}
 	}
+	.price {
+		${({ $isSelected }) =>
+			$isSelected
+				? css`
+						--loader-background: ${colors.PURPS_LEVEL[15]};
+						--gradient-primary: ${colors.PURPS_LEVEL[20]};
+						--gradient-secondary: ${colors.GREY.FLOATING};
+				  `
+				: css`
+						--loader-background: ${colors.GREY_DS.G8};
+						--gradient-secondary: ${colors.GREY_DS.G6};
+						--gradient-primary: ${colors.GREY_DS.G6}00;
+				  `};
+		position: relative;
+		${({ $isLoading }) => $isLoading && loadingPriceCSS}
+	}
 `;
 
 type Props = {
-    date: any;
-    isAvailable: boolean;
-    isSoldOut: boolean;
-    isHighlighted: boolean;
-    onClick?: (...args: any[]) => any;
-    id: string;
+	date: any;
+	isAvailable: boolean;
+	isSoldOut: boolean;
+	isHighlighted: boolean;
+	onClick?: (...args: any[]) => any;
+	id: string;
+	isWhiteWashed: boolean;
+	isLoading?: boolean;
+	hidePrice?: boolean;
+	price?: string;
 };
 
-// @ts-expect-error TS(2339): Property 'price' does not exist on type 'Props'.
-const TourDateButton = ({ id, isAvailable, isHighlighted, date, onClick, price, isSoldOut, hidePrice, isWhiteWashed = false, }: Props) => {
+const TourDateButton = ({
+	id,
+	isAvailable,
+	isHighlighted,
+	date,
+	onClick,
+	price,
+	isSoldOut,
+	hidePrice,
+	isWhiteWashed = false,
+	isLoading = false,
+}: Props) => {
 	const handleClick = () => {
 		if (isAvailable && onClick) onClick(id);
 	};
@@ -51,14 +124,18 @@ const TourDateButton = ({ id, isAvailable, isHighlighted, date, onClick, price, 
 	};
 
 	return (
-		<TourDateButtonContainer data-qa-marker='tour-date-btn'>
+		<TourDateButtonContainer
+			$isLoading={isLoading}
+			$isSelected={isHighlighted}
+			data-qa-marker='tour-date-btn'
+		>
 			<DateListItem
 				onClick={handleClick}
 				dayName={formatToDay(date)}
 				isSelected={isHighlighted}
 				isAvailable={isAvailable}
 				formattedDate={date.format('MMM D')}
-				price={!hidePrice ? price : null}
+				price={!hidePrice && !isLoading ? price : null}
 				priceFallbackString={getPriceFallbackString()}
 				isWhiteWashed={isWhiteWashed}
 			/>

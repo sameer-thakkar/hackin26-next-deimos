@@ -42,7 +42,11 @@ import {
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_TYPE, HARRY_POTTER_CURSED_CHILD_TGID, PAGE_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TimeList from './timeList';

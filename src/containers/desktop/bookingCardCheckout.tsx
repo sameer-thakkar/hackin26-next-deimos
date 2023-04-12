@@ -15,6 +15,8 @@ import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import Conditional from 'Components/common/conditional';
 import { RenderShowPartDetails } from 'Components/common/customHarryPotter';
+import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
+import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
@@ -266,6 +268,12 @@ const EditLink = styled.a`
 const PricingBlockWrapper = styled.div`
 	margin-top: 2rem;
 	padding-top: ${props => ((props as any).isCombo ? '0.8rem' : '0')};
+
+	${LivePriceStripContainer} {
+		margin: 1.2rem -2rem;
+		padding: 1.2rem 2rem;
+		background-color: ${colors.GREY_DS.G8};
+	}
 `;
 
 const Separator = styled.div`
@@ -406,6 +414,7 @@ type BookingCardCheckoutProps = {
 	changeVariantId: (...args: any[]) => any;
 	minNumberofPax?: number;
 	seatNumbers?: string;
+	flowType?: string;
 };
 
 class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
@@ -419,7 +428,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			onFetchBreakup,
 			// @ts-expect-error TS(2339): Property 'onFetchSeatmapBreakup' does not exist on... Remove this comment to see the full error message
 			onFetchSeatmapBreakup,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 			// @ts-expect-error TS(2339): Property 'onBookingSummaryCardMount' does not exis... Remove this comment to see the full error message
 			onBookingSummaryCardMount,
@@ -452,7 +460,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			onFetchBreakup,
 			// @ts-expect-error TS(2339): Property 'onFetchSeatmapBreakup' does not exist on... Remove this comment to see the full error message
 			onFetchSeatmapBreakup,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 		} = this.props;
 		const { id } = booking;
@@ -508,7 +515,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			pricing,
 			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 			lang = 'en',
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 			minNumberofPax,
 		} = this.props;
@@ -532,7 +538,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getPricesWithSelectionsfromSeatmapUtils(booking)
 				: getPricesWithSelectionsfromBookingUtils(
-						pricing,
 						booking,
 						priceProfile,
 				  );
@@ -634,7 +639,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			},
 			product: { id },
 			booking: { instantCheckout },
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 		} = this.props;
 		let stage;
@@ -726,7 +730,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'selectedTime' does not exist on type 'Re... Remove this comment to see the full error message
 			selectedTime,
 			booking: { instantCheckout },
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 		} = this.props;
 		let stage;
@@ -1142,9 +1145,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	};
 
 	renderPricePerUserSelection = () => {
-		const { breakup } = this.props;
+		const { breakup, product, seatNumbers } = this.props;
 		const currency = getCurrency(breakup);
-		const { pricesWithSelections, profileType } = this.getBookingCardInfo();
+		const { pricesWithSelections } = this.getBookingCardInfo();
 		if (pricesWithSelections.length === 0) {
 			return this.renderPricingInfo({
 				label: ` ${strings.PMPCMN_NO_TICKETS_MESSAGE}`,
@@ -1152,26 +1155,111 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			});
 		}
 
-		return pricesWithSelections.map((priceObject, index) => {
-			const { number, price, originalPrice } = priceObject;
-			const { product, seatNumbers } = this.props;
+		const { booking, pricing, flowType } = this.props;
+		const {
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectionMap,
+			groupSize,
+		} = booking;
+		const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
+			breakup,
+			selectedTourId,
+		);
+		const inventory = getAvailableInventory(
+			{
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+			},
+			pricing,
+		);
+		const priceProfile = inventory?.priceProfile;
+		if (!priceProfile) return null;
 
-			const priceToShow = price > originalPrice ? price : originalPrice;
-			const totalPriceForSelection =
-				priceToShow * (profileType === 'PER_GROUP' ? 1 : number);
-			const label =
-				isBroadwayShow(product) && seatNumbers
-					? seatNumbers
-					: `${priceObject.number} ${
-							priceObject.displayName || priceObject.type
-					  }`;
+		const { priceProfileType, persons } = priceProfile;
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
-			return this.renderPricingInfo({
-				label,
-				price: `${formatPrice(totalPriceForSelection, currency)}`,
-				index,
-			});
-		});
+		if (isSeatmap) {
+			return pricesWithSelections.map(
+				(
+					{ number, price, originalPrice, displayName, type },
+					index,
+				) => {
+					const priceToShow =
+						price > originalPrice ? price : originalPrice;
+					const totalPriceForSelection =
+						priceToShow *
+						(priceProfileType === 'PER_GROUP' ? 1 : number);
+					const priceText = formatPrice(
+						totalPriceForSelection,
+						currency,
+					);
+					const paxSelectionText = `${number} ${displayName || type}`;
+
+					return (
+						<PaxDetails key={index}>
+							<PaxSelection>{paxSelectionText}</PaxSelection>
+							<PaxPrice>{priceText}</PaxPrice>
+						</PaxDetails>
+					);
+				},
+			);
+		}
+
+		if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
+			return Object.entries(selectionMap ?? {}).map(
+				([paxType, paxNum]) => {
+					const person = persons.find(
+						(person: { type?: string }) => person?.type === paxType,
+					);
+					if (person) {
+						const { displayName } = person;
+						const name =
+							(Number(paxNum) > 1
+								? strings.CP_PERSON_TYPES[paxType]?.plural
+								: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+							displayName;
+
+						const price =
+							priceBreakupByPaxType?.[paxType]?.retailPrice;
+						if (typeof price !== 'number') return null;
+						const paxSelectionText =
+							isBroadwayShow(product) && seatNumbers
+								? seatNumbers
+								: `${paxNum} ${name}`;
+						const priceText = formatPrice(price, currency);
+						return (
+							<Conditional key={paxType} if={Number(paxNum) > 0}>
+								<PaxDetails>
+									<PaxSelection>
+										{paxSelectionText}
+									</PaxSelection>
+									<PaxPrice>{priceText}</PaxPrice>
+								</PaxDetails>
+							</Conditional>
+						);
+					}
+				},
+			);
+		}
+
+		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
+
+		return (
+			<Conditional if={Number(groupSize) > 0 && groupPrice}>
+				<PaxDetails>
+					<PaxSelection>
+						{strings.formatString(
+							strings.PPD_GROUP_SIZE,
+							groupSize,
+						)}
+					</PaxSelection>
+					<PaxPrice>{formatPrice(groupPrice, currency)}</PaxPrice>
+				</PaxDetails>
+			</Conditional>
+		);
 	};
 	renderPricingBlock = () => {
 		const {
@@ -1185,6 +1273,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'isPaxOnSelectPage' does not exist on typ... Remove this comment to see the full error message
 			isPaxOnSelectPage,
 			booking,
+			product,
 		} = this.props;
 		const {
 			currency,
@@ -1199,6 +1288,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			walletCreditsAsString,
 			billablePriceAsString,
 		} = this.getBreakupInfo();
+		const { livePricingSupported } = product;
 		const { pricesWithSelections } = this.getBookingCardInfo();
 		const extraChargesList = getExtraChargesList(breakup);
 		const showTwoSeparators =
@@ -1275,6 +1365,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					valueTypeSetLabel: TYPE_LABELS.HEADING_SMALL,
 					...(showTwoSeparators && { topMargin: 2.5 }),
 				})}
+				<Conditional if={livePricingSupported}>
+					<LivePriceDisclaimer breakup={breakup} />
+				</Conditional>
 
 				<Conditional if={billableCurrency?.code !== currency?.code}>
 					<StyledContainer
@@ -1673,7 +1766,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			isOnSelectPage,
 			// @ts-expect-error TS(2339): Property 'paymentMethod' does not exist on type 'R... Remove this comment to see the full error message
 			paymentMethod,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 			minNumberofPax,
 			// @ts-expect-error TS(2339): Property 'hasInvalidComboSelections' does not exis... Remove this comment to see the full error message

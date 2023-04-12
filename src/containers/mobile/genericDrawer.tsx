@@ -1,5 +1,6 @@
 import React from 'react';
-import styled from 'styled-components';
+import ReactDOM from 'react-dom';
+import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
@@ -7,7 +8,7 @@ import { trackMwebDrawer } from 'Utils/analytics';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-const GenericDrawerWrapper = styled.div`
+const GenericDrawerWrapper = styled.div<{ visible: boolean }>`
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -17,26 +18,35 @@ const GenericDrawerWrapper = styled.div`
 	height: 100%;
 	background: rgba(34, 34, 34, 0.4);
 	z-index: 102;
-	display: ${({
-		// @ts-expect-error TS(2339): Property 'visible' does not exist on type 'Pick<De... Remove this comment to see the full error message
-		visible,
-	}) => (visible ? `block` : `none`)};
+	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
-const GenericDrawerContainer = styled.div`
+
+export const GenericDrawerContainer = styled.div<{
+	$containerStyles?: FlattenSimpleInterpolation | null;
+}>`
 	position: fixed;
-	height: 100%;
 	width: 100%;
-	top: 100%;
+	bottom: -100%;
 	left: 0;
-	transition: top 0.4s;
+	transition: bottom 0.4s;
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
-	background-color: rtansparent;
+	background-color: transparent;
 	z-index: 103;
 	&.active {
-		top: 0%;
+		bottom: 0%;
 	}
+	animation: flyIn 0.4s ease forwards;
+	@keyframes flyIn {
+		from {
+			bottom: -100%;
+		}
+		to {
+			bottom: 0;
+		}
+	}
+	${({ $containerStyles }) => $containerStyles}
 `;
 const ContentWrapper = styled.div`
 	background-color: #ffffff;
@@ -49,49 +59,63 @@ const CTAWrapper = styled.div`
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 `;
 const GenericDrawer = ({
-	// @ts-expect-error TS(7031): Binding element 'content' implicitly has an 'any' ... Remove this comment to see the full error message
 	content,
-	// @ts-expect-error TS(7031): Binding element 'cta' implicitly has an 'any' type... Remove this comment to see the full error message
 	cta,
-	// @ts-expect-error TS(7031): Binding element 'isVisible' implicitly has an 'any... Remove this comment to see the full error message
 	isVisible,
-	// @ts-expect-error TS(7031): Binding element 'setIsVisible' implicitly has an '... Remove this comment to see the full error message
 	setIsVisible,
-	// @ts-expect-error TS(7031): Binding element 'analytics' implicitly has an 'any... Remove this comment to see the full error message
-	analytics,
-	trackEvents = true,
+	children = null,
+	asPortal = false,
+	$containerStyles = null,
+	onClose = () => {},
+	onVisibilityChange,
+}: {
+	content?: React.ReactNode;
+	children?: React.ReactNode;
+	cta?: React.ReactNode;
+	isVisible?: boolean;
+	setIsVisible?: Function;
+	asPortal?: boolean;
+	$containerStyles?: FlattenSimpleInterpolation | null;
+	onClose?: Function;
+	onVisibilityChange?: (arg: { isVisible: boolean }) => void;
 }) => {
 	const [visible, setVisible] = React.useState(isVisible ?? true);
 	React.useEffect(() => {
 		setVisible(isVisible ?? visible);
-		if (trackEvents) {
-			trackMwebDrawer({
-				isOpen: visible,
-				flowType: analytics.flowType,
-				tgid: analytics.tgid,
-				eventLabel: analytics.eventLabel,
-				[ANALYTICS_PROPERTIES.MB_NAME]: analytics.mbName,
-			});
-		}
+		if (onVisibilityChange) onVisibilityChange({ isVisible: visible });
 	}, [isVisible]);
-	return (
+
+	if (!visible) return null;
+
+	const drawerContents = (
 		<>
 			<GenericDrawerWrapper
-				// @ts-expect-error TS(2769): No overload matches this call.
 				visible={visible}
-				onClick={() =>
-					setIsVisible ? setIsVisible(false) : setVisible(false)
-				}
+				onClick={() => {
+					if (onClose) onClose();
+					setIsVisible ? setIsVisible(false) : setVisible(false);
+				}}
 			></GenericDrawerWrapper>
-			<GenericDrawerContainer className={visible ? 'active' : ''}>
-				<ContentWrapper>{content}</ContentWrapper>
-
+			<GenericDrawerContainer
+				$containerStyles={$containerStyles}
+				className={visible ? 'active' : ''}
+			>
+				<ContentWrapper>{content || children}</ContentWrapper>
 				<Conditional if={cta}>
 					<CTAWrapper>{cta}</CTAWrapper>
 				</Conditional>
 			</GenericDrawerContainer>
 		</>
 	);
+
+	if (asPortal) {
+		return ReactDOM.createPortal(
+			drawerContents,
+			document.getElementById('modal-root') as HTMLElement,
+		);
+	} else {
+		return drawerContents;
+	}
 };
 
 export default GenericDrawer;

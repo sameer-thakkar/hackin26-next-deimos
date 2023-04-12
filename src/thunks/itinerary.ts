@@ -144,7 +144,6 @@ const hydrateNonComboApplicationState =
 			.then(() => {
 				// Fetching Price Separately since its dependent on Product.
 				return dispatch(
-					// @ts-expect-error TS(2345): Argument of type '{ fromDate: string | undefined; ... Remove this comment to see the full error message
 					fetchPricingForRange({
 						fromDate,
 						toDate,
@@ -272,7 +271,6 @@ const hydrateComboApplicationState =
 			.then(() =>
 				// Fetching Price Separately since its dependent on Product.
 				dispatch(
-					// @ts-expect-error TS(2345): Argument of type '{ fromDate: string | undefined; ... Remove this comment to see the full error message
 					fetchPricingForRange({
 						fromDate,
 						toDate,

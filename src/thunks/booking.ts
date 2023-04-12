@@ -8,7 +8,11 @@ import {
 	trackEvent,
 	trackOrderFailure,
 } from 'Utils/analytics';
-import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
+import {
+	getBookingData,
+	getVariantBookingRequest,
+	updateBookingDateTimezone,
+} from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -30,6 +34,7 @@ import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
+	bookingRequiresUserAction,
 	madeBooking,
 	makingBooking,
 	setBookButtonLock,
@@ -38,6 +43,7 @@ import {
 	setExtraInformation,
 	setPaymentError,
 } from 'Actions/booking';
+import { fetchedBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -46,6 +52,7 @@ import {
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
+	ERROR_MESSAGES,
 	IMPACT_AFFILIATE_CODE,
 	PAYMENT_METHOD,
 	QUERY_PARAM,
@@ -358,3 +365,62 @@ export const makeSeatmapBooking = (
 	successCallback: any,
 	failureCallback: any,
 ) => commonMakeBooking(bookingRequest, successCallback, failureCallback);
+
+export const validateBookingLivePriceBreakup =
+	({ booking, pricing, product }: any) =>
+	(dispatch: any, getState: any) => {
+		const timestamp = new Date().getTime();
+		const { id } = product;
+		const {
+			promoObject: { promoCode },
+			selectedVariantId,
+		} = booking;
+		const { priceBreakup } = getBreakupObject(booking);
+		const variantBookingRequest = getVariantBookingRequest({
+			booking,
+			comment: null,
+			pricing,
+			product,
+		});
+
+		// Disables Confirm & Pay CTA
+		dispatch(makingBooking({ id }));
+		const request = getPostRequest({
+			variantBookingRequestList: [variantBookingRequest],
+			priceBreakup,
+			couponCode: promoCode || '',
+		});
+
+		return fetch(
+			`${getApiBaseUrl()}/api/v5/booking/validate-price/`,
+			request,
+		)
+			.then(res => res.json())
+			.then(livePriceResponse => {
+				const { priceDelta, breakup } = livePriceResponse;
+				// Update breakup only if there's change in price.
+				if (priceDelta !== 0) {
+					dispatch(bookingRequiresUserAction({ id }));
+					dispatch(
+						fetchedBreakup({
+							couponCode: promoCode,
+							id,
+							json: { ...breakup, priceDelta },
+							selectedVariantId,
+							timestamp,
+						}),
+					);
+				}
+
+				return livePriceResponse;
+			})
+			.catch(e => {
+				logClientMessages(ERROR_MESSAGES.LIVE_PRICE_CHECK_FAILED, {
+					tgid: id,
+					hsid: getSandboxID(getState()),
+					user: getUser(getState()),
+					exception: JSON.stringify(e),
+				});
+				return {};
+			});
+	};

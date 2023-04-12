@@ -24,7 +24,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getCustomerEmail,
-	getPeopleSelections,
 	getPriceProfile,
 	getPricesWithSelections,
 	getScheduleInfo,
@@ -158,6 +157,16 @@ type Props = {
 	host?: string;
 	isBot?: boolean;
 	productTags?: any[];
+	onValidateBookingLivePriceBreakup: ({
+		booking,
+		pricing,
+		product,
+	}: {
+		booking: any;
+		pricing: any;
+		product: any;
+	}) => Promise<{ priceDelta: number }>;
+	livePricingReady?: boolean;
 };
 
 type State = any;
@@ -171,6 +180,9 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		paymentMethod: null,
 		showBookButton: true,
 		isBroadwaySessionExpired: true,
+		livePricingReady: false,
+		showLivePricePopup: false,
+		showPriceChangeStrip: false,
 	};
 
 	componentDidMount() {
@@ -391,12 +403,10 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			getOriginalPrice(breakup) || pricePayableClientCurrencyAmount;
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
-		const peopleSelections = getPeopleSelections(booking);
 		const priceProfile = getPriceProfile(pricing, booking);
-		// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 		const pricesWithSelections = getPricesWithSelections(
+			booking,
 			priceProfile,
-			peopleSelections,
 		);
 		const priceAsString = formatPrice(totalPrice, currency);
 		const pricePayableAsString = formatPrice(pricePayable, currency);
@@ -456,6 +466,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			productTags,
 			paxValidation,
 			paxAvailability,
+			breakup,
 		};
 	};
 

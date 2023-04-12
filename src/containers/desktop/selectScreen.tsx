@@ -16,6 +16,7 @@ import TimeListWrapper from 'Containers/desktop/timeList';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
+import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
 import ImageModal from 'Components/desktop/imageModal';
@@ -344,6 +345,32 @@ const SelectScreen = ({
 		if (isLtt) changeBookingDate({ id, date: null });
 	}, []);
 
+	const setDefaultTour = () => {
+		const { availabilities, tourMap } = pricing;
+		// For page to function, need to set tourId if single tour products
+		if (availabilities.length > 0) {
+			const { tourId } = availabilities?.[0] ?? {};
+			const tour = tourMap?.[String(tourId)]?.[0];
+			const variantId = Number(tour?.variantId);
+			setBookingVariant({ id, variantId, defaultSelection: true });
+			setBookingTour({
+				id,
+				tourId: Number(tourId),
+				defaultSelection: true,
+			});
+		}
+	};
+
+	const setDefaultTime = (id: any, pricing: any, defaultInventory: any) => {
+		const { startTime } = defaultInventory;
+		const cachedTime = validateTimeSelection(
+			pricing,
+			readDateSelection(id),
+			readTimeSelection(id),
+		);
+		setTime({ id, time: cachedTime || startTime, defaultSelection: true });
+	};
+
 	const preSelectChoices = () => {
 		const firstAvailableTour = getFirstAvailableTour();
 		if (firstAvailableTour) {
@@ -566,34 +593,12 @@ const SelectScreen = ({
 			variantList[0].isAvailable;
 	}
 
-	const setDefaultTour = () => {
-		const { availabilities, tourMap } = pricing;
-		// For page to function, need to set tourId if single tour products
-		if (availabilities.length > 0) {
-			const { tourId } = availabilities?.[0] ?? {};
-			const tour = tourMap?.[String(tourId)]?.[0];
-			const variantId = Number(tour?.variantId);
-			setBookingVariant({ id, variantId, defaultSelection: true });
-			setBookingTour({
-				id,
-				tourId: Number(tourId),
-				defaultSelection: true,
-			});
-		}
-	};
-
-	const setDefaultTime = (id: any, pricing: any, defaultInventory: any) => {
-		const { startTime } = defaultInventory;
-		const cachedTime = validateTimeSelection(
-			pricing,
-			readDateSelection(id),
-			readTimeSelection(id),
-		);
-		setTime({ id, time: cachedTime || startTime, defaultSelection: true });
-	};
-
-	// @ts-expect-error TS(7006): Parameter 'tourId' implicitly has an 'any' type.
-	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {
+	const onCheckoutClick = (
+		tourId: string,
+		variantId: string,
+		selectedTime: string,
+		selectedDate: string,
+	) => {
 		const { query, pathname, asPath } = router;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const currentStage = getCurrentBookingStage(location);
@@ -827,6 +832,7 @@ const SelectScreen = ({
 						)
 					}
 				/>
+				<LivePriceBanner />
 			</SelectScreenWrapper>
 
 			<ImageModal

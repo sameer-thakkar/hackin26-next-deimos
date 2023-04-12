@@ -152,6 +152,11 @@ export const getPricePayable = (breakup: any) => {
 	return pricePayable || pricePayable === 0 ? pricePayable : null;
 };
 
+export const getPriceDelta = (breakup: any) => {
+	if (!breakup) return null;
+	return breakup?.priceDelta;
+};
+
 export const getConversionString = (breakup: any) => {
 	if (!breakup) return undefined;
 	const currency = getCurrency(breakup);
@@ -237,4 +242,30 @@ export const getHeadoutDiscountPercentage = (booking: any) => {
 				(inventoryDiscount / (pricePayable + inventoryDiscount)) * 100,
 		  )
 		: 0;
+};
+
+export const hasUnitPricePerPaxChanged = (breakup: any, prevBreakup: any) => {
+	if (!prevBreakup || !breakup) return false;
+
+	const [{ priceBreakupByPaxType }] = getBookingPriceBreakupList(breakup) ?? [
+		{},
+	];
+	const [{ priceBreakupByPaxType: prevPriceBreakupByPaxType }] =
+		getBookingPriceBreakupList(prevBreakup) ?? [{}];
+
+	// From all selected pax from previous breakup,
+	// check if per unit price of the pax, is indifferent.
+	return Object.entries(prevPriceBreakupByPaxType || {}).some(
+		([paxType, paxDetails]: any) => {
+			// if new pax breakup doesnt have pax from previous run (i.e Pax Count was set to 0)
+			// return price unchanged status for it
+			if (!priceBreakupByPaxType[paxType]) return false;
+
+			return (
+				priceBreakupByPaxType[paxType].listingPrice /
+					priceBreakupByPaxType[paxType].count !==
+				paxDetails.listingPrice / paxDetails.count
+			);
+		},
+	);
 };

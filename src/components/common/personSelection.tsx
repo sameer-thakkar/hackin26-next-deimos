@@ -10,6 +10,8 @@ type Props = {
 	maxNumber?: number;
 	currency?: any;
 	onPersonSelectionChange?: (...args: any[]) => any;
+	product:any;
+	breakup: any;
 };
 
 export default class PersonSelection extends React.Component<Props> {

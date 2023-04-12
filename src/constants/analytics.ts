@@ -106,16 +106,16 @@ export const ANALYTICS_PROPERTIES = {
 	NUMBER_OF_WORLDWIDE_EXPERIENCES: 'Number Of Worldwide Experiences',
 	NUMBER_OF_WORLDWIDE_COLLECTIONS: 'Number Of Worldwide Collections',
 	SUGGESTION_TYPE: 'Suggestion Type',
+	POPUP_TYPE: 'Popup Type',
 	SUGGESTION_STATE: 'Suggestion State',
 	USER_QUERY: 'User Query',
 	RESULT_TYPE: 'Result Type',
-
+	LABEL: 'Label',
 	AUTOPLAY_LOAD_TIME: 'Autoplay Load Time',
 	POSITION: 'Position',
 	TOUR_GROUP_ID: 'Tour Group Id',
 	BANNER: 'Banner',
 	PRODUCT_CARD: 'Product Card',
-
 	BROWSE_BY_THEMES: {
 		LABEL: 'Label',
 		RANK: 'Rank',
@@ -127,6 +127,12 @@ export const ANALYTICS_PROPERTIES = {
 export const ANALYTICS_EVENTS = {
 	MIN_PAX_BANNER_VIEWED: 'Select Page ProductBanner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
+	CHECKOUT_PAGE: {
+		PRICE_CHANGE_BANNER_CLOSED: 'Price Change Banner Closed',
+		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',
+		POPUP_VIEWED: 'Checkout Page Popup Viewed',
+		POPUP_CLOSED: 'Checkout Page Popup Closed',
+	},
 	HOME_PAGE: {
 		SECTION_VIEWED: 'Home Page Section Viewed',
 		BANNER_CLICKED: 'Home Page ProductBanner Clicked',

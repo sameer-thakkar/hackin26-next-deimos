@@ -238,4 +238,4 @@ const connectReferralPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReferralPageElements;
 
-export { connectReferralPage,serverFunctions };
+export { connectReferralPage, serverFunctions };

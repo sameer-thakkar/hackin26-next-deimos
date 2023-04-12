@@ -19,6 +19,7 @@ import {
 	getSelectedInventory,
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
+import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
@@ -380,6 +381,8 @@ type PersonSelectionElementsProps = {
 	currency?: any;
 	groupSize?: number;
 	cookies?: any;
+	livePricingSupported?: boolean;
+	breakupByPaxType: { [k: string]: any };
 };
 
 class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
@@ -444,13 +447,22 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			paxAvailability,
 			// @ts-expect-error TS(2339): Property 'tour' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			tour,
+			breakupByPaxType,
+			livePricingSupported,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 
-		const { type, retailPrice: price } = profile;
+		const { type, retailPrice: inventoryRetailPrice } = profile;
+		const breakupPaxObject = breakupByPaxType[type];
+		const { retailPrice: breakupRetailPrice } = breakupPaxObject ?? {};
+		const isPriceFromBreakup = livePricingSupported && breakupPaxObject;
+
+		const price = isPriceFromBreakup
+			? breakupRetailPrice
+			: inventoryRetailPrice;
 		const { displayName, ageFrom, ageTo, description } =
 			paxValidation?.[type] || {};
 
@@ -472,7 +484,9 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			this.onPickerChange(type, selectionCount);
 		}
 
-		const showPrice = price * (isOverlay ? 1 : Math.max(selectionCount, 1));
+		const showPrice = isPriceFromBreakup
+			? price
+			: price * (isOverlay ? 1 : Math.max(selectionCount, 1));
 		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (
@@ -565,6 +579,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const finalProfilePersons = priceProfile?.persons;
 	const { paxValidation, paxAvailability, tourId } = inventory || {};
 	const tour = getTour(pricing, tourId);
+	const { livePricingSupported } = product;
+
+	let breakupByPaxType = {};
+	if (livePricingSupported && breakup) {
+		breakupByPaxType = getBookingPriceBreakupByPaxType(breakup, tour.id);
+	}
+
 	return {
 		id,
 		location,
@@ -583,6 +604,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currency: product?.currency,
 		tour,
 		host: getHost(state),
+		breakupByPaxType,
+		livePricingSupported,
 	};
 };
 

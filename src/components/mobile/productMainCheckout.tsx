@@ -1,5 +1,6 @@
 /* Packages */
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -26,7 +27,11 @@ import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/commo
 import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
 
-import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackMwebDrawer,
+} from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
@@ -55,7 +60,7 @@ import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
@@ -73,6 +78,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 import BookingSummaryCard from './bookingSummaryCard';
 import ContextualErrorCard from './contextualErrorCard';
 import WhyHeadoutStrip from './whyHeadoutStrip';
+
+const LivePriceModal = dynamic(
+	() => import('Components/common/livePriceModal'),
+);
 
 const ButtonContainer = styled.div<{ isApplePaySelected?: boolean }>`
 	display: flex;
@@ -178,6 +187,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		paymentMethod: null,
 		showBookButton: true,
 		userSubscribed: true,
+		showLivePricePopup: false,
+		livePricingReady: false,
 	};
 
 	componentDidMount() {
@@ -417,15 +428,54 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
+	performLivePriceCheck = () => {
+		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
+			this.props;
+
+		onValidateBookingLivePriceBreakup({
+			booking,
+			pricing,
+			product,
+		}).then(({ priceDelta }: { priceDelta: number }) => {
+			if (priceDelta && priceDelta !== 0) {
+				this.setState({
+					showLivePricePopup: true,
+					livePricingReady: true,
+				});
+			} else {
+				// If Prices have not changed, proceed to make booking.
+				this.setState(
+					{
+						livePricingReady: true,
+					},
+					this.onMakeBooking,
+				);
+			}
+		});
+	};
+
+	onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
+		if (!noTrack)
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CLOSED,
+				[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Live Pricing',
+			});
+		this.setState({
+			livePricingReady: false,
+			showLivePricePopup: false,
+		});
+	};
+
 	onMakeBooking = () => {
 		const {
+			product,
 			booking,
 			paymentCard,
 			onStageChange,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
 		} = this.props;
-		const { paymentMethod } = this.state;
+		const { paymentMethod, livePricingReady } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const {
@@ -448,6 +498,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isCombo: (this as any).isCombo,
 			tour,
 		});
+		const { livePricingSupported } = product;
+
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
@@ -456,6 +508,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			return;
 		}
 		if (bookingDataValidity.isValid) {
+			if (livePricingSupported && !livePricingReady) {
+				return this.performLivePriceCheck();
+			}
 			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
 				this.makeApplePayBooking({
 					totalAmount: finalPrice,
@@ -625,6 +680,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			forceValidate,
 			// @ts-expect-error TS(2339): Property 'isReserveSessionExpired' does not exist ... Remove this comment to see the full error message
 			isReserveSessionExpired,
+			showLivePricePopup,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -722,11 +778,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 									</ModalCTAWrapper>
 								</ModalCTASectionWrapper>
 							}
-							analytics={{
-								flowType: ANALYTICS_FLOW_TYPE.RESERVE,
-								tgid: product.id,
-								type: 'Broadway Confirm Selection Drawer',
-								[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+							onVisibilityChange={({ isVisible }) => {
+								trackMwebDrawer({
+									isOpen: isVisible,
+									flowType: ANALYTICS_FLOW_TYPE.RESERVE,
+									tgid: product.id,
+									eventLabelStart:
+										'Broadway Confirm Selection Drawer',
+									[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+								});
 							}}
 							// @ts-ignore
 							onDismiss={this.dismissTimeoutModal}
@@ -821,6 +881,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								showCta={true}
 							/>
 						</div>
+					</Conditional>
+					<Conditional if={showLivePricePopup}>
+						<LivePriceModal
+							id={id}
+							onClose={this.onLivePriceModalClose}
+							onCheckout={onClickCallback}
+						/>
 					</Conditional>
 				</div>
 			</div>

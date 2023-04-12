@@ -5,12 +5,13 @@ type Props = {
     personType?: string;
     displayName?: string;
     profileText?: string;
-    selectedNumber?: number;
+    selectedNumber: number;
     minNumber?: number;
     maxNumber?: number;
-    price?: string;
+    price: number;
     cutPrice?: string;
     onSelectionChange?: (...args: any[]) => any;
+		isPriceFromBreakup?: boolean;
 };
 
 export default class PersonNumberPicker extends React.Component<Props> {

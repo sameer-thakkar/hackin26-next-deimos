@@ -288,6 +288,11 @@ export const madeBooking = ({ id, status }: any) => ({
 	type: ActionTypes.MADE_BOOKING,
 });
 
+export const bookingRequiresUserAction = ({ id }: { id: number }) => ({
+	id: String(id),
+	type: ActionTypes.REQUEST_USER_ACTION,
+});
+
 export const setExtraInformation = (flag: any) => ({
 	flag,
 	type: ActionTypes.SET_EXTRA_INFORMATION_FLAG,

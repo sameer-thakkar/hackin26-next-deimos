@@ -11,6 +11,11 @@ import PersonSelection, {
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import {
+	LivePriceStripContainer,
+	Title,
+} from 'Components/common/iconTextStrip';
+import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -89,6 +94,14 @@ const PaxSelectionWrapper = styled.div`
 			}
 		}
 	}
+	${LivePriceStripContainer} {
+		margin: 0 -2.4rem 2.4rem;
+		padding: 1.2rem 2.4rem;
+		background-color: ${colors.GREY_DS.G8};
+	}
+	${Title} {
+		color: ${colors.PURPS_DARK};
+	}
 	.total-price-wrapper {
 		padding: 1.6rem 0;
 	}
@@ -105,6 +118,7 @@ type selectPaxScreenProps = {
 	product: any;
 	pricing: any;
 	booking: any;
+	breakup: any;
 	onFetchBreakup: (...args: any[]) => any;
 	profileType: string;
 	inventoryStructure: string;
@@ -241,9 +255,10 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			isCombo,
 			// @ts-expect-error TS(2339): Property 'isOpenDated' does not exist on type 'Rea... Remove this comment to see the full error message
 			isOpenDated,
+			breakup,
 		} = this.props;
 		const { instantCheckout } = booking;
-		const { name: headerTitle } = product;
+		const { name: headerTitle, livePricingSupported } = product;
 		const stage = getCurrentBookingStage(location);
 		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
 		const nextRoute = getBookingFlowRoute({
@@ -317,6 +332,9 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							markdown={paxSelectionInfo}
 							showHeading={false}
 						/>
+					</Conditional>
+					<Conditional if={livePricingSupported}>
+						<LivePriceDisclaimer breakup={breakup} />
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
 						// @ts-expect-error TS(2769): No overload matches this call.

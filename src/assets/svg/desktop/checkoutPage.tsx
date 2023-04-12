@@ -1,4 +1,5 @@
 import * as React from 'react';
+import colors from 'Static/typography/colors';
 
 export const HelpBlackSvg = (props: any) => {
 	return (
@@ -125,3 +126,29 @@ export const CalendarSvg = (props: React.SVGProps<SVGSVGElement>) => {
 		</svg>
 	);
 };
+
+export const LivePriceIcon = ({ isInverted = false, ...props }) => (
+	<svg
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<rect
+			width='16'
+			height='16'
+			rx='8'
+			fill={
+				isInverted ? colors.PURPS_LEVEL[10] : colors.BRAND_COLORS.PURPS
+			}
+		/>
+		<path
+			d='M8.5 3L3.5 9H8L7.5 13L12.5 7H8L8.5 3Z'
+			fill={
+				isInverted ? colors.BRAND_COLORS.PURPS : colors.PURPS_LEVEL[10]
+			}
+		/>
+	</svg>
+);

@@ -53,6 +53,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
+	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
@@ -98,6 +99,7 @@ import { changePage } from 'Actions/page';
 
 import {
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
@@ -117,6 +119,8 @@ const getSelectionInfoFromUrl = (location: any) => ({
 	instantCheckout: getInstantCheckoutFromUrl(location),
 });
 
+const OPTIMISED_CALENDAR_FETCH_FLAG = '__should_skip_calendar_fetch';
+
 const BookingFlow = (props: any) => {
 	const {
 		calculatedLocationFromQuery,
@@ -135,15 +139,51 @@ const BookingFlow = (props: any) => {
 	} = location;
 	const { instantCheckout, variantFromUrl } =
 		getSelectionInfoFromUrl(location);
-	const { booking, pricing } = useSelector(state => {
-		const booking = getBooking(state, id) ?? {};
-		const pricing = getPricing(state, id) ?? {};
+	const { booking, pricing, isPriceFetchInProgress, product } = useSelector(
+		state => {
+			const booking = getBooking(state, id) ?? {};
+			const pricing = getPricing(state, id) ?? {};
+			const product = getProduct(state, id) ?? {};
+			const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 
-		return {
-			booking,
-			pricing,
-		};
-	});
+			return {
+				product,
+				booking,
+				pricing,
+				isPriceFetchInProgress,
+			};
+		},
+	);
+
+	React.useEffect(() => {
+		const { livePricingSupported } = product || {};
+		if (isPriceFetchInProgress) return;
+
+		if (livePricingSupported) {
+			let selectedDate = booking?.selectedDate;
+			const dateRange = getDateWeekRange({
+				selectedDate,
+			});
+
+			// if we have already waited for Calendar API to respond with live prices
+			// in GetInitialProps, we can skip price refresh (usually on CSR cases.)
+			if (!(window as any)[OPTIMISED_CALENDAR_FETCH_FLAG])
+				dispatch(fetchCalendarInventories({ id }));
+
+			dispatch(
+				fetchPricingForRange({
+					productId: id,
+					...(isCombo
+						? { variantId: variantFromUrl as string }
+						: null),
+					lang: lang,
+					flushExistingInventories: true,
+					selectedDate,
+					...dateRange,
+				}),
+			);
+		}
+	}, []);
 
 	React.useEffect(() => {
 		const {
@@ -242,6 +282,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const isServer = !!req;
+	const isCheckoutPage = asPath.includes('checkout');
+	const isMWebPaxSelectionStage = asPath.includes(BOOKING_FLOW_SUBSTAGE.PAX);
+	const isMWebTimeSelectionStage = asPath.includes(
+		BOOKING_FLOW_SUBSTAGE.TIME,
+	);
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const deviceType = PlatformUtils.cdnDetectDevice(req);
 
@@ -371,6 +416,22 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	if (!isServer && !product) {
 		await store.dispatch(fetchProduct({ id, lang, req }));
+		product = getProduct(store.getState(), id);
+	}
+
+	const { livePricingSupported } = product;
+	if (
+		livePricingSupported &&
+		!(isCheckoutPage || isMWebPaxSelectionStage || isMWebTimeSelectionStage)
+	) {
+		// pre-emptive fetch to write live prices to our DB
+		const calendarLivePricePromise = store.dispatch(
+			fetchCalendarInventories({ id, shouldFetchLivePrice: true }),
+		);
+		if (!isServer) {
+			await calendarLivePricePromise;
+			(window as any)[OPTIMISED_CALENDAR_FETCH_FLAG] = true;
+		}
 	}
 
 	const indexedDomain = DOMAINS_WITH_INDEXED_BOOKING_FLOWS.find(domain =>
@@ -569,10 +630,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						?.length;
 				if (isTourInventoryEmpty || isSelectedDateTourInventoryEmpty) {
 					return store.dispatch(
-						// @ts-expect-error TS(2345): Argument of type '{ fromDate?: undefined; toDate?:... Remove this comment to see the full error message
 						fetchPricingForRange({
 							productId: id,
-							variantId: variantFromUrl,
+							variantId: variantFromUrl as string,
 							lang: lang,
 							selectedDate,
 							...dateRange,

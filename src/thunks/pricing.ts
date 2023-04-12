@@ -15,10 +15,11 @@ import {
 	getCurrenciesMap,
 	getCurrentCityTimeZone,
 	getCurrentCurrency,
+	getProduct,
 	getProductVariants,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import {
 	receivePricingForRange,
@@ -32,22 +33,27 @@ import { fetchSeatingSVG } from './seatingSVG';
 
 export const fetchPricingForRange =
 	({
-		// @ts-expect-error TS(7031): Binding element 'productId' implicitly has an 'any... Remove this comment to see the full error message
 		productId,
 		useSeatmapPrices = true,
 		lang = 'en',
-		// @ts-expect-error TS(7031): Binding element 'req' implicitly has an 'any' type... Remove this comment to see the full error message
 		req,
-		// @ts-expect-error TS(7031): Binding element 'variantId' implicitly has an 'any... Remove this comment to see the full error message
 		variantId,
-		// @ts-expect-error TS(7031): Binding element 'paxSelections' implicitly has an ... Remove this comment to see the full error message
 		paxSelections,
-		// @ts-expect-error TS(7031): Binding element 'fromDate' implicitly has an 'any'... Remove this comment to see the full error message
-		fromDate,
-		// @ts-expect-error TS(7031): Binding element 'toDate' implicitly has an 'any' t... Remove this comment to see the full error message
-		toDate,
-		// @ts-expect-error TS(7031): Binding element 'selectedDate' implicitly has an '... Remove this comment to see the full error message
+		fromDate = null,
+		toDate = null,
 		selectedDate,
+		flushExistingInventories = false,
+	}: {
+		productId: string | number;
+		useSeatmapPrices?: boolean;
+		lang?: string;
+		req?: any;
+		variantId?: string | number;
+		paxSelections?: any;
+		fromDate?: string | null;
+		toDate?: string | null;
+		selectedDate?: string;
+		flushExistingInventories?: boolean;
 	}) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -56,10 +62,16 @@ export const fetchPricingForRange =
 			date: selectedDate,
 			productId,
 		});
-		if (fetchStatus !== PRICE_FETCH_STATUS.NOT_FETCHED) return;
+		if (
+			!flushExistingInventories &&
+			fetchStatus !== PRICE_FETCH_STATUS.NOT_FETCHED
+		)
+			return;
 
-		dispatch(requestPricingForRange({ productId, fromDate, toDate }));
+		if (!flushExistingInventories)
+			dispatch(requestPricingForRange({ productId, fromDate, toDate }));
 		const currentCurrencyCode = getCurrentCurrency(getState());
+		const product = getProduct(state, productId);
 		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
@@ -70,6 +82,7 @@ export const fetchPricingForRange =
 		const { inventoryStructure } = getCalendarInventories(state, productId);
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
+		const { livePricingSupported } = product;
 
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
@@ -77,9 +90,13 @@ export const fetchPricingForRange =
 		const paxSelectionsParam = paxSelections
 			? `&paxSelections=${JSON.stringify(paxSelections)}`
 			: '';
-		const url = `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v7/tour-groups/${productId}/inventories?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
+		const hostName = livePricingSupported
+			? getApiBaseUrl()
+			: getApiCDNBaseUrl({
+					state: getState(),
+			  });
+
+		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)
 			.then(response => response.json())
@@ -93,6 +110,7 @@ export const fetchPricingForRange =
 						isDigitalExperience: isDigitalExperienceCity,
 						variants,
 						currenciesMap,
+						flushExistingInventories,
 						inventoryStructure,
 					}),
 				);

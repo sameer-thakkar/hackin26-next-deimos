@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
@@ -12,6 +13,13 @@ import { formatPrice } from 'Utils/gen';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const PriceContainer = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	column-gap: 0.4rem;
+`;
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
 	onChange = (selectedItem: any) => {
@@ -57,15 +65,11 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 
 	checkBroadwayDefaultSelection() {
 		const { id, selectedNumber } = this.props;
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		if (isBroadwayShow(id) && selectedNumber < 2) {
 			this.onChange({ value: 2, label: 2 });
-			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		} else if (isBroadwayShow(id) && selectedNumber % 2 === 1) {
 			this.onChange({
-				// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 				value: selectedNumber - 1,
-				// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 				label: selectedNumber - 1,
 			});
 		}
@@ -85,12 +89,16 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			minNumber: min,
 			maxNumber: max,
 			selectedNumber,
+			isPriceFromBreakup,
 		} = this.props;
 
-		// @ts-expect-error TS(2362): The left-hand side of an arithmetic operation must... Remove this comment to see the full error message
-		const totalPrice = price * Math.max(selectedNumber, 1);
-		// @ts-expect-error TS(2345): Argument of type 'number | undefined' is not assig... Remove this comment to see the full error message
-		const totalOrignalPrice = originalPrice * Math.max(selectedNumber, 1);
+		const totalPrice = isPriceFromBreakup
+			? price
+			: price * Math.max(selectedNumber, 1);
+		const totalOrignalPrice = isPriceFromBreakup
+			? originalPrice
+			: originalPrice * Math.max(selectedNumber, 1);
+
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
@@ -128,9 +136,9 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 					</Container>
 				</ContainerItem>
 
-				<ContainerItem width='1/4' tailwind='ml-3 justify-end'>
+				<ContainerItem width='1/4' tailwind='ml-3 justify-end relative'>
 					<Container direction='col' justify='center' align='end'>
-						<ContainerItem>
+						<PriceContainer>
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 								className='block'
@@ -142,7 +150,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 							>
 								{formatPrice(totalPrice, currency)}
 							</Text>
-						</ContainerItem>
+						</PriceContainer>
 
 						<Conditional if={hasDiscount}>
 							<ContainerItem tailwind='mt-1'>

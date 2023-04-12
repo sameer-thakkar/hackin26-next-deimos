@@ -1075,6 +1075,7 @@ export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
 
 export const ERROR_MESSAGES = {
 	UNKNOWN_IMAGE_SRC_RENDERED: 'Unknown Image Source Rendered',
+	LIVE_PRICE_CHECK_FAILED: 'Live Price Check Failed',
 };
 
 export const AIRTABLE_BASE_LINK =
@@ -1109,6 +1110,7 @@ export const QUERY_PARAM = {
 	SECURE_ID: 'secureId',
 	CKO_SESSION_ID: 'cko-session-id',
 	IMPACT_CLICK_ID: 'irclickid',
+	LIVE_PRICE_DISMISS: 'lp-dismiss',
 };
 
 export const LSCACHE_PARAM = {

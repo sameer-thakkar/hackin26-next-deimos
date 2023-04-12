@@ -391,7 +391,7 @@ export const getPeopleSelections = (booking: any) => {
  * @returns {Array} [{number: 2, type: ADULT, price: 80.50},...] or [{number: 3, type: Tickets, price: 200}]
  */
 // @ts-expect-error TS(6133): 'pricing' is declared but its value is never read.
-export const getPricesWithSelections = (pricing, booking, priceProfile) => {
+export const getPricesWithSelections = (booking, priceProfile) => {
 	// TODO: Check the implementation here.
 	// @ts-expect-error TS(7034): Variable 'pricesWithSelections' implicitly has typ... Remove this comment to see the full error message
 	let pricesWithSelections = [];
@@ -497,8 +497,7 @@ export const getNetPricePayable = ({
 }) => {
 	const priceProfile = getPriceProfile(pricing, booking);
 
-	const selections = getPeopleSelections(booking);
-	let totalPrice = getTotalPriceForProfile(priceProfile, selections);
+	let totalPrice = getTotalPriceForProfile(booking, priceProfile);
 
 	const promoDiscount = booking?.promoObject?.promoCodeDiscount;
 	if (deductPromoCodeDiscount && promoDiscount) {
@@ -509,12 +508,8 @@ export const getNetPricePayable = ({
 	return totalPrice;
 };
 
-export const getTotalPriceForProfile = (priceProfile: any, selections: any) => {
-	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
-	const pricesWithSelections = getPricesWithSelections(
-		priceProfile,
-		selections,
-	);
+export const getTotalPriceForProfile = (booking: any, priceProfile: any) => {
+	const pricesWithSelections = getPricesWithSelections(booking, priceProfile);
 
 	const { priceProfileType } = priceProfile;
 	let totalPrice = 0;
@@ -902,30 +897,22 @@ export const getComboBreakupRequest = ({
 	};
 };
 
-export const getBookingData = ({
-	pricing,
-	booking,
-	paymentInfo,
+export const getVariantBookingRequest = ({
 	comment,
-	affiliateMetadata,
-	paymentGateway,
-	paymentMethod,
-	externalPaymentSourceInfo,
-	subscriptions,
 	product,
+	booking,
+	pricing,
 }: any) => {
 	const {
-		id,
-		selectedVariantId,
-		comboSelections,
 		itineraryComment,
 		seatMapInfo,
 		language,
-		fingerprintVisitorDetails,
+		comboSelections,
+		selectedVariantId,
 	} = booking;
 	const { tourIds } = pricing;
+	const { id } = product;
 	const clientCurrency = getClientCurrency(pricing);
-	const couponCode = getAppliedPromoCode(booking);
 	let bookingRequestList;
 	if (isComboVariant(pricing, selectedVariantId)) {
 		bookingRequestList = tourIds.map((tourId: any) => {
@@ -1026,6 +1013,31 @@ export const getBookingData = ({
 		productId: Number(id),
 		variantId: Number(selectedVariantId),
 	};
+
+	return variantBookingRequest;
+};
+
+export const getBookingData = ({
+	pricing,
+	booking,
+	paymentInfo,
+	comment,
+	affiliateMetadata,
+	paymentGateway,
+	paymentMethod,
+	externalPaymentSourceInfo,
+	subscriptions,
+	product,
+}: any) => {
+	const { language, fingerprintVisitorDetails } = booking;
+	const clientCurrency = getClientCurrency(pricing);
+	const couponCode = getAppliedPromoCode(booking);
+	const variantBookingRequest = getVariantBookingRequest({
+		booking,
+		comment,
+		pricing,
+		product,
+	});
 	const cardDetails =
 		paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null;
 	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${THREE_DS_REDIRECT_TYPE.FAILURE}`;

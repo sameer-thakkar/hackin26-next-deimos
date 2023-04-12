@@ -291,6 +291,7 @@ export const pricingStore = (state = {}, action) => {
 					inventoryTimeZone,
 					variants,
 					currenciesMap,
+					flushExistingInventories = false,
 					inventoryStructure,
 				},
 			} = action;
@@ -298,9 +299,9 @@ export const pricingStore = (state = {}, action) => {
 			const finalPricingJson = isDigitalExperience
 				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
 				: pricingJSON;
-			const currentAvailabilities =
-				(state as any)?.byProductId?.[String(productId)]
-					?.availabilities ?? [];
+			const currentAvailabilities = !flushExistingInventories
+				? (state as any)?.byProductId?.[String(productId)]?.availabilities ?? []
+				: [];
 
 			const pricing = createPricingFromJson(
 				finalPricingJson,
@@ -324,7 +325,9 @@ export const pricingStore = (state = {}, action) => {
 				status: {
 					...(state as any).status,
 					isFetching: {
-						...(state as any)?.status?.isFetching,
+						...(!flushExistingInventories
+							? (state as any)?.status?.isFetching
+							: null),
 						[String(productId)]: false,
 						[`${String(productId)}${PRICE_RANGE_DELIMETER}${
 							fromDate ?? ''

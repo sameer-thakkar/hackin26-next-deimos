@@ -141,19 +141,19 @@ export const getBookingFlowRoute = ({
 
 export const getBookingFlowUrl = ({
 	id,
-	lang,
-	stage,
-	subStage,
-	key,
-	date,
-	time,
-	tourId,
-	variantId,
-	pax,
-	trackConversion,
-	source,
-	instantCheckout,
-	couponCode,
+	lang = null,
+	stage = null,
+	subStage = null,
+	key = null,
+	date = null,
+	time = null,
+	tourId = null,
+	variantId = null,
+	pax = null,
+	trackConversion = null,
+	source = null,
+	instantCheckout = null,
+	couponCode = null,
 }: any) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)

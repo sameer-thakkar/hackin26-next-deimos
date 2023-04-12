@@ -1723,6 +1723,25 @@ export const EN = {
 	},
 	READ_MORE: 'Read More',
 	GET_INSPIRED: 'Get Inspired',
+	CONTINUE: 'Continue',
+	PICK_ANOTHER_DATE: 'Pick another date',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Woohoo! The price has decreased by {0}',
+			SUB_TEXT:
+				'No better reason to head out than a great deal! Grab it while it’s hot.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'The price of this experience has increased by {0}',
+			SUB_TEXT:
+				'The prices of this experience fluctuate based on demand and seasonality. Rest assured that this is the best possible price we can offer right now.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Dynamic Pricing',
+			DESCRIPTION:
+				'The prices for this experience might change at the time of booking due to demand and seasonality.',
+		},
+	},
 	BLOG: {
 		SECTION_HEADING: 'Travel Guides and Tips',
 		CITY_SECTION_HEADING: 'Get Inspired For Your {0} Visit',

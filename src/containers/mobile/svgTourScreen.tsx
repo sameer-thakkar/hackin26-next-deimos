@@ -33,7 +33,6 @@ import {
 	GRAND_PRIX,
 } from 'Constants/constants';
 
-
 const ScreenWrapper = styled.div`
 	${({
 		// @ts-expect-error TS(2339): Property 'hasBookPageInstructions' does not exist ... Remove this comment to see the full error message

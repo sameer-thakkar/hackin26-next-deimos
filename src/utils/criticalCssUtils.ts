@@ -1,3 +1,5 @@
+/* eslint-disable import/extensions */
+/* eslint-disable import/no-unresolved */
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../../public/stat... Remove this comment to see the full error message
 import desktopBookingCriticalCSS from '!!raw-loader!../../public/static/css/critical/booking-desktop-critical-styles.css';
 // @ts-expect-error TS(2307): Cannot find module '!!raw-loader!../../public/stat... Remove this comment to see the full error message

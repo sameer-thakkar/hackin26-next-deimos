@@ -301,11 +301,10 @@ class SeatmapSeatsColumn extends React.Component<Props> {
 				<div className='no-seats-wrapper'>
 					<LSpan>{showText}</LSpan>
 					<SelectedSeatsDescription>
-						{// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-							String(tgid) === HARRY_POTTER_CURSED_CHILD_TGID &&selectedSeats.length
-								? strings.SELECTED_SEATS_DESCRIPTION
-								: ''
-						}
+						{String(tgid) === HARRY_POTTER_CURSED_CHILD_TGID &&
+						selectedSeats?.length
+							? strings.SELECTED_SEATS_DESCRIPTION
+							: ''}
 					</SelectedSeatsDescription>
 				</div>
 				<div

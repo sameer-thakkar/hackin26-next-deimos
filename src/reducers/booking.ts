@@ -486,6 +486,25 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				[id]: booking,
 			};
 		}
+		case ActionTypes.REQUEST_USER_ACTION: {
+			const { id } = action;
+			let booking = (state as any)?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					bookingResponse: {
+						...booking['bookingResponse'],
+						status: '',
+					},
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
 		case ActionTypes.MADE_BOOKING: {
 			const { id, status } = action; // const {id, json, status} = action;
 			// TODO: parse json and update

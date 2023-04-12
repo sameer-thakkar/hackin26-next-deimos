@@ -241,8 +241,6 @@ const SortOptions = ({
 							{strings.APPLY}
 						</ApplyButton>
 					}
-					analytics={{}}
-					trackEvents={false}
 				/>
 			</Conditional>
 		</SortContainer>

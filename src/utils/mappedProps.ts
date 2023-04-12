@@ -1,5 +1,9 @@
 //Actions
-import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
+import {
+	makeBooking,
+	makeSeatmapBooking,
+	validateBookingLivePriceBreakup,
+} from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
@@ -57,6 +61,7 @@ import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtil
 //Utils
 import {
 	getBooking,
+	getBreakup,
 	getCardCheckFlag,
 	getCheckoutMetadataById,
 	getCitiesMap,
@@ -250,6 +255,11 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onFetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing }));
 	},
+	onValidateBookingLivePriceBreakup({ booking, pricing, product }: any) {
+		return dispatch(
+			validateBookingLivePriceBreakup({ booking, pricing, product }),
+		);
+	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onFetchSeatmapBreakup({ id, booking, pricing }) {
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
@@ -290,7 +300,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		lang,
 	}) {
 		dispatch(
-			// @ts-expect-error TS(2345): Argument of type '{ productId: any; fromDate: any;... Remove this comment to see the full error message
 			fetchPricingForRange({
 				productId,
 				fromDate,
@@ -356,6 +365,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const citiesMap = getCitiesMap(state);
 	const pricing = getPricing(state, id);
+	const breakup = getBreakup(state, id);
 	const seatMap = state?.seatMap?.[Number(id)]
 		? state?.seatMap?.[Number(id)]
 		: null;
@@ -454,6 +464,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 		isReservationKeyFetchInProgress,
 		checkoutMetadata,
 		hsid,
+		breakup,
 	};
 };
 

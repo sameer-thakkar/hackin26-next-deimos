@@ -25,7 +25,7 @@ const ModalOverlay = styled.div`
 	opacity: 0.6;
 `;
 
-const ModalWrapper = styled.div`
+export const ModalWrapper = styled.div`
 	width: 400px;
 	background-color: ${colors.WHITE};
 	position: fixed;
@@ -38,7 +38,7 @@ const ModalWrapper = styled.div`
 	box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1), 0px 4px 22px rgba(0, 0, 0, 0.2);
 `;
 
-const ModalContainer = styled.div`
+export const ModalContainer = styled.div`
 	.modal-content-heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		${getRemValuesForStyling({ 'margin-bottom': 16 }, true)}
@@ -48,20 +48,24 @@ const ModalContainer = styled.div`
 	}
 `;
 
-// @ts-expect-error TS(7031): Binding element 'children' implicitly has an 'any'... Remove this comment to see the full error message
-const SlimModal = ({ children, alertComponent, onDismiss = null }) => {
+const SlimModal = ({
+	children,
+	alertComponent = null,
+	onClose,
+}: {
+	children?: React.ReactNode;
+	alertComponent?: React.ReactNode;
+	onClose?: Function;
+}) => {
 	const [displayModal, setDisplayModal] = useState(true);
 	const overlayClickHandler = () => {
 		setDisplayModal(false);
-// @ts-expect-error TS(2349): This expression is not callable.
-		onDismiss && onDismiss();
+		onClose && onClose();
 	};
 	return (
-
 		<Conditional if={displayModal}>
 			<ModalOverlay onClick={overlayClickHandler}></ModalOverlay>
 			<ModalWrapper>
-
 				<Conditional if={alertComponent}>{alertComponent}</Conditional>
 				<ModalContainer>{children}</ModalContainer>
 			</ModalWrapper>
