@@ -21,10 +21,13 @@ export const getFirstBookingPricePayableBreakup = (breakup: any) =>
 export const getBookingPricePayableBreakup = (breakup: any, tourIndex: any) =>
 	getBookingPriceBreakupList(breakup)?.[tourIndex]?.pricePayableBreakup;
 
-export const getBookingPriceBreakupByPaxType = (breakup: any, tourId: any) =>
+export const getBookingPriceBreakup = (breakup: any, tourId: string) =>
 	getBookingPriceBreakupList(breakup)?.find(
 		(paxBreakup: any) => paxBreakup?.tourId === Number(tourId),
-	)?.priceBreakupByPaxType;
+	);
+
+export const getBookingPriceBreakupByPaxType = (breakup: any, tourId: string) =>
+	getBookingPriceBreakup(breakup, tourId)?.priceBreakupByPaxType;
 
 export const getPricePayableUsd = (booking: any) => {
 	if (!booking) return null;

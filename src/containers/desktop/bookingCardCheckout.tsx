@@ -58,6 +58,7 @@ import {
 import {
 	getBillableCurrency,
 	getBillablePrice,
+	getBookingPriceBreakup,
 	getBookingPriceBreakupByPaxType,
 	getBreakupObject,
 	getCashbackAmount,
@@ -1245,7 +1246,10 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			);
 		}
 
-		const groupPrice = priceBreakupByPaxType?.GROUP?.listingPrice;
+		const groupPrice = getBookingPriceBreakup(
+			breakup,
+			selectedTourId,
+		)?.finalPrice;
 
 		return (
 			<Conditional if={Number(groupSize) > 0 && groupPrice}>
