@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
@@ -12,6 +11,7 @@ import Image from 'Components/common/image';
 import Video from 'Components/common/video';
 
 import { getBannerDimensions } from 'Utils/gen';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -130,7 +130,7 @@ const Banner = ({
 	};
 
 	return redirectUrl ? (
-		<Link prefetch={false} href={redirectUrl}>
+		<Link prefetch={false} href={sanitiseURLProtocol(redirectUrl)}>
 			<a>{getBannerHtml()}</a>
 		</Link>
 	) : (

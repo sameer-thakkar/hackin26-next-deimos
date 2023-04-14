@@ -13,7 +13,11 @@ import {
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
-import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
+import {
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+	getStructuredTimeList,
+} from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getPriceFetchingStatus,
@@ -128,8 +132,14 @@ const DynamicTimeListElements = (props: any) => {
 	};
 
 	const availableTimeSlots = React.useMemo(() => {
-		const { availabilities } = pricing;
-		let slots = availabilities;
+		const { availabilities }: { availabilities: AvailabilityType[] } =
+			pricing;
+		let slots = availabilities.slice();
+		slots.sort(
+			(a, b) =>
+				getListingPriceFromPriceProfile(a.priceProfile) -
+				getListingPriceFromPriceProfile(b.priceProfile),
+		);
 
 		if (selectedDate)
 			slots = slots.filter(
@@ -163,7 +173,7 @@ const DynamicTimeListElements = (props: any) => {
 		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const { selectedTime } = booking;
 
-		return availableTimeSlots.map((slot: any, index: any) => {
+		return availableTimeSlots.map((slot, index: any) => {
 			const { startTime: slotTimeKey } = slot;
 			const { endTime, duration } = getSchedule(tour, slot);
 			const isActive = slotTimeKey === selectedTime;

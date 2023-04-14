@@ -10,6 +10,7 @@ import Image from 'Components/common/image';
 import Video from 'Components/common/video';
 
 import { getBannerDimensions } from 'Utils/gen';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -85,7 +86,7 @@ const Banner = ({
 			style={style}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			as={redirectUrl ? 'a' : 'div'}
-			href={redirectUrl ? getUrlWithProtocol(redirectUrl) : null}
+			href={redirectUrl ? sanitiseURLProtocol(redirectUrl) : null}
 			rel={redirectUrl ? 'noreferrer noopener' : null}
 			target={redirectUrl ? '_blank' : null}
 			className={`slider-image-wrapper ${sliderClassNames}`}
@@ -150,10 +151,3 @@ const Banner = ({
 };
 
 export default Banner;
-
-function getUrlWithProtocol(url?: string) {
-	if (!url?.startsWith('https://')) {
-		url = 'https://' + url;
-	}
-	return url;
-}

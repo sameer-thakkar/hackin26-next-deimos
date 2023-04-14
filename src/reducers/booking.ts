@@ -164,14 +164,12 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					...booking,
 					selectedDate: date,
 					isDefaultDate: defaultSelection,
+					breakup: null,
 				};
 				if (!date) {
 					booking = {
 						...booking,
 						selectedTime: null,
-					};
-					booking = {
-						...booking,
 						selectedTourId: null,
 					};
 				}
@@ -192,6 +190,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					...booking,
 					selectedTime: time,
 					isDefaultTime: defaultSelection,
+					breakup: null,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -210,6 +209,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					...booking,
 					selectedTourId: tourId,
 					isDefaultTour: defaultSelection,
+					breakup: null,
 				};
 			} else {
 				throw new Error('Booking object not set');
@@ -226,6 +226,7 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 			if (booking) {
 				booking = {
 					...booking,
+					breakup: null,
 					selectedVariantId: variantId,
 					isDefaultVariant: defaultSelection,
 				};

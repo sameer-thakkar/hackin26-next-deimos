@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel, Image, TextBlock as Text } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -377,8 +378,10 @@ const IconLabel = styled.div`
 `;
 
 const StickyElementContainer = styled.div`
-	padding: 20px;
-	border-width: 1px;
+	padding: 2rem;
+	border-width: 0.1rem;
+	border-radius: 0.5rem;
+	border-color: ${colors.GREY_DS.G6};
 
 	.mt-2\\.5 {
 		margin-top: 20px !important;
@@ -1992,7 +1995,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		return (
 			<>
 				<Sticky buffer={isOnSelectPage ? -24 : -32}>
-					<StickyElementContainer className='w-full p-2.5 border-default border border-chalk rounded-lg'>
+					<StickyElementContainer>
 						{this.renderTopSection()}
 						{this.renderMiddleSection()}
 						{this.areSelectionsValid()

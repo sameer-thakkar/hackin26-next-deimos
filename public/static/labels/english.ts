@@ -213,7 +213,7 @@ export const EN = {
 		MINUTE: ' min',
 		MINUTES: ' mins',
 	},
-	SOLD_OUT: 'Sold Out',
+	SOLD_OUT: 'Sold out',
 	REMOVE: 'Remove',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {

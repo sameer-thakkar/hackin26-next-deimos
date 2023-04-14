@@ -54,14 +54,17 @@ const TourSlotsListWrapper = styled.div`
 			}
 		}
 
-		&.unavailable {
-			opacity: 1 !important;
+		&.tour-slots-wrapper.unavailable {
+			opacity: 1;
+			align-items: start;
 
 			.tour-name span,
 			.time-slot-original-price,
-			.time-slot-price,
 			.time-slot-discount span {
-				color: ${colors.GREY_DS.G4a} !important;
+				color: ${colors.GREY_DS.G4a};
+			}
+			.time-slot-price {
+				color: ${colors.GREY_DS.G3};
 			}
 
 			.time-slot-discount,

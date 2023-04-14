@@ -15,6 +15,7 @@ import {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import DangerousHTML from '../common/dangerousHTML';
 
@@ -132,7 +133,9 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 					</span>
 				) : null}
 				<span className='time-slot-price'>
-					{formatTimeSlotPrice(timeSlot)}
+					{timeSlot
+						? formatTimeSlotPrice(timeSlot)
+						: strings.SOLD_OUT}
 				</span>
 			</div>
 			{hasDiscount(timeSlot) && (
@@ -220,7 +223,6 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				<div className='tour-timeslots-wrapper'>
 					{this.getTimeSlotList(timeSlots, filteredTime, showTour)}
 				</div>
-
 				<Conditional if={showChevron}>
 					<div className='button-wrapper'>
 						{isHighlighted && isAvailable ? (
