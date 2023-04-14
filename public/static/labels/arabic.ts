@@ -419,6 +419,35 @@ export const AR = {
 			singular: 'بطاقة نصف الأجرة السويسرية أو SBB G.A.',
 			plural: 'بطاقة نصف الأجرة السويسرية أو SBB G.A',
 		},
+
+		PRIMARY_STUDENT: {
+			singular: 'طالب المرحلة الابتدائية',
+			plural: 'طلاب المرحلة الابتدائية',
+		},
+		SECONDARY_STUDENT: {
+			singular: 'طلاب المرحلة الثانوية',
+			plural: 'طلاب المرحلة الثانوية',
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: 'حامل تمرير السكك الحديدية في الاتحاد الأوروبي',
+			plural: 'حاملي تمرير السكك الحديدية الاتحاد الأوروبي',
+		},
+		MALAYSIAN_ADULT: {
+			singular: 'بالغ ماليزي',
+			plural: 'بالغين ماليزيين',
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: 'بالغ غير ماليزي',
+			plural: 'بالغين غير ماليزيين',
+		},
+		MALAYSIAN_CHILD: {
+			singular: 'طفل ماليزي',
+			plural: 'أطفال ماليزيين',
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: 'طفل غير ماليزي',
+			plural: 'أطفال غير ماليزيين',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'أكثر من {0} سنة',
 	CP_X_TO_Y_YEAR: '{0} إلى {1} سنة',
@@ -456,7 +485,7 @@ export const AR = {
 	CP_BILLABLE: {
 		CURRENCY: 'سيتم الخصم من بطاقتك بعملة {0}',
 		DESCRIPTION:
-			'السعر الموضح هنا بعملة {0} وفقًا لمعدل التحويل الحالي. سيتم تحميل بطاقتك بعملة {1}.',
+			'السعر الموضح هنا بعملة {0} وفقًا لمعدل التحويل الحالي. سيتم الخصم من بطاقتك بعملة {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'إجمالي المبالغ المستحقة الدفع',
 
@@ -504,7 +533,7 @@ export const AR = {
 		WITH_TITLE: '{0} استخدم الرمز {1} للخصم.',
 		WITHOUT_TITLE: 'استخدم الرمز <strong> {0} </strong> للخصم',
 	},
-	CPPC_APPLY: 'تطبيق',
+	CPPC_APPLY: 'تطبق',
 	CPPC_HURRY_OFFER_ENDS_IN: 'أسرع ، العرض ينتهي بعد',
 	CPPC_HURRY_LIMITED_TIME: 'اسرع ، عرض لفترة محدودة فقط.',
 	CPPC_LOGIN_BUTTON: 'تواصل مع Facebook لتطبيق القسيمة',
@@ -1086,15 +1115,19 @@ export const AR = {
 		CTA: 'احصل عليها الآن',
 	},
 	//friendsInvite.jsx
-	FI_WAIT: 'يرجى الانتظار بينما نقوم بتسجيل دخولك',
-	FI_TRY: 'هل تواجه أي مشاكل؟ لا تتردد في التواصل معنا',
+	FI_WAIT: 'يرجى الانتظار بينما نقوم بتسجيل دخولك.',
+	FI_TRY: 'تواجه أي مشاكل؟ لا تتردد في التواصل معنا.',
+
 	// World Wide Search
 	SEARCH_LIST_PAGE: {
-		SHOW_MORE: 'اعرض المزيد',
-		WORLD_COLLECTION: 'مجموعات على مستوى العالم',
-		WORLD_EXPERIENCES: 'تجربة على مستوى العالم',
+		SHOW_MORE: 'عرض المزيد',
+		WORLD_COLLECTION: 'مجموعات عالمية',
+		WORLD_EXPERIENCES: 'تجارب عالمية',
 		SHOWING_RESULTS: 'عرض النتائج ل',
 		NOTHING_FOUND: 'لم يتم العثور على شيء لـ {0}',
+		NO_RESULT_FOUND: 'لا توجد نتائج',
+		NO_RESULT_SUBTEXT: 'لم نتمكن من العثور على أي تجارب تطابق بحثك.',
+		GO_HOME: 'اذهب إلى الصفحة الرئيسية',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1104,19 +1137,23 @@ export const AR = {
 			'للحصول على أفضل تجربة، يرجى تنزيل أحدث إصدار من Google Chrome أو Safari أو Firefox أو Microsoft Edge.',
 	},
 	//svgTourWrapper.jsx
-	SVG_FLOW_VIEW_DESC: 'ستكون مقاعدك مع عرض غير محدود',
+	SVG_FLOW_VIEW_DESC: 'ستكون مقاعدك مع عرض كامل',
+
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-	YOU_SAVED: 'لقد قمت بحفظها',
+	YOU_SAVED: 'قمت بحفظ',
+
 	//tourWrapper.jsx
-	SELECT_DATE_AND_TIME: 'اختر التاريخ والوقت',
+	SELECT_DATE_AND_TIME: 'أختر التاريخ والوقت',
+
 	//singleDate.jsx
-	NOT_AVAILABLE: 'غير متوفر',
+	NOT_AVAILABLE: 'غير متاح',
 
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
-		DATE: 'تاريخ',
-		SHOWTIME: 'وقت العرض',
-		PREFERENCE: 'تفضيل',
+		DATE: 'التاريخ',
+		SHOWTIME: 'موعد العرض',
+		PREFERENCE: 'مفضل',
+		START_TIME: 'وقت البدء',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {
@@ -1145,12 +1182,14 @@ export const AR = {
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
-		UNAVAILABLE: 'هذا المقعد لم يعد متوفرًا',
+		UNAVAILABLE: 'هذا المقعد لم يعد متوفرًا.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
-			'اختيارك الحالي يترك مقعدًا فرديًا فارغًا بجواره. الرجاء اختيار مقعد آخر',
+			'اختيارك الحالي يترك مقعدًا واحدًا فارغًا بجانبه. الرجاء اعادة الاختيار',
 		SIDE_SEAT_RIGHT_NOT_SELECTED:
-			'اختيارك الحالي يترك مقعدًا فرديًا فارغًا بجواره. الرجاء اختيار مقعد آخر.',
-		ERROR_MESSAGE: 'هذا الاختيار غير متوفر. الرجاء اختيار تحديد آخر',
+			'اختيارك الحالي يترك مقعدًا واحدًا فارغًا بجانبه. الرجاء اعادة الاختيار.',
+		ERROR_MESSAGE: 'هذا الاختيار غير متوفر. الرجاء اعادة الاختيار',
+		ALL_SEATS_AT_TABLE_NOT_SELECTED:
+			'يرجى ملاحظة أنه عليك شراء جميع المقاعد على الطاولة.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
@@ -1181,9 +1220,8 @@ export const AR = {
 		READ_MORE: 'اقرأ المزيد',
 	},
 	FREE_CANCELLATION_BANNER: {
-		CANCELLATION_BEFORE_X_HOURS:
-			'إمكانية الإلغاء مجانًا حتى {0} ساعة قبل بدء تجربتك',
-		CANCELLATION_ANYTIME: 'يمكنك الإلغاء مجانًا في أي وقت قبل بدء تجربتك',
+		CANCELLATION_BEFORE_X_HOURS: 'إلغاء مجاني حتى {0} ساعة قبل بدء تجربتك',
+		CANCELLATION_ANYTIME: 'إلغاء مجاني في أي وقت قبل بدء تجربتك',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'مرحبا بك',
@@ -1216,7 +1254,7 @@ export const AR = {
 	},
 	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
-			HEADING: 'تأكيد الدفع',
+			HEADING: 'تم تأكيد الدفع',
 			SUB_HEADING: 'قمت بشراء حجز',
 		},
 	},
@@ -1359,18 +1397,18 @@ export const AR = {
 			DOWNLOAD_APP: 'تحميل التطبيق',
 		},
 	},
-	SELECT_OPTION: 'حدد اختيارا',
+	SELECT_OPTION: 'حدد خيارًا',
 	PLEASE_SELECT: 'يرجى الاختيار',
 
 	TOP_COLLECTIONS: 'أفضل المجموعات',
 	COLLECTIONS_IN: 'مجموعات في {0}',
 	EXPERIENCES_IN: '{0} تجارب في {1}',
-	TOP_COLLECTIONS_IN: 'أهم المجموعات في {0}',
+	TOP_COLLECTIONS_IN: 'أفضل المجموعات في {0}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'العالم بنقرة زر',
+		TITLE: 'العالم بنقرة رز',
 		SUB_HEADING:
-			'احصل على التطبيق للحصول على تذاكر على هاتفك والوصول إلى صفقات التطبيق فقط. تحدث عن الفوز.',
+			'احصل على تطبيق Headout للحصول على تذاكر على هاتفك والوصول إلى صفقات التطبيق فقط. تحدث عن الربح.',
 	},
 	ALL_CATEGORIES: 'جميع الفئات',
 
@@ -1506,19 +1544,16 @@ export const AR = {
 		COMBO: 'كومبو',
 		SELLING_OUT_FAST: 'البيع بسرعة',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION: 'نحن نحمل تذاكرك في المرة القادمة{0}',
+	CHECKOUT_INACTIVITY_DESCRIPTION: 'نحتفظ بتذاكرك في {0} القادم',
 
-	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
-
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'استغرق الطلب وقتًا طويلاً. حاول مرة أخرى في وقت لاحق',
 	// Choose Alternative Slots
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
-			'Looks like this link is invalid.\n' +
-			'Please reply back to the original email with slots that work for you.',
-
-		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
-		SLOT_UPDATED_SUCCESS:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+			'يبدو أن هذا الرابط غير صحيح. يرجى الرد مرة أخرى على البريد الإلكتروني الأصلي مع وجود أوقات تناسبك.',
+		PLEASE_SELECT_VALID_SLOT: 'الرجاء تحديد خانة صالحة',
+		SLOT_UPDATED_SUCCESS: 'تم تحديث الخانة بنجاح. سوف تستلم تذاكرك قريبًا.',
 	},
 
 	PAGE_NO_UI: ' — الصفحة {0}',
@@ -1557,7 +1592,7 @@ export const AR = {
 	POPULAR_THINGS_TO_DO: 'الأنشطة الشعبية التي يمكنك القيام بها',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
-		'PAY-0700': 'حدث خطأ غير معروف في بوابة الدفع',
+		'PAY-0700': 'حدث خطأ غير معروف ببوابة الدفع',
 		'PAY-0701': 'لم يتم العثور على البطاقة ، الرجاء تجربة بطاقة مختلفة',
 		'PAY-0740':
 			'لقد رفض البنك الذي تتعامل معه هذه المعاملة. يمكن أن يحدث عندما تسافر أو تنفق مبالغ أعلى من المعتاد. يرجى الاتصال بالمصرف الذي تتعامل معه لإدراج المعاملة في القائمة البيضاء أو استخدام بطاقة مختلفة.',
@@ -1588,13 +1623,13 @@ export const AR = {
 		'PAY-0300': 'العملة غير متوفرة.',
 	},
 
-	INVALID_CARD_DETAILS: 'تفاصيل البطاقة غير صحيحة',
+	INVALID_CARD_DETAILS: 'تفاصيل بطاقة غير صالحة',
 	TRANSACTION_PROCESSING: 'نحن نعالج معاملتك!',
-	DO_NOT_REFRESH: 'الرجاء عدم إغلاق أو تحديث هذه الصفحة.',
-	TRANSACTION_FAILED: 'فشلت المعاملة',
+	DO_NOT_REFRESH: 'من فضلك لا تغلق أو تحدث هذه الصفحة.',
+	TRANSACTION_FAILED: 'فشل الاجراء',
 	RETRY_PAYMENT: 'أعد محاولة الدفع',
 
-	MUST_DO_THINGS_IN_CITY: 'يجب القيام بأشياء في {0}',
+	MUST_DO_THINGS_IN_CITY: 'يجب أن تفعل أشياء في {0}',
 	SEE_TICKETS: 'مشاهدة التذاكر',
 	/* Broadway Booking Flow Select Page */
 	BROADWAY_SELECT: {
@@ -1610,6 +1645,8 @@ export const AR = {
 		SLOT_UNAVAILABLE: 'غير متوفر',
 		BEST_SEAT_DISCLAIMER:
 			'ستحصل على أفضل المقاعد المتاحة للقسم والسعر المحدد في هذه الخطوة. التذاكر المشتراة معًا ستجلس معًا.',
+		TIMEOUT_TEXT:
+			'انتهت صلاحية التحفظ على المقاعد. يرجى تحديد تاريخ وقسم مرة أخرى لمواصلة الدفع.',
 	},
 	PARTNERS_SECTION_HEADING: 'لدينا افضل الشركاء',
 	CANCELLATION_POLICY_HEADING: 'سياسة الالغاء',
@@ -1628,9 +1665,9 @@ export const AR = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'لا يمكن إلغاء هذه التذاكر. ومع ذلك، يمكن إعادة جدولتها حتى {0} ساعة قبل بدء التجربة',
 		CANCELLABLE_HOURS:
-			'يمكنك إلغاء هذه التذاكر حتى {0} ساعة قبل بدء التجربة واسترداد أموالك بالكامل',
+			'يمكنك إلغاء هذه التذاكر قبل {0} ساعة من بدء التجربة واسترداد أموالك بالكامل',
 		CANCELLABLE_DAYS:
-			'يمكنك إلغاء هذه التذاكر قبل {0} يوم من بدء التجربة واسترداد أموالك بالكامل',
+			'يمكنك إلغاء هذه التذاكر قبل {0} يوم من بدء التجربة واسترداد أموالك بالكامل.',
 		CANCELLABLE_UNTIL_DATE: 'يمكنك الإلغاء مجانًا حتى {0} يوم {1}',
 		NON_REFUNDABLE_TICKETS: 'تذاكر غير قابلة للاسترداد',
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
@@ -1654,15 +1691,13 @@ export const AR = {
 		VALID_FOR_DAYS: 'صالح لـ: {0} يوم',
 	},
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: 'نعشق المرونة',
 		DESCRIPTION: {
-			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+			WITHOUT_VALIDITY: 'تمتع بحرية الحجز دون الحاجة إلى تحديد موعد',
+			WITH_VALIDITY: 'استمتع بحرية الذهاب في أي وقت أو قبل ذلك',
 		},
 	},
-	B1G1: 'Buy 1 Get 1 Free',
-
+	B1G1: 'اشتري 1 واحصل على 1 مجانا',
 	LESS_IS_MORE_TITLE: 'Less is more',
 	LESS_IS_MORE_TEXT:
 		'At Headout, you only find the best. We do the dirty work so you don’t have to.',
@@ -1680,4 +1715,125 @@ export const AR = {
 	SEARCH_RESULTS: 'Search Results',
 	SEE_MORE_RESULTS_FOR: 'See more results for',
 	SPECIAL_OFFER: 'عرض خاص',
+
+	EXTENDED_VALIDITY: 'تمديد الصلاحية',
+	FILTER: 'فلتر',
+	SORT_BY: 'صنف حسب',
+	RECENT: 'الأحدث',
+	RATING_HIGH_TO_LOW: 'التصنيف: من الأعلى للأدنى',
+	RATING_LOW_TO_HIGH: 'التصنيف: من الأقل للأعلى',
+	TOP_REVIEWS: 'أعلى مراجعةs',
+	APPLY: 'تطبق',
+	RESET: 'إعادة ضبط',
+	SEE_MORE: 'شاهد المزيد',
+	SEE_LESS: 'مشاهدة أقل',
+	MORE_PHOTO: 'المزيد',
+	MORE_PHOTOS: 'المزيد',
+	FEES: 'رسوم',
+	MIN_PAX_MESSAGE: 'يرجى تحديد {0} كحد أدنى من التذاكر',
+
+	CPPC_APPLIED: 'مُطبَّق',
+
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Student Beans',
+	SELECT_SCREEN_PROMOCODE_NOTE: 'يمكن تطبيق الرموز الترويجية عند الخروج',
+	SELECT_PAYMENT_OPTION: 'حدد طريقة الدفع',
+	BOOK_WITH: 'احجز مع',
+	PAY_WITH_CARD: 'ادفع بالبطاقة',
+	NUMBER_OF_PAYMENT_METHODS: '{0} خيارات متاحه',
+	EACH: 'كل',
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'جارٍ إعادة الجدولة',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'قسم الحجز يعمل على ذلك. توقع تحديثًا في غضون ساعة واحدة. هنا التغييرات المطلوبة الخاصة بك',
+		RESCHEDULE_SHEET_CTA: 'تمام',
+	},
+	PLEASE_SELECT_DATE: 'الرجاء تحديد موعد للمتابعة',
+	DISCOUNTED_SEATS_AVAILABLE: 'مواعيد بعروض خاصة',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'هذه التذكرة مخصصة للاختبار الداخلي فقط. غير متوفر للاستخدام.',
+		BOOKING_ID: 'رقم الحجز',
+		DOWNLOAD_AND_SHOW: 'تنزيل وعرض التذكرة',
+		YOUR_TICKET: 'تذكرتكt',
+		CONFIRMATION_NUMBER: 'عرض رقم التأكيد',
+		SCAN_TICKETS: 'فحص التذاكر',
+		DOWNLOAD_TICKETS: 'تنزيل التذكرة',
+		DOWNLOAD_AND_SHOW_PARAGRAPH: 'قم بتنزيل وإظهار هذه التذاكر في المكان.',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'مهم',
+			PARAGRAPH:
+				'توجه إلى نقطة الالتقاء - وليس المكان - بمجرد وصولك إلى هناك. ثم دليلك سيأخذك من هناك! أكمل القراءة للمزيد من التفاصيل عن نقطة الالتقاء.',
+		},
+		BOOKING_DETAILS: 'تفاصيل الحجز',
+		IMPORTANT_INSTRUCTIONS: 'إرشادات هامة',
+		CANCELATION_POLICY: 'سياسة الإلغاء',
+		NEED_HELP: 'تحتاج للمساعدة',
+		VISIT_HELP_PAGE: 'قم بزيارة صفحة المساعدة',
+		URGENT_CALLS: 'قضايا عاجلة؟ اتصل بنا 24x7',
+		SCAN_CODES: 'مسح الرموز',
+		GRID: {
+			PURCHASED_BY: 'تم الشراء بواسطة',
+			GUEST: 'زائرين',
+			SEATS: 'مقاعد',
+			EXPERIENCE_DATE: 'موعد التجربة',
+			DURATION: 'مدة',
+			START_TIME: 'وقت البدء',
+			END_TIME: 'وقت الانتهاء',
+			VALID_UNTIL: 'صالح حتى',
+			LOCATION_REACH_HERE: 'الموقع (الوصول هنا)',
+			DIRECTIONS: 'الاتجاهات',
+			LOCAL_PARTNER_DETAILS: 'بيانات المندوب المحلي',
+			PARTNER_REF_NUMBER: 'رقم المرجع للمندوب',
+		},
+		COMMON_HELP_NOTE:
+			'ملاحظة: إذا كان لديك أي أسئلة بخصوص هذا النشاط أو أي استفسارات بخصوص حجزك، يرجى زيارة موقعنا',
+		COMMON_HELP_CENTER: 'مركز المساعدة.',
+		PENDING: {
+			EVENT_DETAILS: 'تفاصيل الحدث',
+			STATUS_PENDING: 'الحالة: قيد الإنتظار',
+			RESERVATION_UNDER_PROGRESS:
+				'الحجز قيد التنفيذ. سيتم إرسال التذاكر إليك عبر البريد الإلكتروني قريبًا',
+			KINDLY_REFRESH: 'يرجى تحديث هذه الصفحة في وقت ما لمشاهدة تذاكرك.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'احجز مكاناً لزيارتك',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'لحجز مكانك المفضل على الأقل',
+				HOURS_BEFORE: 'قبل ساعات',
+				SECOND_HALF: 'قبل زيارتك',
+			},
+			CHECK_SLOT_MESSAGE: 'للتحقق من الأماكن المتاحة.',
+			CLICK_HERE: 'انقر هنا',
+		},
+		CANCEL_RESERVATION_PENDING: 'تم إلغاء حجزك',
+		TICKET_PAX_COUNT: 'تذكرة {0} من {1}',
+		PURCHASE_DATE: 'تاريخ الشراء',
+		DISCLAIMER_HEADING: 'تنصل',
+		PRICE: 'سعر',
+		DISCLAIMER_PARAGRAPH:
+			'تتيح هذه التذكرة دخول شخص واحد إلى المتنزه (المنتزهات) أو الحدث المشار إليه أعلاه، وهي صالحة فقط للتاريخ (التواريخ) المحدد، ولا تضمن التذكرة دون تاريخ الوصول إلى المنتزه (المنتزهات) في حالة وجود ازدحام في المتنزه في ذلك اليوم، ويتحمل الشخص مسؤولية الامتثال لقواعد الإجراءات الخاصة بكل منطقة معلن عنها عند المدخل، ويحظر إعادة بيع التذكرة ما لم يُصرح بذلك، علاوة على ذلك، ما لم يتم الاتفاق على خلاف ذلك، يجب عدم عرض التذاكر أو استخدامها في أي إعلان أو الأغراض الترويجية، مثل السحب: ستكون التذكرة التي لا تحتوي على الرقم التسلسلي لـ Disneyland® Paris غير صالحة. - SIREN 397471822 - RCS MEAUX - 2 يورو ، 875 ، 978 ، 999.40 - التراخيص L - D - 2019 - 335 ، L - R - 2022 - 678 ، 681 ، 684 ، 686 ، 689 ، 695 ، 696 ، 700 ، 702 ، 707 و 712.725 و 730 و 731 و 4484 و L - D - 2022-3405 و 3420 و 3421 و 3422 و 3454..',
+	},
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} في {1}',
+		VIEW_ALL_CATEGORY: 'عرض الكل {0}',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'عرض الكل {0} في {1}',
+	},
+	HOW_TO_ACCESS_AUDIO_GUIDE: 'كيفية الوصول إلى الدليل الصوتي؟',
+	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: 'لقد أدرجناها لك - خطوة بخطوة',
+	STEP: 'خطوة',
+	NUMERIC_ONE: '1',
+	DOWNLOAD_HEADOUT_APP: 'قم بتنزيل تطبيق Headout على هاتفك المحمول',
+	NUMERIC_TWO: '2',
+	TAP_ON_ACCOUNT_ICON: 'اضغط على رمز الحساب في شريط البحث',
+	NUMERIC_THREE: '3',
+	SING_IN_WITH_EMAIL:
+		'سجّل الدخول باستخدام عنوان البريد الإلكتروني الذي استخدمته لحجزك',
+	NUMERIC_FOUR: '4',
+	FROM_THE_LIST_TAP_MY_BOOKING: 'من القائمة، انقر على حجوزاتي',
+	NUMERIC_FIVE: '5',
+	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
+		'اكتشف تجربتك واضغط على تشغيل الدليل الصوتي',
+	HAPPY_HEADOUTING: 'سعيد Headouting💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		'نأمل أن تستمتع بتجربتك معنا. متشوقون لرؤيتك مرة أخرى!',
 };
