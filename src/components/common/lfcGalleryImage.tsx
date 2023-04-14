@@ -81,7 +81,7 @@ const generateImageImgixUrl = (
 	blurFill: boolean,
 ): string => {
 	if (!url) {
-				return null;
+		return null;
 	}
 
 	if (url?.includes('nocompress')) {
@@ -207,7 +207,7 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 
 	mobileImageSrc = generateImageImgixUrl(
 		format,
-				mobileUrl,
+		mobileUrl,
 		calculatedWidth,
 		calculatedHeight,
 		quality,
@@ -222,7 +222,7 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 	defaultImageSrc = generateImageImgixUrl(
 		format,
 		url,
-				calculatedWidth,
+		calculatedWidth,
 		calculatedHeight,
 		quality,
 		aspectRatio,
@@ -254,8 +254,8 @@ const LfcGalleryImage: React.FC<IImageProps> = ({
 				data-srcset={`${
 					mobileUrl ? mobileImageSrc + ' 768w,' : ''
 				}${defaultImageSrc}`}
-								width={fillImageProp ? null : Number(calculatedWidth)}
-								height={fillImageProp ? null : Number(calculatedHeight)}
+				width={fillImageProp ? null : Number(calculatedWidth)}
+				height={fillImageProp ? null : Number(calculatedHeight)}
 				layout={fillImageProp ? 'fill' : layout}
 				alt={alt}
 				placeholder={'blur'}

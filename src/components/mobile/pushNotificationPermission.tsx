@@ -3,7 +3,7 @@ import React from 'react';
 import { NotificationSvg } from 'Assets/svg/product';
 
 type Props = {
-    onClick?: (...args: any[]) => any;
+	onClick?: (...args: any[]) => any;
 };
 
 const PushNotificationPermission = ({ onClick }: Props) => {

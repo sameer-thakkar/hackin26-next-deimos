@@ -61,9 +61,9 @@ const TourInfo = styled.div`
 `;
 
 type Props = {
-    date: string;
-    tourId: string;
-    pricing: any;
+	date: string;
+	tourId: string;
+	pricing: any;
 };
 
 const FlexiTourTimeDetails = ({ pricing, date, tourId }: Props) => {

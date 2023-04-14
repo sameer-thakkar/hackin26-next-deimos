@@ -12,20 +12,20 @@ import Conditional from './conditional';
 import InputFieldValidated from './inputFieldValidated';
 
 type Props = {
-    microauthFailed?: boolean;
-    maxAttempts?: number;
-    remainingAttempts?: number;
-    isVerifying?: boolean;
-    handleBlur?: (...args: any[]) => any;
-    handleVerifyClick?: (...args: any[]) => any;
-    onChange?: (...args: any[]) => any;
-    onTextFieldFocus?: (...args: any[]) => any;
-    microauthAmount?: string;
-    microauthDetails?: any;
-    autoFocus?: boolean;
+	microauthFailed?: boolean;
+	maxAttempts?: number;
+	remainingAttempts?: number;
+	isVerifying?: boolean;
+	handleBlur?: (...args: any[]) => any;
+	handleVerifyClick?: (...args: any[]) => any;
+	onChange?: (...args: any[]) => any;
+	onTextFieldFocus?: (...args: any[]) => any;
+	microauthAmount?: string;
+	microauthDetails?: any;
+	autoFocus?: boolean;
 };
 
-const MicroauthVerification =(props: Props) => {
+const MicroauthVerification = (props: Props) => {
 	const {
 		microauthFailed,
 		microauthAmount,
@@ -47,7 +47,6 @@ const MicroauthVerification =(props: Props) => {
 	} = microauthDetails;
 
 	return (
-
 		<Conditional if={microauthTransactionId}>
 			<div className='microauth-section'>
 				{!microauthFailed ? (
@@ -85,9 +84,8 @@ const MicroauthVerification =(props: Props) => {
 					</div>
 				)}
 
-
 				<Conditional
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+					// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 					if={!microauthFailed && remainingAttempts < maxAttempts}
 				>
 					<div className='section-heading failed-heading'>
@@ -99,7 +97,6 @@ const MicroauthVerification =(props: Props) => {
 						</LH3>
 					</div>
 				</Conditional>
-
 
 				<Conditional if={!microauthFailed}>
 					<div className='section-verify'>
@@ -117,9 +114,9 @@ const MicroauthVerification =(props: Props) => {
 											.INVALID
 									}
 									value={microauthAmount}
-// @ts-expect-error TS(2769): No overload matches this call.
+									// @ts-expect-error TS(2769): No overload matches this call.
 									scale={scale}
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+									// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 									onChange={value => onChange(value)}
 									onTextFieldFocus={onTextFieldFocus}
 									onBlur={handleBlur}
@@ -160,7 +157,7 @@ const MicroauthVerification =(props: Props) => {
 					</div>
 
 					<Conditional
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+						// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 						if={!microauthFailed && remainingAttempts < maxAttempts}
 					>
 						<div>

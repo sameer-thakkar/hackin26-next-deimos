@@ -11,8 +11,8 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    currentCity?: any;
-    cookies?: any;
+	currentCity?: any;
+	cookies?: any;
 };
 
 const SupportCard = ({ currentCity, cookies }: Props) => {

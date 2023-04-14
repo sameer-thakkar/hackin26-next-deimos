@@ -32,14 +32,13 @@ const StyledRibbon = styled.div`
 `;
 
 type Props = {
-    string?: string;
-    icon?: React.ReactElement;
+	string?: string;
+	icon?: React.ReactElement;
 };
 
 // @ts-expect-error TS(2322): Type 'boolean' is not assignable to type 'ReactEle... Remove this comment to see the full error message
 const FloatingRibbon = ({ string, icon = false }: Props) => (
 	<StyledRibbon>
-
 		<Conditional if={icon}>{icon}</Conditional>
 		<LSpan className='block'>{string}</LSpan>
 	</StyledRibbon>

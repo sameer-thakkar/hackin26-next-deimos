@@ -79,14 +79,23 @@ const SectionContainer = styled.div`
 `;
 
 type TopAttractionSectionProps = {
-    cityName?: string;
-    cityCode?: string;
-    lang?: string;
-    isGlobalHomePage?: boolean;
-    isCategoriesPage?: boolean;
+	cityName?: string;
+	cityCode?: string;
+	lang?: string;
+	isGlobalHomePage?: boolean;
+	isCategoriesPage?: boolean;
 };
 
-const TopAttractionSection = ({ cityCode, cityName, lang, isGlobalHomePage, isCategoriesPage, currentCollectionId, collectionIds, onScrollIntoView, }: TopAttractionSectionProps) => {
+const TopAttractionSection = ({
+	cityCode,
+	cityName,
+	lang,
+	isGlobalHomePage,
+	isCategoriesPage,
+	currentCollectionId,
+	collectionIds,
+	onScrollIntoView,
+}: TopAttractionSectionProps) => {
 	const isCityBasedEntity = !(
 		isGlobalHomePage ||
 		!cityCode ||

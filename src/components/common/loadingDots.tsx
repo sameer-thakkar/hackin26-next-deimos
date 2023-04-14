@@ -38,14 +38,14 @@ const LoadingDotsStyled = styled.div`
 `;
 
 type OwnProps = {
-    className?: string;
+	className?: string;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
 type Props = OwnProps & typeof LoadingDots.defaultProps;
 
 // @ts-expect-error TS(7022): 'LoadingDots' implicitly has type 'any' because it... Remove this comment to see the full error message
-const LoadingDots =(props: Props) => {
+const LoadingDots = (props: Props) => {
 	const { className, ...otherProps } = props;
 	return (
 		<LoadingDotsStyled

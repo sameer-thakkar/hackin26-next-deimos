@@ -42,7 +42,7 @@ const EmailButton = styled.div`
 `;
 
 type Props = {
-    openModal?: (...args: any[]) => any;
+	openModal?: (...args: any[]) => any;
 };
 
 const EmailLoginButtonElements = ({ openModal }: Props) => (

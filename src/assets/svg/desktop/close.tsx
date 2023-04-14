@@ -1,10 +1,6 @@
 import * as React from 'react';
 
-export const CloseSvg = ({
-    width,
-    height,
-    fill
-}: any) => {
+export const CloseSvg = ({ width, height, fill }: any) => {
 	return (
 		<svg
 			width={width || 16}

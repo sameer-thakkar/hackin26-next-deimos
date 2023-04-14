@@ -12,10 +12,10 @@ export const productList = (state = {}, action: any) => {
 			return {
 				...state,
 				[cityCode]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state[cityCode],
 					[params]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.[cityCode]?.[params],
 						map,
 					},
@@ -35,7 +35,7 @@ export const productList = (state = {}, action: any) => {
 			} = action;
 			const finalProductIdList = nextPage
 				? combineUnique(
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						state?.[cityCode]?.[params]?.productIdList || [],
 						productIdList,
 				  )
@@ -51,7 +51,7 @@ export const productList = (state = {}, action: any) => {
 			return {
 				...state,
 				[cityCode]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state[cityCode],
 					[params]: partialMap,
 				},

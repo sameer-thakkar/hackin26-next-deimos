@@ -19,7 +19,15 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { PAGE_TYPE } from 'Constants/constants';
 
 export const fetchCalendarInventories =
-	({ id, fromDate = '', toDate = '', currency, req, tourId, shouldFetchLivePrice }: any) =>
+	({
+		id,
+		fromDate = '',
+		toDate = '',
+		currency,
+		req,
+		tourId,
+		shouldFetchLivePrice,
+	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currentCurrency = getCurrentCurrency(getState()) || currency;
 		const currentCurrencyParam = getApiCurrencyParameter(currentCurrency);

@@ -16,7 +16,7 @@ export const referralStore = (state = initialReferralStore, action) => {
 					...state['status'],
 
 					isFetching: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state['status']['isFetching'],
 						referralInformation: true,
 					},
@@ -47,25 +47,25 @@ export const referralStore = (state = initialReferralStore, action) => {
 			if (currentUserCurrency) {
 				referralInfo = {
 					...referralInfo,
-// @ts-expect-error TS(2322): Type '{ currentUserCurrencyCode: any; name: any; i... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type '{ currentUserCurrencyCode: any; name: any; i... Remove this comment to see the full error message
 					currentUserCurrencyCode: currentUserCurrency.code,
 				};
 			}
 
 			return {
-    ...state,
-    byToken: {
-        ...{},
-        [token]: referralInfo,
-    },
-    status: {
-        ...state.status,
-        isFetching: {
-            ...(state.status as any).isFetching,
-            referralInformation: false,
-        },
-    },
-};
+				...state,
+				byToken: {
+					...{},
+					[token]: referralInfo,
+				},
+				status: {
+					...state.status,
+					isFetching: {
+						...(state.status as any).isFetching,
+						referralInformation: false,
+					},
+				},
+			};
 		}
 		case referralActions.REQUEST_REFERRAL_USAGE_INFORMATION: {
 			return {
@@ -75,7 +75,7 @@ export const referralStore = (state = initialReferralStore, action) => {
 					...state['status'],
 
 					isFetching: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state['status']['isFetching'],
 						referralUsageInformation: true,
 					},
@@ -90,7 +90,7 @@ export const referralStore = (state = initialReferralStore, action) => {
 					...state['status'],
 
 					isFetching: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state['status']['isFetching'],
 						referralUsageInformation: false,
 					},
@@ -99,16 +99,16 @@ export const referralStore = (state = initialReferralStore, action) => {
 		}
 		case referralActions.REMOVE_REFERRAL_USAGE_INFORMATION: {
 			return {
-    ...state,
-    referralUsageInformation: {},
-    status: {
-        ...state.status,
-        isFetching: {
-            ...(state.status as any).isFetching,
-            referralUsageInformation: undefined,
-        },
-    },
-};
+				...state,
+				referralUsageInformation: {},
+				status: {
+					...state.status,
+					isFetching: {
+						...(state.status as any).isFetching,
+						referralUsageInformation: undefined,
+					},
+				},
+			};
 		}
 		default:
 			return state;

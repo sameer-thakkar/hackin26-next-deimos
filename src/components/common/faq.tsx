@@ -3,12 +3,11 @@ import React from 'react';
 import DangerousHTML from './dangerousHTML';
 
 type Props = {
-    question?: string;
-    answerInHtml?: string;
+	question?: string;
+	answerInHtml?: string;
 };
 
 class Faq extends React.Component<Props> {
-
 	shouldComponentUpdate(nextProps: Props) {
 		return (
 			nextProps.question !== this.props.question &&

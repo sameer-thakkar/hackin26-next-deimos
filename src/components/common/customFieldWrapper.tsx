@@ -1,11 +1,10 @@
 import React from 'react';
 
 type Props = {
-    className?: string;
+	className?: string;
 };
 
 class CustomFieldWrapper extends React.Component<Props> {
-
 	shouldComponentUpdate(nextProps: Props) {
 		return this.props.children !== (nextProps as any).children;
 	}

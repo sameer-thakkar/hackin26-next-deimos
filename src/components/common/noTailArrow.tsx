@@ -1,19 +1,26 @@
 import React from 'react';
 
 type OwnProps = {
-    translateX?: number;
-    translateY?: number;
-    scaleX?: number;
-    scaleY?: number;
-    width?: number;
-    height?: number;
+	translateX?: number;
+	translateY?: number;
+	scaleX?: number;
+	scaleY?: number;
+	width?: number;
+	height?: number;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
 type Props = OwnProps & typeof NoTailArrow.defaultProps;
 
 // @ts-expect-error TS(7022): 'NoTailArrow' implicitly has type 'any' because it... Remove this comment to see the full error message
-const NoTailArrow = ({ width, height, translateX, translateY, scaleX, scaleY, }: Props) => (
+const NoTailArrow = ({
+	width,
+	height,
+	translateX,
+	translateY,
+	scaleX,
+	scaleY,
+}: Props) => (
 	<svg
 		className='icon svg-notailarrow-line arrow-left'
 		version='1.1'

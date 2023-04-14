@@ -51,9 +51,9 @@ const CheckboxWrapper = styled.div`
 `;
 
 type Props = {
-    text?: string;
-    checked?: boolean;
-    onToggle?: (...args: any[]) => any;
+	text?: string;
+	checked?: boolean;
+	onToggle?: (...args: any[]) => any;
 };
 
 // @ts-expect-error TS(2339): Property 'className' does not exist on type 'Props... Remove this comment to see the full error message
@@ -63,7 +63,6 @@ const Checkbox = ({ text, checked, onToggle, className }: Props) => (
 			className={`checkbox ${checked ? 'checked' : ''}`}
 			onClick={onToggle}
 		>
-
 			<Conditional if={checked}>
 				<CheckMarkSvg />
 			</Conditional>

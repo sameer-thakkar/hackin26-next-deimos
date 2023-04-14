@@ -51,13 +51,17 @@ const LoginButtonContainer = styled.div`
 `;
 
 type Props = {
-    user?: any;
-    hideEmailButton?: boolean;
+	user?: any;
+	hideEmailButton?: boolean;
+	className?: string;
 };
 
-// @ts-expect-error TS(2339): Property 'className' does not exist on type 'Props... Remove this comment to see the full error message
-const LoginWrapper = ({ user, className, hideEmailButton, ...otherProps }: Props) => (
-
+const LoginWrapper = ({
+	user,
+	className,
+	hideEmailButton,
+	...otherProps
+}: Props) => (
 	<Conditional if={!user}>
 		<LoginButtonContainer className={`login-wrapper ${className || ''}`}>
 			{/* <FacebookLoginButton {...otherProps} /> */}

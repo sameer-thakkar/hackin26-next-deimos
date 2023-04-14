@@ -10,7 +10,7 @@ import { strings } from 'Constants/strings';
 import { DummyCallout, VoucherCallout } from '../vouchers/voucher/styles';
 
 const CalloutBanner = ({
-// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
 	type,
 	availableSlotsLink = '',
 	bookingAdvanceHour = '',

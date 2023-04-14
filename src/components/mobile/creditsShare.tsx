@@ -5,8 +5,8 @@ import { EmojiHeartEyesSvg } from 'Assets/svg/product';
 import LoginWrapper from '../common/loginWrapper';
 
 type Props = {
-    priceString?: string;
-    user?: any;
+	priceString?: string;
+	user?: any;
 };
 
 const CreditsShare = ({ priceString, user }: Props) => {

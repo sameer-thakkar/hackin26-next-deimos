@@ -13,13 +13,12 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    freeTourInfo: any;
-    currentCity: any;
-    itineraryId: number;
+	freeTourInfo: any;
+	currentCity: any;
+	itineraryId: number;
 };
 
 class FreeTourSection extends React.Component<Props> {
-
 	componentDidMount() {
 		const {
 			freeTourInfo: { id, code },

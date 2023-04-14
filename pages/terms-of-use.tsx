@@ -12,7 +12,7 @@ const TermsOfUseElements = () => {
 	return (
 		<>
 			<HelmetUtilities
-// @ts-expect-error TS(2322): Type '{ isNoIndex: boolean; title: string; canonic... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type '{ isNoIndex: boolean; title: string; canonic... Remove this comment to see the full error message
 				isNoIndex={isNoIndex()}
 				title={getTitle()}
 				canonicalUrl={getCanonicalUrl()}

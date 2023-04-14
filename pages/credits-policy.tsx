@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 import CreditsPolicy from 'Components/common/creditsPolicy';
@@ -13,7 +12,7 @@ const CreditsPolicyPage = () => {
 	return (
 		<>
 			<HelmetUtilities
-// @ts-expect-error TS(2322): Type '{ title: string; canonicalUrl: string; }' is... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type '{ title: string; canonicalUrl: string; }' is... Remove this comment to see the full error message
 				title={getTitle()}
 				canonicalUrl={getCanonicalUrl()}
 			/>

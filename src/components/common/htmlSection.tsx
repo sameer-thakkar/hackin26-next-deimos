@@ -72,14 +72,14 @@ const HtmlSectionWrapper = styled.div`
 `;
 
 type Props = {
-    id?: string;
-    heading?: string;
-    htmlContent?: string;
-    disableTranslate?: boolean;
-    isCustomPage?: boolean;
+	id?: string;
+	heading?: string;
+	htmlContent?: string;
+	disableTranslate?: boolean;
+	isCustomPage?: boolean;
 };
 
-const HtmlSectionFragment =(props: Props) => {
+const HtmlSectionFragment = (props: Props) => {
 	const {
 		id,
 		disableTranslate,
@@ -91,7 +91,6 @@ const HtmlSectionFragment =(props: Props) => {
 	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
 	return (
 		<HtmlSectionWrapper className='html-section' id={id}>
-
 			<Conditional if={heading}>
 				<div className='sub-header'>
 					<h2>{heading}</h2>

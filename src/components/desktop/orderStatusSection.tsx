@@ -67,17 +67,16 @@ const OrderStatusSectionWrapper = styled.div`
 `;
 
 type Props = {
-    orderStatusText?: string;
-    isFetching?: boolean;
-    email?: string;
-    bookingId?: number;
-    itineraryId?: number;
-    ticketMap?: any;
-    isCombo?: boolean;
+	orderStatusText?: string;
+	isFetching?: boolean;
+	email?: string;
+	bookingId?: number;
+	itineraryId?: number;
+	ticketMap?: any;
+	isCombo?: boolean;
 };
 
 class OrderStatusSection extends React.Component<Props> {
-
 	getEmail = () => this.props.email || ' . . . ';
 
 	getOrderStatusSection = () => {

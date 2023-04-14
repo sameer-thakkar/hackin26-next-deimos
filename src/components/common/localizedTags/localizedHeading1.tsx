@@ -1,10 +1,10 @@
 import React from 'react';
 
 type Props = {
-    id?: string;
-    className?: string;
-    onClick?: (...args: any[]) => any;
-    children?: React.ReactNode;
+	id?: string;
+	className?: string;
+	onClick?: (...args: any[]) => any;
+	children?: React.ReactNode;
 };
 
 /**

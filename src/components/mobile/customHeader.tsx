@@ -46,17 +46,16 @@ const CloseButtonWrapper = styled.div`
 `;
 
 type Props = {
-    onSVGClick?: (...args: any[]) => any;
-    className?: string;
-    svgSymbolId?: string;
-    experienceLink?: any;
-    instantCheckout?: boolean;
+	onSVGClick?: (...args: any[]) => any;
+	className?: string;
+	svgSymbolId?: string;
+	experienceLink?: any;
+	instantCheckout?: boolean;
 };
 
 type State = any;
 
 class CustomHeader extends React.Component<Props, State> {
-
 	state = {
 		additionalPopupNodeLoaded: false,
 	};
@@ -78,24 +77,34 @@ class CustomHeader extends React.Component<Props, State> {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
 					mutationsList.forEach(mutation => {
-    const removedNodes = mutation.removedNodes;
-    if (mutation.type === 'childList' &&
-        // @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-        checkIfClassNameExistsInList(removedNodes, 'webengage-push-down')) {
-        if (elem) {
-            (elem as any).style.top = '0';
-        }
-        observerRef.disconnect();
-    }
-    const addedNodes = mutation.addedNodes;
-    if (mutation.type === 'childList' &&
-        // @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-        checkIfClassNameExistsInList(addedNodes, 'webengage-push-down')) {
-        this.setState({
-            additionalPopupNodeLoaded: true,
-        });
-    }
-});
+						const removedNodes = mutation.removedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
+								removedNodes,
+								'webengage-push-down',
+							)
+						) {
+							if (elem) {
+								(elem as any).style.top = '0';
+							}
+							observerRef.disconnect();
+						}
+						const addedNodes = mutation.addedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
+								addedNodes,
+								'webengage-push-down',
+							)
+						) {
+							this.setState({
+								additionalPopupNodeLoaded: true,
+							});
+						}
+					});
 				},
 			);
 			observer.observe(document, {
@@ -143,7 +152,7 @@ class CustomHeader extends React.Component<Props, State> {
 			onSVGClick,
 			children,
 			className,
-// @ts-expect-error TS(2339): Property 'icon' does not exist on type 'Readonly<P... Remove this comment to see the full error message
+			// @ts-expect-error TS(2339): Property 'icon' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			icon,
 			experienceLink,
 			instantCheckout,
@@ -153,13 +162,12 @@ class CustomHeader extends React.Component<Props, State> {
 		return (
 			<CustomHeaderContainer
 				className={`${className ? className.toString() : ''}`}
-// @ts-expect-error TS(2769): No overload matches this call.
+				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>
-
 				<Conditional if={!instantCheckout}>
 					<CloseButtonWrapper
-// @ts-expect-error TS(2769): No overload matches this call.
+						// @ts-expect-error TS(2769): No overload matches this call.
 						onClick={
 							onSVGClick && !experienceLink ? onSVGClick : null
 						}

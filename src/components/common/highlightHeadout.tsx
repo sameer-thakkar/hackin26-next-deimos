@@ -8,11 +8,10 @@ import {
 } from 'Assets/svg/highlightHeadout';
 
 type Props = {
-    className?: string;
+	className?: string;
 };
 
 class HighlightHeadout extends React.Component<Props> {
-
 	constructor(props: Props) {
 		super(props);
 	}

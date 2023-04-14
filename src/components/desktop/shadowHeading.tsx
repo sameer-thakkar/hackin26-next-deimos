@@ -1,9 +1,9 @@
 import React from 'react';
 
 type Props = {
-    heading?: string;
-    shadowHeading?: string;
-    className?: string;
+	heading?: string;
+	shadowHeading?: string;
+	className?: string;
 };
 
 const ShadowHeading = ({ className, shadowHeading, heading }: Props) => (

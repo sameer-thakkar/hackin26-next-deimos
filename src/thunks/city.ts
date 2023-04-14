@@ -49,6 +49,7 @@ export const fetchCities = () => (dispatch: any, getState: any) => {
 export const fetchNearByCities =
 	// @ts-expect-error TS(7031): Binding element 'cityLatitude' implicitly has an '... Remove this comment to see the full error message
 
+
 		({ cityLatitude, cityLongitude, cityCode }) =>
 		(dispatch: any, getState: any) => {
 			const url = `${getApiCDNBaseUrl({

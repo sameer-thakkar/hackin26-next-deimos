@@ -12,8 +12,8 @@ import 'Utils/envUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    addToCalendar?: (...args: any[]) => any;
-    shareExperience?: (...args: any[]) => any;
+	addToCalendar?: (...args: any[]) => any;
+	shareExperience?: (...args: any[]) => any;
 };
 
 const HorizontalAction = ({ addToCalendar, shareExperience }: Props) => {

@@ -27,26 +27,21 @@ const ViewMore = styled.div`
 `;
 
 type Props = {
-    buttonText?: string;
-    viewAllLink?: string;
-    href?: string;
-    filterQuery?: boolean;
-    remainingCardCount?: number;
+	buttonText?: string;
+	viewAllLink?: string;
+	href?: string;
+	filterQuery?: boolean;
+	remainingCardCount?: number;
 };
 
 class ViewAllProducts extends React.Component<Props> {
-
 	render() {
-		const {
-			viewAllLink,
-			buttonText,
-			href,
-			remainingCardCount,
-		} = this.props;
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		const { viewAllLink, buttonText, href, remainingCardCount } =
+			this.props;
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		if (remainingCardCount <= 0) return null;
 		return (
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 			<Link passHref={true} prefetch={false} href={href} as={viewAllLink}>
 				<a className='block'>
 					<ViewMore>

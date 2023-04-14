@@ -1,4 +1,3 @@
-
 import React from 'react';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';

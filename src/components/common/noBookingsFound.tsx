@@ -10,8 +10,8 @@ import { getWebPathString } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
 
 type Props = {
-    currentCityCode?: string;
-    stateInfo?: string;
+	currentCityCode?: string;
+	stateInfo?: string;
 };
 
 const NoBookingsFound = ({ stateInfo, currentCityCode }: Props) => {

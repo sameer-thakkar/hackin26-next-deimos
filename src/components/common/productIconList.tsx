@@ -1,11 +1,10 @@
 import React from 'react';
 
 type Props = {
-    icons?: any[];
+	icons?: any[];
 };
 
 class ProductIconList extends React.Component<Props> {
-
 	shouldComponentUpdate(nextProps: Props) {
 		return nextProps.icons !== this.props.icons;
 	}
@@ -47,10 +46,10 @@ class ProductIconList extends React.Component<Props> {
 
 	render() {
 		const icons = this.getIcons();
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const iconElements = this.props.icons.map((name, index) => (
 			<div className='product-icon' key={index}>
-{/* @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message */}
+				{/* @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message */}
 				{icons[name]}
 				<div className='product-icon-name'>{name}</div>
 			</div>

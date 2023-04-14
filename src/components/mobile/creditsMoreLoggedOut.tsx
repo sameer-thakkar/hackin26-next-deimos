@@ -3,8 +3,8 @@ import React from 'react';
 import LoginWrapper from '../common/loginWrapper';
 
 type Props = {
-    priceString?: string;
-    user?: any;
+	priceString?: string;
+	user?: any;
 };
 
 const CreditsMoreLoggedOut = ({ priceString, user }: Props) => (

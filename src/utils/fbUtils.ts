@@ -4,10 +4,10 @@ import { getFBAppId } from './keyUtils';
 export const reloadFbSDK = () => {
 	if ((window as any).FB) {
 		(window as any).FB.init({
-    version: 'v2.6',
-    appId: getFBAppId(),
-    xfbml: true,
-});
+			version: 'v2.6',
+			appId: getFBAppId(),
+			xfbml: true,
+		});
 	}
 };
 

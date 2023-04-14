@@ -1,8 +1,6 @@
 import React from 'react';
 
-const SafetyMeasureTag = ({
-    text
-}: any) => {
+const SafetyMeasureTag = ({ text }: any) => {
 	let color = '#FFFFFF';
 	if (text.includes('Mandatory Masks')) color = '#CFDFFF';
 	else if (text.includes('Social Distancing')) color = '#D0F8C3';

@@ -37,13 +37,18 @@ const Booster = styled.div`
 `;
 
 type Props = {
-    tour: any;
-    inventory?: any;
-    className?: string;
-    timezoneSuffix?: string;
+	tour: any;
+	inventory?: any;
+	className?: string;
+	timezoneSuffix?: string;
 };
 
-const TourSchedule = ({ tour, inventory, timezoneSuffix, className }: Props) => {
+const TourSchedule = ({
+	tour,
+	inventory,
+	timezoneSuffix,
+	className,
+}: Props) => {
 	if (!tour || !inventory?.length) return null;
 	const { startTime, endTime, duration } = getSchedule(tour, inventory);
 	const inventoryType = getInventoryType(tour);
@@ -79,7 +84,6 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }: Props) => 
 
 	return (
 		<Boosters className={` ${className || ''} boosters-list`}>
-
 			<Conditional if={showStartTimeInfo}>
 				<Booster>
 					<ClockMin className='min-clock' />

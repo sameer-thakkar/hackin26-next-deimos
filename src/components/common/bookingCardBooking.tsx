@@ -11,16 +11,23 @@ import BestPriceGuaranteed from './bestPriceGuaranteed';
 import Rating from './rating';
 
 type Props = {
-    name?: string;
-    address?: string;
-    cta?: string;
-    avgRating?: number;
-    selectedDate?: string;
-    selectedTime?: string;
-    totalSeats?: number;
+	name?: string;
+	address?: string;
+	cta?: string;
+	avgRating?: number;
+	selectedDate?: string;
+	selectedTime?: string;
+	totalSeats?: number;
 };
 
-const BookingCardBooking = ({ name, address, cta, avgRating, selectedDate, selectedTime, }: Props) => {
+const BookingCardBooking = ({
+	name,
+	address,
+	cta,
+	avgRating,
+	selectedDate,
+	selectedTime,
+}: Props) => {
 	const emptyDetail = '---';
 	const date = selectedDate
 		? format(localDateToJsDate(selectedDate), 'dd mmm yyyy')

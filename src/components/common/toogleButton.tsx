@@ -1,9 +1,9 @@
 import React from 'react';
 
 type Props = {
-    id?: string;
-    onToggleChanged?: (...args: any[]) => any;
-    checked?: boolean;
+	id?: string;
+	onToggleChanged?: (...args: any[]) => any;
+	checked?: boolean;
 };
 
 const ToggleButton = ({ id, onToggleChanged, checked }: Props) => (

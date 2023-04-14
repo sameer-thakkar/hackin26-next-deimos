@@ -24,10 +24,10 @@ const IconWrapper = styled.div`
 `;
 
 type Props = {
-    text?: string;
-    icon?: string;
-    onIconClick?: (...args: any[]) => any;
-    className?: string;
+	text?: string;
+	icon?: string;
+	onIconClick?: (...args: any[]) => any;
+	className?: string;
 };
 
 const SimpleHeader = ({ text, icon, onIconClick, className }: Props) => (

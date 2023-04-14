@@ -13,7 +13,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DownloadAppContainer = styled.div `
+const DownloadAppContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -21,13 +21,15 @@ const DownloadAppContainer = styled.div `
 	max-width: 120em;
 	height: ${props => ((props as any).isMid ? '34.6rem' : '38.6rem')};
 	margin: 0 auto;
-	background: ${props => (props as any).isMid ? colors.GREY.FLOATING : 'colors.WHITE'};
+	background: ${props =>
+		(props as any).isMid ? colors.GREY.FLOATING : 'colors.WHITE'};
 	border-radius: ${props => ((props as any).isMid ? '1.2rem' : 0)};
 	overflow: hidden;
 
 	.phone-wrapper {
 		img {
-			background: ${props => (props as any).isMid ? colors.GREY.FLOATING : colors.WHITE};
+			background: ${props =>
+				(props as any).isMid ? colors.GREY.FLOATING : colors.WHITE};
 			object-fit: cover;
 		}
 	}
@@ -37,7 +39,7 @@ const DownloadAppContainer = styled.div `
 	}
 `;
 
-const AppDetailsSection = styled.div `
+const AppDetailsSection = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -118,13 +120,13 @@ class DownloadAppSection extends React.Component {
 	);
 
 	render() {
-// @ts-expect-error TS(2339): Property 'isMid' does not exist on type 'Readonly<... Remove this comment to see the full error message
+		// @ts-expect-error TS(2339): Property 'isMid' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { isMid } = this.props;
 
 		return (
-// @ts-expect-error TS(2769): No overload matches this call.
+			// @ts-expect-error TS(2769): No overload matches this call.
 			<DownloadAppContainer isMid={isMid}>
-{/* @ts-expect-error TS(2769): No overload matches this call. */}
+				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<AppDetailsSection isMid={isMid}>
 					<LSpan className='title'>
 						{strings.DOWNLOAD_APPS.TITLE}!

@@ -4,15 +4,15 @@ import LoadingDots from './loadingDots';
 import wrapWithOnVisible from './wrapWithOnVisible';
 
 type OwnProps = {
-    visible?: boolean;
+	visible?: boolean;
 };
 
 type Props = OwnProps & typeof LazyFeedComponent.defaultProps;
 
 class LazyFeedComponent extends React.PureComponent<Props> {
-static defaultProps = {
-    visible: false,
-};
+	static defaultProps = {
+		visible: false,
+	};
 
 	render() {
 		const { visible, children } = this.props;

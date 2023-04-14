@@ -6,16 +6,16 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    rating?: number;
-    count?: number;
-    totalCount?: number;
+	rating?: number;
+	count?: number;
+	totalCount?: number;
 };
 
 export default class RatingBar extends React.Component<Props> {
 	state = {};
 	getBaseLength = () => `${100}%`;
 	getFillLength = () => {
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		let length = (100 * this.props.count) / this.props.totalCount;
 		if (length <= 2 && length !== 0) {
 			length = 2;
@@ -26,7 +26,7 @@ export default class RatingBar extends React.Component<Props> {
 		return (
 			<div className='rating-bar'>
 				<div className='rating-label'>
-{/* @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type. */}
+					{/* @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type. */}
 					<LSpan>{strings.RATING_LEVEL[this.props.rating]}</LSpan>
 				</div>
 				<div className='rating-rod-wrapper'>

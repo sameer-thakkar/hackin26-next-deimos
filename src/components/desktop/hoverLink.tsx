@@ -4,19 +4,18 @@ import Link from 'next/link';
 import { ALL_COLLECTIONS } from 'Constants/constants';
 
 type Props = {
-    href?: string;
-    className?: string;
-    onClick?: (...args: any[]) => any;
-    text?: React.ReactNode;
-    isLink?: boolean;
-    isHeaderDropdown?: boolean;
-    changeCategory?: (...args: any[]) => any;
+	href?: string;
+	className?: string;
+	onClick?: (...args: any[]) => any;
+	text?: React.ReactNode;
+	isLink?: boolean;
+	isHeaderDropdown?: boolean;
+	changeCategory?: (...args: any[]) => any;
 };
 
 type State = any;
 
 class HoverLink extends React.Component<Props, State> {
-
 	state = { showPopup: false, style: {} };
 
 	onClick = () => {
@@ -27,9 +26,10 @@ class HoverLink extends React.Component<Props, State> {
 	componentDidMount() {
 		const { isHeaderDropdown } = this.props;
 		if (isHeaderDropdown && typeof window !== 'undefined') {
-			const headerWidth = (typeof document !== 'undefined' &&
-    (document.querySelector('.header') as any)?.offsetWidth) ||
-    1200;
+			const headerWidth =
+				(typeof document !== 'undefined' &&
+					(document.querySelector('.header') as any)?.offsetWidth) ||
+				1200;
 			this.setState({
 				style: { left: (headerWidth - (window?.innerWidth || 0)) / 2 },
 			});
@@ -37,7 +37,7 @@ class HoverLink extends React.Component<Props, State> {
 	}
 
 	getLinkTextElement = () => {
-// @ts-expect-error TS(2339): Property 'to' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
+		// @ts-expect-error TS(2339): Property 'to' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
 		const { to, className, text, children, isLink, href } = this.props;
 		const { showPopup } = this.state;
 		if (!isLink) {
@@ -70,7 +70,7 @@ class HoverLink extends React.Component<Props, State> {
 			);
 		}
 		return (
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 			<Link prefetch={false} href={href} as={to}>
 				<a
 					className={className}
@@ -109,10 +109,9 @@ class HoverLink extends React.Component<Props, State> {
 	hidePopupBox = () => {
 		const { changeCategory } = this.props;
 		(this as any).timer = setTimeout(() => {
-    if (changeCategory)
-        changeCategory(ALL_COLLECTIONS);
-    this.setState({ showPopup: false });
-}, 10);
+			if (changeCategory) changeCategory(ALL_COLLECTIONS);
+			this.setState({ showPopup: false });
+		}, 10);
 	};
 
 	render() {

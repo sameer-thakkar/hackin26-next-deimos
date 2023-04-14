@@ -3,18 +3,17 @@ import React from 'react';
 import SidebarComponent from './sidebarComponent';
 
 type Props = {
-    title?: string;
-    sidebarObjects?: any[];
-    currentPageUrl?: string;
-    className?: string;
+	title?: string;
+	sidebarObjects?: any[];
+	currentPageUrl?: string;
+	className?: string;
 };
 
 // TODO: Sidebar object should be a proper model written somewhere so that they know what all props to pass in
 
 class Sidebar extends React.Component<Props> {
-
 	getSidebar() {
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const sidebarComponents = this.props.sidebarObjects.map(
 			(sidebarObject, index) => (
 				<SidebarComponent

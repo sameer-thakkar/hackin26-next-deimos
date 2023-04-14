@@ -11,8 +11,8 @@ import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
 type Props = {
-    cashbackAsString?: string;
-    user?: any;
+	cashbackAsString?: string;
+	user?: any;
 };
 
 const CashbackEligible = ({ user, cashbackAsString }: Props) => {
@@ -60,7 +60,7 @@ const CashbackEligible = ({ user, cashbackAsString }: Props) => {
 					<BreakupItemTooltip
 						text={cashbackText}
 						tooltipHTML={loginPromptSection}
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+						// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 						position='tc'
 						tooltipType='cashback'
 					/>

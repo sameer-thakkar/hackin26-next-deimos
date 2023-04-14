@@ -5,7 +5,11 @@ export const getSmartLookUrl = () => {
 	if (isServer()) {
 		return null;
 	}
-	return window && (window as any).smartlook && (window as any)?.smartlook?.playUrl;
+	return (
+		window &&
+		(window as any).smartlook &&
+		(window as any)?.smartlook?.playUrl
+	);
 };
 
 export const initializeSmartLook = () => {

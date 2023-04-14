@@ -15,9 +15,10 @@ export const getShimmerStringSVGMarkup = (w = 160, h = 100) => `
   </svg>
 `;
 
-export const toBase64 = (str: any) => typeof window === 'undefined'
-    ? Buffer.from(str).toString('base64')
-    : window.btoa(str);
+export const toBase64 = (str: any) =>
+	typeof window === 'undefined'
+		? Buffer.from(str).toString('base64')
+		: window.btoa(str);
 
 export const getLayoutAssociatedFutureImageStyle = (layout: ILayoutValue) => {
 	switch (layout) {

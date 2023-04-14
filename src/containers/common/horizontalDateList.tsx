@@ -265,8 +265,8 @@ type HorizontalDateListProps = {
 	isCalendarOpen?: boolean;
 	cookies?: any;
 	hidePrice?: boolean;
-	isCalendarFetchInProgress: boolean,
-	product: any,
+	isCalendarFetchInProgress: boolean;
+	product: any;
 };
 
 type HorizontalDateListState = any;

@@ -72,7 +72,6 @@ export const CashbackBlock = ({ product, cookies, host, user }) => {
 	);
 
 	return (
-
 		<Conditional
 			if={
 				getCashbackString(product) &&
@@ -83,7 +82,7 @@ export const CashbackBlock = ({ product, cookies, host, user }) => {
 				<BreakupItemTooltip
 					text={cashbackText}
 					tooltipHTML={tooltipText}
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					position='tr'
 					riggerCondition='click'
 					tooltipType='cashback'

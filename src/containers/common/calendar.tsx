@@ -49,7 +49,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { CALENDAR_CONSTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-
 const RegularCalendar = dynamic(
 	() => import('Containers/desktop/regularCalendar'),
 );

@@ -45,7 +45,6 @@ const LogoSection: React.FC<ILogoSection & IMapStateToProps> = ({
 		<LinkWrapper
 			className='logo-wrapper'
 			url={linkUrl}
-			// @ts-expect-error TS(2322): Type '{ children: Element; className: string; url:... Remove this comment to see the full error message
 			href={linkUrl}
 			linkProps={linkProps}
 		>

@@ -3,17 +3,16 @@ import React from 'react';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 
 type Props = {
-    timeSlot?: string;
-    isSeatMap?: boolean;
-    isActive?: boolean;
-    timeSlotKey?: string;
-    onTimeSlotClick?: (...args: any[]) => any;
+	timeSlot?: string;
+	isSeatMap?: boolean;
+	isActive?: boolean;
+	timeSlotKey?: string;
+	onTimeSlotClick?: (...args: any[]) => any;
 };
 
 class RadioTimeButton extends React.PureComponent<Props> {
-
 	onClick = () => {
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onTimeSlotClick(this.props.timeSlotKey);
 	};
 

@@ -4,9 +4,9 @@ import Link from 'next/link';
 import Image from 'Components/common/image';
 
 type Props = {
-    city?: any;
-    className?: string;
-    clickUrl?: string;
+	city?: any;
+	className?: string;
+	clickUrl?: string;
 };
 
 /**
@@ -14,7 +14,7 @@ type Props = {
  */
 
 const CityCard = ({ clickUrl, className, city }: Props) => (
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+	// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 	<Link className='category-card-link-wrapper block' href={clickUrl}>
 		<a className='category-card-link-wrapper block'>
 			<div className={`city-card-wrapper ${className || ''}`}>

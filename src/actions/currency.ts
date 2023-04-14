@@ -12,10 +12,10 @@ export const requestCurrencies = () => ({
 });
 
 export const receiveCurrencies = ({
-// @ts-expect-error TS(7031): Binding element 'currenciesList' implicitly has an... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'currenciesList' implicitly has an... Remove this comment to see the full error message
 	currenciesList,
 	dataSource = DATA_SOURCE_TYPE.API,
-// @ts-expect-error TS(7031): Binding element 'url' implicitly has an 'any' type... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'url' implicitly has an 'any' type... Remove this comment to see the full error message
 	url,
 }) => ({
 	currenciesList,

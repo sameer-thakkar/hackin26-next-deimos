@@ -5,8 +5,8 @@ import { getWebPathString } from 'Utils/urlUtils';
 import CityCard from './cityCard';
 
 type OwnProps = {
-    cities?: any[];
-    query?: string;
+	cities?: any[];
+	query?: string;
 };
 
 type Props = OwnProps & typeof SearchCityCardList.defaultProps;
@@ -16,14 +16,13 @@ type Props = OwnProps & typeof SearchCityCardList.defaultProps;
  */
 
 class SearchCityCardList extends React.Component<Props> {
-
 	static defaultProps = {
 		query: '',
 	};
 
 	getCityCardList() {
 		const { cities, query } = this.props;
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const cityCards = cities.map((city, index) => (
 			<CityCard
 				city={city}

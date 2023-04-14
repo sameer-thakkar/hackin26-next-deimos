@@ -7,10 +7,7 @@ import { strings } from 'Constants/strings';
 
 import { StyleWrapper } from './style';
 
-const DisneyVoucherDetails = ({
-    bookingPurchaseDate,
-    ticket
-}: any) => (
+const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 	<StyleWrapper>
 		<h2>{strings.VOUCHER.DISCLAIMER_HEADING}</h2>
 		<p className='disclaimer-paragraph'>

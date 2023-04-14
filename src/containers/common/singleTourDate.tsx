@@ -46,14 +46,20 @@ const SingleTourDateSectionWrapper = styled.div`
 `;
 
 type Props = {
-    id: string;
-    tourId: string;
-    pricing: any;
-    changeTourDate: (...args: any[]) => any;
-    changeTourTime: (...args: any[]) => any;
+	id: string;
+	tourId: string;
+	pricing: any;
+	changeTourDate: (...args: any[]) => any;
+	changeTourTime: (...args: any[]) => any;
 };
 
-const SingleTourDateSection = ({ id, tourId, pricing, changeTourDate, changeTourTime, }: Props) => {
+const SingleTourDateSection = ({
+	id,
+	tourId,
+	pricing,
+	changeTourDate,
+	changeTourTime,
+}: Props) => {
 	const { inventoryMapByTourDate } = pricing;
 	const dateMap = inventoryMapByTourDate?.[tourId];
 	const date =

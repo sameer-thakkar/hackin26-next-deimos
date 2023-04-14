@@ -51,7 +51,10 @@ const loadingPriceCSS = css`
 	}
 `;
 
-const TourDateButtonContainer = styled.div<{ $isLoading: boolean, $isSelected: boolean }>`
+const TourDateButtonContainer = styled.div<{
+	$isLoading: boolean;
+	$isSelected: boolean;
+}>`
 	background: none;
 
 	& > div {

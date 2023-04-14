@@ -11,7 +11,7 @@ export const sendLog = async ({
 	level,
 	message,
 	err,
-// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string'.
+	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string'.
 	category = null,
 }: ILogData) => {
 	if (typeof window !== 'undefined') return;
@@ -32,10 +32,10 @@ export const sendLog = async ({
 				: ''
 		}${err.stack}`;
 	}
-// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
+	// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 	if (['production', 'test'].indexOf(process.env.NEXT_PUBLIC_NODE_ENV) > -1) {
 		const log = new Log({
-// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
+			// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 			severity: getCoralogixSeverity(level),
 			text,
 			category,

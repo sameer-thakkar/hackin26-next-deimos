@@ -10,26 +10,25 @@ import { getFirstName } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
 
 type OwnProps = {
-    nonCustomerName?: string;
-    rating?: number;
-    title?: string;
-    content?: string;
-    reviewerImageUrl?: string;
-    reviewTime?: number;
-    onReadMoreClick?: (...args: any[]) => any;
-    className?: string;
+	nonCustomerName?: string;
+	rating?: number;
+	title?: string;
+	content?: string;
+	reviewerImageUrl?: string;
+	reviewTime?: number;
+	onReadMoreClick?: (...args: any[]) => any;
+	className?: string;
 };
 
 type Props = OwnProps & typeof ReviewCard.defaultProps;
 
 class ReviewCard extends React.PureComponent<Props> {
-
 	static defaultProps = {
 		className: '',
 	};
 
 	onReadMoreClick = () => {
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onReadMoreClick();
 	};
 
@@ -39,7 +38,7 @@ class ReviewCard extends React.PureComponent<Props> {
 
 	isContentOverflowing() {
 		// trivial length check for now. Should come up with somehthing more concrete
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		return this.props.content.length > 70;
 	}
 
@@ -59,9 +58,9 @@ class ReviewCard extends React.PureComponent<Props> {
 				<div className='review-card-left'>
 					<Image
 						className='reviewer-image'
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						alt={nonCustomerName}
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						src={reviewerImageUrl}
 						width={45}
 						height={45}

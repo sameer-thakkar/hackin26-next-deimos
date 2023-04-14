@@ -12,7 +12,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 	const requestHeaders: HeadersInit = new Headers();
 	Object.keys(requestHeaders).forEach(header => {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 		requestHeaders.set(header, requestHeaders[header]);
 	});
 	requestHeaders.set('Accept', 'application/json');
@@ -24,14 +24,14 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 		const hsid = response.headers.get(HEADER.SANDBOX_ID);
 		const host = getBaseHost();
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const nakedDomainParts = host.split('.');
 		const nakedDomain =
 			nakedDomainParts.length > 1
 				? nakedDomainParts.slice(1, nakedDomainParts.length).join('.')
 				: host;
 
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const domain = nakedDomain.includes('localhost:') ? null : nakedDomain;
 		const cookieProps = {
 			domain,

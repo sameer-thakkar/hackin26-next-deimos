@@ -15,8 +15,8 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    addToCalendar?: (...args: any[]) => any;
-    shareExperience?: (...args: any[]) => any;
+	addToCalendar?: (...args: any[]) => any;
+	shareExperience?: (...args: any[]) => any;
 };
 
 const NeedToKnow = ({ addToCalendar, shareExperience }: Props) => (

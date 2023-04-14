@@ -20,12 +20,12 @@ const SelectScreenTitle = styled.div`
 `;
 
 type Props = {
-    text?: string;
+	text?: string;
 };
 
 const TitleSelectScreen = ({ text }: Props) => (
 	<SelectScreenTitle className='select-screen-title'>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+		{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 		<LSpan>{text.toLowerCase()}</LSpan>
 	</SelectScreenTitle>
 );

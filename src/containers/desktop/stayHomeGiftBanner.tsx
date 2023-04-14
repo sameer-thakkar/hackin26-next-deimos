@@ -8,9 +8,7 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 import { strings } from 'Constants/strings';
 
-const StayHomeGiftBanner = ({
-    lang
-}: any) => {
+const StayHomeGiftBanner = ({ lang }: any) => {
 	return (
 		<Link
 			href={`${

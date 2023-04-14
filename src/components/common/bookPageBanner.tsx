@@ -122,9 +122,9 @@ const StyledBanner = styled.div<{
 `;
 
 const BookPageBanner = ({
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	id,
-// @ts-expect-error TS(7031): Binding element 'markdown' implicitly has an 'any'... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'markdown' implicitly has an 'any'... Remove this comment to see the full error message
 	markdown,
 	showHeading = true,
 	showPromoBanner = false,

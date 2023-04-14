@@ -51,12 +51,20 @@ const StyledArrowButton = styled.div`
 `;
 
 type Props = {
-    className?: string;
-    flatArrows?: boolean;
+	className?: string;
+	flatArrows?: boolean;
+	onClick?: () => void;
+	icon?: any;
+	disabled?: boolean;
 };
 
-// @ts-expect-error TS(2339): Property 'onClick' does not exist on type 'Props'.
-const ArrowButton = ({ className, flatArrows, onClick = null, icon, disabled, }: Props) => {
+const ArrowButton = ({
+	className,
+	flatArrows,
+	onClick,
+	icon,
+	disabled,
+}: Props) => {
 	const arrowClassNames = classNames(className, {
 		'flat-arrows': flatArrows,
 		disabled,
@@ -65,7 +73,7 @@ const ArrowButton = ({ className, flatArrows, onClick = null, icon, disabled, }:
 	return (
 		<StyledArrowButton
 			className={arrowClassNames}
-			onClick={!disabled ? onClick : null}
+			onClick={!disabled ? onClick : undefined}
 		>
 			{icon || (flatArrows ? <LeftArrowSvg /> : <ChevronRightSvg />)}
 		</StyledArrowButton>

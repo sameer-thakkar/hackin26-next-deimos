@@ -166,7 +166,6 @@ const ScrollableCardList = ({
 		isDesktop && slidesCount > elementsToShow ? (
 			<SliderWrapper>
 				<ArrowButton
-					// @ts-expect-error TS(2322): Type '{ onClick: () => void; icon: any; disabled: ... Remove this comment to see the full error message
 					onClick={onPrev}
 					icon={icon}
 					disabled={hidePrev}
@@ -174,7 +173,6 @@ const ScrollableCardList = ({
 					flatArrows={flatArrows}
 				/>
 				<ArrowButton
-					// @ts-expect-error TS(2322): Type '{ onClick: () => void; icon: any; disabled: ... Remove this comment to see the full error message
 					onClick={onNext}
 					icon={icon}
 					disabled={hideNext}

@@ -56,20 +56,30 @@ const ArrowButtonWrapper = styled.div`
 `;
 
 type Props = {
-    children?: React.ReactNode;
-    hidePrev?: boolean;
-    hideNext?: boolean;
-    onPrev?: (...args: any[]) => any;
-    isCollectionCarousel?: boolean;
-    isSubCategoryCarousel?: boolean;
-    onNext?: (...args: any[]) => any;
-    flatArrows?: boolean;
+	children?: React.ReactNode;
+	hidePrev?: boolean;
+	hideNext?: boolean;
+	onPrev?: (...args: any[]) => any;
+	isCollectionCarousel?: boolean;
+	isSubCategoryCarousel?: boolean;
+	onNext?: (...args: any[]) => any;
+	flatArrows?: boolean;
+	isCardsArrowsRequired?: boolean;
+	icon?: any;
 };
 
-// @ts-expect-error TS(2339): Property 'isCardsArrowsRequired' does not exist on... Remove this comment to see the full error message
-const ArrowButtonList = ({ children, onNext, onPrev, flatArrows, isCollectionCarousel, hidePrev, hideNext, isCardsArrowsRequired = true, icon = null, }: Props) => (
+const ArrowButtonList = ({
+	children,
+	onNext,
+	onPrev,
+	flatArrows,
+	isCollectionCarousel,
+	hidePrev,
+	hideNext,
+	isCardsArrowsRequired = true,
+	icon = null,
+}: Props) => (
 	<ArrowButtonListWrapper className='arrow-button-list-wrapper'>
-
 		<Conditional if={isCardsArrowsRequired && !hidePrev}>
 			<ArrowButtonWrapper
 				className={`arrow-button-wrapper prev-button-wrapper ${
@@ -78,7 +88,6 @@ const ArrowButtonList = ({ children, onNext, onPrev, flatArrows, isCollectionCar
 				onClick={onPrev}
 			>
 				<ArrowButton
-// @ts-expect-error TS(2322): Type '{ icon: any; className: string; flatArrows: ... Remove this comment to see the full error message
 					icon={icon}
 					className='prev-button'
 					flatArrows={flatArrows}
@@ -94,7 +103,6 @@ const ArrowButtonList = ({ children, onNext, onPrev, flatArrows, isCollectionCar
 				onClick={onNext}
 			>
 				<ArrowButton
-// @ts-expect-error TS(2322): Type '{ icon: any; className: string; flatArrows: ... Remove this comment to see the full error message
 					icon={icon}
 					className='next-button'
 					flatArrows={flatArrows}

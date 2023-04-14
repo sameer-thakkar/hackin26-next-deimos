@@ -1,8 +1,8 @@
 import React from 'react';
 
 type Props = {
-    children?: any;
-    visible?: boolean;
+	children?: any;
+	visible?: boolean;
 };
 
 const ContentOverlay = ({ children, visible }: Props) =>

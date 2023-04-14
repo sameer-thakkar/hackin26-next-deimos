@@ -1093,7 +1093,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 								<b>{cashbackAsString}</b> || '',
 						  )}
 				</LSpan>
-				{/* @ts-expect-error TS(2322): Type '{ className: string; user: any; }' is not as... Remove this comment to see the full error message */}
 				<LoginWrapper className='mt-1.5' user={user} />
 			</div>
 		);

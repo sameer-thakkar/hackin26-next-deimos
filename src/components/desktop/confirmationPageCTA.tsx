@@ -9,8 +9,8 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    phoneNumber?: string;
-    email?: string;
+	phoneNumber?: string;
+	email?: string;
 };
 
 const ConfirmationPageCTA = ({ phoneNumber, email }: Props) => {

@@ -27,12 +27,12 @@ export const fetchBlogPosts =
 		offset = 0,
 		limit = 8,
 	}: TFetchBlogPostsTypes) =>
-// @ts-expect-error TS(7006): Parameter 'dispatch' implicitly has an 'any' type.
+	// @ts-expect-error TS(7006): Parameter 'dispatch' implicitly has an 'any' type.
 	(dispatch, getState): Promise<any> => {
 		/* Currently our blogs supports only english, 
 		that's why we would keep these sections limited to `en` only */
 		const currentLanguage = getCurrentLanguageCode(getState());
-// @ts-expect-error TS(2322): Type 'undefined' is not assignable to type 'Promis... Remove this comment to see the full error message
+		// @ts-expect-error TS(2322): Type 'undefined' is not assignable to type 'Promis... Remove this comment to see the full error message
 		if (!isBlogSupportedLang(currentLanguage)) return;
 
 		const params = {

@@ -51,8 +51,8 @@ const FinalPriceWrapper = styled.div`
 `;
 
 type Props = {
-    currency?: any;
-    listingPrice?: any;
+	currency?: any;
+	listingPrice?: any;
 };
 
 const ProductPriceSection = ({ currency, listingPrice }: Props) => {
@@ -60,7 +60,6 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
 	return (
 		<PriceWrapper>
-
 			<Conditional if={originalPrice > finalPrice}>
 				<OriginalPriceText>
 					from{' '}
@@ -71,7 +70,6 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 			</Conditional>
 
 			<FinalPriceWrapper>
-
 				<Conditional if={finalPrice}>
 					<span className='final-price-value'>
 						{formatPrice(finalPrice, currency)}

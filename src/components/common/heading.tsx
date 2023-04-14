@@ -4,10 +4,10 @@ import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 
 type Props = {
-    headingDesc?: string;
-    children?: React.ReactNode;
-    headingType?: 'h1' | 'h2';
-    className?: string;
+	headingDesc?: string;
+	children?: React.ReactNode;
+	headingType?: 'h1' | 'h2';
+	className?: string;
 };
 
 const Heading = ({ className, children, headingDesc }: Props, ref: any) => (

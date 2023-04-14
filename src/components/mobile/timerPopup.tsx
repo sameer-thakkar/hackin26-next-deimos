@@ -255,7 +255,7 @@ const TimerPopup = ({
 	} = bannerInfo;
 
 	useEffect(() => {
-// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
+		// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
 		popUpWasShown.current = showTimerPopUp;
 		if (type === BANNER_TYPES.COUPON && !shouldNotUseAnalytics) {
 			sendAnalyticsEvent('Popup Viewed');
@@ -280,7 +280,7 @@ const TimerPopup = ({
 				}
 			}
 		}
-// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
+		// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
 		popUpWasShown.current = showTimerPopUp && showTimerPopUp;
 	}, [showTimerPopUp]);
 
@@ -342,7 +342,7 @@ const TimerPopup = ({
 					? strings.FREE_TOUR_CONTENT.POPUP_COPY
 					: actionPrimary.text;
 		}
-// @ts-expect-error TS(2454): Variable 'actionText' is used before being assigne... Remove this comment to see the full error message
+		// @ts-expect-error TS(2454): Variable 'actionText' is used before being assigne... Remove this comment to see the full error message
 		if (!actionText) {
 			switch (type) {
 				default:
@@ -353,7 +353,6 @@ const TimerPopup = ({
 
 		return (
 			<ActionSection>
-
 				<Conditional if={code}>
 					<SecondaryButton
 						isCouponCode={true}
@@ -390,7 +389,6 @@ const TimerPopup = ({
 		const seconds = makeTwoDigit(time.seconds());
 		return (
 			<TimerSection className={time.days() > 0 ? 'with-days' : ''}>
-
 				<Conditional if={time.days() > 0}>
 					<div className='item'>
 						<span>{days}</span>
@@ -463,7 +461,7 @@ const TimerPopup = ({
 							? 'full-width-banner'
 							: ''
 					}`}
-// @ts-expect-error TS(2769): No overload matches this call.
+					// @ts-expect-error TS(2769): No overload matches this call.
 					dimensionsStyle={dimensionsStyle}
 					onRequestClose={onModalClose}
 				>

@@ -36,7 +36,7 @@ const SearchProductCard = ({
 
 	return (
 		<ProductCard
-// @ts-expect-error TS(2769): No overload matches this call.
+			// @ts-expect-error TS(2769): No overload matches this call.
 			cardIndex={cardIndex}
 			priority={eagerLoadFirstImage && cardIndex === 0}
 			fullWidthCards={isMobile}

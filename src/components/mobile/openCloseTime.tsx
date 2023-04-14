@@ -9,13 +9,18 @@ import { INVENTORY_TYPE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    inventoryType: string;
-    startTime?: string;
-    endTime?: string;
-    timezoneSuffix?: string;
+	inventoryType: string;
+	startTime?: string;
+	endTime?: string;
+	timezoneSuffix?: string;
 };
 
-const OpenCloseTime = ({ startTime, endTime, inventoryType, timezoneSuffix, }: Props) => {
+const OpenCloseTime = ({
+	startTime,
+	endTime,
+	inventoryType,
+	timezoneSuffix,
+}: Props) => {
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION)
 		return null;
 	return (

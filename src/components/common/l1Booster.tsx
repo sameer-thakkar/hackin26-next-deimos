@@ -1,4 +1,3 @@
-
 import React from 'react';
 import styled from 'styled-components';
 
@@ -25,11 +24,10 @@ const BoosterText = styled.div`
 `;
 
 type Props = {
-    boosterText?: string;
+	boosterText?: string;
 };
 
 const L1Booster = ({ boosterText }: Props) => (
-
 	<Conditional if={boosterText}>
 		<BoosterText>{boosterText}</BoosterText>
 	</Conditional>

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import styled from 'styled-components';
 
@@ -71,8 +70,8 @@ const ElementSection = styled.div`
 
 type Props = {};
 
-const DateBlock =(props: Props) => {
-// @ts-expect-error TS(2339): Property 'dateObj' does not exist on type 'Props'.
+const DateBlock = (props: Props) => {
+	// @ts-expect-error TS(2339): Property 'dateObj' does not exist on type 'Props'.
 	const { dateObj, priceAsString, onClick } = props;
 	const dayName = dateObj.format('ddd').replace('.', '');
 	const dateNumber = dateObj.format('D');

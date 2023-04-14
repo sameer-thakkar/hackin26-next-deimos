@@ -60,7 +60,6 @@ const getSlice = (slice, props = {}) => {
 		case LFC_SLICE_TYPES.ACCORDION_ROW:
 			return (
 				<AccordionSection
-					// @ts-expect-error TS(2786): 'AccordionSection' cannot be used as a JSX compone... Remove this comment to see the full error message
 					useSchema={(props as any)?.wrapInFAQSchema}
 					body={items}
 					heading={primary.heading}

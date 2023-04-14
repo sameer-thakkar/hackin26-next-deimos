@@ -18,10 +18,7 @@ import { LineDivider } from '../commonStyles';
 
 import { PendingVoucherContainer } from './styles';
 
-export default function PendingVoucher({
-    bookingDetails,
-    language
-}: any) {
+export default function PendingVoucher({ bookingDetails, language }: any) {
 	const {
 		extraInformationHtml,
 		bookingID,
@@ -34,7 +31,7 @@ export default function PendingVoucher({
 	return (
 		<PendingVoucherContainer>
 			<div className='flex-container'>
-{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
+				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
 				<LH3>
 					{strings.VOUCHER.BOOKING_ID} {bookingID}

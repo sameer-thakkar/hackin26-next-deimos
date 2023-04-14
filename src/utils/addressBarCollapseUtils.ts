@@ -17,16 +17,17 @@ export const requestFullScreen = () => {
 		} else if ((body as any).webkitSupportsFullscreen) {
 			(body as any).webkitEnterFullscreen().catch(handleFullScreenError);
 		} else if ((body as any).webkitRequestFullscreen) {
-			(body as any).webkitRequestFullscreen().catch(handleFullScreenError);
+			(body as any)
+				.webkitRequestFullscreen()
+				.catch(handleFullScreenError);
 		} else if ((body as any).mozRequestFullscreen) {
 			(body as any).mozRequestFullscreen().catch(handleFullScreenError);
-// @ts-expect-error TS(2551): Property 'msRequestFullscreen' does not exist on t... Remove this comment to see the full error message
+			// @ts-expect-error TS(2551): Property 'msRequestFullscreen' does not exist on t... Remove this comment to see the full error message
 		} else if (body.msRequestFullscreen) {
-// @ts-expect-error TS(2551): Property 'msRequestFullscreen' does not exist on t... Remove this comment to see the full error message
+			// @ts-expect-error TS(2551): Property 'msRequestFullscreen' does not exist on t... Remove this comment to see the full error message
 			body.msRequestFullscreen().catch(handleFullScreenError);
 		}
 	} catch (e) {
 		error('Fullscreen mode is not supported');
 	}
 };
-

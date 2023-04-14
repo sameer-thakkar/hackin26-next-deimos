@@ -125,7 +125,6 @@ const PriceBreakupItemTooltip = ({
 
 	const renderElement = isMobile ? (
 		<Drawer
-			// @ts-expect-error TS(2322): Type '{ closeHandler: () => void; contents: any; i... Remove this comment to see the full error message
 			closeHandler={onTooltipClick}
 			contents={tooltipHTML}
 			isActive={isTooltipOpen}
@@ -136,7 +135,6 @@ const PriceBreakupItemTooltip = ({
 			position={position || 'bc'}
 			className='info-item-tooltip-container'
 			show={isTooltipOpen}
-			// @ts-expect-error TS(2322): Type '{ children: any; position: "bc"; className: ... Remove this comment to see the full error message
 			onMouseEnter={onTooltipContentHover}
 		>
 			{tooltipHTML}

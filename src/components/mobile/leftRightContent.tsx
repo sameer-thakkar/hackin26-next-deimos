@@ -6,9 +6,9 @@
 import React from 'react';
 
 type Props = {
-    left?: React.ReactNode;
-    right?: React.ReactNode;
-    className?: string;
+	left?: React.ReactNode;
+	right?: React.ReactNode;
+	className?: string;
 };
 
 const LeftRightContent = ({ left, right, className }: Props) => (

@@ -16,11 +16,10 @@ if (!isServer()) {
 }
 
 type Props = {
-    referralToken?: string;
+	referralToken?: string;
 };
 
 class WantMoreCredits extends React.Component<Props> {
-
 	render() {
 		const credits = '$10';
 		const shareUrl = `${getBaseUrl()}/invite/${this.props.referralToken}`;
@@ -59,7 +58,7 @@ class WantMoreCredits extends React.Component<Props> {
 							</a>
 							<div
 								className='block credits-more-text'
-// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
+								// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 								onClick={() => copyTextToClipboard(shareUrl)}
 							>
 								<div className='svg'>

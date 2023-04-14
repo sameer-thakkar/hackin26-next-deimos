@@ -14,7 +14,7 @@ const ApplePayButton = ({ lang = 'en', onClick }) => (
 		lang={lang}
 		onClick={onClick}
 		style={{
-// @ts-expect-error TS(2769): No overload matches this call.
+			// @ts-expect-error TS(2769): No overload matches this call.
 			'-webkit-appearance': '-apple-pay-button',
 			'-apple-pay-button-type': APPLE_PAY.BUTTON_TYPE,
 		}}

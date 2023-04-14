@@ -3,13 +3,12 @@ import React from 'react';
 import { LongRightArrowSvg } from 'Assets/svg/bookingPage';
 
 type Props = {
-    title?: string;
-    subTitle?: string;
-    onEditClick?: (...args: any[]) => any;
+	title?: string;
+	subTitle?: string;
+	onEditClick?: (...args: any[]) => any;
 };
 
 class BookingEditSection extends React.PureComponent<Props> {
-
 	handleClick = () => {
 		if (this.props.onEditClick) {
 			this.props.onEditClick();

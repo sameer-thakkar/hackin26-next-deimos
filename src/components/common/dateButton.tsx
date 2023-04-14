@@ -9,16 +9,23 @@ import { getDayName } from 'Utils/dateUtils';
 import { strings } from 'Constants/strings';
 
 type Props = {
-    date: any;
-    isAvailable: boolean;
-    isSoldOut: boolean;
-    showMonth: boolean;
-    isHighlighted: boolean;
-    onClick?: (...args: any[]) => any;
-    id: string;
+	date: any;
+	isAvailable: boolean;
+	isSoldOut: boolean;
+	showMonth: boolean;
+	isHighlighted: boolean;
+	onClick?: (...args: any[]) => any;
+	id: string;
 };
 
-const DateButton = ({ id, isAvailable, onClick, isHighlighted, showMonth, date, }: Props) => {
+const DateButton = ({
+	id,
+	isAvailable,
+	onClick,
+	isHighlighted,
+	showMonth,
+	date,
+}: Props) => {
 	const handleClick = () => {
 		if (isAvailable) {
 			if (onClick) onClick(id);
@@ -29,7 +36,6 @@ const DateButton = ({ id, isAvailable, onClick, isHighlighted, showMonth, date, 
 
 	return (
 		<div className='date-button-container'>
-
 			<Conditional if={showMonth}>
 				<LSpan className='month-text'>{date.format("MMM 'YY")}</LSpan>
 			</Conditional>

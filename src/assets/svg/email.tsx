@@ -1,21 +1,23 @@
-export const EmailSvg = (props: any) => <svg
-    width='13'
-    height='12'
-    viewBox='0 0 13 12'
-    fill='none'
-    xmlns='http://www.w3.org/2000/svg'
-    {...props}
->
-    <path
-        d='M2.5 2H10.5C11.05 2 11.5 2.45 11.5 3V9C11.5 9.55 11.05 10 10.5 10H2.5C1.95 10 1.5 9.55 1.5 9V3C1.5 2.45 1.95 2 2.5 2Z'
-        stroke='#444444'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-    />
-    <path
-        d='M11.5 3L6.5 6.5L1.5 3'
-        stroke='#444444'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-    />
-</svg>;
+export const EmailSvg = (props: any) => (
+	<svg
+		width='13'
+		height='12'
+		viewBox='0 0 13 12'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M2.5 2H10.5C11.05 2 11.5 2.45 11.5 3V9C11.5 9.55 11.05 10 10.5 10H2.5C1.95 10 1.5 9.55 1.5 9V3C1.5 2.45 1.95 2 2.5 2Z'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M11.5 3L6.5 6.5L1.5 3'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

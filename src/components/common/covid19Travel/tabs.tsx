@@ -70,7 +70,7 @@ class Tabs extends React.Component<{}, { activeTab: number }> {
 			>
 				<StyledTabs noOfTabs={children.length}>
 					{children.map((child: any, index) => (
-// @ts-expect-error TS(2769): No overload matches this call.
+						// @ts-expect-error TS(2769): No overload matches this call.
 						<Tab
 							key={index}
 							{...(activeTab === index && {

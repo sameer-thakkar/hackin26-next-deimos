@@ -76,14 +76,23 @@ const HeadingText = styled.div`
 `;
 
 type Props = {
-    children?: any;
-    heading?: string;
-    className?: string;
-    show?: boolean;
+	children?: any;
+	heading?: string;
+	className?: string;
+	show?: boolean;
+	closeHandler?: any;
+	contents?: any;
+	isActive?: boolean;
 };
 
-// @ts-expect-error TS(2339): Property 'closeHandler' does not exist on type 'Pr... Remove this comment to see the full error message
-const Drawer = ({ closeHandler, contents, isActive, className, heading, children, }: Props) => {
+const Drawer = ({
+	closeHandler,
+	contents,
+	isActive,
+	className,
+	heading,
+	children,
+}: Props) => {
 	const [isOpen, setIsOpen] = React.useState(isActive || false);
 	const hide = isOpen ? '' : 'hide';
 	const onClose = () => {
@@ -96,7 +105,6 @@ const Drawer = ({ closeHandler, contents, isActive, className, heading, children
 			<div className='shadow' onClick={onClose} />
 			<DrawerWrapper className={`${className || ''} ${hide}`}>
 				<HeadingContainer>
-
 					<Conditional if={heading}>
 						<HeadingText>{heading}</HeadingText>
 						<Separator />

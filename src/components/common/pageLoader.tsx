@@ -97,8 +97,8 @@ const LoadingText = styled.div`
 `;
 
 type Props = {
-    className?: string;
-    textToDisplay?: string;
+	className?: string;
+	textToDisplay?: string;
 };
 
 /**
@@ -112,7 +112,7 @@ const PageLoader = ({ className, textToDisplay }: Props) => (
 	<PageLoaderContainer
 		className={classNames({
 			'page-loader': true,
-// @ts-expect-error TS(2464): A computed property name must be of type 'string',... Remove this comment to see the full error message
+			// @ts-expect-error TS(2464): A computed property name must be of type 'string',... Remove this comment to see the full error message
 			[className]: !!className,
 		})}
 	>

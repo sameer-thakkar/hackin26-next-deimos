@@ -11,13 +11,12 @@ import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 
 type OwnProps = {
-    mobile?: boolean;
+	mobile?: boolean;
 };
 
 type Props = OwnProps & typeof ReasonsWhySection.defaultProps;
 
 class ReasonsWhySection extends React.PureComponent<Props> {
-
 	static defaultProps = {
 		mobile: false,
 	};

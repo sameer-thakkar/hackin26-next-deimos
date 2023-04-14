@@ -1,11 +1,10 @@
 import React from 'react';
 
 type Props = {
-    className?: string;
+	className?: string;
 };
 
 class Singleton extends React.Component<Props> {
-
 	shouldComponentUpdate() {
 		return false;
 	}

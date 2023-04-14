@@ -40,18 +40,17 @@ const Descriptor = styled.div`
 `;
 
 type Props = {
-    icon?: string;
-    label?: string;
-    onClick?: (...args: any[]) => any;
-    isMobile?: boolean;
+	icon?: string;
+	label?: string;
+	onClick?: (...args: any[]) => any;
+	isMobile?: boolean;
 };
 
 const TourDescriptor = ({ icon, label, onClick }: Props) => {
-// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
+	// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 	const DescriptorSVG = descriptorSvg[icon];
 
 	return (
-
 		<Conditional if={DescriptorSVG}>
 			<Descriptor onClick={onClick}>
 				<div>

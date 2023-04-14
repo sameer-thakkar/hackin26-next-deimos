@@ -133,8 +133,8 @@ const ContentTitle = styled.div`
 `;
 
 type Props = {
-    info?: string;
-    images?: any[];
+	info?: string;
+	images?: any[];
 };
 
 const Alert = ({ images, info }: Props) => {
@@ -162,7 +162,7 @@ const Alert = ({ images, info }: Props) => {
 								renderCenterLeftControls={() => null}
 								renderCenterRightControls={() => null}
 							>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+								{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 								{images.map((image, index) => {
 									return (
 										<img
@@ -179,7 +179,7 @@ const Alert = ({ images, info }: Props) => {
 								{strings.SANITARY_ALERT.TITLE}
 							</ContentTitle>
 							<div className='info'>
-{/* @ts-expect-error TS(2786): 'HtmlSection' cannot be used as a JSX component. */}
+								{/* @ts-expect-error TS(2786): 'HtmlSection' cannot be used as a JSX component. */}
 								<HtmlSection htmlContent={info} />
 							</div>
 						</ModalContent>

@@ -5,13 +5,7 @@ import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-const DatePickerBigMonth = ({
-    month,
-    ranking,
-    id,
-    flowType,
-    mbName
-}: any) => {
+const DatePickerBigMonth = ({ month, ranking, id, flowType, mbName }: any) => {
 	const monthRef = React.useRef(null);
 	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
 	const isOnScreen = useOnScreen({ ref: monthRef });

@@ -155,7 +155,6 @@ const LateralCarousel = ({
 				isSubCategoryCarousel={isSubCategoryCarousel}
 				isCollectionCarousel={isCollectionCarousel}
 				flatArrows={flatArrows}
-				// @ts-expect-error TS(2322): Type '{ children: Element; onPrev: () => void; onN... Remove this comment to see the full error message
 				isCardsArrowsRequired={isCardsArrowsRequired}
 			>
 				<InnerCarouselWrapper

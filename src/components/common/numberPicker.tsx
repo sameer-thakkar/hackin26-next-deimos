@@ -3,27 +3,27 @@ import React from 'react';
 import { MinusIcon, PlusIcon } from 'Assets/svg/mobile/bookingPage';
 
 type OwnProps = {
-    onChange?: (...args: any[]) => any;
-    step?: number;
-    minValue?: number;
-    maxValue?: number;
-    value?: number;
+	onChange?: (...args: any[]) => any;
+	step?: number;
+	minValue?: number;
+	maxValue?: number;
+	value?: number;
 };
 
 type Props = OwnProps & typeof NumberPicker.defaultProps;
 
 class NumberPicker extends React.Component<Props> {
-static defaultProps = {
-    step: 1,
-    minValue: 0,
-    maxValue: 100,
-    value: 0,
-};
+	static defaultProps = {
+		step: 1,
+		minValue: 0,
+		maxValue: 100,
+		value: 0,
+	};
 
 	componentDidMount() {
 		const { value, minValue, maxValue, onChange } = this.props;
 		if (value >= minValue && value <= maxValue) {
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onChange(value, false);
 		}
 	}
@@ -34,7 +34,7 @@ static defaultProps = {
 			return;
 		}
 		const newValue = Math.min(value + step, maxValue);
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onChange(newValue, true);
 	};
 
@@ -44,7 +44,7 @@ static defaultProps = {
 			return;
 		}
 		const newValue = Math.max(value - step, minValue);
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onChange(newValue, true);
 	};
 

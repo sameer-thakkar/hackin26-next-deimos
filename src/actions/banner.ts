@@ -1,9 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 
-export const requestBanners = ({
-    cityCode,
-    params
-}: any) => ({
+export const requestBanners = ({ cityCode, params }: any) => ({
 	cityCode,
 	params,
 	type: ActionTypes.REQUEST_BANNERS,

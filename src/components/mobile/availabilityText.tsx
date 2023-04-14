@@ -31,13 +31,12 @@ const Booster = styled.div`
 `;
 
 type Props = {
-    availability?: string;
-    remaining?: number;
-    isSeatmapFlow?: boolean;
+	availability?: string;
+	remaining?: number;
+	isSeatmapFlow?: boolean;
 };
 
 class AvailabilityText extends React.PureComponent<Props> {
-
 	constructor(props: Props) {
 		super(props);
 	}
@@ -47,16 +46,15 @@ class AvailabilityText extends React.PureComponent<Props> {
 
 		if (
 			availability === AVAILABILITY_TYPE.LIMITED &&
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			remaining < 10 &&
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			remaining > 0
 		) {
 			return (
 				<Booster>
 					<BoltIconSvg />
 					<LSpan className='availability info-text block'>
-
 						<Conditional if={isSeatmapFlow}>
 							{strings.VPVI_SELLING_FAST}
 						</Conditional>

@@ -7,7 +7,7 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    seats?: string;
+	seats?: string;
 };
 
 const SeatsInfo = ({ seats }: Props) => {

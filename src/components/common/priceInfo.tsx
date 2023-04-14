@@ -10,9 +10,9 @@ import LeftRightContent from '../mobile/leftRightContent';
 import LSpan from './localizedTags/localizedSpan';
 
 type Props = {
-    priceTag: any;
-    hasSingleTour?: boolean;
-    showFrom?: boolean;
+	priceTag: any;
+	hasSingleTour?: boolean;
+	showFrom?: boolean;
 };
 
 const PriceInfo = ({ hasSingleTour, priceTag, showFrom }: Props) => {

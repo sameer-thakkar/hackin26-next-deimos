@@ -30,10 +30,10 @@ export const paymentGatewayStore = (state = {}, action: any) => {
 			return {
 				...state,
 				customPaymentFieldValues: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state?.['customPaymentFieldValues'],
 					[paymentMethod]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.['customPaymentFieldValues']?.[paymentMethod],
 						[customFieldId]: value,
 					},
@@ -43,17 +43,20 @@ export const paymentGatewayStore = (state = {}, action: any) => {
 		case ActionTypes.DISABLE_PAYMENT_METHOD: {
 			const { paymentMethod: paymentMethodToBeDisabled } = action.payload;
 			const {
-// @ts-expect-error TS(2339): Property 'paymentGatewayDetails' does not exist on... Remove this comment to see the full error message
+				// @ts-expect-error TS(2339): Property 'paymentGatewayDetails' does not exist on... Remove this comment to see the full error message
 				paymentGatewayDetails: { paymentMethodsInfo },
 			} = state;
 			return {
-    ...state,
-    paymentGatewayDetails: {
-        ...(state as any)?.paymentGatewayDetails,
-        // @ts-expect-error TS(7031): Binding element 'paymentMethod' implicitly has an ... Remove this comment to see the full error message
-        paymentMethodsInfo: paymentMethodsInfo.filter(({ paymentMethod }) => paymentMethod !== paymentMethodToBeDisabled),
-    },
-};
+				...state,
+				paymentGatewayDetails: {
+					...(state as any)?.paymentGatewayDetails,
+					paymentMethodsInfo: paymentMethodsInfo.filter(
+						// @ts-expect-error TS(7031): Binding element 'paymentMethod' implicitly has an ... Remove this comment to see the full error message
+						({ paymentMethod }) =>
+							paymentMethod !== paymentMethodToBeDisabled,
+					),
+				},
+			};
 		}
 		default:
 			return state;

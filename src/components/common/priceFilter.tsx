@@ -1,4 +1,3 @@
-
 import React from 'react';
 import InputRange from 'react-input-range';
 import styled from 'styled-components';

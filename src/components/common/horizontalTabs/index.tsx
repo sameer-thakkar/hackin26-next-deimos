@@ -66,20 +66,20 @@ const HorizontalTabs = ({
 			noDefault
 		>
 			<StarredCategories
-// @ts-expect-error TS(2322): Type 'TStarredCategoriesAndSubCategoriesList | und... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'TStarredCategoriesAndSubCategoriesList | und... Remove this comment to see the full error message
 				starredCategoriesAndSubcategories={
 					starredCategoriesAndSubcategories
 				}
 				city={city}
 				trackClick={trackThemeSelected}
-// @ts-expect-error TS(2322): Type 'MutableRefObject<HTMLDivElement | undefined>... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'MutableRefObject<HTMLDivElement | undefined>... Remove this comment to see the full error message
 				ref={ref}
 			/>
 			<CategoriesAndSubCategories
 				className={className}
 				categoriesAndSubcategories={categoriesAndSubcategories}
 				city={city}
-// @ts-expect-error TS(2322): Type 'MutableRefObject<HTMLDivElement | undefined>... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'MutableRefObject<HTMLDivElement | undefined>... Remove this comment to see the full error message
 				ref={ref}
 				trackClick={trackThemeSelected}
 				isMobile={isMobile}

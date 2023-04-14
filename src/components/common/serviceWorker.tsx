@@ -24,9 +24,9 @@ class ServiceWorker extends React.Component {
 						registration.onupdatefound = function () {
 							const installingWorker = registration.installing;
 
-// @ts-expect-error TS(2531): Object is possibly 'null'.
+							// @ts-expect-error TS(2531): Object is possibly 'null'.
 							installingWorker.onstatechange = function () {
-// @ts-expect-error TS(2531): Object is possibly 'null'.
+								// @ts-expect-error TS(2531): Object is possibly 'null'.
 								switch (installingWorker.state) {
 									case 'installed':
 										if (

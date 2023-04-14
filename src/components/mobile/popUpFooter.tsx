@@ -1,11 +1,11 @@
 import React from 'react';
 
 type Props = {
-    children?: any;
-    visible?: boolean;
+	children?: any;
+	visible?: boolean;
 };
 
-const PopUpFooter =(props: Props) => {
+const PopUpFooter = (props: Props) => {
 	const { visible, children } = props;
 	return (
 		<div

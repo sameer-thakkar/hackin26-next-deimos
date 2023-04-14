@@ -1,4 +1,3 @@
-
 import styled from 'styled-components';
 
 import Accordion from './accordion';
@@ -12,12 +11,18 @@ const Wrapper = styled.div`
 `;
 
 type Props = {
-    body?: any[];
-    heading?: string;
+	body?: any[];
+	heading?: string;
+	useSchema?: boolean;
+	isAccordionPanelOpen?: boolean;
 };
 
-// @ts-expect-error TS(2339): Property 'useSchema' does not exist on type 'Props... Remove this comment to see the full error message
-const AccordionSection = ({ heading, body, useSchema, isAccordionPanelOpen = false, }: Props) => {
+const AccordionSection = ({
+	heading,
+	body,
+	useSchema,
+	isAccordionPanelOpen = false,
+}: Props) => {
 	return (
 		<Wrapper>
 			<Accordion

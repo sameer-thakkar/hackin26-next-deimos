@@ -113,12 +113,12 @@ const VoucherBody = ({
 	return (
 		<VoucherContainer>
 			<VoucherLogoContainer>
-{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
+				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
 			</VoucherLogoContainer>
 
 			<Conditional if={isDummy}>
-{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
+				{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 				<CalloutBanner type='isDummy' />
 			</Conditional>
 
@@ -160,7 +160,6 @@ const VoucherBody = ({
 				</Conditional>
 			</VoucherHeaderContainer>
 			<VoucherTicketContainer>
-
 				<Conditional
 					if={
 						calloutVisibilityOverride !==
@@ -196,14 +195,13 @@ const VoucherBody = ({
 					</div>
 				</Conditional>
 
-
 				<Conditional if={escortedEntry}>
-{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
+					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner type='isEscortedEntry' />
 				</Conditional>
 
 				<Conditional if={slotSubmissionLink}>
-{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
+					{/* @ts-expect-error TS(2786): 'CalloutBanner' cannot be used as a JSX component. */}
 					<CalloutBanner
 						type='isPseudoOpenDated'
 						availableSlotsLink={availableSlotsLink}

@@ -10,7 +10,7 @@ type Props = {
 	maxNumber?: number;
 	currency?: any;
 	onPersonSelectionChange?: (...args: any[]) => any;
-	product:any;
+	product: any;
 	breakup: any;
 };
 

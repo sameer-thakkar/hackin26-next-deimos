@@ -5,12 +5,11 @@ import { ClockCircleSvg } from 'Assets/svg/mobile/bookingPage';
 import { getDuration } from 'Utils/tourUtils';
 
 type Props = {
-    inventoryType?: string;
-    duration?: string;
+	inventoryType?: string;
+	duration?: string;
 };
 
 class DurationText extends React.PureComponent<Props> {
-
 	constructor(props: Props) {
 		super(props);
 	}

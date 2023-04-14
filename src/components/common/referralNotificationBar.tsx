@@ -21,14 +21,13 @@ if (!isServer()) {
 }
 
 type OwnProps = {
-    mobile?: boolean;
+	mobile?: boolean;
 };
 
 type State = any;
 
 type Props = OwnProps & typeof ReferralNotificationBar.defaultProps;
 class ReferralNotificationBar extends React.Component<Props, State> {
-
 	static defaultProps = {
 		mobile: false,
 	};
@@ -60,30 +59,42 @@ class ReferralNotificationBar extends React.Component<Props, State> {
 		if ((this as any).referralLogin) {
 			if ((this as any).referralLogin.success) {
 				(this as any).showObj = {
-    headerText: `${this.props.mobile ? 'Congrats' : 'Congratulations'} ${(this as any).referralLogin.name ? ', ' : ''}${(this as any).referralLogin.name}!`,
-    bodyText: `Your wallet has been credited ${(this as any).referralLogin.credit
-        ? `with ${(this as any).referralLogin.localSymbol}${(this as any).referralLogin.credit}`
-        : ''}`,
-    buttonText: 'Earn More',
-    buttonLink: `/profile/${PROFILE_PAGE_TAB.CREDITS}`,
-    buttonTarget: '_blank',
-    svgSymbolID: 'wallet',
-};
+					headerText: `${
+						this.props.mobile ? 'Congrats' : 'Congratulations'
+					} ${(this as any).referralLogin.name ? ', ' : ''}${
+						(this as any).referralLogin.name
+					}!`,
+					bodyText: `Your wallet has been credited ${
+						(this as any).referralLogin.credit
+							? `with ${(this as any).referralLogin.localSymbol}${
+									(this as any).referralLogin.credit
+							  }`
+							: ''
+					}`,
+					buttonText: 'Earn More',
+					buttonLink: `/profile/${PROFILE_PAGE_TAB.CREDITS}`,
+					buttonTarget: '_blank',
+					svgSymbolID: 'wallet',
+				};
 				return;
 			}
 			(this as any).showObj = {
-    headerText: this.props.mobile
-        ? null
-        : 'Sorry, you have already redeemed this credit.',
-    bodyText: this.props.mobile
-        ? 'You’ve already redeemed this credit. But you can invite & earn more.'
-        : `But wait! Offer your friends ${(this as any).referralLogin.localSymbol}${(this as any).referralLogin.offerMoney} to try us 
-					and get ${(this as any).referralLogin.localSymbol}${(this as any).referralLogin.getMoney} off any Headout experience when they do.`,
-    buttonText: this.props.mobile ? 'Earn More' : 'Invite friends',
-    buttonLink: `/profile${PROFILE_PAGE_TAB.CREDITS}`,
-    buttonTarget: '_blank',
-    svgSymbolID: 'wallet-money',
-};
+				headerText: this.props.mobile
+					? null
+					: 'Sorry, you have already redeemed this credit.',
+				bodyText: this.props.mobile
+					? 'You’ve already redeemed this credit. But you can invite & earn more.'
+					: `But wait! Offer your friends ${
+							(this as any).referralLogin.localSymbol
+					  }${(this as any).referralLogin.offerMoney} to try us 
+					and get ${(this as any).referralLogin.localSymbol}${
+							(this as any).referralLogin.getMoney
+					  } off any Headout experience when they do.`,
+				buttonText: this.props.mobile ? 'Earn More' : 'Invite friends',
+				buttonLink: `/profile${PROFILE_PAGE_TAB.CREDITS}`,
+				buttonTarget: '_blank',
+				svgSymbolID: 'wallet-money',
+			};
 		}
 	};
 
@@ -95,45 +106,62 @@ class ReferralNotificationBar extends React.Component<Props, State> {
 	render() {
 		if (this.referralLogin) {
 			return (
-				<div id='referral-notification-bar-wrapper' className={this.state.transition ? 'transition' : ''}>
-				<div className='referral-notification-bar-container' ref={div => {
-										(this as any).referralNotificationBar = div;
-				}}>
-					<div className='core-column-container referral-notification-bar-inner'>
-						<div className='referral-notification-bar-svg-wrapper'>
-							<EmbedSVG path={(this as any).rcInviteSvg} symbolID={(this as any).showObj.svgSymbolID}/>
-						</div>
-						<div className='referral-notification-bar-content-wrapper'>
-							<div className='core-section-header referral-notification-bar-header'>
+				<div
+					id='referral-notification-bar-wrapper'
+					className={this.state.transition ? 'transition' : ''}
+				>
+					<div
+						className='referral-notification-bar-container'
+						ref={div => {
+							(this as any).referralNotificationBar = div;
+						}}
+					>
+						<div className='core-column-container referral-notification-bar-inner'>
+							<div className='referral-notification-bar-svg-wrapper'>
+								<EmbedSVG
+									path={(this as any).rcInviteSvg}
+									symbolID={(this as any).showObj.svgSymbolID}
+								/>
+							</div>
+							<div className='referral-notification-bar-content-wrapper'>
+								<div className='core-section-header referral-notification-bar-header'>
 									<span className='referral-notification-bar-header-text'>
 										{(this as any).showObj.headerText}
 									</span>
-							</div>
-							<div className='referral-notification-bar-body'>
+								</div>
+								<div className='referral-notification-bar-body'>
 									<span className='referral-notification-bar-body-text'>
 										{(this as any).showObj.bodyText}
 									</span>
+								</div>
+							</div>
+							<div className='referral-notification-bar-button-wrapper'>
+								<Link
+									href={(this as any).showObj.buttonLink}
+									target={(this as any).showObj.buttonTarget}
+								>
+									<a>
+										<Button
+											styleClassName='referral-notification-button'
+											onClick={this.onClick}
+											primary={false}
+										>
+											{(this as any).showObj.buttonText}
+										</Button>
+									</a>
+								</Link>
 							</div>
 						</div>
-						<div className='referral-notification-bar-button-wrapper'>
-{/* @ts-expect-error TS(2322): Type '{ children: Element; to: any; target: any; }... Remove this comment to see the full error message */}
-														<Link to={(this as any).showObj.buttonLink} target={(this as any).showObj.buttonTarget}>
-								<a>
-									<Button styleClassName='referral-notification-button' onClick={this.onClick}
-											primary={false}>
-										{(this as any).showObj.buttonText}
-									</Button>
-								</a>
-							</Link>
+						<div
+							className='cancel-button'
+							onClick={() => {
+								this.cancel();
+							}}
+						>
+							<CancelSvg />
 						</div>
 					</div>
-					<div className='cancel-button' onClick={() => {
-						this.cancel();
-					}}>
-						<CancelSvg/>
-					</div>
 				</div>
-			</div>
 			);
 		}
 		return null;

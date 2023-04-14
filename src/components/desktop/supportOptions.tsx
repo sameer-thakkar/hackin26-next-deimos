@@ -12,11 +12,10 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import HoverLink from './hoverLink';
 
 type Props = {
-    currentCityPhoneNumber?: string;
+	currentCityPhoneNumber?: string;
 };
 
 class SupportOptionsDropdown extends React.PureComponent<Props> {
-
 	getSupportText = () => {
 		const text = strings.CPTI_SUPPORT;
 		return (

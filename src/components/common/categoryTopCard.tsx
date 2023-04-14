@@ -1,16 +1,15 @@
 import React from 'react';
 
 type Props = {
-    heading?: string;
-    imageURL?: string;
-    className?: string;
-    cityName?: string;
-    imageWidth?: number;
-    imageHeight?: number;
+	heading?: string;
+	imageURL?: string;
+	className?: string;
+	cityName?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 };
 
 class CategoryTopCard extends React.Component<Props> {
-
 	getCategoryTopCard = () => (
 		<div
 			className={`category-top-card-wrapper ${

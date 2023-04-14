@@ -8,14 +8,13 @@ import { strings } from 'Constants/strings';
 import Modal from '../common/modal';
 
 type Props = {
-    info?: string;
-    images?: any[];
+	info?: string;
+	images?: any[];
 };
 
 type State = any;
 
 class Alert extends React.Component<Props, State> {
-
 	state = {
 		modalActive: false,
 	};
@@ -44,7 +43,7 @@ class Alert extends React.Component<Props, State> {
 									renderCenterLeftControls={() => null}
 									renderCenterRightControls={() => null}
 								>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+									{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 									{this.props.images.map((image, index) => {
 										return (
 											<img

@@ -1,24 +1,23 @@
 import React from 'react';
 
 type Props = {
-    id?: number;
-    personType?: string;
-    displayName?: string;
-    profileText?: string;
-    selectedNumber: number;
-    minNumber?: number;
-    maxNumber?: number;
-    price: number;
-    cutPrice?: string;
-    onSelectionChange?: (...args: any[]) => any;
-		isPriceFromBreakup?: boolean;
+	id?: number;
+	personType?: string;
+	displayName?: string;
+	profileText?: string;
+	selectedNumber: number;
+	minNumber?: number;
+	maxNumber?: number;
+	price: number;
+	cutPrice?: string;
+	onSelectionChange?: (...args: any[]) => any;
+	isPriceFromBreakup?: boolean;
 };
 
 export default class PersonNumberPicker extends React.Component<Props> {
-
 	componentDidMount() {
 		const { onSelectionChange, personType, selectedNumber } = this.props;
-// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onSelectionChange(personType, selectedNumber, false);
 	}
 

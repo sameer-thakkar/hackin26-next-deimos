@@ -8,7 +8,7 @@ import LH2 from './localizedTags/localizedHeading2';
 import LP from './localizedTags/localizedParagraph';
 
 type Props = {
-    email?: string;
+	email?: string;
 };
 
 const LoginEmailSent = ({ email }: Props) => (

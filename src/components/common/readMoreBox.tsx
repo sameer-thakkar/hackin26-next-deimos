@@ -1,4 +1,3 @@
-
 import React from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
@@ -37,15 +36,21 @@ const MoreInclusionsSection = styled.div`
 `;
 
 type Props = {
-    height?: number;
-    className?: string;
-    children?: React.ReactNode;
-    isInclusions?: boolean;
-    expandedClassName?: string;
+	height?: number;
+	className?: string;
+	children?: React.ReactNode;
+	isInclusions?: boolean;
+	expandedClassName?: string;
+	readMoreHeight?: string | number;
 };
 
-// @ts-expect-error TS(2339): Property 'readMoreHeight' does not exist on type '... Remove this comment to see the full error message
-const ReadMoreBox = ({ height, className, children, isInclusions, readMoreHeight, }: Props) => {
+const ReadMoreBox = ({
+	height,
+	className,
+	children,
+	isInclusions,
+	readMoreHeight,
+}: Props) => {
 	const [isExpanded, setIsExpanded] = React.useState(false);
 	const isDesktop = PlatformUtils.isDesktop();
 	const readMoreContainerClass = classNames({

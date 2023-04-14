@@ -7,7 +7,7 @@ const getTitle = () => 'Headout - Supply Partner Onboarding';
 
 const supplyPartnerRegistration = () => (
 	<>
-{/* @ts-expect-error TS(2322): Type '{ title: string; }' is not assignable to typ... Remove this comment to see the full error message */}
+		{/* @ts-expect-error TS(2322): Type '{ title: string; }' is not assignable to typ... Remove this comment to see the full error message */}
 		<HelmetUtilities title={getTitle()} />
 		<EmbedTypeform />
 		<Container>

@@ -1,5 +1,4 @@
 import React, { forwardRef } from 'react';
-// @ts-expect-error
 import Slider from 'react-slick';
 import styled from 'styled-components';
 

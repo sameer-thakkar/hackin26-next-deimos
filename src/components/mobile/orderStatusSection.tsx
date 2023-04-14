@@ -66,10 +66,10 @@ const OrderPopupStatus = styled.div`
 `;
 
 type Props = {
-    orderStatusText?: string;
-    isFetching?: boolean;
-    className?: string;
-    tickets?: any;
+	orderStatusText?: string;
+	isFetching?: boolean;
+	className?: string;
+	tickets?: any;
 };
 
 // @ts-expect-error TS(2339): Property 'email' does not exist on type 'Props'.

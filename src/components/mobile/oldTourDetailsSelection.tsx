@@ -74,12 +74,13 @@ const TitleText = styled.div`
 	}
 `;
 
-const ButtonWrapper = styled.div `
+const ButtonWrapper = styled.div`
 	width: 100%;
 	position: fixed;
 	display: grid;
 	grid-auto-flow: column;
-	grid-template-columns: ${props => (props as any).fullWidthButton ? 'none' : 'repeat(2, 1fr)'};
+	grid-template-columns: ${props =>
+		(props as any).fullWidthButton ? 'none' : 'repeat(2, 1fr)'};
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
@@ -118,19 +119,30 @@ const DateTime = styled.div`
 `;
 
 type Props = {
-    id: string;
-    tourId: string;
-    pricing: any;
-    selectionState: any;
-    isLastStep: boolean;
-    currentStep: number;
-    jumpToStep: (...args: any[]) => any;
-    currentSubstep: string;
-    jumpToSubstep: (...args: any[]) => any;
+	id: string;
+	tourId: string;
+	pricing: any;
+	selectionState: any;
+	isLastStep: boolean;
+	currentStep: number;
+	jumpToStep: (...args: any[]) => any;
+	currentSubstep: string;
+	jumpToSubstep: (...args: any[]) => any;
 	paxSelectionInfo: any;
 };
 
-const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep, currentStep, jumpToStep, currentSubstep, jumpToSubstep, paxSelectionInfo, }: Props) => {
+const TourDetailsSelection = ({
+	id,
+	tourId,
+	pricing,
+	selectionState,
+	isLastStep,
+	currentStep,
+	jumpToStep,
+	currentSubstep,
+	jumpToSubstep,
+	paxSelectionInfo,
+}: Props) => {
 	const activeTab = React.useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const { tourMinInventoryData } = useSelector(state => {
@@ -202,7 +214,7 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 				false,
 				false,
 			);
-// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
+			// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 			pushPageQuery(
 				{
 					[dateQueryParam]: selectedTourDate,
@@ -212,16 +224,16 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 			);
 			jumpToSubstep(COMBO_SUBSTEP.PAX_FIELDS);
 			(activeTab.current as any)?.scrollIntoView({
-    behavior: 'smooth',
-});
+				behavior: 'smooth',
+			});
 			trackBookingFlowCTAClick({
 				label: EN.NEXT,
 				tgid: id,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				drawerType: TOUR_SELECTION_MODAL.TIME,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				flowType: ANALYTICS_FLOW_TYPE.COMBO,
-// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 				ranking: currentStep,
 			});
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
@@ -249,7 +261,7 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 				const {
 					calculatedRoute: checkoutLink,
 					calculatedPagesRoute: checkoutRoute,
-// @ts-expect-error TS(2345): Argument of type '{ id: string; lang: string | str... Remove this comment to see the full error message
+					// @ts-expect-error TS(2345): Argument of type '{ id: string; lang: string | str... Remove this comment to see the full error message
 				} = getBookingFlowRoutes({
 					id,
 					lang,
@@ -259,11 +271,11 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 				trackBookingFlowCTAClick({
 					label: EN.PROCEED_TO_PAYMENT,
 					tgid: id,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					drawerType: TOUR_SELECTION_MODAL.PAX,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
-// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 					ranking: currentStep,
 				});
 				Router.push(checkoutRoute, checkoutLink);
@@ -273,21 +285,21 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 					false,
 					false,
 				);
-// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
+				// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 				pushPageQuery(getSanitizedTourPaxQuery(people, tourId), false);
 				jumpToStep(currentStep + 1);
 				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);
 				(activeTab.current as any)?.scrollIntoView({
-    behavior: 'smooth',
-});
+					behavior: 'smooth',
+				});
 				trackBookingFlowCTAClick({
 					label: EN.NEXT,
 					tgid: id,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					drawerType: TOUR_SELECTION_MODAL.PAX,
-// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
-// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
+					// @ts-expect-error TS(2322): Type 'number' is not assignable to type 'null | un... Remove this comment to see the full error message
 					ranking: currentStep,
 				});
 				trackEvent({
@@ -303,7 +315,6 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 	return (
 		<TourDetailsWrapper ref={activeTab}>
 			<TabContent>
-
 				<Conditional if={currentSubstep === COMBO_SUBSTEP.DATE_TIME}>
 					<TitleText>
 						<LSpan className='select-text'>
@@ -328,7 +339,7 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 						</LSpan>
 					</TitleText>
 					{!!paxSelectionInfo && (
-// @ts-expect-error TS(2741): Property 'id' is missing in type '{ markdown: any;... Remove this comment to see the full error message
+						// @ts-expect-error TS(2741): Property 'id' is missing in type '{ markdown: any;... Remove this comment to see the full error message
 						<BookPageBanner
 							markdown={paxSelectionInfo}
 							showHeading={false}
@@ -338,10 +349,9 @@ const TourDetailsSelection = ({ id, tourId, pricing, selectionState, isLastStep,
 				</Conditional>
 			</TabContent>
 			<ButtonWrapper
-// @ts-expect-error TS(2769): No overload matches this call.
+				// @ts-expect-error TS(2769): No overload matches this call.
 				fullWidthButton={currentSubstep !== COMBO_SUBSTEP.PAX_FIELDS}
 			>
-
 				<Conditional if={currentSubstep === COMBO_SUBSTEP.PAX_FIELDS}>
 					<TourSelectionDetails>
 						<TourName>

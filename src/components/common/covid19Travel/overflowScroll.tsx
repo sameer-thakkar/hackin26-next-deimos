@@ -26,7 +26,7 @@ const OverflowScroll: React.FC<{
 			{children.map((child, index) => (
 				<Child
 					key={index}
-// @ts-expect-error TS(2769): No overload matches this call.
+					// @ts-expect-error TS(2769): No overload matches this call.
 					minWidth={minWidthChild}
 					marginBottom={marginBottom}
 				>

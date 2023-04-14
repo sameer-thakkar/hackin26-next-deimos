@@ -12,12 +12,7 @@ import { getApiBaseUrl } from 'Utils/urlUtils';
  * @param alertType
  */
 
-export const sendAlertData = ({
-    email,
-    tourId,
-    cityName,
-    alertType
-}: any) => {
+export const sendAlertData = ({ email, tourId, cityName, alertType }: any) => {
 	const request = getPostRequest({ email, tourId, cityName, alertType });
 
 	return fetch(`${getApiBaseUrl()}/api/v1/alert/log-alert-details`, request)

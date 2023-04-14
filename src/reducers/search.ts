@@ -15,24 +15,24 @@ export const searchResults = (state = {}, action: any) => {
 				return {
 					...state,
 					[query]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state[query],
 						[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+							// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 							...state[query][
 								!isWorldWideSearch && cityCode
 									? cityCode
 									: 'WORLD'
 							],
 							results: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+								// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 								...state?.[query][
 									!isWorldWideSearch && cityCode
 										? cityCode
 										: 'WORLD'
 								]?.['results'],
 								[type]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+									// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 									...state?.[query]?.[
 										!isWorldWideSearch && cityCode
 											? cityCode
@@ -45,9 +45,13 @@ export const searchResults = (state = {}, action: any) => {
 					},
 				};
 			}
-			const prevProducts = (state as any).searchResults?.[query]?.[!isWorldWideSearch && cityCode ? cityCode : 'WORLD'].results.products;
+			const prevProducts = (state as any).searchResults?.[query]?.[
+				!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+			].results.products;
 
-			const prevCollections = (state as any).searchResults?.[query]?.[!isWorldWideSearch && cityCode ? cityCode : 'WORLD'].results.collections;
+			const prevCollections = (state as any).searchResults?.[query]?.[
+				!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
+			].results.collections;
 
 			const results = {
 				products: { hits: [], isFetching: true, ...prevProducts },
@@ -60,15 +64,15 @@ export const searchResults = (state = {}, action: any) => {
 			return {
 				...state,
 				[query]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state[query],
 					[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.[query]?.[
 							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
 						],
 						results: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+							// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 							...state?.[query]?.[
 								!isWorldWideSearch && cityCode
 									? cityCode
@@ -77,7 +81,7 @@ export const searchResults = (state = {}, action: any) => {
 							...results,
 							[type]: {
 								...results[type],
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+								// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 								...state?.[query]?.[
 									!isWorldWideSearch && cityCode
 										? cityCode
@@ -105,7 +109,7 @@ export const searchResults = (state = {}, action: any) => {
 			const fResults = (
 				showMore
 					? // @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-  state?.[query]?.[
+					  state?.[query]?.[
 							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
 					  ]?.results?.[productOnly ? 'products' : 'collections']
 							?.hits || []
@@ -114,7 +118,7 @@ export const searchResults = (state = {}, action: any) => {
 			const finalNumHits =
 				(showMore
 					? // @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-  state?.[query]?.[
+					  state?.[query]?.[
 							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
 					  ]?.results?.[productOnly ? 'products' : 'collections']
 							?.nHits || 0
@@ -133,17 +137,17 @@ export const searchResults = (state = {}, action: any) => {
 				return {
 					...state,
 					[query]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.[query],
 						[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+							// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 							...state?.[query]?.[
 								!isWorldWideSearch && cityCode
 									? cityCode
 									: 'WORLD'
 							],
 							results: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+								// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 								...state?.[query]?.[
 									!isWorldWideSearch && cityCode
 										? cityCode
@@ -158,15 +162,15 @@ export const searchResults = (state = {}, action: any) => {
 			return {
 				...state,
 				[query]: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 					...state?.[query],
 					[!isWorldWideSearch && cityCode ? cityCode : 'WORLD']: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+						// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 						...state?.[query]?.[
 							!isWorldWideSearch && cityCode ? cityCode : 'WORLD'
 						],
 						results: {
-// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+							// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 							...state?.[query]?.[
 								!isWorldWideSearch && cityCode
 									? cityCode

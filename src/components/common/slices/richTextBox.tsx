@@ -1,4 +1,3 @@
-
 import styled from 'styled-components';
 
 import RichContent from './richContent';
@@ -14,18 +13,18 @@ const Wrapper = styled.div`
 `;
 
 type Props = {
-    items?: any[];
+	items?: any[];
 };
 
 // @ts-expect-error TS(2339): Property 'renderH2AsAccordion' does not exist on t... Remove this comment to see the full error message
 const RichTextBox = ({ items, renderH2AsAccordion }: Props) => {
 	return (
 		<Wrapper>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+			{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 			{items.map((block, index) => (
 				<Content key={index}>
 					<RichContent
-// @ts-expect-error TS(2322): Type '{ renderH2AsAccordion: any; render: any; }' ... Remove this comment to see the full error message
+						// @ts-expect-error TS(2322): Type '{ renderH2AsAccordion: any; render: any; }' ... Remove this comment to see the full error message
 						renderH2AsAccordion={renderH2AsAccordion}
 						render={block.text}
 					/>

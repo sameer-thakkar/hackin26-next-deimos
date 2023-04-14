@@ -6,9 +6,9 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import NoTailArrow from '../common/noTailArrow';
 
 type Props = {
-    pricing?: any;
-    clickedTourId?: number;
-    onRemoveClickedTour?: (...args: any[]) => any;
+	pricing?: any;
+	clickedTourId?: number;
+	onRemoveClickedTour?: (...args: any[]) => any;
 };
 
 class TimesHeader extends React.Component<Props> {

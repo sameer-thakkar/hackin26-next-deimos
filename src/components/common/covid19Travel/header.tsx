@@ -134,7 +134,7 @@ export const HeaderDropdown: React.FC<{
 		() => {
 			if (!isMobile) setHeaderDropdown(false);
 		},
-// @ts-expect-error TS(2322): Type 'MutableRefObject<null>' is not assignable to... Remove this comment to see the full error message
+		// @ts-expect-error TS(2322): Type 'MutableRefObject<null>' is not assignable to... Remove this comment to see the full error message
 		[headerDropdownRef],
 	);
 	return (
@@ -214,7 +214,7 @@ const Header: React.FC<{ isMobile: boolean; isSticky?: boolean }> = ({
 			`}
 		>
 			<HeaderInternal>
-{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
+				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl='/' />
 				{isMobile ? (
 					<div

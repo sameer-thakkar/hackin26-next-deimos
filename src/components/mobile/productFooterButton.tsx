@@ -3,9 +3,9 @@ import React from 'react';
 import LSpan from '../common/localizedTags/localizedSpan';
 
 type Props = {
-    className?: string;
-    text?: string;
-    onClick?: (...args: any[]) => any;
+	className?: string;
+	text?: string;
+	onClick?: (...args: any[]) => any;
 };
 
 const ProductFooterButton = ({ className, text, onClick }: Props) => (

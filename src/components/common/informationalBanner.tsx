@@ -33,15 +33,20 @@ const InfoBanner = styled.div`
 `;
 
 type Props = {
-    cancellationPolicy?: any;
-    type?: string;
-    booking?: any;
-    ticketValidity?: any;
+	cancellationPolicy?: any;
+	type?: string;
+	booking?: any;
+	ticketValidity?: any;
 };
 
-const InformationalBanner = ({ cancellationPolicy, type, ticketValidity, booking, }: Props) => {
+const InformationalBanner = ({
+	cancellationPolicy,
+	type,
+	ticketValidity,
+	booking,
+}: Props) => {
 	const { cancellable } = cancellationPolicy ?? {};
-// @ts-expect-error TS(2345): Argument of type '{ cancellationPolicy: any; ticke... Remove this comment to see the full error message
+	// @ts-expect-error TS(2345): Argument of type '{ cancellationPolicy: any; ticke... Remove this comment to see the full error message
 	const bannerContent = getCancellationPolicyString({
 		cancellationPolicy,
 		ticketValidity,
@@ -51,7 +56,6 @@ const InformationalBanner = ({ cancellationPolicy, type, ticketValidity, booking
 
 	if (!cancellable) return null;
 	return (
-
 		<Conditional if={type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO}>
 			<InfoBanner>
 				<div className={'content'}>

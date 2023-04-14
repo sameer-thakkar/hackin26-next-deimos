@@ -252,14 +252,20 @@ const CoreToolTipText = styled.div`
 `;
 
 type Props = {
-    children?: any;
-    position?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r' | 'tc' | 'bc';
-    className?: string;
-    show?: boolean;
+	children?: any;
+	position?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r' | 'tc' | 'bc';
+	className?: string;
+	show?: boolean;
+	onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
 };
 
-// @ts-expect-error TS(2339): Property 'onMouseEnter' does not exist on type 'Pr... Remove this comment to see the full error message
-const ToolTip = ({ children, show, position, className, onMouseEnter }: Props) => {
+const ToolTip = ({
+	children,
+	show,
+	position,
+	className,
+	onMouseEnter,
+}: Props) => {
 	const pos = position || 'bl';
 	const hide = show ? '' : 'core-tooltip-hide';
 

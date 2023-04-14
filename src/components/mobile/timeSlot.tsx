@@ -10,12 +10,11 @@ import {
 } from 'Utils/timeSlotUtils';
 
 type Props = {
-    timeSlot?: any;
-    onClick?: (...args: any[]) => any;
+	timeSlot?: any;
+	onClick?: (...args: any[]) => any;
 };
 
 class TimeSlot extends React.Component<Props> {
-
 	onClick = () => {
 		const { onClick } = this.props;
 		if (onClick) onClick();

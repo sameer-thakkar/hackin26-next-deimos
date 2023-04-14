@@ -1,19 +1,19 @@
 import React from 'react';
 
 type OwnProps = {
-    className?: string;
-    label?: string;
-    value?: string;
-    required?: boolean;
-    description?: string;
-    errorMessage?: string;
+	className?: string;
+	label?: string;
+	value?: string;
+	required?: boolean;
+	description?: string;
+	errorMessage?: string;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
 type Props = OwnProps & typeof TextInput.defaultProps;
 
 // @ts-expect-error TS(7022): 'TextInput' implicitly has type 'any' because it d... Remove this comment to see the full error message
-const TextInput =(props: Props) => {
+const TextInput = (props: Props) => {
 	const {
 		className,
 		label,

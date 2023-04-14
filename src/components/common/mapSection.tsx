@@ -46,16 +46,16 @@ const MapSectionWrapper = styled.div`
 `;
 
 const MapSection = ({
-// @ts-expect-error TS(7031): Binding element 'disableTranslate' implicitly has ... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'disableTranslate' implicitly has ... Remove this comment to see the full error message
 	disableTranslate,
-// @ts-expect-error TS(7031): Binding element 'latitude' implicitly has an 'any'... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'latitude' implicitly has an 'any'... Remove this comment to see the full error message
 	latitude,
-// @ts-expect-error TS(7031): Binding element 'longitude' implicitly has an 'any... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'longitude' implicitly has an 'any... Remove this comment to see the full error message
 	longitude,
-// @ts-expect-error TS(7031): Binding element 'address' implicitly has an 'any' ... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'address' implicitly has an 'any' ... Remove this comment to see the full error message
 	address,
 	isMobile = false,
-// @ts-expect-error TS(7031): Binding element 'onAddressClick' implicitly has an... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'onAddressClick' implicitly has an... Remove this comment to see the full error message
 	onAddressClick,
 }) => {
 	const lazyGMapOptions = isMobile
@@ -82,10 +82,9 @@ const MapSection = ({
 
 	return (
 		<Wrapper onClick={e => e.stopPropagation()}>
-
 			<Conditional if={latitude}>
 				<AddressWrapper onClick={handleAddressClick}>
-{/* @ts-expect-error TS(2741): Property 'otherProps' is missing in type '{ stroke... Remove this comment to see the full error message */}
+					{/* @ts-expect-error TS(2741): Property 'otherProps' is missing in type '{ stroke... Remove this comment to see the full error message */}
 					<MapIconSvgNew stroke={colors.GREY_DS.G2} />
 					<p
 						className={`address-detail ${
@@ -97,11 +96,10 @@ const MapSection = ({
 				</AddressWrapper>
 			</Conditional>
 
-
 			<Conditional if={latitude}>
 				<MapSectionWrapper>
 					<LazyGMap
-// @ts-expect-error TS(2322): Type '{ lat: any; lng: any; width: string; height:... Remove this comment to see the full error message
+						// @ts-expect-error TS(2322): Type '{ lat: any; lng: any; width: string; height:... Remove this comment to see the full error message
 						lat={latitude}
 						lng={longitude}
 						width='100%'

@@ -300,7 +300,8 @@ export const pricingStore = (state = {}, action) => {
 				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
 				: pricingJSON;
 			const currentAvailabilities = !flushExistingInventories
-				? (state as any)?.byProductId?.[String(productId)]?.availabilities ?? []
+				? (state as any)?.byProductId?.[String(productId)]
+						?.availabilities ?? []
 				: [];
 
 			const pricing = createPricingFromJson(

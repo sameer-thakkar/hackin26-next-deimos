@@ -1,8 +1,8 @@
 import React from 'react';
 
 type Props = {
-    html?: string;
-    className?: string;
+	html?: string;
+	className?: string;
 };
 
 class DangerousHTML extends React.Component<Props> {
@@ -17,7 +17,7 @@ class DangerousHTML extends React.Component<Props> {
 		return html ? (
 			<div
 				className={this.props.className || ''}
-// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+				// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 				dangerouslySetInnerHTML={{ __html: this.props.html }}
 			/>
 		) : null;

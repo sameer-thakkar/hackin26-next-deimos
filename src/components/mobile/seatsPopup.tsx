@@ -1,8 +1,8 @@
 import React from 'react';
 
 type Props = {
-    show?: boolean;
-    text?: string;
+	show?: boolean;
+	text?: string;
 };
 
 const SeatsPopup = ({ show, text }: Props) => (

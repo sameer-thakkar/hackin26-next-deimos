@@ -413,7 +413,6 @@ class HeaderUserBox extends React.Component<
 								>
 									<div className='account-item wallet-wrapper'>
 										<LinkWrapper
-											// @ts-expect-error TS(2322): Type '{ children: Element; href: string; url: stri... Remove this comment to see the full error message
 											href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 											url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 											className={'item-link'}

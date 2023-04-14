@@ -1,9 +1,9 @@
 import React from 'react';
 
 type Props = {
-    path?: string;
-    symbolID?: string;
-    className?: string;
+	path?: string;
+	symbolID?: string;
+	className?: string;
 };
 
 const EmbedSVG = ({ path, symbolID, ...otherProps }: Props) => (

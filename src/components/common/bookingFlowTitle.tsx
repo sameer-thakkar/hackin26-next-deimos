@@ -30,7 +30,7 @@ const Span = styled.span`
 `;
 
 type Props = {
-    title?: string;
+	title?: string;
 };
 
 // @ts-expect-error TS(2339): Property 'children' does not exist on type 'Props'... Remove this comment to see the full error message

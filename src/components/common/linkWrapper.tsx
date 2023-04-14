@@ -1,18 +1,25 @@
 import React from 'react';
 import Link from 'next/link';
-import PropTypes from 'prop-types';
 
 type Props = {
-    url?: string;
-    isExternalLink?: boolean;
-    noLinkCondition?: any;
-    children?: React.ReactNode;
-    className?: string;
-    linkProps?: any;
+	url?: string;
+	isExternalLink?: boolean;
+	noLinkCondition?: any;
+	children?: React.ReactNode;
+	className?: string;
+	linkProps?: any;
+	href?: any;
 };
 
-// @ts-expect-error TS(2339): Property 'href' does not exist on type 'Props'.
-const LinkWrapper = ({ url, isExternalLink, noLinkCondition, children, className, href, linkProps, }: Props) => {
+const LinkWrapper = ({
+	url,
+	isExternalLink,
+	noLinkCondition,
+	children,
+	className,
+	href,
+	linkProps,
+}: Props) => {
 	switch (true) {
 		case noLinkCondition:
 			return <>{children}</>;

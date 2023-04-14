@@ -39,15 +39,14 @@ const ReviewCount = styled.div`
 `;
 
 type Props = {
-    avgRating?: number;
-    numRatings?: number;
-    reviewSectionRef?: any;
+	avgRating?: number;
+	numRatings?: number;
+	reviewSectionRef?: any;
 };
 
 class ProductRating extends React.PureComponent<Props> {
-
 	onRatingClick = () => {
-// @ts-expect-error TS(2339): Property 'trackRatingsWidgetClicks' does not exist... Remove this comment to see the full error message
+		// @ts-expect-error TS(2339): Property 'trackRatingsWidgetClicks' does not exist... Remove this comment to see the full error message
 		const { trackRatingsWidgetClicks } = this.props;
 		trackRatingsWidgetClicks?.();
 		const domElement = document.querySelector('#reviews-section');
@@ -61,7 +60,7 @@ class ProductRating extends React.PureComponent<Props> {
 		return (
 			<RatingWrapper>
 				<span className='product-rating-value'>
-{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
+					{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 					{avgRating.toFixed(1)}
 				</span>
 				<Rating value={avgRating} isMobile={true} />

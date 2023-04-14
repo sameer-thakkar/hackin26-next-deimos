@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
@@ -35,10 +34,10 @@ const ViewAllText = styled.span`
 `;
 
 type OwnProps = {
-    to?: string;
-    target?: string;
-    href?: string;
-    text?: string;
+	to?: string;
+	target?: string;
+	href?: string;
+	text?: string;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.

@@ -21,13 +21,12 @@ const STAGES = {
 };
 
 type Props = {
-    tourId?: number;
-    productName?: string;
-    location?: any;
+	tourId?: number;
+	productName?: string;
+	location?: any;
 };
 
 class FlowStageDisplay extends React.Component<Props> {
-
 	getStage = () => {
 		const pathArray = this.props.location.pathname.split('/');
 		return pathArray[pathArray.length - 1];

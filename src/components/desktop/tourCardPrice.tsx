@@ -6,12 +6,12 @@ import { getPriceTag } from 'Utils/pricingUtils';
 import { strings } from 'Constants/strings';
 
 type Props = {
-    inventory: any;
-    currency: any;
+	inventory: any;
+	currency: any;
 };
 
 const TourCardPrice = ({ inventory, currency }: Props) => {
-// @ts-expect-error TS(2339): Property 'price' does not exist on type '{ price: ... Remove this comment to see the full error message
+	// @ts-expect-error TS(2339): Property 'price' does not exist on type '{ price: ... Remove this comment to see the full error message
 	const { price, originalPrice, discount, discountInPercent } = getPriceTag(
 		inventory,
 		currency,

@@ -7,8 +7,8 @@ import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 
 type Props = {
-    priceTag?: any;
-    showFrom?: boolean;
+	priceTag?: any;
+	showFrom?: boolean;
 };
 
 const PriceInfoSeatMap = ({ priceTag, showFrom }: Props) => {

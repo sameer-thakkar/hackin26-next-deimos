@@ -1,12 +1,11 @@
 import React from 'react';
 
 type Props = {
-    visible?: boolean;
-    onClose?: (...args: any[]) => any;
+	visible?: boolean;
+	onClose?: (...args: any[]) => any;
 };
 
 class PopUpSmall extends React.Component<Props> {
-
 	/**
 	 * Have commented the componentWillReceiveProps life cycle method as it was causing unintended issues.
 	 * Need to discuss the initial implementation of this.

@@ -4,10 +4,7 @@ import { HEADOUT_HELP_NUMBERS } from 'Constants/constants';
 
 import { HelpNumbersParagraph } from './style';
 
-export default function HelpNumbers({
-    experienceCountry,
-    cardCountry
-}: any) {
+export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 	const isAUS =
 		experienceCountry == COUNTRY_CODES.AUS ||
 		cardCountry == COUNTRY_CODES.AUS;

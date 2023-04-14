@@ -6,8 +6,8 @@ import LateralCarousel from 'Components/common/lateralCarousel';
 import { getWebPathString } from 'Utils/urlUtils';
 
 type Props = {
-    cities?: any[];
-    query?: string;
+	cities?: any[];
+	query?: string;
 };
 
 /*
@@ -15,10 +15,9 @@ type Props = {
  */
 
 class SearchCityCardList extends React.Component<Props> {
-
 	getCityCardList() {
 		const { cities, query } = this.props;
-// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		const cityCards = cities.map((city, index) => (
 			<CityCard
 				city={city}

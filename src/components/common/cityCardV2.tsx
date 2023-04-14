@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
@@ -35,14 +34,13 @@ const CityCardLink = styled.a`
 `;
 
 type Props = {
-    city?: any;
-    className?: string;
-    clickUrl?: string;
-    pageHref?: string;
+	city?: any;
+	className?: string;
+	clickUrl?: string;
+	pageHref?: string;
 };
 
 class CityCard extends React.PureComponent<Props> {
-
 	getCityCard() {
 		const { city, className, pageHref } = this.props;
 		if (!city || !city?.discoverable) return null;

@@ -19,13 +19,13 @@ const ButtonSvgWrapper = styled.span`
 `;
 
 type OwnProps = {
-    styleClassName?: string;
-    disabledClassName?: string;
-    primary?: boolean;
-    borderButton?: boolean;
-    disabled?: boolean;
-    children?: React.ReactNode;
-    onClick?: (...args: any[]) => any;
+	styleClassName?: string;
+	disabledClassName?: string;
+	primary?: boolean;
+	borderButton?: boolean;
+	disabled?: boolean;
+	children?: React.ReactNode;
+	onClick?: (...args: any[]) => any;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
@@ -37,7 +37,16 @@ type Props = OwnProps & typeof Button.defaultProps;
  * can be overridden via "disabledClassName"
  */
 // @ts-expect-error TS(7022): 'Button' implicitly has type 'any' because it does... Remove this comment to see the full error message
-const Button = ({ styleClassName, disabledClassName, primary, disabled, borderButton, onClick, children, ...modProps }: Props) => {
+const Button = ({
+	styleClassName,
+	disabledClassName,
+	primary,
+	disabled,
+	borderButton,
+	onClick,
+	children,
+	...modProps
+}: Props) => {
 	let computedClassName = primary
 		? 'core-primary-button'
 		: 'core-secondary-button';

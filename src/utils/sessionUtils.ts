@@ -3,12 +3,12 @@ import { SESSION_TIME, TIME } from 'Constants/constants';
 import { read, write } from './localStorageUtils';
 
 export const getSessionDuration = () => {
-// @ts-expect-error TS(2554): Expected 0-1 arguments, but got 2.
+	// @ts-expect-error TS(2554): Expected 0-1 arguments, but got 2.
 	return Date.now() - Number(read(SESSION_TIME.START_TIME), 10);
 };
 
 export const getSessionLastUpdateDuration = () => {
-// @ts-expect-error TS(2554): Expected 0-1 arguments, but got 2.
+	// @ts-expect-error TS(2554): Expected 0-1 arguments, but got 2.
 	return Date.now() - Number(read(SESSION_TIME.LAST_UPDATE_TIME), 10);
 };
 

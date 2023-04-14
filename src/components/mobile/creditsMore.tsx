@@ -7,13 +7,12 @@ import { getBaseUrl } from 'Utils/urlUtils';
 import ShareLink from '../common/shareLink';
 
 type Props = {
-    priceString?: string;
-    productId?: number;
-    url?: string;
+	priceString?: string;
+	productId?: number;
+	url?: string;
 };
 
 class CreditsMore extends React.Component<Props> {
-
 	constructor(props: Props) {
 		super(props);
 	}
