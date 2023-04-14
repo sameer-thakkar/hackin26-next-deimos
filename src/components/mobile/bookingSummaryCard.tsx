@@ -1223,7 +1223,8 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const isLimitedSeats = false;
 		const isOpenDated = isTourGroupOpenDated(product);
 		const priceBreakup = getPriceBreakup(breakup);
-		const { id, name, reviewCount, averageRating, media = {} } = product;
+		const { name, reviewsDetails, averageRating, media = {} } = product;
+		const { ratingsCount } = reviewsDetails ?? {};
 		const { productImages = [] } = media;
 		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
@@ -1268,7 +1269,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const extraChargesList = getExtraChargesList(breakup);
 		const shouldShowValidityBooster = shouldShowValidity(validityType);
 		const hasCVRBooster =
-			reviewCount > 20 ||
+			ratingsCount > 20 ||
 			cancellable ||
 			shouldShowValidityBooster ||
 			!(extraChargesList && extraChargesList.length > 0) ||
@@ -1364,14 +1365,14 @@ class BookingSummaryCardElements extends React.PureComponent<
 							hasCVRBooster={hasCVRBooster}
 							isOpenDated={isOpenDated}
 						>
-							<Conditional if={reviewCount > 20}>
+							<Conditional if={ratingsCount > 20}>
 								<Booster>
 									<RatingStarMin />
 									<LSpan className='block'>
 										{strings.formatString(
 											strings.PMPCMN_RATING,
 											averageRating,
-											reviewCount,
+											ratingsCount,
 										)}
 									</LSpan>
 								</Booster>

@@ -388,7 +388,6 @@ class ProductCardComponentElements extends React.Component<
 			imageUrl,
 			listingPrice,
 			averageRating,
-			reviewCount,
 			primaryCollection,
 			cancellationPolicy,
 			combo,
@@ -397,6 +396,7 @@ class ProductCardComponentElements extends React.Component<
 			listingAvailability,
 			primarySubCategory,
 			primaryCategory,
+			ratingCount,
 			media: { productImages },
 			microBrandsHighlight,
 		} = productCard;
@@ -484,7 +484,7 @@ class ProductCardComponentElements extends React.Component<
 			}) || false;
 		const cashback = getProductCashback(productCard);
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
-		const constructStructuralData = averageRating > 0 && reviewCount > 0;
+		const constructStructuralData = averageRating > 0 && ratingCount > 0;
 		const { pathname } = router;
 		const hasSpecialOffer =
 			!!listingPrice &&
@@ -596,7 +596,7 @@ class ProductCardComponentElements extends React.Component<
 
 									<Conditional if={constructStructuralData}>
 										<Reviews className={'review-count'}>
-											({truncateNumber(reviewCount)})
+											({truncateNumber(ratingCount)})
 										</Reviews>
 									</Conditional>
 								</Ratings>

@@ -383,7 +383,7 @@ const StickyElementContainer = styled.div`
 	border-radius: 0.5rem;
 	border-color: ${colors.GREY_DS.G6};
 
-	.mt-2\\.5 {
+	.mt-2 {
 		margin-top: 20px !important;
 	}
 
@@ -550,7 +550,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		if (pricesWithSelections.length >= minNumberofPax) {
 			this.showErrorFlag = true;
 		}
-		const { reviewCount } = product;
+		const { reviewsDetails } = product;
+		const { ratingsCount } = reviewsDetails ?? {};
 		const imageUrl =
 			product && product?.imageUploads && product?.imageUploads?.[0]
 				? product?.imageUploads?.[0]?.url
@@ -565,7 +566,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			pricesWithSelections,
 			profileType,
 			avgRating,
-			reviewCount,
+			ratingsCount,
 			hasFreeCancellation,
 		};
 	};
@@ -807,9 +808,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	};
 
 	renderRatingInfo = () => {
-		const { reviewCount, avgRating } = this.getBookingCardInfo();
+		const { ratingsCount, avgRating } = this.getBookingCardInfo();
 		return (
-			<Conditional if={reviewCount > 20}>
+			<Conditional if={ratingsCount > 20}>
 				<StyledContainer className='align-items-center'>
 					<StyledContainerItem>
 						<StarSvg className='w-2 h-2' />
@@ -824,7 +825,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							{strings.formatString(
 								strings.PMPCMN_RATING,
 								avgRating,
-								reviewCount,
+								ratingsCount,
 							)}
 						</Text>
 					</StyledContainerItem>
@@ -1049,13 +1050,13 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			tourId: selectedTourId,
 		});
 		const { ticketValidityType: validityType } = ticketValidity;
-		const { reviewCount, hasFreeCancellation } = this.getBookingCardInfo();
+		const { ratingsCount, hasFreeCancellation } = this.getBookingCardInfo();
 		const noFeesBooster = this.renderNoFeesBooster();
 		const isOpenDated = isTourGroupOpenDated(product);
 		return (
 			<Conditional
 				if={
-					reviewCount > 20 ||
+					ratingsCount > 20 ||
 					hasFreeCancellation ||
 					noFeesBooster ||
 					validityType === VALIDITY_TYPES.UNTIL_DATE ||
@@ -1071,7 +1072,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					</Conditional>
 					{noFeesBooster}
 				</CVRBoosterContainer>
-				<Separator className='mt-2.5' />
+				<Separator className='mt-2' />
 			</Conditional>
 		);
 	};
@@ -1322,7 +1323,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 				<Conditional if={hasFeeDiscountSection}>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
-					<Separator dashed className='mt-2.5 mb-2.5' />
+					<Separator dashed className='mt-2 mb-2.5' />
 				</Conditional>
 
 				{/* @ts-expect-error TS(2531): Object is possibly 'null'. */}
@@ -1361,7 +1362,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				)}
 
 				<Conditional if={showTwoSeparators && !(this as any).isCombo}>
-					<Separator className='mt-2.5' />
+					<Separator className='mt-2' />
 				</Conditional>
 
 				{this.renderPricingInfo({
@@ -1728,7 +1729,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				<Conditional if={isOnSelectPage && isPaxOnSelectPage}>
 					{this.renderSelectPageSelections()}
 				</Conditional>
-				<Separator className='mt-2.5' />
+				<Separator className='mt-2' />
 				{this.renderSidebarBoosterInfo()}
 			</>
 		);
