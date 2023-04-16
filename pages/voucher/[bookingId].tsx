@@ -29,7 +29,7 @@ VouchersPage.getInitialProps = async ({ query, store, asPath, req }) => {
 
 	if (!bookingId && !secureBookingId) return;
 
-	await store.dispatch(fetchVoucherData(secureBookingId, lang ?? 'en'));
+	await store.dispatch(fetchVoucherData(secureBookingId, lang));
 	await store.dispatch(changePage(PAGE_TYPE.VOUCHER));
 
 	return {

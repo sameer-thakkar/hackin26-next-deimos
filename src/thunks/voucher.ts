@@ -11,7 +11,9 @@ import { setVoucherData } from 'Actions/voucher';
 
 export const fetchVoucherData =
 	(secureBookingId: string, lang: string) => (dispatch: any) => {
-		const url = `${getApiBaseUrl()}/api/v2/vouchers/booking/${secureBookingId}?language=${lang}`;
+		const url = `${getApiBaseUrl()}/api/v2/vouchers/booking/${secureBookingId}${
+			lang ? `?language=${lang}` : ''
+		}`;
 
 		return fetch(url)
 			.then(response => response.json())
