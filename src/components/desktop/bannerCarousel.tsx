@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
@@ -32,7 +32,7 @@ const Slider = forwardRef(function SliderComponent(props, ref) {
 });
 
 const slideWidth = 120,
-	marginX = 0;
+	marginX = -2.1;
 
 const FeedPageBanner = styled.div<{
 	noOfSlides?: number;
@@ -43,15 +43,14 @@ const FeedPageBanner = styled.div<{
 	height: 50rem;
 	position: relative;
 	margin-top: 0.8rem;
+	.slick-slider {
+		.slider-image-wrapper {
+			transform: scale(0.9);
+		}
 
-	.slick-slider.center .slick-center .slider-image-wrapper {
-		transform: scale(1);
-	}
-	.slick-slider .slider-image-wrapper {
-		transform: scale(0.9) translateX(4.6rem);
-	}
-	.slick-slider.center .slick-center + .slick-slide .slider-image-wrapper {
-		transform: scale(0.9) translateX(-4.6rem);
+		.slick-center .slider-image-wrapper {
+			transform: scale(1);
+		}
 	}
 
 	.slider-image-wrapper {
