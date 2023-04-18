@@ -256,7 +256,7 @@ const VoucherBody = ({
 					seatmapDetails={getSeatmapDetailString(seatmapDetails)}
 					vendorName={vendorName}
 					vendorContactInfo={vendorContactInfo}
-					paxPrice={paxSellingPrice}
+					paxPrice={isDisneyVoucher ? paxSellingPrice : null}
 					paxString={
 						multiplePage
 							? paxIndividualDetails?.paxString
