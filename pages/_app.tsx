@@ -1054,7 +1054,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	// lang set in url slug takes precedence over cookie value
 	// as cookie gets set *after* the user has manually changed language
 	// which happens via url slug
-	// @ts-expect-error TS(2322): Type 'any' is not assignable to type 'never'.
 	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
 
 	const localizedStrings = await getLocalizationLabels({ lang });

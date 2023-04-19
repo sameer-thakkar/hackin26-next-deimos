@@ -6,10 +6,8 @@ import { isDevelopmentEnvironment } from './envUtils';
 import { getBaseUrl } from './urlUtils';
 
 export const getWhitelistedCategoryIds = ({ host }: any) => {
-	// @ts-expect-error TS(2774): This condition will always return true since this ... Remove this comment to see the full error message
-	let subdomain = isDevelopmentEnvironment
-		? // @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
-		  new URL(getBaseUrl()).host.split('.')[0] // for local development
+	let subdomain = isDevelopmentEnvironment()
+		? new URL(getBaseUrl() ?? '').host.split('.')[0] // for local development
 		: host.split('.')[0];
 	switch (subdomain) {
 		case 'margotickets':

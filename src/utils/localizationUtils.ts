@@ -118,7 +118,7 @@ export const getLocalizedPercentage = (value: string, lang: string) => {
 	return shouldFormat ? `${value}\u00A0%` : `${value}%`;
 };
 
-export const getFirstValidLocale = (localeCodesArray = []) =>
+export const getFirstValidLocale = (localeCodesArray: string[] = []) =>
 	localeCodesArray.filter(locale =>
 		ACTIVE_LANGUAGE_CODES.includes(locale),
 	)[0];
