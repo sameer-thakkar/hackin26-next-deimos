@@ -546,6 +546,7 @@ export const NL = {
 	CPUD_MENTION_COUNTRY: 'Gelieve de landcode te vermelden',
 	CPUD_ERROR_NAME: 'Voer een geldige volledige naam in',
 	CPUD_ERROR_EMAIL: 'Voeg een geldige email ID toe',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'De e-mail bevat ongeldige tekens',
 	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
 	CPUD_NAME_HELPER_TEXT: 'Hetzelfde als op je ID',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voeg volledige naam toe',

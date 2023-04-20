@@ -46,7 +46,7 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { checkEmail } from 'Utils/validationUtils';
+import { checkEmail, getZendeskInvalidCharacters } from 'Utils/validationUtils';
 
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 
@@ -668,15 +668,25 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 		const customErrorMessage = strings.CPUD_ERROR_EMAIL;
 
-		// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type 'R... Remove this comment to see the full error message
-		const { forceValidate } = this.props;
+		const getErrorMessage = (inputValue: string) => {
+			if (!inputValue) return '';
+			const zendeskInvalidCharacters =
+				getZendeskInvalidCharacters(inputValue);
+			if (inputValue.length > 0 && zendeskInvalidCharacters)
+				return `${strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS}: ${zendeskInvalidCharacters}`;
+			else if (inputValue.length > 0) return customErrorMessage;
+			return null;
+		};
+
+		const { forceValidate } = (this as any).props;
 		const verifyEmail = (inputValue: any) => {
 			if (!validateFunction(inputValue)) {
-				(this as any).verifyEmailError =
-					inputValue.length > 0 ? customErrorMessage : null;
+				(this as any).verifyEmailError = getErrorMessage(inputValue);
 				blurHandler('');
-			} else if (
+			}
+			if (
 				this.state.email.value &&
+				inputValue &&
 				inputValue.toLowerCase() !==
 					(this.state.email.value as any).toLowerCase()
 			) {
@@ -700,8 +710,14 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 		const setEmail = (inputValue: any) => {
 			if (!validateFunction(inputValue)) {
-				(this as any).emailErrorMessage =
-					inputValue.length > 0 ? customErrorMessage : null;
+				(this as any).emailErrorMessage = getErrorMessage(inputValue);
+				if (
+					this.state.verifyEmail.value &&
+					inputValue.toLowerCase() ===
+						(this.state.verifyEmail.value as any).toLowerCase()
+				)
+					(this as any).verifyEmailError =
+						getErrorMessage(inputValue);
 				blurHandler('');
 			} else {
 				(this as any).emailErrorMessage = null;
@@ -726,11 +742,21 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		};
 
 		if (forceValidate) {
-			if (!validateFunction(this.state.email.value)) {
-				(this as any).emailErrorMessage = customErrorMessage;
+			if (
+				!(this as any).emailErrorMessage &&
+				!validateFunction(this.state.email.value)
+			) {
+				(this as any).emailErrorMessage =
+					getErrorMessage((this as any).state.email.value) ||
+					customErrorMessage;
 			}
-			if (!validateFunction(this.state.verifyEmail.value)) {
-				(this as any).verifyEmailError = customErrorMessage;
+			if (
+				!(this as any).verifyEmailError &&
+				!validateFunction(this.state.verifyEmail.value)
+			) {
+				(this as any).verifyEmailError =
+					getErrorMessage((this as any).state.verifyEmail.value) ||
+					customErrorMessage;
 			} else if (
 				(this.state.verifyEmail.value as any)?.toLowerCase() !==
 				(this.state.email.value as any)?.toLowerCase()

@@ -1640,6 +1640,8 @@ export const PAYPAL_FRAUD_PRONE_IDS = [
 	'11789',
 ];
 
+export const ZENDESK_VALIDITY_STRING = `^[^¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿƒΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωϑϒϖ•…′″‾⁄℘ℑℜ™ℵ←↑→↓↔↵⇐⇑⇒⇓⇔∀∂∃∅∇∈∉∋∏∑−∗√∝∞∠∧∨∩∪∫∴∼≅≈≠≡≤≥⊂⊃⊄⊆⊇⊕⊗⊥⋅⌈⌉⌊⌋⟨⟩◊♠♣♥♦"<>ŒœŠšŸˆ˜‎‏–—‘’‚“”„†‡‰‹›€]+$`;
+
 export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
 
 export const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = [

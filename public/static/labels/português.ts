@@ -554,6 +554,8 @@ export const PT = {
 	CPUD_MENTION_COUNTRY: 'Inclua o código do país',
 	CPUD_ERROR_NAME: 'Por favor, insira um nome completo válido',
 	CPUD_ERROR_EMAIL: 'Insira um e-mail válido',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'O endereço de e-mail contém caracteres inválidos',
 	CPUD_DROPDOWN_HELP: 'Procure ou selecione sua opção',
 	CPUD_NAME_HELPER_TEXT: 'Como em seu documento de identidade',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira o nome completo',

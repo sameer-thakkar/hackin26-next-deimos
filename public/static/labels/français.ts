@@ -562,6 +562,8 @@ export const FR = {
 	CPUD_MENTION_COUNTRY: "Veuillez mentionner l'indicatif du pays.",
 	CPUD_ERROR_NAME: 'Veuillez entrer un nom complet valide.',
 	CPUD_ERROR_EMAIL: 'Veuillez entrer une adresse e-mail valide.',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		"L'adresse e-mail contient des caractères invalides",
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
 	CPUD_NAME_HELPER_TEXT:
 		"Veillez à entrer la même information que sur votre carte d'identité.",

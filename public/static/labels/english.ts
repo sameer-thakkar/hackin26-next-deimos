@@ -560,6 +560,7 @@ export const EN = {
 	CPUD_MENTION_COUNTRY: 'Please mention the country code',
 	CPUD_ERROR_NAME: 'Please enter a valid full name',
 	CPUD_ERROR_EMAIL: 'Add a valid email ID',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
 	CPUD_NAME_HELPER_TEXT: 'Same as on your ID',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please add the full name',

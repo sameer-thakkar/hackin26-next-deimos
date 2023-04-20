@@ -561,6 +561,8 @@ export const DE = {
 	CPUD_MENTION_COUNTRY: 'Einschließlich Landesvorwahl',
 	CPUD_ERROR_NAME: 'Bitte einen vollständigen Namen eingeben',
 	CPUD_ERROR_EMAIL: 'Bitte eine gültige E-Mail-Adresse eingeben',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'Die E-Mail-Adresse enthält ungültige Zeichen',
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
 	CPUD_NAME_HELPER_TEXT: 'Wie auf Ihrem Ausweis angegeben',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte einen vollständigen Namen eingeben',

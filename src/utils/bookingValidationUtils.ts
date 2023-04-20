@@ -63,6 +63,10 @@ export const checkPhoneNumberValidity = (field: any) => {
 	return value && parsePhoneNumberFromString(String(value))?.isValid();
 };
 
+const checkBookingEmail = (value?: string) => {
+	if (value) return checkEmail(value, true);
+};
+
 /**
  * @param name the user field or just the name of the user field as an object
  * @returns {function} the validation function for that user field
@@ -72,7 +76,7 @@ export const getUserFieldValidationFunc = ({ name }: any) => {
 		case FIELD_NAME.NAME:
 			return checkFullName;
 		case FIELD_NAME.EMAIL:
-			return checkEmail;
+			return checkBookingEmail;
 		case FIELD_NAME.PHONE:
 			return checkPhoneNumberValidity;
 		case FIELD_NAME.WEIGHT:

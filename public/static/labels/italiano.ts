@@ -544,6 +544,8 @@ export const IT = {
 	CPUD_MENTION_COUNTRY: 'Si prega di indicare il codice nazionale',
 	CPUD_ERROR_NAME: 'Inserisci un nome completo valido',
 	CPUD_ERROR_EMAIL: 'Inserisci un indirizzo e-mail valido',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'Questa e-mail contiene caratteri non validi',
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
 	CPUD_NAME_HELPER_TEXT:
 		"Usa gli stessi dati presenti sul tuo documento d'identità",

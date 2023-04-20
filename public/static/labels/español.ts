@@ -577,6 +577,8 @@ export const ES = {
 	CPUD_MENTION_COUNTRY: 'Por favor introduce el código de tu país',
 	CPUD_ERROR_NAME: 'Por favor introduce un nombre válido',
 	CPUD_ERROR_EMAIL: 'Por favor introduce un correo electrónico válido',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'El correo electrónico contiene caracteres no válidos',
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
 	CPUD_NAME_HELPER_TEXT:
 		'Introduce el nombre tal y como aparece en tu identificación',
