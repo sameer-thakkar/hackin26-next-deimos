@@ -104,6 +104,7 @@ const TourPeopleSection = ({
 			'No of Tours': tourIds?.length,
 			'Tour Group ID': id,
 			'Tour ID': tourId,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 	};

@@ -113,6 +113,7 @@ const ProductMainSelect = ({
 		setPageLoaded(true);
 
 		if (!pageLoadTracked) {
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			const flowType = getAnalyticsFlowType(pricing);
 			const mbName =
 				domainConfig.name === 'Headout' ? null : domainConfig.name;

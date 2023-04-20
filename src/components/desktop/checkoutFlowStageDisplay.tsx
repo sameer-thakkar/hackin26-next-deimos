@@ -215,6 +215,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { variantId: selectedVariantId } = query;
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 	const isSeatmap =
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		getAnalyticsFlowType(pricing) === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
 
 	return {

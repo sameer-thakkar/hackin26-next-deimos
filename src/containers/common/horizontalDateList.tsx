@@ -441,6 +441,7 @@ class HorizontalDateList extends React.PureComponent<
 			booking,
 		} = this.props;
 		const { selectedTourId } = booking;
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		const timeZone = citiesMap?.[cityCode]?.timeZone;
 		// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message

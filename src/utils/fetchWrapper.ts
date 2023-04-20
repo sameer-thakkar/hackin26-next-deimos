@@ -33,6 +33,7 @@ const fetchWrapper = (source?: string, options = {}) => {
 					category: LOG_CATEGORIES.API_ERROR,
 				});
 			} else if (errJSON.status >= 400 && isProductionEnvironment()) {
+				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 				logClientMessages(
 					`[API REQUEST FAILED] [${
 						errJSON.status

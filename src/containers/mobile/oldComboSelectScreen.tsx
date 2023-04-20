@@ -94,6 +94,7 @@ const ComboSelectScreen = ({
 		if (!pageLoadTracked) {
 			trackPageLoaded({
 				pageType: PAGE_TYPE.SELECT,
+				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 				'Flow Type': getAnalyticsFlowType(pricing),
 			});
 			setPageLoaded(true);

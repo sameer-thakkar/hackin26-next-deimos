@@ -188,6 +188,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		}
 		trackMwebDrawer({
 			isOpen: false,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
@@ -218,6 +219,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		trackMwebDrawer({
 			isOpen: true,
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: id,
 		});

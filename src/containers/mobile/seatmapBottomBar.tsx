@@ -106,6 +106,7 @@ const SeatmapBottomBarElements = ({
 	const onClick = () => {
 		const { lang } = params,
 			{ selectedDate, selectedTime } = booking;
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;

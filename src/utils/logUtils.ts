@@ -55,9 +55,7 @@ Util method to log to logging engine from client
 From server you can directly log with papertrail lib
 but for client side error you have to go with api route
 Added buffer support, so it doesn't call api as soon as it receives
-Experimental: use it with caution, logging too much can cause load on deimos-server
-Papertrail didn't have REST api support, but coralogix has
-TODO: Use coralogix endpoint instead of  /feapi/capture-exception/ to avoid load on deimos
+Experimental: use it with caution
 */
 export const logClientMessages = (() => {
 	let errQueue: any[] = [];
@@ -73,7 +71,7 @@ export const logClientMessages = (() => {
 		}
 	}
 	const debouncedCaptureException = debounce(captureException, 1000);
-	return async (title: any, metaData?: any) => {
+	return async (title: any, metaData: any) => {
 		errQueue.push({ title, meta: metaData });
 		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
 		debouncedCaptureException([...errQueue]);

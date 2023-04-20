@@ -90,6 +90,7 @@ const TourPeopleSection = ({
 			Ranking: tourIds.indexOf(Number(tourId)) + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_TOURS]: tourIds?.length,
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 			[ANALYTICS_PROPERTIES.IS_GROUP]: null, // comob's currently dont have groups
 			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxType,

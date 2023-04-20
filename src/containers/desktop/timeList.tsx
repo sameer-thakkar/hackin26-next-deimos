@@ -486,6 +486,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			eventName: 'Experience Time Dropdown Clicked',
 			'Tour Group ID': Number(id),
 			'Tour ID': selectedTourId,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 

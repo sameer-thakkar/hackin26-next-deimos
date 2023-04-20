@@ -134,6 +134,7 @@ const SeatmapSelectScreen = ({
 		if (!pageLoadTracked) {
 			trackPageLoaded({
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 				[ANALYTICS_PROPERTIES.MB_NAME]:
 					mbName === 'Headout' ? null : mbName,

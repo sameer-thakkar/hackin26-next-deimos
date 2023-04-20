@@ -338,6 +338,7 @@ export const trackOrderFailure = (bookingRequest: any, error: any) => {
 	trackEvent({
 		eventName: 'Order Failed',
 		'Tour Group ID': id,
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		'Flow Type': getAnalyticsFlowType(pricing),
 		'Order Value': orderValue,
 		'Coupon Code': appliedPromoCode,
@@ -530,6 +531,7 @@ export const setBookingFlowVariablesInDataLayer = (
 	});
 	sendVariableToDataLayer({
 		name: ANALYTICS_PROPERTIES.FLOW_TYPE,
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		value: getAnalyticsFlowType(pricing),
 	});
 };

@@ -1520,36 +1520,6 @@ export const MODAL_CLOSE_REASON = {
 
 export const MAX_DESCRIPTORS_DISPLAYED = 6;
 
-export enum seatMapListenerType {
-	iframeInitCompleted = 'iframeInitCompleted',
-	initializingSeatmapStarted = 'initializingSeatmapStarted',
-	initializingSeatmapCompleted = 'initializingSeatmapCompleted',
-	onSeatSelectionChanged = 'onSeatSelectionChanged',
-	onSeatSelectionSubmitted = 'onSeatSelectionSubmitted',
-	onSeatAdded = 'onSeatAdded',
-	onSeatRemoved = 'onSeatRemoved',
-	inventoryUpdateStarted = 'inventoryUpdateStarted',
-	inventoryUpdateCompleted = 'inventoryUpdateCompleted',
-	onZoomLevelChanged = 'onZoomLevelChanged',
-	onZoomInDoubleClick = 'onZoomInDoubleClick',
-	onZoomInButtonClick = 'onZoomInButtonClick',
-	onZoomOutButtonClick = 'onZoomOutButtonClick',
-	onZoomResetButtonClick = 'onZoomResetButtonClick',
-	onPriceFilterClick = 'onPriceFilterClick',
-	onSeatsViewExpanded = 'onSeatsViewExpanded',
-	setInventorySlot = 'setInventorySlot',
-	selectSeats = 'selectSeats',
-	removeSeat = 'removeSeat',
-	addSeat = 'addSeat',
-	initPlugin = 'initPlugin',
-	init = 'init',
-	priceListClicked = 'priceListClicked',
-	priceListOpened = 'priceListOpened',
-	priceListClosed = 'priceListClosed',
-	clearFilterClicked = 'clearFilterClicked',
-	applyFilterClicked = 'applyFilterClicked',
-};
-
 export const LOCALE_MAP = {
 	en: 'en_US',
 	es: 'es_ES',

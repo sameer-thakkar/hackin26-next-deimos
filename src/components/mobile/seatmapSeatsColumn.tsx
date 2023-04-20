@@ -331,6 +331,7 @@ class SeatmapSeatsColumn extends React.Component<Props, State> {
 
 		trackMwebDrawer({
 			isOpen: this.state.collapsed,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: product.id,
 			type: 'Selected Seat Drawer',
@@ -381,6 +382,7 @@ class SeatmapSeatsColumn extends React.Component<Props, State> {
 		});
 		trackMwebDrawer({
 			isOpen: false,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: product.id,
 			type: 'Selected Seat Drawer',

@@ -222,6 +222,7 @@ class SeatmapTour extends SeatmapTourBase {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.EDIT_BUTTON_CLICK,
 			[ANALYTICS_PROPERTIES.TGID]: id,
+			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 			[ANALYTICS_PROPERTIES.MB_NAME]:
 				mbName === 'Headout' ? null : mbName,

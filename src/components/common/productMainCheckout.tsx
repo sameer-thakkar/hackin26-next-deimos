@@ -211,6 +211,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				hsid,
 				true,
 			) === VARIANTS.SELECT_PAX_ON_SELECT_SCREEN;
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
@@ -540,6 +541,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group ID': id,
+				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,

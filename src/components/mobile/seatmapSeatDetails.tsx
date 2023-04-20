@@ -66,6 +66,7 @@ class SeatmapSeatDetails extends React.Component<Props, State> {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onCloseClick(id);
 
+		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SELECT_UNDO_CLICK,
