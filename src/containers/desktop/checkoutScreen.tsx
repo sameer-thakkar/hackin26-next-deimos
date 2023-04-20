@@ -1,6 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import isEqual from 'lodash.isequal';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
@@ -349,20 +350,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 		} = this.props;
-		const { id } = booking;
+		const { id, breakup, fetchingBreakup } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
-		isSeatmap
-			? // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			  onFetchSeatmapBreakup({ id, booking, pricing })
-			: // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			  onFetchBreakup({ id, booking, pricing });
-		this.setState({
-			isBroadwaySessionExpired: isReservedSessionExpired({
-				product,
-				booking,
-			}),
-		});
+
+		if (!fetchingBreakup && !breakup) {
+			isSeatmap
+				? // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+				  onFetchSeatmapBreakup({ id, booking, pricing })
+				: // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+				  onFetchBreakup({ id, booking, pricing });
+			this.setState({
+				isBroadwaySessionExpired: isReservedSessionExpired({
+					product,
+					booking,
+				}),
+			});
+		}
 		if (!user) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			fetchUserDetails({ cookies });
@@ -457,7 +461,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			}
 		}
 		if (
-			(selectionMap !== prevBooking?.selectionMap &&
+			(!isEqual(selectionMap, prevBooking?.selectionMap) &&
 				Object.keys(selectionMap).length > 0) ||
 			groupSize !== prevBooking?.groupSize
 		) {

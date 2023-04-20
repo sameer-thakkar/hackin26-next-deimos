@@ -2,11 +2,11 @@ import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
+import isEqual from 'lodash.isequal';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel, Image, TextBlock as Text } from '@headout/aer';
-import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -429,6 +429,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			booking,
 			pricing,
 			fetchingStatus,
+			breakup,
 			onFetchBreakup,
 			// @ts-expect-error TS(2339): Property 'onFetchSeatmapBreakup' does not exist on... Remove this comment to see the full error message
 			onFetchSeatmapBreakup,
@@ -440,7 +441,12 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
-		if (!fetchingStatus && this.areSelectionsValid() && selectionMap) {
+		if (
+			!breakup &&
+			!fetchingStatus &&
+			this.areSelectionsValid() &&
+			selectionMap
+		) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -471,7 +477,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 		if (
 			this.hasUserChanged(prevProps) ||
-			this.hasCustomerCountChanged(prevProps) ||
 			this.shallApplyPromoCode(this.props) ||
 			this.haveComboSelectionsChanged(prevProps)
 		) {
@@ -1911,8 +1916,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const { booking } = this.props;
 		const { booking: prevBooking } = prevProps;
 		return (
-			booking?.selectionMap !== prevBooking?.selectionMap ||
-			booking?.groupSize !== prevBooking?.groupSize
+			!isEqual(booking?.selectionMap, prevBooking?.selectionMap) ||
+			!isEqual(booking?.groupSize, prevBooking?.groupSize)
 		);
 	};
 
@@ -1936,8 +1941,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 		return tourIds.some(
 			(tourId: any) =>
-				getTourSelectionState(booking, tourId)?.selectedTourDate !==
-				getTourSelectionState(prevBooking, tourId)?.selectedTourDate,
+				!isEqual(
+					getTourSelectionState(booking, tourId)?.selectedTourDate,
+					getTourSelectionState(prevBooking, tourId)
+						?.selectedTourDate,
+				),
 		);
 	};
 
@@ -1950,8 +1958,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 		return tourIds.some(
 			(tourId: any) =>
-				getTourSelectionState(booking, tourId)?.selectedTourTime !==
-				getTourSelectionState(prevBooking, tourId)?.selectedTourTime,
+				!isEqual(
+					getTourSelectionState(booking, tourId)?.selectedTourTime,
+					getTourSelectionState(prevBooking, tourId)
+						?.selectedTourTime,
+				),
 		);
 	};
 
@@ -1964,10 +1975,14 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 		return tourIds.some(
 			(tourId: any) =>
-				getTourSelectionState(booking, tourId)?.['tourSelectionMap'] !==
-				getTourSelectionState(prevBooking, tourId)?.[
-					'tourSelectionMap'
-				],
+				!isEqual(
+					getTourSelectionState(booking, tourId)?.[
+						'tourSelectionMap'
+					],
+					getTourSelectionState(prevBooking, tourId)?.[
+						'tourSelectionMap'
+					],
+				),
 		);
 	};
 
@@ -1980,8 +1995,10 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 		return tourIds.some(
 			(tourId: any) =>
-				getTourSelectionState(booking, tourId)?.tourGroupSize !==
-				getTourSelectionState(prevBooking, tourId)?.tourGroupSize,
+				!isEqual(
+					getTourSelectionState(booking, tourId)?.tourGroupSize,
+					getTourSelectionState(prevBooking, tourId)?.tourGroupSize,
+				),
 		);
 	};
 
