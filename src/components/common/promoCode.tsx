@@ -298,7 +298,6 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
-		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage = couponError && couponError?.error?.message;
 		const errorCode = couponError && couponError?.error?.code;
@@ -456,7 +455,6 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 		if (!showPromoInput) {
 			const { pricing, booking } = this.props;
 			const { id } = booking;
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			const flowType = getAnalyticsFlowType(pricing);
 			trackEvent({
 				eventName: 'Checkout Have Promo Code Clicked',

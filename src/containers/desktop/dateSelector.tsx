@@ -96,7 +96,6 @@ class DateSelectorElement extends React.PureComponent<
 
 		// @ts-expect-error TS(2345): Argument of type '{ flowType: string; date: any; t... Remove this comment to see the full error message
 		trackDateSelected({
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			date,
 			tgid: id,

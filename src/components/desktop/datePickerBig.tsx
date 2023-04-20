@@ -304,7 +304,6 @@ const DatePickerBigElements = ({
 					month={month}
 					ranking={index + 1}
 					id={product.id}
-					// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 					flowType={getAnalyticsFlowType(pricing)}
 					mbName={name}
 					key={index}
@@ -316,7 +315,6 @@ const DatePickerBigElements = ({
 
 	React.useEffect(() => {
 		if (!isVisibilityTracked && minInventoryMap) {
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			const flowType = getAnalyticsFlowType(pricing);
 			const mbName = name === 'Headout' ? null : name;
 			trackEvent({

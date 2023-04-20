@@ -626,7 +626,7 @@ export const getFlowType = (pricing: any, product: any) => {
 	return BOOKING_FLOW_TYPE.NORMAL;
 };
 
-export const getAnalyticsFlowType = (pricing: any, product: any) => {
+export const getAnalyticsFlowType = (pricing: any, product?: any) => {
 	const { inventoryStructure } = pricing;
 	if (hasComboVariantsInPricing(pricing)) return ANALYTICS_FLOW_TYPE.COMBO;
 

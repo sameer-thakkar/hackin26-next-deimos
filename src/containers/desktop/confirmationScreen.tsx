@@ -696,7 +696,6 @@ class ConfirmationPage extends React.Component<Props, State> {
 		) {
 			this.startApiCallTimer(itineraryId);
 		}
-		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.ORDER_CONFIRMATION,

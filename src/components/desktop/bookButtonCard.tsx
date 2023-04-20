@@ -150,7 +150,6 @@ class BookButtonCardElements extends React.Component<
 				// @ts-expect-error TS(2345): Argument of type '{ [x: string]: any; date: any; f... Remove this comment to see the full error message
 				trackDateSelected({
 					date,
-					// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 					flowType: getAnalyticsFlowType(pricing),
 					tgid: id,
 					leadingDays: computeDaysTillExperience(date, timeZone),

@@ -48,7 +48,6 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 		trackMwebDrawer({
 			isOpen: true,
 			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: id,
 		});
@@ -73,7 +72,6 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 		} = this.props;
 		trackMwebDrawer({
 			isOpen: false,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,

@@ -39,7 +39,6 @@ export default class SeatmapTour extends React.Component<Props, State> {
 			mbName,
 			product: { id },
 		} = this.props;
-		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		if (!isPageViewTracked) {
 			trackPageView({

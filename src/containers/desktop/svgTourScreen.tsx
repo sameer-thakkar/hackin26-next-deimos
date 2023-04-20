@@ -196,7 +196,6 @@ class SvgTourScreen extends React.Component<
 				trackPageLoaded({
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
 					[ANALYTICS_PROPERTIES.FLOW_TYPE]:
-						// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 						getAnalyticsFlowType(pricing),
 					[ANALYTICS_PROPERTIES.MB_NAME]:
 						domainConfig.name === 'Headout'
