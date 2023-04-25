@@ -4,6 +4,7 @@ import Plyr from 'plyr';
 
 import { PlaySvg } from 'Assets/commonSvgs';
 
+import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import 'plyr/dist/plyr.css';
@@ -32,11 +33,13 @@ const YoutubeVideo = ({
 	useEffect(() => {
 		if (!ref.current || plyr.current) return;
 
+		const isWebview = PlatformUtils.isWebview();
+
 		const player = new Plyr(ref.current, {
-			// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
-			loop: { active: loop },
+			loop: { active: loop ?? false },
 			fullscreen: { fallback: true, iosNative: false },
 			autoplay: true,
+			muted: isWebview,
 			youtube: {
 				autoplay: 0,
 				disablekb: 1,
@@ -44,6 +47,7 @@ const YoutubeVideo = ({
 				modestbranding: 1,
 				rel: 0,
 				showinfo: 0,
+				mute: isWebview ? 1 : 0,
 				origin: getBaseUrl(),
 			},
 		});
@@ -67,32 +71,30 @@ const YoutubeVideo = ({
 			const timeline = document.querySelector<HTMLInputElement>(
 				'input[data-plyr="seek"]',
 			);
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
-			timeline.onmousedown = () => setIsSeeking(true);
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
-			timeline.ontouchstart = () => setIsSeeking(true);
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
-			timeline.onmouseup = () => setIsSeeking(false);
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
-			timeline.ontouchend = () => setIsSeeking(false);
+			if (timeline) {
+				timeline.onmousedown = () => setIsSeeking(true);
+				timeline.ontouchstart = () => setIsSeeking(true);
+				timeline.onmouseup = () => setIsSeeking(false);
+				timeline.ontouchend = () => setIsSeeking(false);
+			}
+			if (isWebview) {
+				player.muted = true;
+				const volumeControls = document.querySelector<HTMLDivElement>(
+					'.plyr__controls__item.plyr__volume',
+				);
+				if (volumeControls) volumeControls.style.display = 'none';
+			}
 		});
 
 		plyr.current = player;
 	}, [ref]);
 
 	useEffect(() => {
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		if (!plyr.current) return;
 		const seeking = isSeeking || plyr.current.seeking;
 		if ((playerState === 2 || playerState === 0) && !seeking) {
-			if (
-				fullscreenOnPlay &&
-				// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-				plyr.current.fullscreen.enabled &&
-				// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-				plyr.current.fullscreen.active
-			)
-				// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-				plyr.current.fullscreen.exit();
+			const { enabled, active, exit } = plyr.current.fullscreen;
+			if (fullscreenOnPlay && enabled && active) exit();
 			setIsPlaying(false);
 		} else if (playerState === 1) {
 			if (!isPlaying) setIsPlaying(true);

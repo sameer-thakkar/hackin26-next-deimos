@@ -130,6 +130,26 @@ class PlatformUtils {
 	static isIPhone() {
 		return navigator.userAgent.match(/iPhone|iPad|iPod/i);
 	}
+
+	static isWebview() {
+		const userAgent = navigator.userAgent?.toLowerCase();
+		const rules = [
+			// if it says it's a webview, let's go with that
+			'webview',
+			// check for instagram,
+			'instagram',
+			// iOS webview will be the same as safari but missing "Safari"
+			'(iphone|ipod|ipad)(?!.*safari)',
+			// Android Lollipop and Above: webview will be the same as native but it will contain "wv"
+			// Android KitKat to Lollipop webview will put Version/X.X Chrome/{version}.0.0.0
+			'android.*(;\\s+wv|version/\\d.\\d\\s+chrome/\\d+(\\.0){3})',
+			// old chrome android webview agent
+			'linux; u; android',
+		];
+		return !!userAgent?.match(
+			new RegExp('(' + rules.join('|') + ')', 'ig'),
+		);
+	}
 }
 
 export default PlatformUtils;
