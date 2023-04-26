@@ -91,7 +91,6 @@ const SearchItem = ({
 	rank,
 	onSearchItemClick,
 	countExperiences,
-	isTreatment,
 }: any) => {
 	const resultLinkClassNames = classNames({
 		'result-link': isMobile,
@@ -106,9 +105,7 @@ const SearchItem = ({
 		countryName ||
 		recentSearchCityAndCountryName;
 	const shouldShowExperienceCount =
-		isTreatment &&
-		searchType === SEARCH_ENTITY_TYPE.COLLECTION &&
-		!!countExperiences;
+		searchType === SEARCH_ENTITY_TYPE.COLLECTION && !!countExperiences;
 
 	return (
 		<Link href={pageLinkHref} passHref>
@@ -121,7 +118,6 @@ const SearchItem = ({
 					imageUrl={imageUrl}
 					alt={displayName || name}
 					searchType={searchType}
-					isTreatment={isTreatment}
 				/>
 				<ResultDescription>
 					<LSpan className='search-result-name'>{resultName}</LSpan>

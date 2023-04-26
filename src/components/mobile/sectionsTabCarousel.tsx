@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -9,12 +8,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
-import { getSandboxID } from 'Utils/stateUtils';
-
-import { HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -28,8 +22,7 @@ const SectionsTabCarouselContainer = styled.div<{
 	margin: 0.6rem 0;
 	padding: 1.2rem 2rem;
 	position: sticky;
-	top: ${({ $carouselTop }) => `${$carouselTop}rem`};
-	transition: top 0.2s ease-in-out;
+	top: 5.6rem;
 	z-index: 99; // if changing this to over 100 [n], ensure you increase z-index of StickyFooter to be n+1.
 	background: ${colors.WHITE};
 
@@ -117,8 +110,6 @@ const SubCategoryCardContainer = styled.a<{ svgUrl?: boolean }>`
 	}
 `;
 
-const CAROUSEL_DEFAULT_TOP = 5.6;
-
 const SectionsTabCarousel = ({
 	// @ts-expect-error TS(7031): Binding element 'carouselSections' implicitly has ... Remove this comment to see the full error message
 	carouselSections,
@@ -127,8 +118,6 @@ const SectionsTabCarousel = ({
 }) => {
 	const [activeSection, setActiveSection] = React.useState(0);
 	const selfRef = React.useRef(null);
-	const hsid = useSelector(state => getSandboxID(state));
-	const [carouselTop, setCarouselTop] = React.useState(CAROUSEL_DEFAULT_TOP);
 
 	useEffect(() => {
 		// @ts-expect-error TS(7034): Variable 'sectionCarouselHeights' implicitly has t... Remove this comment to see the full error message
@@ -171,36 +160,6 @@ const SectionsTabCarousel = ({
 			);
 		};
 	}, []);
-
-	useEffect(() => {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					setCarouselTop(10.2); // to accomodate for the updated header with search bar
-				} else {
-					setCarouselTop(CAROUSEL_DEFAULT_TOP);
-				}
-			},
-			{ threshold: 0.5 },
-		);
-
-		if (hsid !== HSID_DEFAULT_VALUE) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				hsid,
-				true,
-			);
-
-			if (variant === VARIANTS.SEARCH_EFFICACY_TREATMENT) {
-				// @ts-expect-error
-				observer.observe(document.querySelector('.header-first-row'));
-			}
-		}
-
-		return () => {
-			observer.disconnect();
-		};
-	}, [hsid]);
 
 	const setActionSectionTab = (
 		sectionCarouselHeights: any,
@@ -284,7 +243,7 @@ const SectionsTabCarousel = ({
 		},
 	);
 	return (
-		<SectionsTabCarouselContainer $carouselTop={carouselTop} ref={selfRef}>
+		<SectionsTabCarouselContainer ref={selfRef}>
 			{sectionTabCards}
 		</SectionsTabCarouselContainer>
 	);

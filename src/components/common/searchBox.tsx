@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import SearchPlaceholder from 'Components/common/searchPlaceholder';
 
 import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
@@ -16,11 +17,7 @@ import { getCurrentPage } from 'Utils/stateUtils';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	PAGE_TYPE,
-	SEARCH_LOCATION,
-	SEARCH_PLACEHOLDER_CONTROL,
-} from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -120,7 +117,7 @@ class SearchBoxElements extends React.PureComponent<
 		const { currentPage } = this.props;
 		return currentPage === PAGE_TYPE.SEARCH
 			? strings.CITY_SEARCH_PAGE.HEADING_MOBILE
-			: SEARCH_PLACEHOLDER_CONTROL;
+			: '';
 	};
 
 	checkEnter = (target: any) => {
@@ -226,6 +223,7 @@ class SearchBoxElements extends React.PureComponent<
 				onBlur={this.handleBlur}
 				onFocus={this.handleFocus}
 			/>
+			<SearchPlaceholder itemFontLabel={TYPE_LABELS.UI_LABEL_REGULAR} />
 
 			<Conditional if={!this.props.hideSearchSvg}>
 				<div className='search-button-icon' onClick={this.handleFocus}>

@@ -74,19 +74,16 @@ type SearchItemImageProps = {
 	imageUrl: string;
 	alt: string;
 	searchType: 'city' | 'product' | 'collections';
-	isTreatment?: boolean;
 };
 
 const SearchItemImage = ({
 	imageUrl,
 	alt,
 	searchType,
-	isTreatment,
 }: SearchItemImageProps) => {
 	const [error, setError] = useState(false);
 	const isFallback = imageUrl?.includes('/fallback/');
-	const showStackedCards =
-		isTreatment && searchType === SEARCH_ENTITY_TYPE.COLLECTION;
+	const showStackedCards = searchType === SEARCH_ENTITY_TYPE.COLLECTION;
 
 	const handleImageError = () => setError(true);
 

@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
@@ -28,7 +27,6 @@ import {
 	getDetailedCityData,
 	getRecentEntitiesFromLocalStore,
 } from 'Utils/cityUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce } from 'Utils/gen';
 import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
@@ -48,15 +46,12 @@ import { changeCity } from 'Actions/city';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	HSID_DEFAULT_VALUE,
 	MAX_RESULTS_SEARCH_DROPDOWN,
-	PAGE_TYPE,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -205,7 +200,6 @@ class UniversalSearchElements extends Component<
 		topCitySearchCodeResults: [],
 		topProductSearchCodeResults: [],
 		topCollectionsSearchCodeResults: [],
-		searchEfficacyExperimentVariant: null,
 	};
 
 	constructor(props: UniversalSearchElementsProps) {
@@ -282,29 +276,10 @@ class UniversalSearchElements extends Component<
 			default:
 				break;
 		}
-
-		this.getSearchExperimentVariant();
 	}
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
 	}
-
-	getSearchExperimentVariant = () => {
-		const { searchEfficacyExperimentVariant } = this.state;
-		// @ts-expect-error
-		const { hsid, currentPage } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				hsid,
-				currentPage === PAGE_TYPE.HOME ||
-					currentPage === PAGE_TYPE.CITY ||
-					currentPage === PAGE_TYPE.COLLECTION,
-			);
-			this.setState({ searchEfficacyExperimentVariant: variant });
-		}
-	};
 
 	calculateLoadTime = ({ query, startTime }: any) => {
 		const onSuggestionsRendered = () => {
@@ -319,10 +294,6 @@ class UniversalSearchElements extends Component<
 		// @ts-expect-error TS(2339): Property 'citySearchIndex' does not exist on type ... Remove this comment to see the full error message
 		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
 			this.props;
-		const { searchEfficacyExperimentVariant } = this.state;
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 
 		if (query.length) {
 			(this as any).onSuggestionsRendered = this.calculateLoadTime({
@@ -350,10 +321,7 @@ class UniversalSearchElements extends Component<
 					getSearchResultsForIndex({
 						searchIndex: productSearchIndex,
 						query,
-						indexSetting: {
-							...SEARCH_INDEX_SETTINGS.PRODUCT,
-							...(isTreatment && { hitsPerPage: 3 }),
-						},
+						indexSetting: SEARCH_INDEX_SETTINGS.PRODUCT,
 					}).then(productHits => {
 						this.setState({
 							topProductSearchCodeResults: productHits,
@@ -456,7 +424,6 @@ class UniversalSearchElements extends Component<
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
-			searchEfficacyExperimentVariant,
 			universalInputValue,
 		} = this.state;
 
@@ -480,18 +447,13 @@ class UniversalSearchElements extends Component<
 			val: SEARCH_ENTITY_TYPE.CITY,
 		});
 
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 		const doesCityQueryMatches = doesCityMatchesQuery({
 			query: universalInputValue,
 			cityResult: topCitySearchCodeResults?.[0],
 		});
-		const combinedResults = isTreatment
-			? doesCityQueryMatches
-				? [...cityResults, ...productResults, ...collectionResults]
-				: [...productResults, ...collectionResults, ...cityResults]
-			: [...collectionResults, ...productResults, ...cityResults];
+		const combinedResults = doesCityQueryMatches
+			? [...cityResults, ...productResults, ...collectionResults]
+			: [...productResults, ...collectionResults, ...cityResults];
 
 		combinedResults.forEach(results => {
 			const { cityCode, urlSlugs, id, cityName, searchType } = results;
@@ -553,7 +515,6 @@ class UniversalSearchElements extends Component<
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
-			searchEfficacyExperimentVariant,
 			isFetchingCityResults,
 			isFetchingExperiencesResults,
 			isFetchingCollectionsResults,
@@ -615,9 +576,6 @@ class UniversalSearchElements extends Component<
 			universalInputValue &&
 			!isFetchingResults &&
 			!combinedSearchResults.length;
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 
 		return (
 			<UniversalSearchWrapper>
@@ -668,7 +626,6 @@ class UniversalSearchElements extends Component<
 								isNearBy={true}
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 						<Conditional if={showCloseByCities}>
@@ -685,7 +642,6 @@ class UniversalSearchElements extends Component<
 								isTopCollections={true}
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 						<Conditional if={showRecentSearches}>
@@ -697,7 +653,6 @@ class UniversalSearchElements extends Component<
 								isRecentSearches={true}
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 					</SearchResultsWrapper>
@@ -712,7 +667,6 @@ class UniversalSearchElements extends Component<
 							isNearBy={false}
 							isSearchResults={true}
 							handleResultsClick={this.handleResultsClick}
-							isTreatment={isTreatment}
 						/>
 					</SearchResultsWrapper>
 				</Conditional>

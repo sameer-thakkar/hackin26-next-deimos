@@ -2021,7 +2021,7 @@ export const SEARCH_INDEX_SETTINGS = {
 	},
 	PRODUCT: {
 		searchableAttributes: ['name', 'summary', 'highlights'],
-		hitsPerPage: 2,
+		hitsPerPage: 3,
 		isLocationSpecificSearchResults: false,
 	},
 	COLLECTION: {
@@ -2032,8 +2032,6 @@ export const SEARCH_INDEX_SETTINGS = {
 };
 
 export const SEARCH_PLACEHOLDER = 'Search for ';
-
-export const SEARCH_PLACEHOLDER_CONTROL = 'Search for experiences and cities';
 
 export const SEARCH_PLACEHOLDER_ITEMS = [
 	'experiences and cities',

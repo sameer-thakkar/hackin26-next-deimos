@@ -1,26 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 // @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import { trackEvent } from 'Utils/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getSandboxID } from 'Utils/stateUtils';
-
 import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	SEARCH_EFFICACY_EXP_VALUES,
-} from 'Constants/analytics';
-import {
-	HSID_DEFAULT_VALUE,
 	SEARCH_PLACEHOLDER,
-	SEARCH_PLACEHOLDER_CONTROL,
 	SEARCH_PLACEHOLDER_ITEMS,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -69,13 +56,6 @@ const StyledItem = styled.span<{ $typeLabel: string }>`
 
 type SearchPlaceholderProps = {
 	itemFontLabel: string;
-	noTrack?: boolean;
-	appMountTime: number;
-	isPlaceholderAnimationTracked: boolean;
-	isParentExperimentVariantResolved: boolean;
-	setIsPlaceholderAnimationTracked: (
-		isPlaceholderAnimationTracked: boolean,
-	) => void;
 };
 
 const getTransformOffset = (itemFontLabel: string) => {
@@ -84,59 +64,13 @@ const getTransformOffset = (itemFontLabel: string) => {
 			return 20;
 		case TYPE_LABELS.UI_LABEL_REGULAR:
 			return 16;
+		default:
+			return 20;
 	}
 };
 
-const SearchPlaceholder = ({
-	itemFontLabel,
-	noTrack = false,
-	appMountTime,
-	isPlaceholderAnimationTracked,
-	isParentExperimentVariantResolved,
-	setIsPlaceholderAnimationTracked,
-}: SearchPlaceholderProps) => {
-	const hsid = useSelector(state => getSandboxID(state));
+const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
 	const scrollingContainerRef = useRef<HTMLDivElement>(null);
-	const [
-		searchEfficacyExperimentVariant,
-		setSearchEfficacyExperimentVariant,
-	] = useState<string | null>(null);
-
-	useEffect(() => {
-		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				hsid,
-				noTrack,
-			);
-			setSearchEfficacyExperimentVariant(variant);
-		}
-	}, [hsid, noTrack, searchEfficacyExperimentVariant]);
-
-	useEffect(() => {
-		if (
-			searchEfficacyExperimentVariant ===
-				VARIANTS.SEARCH_EFFICACY_TREATMENT &&
-			!isPlaceholderAnimationTracked &&
-			isParentExperimentVariantResolved
-		) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
-					SEARCH_EFFICACY_EXP_VALUES.PROMPT_ANIMATION,
-				[ANALYTICS_PROPERTIES.LOAD_TIME]: Date.now() - appMountTime,
-			});
-			setIsPlaceholderAnimationTracked(true);
-		}
-	}, [
-		appMountTime,
-		isParentExperimentVariantResolved,
-		isPlaceholderAnimationTracked,
-		searchEfficacyExperimentVariant,
-		setIsPlaceholderAnimationTracked,
-	]);
 
 	useEffect(() => {
 		const list = scrollingContainerRef.current;
@@ -144,46 +78,49 @@ const SearchPlaceholder = ({
 
 		const transformOffset = getTransformOffset(itemFontLabel);
 		let animationInterval: NodeJS.Timer | undefined,
-			index = 0;
+			index = 0,
+			lastTime = 0;
 
-		animationInterval = setInterval(() => {
+		const animateListItems = (time: number) => {
 			const currentItem: HTMLSpanElement = list.children[
 				index
 			] as HTMLSpanElement;
 			const nextItem: HTMLSpanElement = list.children[
 				index + 1
 			] as HTMLSpanElement;
-			currentItem.style.opacity = '0';
-			setTimeout(() => (nextItem.style.opacity = '1'), 300);
 
-			// stop animation when last item is reached
-			if (index === SEARCH_PLACEHOLDER_ITEMS.length - 2) {
-				clearInterval(animationInterval);
+			// animation runs after every 2s till the last list item
+			if (!lastTime || time - lastTime >= 2000) {
+				currentItem.style.opacity = '0';
+				setTimeout(() => (nextItem.style.opacity = '1'), 250);
+
+				const listStyles = window.getComputedStyle(list);
+				const matrix = listStyles.transform;
+				const currentTop = matrix.split(',')[5]; // translateY is the 6th value in the transform matrix
+
+				list.style.transform = `translateY(${
+					parseInt(currentTop) - transformOffset - 2
+				}px)`;
+
+				lastTime = time;
+				index++;
 			}
 
-			const listStyles = window.getComputedStyle(list);
-			const matrix = listStyles.transform;
-			const currentTop = matrix.split(',')[5]; // translateY is the 6th value in the matrix
+			animationInterval = setInterval(() => {
+				if (index !== SEARCH_PLACEHOLDER_ITEMS.length - 1) {
+					requestAnimationFrame(animateListItems);
+				} else {
+					clearInterval(animationInterval);
+				}
+			}, 2000);
+		};
 
-			list.style.transform = `translateY(${
-				// @ts-expect-error
-				parseInt(currentTop) - transformOffset - 2
-			}px)`;
-			index++;
-		}, 2000);
-	}, [searchEfficacyExperimentVariant]);
+		requestAnimationFrame(animateListItems);
 
-	if (searchEfficacyExperimentVariant !== VARIANTS.SEARCH_EFFICACY_TREATMENT)
-		return (
-			<Container>
-				<StyledItem
-					className={'placeholder-list-item'}
-					$typeLabel={itemFontLabel}
-				>
-					{SEARCH_PLACEHOLDER_CONTROL}
-				</StyledItem>
-			</Container>
-		);
+		() => {
+			clearInterval(animationInterval);
+		};
+	}, []);
 
 	return (
 		<Container>

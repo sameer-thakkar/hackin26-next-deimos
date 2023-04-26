@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -40,7 +40,6 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -54,7 +53,6 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
-	getSandboxID,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import {
@@ -74,13 +72,11 @@ import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -205,13 +201,7 @@ const CitiesPageElements = ({
 	recommendedProductIds,
 	pageType,
 	blogPosts,
-	hsid,
 }: any) => {
-	const [
-		searchEfficacyExperimentVariant,
-		setSearchEfficacyExperimentVariant,
-	] = useState(null);
-
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -228,17 +218,6 @@ const CitiesPageElements = ({
 	useDidUpdateEffect(() => {
 		onCityChange({ cityCode });
 	}, [cityCode]);
-
-	useEffect(() => {
-		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				hsid,
-				true,
-			);
-			setSearchEfficacyExperimentVariant(variant);
-		}
-	}, [hsid, searchEfficacyExperimentVariant]);
 
 	const componentName = 'cities-page';
 
@@ -292,9 +271,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const isTreatment =
-		searchEfficacyExperimentVariant === VARIANTS.SEARCH_EFFICACY_TREATMENT;
-
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -307,14 +283,12 @@ const CitiesPageElements = ({
 				trackClick={trackBannerClick}
 				cityCode={cityCode}
 			/>
-			<Conditional if={!isTreatment}>
-				<div className='feed-container search-feed-container'>
-					<SearchBox
-						currentPage={PAGE_TYPE.CITY}
-						searchLocation={SEARCH_LOCATION.MID}
-					/>
-				</div>
-			</Conditional>
+			<div className='feed-container search-feed-container'>
+				<SearchBox
+					currentPage={PAGE_TYPE.CITY}
+					searchLocation={SEARCH_LOCATION.MID}
+				/>
+			</div>
 			<div>
 				<Conditional if={sectionTabInfos?.length >= 4}>
 					<SectionsTabCarousel
@@ -515,7 +489,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		sections,
 		pageType,
 		blogPosts,
-		hsid: getSandboxID(state),
 	};
 };
 

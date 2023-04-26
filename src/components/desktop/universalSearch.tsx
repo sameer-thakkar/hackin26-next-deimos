@@ -24,7 +24,6 @@ import {
 	getDetailedCityData,
 	getRecentEntitiesFromLocalStore,
 } from 'Utils/cityUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce, scrollElementToBelowDesktopHeader } from 'Utils/gen';
 import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
@@ -32,18 +31,12 @@ import {
 	getCloseByCityCodes,
 	getCurrentCity,
 	getDiscoverableCityCodes,
-	getSandboxID,
 } from 'Utils/stateUtils';
 import { getWebPathString, isHomePageUrl } from 'Utils/urlUtils';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	SEARCH_EFFICACY_EXP_VALUES,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	DESKTOP_HEADER_Z_INDEX,
-	HSID_DEFAULT_VALUE,
 	MAX_RESULTS_SEARCH_DROPDOWN,
 	PAGE_TYPE,
 	SEARCH_DEBOUNCE_DELAY,
@@ -51,7 +44,6 @@ import {
 	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -247,8 +239,6 @@ class UniversalSelectorElements extends React.Component<
 		topProductSearchCodeResults: [],
 		topCollectionsSearchCodeResults: [],
 		hoveredItem: 0,
-		searchEfficacyExperimentVariant: null,
-		isPlaceholderAnimationTracked: false,
 	};
 
 	containerRef = React.createRef();
@@ -279,22 +269,6 @@ class UniversalSelectorElements extends React.Component<
 			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
 		});
 	};
-	private appMountTime: any;
-
-	componentDidMount() {
-		const { searchLocation } = this.props;
-		this.appMountTime = Date.now();
-
-		if (searchLocation === SEARCH_LOCATION.TOP) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				[ANALYTICS_PROPERTIES.COMPONENT_NAME]:
-					SEARCH_EFFICACY_EXP_VALUES.STICKY_SEARCH,
-			});
-		}
-	}
 
 	componentDidUpdate(
 		// @ts-expect-error TS(6133): 'prevProps' is declared but its value is never rea... Remove this comment to see the full error message
@@ -337,17 +311,12 @@ class UniversalSelectorElements extends React.Component<
 			default:
 				break;
 		}
-
-		this.getSearchExperimentVariant();
 	}
 
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
 		this.onSearchFocusOut();
 	}
-
-	setIsPlaceholderAnimationTracked = (isAnimationTracked: any) =>
-		this.setState({ isPlaceholderAnimationTracked: isAnimationTracked });
 
 	onSearchFocus = () => {
 		const { searchLocation } = this.props;
@@ -395,20 +364,6 @@ class UniversalSelectorElements extends React.Component<
 		this.inputRef?.current?.focus();
 	};
 
-	getSearchExperimentVariant = () => {
-		const { searchEfficacyExperimentVariant } = this.state;
-		// @ts-expect-error
-		const { hsid } = this.props;
-
-		if (hsid !== HSID_DEFAULT_VALUE && !searchEfficacyExperimentVariant) {
-			const variant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SEARCH_EFFICACY,
-				hsid,
-			);
-			this.setState({ searchEfficacyExperimentVariant: variant });
-		}
-	};
-
 	calculateLoadTime = ({ query, startTime }: any) => {
 		const onSuggestionsRendered = () => {
 			const endTime = Date.now();
@@ -422,10 +377,6 @@ class UniversalSelectorElements extends React.Component<
 		// @ts-expect-error TS(2339): Property 'citySearchIndex' does not exist on type ... Remove this comment to see the full error message
 		const { citySearchIndex, productSearchIndex, collectionSearchIndex } =
 			this.props;
-		const { searchEfficacyExperimentVariant } = this.state;
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 
 		if (query.length > 0) {
 			(this as any).onSuggestionsRendered = this.calculateLoadTime({
@@ -453,10 +404,7 @@ class UniversalSelectorElements extends React.Component<
 					getSearchResultsForIndex({
 						searchIndex: productSearchIndex,
 						query,
-						indexSetting: {
-							...SEARCH_INDEX_SETTINGS.PRODUCT,
-							...(isTreatment && { hitsPerPage: 3 }),
-						},
+						indexSetting: SEARCH_INDEX_SETTINGS.PRODUCT,
 					}).then(productHits => {
 						this.setState({
 							topProductSearchCodeResults: productHits,
@@ -651,7 +599,6 @@ class UniversalSelectorElements extends React.Component<
 			topCitySearchCodeResults,
 			topProductSearchCodeResults,
 			topCollectionsSearchCodeResults,
-			searchEfficacyExperimentVariant,
 			universalInputValue,
 		} = this.state;
 
@@ -675,18 +622,13 @@ class UniversalSelectorElements extends React.Component<
 			val: SEARCH_ENTITY_TYPE.CITY,
 		});
 
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 		const doesCityQueryMatches = doesCityMatchesQuery({
 			query: universalInputValue,
 			cityResult: topCitySearchCodeResults?.[0],
 		});
-		const combinedResults = isTreatment
-			? doesCityQueryMatches
-				? [...cityResults, ...productResults, ...collectionResults]
-				: [...productResults, ...collectionResults, ...cityResults]
-			: [...collectionResults, ...productResults, ...cityResults];
+		const combinedResults = doesCityQueryMatches
+			? [...cityResults, ...productResults, ...collectionResults]
+			: [...productResults, ...collectionResults, ...cityResults];
 
 		combinedResults.forEach(results => {
 			const { cityCode, urlSlugs, id, cityName, searchType } = results;
@@ -737,11 +679,9 @@ class UniversalSelectorElements extends React.Component<
 		const {
 			universalInputValue,
 			isUniversalSearchInputFocused,
-			searchEfficacyExperimentVariant,
 			isFetchingCityResults,
 			isFetchingCollectionsResults,
 			isFetchingExperiencesResults,
-			isPlaceholderAnimationTracked,
 		} = this.state;
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
@@ -774,9 +714,6 @@ class UniversalSelectorElements extends React.Component<
 			!isFetchingResults &&
 			!combinedSearchResults.length;
 		const isLeftLayout = searchLocation === SEARCH_LOCATION.LEFT;
-		const isTreatment =
-			searchEfficacyExperimentVariant ===
-			VARIANTS.SEARCH_EFFICACY_TREATMENT;
 
 		return (
 			<StyledUniversalSearchStrip
@@ -799,20 +736,7 @@ class UniversalSelectorElements extends React.Component<
 						}
 					>
 						<SearchPlaceholder
-							isLeftLayout={isLeftLayout}
 							itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-							noTrack
-							appMountTime={this.appMountTime}
-							isPlaceholderAnimationTracked={
-								isPlaceholderAnimationTracked
-							}
-							// @ts-expect-error
-							isParentExperimentVariantResolved={
-								searchEfficacyExperimentVariant
-							}
-							setIsPlaceholderAnimationTracked={
-								this.setIsPlaceholderAnimationTracked
-							}
 						/>
 					</Conditional>
 					<input
@@ -864,7 +788,6 @@ class UniversalSelectorElements extends React.Component<
 								isNearBy
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 
@@ -877,7 +800,6 @@ class UniversalSelectorElements extends React.Component<
 								isRecentSearches
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 						<Conditional if={universalInputValue.length}>
@@ -890,7 +812,6 @@ class UniversalSelectorElements extends React.Component<
 								isSearchResults={true}
 								handleResultsClick={this.handleResultsClick}
 								searchLocation={searchLocation}
-								isTreatment={isTreatment}
 							/>
 						</Conditional>
 						<Conditional if={showSearchResultsPageLink}>
@@ -938,7 +859,6 @@ const mapStateToProps = (state: any) => ({
 	cityCodes: getDiscoverableCityCodes(state),
 	closeByCityCodes: getCloseByCityCodes(state),
 	currentCity: getCurrentCity(state),
-	hsid: getSandboxID(state),
 });
 
 const UniversalSearch = connect(mapStateToProps)(UniversalSelectorElements);

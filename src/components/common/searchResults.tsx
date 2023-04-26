@@ -48,7 +48,6 @@ const SearchResultsElements = ({
 	handleResultsClick,
 	lang,
 	citiesMap,
-	isTreatment,
 }: any) => {
 	const onSearchItemClick = ({ rank, searchType }: any) => {
 		handleResultsClick({
@@ -183,7 +182,6 @@ const SearchResultsElements = ({
 								rank={index + 1}
 								onSearchItemClick={onSearchItemClick}
 								countExperiences={countExperiences}
-								isTreatment={isTreatment}
 							/>
 						);
 					})}
