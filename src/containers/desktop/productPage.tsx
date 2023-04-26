@@ -1,7 +1,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import cookies from 'nookies';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
@@ -50,7 +49,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -77,11 +75,8 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
-	COOKIE,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -179,8 +174,6 @@ const ProductImageWrapper = styled.div`
 class ProductPageElements extends ProductPageBase {
 	state = {
 		isCalendarOpen: false,
-		isNameExperimentTracked: false,
-		nameExperimentVariant: null,
 	};
 
 	componentDidMount() {
@@ -206,20 +199,6 @@ class ProductPageElements extends ProductPageBase {
 		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { product, inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
-		const { isNameExperimentTracked } = this.state;
-
-		const cookie = cookies.get();
-		const hsid = cookie[COOKIE.SANDBOX_ID];
-		if (hsid && hsid !== HSID_DEFAULT_VALUE && !isNameExperimentTracked) {
-			const variant = getABTestingVariant(
-				EXPERIMENT_NAMES.EXPERIENCE_NAME_POSITION,
-				cookie,
-			);
-			this.setState({
-				nameExperimentVariant: variant,
-				isNameExperimentTracked: true,
-			});
-		}
 
 		if (
 			inventoryData &&
@@ -491,7 +470,6 @@ class ProductPageElements extends ProductPageBase {
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
 		} = this.props;
-		const { nameExperimentVariant } = this.state;
 
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -560,28 +538,21 @@ class ProductPageElements extends ProductPageBase {
 					/>
 					<ProductWrapperTop>
 						<ProductWrapper>
-							<Conditional
-								if={
-									nameExperimentVariant ===
-									VARIANTS.NAME_AT_TOP
-								}
-							>
-								<ProductTitleRatingsWrapper>
-									<ProductNameWrapper>
-										<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
-									</ProductNameWrapper>
-									<Conditional if={ratingsCount > 0}>
-										<ProductRating
-											reviewsCount={reviewsCount}
-											numRatings={ratingsCount}
-											avgRating={averageRating}
-											trackRatingsWidgetClicks={
-												this.trackRatingsWidgetClicks
-											}
-										/>
-									</Conditional>
-								</ProductTitleRatingsWrapper>
-							</Conditional>
+							<ProductTitleRatingsWrapper>
+								<ProductNameWrapper>
+									<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
+								</ProductNameWrapper>
+								<Conditional if={ratingsCount > 0}>
+									<ProductRating
+										reviewsCount={reviewsCount}
+										numRatings={ratingsCount}
+										avgRating={averageRating}
+										trackRatingsWidgetClicks={
+											this.trackRatingsWidgetClicks
+										}
+									/>
+								</Conditional>
+							</ProductTitleRatingsWrapper>
 							<Conditional if={imageUploads.length}>
 								<ProductImageWrapper>
 									<Conditional
@@ -599,29 +570,6 @@ class ProductPageElements extends ProductPageBase {
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
 							</Conditional>
-							<Conditional
-								if={
-									nameExperimentVariant ===
-									VARIANTS.NAME_AT_BOTTOM
-								}
-							>
-								<ProductTitleRatingsWrapper>
-									<ProductNameWrapper>
-										<ProductName data-qa-marker='product-name'>{`${name}${suffixProductName}`}</ProductName>
-									</ProductNameWrapper>
-									<Conditional if={ratingsCount > 0}>
-										<ProductRating
-											reviewsCount={reviewsCount}
-											numRatings={ratingsCount}
-											avgRating={averageRating}
-											trackRatingsWidgetClicks={
-												this.trackRatingsWidgetClicks
-											}
-										/>
-									</Conditional>
-								</ProductTitleRatingsWrapper>
-							</Conditional>
-
 							<ProductOverview
 								product={product}
 								disableTranslate={disableTranslate}
