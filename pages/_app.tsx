@@ -131,6 +131,7 @@ import {
 	QUERY_PARAM,
 	RTL_LANGUAGE_CODES,
 	SEARCH_LOCATION,
+	SEO_INDEXABLE_LANGUAGE_CODES,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TIME,
 	UserProfileTypes,
@@ -937,6 +938,16 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				return redirectTo(
 					res,
 					`${location.asPath.replace(`/${paramLang}/`, '/')}`,
+				);
+			}
+			// todo - revert once voucher BE starts supporting ar, pl, ko, id langs
+			if (
+				location.pathname.includes('/voucher') &&
+				!SEO_INDEXABLE_LANGUAGE_CODES.includes(paramLang)
+			) {
+				return redirectTo(
+					res,
+					`${location.asPath.replace(`/${paramLang}/`, '/en/')}`,
 				);
 			}
 		} else if (
