@@ -5,7 +5,7 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { logClientMessages } from 'Utils/logUtils';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
-import { ANALYTICS_EVENTS,ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { seatMapListenerType } from 'Constants/constants';
 
 type Props = {
@@ -18,38 +18,35 @@ type Props = {
 	onSlotChange?: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	cookies?: any;
-	product: { id : string, currency: { code : string}, venueId: string }
+	product: { id: string; currency: { code: string }; venueId: string };
 	mbName?: string;
 	onSeatMapChange: (...args: any[]) => any;
-
 };
 
 type State = any;
 
 type Seat = {
-	id: string
-	currency: string
-	seatNumber: number,
-	seatRow: string,
-	color: string,
-	seatCode: string,
-	seatSection: string,
-	remaining: string,
-	maxAvailable: string,
-	description: string,
-	price: string,
-	originalPrice: string,
-	discounted: string,
-}
+	id: string;
+	currency: string;
+	seatNumber: number;
+	seatRow: string;
+	color: string;
+	seatCode: string;
+	seatSection: string;
+	remaining: string;
+	maxAvailable: string;
+	description: string;
+	price: string;
+	originalPrice: string;
+	discounted: string;
+};
 
 type Message = {
-	data: string,
-	origin: string
-}
-
+	data: string;
+	origin: string;
+};
 
 class TourTimeSelection extends React.Component<Props, State> {
-
 	seatmapIframe: any;
 
 	state = {
@@ -58,7 +55,7 @@ class TourTimeSelection extends React.Component<Props, State> {
 		seatmapData: [],
 		seatmapLoadStartedTimestamp: 0,
 		lastAddedSeat: null,
-		allSelectedSeats: new Set()
+		allSelectedSeats: new Set(),
 	};
 
 	UNSAFE_componentWillReceiveProps(nextProps: any) {
@@ -71,7 +68,10 @@ class TourTimeSelection extends React.Component<Props, State> {
 		}
 	}
 
-	sendMessageToIframe = (type: seatMapListenerType, data: Record<string, any>) => {
+	sendMessageToIframe = (
+		type: seatMapListenerType,
+		data: Record<string, any>,
+	) => {
 		const iframeWindow = this.seatmapIframe.contentWindow;
 		if (iframeWindow) {
 			iframeWindow.postMessage(
@@ -344,7 +344,11 @@ class TourTimeSelection extends React.Component<Props, State> {
 
 	processMessage = (message: Message) => {
 		const { data: stringifyData, origin } = message;
-		if (origin.includes('headout') || origin.includes('localhost')) {
+		if (
+			origin.includes('headout') ||
+			origin.includes('localhost') ||
+			origin.includes('book.')
+		) {
 			try {
 				const parsedData = JSON.parse(stringifyData);
 				const { data, type } = parsedData;
