@@ -17,7 +17,7 @@ import { getAvailableTourId } from 'Utils/seatmapUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { SEATMAP_RESIZE_THRESHOLD } from 'Constants/constants';
+import { SEATMAP_RESIZE_THRESHOLD,seatMapListenerType  } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -33,237 +33,21 @@ const SeatmapWrapper = styled.div<{ seatsSelected?: boolean }>`
 	margin-top: ${({ seatsSelected }) => (seatsSelected ? '-7.2rem' : '0')};
 `;
 class SeatmapTimeSelection extends TourTimeSelectionBase {
+	deviceType = 'MOBILE';
+
 	seatmapIframe: any;
 	// @ts-expect-error TS(2416): Property 'state' in type 'SeatmapTimeSelection' is... Remove this comment to see the full error message
 	state = {
 		isUndoMode: false,
-		allSelectedSeats: new Set(),
 		iframeResized: false,
-	};
-
-	seatmapListener = {
-		iframeInitCompleted: () => {
-			const iframeWindow = this.seatmapIframe.contentWindow;
-			this.seatmapIframe.height = iframeWindow.outerHeight;
-			this.seatmapIframe.width = iframeWindow.outerWidth;
-
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { currency },
-				date,
-				filteredTime: time,
-			} = this.props;
-			if (time && iframeWindow) {
-				iframeWindow.initPlugin({
-					date,
-					time,
-					currencyCode: currency ? currency?.code : null,
-					deviceType: 'MOBILE',
-				});
-			}
-		},
-
-		onSeatAdded: (seat: any) => {
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { id },
-				pricing,
-				// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-				mbName,
-			} = this.props;
-			const { seatCode, seatSection, description, price, discounted } =
-				seat;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
-				[ANALYTICS_PROPERTIES.TGID]: id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
-				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
-				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
-				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
-				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
-				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
-				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
-			});
-			this.setState({
-				lastAddedSeat: seat,
-				allSelectedSeats: new Set(
-					this.state.allSelectedSeats.add(seat.id),
-				),
-			});
-		},
-
-		onSeatRemoved: (seat: any) => {
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { id },
-				pricing,
-				// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-				mbName,
-			} = this.props;
-			const { seatCode, seatSection, description, price, discounted } =
-				seat;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
-				[ANALYTICS_PROPERTIES.TGID]: id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
-				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
-				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
-				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
-				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
-				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
-				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
-			});
-			this.setState({
-				lastRemovedSeat: seat,
-			});
-		},
-
-		onSeatSelectionChanged: (seatsSelected: any) => {
-			this.setState({
-				currentSelectedSeats: seatsSelected,
-			});
-		},
-
-		onSeatSelectionSubmitted: (seatsSelected: any) => {
-			(this.props as any).onSeatMapChange({ seatMapInfo: seatsSelected });
-		},
-
-		onPriceListClicked: () => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.LIST_CLICKED,
-			});
-		},
-
-		onPriceListOpened: () => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.PRICE_LIST_OPENED,
-			});
-		},
-
-		onPriceListClosed: () => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.PRICE_LIST_CLOSED,
-			});
-		},
-
-		onApplyFilterClicked: (numberOfPricesSelected: any) => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.APPLY_FILTER_CLICKED,
-				[ANALYTICS_PROPERTIES.SEAT.NUMBER_OF_PRICES]:
-					numberOfPricesSelected,
-			});
-		},
-
-		onClearFilterClicked: () => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.CLEAR_FILTER_CLICKED,
-			});
-		},
-
-		initializingSeatmapStarted: () => {},
-
-		initializingSeatmapCompleted: () => {
-			const iframeWindow = this.seatmapIframe.contentWindow;
-			// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-			const { filteredTime, date, product } = this.props;
-			const { currency } = product;
-
-			if (filteredTime && iframeWindow) {
-				iframeWindow.setInventorySlot({
-					date,
-					time: filteredTime,
-					currencyCode: currency ? currency?.code : null,
-				});
-			}
-		},
-
-		inventoryUpdateStarted: () => {},
-
-		inventoryUpdateCompleted: (inventoryMap: any, currency: any) => {
-			this.setState({
-				seatmapLoaded: true,
-				currentInventoryMap: inventoryMap,
-				currentCurrency: currency,
-			});
-		},
-
-		onZoomLevelChanged: () => {
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { id },
-				pricing,
-				// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-				mbName,
-			} = this.props;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.ZOOMED,
-				[ANALYTICS_PROPERTIES.TGID]: id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
-			});
-		},
-
-		onZoomInDoubleClick: () => {},
-
-		onZoomInButtonClick: () => {},
-
-		onZoomOutButtonClick: () => {},
-
-		onZoomResetButtonClick: () => {
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { id },
-				pricing,
-				// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-				mbName,
-			} = this.props;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.RESET_ZOOM_CLICK,
-				[ANALYTICS_PROPERTIES.TGID]: id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
-			});
-		},
-
-		onPriceFilterClick: (filters: any) => {
-			const stringifiedPriceFilters = filters.map(String);
-			const {
-				// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
-				product: { id },
-				pricing,
-				// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
-				mbName,
-			} = this.props;
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_TYPE_CHECKBOX_CLICK,
-				[ANALYTICS_PROPERTIES.TGID]: id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
-				[ANALYTICS_PROPERTIES.SEAT.ARRAY]: stringifiedPriceFilters,
-			});
-			this.setState({
-				currentAppliedFilters: filters,
-			});
-		},
-
-		onSeatsViewExpanded: () => {},
 	};
 
 	refreshTime = Date.now();
 
 	componentDidMount() {
+		window.addEventListener('message', message =>
+			this.processMessage(message)
+		);
 		const {
 			onSlotChange,
 			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
@@ -353,8 +137,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		if (
 			iframeResized &&
 			seatmapLoaded &&
-			this.seatmapIframe.contentWindow &&
-			this.seatmapIframe.contentWindow.addSeat
+			this.seatmapIframe.contentWindow
 		) {
 			this.setState(
 				{
@@ -437,20 +220,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		window.removeEventListener('resize', this.onIframeResized);
 	}
 
-	onIframeLoaded = (listenerObject: any) => {
-		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
-		const { seatmapLoadStartedTimestamp } = this.state;
-		const iframeWindow = this.seatmapIframe.contentWindow;
-		if (this.props.filteredTime && iframeWindow) {
-			iframeWindow.init(listenerObject);
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEATMAP.SEATMAP_IFRAME_LOADED,
-				[ANALYTICS_PROPERTIES.LOAD_TIME]:
-					Date.now() - seatmapLoadStartedTimestamp,
-			});
-		}
-	};
-
 	onIframeResized = () => {
 		const iframeWindow = this.seatmapIframe.contentWindow;
 		const newHeight = iframeWindow.outerHeight;
@@ -474,25 +243,17 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
 		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
-		if (
-			this.seatmapIframe &&
-			this.seatmapIframe.contentWindow &&
-			currentSelectedSeats
-		) {
+		if (currentSelectedSeats) {
 			onDeleteSeatFromSelectedSeatsValidationDetails(id);
-			this.seatmapIframe.contentWindow.removeSeat(id);
+			this.sendMessageToIframe(seatMapListenerType.removeSeat, { id });
 		}
 	};
 
 	addSeatWithId = (id: any) => {
 		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
-		if (
-			this.seatmapIframe &&
-			this.seatmapIframe.contentWindow &&
-			currentSelectedSeats
-		) {
-			this.seatmapIframe.contentWindow.addSeat(id);
+		if (currentSelectedSeats) {
+			this.sendMessageToIframe(seatMapListenerType.addSeat, { id });
 		}
 	};
 
@@ -503,12 +264,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			// @ts-expect-error TS(2339): Property 'onFetchSelectedSeatsValidationDetails' d... Remove this comment to see the full error message
 			onFetchSelectedSeatsValidationDetails,
 			booking,
-			// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
 			product,
 			pricing,
-			// @ts-expect-error TS(2339): Property 'onSeatMapChange' does not exist on type ... Remove this comment to see the full error message
-			onSeatMapChange,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
 		const { id, selectedTime, selectedDate, selectedTourId } = booking;
@@ -576,9 +333,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			selectedSeatsValidationDetails: {
 				modifiedInvalidBookableFromSelectedSeats,
 			},
-			// @ts-expect-error TS(2339): Property 'product' does not exist on type 'Readonl... Remove this comment to see the full error message
 			product,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 			booking,
 		} = this.props;
@@ -640,9 +395,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 									src={seatmapEmbeddedUrl}
 									ref={node => (this.seatmapIframe = node)}
 									onLoad={() => {
-										this.onIframeLoaded(
-											this.seatmapListener,
-										);
+										this.onIframeLoaded(this.deviceType);
 									}}
 								/>
 							</div>

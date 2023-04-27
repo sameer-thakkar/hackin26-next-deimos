@@ -364,7 +364,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			trackEvent({
 				eventName: 'Checkout Customer All Details Added',
 				'Tour Group ID': id,
-				// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':

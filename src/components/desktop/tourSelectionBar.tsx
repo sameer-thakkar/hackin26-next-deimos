@@ -231,7 +231,6 @@ const TourSelectionBarElements = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, selectedTourId, selectedDate } = ownProps;
 	const pricing = getPricing(state, id);
-	// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 	const flowType = getAnalyticsFlowType(pricing);
 	const product = getProduct(state, id);
 	const isOpenDated = isTourGroupOpenDated(product);

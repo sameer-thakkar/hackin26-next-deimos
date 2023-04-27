@@ -465,7 +465,6 @@ class TourTimeList extends React.Component<
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.TID]: tourId,
 			[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: defaultSelection
 				? 'Automatic'
@@ -515,7 +514,6 @@ class TourTimeList extends React.Component<
 			eventName: 'Experience Time Dropdown Clicked',
 			[ANALYTICS_PROPERTIES.TGID]: Number(id),
 			[ANALYTICS_PROPERTIES.TID]: tourId,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
 			[ANALYTICS_PROPERTIES.RANKING]: tourIds.indexOf(Number(tourId)) + 1,
 		});

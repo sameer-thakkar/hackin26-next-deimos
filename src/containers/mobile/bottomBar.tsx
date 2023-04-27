@@ -128,7 +128,6 @@ const BottomBarElements = ({
 			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message
 			Router.push({ id, stage });
 		}
-		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		const flowType = getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;

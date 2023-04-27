@@ -181,7 +181,6 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 		} = this.props;
 		trackMwebDrawer({
 			isOpen: false,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
@@ -208,7 +207,6 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 
 		trackMwebDrawer({
 			isOpen: true,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
