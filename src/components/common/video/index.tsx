@@ -116,11 +116,20 @@ const Video: React.FC<VideoTypeProps> = ({
 		if (!videoLoaded) return;
 
 		if (currentlyPlaying) {
-			videoRef.current.play();
-		} else {
-			videoRef.current.pause();
+			videoRef.current
+				.play()
+				.then(() => {
+					setIsPaused(false);
+				})
+				.catch(() => {
+					setIsPaused(true);
+				});
+
+			return;
 		}
-		setIsPaused(!currentlyPlaying);
+
+		videoRef.current.pause();
+		setIsPaused(true);
 	}, [currentlyPlaying, videoLoaded]);
 
 	const handleVideoClick = (e: any) => {
