@@ -12,7 +12,10 @@ import LSpan from '../common/localizedTags/localizedSpan';
 const SelectScreenTitle = styled.div`
 	margin: 0 0 1em;
 	color: ${colors.GREY_DS.G2};
-	text-transform: capitalize;
+
+	&:first-letter {
+		text-transform: capitalize;
+	}
 
 	&.select-screen-title span {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -20,12 +23,11 @@ const SelectScreenTitle = styled.div`
 `;
 
 type Props = {
-	text?: string;
+	text: string;
 };
 
 const TitleSelectScreen = ({ text }: Props) => (
 	<SelectScreenTitle className='select-screen-title'>
-		{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
 		<LSpan>{text.toLowerCase()}</LSpan>
 	</SelectScreenTitle>
 );
