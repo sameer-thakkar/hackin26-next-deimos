@@ -24,6 +24,8 @@ import 'dayjs/locale/ko';
 import 'dayjs/locale/zh-cn';
 import 'dayjs/locale/zh-tw';
 import 'dayjs/locale/ar';
+import 'dayjs/locale/pl';
+import 'dayjs/locale/id';
 
 export const initGlobalLocale = ({
 	lang,
@@ -59,6 +61,8 @@ const langExportNameMap = {
 	'zh-hans': 'ZH_HANS',
 	'zh-hant': 'ZH_HANT',
 	ar: 'AR',
+	pl: 'PL',
+	id: 'ID',
 };
 
 const langStrings = {
@@ -74,6 +78,8 @@ const langStrings = {
 	'zh-hans': () => import(`Static/labels/simplifiedChinese`),
 	'zh-hant': () => import(`Static/labels/traditionalChinese`),
 	ar: () => import(`Static/labels/arabic`),
+	pl: () => import(`Static/labels/polish`),
+	id: () => import(`Static/labels/indonesian`),
 };
 
 export const getLocalizationLabels = async ({ lang }: { lang: string }) => {
