@@ -52,6 +52,7 @@ const PriceBreakupItemTooltip = ({
 	icon = null,
 	heading = '',
 	triggerCondition = null,
+	trackMultiple = false,
 }) => {
 	const [isTooltipOpen, toggleTooltip] = React.useState(false);
 
@@ -75,7 +76,7 @@ const PriceBreakupItemTooltip = ({
 	};
 
 	const trackTooltip = () => {
-		if (trackedTooltipEvent) return;
+		if (!trackMultiple && trackedTooltipEvent) return;
 
 		trackEvent({
 			eventName: 'Tooltip Viewed',

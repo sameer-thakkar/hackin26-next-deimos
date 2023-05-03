@@ -812,9 +812,9 @@ export const isDigitalExperienceProduct = (product: any) =>
 export const isDigitalExperienceProductCard = (productCard: any) =>
 	productCard?.cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
 
-export const getCashbackString = (product: any) => {
+export const getCashbackString = (product: any, stringTemplate?: string) => {
 	// show max cashbackValue available
-	const { language, listingPrice } = product;
+	const { language, listingPrice } = product ?? {};
 
 	if (!listingPrice) return null;
 
@@ -824,7 +824,10 @@ export const getCashbackString = (product: any) => {
 			const { currency } = product;
 			const priceAsString = formatPrice(cashbackValue, currency);
 
-			return strings.formatString(strings.GET_CASHBACK, priceAsString);
+			return strings.formatString(
+				stringTemplate ?? strings.GET_CASHBACK,
+				priceAsString,
+			);
 		} else if (cashbackType === 'PERCENTAGE') {
 			const formattedCashback = getLocalizedPercentage(
 				cashbackValue,
@@ -832,7 +835,7 @@ export const getCashbackString = (product: any) => {
 			);
 
 			return strings.formatString(
-				strings.GET_CASHBACK,
+				stringTemplate ?? strings.GET_CASHBACK,
 				formattedCashback,
 			);
 		}

@@ -1,9 +1,13 @@
-import { COOKIE } from 'Constants/constants';
-import { EXPERIMENTS } from 'Constants/experiments';
+import { trackEvent } from 'Utils/analytics';
+import { error } from 'Utils/logUtils';
+import UniqueId from 'Utils/uniqueId';
 
-import { trackEvent } from '../analytics';
-import { error } from '../logUtils';
-import UniqueId from '../uniqueId';
+import {
+	CASHBACK_EXPERIMENT_TGIDS,
+	COOKIE,
+	HEADOUT_DOMAIN,
+} from 'Constants/constants';
+import { EXPERIMENTS } from 'Constants/experiments';
 
 export const resolveBucket = (experiment: any, cookies: any) => {
 	const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
@@ -19,7 +23,7 @@ export const getABTestingVariant = (
 	cookies: any,
 	noTrack = false,
 ) => {
-	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
+	const experiment = (EXPERIMENTS as any)[EXPERIMENT_TYPE];
 	const variant = resolveBucket(experiment, cookies);
 	if (!noTrack)
 		trackEvent({
@@ -53,3 +57,19 @@ export const getExperimentVariables = (experimentName: any) =>
 		(window as any).experiments &&
 		(window as any).experiments[experimentName]) ||
 	{};
+
+export const isCashbackExperimentValid = ({
+	host,
+	tgid,
+}: {
+	host?: string;
+	tgid?: string;
+}) => {
+	if (
+		host !== HEADOUT_DOMAIN &&
+		tgid &&
+		CASHBACK_EXPERIMENT_TGIDS.includes(parseInt(tgid))
+	)
+		return true;
+	return false;
+};

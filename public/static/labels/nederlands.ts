@@ -133,6 +133,7 @@ export const NL = {
 	PPD_VALIDITY: 'Verlengde geldigheid',
 	PPD_GROUP_SIZE: 'Groepsgrootte {0}',
 	GET_CASHBACK: 'Ontvang {0} cashback',
+	GET_CASHBACK_LONG: 'Geniet van {0} cashback bij boeking van deze ervaring',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',
@@ -444,6 +445,9 @@ export const NL = {
 			GUEST: 'Meld je aan om {0} cashback te ontvangen!',
 			LOGGED_IN: 'Je ontvangt {0} cashback!',
 		},
+		CASHBACK_BLOCK_HEADING: 'Je ontvangt {0} als Headout credits',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Gebruik je cashback om ervaringen te boeken in 80+ steden wereldwijd!',
 		COUPON_DISCOUNT: 'Coupon Korting',
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee credits',
@@ -1531,13 +1535,6 @@ export const NL = {
 	SELECTED: 'Geselecteerd',
 	NEXT_AVAILABLE: 'Volgende beschikbaar op',
 	PREV_AVAILABLE: 'Eerstvolgende beschikbaarheidsdatum:',
-	SHOW_TIMINGS: 'Showtijden',
-	PART_ONE: 'Deel 1',
-	PART_TWO: 'Deel 2',
-	DURATION: 'Duur',
-	SELECTED_SEATS_DESCRIPTION:
-		'De gekozen zitplaatsen gelden voor beide delen van de voorstelling',
-	HPCC_INFO: 'Deze voorstelling bestaat uit twee delen',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: '{0} Gids',

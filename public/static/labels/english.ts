@@ -131,6 +131,7 @@ export const EN = {
 	PPD_VALIDITY: 'Extended validity',
 	PPD_GROUP_SIZE: 'Group size {0}',
 	GET_CASHBACK: 'Get {0} cashback',
+	GET_CASHBACK_LONG: 'Get {0} Cashback on booking this experience',
 	EXTENDED_VALIDITY: 'Extended Validity',
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -460,6 +461,9 @@ export const EN = {
 			GUEST: 'Sign up to get {0} cashback!',
 			LOGGED_IN: "You'll get {0} as cashback!",
 		},
+		CASHBACK_BLOCK_HEADING: 'You will get {0} as Headout Credits',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Use your casbhack to book experiences across 80+ cities worldwide!',
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',
@@ -1525,12 +1529,6 @@ export const EN = {
 	ITINERARY_ID: 'Itinerary ID',
 	AVAILABLE_ONLY_ON_DATE: 'This experience is available only on this date',
 	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
-	SHOW_TIMINGS: 'SHOW TIMINGS',
-	PART_ONE: 'Part 1',
-	PART_TWO: 'Part 2',
-	DURATION: 'Duration',
-	SELECTED_SEATS_DESCRIPTION: 'Selected seats are for both parts of the show',
-	HPCC_INFO: 'This play is a two-part show.',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'This experience is available only on this date and time',
 	UNAVAILABLE_ON_DATE: 'Unavailable on this date',

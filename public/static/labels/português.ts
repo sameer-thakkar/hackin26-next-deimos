@@ -451,6 +451,9 @@ export const PT = {
 			GUEST: 'Faça login para receber {0} de cashback!',
 			LOGGED_IN: 'Você vai receber {0} de cashback!',
 		},
+		CASHBACK_BLOCK_HEADING: 'Recibirás {0} en créditos Headout',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Use o seu cashback para reservar experiências em mais de 80 cidades ao redor do mundo.',
 		COUPON_DISCOUNT: 'Cupom de Desconto',
 		DISCOUNT: 'Desconto',
 		WALLET: 'Créditos na Carteira',

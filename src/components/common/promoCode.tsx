@@ -43,6 +43,7 @@ import {
 } from 'Actions/biLink';
 import { openLoginModal } from 'Actions/user';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import Close from 'Static/svg/desktop/close.svg';
@@ -419,7 +420,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 	handleSignInButtonClick = () => {
 		const { openModal } = this.props;
 		trackEvent({
-			eventName: 'Sign In Clicked Step1',
+			eventName: ANALYTICS_EVENTS.SIGN_IN_STEP_1,
 		});
 		openModal();
 	};

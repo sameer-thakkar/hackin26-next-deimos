@@ -21,6 +21,7 @@ import {
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import { openLoginModal } from 'Actions/user';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -198,7 +199,7 @@ const HeaderLogin = ({
 
 	const handleSignInButtonClick = () => {
 		trackEvent({
-			eventName: 'Sign In Clicked Step1',
+			eventName: ANALYTICS_EVENTS.SIGN_IN_STEP_1,
 		});
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		openModal();

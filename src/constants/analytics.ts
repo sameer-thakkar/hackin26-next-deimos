@@ -125,6 +125,7 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
+	SIGN_IN_STEP_1: 'Sign In Clicked Step1',
 	MIN_PAX_BANNER_VIEWED: 'Select Page ProductBanner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',
 	CHECKOUT_PAGE: {

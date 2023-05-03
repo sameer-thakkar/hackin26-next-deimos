@@ -14,6 +14,7 @@ import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
+import CashbackComponent from 'Components/common/cashbackComponent';
 import Conditional from 'Components/common/conditional';
 import { RenderShowPartDetails } from 'Components/common/customHarryPotter';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
@@ -83,6 +84,7 @@ import {
 	getDayName,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
@@ -106,6 +108,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getUser,
@@ -419,6 +422,7 @@ type BookingCardCheckoutProps = {
 	minNumberofPax?: number;
 	seatNumbers?: string;
 	flowType?: string;
+	id?: string | number;
 };
 
 class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
@@ -1084,7 +1088,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 	renderCashbackBlock = () => {
 		const { cashbackAsString } = this.getBreakupInfo();
-		const { user } = this.props;
+		const {
+			user,
+			host,
+			product: { id },
+		} = this.props;
 
 		const loginPromptSection = (
 			<div>
@@ -1102,6 +1110,21 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				<LoginWrapper className='mt-1.5' user={user} />
 			</div>
 		);
+
+		if (isCashbackExperimentValid({ host, tgid: id }))
+			return (
+				<CashbackComponent
+					tooltip={loginPromptSection}
+					type='block'
+					$margin='2rem 0 2rem'
+					heading={strings.formatString(
+						user
+							? strings.CP_RECEIVE_CASHBACK
+							: strings.CNF_CASHBACK_ELIGIBLE,
+						cashbackAsString,
+					)}
+				/>
+			);
 
 		return (
 			<Conditional if={cashbackAsString}>
@@ -1277,8 +1300,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const {
 			host,
 			breakup,
-			// @ts-expect-error TS(2339): Property 'showCashbackInfo' does not exist on type... Remove this comment to see the full error message
-			showCashbackInfo,
 			cookies,
 			// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
 			isOnSelectPage,
@@ -1319,7 +1340,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const hasFeeDiscountSection =
 			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			inventoryDiscount > 0 || walletCreditsUsed > 0 || promoCodeDiscount;
-
 		return (
 			<PricingBlockWrapper>
 				<Conditional if={!(this as any).isCombo}>
@@ -1442,7 +1462,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				<Conditional
 					if={
 						isNormalUser(cookies) &&
-						showCashbackInfo &&
 						cashbackAmount > 0 &&
 						pricesWithSelections.length !== 0 &&
 						(!isOnSelectPage || isPaxOnSelectPage)
@@ -2004,11 +2023,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 	shallApplyPromoCode = (props: any) =>
 		props.booking?.promoObject?.shallApplyPromoCode;
-
 	render() {
 		// @ts-expect-error TS(2339): Property 'isPaxOnSelectPage' does not exist on typ... Remove this comment to see the full error message
 		const { isPaxOnSelectPage, isOnSelectPage } = this.props;
-
 		return (
 			<>
 				<Sticky buffer={isOnSelectPage ? -24 : -32}>

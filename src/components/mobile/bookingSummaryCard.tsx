@@ -10,12 +10,14 @@ import { getFontDetailsByLabel, Image } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
+import CashbackComponent from 'Components/common/cashbackComponent';
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import PromoCode from 'Components/common/promoCode';
+import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
 
 import { CashWings } from 'Assets/commonSvgs';
 import { TimerSvg } from 'Assets/svg/boosters';
@@ -77,6 +79,7 @@ import {
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -130,7 +133,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import 'Utils/envUtils';
 
-import BookingPriceBreakup from './priceSummary/bookingPriceBreakup';
 import {
 	BreakupLabel,
 	BreakupRow,
@@ -322,7 +324,7 @@ const BookingSummaryContainer = styled.div`
 	padding: 0 2.4rem;
 
 	.info-item-wrapper {
-		:not(.service-fee-tooltip) {
+		:not(.service-fee-tooltip, .noMargin) {
 			margin-top: 1.6rem;
 		}
 
@@ -470,6 +472,7 @@ type BookingSummaryCardElementsProps = {
 	isCombo?: boolean;
 	isStickyVariant?: boolean;
 	seatNumbers?: string;
+	id?: any;
 };
 
 type BookingSummaryCardElementsState = any;
@@ -954,6 +957,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 	renderPriceSummary = () => {
 		const {
+			id,
 			product,
 			pricing,
 			host,
@@ -1067,6 +1071,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 					<Conditional
 						if={
+							!isCashbackExperimentValid({ host, tgid: id }) &&
 							cashbackAmount &&
 							isNormalUser(cookies) &&
 							showCashbackInfo
@@ -1085,7 +1090,24 @@ class BookingSummaryCardElements extends React.PureComponent<
 							}
 						/>
 					</Conditional>
-
+					<Conditional
+						if={isCashbackExperimentValid({ host, tgid: id })}
+					>
+						<CashbackComponent
+							type='block'
+							$margin='2.4rem 0'
+							tooltip={tooltipText}
+							heading={
+								cashbackAsString &&
+								strings.formatString(
+									user
+										? strings.CP_RECEIVE_CASHBACK
+										: strings.CNF_CASHBACK_ELIGIBLE,
+									cashbackAsString,
+								)
+							}
+						/>
+					</Conditional>
 					<Conditional if={!isOnSelectPage}>
 						<PromoCode
 							// @ts-expect-error TS(2769): No overload matches this call.

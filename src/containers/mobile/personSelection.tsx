@@ -8,6 +8,7 @@ import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
+import CashbackComponent from 'Components/common/cashbackComponent/index';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
@@ -20,6 +21,7 @@ import {
 	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
+import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
@@ -28,6 +30,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -383,6 +386,8 @@ type PersonSelectionElementsProps = {
 	cookies?: any;
 	livePricingSupported?: boolean;
 	breakupByPaxType: { [k: string]: any };
+	isCombo?: boolean;
+	selectedVariantId?: number;
 };
 
 class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
@@ -531,30 +536,46 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		const {
 			finalProfilePersons,
 			breakup,
-			// @ts-expect-error TS(2339): Property 'isCombo' does not exist on type 'Readonl... Remove this comment to see the full error message
+			product,
 			isCombo,
 			pricing,
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			host,
 			booking,
+			id,
+			selectedVariantId,
 		} = this.props;
 		return (
 			<TourPersonSelectionWrapper className='mobile-person-selection'>
 				<CorePersonSelection>
 					{finalProfilePersons.map(this.renderProfile)}
 				</CorePersonSelection>
-				{breakup ? (
-					<div css={{ width: '100%' }}>
-						<BookingPriceBreakup
-							breakup={breakup}
-							pricing={pricing}
-							isStickyVariant={true}
-							host={host}
-							isCombo={isCombo}
-							booking={booking}
-						/>
-					</div>
-				) : null}
+				{breakup && (
+					<>
+						<div css={{ width: '100%' }}>
+							<BookingPriceBreakup
+								breakup={breakup}
+								pricing={pricing}
+								isStickyVariant={true}
+								host={host}
+								isCombo={isCombo}
+								booking={booking}
+							/>
+						</div>
+						{isCashbackExperimentValid({
+							host,
+							tgid: id ?? '',
+						}) && (
+							<CashbackComponent
+								product={product}
+								selectedVariantId={selectedVariantId}
+								$margin='1.2rem 0 0'
+								type='line'
+								isPaxSelectionDrawer
+							/>
+						)}
+					</>
+				)}
 			</TourPersonSelectionWrapper>
 		);
 	}
@@ -586,6 +607,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakupByPaxType = getBookingPriceBreakupByPaxType(breakup, tour.id);
 	}
 
+	const selectedVariantId = getSelectedVariantId(state, id);
 	return {
 		id,
 		location,
@@ -606,6 +628,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host: getHost(state),
 		breakupByPaxType,
 		livePricingSupported,
+		selectedVariantId,
 	};
 };
 

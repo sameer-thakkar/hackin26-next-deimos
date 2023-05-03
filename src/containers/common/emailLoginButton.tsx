@@ -9,8 +9,11 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { EmailIconSvg } from 'Assets/svg/signIn';
 
+import { trackEvent } from 'Utils/analytics';
+
 import { openLoginModal } from 'Actions/user';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -45,15 +48,23 @@ type Props = {
 	openModal?: (...args: any[]) => any;
 };
 
-const EmailLoginButtonElements = ({ openModal }: Props) => (
-	<EmailButton
-		onClick={openModal}
-		className='login-button email-login-button'
-	>
-		<EmailIconSvg className='email-svg' />
-		<LSpan>{strings.CNF_CONTINUE.TITLE.EMAIL}</LSpan>
-	</EmailButton>
-);
+const EmailLoginButtonElements = ({ openModal }: Props) => {
+	const onClick = () => {
+		openModal?.();
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.SIGN_IN_STEP_1,
+		});
+	};
+	return (
+		<EmailButton
+			onClick={onClick}
+			className='login-button email-login-button'
+		>
+			<EmailIconSvg className='email-svg' />
+			<LSpan>{strings.CNF_CONTINUE.TITLE.EMAIL}</LSpan>
+		</EmailButton>
+	);
+};
 
 const mapDispatchToProps = {
 	openModal: openLoginModal,

@@ -136,6 +136,7 @@ export const ES = {
 	PPD_VALIDITY: 'Validez ampliada',
 	PPD_GROUP_SIZE: 'Tamaño del grupo {0}',
 	GET_CASHBACK: 'Consigue {0} en cashback',
+	GET_CASHBACK_LONG: 'Consigue {0} en cashback al reservar esta experiencia',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Lo más Destacado',
@@ -460,6 +461,9 @@ export const ES = {
 			GUEST: 'Regístrate para obtener {0} en créditos Cashback',
 			LOGGED_IN: '¡Recibirás {0} en créditos Cashback!',
 		},
+		CASHBACK_BLOCK_HEADING: 'Recibirás {0} en créditos Headout',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Utiliza tu cashback para reservar experiencias en más de 80 ciudades alrededor del mundo.',
 		FEES: 'Comisión',
 	},
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
@@ -1580,13 +1584,6 @@ export const ES = {
 	SELECTED: 'Seleccionada',
 	NEXT_AVAILABLE: 'Próxima disponible:',
 	PREV_AVAILABLE: 'Próxima fecha disponible:',
-	SHOW_TIMINGS: 'HORARIOS DE LOS ESPECTÁCULOS',
-	PART_ONE: 'Parte 1',
-	PART_TWO: 'Parte 2',
-	DURATION: 'Duración',
-	SELECTED_SEATS_DESCRIPTION:
-		'Los asientos seleccionados son para las dos partes del espectáculo',
-	HPCC_INFO: 'La obra es un espectáculo en dos partes',
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guía {0}',
