@@ -228,6 +228,7 @@ const DrawerProductHeader = styled.div`
 	position: sticky;
 	top: 0;
 	background-color: ${colors.WHITE};
+	z-index: 100;
 	padding: 2rem 4rem 1rem;
 	box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
 	margin-bottom: 4.8rem;
