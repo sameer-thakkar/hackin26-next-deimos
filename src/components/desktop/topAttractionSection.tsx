@@ -10,10 +10,7 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
-import {
-	getAllPlacesToVisitAsPath,
-	getAllPlacesToVisitHref,
-} from 'Utils/collectionsUtils';
+import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -91,10 +88,9 @@ const TopAttractionSection = ({
 							if={!isGlobalHomePage && collectionIds.length > 6}
 						>
 							<ViewAllLink
-								href={getAllPlacesToVisitHref({ lang })}
-								to={getAllPlacesToVisitAsPath({
-									lang,
+								to={getAllPlacesToVisitURL({
 									cityCode,
+									lang,
 								})}
 								text={strings.CMN_SEE_ALL}
 							/>

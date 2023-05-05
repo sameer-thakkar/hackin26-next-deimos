@@ -35,7 +35,7 @@ import {
 import { getPriceProfile } from './bookingUtils';
 import { getExtraChargesList } from './breakupUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
-import { getAllPlacesToVisitAsPath } from './collectionsUtils';
+import { getAllPlacesToVisitURL } from './collectionsUtils';
 import {
 	addDay,
 	format,
@@ -1077,7 +1077,7 @@ export const getBreadcrumbsForProductPage = ({ product, city, lang }: any) => {
 				),
 			]);
 			linkUrls = linkUrls.concat([
-				getAllPlacesToVisitAsPath({ lang, cityCode }),
+				getAllPlacesToVisitURL({ lang, cityCode }),
 			]);
 			linkTypes.push('Attractions Page');
 		}

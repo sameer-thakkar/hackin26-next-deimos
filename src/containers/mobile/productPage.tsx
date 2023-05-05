@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -21,6 +22,7 @@ import DangerousHTML from 'Components/common/dangerousHTML';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import HtmlSection from 'Components/common/htmlSection';
 import { GMap } from 'Components/common/lazyGMap';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
@@ -41,6 +43,7 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { Chevron } from 'Assets/commonSvgs';
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
+import { ChevronRight } from 'Assets/svg/productCard';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -49,6 +52,7 @@ import {
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
+import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -199,8 +203,30 @@ const FeedSectionContainer = styled.div`
 	position: relative;
 `;
 
-const FeedSectionHeader = styled.h2`
+const FeedSectionHeader = styled.div`
 	margin-bottom: 1.2rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+
+	.view-all-link-container {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		.view-all-link-text {
+			color: ${colors.GREY['44']};
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+		}
+		svg {
+			margin-left: 0.4em;
+			width: 1.2em;
+			height: 1.2em;
+		}
+	}
+`;
+
+const FeedSectionTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
@@ -980,7 +1006,9 @@ class ProductPageElements extends ProductPageBase {
 							isInWebviewMode={this.isInWebviewMode()}
 						>
 							<FeedSectionHeader>
-								{strings.SIMILAR_EXPERIENCES}
+								<FeedSectionTitle>
+									{strings.SIMILAR_EXPERIENCES}
+								</FeedSectionTitle>
 							</FeedSectionHeader>
 							<ProductPageCardGrid
 								// @ts-expect-error TS(2769): No overload matches this call.
@@ -1000,10 +1028,31 @@ class ProductPageElements extends ProductPageBase {
 							isInWebviewMode={this.isInWebviewMode()}
 						>
 							<FeedSectionHeader>
-								{strings.formatString(
-									strings.TOP_ATTRACTION.CITY,
-									cityDisplayName,
-								)}
+								<FeedSectionTitle>
+									{strings.formatString(
+										strings.TOP_ATTRACTION.CITY,
+										cityDisplayName,
+									)}
+								</FeedSectionTitle>
+								<Link
+									href={getAllPlacesToVisitURL({
+										lang,
+										cityCode,
+									})}
+									passHref
+								>
+									<a
+										className='view-all-link'
+										rel='noopener noreferrer'
+									>
+										<div className='view-all-link-container'>
+											<LSpan className='view-all-link-text'>
+												{strings.CMN_SEE_ALL}
+											</LSpan>
+											<ChevronRight />
+										</div>
+									</a>
+								</Link>
 							</FeedSectionHeader>
 							<TopAttractionCarousel
 								lang={lang}
@@ -1034,7 +1083,9 @@ class ProductPageElements extends ProductPageBase {
 						isInWebviewMode={this.isInWebviewMode()}
 					>
 						<FeedSectionHeader>
-							{strings.NEARBY_CITIES_TO_EXPLORE}
+							<FeedSectionTitle>
+								{strings.NEARBY_CITIES_TO_EXPLORE}
+							</FeedSectionTitle>
 						</FeedSectionHeader>
 						<HorizontalCityCardList
 							paramLang={lang}

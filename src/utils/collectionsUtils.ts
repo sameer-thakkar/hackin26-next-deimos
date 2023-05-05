@@ -30,7 +30,6 @@ import {
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
-/* Redux */
 import { fetchCollectionsInfoById } from 'Thunks/collections';
 
 import {
@@ -183,8 +182,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 					  ),
 			id: ALL_COLLECTIONS,
 			isCategory: true,
-			href: getAllPlacesToVisitHref({ lang }),
-			as: getAllPlacesToVisitAsPath({ lang, cityCode }),
+			as: getAllPlacesToVisitURL({ lang, cityCode }),
 		});
 	}
 
@@ -302,16 +300,11 @@ export const getSubCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
-export const getAllPlacesToVisitAsPath = ({ lang, cityCode }: any) =>
+export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
 	cityCode &&
-	`${
-		lang && lang !== 'en' ? `/${lang}` : ''
-	}/places-to-visit/${replaceNotAlphaNumbericWithHyphen(
-		cityCode?.toLowerCase(),
-	)}/`;
-
-export const getAllPlacesToVisitHref = ({ lang }: any) =>
-	`${lang && lang !== 'en' ? '/[lang]' : ''}/places-to-visit/[city]/`;
+	`${lang && lang !== 'en' ? `/${lang}` : ''}/${strings.formatString(
+		strings.PLACES_TO_VISIT.SLUG,
+	)}-pv-${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
 export const getTourListPageAsPath = ({ lang, cityCode }: any) =>
 	cityCode &&

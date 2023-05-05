@@ -49,6 +49,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
+import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -812,7 +813,15 @@ class ProductPageElements extends ProductPageBase {
 									strings.TOP_ATTRACTION.CITY,
 									cityDisplayName,
 								)}
-							/>
+							>
+								<ViewAllLink
+									to={getAllPlacesToVisitURL({
+										cityCode,
+										lang,
+									})}
+									text={strings.CMN_SEE_ALL}
+								/>
+							</FeedSectionHeader>
 							<TopAttractionCarousel
 								lang={lang}
 								cityCode={cityCode}

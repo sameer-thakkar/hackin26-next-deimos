@@ -15,7 +15,6 @@ import { TickSvg } from 'Assets/commonSvgs';
 
 import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
 
-/* Redux */
 import { changeCurrency } from 'Actions/currency';
 
 import { COOKIE, CURRENCY_CODES } from 'Constants/constants';

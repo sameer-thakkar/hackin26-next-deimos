@@ -14,10 +14,7 @@ import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
-import {
-	getAllPlacesToVisitAsPath,
-	getAllPlacesToVisitHref,
-} from 'Utils/collectionsUtils';
+import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
@@ -122,8 +119,7 @@ const TopAttractionSection = ({
 							</LH2>
 							<Conditional if={isCityBasedEntity}>
 								<Link
-									href={getAllPlacesToVisitHref({ lang })}
-									as={getAllPlacesToVisitAsPath({
+									href={getAllPlacesToVisitURL({
 										lang,
 										cityCode,
 									})}
