@@ -101,6 +101,10 @@ const ProductPageWrapper = styled.div`
 		border-bottom: 1px solid ${colors.GREY.E2};
 	}
 
+	#reviews-section {
+		scroll-margin-top: 13rem;
+	}
+
 	.variant-section {
 		margin: 4rem 0;
 		scroll-margin-top: 14rem;
