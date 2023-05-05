@@ -74,6 +74,7 @@ export const ANALYTICS_PROPERTIES = {
 	SELECTED_DATE: 'Selected Date',
 	SECTION: 'Section',
 	ACTION: 'Action',
+	EXPANDED: 'Expanded',
 	GOOGLE_REMARKETING: {
 		DRM_CUSTOM_PARAMS: 'DRM Custom Params',
 		GOOGLE_BUSINESS_VERTICAL: 'google_business_vertical',
@@ -227,4 +228,20 @@ export const CITY_PAGE = {
 	MUST_DO_THINGS: 'Must Do Things',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	NEARBY_CITIES: 'Nearby Cities',
+};
+export const PRODUCT_PAGE = {
+	PP_HEADING_HIGHLIGHTS: 'Highlights',
+	PP_HEADING_INCLUSIONS: 'Inclusions',
+	PP_HEADING_EXCLUSIONS: 'Exclusions',
+	PP_HEADING_SUMMARY: 'Summary',
+	PP_HEADING_SIMILAR_PROD: 'Other experiences similar to {0}',
+	PP_HEADING_MY_TICKETS: 'My Tickets',
+	PP_HEADING_TICKET_VALIDITY: 'Ticket Validity',
+	PP_HEADING_CANCELLATION_POLICY: 'Cancellation Policy',
+	PP_HEADING_FAQ: 'Know Before You Go',
+	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
+	PP_TRENDING: 'Trending',
+	PP_HEADING_WHERE: 'Where?',
+	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
+	PP_HEADING_ADD_INFO: 'Additional Information',
 };

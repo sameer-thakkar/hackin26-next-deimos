@@ -53,6 +53,7 @@ type Props = {
 	numRatings?: number;
 	reviewsCount?: number;
 	trackRatingsWidgetClicks?: any;
+	onClick?: () => void;
 };
 
 const ProductRating = ({
@@ -60,6 +61,7 @@ const ProductRating = ({
 	numRatings,
 	reviewsCount,
 	trackRatingsWidgetClicks,
+	onClick,
 }: Props) => {
 	const onRatingClick = () => {
 		const reviewSectionNode = document?.querySelector('#reviews-section');
@@ -71,7 +73,7 @@ const ProductRating = ({
 
 	return (
 		<RatingWrapper
-			onClick={onRatingClick}
+			onClick={onClick ? onClick : onRatingClick}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			hasReviewsSection={reviewsCount > 0}
 			data-qa-marker='product-rating'

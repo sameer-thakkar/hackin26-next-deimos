@@ -55,6 +55,7 @@
 		"es6-promise": "^4.2.4",
 		"express": "^4.17.3",
 		"extensible-runtime": "^4.1.0",
+		"focus-trap-react": "^10.1.1",
 		"fs": "^0.0.1-security",
 		"fs-extra": "^10.0.1",
 		"hoist-non-react-statics": "^3.3.2",

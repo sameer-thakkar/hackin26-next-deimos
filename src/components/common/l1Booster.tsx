@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { CSSProperties } from 'react';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
@@ -25,11 +25,12 @@ const BoosterText = styled.div`
 
 type Props = {
 	boosterText?: string;
+	style?: CSSProperties;
 };
 
-const L1Booster = ({ boosterText }: Props) => (
+const L1Booster = ({ boosterText, style }: Props) => (
 	<Conditional if={boosterText}>
-		<BoosterText>{boosterText}</BoosterText>
+		<BoosterText css={{ ...style }}>{boosterText}</BoosterText>
 	</Conditional>
 );
 

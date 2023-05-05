@@ -53,7 +53,7 @@ import {
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
-import { truncateNumber } from 'Utils/gen';
+import { getAccordionIndex, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -77,7 +77,7 @@ import {
 
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	PAGE_TYPE,
@@ -577,7 +577,9 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<AccordionContentSection
 				heading={strings.PP_HEADING_WHERE}
+				sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}
 				trackSectionViews={this.trackSectionViews}
+				trackSectionClick={this.trackSectionInteraction}
 				isAccordionPanelOpen
 			>
 				<MapSection
@@ -685,15 +687,47 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	trackSectionViews = (sectionName: any, expanded: any, index: any) => {
+	trackSectionViews = (
+		sectionName: string,
+		expanded: boolean,
+		target: EventTarget,
+	) => {
+		const index = getAccordionIndex({
+			target,
+			selector: '.accordion-content',
+		});
+		if (index === -1) return;
+
 		trackEvent({
 			eventName: 'Experience Page Section Viewed',
-			Section: sectionName,
-			Expanded: expanded,
-			Ranking: index,
+			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
+			[ANALYTICS_PROPERTIES.EXPANDED]: expanded,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			...getExperiencePageEventCommonProperties(this.props.product),
 		});
 	};
+	trackSectionInteraction = ({
+		accordionState: action,
+		extractedHeading,
+		target,
+	}: {
+		accordionState: boolean;
+		extractedHeading: string;
+		target: EventTarget;
+	}) => {
+		const index = getAccordionIndex({
+			target,
+			selector: '.accordion-content',
+		});
+		if (index === -1) return;
+		trackEvent({
+			eventName: 'Experience Page Section Clicked',
+			[ANALYTICS_PROPERTIES.SECTION]: extractedHeading,
+			[ANALYTICS_PROPERTIES.ACTION]: !action ? 'Open' : 'Close',
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+		});
+	};
+
 	trackExperienceVideoViewed = () => {
 		trackEvent({
 			eventName: 'Experience Page Video Viewed',
@@ -867,9 +901,11 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={highlights}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_HIGHLIGHTS}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS}
 							htmlContent={highlights}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 							isAccordionPanelOpen
 						/>
 					</Conditional>
@@ -877,9 +913,11 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={inclusions}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_INCLUSIONS}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_INCLUSIONS}
 							htmlContent={inclusions}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 							isAccordionPanelOpen
 						/>
 					</Conditional>
@@ -887,9 +925,11 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={exclusions}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_EXCLUSIONS}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_EXCLUSIONS}
 							htmlContent={exclusions}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 							isAccordionPanelOpen
 						/>
 					</Conditional>
@@ -897,53 +937,69 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={!highlights && summary}>
 						<Summary
 							content={summary}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
 							disableTranslate={disableTranslate}
 							sectionMaxHeights={150}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 							isAccordionPanelOpen
 						/>
 					</Conditional>
 
 					<Conditional if={cancellationPolicyContent}>
 						<AccordionContentSection
+							sectionLabel={
+								PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
+							}
 							htmlContent={cancellationPolicyContent}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
 					<Conditional if={ticketValidityContent}>
 						<AccordionContentSection
+							sectionLabel={
+								PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
+							}
 							// @ts-expect-error TS(2322): Type 'string | null' is not assignable to type 'st... Remove this comment to see the full error message
 							htmlContent={ticketValidityContent}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
 					<Conditional if={highlights && summary}>
 						<Summary
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_SUMMARY}
 							content={summary}
 							disableTranslate={disableTranslate}
 							sectionMaxHeights={150}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
 					<Conditional if={faq}>
 						<AccordionContentSection
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
 							htmlContent={faq}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
 					<Conditional if={ticketInfo}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_MY_TICKETS}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_MY_TICKETS}
 							htmlContent={ticketInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
@@ -954,7 +1010,11 @@ class ProductPageElements extends ProductPageBase {
 									strings.PPRS_RATINGS_AND_REVIEWS +
 									` (${kFormattedRatingsCount})`
 								}
+								sectionLabel={
+									PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+								}
 								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
 								isAccordionPanelOpen
 							>
 								<ReviewSection
@@ -979,9 +1039,11 @@ class ProductPageElements extends ProductPageBase {
 					<Conditional if={additionalInfo}>
 						<AccordionContentSection
 							heading={strings.PP_HEADING_ADD_INFO}
+							sectionLabel={PRODUCT_PAGE.PP_HEADING_ADD_INFO}
 							htmlContent={additionalInfo}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 
@@ -990,6 +1052,7 @@ class ProductPageElements extends ProductPageBase {
 							htmlContent={adhoc}
 							disableTranslate={disableTranslate}
 							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
 						/>
 					</Conditional>
 

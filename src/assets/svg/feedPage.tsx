@@ -246,7 +246,10 @@ export const OnlineGiftBoxSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const ChevronRightSvgNew = (props: React.SVGProps<SVGSVGElement>) => {
+export const ChevronRightSvgNew = ({
+	stroke = '#444',
+	...props
+}: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -257,7 +260,7 @@ export const ChevronRightSvgNew = (props: React.SVGProps<SVGSVGElement>) => {
 			{...props}
 		>
 			<path
-				stroke='#444'
+				stroke={stroke}
 				strokeLinecap='round'
 				strokeLinejoin='round'
 				d='M3.5 11l5-5-5-5'

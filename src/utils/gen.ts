@@ -1,4 +1,5 @@
 import Router from 'next/router';
+import { captureException } from '@sentry/nextjs';
 
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 
@@ -631,4 +632,29 @@ export const getDecodedUrlSlugs = (urlSlugs: Record<string, any> = {}) => {
 	});
 
 	return decodedUrlSlugs;
+};
+
+let allAccordions: NodeListOf<Element> | null;
+export const getAccordionIndex = ({
+	target,
+	selector,
+}: {
+	target: EventTarget;
+	selector: string;
+}) => {
+	if (!allAccordions?.length) {
+		try {
+			allAccordions = document.querySelectorAll(
+				selector,
+			) as NodeListOf<Element> | null;
+			if (!allAccordions) {
+				throw Error(selector + ' DOM elements not be found');
+			}
+		} catch (err) {
+			return -1;
+		}
+	}
+	return Array.from(allAccordions).findIndex(
+		node => target === node || node.contains(target as Element),
+	);
 };

@@ -50,6 +50,7 @@ import {
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
@@ -72,7 +73,7 @@ import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
@@ -116,7 +117,7 @@ const ProductWrapperTop = styled.div`
 	margin-bottom: 4rem;
 `;
 
-const ProductTitleRatingsWrapper = styled.div`
+export const ProductTitleRatingsWrapper = styled.div`
 	margin-bottom: 3.2rem;
 `;
 
@@ -152,12 +153,12 @@ const VariantListHeading = styled.h2`
 	margin: 4rem 0 3.2rem;
 `;
 
-const ProductNameWrapper = styled.div`
+export const ProductNameWrapper = styled.div`
 	display: flex;
 	align-items: center;
 `;
 
-const ProductName = styled.h1`
+export const ProductName = styled.h1`
 	display: flex;
 	align-items: center;
 	width: 90%;
@@ -426,13 +427,45 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	trackSectionViews = (sectionName: any, expanded: any, index: any) => {
+	trackSectionViews = (
+		sectionName: string,
+		expanded: boolean,
+		target: EventTarget,
+	) => {
+		const index = getAccordionIndex({
+			target,
+			selector: '.accordion-content',
+		});
+		if (index === -1) return;
+
 		trackEvent({
 			eventName: 'Experience Page Section Viewed',
-			Section: sectionName,
-			Expanded: expanded,
-			Ranking: index,
+			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
+			[ANALYTICS_PROPERTIES.EXPANDED]: expanded,
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			...getExperiencePageEventCommonProperties(this.props.product),
+		});
+	};
+
+	trackSectionInteraction = ({
+		accordionState: action,
+		extractedHeading,
+		target,
+	}: {
+		accordionState: boolean;
+		extractedHeading: string;
+		target: EventTarget;
+	}) => {
+		const index = getAccordionIndex({
+			target,
+			selector: '.accordion-content',
+		});
+		if (index === -1) return;
+		trackEvent({
+			eventName: 'Experience Page Section Clicked',
+			[ANALYTICS_PROPERTIES.SECTION]: extractedHeading,
+			[ANALYTICS_PROPERTIES.ACTION]: !action ? 'Open' : 'Close',
+			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 		});
 	};
 
@@ -627,9 +660,15 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={highlights}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_HIGHLIGHTS}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
+									}
 									htmlContent={highlights}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 									isAccordionPanelOpen
 								/>
 							</Conditional>
@@ -637,9 +676,15 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={inclusions}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_INCLUSIONS}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_INCLUSIONS
+									}
 									htmlContent={inclusions}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 									isAccordionPanelOpen
 								/>
 							</Conditional>
@@ -647,9 +692,15 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={exclusions}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_EXCLUSIONS}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
+									}
 									htmlContent={exclusions}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 									isAccordionPanelOpen
 								/>
 							</Conditional>
@@ -657,54 +708,88 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={!highlights && summary}>
 								<Summary
 									content={summary}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_SUMMARY
+									}
 									disableTranslate={disableTranslate}
 									sectionMaxHeights={350}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 									isAccordionPanelOpen
 								/>
 							</Conditional>
 
 							<Conditional if={cancellationPolicyContent}>
 								<AccordionContentSection
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
+									}
 									htmlContent={cancellationPolicyContent}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 									isAccordionPanelOpen
 								/>
 							</Conditional>
 
 							<Conditional if={ticketValidityContent}>
 								<AccordionContentSection
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
+									}
 									// @ts-expect-error
 									htmlContent={ticketValidityContent}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 
 							<Conditional if={highlights && summary}>
 								<Summary
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_SUMMARY
+									}
 									content={summary}
 									disableTranslate={disableTranslate}
 									sectionMaxHeights={350}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 
 							<Conditional if={faq}>
 								<AccordionContentSection
+									sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
 									htmlContent={faq}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 
 							<Conditional if={ticketInfo}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_MY_TICKETS}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_MY_TICKETS
+									}
 									htmlContent={ticketInfo}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 
@@ -714,9 +799,15 @@ class ProductPageElements extends ProductPageBase {
 										heading={
 											strings.PPRS_RATINGS_AND_REVIEWS
 										}
+										sectionLabel={
+											PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+										}
 										isAccordionPanelOpen
 										trackSectionViews={
 											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
 										}
 									>
 										<ReviewSection
@@ -746,8 +837,12 @@ class ProductPageElements extends ProductPageBase {
 							>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_WHERE}
+									sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}
 									isAccordionPanelOpen
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								>
 									{/* @ts-expect-error TS(2741): Property 'onAddressClick' is missing in type '{ ad... Remove this comment to see the full error message */}
 									<MapSection
@@ -762,9 +857,15 @@ class ProductPageElements extends ProductPageBase {
 							<Conditional if={additionalInfo}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_ADD_INFO}
+									sectionLabel={
+										PRODUCT_PAGE.PP_HEADING_ADD_INFO
+									}
 									htmlContent={additionalInfo}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 
@@ -773,6 +874,9 @@ class ProductPageElements extends ProductPageBase {
 									htmlContent={adhoc}
 									disableTranslate={disableTranslate}
 									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
 								/>
 							</Conditional>
 							<MissingAnyInfo

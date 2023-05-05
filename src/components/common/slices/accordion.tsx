@@ -1,5 +1,4 @@
-import React, { forwardRef, useRef } from 'react';
-import PropTypes from 'prop-types';
+import React, { forwardRef, MouseEvent, ReactElement, useRef } from 'react';
 import styled from 'styled-components';
 
 import { Chevron } from 'Assets/svg/productPage';
@@ -84,32 +83,42 @@ const ContentBlock = styled.div`
 		width: 100%;
 	}
 `;
-
+type AccordionProps = {
+	clickHandler?: (e: MouseEvent) => void;
+	isAccordionPanelOpen?: boolean;
+	heading?: ReactElement | null;
+	content: any;
+	useSchema?: boolean;
+	renderAsChildren?: boolean;
+	trackClickEvent?: ({
+		accordionState,
+		target,
+	}: {
+		accordionState: boolean;
+		target: EventTarget;
+	}) => void;
+};
 const Accordion = (
 	{
-		// @ts-expect-error TS(7031): Binding element 'heading' implicitly has an 'any' ... Remove this comment to see the full error message
 		heading,
-		// @ts-expect-error TS(7031): Binding element 'content' implicitly has an 'any' ... Remove this comment to see the full error message
+
 		content,
 		isAccordionPanelOpen = false,
-		clickHandler = null,
+		clickHandler,
 		useSchema = false,
 		renderAsChildren = false,
-		trackClickEvent = null,
-	},
+		trackClickEvent,
+	}: AccordionProps,
 	ref: any,
 ) => {
-	const accordionRef = useRef(null);
+	const accordionRef = useRef<HTMLDetailsElement>(null);
 
-	const handleClick = () => {
-		// @ts-expect-error TS(2349): This expression is not callable.
-		clickHandler?.();
-
+	const handleClick = (e: MouseEvent) => {
+		clickHandler?.(e);
+		if (!accordionRef.current) return;
 		if (trackClickEvent) {
-			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			const isOpen = accordionRef.current.hasAttribute('open');
-			// @ts-expect-error TS(2349): This expression is not callable.
-			trackClickEvent({ accordionState: isOpen });
+			trackClickEvent({ accordionState: isOpen, target: e.target });
 		}
 	};
 
@@ -164,13 +173,6 @@ const Accordion = (
 			</ContentBlock>
 		</StyledAccordion>
 	);
-};
-
-Accordion.propsTypes = {
-	clickHandler: (PropTypes as any).function,
-	isAccordionPanelOpen: (PropTypes as any).Boolean,
-	heading: PropTypes.string,
-	content: PropTypes.any,
 };
 
 export default forwardRef(Accordion);

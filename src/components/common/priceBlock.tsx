@@ -55,12 +55,13 @@ export const SavedTag = styled.div`
 	padding: 0.2rem 0.4rem;
 	background-color: ${colors.BACKGROUND_GREEN};
 	grid-column: 2 / 3;
-	grid-row: 1 / 3;
+	grid-row: 2 / 3;
 	border-radius: 0.2em;
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	color: ${colors.GREEN_3};
 	text-transform: none;
 	text-align: center;
+	align-self: center;
 `;
 
 const StyledUnavailableTag = styled.div`

@@ -212,11 +212,13 @@ const HtmlContent = ({
 
 type AccordionContentSectionProps = {
 	heading?: string;
+	sectionLabel?: string;
 	htmlContent?: string;
 	disableTranslate?: boolean;
 	isAccordionPanelOpen?: boolean;
 	children?: any;
-	trackSectionViews?: any;
+	trackSectionViews?: (...args: any[]) => any;
+	trackSectionClick?: (...args: any[]) => any;
 };
 
 const AccordionContentSection = ({
@@ -224,8 +226,10 @@ const AccordionContentSection = ({
 	htmlContent,
 	children,
 	heading,
+	sectionLabel,
 	isAccordionPanelOpen,
 	trackSectionViews,
+	trackSectionClick,
 }: AccordionContentSectionProps) => {
 	const accordianRef = useRef();
 	const {
@@ -236,25 +240,17 @@ const AccordionContentSection = ({
 		? heading
 		: // @ts-expect-error TS(2532): Object is possibly 'undefined'.
 		  htmlContent.match(/<h[1-6]>([^>]*)</)?.[1] || null;
-
-	const getAccordionIndex = ({ target }: any) => {
-		if (!target) return null;
-		const allAccordions = document.querySelectorAll('.accordion-content');
-
-		return Array.from(allAccordions).findIndex(node =>
-			target.isSameNode(node),
-		);
-	};
-
-	// @ts-expect-error TS(7031): Binding element 'action' implicitly has an 'any' t... Remove this comment to see the full error message
-	const trackSectionInteraction = ({ accordionState: action }) => {
-		trackEvent({
-			eventName: 'Experience Page Section Clicked',
-			[ANALYTICS_PROPERTIES.SECTION]: extractedHeading,
-			[ANALYTICS_PROPERTIES.ACTION]: !action ? 'Open' : 'Close',
-			[ANALYTICS_PROPERTIES.RANKING]:
-				// @ts-expect-error TS(2531): Object is possibly 'null'.
-				getAccordionIndex({ target: accordianRef?.current }) + 1,
+	const trackClickEvent = ({
+		accordionState,
+		target,
+	}: {
+		accordionState: boolean;
+		target: EventTarget;
+	}) => {
+		trackSectionClick?.({
+			accordionState,
+			target,
+			extractedHeading: sectionLabel ?? extractedHeading,
 		});
 	};
 
@@ -263,14 +259,12 @@ const AccordionContentSection = ({
 		const observer = new IntersectionObserver(
 			// @ts-expect-error TS(7031): Binding element 'entry' implicitly has an 'any' ty... Remove this comment to see the full error message
 			debounce(([entry]) => {
-				const index = getAccordionIndex({ target: entry.target });
 				if (entry.isIntersecting && !hasFiredOnce) {
 					hasFiredOnce = true;
 					trackSectionViews?.(
-						extractedHeading,
+						sectionLabel ?? extractedHeading,
 						isAccordionPanelOpen ?? false,
-						// @ts-expect-error TS(2531): Object is possibly 'null'.
-						index + 1,
+						entry.target,
 					);
 				}
 			}, 300),
@@ -295,9 +289,7 @@ const AccordionContentSection = ({
 					</SectionHeading>
 				}
 				isAccordionPanelOpen={isAccordionPanelOpen}
-				clickableRegion='header'
-				// @ts-expect-error TS(2322): Type '({ accordionState: action }: { accordionStat... Remove this comment to see the full error message
-				trackClickEvent={trackSectionInteraction}
+				trackClickEvent={trackClickEvent}
 				content={
 					htmlContent ? (
 						<HtmlContent

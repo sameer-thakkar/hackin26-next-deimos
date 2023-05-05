@@ -21,7 +21,9 @@ type Props = {
 	content?: string;
 	disableTranslate?: boolean;
 	trackSectionViews?: (...args: any[]) => any;
+	trackSectionClick?: (...args: any[]) => any;
 	isAccordionPanelOpen?: boolean;
+	sectionLabel?: string;
 };
 
 class Summary extends React.PureComponent<Props> {
@@ -71,8 +73,13 @@ class Summary extends React.PureComponent<Props> {
 
 	render() {
 		const { preData, data } = (this as any).formattedData;
-		const { disableTranslate, trackSectionViews, isAccordionPanelOpen } =
-			this.props;
+		const {
+			disableTranslate,
+			trackSectionClick,
+			trackSectionViews,
+			isAccordionPanelOpen,
+			sectionLabel,
+		} = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const headings = data?.map(
 			(d: any) => d.title?.match(/<h2>(.*?)<\/h2>/)[1],
@@ -93,10 +100,15 @@ class Summary extends React.PureComponent<Props> {
 					{data.map(({ content }, index) => (
 						<AccordionContentSection
 							key={index}
+							sectionLabel={
+								sectionLabel &&
+								sectionLabel + ' - ' + headings[index]
+							}
 							heading={headings[index]}
 							htmlContent={content}
 							disableTranslate={disableTranslate}
 							trackSectionViews={trackSectionViews}
+							trackSectionClick={trackSectionClick}
 							isAccordionPanelOpen={isAccordionPanelOpen}
 						/>
 					))}
