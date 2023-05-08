@@ -463,7 +463,7 @@ export const EN = {
 		},
 		CASHBACK_BLOCK_HEADING: 'You will get {0} as Headout Credits',
 		CASHBACK_BLOCK_SUBHEADING:
-			'Use your casbhack to book experiences across 80+ cities worldwide!',
+			'Use your cashback to book experiences across 80+ cities worldwide!',
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',

@@ -455,6 +455,8 @@ export const PL = {
 			LOGGED_IN: 'Otrzymasz {0} w postaci rabatu!',
 		},
 		COUPON_DISCOUNT: 'Zniżka z kuponu',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Wykorzystaj swój rabat, aby rezerwować wycieczki w ponad 80 miastach na całym świecie!',
 		DISCOUNT: 'Zniżka',
 		WALLET: 'Punkty w portfelu',
 		FEES: 'Opłaty',
