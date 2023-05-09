@@ -1155,7 +1155,8 @@ export const BLOG_LINK = 'https://www.headout.com/blog';
 
 export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 
-export const INFLUENCER_PROGRAM_LINK = 'https://form.typeform.com/to/jIkYFaMP';
+export const INFLUENCER_PROGRAM_LINK =
+	'https://headouthub.notion.site/Headout-Creator-Partnerships-d9c127c010174a18a4af8789e2ff6854';
 
 export const HUB_LINK = 'https://hub.headout.com/login/';
 
@@ -1548,7 +1549,7 @@ export enum seatMapListenerType {
 	priceListClosed = 'priceListClosed',
 	clearFilterClicked = 'clearFilterClicked',
 	applyFilterClicked = 'applyFilterClicked',
-};
+}
 
 export const LOCALE_MAP = {
 	en: 'en_US',

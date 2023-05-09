@@ -130,7 +130,7 @@ const MustDoThingsCollectionCard = ({
 }) => {
 	const router = useRouter();
 	const isDesktop = PlatformUtils.isDesktop();
-	const { cardImageUrl, heroImageUrl, displayName, urlSlugs } =
+	const { cardImageUrl, heroImageUrl, displayName, subtext, urlSlugs } =
 		collectionInfo;
 	const collectionUrlHref = getCollectionUrlAsPath({
 		urlSlugs,
@@ -162,13 +162,11 @@ const MustDoThingsCollectionCard = ({
 							className='collection-name'
 						>
 							<LSpan className='collection-index'>{index}</LSpan>
-							{collectionInfo.heading}
+							{displayName}
 						</CollectionHeader>
 					</a>
 				</Link>
-				<LSpan className='collection-subtext'>
-					{collectionInfo.subtext}
-				</LSpan>
+				<LSpan className='collection-subtext'>{subtext}</LSpan>
 				<CollectionsLink>
 					<LSpan>{strings.SEE_TICKETS}</LSpan>
 					<ChevronRightCitiesPage />

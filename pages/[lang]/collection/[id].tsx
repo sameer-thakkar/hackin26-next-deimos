@@ -69,7 +69,7 @@ import {
 import { strings } from 'Constants/strings';
 
 const getCollectionImageData = ({ state, id }: any) => {
-	const collectionData = state.collectionsStore?.byCardIds?.[id];
+	const collectionData = getCollectionCardById(state, id);
 	const imageUrl = collectionData?.cardImageUrl;
 	return getBannerImage({
 		imageUrl,
