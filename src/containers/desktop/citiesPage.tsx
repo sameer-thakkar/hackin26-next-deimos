@@ -41,7 +41,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: -4.8em;
 
 	.core-column-container {
 		.cities-list-v2-scroll-wrapper {

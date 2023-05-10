@@ -13,6 +13,7 @@ import {
 	toBase64,
 } from './util';
 
+const FALLBACK_IMG_URL = '//cdn-imgix-open.headout.com/fallback/landscape.svg';
 const Image: React.FC<CustomImageProps> = ({
 	height,
 	width,
@@ -27,7 +28,9 @@ const Image: React.FC<CustomImageProps> = ({
 	fit = null,
 	...otherProps
 }) => {
-	const sanitizedUrl = sanitiseImageUrl({ url: src as string });
+	const sanitizedUrl = sanitiseImageUrl({
+		url: (src as string) || FALLBACK_IMG_URL,
+	});
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;

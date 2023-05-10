@@ -42,7 +42,7 @@ const StyledReviewsGrid = styled.section`
 `;
 const StyledReviewsSection = styled.div`
 	grid-area: carousel;
-	max-width: 150rem;
+	max-width: 200rem;
 `;
 
 const StyledBgBlob = styled.div<{ $color: String }>`
