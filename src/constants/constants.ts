@@ -721,8 +721,6 @@ export const ACTIVE_LANGUAGE_CODES = [
 
 export const LANGUAGE_SORT_ORDER = ['en', 'es', 'fr', 'it', 'de', 'pt', 'nl'];
 
-export const UNSUPPORTED_LANGUAGE_CODES = ['ja', 'zh-hans', 'zh-hant'];
-
 export const CALENDAR = {
 	GOOGLE: 'GOOGLE',
 	OUTLOOK: 'OUTLOOK',

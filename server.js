@@ -1,7 +1,6 @@
 const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');
-const { UNSUPPORTED_LANGUAGE_CODES } = require('Constants/constants');
 // @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 const port = parseInt(process.env.PORT, 10) || 4000;
 const dev = process.env.APP_ENV === 'development';
@@ -106,8 +105,13 @@ app.prepare().then(() => {
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/:lang/*', (req, res, next) => {
 		const lang = req?.params?.lang;
-
-		if (UNSUPPORTED_LANGUAGE_CODES.includes(lang)) {
+		const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
+			'ja',
+			'ko',
+			'zh-hans',
+			'zh-hant',
+		];
+		if (SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) {
 			return res.sendStatus(404);
 		} else {
 			next();
