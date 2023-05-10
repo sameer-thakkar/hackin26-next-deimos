@@ -469,7 +469,10 @@ class SeatmapSeatsColumn extends React.Component<Props, State> {
 									}
 								>
 									<SelectedSeatsDescription>
-										{strings.SELECTED_SEATS_DESCRIPTION}
+										{
+											strings.TWO_PART_SHOW
+												.SELECTED_SEATS_DESCRIPTION
+										}
 									</SelectedSeatsDescription>
 								</Conditional>
 								<span className='date-time-details'>

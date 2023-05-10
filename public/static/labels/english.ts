@@ -1531,6 +1531,15 @@ export const EN = {
 	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'This experience is available only on this date and time',
+	SHOW_TIMINGS: 'SHOW TIMINGS',
+	PART_ONE: 'Part 1',
+	PART_TWO: 'Part 2',
+	DURATION: 'Duration',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Selected seats are for both parts of the show',
+		PLAY_INFO: 'This play is a two-part show.',
+	},
 	UNAVAILABLE_ON_DATE: 'Unavailable on this date',
 	GROUP_PRICE_DISPLAYED: 'Price displayed is total for the group',
 	GROUP_OF: 'Group of {0}',

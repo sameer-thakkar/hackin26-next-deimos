@@ -1552,9 +1552,11 @@ export const PT = {
 	PART_ONE: 'Parte 1',
 	PART_TWO: 'Parte 2',
 	DURATION: 'Duração',
-	SELECTED_SEATS_DESCRIPTION:
-		'Os assentos selecionados são para ambas as partes do show.',
-	HPCC_INFO: 'Este espetáculo é apresentado em duas partes.',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Os assentos selecionados são para ambas as partes do show.',
+		PLAY_INFO: 'Este espetáculo é apresentado em duas partes.',
+	},
 
 	// Long Form Content
 	LFC_FALLBACK_SUFFIX: 'Guia {0}',

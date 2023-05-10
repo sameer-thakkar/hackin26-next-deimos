@@ -303,7 +303,7 @@ class SeatmapSeatsColumn extends React.Component<Props> {
 					<SelectedSeatsDescription>
 						{String(tgid) === HARRY_POTTER_CURSED_CHILD_TGID &&
 						selectedSeats?.length
-							? strings.SELECTED_SEATS_DESCRIPTION
+							? strings.TWO_PART_SHOW.SELECTED_SEATS_DESCRIPTION
 							: ''}
 					</SelectedSeatsDescription>
 				</div>

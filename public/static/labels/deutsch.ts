@@ -1523,6 +1523,15 @@ export const DE = {
 	AVAILABLE_ONLY_ON_TIME: 'Dieses Erlebnis ist nur zu dieser Zeit verfügbar.',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Dieses Erlebnis ist nur an diesem Datum und zu dieser Zeit verfügbar.',
+	SHOW_TIMINGS: 'SHOWZEITEN',
+	PART_ONE: 'Teil 1',
+	PART_TWO: 'Teil 2',
+	DURATION: 'Dauer',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Die Platzwahl gilt für beide Teile der Show',
+		PLAY_INFO: 'Das Stück wird in zwei Teilen aufgeführt.',
+	},
 	UNAVAILABLE_ON_DATE: 'An diesem Datum nicht verfügbar.',
 	SELECT_TICKET: 'Ticket wählen',
 	PROCEED_TO_PAYMENT: 'Zur Kasse',

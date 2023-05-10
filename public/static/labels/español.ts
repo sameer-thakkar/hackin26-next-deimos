@@ -1564,6 +1564,15 @@ export const ES = {
 		'Esta experiencia solo está disponible en este horario',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Esta experiencia solo está disponible en esta fecha y este horario',
+	SHOW_TIMINGS: 'HORARIOS DE LOS ESPECTÁCULOS',
+	PART_ONE: 'Parte 1',
+	PART_TWO: 'Parte 2',
+	DURATION: 'Duración',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Los asientos seleccionados son para las dos partes del espectáculo',
+		PLAY_INFO: 'La obra es un espectáculo en dos partes',
+	},
 	UNAVAILABLE_ON_DATE: 'No disponible en esta fecha',
 	SELECT_TICKET: 'Selecciona tu entrada',
 	PROCEED_TO_PAYMENT: 'Pagar',

@@ -1515,6 +1515,15 @@ export const NL = {
 		'Deze ervaring is alleen beschikbaar op dit tijdstip',
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Deze ervaring is alleen beschikbaar op deze datum en tijd',
+	SHOW_TIMINGS: 'Showtijden',
+	PART_ONE: 'Deel 1',
+	PART_TWO: 'Deel 2',
+	DURATION: 'Duur',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'De gekozen zitplaatsen gelden voor beide delen van de voorstelling',
+		PLAY_INFO: 'Deze voorstelling bestaat uit twee delen',
+	},
 	UNAVAILABLE_ON_DATE: 'Niet beschikbaar op deze datum',
 	SELECT_TICKET: 'Kies ticket',
 	PROCEED_TO_PAYMENT: 'Ga verder naar betalen',

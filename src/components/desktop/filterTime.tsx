@@ -231,7 +231,7 @@ class FilterTime extends React.Component<FilterTimeProps> {
 						if={String(id) === HARRY_POTTER_CURSED_CHILD_TGID}
 					>
 						<ShowContent $display={this.state.isHovered}>
-							{strings.HPCC_INFO}
+							{strings.TWO_PART_SHOW.PLAY_INFO}
 						</ShowContent>
 					</Conditional>
 				</div>
