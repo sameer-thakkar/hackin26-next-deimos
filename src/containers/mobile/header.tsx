@@ -77,7 +77,10 @@ const StyledMobileHeader = styled.div<{
 		background: ${({ $transparentBg }) =>
 			$transparentBg && transparentBgGradient};
 		z-index: ${({ currentPage }) =>
-			currentPage === PAGE_TYPE.SEARCH_LIST ? `100` : `100001`};
+			currentPage === PAGE_TYPE.SEARCH_LIST ||
+			currentPage === PAGE_TYPE.MANAGE_BOOKING
+				? `100`
+				: `100001`};
 		padding: 0 2.4em;
 		border-bottom: ${({ currentPage }) =>
 			currentPage === PAGE_TYPE.HOME || currentPage === PAGE_TYPE.CITY
