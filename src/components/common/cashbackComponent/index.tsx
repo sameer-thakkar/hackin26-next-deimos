@@ -1,6 +1,5 @@
 /* eslint-disable import/extensions */
 import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 // @ts-expect-error
 import { Image } from '@headout/aer';
@@ -21,26 +20,14 @@ import {
 	CashbackLabel,
 	CashbackLineWrapper,
 } from 'Components/common/cashbackComponent/styles';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LoginWrapper from 'Components/common/loginWrapper';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
 import { Info } from 'Assets/commonSvgs';
 import CashbackCoin from 'Assets/svg/cashbackCoin';
-import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 
-import useOnScreen from 'Hooks/useOnScreen';
-import { trackEvent } from 'Utils/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getCashbackAmount, getCashbackString } from 'Utils/productUtils';
-import { getSandboxID } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	CASHBACK_COIN_ANIMATION_URL,
-	HSID_DEFAULT_VALUE,
-} from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { CASHBACK_COIN_ANIMATION_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const CashbackLineComponent = ({
@@ -158,13 +145,6 @@ const CashbackComponent = ({
 	...props
 }: CashbackComponentPropTypes) => {
 	const cashbackRef = useRef<HTMLDivElement>(null);
-	const isOnScreen = useOnScreen({ ref: cashbackRef });
-
-	const [variant, setVariant] = useState<VARIANTS | undefined>(undefined);
-	const [isVisibilityTracked, setIsVisibilityTracked] =
-		useState<boolean>(false);
-
-	const hsid = useSelector(state => getSandboxID(state));
 
 	let cashbackString, cashbackValue;
 	const selectedVariant = product?.variants?.find(
@@ -180,36 +160,7 @@ const CashbackComponent = ({
 	}
 	const cashbackFound = props.heading || cashbackString;
 
-	useEffect(() => {
-		if (!cashbackFound || !hsid || hsid === HSID_DEFAULT_VALUE) return;
-		setVariant(
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVAMPED_CASHBACK_EXPERIMENT,
-				hsid,
-				true,
-			),
-		);
-	}, [hsid]);
-
-	useEffect(() => {
-		if (
-			!cashbackFound ||
-			variant === VARIANTS.HIDE_CASHBACK_COMPONENT ||
-			!isOnScreen ||
-			isVisibilityTracked
-		)
-			return;
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-				EXPERIMENT_NAMES.REVAMPED_CASHBACK_EXPERIMENT,
-			[ANALYTICS_PROPERTIES.COMPONENT_NAME]: 'Cashback Element',
-		});
-		setIsVisibilityTracked(true);
-	}, [isOnScreen]);
-
-	if (!cashbackFound || variant === VARIANTS.HIDE_CASHBACK_COMPONENT)
-		return null;
+	if (!cashbackFound) return null;
 	switch (type) {
 		case 'block':
 			return (

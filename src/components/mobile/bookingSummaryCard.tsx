@@ -10,7 +10,6 @@ import { getFontDetailsByLabel, Image } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
-import CashbackComponent from 'Components/common/cashbackComponent';
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -79,7 +78,6 @@ import {
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -957,7 +955,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 	renderPriceSummary = () => {
 		const {
-			id,
 			product,
 			pricing,
 			host,
@@ -967,7 +964,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 			onPromoCodeInputChange,
 			onSetPromoCode,
 			cookies,
-			productTags,
 			showCashbackInfo,
 			isCombo,
 			// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
@@ -1071,7 +1067,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 					<Conditional
 						if={
-							!isCashbackExperimentValid({ host, tgid: id }) &&
 							cashbackAmount &&
 							isNormalUser(cookies) &&
 							showCashbackInfo
@@ -1087,24 +1082,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 								isMobile ? (
 									<CashWings height={3} width={3} />
 								) : null
-							}
-						/>
-					</Conditional>
-					<Conditional
-						if={isCashbackExperimentValid({ host, tgid: id })}
-					>
-						<CashbackComponent
-							type='block'
-							$margin='2.4rem 0'
-							tooltip={tooltipText}
-							heading={
-								cashbackAsString &&
-								strings.formatString(
-									user
-										? strings.CP_RECEIVE_CASHBACK
-										: strings.CNF_CASHBACK_ELIGIBLE,
-									cashbackAsString,
-								)
 							}
 						/>
 					</Conditional>
@@ -1178,7 +1155,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 
 	renderTicketSelection = () => {
 		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { booking, productTags, flowType, lang, id } = this.props;
+		const { booking, flowType, lang, id } = this.props;
 		const { selectedDate, selectedTime } = booking;
 		let stage;
 		switch (flowType) {
@@ -1228,7 +1205,6 @@ class BookingSummaryCardElements extends React.PureComponent<
 			breakup,
 			booking,
 			pricing,
-			productTags,
 			isCombo,
 			// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
 			isOnSelectPage,

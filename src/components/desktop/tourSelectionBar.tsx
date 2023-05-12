@@ -9,7 +9,6 @@ import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
-import CashbackComponent from 'Components/common/cashbackComponent';
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -22,7 +21,6 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getCheckoutMetadataById,
@@ -139,10 +137,6 @@ const TourSelectionBarElements = ({
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
-	product,
-	selectedVariantId,
-	id,
-	host,
 }: TourSelectionBarElementsProps) => {
 	const containerRef = React.useRef(null);
 	const router = useRouter();
@@ -234,14 +228,6 @@ const TourSelectionBarElements = ({
 					<LSpan className='button-text'>{strings.NEXT}</LSpan>
 				</Button>
 			</BarContent>
-			{isCashbackExperimentValid({ host, tgid: id }) && (
-				<CashbackComponent
-					product={product}
-					selectedVariantId={selectedVariantId}
-					type='line'
-					$margin='0.8rem 0 0'
-				/>
-			)}
 		</TourSelectionBarWrapper>
 	);
 };

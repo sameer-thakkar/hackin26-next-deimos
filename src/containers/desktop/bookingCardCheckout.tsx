@@ -14,7 +14,6 @@ import BookingFeeSection from 'Containers/common/bookingFeeSection';
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
-import CashbackComponent from 'Components/common/cashbackComponent';
 import Conditional from 'Components/common/conditional';
 import { RenderShowPartDetails } from 'Components/common/customHarryPotter';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
@@ -84,7 +83,6 @@ import {
 	getDayName,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isCashbackExperimentValid } from 'Utils/experiments/experimentUtils';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
@@ -108,7 +106,6 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getUser,
@@ -1088,11 +1085,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 	renderCashbackBlock = () => {
 		const { cashbackAsString } = this.getBreakupInfo();
-		const {
-			user,
-			host,
-			product: { id },
-		} = this.props;
+		const { user } = this.props;
 
 		const loginPromptSection = (
 			<div>
@@ -1110,21 +1103,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 				<LoginWrapper className='mt-1.5' user={user} />
 			</div>
 		);
-
-		if (isCashbackExperimentValid({ host, tgid: id }))
-			return (
-				<CashbackComponent
-					tooltip={loginPromptSection}
-					type='block'
-					$margin='2rem 0 2rem'
-					heading={strings.formatString(
-						user
-							? strings.CP_RECEIVE_CASHBACK
-							: strings.CNF_CASHBACK_ELIGIBLE,
-						cashbackAsString,
-					)}
-				/>
-			);
 
 		return (
 			<Conditional if={cashbackAsString}>

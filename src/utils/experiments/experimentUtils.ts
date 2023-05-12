@@ -2,11 +2,7 @@ import { trackEvent } from 'Utils/analytics';
 import { error } from 'Utils/logUtils';
 import UniqueId from 'Utils/uniqueId';
 
-import {
-	CASHBACK_EXPERIMENT_TGIDS,
-	COOKIE,
-	HEADOUT_DOMAIN,
-} from 'Constants/constants';
+import { COOKIE } from 'Constants/constants';
 import { EXPERIMENTS } from 'Constants/experiments';
 
 export const resolveBucket = (experiment: any, cookies: any) => {
@@ -57,19 +53,3 @@ export const getExperimentVariables = (experimentName: any) =>
 		(window as any).experiments &&
 		(window as any).experiments[experimentName]) ||
 	{};
-
-export const isCashbackExperimentValid = ({
-	host,
-	tgid,
-}: {
-	host?: string;
-	tgid?: string;
-}) => {
-	if (
-		host !== HEADOUT_DOMAIN &&
-		tgid &&
-		CASHBACK_EXPERIMENT_TGIDS.includes(parseInt(tgid))
-	)
-		return true;
-	return false;
-};
