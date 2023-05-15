@@ -170,6 +170,7 @@ class EmailLoginBoxSection extends React.Component<
 					validationFunc={checkEmail}
 					type='email'
 					clarityMask
+					handleKeyDown={this.onClickingSend}
 				/>
 				<button
 					className={`send-email-button ${

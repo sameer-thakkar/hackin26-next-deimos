@@ -20,6 +20,7 @@ type Props = {
 	placeholder?: string;
 	prefix?: string;
 	clarityMask?: boolean;
+	handleKeyDown?: () => void;
 };
 
 type State = any;
@@ -74,6 +75,7 @@ class InputFieldValidated extends React.Component<Props, State> {
 			errorText,
 			forceValidate,
 			clarityMask,
+			handleKeyDown,
 		} = this.props;
 		const { isEdited, isFocused } = this.state;
 		const hasToShake = isEdited && !this.isValid() && !isFocused;
@@ -107,6 +109,7 @@ class InputFieldValidated extends React.Component<Props, State> {
 					placeholder={placeholder}
 					prefix={prefix}
 					clarityMask={clarityMask}
+					handleKeyDown={handleKeyDown}
 				/>
 				{errorMessage ? (
 					<span className={`error-feedback ${inputStateClass}`}>

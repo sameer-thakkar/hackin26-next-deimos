@@ -19,6 +19,7 @@ type Props = {
 	prefix?: string;
 	placeholder?: string;
 	clarityMask?: boolean;
+	handleKeyDown?: () => void;
 };
 
 class InputFieldAnimated extends React.Component<Props> {
@@ -66,6 +67,7 @@ class InputFieldAnimated extends React.Component<Props> {
 			prefix,
 			placeholder,
 			clarityMask,
+			handleKeyDown,
 		} = this.props;
 		return (
 			<div className='input-field-animated-wrapper'>
@@ -89,6 +91,11 @@ class InputFieldAnimated extends React.Component<Props> {
 						autoComplete={autoComplete || 'off'}
 						placeholder={placeholder}
 						data-clarity-mask={clarityMask ? 'True' : 'False'}
+						onKeyDown={e => {
+							if (handleKeyDown && e.key === 'Enter') {
+								handleKeyDown();
+							}
+						}}
 					/>
 					<label htmlFor={className}>{label}</label>
 				</div>
