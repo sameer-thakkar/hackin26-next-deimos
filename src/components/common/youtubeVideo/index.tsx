@@ -27,7 +27,7 @@ const YoutubeVideo = ({
 	const [playerState, setPlayerState] = useState(-1);
 	const [isSeeking, setIsSeeking] = useState(false);
 
-	const ref = useRef<HTMLVideoElement>();
+	const ref = useRef<HTMLVideoElement>(null);
 	const plyr = useRef<Plyr>();
 
 	useEffect(() => {
@@ -124,7 +124,6 @@ const YoutubeVideo = ({
 				{children}
 			</StyledCarouselContainer>
 			<StyledVideoContainer $isPlaying={isPlaying}>
-				{/* @ts-expect-error TS(2322): Type 'MutableRefObject<HTMLVideoElement | undefine... Remove this comment to see the full error message */}
 				<video ref={ref} />
 			</StyledVideoContainer>
 			<StyledBigPlayButton onClick={play} $isPlaying={isPlaying}>

@@ -41,10 +41,28 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 	width: 100%;
 	transition: all 0.7s ease;
 	border-radius: 0.8rem;
-	--plyr-color-main: ${COLORS.BRAND_COLORS.PURPS};
+	overflow: hidden;
+	--plyr-color-main: ${COLORS.BRAND_COLORS.WHITE};
+	--plyr-video-control-background-hover: rgba(0, 0, 0, 0.2);
 
 	.plyr {
 		height: 100%;
+
+		.plyr__control.plyr__control--overlaid {
+			color: black;
+		}
+
+		.plyr__controls__item.plyr__time--current.plyr__time {
+			--plyr-font-size-time: 14px;
+			line-height: 16px;
+			margin-bottom: 0.32rem;
+		}
+
+		.plyr__menu__container {
+			--plyr-video-control-color-hover: #000;
+			--plyr-control-toggle-checked-background: #4a5464;
+		}
+
 		@media (max-width: 768px) {
 			&:fullscreen {
 				.plyr__controls {
@@ -56,9 +74,9 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 `;
 
 export const StyledBigPlayButton = styled.button<{ $isPlaying: boolean }>`
-	height: 100px;
-	width: 100px;
-	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	height: 6.4rem;
+	width: 6.4rem;
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	border-radius: 50%;
 	transition: all 0.7s ease;
 	position: absolute;
@@ -74,28 +92,15 @@ export const StyledBigPlayButton = styled.button<{ $isPlaying: boolean }>`
 	${({ $isPlaying }) => $isPlaying && hide}
 
 	svg {
-		height: 60px;
-		width: 60px;
+		height: 4.5rem;
+		width: 4.5rem;
 		transition: all 0.7s ease;
-		fill: white;
+		fill: #000000;
 		touch-action: none;
 		pointer-events: none;
 	}
 
 	&:hover {
-		background-color: white;
-		svg {
-			fill: ${COLORS.BRAND_COLORS.PURPS};
-		}
-	}
-
-	@media (max-width: 768px) {
-		height: 70px;
-		width: 70px;
-
-		svg {
-			height: 45px;
-			width: 45px;
-		}
+		background-color: #f6f6f6;
 	}
 `;
