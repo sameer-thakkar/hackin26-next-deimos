@@ -1454,6 +1454,7 @@ export const EN = {
 			LESS_INCLUSIONS: 'Less Inclusions',
 			NEXT_AVAILABLE: 'Next Available',
 		},
+		PINNED_CARD_READ_MORE: 'Read more about the experience',
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top things to do Worldwide',

@@ -1478,6 +1478,7 @@ export const FR = {
 			LESS_INCLUSIONS: 'En voir moins',
 			NEXT_AVAILABLE: 'Prochaine disponibilité',
 		},
+		PINNED_CARD_READ_MORE: "En savoir plus sur l'expérience",
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: ' Meilleures choses à faire dans le monde entier',

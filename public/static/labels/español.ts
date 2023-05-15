@@ -1494,6 +1494,7 @@ export const ES = {
 			LESS_INCLUSIONS: 'Mostrar menos',
 			NEXT_AVAILABLE: 'Disponible para',
 		},
+		PINNED_CARD_READ_MORE: 'Ver más sobre esta experiencia',
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',

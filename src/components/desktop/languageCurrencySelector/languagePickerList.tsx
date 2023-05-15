@@ -17,7 +17,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
-	padding: 0.8rem;
 	width: 100%;
 	border-radius: 4px;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
@@ -30,6 +29,7 @@ const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	}
 `;
 const StyledAnchor = styled.a`
+	padding: 0.8rem;
 	display: flex;
 	flex-direction: row;
 	justify-items: flex-start;

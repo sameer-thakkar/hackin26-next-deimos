@@ -471,7 +471,7 @@ const PinnedCardComponent = (props: Props) => {
 
 	const disableTranslate = shouldDisableTranslate();
 	const suffixProductName = getSuffixNameFromTag(allTags);
-	const constructStructuralData = averageRating > 0 && reviewCount > 0;
+	const constructStructuralData = averageRating > 0 && ratingCount > 0;
 	const productUrl =
 		productURL ||
 		getProductCardClickUrl({
@@ -566,7 +566,7 @@ const PinnedCardComponent = (props: Props) => {
 								/>
 								<meta
 									itemProp='ratingCount'
-									content={reviewCount}
+									content={ratingCount}
 								/>
 								<meta
 									itemProp='reviewCount'
@@ -577,7 +577,7 @@ const PinnedCardComponent = (props: Props) => {
 										'review-count pinned-card-review-count'
 									}
 								>
-									({truncateNumber(reviewCount)})
+									({truncateNumber(ratingCount)})
 								</Reviews>
 							</Conditional>
 						</Ratings>
@@ -635,10 +635,7 @@ const PinnedCardComponent = (props: Props) => {
 								className='block'
 								onClick={handleMoreBtnClick}
 							>
-								{
-									strings.COLLECTIONS_PAGE.COMPARISON_TABLE
-										.MORE_DETAILS
-								}
+								{strings.COLLECTIONS_PAGE.PINNED_CARD_READ_MORE}
 								<ChevronRightSvgNew
 									height={10}
 									stroke={colors.PURPS}
@@ -672,7 +669,9 @@ const PinnedCardComponent = (props: Props) => {
 											{suffixProductName}
 										</ProductName>
 									</ProductNameWrapper>
-									<Conditional if={ratingCount > 0}>
+									<Conditional
+										if={constructStructuralData > 0}
+									>
 										<ProductRating
 											reviewsCount={reviewCount}
 											numRatings={ratingCount}

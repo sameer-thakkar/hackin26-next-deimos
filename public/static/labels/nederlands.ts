@@ -1446,6 +1446,7 @@ export const NL = {
 			LESS_INCLUSIONS: 'Minder inclusies',
 			NEXT_AVAILABLE: 'Volgende beschikbare optie',
 		},
+		PINNED_CARD_READ_MORE: 'Meer info over de ervaring',
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top attracties en bezienswaardigheden',

@@ -1454,6 +1454,7 @@ export const DE = {
 			LESS_INCLUSIONS: 'Weniger anzeigen',
 			NEXT_AVAILABLE: 'Verfügbar ab',
 		},
+		PINNED_CARD_READ_MORE: 'Weitere Infos über das Erlebnis',
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top-Erlebnisse weltweit',
