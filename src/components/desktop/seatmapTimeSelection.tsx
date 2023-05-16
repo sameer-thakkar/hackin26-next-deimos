@@ -11,7 +11,10 @@ import { getAvailableTourId } from 'Utils/seatmapUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { SEATMAP_RESIZE_THRESHOLD,seatMapListenerType } from 'Constants/constants';
+import {
+	SEATMAP_RESIZE_THRESHOLD,
+	seatMapListenerType,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
