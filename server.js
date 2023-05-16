@@ -105,13 +105,9 @@ app.prepare().then(() => {
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/:lang/*', (req, res, next) => {
 		const lang = req?.params?.lang;
-		const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
-			'ja',
-			'ko',
-			'zh-hans',
-			'zh-hant',
-		];
-		if (SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) {
+		const UNSUPPORTED_LANGUAGE_CODES = ['ja', 'zh-hans', 'zh-hant'];
+
+		if (UNSUPPORTED_LANGUAGE_CODES.includes(lang)) {
 			return res.sendStatus(404);
 		} else {
 			next();
