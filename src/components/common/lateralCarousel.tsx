@@ -39,6 +39,7 @@ type OwnProps = {
 	isSubCategoryCarousel?: boolean;
 	flatArrows?: boolean;
 	hasEffectOnHover?: boolean;
+	buttonsFromTop?: string;
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
@@ -56,6 +57,7 @@ const LateralCarousel = ({
 	flatArrows,
 	isCardsArrowsRequired,
 	hasEffectOnHover = false,
+	buttonsFromTop,
 }: Props) => {
 	const target = useRef(null);
 
@@ -156,6 +158,7 @@ const LateralCarousel = ({
 				isCollectionCarousel={isCollectionCarousel}
 				flatArrows={flatArrows}
 				isCardsArrowsRequired={isCardsArrowsRequired}
+				top={buttonsFromTop}
 			>
 				<InnerCarouselWrapper
 					className={innerWrapperClassName}

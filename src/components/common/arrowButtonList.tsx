@@ -5,7 +5,7 @@ import Conditional from 'Components/common/conditional';
 
 import ArrowButton from './arrowButton';
 
-const ArrowButtonListWrapper = styled.div`
+const ArrowButtonListWrapper = styled.div<{ $top: string }>`
 	position: relative;
 
 	.arrow-button-list {
@@ -24,7 +24,7 @@ const ArrowButtonListWrapper = styled.div`
 	.next-button-wrapper {
 		height: 3.6em;
 		position: absolute;
-		top: 10em;
+		top: ${({ $top }) => $top};
 		bottom: 100%;
 		cursor: pointer;
 		z-index: 5;
@@ -40,7 +40,7 @@ const ArrowButtonListWrapper = styled.div`
 	}
 
 	.adjust-top {
-		top: 13.2em;
+		top: 13.8rem;
 
 		.arrow-button {
 			margin-top: -2em;
@@ -66,6 +66,7 @@ type Props = {
 	flatArrows?: boolean;
 	isCardsArrowsRequired?: boolean;
 	icon?: any;
+	top?: string;
 };
 
 const ArrowButtonList = ({
@@ -78,8 +79,9 @@ const ArrowButtonList = ({
 	hideNext,
 	isCardsArrowsRequired = true,
 	icon = null,
+	top = '10rem',
 }: Props) => (
-	<ArrowButtonListWrapper className='arrow-button-list-wrapper'>
+	<ArrowButtonListWrapper $top={top} className='arrow-button-list-wrapper'>
 		<Conditional if={isCardsArrowsRequired && !hidePrev}>
 			<ArrowButtonWrapper
 				className={`arrow-button-wrapper prev-button-wrapper ${

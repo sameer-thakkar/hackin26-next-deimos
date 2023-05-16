@@ -60,7 +60,11 @@ const TopAttractionCarouselElement = ({
 	return (
 		<div className={containerClass}>
 			<Conditional if={isCardsArrowsRequired}>
-				<LateralCarousel isCollectionCarousel {...settings}>
+				<LateralCarousel
+					buttonsFromTop={'13.8rem'}
+					isCollectionCarousel
+					{...settings}
+				>
 					{collectionCards}
 				</LateralCarousel>
 			</Conditional>

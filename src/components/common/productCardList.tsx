@@ -64,7 +64,7 @@ const ProductCardList = ({
 
 	return (
 		<ListWrapper>
-			<LateralCarousel {...settings}>
+			<LateralCarousel buttonsFromTop={'10.6rem'} {...settings}>
 				{productCardComponents}
 			</LateralCarousel>
 		</ListWrapper>

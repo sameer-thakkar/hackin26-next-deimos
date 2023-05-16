@@ -108,7 +108,9 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 				<RenderOneOf
 					positionalConditions={[!showAllCards, showAllCards]}
 				>
-					<LateralCarousel {...settings}>{cityCards}</LateralCarousel>
+					<LateralCarousel buttonsFromTop={'11.2rem'} {...settings}>
+						{cityCards}
+					</LateralCarousel>
 					<AllCardsContainer>{cityCards}</AllCardsContainer>
 				</RenderOneOf>
 			</CitiesCardListWrapper>
