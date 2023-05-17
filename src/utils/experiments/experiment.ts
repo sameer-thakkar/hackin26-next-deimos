@@ -1,3 +1,5 @@
+import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+
 import { hashCode } from '../gen';
 import {
 	isBitSet,
@@ -72,7 +74,7 @@ class Experiment {
 
 	getBucket(uniqueId: any) {
 		let bucket = (this as any).bucketName[0];
-		if (uniqueId !== null) {
+		if (uniqueId !== null && uniqueId !== HSID_DEFAULT_VALUE) {
 			const cookieString = uniqueId.getBase64EncodedValue();
 			const cookieHash = hashCode(cookieString);
 			const numberOfSetBits = numberOfSetBitsfromIntegerUtils(

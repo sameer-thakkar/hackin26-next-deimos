@@ -2,7 +2,7 @@ import { trackEvent } from 'Utils/analytics';
 import { error } from 'Utils/logUtils';
 import UniqueId from 'Utils/uniqueId';
 
-import { COOKIE } from 'Constants/constants';
+import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENTS } from 'Constants/experiments';
 
 export const resolveBucket = (experiment: any, cookies: any) => {
@@ -37,8 +37,8 @@ export const getABTestingVariantBySandboxId = (
 	additionalEventProps: any = {},
 ) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_NAME];
-	const variant = experiment.getBucket(new UniqueId(sandboxId));
-	if (!noTrack)
+	const variant: string = experiment.getBucket(new UniqueId(sandboxId));
+	if (!noTrack && sandboxId !== HSID_DEFAULT_VALUE)
 		trackEvent({
 			eventName: 'Experiment Viewed',
 			'Experiment Name': (experiment as any).experimentName,

@@ -195,7 +195,9 @@ const ReviewSection = ({
 	);
 	const [reviews, setReviews] = useState(userReviews);
 	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
-	const [experimentVariant, setExperimentVariant] = useState(null);
+	const [experimentVariant, setExperimentVariant] = useState<string | null>(
+		null,
+	);
 	const cookie = cookies.get();
 	const hsid = cookie['h-sid'];
 

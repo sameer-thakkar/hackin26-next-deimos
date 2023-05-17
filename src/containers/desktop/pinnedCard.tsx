@@ -32,6 +32,7 @@ import {
 
 import { ChevronRightSvgNew, StarSvg } from 'Assets/svg/feedPage';
 
+import useABTesting from 'Hooks/useABTesting';
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -325,21 +326,17 @@ const PinnedCardComponent = (props: Props) => {
 	});
 
 	const [isOpen, setIsOpen] = useState(false);
-	const [drawerExp, setDrawerExp] = useState(false);
 	const ctaRef = useRef<HTMLButtonElement>(null);
+	const variant = useABTesting({
+		shouldResolveVariant: true,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER,
+		sandboxId: hsid,
+	});
+	const showDrawerExperiment = variant === VARIANTS.SHOW_DRAWER;
 
 	useEffect(() => {
-		if (!hsid) return;
-		const variant = getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER,
-			hsid,
-		);
-
-		if (variant === VARIANTS.SHOW_DRAWER) {
-			setDrawerExp(true);
-			getProductData({ id, lang });
-		}
-	}, [id, lang, getProductData, hsid]);
+		if (showDrawerExperiment) getProductData({ id, lang });
+	}, [id, lang, getProductData, showDrawerExperiment]);
 
 	const sendCtaEvent = (
 		clickedCTA: boolean,
@@ -357,7 +354,7 @@ const PinnedCardComponent = (props: Props) => {
 	};
 
 	const handleClick = e => {
-		if (drawerExp) {
+		if (showDrawerExperiment) {
 			sendCtaEvent(true, isOpen ? true : false);
 			const clickUrl = getBookingLandingStageUrl(tourGroupUrl);
 			window.open(clickUrl, '_blank');
@@ -504,8 +501,8 @@ const PinnedCardComponent = (props: Props) => {
 					itemType: 'https://schema.org/Product',
 				})}
 				tabIndex={0}
-				onClick={!drawerExp ? handleClick : null}
-				role={!drawerExp && 'button'}
+				onClick={!showDrawerExperiment ? handleClick : null}
+				role={!showDrawerExperiment && 'button'}
 			>
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
@@ -527,7 +524,7 @@ const PinnedCardComponent = (props: Props) => {
 						id={id}
 					/>
 				</ProductImage>
-				<ProductContentSection isDrawerExp={drawerExp}>
+				<ProductContentSection isDrawerExp={showDrawerExperiment}>
 					<Link prefetch={false} href={productUrl} passHref>
 						<ProductHeadingLink
 							target='_blank'
@@ -582,7 +579,7 @@ const PinnedCardComponent = (props: Props) => {
 							</Conditional>
 						</Ratings>
 					</ProductRatingContainer>
-					<Conditional if={drawerExp}>
+					<Conditional if={showDrawerExperiment}>
 						<div css={{ position: 'relative' }}>
 							<DangerousHTML
 								className='pinned-card-summary'
@@ -630,7 +627,7 @@ const PinnedCardComponent = (props: Props) => {
 						<PinnedCardCTA ref={ctaRef} onClick={handleClick}>
 							{strings.CBB_CHECK_AVAIL}
 						</PinnedCardCTA>
-						<Conditional if={drawerExp}>
+						<Conditional if={showDrawerExperiment}>
 							<MoreBtn
 								className='block'
 								onClick={handleMoreBtnClick}
@@ -646,7 +643,7 @@ const PinnedCardComponent = (props: Props) => {
 				</ProductDescriptorsSection>
 			</PinnedCardWrapper>
 
-			<Conditional if={drawerExp}>
+			<Conditional if={showDrawerExperiment}>
 				<Drawer
 					isOpen={isOpen}
 					onClose={() => {
