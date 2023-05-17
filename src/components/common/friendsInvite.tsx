@@ -61,7 +61,6 @@ class FriendsInviteComponent extends React.Component<Props> {
 					{this.getSvg('facebook')}
 					<span>Facebook Invite</span>
 				</a>
-				{/* @ts-expect-error TS(2554): Expected 1 arguments, but got 0. */}
 				{PlatformUtils.detectDevice() === DEVICE_TYPE.MOBILE ? (
 					<a
 						href={`whatsapp://send?text=Hey. Signup with Headout using my invite link and get $10. ${shareUrl}`}

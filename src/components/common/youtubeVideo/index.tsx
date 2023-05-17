@@ -26,8 +26,11 @@ const YoutubeVideo = ({
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [playerState, setPlayerState] = useState(-1);
 	const [isSeeking, setIsSeeking] = useState(false);
+	const [hidePlayButton, setHidePlayButton] = useState(false);
 
 	const ref = useRef<HTMLVideoElement>(null);
+	const carouselRef = useRef<HTMLDivElement>(null);
+	const playButtonRef = useRef<HTMLButtonElement>(null);
 	const plyr = useRef<Plyr>();
 
 	useEffect(() => {
@@ -87,6 +90,12 @@ const YoutubeVideo = ({
 		});
 
 		plyr.current = player;
+
+		['touchstart', 'touchmove', 'touchend'].forEach(event => {
+			playButtonRef.current?.addEventListener(event, _ => {
+				setHidePlayButton(event !== 'touchend');
+			});
+		});
 	}, [ref]);
 
 	useEffect(() => {
@@ -120,15 +129,20 @@ const YoutubeVideo = ({
 
 	return (
 		<>
-			<StyledCarouselContainer $isPlaying={isPlaying}>
+			<StyledCarouselContainer $isPlaying={isPlaying} ref={carouselRef}>
 				{children}
+				<StyledBigPlayButton
+					onClick={play}
+					$isPlaying={isPlaying}
+					ref={playButtonRef}
+					$hide={hidePlayButton}
+				>
+					<PlaySvg />
+				</StyledBigPlayButton>
 			</StyledCarouselContainer>
 			<StyledVideoContainer $isPlaying={isPlaying}>
 				<video ref={ref} />
 			</StyledVideoContainer>
-			<StyledBigPlayButton onClick={play} $isPlaying={isPlaying}>
-				<PlaySvg />
-			</StyledBigPlayButton>
 		</>
 	);
 };

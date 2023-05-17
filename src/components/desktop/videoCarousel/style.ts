@@ -46,13 +46,13 @@ export const isActive = css`
 
 export const CarouselWrapper = styled.div`
 	border-radius: 0.8rem;
-
 	position: absolute;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 100%;
 	transition: all 0.7s ease;
+	overflow: hidden;
 `;
 
 export const VideoCarouselPlayWrapper = styled.div`

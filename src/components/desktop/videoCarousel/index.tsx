@@ -1,11 +1,11 @@
 import React, { FunctionComponent } from 'react';
 import dynamic from 'next/dynamic';
 
+import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { IYoutubeVideoProps } from 'Components/common/youtubeVideo/interface';
-import Carousel from 'Components/desktop/carousel';
 import {
 	IImageCarouselProps,
 	IVideoCarousel,
@@ -25,10 +25,12 @@ const YoutubeVideo = dynamic(
 	},
 ) as FunctionComponent<IYoutubeVideoProps>;
 
-const ImageCarousel = ({ onIndexChange, imageComps }: IImageCarouselProps) => {
+const ImageCarousel = ({ imageComps }: IImageCarouselProps) => {
 	return (
 		<CarouselWrapper>
-			<Carousel onChange={onIndexChange}>{imageComps}</Carousel>
+			<Swiper nextPrevControls autoPlay loop>
+				{imageComps}
+			</Swiper>
 		</CarouselWrapper>
 	);
 };

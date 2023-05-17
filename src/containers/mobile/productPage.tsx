@@ -553,7 +553,6 @@ class ProductPageElements extends ProductPageBase {
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
 						pageType={PAGE_TYPE.EXPERIENCE}
-						isOverlay
 					/>
 				</PhotosBannerContainer>
 			</PhotosOverlayWrapper>

@@ -1,7 +1,7 @@
 import { DEVICE_TYPE } from 'Constants/constants';
 
 class PlatformUtils {
-	static ua = null;
+	static ua: string | null = null;
 	static canUseDOM = () =>
 		!!(
 			typeof window !== 'undefined' &&
@@ -15,7 +15,6 @@ class PlatformUtils {
 			req.headers &&
 			req.headers['cloudfront-is-mobile-viewer'] === 'true'
 		) {
-			// @ts-expect-error TS(2322): Type '"Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 lik... Remove this comment to see the full error message
 			PlatformUtils.ua =
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1';
 			return DEVICE_TYPE.MOBILE;
@@ -26,7 +25,6 @@ class PlatformUtils {
 			req.headers &&
 			req.headers['cloudfront-is-desktop-viewer'] === 'true'
 		) {
-			// @ts-expect-error TS(2322): Type '"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit... Remove this comment to see the full error message
 			PlatformUtils.ua =
 				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36';
 			return DEVICE_TYPE.DESKTOP;
@@ -37,7 +35,7 @@ class PlatformUtils {
 		);
 	}
 
-	static detectDevice(userAgent: any) {
+	static detectDevice(userAgent?: string) {
 		// This might be redundant, as we will always have UA as it will be initialized by store.
 		let latestUserAgent = userAgent || PlatformUtils.ua;
 
@@ -97,7 +95,6 @@ class PlatformUtils {
 	}
 
 	static isDesktop() {
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 		return PlatformUtils.detectDevice() === DEVICE_TYPE.DESKTOP;
 	}
 

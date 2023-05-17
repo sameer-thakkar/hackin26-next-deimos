@@ -53,7 +53,6 @@ class HeadoutReviewSection extends React.PureComponent<{}, State> {
 			],
 			activeOverlay: false,
 		};
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 		(this as any).deviceType = PlatformUtils.detectDevice();
 	}
 

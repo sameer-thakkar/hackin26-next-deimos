@@ -24,7 +24,6 @@ class TopReviews extends React.Component<Props> {
 	}
 
 	onReadMoreClick = (index: any) => {
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 		const deviceType = PlatformUtils.detectDevice();
 		let headerClass;
 		if (deviceType === DEVICE_TYPE.DESKTOP) {

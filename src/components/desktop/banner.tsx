@@ -28,7 +28,7 @@ const BannerTextContainer = styled.div<{ isVideo?: boolean }>`
 		isVideo &&
 		`
 		width: 53rem;
-		top: 4.2rem;
+		top: 2.2rem;
 		left: 4.2rem;
 	`}
 	z-index: 1;
@@ -53,7 +53,10 @@ const BannerSubHeading = styled.p`
 	}
 `;
 
-const SliderImageWrapper = styled.div``;
+const SliderImageWrapper = styled.div`
+	width: 100%;
+	position: relative;
+`;
 
 const Banner = ({
 	banner,
@@ -65,7 +68,7 @@ const Banner = ({
 	cityDisplayName,
 	bannerIndex,
 	trackClick,
-	isVideo,
+	isVideo = false,
 	videoMedia,
 }: any) => {
 	const { imageUrl, redirectUrl } = banner;

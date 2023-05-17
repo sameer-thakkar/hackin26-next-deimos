@@ -2,12 +2,16 @@ import styled, { css } from 'styled-components';
 
 import { COLORS } from '@headout/fresh-aer';
 
-const hide = css`
-	opacity: 0;
-	visibility: none;
-	z-index: 0;
+const disableActions = css`
 	touch-action: none;
 	pointer-events: none;
+`;
+
+const hide = css`
+	opacity: 0;
+	visibility: hidden;
+	z-index: 0;
+	${disableActions}
 `;
 
 const show = css`
@@ -73,7 +77,10 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 	}
 `;
 
-export const StyledBigPlayButton = styled.button<{ $isPlaying: boolean }>`
+export const StyledBigPlayButton = styled.button<{
+	$isPlaying: boolean;
+	$hide: boolean;
+}>`
 	height: 6.4rem;
 	width: 6.4rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
@@ -90,6 +97,7 @@ export const StyledBigPlayButton = styled.button<{ $isPlaying: boolean }>`
 	align-items: center;
 
 	${({ $isPlaying }) => $isPlaying && hide}
+	${({ $hide }) => $hide && disableActions}
 
 	svg {
 		height: 4.5rem;
