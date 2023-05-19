@@ -698,7 +698,10 @@ export const addQueryParamsToUrl = (
 				searchParamsObject.set(key, value);
 			}
 		}
-		return `${url}?${searchParamsObject.toString()}`;
+		const queryString = searchParamsObject.toString().length
+			? `?${searchParamsObject.toString()}`
+			: '';
+		return `${url}${queryString}`;
 	}
 };
 
