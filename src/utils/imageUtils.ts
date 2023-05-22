@@ -125,9 +125,11 @@ export const makeIMGIXUrl = ({
 };
 
 export const sanitiseURLProtocol = (url: string, queryString = '') =>
-	`https://${url.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
-		queryString ? `?${queryString}` : ''
-	}`;
+	url && !url.startsWith('/')
+		? `https://${url.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
+				queryString ? `?${queryString}` : ''
+		  }`
+		: url;
 
 export const sanitiseImageUrl = ({ url }: { url: string }) => {
 	let updatedUrl = url;
