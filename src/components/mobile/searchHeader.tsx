@@ -28,7 +28,7 @@ const SearchHeader = ({ searched }: Props) => (
 			/>
 		</svg>
 		<SearchBox
-			currentPage={PAGE_TYPE.SEARCH}
+			currentPage={PAGE_TYPE.SEARCH_LIST}
 			placeholder={searched}
 			hideSearchSvg={true}
 		/>

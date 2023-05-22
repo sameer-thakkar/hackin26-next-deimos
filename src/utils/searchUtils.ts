@@ -13,3 +13,25 @@ export const doesCityMatchesQuery = ({
 		cityResult.displayName.toLowerCase().startsWith(trimmedQuery)
 	);
 };
+
+export const searchInputFocusHandler = ({
+	searchInput,
+	timeout,
+}: {
+	searchInput: HTMLElement;
+	timeout: number;
+}) => {
+	// Fix for ios device - faking a input focus
+	const input = document.createElement('input');
+	input.style.position = 'fixed';
+	input.style.top = '0';
+	input.style.opacity = '0';
+
+	window.document.body.appendChild(input);
+	input.focus();
+
+	setTimeout(() => {
+		searchInput?.focus();
+		window.document.body.removeChild(input);
+	}, timeout);
+};

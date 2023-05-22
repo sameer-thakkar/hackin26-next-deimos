@@ -1,5 +1,11 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, {
+	ChangeEvent,
+	MutableRefObject,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
+import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
@@ -13,19 +19,29 @@ import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { searchInputFocusHandler } from 'Utils/searchUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 
+import { setActiveModal } from 'Actions/app';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
+import {
+	DOCUMENT_READY_STATES,
+	PAGE_TYPE,
+	PROFILE_PAGE_MODAL,
+	SEARCH_LOCATION,
+	UNIVERSAL_SEARCH_ID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const SearchInputWrapper = styled.div<{
-	searchLocation: any;
-	isMobile?: boolean;
+	$searchLocation: any;
+	$isMobile?: boolean;
+	$isHomePage?: boolean;
 }>`
 	border-radius: 8px;
 	background: ${colors.WHITE};
@@ -33,11 +49,11 @@ const SearchInputWrapper = styled.div<{
 	align-items: center;
 
 	${props =>
-		(props as any).searchLocation === SEARCH_LOCATION.MID
+		props.$searchLocation === SEARCH_LOCATION.MID
 			? 'margin: 0 0.4em!important;'
 			: ''}
 	${props =>
-		(props as any).isMobile
+		props.$isMobile
 			? `
 			margin: 0 4em!important;
 		`
@@ -80,10 +96,31 @@ const SearchInputWrapper = styled.div<{
 			color: ${colors.GREY['9F']};
 		}
 	}
+
+	${({ $isHomePage }) =>
+		$isHomePage &&
+		`
+		margin: 2.4rem 0 0 !important;
+		width: 100%;
+
+		.search-button-icon {
+			background: transparent;
+
+			svg path {
+				stroke: ${colors.GREY_DS.G2};
+			}
+		}
+	`}
 `;
 
+const getPlaceholder = (currentPage: string) => {
+	return currentPage === PAGE_TYPE.SEARCH_LIST
+		? strings.CITY_SEARCH_PAGE.HEADING_MOBILE
+		: '';
+};
+
 type SearchBoxElementsProps = {
-	currentPage?: string;
+	currentPage: string;
 	showSearchAsButton?: boolean;
 	registerOnSubmit?: (...args: any[]) => any;
 	placeholder?: string;
@@ -92,57 +129,39 @@ type SearchBoxElementsProps = {
 	onFocusCallback?: (...args: any[]) => any;
 	query?: any;
 	searchLocation?: string;
+	lang?: string;
 };
 
-type SearchBoxElementsState = any;
+const SearchBoxElements = ({
+	registerOnSubmit,
+	currentPage,
+	lang,
+	searchLocation,
+	placeholder,
+	hideSearchSvg,
+	cityCode,
+}: SearchBoxElementsProps) => {
+	const dispatch = useDispatch();
+	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
+	const [query, setQuery] = useState('');
+	const [isPageLoaded, setIsPageLoaded] = useState(false);
 
-class SearchBoxElements extends React.PureComponent<
-	SearchBoxElementsProps,
-	SearchBoxElementsState
-> {
-	state = {
-		isFocused: false,
+	const autoFocusHandler = () => {
+		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
+		if (!searchInput || !isPageLoaded) return;
+
+		dispatch(setActiveModal(PROFILE_PAGE_MODAL.SEARCH));
+		window.document.body.style.overflow = 'hidden';
+		searchInputFocusHandler({ searchInput, timeout: 320 });
 	};
 
-	componentDidMount() {
-		const { registerOnSubmit } = this.props;
-		if (registerOnSubmit) {
-			registerOnSubmit(this.handleSearch);
-		}
-	}
-
-	getSearchSvg = () => <SearchBoxIcon className='search-svg' />;
-
-	getPlaceholder = () => {
-		const { currentPage } = this.props;
-		return currentPage === PAGE_TYPE.SEARCH
-			? strings.CITY_SEARCH_PAGE.HEADING_MOBILE
-			: '';
-	};
-
-	checkEnter = (target: any) => {
-		if (target.charCode === 13) {
-			this.handleSearch();
-		}
-	};
-
-	handleBlur = () => {
-		this.setState({ isFocused: false });
-	};
-
-	handleFocus = () => {
-		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<S... Remove this comment to see the full error message
-		const { searchLocation, lang } = this.props;
-		this.setState({ isFocused: true });
+	const handleFocus = () => {
 		if (searchLocation === SEARCH_LOCATION.MID) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
 				Placement: searchLocation,
 			});
-			Router.push(
-				`${lang ? '/[lang]' : ''}/search`,
-				`${lang ? `/${lang}` : ''}/search`,
-			);
+			autoFocusHandler();
 			return;
 		}
 		if (searchLocation) {
@@ -154,12 +173,10 @@ class SearchBoxElements extends React.PureComponent<
 		}
 	};
 
-	handleSearch = () => {
-		const value = (this as any).searchField.value;
+	const handleSearch = () => {
+		const value = searchFieldRef.current.value;
 		if (!value) return;
-		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<S... Remove this comment to see the full error message
-		const { cityCode, currentPage, lang } = this.props;
-		(this as any).searchField.value = '';
+		searchFieldRef.current.value = '';
 		if (currentPage !== PAGE_TYPE.SEARCH_LIST) {
 			Router.push(
 				{
@@ -201,38 +218,72 @@ class SearchBoxElements extends React.PureComponent<
 		}
 	};
 
-	render = () => (
+	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+		setQuery(event.target.value);
+	};
+
+	const checkEnter = (target: React.KeyboardEvent) => {
+		if (target.key === 'Enter') {
+			handleSearch();
+		}
+	};
+
+	useEffect(() => {
+		registerOnSubmit?.(handleSearch);
+	}, []);
+
+	useEffect(() => {
+		const setPageLoaded = () => {
+			setIsPageLoaded(true);
+		};
+
+		if (
+			document.readyState === DOCUMENT_READY_STATES.INTERACTIVE ||
+			document.readyState === DOCUMENT_READY_STATES.COMPLETE
+		) {
+			setIsPageLoaded(true);
+		} else {
+			window.addEventListener('DOMContentLoaded', setPageLoaded);
+		}
+
+		return () => {
+			window.removeEventListener('DOMContentLoaded', setPageLoaded);
+		};
+	}, []);
+
+	const isSearchPage = currentPage === PAGE_TYPE.SEARCH_LIST;
+	return (
 		<SearchInputWrapper
-			className={`search-input-wrapper ${
-				this.state.isFocused ? 'focused' : ''
-			}`}
-			isMobile={!PlatformUtils.isDesktop()}
-			searchLocation={this.props.searchLocation}
+			className={`search-input-wrapper`}
+			$isMobile={!PlatformUtils.isDesktop()}
+			$searchLocation={searchLocation}
+			$isHomePage={currentPage === PAGE_TYPE.HOME}
+			onClick={!isSearchPage ? handleFocus : undefined}
 		>
 			<input
 				type='text'
-				value={(this.state as any).query || ''}
-				onChange={e => {
-					this.setState({ query: e.target.value });
-				}}
-				ref={node => {
-					(this as any).searchField = node;
-				}}
-				placeholder={this.props.placeholder || this.getPlaceholder()}
-				onKeyPress={this.checkEnter}
-				onBlur={this.handleBlur}
-				onFocus={this.handleFocus}
+				value={query || ''}
+				onChange={handleChange}
+				ref={searchFieldRef}
+				placeholder={placeholder || getPlaceholder(currentPage)}
+				onKeyDown={checkEnter}
+				onFocus={isSearchPage ? handleFocus : undefined}
+				readOnly={!isSearchPage}
 			/>
-			<SearchPlaceholder itemFontLabel={TYPE_LABELS.UI_LABEL_REGULAR} />
+			<Conditional if={!isSearchPage}>
+				<SearchPlaceholder
+					itemFontLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+				/>
+			</Conditional>
 
-			<Conditional if={!this.props.hideSearchSvg}>
-				<div className='search-button-icon' onClick={this.handleFocus}>
-					{this.getSearchSvg()}
+			<Conditional if={!hideSearchSvg}>
+				<div className='search-button-icon'>
+					<SearchBoxIcon className='search-svg' />
 				</div>
 			</Conditional>
 		</SearchInputWrapper>
 	);
-}
+};
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const query = ownProps.query;

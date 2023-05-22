@@ -1,8 +1,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-import SearchBarPage from 'Containers/mobile/searchBarPage';
-
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCity } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -14,23 +12,16 @@ import { GLOBAL_CITY_CODE, PAGE_TYPE } from 'Constants/constants';
 
 const SearchListPageDesktop = dynamic(
 	() => import('Containers/desktop/searchListPage'),
+	{ ssr: false },
 );
 const SearchListPageMobile = dynamic(
 	() => import('Containers/mobile/searchListPage'),
+	{ ssr: false },
 );
 
 const SearchListPageElements = (props: any) => {
-	const { q: searchQuery } = props.params;
-
 	if (PlatformUtils.isDesktop()) return <SearchListPageDesktop {...props} />;
 
-	if (!searchQuery)
-		return (
-			<SearchBarPage
-				lang={props?.lang}
-				helmetFunctions={props?.helmetFunctions}
-			/>
-		);
 	return <SearchListPageMobile {...props} />;
 };
 
@@ -51,10 +42,7 @@ SearchListPageElements.getInitialProps = async ({
 		currentCityCode = currentCity?.cityCode;
 	}
 
-	if (query?.q) {
-		store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
-	}
-
+	await store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 	await store.dispatch(
 		fetchCollections({
 			cityCode: currentCityCode,
@@ -62,6 +50,7 @@ SearchListPageElements.getInitialProps = async ({
 			includeChildCollection: true,
 		}),
 	);
+
 	return {
 		location,
 		lang,

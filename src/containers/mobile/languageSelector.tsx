@@ -110,7 +110,6 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 			// @ts-expect-error TS(2339): Property 'isHeader' does not exist on type 'Readon... Remove this comment to see the full error message
 			isHeader,
 			deactivateModal,
-			location,
 			// @ts-expect-error TS(2339): Property 'onLanguageChange' does not exist on type... Remove this comment to see the full error message
 			onLanguageChange,
 		} = this.props;

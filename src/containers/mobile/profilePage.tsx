@@ -673,7 +673,6 @@ class ProfilePageElements extends React.Component<
 		return (
 			<PopUpSlide
 				visible={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				ContainerClassName='confirmation-popup-content currency-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
@@ -688,11 +687,9 @@ class ProfilePageElements extends React.Component<
 		return (
 			<PopUpSlide
 				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				ContainerClassName='confirmation-popup-content language-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
-				isLanguageSelector
 			>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<LanguageSelector deactivateModal={this.deactivateModal} />

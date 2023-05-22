@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
@@ -10,6 +9,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Logo from 'Containers/common/logo';
 import CurrencySelector from 'Containers/mobile/currencySelector';
 import LanguageSelector from 'Containers/mobile/languageSelector';
+import UniversalSearchPopupSlide from 'Containers/mobile/universalSearchPopupSlide';
 
 import Conditional from 'Components/common/conditional';
 import PopUpSlide from 'Components/mobile/popUpSlide';
@@ -20,7 +20,6 @@ import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
-import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import {
 	checkIfClassNameExistsInList,
 	checkIfErrorPage,
@@ -28,7 +27,9 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { searchInputFocusHandler } from 'Utils/searchUtils';
 import {
+	getActiveModal,
 	getCitiesMap,
 	getCurrenciesMap,
 	getCurrentCityCode,
@@ -41,22 +42,22 @@ import {
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
-	getSearchPageUrl,
 	getSourceFromUrl,
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
 
-import { setGTMExperimentData } from 'Thunks/gtm';
+import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
+	DOCUMENT_READY_STATES,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	SEARCH_LOCATION,
+	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { EXPERIMENTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -213,17 +214,6 @@ const HeaderFirstRow = styled.div`
 	justify-content: space-between;
 `;
 
-const HeaderSecondRow = styled.div<{ $isSticky: boolean | number }>`
-	background: ${colors.WHITE};
-	padding-bottom: 1.2rem;
-
-	${({ $isSticky }) =>
-		$isSticky &&
-		`
-		padding: 1.2rem 0;
-	`}
-`;
-
 const HeaderElementSection = styled.div<{ $whiteText?: boolean }>`
 	display: flex;
 	margin-left: 0.8rem;
@@ -301,8 +291,9 @@ type HeaderElementsProps = {
 	lang?: string;
 	location?: any;
 	host?: string;
-	setGTMData?: (...args: any[]) => any;
 	gtm?: any;
+	activeModal: string | null;
+	setActiveModal: (activeModal: string | null) => void;
 };
 
 type HeaderElementsState = any;
@@ -312,31 +303,10 @@ class HeaderElements extends React.Component<
 	HeaderElementsState
 > {
 	state = {
-		hideSearchInHeader: false,
-		activeModal: PROFILE_PAGE_MODAL.NONE,
+		isPageLoaded: false,
 	};
-	private appMountTime: number | undefined;
 
 	componentDidMount() {
-		const { gtm } = this.props;
-		this.appMountTime = Date.now();
-		// If hideSearchInHeader already in store, pick it.
-		const { hideSearchInHeader } =
-			// @ts-expect-error TS(2304): Cannot find name 'data'.
-			typeof data !== 'undefined' && gtm.hideSearchInHeader
-				? gtm.hideSearchInHeader
-				: getExperimentVariables(
-						EXPERIMENTS.MOBILE_NAVIGATION_EXPERIMENT,
-				  );
-		// Save optimize in state.
-		if (typeof window !== 'undefined' && (window as any).google_optimize) {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			this.props.setGTMData({
-				gtmLoaded: true,
-				hideSearchInHeader,
-			});
-		}
-		this.setState({ hideSearchInHeader });
 		const elem = this.selfRef.current;
 		if (!isServer()) {
 			const observer = new MutationObserver(
@@ -377,7 +347,20 @@ class HeaderElements extends React.Component<
 				characterData: false,
 			});
 		}
+
+		if (
+			document.readyState === DOCUMENT_READY_STATES.INTERACTIVE ||
+			document.readyState === DOCUMENT_READY_STATES.COMPLETE
+		) {
+			this.setState({ isPageLoaded: true });
+		} else {
+			window.addEventListener('DOMContentLoaded', this.pageLoadHandler);
+		}
 	}
+
+	pageLoadHandler = () => {
+		this.setState({ isPageLoaded: true });
+	};
 
 	componentDidUpdate(
 		_prevProps: HeaderElementsProps,
@@ -410,6 +393,17 @@ class HeaderElements extends React.Component<
 				additionalPopUpHeight = newAdditionalPopUpHeight;
 			}, 25);
 		}
+	}
+
+	componentWillUnmount(): void {
+		const { activeModal, setActiveModal } = this.props;
+
+		// Close any open modal when navigating away from the current page
+		if (activeModal) {
+			setActiveModal(null);
+		}
+
+		window.removeEventListener('DOMContentLoaded', this.pageLoadHandler);
 	}
 
 	hideOnBookingFlow = (currentPage: any, location: any) =>
@@ -449,25 +443,27 @@ class HeaderElements extends React.Component<
 	selfRef = React.createRef();
 
 	changeCurrencyOnClick = () => {
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
+		const { setActiveModal } = this.props;
+		setActiveModal(PROFILE_PAGE_MODAL.CURRENCY);
 		window.document.body.style.overflow = 'hidden';
 	};
 
 	changeLanguageOnClick = () => {
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
+		const { setActiveModal } = this.props;
+		setActiveModal(PROFILE_PAGE_MODAL.LANGUAGE);
 		window.document.body.style.overflow = 'hidden';
 	};
 
 	deactivateModal = () => {
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
+		const { setActiveModal } = this.props;
+		setActiveModal(null);
 		window.document.body.style.overflow = 'auto';
 	};
 
 	getCurrencySelectorModal() {
 		return (
 			<PopUpSlide
-				visible={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				// @ts-expect-error TS(2769): No overload matches this call.
+				visible={this.props.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
 				ContainerClassName='confirmation-popup-content currency-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
@@ -491,12 +487,10 @@ class HeaderElements extends React.Component<
 
 		return (
 			<PopUpSlide
-				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				// @ts-expect-error TS(2769): No overload matches this call.
+				visible={this.props.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
 				ContainerClassName='confirmation-popup-content language-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
-				isLanguageSelector
 			>
 				<LanguageSelector
 					// @ts-expect-error TS(2769): No overload matches this call.
@@ -510,10 +504,20 @@ class HeaderElements extends React.Component<
 	}
 
 	searchIconClicked = () => {
+		const { setActiveModal } = this.props;
+		const { isPageLoaded } = this.state;
+
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
 			Placement: SEARCH_LOCATION.TOP,
 		});
+
+		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
+		if (!searchInput || !isPageLoaded) return;
+
+		setActiveModal(PROFILE_PAGE_MODAL.SEARCH);
+		window.document.body.style.overflow = 'hidden';
+		searchInputFocusHandler({ searchInput, timeout: 220 });
 	};
 
 	render() {
@@ -536,6 +540,7 @@ class HeaderElements extends React.Component<
 			homePageTransparentBar,
 			location,
 		} = this.props;
+		const { activeModal } = this.props;
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
@@ -585,20 +590,16 @@ class HeaderElements extends React.Component<
 								!this.showHeaderLanguageOnly()
 							}
 						>
-							<Link href={getSearchPageUrl(lang)} passHref>
-								<HeaderElementSection
-									as={'a'}
-									className={'search-icon'}
-									onClick={this.searchIconClicked}
-								>
-									<SearchIcon
-										stroke={
-											!isTransparentBar &&
-											colors.GREY_DS.G2
-										}
-									/>
-								</HeaderElementSection>
-							</Link>
+							<HeaderElementSection
+								className={'search-icon'}
+								onClick={this.searchIconClicked}
+							>
+								<SearchIcon
+									stroke={
+										!isTransparentBar && colors.GREY_DS.G2
+									}
+								/>
+							</HeaderElementSection>
 						</Conditional>
 						<HeaderElementSection
 							$whiteText={isTransparentBar}
@@ -652,6 +653,10 @@ class HeaderElements extends React.Component<
 							this.showHeaderLanguageOnly()) &&
 						this.getLanguageSelectorModal()}
 					{!isStudentDiscountPage && this.getCurrencySelectorModal()}
+					<UniversalSearchPopupSlide
+						visible={activeModal === PROFILE_PAGE_MODAL.SEARCH}
+						onClose={this.deactivateModal}
+					/>
 				</HeaderFirstRow>
 			</StyledMobileHeader>
 		);
@@ -664,6 +669,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
+	const activeModal = getActiveModal(state);
+
 	return {
 		citiesMap: getCitiesMap(state),
 		languageMap: getLanguages(state),
@@ -677,12 +684,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host: getHost(state),
 		location,
 		pathname,
+		activeModal,
 	};
 };
 
 const mapDispatchToProps = (dispatch: any) => ({
-	setGTMData(data: any) {
-		dispatch(setGTMExperimentData(data));
+	setActiveModal(activeModal: string | null) {
+		dispatch(setActiveModalInRedux(activeModal));
 	},
 });
 

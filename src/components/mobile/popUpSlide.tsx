@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { MutableRefObject, useRef, useState } from 'react';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -12,7 +12,10 @@ import { CancelSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const CorePopupSlideStyled = styled.div<{ isSelectorModal?: boolean }>`
+const CorePopupSlideStyled = styled.div<{
+	isSelectorModal?: boolean;
+	$allowTouchEvents?: boolean;
+}>`
 	${({ isSelectorModal }) =>
 		isSelectorModal &&
 		`
@@ -85,6 +88,29 @@ const CorePopupSlideStyled = styled.div<{ isSelectorModal?: boolean }>`
 			}
 		}
 	}`}
+
+	.top-notch {
+		top: 0.6rem;
+		background: ${colors.GREY_DS.G6};
+		border-radius: 1.2rem;
+		width: 3.4rem;
+	}
+
+	.top-dragger {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 2rem;
+	}
+
+	${({ $allowTouchEvents }) =>
+		$allowTouchEvents &&
+		`
+		.core-popup-slide-body, .core-popup-background {
+			touch-action: none;
+		}
+	`})}
 `;
 
 type Props = {
@@ -94,86 +120,122 @@ type Props = {
 	isCategoriesModal?: boolean;
 	isFiltersModal?: boolean;
 	isSelectorModal?: boolean;
+	ContainerClassName?: string;
+	children?: React.ReactNode;
+	scrollContainerId?: string;
+	allowTouchEvents?: boolean;
 };
 
-class PopUpSlide extends React.Component<Props> {
-	/**
-	 * Have commented the componentWillReceiveProps life cycle method as it was causing unintended issues.
-	 * Need to discuss the initial implementation of this.
-	 */
-	// componentWillReceiveProps(nextProps) {
-	// 	const { visible } = this.props;
-	// 	if (visible !== nextProps.visible) {
-	// 		removeBodyScroll(nextProps.visible);
-	// 	}
-	// }
+const PopUpSlide = ({
+	visible,
+	heading,
+	children,
+	isCategoriesModal,
+	isFiltersModal,
+	isSelectorModal,
+	ContainerClassName,
+	onClose,
+	scrollContainerId = '',
+	allowTouchEvents,
+}: Props) => {
+	const [startY, setStartY] = useState(0);
+	const [startTime, setStartTime] = useState<number | null>(null);
+	const popupRef = useRef() as MutableRefObject<HTMLDivElement>;
+	const topDraggerRef = useRef() as MutableRefObject<HTMLDivElement>;
 
-	clickEvent = () => {
-		const { onClose } = this.props;
+	const clickEvent = () => {
 		if (onClose) {
 			onClose();
 		}
 	};
 
-	render() {
-		const {
-			visible,
-			heading,
-			children,
-			isCategoriesModal,
-			isFiltersModal,
-			isSelectorModal,
-			// @ts-expect-error TS(2339): Property 'ContainerClassName' does not exist on ty... Remove this comment to see the full error message
-			ContainerClassName,
-		} = this.props;
-		const contentClassName = classNames({
-			'core-popup-slide-body': true,
-			'modal-categories-selection': isCategoriesModal,
-			'modal-filters-selection': isFiltersModal,
-		});
+	const onTouchStart = (event: React.TouchEvent) => {
+		const { target } = event;
+		const scrollContainer = document.getElementById(scrollContainerId);
+		if (target !== topDraggerRef.current && scrollContainer?.scrollTop)
+			return;
 
-		return (
-			<CorePopupSlideStyled
-				isSelectorModal
-				className={`core-popup-container ${ContainerClassName} ${
-					visible ? 'core-popup-show' : ''
-				}`}
+		setStartY(event.touches[0].clientY);
+		setStartTime(Date.now());
+	};
+
+	const onTouchMove = (event: React.TouchEvent) => {
+		const { target } = event;
+		const scrollContainer = document.getElementById(scrollContainerId);
+		if (target !== topDraggerRef.current && scrollContainer?.scrollTop) {
+			popupRef.current.style.transform = '';
+			return;
+		}
+
+		const deltaY = event.touches[0].clientY - startY;
+		if (deltaY > 0) {
+			popupRef.current.style.transform = `translateY(${deltaY}px)`;
+		}
+	};
+
+	const onTouchEnd = (event: React.TouchEvent) => {
+		const { target } = event;
+		const scrollContainer = document.getElementById(scrollContainerId);
+		if (target !== topDraggerRef.current && scrollContainer?.scrollTop) {
+			popupRef.current.style.transform = '';
+			return;
+		}
+
+		const { clientY } = event.changedTouches[0];
+		const deltaY = clientY - startY;
+		const velocity = deltaY / (Date.now() - startTime!);
+		if (popupRef.current.clientHeight / 5 < deltaY || velocity > 3) {
+			popupRef.current.style.transform = '';
+			clickEvent();
+		} else {
+			popupRef.current.style.transform = '';
+		}
+		setStartY(0);
+	};
+
+	const contentClassName = classNames({
+		'core-popup-slide-body': true,
+		'modal-categories-selection': isCategoriesModal,
+		'modal-filters-selection': isFiltersModal,
+	});
+
+	return (
+		<CorePopupSlideStyled
+			isSelectorModal
+			$allowTouchEvents={allowTouchEvents}
+			className={`core-popup-container ${ContainerClassName} ${
+				visible ? 'core-popup-show' : ''
+			}`}
+		>
+			<div className='core-popup-background' onClick={clickEvent} />
+
+			<Conditional
+				if={!(isCategoriesModal || isFiltersModal || isSelectorModal)}
 			>
-				<div className='core-popup-background' />
-
-				<Conditional
-					if={
-						!(
-							isCategoriesModal ||
-							isFiltersModal ||
-							isSelectorModal
-						)
-					}
-				>
-					<div className='core-popup-slide-header'>
-						<span className='core-popup-slide-heading'>
-							{heading}
-						</span>
-						<span onClick={this.clickEvent}>
-							<CancelSvg />
-						</span>
-					</div>
-				</Conditional>
-				<div className={contentClassName}>
-					<Conditional
-						if={
-							isCategoriesModal ||
-							isFiltersModal ||
-							isSelectorModal
-						}
-					>
-						<div className={'top-notch'} />
-					</Conditional>
-					{children}
+				<div className='core-popup-slide-header'>
+					<span className='core-popup-slide-heading'>{heading}</span>
+					<span onClick={clickEvent}>
+						<CancelSvg />
+					</span>
 				</div>
-			</CorePopupSlideStyled>
-		);
-	}
-}
+			</Conditional>
+			<div
+				ref={popupRef}
+				className={contentClassName}
+				onTouchStart={allowTouchEvents ? onTouchStart : () => {}}
+				onTouchMove={allowTouchEvents ? onTouchMove : () => {}}
+				onTouchEnd={allowTouchEvents ? onTouchEnd : () => {}}
+			>
+				<div className='top-dragger' ref={topDraggerRef} />
+				<Conditional
+					if={isCategoriesModal || isFiltersModal || isSelectorModal}
+				>
+					<div className={'top-notch'} />
+				</Conditional>
+				{children}
+			</div>
+		</CorePopupSlideStyled>
+	);
+};
 
 export default PopUpSlide;

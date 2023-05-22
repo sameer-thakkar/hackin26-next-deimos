@@ -21,9 +21,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import Video from './video';
 
-const DummySearchBox = dynamic(
-	() => import('Components/mobile/dummySearchBox'),
-);
+const Searchbox = dynamic(() => import('Components/common/searchBox'));
 const UniversalSearchStrip = dynamic(
 	() => import('Components/desktop/universalSearchStrip'),
 );
@@ -175,7 +173,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 					{strings.HOME_PAGE_BANNER_HEADING}
 				</BannerHeading>
 				{isMobile ? (
-					<DummySearchBox searchLocation={SEARCH_LOCATION.MID} />
+					<Searchbox searchLocation={SEARCH_LOCATION.MID} />
 				) : (
 					<UniversalSearchStrip {...searchBarProps} />
 				)}

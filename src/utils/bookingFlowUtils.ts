@@ -330,8 +330,6 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
-	(doesCurrentRouteIncludeString('/search', location) &&
-		currentPage !== PAGE_TYPE.SEARCH_LIST) ||
 	doesCurrentRouteIncludeString('/confirmation', location);
 
 export const getTitle = ({ store, params }: any) => {

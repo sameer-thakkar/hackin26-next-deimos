@@ -36,7 +36,6 @@ import {
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { error } from 'Utils/logUtils';
-import { checkIfSearchPage } from 'Utils/searchListPage';
 import {
 	getCategoriesInfoByCityCode,
 	getCitiesMap,
@@ -790,8 +789,7 @@ class HeaderElements extends React.Component<
 			onCitySelected,
 			onCityChange,
 		} = this.props;
-		const isSearchPage = checkIfSearchPage(this.props.currentPage);
-		if (isSearchPage && prevCityCode !== nextCityCode) {
+		if (prevCityCode !== nextCityCode) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onCitySelected({ cityCode: nextCityCode });
 		} else {

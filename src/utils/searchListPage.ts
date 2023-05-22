@@ -29,8 +29,6 @@ const getTotalUnavailableResults = (products: any) => {
 	});
 	return totalUnavailableResults;
 };
-export const checkIfSearchPage = (currentPage: any) =>
-	currentPage === PAGE_TYPE.SEARCH;
 
 const getListOfIds = (searchItems: any) => {
 	if (!searchItems) {

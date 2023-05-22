@@ -153,7 +153,6 @@ export const PAGE_TYPE = {
 	SUB_CATEGORY: 'Sub Category Page',
 	CATEGORY_TAB: 'Category Tab Page',
 	EXPERIENCE: 'Experience Page',
-	SEARCH: 'Search Page',
 	REVIEW: 'Review Page',
 	CITIES: 'Cities page',
 	PRODUCT_CARD: 'Product Card Page',
@@ -945,6 +944,7 @@ export const PROFILE_PAGE_MODAL = {
 	CURRENCY: 'CURRENCY',
 	LANGUAGE: 'LANGUAGE',
 	MARKUP: 'PRICE_MARKUP',
+	SEARCH: 'SEARCH',
 };
 
 export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
@@ -2081,6 +2081,14 @@ export const SEARCH_PLACEHOLDER_ITEMS = [
 
 export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
 
+export const UNIVERSAL_SEARCH_ID = 'universal-search-input';
+
 export const DESKTOP_HEADER_Z_INDEX = 100;
 
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
+
+export const DOCUMENT_READY_STATES = {
+	LOADING: 'loading',
+	INTERACTIVE: 'interactive',
+	COMPLETE: 'complete',
+};

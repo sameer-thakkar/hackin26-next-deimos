@@ -649,3 +649,7 @@ export const getCheckoutMetadataById = ({ state, id }: any) => {
 export const getVoucherData = (state: any) => {
 	return state?.voucherData ?? {};
 };
+
+export const getActiveModal = (state: any) => {
+	return state?.appStore?.activeModal;
+};

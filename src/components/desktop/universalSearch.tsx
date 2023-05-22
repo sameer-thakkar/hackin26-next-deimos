@@ -43,6 +43,7 @@ import {
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
+	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -740,7 +741,7 @@ class UniversalSelectorElements extends React.Component<
 						/>
 					</Conditional>
 					<input
-						id='universal-search-input'
+						id={UNIVERSAL_SEARCH_ID}
 						type='search'
 						autoComplete='off'
 						value={universalInputValue}

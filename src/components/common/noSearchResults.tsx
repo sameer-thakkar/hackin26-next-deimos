@@ -38,7 +38,7 @@ const StyledContainer = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 3.2rem 2.4rem 0;
+		margin: 2.4rem 2.4rem 0;
 
 		.dino-lottie {
 			width: 30rem;
@@ -71,13 +71,13 @@ const NoSearchResults = () => {
 
 	return (
 		<StyledContainer>
-			<div className='dino-lottie' ref={lottieContainerRef} />
 			<LP className='no-results-heading'>
 				{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
 			</LP>
 			<LSpan className='no-results-subtext'>
 				{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
 			</LSpan>
+			<div className='dino-lottie' ref={lottieContainerRef} />
 		</StyledContainer>
 	);
 };

@@ -8,8 +8,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 
 import { getDecodedUrlSlugs } from 'Utils/gen';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
-import { getWebPathString } from 'Utils/urlUtils';
+import {
+	getCitiesMap,
+	getCurrentLanguageCode,
+	getDiscoverableCityCodes,
+} from 'Utils/stateUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -147,16 +150,13 @@ const SearchResultsElements = ({
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
 							pageLinkHref = getDecodedUrlSlugs(
-								citiesMap?.[cityCode]?.urlSlugs?.[
-									lang ? lang.toUpperCase() : 'EN'
-								],
-							);
+								citiesMap?.[cityCode]?.urlSlugs,
+							)?.[lang?.toUpperCase() || 'EN'];
 						}
 						if (isTopCollections) {
 							pageLinkHref =
-								urlSlugs && urlSlugs?.lang
-									? lang.toUpperCase()
-									: 'EN';
+								urlSlugs &&
+								urlSlugs?.[lang?.toUpperCase() || 'EN'];
 						}
 
 						return (
@@ -192,6 +192,7 @@ const SearchResultsElements = ({
 };
 
 const mapStateToProps = (state: any) => ({
+	lang: getCurrentLanguageCode(state),
 	citiesMap: getCitiesMap(state),
 	cityCodes: getDiscoverableCityCodes(state),
 });

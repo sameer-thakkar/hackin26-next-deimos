@@ -30,11 +30,13 @@ import {
 import { debounce } from 'Utils/gen';
 import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
+	getActiveModal,
 	getAllCollectionIds,
 	getCitiesMap,
 	getCloseByCityCodes,
 	getCollectionsMap,
 	getCurrentCity,
+	getCurrentLanguageCode,
 	getCurrentPage,
 	getDiscoverableCityCodes,
 	getSandboxID,
@@ -51,6 +53,7 @@ import {
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
 	SEARCH_LOCATION,
+	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -63,28 +66,24 @@ const NoSearchResults = dynamic(
 );
 
 const UniversalSearchWrapper = styled.div`
-	padding-bottom: 6.2em;
-	.fixed-container {
-		width: 100%;
-		position: fixed;
-		top: 0;
-		z-index: 100001;
-		background: ${colors.WHITE};
-	}
+	padding-top: 2.4rem;
+	height: 100%;
 `;
 
 const SearchBoxWrapper = styled.div`
 	display: flex;
-	margin: 1.6em 2.4em 0 2.4em;
+	margin: 0 2.4rem;
 	height: 4.8em;
 	justify-content: space-between;
 	align-items: center;
 	transition: width 3s linear;
 	position: relative;
+
 	svg.close-svg {
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	.cross-icon-container {
 		position: absolute;
 		right: 1.6em;
@@ -121,7 +120,12 @@ const SearchInputContainer = styled.div`
 `;
 
 const SearchResultsWrapper = styled.div`
-	margin-top: 2.4rem;
+	overflow-y: auto;
+	overscroll-behavior: none; // Disables rubber band effect on iOS
+	margin-top: 1.6rem;
+	height: calc(
+		100% - 8.8rem
+	); // 2.4rem for padding-top + 4.8rem for search box + 1.6rem for margin-top
 `;
 
 const SearchResultLinks = styled.a`
@@ -171,6 +175,9 @@ const BackIcon = styled.div`
 	}
 `;
 
+export const UNIVERSAL_SEARCH_RESULTS_WRAPPER =
+	'universal-search-results-wrapper';
+
 type UniversalSearchElementsProps = {
 	citiesMap?: any;
 	cityCodes?: any;
@@ -180,8 +187,9 @@ type UniversalSearchElementsProps = {
 	params?: any;
 	cookies?: any;
 	lang?: string;
-	searchLocation?: string;
 	handleSearchBarDropdown?: (...args: any[]) => any;
+	popupCloseCallback: () => void;
+	activeModal: string;
 };
 
 type UniversalSearchElementsState = any;
@@ -205,11 +213,7 @@ class UniversalSearchElements extends Component<
 	constructor(props: UniversalSearchElementsProps) {
 		super(props);
 		(this as any).inputRef = React.createRef();
-	}
-
-	componentDidMount() {
-		const { q } = (this.props as any).router.query;
-		if (!q) (this as any).inputRef.current.focus();
+		(this as any).resultsContainerRef = React.createRef();
 	}
 
 	sendAnalyticsEvent = ({ query, loadTime }: any) => {
@@ -238,7 +242,7 @@ class UniversalSearchElements extends Component<
 	};
 
 	componentDidUpdate(
-		_prevProps: UniversalSearchElementsProps,
+		prevProps: UniversalSearchElementsProps,
 		prevState: UniversalSearchElementsState,
 	) {
 		const {
@@ -251,6 +255,9 @@ class UniversalSearchElements extends Component<
 			topCollectionsSearchCodeResults,
 		} = this.state;
 		const { universalInputValue: prevUniversalInputValue } = prevState;
+		const { activeModal: prevActiveModal } = prevProps;
+		const { activeModal } = this.props;
+
 		if (
 			!isFetchingCollectionsResults &&
 			!isFetchingExperiencesResults &&
@@ -276,9 +283,35 @@ class UniversalSearchElements extends Component<
 			default:
 				break;
 		}
+
+		(this as any).resultsContainerRef.current?.addEventListener(
+			'touchstart',
+			() => {
+				(this as any).inputRef.current.blur();
+			},
+		);
+
+		// Reset state when popup is closed.
+		if (prevActiveModal && !activeModal) {
+			(this as any).inputRef.current?.blur();
+			this.setState({
+				universalInputValue: '',
+				topCitySearchCodeResults: [],
+				topProductSearchCodeResults: [],
+				topCollectionsSearchCodeResults: [],
+			});
+		}
 	}
+
 	componentWillUnmount() {
 		this.debouncedFetchSuggestions.cancel();
+
+		(this as any).resultsContainerRef.current?.removeEventListener(
+			'touchstart',
+			() => {
+				(this as any).inputRef.current.blur();
+			},
+		);
 	}
 
 	calculateLoadTime = ({ query, startTime }: any) => {
@@ -391,9 +424,7 @@ class UniversalSearchElements extends Component<
 		} else if ((this as any).showRecentSearches) {
 			initialState = 'Recently Searched';
 		}
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		handleSearchBarDropdown({
-			searchLocation: SEARCH_LOCATION.TOP,
+		handleSearchBarDropdown?.({
 			initialState,
 		});
 		this.setState({ isUniversalSearchInputFocused: true });
@@ -488,6 +519,13 @@ class UniversalSearchElements extends Component<
 		return combinedResults;
 	};
 
+	handleKeyDown = (event: React.KeyboardEvent) => {
+		const { key } = event;
+		if (key === 'Enter') {
+			(this as any).inputRef.current.blur();
+		}
+	};
+
 	getSearchPlaceholder = () => {
 		const { isUniversalSearchInputFocused } = this.state;
 
@@ -500,9 +538,9 @@ class UniversalSearchElements extends Component<
 	};
 
 	onBackIconClick = () => {
-		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { router } = this.props;
-		router.back();
+		const { popupCloseCallback } = this.props;
+
+		popupCloseCallback();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.SEARCH_BACK_TAPPED,
 		});
@@ -529,7 +567,6 @@ class UniversalSearchElements extends Component<
 			collectionsMap,
 			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
 			collectionIds,
-			searchLocation,
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
@@ -570,8 +607,6 @@ class UniversalSearchElements extends Component<
 			isFetchingCityResults &&
 			isFetchingExperiencesResults &&
 			isFetchingCollectionsResults;
-		const showSearchResultsPageLink =
-			universalInputValue && combinedSearchResults.length;
 		const noResultsFound =
 			universalInputValue &&
 			!isFetchingResults &&
@@ -579,7 +614,7 @@ class UniversalSearchElements extends Component<
 
 		return (
 			<UniversalSearchWrapper>
-				<div className='fixed-container'>
+				<div>
 					<SearchBoxWrapper>
 						<SearchInputContainer
 							className={searchInputContainerClass}
@@ -588,6 +623,7 @@ class UniversalSearchElements extends Component<
 								<ChevronBack />
 							</BackIcon>
 							<input
+								id={UNIVERSAL_SEARCH_ID}
 								type='search'
 								autoComplete='off'
 								value={universalInputValue}
@@ -596,6 +632,7 @@ class UniversalSearchElements extends Component<
 								onFocus={this.handleCitySearchFocus}
 								onBlur={this.handleCitySearchBlur}
 								ref={(this as any).inputRef}
+								onKeyDown={this.handleKeyDown}
 							/>
 						</SearchInputContainer>
 						<Conditional if={universalInputValue}>
@@ -613,7 +650,10 @@ class UniversalSearchElements extends Component<
 						!doesUniversalSearchResultExists && !universalInputValue
 					}
 				>
-					<SearchResultsWrapper>
+					<SearchResultsWrapper
+						ref={(this as any).resultsContainerRef}
+						id={UNIVERSAL_SEARCH_RESULTS_WRAPPER}
+					>
 						<Conditional if={showCloseByCities}>
 							<SearchResults
 								// @ts-expect-error
@@ -623,9 +663,8 @@ class UniversalSearchElements extends Component<
 									citiesMap,
 								)}
 								numberOfResults={3}
-								isNearBy={true}
+								isNearBy
 								handleResultsClick={this.handleResultsClick}
-								searchLocation={searchLocation}
 							/>
 						</Conditional>
 						<Conditional if={showCloseByCities}>
@@ -637,11 +676,10 @@ class UniversalSearchElements extends Component<
 									collectionsMap,
 								)}
 								numberOfResults={5}
-								isRecentSearches={true}
-								isNearBy={true}
-								isTopCollections={true}
+								isRecentSearches
+								isNearBy
+								isTopCollections
 								handleResultsClick={this.handleResultsClick}
-								searchLocation={searchLocation}
 							/>
 						</Conditional>
 						<Conditional if={showRecentSearches}>
@@ -652,13 +690,15 @@ class UniversalSearchElements extends Component<
 								numberOfResults={5}
 								isRecentSearches={true}
 								handleResultsClick={this.handleResultsClick}
-								searchLocation={searchLocation}
 							/>
 						</Conditional>
 					</SearchResultsWrapper>
 				</Conditional>
-				<Conditional if={universalInputValue.length}>
-					<SearchResultsWrapper>
+				<Conditional if={universalInputValue.length && !noResultsFound}>
+					<SearchResultsWrapper
+						ref={(this as any).resultsContainerRef}
+						id={UNIVERSAL_SEARCH_RESULTS_WRAPPER}
+					>
 						<SearchResults
 							// @ts-expect-error
 							title={strings.SEARCH_RESULTS}
@@ -668,32 +708,38 @@ class UniversalSearchElements extends Component<
 							isSearchResults={true}
 							handleResultsClick={this.handleResultsClick}
 						/>
+						<Conditional if={combinedSearchResults.length}>
+							<Link
+								as={searchPageUrl}
+								href={searchPageUrl}
+								passHref
+							>
+								<SearchResultLinks
+									className='result-link'
+									onClick={() => {
+										this.handleResultsClick({
+											searchType:
+												ANALYTICS_PROPERTIES.SEARCH_QUERY,
+										});
+									}}
+								>
+									<div className={'icon-container'}>
+										<SearchIcon
+											stroke={colors.GREY_DS.G2}
+										/>
+									</div>
+									<div className={'search-item-container'}>
+										<LSpan className='search-text '>
+											{strings.SEE_MORE_RESULTS_FOR}
+										</LSpan>
+										<p className='query-text'>
+											{universalInputValue}
+										</p>
+									</div>
+								</SearchResultLinks>
+							</Link>
+						</Conditional>
 					</SearchResultsWrapper>
-				</Conditional>
-				<Conditional if={showSearchResultsPageLink}>
-					<Link as={searchPageUrl} href={searchPageUrl} passHref>
-						<SearchResultLinks
-							className='result-link'
-							onClick={() => {
-								this.handleResultsClick({
-									searchType:
-										ANALYTICS_PROPERTIES.SEARCH_QUERY,
-								});
-							}}
-						>
-							<div className={'icon-container'}>
-								<SearchIcon stroke={colors.GREY_DS.G2} />
-							</div>
-							<div className={'search-item-container'}>
-								<LSpan className='search-text '>
-									{strings.SEE_MORE_RESULTS_FOR}
-								</LSpan>
-								<p className='query-text'>
-									{universalInputValue}
-								</p>
-							</div>
-						</SearchResultLinks>
-					</Link>
 				</Conditional>
 				<Conditional if={noResultsFound}>
 					<NoSearchResults />
@@ -712,6 +758,8 @@ const mapStateToProps = (state: any) => ({
 	collectionIds: getAllCollectionIds(state),
 	hsid: getSandboxID(state),
 	currentPage: getCurrentPage(state),
+	lang: getCurrentLanguageCode(state),
+	activeModal: getActiveModal(state),
 });
 
 const mapDispatchToProps = (dispatch: any) => ({

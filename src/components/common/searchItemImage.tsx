@@ -13,6 +13,10 @@ import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 
+const MainContainer = styled.div`
+	position: relative;
+`;
+
 const IconContainer = styled.div<{
 	$showStackedCards?: boolean;
 	$isFallback?: boolean;
@@ -94,7 +98,7 @@ const SearchItemImage = ({
 		searchType !== SEARCH_ENTITY_TYPE.CITY
 	) {
 		return (
-			<>
+			<MainContainer>
 				<Conditional if={showStackedCards}>
 					<StackedCardContainer>
 						<StackedCardSvg />
@@ -111,7 +115,7 @@ const SearchItemImage = ({
 						priority
 					/>
 				</IconContainer>
-			</>
+			</MainContainer>
 		);
 	}
 
