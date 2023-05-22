@@ -354,11 +354,7 @@ const CollectionsPage = ({
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
-					/>
+					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 				</BreadCrumbContainer>
 				<Conditional if={!subtext}>
 					<HeadingSection>

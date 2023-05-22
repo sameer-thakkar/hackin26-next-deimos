@@ -109,7 +109,7 @@ const CityCollectionsPage = (props: Props) => {
 				<BreadCrumb
 					linkTexts={linkTexts}
 					linkUrls={linkUrls}
-					linkHrefs={linkHrefs}
+					isMobile
 				/>
 			</BreadcrumbContainer>
 		</CityCollectionWrapper>

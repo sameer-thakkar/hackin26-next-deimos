@@ -60,6 +60,7 @@ const BreadCrumbs = ({ params, product, citiesMap }: BreadCrumbsProps) => {
 				trackNavigationBreadcrumbsClick={
 					trackNavigationBreadcrumbsClick
 				}
+				isMobile
 			/>
 		</BreadCrumbWrapper>
 	);

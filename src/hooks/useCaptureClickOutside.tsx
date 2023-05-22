@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { MutableRefObject, useEffect } from 'react';
 
 const useCaptureClickOutside = (
-	elementRef: any,
+	elementRef: MutableRefObject<any>,
 	outsideClickHandler: any,
-	exceptionRefs = [],
+	exceptionRefs: MutableRefObject<any>[] = [],
 ) => {
 	useEffect(() => {
 		document.addEventListener('mousedown', handleClickOutside);

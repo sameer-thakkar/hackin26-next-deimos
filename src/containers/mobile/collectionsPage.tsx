@@ -340,7 +340,7 @@ const CollectionsPage = ({
 				<BreadCrumb
 					linkTexts={linkTexts}
 					linkUrls={linkUrls}
-					linkHrefs={linkHrefs}
+					isMobile
 				/>
 			</BreadCrumbContainer>
 			<HeadingSection>

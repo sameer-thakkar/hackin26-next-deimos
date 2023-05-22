@@ -437,7 +437,7 @@ const CitiesPageElements = ({
 				<BreadCrumb
 					linkTexts={linkTexts}
 					linkUrls={linkUrls}
-					linkHrefs={linkHrefs}
+					isMobile
 				/>
 			</BreadCrumbContainer>
 			<DownloadSection />

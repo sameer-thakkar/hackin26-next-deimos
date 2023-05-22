@@ -32,7 +32,7 @@ const ProductName = styled.h1`
 	line-height: 2.8rem;
 	color: ${colors.GREY['44']};
 
-	margin: 0 0 2rem;
+	margin: 0 0 1.2rem;
 `;
 
 const PriceRatingWrapper = styled.div`

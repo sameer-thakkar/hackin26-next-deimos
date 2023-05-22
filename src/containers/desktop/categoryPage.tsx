@@ -281,11 +281,7 @@ const CategoryPageElements = ({
 				/>
 
 				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
-					/>
+					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 				</BreadCrumbContainer>
 				<div className='pane-wrapper'>
 					<div className='main-content-wrapper'>

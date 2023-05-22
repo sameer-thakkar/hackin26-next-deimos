@@ -477,7 +477,6 @@ const MembershipPopup = ({ isPage, closePopup, isMobile }: Props) => {
 		}
 	};
 
-	// @ts-expect-error TS(2322): Type 'RefObject<HTMLDivElement>' is not assignable... Remove this comment to see the full error message
 	useCaptureClickOutside(ref, close, [ctaRef]);
 
 	const expand = () => {

@@ -14,6 +14,7 @@ import ProductPageBase, {
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
 import BoosterPosition from 'Components/common/boosterPosition';
+import BreadCrumb from 'Components/common/breadCrumb';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
@@ -28,7 +29,6 @@ import Summary from 'Components/common/summary';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import VariantCardList from 'Components/common/variantCardList';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
-import BreadCrumb from 'Components/desktop/breadCrumb';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import ProductOverview from 'Components/desktop/productOverview';
 import ProductRating from 'Components/desktop/productRating';
@@ -122,7 +122,7 @@ const ProductWrapperTop = styled.div`
 `;
 
 export const ProductTitleRatingsWrapper = styled.div`
-	margin-bottom: 3.2rem;
+	margin-bottom: 2.4rem;
 `;
 
 const ProductWrapper = styled.div`
@@ -166,11 +166,8 @@ export const ProductName = styled.h1`
 	display: flex;
 	align-items: center;
 	width: 90%;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 3rem;
-	letter-spacing: 0.4px;
-	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	color: ${colors.GREY_DS.G2};
 `;
 
 const ProductImageWrapper = styled.div`
@@ -573,6 +570,7 @@ class ProductPageElements extends ProductPageBase {
 						trackNavigationBreadcrumbsClick={
 							this.trackNavigationBreadcrumbsClick
 						}
+						isProductPage
 					/>
 					<ProductWrapperTop>
 						<ProductWrapper>

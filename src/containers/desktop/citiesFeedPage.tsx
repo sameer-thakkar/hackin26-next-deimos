@@ -359,11 +359,7 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
-					/>
+					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 				</BreadCrumbContainer>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<DownloadAppSection isMid={true} />

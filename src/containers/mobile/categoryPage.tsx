@@ -561,7 +561,7 @@ const CategoryPageElements = ({
 					<BreadCrumb
 						linkTexts={linkTexts}
 						linkUrls={linkUrls}
-						linkHrefs={linkHrefs}
+						isMobile
 					/>
 				</BreadCrumbContainer>
 				<CategoryNameContainer

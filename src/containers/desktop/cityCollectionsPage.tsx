@@ -115,11 +115,7 @@ const CityCollectionsPage = (props: Props) => {
 			</HeadingSection>
 			<CollectionCardsSection>{collectionCards}</CollectionCardsSection>
 			<BreadCrumbContainer>
-				<BreadCrumb
-					linkTexts={linkTexts}
-					linkUrls={linkUrls}
-					linkHrefs={linkHrefs}
-				/>
+				<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 			</BreadCrumbContainer>
 			<DownloadAppSection isMid />
 		</CityCollectionWrapper>
