@@ -78,7 +78,7 @@ export const getDetailedCollectionData = (
 	collectionIds: any,
 	collectionsMap: any,
 ) => {
-	if (!collectionsMap) return;
+	if (!collectionsMap || !collectionIds) return;
 	return collectionIds
 		.slice(0, 5)
 		.map((id: any) => collectionsMap?.[String(id)])
