@@ -43,11 +43,11 @@ import {
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
-/* Action Redux Store/Thunks */
-import { changeCity } from 'Actions/city';
+import { fetchCollections } from 'Thunks/collections';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	GLOBAL_CITY_CODE,
 	MAX_RESULTS_SEARCH_DROPDOWN,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_ENTITY_TYPE,
@@ -182,14 +182,13 @@ type UniversalSearchElementsProps = {
 	citiesMap?: any;
 	cityCodes?: any;
 	closeByCityCodes?: any;
-	onMountDispatch?: (...args: any[]) => any;
-	onCitySelected?: (...args: any[]) => any;
-	params?: any;
 	cookies?: any;
 	lang?: string;
 	handleSearchBarDropdown?: (...args: any[]) => any;
 	popupCloseCallback: () => void;
 	activeModal: string;
+	currentCity?: any;
+	onFetchCollections: (...args: any[]) => any;
 };
 
 type UniversalSearchElementsState = any;
@@ -214,6 +213,17 @@ class UniversalSearchElements extends Component<
 		super(props);
 		(this as any).inputRef = React.createRef();
 		(this as any).resultsContainerRef = React.createRef();
+	}
+
+	componentDidMount(): void {
+		const { onFetchCollections, currentCity, lang } = this.props;
+		const currentCityCode = currentCity?.code || GLOBAL_CITY_CODE;
+
+		onFetchCollections({
+			lang,
+			cityCode: currentCityCode,
+			includeChildCollection: true,
+		});
 	}
 
 	sendAnalyticsEvent = ({ query, loadTime }: any) => {
@@ -561,7 +571,6 @@ class UniversalSearchElements extends Component<
 			citiesMap,
 			closeByCityCodes,
 			lang,
-			// @ts-expect-error TS(2339): Property 'currentCity' does not exist on type 'Rea... Remove this comment to see the full error message
 			currentCity,
 			// @ts-expect-error TS(2339): Property 'collectionsMap' does not exist on type '... Remove this comment to see the full error message
 			collectionsMap,
@@ -755,20 +764,16 @@ const mapStateToProps = (state: any) => ({
 	closeByCityCodes: getCloseByCityCodes(state),
 	currentCity: getCurrentCity(state),
 	collectionsMap: getCollectionsMap(state),
-	collectionIds: getAllCollectionIds(state),
+	collectionIds: getAllCollectionIds(state) || [],
 	hsid: getSandboxID(state),
 	currentPage: getCurrentPage(state),
 	lang: getCurrentLanguageCode(state),
 	activeModal: getActiveModal(state),
 });
 
-const mapDispatchToProps = (dispatch: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onCitySelected({ cityCode, cookies }) {
-		// @ts-expect-error TS(2345): Argument of type '{ cityCode: any; cookies: any; }... Remove this comment to see the full error message
-		dispatch(changeCity({ cityCode, cookies }));
-	},
-});
+const mapDispatchToProps = {
+	onFetchCollections: fetchCollections,
+};
 
 const connectUniversalSearch = connect(mapStateToProps, mapDispatchToProps);
 

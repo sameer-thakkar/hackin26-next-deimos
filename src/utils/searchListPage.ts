@@ -3,7 +3,6 @@ import Router from 'next/router';
 import { fetchSearchResults } from 'Thunks/search';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
 
 import { trackEvent } from './analytics';
 import {
