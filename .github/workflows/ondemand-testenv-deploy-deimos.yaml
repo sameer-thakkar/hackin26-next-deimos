@@ -41,7 +41,7 @@ jobs:
           export NEXT_PUBLIC_BASE_HOST=${{ inputs.environment }}.deimos.test-headout.com
           export NEXT_PUBLIC_BASE_URL=https://${{ inputs.environment }}.deimos.test-headout.com
           export NEXT_PUBLIC_API_BASE_URL_INTERNAL=http://calipso.${{ inputs.environment }}.svc.cluster.local
-          export NEXT_PUBLIC_NODE_ENV=test
+          export NEXT_PUBLIC_NODE_ENV=ondemand
           export NODE_OPTIONS=--max-old-space-size=8192
           aws s3 sync s3://ondemand-css ./public/static/
           yarn next build 
