@@ -6,13 +6,11 @@
  * description of configuration variables and their potential values.
  */
 exports.config = {
-	agent_enabled: ['test', 'production'].includes(
-		process.env.NEXT_PUBLIC_NODE_ENV,
-	),
+	agent_enabled: ['test', 'production'].includes(process.env.APP_ENV),
 	/**
 	 * Array of application names.
 	 */
-	app_name: [`${process.env.NEXT_PUBLIC_NODE_ENV}-deimos`],
+	app_name: [`${process.env.APP_ENV}-deimos`],
 	/**
 	 * Your New Relic license key.
 	 */

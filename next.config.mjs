@@ -1,4 +1,3 @@
-import '@newrelic/next';
 import withOffline from 'next-offline';
 import bundleAnalyser from '@next/bundle-analyzer';
 import withImages from 'next-images';

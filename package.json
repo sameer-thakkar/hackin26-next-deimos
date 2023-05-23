@@ -9,7 +9,7 @@
 		"local-build": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 next build",
 		"local-start": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 node server.js",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
-		"start": "NODE_OPTIONS=--max-old-space-size=10240 node server.js",
+		"start": "NODE_OPTIONS=--max-old-space-size=10240 node -r @newrelic/next server.js",
 		"analyze": "cross-env ANALYZE=true yarn build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server yarn build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser yarn build",
