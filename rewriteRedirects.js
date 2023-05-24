@@ -185,7 +185,7 @@ const externalRewrites = [
 		destination: 'https://headout.framer.website/',
 	},
 	{
-		source: '/f1-spin-to-win/:lang/',
+		source: '/:lang?/f1-spin-to-win/',
 		destination: 'https://circumstances-quit-455647.framer.app/',
 	},
 ];
