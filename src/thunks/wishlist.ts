@@ -96,7 +96,6 @@ export const fetchUserWishlists = (userId: string) => (dispatch: any) => {
 				[],
 			);
 			return dispatch(
-				// @ts-expect-error TS(2345): Argument of type '{ productIds: any; useSeatmapPri... Remove this comment to see the full error message
 				fetchProductCards({ productIds, useSeatmapPrices: true }),
 			);
 		})

@@ -21,6 +21,7 @@ export const NL = {
 	},
 	BROWSE_BY_CATEGORIES: 'Zoeken per categorie',
 	CTP_CFP_THIS_WEEK_ONLY: 'Alleen deze week geldig',
+	CTP_CFP_RECENTLY_CHECKED: 'Recent bekeken',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts Suggesties',
 		description: 'Zorgvuldig gekozen activiteiten speciaal voor jou',

@@ -1,4 +1,5 @@
 import * as React from 'react';
+
 import colors from 'Static/typography/colors';
 
 export const HelpBlackSvg = (props: any) => {

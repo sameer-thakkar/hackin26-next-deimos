@@ -22,12 +22,9 @@ import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getDetailedCollectionData } from 'Utils/categoryUtils';
-import {
-	getCityCountryName,
-	getDetailedCityData,
-	getRecentEntitiesFromLocalStore,
-} from 'Utils/cityUtils';
+import { getCityCountryName, getDetailedCityData } from 'Utils/cityUtils';
 import { debounce } from 'Utils/gen';
+import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
 	getActiveModal,
@@ -49,6 +46,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	GLOBAL_CITY_CODE,
 	MAX_RESULTS_SEARCH_DROPDOWN,
+	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
@@ -581,7 +579,9 @@ class UniversalSearchElements extends Component<
 		if (currentCity) {
 			cityDisplayName = currentCity?.displayName;
 		}
-		const recentCitySearches = getRecentEntitiesFromLocalStore();
+		const recentCitySearches = getRecentEntitiesFromLocalStore(
+			RECENTLY_VIEWED_ENTITIES,
+		);
 		const showCloseByCities =
 			closeByCityCodes &&
 			closeByCityCodes.length > 0 &&

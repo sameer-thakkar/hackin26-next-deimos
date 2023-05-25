@@ -66,7 +66,7 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
-import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, CITY_PAGE, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
@@ -78,6 +78,12 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
+);
+const RecentlyViewedProductList = dynamic(
+	() => import('Components/desktop/recentlyViewedListWrapper'),
+	{
+		ssr: false,
+	},
 );
 
 /* Styled Components */
@@ -222,6 +228,13 @@ const CitiesPageElements = ({
 						{/* @ts-expect-error TS(2769): No overload matches this call. */}
 						<SpaceBlock space={3.2} />
 					</Conditional>
+					<RecentlyViewedProductList
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							HOME_PAGE.RECENTLY_VIEWED,
+						)}
+						title={strings.CTP_CFP_RECENTLY_CHECKED}
+					/>
 					{availableRecommendedProductIds?.length > 0 ? (
 						<div className='core-column-container'>
 							<FeedSectionHeader
@@ -230,7 +243,6 @@ const CitiesPageElements = ({
 									feedSectionHeaderTitle,
 									feedSectionHeaderCity,
 								)}
-								// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 								onScrollIntoView={trackSectionViews(
 									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 									CITY_PAGE.TOP_EXPERIENCES,
@@ -267,7 +279,6 @@ const CitiesPageElements = ({
 						lang={lang}
 						cityCode={cityCode}
 						cityName={cityDisplayName}
-						// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							CITY_PAGE.TOP_THINGS_TO_DO,
@@ -285,7 +296,6 @@ const CitiesPageElements = ({
 								cityCode={cityCode}
 								cityDisplayName={cityDisplayName}
 								section={section}
-								// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 								onScrollIntoView={trackSectionViews(
 									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 									section?.title,
@@ -298,7 +308,6 @@ const CitiesPageElements = ({
 					cityName={cityDisplayName}
 					cityCode={cityCode}
 					lang={lang}
-					// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.MUST_DO_THINGS,
@@ -320,7 +329,6 @@ const CitiesPageElements = ({
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
 					lang={lang}
-					// @ts-expect-error TS(2322): Type '(ref: any) => void' is not assignable to typ... Remove this comment to see the full error message
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.BROWSE_BY_THEMES,
@@ -332,7 +340,6 @@ const CitiesPageElements = ({
 					<FeedSectionHeader
 						headingType={'h2'}
 						title={strings.NEARBY_CITIES_TO_EXPLORE}
-						// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							CITY_PAGE.NEARBY_CITIES,

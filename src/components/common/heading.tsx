@@ -10,7 +10,10 @@ type Props = {
 	className?: string;
 };
 
-const Heading = ({ className, children, headingDesc }: Props, ref: any) => (
+const Heading = (
+	{ className, children, headingDesc = '' }: Props,
+	ref: any,
+) => (
 	<div ref={ref} className={`heading-wrapper ${className}`}>
 		<div className='heading'>{children}</div>
 

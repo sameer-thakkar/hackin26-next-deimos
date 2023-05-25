@@ -32,7 +32,6 @@ const InnerCarouselWrapper = styled.div<{
 
 type OwnProps = {
 	className?: string;
-	initialIndex?: number;
 	innerWrapperClassName?: string;
 	elementsToShow?: number;
 	elementsToSlide?: number;
@@ -47,15 +46,15 @@ type Props = OwnProps & typeof LateralCarousel.defaultProps;
 
 // @ts-expect-error TS(7022): 'LateralCarousel' implicitly has type 'any' becaus... Remove this comment to see the full error message
 const LateralCarousel = ({
-	className,
+	className = '',
 	children,
-	innerWrapperClassName,
-	isSubCategoryCarousel,
-	isCollectionCarousel,
+	innerWrapperClassName = '',
+	isSubCategoryCarousel = true,
+	isCollectionCarousel = false,
 	elementsToSlide,
 	elementsToShow,
-	flatArrows,
-	isCardsArrowsRequired,
+	flatArrows = false,
+	isCardsArrowsRequired = true,
 	hasEffectOnHover = false,
 	buttonsFromTop,
 }: Props) => {
@@ -181,12 +180,6 @@ const LateralCarousel = ({
 			</ArrowButtonList>
 		</CarouselWrapper>
 	);
-};
-
-LateralCarousel.defaultProps = {
-	initialIndex: 0,
-	isSubCategoryCarousel: true,
-	hasEffectOnHover: false,
 };
 
 export default LateralCarousel;

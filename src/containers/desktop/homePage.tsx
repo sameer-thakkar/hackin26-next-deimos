@@ -15,11 +15,16 @@ import ProductCardList from 'Components/common/productCardList';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import WishlistModal from 'Components/desktop/wishlistModal';
 
-import { getExitIntentConfiguration, trackEvent } from 'Utils/analytics';
+import {
+	getExitIntentConfiguration,
+	trackEvent,
+	trackSectionViews,
+} from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	mapDispatchToProps,
@@ -50,8 +55,8 @@ const PartnersSection = dynamic(
 );
 
 /* Styled Components */
-export const SpaceBlock = styled.div`
-	height: ${props => (props as any).space}rem;
+export const SpaceBlock = styled.div<{ space: number }>`
+	height: ${props => props.space}rem;
 `;
 
 type HomePageProps = {
@@ -77,15 +82,6 @@ class HomePage extends React.Component<HomePageProps> {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.HOME_PAGE.BANNER_CLICKED,
 		});
-	};
-
-	trackSectionViews = (index: any, sectionName: any) => {
-		return () =>
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-				Ranking: index,
-				Section: sectionName,
-			});
 	};
 
 	render() {
@@ -126,16 +122,24 @@ class HomePage extends React.Component<HomePageProps> {
 						autoScrollOnFocus: true,
 					}}
 				/>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={6.4} />
 				<WhyHeadoutSection />
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock space={6.4} />
+				<RecentlyViewedProductList
+					lang={lang}
+					showCityName
+					className='home-page'
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.RECENTLY_VIEWED,
+					)}
+					title={strings.CTP_CFP_RECENTLY_CHECKED}
+				/>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.HOME_PAGE.CITIES_HEADING}
-						onScrollIntoView={this.trackSectionViews(
-							1,
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 							HOME_PAGE.TOP_DESTINATIONS,
 						)}
 					>
@@ -156,8 +160,8 @@ class HomePage extends React.Component<HomePageProps> {
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader
-						onScrollIntoView={this.trackSectionViews(
-							2,
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 							HOME_PAGE.TOP_RECOMMENDATIONS,
 						)}
 						title={strings.CTP_CFP_HEADOUT_PICKS.title}
@@ -166,7 +170,6 @@ class HomePage extends React.Component<HomePageProps> {
 						productIds={headoutPicksProductIds}
 						showCityName
 						className='home-page'
-						listNameInAnalytics='Headout Picks'
 					/>
 				</div>
 				<TopAttractionSection
@@ -174,23 +177,23 @@ class HomePage extends React.Component<HomePageProps> {
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					isHomePage
-					onScrollIntoView={this.trackSectionViews(
-						3,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
 				/>
 				<Conditional if={!lang || lang === 'en'}>
 					<ReviewsSection
 						lang={lang}
-						onScrollIntoView={this.trackSectionViews(
-							4,
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 							HOME_PAGE.REVIEWS,
 						)}
 					/>
 				</Conditional>
 				<PartnersSection
-					onScrollIntoView={this.trackSectionViews(
-						5,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.BEST_PARTNERS,
 					)}
 				/>
@@ -199,12 +202,11 @@ class HomePage extends React.Component<HomePageProps> {
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={lang}
-					onScrollIntoView={this.trackSectionViews(
-						6,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
 				/>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock space={6} />
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<DownloadAppSection isMid={true} />

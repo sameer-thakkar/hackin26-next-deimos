@@ -21,6 +21,7 @@ export const DE = {
 		description: 'Speziell für Sie kuratierte Aktivitäten',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Nur diese Woche',
+	CTP_CFP_RECENTLY_CHECKED: 'Kürzlich angesehen',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts Top-Empfehlungen',
 		description: 'Speziell für Sie kuratierte Aktivitäten',

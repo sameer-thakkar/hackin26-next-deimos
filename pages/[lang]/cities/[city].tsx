@@ -15,8 +15,8 @@ import {
 	getMetaTags,
 	getTitle,
 } from 'Utils/citiesFeedPage';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getDecodedUrlSlugs, getSanitizedCityName } from 'Utils/gen';
+import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
@@ -48,6 +48,7 @@ import {
 	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
+	SEARCH_ENTITY_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -90,7 +91,8 @@ const CityPage = (props: any) => {
 				value: {
 					cityCode,
 					imageUrl,
-					searchType: 'city',
+					searchType: SEARCH_ENTITY_TYPE.CITY,
+					entityType: SEARCH_ENTITY_TYPE.CITY,
 				},
 			});
 		}

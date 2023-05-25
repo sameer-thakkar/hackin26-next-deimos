@@ -117,7 +117,7 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
-			<StyledContainer>
+			<StyledContainer className='core-section-header-container'>
 				<StyledReviewsGrid>
 					<StyledHeadingContainer>
 						<LH1>

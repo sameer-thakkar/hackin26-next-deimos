@@ -346,3 +346,7 @@ export const getCurrentDateInTimezone = (targetTimezone: string) =>
 	dayjs().tz(targetTimezone);
 
 export default dayjs;
+
+export const checkLastVisitedInDays = (lastVisited: number, days: number) => {
+	return Date.now() - lastVisited < days * 24 * 60 * 60 * 1000;
+};

@@ -215,6 +215,7 @@ export const ANALYTICS_EVENTS = {
 	},
 };
 export const HOME_PAGE = {
+	RECENTLY_VIEWED: 'Recently Viewed',
 	TOP_DESTINATIONS: 'Top Destinations',
 	TOP_RECOMMENDATIONS: 'Top Recommendations',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Top Things To Do Worldwide',
@@ -223,6 +224,7 @@ export const HOME_PAGE = {
 	BROWSE_BY_THEMES: 'Browse By Themes',
 };
 export const CITY_PAGE = {
+	RECENTLY_VIEWED: 'City Recently Viewed',
 	TOP_EXPERIENCES: 'Top Experiences',
 	TOP_THINGS_TO_DO: 'Top Things To Do',
 	MUST_DO_THINGS: 'Must Do Things',

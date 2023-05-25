@@ -20,7 +20,7 @@ import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	mapDispatchToProps,
@@ -40,6 +40,8 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
 const ReviewsSection = dynamic(
 	() => import('Components/mobile/globalReviewSection'),
@@ -113,15 +115,6 @@ class HomePage extends React.Component<HomePageProps> {
 		});
 	};
 
-	trackSectionViews = (index: any, sectionName: any) => {
-		return () =>
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-				Ranking: index,
-				Section: sectionName,
-			});
-	};
-
 	render() {
 		const {
 			paramLang,
@@ -167,13 +160,19 @@ class HomePage extends React.Component<HomePageProps> {
 				/>
 				<div id={HOME_PAGE_CONTENT_START_ID} />
 				<WhyHeadoutSection />
+				<RecentlyViewedProductList
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.RECENTLY_VIEWED,
+					)}
+				/>
 				<TrackScrollIntoView
-					callback={this.trackSectionViews(
-						1,
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_DESTINATIONS,
 					)}
 				>
-					<div className='feed-container no-top-padding'>
+					<div className='feed-container no-top-padding core-section-header-container'>
 						<StyledHeading>
 							<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
 						</StyledHeading>
@@ -190,19 +189,18 @@ class HomePage extends React.Component<HomePageProps> {
 					</div>
 				</TrackScrollIntoView>
 				<TrackScrollIntoView
-					callback={this.trackSectionViews(
-						2,
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_RECOMMENDATIONS,
 					)}
 				>
-					<div className='feed-container no-top-padding'>
+					<div className='feed-container no-top-padding core-section-header-container'>
 						<Heading className='feed-elements-heading headout-picks-title'>
 							<LH2 className={'heading-text'}>
 								{strings.CTP_CFP_HEADOUT_PICKS.title}
 							</LH2>
 						</Heading>
 						<RevampedProductCardGrid
-							// @ts-expect-error TS(2769): No overload matches this call.
 							productIds={headoutPicksProductIds}
 							showCityName={false}
 							horizontal={true}
@@ -213,23 +211,23 @@ class HomePage extends React.Component<HomePageProps> {
 					lang={paramLang}
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
-					onScrollIntoView={this.trackSectionViews(
-						3,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
 				/>
 				<Conditional if={!lang || lang === 'en'}>
 					<ReviewsSection
 						lang={lang}
-						onScrollIntoView={this.trackSectionViews(
-							4,
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 							HOME_PAGE.REVIEWS,
 						)}
 					/>
 				</Conditional>
 				<PartnersSection
-					onScrollIntoView={this.trackSectionViews(
-						5,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.BEST_PARTNERS,
 					)}
 					isMobile={true}
@@ -239,8 +237,8 @@ class HomePage extends React.Component<HomePageProps> {
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={paramLang}
-					onScrollIntoView={this.trackSectionViews(
-						6,
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile

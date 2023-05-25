@@ -227,7 +227,6 @@ class CreditsSectionElements extends React.Component<
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.BROWSE}</LH3>
 					{isMobile ? (
 						<RevampedProductCardGrid
-							// @ts-expect-error TS(2769): No overload matches this call.
 							productIds={bestSellerProductIds}
 							showCityName={true}
 							horizontal={true}

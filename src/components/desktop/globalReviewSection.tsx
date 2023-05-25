@@ -153,7 +153,7 @@ const LottieContainer = styled.div`
 
 type Props = {
 	lang?: string;
-	onScrollIntoView: () => void;
+	onScrollIntoView: (ref: any) => void;
 };
 
 const ReviewsSection = ({ onScrollIntoView }: Props) => {
@@ -262,7 +262,7 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
-			<StyledContainer>
+			<StyledContainer className='core-section-header-container'>
 				<StyledReviewsGrid>
 					<StyledHeadingContainer>
 						<LH1>

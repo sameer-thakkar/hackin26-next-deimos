@@ -12,6 +12,9 @@ import {
 	STORE_ENTITY_TYPE,
 } from 'Constants/constants';
 
+import { checkLastVisitedInDays } from './dateUtils';
+import { isServer } from './envUtils';
+
 export const isEnabled = () => {
 	return store.enabled;
 };
@@ -206,4 +209,56 @@ const checkIfExpired = (bucket: any, key: any) => {
 export const removeFromCache = (bucket: any, key: any) => {
 	lscache.setBucket(String(bucket));
 	lscache.remove(key);
+};
+
+export const saveEntitiesToLocalStorage = ({ key, value }: any) => {
+	if (isServer()) return;
+	value.lastVisited = Date.now();
+	let recentlyViewedEntities = read(key) ? read(key) : [];
+	if (recentlyViewedEntities) {
+		const { searchType, cityCode, id } = value;
+		recentlyViewedEntities = recentlyViewedEntities.filter(
+			(entity: any) => {
+				return entity?.lastVisited
+					? checkLastVisitedInDays(entity.lastVisited, 30)
+					: false;
+			},
+		);
+
+		const ifEntityAlreadyExists = recentlyViewedEntities.findIndex(
+			(entity: any) => {
+				const {
+					searchType: entityType,
+					cityCode: entityCityCode,
+					id: entityId,
+				} = entity;
+				if (searchType === 'city' && searchType === entityType) {
+					return cityCode === entityCityCode;
+				} else if (
+					searchType === 'product' &&
+					searchType === entityType
+				) {
+					return id === entityId;
+				} else {
+					return id === entityId;
+				}
+			},
+		);
+		if (ifEntityAlreadyExists !== -1)
+			recentlyViewedEntities.splice(ifEntityAlreadyExists, 1);
+		const newRecentlyViewedEntities = [value, ...recentlyViewedEntities];
+		setTimeout(() => {
+			write(key, newRecentlyViewedEntities);
+		}, 0);
+	} else {
+		setTimeout(() => {
+			write(key, [...recentlyViewedEntities, value]);
+		}, 0);
+	}
+};
+
+export const getRecentEntitiesFromLocalStore = (key: string) => {
+	if (isServer()) return;
+	let recentlyViewedEntities = read(key);
+	return recentlyViewedEntities;
 };

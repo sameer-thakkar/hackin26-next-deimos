@@ -8,7 +8,6 @@ import PageLoader from 'Components/common/pageLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import {
 	getCollectionCanonicalUrl,
 	getLangAlternateTags,
@@ -21,6 +20,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import {
 	getBannerImage,
 	getCollectionRatingsScriptMeta,
@@ -65,6 +65,7 @@ import {
 	PAGE_TYPE,
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
+	SEARCH_ENTITY_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -142,7 +143,8 @@ const CollectionsPage = (props: any) => {
 				pageAsPath: urlSlugs[getApiString(lang) || 'EN'],
 				displayName,
 				cityCode,
-				searchType: 'collections',
+				searchType: SEARCH_ENTITY_TYPE.COLLECTION,
+				entityType: SEARCH_ENTITY_TYPE.COLLECTION,
 				imageUrl: heroImageUrl || cardImageUrl,
 			};
 			if (

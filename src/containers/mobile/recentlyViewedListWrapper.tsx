@@ -1,0 +1,126 @@
+import React, { useEffect } from 'react';
+import { connect } from 'react-redux';
+import classNames from 'classnames';
+
+import DummyProductCard from 'Components/common/dummyProductCard';
+import Heading from 'Components/common/heading';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import ProductCardComponent from 'Components/common/productCardComponent';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+
+import {
+	getCurrentCityCode,
+	getProductCard,
+	getRecentlyViewedProductIds,
+} from 'Utils/stateUtils';
+
+import { fetchRecentProductIdList } from 'Thunks/productList';
+
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+type Props = {
+	onScrollIntoView: any;
+	className?: string;
+	showAsVerticalList?: boolean;
+	currentCityCode: string;
+	fetchProductIdListFromLocal: (cityCode?: string) => void;
+	productIds: any[];
+	showCityName?: boolean;
+	fullWidthCards?: boolean;
+};
+const RecentlyViewedListWrapper = ({
+	onScrollIntoView,
+	showAsVerticalList,
+	className,
+	currentCityCode,
+	fetchProductIdListFromLocal,
+	productIds,
+	showCityName = true,
+	fullWidthCards,
+}: Props) => {
+	useEffect(() => {
+		fetchProductIdListFromLocal(currentCityCode);
+	}, [currentCityCode, fetchProductIdListFromLocal]);
+
+	if (!productIds.length) return null;
+
+	const productGripWrapperClass = classNames({
+		'product-grid-wrapper': true,
+		'vertical-list': showAsVerticalList,
+	});
+
+	return (
+		<TrackScrollIntoView callback={onScrollIntoView}>
+			<div className='feed-container no-top-padding core-section-header-container'>
+				<Heading className='feed-elements-heading '>
+					<LH2 className={'heading-text'}>
+						{strings.CTP_CFP_RECENTLY_CHECKED}
+					</LH2>
+				</Heading>
+				<div className={`product-list-wrapper ${className || ''}`}>
+					<div className={productGripWrapperClass}>
+						{productIds.map((id: any, index: any) => {
+							const cardClassNames = classNames({
+								'product-card-v2': id,
+								'dummy-product-card': !id,
+								'full-width-mobile-card': fullWidthCards,
+								'product-card-on-visible': true,
+							});
+
+							return id ? (
+								<ProductCardComponent
+									key={id}
+									//@ts-expect-error
+									cardIndex={index}
+									id={id}
+									className={cardClassNames}
+									showCityName={showCityName}
+									renderImageInServer={false}
+									fullWidthCards={fullWidthCards}
+								/>
+							) : (
+								<DummyProductCard
+									className='product-card-wrap'
+									key={index}
+								/>
+							);
+						})}
+					</div>
+				</div>
+			</div>
+		</TrackScrollIntoView>
+	);
+};
+const mapStateToProps = (state: any) => {
+	const cityCode = getCurrentCityCode(state);
+
+	let productIds = getRecentlyViewedProductIds(
+		state,
+		cityCode || GLOBAL_CITY_CODE,
+	);
+	productIds =
+		productIds
+			?.map((id: any) => getProductCard(state, id))
+			?.map((p: any) => p?.id) ?? [];
+
+	return {
+		productIds,
+		currentCityCode: cityCode || GLOBAL_CITY_CODE,
+	};
+};
+
+const mapDispatchToProps = (dispatch: any) => ({
+	fetchProductIdListFromLocal(cityCode = GLOBAL_CITY_CODE) {
+		dispatch(
+			fetchRecentProductIdList({
+				cityCode,
+			}),
+		);
+	},
+});
+
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(RecentlyViewedListWrapper);

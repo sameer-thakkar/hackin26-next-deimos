@@ -374,8 +374,8 @@ const ProductConfirmWrapper = styled.div`
 		.view-tickets-button {
 			height: 4.8rem;
 			margin: 2em;
-			border: 1px solid @purps;
-			background-color: @white;
+			border: 1px solid ${colors.PURPS};
+			background-color: ${colors.WHITE};
 			justify-content: center;
 			display: flex;
 			align-items: center;
@@ -532,15 +532,14 @@ const ProductConfirmWrapper = styled.div`
 				}
 			}
 		}
-	}
-	
-	.pinned-section-content {
-		.content-html {
-			margin: 0 2rem;
+
+		.pinned-section-content {
+			.content-html {
+				margin: 0 2rem;
+			}
 		}
-	}
-	
-	.confirm-ticket-heading .heading h2{
+
+		.confirm-ticket-heading .heading h2 {
 			margin: 0 2rem;
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
@@ -844,7 +843,6 @@ class ConfirmationPage extends React.Component<Props, State> {
 				</Heading>
 			</div>
 			<RevampedProductCardGrid
-				// @ts-expect-error TS(2769): No overload matches this call.
 				productIds={(this.props as any).trendingProductIds}
 				showCityName={false}
 				showViewAllLink={false}

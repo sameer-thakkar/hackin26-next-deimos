@@ -21,6 +21,7 @@ export const ES = {
 		description: 'Actividades elegidas especialmente para ti',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
+	CTP_CFP_RECENTLY_CHECKED: 'Vistos recientemente',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Principales recomendaciones de Headout',
 		description: 'Actividades recomendadas sólo para ti',

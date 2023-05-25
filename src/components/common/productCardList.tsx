@@ -24,9 +24,10 @@ type Props = OwnProps & typeof ProductCardList.defaultProps;
 
 // @ts-expect-error TS(7022): 'ProductCardList' implicitly has type 'any' becaus... Remove this comment to see the full error message
 const ProductCardList = ({
-	productIds,
-	renderImagesInServer,
-	elementsToShow,
+	productIds = [],
+	renderImagesInServer = false,
+	elementsToShow = 4,
+	elementsToSlide = 4,
 	className,
 	showCityName,
 }: Props) => {
@@ -50,15 +51,16 @@ const ProductCardList = ({
 				renderImageInServer={renderImage}
 			/>
 		);
-	}); // lateral list expects children as array;
+	});
+	// lateral list expects children as array;
 	if (!productCardComponents.length) {
 		productCardComponents = [1, 2, 3, 4].map(i => (
-			<DummyProductCard key={i} position={i} />
+			<DummyProductCard key={i} />
 		));
 	}
 	const settings = {
 		className: `product-card-list ${className || ''}`,
-		elementsToSlide: elementsToShow - 1,
+		elementsToSlide: elementsToSlide || elementsToShow - 1,
 		elementsToShow,
 	};
 

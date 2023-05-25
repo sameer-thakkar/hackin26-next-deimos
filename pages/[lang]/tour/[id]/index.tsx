@@ -20,8 +20,8 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import fetch from 'Utils/fetchWrapper';
+import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getProductMetaDescription,
@@ -63,6 +63,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
+	SEARCH_ENTITY_TYPE,
 	TOUR_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -108,12 +109,14 @@ class ProductPageElements extends ProductPageBase {
 			...getExperiencePageEventCommonProperties(product),
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
+
 		const recentlyViewedProductObj = {
 			id,
 			pageAsPath: urlSlugs?.[lang ? lang.toUpperCase() : 'EN'],
 			displayName: name,
 			cityCode: city?.code,
-			searchType: 'product',
+			searchType: SEARCH_ENTITY_TYPE.PRODUCT,
+			entityType: SEARCH_ENTITY_TYPE.PRODUCT,
 			imageUrl:
 				imageUploads && imageUploads?.[0] && imageUploads?.[0]?.url,
 		};

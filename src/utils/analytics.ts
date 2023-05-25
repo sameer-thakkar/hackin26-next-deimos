@@ -658,13 +658,15 @@ const getSectionIndex = (target: any) => {
 };
 
 export const trackSectionViews = (
-	eventName: any,
-	sectionName: any,
-	index: any,
+	eventName: string,
+	sectionName: string,
+	index?: any,
 ) => {
+	let hasFiredOnce = false;
 	return (ref: any) => {
 		if (!index) index = getSectionIndex(ref.current);
-
+		if (hasFiredOnce) return;
+		hasFiredOnce = true;
 		trackEvent({
 			eventName: eventName,
 			Ranking: index,

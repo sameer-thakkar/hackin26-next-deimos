@@ -30,6 +30,13 @@ export const requestProductList = ({ cityCode, params }: any) => ({
 	params,
 	type: ActionTypes.REQUEST_PRODUCT_LIST,
 });
+export const requestRecentProductIdList = (payload: {
+	cityCode: string;
+	params: string;
+}) => ({
+	...payload,
+	type: ActionTypes.REQUEST_PRODUCT_LIST,
+});
 
 export const receiveProductList = ({
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
@@ -62,6 +69,17 @@ export const receiveProductList = ({
 		receivedAt: Date.now(),
 		dataSource,
 		url,
+	};
+};
+export const receiveRecentProductIdList = (payload: {
+	cityCode: string;
+	productIdList: any[];
+	params: string;
+}) => {
+	return {
+		...payload,
+		type: ActionTypes.RECEIVE_RECENT_PRODUCT_LIST,
+		receivedAt: Date.now(),
 	};
 };
 

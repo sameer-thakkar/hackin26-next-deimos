@@ -8,8 +8,6 @@ const rootMargin = PlatformUtils.isDesktop()
 	? '0px 0px -250px 0px'
 	: '0px 0px -200px 0px';
 
-let hasFiredOnce = false;
-const fireOnce = true;
 const fireOnIntersectionOnly = true;
 export const TrackScrollIntoView = ({
 	callback,
@@ -20,8 +18,6 @@ export const TrackScrollIntoView = ({
 }) => {
 	const ref = useScrollIntoView(
 		debounce(([entry]: any) => {
-			hasFiredOnce = fireOnce ? true : false;
-			if (hasFiredOnce) return;
 			if (entry.isIntersecting) {
 				callback && callback(ref);
 			} else if (!fireOnIntersectionOnly) {

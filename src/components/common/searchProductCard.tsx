@@ -41,7 +41,7 @@ const SearchProductCard = ({
 			priority={eagerLoadFirstImage && cardIndex === 0}
 			fullWidthCards={isMobile}
 			renderImageInServer={false}
-			searchCardData={{
+			cardData={{
 				clickEvent: sendSearchCardAnalytics,
 				productURL: clickUrl,
 				imageUrl: imageURL,

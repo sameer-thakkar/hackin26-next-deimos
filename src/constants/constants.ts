@@ -18,6 +18,7 @@ export const STORE_JS_VERSION = '0.2.3';
 export const DATA_SOURCE_TYPE = {
 	API: 'API',
 	STORE: 'STORE',
+	LOCAL_STORAGE: 'LOCAL_STORAGE',
 };
 
 export const PRICE_RANGE_DELIMETER = '~';
@@ -1362,6 +1363,7 @@ export const PRODUCT_CARD_TYPE = {
 	COMPARISON: 'Comparison',
 	STANDARD: 'Standard',
 	PINNED: 'Pinned',
+	RECENTLY_VIEWED: 'Recently Viewed',
 };
 
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
@@ -2086,6 +2088,8 @@ export const UNIVERSAL_SEARCH_ID = 'universal-search-input';
 export const DESKTOP_HEADER_Z_INDEX = 100;
 
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
+
+export const SORT_TYPE_RECENTLY_VIEWED = 'sort-type=RECENTLY_VIEWED';
 
 export const DOCUMENT_READY_STATES = {
 	LOADING: 'loading',

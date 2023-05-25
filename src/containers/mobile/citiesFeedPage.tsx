@@ -82,6 +82,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import RecentlyViewedProductList from './recentlyViewedListWrapper';
+
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
@@ -296,10 +298,15 @@ const CitiesPageElements = ({
 						marginBetweenSections={24}
 					/>
 				</Conditional>
+				<RecentlyViewedProductList
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+						CITY_PAGE.RECENTLY_VIEWED,
+					)}
+				/>
 				<div className='feed-container no-padding-top'>
 					<HeadingSection>
 						<TrackScrollIntoView
-							// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 							callback={trackSectionViews(
 								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 								CITY_PAGE.TOP_EXPERIENCES,
@@ -329,7 +336,6 @@ const CitiesPageElements = ({
 						</Link>
 					</HeadingSection>
 					<RevampedProductCardGrid
-						// @ts-expect-error TS(2769): No overload matches this call.
 						productIds={availableRecommendedProductIds}
 						showCityName={false}
 						horizontal={true}
@@ -339,7 +345,6 @@ const CitiesPageElements = ({
 					lang={paramLang}
 					cityCode={cityCode}
 					cityName={cityDisplayName}
-					// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.TOP_THINGS_TO_DO,
@@ -356,7 +361,6 @@ const CitiesPageElements = ({
 						gridClassName={componentName}
 						cityDisplayName={cityDisplayName}
 						section={section}
-						// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							section?.title,
@@ -368,7 +372,6 @@ const CitiesPageElements = ({
 				cityName={cityDisplayName}
 				cityCode={cityCode}
 				lang={paramLang}
-				// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 					CITY_PAGE.MUST_DO_THINGS,
@@ -392,7 +395,6 @@ const CitiesPageElements = ({
 				cityDisplayName={cityDisplayName}
 				cityCode={cityCode}
 				lang={paramLang}
-				// @ts-expect-error TS(2322): Type '(ref: any) => void' is not assignable to typ... Remove this comment to see the full error message
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 					CITY_PAGE.BROWSE_BY_THEMES,
@@ -401,7 +403,6 @@ const CitiesPageElements = ({
 			/>
 			<div className='feed-container no-top-padding margin-bottom'>
 				<TrackScrollIntoView
-					// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 					callback={trackSectionViews(
 						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 						CITY_PAGE.NEARBY_CITIES,

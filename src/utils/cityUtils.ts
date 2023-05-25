@@ -2,11 +2,7 @@ import { isServer } from 'Utils/envUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 
-import {
-	MEMBERSHIP,
-	RECENTLY_VIEWED_CITIES_KEY,
-	RECENTLY_VIEWED_ENTITIES,
-} from 'Constants/constants';
+import { MEMBERSHIP, RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';
 
 import { getDecodedUrlSlugs } from './gen';
 import { getApiCDNBaseUrl, getApiString } from './urlUtils';
@@ -54,47 +50,6 @@ export const getCitiesList = () => {
 		.catch(err => {
 			return err;
 		});
-};
-
-export const saveEntitiesToLocalStorage = ({ key, value }: any) => {
-	if (isServer()) return;
-	const recentlyViewedEntities = read(key) ? read(key) : [];
-	if (recentlyViewedEntities) {
-		const { searchType, cityCode, id } = value;
-		const ifEntityAlreadyExists = recentlyViewedEntities.findIndex(
-			(entity: any) => {
-				const {
-					searchType: entityType,
-					cityCode: entityCityCode,
-					id: entityId,
-				} = entity;
-				if (searchType === 'city' && searchType === entityType) {
-					return cityCode === entityCityCode;
-				} else if (
-					searchType === 'product' &&
-					searchType === entityType
-				) {
-					return id === entityId;
-				} else {
-					return id === entityId;
-				}
-			},
-		);
-		if (ifEntityAlreadyExists !== -1)
-			recentlyViewedEntities.splice(ifEntityAlreadyExists, 1);
-		const newRecentlyViewedEntities = [
-			value,
-			...recentlyViewedEntities,
-		].splice(0, 5);
-		write(key, newRecentlyViewedEntities);
-	} else {
-		write(key, [...recentlyViewedEntities, value]);
-	}
-};
-
-export const getRecentEntitiesFromLocalStore = () => {
-	if (isServer()) return;
-	return read(RECENTLY_VIEWED_ENTITIES);
 };
 
 export const getDetailedCityData = (cityCodes: any, citiesMap: any) => {

@@ -19,12 +19,9 @@ import { Arrow } from 'Assets/svg/homePage';
 
 import { getSearchResultsForIndex } from 'Utils/algoliaUtils';
 import { trackEvent } from 'Utils/analytics';
-import {
-	getCityCountryName,
-	getDetailedCityData,
-	getRecentEntitiesFromLocalStore,
-} from 'Utils/cityUtils';
+import { getCityCountryName, getDetailedCityData } from 'Utils/cityUtils';
 import { debounce, scrollElementToBelowDesktopHeader } from 'Utils/gen';
+import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { doesCityMatchesQuery } from 'Utils/searchUtils';
 import {
 	getCitiesMap,
@@ -39,6 +36,7 @@ import {
 	DESKTOP_HEADER_Z_INDEX,
 	MAX_RESULTS_SEARCH_DROPDOWN,
 	PAGE_TYPE,
+	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_ENTITY_TYPE,
 	SEARCH_INDEX_SETTINGS,
@@ -684,7 +682,9 @@ class UniversalSelectorElements extends React.Component<
 			isFetchingCollectionsResults,
 			isFetchingExperiencesResults,
 		} = this.state;
-		const recentCitySearches = getRecentEntitiesFromLocalStore();
+		const recentCitySearches = getRecentEntitiesFromLocalStore(
+			RECENTLY_VIEWED_ENTITIES,
+		);
 		const showCloseByCities =
 			closeByCityCodes &&
 			closeByCityCodes.length > 0 &&

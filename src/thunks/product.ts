@@ -19,39 +19,32 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchProductCards =
-	// @ts-expect-error TS(7031): Binding element 'productIds' implicitly has an 'an... Remove this comment to see the full error message
-
-
-		({ productIds, useSeatmapPrices = false, lang = 'en', req }) =>
-		(dispatch: any, getState: any) => {
-			if (!productIds || !productIds.length) return Promise.resolve();
-			dispatch(requestProducts({ productIds }));
-			const currencyCode = getCurrentCurrency(getState());
-			const currencyParam = getApiCurrencyParameter(currencyCode);
-			const langParam = getApiLanguageParameter(lang);
-			const unavailableTours = '&include-unavailable=true';
-			const url = `${getApiCDNBaseUrl({
-				state: getState(),
-			})}/api/v6/tour-groups?ids[]=${productIds.join(
-				',',
-			)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
-			const options = req
-				? { headers: { cookie: req.headers.cookie } }
-				: {};
-			return fetch(url, options)
-				.then(response => response.json())
-				.then(json => {
-					dispatch(
-						receiveProducts({ productCards: json.tourGroups }),
-					);
-				})
-				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
-					error(err);
-					notify.showNetworkError(err);
-					dispatch(decrementAPICount());
-				});
-		};
+	({ productIds, useSeatmapPrices = false, lang = 'en', req }: any) =>
+	(dispatch: any, getState: any) => {
+		if (!productIds || !productIds.length) return Promise.resolve();
+		dispatch(requestProducts({ productIds }));
+		const currencyCode = getCurrentCurrency(getState());
+		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const langParam = getApiLanguageParameter(lang);
+		const unavailableTours = '&include-unavailable=true';
+		const url = `${getApiCDNBaseUrl({
+			state: getState(),
+		})}/api/v6/tour-groups/?ids[]=${productIds.join(
+			',',
+		)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(receiveProducts({ productCards: json.tourGroups }));
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
 
 export const fetchProduct =
 	({

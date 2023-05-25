@@ -288,9 +288,12 @@ type ProductCardComponentElementsProps = {
 	renderImageInServer?: boolean;
 	cookies?: any;
 	isComparisonTable?: boolean;
+	isPinnedCard?: boolean;
+	isRecentlyViewed?: boolean;
 	fullWidthCards?: boolean;
 	isTopPicks?: boolean;
 	video?: any;
+	cardIndex: number;
 };
 
 type ProductCardComponentElementsState = any;
@@ -333,11 +336,10 @@ class ProductCardComponentElements extends React.Component<
 	sendAnalyticsEvent = () => {
 		const {
 			productCard: { id },
-			// @ts-expect-error TS(2339): Property 'cardIndex' does not exist on type 'Reado... Remove this comment to see the full error message
 			cardIndex,
 			isComparisonTable,
-			// @ts-expect-error TS(2339): Property 'isPinnedCard' does not exist on type 'Re... Remove this comment to see the full error message
 			isPinnedCard,
+			isRecentlyViewed,
 		} = this.props;
 		trackEvent({
 			eventName: 'Experience Card Clicked',
@@ -347,6 +349,8 @@ class ProductCardComponentElements extends React.Component<
 				? PRODUCT_CARD_TYPE.COMPARISON
 				: isPinnedCard
 				? PRODUCT_CARD_TYPE.PINNED
+				: isRecentlyViewed
+				? PRODUCT_CARD_TYPE.RECENTLY_VIEWED
 				: PRODUCT_CARD_TYPE.STANDARD,
 		});
 	};
@@ -379,7 +383,6 @@ class ProductCardComponentElements extends React.Component<
 			video,
 			// @ts-expect-error TS(2339): Property 'carousel' does not exist on type 'Readon... Remove this comment to see the full error message
 			carousel = false,
-			// @ts-expect-error TS(2339): Property 'isPinnedCard' does not exist on type 'Re... Remove this comment to see the full error message
 			isPinnedCard,
 		} = this.props;
 		const {
@@ -622,8 +625,8 @@ class ProductCardComponentElements extends React.Component<
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id, router, searchCardData } = ownProps;
-	const productCard = getProductCard(state, id);
+	const { id, router, cardData } = ownProps;
+	const productCard = cardData ? cardData : getProductCard(state, id);
 	const cityCode = productCard?.cityCode;
 	const city = getCity(state, cityCode);
 	const pageType = getCurrentPage(state);
@@ -631,14 +634,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		query: { lang: paramLang },
 	} = router;
 
-	if (searchCardData) {
-		return {
-			productCard: searchCardData,
-			cardType: PRODUCT_CARD_TYPES.REGULAR,
-			city,
-			paramLang,
-		};
-	}
 	return {
 		productCard,
 		city,

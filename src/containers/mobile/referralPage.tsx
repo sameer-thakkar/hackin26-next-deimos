@@ -22,11 +22,9 @@ import ReferralBanner from './referralBanner';
 class ReferralElements extends ReferralPageBase {
 	getProductList = () => (
 		<RevampedProductCardGrid
-			// @ts-expect-error TS(2769): No overload matches this call.
 			productIds={(this.props as any).productIds}
 			showCityName={false}
 			showMoreText=''
-			showShowMore={false}
 		/>
 	);
 

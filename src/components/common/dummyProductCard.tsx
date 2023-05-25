@@ -7,46 +7,47 @@ const DummyImage = styled.div`
 	width: 100%;
 	min-height: 17.6rem;
 	overflow: hidden;
-	border-radius: 0.4em;
+	border-radius: 0.4rem;
+	align-self: flex-start;
 `;
 
 const DummyContentWrapper = styled.div`
 	width: 100%;
 	display: grid;
-	grid-gap: 0.8em;
+	grid-gap: 0.8rem;
 
 	* {
-		border-radius: 0.3em;
+		border-radius: 0.3rem;
 	}
 `;
 
 const DummyL1Booster = styled.div`
 	width: 80%;
-	height: 0.7em;
+	height: 0.7rem;
 `;
 
 const DummyTitle = styled.div`
 	width: 100%;
-	height: 1em;
+	height: 1rem;
 `;
 
 const DummyL2Booster = styled.div`
 	width: 40%;
-	height: 1em;
+	height: 1rem;
 `;
 
 const DummyPrice = styled.div`
 	width: 25%;
-	height: 1.1em;
-	margin-top: 0.4em;
+	height: 1.1rem;
+	margin-top: 0.4rem;
 `;
 
 const DummyCard = styled.div`
-	min-width: 28.3em;
-	min-height: 23em;
-	margin-right: 1em;
+	min-width: 28.2rem;
+	min-height: 23rem;
+	margin-right: 1rem;
 	display: grid;
-	grid-gap: 1.2em;
+	grid-gap: 1.2rem;
 
 	${DummyImage},
 	${DummyL1Booster},
@@ -74,8 +75,8 @@ const DummyCard = styled.div`
 	}
 `;
 
-const DummyProductCard = () => (
-	<DummyCard>
+const DummyProductCard = ({ className = '' }: { className?: string }) => (
+	<DummyCard className={className}>
 		<DummyImage />
 		<DummyContentWrapper>
 			<DummyL1Booster />
@@ -85,9 +86,5 @@ const DummyProductCard = () => (
 		</DummyContentWrapper>
 	</DummyCard>
 );
-
-DummyProductCard.propTypes = {
-	position: PropTypes.number,
-};
 
 export default DummyProductCard;

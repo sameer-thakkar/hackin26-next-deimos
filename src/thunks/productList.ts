@@ -1,19 +1,32 @@
 import { notify } from 'Components/common/notify';
 
+import { checkLastVisitedInDays } from 'Utils/dateUtils';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { read } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
-import { receiveProductList, requestProductList } from 'Actions/product';
+import {
+	receiveProductList,
+	receiveRecentProductIdList,
+	requestProductList,
+	requestRecentProductIdList,
+} from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import {
+	GLOBAL_CITY_CODE,
+	RECENTLY_VIEWED_ENTITIES,
+	SORT_TYPE_RECENTLY_VIEWED,
+} from 'Constants/constants';
+
+import { fetchProductCards } from './product';
 
 export const fetchProductList =
 	({
@@ -60,6 +73,42 @@ export const fetchProductList =
 				dispatch(decrementAPICount());
 				notify.showNetworkError(err);
 			});
+	};
+
+export const fetchRecentProductIdList =
+	({ cityCode = GLOBAL_CITY_CODE }: any) =>
+	(dispatch: any) => {
+		const params = SORT_TYPE_RECENTLY_VIEWED;
+		dispatch(requestRecentProductIdList({ cityCode, params }));
+		let products = [];
+		const dataFromLocal = read(RECENTLY_VIEWED_ENTITIES);
+		products = dataFromLocal
+			?.filter(
+				({ entityType }: { entityType: string }) =>
+					entityType === 'product',
+			)
+			?.filter(({ lastVisited }: { lastVisited: number }) =>
+				lastVisited ? checkLastVisitedInDays(lastVisited, 30) : false,
+			)
+			?.sort((a: any, b: any) => b.lastVisited - a.lastVisited);
+
+		if (cityCode && cityCode !== GLOBAL_CITY_CODE)
+			products = products?.filter(
+				({ cityCode: productCityCode }: any) =>
+					productCityCode === cityCode,
+			);
+
+		const productIdList = products?.map((p: any) => p.id);
+
+		dispatch(
+			receiveRecentProductIdList({ cityCode, params, productIdList }),
+		);
+		dispatch(
+			fetchProductCards({
+				productIds: productIdList,
+				useSeatmapPrices: true,
+			}),
+		);
 	};
 
 export const fetchProductListByCategoryId =

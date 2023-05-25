@@ -21,6 +21,7 @@ export const PT = {
 	},
 	BROWSE_BY_CATEGORIES: 'Buscar por categorias',
 	CTP_CFP_THIS_WEEK_ONLY: 'Apenas Esta Semana',
+	CTP_CFP_RECENTLY_CHECKED: 'Vistos recentemente',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Melhores recomendações da Headout',
 		description: 'Atividades escolhidas a dedo só para você',

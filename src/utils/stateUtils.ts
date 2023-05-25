@@ -3,6 +3,7 @@ import {
 	CARD_BIN_LENGTH,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	GLOBAL_CITY_CODE,
+	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
 } from 'Constants/constants';
 
@@ -648,6 +649,11 @@ export const getCheckoutMetadataById = ({ state, id }: any) => {
 
 export const getVoucherData = (state: any) => {
 	return state?.voucherData ?? {};
+};
+
+export const getRecentlyViewedProductIds = (state: any, cityCode: string) => {
+	return state?.productList?.[cityCode]?.[SORT_TYPE_RECENTLY_VIEWED]
+		?.productIdList;
 };
 
 export const getActiveModal = (state: any) => {

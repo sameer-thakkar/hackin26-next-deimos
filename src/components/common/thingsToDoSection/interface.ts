@@ -14,12 +14,12 @@ interface IEntity {
 
 export interface IThingsToDoSectionProps {
 	cityDisplayName: string;
-	categoryId: Number;
+	categoryId?: Number;
 	categoriesAndSubCategoriesInfo: Array<IEntity>;
 	isMobile?: boolean;
 	starredCategoriesInfo?: Array<TStarredCategoryOrSubCategory>;
 	isOnExperiencePage?: boolean;
-	onScrollIntoView: () => void;
+	onScrollIntoView: (ref: any) => void;
 }
 
 export interface ICategoriesAndSubCategories {
