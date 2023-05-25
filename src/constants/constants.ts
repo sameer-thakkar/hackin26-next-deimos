@@ -692,6 +692,10 @@ export const CURRENCY_CODES = [
 	'SAR',
 	'AZN',
 	'BHD',
+	'DKK',
+	'SEK',
+	'PAB',
+	'PLN',
 ];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [
