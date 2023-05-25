@@ -16,7 +16,7 @@ type Props = {
 // @ts-expect-error TS(2339): Property 'query' does not exist on type 'Props'.
 const SearchCollectionCardList = ({ collections, query }: Props) => {
 	// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-	const collectionCards = collections.map((collection, index) => {
+	const collectionCards = collections.map(collection => {
 		if (collection?.isHidden) return null;
 
 		const sendCollectionClickAnalytics = () => {
@@ -28,9 +28,9 @@ const SearchCollectionCardList = ({ collections, query }: Props) => {
 		};
 		return (
 			<SearchCollectionCard
-				key={collection.collectionId}
+				key={collection.collectionId ?? collection.id}
 				collectionCardInfo={collection}
-				id={collection.collectionId}
+				id={collection.collectionId ?? collection.id}
 				isSearch={true}
 				onCardClick={sendCollectionClickAnalytics}
 			/>

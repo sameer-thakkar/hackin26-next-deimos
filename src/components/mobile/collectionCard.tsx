@@ -12,10 +12,7 @@ import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
-import {
-	getCollectionUrlAsPath,
-	getCollectionUrlHref,
-} from 'Utils/collectionsUtils';
+import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
 import {
 	getCitiesMap,
@@ -114,10 +111,6 @@ const CollectionCard = ({
 		urlSlugs,
 		lang,
 	});
-	const collectionUrlHref = getCollectionUrlHref({
-		id,
-		lang,
-	});
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;
 	if (startingPrice) {
@@ -132,12 +125,7 @@ const CollectionCard = ({
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 	return (
-		<Link
-			as={collectionUrlAsPath}
-			href={collectionUrlHref}
-			key={id}
-			passHref
-		>
+		<Link href={collectionUrlAsPath} key={id} passHref>
 			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
 				<CollectionCardContainer>
 					<ImageContainer className={'image-container'}>
