@@ -905,23 +905,27 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	}
 
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+		let [asPath, queryParam] = location.asPath?.split('?') ?? [];
+		if (queryParam) {
+			let queryParamObj = new URLSearchParams(queryParam);
+			queryParamObj.delete(QUERY_PARAM.LANGUAGE_CODE);
+			queryParam = queryParamObj.toString()
+				? `?${queryParamObj.toString()}`
+				: '';
+		}
+
 		store.dispatch(
 			changeLanguage({
 				code: languageFromUrl,
 				context: ctx,
 			}),
 		);
-		if (paramLang && paramLang !== 'en') {
-			return redirectTo(
-				res,
-				`${location.asPath.replace(
-					`/${paramLang}`,
-					`/${languageFromUrl}`,
-				)}`,
-			);
-		} else {
-			return redirectTo(res, `/${languageFromUrl}${location.asPath}`);
-		}
+		const updatedPath = `/${languageFromUrl}/${asPath.replace(
+			`/${paramLang}/`,
+			'',
+		)}${queryParam}`;
+
+		return redirectTo(res, updatedPath);
 	} else if (paramLang) {
 		if (
 			!isRewriteFallbackLang &&
