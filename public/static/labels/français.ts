@@ -1856,4 +1856,23 @@ export const FR = {
 	SEARCH_RESULTS: 'Résultats de la recherche',
 	SEE_MORE_RESULTS_FOR: 'Voir plus de résultats pour',
 	SPECIAL_OFFER: 'Offre spéciale',
+	CONTINUE: 'Continuer',
+	PICK_ANOTHER_DATE: 'Choisir une autre date',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: "Félicitations, vous venez d'économiser {0} de plus! 🎉",
+			SUB_TEXT:
+				'Le prix de cette expérience a baissé. Profitez de cette réduction et merci de nous avoir choisis.',
+		},
+		PRICE_INCREASE: {
+			TITLE: "Attention ! Le prix de l'expérience a été mis à jour.",
+			SUB_TEXT:
+				'Le prix a augmenté de {0}. Cela peut arriver en raison de changements de prix de dernière minute de la part du partenaire local. Ne vous inquiétez pas, ce tarif est le plus bas pour le créneau que vous avez choisi.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Tarification dynamique',
+			DESCRIPTION:
+				'Les prix de cette expérience sont susceptibles de changer au moment de la réservation en raison de modifications de dernière minute de la part du partenaire local.',
+		},
+	},
 };

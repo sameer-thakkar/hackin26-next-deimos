@@ -21,6 +21,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import {
 	getBooking,
@@ -34,7 +35,11 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setBookingPeople } from 'Actions/booking';
 
-import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	PAGE_TYPE,
+	TOUR_FLOW_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -382,10 +387,11 @@ type PersonSelectionElementsProps = {
 	currency?: any;
 	groupSize?: number;
 	cookies?: any;
-	livePricingSupported?: boolean;
+	livePricingSupported?: string;
 	breakupByPaxType: { [k: string]: any };
 	isCombo?: boolean;
 	selectedVariantId?: number;
+	isLivePricingEnabled?: boolean;
 };
 
 class PersonSelectionElements extends React.Component<PersonSelectionElementsProps> {
@@ -451,17 +457,16 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 			// @ts-expect-error TS(2339): Property 'tour' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			tour,
 			breakupByPaxType,
-			livePricingSupported,
+			isLivePricingEnabled,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 		const bookingId = parseInt(id, 0);
 		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
-
 		const { type, retailPrice: inventoryRetailPrice } = profile;
 		const breakupPaxObject = breakupByPaxType[type];
 		const { retailPrice: breakupRetailPrice } = breakupPaxObject ?? {};
-		const isPriceFromBreakup = livePricingSupported && breakupPaxObject;
+		const isPriceFromBreakup = isLivePricingEnabled && breakupPaxObject;
 
 		const price = isPriceFromBreakup
 			? breakupRetailPrice
@@ -584,9 +589,12 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { paxValidation, paxAvailability, tourId } = inventory || {};
 	const tour = getTour(pricing, tourId);
 	const { livePricingSupported } = product;
-
+	const isLivePricingEnabled = checkIsLivePricingEnabled(
+		PAGE_TYPE.CHECKOUT,
+		livePricingSupported,
+	);
 	let breakupByPaxType = {};
-	if (livePricingSupported && breakup) {
+	if (isLivePricingEnabled && breakup) {
 		breakupByPaxType = getBookingPriceBreakupByPaxType(breakup, tour.id);
 	}
 
@@ -610,7 +618,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		tour,
 		host: getHost(state),
 		breakupByPaxType,
-		livePricingSupported,
+		isLivePricingEnabled,
 		selectedVariantId,
 	};
 };

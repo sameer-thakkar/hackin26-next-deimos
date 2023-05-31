@@ -6,8 +6,10 @@ import { Container, TextBlock as Text } from '@headout/aer';
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
 
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import Conditional from '../common/conditional';
@@ -36,8 +38,12 @@ export default class PersonSelection extends PersonSelectionBase {
 		} = this.props;
 
 		const { livePricingSupported } = product ?? {};
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 		let breakupByPaxType: { [k: string]: any } = {};
-		if (livePricingSupported && breakup) {
+		if (isLivePricingEnabled && breakup) {
 			breakupByPaxType = getBookingPriceBreakupByPaxType(
 				breakup,
 				tour.id,
@@ -68,7 +74,7 @@ export default class PersonSelection extends PersonSelectionBase {
 				});
 
 				const isPriceFromBreakup =
-					livePricingSupported && breakupPaxObject;
+					isLivePricingEnabled && breakupPaxObject;
 
 				const listingPrice = isPriceFromBreakup
 					? breakupListingPrice
@@ -100,7 +106,7 @@ export default class PersonSelection extends PersonSelectionBase {
 						originalPrice={retailPrice}
 						hasDiscount={hasDiscount}
 						currency={currency}
-						livePricingSupported={livePricingSupported}
+						livePricingSupported={isLivePricingEnabled}
 						cutPrice={
 							hasDiscount
 								? formatPrice(retailPrice, currency)

@@ -2093,6 +2093,11 @@ export const DESKTOP_HEADER_Z_INDEX = 100;
 
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
 
+export const LIVE_PRICING = {
+	SUPPORTED: 'YES',
+	CHECKOUT_ONLY: 'CHECKOUT_ONLY',
+};
+
 export const SORT_TYPE_RECENTLY_VIEWED = 'sort-type=RECENTLY_VIEWED';
 
 export const DOCUMENT_READY_STATES = {

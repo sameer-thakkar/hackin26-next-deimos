@@ -74,15 +74,17 @@ const LivePriceBanner = () => {
 	return (
 		<StyledLivePriceBanner>
 			<DismissableBanner
-				title={strings.formatString(
+				title={
 					hasPriceIncreased
 						? strings.LIVE_PRICE.PRICE_INCREASE.TITLE
-						: strings.LIVE_PRICE.PRICE_DECREASE.TITLE,
-					formatPrice(Math.abs(priceDelta)),
-				)}
+						: strings.formatString(
+								strings.LIVE_PRICE.PRICE_DECREASE.TITLE,
+								formatPrice(Math.abs(priceDelta)),
+						  )
+				}
 				description={strings.formatString(
 					strings.LIVE_PRICE.PRICE_INCREASE.SUB_TEXT,
-					<br />,
+					formatPrice(Math.abs(priceDelta)),
 				)}
 				icon={<GlobeIcon isMobile={isMobile} />}
 				onClose={trackOnClose}

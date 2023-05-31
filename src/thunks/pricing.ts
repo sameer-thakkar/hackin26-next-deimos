@@ -5,6 +5,7 @@ import {
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getPriceFetchingStatusForDate,
@@ -27,7 +28,7 @@ import {
 } from 'Actions/pricing';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { PRICE_FETCH_STATUS } from 'Constants/constants';
+import { PAGE_TYPE, PRICE_FETCH_STATUS } from 'Constants/constants';
 
 import { fetchSeatingSVG } from './seatingSVG';
 
@@ -83,14 +84,17 @@ export const fetchPricingForRange =
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
 		const { livePricingSupported } = product;
-
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
 		const variantIdParam = variantId ? `&variantId=${variantId}` : '';
 		const paxSelectionsParam = paxSelections
 			? `&paxSelections=${JSON.stringify(paxSelections)}`
 			: '';
-		const hostName = livePricingSupported
+		const hostName = isLivePricingEnabled
 			? getApiBaseUrl()
 			: getApiCDNBaseUrl({
 					state: getState(),

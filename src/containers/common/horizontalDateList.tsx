@@ -32,6 +32,7 @@ import {
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -52,6 +53,7 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	CALENDAR_CONSTS,
+	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -487,8 +489,12 @@ class HorizontalDateList extends React.PureComponent<
 			product,
 		} = this.props;
 		const { livePricingSupported } = product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 		const shouldShowLoader =
-			livePricingSupported && isCalendarFetchInProgress;
+			isLivePricingEnabled && isCalendarFetchInProgress;
 
 		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
 		const dateBlocks = [];

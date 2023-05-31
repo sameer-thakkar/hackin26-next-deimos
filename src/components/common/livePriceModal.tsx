@@ -327,18 +327,21 @@ const LivePriceModal = ({
 						<IconComponent />
 						<HeadingContainer>
 							<h2>
-								{strings.formatString(
-									hasPriceIncreased
-										? strings.LIVE_PRICE.PRICE_INCREASE
-												.TITLE
-										: strings.LIVE_PRICE.PRICE_DECREASE
+								{hasPriceIncreased
+									? strings.LIVE_PRICE.PRICE_INCREASE.TITLE
+									: strings.formatString(
+											strings.LIVE_PRICE.PRICE_DECREASE
 												.TITLE,
-									formatPrice(Math.abs(priceDelta)),
-								)}
+											formatPrice(Math.abs(priceDelta)),
+									  )}
 							</h2>
 							<div>
 								{hasPriceIncreased
-									? strings.LIVE_PRICE.PRICE_INCREASE.SUB_TEXT
+									? strings.formatString(
+											strings.LIVE_PRICE.PRICE_INCREASE
+												.SUB_TEXT,
+											formatPrice(Math.abs(priceDelta)),
+									  )
 									: strings.LIVE_PRICE.PRICE_DECREASE
 											.SUB_TEXT}
 							</div>

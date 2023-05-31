@@ -1834,4 +1834,23 @@ export const PT = {
 	SEARCH_RESULTS: 'Resultados da busca',
 	SEE_MORE_RESULTS_FOR: 'Ver mais resultados para',
 	SPECIAL_OFFER: 'Oferta especial',
+	CONTINUE: 'Continuar',
+	PICK_ANOTHER_DATE: 'Escolher outra data',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Parabéns, você acaba de economizar {0}! 🎉',
+			SUB_TEXT:
+				'O preço desta experiência baixou. Aproveite o desconto e obrigada por sua reserva.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'Importante! O preço da experiência foi atualizado.',
+			SUB_TEXT:
+				'O preço da experiência aumentou {0}. Isso às vezes ocorre devido a mudanças de última hora no preço feitas pelo fornecedor local. No entanto, tenha certeza de que este é o preço mais baixo para o intervalo de tempo que você selecionou.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Preço dinâmico',
+			DESCRIPTION:
+				'Os preços desta experiência podem mudar na hora da reserva devido a alterações de última hora por parte do fornecedor local.',
+		},
+	},
 };

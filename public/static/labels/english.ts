@@ -1737,14 +1737,14 @@ export const EN = {
 	PICK_ANOTHER_DATE: 'Pick another date',
 	LIVE_PRICE: {
 		PRICE_DECREASE: {
-			TITLE: 'Woohoo! The price has decreased by {0}',
+			TITLE: "Congratulations, you've just saved an extra {0}! 🎉",
 			SUB_TEXT:
-				'No better reason to head out than a great deal! Grab it while it’s hot.',
+				'The price for this experience has dropped. Enjoy the savings and thank you for choosing us.',
 		},
 		PRICE_INCREASE: {
-			TITLE: 'The price of this experience has increased by {0}',
+			TITLE: 'Attention! The price for the experience has been updated',
 			SUB_TEXT:
-				'The prices of this experience fluctuate based on demand and seasonality. Rest assured that this is the best possible price we can offer right now.',
+				'The price has gone up by {0}. This sometimes happens due to last-minute price changes by the local partner. Rest assured, this is the lowest price for your selected slot.',
 		},
 		DISCLAIMER: {
 			TITLE: 'Dynamic Pricing',

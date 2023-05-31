@@ -50,6 +50,7 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { getSeatNumbers } from 'Utils/checkoutUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import {
 	getSelectPageURL,
@@ -65,6 +66,8 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
+	LIVE_PRICING,
+	PAGE_TYPE,
 	PAYMENT_METHOD,
 	RESERVATION_SESSION_STORAGE_KEY,
 	THUNK_ERROR_CODES,
@@ -498,6 +501,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			tour,
 		});
 		const { livePricingSupported } = product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -507,7 +514,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			return;
 		}
 		if (bookingDataValidity.isValid) {
-			if (livePricingSupported && !livePricingReady) {
+			if (isLivePricingEnabled && !livePricingReady) {
 				return this.performLivePriceCheck();
 			}
 			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {

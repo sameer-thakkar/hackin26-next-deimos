@@ -34,6 +34,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, hasCustomerCountChanged } from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -63,6 +64,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	MWEB_DRAWER_TYPES,
+	PAGE_TYPE,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
@@ -257,6 +259,12 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { name: headerTitle, livePricingSupported } = product;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
+
 		const stage = getCurrentBookingStage(location);
 		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
 		const nextRoute = getBookingFlowRoute({
@@ -331,7 +339,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							showHeading={false}
 						/>
 					</Conditional>
-					<Conditional if={livePricingSupported}>
+					<Conditional if={isLivePricingEnabled}>
 						<LivePriceDisclaimer breakup={breakup} />
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (

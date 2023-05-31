@@ -1820,4 +1820,23 @@ export const NL = {
 	SEARCH_RESULTS: 'Zoekresultaten',
 	SEE_MORE_RESULTS_FOR: 'Meer resultaten voor',
 	SPECIAL_OFFER: 'Speciale aanbieding',
+	CONTINUE: 'Ga verder',
+	PICK_ANOTHER_DATE: 'Kies een andere datum',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Gefeliciteerd, je hebt zojuist een extra {0} bespaard! 🎉',
+			SUB_TEXT:
+				'De prijs voor deze ervaring is gedaald. Geniet van de korting en bedankt voor je boeking.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'Let op! De prijs van de ervaring is veranderd.',
+			SUB_TEXT:
+				'De prijs is verhoogd met {0}. Soms veranderen lokale partners de prijzen op het laatste moment, maar dit is nog steeds de laagste prijs voor de datum en tijd die je hebt gekozen.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Dynamische prijzen',
+			DESCRIPTION:
+				'De prijzen voor deze ervaring kunnen op het moment van boeken veranderen als gevolg van last-minutewijzigingen door de lokale partner.',
+		},
+	},
 };

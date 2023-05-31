@@ -37,6 +37,7 @@ import {
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
@@ -157,9 +158,13 @@ const BookingFlow = (props: any) => {
 
 	React.useEffect(() => {
 		const { livePricingSupported } = product || {};
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 		if (isPriceFetchInProgress) return;
 
-		if (livePricingSupported) {
+		if (isLivePricingEnabled) {
 			let selectedDate = booking?.selectedDate;
 			const dateRange = getDateWeekRange({
 				selectedDate,
@@ -420,8 +425,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	const { livePricingSupported } = product;
+	const isLivePricingEnabled = checkIsLivePricingEnabled(
+		PAGE_TYPE.BOOKING,
+		livePricingSupported,
+	);
 	if (
-		livePricingSupported &&
+		isLivePricingEnabled &&
 		!(isCheckoutPage || isMWebPaxSelectionStage || isMWebTimeSelectionStage)
 	) {
 		// pre-emptive fetch to write live prices to our DB

@@ -1833,4 +1833,23 @@ export const DE = {
 	SEARCH_RESULTS: 'Suchergebnisse',
 	SEE_MORE_RESULTS_FOR: 'Weitere Ergebnisse für',
 	SPECIAL_OFFER: 'Sonderangebot',
+	CONTINUE: 'Weiter',
+	PICK_ANOTHER_DATE: 'Anderes Datum wählen',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Glückwunsch! Sie haben gerade {0} gespart 🎉',
+			SUB_TEXT:
+				'Der Preis für dieses Erlebnis ist gesunken. Genießen Sie den Rabatt und vielen Dank für Ihre Buchung.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'Achtung! Der Preis für das Erlebnis wurde aktualisiert.',
+			SUB_TEXT:
+				'Der Preis hat sich um {0} erhöht. Das geschieht manchmal aufgrund von kurzfristigen Preisänderungen durch den lokalen Partner. Sie können jedoch versichert sein, dass dies der niedrigste Preis für Ihr gewähltes Zeitfenster ist.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Dynamischer Preis',
+			DESCRIPTION:
+				'Die Preise für dieses Erlebnis können sich zum Zeitpunkt der Buchung aufgrund von kurzfristigen Änderungen durch den lokalen Partner ändern.',
+		},
+	},
 };

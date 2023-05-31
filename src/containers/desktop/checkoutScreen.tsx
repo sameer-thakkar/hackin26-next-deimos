@@ -83,6 +83,7 @@ import {
 } from 'Utils/exitIntentExperimentUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import {
 	getSelectPageURL,
@@ -100,7 +101,9 @@ import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
+	LIVE_PRICING,
 	NORMAL_BOOKING_FLOW,
+	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -214,6 +217,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 		} = this.props;
 		const { livePricingSupported } = product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const {
@@ -245,7 +252,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			return;
 		}
 		if (bookingDataValidity.isValid) {
-			if (livePricingSupported && !livePricingReady) {
+			if (isLivePricingEnabled && !livePricingReady) {
 				return this.performLivePriceCheck();
 			}
 
@@ -390,7 +397,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 		} = this.props;
 		const { livePricingSupported } = product;
-
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
 		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
@@ -443,7 +453,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			}
 
 			if (
-				livePricingSupported &&
+				isLivePricingEnabled &&
 				hasUnitPricePerPaxChanged(
 					breakup,
 					getBreakupObject(prevBooking),

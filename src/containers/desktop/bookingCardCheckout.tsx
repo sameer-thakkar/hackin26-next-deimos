@@ -86,6 +86,7 @@ import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import {
 	getAddressAsString,
@@ -124,6 +125,8 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	HARRY_POTTER_CURSED_CHILD_TGID,
+	LIVE_PRICING,
+	PAGE_TYPE,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	VALIDITY_TYPES,
@@ -1300,6 +1303,10 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			billablePriceAsString,
 		} = this.getBreakupInfo();
 		const { livePricingSupported } = product;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.CHECKOUT,
+			livePricingSupported,
+		);
 		const { pricesWithSelections } = this.getBookingCardInfo();
 		const extraChargesList = getExtraChargesList(breakup);
 		const showTwoSeparators =
@@ -1375,7 +1382,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					valueTypeSetLabel: TYPE_LABELS.HEADING_SMALL,
 					...(showTwoSeparators && { topMargin: 2.5 }),
 				})}
-				<Conditional if={livePricingSupported}>
+				<Conditional if={isLivePricingEnabled}>
 					<LivePriceDisclaimer breakup={breakup} />
 				</Conditional>
 
