@@ -2106,6 +2106,20 @@ export const CITY_MEDIA = {
 				'https://cdn-imgix.headout.com/media/images/Madrid+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
 		},
 	},
+	MELBOURNE: {
+		dweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Melbourne+Banner+Video+720p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/images/Melbourne+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
+		},
+		mweb: {
+			videoUrl:
+				'https://cdn-imgix.headout.com/media/videos/city/Melbourne+450p.mp4',
+			imageUrl:
+				'https://cdn-imgix.headout.com/media/images/Melbourne+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
+		},
+	},
 };
 
 export const OLD_LAYOUT_COLLECTION_IDS = [
