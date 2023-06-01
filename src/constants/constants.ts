@@ -696,6 +696,7 @@ export const CURRENCY_CODES = [
 	'SEK',
 	'PAB',
 	'PLN',
+	"LBP"
 ];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [
