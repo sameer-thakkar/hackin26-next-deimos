@@ -213,6 +213,7 @@ export const ANALYTICS_EVENTS = {
 			CLICKED: 'Membership Benefits CTA Clicked',
 		},
 	},
+	REVIEW_LOC: 'Translate Review Link Clicked',
 };
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',

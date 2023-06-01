@@ -1946,4 +1946,19 @@ export const EN = {
 	SEE_MORE_RESULTS_FOR: 'See more results for',
 	COUNT_EXPERIENCES: '{0} experiences',
 	SPECIAL_OFFER: 'Special Offer',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'View original review in {0}',
+		VIEW_ORIGINAL_NO_LANG:
+			'This review is translated. Show original review.',
+		TRANSLATE: 'Translate review in {0}',
+		LANGUAGES: {
+			EN: 'English',
+			ES: 'Spanish',
+			FR: 'French',
+			IT: 'Italian',
+			DE: 'German',
+			PT: 'Portuguese',
+			NL: 'Dutch',
+		},
+	},
 };

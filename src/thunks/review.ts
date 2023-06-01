@@ -17,12 +17,13 @@ export const fetchReviewsByTgid =
 	// @ts-expect-error TS(7031): Binding element 'tgId' implicitly has an 'any' typ... Remove this comment to see the full error message
 
 
-		({ tgId, limit = 20 }) =>
+		({ tgId, lang = 'en', limit = 20 }) =>
 		(dispatch: any, getState: any) => {
+			const state = getState();
 			const url = `${getApiCDNBaseUrl({
-				state: getState(),
-			})}/api/v2/review/tour-group/id/${tgId}?&limit=${limit}`;
-			if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+				state,
+			})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
+			if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
 			dispatch(requestReviews({ tgId }));
 

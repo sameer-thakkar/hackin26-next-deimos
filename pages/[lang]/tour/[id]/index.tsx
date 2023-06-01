@@ -222,7 +222,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),
-		store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 500 })),
+		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
 	]);
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.

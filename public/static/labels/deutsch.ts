@@ -1833,6 +1833,21 @@ export const DE = {
 	SEARCH_RESULTS: 'Suchergebnisse',
 	SEE_MORE_RESULTS_FOR: 'Weitere Ergebnisse für',
 	SPECIAL_OFFER: 'Sonderangebot',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'Originale Bewertung auf {0} anzeigen',
+		VIEW_ORIGINAL_NO_LANG:
+			'Diese Bewertung ist übersetzt. Originale Bewertung anzeigen.',
+		TRANSLATE: 'Bewertung auf {0} übersetzen',
+		LANGUAGES: {
+			EN: 'Englisch',
+			ES: 'Spanisch',
+			FR: 'Französisch',
+			IT: 'Italienisch',
+			DE: 'Deutsch',
+			PT: 'Portugiesisch',
+			NL: 'Niederländisch',
+		},
+	},
 	CONTINUE: 'Weiter',
 	PICK_ANOTHER_DATE: 'Anderes Datum wählen',
 	LIVE_PRICE: {

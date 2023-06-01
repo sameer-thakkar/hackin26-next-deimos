@@ -1820,6 +1820,21 @@ export const NL = {
 	SEARCH_RESULTS: 'Zoekresultaten',
 	SEE_MORE_RESULTS_FOR: 'Meer resultaten voor',
 	SPECIAL_OFFER: 'Speciale aanbieding',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'Bekijk originele review in het {0}',
+		VIEW_ORIGINAL_NO_LANG:
+			'Deze review is vertaald. Toon originele review.',
+		TRANSLATE: 'Vertaal review in het {0}',
+		LANGUAGES: {
+			EN: 'engels',
+			ES: 'spaans',
+			FR: 'frans',
+			IT: 'italiaans',
+			DE: 'duits',
+			PT: 'portugees',
+			NL: 'nederlands',
+		},
+	},
 	CONTINUE: 'Ga verder',
 	PICK_ANOTHER_DATE: 'Kies een andere datum',
 	LIVE_PRICE: {

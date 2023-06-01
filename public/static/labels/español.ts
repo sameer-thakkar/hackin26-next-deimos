@@ -1873,6 +1873,21 @@ export const ES = {
 	SEARCH_RESULTS: 'Resultados',
 	SEE_MORE_RESULTS_FOR: 'Ver más resultados para',
 	SPECIAL_OFFER: 'Oferta especial',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'Ver la reseña original en {0}',
+		VIEW_ORIGINAL_NO_LANG:
+			'Esta reseña ha sido traducida. Ver la reseña original.',
+		TRANSLATE: 'Traducir la reseña en {0}',
+		LANGUAGES: {
+			EN: 'inglés',
+			ES: 'español',
+			FR: 'francés',
+			IT: 'italiano',
+			DE: 'alemán',
+			PT: 'portugués',
+			NL: 'neerlandés',
+		},
+	},
 	CONTINUE: 'Continuar',
 	PICK_ANOTHER_DATE: 'Elegir otra fecha',
 	LIVE_PRICE: {

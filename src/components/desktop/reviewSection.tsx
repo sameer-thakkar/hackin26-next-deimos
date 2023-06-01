@@ -341,6 +341,7 @@ const ReviewSection = ({
 			<ReviewElement
 				key={index}
 				experimentVariant={experimentVariant}
+				currentLanguage={params.lang}
 				{...userReview}
 			/>
 		),

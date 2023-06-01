@@ -198,7 +198,13 @@ const fetchData = ({ store, params }: any) =>
 	Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.REVIEW)),
 		store.dispatch(fetchProduct({ id: params.id, lang: params.lang })),
-		store.dispatch(fetchReviewsByTgid({ tgId: params.id, limit: 1000 })), // TODO: Implement pagination in mobile and get rid of limit.
+		store.dispatch(
+			fetchReviewsByTgid({
+				tgId: params.id,
+				lang: params.lang,
+				limit: 1000,
+			}),
+		), // TODO: Implement pagination in mobile and get rid of limit.
 		store.dispatch(fetchCities()),
 	]);
 

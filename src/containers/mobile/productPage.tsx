@@ -1028,6 +1028,7 @@ class ProductPageElements extends ProductPageBase {
 									trackShowMoreReviewsClicks={
 										this.trackShowMoreReviewsClicks
 									}
+									currentLanguage={this.props.lang}
 								/>
 							</AccordionContentSection>
 						</div>

@@ -61,6 +61,7 @@ type Props = {
 	trackShowMoreReviewsClicks?: (...args: any[]) => any;
 	showSortOption?: boolean;
 	sortType?: string;
+	currentLanguage?: string;
 };
 
 type State = any;
@@ -222,6 +223,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			averageRating,
 			ratingsSplit,
 			showSortOption,
+			currentLanguage,
 		} = this.props;
 		const {
 			showCount,
@@ -234,6 +236,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			(userReview: any, index: any) => (
 				<ReviewElement
 					experimentVariant={experimentVariant}
+					currentLanguage={currentLanguage}
 					{...userReview}
 					key={index}
 				/>
