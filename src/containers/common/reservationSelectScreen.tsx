@@ -693,7 +693,6 @@ const BroadwaySelectPage = ({
 								{getSelectSlotDateTimeString(
 									booking,
 									pricing,
-									product,
 									'EN',
 									false,
 								)}

@@ -183,7 +183,7 @@ export const FR = {
 	MORE_PHOTO: 'photo',
 	MORE_PHOTOS: 'photos',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAIEMENT 100 % SÉCURISÉ ',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'UNE QUESTION ?',
@@ -577,7 +577,7 @@ export const FR = {
 	CPUD_ERROR_WEIGHT: 'Veuillez entrer le poids.',
 	CPUD_ERROR_MAX_PAX:
 		'Maximum {0} personnes sont autorisées pour cette visite.',
-	CPUD_ENTER_CREDIT_CARD_EROR:
+	CARD_HOLDER_NAME_ERROR:
 		"Ajoutez le nom tel qu'il est inscrit sur la carte.",
 	CPUD_ENTER_VALID_CARD: 'Entrez une carte valide.',
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 caractères requis.',
@@ -1423,11 +1423,6 @@ export const FR = {
 		USE_MY_LOCATION: 'Utiliser ma localisation',
 		TOP_LOCATION: 'Meilleures destinations',
 		EXPLORE_LOCATIONS: 'Parcourir toutes les destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, nous ne sommes pas encore disponibles dans cette région. Cherchez une autre ville ou jetez un coup d'œil à notre rubrique Expériences numériques.",
-			CTA: 'Parcourir les expériences numériques',
-		},
 		SEARCHING: 'Recherche en cours...',
 	},
 	HOME_PAGE: {
@@ -1516,7 +1511,6 @@ export const FR = {
 	IN: 'à',
 	PAYMENT_METHOD: {
 		CARD: 'Carte de crédit ou de débit',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	// Wishlist

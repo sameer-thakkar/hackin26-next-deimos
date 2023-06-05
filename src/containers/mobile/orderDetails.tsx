@@ -16,16 +16,9 @@ import { strings } from 'Constants/strings';
 
 type Props = {
 	orderDetails?: any;
-	isComboBooking?: boolean;
-	isDigitalExperience?: boolean;
 };
 
-const OrderDetails = ({
-	orderDetails,
-	// @ts-expect-error
-	isComboBooking,
-	isDigitalExperience,
-}: Props) => {
+const OrderDetails = ({ orderDetails }: Props) => {
 	const orderStatusText = orderDetails?.orderStatus;
 	const hasElapsed = orderDetails?.elapsed;
 	const isCancelled =
@@ -197,10 +190,7 @@ const OrderDetails = ({
 					<div className='item-info'>
 						{orderDetails ? (
 							<span>
-								{isDigitalExperience
-									? orderDetails?.startPoint?.addressLine1 ||
-									  ''
-									: getAddressText(orderDetails?.startPoint)}
+								{getAddressText(orderDetails?.startPoint)}
 							</span>
 						) : (
 							<LineLoader
@@ -295,10 +285,7 @@ const OrderDetails = ({
 				className='from-order-card-popup'
 			/>
 			{getOrderDetailsSection()}
-
-			<Conditional if={!isDigitalExperience}>
-				{getMapsSection()}
-			</Conditional>
+			{getMapsSection()}
 			{getModifyBookingSection()}
 			{getCancellationSection()}
 		</div>

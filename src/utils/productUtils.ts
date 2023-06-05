@@ -9,7 +9,6 @@ import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import {
 	DESCRIPTORS_RANKING_LOGIC,
-	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
 	MAX_DESCRIPTORS_DISPLAYED,
@@ -81,7 +80,6 @@ export const getAddressAsString = (product: any) => {
 	const { startLocation } = product;
 	const { addressLine1, addressLine2, cityName } = startLocation;
 	const addressLines = [];
-	if (isDigitalExperienceProduct(product)) return addressLine1;
 	if (addressLine1) addressLines.push(addressLine1);
 	if (addressLine2) addressLines.push(addressLine2);
 	if (cityName) addressLines.push(cityName);
@@ -805,12 +803,6 @@ TODO: might have to update the variable name depending on BE changes
 * Note: Product FlowType is in Uppercase (product API). BOOKING_FLOW_TYPE constant or getFlowType from bookingUtils is in lowercase. Please exercise caution when making comparisons.
 */
 export const getFlowType = (product: any) => product?.flowType;
-
-export const isDigitalExperienceProduct = (product: any) =>
-	product && product?.city?.code === DIGITAL_EXPERIENCE_CITY_CODE;
-
-export const isDigitalExperienceProductCard = (productCard: any) =>
-	productCard?.cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
 
 export const getCashbackString = (product: any, stringTemplate?: string) => {
 	// show max cashbackValue available

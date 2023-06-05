@@ -179,7 +179,7 @@ export const NL = {
 	MORE_PHOTO: 'meer',
 	MORE_PHOTOS: 'meer',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100% VEILIGE BETALINGEN',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'VRAGEN?',
@@ -557,7 +557,7 @@ export const NL = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voeg volledige naam toe',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
 	CPUD_ERROR_MAX_PAX: 'Er zijn maximaal {0} mensen toegestaan bij deze tour',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Voeg de naam toe zoals geprint op de kaart',
+	CARD_HOLDER_NAME_ERROR: 'Voeg de naam toe zoals geprint op de kaart',
 	CPUD_ENTER_VALID_CARD: 'Voeg een geldige kaart toe',
 	CPUD_MIN_CVV_ERROR: 'Minimaal 3 tekens verplicht',
 	CPUD_EXPIRED_CARD_ERROR: 'Deze kaart is verlopen, probeert u een andere',
@@ -1392,11 +1392,6 @@ export const NL = {
 		USE_MY_LOCATION: 'Gebruik mijn locatie',
 		TOP_LOCATION: 'Topbestemmingen',
 		EXPLORE_LOCATIONS: 'Verken alle bestemmingen',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Hmm, we zijn nog niet live. Probeer te zoeken op een andere stad of bekijk onze Digitale Ervaringen.',
-			CTA: 'Verken Digitale Ervaringen',
-		},
 		SEARCHING: 'Zoekende...',
 	},
 	HOME_PAGE: {
@@ -1483,7 +1478,6 @@ export const NL = {
 	IN: 'in',
 	PAYMENT_METHOD: {
 		CARD: 'Creditcard of betaalpas',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	// Wishlist

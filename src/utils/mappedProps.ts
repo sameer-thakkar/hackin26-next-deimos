@@ -1,4 +1,31 @@
-//Actions
+import {
+	getBooking,
+	getBreakup,
+	getCheckoutMetadataById,
+	getCitiesMap,
+	getCurrentCity,
+	getCurrentCurrency,
+	getCustomPaymentFieldValues,
+	getDomainConfig,
+	getGeolocationCurrency,
+	getHost,
+	getIsFetchingOrderStatusConfirmation,
+	getOrderStatusConfirmationStatus,
+	getPaymentGatewayCredentials,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+	getProductTags,
+	getReservationKeyFetchingStatus,
+	getSandboxID,
+	getSelectedSeatsValidationDetails,
+	getSupportedPaymentMethods,
+	getTicketMap,
+	getUser,
+	getUserGeoLocation,
+	isBot as isBotfromStateUtils,
+} from 'Utils/stateUtils';
+
 import {
 	makeBooking,
 	makeSeatmapBooking,
@@ -7,7 +34,6 @@ import {
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
-import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchProductList } from 'Thunks/productList';
@@ -15,7 +41,6 @@ import { fetchReserveSessionKey } from 'Thunks/reserve';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTickets } from 'Thunks/ticket';
-//Thunks
 import { fetchUserDetails } from 'Thunks/user';
 import {
 	setShouldRemoveUrgencyBanner,
@@ -34,11 +59,14 @@ import {
 	setBookingVariantId,
 	setCardAddress,
 	setCardCVV,
-	setCardDetails,
+	setCardFirst6,
 	setCardHolderName,
+	setCardLast4,
 	setCardMonthExpiry,
 	setCardNumber,
 	setCardYearExpiry,
+	setEncryptedCardDetails,
+	setEncryptedCardValidity,
 	setPaymentError,
 	setPromoCode,
 	setUserDetails,
@@ -49,54 +77,16 @@ import { changePage } from 'Actions/page';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 
-//Constants
 import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 
-import { getCardBin, getCardNumber } from './cardUtils';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
-//Utils
-import {
-	getBooking,
-	getBreakup,
-	getCardCheckFlag,
-	getCheckoutMetadataById,
-	getCitiesMap,
-	getCurrentCity,
-	getCurrentCurrency,
-	getCustomPaymentFieldValues,
-	getDomainConfig,
-	getGeolocationCurrency,
-	getGooglePayMerchantId,
-	getGooglePaySignedJwt,
-	getHost,
-	getIsFetchingOrderStatusConfirmation,
-	getOrderStatusConfirmationStatus,
-	getPaymentGateway,
-	getPaymentGatewayKey,
-	getPaymentGatewayType,
-	getPaymentMethodsInfo,
-	getPriceFetchingStatus,
-	getPricing,
-	getProduct,
-	getProductTags,
-	getReservationKeyFetchingStatus,
-	getSandboxID,
-	getSelectedSeatsValidationDetails,
-	getTicketMap,
-	getUser,
-	getUserGeoLocation,
-	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
-	isBot as isBotfromStateUtils,
-} from './stateUtils';
 import { getLocationObjectFromRouter } from './urlUtils';
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'cookies' implicitly has an 'any' ... Remove this comment to see the full error message
-	fetchUserDetails({ cookies }) {
+	fetchUserDetails({ cookies }: any) {
 		// @ts-expect-error TS(2345): Argument of type '{ cookies: any; }' is not assign... Remove this comment to see the full error message
 		dispatch(fetchUserDetails({ cookies }));
 	},
@@ -122,39 +112,32 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 			}),
 		);
 	},
-	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onCityMismatch({ cityCode, cookies }) {
+	onCityMismatch({ cityCode, cookies }: any) {
 		// @ts-expect-error TS(2345): Argument of type '{ cityCode: any; cookies: any; }... Remove this comment to see the full error message
 		dispatch(changeCity({ cityCode, cookies }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onUrlChange({ id }) {
+	onUrlChange({ id }: any) {
 		dispatch(resetBookingStore({ id }));
 		dispatch(fetchProduct({ id }));
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; }' is not assignable ... Remove this comment to see the full error message
 		dispatch(fetchSimilarProducts({ id }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onDateChange({ id, date }) {
+	onDateChange({ id, date }: any) {
 		dispatch(setBookingDate({ id, date }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onTimeChange({ id, time, defaultSelection }) {
+	onTimeChange({ id, time, defaultSelection }: any) {
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; defaultSel... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time, defaultSelection }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onSlotChange({ id, pricing, time, tourId }) {
+	onSlotChange({ id, pricing, time, tourId }: any) {
 		dispatch(setBookingSlot({ id, pricing, time, tourId }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onTourChange({ id, tourId, defaultSelection }) {
+	onTourChange({ id, tourId, defaultSelection }: any) {
 		dispatch(
 			setBookingTourId({ id, tourId: Number(tourId), defaultSelection }),
 		);
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onVariantChange({ id, variantId, defaultSelection }) {
+	onVariantChange({ id, variantId, defaultSelection }: any) {
 		dispatch(
 			setBookingVariantId({
 				id,
@@ -169,8 +152,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onPeopleChange({ id, pricing, people }: any) {
 		dispatch(setBookingPeople({ id, pricing, people }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onStageChange({ id, stage }) {
+	onStageChange({ id, stage }: any) {
 		dispatch(setBookingStage({ id, stage }));
 	},
 	onPromoCodeInputChange(e: any) {
@@ -203,6 +185,12 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onCardNumberChange(cardNumber: any) {
 		dispatch(setCardNumber(cardNumber));
 	},
+	onCardFirst6Change(cardFirst6: any) {
+		dispatch(setCardFirst6(cardFirst6));
+	},
+	onCardLast4Change(cardLast4: any) {
+		dispatch(setCardLast4(cardLast4));
+	},
 	onMonthChange(month: any) {
 		dispatch(setCardMonthExpiry(month));
 	},
@@ -215,19 +203,38 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onAddressChange(type: any, val: any) {
 		dispatch(setCardAddress(type, val));
 	},
+	changeEncryptedCardDetails({
+		encryptedFieldName,
+		encryptedFieldValue,
+	}: any) {
+		dispatch(
+			setEncryptedCardDetails({
+				encryptedFieldName,
+				encryptedFieldValue,
+			}),
+		);
+	},
+	changeEncryptedCardValidity(isValid: boolean) {
+		dispatch(setEncryptedCardValidity(isValid));
+	},
 	onUserDetailsChange(userDetails: any) {
 		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
-	// @ts-expect-error TS(7006): Parameter 'bookingRequest' implicitly has an 'any'... Remove this comment to see the full error message
-	makeBooking(bookingRequest, successCallback, failureCallback) {
+	makeBooking(
+		bookingRequest: any,
+		successCallback: any,
+		failureCallback: any,
+	) {
 		dispatch(makeBooking(bookingRequest, successCallback, failureCallback));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	setPaymentError({ id, error }) {
+	setPaymentError({ id, error }: any) {
 		dispatch(setPaymentError({ id, error }));
 	},
-	// @ts-expect-error TS(7006): Parameter 'bookingRequest' implicitly has an 'any'... Remove this comment to see the full error message
-	makeSeatmapBooking(bookingRequest, successCallback, failureCallback) {
+	makeSeatmapBooking(
+		bookingRequest: any,
+		successCallback: any,
+		failureCallback: any,
+	) {
 		dispatch(
 			makeSeatmapBooking(
 				bookingRequest,
@@ -239,20 +246,10 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	getOrderStatusConfirmation(itineraryId: any) {
 		dispatch(fetchOrderStatusConfirmation(itineraryId));
 	},
-	fetchPaymentGateway(tourCountry: any, bin: any) {
-		dispatch(
-			fetchPaymentGateway({
-				tourCountry,
-				lang: ownProps.router.query.lang,
-				cardBin: bin,
-			}),
-		);
-	},
 	fetchTickets(secureId: any) {
 		dispatch(fetchTickets({ secureId }));
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchBreakup({ id, booking, pricing }) {
+	onFetchBreakup({ id, booking, pricing }: any) {
 		dispatch(fetchBreakup({ id, booking, pricing }));
 	},
 	onValidateBookingLivePriceBreakup({ booking, pricing, product }: any) {
@@ -260,8 +257,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 			validateBookingLivePriceBreakup({ booking, pricing, product }),
 		);
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchSeatmapBreakup({ id, booking, pricing }) {
+	onFetchSeatmapBreakup({ id, booking, pricing }: any) {
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
 	},
 	onTimeListClose(id: any) {
@@ -270,35 +266,29 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; variantId: null; }' i... Remove this comment to see the full error message
 		dispatch(setBookingVariantId({ id, variantId: null }));
 	},
-	onUpdateCardDetails(id: any, paymentCardDetails: any) {
-		dispatch(setCardDetails(id, paymentCardDetails));
-	},
 	onFetchSelectedSeatsValidationDetails(seatData: any) {
 		dispatch(fetchSelectedSeatsValidationDetails(seatData));
 	},
 	onDeleteSeatFromSelectedSeatsValidationDetails(bookableId: any) {
 		dispatch(deleteInvalidSelectedSeat(bookableId));
 	},
-	// @ts-expect-error TS(7006): Parameter 'paymentMethod' implicitly has an 'any' ... Remove this comment to see the full error message
-	onSettingCustomPaymentFieldValue(paymentMethod, customFieldId, value) {
+	onSettingCustomPaymentFieldValue(
+		paymentMethod: any,
+		customFieldId: any,
+		value: any,
+	) {
 		dispatch(
 			setCustomPaymentFieldValue(paymentMethod, customFieldId, value),
 		);
 	},
 	onFetchPricingForDateRange({
-		// @ts-expect-error TS(7031): Binding element 'productId' implicitly has an 'any... Remove this comment to see the full error message
 		productId,
-		// @ts-expect-error TS(7031): Binding element 'fromDate' implicitly has an 'any'... Remove this comment to see the full error message
 		fromDate,
-		// @ts-expect-error TS(7031): Binding element 'toDate' implicitly has an 'any' t... Remove this comment to see the full error message
 		toDate,
-		// @ts-expect-error TS(7031): Binding element 'selectedDate' implicitly has an '... Remove this comment to see the full error message
 		selectedDate,
-		// @ts-expect-error TS(7031): Binding element 'variantId' implicitly has an 'any... Remove this comment to see the full error message
 		variantId,
-		// @ts-expect-error TS(7031): Binding element 'lang' implicitly has an 'any' typ... Remove this comment to see the full error message
 		lang,
-	}) {
+	}: any) {
 		dispatch(
 			fetchPricingForRange({
 				productId,
@@ -311,19 +301,13 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 		);
 	},
 	onFetchReserveSessionKey({
-		// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 		id,
-		// @ts-expect-error TS(7031): Binding element 'selectedDate' implicitly has an '... Remove this comment to see the full error message
 		selectedDate,
-		// @ts-expect-error TS(7031): Binding element 'selectedTime' implicitly has an '... Remove this comment to see the full error message
 		selectedTime,
-		// @ts-expect-error TS(7031): Binding element 'selectedPax' implicitly has an 'a... Remove this comment to see the full error message
 		selectedPax,
-		// @ts-expect-error TS(7031): Binding element 'selectedVariantId' implicitly has... Remove this comment to see the full error message
 		selectedVariantId,
-		// @ts-expect-error TS(7031): Binding element 'selectedTourId' implicitly has an... Remove this comment to see the full error message
 		selectedTourId,
-	}) {
+	}: any) {
 		return dispatch(
 			fetchReserveSessionKey({
 				id,
@@ -335,8 +319,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 			}),
 		);
 	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchCheckoutMetadata({ id, requestArray }) {
+	onFetchCheckoutMetadata({ id, requestArray }: any) {
 		dispatch(fetchCheckoutMetadata({ id, requestArray }));
 	},
 	onUrgencyBannerRemove(val: any) {
@@ -374,24 +357,9 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 			`sort-type=${SORT_TYPE.TRENDING}`
 		]?.productIdList || [];
 	const paymentCard = state?.paymentCard;
-	const isCardCheckRequired = getCardCheckFlag(state);
-	const hasAssociatedPaymentGateway =
-		hasAssociatedPaymentGatewayfromStateUtils(
-			state,
-			getCardBin(getCardNumber({ paymentCard })),
-		);
-	const paymentGateway = getPaymentGateway(
-		state,
-		getCardBin(getCardNumber({ paymentCard })),
-		isCardCheckRequired,
-		hasAssociatedPaymentGateway,
-	);
-	const paymentGatewayType = getPaymentGatewayType(state);
-	const paymentGatewayKey = getPaymentGatewayKey(state);
-	const paymentMethodsInfo = getPaymentMethodsInfo(state);
+	const supportedPaymentMethods = getSupportedPaymentMethods(state);
+	const paymentGatewayCredentials = getPaymentGatewayCredentials(state);
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
-	const googlePayMerchantId = getGooglePayMerchantId(state);
-	const googlePaySignedJwt = getGooglePaySignedJwt(state);
 	const seatSVG = state?.seatSVGs?.[String(id)]?.svg;
 	const user = getUser(state);
 	const currencies = state?.currencies;
@@ -410,8 +378,6 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 	const selectedSeatsValidationDetails =
 		getSelectedSeatsValidationDetails(state);
 	const productTags = getProductTags(state, id, booking);
-	const isDigitalExperienceProduct =
-		isDigitalExperienceProductfromProductUtils(product);
 	const domainConfig = getDomainConfig(state);
 	const isReservationKeyFetchInProgress = getReservationKeyFetchingStatus(
 		state,
@@ -426,15 +392,9 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		location,
 		params,
-		paymentGateway,
-		paymentGatewayType,
-		paymentGatewayKey,
-		paymentMethodsInfo,
+		supportedPaymentMethods,
+		paymentGatewayCredentials,
 		customPaymentFieldValues,
-		googlePayMerchantId,
-		googlePaySignedJwt,
-		isCardCheckRequired,
-		hasAssociatedPaymentGateway,
 		currentCity,
 		currentCityCode,
 		citiesMap,
@@ -457,7 +417,6 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 		isBot,
 		selectedSeatsValidationDetails,
 		productTags,
-		isDigitalExperienceProduct,
 		geolocationCurrency,
 		domainConfig,
 		isPriceFetchInProgress,

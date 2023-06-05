@@ -57,7 +57,6 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import {
 	getCouponCodeFromUrl,
@@ -294,24 +293,24 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	);
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const deviceType = PlatformUtils.cdnDetectDevice(req);
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
 
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
+
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
 		});
 	}
 
-	let isDigitalExperienceCity;
 	let isOpenDated;
 	/*
 	 *
 	 * Data required by all the components in booking flow
 	 *
 	 */
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const {
 		dateFromUrl,
 		timeFromUrl,
@@ -386,37 +385,28 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(setInstantCheckoutType({ id }));
 		}
 
-		isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-			store.getState(),
+		const isVariantFromUrlValid = checkVariantIdValidity(
+			product,
+			variantFromUrl,
 		);
-
-		if (!isDigitalExperienceCity) {
-			const isVariantFromUrlValid = checkVariantIdValidity(
-				product,
-				variantFromUrl,
-			);
-			const dateRange = getDateWeekRange({ selectedDate: dateFromUrl });
-			await Promise.all([
-				store.dispatch(
-					fetchPricingForRange({
-						productId: id,
-						...(isVariantFromUrlValid &&
-							isComboVariantFromProduct(
-								product,
-								variantFromUrl,
-							) && {
-								variantId: variantFromUrl,
-							}),
-						// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
-						...(dateFromUrl && !isOpenDated
-							? { ...dateRange, selectedDate: dateFromUrl }
-							: null),
-						lang: lang,
-					}),
-				),
-			]);
-			pricing = getPricing(store.getState(), id);
-		}
+		const dateRange = getDateWeekRange({ selectedDate: dateFromUrl });
+		await Promise.all([
+			store.dispatch(
+				fetchPricingForRange({
+					productId: id,
+					...(isVariantFromUrlValid &&
+						isComboVariantFromProduct(product, variantFromUrl) && {
+							variantId: variantFromUrl,
+						}),
+					// For opendated tours, we need inventory of the next few days only, which is the default behaviour if no date range is passed
+					...(dateFromUrl && !isOpenDated
+						? { ...dateRange, selectedDate: dateFromUrl }
+						: null),
+					lang: lang,
+				}),
+			),
+		]);
+		pricing = getPricing(store.getState(), id);
 	}
 
 	if (!isServer && !product) {
@@ -424,7 +414,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		product = getProduct(store.getState(), id);
 	}
 
-	const { livePricingSupported } = product;
+	const { livePricingSupported } = product || {};
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
 		PAGE_TYPE.BOOKING,
 		livePricingSupported,
@@ -900,11 +890,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	// Mobile Routing
 	if (
 		!PlatformUtils.isDesktop() &&
-		// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
 		getFlowType(pricing) === BOOKING_FLOW_TYPE.NORMAL &&
 		isServer &&
-		!isCombo &&
-		!isDigitalExperienceCity
+		!isCombo
 	) {
 		if (hasValidVariant(pricing, variantId)) {
 			onVariantChange({ id, variantId });
@@ -1070,7 +1058,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		};
 	}
 
-	if (isServer && !isCombo && !isDigitalExperienceCity) {
+	if (isServer && !isCombo) {
 		if (hasValidVariant(pricing, variantId)) {
 			onVariantChange({ id, variantId });
 		}

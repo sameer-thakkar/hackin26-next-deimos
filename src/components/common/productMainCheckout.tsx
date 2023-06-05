@@ -7,6 +7,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 
+import AdyenPaymentFields from 'Components/common/adyenPaymentFields';
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
@@ -54,9 +55,10 @@ import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName, isWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
-	confirmPayment,
 	getGooglePayClient,
 	getGooglePayTokenizationSpecifications,
+	getPaymentGatewayCredentials,
+	getPaymentMethodInfo,
 	identifyCardProvider,
 	validateApplePayMerchant,
 } from 'Utils/paymentUtils';
@@ -71,7 +73,8 @@ import { getSeatDetails } from 'Utils/seatmapUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import {
 	getQueryFromURLByName,
-	removeMultiplePageQueries,
+	getRedirectResultFromUrl,
+	getSecureIdFromUrl,
 } from 'Utils/urlUtils';
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
@@ -85,6 +88,7 @@ import {
 	GOOGLE_PAY,
 	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -117,6 +121,7 @@ const TotalPayableWrapper = styled.div`
 `;
 
 type Props = {
+	lang?: string;
 	product?: any;
 	pricing?: any;
 	booking?: any;
@@ -133,20 +138,23 @@ type Props = {
 	onUserNameComplete?: (...args: any[]) => any;
 	onCardHolderNameChange?: (...args: any[]) => any;
 	onCardNumberChange?: (...args: any[]) => any;
+	onCardFirst6Change?: (...args: any[]) => any;
+	onCardLast4Change?: (...args: any[]) => any;
 	onMonthChange?: (...args: any[]) => any;
 	onYearChange?: (...args: any[]) => any;
 	onCVVChange?: (...args: any[]) => any;
+	changeEncryptedCardDetails?: (...args: any[]) => any;
+	changeEncryptedCardValidity?: (...args: any[]) => any;
 	onAddressChange?: (...args: any[]) => any;
 	makeBooking?: (...args: any[]) => any;
 	makeSeatmapBooking?: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	onContinueToPay?: (...args: any[]) => any;
 	onStageChange?: (...args: any[]) => any;
+	setPaymentError: (...args: any[]) => any;
 	bookingFlowStage?: number;
-	paymentGateway?: string;
-	paymentGatewayType?: string;
-	paymentGatewayKey?: string;
-	paymentMethodsInfo?: any[];
+	supportedPaymentMethods?: any;
+	paymentGatewayCredentials?: any;
 	customPaymentFieldValues?: any;
 	onSettingCustomPaymentFieldValue?: (...args: any[]) => any;
 	fetchUserDetails?: (...args: any[]) => any;
@@ -183,20 +191,21 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		livePricingReady: false,
 		showLivePricePopup: false,
 		showPriceChangeStrip: false,
+		showLoader: true,
 	};
 
 	componentDidMount() {
 		const {
 			pricing,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			booking: { selectedVariantId },
 			product: { id, flowType: productFlowType },
-			location,
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
 			host,
+			location,
 		} = this.props;
 
 		const { paymentMethod } = this.state;
@@ -219,19 +228,19 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 		if (
 			!paymentMethod &&
-			paymentMethodsInfo &&
+			supportedPaymentMethods &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
-				paymentMethodsInfo[0]?.paymentMethod,
+				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
 			this.setState({
-				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
 			});
 		}
 
 		this.setUserSubscriptionStatus();
 
-		this.handle3DSFailureRedirection(location);
+		this.handle3DSLoadingState(window?.location || location);
 
 		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
@@ -297,43 +306,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		);
 	};
 
-	handle3DSFailureRedirection = (location: any) => {
-		// @ts-expect-error TS(2339): Property 'setPaymentError' does not exist on type ... Remove this comment to see the full error message
-		const { setPaymentError, id } = this.props;
-		const redirectType = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.REDIRECT,
-		);
-		const secureId = getQueryFromURLByName(location, QUERY_PARAM.SECURE_ID);
-		const ckoSessionId = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.CKO_SESSION_ID,
-		);
-		if (
-			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
-			secureId &&
-			ckoSessionId
-		) {
-			const status = 'fail';
-			confirmPayment({ secureId, sessionId: ckoSessionId, status });
-			setPaymentError({
-				id,
-				error: {
-					message: strings.PAYMENT_VERIFICATION_FAILED,
-					code: 8000,
-				},
-			});
-		}
-		removeMultiplePageQueries([
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
-			QUERY_PARAM.REDIRECT,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
-			QUERY_PARAM.SECURE_ID,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
-			QUERY_PARAM.CKO_SESSION_ID,
-		]);
-	};
-
 	setUserSubscriptionStatus = () => {
 		const { userSubscribed } = this.state;
 		sendVariableToDataLayer({
@@ -360,6 +332,32 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 	toggleBookButton = () => {
 		const { showBookButton } = this.state;
 		this.setState({ showBookButton: !showBookButton });
+	};
+
+	handle3DSLoadingState = (location: any) => {
+		const { showLoader } = this.state;
+		const secureId = getSecureIdFromUrl(location);
+		const redirectResult = getRedirectResultFromUrl(location);
+		const redirectType = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.REDIRECT,
+		);
+		const ckoSessionId = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.CKO_SESSION_ID,
+		);
+
+		const hasAdyen3DSParams = !!secureId && !!redirectResult;
+		const hasCheckout3DSParams =
+			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+			!!secureId &&
+			!!ckoSessionId;
+
+		if ((hasAdyen3DSParams || hasCheckout3DSParams) && !showLoader) {
+			this.setState({ showLoader: true });
+		} else if (!hasAdyen3DSParams && !hasCheckout3DSParams && showLoader) {
+			this.setState({ showLoader: false });
+		}
 	};
 
 	getProcessedData = () => {
@@ -394,7 +392,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		}
 		const promoCodeDiscount = getDiscount(breakup) || 0;
 		const address = getAddressAsString(product);
-		const slotDesc = getSelectSlotDateTimeString(booking, pricing, product);
+		const slotDesc = getSelectSlotDateTimeString(booking, pricing);
 		const ticketDesc = getTicketDescription(booking, pricing);
 		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;
@@ -552,15 +550,58 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		500,
 	);
 
+	getPaymentCardSection = () => {
+		const {
+			lang,
+			onCardHolderNameChange,
+			onCardFirst6Change,
+			onCardLast4Change,
+			changeEncryptedCardDetails,
+			changeEncryptedCardValidity,
+			paymentCard,
+			supportedPaymentMethods,
+			paymentGatewayCredentials,
+		} = this.props;
+		const { forceValidate } = this.state;
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: PAYMENT_METHOD.CARD,
+		});
+		const { publicKey } = getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway,
+		});
+
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
+			return (
+				<AdyenPaymentFields
+					lang={lang}
+					paymentCard={paymentCard}
+					onCardHolderNameChange={onCardHolderNameChange}
+					changeEncryptedCardDetails={changeEncryptedCardDetails}
+					changeEncryptedCardValidity={changeEncryptedCardValidity}
+					onCardFirst6Change={onCardFirst6Change}
+					onCardLast4Change={onCardLast4Change}
+					forceValidate={forceValidate}
+					clientKey={publicKey}
+					isMobile
+				/>
+			);
+		}
+
+		return <BookingPaymentDetails forceValidate={forceValidate} />;
+	};
+
 	getPaymentSection = () => {
 		const {
 			host,
 			productTags,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
 		const { forceValidate, paymentMethod, userSubscribed } = this.state;
+
 		return (
 			<div className='payment-section-wrapper'>
 				<MultiPaymentMethodSelection
@@ -573,19 +614,17 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 						});
 						this.sendPaymentSelectedEvent(
 							paymentMethod,
-							paymentMethodsInfo,
+							supportedPaymentMethods,
 						);
 					}}
-					paymentMethodsInfo={paymentMethodsInfo}
+					supportedPaymentMethods={supportedPaymentMethods}
 					setFieldValue={onSettingCustomPaymentFieldValue}
 					customFieldValues={customPaymentFieldValues}
 					forceValidate={forceValidate}
 					trackPaymentDetailsAdded={
 						this.debouncedTrackPaymentDetailsAdded
 					}
-					renderCardDetails={() => (
-						<BookingPaymentDetails forceValidate={forceValidate} />
-					)}
+					renderCardDetails={this.getPaymentCardSection}
 				/>
 				{this.renderTotalPayableSection()}
 				<CheckoutFootnote
@@ -593,11 +632,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					host={host}
 					checkboxState={!userSubscribed}
 					productTags={productTags}
-					bookButtonText={getBookButtonText(
-						// @ts-expect-error TS(2554): Expected 0 arguments, but got 2.
-						this.props.paymentMethodsInfo,
-						this.state.paymentMethod,
-					)}
+					bookButtonText={getBookButtonText()}
 				/>
 			</div>
 		);
@@ -643,9 +678,9 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 	sendPaymentSelectedEvent = (
 		selectedPaymentMethod: any,
-		paymentMethodsInfo: any,
+		supportedPaymentMethods: any,
 	) => {
-		const index = paymentMethodsInfo?.findIndex(
+		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 		);
 
@@ -654,7 +689,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
-				paymentMethodsInfo?.length,
+				supportedPaymentMethods?.length,
 		});
 	};
 
@@ -669,14 +704,21 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			booking,
 			paymentCard,
 			user,
-			paymentGateway,
-			paymentGatewayType,
-			paymentGatewayKey,
 			makeSeatmapBooking,
+			supportedPaymentMethods,
+			paymentGatewayCredentials,
 			customPaymentFieldValues,
 		} = this.props;
 		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod,
+		});
+		const { publicKey } = getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway,
+		});
 		const externalPaymentSourceInfo =
 			customPaymentInfo ||
 			// @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
@@ -695,7 +737,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			comment: (this as any).comment,
 			paymentGateway,
 			paymentGatewayType,
-			paymentGatewayKey,
+			publicKey,
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
@@ -719,14 +761,17 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		currencyCode,
 		callback,
 	}: any) => {
-		const {
-			host,
-			paymentGatewayKey,
-			// @ts-expect-error TS(2339): Property 'googlePayMerchantId' does not exist on t... Remove this comment to see the full error message
-			googlePayMerchantId,
-			// @ts-expect-error TS(2339): Property 'googlePaySignedJwt' does not exist on ty... Remove this comment to see the full error message
-			googlePaySignedJwt,
-		} = this.props;
+		const { host, supportedPaymentMethods, paymentGatewayCredentials } =
+			this.props;
+		const { paymentGateway } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: PAYMENT_METHOD.GOOGLE_PAY,
+		});
+		const { publicKey, googlePayMerchantID, googlePaySignedJwt } =
+			getPaymentGatewayCredentials({
+				paymentGatewayCredentials,
+				paymentGateway,
+			});
 		const {
 			API_VERSION,
 			API_VERSION_MINOR,
@@ -743,20 +788,18 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				{
 					...GPAY_CARD_PAYMENT_METHOD,
 					tokenizationSpecification:
-						getGooglePayTokenizationSpecifications(
-							paymentGatewayKey,
-						),
+						getGooglePayTokenizationSpecifications(publicKey),
 				},
 			],
 			transactionInfo: {
 				totalPriceStatus: 'FINAL',
 				totalPrice: totalAmount.toString(),
 				currencyCode,
-				countryCode: COUNTRY_CODE, // This is the aquirer bank country code and not the users country code
+				countryCode: COUNTRY_CODE, // This is the acquirer bank country code and not the users country code
 			},
 			merchantInfo: {
 				merchantName: MERCHANT_NAME,
-				merchantId: googlePayMerchantId,
+				merchantId: googlePayMerchantID,
 				authJwt: googlePaySignedJwt,
 				merchantOrigin,
 			},
@@ -867,14 +910,21 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			booking,
 			paymentCard,
 			user,
-			paymentGateway,
-			paymentGatewayType,
-			paymentGatewayKey,
 			makeBooking,
+			supportedPaymentMethods,
+			paymentGatewayCredentials,
 			customPaymentFieldValues,
 		} = this.props;
 		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod,
+		});
+		const { publicKey } = getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway,
+		});
 		const externalPaymentSourceInfo =
 			customPaymentInfo ||
 			// @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
@@ -893,7 +943,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			comment: (this as any).comment,
 			paymentGateway,
 			paymentGatewayType,
-			paymentGatewayKey,
+			publicKey,
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,

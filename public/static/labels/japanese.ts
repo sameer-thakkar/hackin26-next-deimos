@@ -141,7 +141,7 @@ export const JA = {
 	},
 	PPPR_LOAD_MORE: '他のレビュー',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100％安全なお支払い',
 	PBTI_TITLE_2: '信頼のお支払い',
 	PBTI_TITLE_3: 'お問合せ',
@@ -397,7 +397,7 @@ export const JA = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '氏名を追加',
 	CPUD_ERROR_WEIGHT: '有効な体重を入力してください',
 	CPUD_ERROR_MAX_PAX: 'このツアーには最大{0}人が参加できます',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'カードに印刷されている名前を追加',
+	CARD_HOLDER_NAME_ERROR: 'カードに印刷されている名前を追加',
 	CPUD_ENTER_VALID_CARD: '有効カードを入力してください',
 	CPUD_MIN_CVV_ERROR: '三つの文字以上が必要です',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -1015,11 +1015,6 @@ export const JA = {
 		USE_MY_LOCATION: 'Use my location',
 		TOP_LOCATION: 'Top Locations',
 		EXPLORE_LOCATIONS: 'Explore all destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
-			CTA: 'Explore Digital Experiences',
-		},
 		SEARCHING: 'Searching...',
 	},
 	HOME_PAGE: {
@@ -1053,7 +1048,6 @@ export const JA = {
 	},
 	PAYMENT_METHOD: {
 		CARD: 'Credit or Debit Card',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	CHECKOUT_INACTIVITY_DESCRIPTION:

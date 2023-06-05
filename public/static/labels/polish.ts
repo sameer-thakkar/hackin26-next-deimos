@@ -554,7 +554,7 @@ export const PL = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Wprowadź pełne imię i nazwisko',
 	CPUD_ERROR_WEIGHT: 'Wprowadź prawidłową wagę',
 	CPUD_ERROR_MAX_PAX: 'Na tę wycieczkę może udać się maksymalnie {0} ludzi',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Wprowadź imię i nazwisko z karty',
+	CARD_HOLDER_NAME_ERROR: 'Wprowadź imię i nazwisko z karty',
 	CPUD_ENTER_VALID_CARD: 'Wprowadź ważną kartę',
 	CPUD_MIN_CVV_ERROR: 'Wymagane minimalnie 3 znaki',
 	CPUD_EXPIRED_CARD_ERROR: 'Ta karta wygasła, spróbuj użyć innej',
@@ -1301,11 +1301,6 @@ export const PL = {
 		USE_MY_LOCATION: 'Użyj mojej lokalizacji',
 		TOP_LOCATION: 'Popularne miejsca',
 		EXPLORE_LOCATIONS: 'Odkryj wszystkie miejsca',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Hmm, jeszcze nas tam nie ma. Spróbuj wyszukać inne miasto lub sprawdź nasze cyfrowe wycieczki.',
-			CTA: 'Odkryj cyfrowe wycieczki',
-		},
 		SEARCHING: 'Wyszukiwanie...',
 	},
 	HOME_PAGE: {
@@ -1386,7 +1381,6 @@ export const PL = {
 	IN: 'w',
 	PAYMENT_METHOD: {
 		CARD: 'Karta kredytowa lub debetowa',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	EXPLORE_MORE: 'ODKRYJ WIĘCEJ',
 	MY_WISHLIST_SINGULAR: 'Moja lista życzeń',

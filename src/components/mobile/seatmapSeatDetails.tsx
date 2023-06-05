@@ -65,7 +65,6 @@ class SeatmapSeatDetails extends React.Component<Props, State> {
 		this.setState({ isRemovedSeat: false });
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onCloseClick(id);
-
 		const flowType = getAnalyticsFlowType(pricing);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SELECT_UNDO_CLICK,

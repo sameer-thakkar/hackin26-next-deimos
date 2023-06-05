@@ -176,7 +176,7 @@ export const EN = {
 	MORE_PHOTO: 'more',
 	MORE_PHOTOS: 'more',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100% SECURE PAYMENTS',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'HAVE A QUESTION?',
@@ -571,10 +571,10 @@ export const EN = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please add the full name',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
 	CPUD_ERROR_MAX_PAX: 'Maximum {0} people are allowed for this tour',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Add name as printed on the card',
-	CPUD_ENTER_VALID_CARD: 'Enter valid card',
+	CARD_HOLDER_NAME_ERROR: 'Add name as printed on the card',
+	CPUD_ENTER_VALID_CARD: 'Enter a valid card number',
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
-	CPUD_EXPIRED_CARD_ERROR: 'This card is expired, please try another',
+	CPUD_EXPIRED_CARD_ERROR: 'Invalid expiry date',
 	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
 	SIGN_IN_TO_APPLY: {
 		message: 'You need to {0} to apply this coupon.',
@@ -1399,11 +1399,6 @@ export const EN = {
 		USE_MY_LOCATION: 'Use my location',
 		TOP_LOCATION: 'Top Destinations',
 		EXPLORE_LOCATIONS: 'Explore all destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
-			CTA: 'Explore Digital Experiences',
-		},
 		SEARCHING: 'Searching...',
 	},
 	HOME_PAGE: {
@@ -1491,7 +1486,6 @@ export const EN = {
 	IN: 'in',
 	PAYMENT_METHOD: {
 		CARD: 'Credit or Debit Card',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	EXPLORE_MORE: 'EXPLORE MORE',
 

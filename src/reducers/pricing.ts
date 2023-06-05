@@ -287,8 +287,6 @@ export const pricingStore = (state = {}, action) => {
 					productId,
 					variantId,
 					pricingJSON,
-					isDigitalExperience,
-					inventoryTimeZone,
 					variants,
 					currenciesMap,
 					flushExistingInventories = false,
@@ -296,27 +294,22 @@ export const pricingStore = (state = {}, action) => {
 				},
 			} = action;
 			const { fromDate, toDate } = pricingJSON;
-			const finalPricingJson = isDigitalExperience
-				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
-				: pricingJSON;
-			const currentAvailabilities = !flushExistingInventories
-				? (state as any)?.byProductId?.[String(productId)]
-						?.availabilities ?? []
-				: [];
+			const currentAvailabilities =
+				(state as any)?.byProductId?.[String(productId)]
+					?.availabilities ?? [];
 
 			const pricing = createPricingFromJson(
-				finalPricingJson,
+				pricingJSON,
 				variantId,
 				variants,
-				currenciesMap[finalPricingJson?.currencyCode],
+				currenciesMap[pricingJSON?.currencyCode],
 				currentAvailabilities,
 				inventoryStructure,
 			);
 			return {
 				...state,
 				byProductId: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-					...state['byProductId'],
+					...(state as any)['byProductId'],
 					[String(productId)]: pricing,
 				},
 				byProductIdCopy: {
@@ -346,8 +339,7 @@ export const pricingStore = (state = {}, action) => {
 				...state,
 
 				byProductId: {
-					// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-					...state['byProductId'],
+					...(state as any)['byProductId'],
 					[String(productId)]: pricing,
 				},
 			};

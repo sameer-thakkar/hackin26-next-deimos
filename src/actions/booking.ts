@@ -313,6 +313,16 @@ export const setCardNumber = (cardNumber: any) => ({
 	type: ActionTypes.SET_CARD_NUMBER,
 });
 
+export const setCardFirst6 = (cardFirst6: any) => ({
+	cardFirst6,
+	type: ActionTypes.SET_CARD_FIRST_6,
+});
+
+export const setCardLast4 = (cardLast4: any) => ({
+	cardLast4,
+	type: ActionTypes.SET_CARD_LAST_4,
+});
+
 export const setCardMonthExpiry = (month: any) => ({
 	month,
 	type: ActionTypes.SET_CARD_MONTH_EXPIRY,
@@ -334,10 +344,22 @@ export const setCardAddress = (key: any, val: any) => ({
 	type: ActionTypes.SET_CARD_ADDRESS,
 });
 
-export const setCardDetails = (id: any, paymentCardDetails: any) => ({
-	id: String(id),
-	paymentCardDetails,
-	type: ActionTypes.SET_CARD_DETAILS,
+export const setEncryptedCardDetails = ({
+	encryptedFieldName,
+	encryptedFieldValue,
+}: any) => ({
+	payload: {
+		encryptedFieldName,
+		encryptedFieldValue,
+	},
+	type: ActionTypes.SET_ENCRYPTED_CARD_DETAILS,
+});
+
+export const setEncryptedCardValidity = (isValid: boolean) => ({
+	payload: {
+		isValid,
+	},
+	type: ActionTypes.SET_ENCRYPTED_CARD_VALIDITY,
 });
 
 export const setUserDetails = (id: any, userDetails: any) => ({

@@ -32,5 +32,6 @@ helm upgrade -i next-deimos ${HELM_REPOSITORY}/next-deimos  -n ${DEPLOY_NAMESPAC
   --set environmentVariables.NEXT_PUBLIC_BASE_HOST=${DEPLOY_NAMESPACE}.test-headout.com \
   --set environmentVariables.NEXT_PUBLIC_BASE_URL=https://${DEPLOY_NAMESPACE}.test-headout.com \
   --set environmentVariables.NEXT_PUBLIC_NODE_ENV=ondemand \
+  --set environmentVariables.NEXT_PUBLIC_HEADOUT_ROOT_DOMAIN=headout.com \
 
    echo "Next-Deimos Deployed in ${DEPLOY_NAMESPACE}"

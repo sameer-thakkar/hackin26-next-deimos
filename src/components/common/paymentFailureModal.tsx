@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import Lottie from 'react-lottie';
-import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
@@ -15,10 +13,6 @@ import LoaderLottie from 'Assets/lottie/loader.json';
 import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 import { trackEvent } from 'Utils/analytics';
-import PlatformUtils from 'Utils/platformUtils';
-import { getBooking } from 'Utils/stateUtils';
-
-import { setPaymentError } from 'Actions/booking';
 
 import { BOOKING_STATUS, MODAL_CLOSE_REASON } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -123,8 +117,8 @@ const PaymentFailureModal = ({
 	bookingStatus,
 	booking,
 	setPaymentError,
+	isMobile,
 }: any) => {
-	const isMobile = !PlatformUtils.isDesktop();
 	const { paymentError, userFields } = booking;
 	const [eventTriggered, setEventTriggered] = React.useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
@@ -182,59 +176,57 @@ const PaymentFailureModal = ({
 		setPaymentError({ id, error: null });
 	};
 
-	const getModalContent = () => {
-		return (
-			<div>
-				<Conditional if={isPending}>
-					<div className='loader'>
-						<Lottie
-							options={{
-								animationData: LoaderLottie,
-								renderSettings: {
-									preserveAspectRatio: 'xMidYMid slice',
-								},
-							}}
-							height={50}
-						/>
-					</div>
-					<span className='modal-heading'>
-						{strings.TRANSACTION_PROCESSING}
-					</span>
-					<p className='modal-subtext'>{strings.DO_NOT_REFRESH}</p>
-				</Conditional>
+	const getModalContent = () => (
+		<div>
+			<Conditional if={isPending}>
+				<div className='loader'>
+					<Lottie
+						options={{
+							animationData: LoaderLottie,
+							renderSettings: {
+								preserveAspectRatio: 'xMidYMid slice',
+							},
+						}}
+						height={50}
+					/>
+				</div>
+				<span className='modal-heading'>
+					{strings.TRANSACTION_PROCESSING}
+				</span>
+				<p className='modal-subtext'>{strings.DO_NOT_REFRESH}</p>
+			</Conditional>
 
-				<Conditional if={paymentError}>
-					<AlertIconSvg className='alert-icon' />
-					<span className='modal-heading'>
-						{strings.TRANSACTION_FAILED}
-					</span>
-					<p className='modal-subtext'>
-						{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
-							paymentError?.code
-						] || paymentError?.message}
-					</p>
-					<div className='button-wrapper'>
-						<Button
-							width='full'
-							tailwind='rounded-lg p-1.5'
-							handleClick={() => closeModal('CTA')}
-							bgcolor={colors.PURPS}
+			<Conditional if={paymentError}>
+				<AlertIconSvg className='alert-icon' />
+				<span className='modal-heading'>
+					{strings.TRANSACTION_FAILED}
+				</span>
+				<p className='modal-subtext'>
+					{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
+						paymentError?.code
+					] || paymentError?.message}
+				</p>
+				<div className='button-wrapper'>
+					<Button
+						width='full'
+						tailwind='rounded-lg p-1.5'
+						handleClick={() => closeModal('CTA')}
+						bgcolor={colors.PURPS}
+					>
+						<Text
+							typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+							className='block'
+							color='white'
+							weight='bold'
+							style={{ whiteSpace: 'pre' }}
 						>
-							<Text
-								typeSetLabel={TYPE_LABELS.BUTTON_BIG}
-								className='block'
-								color='white'
-								weight='bold'
-								style={{ whiteSpace: 'pre' }}
-							>
-								{strings.RETRY_PAYMENT}
-							</Text>
-						</Button>
-					</div>
-				</Conditional>
-			</div>
-		);
-	};
+							{strings.RETRY_PAYMENT}
+						</Text>
+					</Button>
+				</div>
+			</Conditional>
+		</div>
+	);
 
 	return (
 		<PaymentStatusModal isPending={isPending}>
@@ -263,15 +255,4 @@ const PaymentFailureModal = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
-	return { booking: getBooking(state, id) };
-};
-
-const mapDispatchToProps = {
-	setPaymentError,
-};
-
-export default withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(PaymentFailureModal),
-);
+export default PaymentFailureModal;

@@ -108,6 +108,8 @@ export const KO = {
 		'5': '훌륭한',
 	},
 	PPPR_LOAD_MORE: '{0} 후기 더 알아보기',
+
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100% 안전한 결제 시스템',
 	PBTI_TITLE_2: '안전한 결제',
 	PBTI_TITLE_3: '궁금한 점이 있으신가요?',
@@ -408,7 +410,7 @@ export const KO = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '이름을 추가하세요',
 	CPUD_ERROR_WEIGHT: '정확한 몸무게를 입력하세요',
 	CPUD_ERROR_MAX_PAX: '해당 투어는 최대 {0} 의 인원을 수용합니다',
-	CPUD_ENTER_CREDIT_CARD_EROR: '카드 이름을 입력하세요',
+	CARD_HOLDER_NAME_ERROR: '카드 이름을 입력하세요',
 	CPUD_ENTER_VALID_CARD: '유효한 카드를 입력하세요',
 	CPUD_MIN_CVV_ERROR: '최소 3글자 이상 입력하셔야 합니다',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -996,11 +998,6 @@ export const KO = {
 		USE_MY_LOCATION: 'Use my location',
 		TOP_LOCATION: 'Top Locations',
 		EXPLORE_LOCATIONS: 'Explore all destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
-			CTA: 'Explore Digital Experiences',
-		},
 		SEARCHING: 'Searching...',
 	},
 	HOME_PAGE: {

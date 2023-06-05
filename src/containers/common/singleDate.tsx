@@ -12,7 +12,6 @@ import {
 	getCalendarInventories,
 	getInventory,
 	getInventoryStructure,
-	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 
 import { setBookingDate, setBookingTime } from 'Actions/booking';
@@ -113,7 +112,6 @@ const SingleTourDateSection = ({
 const mapStateToProps = (state: any, ownProps: any) => ({
 	inventory: getInventory(state, ownProps.id),
 	inventoryStructure: getInventoryStructure(state, ownProps.id),
-	isDigitalExperienceCity: isDigitalExperienceCity(state),
 	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 

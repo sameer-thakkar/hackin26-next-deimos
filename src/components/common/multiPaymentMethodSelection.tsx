@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
-// Components
 import SelectionDropdown from 'Components/common/selectionDropdown';
 
 import {
@@ -13,7 +12,6 @@ import {
 	RadioButtonUnselected,
 } from 'Assets/svg/bookingPage';
 
-// Utils
 import {
 	trackCheckoutDropdownClicked,
 	trackPaymentFieldAdded,
@@ -26,7 +24,6 @@ import {
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DROPDOWN_TYPES, PAYMENT_METHOD } from 'Constants/constants';
-// Constants
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -138,6 +135,7 @@ const StyledPaymentMethodCard = styled.div<{
 		}
 	}
 `;
+
 const StyledPaymentMethodsCardsWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -147,6 +145,7 @@ const StyledPaymentMethodsCardsWrapper = styled.div`
 		margin-top: 0.3rem;
 	}
 `;
+
 const StyledPaymentMethodsWrapper = styled.div`
 	margin-top: 8rem;
 
@@ -167,7 +166,7 @@ const StyledPaymentMethodsWrapper = styled.div`
 
 type Props = {
 	selectedPaymentMethod?: string;
-	paymentMethodsInfo?: any[];
+	supportedPaymentMethods?: any[];
 	onChange?: (...args: any[]) => any;
 	setFieldValue?: (...args: any[]) => any;
 	customFieldValues?: any;
@@ -178,7 +177,7 @@ type Props = {
 
 const MultiPaymentMethodSelection = ({
 	selectedPaymentMethod,
-	paymentMethodsInfo,
+	supportedPaymentMethods,
 	onChange,
 	setFieldValue,
 	customFieldValues,
@@ -186,14 +185,14 @@ const MultiPaymentMethodSelection = ({
 	trackPaymentDetailsAdded,
 	renderCardDetails,
 }: Props) => {
-	const availablePaymentMethods = getPaymentOptions(paymentMethodsInfo);
+	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
 		selectedPaymentMethod = availablePaymentMethods[0].value;
 	}
 
-	const customFields = paymentMethodsInfo?.find(
-		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
+	const customFields = supportedPaymentMethods?.find(
+		({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
 	React.useEffect(() => {
 		const jsCustomFields = customFields;
@@ -259,7 +258,7 @@ const MultiPaymentMethodSelection = ({
 								trackCheckoutDropdownClicked({
 									dropdownType: DROPDOWN_TYPES.PAYMENT_FIELD,
 									[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
-										paymentMethodsInfo?.length,
+										supportedPaymentMethods?.length,
 									[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
 										selectedPaymentMethod,
 								});
@@ -339,7 +338,7 @@ const MultiPaymentMethodSelection = ({
 											className='block display-name'
 										>
 											{getPaymentMethodDisplayName(
-												paymentMethodsInfo,
+												supportedPaymentMethods,
 												paymentMethod,
 											)}
 											<Icon className='icon' />

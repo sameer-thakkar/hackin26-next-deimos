@@ -13,6 +13,7 @@ import HorizontalDateList from 'Containers/common/horizontalDateList';
 import Logo from 'Containers/common/logo';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 
 import { VerticalLineSvg } from 'Assets/svg/bookingPage';
 
@@ -215,7 +216,6 @@ class SeatmapTour extends SeatmapTourBase {
 		const {
 			product: { id },
 			pricing,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
@@ -256,6 +256,8 @@ class SeatmapTour extends SeatmapTourBase {
 			onDeleteSeatFromSelectedSeatsValidationDetails,
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			host,
+			mbName,
+			setPaymentError,
 		} = this.props;
 		const { name, id } = product;
 		const { selectedDate, selectedTime } = booking;
@@ -331,7 +333,6 @@ class SeatmapTour extends SeatmapTourBase {
 				</BookingPageHeader>
 				<div className='seatmap-all-elements-wrapper'>
 					<SeatmapTimeSelection
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						seatSVG={seatSVG}
 						pricing={pricing}
 						product={product}
@@ -355,6 +356,12 @@ class SeatmapTour extends SeatmapTourBase {
 						seatmapLoadStartedTimestamp={
 							seatmapLoadStartedTimestamp
 						}
+						mbName={mbName}
+					/>
+					<PaymentFailureModal
+						booking={booking}
+						setPaymentError={setPaymentError}
+						bookingStatus={this.getBookingStatus()}
 					/>
 				</div>
 			</div>

@@ -13,7 +13,6 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
-import { DigitalExperienceIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
@@ -170,28 +169,6 @@ const ResultsItem = styled.div`
 	}
 `;
 
-const ExploreDigitalExperienceSection = styled.div`
-	display: flex;
-	align-items: center;
-	padding: 1.6em;
-	cursor: pointer;
-
-	&:hover {
-		background: ${colors.GREY['F8']};
-	}
-
-	.digital-icon {
-		width: 1.6em;
-		height: 1.6em;
-		margin-right: 0.8em;
-	}
-
-	.explore-dex-text {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	}
-`;
-
 const SeparationSection = styled.div`
 	margin: 0.8em 1.6em;
 	width: calc(100% - 3.2em);
@@ -275,10 +252,7 @@ class CitiesPage extends Component<CitiesPageProps, CitiesPageState> {
 		if (targetClass) {
 			if (
 				!targetClass.includes('search-input-wrapper') &&
-				!targetClass.includes('city-search-input') &&
-				!targetClass.includes('explore-digital-experiences-section') &&
-				!targetClass.includes('digital-icon') &&
-				!targetClass.includes('explore-dex-text')
+				!targetClass.includes('city-search-input')
 			) {
 				this.setState({
 					isCitySearchInputFocused: false,
@@ -375,7 +349,6 @@ class CitiesPage extends Component<CitiesPageProps, CitiesPageState> {
 			cityInputValue,
 			isCitySearchInputFocused,
 			cityCodeSearchResults,
-			isFetchingResults,
 		} = this.state;
 		const showCloseByCities =
 			closeByCityCodes && closeByCityCodes.length > 0 && !cityInputValue;
@@ -391,13 +364,7 @@ class CitiesPage extends Component<CitiesPageProps, CitiesPageState> {
 			recentCitySearches &&
 			recentCitySearches.length === 0 &&
 			!cityInputValue;
-		const doesCitySearchResultExists = !!(
-			cityCodeSearchResults && (cityCodeSearchResults as any).length > 0
-		);
-		const noResultsFound =
-			!doesCitySearchResultExists &&
-			!!cityInputValue &&
-			!isFetchingResults;
+
 		return (
 			<>
 				<MainContainer>
@@ -472,50 +439,12 @@ class CitiesPage extends Component<CitiesPageProps, CitiesPageState> {
 													true,
 												)}
 											</Conditional>
-
-											<Conditional if={noResultsFound}>
-												<Link
-													href={
-														'/[lang]/tours-city-digital-experiences'
-													}
-													as={`${
-														lang
-															? `/${lang}`
-															: '/en'
-													}/tours-city-digital-experiences`}
-												>
-													<ExploreDigitalExperienceSection className='explore-digital-experiences-section'>
-														<DigitalExperienceIcon className='digital-icon' />
-														<span className='explore-dex-text'>
-															{
-																strings
-																	.CITY_SEARCH_PAGE
-																	.DIGITAL_EXPERIENCES
-																	.CTA
-															}
-														</span>
-													</ExploreDigitalExperienceSection>
-												</Link>
-											</Conditional>
-
-											<Conditional if={isFetchingResults}>
-												<ExploreDigitalExperienceSection className='explore-digital-experiences-section'>
-													<span className='explore-dex-text'>
-														{
-															strings
-																.CITY_SEARCH_PAGE
-																.SEARCHING
-														}
-													</span>
-												</ExploreDigitalExperienceSection>
-											</Conditional>
 										</CitySearchResultsDropdown>
 									</Conditional>
 								</SearchInputContainer>
 							</ContentContainer>
 						</ContentWrapper>
 					</CitySearchBanner>
-
 					<Conditional if={showRecentSearchesCarousel}>
 						<div className='core-column-container'>
 							<FeedSectionHeader
@@ -528,7 +457,6 @@ class CitiesPage extends Component<CitiesPageProps, CitiesPageState> {
 							/>
 						</div>
 					</Conditional>
-
 					<Conditional if={showTopDestinations}>
 						<div className='core-column-container'>
 							<FeedSectionHeader

@@ -8,28 +8,19 @@ import {
 	trackEvent,
 	trackOrderFailure,
 } from 'Utils/analytics';
-import {
-	getBookingData,
-	getVariantBookingRequest,
-	updateBookingDateTimezone,
-} from 'Utils/bookingUtils';
+import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
+import { isNonEmptyObject } from 'Utils/gen';
 import {
 	error as errorfromLogUtils,
 	logClientMessages,
 	warn,
 } from 'Utils/logUtils';
-import { fetchPaymentToken } from 'Utils/paymentUtils';
+import { fetchPaymentToken, handle3DSRedirect } from 'Utils/paymentUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
-import {
-	getCurrentCityTimeZone,
-	getOriginalPricingObject,
-	getSandboxID,
-	getUser,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
+import { getSandboxID, getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -80,18 +71,21 @@ const createOnBookingSuccess =
 				name: 'cardCountry',
 				value: paymentInfo?.country,
 			});
-		const performRedirect = json.redirect?.performRedirect;
-		if (performRedirect) {
-			window.location.replace(json.redirect.redirectUrl);
-			return Promise.reject(
-				`Redirect Type: ${json.redirect.redirectType}`,
-			);
+		const { chargeAction, risky } = json;
+		if (chargeAction) {
+			handle3DSRedirect({ bookingRequest, chargeAction });
+
+			return Promise.reject(`Redirect Type: ${chargeAction.actionType}`);
 		}
-		if (json.risky) {
+
+		if (risky) {
 			enterMicroauthFlow({ dispatch, json, bookingRequest, id });
+
 			return Promise.reject(warn('Risky Payment'));
 		}
+
 		dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
+
 		return Promise.resolve(json);
 	};
 
@@ -101,10 +95,10 @@ const createOnBookingSuccess =
  * @param paymentToken
  */
 const createOnBookingError =
-	(bookingRequest: any, paymentToken: any) =>
+	(bookingRequest: any, paymentToken?: any) =>
 	(dispatch: React.Dispatch<any>) =>
 	(err: any) => {
-		if (err && paymentToken.failure) {
+		if (err && paymentToken?.failure) {
 			paymentToken.failure(err);
 		}
 		const error = new Error((err && err.message) || 'Unknown error');
@@ -161,32 +155,56 @@ const createOnBookingError =
 		return Promise.reject(error);
 	};
 
-/**
- * Creates bookWithToken function that sends a booking request with the payment token
- *
- * paymentToken = {token, success, failure}
- * @param bookingRequest
- */
-const createBookWithToken =
+const getAffiliateData = () => {
+	const cookies = parseCookies();
+	const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
+	let affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
+	const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
+
+	// This cookie is used to track affiliate conversions through Impact.com.
+	const impactClickId = cookies[COOKIE.IMPACT_CLICK_ID];
+
+	let affiliateMetadata = affiliateUTMInfo;
+
+	if (travelPayoutsSubID && affiliateUTMInfo) {
+		affiliateMetadata = affiliateUTMInfo.concat(
+			`&sub_id=${travelPayoutsSubID}`,
+		);
+	}
+	if (impactClickId) {
+		if (!affiliatePublicKey) {
+			affiliatePublicKey = IMPACT_AFFILIATE_CODE;
+		}
+		const impactParam = `${QUERY_PARAM.IMPACT_CLICK_ID}=${impactClickId}`;
+		affiliateMetadata = affiliateUTMInfo
+			? affiliateUTMInfo.concat(`&${impactParam}`)
+			: impactParam;
+	}
+	return { affiliateMetadata, affiliatePublicKey, impactClickId };
+};
+
+const routeToPaymentGateway =
 	(bookingRequest: {
 		pricing: any;
 		booking: any;
 		comment: any;
 		paymentGateway: any;
+		paymentGatewayType: any;
 		paymentCard: any;
 		paymentMethod: any;
 		externalPaymentSourceInfo: any;
 		subscriptions: any;
 		product: any;
 	}) =>
-	(dispatch: any, getState: any) =>
-	(paymentToken: {
+	(dispatch: any) =>
+	(paymentToken?: {
 		country: any;
 		token: any;
 		cardHolderName: any;
 		success: () => void;
 	}) => {
 		const {
+			product,
 			pricing,
 			booking,
 			comment,
@@ -195,64 +213,31 @@ const createBookWithToken =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
-			product,
 		} = bookingRequest;
-		const { cardNumber } = paymentCard;
-		sendVariableToDataLayer({
-			name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
-			value: paymentToken.country,
-		});
+		const { cardHolderName, cardLast4, cardFirst6, encryptedCardDetails } =
+			paymentCard;
+		if (paymentToken) {
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
+				value: paymentToken.country,
+			});
+		}
 		const paymentInfo = {
-			token: paymentToken.token,
-			country: paymentToken.country,
-			cardHolderName: paymentToken.cardHolderName,
-			cardFirst6: cardNumber.substr(0, 6),
-			cardFirst8: cardNumber.substr(0, 8),
-			cardLast4: cardNumber.substr(cardNumber.length - 4),
+			cardHolderName: paymentToken?.cardHolderName || cardHolderName,
+			cardFirst6,
+			cardLast4,
+			...(isNonEmptyObject(encryptedCardDetails) && {
+				encryptedCardDetails,
+			}),
+			...(paymentToken && { token: paymentToken.token }),
+			...(paymentToken && { country: paymentToken.country }),
 		};
-		const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-			getState(),
-		);
-		const targetTimezone = getCurrentCityTimeZone(getState());
-		const { id } = booking;
-		const finalPricing = isDigitalExperienceCity
-			? getOriginalPricingObject(getState(), id)
-			: pricing;
-		const finalBooking = isDigitalExperienceCity
-			? updateBookingDateTimezone({
-					booking,
-					targetTimezone,
-			  })
-			: booking;
-
-		const cookies = parseCookies();
-		const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
-		let affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
-		const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
-
-		// This cookie is used to track affiliate conversions through Impact.com.
-		const impactClickId = cookies[COOKIE.IMPACT_CLICK_ID];
-
-		let affiliateMetadata = affiliateUTMInfo;
-
-		if (travelPayoutsSubID && affiliateUTMInfo) {
-			affiliateMetadata = affiliateUTMInfo.concat(
-				`&sub_id=${travelPayoutsSubID}`,
-			);
-		}
-		if (impactClickId) {
-			if (!affiliatePublicKey) {
-				affiliatePublicKey = IMPACT_AFFILIATE_CODE;
-			}
-			const impactParam = `${QUERY_PARAM.IMPACT_CLICK_ID}=${impactClickId}`;
-			affiliateMetadata = affiliateUTMInfo
-				? affiliateUTMInfo.concat(`&${impactParam}`)
-				: impactParam;
-		}
-
+		const { affiliateMetadata, affiliatePublicKey, impactClickId } =
+			getAffiliateData();
 		const bookingData = getBookingData({
-			pricing: finalPricing,
-			booking: finalBooking,
+			product,
+			pricing,
+			booking,
 			paymentInfo,
 			comment,
 			affiliateMetadata,
@@ -260,12 +245,12 @@ const createBookWithToken =
 			paymentMethod,
 			externalPaymentSourceInfo,
 			subscriptions,
-			product,
 		});
 
 		const headers = affiliatePublicKey
 			? {
 					[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
+					[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 			  }
 			: null;
 
@@ -274,7 +259,7 @@ const createBookWithToken =
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 			.then(response => response.json())
 			.then(json => {
-				if (paymentToken.success) paymentToken.success();
+				if (paymentToken?.success) paymentToken.success();
 
 				// Attribute conversion to impact for the first successful booking
 				if (impactClickId) {
@@ -298,12 +283,14 @@ const sendBookingRequest = (bookingRequest: any) => (dispatch: any) => {
 	const { booking, paymentMethod } = bookingRequest;
 	const breakup = getBreakupObject(booking);
 	const finalPrice = getPricePayable(breakup);
-	const bookWithToken = dispatch(createBookWithToken(bookingRequest));
+	const createBooking = dispatch(routeToPaymentGateway(bookingRequest));
+
 	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
-		return bookWithToken({ token: '' });
+		return createBooking();
 	}
+
 	return fetchPaymentToken(bookingRequest)
-		.then(bookWithToken)
+		.then(createBooking)
 		.catch(error => {
 			dispatch(
 				madeBooking({ id: booking.id, status: BOOKING_STATUS.ERROR }),
@@ -340,6 +327,7 @@ const commonMakeBooking =
 			}
 			dispatch(makingBooking({ id }));
 			dispatch(incrementAPICount());
+
 			return dispatch(sendBookingRequest(bookingRequest))
 				.then(dispatch(createOnBookingSuccess(bookingRequest)))
 				.then(successCallback)

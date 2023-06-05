@@ -1,6 +1,8 @@
 import dayjs from 'Utils/dayjsUtil';
+import { isNonEmptyObject } from 'Utils/gen';
 
 import {
+	ADYEN,
 	FIELD_LEVEL,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
@@ -141,37 +143,71 @@ export const getFieldId = ({ name }: any) => {
 	}
 };
 
-export const validatePromoCodeInBookingData = (_booking: any) => ({
+export const validatePromoCodeInBookingData = () => ({
 	isValid: true,
 	error: '',
 });
 
 export const validateCardDetailsInBookingData = (cardDetails: any) => {
-	const { cardHolderName, cardNumber, month, year, cvv } = cardDetails;
-	const numberError = () =>
-		checkCardDetail(cardNumber, 1, 19, null, null)
-			? ''
-			: strings.CPUD_CARD_ERROR_NUMBER;
-	const monthError = () =>
-		checkCardDetail(month, 1, 2, 1, 12)
-			? ''
-			: strings.CPUD_CARD_ERROR_MONTH;
-	const yearError = () =>
-		checkCardDetail(year, 2, 2, 17, 99) ? '' : strings.CPUD_CARD_ERROR_YEAR;
-	const cvvError = () =>
-		checkCardDetail(cvv, 3, 4, null, null)
-			? ''
-			: strings.CPUD_CARD_ERROR_CVV;
+	const {
+		cardHolderName,
+		cardNumber,
+		month,
+		year,
+		cvv,
+		encryptedCardDetails,
+	} = cardDetails;
+
 	const nameError = () =>
 		cardHolderName && cardHolderName.length > 0
 			? ''
 			: strings.CPUD_CARD_ERROR_NAME;
+
+	let numberError, monthError, yearError, cvvError;
+
+	if (isNonEmptyObject(encryptedCardDetails)) {
+		numberError = () =>
+			encryptedCardDetails?.[ADYEN.FIELD_TYPE.CARD_NUMBER]
+				? ''
+				: strings.CPUD_CARD_ERROR_NUMBER;
+		monthError = () =>
+			encryptedCardDetails?.[ADYEN.FIELD_TYPE.EXPIRY_MONTH]
+				? ''
+				: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		yearError = () =>
+			encryptedCardDetails?.[ADYEN.FIELD_TYPE.EXPIRY_YEAR]
+				? ''
+				: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		cvvError = () =>
+			encryptedCardDetails?.[ADYEN.FIELD_TYPE.CVV]
+				? ''
+				: strings.CPUD_CARD_ERROR_CVV;
+	} else {
+		numberError = () =>
+			checkCardDetail(cardNumber, 1, 19, null, null)
+				? ''
+				: strings.CPUD_CARD_ERROR_NUMBER;
+		monthError = () =>
+			checkCardDetail(month, 1, 2, 1, 12)
+				? ''
+				: strings.CPUD_CARD_ERROR_MONTH;
+		yearError = () =>
+			checkCardDetail(year, 2, 2, 17, 99)
+				? ''
+				: strings.CPUD_CARD_ERROR_YEAR;
+		cvvError = () =>
+			checkCardDetail(cvv, 3, 4, null, null)
+				? ''
+				: strings.CPUD_CARD_ERROR_CVV;
+	}
+
 	const error =
+		nameError() ||
 		numberError() ||
 		monthError() ||
 		yearError() ||
-		cvvError() ||
-		nameError();
+		cvvError();
+
 	const isValid = !error;
 	return { isValid, error };
 };

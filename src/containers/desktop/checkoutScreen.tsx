@@ -22,6 +22,7 @@ import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import CustomFieldsContainer from 'Containers/desktop/customFields';
 
+import AdyenPaymentFields from 'Components/common/adyenPaymentFields';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -30,6 +31,7 @@ import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
@@ -84,6 +86,10 @@ import {
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import {
+	getPaymentGatewayCredentials,
+	getPaymentMethodInfo,
+} from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import {
 	getSelectPageURL,
@@ -101,9 +107,9 @@ import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
-	LIVE_PRICING,
 	NORMAL_BOOKING_FLOW,
 	PAGE_TYPE,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -210,7 +216,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentCard,
 			onStageChange,
 			user,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
@@ -238,7 +244,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paxValidation,
 			paxAvailability,
 			paymentMethod,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 			tour,
@@ -391,10 +397,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			booking,
 			onFetchBreakup,
 			pricing,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			paymentCard,
 			customPaymentFieldValues,
 			product,
+			location,
 		} = this.props;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -409,7 +416,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
-			paymentMethodsInfo: prevPaymentMethodsInfo,
+			supportedPaymentMethods: prevSupportedPaymentMethods,
 		} = prevProps;
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const breakup = getBreakupObject(booking);
@@ -425,16 +432,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		if (
-			paymentMethodsInfo &&
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			supportedPaymentMethods &&
+			prevSupportedPaymentMethods?.length !==
+				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
-				paymentMethodsInfo[0]?.paymentMethod,
+				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
 			this.setState({
-				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
 			});
 		}
+
+		this.handle3DSLoadingState(window?.location || location);
 
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
@@ -515,8 +525,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			didPaymentDetailsUpdate =
 				paymentMethod !== prevPaymentMethod ||
 				prevCustomPaymentFieldValues !== customPaymentFieldValues;
-			const customFields = paymentMethodsInfo?.find(
-				({ paymentMethod: method }) => method === paymentMethod,
+			const customFields = supportedPaymentMethods?.find(
+				({ paymentMethod: method }: any) => method === paymentMethod,
 			)?.customFields;
 			paymentDetailsValidity = !(
 				customFields?.length > 0 &&
@@ -786,20 +796,51 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderSecurePaymentInfo = () => {
-		// @ts-expect-error TS(2339): Property 'paymentMethodsInfo' does not exist on ty... Remove this comment to see the full error message
-		const { forceValidate, paymentMethodsInfo } = this.state;
 		const {
+			lang,
 			booking,
 			onMonthChange,
 			onCVVChange,
 			onCardHolderNameChange,
 			onCardNumberChange,
+			onCardFirst6Change,
+			onCardLast4Change,
 			onYearChange,
+			changeEncryptedCardDetails,
+			changeEncryptedCardValidity,
 			onAddressChange,
 			paymentCard,
 			pricing,
+			supportedPaymentMethods,
+			paymentGatewayCredentials,
 		} = this.props;
+		const { forceValidate } = this.state;
 		const { profileType } = this.getProcessedData();
+		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: PAYMENT_METHOD.CARD,
+		});
+		const { publicKey } = getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway,
+		});
+
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
+			return (
+				<AdyenPaymentFields
+					lang={lang}
+					paymentCard={paymentCard}
+					onCardHolderNameChange={onCardHolderNameChange}
+					changeEncryptedCardDetails={changeEncryptedCardDetails}
+					changeEncryptedCardValidity={changeEncryptedCardValidity}
+					onCardFirst6Change={onCardFirst6Change}
+					onCardLast4Change={onCardLast4Change}
+					forceValidate={forceValidate}
+					clientKey={publicKey}
+				/>
+			);
+		}
+
 		return (
 			<PaymentCardComponent
 				booking={booking}
@@ -813,7 +854,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				onAddressChange={onAddressChange}
 				paymentCard={paymentCard}
 				forceValidate={forceValidate}
-				paymentMethodsInfo={paymentMethodsInfo}
+				supportedPaymentMethods={supportedPaymentMethods}
 			/>
 		);
 	};
@@ -828,6 +869,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const isReservationFlowType = isReservationFlow(product);
 		const showPaxSelectionElem =
 			isNotSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
+
 		return (
 			<>
 				<Text
@@ -871,7 +913,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderPaymentSection = () => {
 		const {
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
@@ -885,6 +927,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.getProcessedData();
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
+
 		return (
 			<>
 				<Conditional if={pricePayable > 0}>
@@ -898,10 +941,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							});
 							this.sendPaymentSelectedEvent(
 								paymentMethod,
-								paymentMethodsInfo,
+								supportedPaymentMethods,
 							);
 						}}
-						paymentMethodsInfo={paymentMethodsInfo}
+						supportedPaymentMethods={supportedPaymentMethods}
 						setFieldValue={onSettingCustomPaymentFieldValue}
 						customFieldValues={customPaymentFieldValues}
 						forceValidate={forceValidate}
@@ -1015,7 +1058,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => {
-		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 		const { lang } = this.props;
 		const { selectionMap, profileType, groupSize, product } =
 			this.getProcessedData();
@@ -1096,7 +1138,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			booking,
 			productTags,
-			paymentMethodsInfo,
 			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
 			flowType,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
@@ -1111,6 +1152,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onVariantChange,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
+			setPaymentError,
 		} = this.props;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1120,6 +1162,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isBroadwaySessionExpired,
 			showLivePricePopup,
 			showPriceChangeStrip,
+			showLoader,
 		} = this.state;
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
@@ -1130,11 +1173,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tourId: selectedTourId,
 		});
 		const childrenProps = this.getChildrenProps();
-		const bookButtonText = getBookButtonText(
-			// @ts-expect-error TS(2554): Expected 0 arguments, but got 2.
-			paymentMethodsInfo,
-			paymentMethod,
-		);
+		const bookButtonText = getBookButtonText();
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const dismissTimeoutModal = () => {
 			remove(RESERVATION_SESSION_STORAGE_KEY);
@@ -1160,6 +1199,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			router.push(getSelectPageURL(id));
 		};
 		const isReservationFlowType = isReservationFlow(product);
+
+		if (showLoader) {
+			return <PageLoader />;
+		}
+
 		return (
 			<>
 				<BookingFlowHeader />
@@ -1168,7 +1212,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					if={
 						isReservationFlowType &&
 						!!savedSessions &&
-						isBroadwaySessionExpired === false
+						!isBroadwaySessionExpired
 					}
 				>
 					{/* @ts-expect-error TS(2741): Property 'isModal' is missing in type '{ expiryTim... Remove this comment to see the full error message */}
@@ -1216,6 +1260,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 				<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
 					<PaymentFailureModal
+						booking={booking}
+						setPaymentError={setPaymentError}
 						bookingStatus={this.getBookingStatus()}
 					/>
 				</Conditional>

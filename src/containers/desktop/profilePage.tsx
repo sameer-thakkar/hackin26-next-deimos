@@ -84,23 +84,6 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	getActiveTab = () =>
 		this.props.params.profileTypePage || PROFILE_PAGE_TAB.BOOKING;
 
-	getUserImage = () => {
-		const { name, imageUrl } = this.props.user;
-		return (
-			<div className='user-image'>
-				{imageUrl ? (
-					// eslint-disable-next-line @next/next/no-img-element
-					<img
-						alt={name}
-						src={getLargerFacebookImage('320', '320', imageUrl)}
-					/>
-				) : (
-					<DefaultUserImageSvg />
-				)}
-			</div>
-		);
-	};
-
 	getMiddleContentSection = () => {
 		const {
 			// location,

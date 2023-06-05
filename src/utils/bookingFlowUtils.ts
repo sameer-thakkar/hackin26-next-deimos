@@ -609,7 +609,7 @@ export const getConfirmationStage = () => {
 	return BOOKING_FLOW_STAGE.CONFIRMATION;
 };
 
-export const getFlowType = (pricing: any, product: any) => {
+export const getFlowType = (pricing: any, product?: any) => {
 	if (pricing) {
 		if (hasSeatmapEmbeddedUrl(pricing)) {
 			return BOOKING_FLOW_TYPE.SEATMAP;
@@ -1257,11 +1257,6 @@ export const getDefaultPaxType = (pricing: any) => {
 	}
 
 	return null;
-};
-
-export const hasValidPricingInLimitedInventoryData = (pricing: any) => {
-	const availableDatesinStore = getAvailableDates(pricing);
-	return availableDatesinStore?.length > 0;
 };
 
 export const getBookButtonText = () => strings.CPCB_CONFIRM_N_PAY;

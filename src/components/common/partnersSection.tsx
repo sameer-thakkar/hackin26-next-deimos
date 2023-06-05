@@ -1,4 +1,4 @@
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -6,10 +6,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 
-import {
-	PARTNERS_IMAGE_FOLDER_LINK,
-	PARTNERS_IMAGE_PATHS,
-} from 'Constants/constants';
+import { PARTNERS_IMAGES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -56,7 +53,9 @@ const StyledSectionHeaderContainer = styled.div`
 	max-width: 120rem;
 	margin: 0 auto 3.2rem;
 `;
-const TOTAL_PARTNERS = PARTNERS_IMAGE_PATHS.length;
+
+const TOTAL_PARTNERS = PARTNERS_IMAGES.COUNT;
+
 const sliderSettings = {
 	className: 'slider variable-width',
 	dots: false,
@@ -87,15 +86,17 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 				/>
 			</StyledSectionHeaderContainer>
 			<SliderWrapper {...sliderSettings}>
-				{PARTNERS_IMAGE_PATHS.map((imgPath, index) => (
+				{Array.from(new Array(PARTNERS_IMAGES.COUNT), (_, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'
-						key={index + imgPath}
+						key={index}
 					>
 						<Image
 							alt="partner's-logo"
-							src={`${PARTNERS_IMAGE_FOLDER_LINK}/${imgPath}`}
+							src={`${PARTNERS_IMAGES.FOLDER_LINK}/partner-${
+								index + 1
+							}.png`}
 							width={imageWidth}
 							height={imageHeight}
 						/>
@@ -110,15 +111,17 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 					initialSlide: Math.floor(TOTAL_PARTNERS / 2) + 10,
 				}}
 			>
-				{PARTNERS_IMAGE_PATHS.map((imgPath, index) => (
+				{Array.from(new Array(PARTNERS_IMAGES.COUNT), (_, index) => (
 					<div
 						style={{ width: imageWidth }}
 						className='partner-image-container'
-						key={index + imgPath + '-reverse'}
+						key={index + '-reverse'}
 					>
 						<Image
 							alt="partner's-logo"
-							src={`${PARTNERS_IMAGE_FOLDER_LINK}/${imgPath}`}
+							src={`${PARTNERS_IMAGES.FOLDER_LINK}/partner-${
+								index + 1
+							}.png`}
 							width={imageWidth}
 							height={imageHeight}
 						/>

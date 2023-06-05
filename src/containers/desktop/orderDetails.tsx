@@ -15,14 +15,9 @@ import { strings } from 'Constants/strings';
 type Props = {
 	orderDetails?: any;
 	isComboBooking?: boolean;
-	isDigitalExperience?: boolean;
 };
 
-const OrderDetails = ({
-	orderDetails,
-	isComboBooking,
-	isDigitalExperience,
-}: Props) => {
+const OrderDetails = ({ orderDetails, isComboBooking }: Props) => {
 	const isCancelled =
 		orderDetails?.orderStatus === ORDER_STATUS_TYPES.CANCELLED;
 	const orderStatusText = orderDetails?.orderStatus;
@@ -187,10 +182,7 @@ const OrderDetails = ({
 					<div className='item-info'>
 						{orderDetails ? (
 							<span>
-								{isDigitalExperience
-									? orderDetails?.startPoint?.addressLine1 ||
-									  ''
-									: getAddressText(orderDetails?.startPoint)}
+								{getAddressText(orderDetails?.startPoint)}
 							</span>
 						) : (
 							<LineLoader
@@ -279,10 +271,7 @@ const OrderDetails = ({
 				itineraryId={itineraryId}
 			/>
 			{getOrderDetailsSection()}
-
-			<Conditional if={!isDigitalExperience}>
-				{getMapsSection()}
-			</Conditional>
+			{getMapsSection()}
 			{getModifyCancelBookingSection()}
 		</div>
 	);

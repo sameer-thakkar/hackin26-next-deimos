@@ -181,7 +181,7 @@ export const IT = {
 	MORE_PHOTO: 'altra',
 	MORE_PHOTOS: 'altre',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'HAI DOMANDE?',
@@ -555,7 +555,7 @@ export const IT = {
 	CPUD_ERROR_WEIGHT: 'Per favore, inserisci un peso valido',
 	CPUD_ERROR_MAX_PAX:
 		"Questo tour permette l'ammissione di un massimo di {0} persone",
-	CPUD_ENTER_CREDIT_CARD_EROR:
+	CARD_HOLDER_NAME_ERROR:
 		'Inserisci il nome come viene riportato sulla carta',
 	CPUD_ENTER_VALID_CARD: 'Inserisci i dati di una carta valida',
 	CPUD_MIN_CVV_ERROR: 'Sono richiesti un minimo di 3 caratteri',
@@ -1432,11 +1432,6 @@ export const IT = {
 		USE_MY_LOCATION: 'Usa la mia posizione',
 		TOP_LOCATION: 'Destinazioni più richieste',
 		EXPLORE_LOCATIONS: 'Scopri tutte le destinazioni',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, qui non abbiamo disponibilità al momento. Cerca in un'altra città oppure dai un'occhiata alle nostre Esperienze Digitali.",
-			CTA: 'Esplora le esperienze digitali',
-		},
 		SEARCHING: 'Ricerca in corso...',
 	},
 	HOME_PAGE: {
@@ -1525,7 +1520,6 @@ export const IT = {
 	IN: 'a',
 	PAYMENT_METHOD: {
 		CARD: 'Carta di credito o di debito',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	// Wishlist

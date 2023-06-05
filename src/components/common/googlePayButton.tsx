@@ -19,7 +19,7 @@ const GooglePayButtonWrapper = styled.div`
 const GPayButton = ({
 	onClick,
 	lang,
-	disableGpay,
+	disablePaymentMethod,
 	hsid,
 	trackGpayExperiment = true,
 }: any) => {
@@ -43,7 +43,7 @@ const GPayButton = ({
 			onClick,
 		});
 	} catch (e) {
-		disableGpay();
+		disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY);
 		return <div></div>;
 	}
 
@@ -59,14 +59,14 @@ const GPayButton = ({
 	);
 };
 
-const mapDispatchToProps = (dispatch: any) => ({
-	disableGpay() {
-		dispatch(disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY));
-	},
-});
+const mapDispatchToProps = {
+	disablePaymentMethod,
+};
+
 const mapStateToProps = (state: any) => ({
 	hsid: getSandboxID(state),
 });
+
 const GooglePayButton = connect(
 	mapStateToProps,
 	mapDispatchToProps,

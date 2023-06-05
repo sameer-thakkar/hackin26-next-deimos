@@ -220,7 +220,7 @@ export const ID = {
 	OPENS_AT: 'Buka pukul: {0}',
 	VPVS_CLOSES: 'Tutup: {0}',
 	VPVS_CLOSES_AT: 'Tutup pukul: {0}',
-	VPVS_OPERATING_HOURS: 'Jam operasional:\\n{0} - {1}',
+	VPVS_OPERATING_HOURS: 'Jam operasional:\n{0} - {1}',
 	SAVE_PERCENT: 'Hemat {0}%',
 	SAVE_UPTO_PERCENT: 'Hemat hingga {0}%',
 	NEXT: 'Selanjutnya',
@@ -508,7 +508,7 @@ export const ID = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Silakan tambahkan nama lengkap',
 	CPUD_ERROR_WEIGHT: 'Silakan masukkan berat yang valid',
 	CPUD_ERROR_MAX_PAX: 'Jumlah maksimal peserta tur ini adalah {0} orang',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Masukkan nama seperti yang tercetak di kartu',
+	CARD_HOLDER_NAME_ERROR: 'Masukkan nama seperti yang tercetak di kartu',
 	CPUD_ENTER_VALID_CARD: 'Masukkan kartu yang valid',
 	CPUD_MIN_CVV_ERROR: 'Diperlukan minimal 3 karakter',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -1429,11 +1429,6 @@ export const ID = {
 		USE_MY_LOCATION: 'Gunakan lokasi saya',
 		TOP_LOCATION: 'Destinasi Terbaik',
 		EXPLORE_LOCATIONS: 'Jelajahi semua destinasi',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Hmm, layanan kami belum tersedia di sini. Coba cari kota lain atau gunakan Pengalaman Digital kami.',
-			CTA: 'Jelajahi Pengalaman Digital',
-		},
 		SEARCHING: 'Mencari…',
 	},
 	HOME_PAGE: {
@@ -1513,7 +1508,6 @@ export const ID = {
 	IN: 'di',
 	PAYMENT_METHOD: {
 		CARD: 'Kartu Kredit atau Debit',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	MY_WISHLIST_SINGULAR: 'Daftar Keinginan Saya',
 	MY_WISHLIST_PLURAL: 'Daftar Keinginan Saya',

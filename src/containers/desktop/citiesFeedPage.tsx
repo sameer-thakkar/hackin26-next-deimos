@@ -9,7 +9,6 @@ import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
-import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import CityCardList from 'Components/common/cityCardListV2';
@@ -50,7 +49,6 @@ import {
 	getCurrentPage,
 	getHost,
 	getNearByCityCodes,
-	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -125,7 +123,6 @@ const CitiesPageElements = ({
 	location,
 	lang,
 	helmetFunctions,
-	isDigitalExperienceCity,
 	nearByCityCodes,
 	prismicLongFormContent,
 	sections,
@@ -184,14 +181,6 @@ const CitiesPageElements = ({
 		};
 	});
 
-	const feedSectionHeaderTitle = isDigitalExperienceCity
-		? strings.CTP_CFP_BESTSELLERS.title
-		: strings.CTP_CFP_TOP_EXP_IN_CITY.title;
-
-	const feedSectionHeaderCity = isDigitalExperienceCity
-		? ''
-		: cityDisplayName;
-
 	const toursHref = `${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
 
 	const toursLink = `${
@@ -240,8 +229,8 @@ const CitiesPageElements = ({
 							<FeedSectionHeader
 								headingType={'h2'}
 								title={strings.formatString(
-									feedSectionHeaderTitle,
-									feedSectionHeaderCity,
+									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									cityDisplayName,
 								)}
 								onScrollIntoView={trackSectionViews(
 									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -269,12 +258,6 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
-
-					<Conditional if={isDigitalExperienceCity}>
-						<div className='core-column-container'>
-							<StayHomeGiftBanner lang={lang} />
-						</div>
-					</Conditional>
 					<TopAttractionSection
 						lang={lang}
 						cityCode={cityCode}
@@ -393,7 +376,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		query,
 		citiesMap: getCitiesMap(state),
-		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
 		recommendedProductIds,

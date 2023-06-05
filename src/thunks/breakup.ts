@@ -1,20 +1,11 @@
 import { notify } from 'Components/common/notify';
 
 import { isComboVariant } from 'Utils/bookingFlowUtils';
-import {
-	getBreakupRequest,
-	getComboBreakupRequest,
-	updateBookingDateTimezone,
-} from 'Utils/bookingUtils';
+import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
-import {
-	getCurrentCityTimeZone,
-	getOriginalPricingObject,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -31,33 +22,20 @@ import { THUNK_ERROR_CODES, THUNK_ERROR_TYPES } from 'Constants/constants';
 export const fetchBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 
-
 		({ id, booking, pricing, applyingPromo = true }) =>
-		(dispatch: any, getState: any) => {
+		(dispatch: any) => {
 			const promoCode = booking?.promoObject?.promoCode;
 			const { selectedVariantId } = booking;
 			const isCombo = isComboVariant(pricing, selectedVariantId);
 			const timestamp = new Date().getTime();
 			dispatch(fetchingBreakup({ id, promoCode, timestamp }));
-			const isDigitalExperienceCity =
-				isDigitalExperienceCityfromStateUtils(getState());
-			const originalTimezone = getCurrentCityTimeZone(getState());
-			const finalBooking = isDigitalExperienceCity
-				? updateBookingDateTimezone({
-						booking,
-						targetTimezone: originalTimezone,
-				  })
-				: booking;
-			const finalPricing = isDigitalExperienceCity
-				? getOriginalPricingObject(getState(), id)
-				: pricing;
 			const getRequestObj = isCombo
 				? getComboBreakupRequest
 				: getBreakupRequest;
 			// @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
 			const breakupRequest = getRequestObj({
-				booking: finalBooking,
-				pricing: finalPricing,
+				booking,
+				pricing,
 				applyingPromo,
 			});
 
@@ -105,7 +83,6 @@ export const fetchBreakup =
 
 export const fetchSeatmapBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-
 
 		({ id, booking, pricing }) =>
 		(dispatch: any) => {

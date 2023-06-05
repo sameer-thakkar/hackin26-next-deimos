@@ -44,7 +44,6 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
-	DIGITAL_EXPERIENCE_CITY_CODE,
 	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
@@ -81,7 +80,7 @@ const CityPage = (props: any) => {
 	};
 
 	React.useEffect(() => {
-		if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE && cityCode) {
+		if (cityCode) {
 			const imageUrl =
 				props?.helmetFunctions?.openGraphImageParamters?.imageData
 					?.imageUrl;

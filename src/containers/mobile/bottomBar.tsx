@@ -26,7 +26,6 @@ import {
 	getCurrentCityTimeZone,
 	getDomainConfig,
 	getPricing,
-	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -109,7 +108,6 @@ const BottomBarElements = ({
 	nextUrl,
 	nextRoute,
 	pricing,
-	isDigitalExperienceCity,
 	instantCheckout,
 	deactivateNextButton,
 	domainConfig,
@@ -161,17 +159,10 @@ const BottomBarElements = ({
 		if (isFlexStart) {
 			return null;
 		}
-		const timeZone = isDigitalExperienceCity
-			? getLocalTimezoneSuffix()
-			: '';
 		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
 		return hasSingleTour
-			? localDateTime.format(
-					`LT`.concat(timeZone ? ` [${timeZone}]` : ''),
-			  )
-			: localDateTime.format(
-					`MMM D, LT`.concat(timeZone ? ` [${timeZone}]` : ''),
-			  );
+			? localDateTime.format(`LT`)
+			: localDateTime.format(`MMM D, LT`);
 	};
 
 	const getTourFromTourId = (tourId: any) =>
@@ -229,7 +220,6 @@ BottomBarElements.PropTypes = {
 	replaceUrl: PropTypes.bool,
 	show: PropTypes.bool,
 	onClick: PropTypes.func,
-	isDigitalExperienceCity: PropTypes.bool,
 	domainConfig: PropTypes.object,
 };
 
@@ -241,7 +231,6 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	id: ownProps.id,
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
-	isDigitalExperienceCity: isDigitalExperienceCity(state),
 	domainConfig: getDomainConfig(state),
 	experienceTimeZone: getCurrentCityTimeZone(state),
 	checkoutMetadata: getCheckoutMetadataById({ state, id: ownProps.id }),

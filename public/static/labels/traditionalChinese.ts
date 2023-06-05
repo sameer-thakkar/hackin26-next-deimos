@@ -134,7 +134,7 @@ export const ZH_HANT = {
 	},
 	PPPR_LOAD_MORE: '查看更多評價',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '百分之百支付保障',
 	PBTI_TITLE_2: '可信支付',
 	PBTI_TITLE_3: '有任何疑問？',
@@ -378,7 +378,7 @@ export const ZH_HANT = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '請輸入體重',
 	CPUD_ERROR_MAX_PAX: '此行程最多{0}人出行',
-	CPUD_ENTER_CREDIT_CARD_EROR: '添加與信用卡上一致的姓名',
+	CARD_HOLDER_NAME_ERROR: '添加與信用卡上一致的姓名',
 	CPUD_ENTER_VALID_CARD: '輸入有效卡',
 	CPUD_MIN_CVV_ERROR: '至少需要3個字符',
 	CPUD_EXPIRED_CARD_ERROR: '此卡已失效，請使用其他銀行卡',

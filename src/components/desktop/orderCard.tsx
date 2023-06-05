@@ -19,12 +19,7 @@ import {
 } from 'Assets/svg/orderStatusSection';
 
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import {
-	format,
-	getLocalTimezoneSuffix,
-	localDateTimetoJSDate,
-	toLocalDateTime,
-} from 'Utils/dateUtils';
+import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getPrimaryImageUrl } from 'Utils/productUtils';
@@ -33,10 +28,7 @@ import { getOrderDetails, getProduct } from 'Utils/stateUtils';
 import { fetchOrderDetails } from 'Thunks/order';
 import { fetchProduct } from 'Thunks/product';
 
-import {
-	DIGITAL_EXPERIENCE_CITY_CODE,
-	ORDER_STATUS_TYPES,
-} from 'Constants/constants';
+import { ORDER_STATUS_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -131,8 +123,8 @@ const OrderCardSection = ({
 	if (!orderCard || !orderDetailsList) return null;
 
 	const {
-		startDate: tempStartDate,
-		startTime: tempStartTime,
+		startDate,
+		startTime,
 		cityCode,
 		pricePayed,
 		pricePayedCurrency,
@@ -142,11 +134,6 @@ const OrderCardSection = ({
 		orderStatus,
 	} = orderCard;
 	const { uiOrderId } = orderDetailsList?.[0] || {};
-	const isDigitalExperience = cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
-	const { date: startDate, time: startTime } = isDigitalExperience
-		? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
-		: { date: tempStartDate, time: tempStartTime };
-	const timezoneSuffix = isDigitalExperience ? getLocalTimezoneSuffix() : '';
 	const dateTime = localDateTimetoJSDate(startDate, startTime);
 	const date = format(dateTime, "d mmm 'yy");
 	const time = format(dateTime, 'h:MM tt');
@@ -287,7 +274,7 @@ const OrderCardSection = ({
 						<Conditional if={!isComboBooking}>
 							<div className='time-tour-info'>
 								<span className='date'>{`${date}, `}</span>
-								<span className='tour-name'>{` ${time}${timezoneSuffix}, ${variantName}`}</span>
+								<span className='tour-name'>{` ${time}, ${variantName}`}</span>
 								<div className='splitup-info'>
 									<div className='splitup'>
 										{getSplitUpInfo(orderCard)}
@@ -353,7 +340,6 @@ const OrderCardSection = ({
 					<AnimateHeight duration={300} height={isOpen ? 'auto' : 0}>
 						<OrderDetails
 							orderDetails={orderDetailsList?.[tourIndex || 0]}
-							isDigitalExperience={isDigitalExperience}
 							isComboBooking={isComboBooking}
 						/>
 					</AnimateHeight>

@@ -178,7 +178,7 @@ export const DE = {
 	MORE_PHOTO: 'mehr',
 	MORE_PHOTOS: 'mehr',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100 % SICHERE ZAHLUNGEN',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'HABEN SIE FRAGEN?',
@@ -573,7 +573,7 @@ export const DE = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte einen vollständigen Namen eingeben',
 	CPUD_ERROR_WEIGHT: 'Bitte ein gültiges Gewicht eingeben',
 	CPUD_ERROR_MAX_PAX: 'Maximal {0} Personen können an dieser Tour teilnehmen',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Den Namen wie auf der Karte eingeben',
+	CARD_HOLDER_NAME_ERROR: 'Den Namen wie auf der Karte eingeben',
 	CPUD_ENTER_VALID_CARD: 'Bitte gültige Kartendaten eingeben',
 	CPUD_MIN_CVV_ERROR: 'Mindestens 3 Zeichen erforderlich',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -1400,11 +1400,6 @@ export const DE = {
 		USE_MY_LOCATION: 'Meinen Standort verwenden',
 		TOP_LOCATION: 'Top-Reiseziele',
 		EXPLORE_LOCATIONS: 'Alle Reiseziele entdecken',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Hm... hier sind noch keine Erlebnisse vorhanden. Suchen Sie nach einer anderen Stadt oder nutzen Sie unsere digitalen Erlebnisse.',
-			CTA: 'Digitale Erlebnisse entdecken',
-		},
 		SEARCHING: 'Wird gesucht...',
 	},
 	HOME_PAGE: {
@@ -1492,7 +1487,6 @@ export const DE = {
 	IN: 'in',
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- oder Debitkarte',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	BROWSE_BY_CATEGORIES: 'Kategorien durchstöbern',
 

@@ -85,7 +85,6 @@ import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import {
 	getCancellationPolicyString,
 	getFormattedValidUntilDate,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -466,7 +465,6 @@ type BookingSummaryCardElementsProps = {
 	productTags?: any[];
 	host: string;
 	showCashbackInfo: boolean;
-	isDigitalExperienceProduct: boolean;
 	isCombo?: boolean;
 	isStickyVariant?: boolean;
 	seatNumbers?: string;
@@ -606,19 +604,15 @@ class BookingSummaryCardElements extends React.PureComponent<
 	};
 
 	getDateTime = () => {
-		const { booking, pricing, isDigitalExperienceProduct, isCombo } =
-			this.props;
+		const { booking, pricing, isCombo } = this.props;
 		if (isCombo) return '';
 		const constructedDateTimeData = getConstructedDateTimeData(
 			booking,
 			pricing,
 		);
-		const timezone = isDigitalExperienceProduct
-			? getLocalTimezoneSuffix()
-			: '';
 
 		return constructedDateTimeData.timeWithoutSeconds
-			? `${constructedDateTimeData.timeWithoutSeconds}${timezone}, ${constructedDateTimeData.expandedDate}`
+			? `${constructedDateTimeData.timeWithoutSeconds}, ${constructedDateTimeData.expandedDate}`
 			: `${constructedDateTimeData.expandedDate}`;
 	};
 
@@ -1447,8 +1441,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const isDigitalExperienceProduct =
-		isDigitalExperienceProductfromProductUtils(product);
 	const breakup = getBreakup(state, id);
 	const user = getUser(state);
 	const priceProfile = getPriceProfile(pricing, booking);
@@ -1475,7 +1467,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		host,
 		productTags,
 		showCashbackInfo,
-		isDigitalExperienceProduct,
 		flowType,
 		lang,
 		checkoutMetadata,

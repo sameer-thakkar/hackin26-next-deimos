@@ -1,12 +1,12 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
+// @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
 import htmlParser from 'react-markdown/plugins/html-parser';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
+// @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
@@ -25,7 +25,6 @@ import {
 	getProduct,
 	getSelectedVariantId,
 	getTourOrdering,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -206,7 +205,6 @@ const TourItemElements = ({
 	inventory,
 	currency,
 	inventoryStructure,
-	isDigitalExperienceCity,
 	tourId,
 	variantId,
 	onTourItemClick,
@@ -315,8 +313,7 @@ const TourItemElements = ({
 
 				<div className='descriptors'>
 					<TourSchedule
-						// @ts-expect-error TS(2322): Type '{ showTimezone: any; inventoryStructure: any... Remove this comment to see the full error message
-						showTimezone={isDigitalExperienceCity}
+						// @ts-expect-error TS(2339): Type '{ inventoryStructure: ObjectConstructor; tour: any; inventory: any; }' is not assignable... Remove this comment to see the full error message
 						inventoryStructure={inventoryStructure}
 						tour={tour}
 						inventory={scheduleInventory}
@@ -420,15 +417,12 @@ TourItemElements.PropTypes = {
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
-	const isDigitalExperienceCity =
-		isDigitalExperienceCityfromStateUtils(state);
 	const pricing = getPricing(state, ownProps.id);
 	const product = getProduct(state, ownProps.id);
 	const tourOrdering = getTourOrdering(state, ownProps.id);
 
 	return {
 		selectedVariantId,
-		isDigitalExperienceCity,
 		pricing,
 		product,
 		tourOrdering,

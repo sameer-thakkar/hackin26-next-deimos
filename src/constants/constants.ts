@@ -200,7 +200,9 @@ export const PROFILE_TYPE = {
 export const NODE_ENV = {
 	DEV: 'development',
 	TEST: 'test',
+	STAGE: 'stage',
 	PROD: 'production',
+	ONDEMAND: 'ondemand',
 };
 
 export const CDN_IMGIX_BASE_SERVER = 'cdn-imgix.headout.com';
@@ -638,6 +640,7 @@ export const GMAPS_PARAM = {
 export const SIFT_JS_KEY = 'e6f5f84411';
 
 export const PAYMENT_GATEWAY_TYPE = {
+	ADYEN: 'ADYEN',
 	CHECKOUT: 'CHECKOUT',
 };
 
@@ -1096,7 +1099,7 @@ export const QUERY_PARAM = {
 	VARIANT_ID: 'variantId',
 	PAX_PREFIX: 'pax.',
 	SOURCE: 'source',
-	SOURCE_PIID: 'sourcePiid',
+	REDIRECT_RESULT: 'redirectResult',
 	COUPON_CODE: 'couponCode',
 	TRACK_CONVERSION: 'trackConversion',
 	SELECTOR: 'selector',
@@ -1187,13 +1190,6 @@ export const PLATFORM = {
 	QUERY: 'platform-source',
 	APPS: 'apps',
 	WEB: 'web',
-};
-
-export const DIGITAL_EXPERIENCE_CITY_CODE = 'DIGITAL_EXPERIENCES';
-
-export const SELECT_SCREEN_SECTIONS = {
-	DATE: 'SELECT_SCREEN_SECTION_DATE',
-	TIME: 'SELECT_SCREEN_SECTION_TIME',
 };
 
 export const PRISMIC_CUSTOM_TYPES = {
@@ -1573,10 +1569,6 @@ export const APPLE_SIGN_IN = {
 };
 
 export const TICKETS_CATEGORY = 'Tickets';
-export const TICKETS = 'Tickets';
-export const TICKET = 'Ticket';
-
-export const CLARITY_PROJECT_ID_BING = '9rreh7u7o5';
 
 export const CLARITY_PROJECT_ID_1 = 'bkr8q7wx0t';
 
@@ -1588,17 +1580,6 @@ export const CLARITY_PLAYER_URL = 'https://clarity.microsoft.com/player/';
 
 export const MUST_DO_THINGS_CARDS_COUNT = { MIN: 4, MAX: 8 };
 
-export const BOOKING_HEADER_HEIGHT_IN_REM = {
-	DESKTOP: '9',
-	MOBILE: '5.6',
-};
-
-export const SCROLL_DIRECTION = {
-	INITIAL: 'INITIAL',
-	DOWN: 'DOWN',
-	UP: 'UP',
-};
-
 export const SECTION_CONSTRUCTOR_PREFIX = 'CAROUSEL';
 
 export const VALIDITY_TYPES = {
@@ -1606,12 +1587,6 @@ export const VALIDITY_TYPES = {
 	UNTIL_DAYS_FROM_PURCHASE: 'UNTIL_DAYS_FROM_PURCHASE',
 	EXTENDABLE_BUT_UNKNOWN: 'EXTENDABLE_BUT_UNKNOWN',
 	NOT_EXTENDABLE: 'NOT_EXTENDABLE',
-};
-
-export const AMP_SCROLLTO_POSITIONS = {
-	TOP: 'top',
-	CENTER: 'center',
-	BOTTOM: 'bottom',
 };
 
 export const BLOG_POSTS_TYPE = {
@@ -1662,22 +1637,6 @@ export const LFC_SLICE_TYPES = {
 	FAQ_ROW: 'faq_row',
 };
 
-export const PAYPAL_FRAUD_PRONE_IDS = [
-	'10209',
-	'10338',
-	'3394',
-	'11790',
-	'6645',
-	'9947',
-	'10111',
-	'16401',
-	'15322',
-	'20013',
-	'11783',
-	'11784',
-	'11789',
-];
-
 export const ZENDESK_VALIDITY_STRING = `^[^¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿƒΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψωϑϒϖ•…′″‾⁄℘ℑℜ™ℵ←↑→↓↔↵⇐⇑⇒⇓⇔∀∂∃∅∇∈∉∋∏∑−∗√∝∞∠∧∨∩∪∫∴∼≅≈≠≡≤≥⊂⊃⊄⊆⊇⊕⊗⊥⋅⌈⌉⌊⌋⟨⟩◊♠♣♥♦"<>ŒœŠšŸˆ˜‎‏–—‘’‚“”„†‡‰‹›€]+$`;
 
 export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
@@ -1707,42 +1666,10 @@ export const STUDENTBEANS_CONNECT_LINK = {
 	nl: 'https://connect.studentbeans.com/v4/headout/us',
 };
 
-export const PARTNERS_IMAGE_FOLDER_LINK =
-	'https://cdn-imgix-open.headout.com/partners';
-
-export const PARTNERS_IMAGE_PATHS = [
-	'partner-1.png',
-	'partner-2.png',
-	'partner-3.png',
-	'partner-4.png',
-	'partner-6.png',
-	'partner-7.png',
-	'partner-8.png',
-	'partner-9.png',
-	'partner-10.png',
-	'partner-11.png',
-	'partner-12.png',
-	'partner-13.png',
-	'partner-14.png',
-	'partner-15.png',
-	'partner-16.png',
-	'partner-17.png',
-	'partner-18.png',
-	'partner-19.png',
-	'partner-20.png',
-	'partner-21.png',
-	'partner-22.png',
-	'partner-23.png',
-	'partner-24.png',
-	'partner-25.png',
-	'partner-26.png',
-	'partner-27.png',
-	'partner-28.png',
-	'partner-29.png',
-	'partner-30.png',
-	'partner-31.png',
-	'partner-32.png',
-];
+export const PARTNERS_IMAGES = {
+	FOLDER_LINK: 'https://cdn-imgix-open.headout.com/partners',
+	COUNT: 32,
+};
 
 export const HEADOUT_HELP_NUMBERS = {
 	AUS: '+61370663969',
@@ -2127,7 +2054,26 @@ export const OLD_LAYOUT_COLLECTION_IDS = [
 	1577, 3682, 2826,
 ];
 
-export const MAX_PRODUCT_IN_COLLECTION_GRID = 8;
+export const ADYEN = {
+	SUPPORTED_LOCALES: {
+		en: 'en-US',
+		es: 'es-ES',
+		fr: 'fr-FR',
+		de: 'de-DE',
+		it: 'it-IT',
+		nl: 'nl-NL',
+		pt: 'pt-PT',
+		ar: 'ar',
+	},
+	FIELD_TYPE: {
+		CARD_NUMBER: 'encryptedCardNumber',
+		EXPIRY_DATE: 'encryptedExpiryDate',
+		EXPIRY_MONTH: 'encryptedExpiryMonth',
+		EXPIRY_YEAR: 'encryptedExpiryYear',
+		CVV: 'encryptedSecurityCode',
+	},
+	THREE_DS_SANDBOX_URL: 'https://test.adyen.com/hpp/3d/validate.shtml',
+};
 
 export const SEARCH_ENTITY_TYPE = {
 	CITY: 'city',

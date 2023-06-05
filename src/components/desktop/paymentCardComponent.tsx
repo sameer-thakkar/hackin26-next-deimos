@@ -79,9 +79,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		});
 
 		(this as any).cardHolderError =
-			cardHolderName?.length < 1
-				? strings.CPUD_ENTER_CREDIT_CARD_EROR
-				: null;
+			cardHolderName?.length < 1 ? strings.CARD_HOLDER_NAME_ERROR : null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -166,7 +164,8 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	};
 
 	render() {
-		const { paymentCard, paymentMethodsInfo, forceValidate } = this.props;
+		const { paymentCard, supportedPaymentMethods, forceValidate } =
+			this.props;
 		const { cardHolderName, cvv } = paymentCard;
 
 		if (forceValidate) {
@@ -177,6 +176,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		}
 
 		const expiryText = this.getExpiryText();
+
 		return (
 			<>
 				<Container direction='col' tailwind='mt-4'>
@@ -192,7 +192,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							<Container tailwind='w-full' direction='col'>
 								<Container>
 									{/* @ts-expect-error TS(2769): No overload matches this call. */}
-									<FieldWrapper $width={'50%'}>
+									<FieldWrapper $width='50%'>
 										<Input
 											size='full'
 											id='credit-card-name'
@@ -337,7 +337,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 					</Container>
 
 					{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
-					<Conditional if={paymentMethodsInfo?.length <= 1}>
+					<Conditional if={supportedPaymentMethods?.length <= 1}>
 						<ContainerItem tailwind='mt-4'>
 							<AcceptedCreditCards />
 						</ContainerItem>

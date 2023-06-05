@@ -67,7 +67,7 @@ const rootReducer = combineReducers({
 	orderList,
 	orderDetails,
 	orderStatusConfirmation,
-	paymentGatewayDetails: paymentGatewayStore,
+	paymentGatewayStore,
 	ticketStore,
 	wishlistStore,
 	pricingStore,

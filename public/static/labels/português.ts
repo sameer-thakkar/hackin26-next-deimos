@@ -179,7 +179,7 @@ export const PT = {
 	MORE_PHOTO: 'foto',
 	MORE_PHOTOS: 'fotos',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO 100% SEGURO',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'TEM ALGUMA PERGUNTA?',
@@ -565,7 +565,7 @@ export const PT = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira o nome completo',
 	CPUD_ERROR_WEIGHT: 'Insira um peso válido',
 	CPUD_ERROR_MAX_PAX: 'Máximo de {0} pessoas permitidas nesta experiência',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'Insira o nome como consta no cartão',
+	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
 	CPUD_ENTER_VALID_CARD: 'Adicione um cartão válido',
 	CPUD_MIN_CVV_ERROR: 'Pelo menos 3 caracteres devem ser inseridos',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -1408,11 +1408,6 @@ export const PT = {
 		USE_MY_LOCATION: 'Usar sua localização',
 		TOP_LOCATION: 'Destinos mais buscados',
 		EXPLORE_LOCATIONS: 'Explore todos os destinos',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Hmm, ainda não estamos presentes nesta cidade. Tente buscar por outra ou confira nossas Experiências Digitais.',
-			CTA: 'Explorar as Experiências Digitais',
-		},
 		SEARCHING: 'Buscando...',
 	},
 	HOME_PAGE: {
@@ -1496,7 +1491,6 @@ export const PT = {
 	IN: 'em',
 	PAYMENT_METHOD: {
 		CARD: 'Cartão de crédito ou débito',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	// Wishlist

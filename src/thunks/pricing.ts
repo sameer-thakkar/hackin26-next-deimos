@@ -18,7 +18,6 @@ import {
 	getCurrentCurrency,
 	getProduct,
 	getProductVariants,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
@@ -75,15 +74,13 @@ export const fetchPricingForRange =
 		const product = getProduct(state, productId);
 		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
-			getState(),
-		);
 		const variants = getProductVariants({ productId, state: getState() });
 		const currenciesMap = getCurrenciesMap(getState());
-		const { inventoryStructure } = getCalendarInventories(state, productId);
+		const { inventoryStructure } =
+			getCalendarInventories(state, productId) || {};
 
 		const inventoryTimeZone = getCurrentCityTimeZone(getState());
-		const { livePricingSupported } = product;
+		const { livePricingSupported } = product || {};
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
 			livePricingSupported,
@@ -102,6 +99,7 @@ export const fetchPricingForRange =
 
 		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(async pricingJson => {
@@ -111,7 +109,6 @@ export const fetchPricingForRange =
 						variantId,
 						pricingJSON: pricingJson,
 						inventoryTimeZone,
-						isDigitalExperience: isDigitalExperienceCity,
 						variants,
 						currenciesMap,
 						flushExistingInventories,

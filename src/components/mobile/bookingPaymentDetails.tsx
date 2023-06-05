@@ -80,9 +80,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		});
 
 		(this as any).cardHolderError =
-			cardHolderName.length < 1
-				? strings.CPUD_ENTER_CREDIT_CARD_EROR
-				: null;
+			cardHolderName.length < 1 ? strings.CARD_HOLDER_NAME_ERROR : null;
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}

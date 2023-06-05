@@ -32,12 +32,7 @@ import { timeComparator } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import {
-	getBooking,
-	getPricing,
-	getProduct,
-	isDigitalExperienceCity,
-} from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { setBookingTime } from 'Actions/booking';
@@ -330,7 +325,6 @@ type TimeListProps = {
 	booking?: any;
 	onTimeChange?: (...args: any[]) => any;
 	product?: any;
-	isDigitalExperienceCity?: boolean;
 	disableScroll?: boolean;
 };
 
@@ -894,7 +888,6 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
-	isDigitalExperienceCity: isDigitalExperienceCity(state),
 });
 
 const mapDispatchToProps = {

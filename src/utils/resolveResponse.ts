@@ -1,6 +1,7 @@
 import { strings } from 'Constants/strings';
 
 export const UNKNOWN = 'An unknown error occurred';
+
 const REQUEST_TIMED_OUT = strings.REQUEST_TIMEOUT_TRY_AGAIN;
 
 const makeError = ({

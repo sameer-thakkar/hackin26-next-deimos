@@ -53,7 +53,7 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
-	isDigitalExperienceCity,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -193,7 +193,6 @@ const CitiesPageElements = ({
 	banners,
 	availableRecommendedProductIds,
 	helmetFunctions,
-	isDigitalExperienceCity,
 	nearByCityCodes,
 	prismicLongFormContent,
 	sections,
@@ -315,10 +314,7 @@ const CitiesPageElements = ({
 							<Heading className='city-page-heading-container core-section-header-container'>
 								<LH2 className={'heading-text'}>
 									{strings.formatString(
-										isDigitalExperienceCity
-											? strings.CTP_CFP_BESTSELLERS.title
-											: strings.CTP_CFP_TOP_EXP_IN_CITY
-													.title,
+										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 										cityDisplayName,
 									)}
 								</LH2>
@@ -484,7 +480,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		),
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: getHost(state),
-		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
 		sections,

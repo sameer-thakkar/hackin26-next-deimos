@@ -7,7 +7,7 @@ const CHECKOUT_LIBRARY_ID = 'cko_script_tag';
 let checkoutLoaded = false;
 let checkoutOnLoadListeners: any = [];
 
-export const isCheckoutLoaded = () => checkoutLoaded;
+export const hasCheckoutLoaded = () => checkoutLoaded;
 
 const onCheckoutLoaded = () => {
 	checkoutLoaded = true;
@@ -22,7 +22,7 @@ const onCheckoutLoaded = () => {
  */
 const addCheckoutLoadListener = (listener: any) => {
 	if (typeof listener === 'function') {
-		if (isCheckoutLoaded()) listener();
+		if (hasCheckoutLoaded()) listener();
 		else checkoutOnLoadListeners.push(listener);
 	}
 };
@@ -34,7 +34,7 @@ const addCheckoutLoadListener = (listener: any) => {
  *
  * @param onLoadListener the listener that needs to be notified when checkout loads
  */
-export const loadCheckoutLibrary = (onLoadListener: any) => {
+export const loadCheckoutLibrary = (onLoadListener?: any) => {
 	if (!document.getElementById(CHECKOUT_LIBRARY_ID)) {
 		const script = document.createElement('script');
 		script.id = CHECKOUT_LIBRARY_ID;
@@ -45,7 +45,7 @@ export const loadCheckoutLibrary = (onLoadListener: any) => {
 		script.onload = onCheckoutLoaded;
 		document.body.appendChild(script);
 	}
-	addCheckoutLoadListener(onLoadListener);
+	if (onLoadListener) addCheckoutLoadListener(onLoadListener);
 };
 
 /**
@@ -60,19 +60,17 @@ export const removeCheckoutLoadListener = (listener: any) => {
 
 const getCheckoutToken = (
 	cardDetails: any,
-	paymentGatewayKey: any,
+	publicKey: any,
 	email: any,
 	afterCheckoutSuccessFunction: any,
 	afterCheckoutFailureFunction: any,
-	// @ts-expect-error TS(6133): 'product' is declared but its value is never read.
-	product,
 ) => {
 	const { cardHolderName, cardNumber, cvv, month, year } = cardDetails;
 	// eslint-disable-next-line no-undef
 	// @ts-expect-error TS(2304): Cannot find name 'CheckoutKit'.
 	CheckoutKit.configure({
 		customerEmail: email,
-		publicKey: paymentGatewayKey,
+		publicKey,
 	});
 	function checkoutResponseHandler(data: any) {
 		if (data.type === 'error') {
@@ -117,8 +115,7 @@ export const fetchCheckoutToken = (bookingRequest: any) => {
 		paymentMethod,
 		paymentCard,
 		customerEmail: email,
-		paymentGatewayKey,
-		product,
+		publicKey,
 	} = bookingRequest;
 	if (paymentMethod !== PAYMENT_METHOD.CARD)
 		return Promise.reject(
@@ -126,17 +123,11 @@ export const fetchCheckoutToken = (bookingRequest: any) => {
 				`Checkout does not support payment method: ${paymentMethod}`,
 			),
 		);
+
 	return new Promise((resolve, reject) => {
 		const successCB = (token: any) => resolve(token);
 		const errorCB = (err: any) => reject(err);
-		getCheckoutToken(
-			paymentCard,
-			paymentGatewayKey,
-			email,
-			successCB,
-			errorCB,
-			product,
-		);
+		getCheckoutToken(paymentCard, publicKey, email, successCB, errorCB);
 	});
 };
 
@@ -146,6 +137,7 @@ export const getSeatNumbers = (
 	selectedVariantId: any,
 ) => {
 	const seatsList = savedSessions?.[id]?.[selectedVariantId].seats;
+
 	// @ts-expect-error TS(7031): Binding element 'row' implicitly has an 'any' type... Remove this comment to see the full error message
 	return seatsList?.map(({ row, seatNumbers }) =>
 		seatNumbers?.map((seatNum: any) =>

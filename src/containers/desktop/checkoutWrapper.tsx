@@ -51,7 +51,6 @@ type Props = {
 	getOrderStatusConfirmation?: (...args: any[]) => any;
 	isFetchingOrderStatusConfirmation?: boolean;
 	orderStatusConfirmation?: any;
-	paymentGateway?: string;
 	onAddressChange: (...args: any[]) => any;
 	onUrgencyBannerRemove?: (...args: any[]) => any;
 	onUrgencyBannerCouponApplied?: (...args: any[]) => any;

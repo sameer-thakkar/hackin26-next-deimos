@@ -1,7 +1,5 @@
 import {
 	BANNER_NON_CITY_KEY,
-	CARD_BIN_LENGTH,
-	DIGITAL_EXPERIENCE_CITY_CODE,
 	GLOBAL_CITY_CODE,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
@@ -9,13 +7,13 @@ import {
 
 export const getHost = (state: any) => {
 	const host = state?.deviceStore?.host;
-	if (host.includes('localhost')) {
+	if (host?.includes('localhost')) {
 		return 'www.localhost.com';
 	}
-	if (host.includes('next-deimos.test-headout')) {
+	if (host?.includes('next-deimos.test-headout')) {
 		return 'www.test-headout.com';
 	}
-	if (host.includes('next-deimos.headout')) {
+	if (host?.includes('next-deimos.headout')) {
 		return 'www.headout.com';
 	}
 	return host;
@@ -337,45 +335,14 @@ export const shouldFetch = (state: any, url: any, cacheTimeInSeconds: any) => {
 	return now > lastFetched + cacheTimeInSeconds * 1000;
 };
 
-export const getPaymentGateway = (
-	state: any,
-	cardBin: any,
-	isCardCheckRequired: any,
-	hasAssociatedPaymentGateway: any,
-) => {
-	if (
-		isCardCheckRequired &&
-		cardBin &&
-		String(cardBin).length === CARD_BIN_LENGTH &&
-		hasAssociatedPaymentGateway
-	) {
-		return state?.paymentGatewayDetails?.paymentGatewayDetails
-			?.paymentGateway?.[String(cardBin)];
-	}
-	return state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentGateway
-		?.default;
-};
+export const getSupportedPaymentMethods = (state: any) =>
+	state?.paymentGatewayStore?.supportedPaymentMethods;
 
-export const getCardCheckFlag = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.cardCheckRequired;
-
-export const getPaymentGatewayKey = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.publicKey;
-
-export const getPaymentGatewayType = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentGatewayType;
-
-export const getPaymentMethodsInfo = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.paymentMethodsInfo;
+export const getPaymentGatewayCredentials = (state: any) =>
+	state?.paymentGatewayStore?.paymentGatewayCredentials;
 
 export const getCustomPaymentFieldValues = (state: any) =>
-	state?.paymentGatewayDetails?.customPaymentFieldValues;
-
-export const getGooglePayMerchantId = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.googlePayMerchantID;
-
-export const getGooglePaySignedJwt = (state: any) =>
-	state?.paymentGatewayDetails?.paymentGatewayDetails?.googlePaySignedJwt;
+	state?.paymentGatewayStore?.customPaymentFieldValues;
 
 export const getWishlistStore = (state: any) => {
 	return state?.wishlistStore;
@@ -423,10 +390,6 @@ export const getUserGeoLocation = (state: any) => {
 	return state?.userGeoLocation;
 };
 
-export const hasAssociatedPaymentGateway = (state: any, cardBin: any) => {
-	return state?.paymentGatewayDetails?.paymentGateway?.[String(cardBin)];
-};
-
 export const getSelectedSeatsValidationDetails = (state: any) => {
 	return state?.selectedSeatsValidationDetails;
 };
@@ -449,10 +412,6 @@ export const getPriceFetchingStatus = (state: any, productId: any) => {
 
 export const getOriginalPricingObject = (state: any, productId: any) => {
 	return state?.pricingStore?.byProductIdCopy?.[String(productId)];
-};
-
-export const isDigitalExperienceCity = (state: any) => {
-	return getCurrentCityCode(state) === DIGITAL_EXPERIENCE_CITY_CODE;
 };
 
 export const getCurrentCityTimeZone = (state: any) => {

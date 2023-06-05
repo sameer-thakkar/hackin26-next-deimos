@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
+
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 
 import { trackEvent } from 'Utils/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
@@ -14,19 +15,6 @@ import SeatmapTourBase from '../common/seatmapTour';
 import SeatmapTimeSelection from './seatmapTimeSelection';
 
 class SeatmapTour extends SeatmapTourBase {
-	static propTypes = {
-		product: PropTypes.object,
-		pricing: PropTypes.object,
-		booking: PropTypes.object,
-		currentCity: PropTypes.object,
-		onDateChange: PropTypes.func,
-		onTimeChange: PropTypes.func,
-		onSlotChange: PropTypes.func,
-		seatSVG: PropTypes.string,
-		onStageChange: PropTypes.func,
-		availableSeatsMap: PropTypes.object,
-		bookingFlowStage: PropTypes.string,
-	};
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'bookingFlowMountTime' does not exist on ... Remove this comment to see the full error message
 		const { bookingFlowMountTime } = this.props;
@@ -50,15 +38,17 @@ class SeatmapTour extends SeatmapTourBase {
 			selectedSeatsValidationDetails,
 			// @ts-expect-error TS(2339): Property 'onDeleteSeatFromSelectedSeatsValidationD... Remove this comment to see the full error message
 			onDeleteSeatFromSelectedSeatsValidationDetails,
+			mbName,
+			setPaymentError,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
 		const { seatmapLoadStartedTimestamp } = this.state;
+
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
 				<div className='seatmap-all-elements-wrapper'>
 					<SeatmapTimeSelection
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						seatSVG={seatSVG}
 						pricing={pricing}
 						product={product}
@@ -68,7 +58,6 @@ class SeatmapTour extends SeatmapTourBase {
 						onTimeChange={onTimeChange}
 						onSlotChange={this.onSlotChange}
 						onVariantChange={this.onVariantChange}
-						onStageChange={this.onStageChange}
 						onSeatMapChange={this.onSeatMapChange}
 						availableSeatsMap={availableSeatsMap}
 						onDeleteSeatFromSelectedSeatsValidationDetails={
@@ -83,6 +72,12 @@ class SeatmapTour extends SeatmapTourBase {
 						seatmapLoadStartedTimestamp={
 							seatmapLoadStartedTimestamp
 						}
+						mbName={mbName}
+					/>
+					<PaymentFailureModal
+						booking={booking}
+						setPaymentError={setPaymentError}
+						bookingStatus={this.getBookingStatus()}
 					/>
 				</div>
 			</div>

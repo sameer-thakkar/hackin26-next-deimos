@@ -2,11 +2,14 @@ import React from 'react';
 
 import { trackPageView } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
-import { getPrimaryImageUrl } from 'Utils/productUtils';
+import { isOnRequest } from 'Utils/bookingUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	BOOKING_STATUS,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 type Props = {
 	product: any;
@@ -21,6 +24,8 @@ type Props = {
 	seatSVG?: string;
 	onStageChange?: (...args: any[]) => any;
 	availableSeatsMap?: any;
+	mbName?: string;
+	setPaymentError: (...args: any[]) => any;
 };
 
 type State = any;
@@ -32,10 +37,8 @@ export default class SeatmapTour extends React.Component<Props, State> {
 
 	componentDidUpdate() {
 		const { isPageViewTracked } = this.state;
-
 		const {
 			pricing,
-			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
 			product: { id },
 		} = this.props;
@@ -48,7 +51,6 @@ export default class SeatmapTour extends React.Component<Props, State> {
 				[ANALYTICS_PROPERTIES.MB_NAME]:
 					mbName === 'Headout' ? null : mbName,
 			});
-
 			this.setState({
 				isPageViewTracked: true,
 			});
@@ -83,14 +85,22 @@ export default class SeatmapTour extends React.Component<Props, State> {
 		this.props.onStageChange();
 	};
 
-	getProductImage = () => {
-		const { product } = this.props;
-		const imageUrl = getPrimaryImageUrl(product);
-		return getImgixImageUrlFixed({
-			url: imageUrl,
-			width: 400,
-			height: 300,
-			compression: 30,
-		});
+	isBookingOnRequest = () => {
+		const { pricing, booking } = this.props;
+
+		return isOnRequest(pricing, booking);
 	};
+
+	getBookingStatus() {
+		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
+		const { flowType } = this.props;
+		if (
+			this.isBookingOnRequest() &&
+			flowType !== BOOKING_FLOW_TYPE.SEATMAP
+		) {
+			return BOOKING_STATUS.ON_REQUEST;
+		}
+
+		return this.props.booking?.bookingResponse?.status;
+	}
 }

@@ -16,6 +16,11 @@ type Props = {
 	filteredTime?: string;
 	onTimeChange?: (...args: any[]) => any;
 	onSlotChange?: (...args: any[]) => any;
+	onVariantChange: (...args: any[]) => any;
+	onDeleteSeatFromSelectedSeatsValidationDetails: (...args: any[]) => any;
+	onFetchSelectedSeatsValidationDetails: (...args: any[]) => any;
+	selectedSeatsValidationDetails: (...args: any[]) => any;
+	seatmapLoadStartedTimestamp: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	cookies?: any;
 	product: { id: string; currency: { code: string }; venueId: string };

@@ -16,14 +16,9 @@ import {
 	isSingleTourProduct,
 	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
-import {
-	getBooking,
-	getPricing,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-} from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
@@ -49,7 +44,6 @@ type VerticalTimeListProps = {
 	tour?: any;
 	showFrom?: any;
 	isSeatmapFlow?: boolean;
-	isDigitalExperienceCity?: boolean;
 };
 
 class VerticalTimeList extends React.Component<VerticalTimeListProps> {
@@ -95,10 +89,7 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 			},
 		} = this.props;
 		const {
-			booking: {
-				selectedDate: prevSelDate,
-				selectedTourId: prevSelTourId,
-			},
+			booking: { selectedDate: prevSelDate },
 		} = prevProps;
 		const timeSlots = this.getTimeSlots();
 		const shouldAutoSelectAgain = timeSlots.length === 1;
@@ -241,28 +232,16 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 	render() {
 		const {
 			booking: { selectedTourId },
-			isDigitalExperienceCity,
 		} = this.props;
 		if (!selectedTourId) {
 			return <PageLoader />;
 		}
-		const timezoneSuffix = isDigitalExperienceCity
-			? getLocalTimezoneSuffix()
-			: '';
 
 		return (
 			<TimeListContainer
 				ref={(this as any).containerRef}
 				className='time-list'
 			>
-				<Conditional if={isDigitalExperienceCity}>
-					<LSpan className='timezone-info'>
-						{strings.formatString(
-							strings.TIMELIST_TIMEZONE_DISCLAIMER,
-							timezoneSuffix,
-						)}
-					</LSpan>
-				</Conditional>
 				<TimeListWrapper>{this.getTimeSlotHTML()}</TimeListWrapper>
 			</TimeListContainer>
 		);
@@ -271,8 +250,6 @@ class VerticalTimeList extends React.Component<VerticalTimeListProps> {
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const id = ownProps.id;
-	const isDigitalExperienceCity =
-		isDigitalExperienceCityfromStateUtils(state);
 	const booking = getBooking(state, id);
 	const pricing = getPricing(state, id);
 	const { selectedTourId } = booking;
@@ -281,7 +258,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		booking,
 		tour,
-		isDigitalExperienceCity,
 	};
 };
 

@@ -247,7 +247,7 @@ const validateBookingDataOnCheckoutPage = ({
 	paymentMethod,
 	paxValidation,
 	paxAvailability,
-	paymentMethodsInfo,
+	supportedPaymentMethods,
 	customPaymentFieldValues,
 	isCombo,
 	tour,
@@ -270,6 +270,7 @@ const validateBookingDataOnCheckoutPage = ({
 				tour,
 			}) ?? {};
 		const { maxPax } = invalidPaxDetails ?? {};
+
 		return !isCombo && !isValid && !insufficientPaxCount
 			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxPax)
 			: '';
@@ -280,27 +281,31 @@ const validateBookingDataOnCheckoutPage = ({
 			booking,
 			isCombo,
 		);
+
 		return userFieldsValidity.isValid ? '' : userFieldsValidity.error;
 	};
 
 	const promoCodeError = () => {
-		const promoCodeValidity = validatePromoCodeInBookingData(booking);
+		const promoCodeValidity = validatePromoCodeInBookingData();
+
 		return promoCodeValidity.isValid ? '' : promoCodeValidity.error;
 	};
 
 	const paymentDetailsError = () => {
 		if (finalPrice === 0 || paymentMethod !== PAYMENT_METHOD.CARD)
 			return '';
+
 		const cardValidity = validateCardDetailsInBookingData(paymentCard);
+
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
 
 	const customPaymentFieldError = () => {
 		if (finalPrice === 0) return '';
 
-		const customFields = paymentMethodsInfo.find(
-			// @ts-expect-error TS(7031): Binding element 'method' implicitly has an 'any' t... Remove this comment to see the full error message
-			({ paymentMethod: method }) => method === paymentMethod,
+		const customFields = supportedPaymentMethods.find(
+			(paymentMethodInfo: any) =>
+				paymentMethodInfo.paymentMethod === paymentMethod,
 		)?.customFields;
 
 		return customFields?.length > 0 &&
@@ -322,6 +327,7 @@ const validateBookingDataOnCheckoutPage = ({
 		customPaymentFieldError();
 
 	const isValid = !error;
+
 	return { isValid, error };
 };
 
@@ -332,7 +338,7 @@ export const validateBookingData = ({
 	paymentMethod,
 	paxValidation,
 	paxAvailability,
-	paymentMethodsInfo,
+	supportedPaymentMethods,
 	customPaymentFieldValues,
 	isCombo,
 	tour,
@@ -351,7 +357,7 @@ export const validateBookingData = ({
 			paymentMethod,
 			paxValidation,
 			paxAvailability,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo,
 			tour,

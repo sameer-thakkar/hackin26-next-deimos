@@ -48,7 +48,7 @@ const LoaderContainer = styled.div`
 
 const DynamicTimeListElements = (props: any) => {
 	const { booking, pricing, tour, isPriceFetchInProgress } = props;
-	const { selectedDate, selectedTime, selectedTourId } = booking;
+	const { selectedDate, selectedTourId } = booking;
 
 	const selectFirstAvailableTimeSlot = (selectedTime: any) => {
 		const { id, pricing } = props;

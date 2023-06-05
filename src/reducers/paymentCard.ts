@@ -1,4 +1,3 @@
-import { customMergeDeep } from 'Utils/gen';
 import { checkFullName } from 'Utils/validationUtils';
 
 import { ActionTypes } from 'Actions/actions';
@@ -12,8 +11,11 @@ export const paymentCard = (
 		addressState: '',
 		addressZip: '',
 		cardHolderName: '',
+		cardFirst6: '',
 		cardNumber: '',
+		cardLast4: '',
 		cvv: '',
+		encryptedCardDetails: {},
 		month: '',
 		year: '',
 	},
@@ -35,14 +37,35 @@ export const paymentCard = (
 			const { cardHolderName } = action;
 			return {
 				...state,
-				cardHolderName: cardHolderName,
+				cardHolderName,
 			};
 		}
 		case ActionTypes.SET_CARD_NUMBER: {
 			const { cardNumber } = action;
+			const cardFirst6 = cardNumber.substring(0, 6);
+			const cardLast4 = cardNumber.substring(
+				cardNumber.length - 4,
+				cardNumber.length,
+			);
 			return {
 				...state,
-				cardNumber: cardNumber,
+				cardNumber,
+				cardFirst6,
+				cardLast4,
+			};
+		}
+		case ActionTypes.SET_CARD_FIRST_6: {
+			const { cardFirst6 } = action;
+			return {
+				...state,
+				cardFirst6,
+			};
+		}
+		case ActionTypes.SET_CARD_LAST_4: {
+			const { cardLast4 } = action;
+			return {
+				...state,
+				cardLast4,
 			};
 		}
 		case ActionTypes.SET_CARD_MONTH_EXPIRY: {
@@ -73,9 +96,25 @@ export const paymentCard = (
 				[key]: val,
 			};
 		}
-		case ActionTypes.SET_CARD_DETAILS: {
-			const { paymentCardDetails } = action;
-			return customMergeDeep(state, paymentCardDetails);
+		case ActionTypes.SET_ENCRYPTED_CARD_DETAILS: {
+			const { encryptedFieldName, encryptedFieldValue } = action.payload;
+			return {
+				...state,
+				encryptedCardDetails: {
+					...state.encryptedCardDetails,
+					[encryptedFieldName]: encryptedFieldValue,
+				},
+			};
+		}
+		case ActionTypes.SET_ENCRYPTED_CARD_VALIDITY: {
+			const { isValid } = action.payload;
+			return {
+				...state,
+				encryptedCardDetails: {
+					...state.encryptedCardDetails,
+					isValid,
+				},
+			};
 		}
 		default:
 			return state;

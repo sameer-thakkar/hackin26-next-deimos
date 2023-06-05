@@ -435,10 +435,9 @@ const VoucherConfirmation = ({
 	const userName = getFirstName(name);
 	const slotDesc = isSeatmapProduct
 		? getSlotDescriptionfromSeatmapUtils(booking, pricing)
-		: getSlotDescriptionfromBookingUtils(booking, pricing, product);
+		: getSlotDescriptionfromBookingUtils(booking, pricing);
 	const ticketDesc = isSeatmapProduct
-		? // @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-		  getTicketDescriptionfromSeatmapUtils(booking, pricing)
+		? getTicketDescriptionfromSeatmapUtils(booking)
 		: getTicketDescriptionfromBookingUtils(booking, pricing);
 	const peopleDisplayDesc = isSeatmapProduct
 		? getPeopleDescription(booking)

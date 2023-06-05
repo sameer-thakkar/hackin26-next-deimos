@@ -265,12 +265,7 @@ const LivePriceModal = ({
 	);
 	const extraChargesList = getExtraChargesList(breakup);
 	const currency = getCurrency(breakup);
-	const dateTimeString = getSelectSlotDateTimeString(
-		booking,
-		pricing,
-		product,
-		lang,
-	);
+	const dateTimeString = getSelectSlotDateTimeString(booking, pricing, lang);
 	const inventoryDiscount = getInventoryDiscount(breakup) as number;
 	const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) as number;
 	const promoCodeDiscount = getDiscount(breakup) as number;

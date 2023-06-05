@@ -161,7 +161,7 @@ export const AR = {
 	CUSTOMER_REVIEWS: '{0} مراجعات العملاء',
 	REVIEW_COUNT: '{0} من المراجعات',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '100٪ مدفوعات آمنة',
 	PBTI_TITLE_2: 'خدمة TRUSTPAY',
 	PBTI_TITLE_3: 'هل لديك سؤال؟',
@@ -558,7 +558,7 @@ export const AR = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'الرجاء إضافة الاسم الكامل',
 	CPUD_ERROR_WEIGHT: 'الرجاء إدخال وزن صالح',
 	CPUD_ERROR_MAX_PAX: 'الحد الأقصى المسموح به لعدد {0} شخص لهذه الجولة',
-	CPUD_ENTER_CREDIT_CARD_EROR: 'أضف الاسم كما هو مطبوع على البطاقة',
+	CARD_HOLDER_NAME_ERROR: 'أضف الاسم كما هو مطبوع على البطاقة',
 	CPUD_ENTER_VALID_CARD: 'أدخل بطاقة سارية المفعول',
 	CPUD_MIN_CVV_ERROR: 'مطلوب 3 أحرف كحد أدنى',
 	CPUD_EXPIRED_CARD_ERROR:
@@ -1378,11 +1378,6 @@ export const AR = {
 		USE_MY_LOCATION: 'استخدم موقعي',
 		TOP_LOCATION: 'أفضل الوجهات',
 		EXPLORE_LOCATIONS: 'اكتشف جميع الوجهات',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'.حسنًا, نحن ليس متواجدون هنا بعد. حاول البحث عن مدينة أخرى أو تحقق من تحاربنا الرقمية',
-			CTA: 'اكتشف الخبرات الرقمية',
-		},
 		SEARCHING: 'البحث...',
 	},
 	HOME_PAGE: {
@@ -1465,7 +1460,6 @@ export const AR = {
 	IN: 'في',
 	PAYMENT_METHOD: {
 		CARD: 'بطاقة الائتمان أو الخصم',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	// Wishlist

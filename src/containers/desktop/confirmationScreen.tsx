@@ -37,7 +37,6 @@ import {
 import {
 	getNameFromUserFields,
 	getUserEmailFromUserFields,
-	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import {
 	getCorrectBookingIdForPolicyContent,
@@ -55,7 +54,6 @@ import { read, write } from 'Utils/localStorageUtils';
 import {
 	getCancellationPolicyContent,
 	getTourCityCode,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 } from 'Utils/productUtils';
 import { getFirstName } from 'Utils/stringUtils';
 import {
@@ -811,8 +809,6 @@ class ConfirmationPage extends React.Component<Props, State> {
 			confirmedTicketInfo,
 		} = product;
 		const { bookingLoadedFromApi } = this.state;
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
 		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {
@@ -870,16 +866,7 @@ class ConfirmationPage extends React.Component<Props, State> {
 					<div className='product-page-right'>
 						<VoucherWrapper>
 							<VoucherConfirmation
-								booking={
-									isDigitalExperienceProduct &&
-									bookingLoadedFromApi
-										? updateBookingDateTimezone({
-												booking,
-												originalTimezone,
-												targetTimezone,
-										  })
-										: booking
-								}
+								booking={booking}
 								product={product}
 								pricing={pricing}
 								imageNumber={imageNumber}

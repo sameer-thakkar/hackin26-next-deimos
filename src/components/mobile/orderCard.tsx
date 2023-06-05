@@ -14,21 +14,14 @@ import {
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
 
-import {
-	format,
-	getLocalTimezoneSuffix,
-	localDateTimetoJSDate,
-} from 'Utils/dateUtils';
+import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getOrderDetails } from 'Utils/stateUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 
 import { fetchOrderDetails } from 'Thunks/order';
 
-import {
-	DIGITAL_EXPERIENCE_CITY_CODE,
-	ORDER_STATUS_TYPES,
-} from 'Constants/constants';
+import { ORDER_STATUS_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -75,8 +68,6 @@ const OrderCardSection = ({
 		groupBooking,
 		bookingSplitUp,
 	} = orderCard;
-	const isDigitalExperience = cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
-	const timezoneSuffix = isDigitalExperience ? getLocalTimezoneSuffix() : '';
 	const dateTime = localDateTimetoJSDate(startDate, startTime);
 	const date = format(dateTime, "d mmm 'yy");
 	const time = format(dateTime, 'h:MM tt');
@@ -165,7 +156,7 @@ const OrderCardSection = ({
 						</div>
 						<div className='time-tour-info'>
 							<span className='date'>{`${date}, `}</span>
-							<span>{`${time}${timezoneSuffix}, ${truncateToWord(
+							<span>{`${time}, ${truncateToWord(
 								variantName,
 								20,
 							)}`}</span>
@@ -188,8 +179,6 @@ const OrderCardSection = ({
 					<Conditional if={isOpen}>
 						<OrderDetails
 							orderDetails={orderDetailsList?.[tourIndex || 0]}
-							isComboBooking={isComboBooking}
-							isDigitalExperience={isDigitalExperience}
 						/>
 					</Conditional>
 				</div>

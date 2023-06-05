@@ -63,7 +63,6 @@ import {
 	getPrimaryCollectionName,
 	getTicketValidityContent,
 	hasComboVariants,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
@@ -563,15 +562,13 @@ class ProductPageElements extends ProductPageBase {
 		this.setOverlay(header, body, null, 'black-header');
 	};
 
-	showAddress = (isDigitalExperienceProduct: any) => {
+	showAddress = () => {
 		const { product } = this.props;
 		if (!product) return;
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
 		const address = getAddressAsString(product);
 		const disableTranslate = this.shouldDisableTranslate();
-
-		if (!address && isDigitalExperienceProduct) return;
 
 		return (
 			<AccordionContentSection
@@ -801,8 +798,6 @@ class ProductPageElements extends ProductPageBase {
 			experienceVideo = {},
 		} = product;
 		const videoUrl = experienceVideo?.url;
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
 		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
 			reviewsDetails;
@@ -826,13 +821,6 @@ class ProductPageElements extends ProductPageBase {
 
 				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
-						<Conditional if={isDigitalExperienceProduct}>
-							<BoosterPosition>
-								<FreeCancellationRibbon
-									hasFreeCancellation={hasFreeCancellation}
-								/>
-							</BoosterPosition>
-						</Conditional>
 						<ProductBannerCarousel
 							onSwipe={this.trackExperienceImageScrolled}
 							trackExperienceVideoViewed={
@@ -1034,7 +1022,7 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 					</Conditional>
 
-					{this.showAddress(isDigitalExperienceProduct)}
+					{this.showAddress()}
 
 					<Conditional if={additionalInfo}>
 						<AccordionContentSection

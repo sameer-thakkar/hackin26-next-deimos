@@ -62,7 +62,6 @@ import {
 	getSuffixNameFromTag,
 	getTicketValidityContent,
 	hasComboVariants,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
 } from 'Utils/productUtils';
@@ -535,8 +534,6 @@ class ProductPageElements extends ProductPageBase {
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating, ratingsCount } = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
@@ -591,18 +588,6 @@ class ProductPageElements extends ProductPageBase {
 							</ProductTitleRatingsWrapper>
 							<Conditional if={imageUploads.length}>
 								<ProductImageWrapper>
-									<Conditional
-										if={isDigitalExperienceProduct}
-									>
-										<BoosterPosition isOnBanner>
-											<FreeCancellationRibbon
-												isProductPage
-												hasFreeCancellation={
-													hasFreeCancellation
-												}
-											/>
-										</BoosterPosition>
-									</Conditional>
 									{this.getColumnWidthCarousel()}
 								</ProductImageWrapper>
 							</Conditional>
@@ -830,13 +815,7 @@ class ProductPageElements extends ProductPageBase {
 									</AccordionContentSection>
 								</div>
 							</Conditional>
-
-							<Conditional
-								if={
-									(this as any).address &&
-									!isDigitalExperienceProduct
-								}
-							>
+							<Conditional if={(this as any).address}>
 								<AccordionContentSection
 									heading={strings.PP_HEADING_WHERE}
 									sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}

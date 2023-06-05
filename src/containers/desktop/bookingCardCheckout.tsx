@@ -400,6 +400,7 @@ const StickyElementContainer = styled.div`
 `;
 
 type BookingCardCheckoutProps = {
+	lang?: string;
 	product?: any;
 	pricing?: any;
 	booking?: any;
@@ -502,13 +503,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		</StyledContainer>
 	);
 
-	getTicketDescription = () =>
-		getTicketDescriptionfromSeatmapUtils(
-			this.props.booking,
-			// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-			this.props.pricing,
-		);
-
 	sendAnalyticsEvent = (type: any) => {
 		const {
 			product: { id },
@@ -526,24 +520,17 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			product,
 			booking,
 			pricing,
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 			lang = 'en',
 			flowType,
 			minNumberofPax,
 		} = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
-		const slotDesc = getSelectSlotDateTimeString(
-			booking,
-			pricing,
-			product,
-			lang,
-		);
+		const slotDesc = getSelectSlotDateTimeString(booking, pricing, lang);
 
 		const ticketDesc =
 			flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? // @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-				  getTicketDescriptionfromSeatmapUtils(booking, pricing)
+				? getTicketDescriptionfromSeatmapUtils(booking)
 				: getTicketDescriptionfromBookingUtils(booking, pricing);
 		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const priceProfile = getPriceProfile(pricing, booking);
@@ -1640,14 +1627,12 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	};
 
 	renderSelectPageSelections = () => {
-		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
-		const { booking, pricing, product, lang = 'en' } = this.props;
+		const { booking, pricing, lang = 'en' } = this.props;
 		const { selectedTourId, selectedTime } = booking;
 		const { ticketDesc } = this.getBookingCardInfo();
 		const { time: displayTime, date: displayDate } = getSelectSlotDateTime(
 			booking,
 			pricing,
-			product,
 			lang,
 		);
 
@@ -1772,7 +1757,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 	renderCheckoutBookButton = () => {
 		const {
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 			lang,
 			bookingStatus,
 			onBookNowClick,

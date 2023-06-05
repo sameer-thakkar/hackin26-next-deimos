@@ -1,4 +1,3 @@
-/* Packages */
 import React from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -8,7 +7,6 @@ import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Higher Order Components */
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import withCookies from 'HOC/withCookies';
 
@@ -149,6 +147,7 @@ const TimerWrapper = styled.div`
 	top: 56px;
 	z-index: 99;
 `;
+
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
 		product: PropTypes.object,
@@ -172,7 +171,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		cookies: PropTypes.object,
 		host: PropTypes.string,
 		productTags: PropTypes.array,
-		paymentMethodsInfo: PropTypes.array,
+		supportedPaymentMethods: PropTypes.array,
+		setPaymentError: PropTypes.func,
 	};
 
 	// @ts-expect-error TS(2416): Property 'state' in type 'ProductMainCheckout' is ... Remove this comment to see the full error message
@@ -192,6 +192,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		userSubscribed: true,
 		showLivePricePopup: false,
 		livePricingReady: false,
+		showLoader: true,
 	};
 
 	componentDidMount() {
@@ -251,7 +252,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const {
 			booking,
 			paymentCard,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			pricing,
 		} = this.props;
@@ -267,7 +268,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
 			customPaymentFieldValues: prevCustomPaymentFieldValues,
-			paymentMethodsInfo: prevPaymentMethodsInfo,
+			supportedPaymentMethods: prevSupportedPaymentMethods,
 		} = prevProps;
 		const { pricePayable, promoCodeDiscount, walletCreditsUsed } =
 			this.getProcessedData();
@@ -282,14 +283,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			});
 		}
 		if (
-			paymentMethodsInfo &&
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			supportedPaymentMethods &&
+			prevSupportedPaymentMethods?.length !==
+				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
-				paymentMethodsInfo[0]?.paymentMethod,
+				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
 			this.setState({
-				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
 			});
 		}
 		const breakup = getBreakupObject(booking);
@@ -303,11 +305,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentMethod,
 			paxValidation,
 			paxAvailability,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
 		});
+
+		this.handle3DSLoadingState(window?.location || location);
+
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
@@ -382,8 +387,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
-			const customFields = paymentMethodsInfo?.find(
-				({ paymentMethod: method }) => method === paymentMethod,
+			const customFields = supportedPaymentMethods?.find(
+				({ paymentMethod: method }: any) => method === paymentMethod,
 			)?.customFields;
 			didPaymentDetailsUpdate =
 				paymentMethod !== prevPaymentMethod ||
@@ -474,7 +479,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			booking,
 			paymentCard,
 			onStageChange,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
 		const { paymentMethod, livePricingReady } = this.state;
@@ -495,7 +500,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentMethod,
 			paxValidation,
 			paxAvailability,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
@@ -586,12 +591,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	};
 
-	getButtonText = () =>
-		getBookButtonText(
-			// @ts-expect-error TS(2554): Expected 0 arguments, but got 2.
-			this.props.paymentMethodsInfo,
-			this.state.paymentMethod,
-		) || strings.CPCB_CONFIRM_N_PAY;
+	getButtonText = () => getBookButtonText() || strings.CPCB_CONFIRM_N_PAY;
 
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
@@ -626,6 +626,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	componentWillUnmount() {
 		window.removeEventListener('resize', this.handleResize);
 	}
+
 	dismissTimeoutModal = () => {
 		const {
 			onDateChange,
@@ -663,9 +664,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		});
 		router.push(getSelectPageURL(id));
 	};
+
 	render() {
 		const {
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			lang,
 			booking,
 			host,
@@ -674,6 +675,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'domainConfig' does not exist on type 'Re... Remove this comment to see the full error message
 			domainConfig,
 			children,
+			setPaymentError,
 		} = this.props;
 		const { id } = product;
 		const { selectedVariantId } = booking;
@@ -687,17 +689,20 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2339): Property 'isReserveSessionExpired' does not exist ... Remove this comment to see the full error message
 			isReserveSessionExpired,
 			showLivePricePopup,
+			showLoader,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
-		if (
+		const hasMissingSelections =
 			!(this as any).isCombo &&
-			(!selectedDate || !selectedTime || !selectedTourId)
-		) {
+			(!selectedDate || !selectedTime || !selectedTourId);
+
+		if (showLoader || hasMissingSelections) {
 			return <PageLoader />;
 		}
+
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
@@ -706,6 +711,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
+
 		return (
 			<div
 				className={`product-page-wrapper ${
@@ -800,7 +806,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</Conditional>
 
 					<Conditional if={!isApplePaySelected}>
-						<PaymentFailureModal bookingStatus={bookingStatus} />
+						<PaymentFailureModal
+							booking={booking}
+							bookingStatus={bookingStatus}
+							setPaymentError={setPaymentError}
+							isMobile
+						/>
 					</Conditional>
 					<BookingSummaryCard
 						// @ts-ignore

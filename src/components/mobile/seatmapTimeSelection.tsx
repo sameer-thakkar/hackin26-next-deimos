@@ -1,8 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
-
-import withCookies from 'HOC/withCookies';
 
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -14,9 +11,8 @@ import {
 } from 'Utils/gen';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	SEATMAP_RESIZE_THRESHOLD,
 	seatMapListenerType,
@@ -53,13 +49,11 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		);
 		const {
 			onSlotChange,
-			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
 			onVariantChange,
 			filteredTime,
 			date,
 			pricing,
 			booking: { id },
-			cookies,
 		} = this.props;
 		const { tourMap } = pricing;
 		window.addEventListener('resize', this.onIframeResized);
@@ -122,7 +116,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	}
 
 	componentDidUpdate(prevProps: any, prevState: any) {
-		// @ts-expect-error TS(2339): Property 'selectedSeatsValidationDetails' does not... Remove this comment to see the full error message
 		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
 		const {
 			// @ts-expect-error TS(2339): Property 'additionalPopupNodeLoaded' does not exis... Remove this comment to see the full error message
@@ -135,6 +128,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			// @ts-expect-error TS(2339): Property 'toastMessageShown' does not exist on typ... Remove this comment to see the full error message
 			toastMessageShown,
 		} = this.state;
+		// @ts-expect-error TS(2339): Property 'isFetching' does not exist on typ... Remove this comment to see the full error message
 		const { isFetching, isSelectedSeatsValid } =
 			selectedSeatsValidationDetails;
 		if (
@@ -156,6 +150,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			prevProps.selectedSeatsValidationDetails
 		) {
 			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+				// @ts-expect-error TS(2339): Property 'invalidBookableFromSelectedSeats' does not exist on typ... Remove this comment to see the full error message
 				const { invalidBookableFromSelectedSeats } =
 					selectedSeatsValidationDetails;
 				const errorSeat = Object.keys(
@@ -242,7 +237,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	};
 
 	removedSeatWithId = (id: any) => {
-		// @ts-expect-error TS(2339): Property 'onDeleteSeatFromSelectedSeatsValidationD... Remove this comment to see the full error message
 		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
 		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
@@ -264,7 +258,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
 		const {
-			// @ts-expect-error TS(2339): Property 'onFetchSelectedSeatsValidationDetails' d... Remove this comment to see the full error message
 			onFetchSelectedSeatsValidationDetails,
 			booking,
 			product,
@@ -332,8 +325,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			date,
 			filteredTime,
 			seatSVG,
-			// @ts-expect-error TS(2339): Property 'selectedSeatsValidationDetails' does not... Remove this comment to see the full error message
 			selectedSeatsValidationDetails: {
+				// @ts-expect-error TS(2339): Property 'modifiedInvalidBookableFromSelectedSeats' does not... Remove this comment to see the full error message
 				modifiedInvalidBookableFromSelectedSeats,
 			},
 			product,
@@ -436,12 +429,4 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	}
 }
 
-const mapStateToProps = (state: any) => {
-	const { name } = getDomainConfig(state);
-	return { mbName: name };
-};
-
-export default connect(
-	mapStateToProps,
-	null,
-)(withCookies(SeatmapTimeSelection));
+export default SeatmapTimeSelection;

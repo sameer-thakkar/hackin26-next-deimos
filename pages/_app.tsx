@@ -1,4 +1,4 @@
-import React, { createRef } from 'react';
+import React from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
@@ -71,7 +71,6 @@ import {
 	getLocalizationLabels,
 	initGlobalLocale,
 } from 'Utils/localizationUtils';
-import { read } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isMultiVariantProduct } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -82,7 +81,6 @@ import {
 	getCollectionById,
 	getCurrentCurrency,
 	getCurrentPage,
-	getHost,
 	getProduct,
 	getSubCategoryInfo,
 	getUser,
@@ -149,7 +147,6 @@ const BiLinkBanner = dynamic(() => import('Containers/common/biLinkBanner'), {
 const BiLinkPopup = dynamic(() => import('Containers/common/biLinkPopup'), {
 	ssr: false,
 });
-// const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
 const GoogleOneTapSignin = dynamic(
 	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
@@ -657,20 +654,6 @@ class AppElements extends App {
 			'/confirmation',
 			location,
 		);
-		const isChooseAlternativePage = doesCurrentRouteIncludeString(
-			'/choose-alternative',
-			location,
-		);
-		const isPostCovid19Page =
-			doesCurrentRouteIncludeString('post-covid', location) ||
-			doesCurrentRouteIncludeString(
-				'global-travel-reopening-tracker',
-				location,
-			);
-		const isCreditsPage = doesCurrentRouteIncludeString(
-			'buy-gift-credits',
-			location,
-		);
 
 		const isManageBookingPage = doesCurrentRouteIncludeString(
 			'/manage-booking',
@@ -713,7 +696,6 @@ class AppElements extends App {
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
-			!isPostCovid19Page &&
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
 			!isManageBookingPage &&
@@ -837,7 +819,6 @@ class AppElements extends App {
 								location={location}
 							/>
 						</Conditional>
-						{/* <FacebookSDK key='fb-sdk' /> */}
 
 						<HasOffers key='has-offers' />
 
@@ -937,7 +918,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					context: ctx,
 				}),
 			);
-			// causing problems in dummy voucher so added a exception below
+			// causing problems in dummy voucher so added an exception below
 			if (paramLang === 'en' && !location.pathname.includes('/voucher')) {
 				return redirectTo(
 					res,

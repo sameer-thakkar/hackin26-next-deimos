@@ -29,7 +29,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			onUserDetailsChange: PropTypes.func,
 			currentCity: PropTypes.string,
 			makeSeatmapBooking: PropTypes.func,
-			paymentGateway: PropTypes.string,
 			seatMap: PropTypes.object,
 			paymentCard: PropTypes.object,
 		};

@@ -6,11 +6,7 @@ import { saveCityToLocalStorage } from 'Utils/cityUtils';
 import { ActionTypes } from 'Actions/actions';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	COOKIE,
-	DIGITAL_EXPERIENCE_CITY_CODE,
-	RECENTLY_VIEWED_CITIES_KEY,
-} from 'Constants/constants';
+import { COOKIE, RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';
 
 export const cityActions = {
 	// using v2 actions to prevent collisions with previous reducer
@@ -28,12 +24,10 @@ export const changeCity = ({ cityCode, context = {} }) => {
 		path: '/',
 	});
 
-	if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE) {
-		saveCityToLocalStorage({
-			key: RECENTLY_VIEWED_CITIES_KEY,
-			value: cityCode,
-		});
-	}
+	saveCityToLocalStorage({
+		key: RECENTLY_VIEWED_CITIES_KEY,
+		value: cityCode,
+	});
 
 	// Updating the custom dimension: City
 	sendVariableToDataLayer({

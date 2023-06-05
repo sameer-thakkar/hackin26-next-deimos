@@ -14,15 +14,8 @@ type BookingSummarySeatmapElementsProps = {
 class BookingSummarySeatmapElements extends React.Component<BookingSummarySeatmapElementsProps> {
 	getProductName = () => this.props.product?.name;
 	getSlotDesc = () =>
-		getSlotDescription(
-			this.props.booking,
-			this.props.pricing,
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 3.
-			this.props.product,
-		);
-	getTicketDesc = () =>
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-		getTicketDescription(this.props.booking, this.props.pricing);
+		getSlotDescription(this.props.booking, this.props.pricing);
+	getTicketDesc = () => getTicketDescription(this.props.booking);
 	render() {
 		return (
 			<div className='booking-summary-wrapper'>

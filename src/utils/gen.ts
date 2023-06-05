@@ -348,6 +348,9 @@ export const fromEntries = (iterable: any) =>
 
 export const isEmptyString = (val: any) => val && val.length > 0;
 
+export const isNonEmptyObject = (obj: any) =>
+	obj && typeof obj === 'object' && Object.keys(obj).length > 0;
+
 // @ts-expect-error TS(7006): Parameter 'pageType' implicitly has an 'any' type.
 export const getBannerDimensions = (pageType, isMobile = false) => {
 	const platformType = isMobile

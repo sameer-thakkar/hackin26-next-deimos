@@ -41,10 +41,6 @@ type TermsSectionProps = {
 const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
-	// @ts-expect-error TS(6133): 'productTags' is declared but its value is never r... Remove this comment to see the full error message
-	productTags,
-	// @ts-expect-error TS(6133): 'productTags' is declared but its value is never r... Remove this comment to see the full error message
-	headoutCreditsTermsLink,
 	bookButtonText,
 }: TermsSectionProps) => (
 	<StyledTermsSection>

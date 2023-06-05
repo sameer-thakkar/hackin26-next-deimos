@@ -415,9 +415,7 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 			: `${constructedDateTimeData.expandedDate}`;
 	};
 
-	getTicketDescription = () =>
-		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
-		getTicketDescription(this.props.booking, this.props.pricing);
+	getTicketDescription = () => getTicketDescription(this.props.booking);
 
 	getBreakupInfo = () => {
 		const { breakup, booking, user } = this.props;

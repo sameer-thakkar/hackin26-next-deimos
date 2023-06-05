@@ -16,7 +16,12 @@ import Modal from 'Components/common/modal';
 import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
 import PlatformUtils from 'Utils/platformUtils';
-import { getUser, isLoginModalOpen } from 'Utils/stateUtils';
+import {
+	getUser,
+	isLoginModalOpen,
+	showAppleLoginButton,
+	showGoogleLoginButton,
+} from 'Utils/stateUtils';
 
 import { closeLoginModal } from 'Actions/user';
 
@@ -201,6 +206,8 @@ type LoginModalProps = {
 	isOpen?: boolean;
 	user?: any;
 	location?: any;
+	showGoogleLogin?: boolean;
+	showAppleLogin?: boolean;
 };
 
 type LoginModalState = any;
@@ -232,8 +239,13 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 			<LP className='login-modal-subtitle'>
 				{strings.LOGIN_MODAL.SUBTITLE}
 			</LP>
-			<LoginWrapper user={user} hideEmailButton={true} />
-			<LP className='login-modal-divider'>{strings.OR}</LP>
+			<LoginWrapper
+				user={user}
+				showGoogleLogin={this.props.showGoogleLogin}
+				showAppleLogin={this.props.showAppleLogin}
+				hideEmailButton
+				addDivider
+			/>
 			{/* @ts-expect-error TS(2786): 'EmailLoginBox' cannot be used as a JSX component. */}
 			<EmailLoginBox onSend={this.onSend} />
 		</>
@@ -296,6 +308,8 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 const mapStateToProps = (state: any) => ({
 	isOpen: isLoginModalOpen(state),
 	user: getUser(state),
+	showGoogleLogin: showGoogleLoginButton(state),
+	showAppleLogin: showAppleLoginButton(state),
 });
 
 const mapDispatchToProps = {

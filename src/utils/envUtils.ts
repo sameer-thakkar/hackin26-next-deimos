@@ -1,39 +1,18 @@
-export const isDevelopmentEnvironment = () => {
-	return process.env.NEXT_PUBLIC_NODE_ENV === 'development';
-};
+import { NODE_ENV } from 'Constants/constants';
 
-export const isOnDemandEnv = () => {
-	return process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand';
-};
+export const getNodeEnvironment = () => process.env.NEXT_PUBLIC_NODE_ENV;
 
-export const isTestingEnvironment = () => {
-	return (
-		process.env.NEXT_PUBLIC_NODE_ENV === 'test' ||
-		process.env.NEXT_PUBLIC_NODE_ENV === 'stage'
-	);
-};
+export const isDevelopmentEnvironment = () =>
+	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.DEV;
 
-export const isProductionEnvironment = () => {
-	return process.env.NEXT_PUBLIC_NODE_ENV === 'production';
-};
+export const isOnDemandEnv = () =>
+	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.ONDEMAND;
 
-export const getProductionEnvironmentName = () => {
-	switch (process.env.NEXT_PUBLIC_NODE_ENV) {
-		case 'test':
-			return 'Test-Deimos';
-		case 'development':
-			return 'Localhost-Deimos';
-		case 'production':
-			return 'Production-Deimos';
-		default:
-			return '';
-	}
-};
+export const isTestingEnvironment = () =>
+	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.TEST ||
+	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.STAGE;
 
-export const isServer = () => {
-	return !process.browser;
-};
+export const isProductionEnvironment = () =>
+	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.PROD;
 
-export const isTestingViaJest = () => {
-	return !!process.env.IS_JEST;
-};
+export const isServer = () => !process.browser;

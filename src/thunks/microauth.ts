@@ -24,15 +24,14 @@ export const initiateMicroauth = (
 		paymentCard,
 		booking: { userFields },
 	} = bookingRequest;
-	const { cardNumber } = paymentCard;
+	const { cardFirst6, cardLast4 } = paymentCard;
 	const email = getUserEmailFromUserFields({ userFields });
 	const paymentDetails = {
 		token: paymentToken.token,
 		country: paymentToken.country,
 		cardHolderName: paymentToken.cardHolderName,
-		cardFirst6: cardNumber.substr(0, 6),
-		cardFirst8: cardNumber.substr(0, 8),
-		cardLast4: cardNumber.substr(cardNumber.length - 4),
+		cardFirst6,
+		cardLast4,
 	};
 	const microauthCreationData = {
 		email,
@@ -68,7 +67,6 @@ export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
 
 export const verifyMicroauth =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-
 
 		({ id, microauthTransactionId, microauthRequest, callback }) =>
 		(dispatch: any) => {

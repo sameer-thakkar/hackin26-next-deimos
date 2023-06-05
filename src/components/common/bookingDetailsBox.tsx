@@ -23,15 +23,13 @@ import {
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
-import { TICKET, TICKETS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { getListingPriceFromPriceProfile } from '../../utils/pricingUtils';
 
 const BookingBox = styled.div<{
 	$displayBorder?: boolean;
@@ -318,7 +316,6 @@ const BookingDetailsBoxComponent = ({
 								? getSelectSlotDateTimeString(
 										booking,
 										pricing,
-										product,
 										'EN',
 										false,
 								  )
@@ -367,7 +364,7 @@ const BookingDetailsBoxComponent = ({
 									paxNum => Number(paxNum) > 0,
 								) &&
 								`${numPax} 
-								${numPax === 1 ? TICKET : TICKETS}`) ||
+								${numPax === 1 ? 'Ticket' : 'Tickets'}`) ||
 								'-'}
 						</p>
 					</IconTextWrapper>

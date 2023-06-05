@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -10,13 +9,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import CityCardsVerticalList from 'Components/mobile/cityCardsVerticalList';
 import DownloadSection from 'Components/mobile/downloadSection';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { CloseSVGIcon } from 'Assets/svg/feedPage';
-import { ChevronRight } from 'Assets/svg/productCard';
 
 import { trackPageView } from 'Utils/analytics';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
@@ -31,7 +28,6 @@ import {
 } from 'Utils/stateUtils';
 
 import { fetchCities } from 'Thunks/city';
-/* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
@@ -101,40 +97,6 @@ const SearchInputContainer = styled.div`
 
 const SearchResultsWrapper = styled.div`
 	margin: 3.2rem 2.4rem 0;
-`;
-
-const ExploreDigitalExperiencesSection = styled.div`
-	display: flex;
-	flex-direction: column;
-	margin: 9.6em 1.6em 3.2em 2.4em;
-	width: 80vw;
-
-	.heading {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		color: ${colors.GREY['44']};
-	}
-`;
-
-const ExploreDigitalExperienceLink = styled.div`
-	display: flex;
-	margin-top: 1.6em;
-	align-items: center;
-	cursor: pointer;
-
-	.chevron-right-icon {
-		width: 1.6em;
-		height: 1.6em;
-		margin-left: 0.8em;
-
-		path {
-			stroke: ${colors.PURPS};
-		}
-	}
-
-	.explore-all-text {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		color: ${colors.PURPS};
-	}
 `;
 
 type CitiesPageElementsProps = {
@@ -229,7 +191,6 @@ class CitiesPageElements extends Component<
 			cityInputValue,
 			isCitySearchInputFocused,
 			cityCodeSearchResults,
-			isFetchingResults,
 		} = this.state;
 		const {
 			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
@@ -239,8 +200,6 @@ class CitiesPageElements extends Component<
 			params,
 			onCitySelected,
 			closeByCityCodes,
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<C... Remove this comment to see the full error message
-			lang,
 		} = this.props;
 		const searchBoxWrapperClass = classNames({
 			'partial-width': isCitySearchInputFocused,
@@ -263,10 +222,6 @@ class CitiesPageElements extends Component<
 				cityCodes: sortObjectAlphabetically(cityCodes),
 			},
 		];
-		const noResultsFound =
-			!doesCitySearchResultExists &&
-			!!cityInputValue &&
-			!isFetchingResults;
 		return (
 			<CitySearchWrapper>
 				<HelmetUtilities {...helmetFunctions} />
@@ -329,41 +284,6 @@ class CitiesPageElements extends Component<
 							/>
 						</Conditional>
 					</SearchResultsWrapper>
-				</Conditional>
-
-				<Conditional if={noResultsFound}>
-					<Link
-						href={'/[lang]/tours-city-digital-experiences'}
-						as={`${
-							lang ? `/${lang}` : '/en'
-						}/tours-city-digital-experiences`}
-					>
-						<ExploreDigitalExperiencesSection>
-							<LSpan className='heading'>
-								{
-									strings.CITY_SEARCH_PAGE.DIGITAL_EXPERIENCES
-										.HEADING
-								}
-							</LSpan>
-							<ExploreDigitalExperienceLink>
-								<span className='explore-all-text'>
-									{
-										strings.CITY_SEARCH_PAGE
-											.DIGITAL_EXPERIENCES.CTA
-									}
-								</span>
-								<ChevronRight className='chevron-right-icon' />
-							</ExploreDigitalExperienceLink>
-						</ExploreDigitalExperiencesSection>
-					</Link>
-				</Conditional>
-
-				<Conditional if={isFetchingResults}>
-					<ExploreDigitalExperiencesSection>
-						<LSpan className='heading'>
-							{strings.CITY_SEARCH_PAGE.SEARCHING}
-						</LSpan>
-					</ExploreDigitalExperiencesSection>
 				</Conditional>
 				<DownloadSection />
 				<WhyHeadoutStrip />

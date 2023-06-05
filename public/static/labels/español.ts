@@ -184,7 +184,7 @@ export const ES = {
 	MORE_PHOTO: 'más',
 	MORE_PHOTOS: 'más',
 
-	// productBottomTrsutInfo.jsx PBTI
+	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGO 100% SEGURO',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: '¿TIENES ALGUNA PREGUNTA?',
@@ -591,7 +591,7 @@ export const ES = {
 	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:
 		'Solo se permite hasta un máximo de {0} personas en este tour',
-	CPUD_ENTER_CREDIT_CARD_EROR:
+	CARD_HOLDER_NAME_ERROR:
 		'Por favor introduce el nombre tal y como aparece en la tarjeta',
 	CPUD_ENTER_VALID_CARD: 'Por favor introduce un número de tarjeta válido',
 	CPUD_MIN_CVV_ERROR: 'Se requiere un mínimo de 3 caracteres',
@@ -1440,11 +1440,6 @@ export const ES = {
 		USE_MY_LOCATION: 'Utilizar tu ubicación',
 		TOP_LOCATION: 'Los mejores destinos',
 		EXPLORE_LOCATIONS: 'Explora todos nuestros destinos',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				'Lo sentimos, aún no tenemos experiencias en esta ciudad. Intenta buscar en algún otro destino o echa un vistazo a nuestras experiencias virtuales.',
-			CTA: 'Descubre experiencias virtuales',
-		},
 		SEARCHING: 'Buscando...',
 	},
 	HOME_PAGE: {
@@ -1532,7 +1527,6 @@ export const ES = {
 	IN: 'en',
 	PAYMENT_METHOD: {
 		CARD: 'Tarjeta de crédito o débito',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 
 	MY_WISHLIST_SINGULAR: 'Mi lista de deseos',

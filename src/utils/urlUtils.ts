@@ -239,10 +239,17 @@ export const getInstantCheckoutFromUrl = (location: any) => {
 		: '';
 };
 
-export const getSourcePiidFromUrl = (location: any) => {
+export const getSecureIdFromUrl = (location: any) => {
 	const query = getQueryObject(location);
-	return isQueryValid(query, QUERY_PARAM.SOURCE_PIID)
-		? query[QUERY_PARAM.SOURCE_PIID]
+	return isQueryValid(query, QUERY_PARAM.SECURE_ID)
+		? query[QUERY_PARAM.SECURE_ID]
+		: null;
+};
+
+export const getRedirectResultFromUrl = (location: any) => {
+	const query = getQueryObject(location);
+	return isQueryValid(query, QUERY_PARAM.REDIRECT_RESULT)
+		? query[QUERY_PARAM.REDIRECT_RESULT]
 		: null;
 };
 

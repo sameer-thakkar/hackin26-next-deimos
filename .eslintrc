@@ -24,7 +24,7 @@
 			}
 		],
 		"simple-import-sort/imports": [
-			"error",
+			"warn",
 			{
 				"groups": [
 					// Packages `react` and `next` and node related packages come first.

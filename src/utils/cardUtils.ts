@@ -1,6 +1,15 @@
-import { CARD_BIN_LENGTH } from 'Constants/constants';
+import { fromEntries, isNonEmptyObject } from 'Utils/gen';
+import { startsWith } from 'Utils/stringUtils';
 
-import { startsWith } from './stringUtils';
+import { ADYEN, CARD_BIN_LENGTH } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import amex from 'Static/svg/desktop/amex.svg';
+import creditFront from 'Static/svg/desktop/credit-front.svg';
+import diners from 'Static/svg/desktop/diners.svg';
+import discover from 'Static/svg/desktop/discover.svg';
+import mastercard from 'Static/svg/desktop/mastercard.svg';
+import visa from 'Static/svg/desktop/visa.svg';
 
 const AMERICAN_EXPRESS = 'American Express';
 const DISCOVER = 'Discover';
@@ -232,16 +241,48 @@ export const getCardBin = (cardNumber = '') => {
 	return String(cardNumber).slice(0, CARD_BIN_LENGTH);
 };
 
-export const shouldFetchPaymentGatewayForCard = (
-	isCardCheckRequired: any,
-	hasAssociatedPaymentGateway: any,
-	cardBin: any,
-	prevCardBin: any,
-) => {
-	return (
-		isCardCheckRequired &&
-		!hasAssociatedPaymentGateway &&
-		cardBin.length === CARD_BIN_LENGTH &&
-		cardBin !== prevCardBin
-	);
+export const getBrandIcon = (brand: string) => {
+	switch (brand) {
+		case 'mc':
+			return mastercard;
+		case 'visa':
+			return visa;
+		case 'diners':
+			return diners;
+		case 'amex':
+			return amex;
+		case 'discover':
+			return discover;
+		default:
+			return creditFront;
+	}
 };
+
+export const getDefaultAdyenErrorLabel = (fieldType: string) => {
+	switch (fieldType) {
+		case ADYEN.FIELD_TYPE.CARD_NUMBER:
+			return strings.CPUD_ENTER_VALID_CARD;
+		case ADYEN.FIELD_TYPE.EXPIRY_DATE:
+			return strings.CPUD_EXPIRED_CARD_ERROR;
+		case ADYEN.FIELD_TYPE.CVV:
+			return strings.CPUD_MIN_CVV_ERROR;
+		default:
+			return null;
+	}
+};
+
+export const getAdyenPaymentFieldErrors = (errorState: any) =>
+	isNonEmptyObject(errorState)
+		? fromEntries(
+				Object.entries(errorState)
+					.filter(
+						([_fieldType, fieldErrorInfo]: any) =>
+							!!fieldErrorInfo && !fieldErrorInfo.isValid,
+					)
+					.map(([fieldType, fieldErrorInfo]: any) => [
+						fieldType,
+						fieldErrorInfo?.['errorI18n'] ||
+							getDefaultAdyenErrorLabel(fieldType),
+					]),
+		  )
+		: null;

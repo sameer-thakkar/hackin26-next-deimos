@@ -1,14 +1,17 @@
 import { ActionTypes } from 'Actions/actions';
 
-export const setPaymentGatewayDetails = (
-	paymentGatewayInfo: any,
-	cardBin: any,
-) => ({
+export const setPaymentGatewayDetails = (paymentGatewayDetails: any) => ({
 	type: ActionTypes.SET_PAYMENT_GATEWAY_DETAILS,
 
 	payload: {
-		cardBin,
-		paymentGatewayInfo,
+		paymentGatewayDetails,
+	},
+});
+
+export const disablePaymentMethod = (paymentMethod: any) => ({
+	type: ActionTypes.DISABLE_PAYMENT_METHOD,
+	payload: {
+		paymentMethod,
 	},
 });
 
@@ -22,12 +25,5 @@ export const setCustomPaymentFieldValue = (
 		paymentMethod,
 		customFieldId,
 		value,
-	},
-});
-
-export const disablePaymentMethod = (paymentMethod: any) => ({
-	type: ActionTypes.DISABLE_PAYMENT_METHOD,
-	payload: {
-		paymentMethod,
 	},
 });

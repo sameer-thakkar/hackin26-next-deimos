@@ -3,10 +3,12 @@ import styled from 'styled-components';
 
 import AppleLoginButton from 'Containers/common/appleLoginButton';
 import EmailLoginButton from 'Containers/common/emailLoginButton';
-// import FacebookLoginButton from 'Containers/common/facebookLoginButton';
 import GoogleLoginButton from 'Containers/common/googleLoginButton';
 
 import Conditional from 'Components/common/conditional';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -52,26 +54,38 @@ const LoginButtonContainer = styled.div`
 
 type Props = {
 	user?: any;
+	showGoogleLogin?: boolean;
+	showAppleLogin?: boolean;
 	hideEmailButton?: boolean;
 	className?: string;
+	addDivider?: boolean;
 };
 
 const LoginWrapper = ({
 	user,
 	className,
 	hideEmailButton,
+	showGoogleLogin,
+	showAppleLogin,
+	addDivider,
 	...otherProps
 }: Props) => (
 	<Conditional if={!user}>
 		<LoginButtonContainer className={`login-wrapper ${className || ''}`}>
-			{/* <FacebookLoginButton {...otherProps} /> */}
 			<GoogleLoginButton {...otherProps} />
 			<AppleLoginButton {...otherProps} />
-
 			<Conditional if={!hideEmailButton}>
 				<EmailLoginButton />
 			</Conditional>
 		</LoginButtonContainer>
+		<Conditional
+			if={
+				addDivider &&
+				(!hideEmailButton || showGoogleLogin || showAppleLogin)
+			}
+		>
+			<LP className='login-modal-divider'>{strings.OR}</LP>
+		</Conditional>
 	</Conditional>
 );
 

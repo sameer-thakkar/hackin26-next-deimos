@@ -3,10 +3,8 @@ import React from 'react';
 import {
 	formatCardNumber,
 	formatExpiryText,
-	getCardBin,
 	getMonthAndYear,
 	normalizeCardNumber,
-	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
 import {
 	isCardNumberPotentiallyValid,
@@ -22,9 +20,7 @@ type Props = {
 	pricing?: any;
 	product?: any;
 	paymentCard?: any;
-	isCardCheckRequired?: boolean;
-	hasAssociatedPaymentGateway?: boolean;
-	paymentMethodsInfo?: any[];
+	supportedPaymentMethods?: any[];
 	onAddressChange?: (...args: any[]) => any;
 	forceValidate?: boolean;
 	showAddress?: boolean;
@@ -40,29 +36,6 @@ type Props = {
 };
 
 export default class PaymentCardComponent extends React.Component<Props> {
-	componentDidUpdate(prevProps: Props) {
-		const {
-			isCardCheckRequired,
-			hasAssociatedPaymentGateway,
-			paymentCard: { cardNumber },
-		} = this.props;
-		const {
-			paymentCard: { cardNumber: prevCardNumber },
-		} = prevProps;
-		const cardBin = getCardBin(cardNumber);
-		const prevCardBin = getCardBin(prevCardNumber);
-		if (
-			shouldFetchPaymentGatewayForCard(
-				isCardCheckRequired,
-				hasAssociatedPaymentGateway,
-				cardBin,
-				prevCardBin,
-			)
-		) {
-			this.fetchPaymentGatewayForCard(cardBin);
-		}
-	}
-
 	onCardHolderNameChange = (value: any) => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onCardHolderNameChange(value);
@@ -108,13 +81,6 @@ export default class PaymentCardComponent extends React.Component<Props> {
 			paymentCard: { month, year },
 		} = this.props;
 		return formatExpiryText(`${month}/${year}`);
-	};
-
-	fetchPaymentGatewayForCard = (cardBin: any) => {
-		const { product, fetchPaymentGateway } = this.props;
-		const countryCode = getTourCountryCode(product);
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		fetchPaymentGateway(countryCode, cardBin);
 	};
 
 	handleCardNumberChange = (value: any) => {

@@ -19,13 +19,10 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
-import AddToCalendar from 'Components/mobile/addToCalendar';
 import DownloadSection from 'Components/mobile/downloadSection';
 import FreeTourSection from 'Components/mobile/freeTourSection';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
-import PopUpFooter from 'Components/mobile/popUpFooter';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
-import ShareExperience from 'Components/mobile/shareExperience';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
@@ -1386,22 +1383,6 @@ class ConfirmationPage extends React.Component<Props, State> {
 					/>
 					{this.getProductList()}
 				</div>
-				<PopUpFooter visible={showShareExperiencePopup}>
-					<ShareExperience
-						onClose={() =>
-							this.setState({ showShareExperiencePopup: false })
-						}
-						shareUrl={shareUrl}
-					/>
-				</PopUpFooter>
-				<PopUpFooter visible={showAddToCalendarPopup}>
-					<AddToCalendar
-						onClose={() =>
-							this.setState({ showAddToCalendarPopup: false })
-						}
-						event={event}
-					/>
-				</PopUpFooter>
 				<DownloadSection />
 				<WhyHeadoutStrip />
 			</ProductConfirmWrapper>

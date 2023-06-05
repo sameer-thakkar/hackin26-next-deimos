@@ -15,10 +15,10 @@ import {
 	formatTime,
 	formatUsingDayJS,
 	getLocalTimezone,
-	getLocalTimezoneSuffix,
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import { isWhatsAppUser } from 'Utils/gen';
 import { log } from 'Utils/logUtils';
 import {
@@ -28,7 +28,6 @@ import {
 	getMinPriceTag,
 	getTour,
 } from 'Utils/pricingUtils';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
 	isReservationFlow,
@@ -43,6 +42,7 @@ import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	ADYEN,
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
@@ -195,16 +195,10 @@ export const getScheduleInfoList = (pricing: any, date: any) => {
 export const getSelectSlotDateTimeString = (
 	booking: any,
 	pricing: any,
-	product: any,
 	lang = 'en',
 	displayTime = true,
 ) => {
-	const { date, time } = getSelectSlotDateTime(
-		booking,
-		pricing,
-		product,
-		lang,
-	);
+	const { date, time } = getSelectSlotDateTime(booking, pricing, lang);
 
 	return time && displayTime ? `${date}, ${time}` : `${date}`;
 };
@@ -212,19 +206,13 @@ export const getSelectSlotDateTimeString = (
 export const getSelectSlotDateTime = (
 	booking: any,
 	pricing: any,
-	product: any,
 	lang = 'en',
 ) => {
-	const isDigitalExperienceProduct =
-		product && isDigitalExperienceProductfromProductUtils(product);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimeToDayJSDate(selectedDate, selectedTime);
 
 	const date = formatUsingDayJS(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
 	const time = formatUsingDayJS(dateTime, 'LT');
-	const timezoneSuffix = isDigitalExperienceProduct
-		? getLocalTimezoneSuffix()
-		: '';
 	const tour = getTour(pricing, tourId);
 	let isFixedStart;
 	if (tour) {
@@ -236,9 +224,7 @@ export const getSelectSlotDateTime = (
 	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
 	return {
-		time: isFixedStart
-			? `${time}${trailingTextForDE}${timezoneSuffix}`
-			: null,
+		time: isFixedStart ? `${time}${trailingTextForDE}` : null,
 		date: date,
 		showTime: isFixedStart,
 	};
@@ -991,7 +977,7 @@ export const getVariantBookingRequest = ({
 				!!savedSessions &&
 				!!savedSessions[id] &&
 				!!savedSessions[id][selectedVariantId] &&
-				isBroadwaySessionExpired === false
+				!isBroadwaySessionExpired
 			) {
 				(bookingDetailsArgument as any).reserveSessionId =
 					savedSessions[id][selectedVariantId].reserveSessionId;
@@ -1038,11 +1024,9 @@ export const getBookingData = ({
 		pricing,
 		product,
 	});
-	const cardDetails =
-		paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null;
 	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${THREE_DS_REDIRECT_TYPE.FAILURE}`;
 	const paymentDetails = {
-		cardDetails,
+		cardDetails: paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null,
 		paymentGateway,
 		paymentMethod,
 		usingHeadoutWalletPay: true,
@@ -1265,7 +1249,7 @@ export const getWalletCredits = (user: any) => {
 	return walletCredits;
 };
 
-export const isOnRequest = (pricing: any, booking: any, cookies: any) => {
+export const isOnRequest = (pricing: any, booking: any, cookies?: any) => {
 	return isAffiliate(cookies) && !shouldAllowBooking(pricing, booking);
 };
 

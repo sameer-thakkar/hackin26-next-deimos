@@ -13,6 +13,7 @@ import { RightArrowSvg } from 'Assets/svg/product';
 
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
+	bookingFlowReplace,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	getSelectedInventoryDiscount,
@@ -21,17 +22,18 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
+import { loadCheckoutLibrary } from 'Utils/checkoutUtils';
 import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
 import { write } from 'Utils/localStorageUtils';
-import { loadPaymentGateway } from 'Utils/paymentUtils';
+import { log } from 'Utils/logUtils';
+import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getProductPageTitle,
 	getTourCityCode,
-	getTourCountryCode,
 	hasComboVariants,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -41,37 +43,44 @@ import {
 	getCitiesMap,
 	getCurrentCurrency,
 	getDomainConfig,
-	getPaymentGatewayKey,
-	getPaymentGatewayType,
 	getPricing,
 	getProduct,
+	getSupportedPaymentMethods,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getLocationObjectFromRouter,
+	getQueryFromURLByName,
+	getRedirectResultFromUrl,
+	getSecureIdFromUrl,
+	getSourceFromUrl,
+	removeMultiplePageQueries,
+} from 'Utils/urlUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
-import { fetchProduct } from 'Thunks/product';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import {
-	setBookingDate,
-	setBookingLang,
-	setBookingTime,
-	setBookingTourId,
-} from 'Actions/booking';
+import { setBookingLang, setPaymentError } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_STAGE,
 	FLEXIBLE_START_TIME,
+	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
+	QUERY_PARAM,
+	THREE_DS_REDIRECT_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
 
 type BookingFlowDataProps = {
 	id?: string;
+	lang?: string;
 	pricing?: any;
 	location?: any;
 	booking?: any;
@@ -83,14 +92,16 @@ type BookingFlowDataProps = {
 	onFetchProduct?: (...args: any[]) => any;
 	onFetchPaymentGateway?: (...args: any[]) => any;
 	onFetchCities?: (...args: any[]) => any;
-	paymentGatewayType?: string;
-	paymentGatewayKey?: string;
+	supportedPaymentMethods?: any;
 	onDateChange?: (...args: any[]) => any;
 	onTimeChange?: (...args: any[]) => any;
 	onTourChange?: (...args: any[]) => any;
 	helmetFunctions?: any;
 	variantId?: string;
 	domainConfig?: any;
+	userGeoLocation?: any;
+	cookies?: any;
+	onPaymentError: (...args: any[]) => any;
 };
 
 type BookingFlowDataState = any;
@@ -100,18 +111,17 @@ class BookingFlowData extends React.Component<
 	BookingFlowDataState
 > {
 	state = {
-		isDataLoaded: typeof window === 'undefined',
+		hasDataLoaded: typeof window === 'undefined',
+		initializedCheckoutLibrary: false,
 	};
 
 	componentDidMount() {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 			lang,
 			pricing,
 			product,
-			paymentGatewayType,
-			paymentGatewayKey,
+			supportedPaymentMethods,
 			onFetchCalendarInventories,
 			// @ts-expect-error TS(2339): Property 'requestUserGeoLocation' does not exist o... Remove this comment to see the full error message
 			requestUserGeoLocation,
@@ -119,6 +129,7 @@ class BookingFlowData extends React.Component<
 			onSetBookingLang,
 			// @ts-expect-error TS(2339): Property 'hasCalendarData' does not exist on type ... Remove this comment to see the full error message
 			hasCalendarData,
+			location,
 		} = this.props;
 		if (!(window as any).google?.payments) {
 			embedScript({
@@ -127,24 +138,25 @@ class BookingFlowData extends React.Component<
 				scriptAsync: true,
 				scriptSrc: 'https://pay.google.com/gp/p/js/pay.js',
 				isServer: typeof window === 'undefined',
-				callback: this.postProductFetch,
 			});
 		}
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 		requestUserGeoLocation();
-		onSetBookingLang(id, lang);
-		if (paymentGatewayType) {
-			loadPaymentGateway(
-				paymentGatewayType,
-				paymentGatewayKey,
-				this.onPaymentGatewayLoaded,
-			);
+		this.handle3DSRedirection(location);
+		onSetBookingLang({ id, lang });
+		if (
+			isPaymentGatewaySupported({
+				supportedPaymentMethods,
+				paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			})
+		) {
+			loadCheckoutLibrary();
 		}
 		if (pricing && product) {
 			this.setState(
 				{
-					isDataLoaded: true,
+					hasDataLoaded: true,
 				},
 				() => {
 					this.postProductFetch();
@@ -169,19 +181,14 @@ class BookingFlowData extends React.Component<
 	}
 
 	componentDidUpdate(prevProps: BookingFlowDataProps) {
-		const {
-			paymentGatewayType,
-			paymentGatewayKey,
-			product,
-			pricing,
-			citiesMap,
-		} = this.props;
-		const { isDataLoaded } = this.state;
+		const { product, pricing, citiesMap, supportedPaymentMethods } =
+			this.props;
+		const { hasDataLoaded, initializedCheckoutLibrary } = this.state;
 		if (prevProps.pricing !== pricing) {
-			if (pricing && product && !isDataLoaded) {
+			if (pricing && product && !hasDataLoaded) {
 				this.setState(
 					{
-						isDataLoaded: true,
+						hasDataLoaded: true,
 					},
 					() => {
 						this.postProductFetch();
@@ -193,11 +200,16 @@ class BookingFlowData extends React.Component<
 		if (product && pricing && citiesMap) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
-		if (!prevProps.paymentGatewayType && paymentGatewayType) {
-			loadPaymentGateway(
-				paymentGatewayType,
-				paymentGatewayKey,
-				this.onPaymentGatewayLoaded,
+		if (
+			isPaymentGatewaySupported({
+				supportedPaymentMethods,
+				paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			}) &&
+			!initializedCheckoutLibrary
+		) {
+			this.setState(
+				{ initializedCheckoutLibrary: true },
+				loadCheckoutLibrary,
 			);
 		}
 	}
@@ -348,8 +360,6 @@ class BookingFlowData extends React.Component<
 		document.title = getProductPageTitle(product) || document.title;
 	};
 
-	onPaymentGatewayLoaded = () => {};
-
 	getMobileBookingFlowHeader = () => {
 		// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<B... Remove this comment to see the full error message
 		const { product, pricing, booking, host, location } = this.props;
@@ -377,15 +387,22 @@ class BookingFlowData extends React.Component<
 	};
 
 	postProductFetch = () => {
-		// @ts-expect-error TS(2339): Property 'userGeoLocation' does not exist on type ... Remove this comment to see the full error message
-		const { product, onFetchPaymentGateway, id, userGeoLocation } =
-			this.props;
+		const {
+			id,
+			lang,
+			product,
+			onFetchPaymentGateway,
+			userGeoLocation,
+			cookies,
+		} = this.props;
 		const { userCountryCode } = userGeoLocation;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchPaymentGateway({
-			country: getTourCountryCode(product),
-			userCountryCode,
 			id,
+			lang,
+			tourCity: getTourCityCode(product),
+			userCountryCode,
+			cookies,
 		});
 	};
 
@@ -398,10 +415,91 @@ class BookingFlowData extends React.Component<
 		);
 	};
 
+	handle3DSRedirection = (location: any) => {
+		const { id, lang, onPaymentError } = this.props;
+		const secureId = getSecureIdFromUrl(location);
+		const redirectResult = getRedirectResultFromUrl(location);
+		const redirectType = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.REDIRECT,
+		);
+		const ckoSessionId = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.CKO_SESSION_ID,
+		);
+
+		if (secureId && redirectResult) {
+			const verificationHandler = async () => {
+				try {
+					const response = await fetch(
+						`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`,
+					);
+					if (response.ok) {
+						const result = await response.json();
+						const wasAuthSuccessful = !!result;
+						if (wasAuthSuccessful) {
+							bookingFlowReplace({
+								id,
+								lang,
+								stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+								key: secureId,
+								trackConversion: true,
+							});
+							return;
+						}
+					}
+				} catch (error) {
+					log('Error occurred while verifying payment.', error);
+					this.remove3DSQueryParams();
+				}
+				this.remove3DSQueryParams();
+				onPaymentError({
+					id,
+					error: {
+						message: strings.PAYMENT_VERIFICATION_FAILED,
+						code: 8000,
+					},
+				});
+			};
+
+			verificationHandler();
+		} else if (
+			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+			secureId &&
+			ckoSessionId
+		) {
+			const status = 'fail';
+			confirmPayment({ secureId, sessionId: ckoSessionId, status });
+			onPaymentError({
+				id,
+				error: {
+					message: strings.PAYMENT_VERIFICATION_FAILED,
+					code: 8000,
+				},
+			});
+			this.remove3DSQueryParams();
+		}
+	};
+
+	remove3DSQueryParams = () => {
+		removeMultiplePageQueries([
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
+			QUERY_PARAM.REDIRECT,
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
+			QUERY_PARAM.SECURE_ID,
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
+			QUERY_PARAM.CKO_SESSION_ID,
+			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
+			QUERY_PARAM.REDIRECT_RESULT,
+		]);
+	};
+
 	render() {
-		const { isDataLoaded } = this.state;
 		const { children } = this.props;
-		if (!isDataLoaded) return <PageLoader />;
+		const { hasDataLoaded } = this.state;
+
+		if (!hasDataLoaded) return <PageLoader />;
+
 		return PlatformUtils.isDesktop() ? (
 			<div>{children}</div>
 		) : (
@@ -420,8 +518,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
-	const paymentGatewayType = getPaymentGatewayType(state);
-	const paymentGatewayKey = getPaymentGatewayKey(state);
+	const supportedPaymentMethods = getSupportedPaymentMethods(state);
 	const currentCityCode = state?.city?.currentCityCode;
 	const citiesMap = getCitiesMap(state);
 	const userGeoLocation = getUserGeoLocation(state);
@@ -444,8 +541,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		location,
 		pricing,
 		product,
-		paymentGatewayType,
-		paymentGatewayKey,
+		supportedPaymentMethods,
 		currencyCode,
 		booking,
 		citiesMap,
@@ -457,47 +553,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
-	onFetchProduct(id: string) {
-		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchCalendarInventories({ id, tourId }) {
-		dispatch(fetchCalendarInventories({ id, tourId }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'country' implicitly has an 'any' ... Remove this comment to see the full error message
-	onFetchPaymentGateway({ country, userCountryCode, id }) {
-		dispatch(
-			fetchPaymentGateway({
-				tourCountry: country,
-				lang: ownProps.router.query.lang,
-				cookies: ownProps.cookies,
-				userCountryCode,
-				id,
-			}),
-		);
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onDateChange({ id, date }) {
-		dispatch(setBookingDate({ id, date }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onTimeChange({ id, time }) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; }' is not ... Remove this comment to see the full error message
-		dispatch(setBookingTime({ id, time }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onTourChange({ id, tourId }) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
-		dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
-	},
-	requestUserGeoLocation() {
-		dispatch(fetchUserGeoLocation());
-	},
-	onSetBookingLang(id: any, lang: any) {
-		dispatch(setBookingLang({ id, lang }));
-	},
-});
+const mapDispatchToProps = {
+	onFetchCalendarInventories: fetchCalendarInventories,
+	onFetchPaymentGateway: fetchPaymentGateway,
+	requestUserGeoLocation: fetchUserGeoLocation,
+	onSetBookingLang: setBookingLang,
+	onPaymentError: setPaymentError,
+};
 
 export default withCookies(
 	withRouter(connect(mapStateToProps, mapDispatchToProps)(BookingFlowData)),

@@ -1,14 +1,17 @@
+import AdyenCheckout from '@adyen/adyen-web';
 import * as Sentry from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
 import { sendVariableToDataLayer } from 'Utils/analytics';
+import { fetchCheckoutToken } from 'Utils/checkoutUtils';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import {
+	ADYEN,
 	APPLE_PAY,
 	GOOGLE_PAY,
 	PAYMENT_GATEWAY_TYPE,
@@ -17,11 +20,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import {
-	fetchCheckoutToken,
-	loadCheckoutLibrary,
-	removeCheckoutLoadListener,
-} from './checkoutUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
@@ -30,13 +28,10 @@ import { getApiBaseUrl } from './urlUtils';
 export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType } = bookingRequest;
 	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT: {
+		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 			return fetchCheckoutToken(bookingRequest);
-		}
 		default:
-			return Promise.reject(
-				new Error('Oops! Some Error Occurred. Try reloading the page'),
-			);
+			return Promise.resolve();
 	}
 };
 
@@ -85,31 +80,6 @@ export const identifyCardProvider = (number: any) => {
 	return '';
 };
 
-export const loadPaymentGateway = (
-	paymentGatewayType: any,
-	// @ts-expect-error TS(6133): 'paymentGatewayKey' is declared but its value is n... Remove this comment to see the full error message
-	paymentGatewayKey,
-	onLoadListener: any,
-) => {
-	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-			loadCheckoutLibrary(onLoadListener);
-			break;
-		default:
-			error(new Error(`Unknown Payment Gateway ${paymentGatewayType}`));
-	}
-};
-
-export const removeLoadListener = (paymentGatewayType: any, listener: any) => {
-	switch (paymentGatewayType) {
-		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-			removeCheckoutLoadListener(listener);
-			break;
-		default:
-			error(new Error(`Unknown Payment Gateway ${paymentGatewayType}`));
-	}
-};
-
 // Luhn's algo to check credit card validity
 export const isValidCardNo = (cardNo: any) => {
 	return cardValidator.number(cardNo).isValid;
@@ -131,26 +101,52 @@ export const confirmPayment = ({ secureId, sessionId, status }: any) => {
 	).catch(confirmPaymentError => console.trace({ confirmPaymentError }));
 };
 
-export const getPaymentOptions = (paymentMethodsInfo: any) =>
-	paymentMethodsInfo?.map(({ paymentMethod, displayName, subtext }: any) => ({
-		value: paymentMethod,
-		label:
-			strings.PAYMENT_METHOD[paymentMethod] ||
-			displayName ||
-			capitalizeFirstLetter(String(paymentMethod).split('_').join(' ')),
-		Icon: PAYMENT_METHOD_ICONS[paymentMethod],
-		subtext,
-	}));
+export const getPaymentOptions = (supportedPaymentMethods: any) =>
+	supportedPaymentMethods?.map(
+		({ paymentMethod, displayName, subtext }: any) => ({
+			value: paymentMethod,
+			label:
+				strings.PAYMENT_METHOD[paymentMethod] ||
+				displayName ||
+				capitalizeFirstLetter(
+					String(paymentMethod).split('_').join(' '),
+				),
+			Icon: PAYMENT_METHOD_ICONS[paymentMethod],
+			subtext,
+		}),
+	);
+
+export const getPaymentMethodInfo = ({
+	supportedPaymentMethods,
+	paymentMethod,
+}: any) =>
+	supportedPaymentMethods?.find(
+		(paymentMethodInfo: any) =>
+			paymentMethodInfo.paymentMethod === paymentMethod,
+	) || {};
+
+export const getPaymentGatewayCredentials = ({
+	paymentGatewayCredentials,
+	paymentGateway,
+}: any) => paymentGatewayCredentials?.[paymentGateway] || {};
+
+export const isPaymentGatewaySupported = ({
+	supportedPaymentMethods,
+	paymentGatewayType,
+}: any) =>
+	supportedPaymentMethods?.some(
+		(paymentMethodInfo: any) =>
+			paymentMethodInfo.paymentGatewayType === paymentGatewayType,
+	);
 
 export const getPaymentMethodDisplayName = (
-	paymentMethodsInfo: any,
-	method: any,
+	supportedPaymentMethods: any,
+	paymentMethod: any,
 ) =>
-	strings.PAYMENT_METHOD[method] ||
-	// @ts-expect-error TS(7031): Binding element 'paymentMethod' implicitly has an ... Remove this comment to see the full error message
-	paymentMethodsInfo?.find(({ paymentMethod }) => paymentMethod === method)
+	strings.PAYMENT_METHOD[paymentMethod] ||
+	getPaymentMethodInfo({ supportedPaymentMethods, paymentMethod })
 		?.displayName ||
-	capitalizeFirstLetter(String(method).split('_').join(' '));
+	capitalizeFirstLetter(String(paymentMethod).split('_').join(' '));
 
 export const getCustomPaymentFieldLabel = (
 	options: any,
@@ -298,17 +294,65 @@ export const getGooglePaySupportType = async (cookies: any) => {
 	}
 };
 
-export const getGooglePayTokenizationSpecifications = (
-	paymentGatewayKey: any,
-) => {
+export const getGooglePayTokenizationSpecifications = (publicKey: any) => {
 	const {
 		tokenizationSpecifications: { type, gateway },
 	} = GOOGLE_PAY;
+
 	return {
 		type,
 		parameters: {
 			gateway,
-			gatewayMerchantId: paymentGatewayKey,
+			gatewayMerchantId: publicKey,
 		},
 	};
+};
+
+export const handle3DSRedirect = ({ bookingRequest, chargeAction }: any) => {
+	const { lang, publicKey, paymentGatewayType } = bookingRequest;
+	const { actionData, actionHttpMethod, actionUrl } = chargeAction;
+	switch (paymentGatewayType) {
+		case PAYMENT_GATEWAY_TYPE.ADYEN:
+			const { MD, PaReq } = actionData;
+			const fetchWebpage = async () => {
+				try {
+					const configuration = {
+						locale:
+							ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
+							ADYEN.SUPPORTED_LOCALES['en'],
+						environment: isProductionEnvironment()
+							? 'live'
+							: 'test',
+						clientKey: publicKey,
+					};
+					// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
+					const checkout = await AdyenCheckout(configuration);
+					// @ts-ignore
+					checkout
+						?.create('card')
+						?.mount('#adyen-payment-fields-wrapper')
+						?.handleAction({
+							paymentMethodType: 'scheme',
+							url: actionUrl,
+							// @ts-ignore
+							data: {
+								MD,
+								PaReq,
+								TermUrl: window.location.href,
+							},
+							method: actionHttpMethod,
+							type: 'redirect',
+						});
+				} catch (error) {
+					//
+				}
+			};
+
+			fetchWebpage();
+			break;
+		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
+		default:
+			window.location.replace(actionUrl);
+			break;
+	}
 };

@@ -10,6 +10,7 @@ import BookingUserDetails from 'Containers/mobile/customFields';
 import ApplePayButton from 'Components/common/applePayButton';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
+import PageLoader from 'Components/common/pageLoader';
 import PayPalButton from 'Components/common/payPalButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -91,6 +92,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		windowHeight: window.innerHeight,
 		checkoutStarted: false,
 		paymentMethod: null,
+		showLoader: false,
 	};
 
 	componentDidMount() {
@@ -117,7 +119,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const {
 			booking,
 			paymentCard,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			pricing,
 		} = this.props;
@@ -130,17 +132,18 @@ class SeatmapCheckout extends ProductMainCheckout {
 		} = this.state;
 		const {
 			booking: prevBooking,
-			paymentMethodsInfo: prevPaymentMethodsInfo,
+			supportedPaymentMethods: prevSupportedPaymentMethods,
 		} = prevProps;
 		if (
-			paymentMethodsInfo &&
-			prevPaymentMethodsInfo?.length !== paymentMethodsInfo?.length &&
+			supportedPaymentMethods &&
+			prevSupportedPaymentMethods?.length !==
+				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
-				paymentMethodsInfo[0]?.paymentMethod,
+				supportedPaymentMethods[0]?.paymentMethod,
 			)
 		) {
 			this.setState({
-				paymentMethod: paymentMethodsInfo[0]?.paymentMethod,
+				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
 			});
 		}
 		const breakup = getBreakupObject(booking);
@@ -152,7 +155,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentCard,
 			finalPrice,
 			paymentMethod,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			paxAvailability,
@@ -213,9 +216,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
-			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-			const customFields = paymentMethodsInfo.find(
-				({ paymentMethod: method }) => method === paymentMethod,
+			const customFields = supportedPaymentMethods?.find(
+				({ paymentMethod: method }: any) => method === paymentMethod,
 			)?.customFields;
 			paymentDetailsValidity = !(
 				customFields?.length > 0 &&
@@ -264,7 +266,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			booking,
 			paymentCard,
 			onStageChange,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
 		const breakup = getBreakupObject(booking);
@@ -282,7 +284,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentCard,
 			finalPrice,
 			paymentMethod,
-			paymentMethodsInfo,
+			supportedPaymentMethods,
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			paxAvailability,
@@ -389,9 +391,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 	}
 
 	render() {
-		const { isKeyBoardOpen, paymentMethod } = this.state;
+		const { isKeyBoardOpen, paymentMethod, showLoader } = this.state;
 		const {
-			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			lang,
 			booking,
 			host,
@@ -415,6 +416,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+
+		if (showLoader) {
+			return <PageLoader />;
+		}
 
 		return (
 			<div
