@@ -1736,7 +1736,7 @@ export const EN = {
 				'The price for this experience has dropped. Enjoy the savings and thank you for choosing us.',
 		},
 		PRICE_INCREASE: {
-			TITLE: 'Attention! The price for the experience has been updated',
+			TITLE: 'Attention! The price for the experience has been updated.',
 			SUB_TEXT:
 				'The price has gone up by {0}. This sometimes happens due to last-minute price changes by the local partner. Rest assured, this is the lowest price for your selected slot.',
 		},

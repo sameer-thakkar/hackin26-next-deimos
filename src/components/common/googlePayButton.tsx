@@ -2,14 +2,12 @@ import React from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getGooglePayClient } from 'Utils/paymentUtils';
 import { getSandboxID } from 'Utils/stateUtils';
 
 import { disablePaymentMethod } from 'Actions/paymentGateway';
 
 import { PAYMENT_METHOD } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const GooglePayButtonWrapper = styled.div`
 	width: 100%;
@@ -20,24 +18,14 @@ const GPayButton = ({
 	onClick,
 	lang,
 	disablePaymentMethod,
-	hsid,
-	trackGpayExperiment = true,
 }: any) => {
-	const gpayButtonType =
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.GOOGLE_PAY_CTA_TYPE,
-			hsid,
-			!trackGpayExperiment,
-		) === VARIANTS.GOOGLE_PAY_CTA_TYPE_BUY
-			? 'buy'
-			: 'pay';
 	// @ts-expect-error TS(7034): Variable 'button' implicitly has type 'any' in som... Remove this comment to see the full error message
 	let button;
 	try {
 		const googlePayClient = getGooglePayClient();
 		button = googlePayClient?.createButton({
 			buttonColor: 'black',
-			buttonType: gpayButtonType,
+			buttonType: 'pay',
 			buttonLocale: lang ?? 'en',
 			buttonSizeMode: 'fill',
 			onClick,

@@ -1088,7 +1088,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						paymentMethod={this.state.paymentMethod}
 						flowType={(this as any).flowType}
 						deactivated={deactivated}
-						trackGpayExperiment={false}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>

@@ -11,8 +11,6 @@ export enum VARIANTS {
 	SELECT_PAX_ON_SELECT_SCREEN = 'Treatment',
 	SHOW_REVIEW_MEDIA = 'Treatment',
 	HIDE_REVIEW_MEDIA = 'Control',
-	GOOGLE_PAY_CTA_TYPE_PAY = 'PAY',
-	GOOGLE_PAY_CTA_TYPE_BUY = 'BUY',
 	HIDE_DRAWER = 'Control',
 	SHOW_DRAWER = 'Treatment',
 }
@@ -22,8 +20,6 @@ export const EXPERIMENT_NAMES = {
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
 	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
-	PINNED_CARD: 'Pinned Card CTA experiment',
-	GOOGLE_PAY_CTA_TYPE: 'Google Pay CTA Type',
 	PINNED_CARD_SIDE_DRAWER: 'Pinned Card Side Drawer Experiment',
 };
 
@@ -48,11 +44,6 @@ export const EXPERIMENTS = {
 			VARIANTS.SELECT_PAX_ON_SELECT_SCREEN,
 		],
 		[100, 0],
-	),
-	[EXPERIMENT_NAMES.GOOGLE_PAY_CTA_TYPE]: new Experiment(
-		EXPERIMENT_NAMES.GOOGLE_PAY_CTA_TYPE,
-		[VARIANTS.GOOGLE_PAY_CTA_TYPE_BUY, VARIANTS.GOOGLE_PAY_CTA_TYPE_PAY],
-		[50, 50],
 	),
 	[EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY]: new Experiment(
 		EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
