@@ -46,7 +46,8 @@ const BannerHeading = styled.h1<{ isVideo?: boolean }>`
 const BannerSubHeading = styled.p`
 	margin-top: 0.8rem;
 	color: ${colors.WHITE};
-	max-width: 30em;
+	width: 60rem;
+	white-space: initial;
 
 	&.subheading {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
