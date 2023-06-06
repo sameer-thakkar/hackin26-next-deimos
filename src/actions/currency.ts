@@ -42,6 +42,18 @@ export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
 	};
 };
 
+export const changeLocationCurrency = ({ currencyCode = '', context = {} }) => {
+	Cookies.set(context, COOKIE.CURRENT_CURRENCY, currencyCode, {
+		httpOnly: false,
+		path: '/',
+	});
+
+	return {
+		currency: currencyCode,
+		type: ActionTypes.CHANGE_LOCATION_CURRENCY,
+	};
+};
+
 export const setGeoLocationCurrency = ({ currencyCode = 'USD' }) => ({
 	currency: currencyCode,
 	type: ActionTypes.SET_GEOLOCATION_CURRENCY,

@@ -304,6 +304,7 @@ class AppElements extends App {
 		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang } = this.props;
+
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
@@ -995,14 +996,28 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		} catch (e) {
 			//
 		}
-
-		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
-		let currencyCode =
-			cookieCurrency || getCurrentCurrency(store.getState());
 		const currencyFromUrl = getCurrencyFromUrl(location);
-		if (hasValidCurrencyCode(currencyFromUrl, currencyCode)) {
-			currencyCode = currencyFromUrl;
-		}
+		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
+		const countryCode = req.headers['cloudfront-viewer-country'];
+
+		await Promise.all([
+			store.dispatch(getDomainConfig(`https://${host}`)),
+			store.dispatch(fetchCities()),
+			store.dispatch(
+				fetchCurrencies({
+					cookieCurrency,
+					countryCode,
+					currencyFromUrl,
+				}),
+			),
+			store.dispatch(fetchLanguages()),
+		]);
+
+		const currencyCode =
+			(CURRENCY_CODES.includes(currencyFromUrl) && currencyFromUrl) ||
+			cookieCurrency ||
+			getCurrentCurrency(store.getState());
+
 		if (CURRENCY_CODES.includes(currencyCode)) {
 			store.dispatch(
 				changeCurrency({
@@ -1011,6 +1026,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				}),
 			);
 		}
+
 		const cookieCityCode = cookies?.[COOKIE.CURRENT_CITY_CODE];
 		if (
 			cookieCityCode &&
@@ -1038,14 +1054,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				host,
 			}),
 		);
-
-		const domainConfig = getDomainConfig(`https://${host}`);
-		await Promise.all([
-			store.dispatch(domainConfig),
-			store.dispatch(fetchCities()),
-			store.dispatch(fetchCurrencies()),
-			store.dispatch(fetchLanguages()),
-		]);
 	}
 	// lang set in url slug takes precedence over cookie value
 	// as cookie gets set *after* the user has manually changed language

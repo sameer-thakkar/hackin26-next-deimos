@@ -952,7 +952,7 @@ export const hasValidCurrencyCode = (
 ) =>
 	currency &&
 	CURRENCY_CODES.includes(currency) &&
-	currentCurrencyCode !== currency;
+	currentCurrencyCode !== currency; // no need to override if both are same
 
 export const hasValidLanguageCode = (language: any, currentLanguageCode: any) =>
 	language &&
