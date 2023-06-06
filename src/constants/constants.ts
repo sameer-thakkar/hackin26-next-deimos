@@ -239,7 +239,9 @@ export const PAX_TYPES = {
 
 export const TIME = {
 	SECONDS_IN_YEARS: 365 * 24 * 60 * 60,
+	SECONDS_IN_MONTH: 24 * 60 * 60 * 30,
 	SECONDS_IN_DAY: 24 * 60 * 60,
+	SECONDS_IN_HOUR: 60 * 60,
 	IN_YEARS: 365 * 24 * 60 * 60 * 1000,
 	IN_DAYS: 24 * 60 * 60 * 1000,
 	IN_HOURS: 60 * 60 * 1000,

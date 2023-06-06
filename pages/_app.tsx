@@ -46,6 +46,7 @@ import {
 import { getAnalyticsFlowTypeFromCalendarInv } from 'Utils/calendarUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
+import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
 	initCriticalPath,
 	isCriticalEnabledPath,
@@ -307,6 +308,9 @@ class AppElements extends App {
 
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
+		if (cookies?.currentCurrency)
+			setCurrencyCookie(cookies.currentCurrency);
+
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
@@ -999,7 +1003,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const currencyFromUrl = getCurrencyFromUrl(location);
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
 		const countryCode = req.headers['cloudfront-viewer-country'];
-
+    
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),
 			store.dispatch(fetchCities()),

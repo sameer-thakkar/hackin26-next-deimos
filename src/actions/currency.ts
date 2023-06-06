@@ -1,11 +1,10 @@
-import Cookies from 'nookies';
-
 import { sendVariableToDataLayer } from 'Utils/analytics';
+import { setCurrencyCookie } from 'Utils/cookieUtils';
 
 import { ActionTypes } from 'Actions/actions';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { COOKIE, DATA_SOURCE_TYPE } from 'Constants/constants';
+import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
 export const requestCurrencies = () => ({
 	type: ActionTypes.REQUEST_CURRENCIES,
@@ -26,10 +25,7 @@ export const receiveCurrencies = ({
 });
 
 export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
-	Cookies.set(context, COOKIE.CURRENT_CURRENCY, currencyCode, {
-		httpOnly: false,
-		path: '/',
-	});
+	setCurrencyCookie(currencyCode, context);
 
 	// Setting the updated Custom Dimension - Currency
 	sendVariableToDataLayer({
@@ -43,10 +39,7 @@ export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
 };
 
 export const changeLocationCurrency = ({ currencyCode = '', context = {} }) => {
-	Cookies.set(context, COOKIE.CURRENT_CURRENCY, currencyCode, {
-		httpOnly: false,
-		path: '/',
-	});
+	setCurrencyCookie(currencyCode, context);
 
 	return {
 		currency: currencyCode,

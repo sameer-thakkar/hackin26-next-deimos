@@ -4,6 +4,7 @@ import { COOKIE, TIME } from 'Constants/constants';
 
 import 'isomorphic-fetch';
 
+import { setCurrencyCookie } from './cookieUtils';
 import { log } from './logUtils';
 import { getQueryObjectFromUrl } from './urlUtils';
 
@@ -42,15 +43,10 @@ const initCookies = async (req: any, res: any, context: any) => {
 		}
 
 		const query = getQueryObjectFromUrl(req.url);
-		if (query) {
-			if (query.currency) {
-				// @ts-expect-error TS(2345): Argument of type 'string | (string | null)[]' is n... Remove this comment to see the full error message
-				cookies.set(context, COOKIE.CURRENT_CURRENCY, query.currency, {
-					httpOnly: false,
-					path: '/',
-				});
-			}
+		if (query?.currency) {
+			setCurrencyCookie(query.currency as string, context);
 		}
+
 		// sanitize cookies
 		allCookies.forEach((value: any, key: any) => {
 			if ([...value].some(char => char.charCodeAt(0) > 127)) {

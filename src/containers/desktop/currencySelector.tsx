@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Cookies from 'nookies';
 import styled from 'styled-components';
 
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
@@ -13,11 +12,12 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 import { TickSvg } from 'Assets/commonSvgs';
 
+import { setCurrencyCookie } from 'Utils/cookieUtils';
 import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
 
 import { changeCurrency } from 'Actions/currency';
 
-import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+import { CURRENCY_CODES } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -126,10 +126,8 @@ const mapStateToProps = (state: any) => {
 const mapDispatchToProps = (dispatch: any) => ({
 	onCurrencySelected: ({ currencyCode }: any) => {
 		dispatch(changeCurrency({ currencyCode }));
-		Cookies.set({}, COOKIE.CURRENT_CURRENCY, currencyCode, {
-			httpOnly: false,
-			path: '/',
-		});
+		setCurrencyCookie(currencyCode);
+
 		window.location.reload();
 	},
 });
