@@ -421,7 +421,7 @@ type BookingCardCheckoutProps = {
 	changeTourId: (...args: any[]) => any;
 	changeVariantId: (...args: any[]) => any;
 	minNumberofPax?: number;
-	seatNumbers?: string;
+	seatNumbers?: string[];
 	flowType?: string;
 	id?: string | number;
 };
@@ -1227,7 +1227,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 						if (typeof price !== 'number') return null;
 						const paxSelectionText =
 							isBroadwayShow(product) && seatNumbers
-								? seatNumbers
+								? seatNumbers?.join?.(', ')
 								: `${paxNum} ${name}`;
 						const priceText = formatPrice(price, currency);
 						return (
