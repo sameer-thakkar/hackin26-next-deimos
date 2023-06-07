@@ -117,7 +117,7 @@ const HeadingSection = styled.div`
 	display: grid;
 	grid-template-areas: 'content collection-image';
 	grid-template-rows: 1fr;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 1fr 58.8rem;
 	grid-column-gap: 1.5rem;
 	width: 100%;
 	max-width: 120rem;

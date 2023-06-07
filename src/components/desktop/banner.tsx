@@ -41,6 +41,7 @@ const BannerHeading = styled.h1<{ isVideo?: boolean }>`
 			isVideo ? TYPE_LABELS.DISPLAY_LARGE : TYPE_LABELS.DISPLAY_REGULAR,
 		)};
 	max-width: 15.5em;
+	white-space: pre-wrap;
 `;
 
 const BannerSubHeading = styled.p`

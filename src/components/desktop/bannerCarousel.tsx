@@ -30,6 +30,8 @@ const FeedPageBanner = styled.div<{
 	height: 50rem;
 	position: relative;
 	margin: 0.8rem auto 0 auto;
+	border-radius: 1.2rem;
+	overflow: hidden;
 
 	.next-button-wrapper {
 		top: 25rem;

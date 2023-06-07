@@ -57,6 +57,7 @@ opacity: 1;
 }`;
 
 export const StyledContainer = styled.div`
+	height: 100%;
 	${StyledArrowButton} {
 		visibility: hidden;
 		opacity: 0;
@@ -67,6 +68,19 @@ export const StyledContainer = styled.div`
 			animation-fill-mode: forwards;
 			animation-duration: 0.3s;
 			animation-name: ${fadeIn};
+		}
+	}
+	.slider-container {
+		height: 100%;
+	}
+	.slider-frame {
+		height: 100% !important;
+	}
+	.slider-list {
+		height: 100%;
+		img {
+			height: 100% !important;
+			object-fit: cover;
 		}
 	}
 `;

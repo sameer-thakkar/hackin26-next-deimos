@@ -30,6 +30,9 @@ export const VideoContainer = styled.div<{
 	width: 100%;
 	img {
 		z-index: 1;
+		object-fit: cover;
+		width: 100%;
+		height: 100% !important;
 	}
 	img,
 	video {

@@ -93,7 +93,6 @@ const ProductRating = dynamic(
 const PinnedCardWrapper = styled.div`
 	display: grid;
 	background-color: ${colors.GREY['F8']};
-	height: 256px;
 	border-radius: 1.6rem;
 	width: 100%;
 	position: relative;
@@ -108,7 +107,6 @@ const PinnedCardWrapper = styled.div`
 
 const ProductImage = styled.div`
 	grid-template-areas: 'image';
-	height: 256px;
 	width: 38.4em;
 	border-radius: 1.6rem 0 0 1.6rem;
 	overflow: hidden;
@@ -169,9 +167,6 @@ const ProductDescriptorsSection = styled.div`
 		gap: 2em;
 	}
 `;
-const SummaryContainer = styled.div`
-	position: relative;
-`;
 
 const VDivider = styled.div`
 	border-left: 1px dashed ${colors.GREY['E2']};
@@ -185,13 +180,13 @@ const ProductDescriptorsContent = styled.div`
 	justify-content: start;
 	flex-wrap: wrap;
 	margin-top: 2.4rem;
+	row-gap: 1.2rem;
 `;
 
 const Descriptor = styled.div`
 	display: grid;
-	grid-template-columns: 1.6em auto;
+	grid-template-columns: 1.6rem auto;
 	grid-column-gap: 0.8rem;
-	margin-bottom: 1.2em;
 	width: 50%;
 	span.descriptor-name {
 		color: ${colors.GREY['66']};
@@ -589,11 +584,9 @@ const PinnedCardComponent = (props: Props) => {
 					</Conditional>
 					<Conditional if={hasSellingOutFastBooster}>
 						<ProductBoostersL3>
-							<Conditional if={hasSellingOutFastBooster}>
-								<LSpan className={'l3-boosters'}>
-									{strings.BOOSTERS.SELLING_OUT_FAST}
-								</LSpan>
-							</Conditional>
+							<LSpan className={'l3-boosters'}>
+								{strings.BOOSTERS.SELLING_OUT_FAST}
+							</LSpan>
 						</ProductBoostersL3>
 					</Conditional>
 					<ProductDescriptorsContent

@@ -99,6 +99,7 @@ const ProductCardMediaCarousel = ({
 				cellSpacing={0}
 				wrapAround
 				afterSlide={onSlide}
+				adaptiveHeight={true}
 			>
 				{images.map((image, i) =>
 					video?.url && i === 0 ? (
