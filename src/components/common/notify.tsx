@@ -100,6 +100,10 @@ const ToastNotification = styled.div`
 		white-space: pre-wrap;
 		color: #fff;
 	}
+
+	@media (max-width: 768px) {
+		width: 32rem;
+	}
 `;
 
 type ToastProps = {

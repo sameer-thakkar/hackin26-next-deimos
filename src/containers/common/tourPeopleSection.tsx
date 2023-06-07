@@ -6,7 +6,7 @@ import TourPersonSelection from 'Components/common/tourPersonSelection';
 
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getPeopleSelectionsFromProduct } from 'Utils/pricingUtils';
+import { getPeopleSelectionsFromProduct, getTour } from 'Utils/pricingUtils';
 import {
 	getPricing,
 	getProduct,
@@ -44,6 +44,7 @@ const TourPeopleSection = ({
 	changeTourPeople,
 }: TourPeopleSectionProps) => {
 	const { inventoryMapByTourDate } = pricing;
+	const tour = getTour(pricing, tourId);
 	// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'String... Remove this comment to see the full error message
 	const { currency } = product;
 	const inventorySlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
@@ -166,6 +167,9 @@ const TourPeopleSection = ({
 			groupSize={tourGroupSize}
 			onGroupSizeChange={onGroupSelectionChange}
 			currency={currency}
+			tour={tour}
+			paxAvailability={inventory?.paxAvailability}
+			paxValidation={inventory?.paxValidation}
 		/>
 	);
 };

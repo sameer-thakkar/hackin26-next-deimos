@@ -57,6 +57,10 @@ const SelectScreenPageWrapper = styled.div`
 	}
 `;
 
+const TimeSelectionWrapper = styled.div`
+	margin: 0 2.4rem;
+`;
+
 type SeatmapSelectScreenProps = {
 	id: string;
 	product: any;
@@ -178,30 +182,16 @@ const SeatmapSelectScreen = ({
 	};
 	constructor();
 
-	const getMoreDatesHTML = () => {
-		const svg = <CalendarIconSvg />;
-		return (
-			<div className='more-dates-wrapper' onClick={onMoreDatesClick}>
-				{svg}
-				<a className='more-dates-text'>
-					<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
-				</a>
-			</div>
-		);
-	};
-
 	const getTourTimeSectionHTML = () => {
 		return (
-			<div>
-				<div>
-					<TimeList
-						id={id}
-						tourId={selectedTourId}
-						isSeatmapFlow={true}
-					/>
-					<SeatmapBottomBar id={id} show={!!selectedTourId} />
-				</div>
-			</div>
+			<TimeSelectionWrapper>
+				<TimeList
+					id={id}
+					tourId={selectedTourId}
+					isSeatmapFlow={true}
+				/>
+				<SeatmapBottomBar id={id} show={!!selectedTourId} />
+			</TimeSelectionWrapper>
 		);
 	};
 

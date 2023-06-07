@@ -1535,7 +1535,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 					<PaxSelection>
 						{strings.formatString(
 							strings.PPD_GROUP_SIZE,
-							tourGroupSize,
+							tourGroupSize || 0,
 						)}
 					</PaxSelection>
 					<PaxPrice>{formatPrice(groupPrice, currency)}</PaxPrice>
