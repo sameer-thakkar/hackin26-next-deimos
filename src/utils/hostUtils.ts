@@ -70,4 +70,4 @@ export const showCashbackInfoSection = (
 ) => !isAffiliate(cookies) && !isExternalWhitelabel({ host });
 
 export const getHostPrimaryDomainName = (host?: string) =>
-	host?.split('.')?.slice(-2)?.join('.')?.toUpperCase();
+	host?.replace(/www.|book./g, '')?.toUpperCase();
