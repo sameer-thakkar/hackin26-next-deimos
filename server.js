@@ -12,6 +12,24 @@ promClient.collectDefaultMetrics({
 	register: registry,
 });
 
+const removeScripts = html => {
+	// Regular expression pattern to match script tags
+	const scriptTagPattern = /<script[\s\S]*?>[\s\S\n]*?<\/script>/gi;
+
+	// Regular expression pattern to match script tags with type="application/ld+json"
+	const ldJsonScriptPattern = /["']?application\/ld\+json["']?/gi;
+
+	// Remove script tags except for type="application/ld+json"
+	const modifiedHTML = html.replace(scriptTagPattern, scriptTag => {
+		return scriptTag.match(ldJsonScriptPattern) ? scriptTag : '';
+	});
+
+	return modifiedHTML;
+};
+
+const getByteLength = payload =>
+	new TextEncoder().encode(payload).buffer.byteLength;
+
 app.prepare().then(() => {
 	const server = express();
 
@@ -112,6 +130,26 @@ app.prepare().then(() => {
 		} else {
 			next();
 		}
+	});
+
+	server.use((req, res, next) => {
+		const originalEnd = res.end;
+		res.end = function (data, encoding) {
+			const isBot = req.headers['x-bot'] === 'true';
+			const isBotQuery = typeof req.query.bot !== 'undefined';
+			const isCollectionPage = /-c-\d+/.test(req.path);
+			if (
+				isCollectionPage &&
+				(isBot || isBotQuery) &&
+				res.getHeader('content-type')?.includes('text/html')
+			) {
+				const modifiedData = removeScripts(data);
+				res.setHeader('Content-Length', getByteLength(modifiedData));
+				data = modifiedData;
+			}
+			originalEnd.call(res, data, encoding);
+		};
+		next();
 	});
 
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
