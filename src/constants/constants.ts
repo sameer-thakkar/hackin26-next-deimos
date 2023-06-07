@@ -672,37 +672,7 @@ export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.IDEAL]: IDealSvg,
 };
 
-const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
-
-export const CURRENCY_CODES = [
-	...TOP_CURRENCIES,
-	'AUD',
-	'GBP',
-	'CAD',
-	'CNY',
-	'EGP',
-	'HKD',
-	'ISK',
-	'IDR',
-	'JPY',
-	'MOP',
-	'MXN',
-	'NZD',
-	'QAR',
-	'ZAR',
-	'KRW',
-	'CHF',
-	'TWD',
-	'THB',
-	'SAR',
-	'AZN',
-	'BHD',
-	'DKK',
-	'SEK',
-	'PAB',
-	'PLN',
-	"LBP"
-];
+export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [
 	'en',

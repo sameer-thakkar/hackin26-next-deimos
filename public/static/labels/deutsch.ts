@@ -992,6 +992,8 @@ export const DE = {
 
 	LANGUAGE: 'Sprache',
 	CURRENCY: 'Währung',
+	POPULAR_CURRENCIES: 'Beliebte Währungen',
+	MORE_CURRENCIES: 'Weitere Währungen',
 	SELECT_LANGUAGE: 'Sprache auswählen',
 	SELECT_CURRENCY: 'Währung auswählen',
 

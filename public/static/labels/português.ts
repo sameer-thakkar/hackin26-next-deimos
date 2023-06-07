@@ -986,6 +986,8 @@ export const PT = {
 
 	LANGUAGE: 'Idioma',
 	CURRENCY: 'Moeda',
+	POPULAR_CURRENCIES: 'Moedas populares',
+	MORE_CURRENCIES: 'Outras moedas',
 	SELECT_LANGUAGE: 'Selecionar idioma',
 	SELECT_CURRENCY: 'Selecionar moeda',
 

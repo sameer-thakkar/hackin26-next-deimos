@@ -5,12 +5,23 @@ import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+
 import { setCurrencyCookie } from 'Utils/cookieUtils';
-import { getCurrenciesMap, getGeolocationCurrency } from 'Utils/stateUtils';
+import {
+	getCurrencySymbolString,
+	getTopAndMoreCurrencies,
+} from 'Utils/currencyUtils';
+import {
+	getCurrenciesMap,
+	getCurrencyCodesListFromMap,
+	getGeolocationCurrency,
+} from 'Utils/stateUtils';
 
 import { changeCurrency } from 'Actions/currency';
 
-import { CURRENCY_CODES } from 'Constants/constants';
+import { TOP_CURRENCIES } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -18,37 +29,73 @@ import TYPE_LABELS from 'Static/typography/labels';
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	padding: 0.8rem;
 	width: 100%;
-	max-width: 230px;
+	max-width: 235px;
 	overflow: hidden;
 	border-radius: 4px;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 
 	color: ${({ $isActive }) =>
-		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
+		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G3};
 	background-color: ${({ $isActive }) => $isActive && colors.GREY.FLOATING};
 
 	display: flex;
 	align-items: center;
 	gap: 4px;
 	white-space: nowrap;
-	min-height: 3.6rem;
+	min-height: 3.2rem;
 	&:hover {
 		background-color: ${colors.GREY_DS.G8};
 	}
+	.symbol-bold {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+	}
 `;
 const StyledGridContainer = styled.div`
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
-	column-gap: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
 `;
-const StyledGridCol = styled.div`
+const StyledGridRow = styled.div`
 	width: 100%;
 	height: 100%;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	gap: 4px;
+	flex-wrap: wrap;
 `;
-
+const StyledHeadingContainer = styled.div`
+	width: 100%;
+	position: sticky;
+	top: 0rem;
+	margin-left: 8px;
+	padding: 0 0 6px 0;
+	background-color: ${colors.WHITE};
+	h3.currency-heading {
+		position: relative;
+		display: inline-flex;
+		z-index: 1;
+		padding-right: 0.8rem;
+		background-color: ${colors.WHITE};
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
+	}
+	span.horizontal-line {
+		display: inline-block;
+		position: absolute;
+		top: 1rem;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background-color: ${colors.GREY_DS.G6};
+		width: 100%;
+		margin: 0 auto;
+		background-image: -webkit-linear-gradient(
+			left,
+			${colors.GREY_DS.G6} 50%,
+			white 95%
+		);
+	}
+`;
 const CurrencyPickerList = (props: any) => {
 	const {
 		currenciesMap,
@@ -58,20 +105,27 @@ const CurrencyPickerList = (props: any) => {
 		onChange,
 	} = props;
 	let currencyCodesList = Array.from(
-		new Set([...CURRENCY_CODES, ...Object.keys(currenciesMap)]),
+		new Set([
+			...TOP_CURRENCIES,
+			...getCurrencyCodesListFromMap(currenciesMap),
+		]),
 	);
 
 	if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
+		//removes the geolocation currency from the current order
 		currencyCodesList.splice(
 			currencyCodesList.indexOf(geolocationCurrency),
 			1,
 		);
+		//inserts the same at 0/1 index
+		currencyCodesList.splice(
+			currentCurrencyCode ? 1 : 0,
+			0,
+			geolocationCurrency,
+		);
 	}
-	currencyCodesList.splice(
-		currentCurrencyCode ? 1 : 0,
-		0,
-		geolocationCurrency,
-	);
+	const [topCurrencyCodesList, otherCurrencyCodesList] =
+		getTopAndMoreCurrencies(currencyCodesList);
 
 	const onCurrencyChangeClick = (currencyCode: any) => {
 		if (currentCurrencyCode !== currencyCode) {
@@ -79,47 +133,66 @@ const CurrencyPickerList = (props: any) => {
 			if (onChange) onChange();
 		}
 	};
-	const medianRowCount = Math.floor(currencyCodesList.length / 3);
-	let extraRows = currencyCodesList.length % 3; //1,2
-	const col1 = extraRows ? medianRowCount + extraRows-- : medianRowCount;
-	const col2 = extraRows ? medianRowCount + extraRows-- : medianRowCount;
-	const col3 = medianRowCount;
-
-	const getCurrencyCol = (currencyCode: any, index: any) => {
-		const currency = currenciesMap?.[currencyCode];
-		if (!currency) return null;
-		const { code, currencyName, localSymbol } = currency;
-		const symbolString =
-			code.trim() === localSymbol.trim()
-				? code.trim()
-				: `${code.trim()} ${localSymbol.trim()}`;
-
-		return (
-			<StyledPickerItem
-				$isActive={code === currentCurrencyCode}
-				key={index}
-				onClick={() => onCurrencyChangeClick(code)}
-			>
-				<b>{symbolString} • </b>
-				{currencyName}
-			</StyledPickerItem>
-		);
-	};
 
 	return (
 		<StyledGridContainer>
-			<StyledGridCol>
-				{currencyCodesList.slice(0, col1).map(getCurrencyCol)}
-			</StyledGridCol>
-			<StyledGridCol>
-				{currencyCodesList.slice(col1, col1 + col2).map(getCurrencyCol)}
-			</StyledGridCol>
-			<StyledGridCol>
-				{currencyCodesList
-					.slice(col1 + col2, col1 + col2 + col3)
-					.map(getCurrencyCol)}
-			</StyledGridCol>
+			<StyledGridRow>
+				<StyledHeadingContainer>
+					<LH3 className='currency-heading'>
+						{strings.POPULAR_CURRENCIES}
+					</LH3>
+					<span className='horizontal-line' />
+				</StyledHeadingContainer>
+				{topCurrencyCodesList.map((currencyCode, index) => (
+					<CurrencyItem
+						currency={currenciesMap?.[currencyCode]}
+						currentCurrencyCode={currentCurrencyCode}
+						onClick={onCurrencyChangeClick}
+						key={index}
+					/>
+				))}
+			</StyledGridRow>
+			<StyledGridRow>
+				<StyledHeadingContainer>
+					<LH3 className='currency-heading'>
+						{strings.MORE_CURRENCIES}
+					</LH3>
+					<span className='horizontal-line' />
+				</StyledHeadingContainer>
+				{otherCurrencyCodesList.map((currencyCode, index) => (
+					<CurrencyItem
+						currency={currenciesMap?.[currencyCode]}
+						currentCurrencyCode={currentCurrencyCode}
+						onClick={onCurrencyChangeClick}
+						key={index}
+					/>
+				))}
+			</StyledGridRow>
 		</StyledGridContainer>
+	);
+};
+
+const CurrencyItem = ({
+	currency,
+	currentCurrencyCode,
+	onClick,
+}: {
+	currency: any;
+	currentCurrencyCode: string;
+	onClick: any;
+}) => {
+	if (!currency) return null;
+	const { code, currencyName, localSymbol } = currency;
+	const symbolString = getCurrencySymbolString(code, localSymbol);
+
+	return (
+		<StyledPickerItem
+			$isActive={code === currentCurrencyCode}
+			onClick={() => onClick(code)}
+		>
+			<div className='symbol-bold'>{symbolString} • </div>
+			{currencyName}
+		</StyledPickerItem>
 	);
 };
 

@@ -19,10 +19,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 	width: 100%;
 	border-radius: 4px;
+	height: 3.2rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 
 	color: ${({ $isActive }) =>
-		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2};
+		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2} !important;
+
 	background-color: ${({ $isActive }) => $isActive && colors.GREY.FLOATING};
 	&:hover {
 		background-color: ${colors.GREY_DS.G8};
@@ -102,7 +104,7 @@ const LanguageList = (props: any) => {
 				<StyledAnchor
 					href={isFallback ? null : url}
 					as={isFallback ? 'div' : 'a'}
-					className='core-language-link'
+					className='core-language-link block'
 				>
 					{displayName}
 				</StyledAnchor>

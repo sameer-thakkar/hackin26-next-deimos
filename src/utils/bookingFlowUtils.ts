@@ -32,7 +32,7 @@ import {
 } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { getProduct } from 'Utils/stateUtils';
+import { getCurrencyCodesList, getProduct } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getCouponCodeFromUrl,
@@ -48,7 +48,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_MAX_PAX,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
-	CURRENCY_CODES,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
@@ -949,9 +948,10 @@ export const getCorrectRouteToBookingFlow = (
 export const hasValidCurrencyCode = (
 	currency?: string,
 	currentCurrencyCode?: string,
+	state?: any,
 ) =>
 	currency &&
-	CURRENCY_CODES.includes(currency) &&
+	getCurrencyCodesList(state).includes(currency) &&
 	currentCurrencyCode !== currency; // no need to override if both are same
 
 export const hasValidLanguageCode = (language: any, currentLanguageCode: any) =>

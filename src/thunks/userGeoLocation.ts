@@ -1,6 +1,10 @@
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrentCountryCode, shouldFetch } from 'Utils/stateUtils';
+import {
+	getCurrencyCodesList,
+	getCurrentCountryCode,
+	shouldFetch,
+} from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { setGeoLocationCurrency } from 'Actions/currency';
@@ -8,8 +12,6 @@ import {
 	receivedUserCountry,
 	requestUserCountry,
 } from 'Actions/userGeoLocation';
-
-import { CURRENCY_CODES } from 'Constants/constants';
 
 export const fetchUserGeoLocation = () => (dispatch: any, getState: any) => {
 	const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
@@ -22,7 +24,7 @@ export const fetchUserGeoLocation = () => (dispatch: any, getState: any) => {
 			const country = json.currentCountry.code || currentCountryCode;
 			const currencyCode = json.currentCountry.currency.code;
 			dispatch(receivedUserCountry(country, currentCountryCode));
-			if (CURRENCY_CODES.includes(currencyCode)) {
+			if (getCurrencyCodesList(getState()).includes(currencyCode)) {
 				dispatch(
 					setGeoLocationCurrency({
 						currencyCode,

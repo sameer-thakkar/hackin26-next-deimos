@@ -14,16 +14,21 @@ import SelectorModal from 'Components/mobile/selectorModal';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { setCurrencyCookie } from 'Utils/cookieUtils';
+import {
+	getCurrencySymbolString,
+	getTopAndMoreCurrencies,
+} from 'Utils/currencyUtils';
 import { filterPredicateFactory } from 'Utils/gen';
 import {
 	getCurrenciesMap,
+	getCurrencyCodesListFromMap,
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
 
 import { changeCurrency } from 'Actions/currency';
 
-import { CURRENCY_CODES } from 'Constants/constants';
+import { TOP_CURRENCIES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -57,42 +62,6 @@ type CurrencySelectorElementsProps = {
 };
 
 class CurrencySelectorElements extends React.Component<CurrencySelectorElementsProps> {
-	getSelectionList = () => {
-		// @ts-expect-error TS(2339): Property 'geolocationCurrency' does not exist on t... Remove this comment to see the full error message
-		const { currenciesMap, geolocationCurrency } = this.props;
-		let currencyCodesList;
-		currencyCodesList = [
-			// @ts-expect-error TS(2802): Type 'Set<string>' can only be iterated through wh... Remove this comment to see the full error message
-			...new Set([...CURRENCY_CODES, ...Object.keys(currenciesMap)]),
-		];
-		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
-			currencyCodesList.splice(
-				currencyCodesList.indexOf(geolocationCurrency),
-				1,
-			);
-		}
-		currencyCodesList.unshift(geolocationCurrency);
-		return currencyCodesList.map(currencyCode => {
-			const currency = currenciesMap?.[currencyCode];
-			if (!currency) return {};
-			const { code, currencyName, localSymbol } = currency;
-			const symbolString =
-				code.trim() === localSymbol.trim()
-					? code.trim()
-					: `${code.trim()} ${localSymbol.trim()}`;
-
-			return {
-				htmlText: (
-					<>
-						<span>{symbolString}</span> • {currencyName}
-					</>
-				),
-				selectionText: `${currencyName} (${symbolString})`,
-				selectionCode: code,
-			};
-		});
-	};
-
 	changeCurrency = (currencyCode: any) => {
 		const {
 			currencyCode: currentCurrencyCode,
@@ -118,10 +87,38 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 			}
 		}
 	};
-
+	getSelectionList = (currencyCodesList: any[]) => {
+		const { currenciesMap } = this.props;
+		return currencyCodesList.map(currencyCode =>
+			getCurrencyItem(currenciesMap?.[currencyCode]),
+		);
+	};
 	render() {
-		const { currencyCode: currentCurrencyCode, deactivateModal } =
-			this.props;
+		const {
+			currencyCode: currentCurrencyCode,
+			deactivateModal,
+			currenciesMap,
+			//@ts-ignore
+			geolocationCurrency,
+		} = this.props;
+		let currencyCodesList = Array.from(
+			new Set([
+				...TOP_CURRENCIES,
+				...getCurrencyCodesListFromMap(currenciesMap),
+			]),
+		);
+		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
+			//removes the geolocation currency from the current order
+			currencyCodesList.splice(
+				currencyCodesList.indexOf(geolocationCurrency),
+				1,
+			);
+			currencyCodesList.unshift(geolocationCurrency);
+		}
+
+		const [topCurrencyCodesList, otherCurrencyCodesList] =
+			getTopAndMoreCurrencies(currencyCodesList);
+
 		return (
 			<CurrencySelectorStyled>
 				<div className='selector-header'>
@@ -136,15 +133,36 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 				<SelectorModal
 					className='currency-selector'
 					selection={currentCurrencyCode || 'USD'}
-					selectionList={this.getSelectionList()}
+					selectionList={this.getSelectionList(topCurrencyCodesList)}
+					secondarySelectionList={this.getSelectionList(
+						otherCurrencyCodesList,
+					)}
 					onSelectionChange={this.changeCurrency}
 					filterPredicate={filterPredicateFactory()}
 					deactivateModal={deactivateModal}
+					primaryListHeading={strings.POPULAR_CURRENCIES}
+					secondaryListHeading={strings.MORE_CURRENCIES}
 				/>
 			</CurrencySelectorStyled>
 		);
 	}
 }
+
+const getCurrencyItem = (currency: any) => {
+	if (!currency) return {};
+	const { code, currencyName, localSymbol } = currency;
+	const symbolString = getCurrencySymbolString(code, localSymbol);
+
+	return {
+		htmlText: (
+			<>
+				<span>{symbolString}</span> • {currencyName}
+			</>
+		),
+		selectionText: `${currencyName} (${symbolString})`,
+		selectionCode: code,
+	};
+};
 
 const mapStateToProps = (state: any, _ownProps: any) => ({
 	currenciesMap: getCurrenciesMap(state) || {},

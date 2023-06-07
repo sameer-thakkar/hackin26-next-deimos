@@ -4,6 +4,8 @@ import styled from 'styled-components';
 // @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
 import { ClearSvg } from 'Assets/svg/profilePage';
@@ -42,6 +44,9 @@ const StyledHeadingContainer = styled.div<{ searchable?: boolean }>`
 		grid-column: 2 / 3;
 		grid-row: 1;
 	}
+	.modal-header {
+		margin-bottom: 1.6rem;
+	}
 `;
 
 const HeadingText = styled.div`
@@ -56,6 +61,16 @@ const StyledListContainer = styled.ul`
 			span {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 			}
+		}
+	}
+	&.multiple-selection-list {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		row-gap: 1.2rem;
+
+		li:last-child {
+			border-bottom: 0px !important;
 		}
 	}
 `;
@@ -111,11 +126,18 @@ const StyledCircle = styled.span<{ selected?: boolean }>`
 		}
 	`}
 `;
-
+const StyledListHeading = styled.span`
+	display: block;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
+	color: ${colors.GREY_DS.G2};
+`;
 type SelectorModalProps = {
 	className?: string;
 	selection?: string;
 	selectionList?: any[];
+	secondarySelectionList?: any[];
+	primaryListHeading?: string;
+	secondaryListHeading?: string;
 	onSelectionChange?: (...args: any[]) => any;
 	filterPredicate?: (...args: any[]) => any;
 	deactivateModal?: (...args: any[]) => any;
@@ -151,7 +173,10 @@ class SelectorModal extends React.Component<
 		const {
 			className,
 			deactivateModal,
-			selectionList,
+			selectionList = [],
+			secondarySelectionList = [],
+			primaryListHeading,
+			secondaryListHeading,
 			// @ts-expect-error TS(2339): Property 'heading' does not exist on type 'Readonl... Remove this comment to see the full error message
 			heading,
 			selection,
@@ -161,8 +186,12 @@ class SelectorModal extends React.Component<
 			useAnchorTag,
 		} = this.props;
 		const { query } = this.state;
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		const searchable = selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS;
+
+		const searchable =
+			selectionList.length + secondarySelectionList.length >=
+			SEARCHABLE_MODAL_MIN_ITEMS;
+		const multipleList =
+			selectionList.length && secondarySelectionList.length;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
 				<StyledHeadingContainer searchable={searchable}>
@@ -199,16 +228,56 @@ class SelectorModal extends React.Component<
 						</div>
 					</Conditional>
 				</StyledHeadingContainer>
-				<StyledListContainer className={`selection-list ${className}`}>
-					<SelectorList
-						selection={selection}
-						selectionList={selectionList}
-						onSelectionChange={onSelectionChange}
-						filterPredicate={filterPredicate}
-						query={query}
-						useAnchorTag={useAnchorTag}
-					/>
-				</StyledListContainer>
+				<Conditional if={!multipleList}>
+					<StyledListContainer
+						className={`selection-list ${className}`}
+					>
+						<SelectorList
+							selection={selection}
+							selectionList={selectionList}
+							onSelectionChange={onSelectionChange}
+							filterPredicate={filterPredicate}
+							query={query}
+							useAnchorTag={useAnchorTag}
+						/>
+					</StyledListContainer>
+				</Conditional>
+				<Conditional if={multipleList}>
+					<StyledListContainer
+						className={`selection-list multiple-selection-list ${className}`}
+					>
+						<Conditional if={!!selectionList}>
+							<div>
+								<StyledListHeading>
+									<LH3>{primaryListHeading}</LH3>
+								</StyledListHeading>
+								<SelectorList
+									selection={selection}
+									selectionList={selectionList}
+									onSelectionChange={onSelectionChange}
+									filterPredicate={filterPredicate}
+									query={query}
+									useAnchorTag={useAnchorTag}
+								/>
+							</div>
+						</Conditional>
+						<Conditional if={!!secondarySelectionList}>
+							<div>
+								<StyledListHeading>
+									<LH3>{secondaryListHeading}</LH3>
+								</StyledListHeading>
+								<SelectorList
+									selection={selection}
+									selectionList={secondarySelectionList}
+									onSelectionChange={onSelectionChange}
+									filterPredicate={filterPredicate}
+									query={query}
+									useAnchorTag={useAnchorTag}
+								/>
+							</div>
+						</Conditional>
+					</StyledListContainer>
+				</Conditional>
 			</div>
 		);
 	}

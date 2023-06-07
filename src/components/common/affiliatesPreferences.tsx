@@ -15,7 +15,8 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
-import { CURRENCY_CODES } from 'Constants/constants';
+import { getCurrencyCodesListFromMap } from 'Utils/stateUtils';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -54,7 +55,7 @@ const StyledAffiliatesPreferences = styled.div`
 
 		input {
 			margin: 0 2em;
-			background-color: @core-link-color;
+			background-color: ${COLORS.PURPS};
 		}
 
 		span {
@@ -171,12 +172,14 @@ class AffiliatesPreferences extends React.Component<Props, State> {
 
 	getCurrencyList = () => {
 		const { currenciesMap } = this.props;
-		const currencyList = CURRENCY_CODES.map(currencyCode => {
-			const currency = currenciesMap?.[currencyCode];
-			if (!currency) return null;
-			const { code } = currency;
-			return { value: code, label: code };
-		}).filter(x => !!x);
+		const currencyList = getCurrencyCodesListFromMap(currenciesMap)
+			.map((currencyCode: string) => {
+				const currency = currenciesMap?.[currencyCode];
+				if (!currency) return null;
+				const { code } = currency;
+				return { value: code, label: code };
+			})
+			.filter((x: any) => !!x);
 		return currencyList;
 	};
 

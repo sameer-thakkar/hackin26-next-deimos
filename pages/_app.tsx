@@ -80,6 +80,7 @@ import {
 	getCalendarInventories,
 	getCategoryInfo,
 	getCollectionById,
+	getCurrencyCodesList,
 	getCurrentCurrency,
 	getCurrentPage,
 	getProduct,
@@ -121,7 +122,6 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
-	CURRENCY_CODES,
 	EVENTS,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
@@ -1000,10 +1000,11 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		} catch (e) {
 			//
 		}
+
 		const currencyFromUrl = getCurrencyFromUrl(location);
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
 		const countryCode = req.headers['cloudfront-viewer-country'];
-    
+
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),
 			store.dispatch(fetchCities()),
@@ -1017,12 +1018,13 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			store.dispatch(fetchLanguages()),
 		]);
 
+		const currencyCodesList = getCurrencyCodesList(store.getState());
 		const currencyCode =
-			(CURRENCY_CODES.includes(currencyFromUrl) && currencyFromUrl) ||
+			(currencyCodesList.includes(currencyFromUrl) && currencyFromUrl) ||
 			cookieCurrency ||
 			getCurrentCurrency(store.getState());
 
-		if (CURRENCY_CODES.includes(currencyCode)) {
+		if (currencyCodesList.includes(currencyCode)) {
 			store.dispatch(
 				changeCurrency({
 					currencyCode,

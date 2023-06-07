@@ -1008,6 +1008,8 @@ export const IT = {
 
 	LANGUAGE: 'Lingua',
 	CURRENCY: 'Valuta',
+	POPULAR_CURRENCIES: 'Valute popolari',
+	MORE_CURRENCIES: 'Tutte le valute',
 	SELECT_LANGUAGE: 'Seleziona la lingua',
 	SELECT_CURRENCY: 'Seleziona la valuta',
 

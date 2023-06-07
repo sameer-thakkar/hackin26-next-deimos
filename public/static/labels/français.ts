@@ -1002,6 +1002,8 @@ export const FR = {
 
 	LANGUAGE: 'Langue',
 	CURRENCY: 'Devise',
+	POPULAR_CURRENCIES: 'Devises fréquentes',
+	MORE_CURRENCIES: 'Autres devises',
 	SELECT_LANGUAGE: 'Sélectionnez la langue',
 	SELECT_CURRENCY: 'Sélectionnez la devise',
 

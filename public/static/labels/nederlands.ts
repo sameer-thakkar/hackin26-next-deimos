@@ -975,6 +975,8 @@ export const NL = {
 
 	LANGUAGE: 'Taal',
 	CURRENCY: 'Valuta',
+	POPULAR_CURRENCIES: 'Populaire valuta',
+	MORE_CURRENCIES: 'Meer valuta',
 	SELECT_LANGUAGE: 'Taal selecteren',
 	SELECT_CURRENCY: 'Valuta selecteren',
 

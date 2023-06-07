@@ -42,6 +42,13 @@ export const getCurrenciesMap = (state: any) => {
 	return state?.currencies?.currenciesMap;
 };
 
+export const getCurrencyCodesList = (state: any) => {
+	return Object.keys(state?.currencies?.currenciesMap);
+};
+export const getCurrencyCodesListFromMap = (currenciesMap: any) => {
+	return currenciesMap && Object.keys(currenciesMap);
+};
+
 export const getCurrentLanguageCode = (state: any) => {
 	return state?.languageStore?.code || 'en';
 };

@@ -1022,6 +1022,8 @@ export const ES = {
 
 	LANGUAGE: 'Idioma',
 	CURRENCY: 'Monedas',
+	POPULAR_CURRENCIES: 'Monedas populares',
+	MORE_CURRENCIES: 'Otras monedas',
 	SELECT_LANGUAGE: 'Selecciona el idioma',
 	SELECT_CURRENCY: 'Selecciona la moneda',
 

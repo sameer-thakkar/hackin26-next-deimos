@@ -15,8 +15,8 @@ import CurrencyPicker from './currencyPickerList';
 import LanguageSelectorList from './languagePickerList';
 
 const StyledContainer = styled.div`
-	width: 88.4rem;
-	max-height: 43.6rem;
+	width: 92.4rem;
+	max-height: 43.2rem;
 	padding: 2rem;
 	background-color: ${colors.WHITE};
 	display: grid;
@@ -33,7 +33,7 @@ const StyledPickerContainer = styled.div`
 	max-height: 100%;
 	overflow-y: auto;
 	&.first-col {
-		padding-right: 1.6rem;
+		padding-right: 2.4rem;
 	}
 	&.first-col::after {
 		content: '';
@@ -44,13 +44,24 @@ const StyledPickerContainer = styled.div`
 		border-right: 1px solid ${colors.GREY_DS.G6};
 	}
 	&.second-col {
-		padding-left: 1.6rem;
+		padding-left: 2.4rem;
+		overflow-y: scroll;
+		&::-webkit-scrollbar {
+			width: 4px;
+		}
+		&::-webkit-scrollbar-track {
+			background-color: transparent;
+		}
+		&::-webkit-scrollbar-thumb {
+			background-color: ${colors.GREY_DS.G6};
+			border-radius: 8px;
+		}
 	}
 `;
 const StyledHeading = styled.h3`
 	position: sticky;
 	top: 0rem;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 	color: ${colors.GREY_DS.G2};
 	padding: 0 0 6px 8px;
 	width: 100%;
@@ -77,7 +88,6 @@ const LanguageCurrencyPicker = ({
 				/>
 			</StyledPickerContainer>
 			<StyledPickerContainer className='second-col'>
-				<StyledHeading>{strings.CURRENCY}</StyledHeading>
 				<CurrencyPicker
 					location={location}
 					paramLang={paramLang}
