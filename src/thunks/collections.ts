@@ -65,7 +65,7 @@ export const fetchCollectionsInfoById =
 	> =>
 	(dispatch, getState) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `&limit=${limit}`;
 		const unavailableTours = includeUnavailable
@@ -184,7 +184,10 @@ export const fetchCollections =
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
 		const currentCurrencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
+		const currencyParam = getApiCurrencyParameter(
+			getState(),
+			currentCurrencyCode,
+		);
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `&limit=${limit}`;
 		const categoryParam = categoryId ? `&categoryId=${categoryId}` : '';
@@ -256,7 +259,10 @@ export const fetchCollectionBasicsByIds =
 	(dispatch, getState) => {
 		const langParam = getApiLanguageParameter(lang);
 		const currentCurrencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
+		const currencyParam = getApiCurrencyParameter(
+			getState(),
+			currentCurrencyCode,
+		);
 
 		const collectionIdParam =
 			typeof collectionIds === 'object'

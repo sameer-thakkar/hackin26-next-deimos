@@ -40,7 +40,7 @@ export const fetchProductList =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const limitParam =
@@ -124,7 +124,7 @@ export const fetchProductListByCategoryId =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const cityParams =
@@ -174,7 +174,7 @@ export const fetchProductListBySubCategoryId =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const cityParams =
@@ -227,7 +227,7 @@ export const fetchProductListByTag =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const limitParam =

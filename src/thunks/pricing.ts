@@ -72,7 +72,10 @@ export const fetchPricingForRange =
 			dispatch(requestPricingForRange({ productId, fromDate, toDate }));
 		const currentCurrencyCode = getCurrentCurrency(getState());
 		const product = getProduct(state, productId);
-		const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
+		const currencyParam = getApiCurrencyParameter(
+			getState(),
+			currentCurrencyCode,
+		);
 		const langParam = getApiLanguageParameter(lang);
 		const variants = getProductVariants({ productId, state: getState() });
 		const currenciesMap = getCurrenciesMap(getState());

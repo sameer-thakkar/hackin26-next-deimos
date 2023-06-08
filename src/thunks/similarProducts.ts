@@ -24,7 +24,10 @@ const commonFetchSimilarProducts =
 		(dispatch: any, getState: any) => {
 			dispatch(requestSimilarProducts({ id }));
 			const currencyCode = getCurrentCurrency(getState());
-			const currencyParam = getApiCurrencyParameter(currencyCode);
+			const currencyParam = getApiCurrencyParameter(
+				getState(),
+				currencyCode,
+			);
 			const langParam = getApiLanguageParameter(lang);
 			const url = `${getApiCDNBaseUrl({
 				state: getState(),

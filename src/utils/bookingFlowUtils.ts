@@ -945,11 +945,15 @@ export const getCorrectRouteToBookingFlow = (
 	};
 };
 
-export const hasValidCurrencyCode = (
-	currency?: string,
-	currentCurrencyCode?: string,
-	state?: any,
-) =>
+export const hasValidCurrencyCode = ({
+	state,
+	currency,
+	currentCurrencyCode,
+}: {
+	state: Object;
+	currency?: string;
+	currentCurrencyCode?: string;
+}) =>
 	currency &&
 	getCurrencyCodesList(state).includes(currency) &&
 	currentCurrencyCode !== currency; // no need to override if both are same

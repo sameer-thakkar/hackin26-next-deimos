@@ -38,7 +38,6 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import {
-	hasValidCurrencyCode,
 	hasValidLanguageCode,
 	isBookingFlowPage,
 	isTourGroupOpenDated,

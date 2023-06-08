@@ -67,7 +67,7 @@ export const fetchCategoryFeed =
 	}): ThunkAction<void, any, unknown, Action<string>> =>
 	(dispatch, getState) => {
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=1';
 		const cityCodeParam =

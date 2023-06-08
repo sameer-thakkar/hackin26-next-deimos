@@ -53,12 +53,16 @@ export const getApiLanguageParameter = (currentLanguageCode: string) => {
 	return validatedLanguageCode ? `&language=${validatedLanguageCode}` : '';
 };
 
-export const getApiCurrencyParameter = (currentCurrencyCode: string) => {
+export const getApiCurrencyParameter = (
+	state: any,
+	currentCurrencyCode: string,
+) => {
 	const currencyFromUrl = !isServer() && getCurrencyFromUrl(window.location);
-	const currencyCode = hasValidCurrencyCode(
-		currencyFromUrl,
+	const currencyCode = hasValidCurrencyCode({
+		state,
+		currency: currencyFromUrl,
 		currentCurrencyCode,
-	)
+	})
 		? currencyFromUrl
 		: currentCurrencyCode;
 	return currencyCode ? `&currency=${currencyCode}` : '';

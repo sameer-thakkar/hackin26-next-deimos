@@ -17,7 +17,7 @@ import {
 } from 'Actions/calendar';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { LIVE_PRICING, PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export const fetchCalendarInventories =
 	({
@@ -31,7 +31,10 @@ export const fetchCalendarInventories =
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currentCurrency = getCurrentCurrency(getState()) || currency;
-		const currentCurrencyParam = getApiCurrencyParameter(currentCurrency);
+		const currentCurrencyParam = getApiCurrencyParameter(
+			getState(),
+			currentCurrency,
+		);
 		const product = getProduct(getState(), id);
 		const { livePricingSupported } = product ?? {};
 		const isLivePricingEnabled = checkIsLivePricingEnabled(

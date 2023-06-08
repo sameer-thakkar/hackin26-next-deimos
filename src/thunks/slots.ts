@@ -17,7 +17,10 @@ export const fetchSlots =
 		(dispatch: any, getState: any) => {
 			dispatch(requestSlots(productId));
 			const currencyCode = getCurrentCurrency(getState());
-			const currencyParam = getApiCurrencyParameter(currencyCode);
+			const currencyParam = getApiCurrencyParameter(
+				getState(),
+				currencyCode,
+			);
 			const url = `${getApiCDNBaseUrl({
 				state: getState(),
 			})}/api/v6/tour-groups/slots/get/${productId}?for-days=${forDays}${currencyParam}`;

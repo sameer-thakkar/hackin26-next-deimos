@@ -24,7 +24,7 @@ export const fetchProductCards =
 		if (!productIds || !productIds.length) return Promise.resolve();
 		dispatch(requestProducts({ productIds }));
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const url = `${getApiCDNBaseUrl({
@@ -57,7 +57,7 @@ export const fetchProduct =
 	(dispatch: any, getState: any) => {
 		const currencyCode =
 			getCurrentCurrency(getState()) || clientCurrencyCode;
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
 		const url = `${getApiCDNBaseUrl({

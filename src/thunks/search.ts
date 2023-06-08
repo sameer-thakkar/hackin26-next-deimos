@@ -42,7 +42,7 @@ export const fetchSearchResults =
 		const limit = 24;
 		const type = productOnly ? 'products' : 'collections';
 		const currencyCode = getCurrentCurrency(getState());
-		const currencyParam = getApiCurrencyParameter(currencyCode);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const url =
 			nextPageUrl ||
