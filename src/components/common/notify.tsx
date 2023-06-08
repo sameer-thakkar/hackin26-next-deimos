@@ -102,7 +102,7 @@ const ToastNotification = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		width: 32rem;
+		width: calc(100% - 4.8rem);
 	}
 `;
 

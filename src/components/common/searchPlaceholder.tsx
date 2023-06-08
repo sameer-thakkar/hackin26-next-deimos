@@ -36,7 +36,7 @@ const ScrollingContainer = styled.div`
 
 const StyledItem = styled.span<{ $typeLabel: string }>`
 	color: ${colors.GREY_DS.G4};
-	margin-bottom: 0.2rem;
+	margin-bottom: 2px;
 	transition: opacity 0.4s ease-in-out;
 	opacity: 0;
 	margin-right: 0.4rem;
