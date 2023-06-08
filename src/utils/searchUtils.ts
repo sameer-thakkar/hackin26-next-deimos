@@ -26,6 +26,7 @@ export const searchInputFocusHandler = ({
 	input.style.position = 'fixed';
 	input.style.top = '0';
 	input.style.opacity = '0';
+	input.autocomplete = 'off';
 
 	window.document.body.appendChild(input);
 	input.focus();

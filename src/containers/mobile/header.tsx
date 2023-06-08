@@ -302,9 +302,7 @@ class HeaderElements extends React.Component<
 	HeaderElementsProps,
 	HeaderElementsState
 > {
-	state = {
-		isPageLoaded: false,
-	};
+	state = {};
 
 	componentDidMount() {
 		const elem = this.selfRef.current;
@@ -347,20 +345,7 @@ class HeaderElements extends React.Component<
 				characterData: false,
 			});
 		}
-
-		if (
-			document.readyState === DOCUMENT_READY_STATES.INTERACTIVE ||
-			document.readyState === DOCUMENT_READY_STATES.COMPLETE
-		) {
-			this.setState({ isPageLoaded: true });
-		} else {
-			window.addEventListener('DOMContentLoaded', this.pageLoadHandler);
-		}
 	}
-
-	pageLoadHandler = () => {
-		this.setState({ isPageLoaded: true });
-	};
 
 	componentDidUpdate(
 		_prevProps: HeaderElementsProps,
@@ -402,8 +387,6 @@ class HeaderElements extends React.Component<
 		if (activeModal) {
 			setActiveModal(null);
 		}
-
-		window.removeEventListener('DOMContentLoaded', this.pageLoadHandler);
 	}
 
 	hideOnBookingFlow = (currentPage: any, location: any) =>
@@ -505,7 +488,6 @@ class HeaderElements extends React.Component<
 
 	searchIconClicked = () => {
 		const { setActiveModal } = this.props;
-		const { isPageLoaded } = this.state;
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.MWEB_TAPPED,
@@ -513,7 +495,7 @@ class HeaderElements extends React.Component<
 		});
 
 		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
-		if (!searchInput || !isPageLoaded) return;
+		if (!searchInput) return;
 
 		setActiveModal(PROFILE_PAGE_MODAL.SEARCH);
 		window.document.body.style.overflow = 'hidden';

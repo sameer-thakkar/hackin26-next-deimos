@@ -27,7 +27,6 @@ import { setActiveModal } from 'Actions/app';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	DOCUMENT_READY_STATES,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	SEARCH_LOCATION,
@@ -144,11 +143,10 @@ const SearchBoxElements = ({
 	const dispatch = useDispatch();
 	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
 	const [query, setQuery] = useState('');
-	const [isPageLoaded, setIsPageLoaded] = useState(false);
 
 	const autoFocusHandler = () => {
 		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
-		if (!searchInput || !isPageLoaded) return;
+		if (!searchInput) return;
 
 		dispatch(setActiveModal(PROFILE_PAGE_MODAL.SEARCH));
 		window.document.body.style.overflow = 'hidden';
@@ -230,25 +228,6 @@ const SearchBoxElements = ({
 
 	useEffect(() => {
 		registerOnSubmit?.(handleSearch);
-	}, []);
-
-	useEffect(() => {
-		const setPageLoaded = () => {
-			setIsPageLoaded(true);
-		};
-
-		if (
-			document.readyState === DOCUMENT_READY_STATES.INTERACTIVE ||
-			document.readyState === DOCUMENT_READY_STATES.COMPLETE
-		) {
-			setIsPageLoaded(true);
-		} else {
-			window.addEventListener('DOMContentLoaded', setPageLoaded);
-		}
-
-		return () => {
-			window.removeEventListener('DOMContentLoaded', setPageLoaded);
-		};
 	}, []);
 
 	const isSearchPage = currentPage === PAGE_TYPE.SEARCH_LIST;
