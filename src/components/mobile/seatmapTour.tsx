@@ -78,6 +78,7 @@ class SeatmapTour extends SeatmapTourBase {
 						booking={booking}
 						setPaymentError={setPaymentError}
 						bookingStatus={this.getBookingStatus()}
+						isMobile
 					/>
 				</div>
 			</div>
