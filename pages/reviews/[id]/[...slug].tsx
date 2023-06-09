@@ -7,7 +7,6 @@ import { serverFunctions } from 'Containers/common/reviewsPage';
 
 import PageLoader from 'Components/common/pageLoader';
 
-import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';

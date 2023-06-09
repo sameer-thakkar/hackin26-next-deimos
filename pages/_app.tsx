@@ -1072,7 +1072,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				localizedStrings,
 		  })
 		: {} || {};
-
 	const pageStatusCode = res ? res.statusCode : null;
 
 	const url = req ? req.url : window?.location.href;
@@ -1084,12 +1083,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
-
-	if (req && isErrorStatusCode(serverStatusCode)) {
-		store.dispatch(changePage(PAGE_TYPE.ERROR));
-		renderError(res, serverStatusCode);
-	}
-
 	const isNoIndexPage =
 		pageProps?.helmetFunctions?.isNoIndex ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);

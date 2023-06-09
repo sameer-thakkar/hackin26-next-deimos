@@ -22,7 +22,6 @@ import { THUNK_ERROR_CODES, THUNK_ERROR_TYPES } from 'Constants/constants';
 export const fetchBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 
-
 		({ id, booking, pricing, applyingPromo = true }) =>
 		(dispatch: any) => {
 			const promoCode = booking?.promoObject?.promoCode;
@@ -84,7 +83,6 @@ export const fetchBreakup =
 
 export const fetchSeatmapBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-
 
 		({ id, booking, pricing }) =>
 		(dispatch: any) => {

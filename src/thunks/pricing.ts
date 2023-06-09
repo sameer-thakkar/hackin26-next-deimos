@@ -103,7 +103,7 @@ export const fetchPricingForRange =
 		const url = `${hostName}/api/v7/tour-groups/${productId}/inventories/?use-seatmap-prices=${useSeatmapPrices}${langParam}${fromDateParam}${toDateParam}${currencyParam}${variantIdParam}${paxSelectionsParam}`;
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
-		return fetch(url, { dontTimeout: true, ...options })
+		return fetch(url, options)
 			.then(response => response.json())
 			.then(async pricingJson => {
 				dispatch(

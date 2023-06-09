@@ -94,7 +94,7 @@ export const fetchCollectionsInfoById =
 		dispatch(requestCollectionById(Number(id)));
 		dispatch(incrementAPICount());
 
-		return fetch(url, { timeoutOverrideMs: 25_000 })
+		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
 				dispatch(decrementAPICount());

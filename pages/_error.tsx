@@ -4,10 +4,13 @@ import { captureException } from '@sentry/nextjs';
 
 import { sendLog } from 'Server/logger';
 
-import CommonError from 'Containers/common/error';
-import CommonNotFound from 'Containers/common/notFound';
+import DesktopError from 'Containers/desktop/error';
+import DesktopNotFound from 'Containers/desktop/notFound';
+import MobileError from 'Containers/mobile/error';
+import MobileNotFound from 'Containers/mobile/notFound';
 
 import { isProductionEnvironment } from 'Utils/envUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCities } from 'Thunks/city';
@@ -34,11 +37,19 @@ const ErrorPage = (props: any) => {
 			});
 	}, [err, statusCode]);
 
-	return statusCode === 404 ? (
-		<CommonNotFound {...props} />
-	) : (
-		<CommonError {...props} />
-	);
+	const desktopError =
+		statusCode === 404 ? (
+			<DesktopNotFound {...props} />
+		) : (
+			<DesktopError {...props} />
+		);
+	const mobileError =
+		statusCode === 404 ? (
+			<MobileNotFound {...props} />
+		) : (
+			<MobileError {...props} />
+		);
+	return PlatformUtils.isDesktop() ? desktopError : mobileError;
 };
 
 ErrorPage.getInitialProps = async ({

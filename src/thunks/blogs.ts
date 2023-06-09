@@ -50,8 +50,6 @@ export const fetchBlogPosts =
 			params,
 		);
 
-		if (!url) return Promise.resolve();
-
 		dispatch(
 			requestBlogPosts({ categoryId, subCategoryId, city, collectionId }),
 		);

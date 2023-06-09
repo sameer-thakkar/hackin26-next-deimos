@@ -6,7 +6,6 @@
 	"scripts": {
 		"dev": "yarn setupEnvLocal && NODE_OPTIONS=--max-old-space-size=10240 NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
 		"build": "yarn setupEnvLocal && yarn buildCss:nonAmp && NODE_OPTIONS=--max-old-space-size=8192 next build",
-		"ode-build": "NODE_OPTIONS=--max-old-space-size=8192 next build",
 		"local-build": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 next build",
 		"local-start": "NODE_OPTIONS=--max-old-space-size=4096 NODE_TLS_REJECT_UNAUTHORIZED=0 node server.js",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
