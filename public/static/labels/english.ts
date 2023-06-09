@@ -984,8 +984,8 @@ export const EN = {
 
 	LANGUAGE: 'Language',
 	CURRENCY: 'Currency',
-	POPULAR_CURRENCIES: 'Popular Currencies',
-	MORE_CURRENCIES: 'All Currencies',
+	POPULAR_CURRENCIES: 'Popular currencies',
+	MORE_CURRENCIES: 'More currencies',
 	SELECT_LANGUAGE: 'Select Language',
 	SELECT_CURRENCY: 'Select Currency',
 

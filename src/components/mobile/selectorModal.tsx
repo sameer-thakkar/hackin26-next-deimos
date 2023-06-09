@@ -248,7 +248,7 @@ class SelectorModal extends React.Component<
 					>
 						<Conditional if={!!selectionList}>
 							<div>
-								<StyledListHeading>
+								<StyledListHeading className='block'>
 									<LH3>{primaryListHeading}</LH3>
 								</StyledListHeading>
 								<SelectorList
@@ -263,7 +263,7 @@ class SelectorModal extends React.Component<
 						</Conditional>
 						<Conditional if={!!secondarySelectionList}>
 							<div>
-								<StyledListHeading>
+								<StyledListHeading className='block'>
 									<LH3>{secondaryListHeading}</LH3>
 								</StyledListHeading>
 								<SelectorList
