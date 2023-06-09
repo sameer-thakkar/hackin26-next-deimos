@@ -58,7 +58,7 @@ export const fetchNearByCities =
 			if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 			dispatch(requestNearbyCities());
 
-			return fetch(url)
+			return fetch(url, { timeoutOverrideMs: 15_000 })
 				.then(response => response.json())
 				.then(json => {
 					const cityCodes = json
