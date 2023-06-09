@@ -138,7 +138,7 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 						otherCurrencyCodesList,
 					)}
 					onSelectionChange={this.changeCurrency}
-					filterPredicate={filterPredicateFactory()}
+					filterPredicateFactory={filterPredicateFactory}
 					deactivateModal={deactivateModal}
 					primaryListHeading={strings.POPULAR_CURRENCIES}
 					secondaryListHeading={strings.MORE_CURRENCIES}

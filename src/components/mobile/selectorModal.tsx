@@ -140,6 +140,7 @@ type SelectorModalProps = {
 	secondaryListHeading?: string;
 	onSelectionChange?: (...args: any[]) => any;
 	filterPredicate?: (...args: any[]) => any;
+	filterPredicateFactory?: (...args: any[]) => any;
 	deactivateModal?: (...args: any[]) => any;
 };
 
@@ -182,6 +183,7 @@ class SelectorModal extends React.Component<
 			selection,
 			onSelectionChange,
 			filterPredicate,
+			filterPredicateFactory,
 			// @ts-expect-error TS(2339): Property 'useAnchorTag' does not exist on type 'Re... Remove this comment to see the full error message
 			useAnchorTag,
 		} = this.props;
@@ -255,7 +257,7 @@ class SelectorModal extends React.Component<
 									selection={selection}
 									selectionList={selectionList}
 									onSelectionChange={onSelectionChange}
-									filterPredicate={filterPredicate}
+									filterPredicate={filterPredicateFactory?.()}
 									query={query}
 									useAnchorTag={useAnchorTag}
 								/>
@@ -270,7 +272,7 @@ class SelectorModal extends React.Component<
 									selection={selection}
 									selectionList={secondarySelectionList}
 									onSelectionChange={onSelectionChange}
-									filterPredicate={filterPredicate}
+									filterPredicate={filterPredicateFactory?.()}
 									query={query}
 									useAnchorTag={useAnchorTag}
 								/>
