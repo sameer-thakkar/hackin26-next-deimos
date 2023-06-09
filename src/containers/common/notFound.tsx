@@ -1,13 +1,17 @@
 import React from 'react';
 
 import CityCardList from 'Components/common/cityCardListV2';
+import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
+import PlatformUtils from 'Utils/platformUtils';
+
 import { strings } from 'Constants/strings';
 
 const NotFoundElements = () => {
+	const isMobile = !PlatformUtils.isDesktop();
 	return (
 		<div id='not-found-page'>
 			<div id='main-fold-wrapper'>
@@ -23,10 +27,12 @@ const NotFoundElements = () => {
 					</div>
 				</div>
 			</div>
-			<div className='core-column-container'>
-				<FeedSectionHeader title={strings.CT_HEADER} />
-				<CityCardList />
-			</div>
+			<Conditional if={!isMobile}>
+				<div className='core-column-container'>
+					<FeedSectionHeader title={strings.CT_HEADER} />
+					<CityCardList />
+				</div>
+			</Conditional>
 		</div>
 	);
 };

@@ -2,7 +2,7 @@ import { LOG_LEVELS } from 'Constants/constants';
 
 interface ILogData {
 	level?: keyof typeof LOG_LEVELS;
-	message?: String;
+	message?: string | Object;
 	err?: unknown;
 	category?: string;
 }

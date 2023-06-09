@@ -67,3 +67,23 @@ export const getApiCurrencyParameter = (
 		: currentCurrencyCode;
 	return currencyCode ? `&currency=${currencyCode}` : '';
 };
+
+export const generateCompositeAbortSignal = (
+	signals: AbortSignal[],
+): AbortSignal => {
+	const controller = new AbortController();
+
+	for (const signal of signals) {
+		if (signal.aborted) return signal;
+
+		signal.addEventListener(
+			'abort',
+			() => controller.abort(signal.reason),
+			{
+				signal: controller.signal,
+			},
+		);
+	}
+
+	return controller.signal;
+};

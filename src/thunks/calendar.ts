@@ -59,7 +59,12 @@ export const fetchCalendarInventories =
 
 		dispatch(requestCalendarInventories({ id, tourId }));
 
-		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+		const options = req
+			? {
+					headers: { cookie: req.headers.cookie },
+					dontTimeout: isLivePricingEnabled,
+			  }
+			: {};
 
 		return fetch(url, options)
 			.then(response => response.json())

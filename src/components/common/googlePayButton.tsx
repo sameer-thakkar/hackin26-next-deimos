@@ -14,11 +14,7 @@ const GooglePayButtonWrapper = styled.div`
 	height: 4.8rem;
 `;
 
-const GPayButton = ({
-	onClick,
-	lang,
-	disablePaymentMethod,
-}: any) => {
+const GPayButton = ({ onClick, lang, disablePaymentMethod }: any) => {
 	// @ts-expect-error TS(7034): Variable 'button' implicitly has type 'any' in som... Remove this comment to see the full error message
 	let button;
 	try {

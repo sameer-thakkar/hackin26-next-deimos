@@ -105,8 +105,7 @@
 		"ecmaFeatures": {
 			"jsx": true
 		},
-		"project": "./tsconfig.json",
-		"extraFileExtensions": [".mjs"]
+		"project": "./tsconfig.json"
 	},
 	"env": {
 		"es6": true,
