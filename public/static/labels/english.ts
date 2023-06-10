@@ -1209,8 +1209,12 @@ export const EN = {
 			'Your current selection leaves an empty single seat next to it. Please choose another one.',
 		ALL_SEATS_AT_TABLE_NOT_SELECTED:
 			'Please note that you need to purchase all seats at the table.',
+		NON_CONTINUOUS_SELECTED:
+			'Please select adjacent seats to proceed with the booking.',
+		INVALID_QUANTITY_SELECTED:
+			'Seats chosen are not available for booking at the moment. Please reselect the seats.',
 		ERROR_MESSAGE:
-			'This selection is not available. Please pick another one',
+			'This selection is not available. Please pick another one.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

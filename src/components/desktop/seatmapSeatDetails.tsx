@@ -99,7 +99,8 @@ class SeatmapSeatDetails extends React.Component<Props> {
 					<div className='seat-description'>
 						<span className='seat invalid-seat'>
 							{strings.SEATMAP_SEATS_SELECTION[
-								seatInvalidityDetails?.unvalidityReason
+								seatInvalidityDetails?.unvalidityReason ??
+									'ERROR_MESSAGE'
 							] || ''}
 						</span>
 					</div>
