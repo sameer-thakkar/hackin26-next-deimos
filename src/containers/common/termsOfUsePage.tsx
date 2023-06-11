@@ -2,31 +2,42 @@ import { useEffect } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
-const CompliancePageH2 = styled.h2`
-	color: #545454;
-	font-weight: 600;
-	line-height: 1.4;
-	font-size: 1.8rem;
-	margin: 1.4rem 0;
-`;
-
-const LevelTwoLi = styled.li`
-	list-style-type: disc;
-	margin-left: 2rem;
-`;
 
 type TermsOfUseElementsProps = {
 	onMountDispatch?: (...args: any[]) => any;
 };
+
+const StyledTermsList = styled.ol`
+	margin-left: 1rem;
+	padding-left: 1.5rem;
+	list-style-type: decimal;
+
+	li {
+		font-weight: bold;
+		margin-bottom: 2rem;
+
+		ol {
+			list-style-type: decimal;
+		}
+
+		li {
+			font-weight: normal;
+			margin-left: 1rem;
+			margin-bottom: 0.6em;
+		}
+	}
+`;
+
+const StyledTermsSectionTitle = styled.div`
+	font-size: 1.8rem;
+	padding-top: 1em;
+	margin-bottom: 0.4em;
+`;
 
 const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 	useEffect(() => {
@@ -41,727 +52,1315 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 
 	return (
 		<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
-			<h1 className='compliance-page-heading-1'>Terms of Use</h1>
+			<h1 className='compliance-page-heading-1'>Headout: Terms of Use</h1>
 			<p>
-				This web page represents a legal document that serves as the
-				terms of use for our website (“Terms of Use”), www.headout.com
-				and any associated mobile application (collectively, “Website”),
-				as owned and operated by Headout Inc. (“Headout”). The last
-				update to our Terms of Use was posted on{' '}
-				<a href='https://www.headout.com/terms-of-use'>
-					https://www.headout.com/terms-of-use
-				</a>
-				.
+				<b>Last Updated:</b> May 2023
 			</p>
 			<p>
-				Capitalized terms, unless otherwise defined, have the meaning
-				specified within the Definitions section below. This Terms of
-				Use, along with our{' '}
-				<a href='https://www.headout.com/privacy-policy'>
-					Privacy Policy
-				</a>
-				, and other posted guidelines within our Website, (collectively
-				“Legal Terms”), constitute the entire and only agreement between
-				you and Headout, and supersede all other agreements,
-				representations, warranties and understandings with respect to
-				our Website and the subject matter contained herein. We may
-				amend our Legal Terms at any time without specific notice to
-				you. The latest copies of our Legal Terms will be posted on our
-				Website, and you should review all Legal Terms prior to using
-				our Website. After any revisions to our Legal Terms are posted,
-				you agree to be bound to any such changes to them. Therefore, it
-				is important for you to periodically review our Legal Terms to
-				make sure you still agree to them.
-			</p>
-			<p>
-				By using our Website, you agree to fully comply with and be
-				bound by our Legal Terms. Please review them carefully. If you
-				do not accept our Legal Terms, do not access and use our
-				Website.
-			</p>
-			<p>
-				If you do not accept our Legal Terms, you should not access our
-				Website. If you have already accessed our Website and do not
-				accept our Legal Terms, you should immediately discontinue use
-				of our Website.
+				These Terms of Use will be effective from the Last Updated date
+				mentioned above ("Terms of Use").
 			</p>
 
-			<CompliancePageH2>Definitions</CompliancePageH2>
-			<p>
-				The terms: “us” or “we” or “our” refers to Headout, the owner of
-				the Website.
-			</p>
-			<p>
-				A “Member” is an individual that has registered with our Website
-				to use our Website’s features. A “Provider” is a Member of our
-				Website that is a business offering tours, activities, and other
-				travel-related goods and services to the general public and has
-				registered with our Website to offer their goods/services. We
-				refer to a Member who purchases goods/services from Providers as
-				a “Customer”.
-			</p>
-			<p>
-				A “Profile” is an online collection of information provided by a
-				Member about their business if a Provider, or generally about
-				themselves if a Customer.
-			</p>
-			<p>
-				A “User” is a collective identifier that refers to either a
-				Visitor or a Member.
-			</p>
-			<p>A “Visitor” is someone who merely browses our Website.</p>
-			<p>
-				All text, information, graphics, audio, video, and data offered
-				through our Website, whether free to all or part of our paid
-				features of our Website, are collectively known as our
-				“Content”. We may refer to Content provided by our Members,
-				whether as part of their Profile or in other postings to our
-				Website, as “Member Content.” When we refer to our Website, our
-				Content is included by reference.
-			</p>
-
-			<CompliancePageH2>Limited License</CompliancePageH2>
-			<p>
-				<b>
-					Headout grants you a non-exclusive, non-transferable,
-					revocable license to access and use our Website strictly in
-					accordance with our Legal Terms. Your use of our Website is
-					solely for the purposes as provided herein.
-				</b>
-			</p>
-
-			<CompliancePageH2>Our Relationship to You</CompliancePageH2>
-			<p>
-				Headout is strictly a venue does NOT enter into any other
-				relationship with you, other than that of an independent
-				contractor. Our Legal Terms in no way create any agency,
-				partnership, joint venture, employee-employer or
-				franchisor-franchisee relationship between you and Headout,
-				other Users, or our affiliates.
-			</p>
-
-			<CompliancePageH2>Legal Compliance</CompliancePageH2>
-			<p>
-				You agree to comply with all applicable domestic and
-				international laws, statutes, ordinances, and regulations
-				regarding your use of our Website. Headout reserves the right to
-				investigate complaints or reported violations of our Legal Terms
-				and to take any action we deem appropriate, including but not
-				limited to canceling your Member account, reporting any
-				suspected unlawful activity to law enforcement officials,
-				regulators, or other third parties and disclosing any
-				information necessary or appropriate to such persons or entities
-				relating to your profile, email addresses, usage history, posted
-				materials, IP addresses and traffic information, as allowed
-				under our Privacy Policy.
-			</p>
-
-			<CompliancePageH2>
-				Eligibility and Registration for Membership
-			</CompliancePageH2>
-			<p>
-				<b>
-					You may view some of our Content without becoming a Member
-					of our Website. However, to use our Website, you may have to
-					register and become a Member. Your membership is not
-					transferable or assignable and is void where prohibited. You
-					certify that you are at least age 18 years of age or older.
-					If you are between the ages of 13 and 18, you certify that
-					you have your parent’s permission to join our Website and
-					become a Member. You may not access this website if you are
-					under the age of 13.
-				</b>
-			</p>
-			<p>
-				<b>
-					By registering as a Provider, you are certifying that you
-					are a legitimate tour or travel-related business and that
-					you are the actual owner or authorized representative of the
-					business and have the right to register your business with
-					our Website.
-				</b>
-			</p>
-			<p>
-				<b>
-					Any registration by any Member in contravention of the above
-					limitations is unauthorized, unlicensed and in violation of
-					our Legal Terms. You agree to and to abide by all of the
-					terms and conditions of our Legal Terms. Headout has the
-					sole right and discretion to determine whether to accept a
-					Member, and may reject a Member’s registration, with or
-					without explanation.
-				</b>
-			</p>
-			<p>
-				When you complete the registration process, you will create a
-				user name and password that will allow you to access our
-				Website. You agree to maintain the confidentiality of your
-				password and are fully responsible for all liability and damages
-				resulting from your failure to maintain that confidentiality and
-				all activities that occur through the use of your password. You
-				agree to immediately notify us of any authorized use of your
-				password or any other breach of security regarding your account
-				or information. You agree that Headout shall not be liable for
-				any loss or damage arising from your failure to comply with
-				password security as discussed herein.
-			</p>
-
-			<CompliancePageH2>Information From Children</CompliancePageH2>
-			<p>
-				We do not knowingly solicit, collect or retain information from
-				any individuals under the age of 13.
-			</p>
-
-			<CompliancePageH2>
-				Providers and Sales of Goods/Services
-			</CompliancePageH2>
-			<p>
-				As a Provider, you can upload information about your business,
-				including address, phone, hours of operation, and other such
-				relevant information. By uploading such information, you warrant
-				to Headout that such information is true to the best of your
-				knowledge and is not in any way malicious, libelous, or
-				otherwise illegal for you to transmit to our Website.
-			</p>
-			<p>
-				Our Website offers Providers the opportunity to sell their
-				products and services through our Website. This service is
-				strictly as a convenience to our Members and in no way means
-				that Headout endorses a specific Provider, guarantees their
-				products/services, or that Headout participates in any way in
-				the sale of such products/services. Any purchases of
-				products/services that a Customer may make through our Website
-				are strictly between the Provider and Customer. By interacting
-				through our Website as Provider and Customer, you both agree
-				that at all times, you will look to each other for any issues or
-				information related to such sale of products/services,
-				including, but not limited to, costs, scope of services, product
-				features, payment terms, late or non-payment issues, delivery
-				dates, shipping information, refunds, exchanges, and warranties.
-			</p>
-			<p>
-				As a Provider, if you contact Customers outside our Website with
-				correspondence, you agree to abide by such Customers’ requests
-				to be removed from future correspondence. If we receive
-				complaints that you are failing to do so, we reserve the right
-				to terminate your Profile at our sole discretion with no notice
-				to you.
-			</p>
-
-			<CompliancePageH2>Member Content</CompliancePageH2>
-			<p>
-				As a Member, any information you upload to our Website is
-				considered Member Content. By uploading Member Content, you
-				warrant to Headout that you have legal right, whether by
-				ownership, license, or otherwise, to transmit, display, and use
-				the underlying associated text and/or images. You are solely
-				responsible for insuring that you do not infringe the rights of
-				any third parties in such Member Content and for any legal
-				damages caused by your transmission, use, or display of Member
-				Content.
-			</p>
-			<p>
-				You understand Member Content may contain material that someone
-				may consider offensive, indecent, or objectionable. We have no
-				control over Member Content provided by Members and do not in
-				any way guarantee the quality, accuracy or integrity of such
-				Member Content. Headout is not responsible for the monitoring or
-				filtering of any Member Content. Should any Member Content be
-				found illegal, Headout will submit all necessary information to
-				the proper authorities.
-			</p>
-			<p>
-				If your Member Content is reported to Headout as being in
-				violation of third party rights (i.e. copyrights), or is
-				reported as offensive or inappropriate, we may ask you to
-				retract or otherwise modify the questionable Member Content
-				within 24 hours of being notified by Headout. Should you fail to
-				comply with such a request or should Headout otherwise deem it
-				necessary, Headout has full authority and sole discretion to
-				remove the offending Member Content, restrict your ability to
-				post further Member Content, and in our sole discretion, to
-				immediately terminate your account without further notification
-				to you.
-			</p>
-			<p>
-				You acknowledge that Headout is NOT liable for loss or damage to
-				Member Content nor do we warrant that we may have a backup of
-				your Member Content. You should always maintain your own backup
-				copies of Member Content.
-			</p>
-			<p>
-				Headout does not make any ownership claims to your Member
-				Content other than as noted within our Legal Terms. However, by
-				uploading Member Content, you grant Headout a perpetual,
-				world-wide, royalty-free, irrevocable license to use, display,
-				and redistribute your Member Content in any form we see fit.
-			</p>
-
-			<CompliancePageH2>
-				Digital Millennium Copyright Act Compliance
-			</CompliancePageH2>
-			<p>
-				If you believe that your work has been copied on our Website, or
-				any of our other systems or networks in a way that constitutes,
-				please provide the following information to Company for receipt
-				of notification of claimed infringement (to ensure that your
-				notification complies with the requirement of the Digital
-				Millennium Copyright Act, please see 17 U.S.C. § 512(c)(3)):
-			</p>
-			<ul>
+			<StyledTermsList>
 				<li>
-					An electronic or physical signature of the person authorized
-					to act on behalf of the owner of the copyright interest;{' '}
+					<StyledTermsSectionTitle>
+						Definitions
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							Additional Information: Headout may seek certain
+							information about the User and all other persons who
+							are meant to be part of the Booking, toassess
+							eligibility to complete the Booking and/or obtain
+							the relevant Services.{' '}
+						</li>
+						<li>
+							Book/ Booking: this means booking a Service by the
+							User on the Headout;Platform/ Website.
+						</li>
+						<li>
+							Booking Confirmation: this includes a booking
+							confirmation voucher/ticket along with a
+							confirmation email issued by Headout once the User
+							completes payment against a Booking.{' '}
+						</li>
+						<li>
+							Experiences/ Services: it includes sightseeing
+							tours, leisure activities, attraction tickets and
+							other tourism and entertainment services.
+						</li>
+						<li>
+							Headout/ We: Headout Inc. is a Delaware corporation,
+							having its address at 82 Nassau St #60351 New York,
+							NY 10038 and includes its affiliates, group/ related
+							companies, its successors and assigns.
+						</li>
+						<li>
+							Headout Account: the account created by any User
+							while registering on Headout&rsquo;s Platform/
+							Website.
+						</li>
+						<li>
+							Headout Account Credentials: means the login ID and
+							the password set by any User while creating a
+							Headout Account.
+						</li>
+						<li>
+							&lsquo;Headout Credits&rsquo;: are booking credits
+							that can be acquired by Usersin two ways:
+							<ol>
+								<li>
+									By booking an Experience listed on Platform
+									that offers cashback. This cashback is
+									provided in the form of Headout Credits.
+								</li>
+								<li>
+									Receiving a refund against a cancelled
+									booking.
+								</li>
+								<p>
+									Headout Credits are only available to Users
+									who have a valid Headout Account.
+								</p>
+							</ol>
+						</li>
+						<li>
+							Interactive Forums: means discussion forums,
+							bulletin boards, review services or other forums in
+							which You and other users of the Website may post
+							User Content.
+						</li>
+						<li>
+							Listing: each Experience or Service listed on the
+							Platform.
+						</li>
+						<li>
+							Platform/ Website: The Internet booking platform of
+							Headout accessible via the{' '}
+							<a href='https://www.headout.com/'>
+								www.headout.com
+							</a>
+							. It also includes related websites, affiliate and
+							partner websites, mobile applications, tools,
+							platforms, linked social media accounts or other
+							facilities.
+						</li>
+						<li>
+							Privacy Policy: a legal document that governs the
+							privacy terms of Headout.
+						</li>
+						<li>
+							Refund Amount: means the amount processed/ refunded
+							by a Supplier on cancellation of Booking.
+						</li>
+						<li>
+							Sales Channel: it includes Headout&rsquo;s websites,
+							mobile applications, salespersons, call centres,
+							branch offices, agents etc.
+						</li>
+						<li>
+							Suppliers: it includes the end service provider i.e.
+							tour operators, activity organizers, attractions,
+							travel agents and ticket suppliers.
+						</li>
+						<li>
+							Supplier Terms: the terms and conditions specified
+							by the Supplier that will govern the provision of
+							the Services provided by the Supplier and availing
+							of the Services.
+						</li>
+						<li>
+							Terms of Use: a legal document that governs the
+							usage of any Sales Channel by the User.
+						</li>
+						<li>
+							Third Party Websites: means websites operated by
+							parties other than Headout.
+						</li>
+						<li>
+							User/ You/ Your: any person who visits/ shows
+							interest/availsany Service available on
+							Headout&rsquo;s Platform or through any of its Sales
+							Channel.
+						</li>
+						<li>
+							User Content: means any content posted by a User on
+							the Platform in severaldifferent ways, including but
+							not limited to writing reviews, making posts,
+							uploading and posting photos or videos, making
+							comments or suggestions, submitting ideas, rating
+							other users' contributions and making other similar
+							contributions or submissions to the Website and/or
+							otherwise to Headout. The User Content is visible to
+							all Users of the Platform.
+						</li>
+						<li>
+							Website Content: means the content and information
+							available on the Website including, but not limited
+							to, messages, data, information, text, music, sound,
+							photos, graphics, video, maps, icons, software, code
+							or other material.
+						</li>
+					</ol>
+				</li>
+
+				<li>
+					<StyledTermsSectionTitle>
+						Introduction
+					</StyledTermsSectionTitle>
+
+					<ol>
+						<li>
+							These Terms of Use together with the{' '}
+							<a href='#ftnt1'>Privacy Policy</a>, constitute a
+							binding contract between the User and Headout. These
+							Terms of Use governinter aliausage of any Sales
+							Channel by the User including but not limited to
+							Platform/ Website. Headout operates the Platform/
+							Website that allows inter alia(a)Suppliers to offer
+							Experiences/ Services listed on the Platform to the
+							User(s); and (b) the conclusion of contracts
+							directly between User(s) and the Suppliers of such
+							Services.{' '}
+						</li>
+						<li>
+							Headout is not a travel or tour agency and does not
+							provide such Experiences or Services on its own.
+							When a User books an Experience or Service on the
+							Platform, it purchases the same directly from the
+							Supplier. Headout through its Platform only
+							facilitates the purchase of tickets to the
+							Experiences. Headout also does not act as an agent
+							to the User, in any capacity, except to the extent
+							of facilitating payments by User to the Suppliers.
+						</li>
+					</ol>
+				</li>
+
+				<li>
+					<StyledTermsSectionTitle>
+						Access and Use of the Platform
+					</StyledTermsSectionTitle>
+
+					<ol>
+						<li>
+							By accessing, registering and/or by making a Booking
+							on the Platform, User agrees to each of the terms
+							mentioned in the Terms of Use, without any
+							modification. The Userrepresents that he/she has
+							read and understood the Terms of Use. In all
+							Bookings, the person making the Booking shall be
+							deemed to have accepted these Terms of Use on behalf
+							of all persons named in the Booking.
+						</li>
+						<li>
+							Headout may revise these Terms of Use from time to
+							time. The revised version will be effective from the
+							date it gets posted unless otherwise specified. If
+							changes/revisions to these Terms of Use reduce Your
+							rights or increase Your responsibilities, Headout
+							will post a notice of the same on the Headout
+							website or intimate its Users via email. By
+							continuing to use the Platform after Headout carries
+							out changes to these Terms of Use, You agree to
+							abide by and be bound by those changes. If You are
+							not agreeable to any of the terms mentioned in this
+							document, You must not use or access Headout&rsquo;s
+							Platform.{' '}
+						</li>
+						<li>
+							As a condition to the use of the Platform, You
+							represent and warrant that: (i) all information
+							supplied by You in the course of the use of the
+							Platform and/or a completing Booking is true,
+							accurate, current and complete, and (ii) You are 18
+							years or older.{' '}
+						</li>
+						<li>
+							If You as a minor wants to make any Booking on the
+							Platform, You are bound to ensure that such Booking
+							shall only be made by a person that has attained the
+							age of majority (parents, siblings or legal
+							guardian).{' '}
+						</li>
+						<li>
+							Your use of the Website and carrying out Bookings is
+							permitted only for personal, non-commercial use
+							and/or to make legitimate requests to make a Booking
+							of the Experiences offered on the Website. You agree
+							not to use the Website to make any speculative,
+							false or fraudulent requests forBookings. In case,
+							if Headout becomes aware of any such instance,
+							Headout will have the right to cancel such bookings
+							and the User will have no right to claim any damages
+							from Headout.{' '}
+						</li>
+						<li>
+							You further represent and warrant that (a) Your
+							Headout Account is not currently suspended and you
+							have not previously been restricted by Headout from
+							using the Website; (b) You are not acting on behalf
+							of a competitor of Headout; (c) You will not create
+							more than one Headout Account; and (d) You have full
+							power and authority to enter into this legally
+							binding agreement with Headout and in doing so will
+							not violate any other agreement to which You are a
+							party.
+						</li>
+						<li>
+							We retain the right at our sole discretion to deny
+							access to the Website to anyone at any time and for
+							any reason, including, but not limited to, for
+							violation of these Terms of Use.
+						</li>
+						<li>
+							By accessing and using the Website, You agree and
+							acknowledge that Headout does not endorse any of the
+							Listings or content on the Website and Headout
+							cannot vouch for its accuracy. You also agree that
+							Headout merely provides a marketplace platform and
+							is not an actual supplier of any Experience.
+							You,therefore,access and use the Website at Your own
+							risk.
+						</li>
+						<li>
+							You may need to create a Headout Account and provide
+							information about Yourself touse some of the
+							features on the Website, including when You make a
+							Booking. You are responsible for maintaining the
+							confidentiality of Your Headout Account Credentials.
+							You are also solely responsible for all activities
+							(including Bookings) that occur in connection with
+							Your Headout Account. You agree to notify us
+							immediately of any unauthorized use of Your Headout
+							Account by sending an email to{' '}
+							<a href='mailto:support@headout.com'>
+								support@headout.com
+							</a>
+							. You also agree that in case of any unauthorized
+							use of Your Headout Account, You will not raise any
+							claim against Headout. As a User of the Website, you
+							understand and agree that neither Headout nor its
+							affiliates will have any liability to you or others
+							for any unauthorized bookings made using your
+							Headout account and/or Headout account credentials.
+							In case you notice any unauthorized use of your
+							Headout Account, you will immediately (1) change the
+							Headout Account Credentials and (2) inform Headout
+							about such unauthorized use.
+						</li>
+						<li>
+							We may terminate or suspend access to Your Headout
+							Account or Your ability to use the Website, in whole
+							or in part, at our sole discretion, for any or no
+							reason, and without notice or liability of any kind.
+							For example, We may terminate or suspend Your
+							Headout Account or ability to use the Website if You
+							misuse the Website. Any such termination or
+							suspension could prevent You from accessing Your
+							Headout Account, the Website, User Content, Website
+							Content, and/or any other related information
+							including but not limited to your active Bookings.
+						</li>
+						<li>
+							You may suspend Your Headout Account at any time by
+							contacting us to request that We disable Your
+							Headout Account, and by discontinuing Your use of
+							any and all parts of the Website. If You suspend
+							Your Headout Account, We may continue to display
+							Your previously published User Content and are under
+							no obligation to remove any of such User Content.
+						</li>
+					</ol>
+				</li>
+
+				<li>
+					<StyledTermsSectionTitle>
+						Searching and Booking on Headout
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							You can search for Experiences by using the various
+							options made available on the Website or by using
+							criteria like the type of Experience, travel
+							destination etc. Search results are based on their
+							relevance to Your search and other criteria.
+						</li>
+						<li>
+							When You Book a Listing, You are agreeing to pay the
+							price mentioned in the Listing, applicable taxes and
+							other applicable fees like the Headout service fee
+							and any other fees/charges identified during
+							check-out. The price of each Listing will be quoted
+							on a per-person basis unless otherwise specified.
+							The prices are based on the tariff specified by the
+							Supplier who has made the concerned Listing
+							available on the Platform. Headout does not
+							determine the pricing of the Listings. The prices
+							will be listed in the currency chosen by You while
+							using the Website. Any currency conversions required
+							to effect payment for the Booking will be done at
+							the rate determined by Headout. The prices quoted
+							against a Listing are subject to change without
+							notice until a Booking has been made.
+						</li>
+						<li>
+							Services included in a Booking are determined by the
+							Supplier. Prices quoted in a Listing only include
+							the services as specifically shown on the listing
+							page.
+						</li>
+						<li>
+							While these Terms of Use govern Your use of the
+							Website, including Your request for a Booking, the
+							provision of the Services by the Supplier and Your
+							availing of the Services will be governed by the
+							Supplier Terms. These Suppliers Terms may be
+							specified in the Listing, communicated to You
+							following the completion of the Booking, or be
+							available on the website of the Supplier or the
+							concerned Experience. You agree to read and
+							understand and be bound by the Supplier Terms
+							beforeavailing of the Services under a Booking.
+							Notwithstanding the foregoing, to the extent,the
+							Supplier Terms conflict with these Terms of Use in
+							respect of Your legal relationship with Headout,
+							these Terms of Use shall prevail.Your interactions
+							with Suppliers are at Your own risk.{' '}
+						</li>
+						<li>
+							You further agree and acknowledge that Headout shall
+							not be liable to You or any other person for any
+							losses, expenses, damages (including property
+							damage) or injuries caused to You on account of (i)
+							the Supplier Terms not being communicated to You;
+							(ii) Your failure to read and understand the
+							Supplier Terms; (iii) the Supplier&rsquo;s breach of
+							the Supplier Terms; (iv) any error, defect or
+							inaccuracy in the Supplier Terms; or (v) any other
+							acts, omissions, errors, representations,
+							warranties, breaches or negligence of a Supplier.
+						</li>
+						<li>
+							The Booking of certain Listings requiresYou to meet
+							certain prerequisitesor criteria to establish Your
+							eligibility to Book the Listing and avail of the
+							relevant Services. You are required to read and
+							understand the prerequisitesor criteria which are
+							part of the Supplier Terms. We may even seek certain
+							Additional Information, toassess User&rsquo;s
+							eligibility to complete the Booking and/or obtain
+							the relevant Services. You agree to provide the
+							Additional Information accurately. If a Booking is
+							completed based on inaccurate Additional Information
+							and the Supplier finds You ineligible to obtain the
+							Services, then Headout will not be liable for any
+							losses, damages or costs incurred by You in
+							connection with such Booking. Headout will also not
+							be under an obligation to refund the Booking price
+							if You are unable to obtain the Services from the
+							Supplier because the Supplier found You ineligible
+							for the same.
+						</li>
+						<li>
+							When You complete payment against a Booking a
+							Booking Confirmation will be issued from Headout. On
+							completion of payment against a Booking, a bipartite
+							contract for the supply and purchase of the Services
+							is formed directly between You and the Supplier.
+						</li>
+						<li>
+							In addition to these Terms of Use, a User shall also
+							read the FAQs available in the &lsquo;Help&rsquo;
+							section on Headout&rsquo;s Website to have a
+							detailed understanding of the services provided by
+							Headout. The user agrees that it shall be bound by
+							the content of such FAQs in addition to these Terms
+							of Use.
+						</li>
+					</ol>
 				</li>
 				<li>
-					A description of the copyrighted work that you claim has
-					been infringed;{' '}
+					<StyledTermsSectionTitle>Payments</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							When You make a Booking, Headout collects Your
+							payment information and processes the payment to
+							ensure that the price paid by You for the Booking is
+							transferred and deposited to the account of the
+							Supplier, after the deduction of Headout charges, if
+							any. In doing so, Headout has a limited
+							responsibility of collecting the payment from the
+							User and transferring it to the Supplier. Full
+							payment is required to make or confirm a Booking
+							unless otherwise specified.
+						</li>
+						<li>
+							The value of the Booking may be subject to duties,
+							foreign transactions fee, currency exchange or other
+							fees applicable in Your country of residence. Your
+							bank or payment card company may convert the payment
+							into the local currency (of Your country of
+							residence) and may charge fees, resulting in
+							differences between the amount displayed on the
+							Listing, and the final amount charged to You.
+							Headout recommends that You contact Your bank or
+							card company if You have any questions concerning
+							any applicable currency conversion or fees.
+						</li>
+						<li>
+							Headout Credits are credits credited in the form
+							ofcashback. These can be earned by registered Users
+							of Headout by booking Experiences on which cashback
+							is available. Please note that cashback is not
+							available on all Experiences listed on Headout.
+							Users are advised to check and verify the cashback
+							that is available for an Experience from the product
+							information page and the booking page of an
+							Experience. Headout Credits are neither transferable
+							nor can be refunded or redeemed in the form of cash.{' '}
+							<br />
+							Currently, Headout Credits cannot be used
+							partiallyforabooking. Headout reserves the right to
+							make changes to the usage terms of Headout Credits,
+							including but not limited to their value, usage and
+							validity without prior notice or intimation. In
+							case, if Headout finds out that You are misusing the
+							Headout Credits intending to cause an illegitimate
+							loss to Headout and gain to Yourself, Headout shall
+							have all the rights to take appropriate action
+							including but not limited to reversal of Headout
+							Credits and deactivation of Headout Account.{' '}
+						</li>
+					</ol>
 				</li>
 				<li>
-					A description of where the material that you claim is
-					infringing is located on the site;{' '}
+					<StyledTermsSectionTitle>
+						Cancellations and Booking Modifications
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							Once a Booking is completed, it cannot be changed by
+							You or cancelled with a refund, unless otherwise
+							stated in the Listing or the Supplier Terms
+							applicable to such Listing.
+						</li>
+						<li>
+							All matters concerning cancellation and
+							modifications of Bookings are decided and/or
+							determined by the Supplier. Given that the purchase
+							of the Experience is a contract between You and the
+							Supplier, Headout does not frame the terms of
+							cancellation/modification of the Bookings or take
+							any decision regarding cancellation/modification of
+							the Bookings, unless agreed to the contrary between
+							Headout and the concerned Supplier.
+						</li>
+						<li>
+							Subject to the terms of cancellation/modification
+							set out in the Listing or Supplier Terms, You may:
+							(i) opt to either cancel or modify a Booking; or
+							(ii) reach out to Headout at the contact details
+							specified in the Booking Confirmation to inquire
+							about the options available for
+							cancellation/modification of a Booking. Headout may,
+							on receiving such a request, if required, contact
+							the concerned Supplier and obtain information or
+							seek confirmation before cancellation/modification
+							of a Booking.
+						</li>
+						<li>
+							If a Booking has been cancelled/modified by You as
+							per the terms mentioned herein and as per the
+							cancellation terms of the Supplier, Headout will,
+							subject to receipt of the Refund Amount from the
+							Supplier, refund the applicable amount to You.
+							Headout clarifies that under no circumstances will
+							Headout pay You the Refund Amount until Headout
+							receives it from the Supplier. Once Headout receives
+							the Refund Amount from the Supplier, Headout will
+							endeavour to initiate the refundwithin seven (7)days
+							of receipt from the Supplier. As a default practice,
+							Headout processes the Refund Amount to the original
+							source of payment. However, In case the original
+							source of payment is unavailable, You can choose to
+							receivethe refund in the formof Headout Credits to
+							the Headout Account of the user. These Headout
+							Credits are neither transferable nor can be refunded
+							or redeemed in the form of cash. As referred
+							previously, currently, Headout Credits cannot be
+							used partially for a booking. Headout reserves the
+							right to make changes to the usage terms of Headout
+							Credits, including but not limited to, value, usage,
+							and validity without prior notice or intimation.{' '}
+						</li>
+						<li>
+							If You make a Booking using a promotion code, or if
+							You accept a discount or special-offer price during
+							the check-out process, You may invalidate Your
+							discount or special-offer price by
+							cancelling/modifying Your Booking. Headout will
+							process any refund to You after adjusting such
+							discount or special offeravailed by you at the time
+							of Booking.
+						</li>
+						<li>
+							No refunds are available once an Experience has
+							commenced, or in respect of any Experience's
+							package, accommodation, meals or any other Services
+							that You have started to utilize.
+						</li>
+						<li>
+							A Supplier may make a change to a Booking after Your
+							purchase, changes including but not limited to the
+							date, price, inclusions, coverage, age requirements,
+							and/or any other features and/or requirements of the
+							Experience. Headout will endeavour to communicate to
+							You any such changes at the earliest possible
+							opportunity, as soon as Headout becomes aware of the
+							same. Your rights, concerningsuch changes,
+							vis-&agrave;-vis the Supplier, shall be governed by
+							the Supplier Terms. Headout shall not be liable to
+							You or any other person for any losses, expenses,
+							costs, damages or injuries arising on account of or
+							aboutsuch changes made to the booking.
+						</li>
+						<li>
+							Pursuant to such change(s), if the Supplier cancels
+							the Booking or allows You to cancel the Booking,
+							then Headout will endeavour to processthe Refund
+							Amount received from the Supplier within seven
+							(7)days of receipt of the samefrom the Supplier. If
+							the Supplier permits You to modify the Booking
+							pursuant to the changes, any information that We
+							receive on this matter will be communicated to You
+							as soon as We become aware. Headout will not be
+							liable to You or any other person for any losses,
+							expenses, costs or damages arising on account of or
+							concerning(i) Your inability to modify the Booking,
+							(ii) the Supplier&rsquo;s failure to communicate
+							regarding the modification of the Booking with
+							either us or You, or (iii) the Services availed
+							pursuant to modification of the Booking.
+						</li>
+						<li>
+							We may decide, in our sole discretion, that it is
+							necessary or desirable for the protection of our
+							interests, the Supplier's interests and/or Your
+							interests, to withdraw our services resulting in an
+							override of the Supplier&rsquo;s cancellation
+							policy. We may also determine, in our sole
+							discretion, to arrange for You a refund of a part or
+							all of the amounts charged to You. You agree that We
+							will have no liability for such cancellations or
+							refunds.
+						</li>
+						<li>
+							In any scenario of cancellation of any Booking, You
+							agree and understand that Headout shall be only
+							liable to process the refund of the Booking amount
+							upon receiving the same from the Supplier. You also
+							agree that all liabilities against any Booking are
+							attributable to the Supplier. Headout will not
+							undertake any other liability of any sort including
+							but not limited to any incidental losses incurred by
+							You.
+						</li>
+					</ol>
 				</li>
-				<li>Your address, telephone number, and email address;</li>
+
 				<li>
-					A statement by you that you have a good faith belief that
-					the disputed use is not authorized by the copyright owner,
-					its agent, or the law;{' '}
+					<StyledTermsSectionTitle>
+						Your Responsibility and Assumption of Risk
+					</StyledTermsSectionTitle>
+
+					<ol>
+						<li>
+							You are responsible and liable for Your acts and
+							omissions and are also responsible for the acts and
+							omissions of anyone participating in the Experience.
+							For example, this means: (i) You are responsible for
+							leaving the venue of an Experience in the same or
+							substantially the same condition it was in when You
+							arrived; (ii) You must act with integrity, treat
+							others at the venue of the Experience with respect,
+							always comply with all applicable laws and any terms
+							or rules as may be set out by the Supplier. Your
+							failure to comply with the applicable local laws or
+							terms set out by the Supplier may result in the
+							Supplier asking you to leave/exit the Experience or
+							attraction or any other action as per law.
+						</li>
+						<li>
+							You acknowledge that the activities following the
+							Booking carry inherent risks and accordingly agree
+							that, to the maximum extent permitted by applicable
+							law, You assume the entire risk arising out of Your
+							access to and use of the Platform, participation in
+							any Experience, any other interaction You have with
+							other persons at the venue of the Experience or
+							online. This means You are responsible to analyze
+							and understand that the Experience chosen by you for
+							the Booking is suitable for You byall means and
+							manners. For example, Experiences may carry the risk
+							of illness, bodily injury, disability, or death, and
+							You freely and willfullyassume those risks by
+							choosing to participate in those Experiences.
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					A statement by you, made under penalty of perjury, that the
-					above information in your notification is accurate and that
-					you are the copyright owner or authorized to act on the
-					copyright owner’s behalf.
+					<StyledTermsSectionTitle>
+						Website Prohibited Activities
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							The Website Content, as well as the infrastructure
+							used to provide such Website Content, is either
+							proprietary to us or granted to us under a valid
+							license. You agree not to otherwise modify, copy,
+							distribute, transmit, display, perform, reproduce,
+							publish, license, create derivative works from,
+							transfer, or sell or re-sell any Website Content, or
+							any products or services obtained from or through
+							the Website. Any other use of the Website Content,
+							products and/or services requires the prior written
+							permission of Headout.
+						</li>
+						<li>
+							Additionally, You agree that You will not and will
+							not assist or enable others to:
+							<ol>
+								<li>
+									use the Website or the Website Content for
+									any commercial or unlawful purpose;
+								</li>
+								<li>
+									access, monitor or copy any Website Content
+									using any robot; spider, scraper or other
+									automated means or any manual process to
+									access, scrape, index, retrieve or otherwise
+									use the Website or any Website Content for
+									any purpose without our express written
+									permission;
+								</li>
+								<li>
+									violate the restrictions on the Website or
+									bypass or circumvent other measures employed
+									to prevent or limit access to the Website;
+								</li>
+								<li>
+									take any action that imposes, or may impose,
+									in our discretion, an unreasonable or
+									disproportionately large load on our
+									infrastructure or makes excessive traffic
+									demands on the Website;
+								</li>
+								<li>
+									"frame", "mirror" or otherwise incorporate
+									any part of the Website into any other
+									website without our prior written
+									authorization;
+								</li>
+								<li>
+									attempt to modify, translate, adapt, edit,
+									decompile, disassemble, or reverse engineer
+									any software associated with the Website;
+								</li>
+								<li>
+									use the Website to threaten, stalk, defraud,
+									incite, harass, or advocate the harassment
+									of another person, or otherwise interfere
+									with another user's use of the Website;
+								</li>
+								<li>
+									use the Website to promote bigotry or
+									discrimination against protected classes;
+								</li>
+								<li>
+									use the Website to violate any third-party
+									right, including any breach of confidence,
+									copyright, trademark, patent, trade secret,
+									moral right, privacy right, right of
+									publicity, or any other intellectual
+									property or proprietary right;
+								</li>
+								<li>
+									use the Website to submit or transmit
+									pornography or illegal content;
+								</li>
+								<li>
+									use the Website to solicit personal
+									information from minors, or to harm or
+									threaten to cause harm to, any person
+									including minors;
+								</li>
+								<li>
+									attempt to gain unauthorized access to the
+									Website, user accounts, computer systems or
+									networks connected to the Website through
+									hacking, password mining or any other means;
+								</li>
+								<li>
+									use the Website to transmit any computer
+									viruses, worms, defects, Trojan horses or
+									other items of a destructive nature;
+								</li>
+								<li>
+									use any device, software or routine that
+									interferes with the proper working of the
+									Website, or otherwise attemptsto interfere
+									with the proper working of the Website;
+								</li>
+								<li>
+									use the Website to violate the security of
+									any computer network, crack passwords or
+									security encryption codes
+								</li>
+								<li>
+									disrupt or interfere with the security of,
+									or otherwise cause harm to, the Website
+								</li>
+								<li>
+									remove, circumvent, disable, damage or
+									otherwise interfere with any
+									security-related features of the Website,
+									features that prevent or restrict the use or
+									copying of Website Content, or features that
+									enforce limitations on the use of the
+									Website
+								</li>
+								<li>
+									post any content on the website that
+									violatesof or is specifically prohibited
+									under the laws of the United States of
+									America or the local laws of the country
+									from where the Website is being accessed.
+								</li>
+							</ol>
+						</li>
+					</ol>
 				</li>
-			</ul>
-			<p>Headout can be contacted at: </p>
-			<p>
-				By Mail: Headout Inc.
-				<br />
-				Attn: Suren Sultania
-				<br />
-				500 7th Avenue, Floor 17A
-				<br />
-				New York, NY 10018
-				<br />
-				By E-mail: hi@headout.com
-			</p>
-			<p>
-				Headout will only respond to those notices that substantially
-				comply with the above requirements. We will investigate your
-				claim and will notify by the method of contact you used to file
-				your notice with us.
-			</p>
 
-			<CompliancePageH2>Member Conduct</CompliancePageH2>
-			<p>
-				As a Member, you agree not to use our Website to do any of the
-				following:
-			</p>
-			<ul>
 				<li>
-					upload, post or otherwise transmit any Member Content that:
-					<ul>
-						<LevelTwoLi>
-							violates any local, state, federal, or international
-							laws.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							infringes on any patent, trademark, trade secret,
-							copyright or other proprietary rights of any party.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							harms, threatens, defames, promotes violence or
-							illegal activities, or is otherwise vulgar, obscene,
-							abusive, harassing, tortuous, libelous, invasive of
-							another’s privacy, hateful, or racially, ethically
-							or otherwise objectionable.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							links directly or indirectly to any materials to
-							which you do not have a right to link.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							contains any private information of any third party,
-							including, without limitation, addresses, phone
-							numbers, email addresses, government issued tax or
-							identification numbers and credit card numbers
-						</LevelTwoLi>
-						<LevelTwoLi>
-							contains Website viruses or any other computer code,
-							files or programs designed to interrupt, destroy or
-							limit the functionality of any computer Website or
-							hardware or telecommunications equipment, or to
-							extract information from our Website.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							contains any unsolicited or unauthorized
-							advertising, solicitations, promotional materials,
-							"junk mail," "spam," "chain letters," "pyramid
-							schemes," or any other form of solicitation.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							you do not have a right to transmit under any law
-							(i.e. intellectual property laws) or under
-							contractual or fiduciary relationships (i.e.
-							non-disclosure Agreements).
-						</LevelTwoLi>
-						<LevelTwoLi>
-							in the sole judgment of Headout, is objectionable or
-							which restricts or inhibits any other person from
-							using or enjoying our Website, or which may expose
-							Headout, our affiliates, or our Users to any harm or
-							liability of any type.
-						</LevelTwoLi>
-					</ul>
+					<StyledTermsSectionTitle>
+						Electronic Communications
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							When You use the Headout Website, or send e-mails,
+							text messages, and other communications from Your
+							desktop or mobile device to us, You are
+							communicating with us electronically and agree that
+							We may communicate with You in a variety of ways,
+							such as by e-mail, in-app push notices, or by
+							posting notices and messages on the Website.{' '}
+						</li>
+						<li>
+							You may unsubscribe from marketing-related e-mails
+							by raising a request on{' '}
+							<a href='mailto:support@headout.com'>
+								support@headout.com
+							</a>
+							. Any such request will be addressed withinseven (7)
+							working days of receipt of the request. However,
+							Headout may continue to send You non-marketing
+							messages, such as messages related to any upcoming
+							Bookings.
+						</li>
+						<li>
+							You will keep Headout indemnified against any/ all
+							types of losses, expenses, costs, damages or
+							injuries arising on account of or concerningany
+							action taken by any local telecom-related regulatory
+							authority or any other authority due to any
+							erroneous complaint raised by the User with respect
+							to the communications mentioned hereinabove or due
+							to a piece of wrong contact information provided by
+							the User for any reason whatsoever.
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					use our Content to:
-					<ul>
-						<LevelTwoLi>
-							develop a competing Website or help anyone else to
-							do the same.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							create compilations or derivative works as defined
-							under copyright laws.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							re-distribute it in any manner, including, but not
-							limited to, sale, license, lease, rental,
-							subscription, or any other distribution mechanism.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							decompile, disassemble or reverse engineer our
-							Website and any related Website.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							use our Website in any manner that violates our
-							Legal Terms or any local, state, federal, or
-							international laws.
-						</LevelTwoLi>
-					</ul>
+					<StyledTermsSectionTitle>Content</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							You and other users of the Website may post or
+							submit some User Content to Headout or on its
+							Website. We may use such User Content in
+							severaldifferent ways, including but not limited to
+							displaying it on the Website, reformatting it,
+							translating it into other languages, editing it for
+							clarity and grammar, incorporating it into
+							advertisements and other works, creating derivative
+							works from it, promoting it, and distributing it.
+							You also agree that Headout may reach out to You to
+							post reviews and/or shoot videos or images of the
+							experiences booked by You which is entirely
+							optional. In case, You agree to share such User
+							Content with Headout, Headout shall have the
+							unlimited right to use, repurpose or reproduce such
+							User Content on its Platform. No consideration shall
+							be payable by Headout to You for such User Content.{' '}
+						</li>
+						<li>
+							By submitting User Content, You grant Headout and
+							its subsidiaries and/ or affiliates a worldwide,
+							non-exclusive, royalty-free, fully paid-up,
+							perpetual, transferable, irrevocable and fully
+							sub-licensable right to (a) use, reproduce, modify,
+							adapt, translate, distribute, publish, create
+							derivative works from and publicly display and
+							perform such User Content throughout the world in
+							any media, now known or hereafter devised, for any
+							purpose; and (b) use the name that You submit in
+							connection with such User Content. You acknowledge
+							that Headout may choose to provide attribution of
+							Your User Content at our discretion. You acknowledge
+							and agree that User Content is non-confidential and
+							non-proprietary. If it is determined that You retain
+							moral rights (including rights of attribution or
+							integrity) in the User Content, You hereby declare
+							that (a) You do not require that any personally
+							identifying information be used in connection with
+							the User Content, or any derivative works of or
+							upgrades or updates thereto; (b) You have no
+							objection to the publication, use, modification,
+							deletion and exploitation of the User Content by
+							Headout or its licensees, successors and assigns;
+							(c) You forever waive and agree not to claim or
+							assert any entitlement to any and all moral rights
+							of an author in any of the User Content; and (d) You
+							forever release Headout, and its licensees,
+							successors and assigns, from any claims that You
+							could otherwise assert against Headout underany such
+							moral rights.
+						</li>
+						<li>
+							The Website also contains some Interactive Forums
+							and You are solely responsible for Your use of such
+							Interactive Forums. You agree that You will use such
+							Interactive Forums at Your own risk. By using any
+							such Interactive Forums, You expressly agree not to
+							post, upload, transmit, distribute, store, create or
+							otherwise publish through the Website any User
+							Content that comprises or includes:
+							<ol>
+								<li>
+									content that is unlawful, libellous,
+									defamatory, obscene, pornographic, indecent,
+									lewd, suggestive, harassing, threatening,
+									invasive of privacy or publicity rights,
+									abusive, inflammatory, fraudulent or
+									otherwise objectionable;
+								</li>
+								<li>
+									content that would constitute, encourage or
+									provide instructions for a criminal offence,
+									violate the rights of any party, or would
+									otherwise create liability or violate any
+									applicable law;
+								</li>
+								<li>
+									content that may infringe any patent,
+									trademark, trade secret, copyright or other
+									intellectual or proprietary rights of any
+									party;
+								</li>
+								<li>
+									content that impersonates any person or
+									entity or otherwise misrepresents Your
+									affiliation with a person or entity,
+									including Headout;
+								</li>
+								<li>
+									private information of any third party,
+									including, without limitation, name,
+									address, telephone number, e-mail address
+									and credit card number;
+								</li>
+								<li>
+									Viruses, corrupted data or other harmful,
+									disruptive or destructive files;
+								</li>
+								<li>
+									content that is unrelated to the topic of
+									the Interactive Area(s) in which such User
+									Content is posted; or
+								</li>
+								<li>
+									content or links to content that, in the
+									sole judgment of Headout (i) violates the
+									previous sub-sections herein, (ii) is
+									objectionable, (iii) restricts or inhibits
+									any other person from using or enjoying the
+									Interactive Areas or the Website, and/or
+									(iv) may expose Headout or its affiliates or
+									Website users to any harm or liability of
+									any type.
+								</li>
+							</ol>
+						</li>
+						<li>
+							You alone are responsible for the User Content You
+							submit. You assume all risks associated with such
+							User Content, including anyone's reliance on its
+							accuracy, completeness or usefulness, or any
+							disclosure by You of information in such User
+							Content that makes You personally identifiable. You
+							represent that You own, or have the necessary
+							permissions to use, and authorize the use of, such
+							User Content as described herein. You may not imply
+							that such User Content is in any way sponsored or
+							endorsed by Headout.
+						</li>
+						<li>
+							User shall be solely responsible and liable for any
+							User Content posted, stored or uploaded on the
+							Platform, or for any loss or damage thereto. User
+							agrees to not post any User Content that may amount
+							to defamation, slander, libel, omissions,
+							falsehoods, obscenity, pornography, profanity or is
+							in breach of law in any manner. In case Headout is
+							held liable by any court of law or any governmental
+							authority for any User Content posted by You on the
+							Website, You agree to hold Headout indemnified
+							against any such losses and/ or damages suffered by
+							Headout.
+						</li>
+						<li>
+							Headout may screen, edit or monitor User Content.
+							Headout reserves the right, and has absolute
+							discretion, to remove, screen, translate or edit
+							without notice any User Content at any time and for
+							any reason, and/or to have such actions performed by
+							third parties on its behalf, and You are solely
+							responsible for creating back-up copies and
+							replacements of Your User Content at Your sole cost
+							and expense. Headout has no obligation to retain or
+							provide You with copies of Your User Content.
+						</li>
+						<li>
+							Any use by You of the Interactive Forums or other
+							portions of the Website in violation of the
+							foregoing violates these Terms of Use and may result
+							in, among other things, termination or suspension of
+							Your rights to use the Interactive Forums, the
+							Website and/or closure of Your Headout Account.
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					use your account to:
-					<ul>
-						<LevelTwoLi>
-							allow another person to login as you.
-						</LevelTwoLi>
-						<LevelTwoLi>
-							violate any local, state, federal, or international
-							laws.
-						</LevelTwoLi>
-					</ul>
+					<StyledTermsSectionTitle>
+						Links to Third Party Websites
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							The Website may contain hyperlinks to Third Party
+							Websites. Such hyperlinks are provided for Your
+							reference only. Their presence on the Website does
+							not signify any endorsement by Headout of the
+							material on such Third-Party Websites nor any
+							association with their operators. We do not control
+							Third Party Websites and are not responsible for
+							their contents, or the privacy or other practices of
+							those that own and operate them. It is Your sole
+							responsibility to ensure that the hyperlinks You
+							select and/or software You download from any such
+							Third-Party Websites are free of viruses.
+						</li>
+						<li>
+							In some cases,You may be asked on a Third-Party
+							Website, whether You wish to link Your profile with
+							the Platform Headout. Choosing to do so is
+							completely optional. If You decide to link Your
+							profiles and You later wish to disable such links,
+							You should contact the relevant Third-Party Website.
+						</li>
+						<li>
+							You may notice some Third Party Websites links
+							available on the Headout&rsquo;s Website. Such links
+							if accessed by the User shall be at their own risk
+							and Headout shall not be held liable in case of any
+							loss or damage suffered by accessing such links and
+							sharing personal information on such links
+							voluntarily. Userswill be bound by the terms of
+							usage and privacy policy of such Third Party
+							Websites and are advised to review such terms.{' '}
+						</li>
+					</ol>
 				</li>
-			</ul>
 
-			<CompliancePageH2>Intellectual Property</CompliancePageH2>
-			<p>
-				Our Website may contain our trademarks as well as those of
-				Providers, our affiliates, and other companies, in the form of
-				words, graphics, and logos. Your use of our Website does not
-				constitute any right or license for you to use such trademark,
-				without the prior written permission of the corresponding
-				trademark owner. Our Website is also protected under
-				international copyrights. The copying, redistribution, use or
-				publication by you of any portion of our Website is strictly
-				prohibited. Your use of our Website does not grant you ownership
-				rights of any kind in our Content or Website. As mentioned, we
-				do not claim ownership of your Member Content, but by providing
-				it to our Website, you do not receive any other rights in our
-				Content other than what belongs to you already.
-			</p>
-
-			<CompliancePageH2>Linking to Our Website</CompliancePageH2>
-			<p>
-				You may provide links to our Website, provided (a) that you do
-				not remove or obscure, by framing or otherwise, any portion of
-				our Website, (b) your Website does not engage in illegal or
-				immoral activities, and (c) you discontinue providing links to
-				our Website immediately upon request by us.
-			</p>
-
-			<CompliancePageH2>Links to Other Websites</CompliancePageH2>
-			<p>
-				Our Website may contain links to third party websites (“Third
-				Party Websites”). These links are provided solely as a
-				convenience to you. By linking to these Third Party Websites, we
-				do not create or have an affiliation with, or sponsor such Third
-				Party Websites. The inclusion of links within our Website does
-				not constitute any endorsement, guarantee, warranty, or
-				recommendation of such Third Party Websites. Headout has no
-				control over the legal documents and privacy practices of third
-				party websites; as such, you access any such Third Party
-				Websites at your own risk.
-			</p>
-
-			<CompliancePageH2>Warranty Disclaimer</CompliancePageH2>
-			<p>
-				Headout reserves the right to change any and all Content and
-				features of our Website, at any time without notice. Our Website
-				may be temporarily unavailable from time to time for maintenance
-				or other reasons. Headout assumes no responsibility for any
-				error, omission, interruption, deletion, defect, delay in
-				operation or transmission, communications line failure, theft or
-				destruction or unauthorized access to, or alteration of, Member
-				Content. Headout is not responsible for any technical
-				malfunction or other problems of any telephone network or
-				service, computer systems, servers, computer or mobile phone
-				equipment, Website, failure of email or players on account of
-				technical problems or traffic congestion on the Internet or any
-				combination thereof, including injury or damage to anyone’s
-				computer, mobile phone, or other hardware or Website, related to
-				or resulting from using, uploading, or downloading materials in
-				connection with our Website. Under no circumstances will Headout
-				be responsible for any loss or damage, including any loss or
-				damage or personal injury or death, resulting from anyone’s use
-				of our Website, or for any interactions between Users of our
-				Website, whether online or offline.
-			</p>
-
-			<p>
-				OUR WEBSITE IS PROVIDED “AS-IS,” “AS AVAILABLE,” WITH “ALL
-				FAULTS”, AND ALL WARRANTIES, EXPRESS OR IMPLIED, ARE DISCLAIMED
-				(INCLUDING BUT NOT LIMITED TO THE DISCLAIMER OF ANY IMPLIED
-				WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-				PURPOSE). OUR WEBSITE MAY CONTAIN BUGS, ERRORS, PROBLEMS OR
-				OTHER LIMITATIONS. HEADOUT, INCLUDING ALL OUR AFFILIATES, HAVE
-				NO LIABILITY WHATSOEVER FOR YOUR USE OF OUR WEBSITE, OTHER THAN
-				AS SPECIFIED IN OUR LEGAL TERMS. HEADOUT CANNOT GUARANTEE AND
-				DOES NOT PROMISE ANY SPECIFIC RESULTS FROM USE OF OUR WEBSITE.
-				HEADOUT DOES NOT REPRESENT OR WARRANT THAT OUR WEBSITE IS
-				ACCURATE, COMPLETE, RELIABLE, CURRENT OR ERROR-FREE OR THAT IT
-				IS FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS. THEREFORE, YOU
-				SHOULD EXERCISE CAUTION IN THE USE AND DOWNLOADING OF ANY SUCH
-				CONTENT AND USE INDUSTRY-RECOGNIZED PROGRAMS TO DETECT AND
-				REMOVE VIRUSES. ALL RESPONSIBILITY OR LIABILITY FOR ANY DAMAGES
-				CAUSED BY VIRUSES SOMEHOW ATTRIBUTED TO OUR WEBSITE IS
-				DISCLAIMED. WITHOUT LIMITING THE FOREGOING, YOU UNDERSTAND AND
-				AGREE THAT YOU USE OUR WEBSITE AT YOUR OWN RISK AND THAT YOU
-				WILL BE SOLELY RESPONSIBLE FOR YOUR USE THEREOF AND ANY DAMAGES
-				TO YOU, YOUR MOBILE DEVICE OR COMPUTER SYSTEM, OR OTHER HARM OF
-				ANY KIND THAT MAY RESULT. WE, AS WELL AS ALL OF OUR AFFILIATES,
-				ARE NOT LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL OR
-				CONSEQUENTIAL DAMAGES (INCLUDING DAMAGES FOR LOSS OF INCOME,
-				BUSINESS, PROFITS, LITIGATION, OR THE LIKE), WHETHER BASED ON
-				BREACH OF CONTRACT, BREACH OF WARRANTY, TORT (INCLUDING
-				NEGLIGENCE), PRODUCT LIABILITY OR OTHERWISE, EVEN IF ADVISED OF
-				THE POSSIBILITY OF SUCH DAMAGES. THE NEGATION AND LIMITATION OF
-				DAMAGES SET FORTH ABOVE ARE FUNDAMENTAL ELEMENTS OF THE BASIS OF
-				THE BARGAIN BETWEEN YOU AND HEADOUT. OUR WEBSITE WOULD NOT BE
-				PROVIDED WITHOUT SUCH LIMITATIONS. NO ADVICE OR INFORMATION,
-				WHETHER ORAL OR WRITTEN, OBTAINED BY YOU FROM US THROUGH OUR
-				WEBSITE SHALL CREATE ANY WARRANTY, REPRESENTATION OR GUARANTEE
-				NOT EXPRESSLY STATED IN OUR LEGAL TERMS.
-			</p>
-
-			<CompliancePageH2>Limitation of Liability</CompliancePageH2>
-			<p>
-				<b>Headout</b>, as well as all our affiliates, shall not be
-				liable for any loss, injury, claim, liability, or damage of any
-				kind resulting in any way from (a) any errors in or omissions
-				from our Website; (b) the unavailability or interruption of our
-				Website; (c) your use of our Website; or (d) any delay or
-				failure in performance of our Website.
-			</p>
-			<p>
-				HEADOUT AND ITS AFFILIATES ARE NOT LIABLE FOR THE ACTS, ERRORS,
-				OMISSIONS, REPRESENTATIONS, WARRANTIES, BREACHES OR NEGLIGENCE
-				OR FOR ANY PERSONAL INJURIES, DEATH, PROPERTY DAMAGE, OR OTHER
-				DAMAGES OR EXPENSES RESULTING THEREFROM. HEADOUT AND ITS
-				AFFILIATES HAVE NO LIABILITY AND WILL MAKE NO WARRANTY, REFUND,
-				OR OTHER RESTITUTION TO YOU WITH REGARDS TO OUR WEBSITE, OTHER
-				THAN AS SPECIFIED HEREIN, FOR ANY REASON, INCLUDING, BUT NOT
-				LIMITED TO, DELAYS, CANCELLATIONS, STRIKES, GOVERNMENTAL ISSUES,
-				OR FORCE MAJEURE.
-			</p>
-			<p>
-				IN NO EVENT WILL HEADOUT OR ITS DIRECTORS, EMPLOYEES OR AGENTS
-				BE LIABLE TO YOU OR ANY THIRD PERSON FOR ANY INDIRECT,
-				CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL OR PUNITIVE
-				DAMAGES, INCLUDING FOR ANY LOSSES ARISING FROM YOUR USE OF OUR
-				WEBSITE, EVEN IF HEADOUT IS AWARE OR HAS BEEN ADVISED OF THE
-				POSSIBILITY OF SUCH DAMAGES. NOTWITHSTANDING ANYTHING TO THE
-				CONTRARY CONTAINED HEREIN, HEADOUT’S LIABILITY TO YOU FOR ANY
-				CAUSE WHATSOEVER, AND REGARDLESS OF THE FORM OF THE ACTION, WILL
-				AT ALL TIMES BE LIMITED TO YOUR CEASING USE OF OUR WEBSITE.
-			</p>
-
-			<CompliancePageH2>
-				<LSpan>{strings.CP_BREAKUP_SECTION_TYPES.FEES}</LSpan>
-			</CompliancePageH2>
-			<p>
-				If at some point you pay to use our Website, you represent and
-				warrant that when you make any payments to Headout for such use:
-			</p>
-			<ul>
 				<li>
-					You agree to pay the fees at our then-current prices as
-					posted on our website, including any applicable taxes
+					<StyledTermsSectionTitle>
+						Digital Millennium Copyright Act Compliance
+					</StyledTermsSectionTitle>
+
+					<ol>
+						<li>
+							If You believe that Your work has been copied on our
+							Website, or any of our other systems or networks in
+							a way that constitutes copyright infringement,
+							please write to us at{' '}
+							<a href='mailto:IP@headout.com'>IP@headout.com</a>
+							.While sending any notice under this head of any
+							alleged infringement, please provide the following
+							information to Headout:
+							<ul>
+								<li>
+									An electronic or physical signature of the
+									person authorised to act on behalf of the
+									owner of the copyright interest;
+								</li>
+								<li>
+									A description of the copyrighted work that
+									You claim has been infringed;
+								</li>
+								<li>
+									A description of where the material that You
+									claim is infringing is located on the
+									Website;
+								</li>
+								<li>
+									Your address, telephone number and email
+									address;
+								</li>
+								<li>
+									A statement by You that You have good faith
+									and belief that the alleged useis not
+									authorised by the copyright owner, its agent
+									or the law;
+								</li>
+								<li>
+									A statement by You, made under penalty of
+									perjury, that the above information in Your
+									notification is accurate and that You are
+									the copyright owner or authorised to act on
+									the copyright owner&rsquo;s behalf.
+								</li>
+							</ul>
+						</li>
+						<li>
+							Headout will only respond to those notices that
+							substantially comply with the above requirements. We
+							will investigate Your claim and will notify you by
+							the method of contact You used to file Your notice
+							with us.
+						</li>
+						<li>
+							To ensure that Your notification complies with the
+							requirement of the Digital Millennium Copyright Act,
+							please see 17 U.S.C. &sect; 512(c)(3).
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					You agree to provide true and complete credit information;
+					<StyledTermsSectionTitle>
+						Disclaimer of Warranties and Limitation of Liability
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							WE PROVIDE THE PLATFORM AND ALL WEBSITE CONTENT
+							&ldquo;AS IS&rdquo; WITHOUT WARRANTY OF ANY KIND AND
+							WE DISCLAIM ALL WARRANTIES, WHETHER EXPRESS OR
+							IMPLIED. FOR EXAMPLE: (I) WE DO NOT ENDORSE OR
+							WARRANT THE EXISTENCE, CONDUCT, PERFORMANCE, SAFETY,
+							QUALITY, LEGALITY OR SUITABILITY OF ANY SUPPLIER,
+							LISTING OR EXPERIENCE; (II) WE DO NOT WARRANT THE
+							PERFORMANCE OR NON-INTERRUPTION OF THE WEBSITE; AND
+							(III) WE DO NOT WARRANT THAT VERIFICATION, IDENTITY
+							OR BACKGROUND CHECKS CONDUCTED ON LISTINGS OR
+							SUPPLIERS (IF ANY) WILL IDENTIFY PAST MISCONDUCT OR
+							PREVENT FUTURE MISCONDUCT. THE DISCLAIMERS IN THESE
+							TERMS OF USE APPLY TO THE MAXIMUM EXTENT PERMITTED
+							BY LAW. IF YOU HAVE STATUTORY RIGHTS OR WARRANTIES
+							WE CANNOT DISCLAIM, THE DURATION OF ANY SUCH
+							STATUTORILY REQUIRED RIGHTS OR WARRANTIES, WILL BE
+							LIMITED TO THE MAXIMUM EXTENT PERMITTED BY LAW.
+						</li>
+						<li>
+							NOTWITHSTANDINGANYTHING CONTAINED HEREIN, IN NO
+							EVENT WILL HEADOUT BE LIABLE TO YOU OR ANY OTHER
+							PARTY FOR ANY CONSEQUENTIAL, INDIRECT, EXEMPLARY,
+							SPECIAL OR PUNITIVE DAMAGES, WHETHER ARISING OUT OF
+							BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), OR
+							OTHERWISE, REGARDLESS OF WHETHER SUCH DAMAGE WAS
+							FORESEEABLE AND WHETHER OR NOT HEADOUT HAS BEEN
+							ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+						</li>
+						<li>
+							HEADOUT&rsquo;S AGGREGATE LIABILITY UNDER THESE
+							TERMS OF USE SHALL NOT EXCEED THE AMOUNT PAID BY YOU
+							TO HEADOUT IN CONNECTION WITH THE BOOKING WHICH
+							FORMS THE SUBJECT MATTER OF A CLAIM HEREUNDER. THE
+							DISCLAIMERS AND LIMITATIONS IN THIS CLAUSE WILL
+							APPLY NOTWITHSTANDING ANY FAILURE OF THE ESSENTIAL
+							PURPOSE OF ANY LIMITED REMEDY AND TO THE MAXIMUM
+							EXTENT PERMITTED UNDER APPLICABLE LAW.
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					You agree that fee will be honored by your bank or credit
-					card company; AND
+					<StyledTermsSectionTitle>
+						Force Majeure
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							The User agrees that there can be certain
+							exceptional circumstances where Headout and/or the
+							Supplier may end up in a scenario where they will
+							not be in a position to honour the confirmed
+							bookings due to various reasons like an act of God,
+							a pandemic, an epidemic, business exigencies, labour
+							unrest, insolvency, government decisions, terrorist
+							activity, any operational and technical issues, or
+							any other reason beyond the control of Headout
+							and/or Supplier.
+						</li>
+						<li>
+							The User understands and agrees that Headout merely
+							being a marketplace, where Booking has been made,
+							cannot be held responsible and liable for any such
+							Force Majeure circumstance leading to the
+							cancellation of a Booking. However, in case Headout
+							has any advance knowledge of any such scenario that
+							can lead to cancellation or dishonour of bookings,
+							it will have a limited responsibility to refund the
+							booking amount after deducting requisite and
+							applicable charges if refunded by the concerned
+							Supplier.{' '}
+						</li>
+						<li>
+							The User further agrees that in case the Booking
+							doesn&rsquo;t get confirmed because of some
+							technical reasons (like network downtime, the issue
+							with a third party server, the issue with payment
+							gateway/banks etc.) or any other similar issues,
+							Headout will have limited responsibility of
+							refunding the booking amount, if any, received from
+							the User. The user also agrees that once the said
+							refund gets processed, Headout will be discharged
+							from all the liabilities.
+						</li>
+						<li>
+							In case there are any indirect, punitive,
+							incidental, special or consequential damages,
+							Headout will not be liable for the same and the User
+							will not come after Headout for recovery of any such
+							losses.
+						</li>
+					</ol>
 				</li>
+
 				<li>
-					You agree that if your initial payment method is dishonored,
-					you will still pay the charges incurred, including any
-					surcharge we may incur due to such dishonored payment.
+					<StyledTermsSectionTitle>
+						Indemnification
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							You shall indemnify, defend, and hold Headout and
+							its employees, directors, agents, and Suppliers
+							harmless from and against any action, claim, suit,
+							proceeding, demand, investigation, or charge
+							alleging any costs, losses, liabilities, damages,
+							fines, judgments, fees, or expenses (including
+							reasonable attorneys&rsquo; fees and court costs)
+							arising out of (i) Your breach of these Terms of Use
+							or the Supplier Terms (ii) Your failure to comply
+							with applicable law in connection with the use of
+							the Website or in obtaining the Services; or (iii)
+							any personal injury, property damage, or death
+							resulting from Your act or omission either in
+							connection with the use of the Website,
+							participation in the Experiences or availing of any
+							of the Services.
+						</li>
+					</ol>
 				</li>
-			</ul>
-			<p>
-				All purchases and reservations made on Headout are final and
-				non-refundable. In the event of a cancelation or request for
-				modification of the reservation, Headout and the service
-				providers are not obliged to honor such requests and the entire
-				amount paid is forfeited by the customer.
-			</p>
-			<p>
-				Refunds, if any, are provided at the sole discretion of Headout
-				and the service providers.
-			</p>
 
-			<CompliancePageH2>Use of Information</CompliancePageH2>
-			<p>
-				We reserve the right, and you authorize us, to the use and
-				assignment of all of your Profile information and usage
-				information regarding our Website in any manner consistent with
-				our Privacy Policy. All remarks, suggestions, ideas, graphics,
-				or other information communicated by you to us (collectively,
-				“Submission”) are considered our property. To the extent that
-				such Submission contains copyrighted, either owned by you or
-				licensed to you, you grant Headout a perpetual, irrevocable,
-				royalty-free, worldwide license to use such Submission as we see
-				fit, in any form whether on our Website or elsewhere. We will
-				not be required to treat any Submission as confidential, and
-				will not be liable for any ideas (including without limitation,
-				product, service or advertising ideas) and will not incur any
-				liability as a result of any similarities that may appear in our
-				Service or other operations. Without limitation, we will have
-				exclusive ownership of all present and future existing rights to
-				the Submission of every kind and nature everywhere. We will be
-				entitled to use the Submission for any commercial or other
-				purpose whatsoever, without compensation to you or any other
-				person sending the Submission. You acknowledge that you are
-				responsible for whatever material you submit, and you, not us,
-				have full responsibility for the message, including its
-				legality, reliability, appropriateness, originality, and
-				copyright.
-			</p>
-
-			<CompliancePageH2>Indemnification</CompliancePageH2>
-			<p>
-				You agree to indemnify, defend and hold harmless Headout and our
-				partners, agents, officers, directors, employees,
-				subcontractors, successors, assigns, third party suppliers,
-				attorneys, advertisers, and affiliates, from any liability,
-				loss, claim and expense, including
-			</p>
-
-			<CompliancePageH2>Termination of Your Account</CompliancePageH2>
-			<p>
-				You acknowledge that if you violate the terms of our Legal
-				Terms, Headout reserves the right to terminate your account
-				without notice. You may also voluntarily terminate your account.
-				You understand that if your account is terminated, you will lose
-				access to our Website and any Member Content you have provided.
-				You understand that we are not required to provide you with
-				copies of such Member Content nor continue to maintain copies of
-				such Member Content on our Website.
-			</p>
-
-			<CompliancePageH2>Arbitration</CompliancePageH2>
-			<p>
-				Any legal controversy or legal claim arising out of or relating
-				to our Legal Terms and/or our Website, excluding legal action
-				taken by us to collect or recover damages for, or obtain any
-				injunction relating to intellectual property infringement, shall
-				be settled solely by binding arbitration in accordance with the
-				Commercial Arbitration Rules of the American Arbitration
-				Association. Any such controversy or claim shall be arbitrated
-				on an individual basis, and shall not be consolidated in any
-				arbitration with any claim or controversy of any other party.
-				The arbitration shall be conducted before an arbitrator selected
-				by the American Arbitration Association in New York, NY, USA.
-				The judgment of such arbitrator on award may be entered into any
-				court having jurisdiction thereof. We may seek any interim or
-				preliminary relief from a court of competent jurisdiction within
-				state and federal courts of the State of New York as, necessary
-				to protect the rights or property of you and us pending the
-				completion of arbitration. Each party shall bear one-half of the
-				arbitration fees and costs, but the prevailing party may seek
-				return of such arbitration fees and reasonable attorney fees.
-			</p>
-
-			<CompliancePageH2>Promotions</CompliancePageH2>
-			<p>
-				Headout and its partners may, from time to time, choose to run
-				certain marketing promotions. These promotions may be made
-				available to some or all customers at the discretion of the
-				company.
-			</p>
-			<p>
-				<b>Promotion code:</b> If you have a valid promotion code, you
-				may use this during checkout to avail the necessary offer. The
-				promotion discount, if applicable, will be deducted directly
-				from your final price payable. Promotions are governed by the
-				terms and conditions of individual offers and Headout reserves
-				the right to cancel any orders that are found to be violating
-				these terms. Customers who repeatedly abuse promotion terms may,
-				at the discretion of the company, find their accounts blocked
-				and they will be unable to reserve on the Headout platform any
-				further.
-			</p>
-			<p>
-				Headout Credits can be earned on completing eligible purchases,
-				successfully referring a new customer or completing other
-				eligible activity for earning such credits as determined by
-				Headout. Headout Credits can be applied to any future
-				reservation up to the full amount of the order. Headout Credits
-				cannot be paid out in cash or used to pay for an existing
-				reservation. If a customer cancels the original reservation they
-				received credits for, the associated Headout Credits will be
-				reversed as well. Headout Credits automatically expire 12 months
-				after they are credited to your account. No refund is provided
-				for any expired or unused credits.
-			</p>
-
-			<CompliancePageH2>General Terms</CompliancePageH2>
-			<p>
-				For Headout Inc. legal terms shall be treated as though it were
-				executed and performed in New York,, USA, without regard to
-				conflict of law principles. In addition, you agree to submit to
-				the personal jurisdiction and venue of such courts. Any cause of
-				action by you with respect to our Website, must be instituted
-				within one (1) year after the cause of action arose or be
-				forever waived and barred. Should any part of our Legal Terms be
-				held invalid or unenforceable, that portion shall be construed
-				consistent with applicable law and the remaining portions shall
-				remain in full force and effect. To the extent that any Content
-				in our Website conflicts or is inconsistent with our Legal
-				Terms, our Legal Terms shall take precedence. Our failure to
-				enforce any provision of our Legal Terms shall not be deemed a
-				waiver of such provision nor of the right to enforce such
-				provision. The rights of Headout under our Legal Terms shall
-				survive the termination of our Legal Terms.
-			</p>
-			<p>
-				Headout UK Ltd. is a contracting party to Headout Inc. and
-				bangkok-river-cruise.com the Legal Terms shall be treated as
-				though it were executed and performed in United Kingdom and
-				shall be governed by and construed in accordance with the laws
-				of the United Kingdom.
-			</p>
-			<p>
-				Headout Europe GmbH is a contracting party to Headout Inc. and
-				the Legal Terms shall be treated as though it were executed and
-				performed in Germany and shall be governed by and construed in
-				accordance with the laws of the Germany.
-			</p>
+				<li>
+					<StyledTermsSectionTitle>
+						General Provisions
+					</StyledTermsSectionTitle>
+					<ol>
+						<li>
+							Governing Law and Jurisdiction: These Terms of Use
+							will be governed by and construed and enforced in
+							accordance with the laws of the State of New York,
+							without reference to conflict of laws principles.
+							Each Party hereby irrevocably submits to the
+							exclusive jurisdiction of the state and federal
+							courts in the State of New York with regard to any
+							dispute arising out of or relating to these Terms of
+							Use.
+						</li>
+						<li>
+							Injunctive Relief: You acknowledge and agree that a
+							breach of some of Your obligations herein may cause
+							substantial harm to Headout, which could not be
+							remedied by payment of damages alone. Accordingly,
+							You hereby agree that Headout will be entitled to
+							seek preliminary and permanent injunctive relief,
+							without a requirement to post a bond, in any
+							jurisdiction where damage may occur, in addition to
+							all other remedies available to it for any such
+							breach.
+						</li>
+						<li>
+							Assignment; Binding Effect: You shall not assign or
+							delegate these Terms of Use or any of Your rights,
+							or duties under these Terms of Use without the prior
+							written consent of Headout, and any purported
+							assignment shall be void and of no force or effect.
+							Headout may freely assign or delegate these Terms of
+							Use or any of its licenses, rights, or duties
+							hereunder atHeadout&rsquo;s sole discretion. These
+							Terms of Use will be binding upon and inure to the
+							benefit of Headout, its successors, and permitted
+							assigns.
+						</li>
+						<li>
+							Partial Invalidity: If any provision of these Terms
+							of Use is held to be invalid or unenforceable by a
+							court of competent jurisdiction, then the remaining
+							provisions will, nevertheless, remain in full force
+							and effect, and such provision will be reformed in a
+							manner to effectuate the original intent of the
+							provision in the form it was incorporated into these
+							Terms of Use. If such reformation is not possible in
+							a manner that is enforceable, then such term will be
+							severed from the remaining terms, and the remaining
+							terms will remain in effect.{' '}
+						</li>
+						<li>
+							No waiver:No waiver of any term or condition of
+							these Terms of Use will be valid or binding on
+							Headout unless the same has been assented to in
+							writing by an officer of Headout. Headout&rsquo;s
+							failure to enforce at any time any of the provisions
+							of these Terms of Use, or the failure to require at
+							any time performance by You of any of the provisions
+							of these Terms of Use, will in no way be construed
+							to be a present or future waiver of such provisions,
+							nor in any way affect Headout&rsquo;s ability to
+							enforce each and every such provision thereafter.
+						</li>
+						<li>
+							Entire Agreement: Between You and Headout, these
+							Terms of Use set forth the entire agreement and
+							understanding relating to the subject matter herein
+							and supersede all prior and contemporaneous
+							communications, representations, discussions, and
+							agreements concerningsuch subject matter.
+						</li>
+					</ol>
+				</li>
+			</StyledTermsList>
 		</div>
 	);
 };
