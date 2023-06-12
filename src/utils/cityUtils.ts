@@ -2,7 +2,11 @@ import { isServer } from 'Utils/envUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 
-import { MEMBERSHIP, RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';
+import {
+	GLOBAL_CITY_CODE,
+	MEMBERSHIP,
+	RECENTLY_VIEWED_CITIES_KEY,
+} from 'Constants/constants';
 
 import { getDecodedUrlSlugs } from './gen';
 import { getApiCDNBaseUrl, getApiString } from './urlUtils';
@@ -109,3 +113,6 @@ export const shouldShowMembershipBanner = ({ cityCode, tgid }: any) => {
 	}
 	return tgid ? tgid !== MEMBERSHIP.PRODUCT_TGID && isUaeCity : false;
 };
+
+export const isCityCodeNotGlobal = (cityCode: any) =>
+	cityCode && cityCode !== GLOBAL_CITY_CODE;

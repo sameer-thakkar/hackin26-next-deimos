@@ -12,7 +12,7 @@ import {
 } from 'Utils/localizationUtils';
 import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { getCitiesMap } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
 	getApiString,
@@ -82,8 +82,7 @@ CategoryPage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
+	const { noIndex: isCurrentCityNoIndex } = citiesMap?.[cityCode] || {};
 	const pageSortingParams = getStringifiedQueryFromObject(
 		addFilterAndSortingKeys(query),
 	);
@@ -123,8 +122,7 @@ CategoryPage.getInitialProps = async ({
 			)(cityDisplayName),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, href),
 			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
-			// @ts-expect-error TS(2345): Argument of type '{ isCityDiscoverable: any; }' is... Remove this comment to see the full error message
-			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			isNoIndex: isNoIndex({ isCityNoIndex: isCurrentCityNoIndex }),
 			currentUrl,
 			scripts: [
 				getListPageScriptMeta({

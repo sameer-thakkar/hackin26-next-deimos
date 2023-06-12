@@ -30,11 +30,7 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getCollectionCardById,
-	getDiscoverableCityCodes,
-	getProductCard,
-} from 'Utils/stateUtils';
+import { getCollectionCardById, getProductCard } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	getApiString,
@@ -304,7 +300,7 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	const {
-		noIndex,
+		noIndex: collectionNoIndexTag,
 		cityCode,
 		urlSlugs: urlSlugsMutable,
 		supportedLanguages: unFormattedSupportedLanguages,
@@ -314,13 +310,17 @@ CollectionsPage.getInitialProps = async ({
 	} = collectionBasicInfo;
 
 	const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
-	const cityLatitude = currentCity?.latitude;
-	const cityLongitude = currentCity?.longitude;
+	const {
+		latitude: cityLatitude,
+		longitude: cityLongitude,
+		noIndex: isCityNoIndex,
+	} = currentCity || {};
 	const supportedLanguages = getLowerCaseLangCodes(
 		unFormattedSupportedLanguages,
 	);
-	const overrideNoIndexForOldQueryParams =
-		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
+	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
+		getQueryParamsFromPath(asPath),
+	);
 
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
@@ -331,8 +331,6 @@ CollectionsPage.getInitialProps = async ({
 		);
 	}
 	const urlSlugs = urlSlugsMutable;
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	const pagePromisesList = [
 		earlyCollectionFetchPromise,
 		store.dispatch(changeCity({ cityCode })),
@@ -382,6 +380,13 @@ CollectionsPage.getInitialProps = async ({
 		removeCategoryDefaultParamsKeys(query),
 	);
 
+	const isCollectionNoIndex = isNoIndex({
+		isCityNoIndex,
+		lang,
+		overrideNoIndexForOldQueryParams,
+		supportedLanguages: unFormattedSupportedLanguages,
+		noIndexTag: collectionNoIndexTag,
+	});
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -406,12 +411,7 @@ CollectionsPage.getInitialProps = async ({
 				lang,
 				supportedLanguages,
 			})}`,
-			isNoIndex: isNoIndex({
-				isCityDiscoverable,
-				overrideNoIndexForOldQueryParams,
-				supportedLanguages: unFormattedSupportedLanguages,
-				lang,
-			}),
+			isNoIndex: isCollectionNoIndex,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,

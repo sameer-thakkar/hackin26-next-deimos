@@ -366,27 +366,31 @@ export const getQueryParamsFromPath = (queryString: any) => {
 	return query;
 };
 export const isOldQueryParameter = (query: any) => {
-	const newQueryParamsList = [...CATEGORY_PAGE_DEFAULT_SORTING_PARAMS];
-
+	const newQueryParamsList = ['limit', 'offset'];
 	return Object.keys(query).some(key => !newQueryParamsList.includes(key));
 };
 
 export const isNoIndex = ({
-	// @ts-expect-error TS(7031): Binding element 'isCityDiscoverable' implicitly ha... Remove this comment to see the full error message
-	isCityDiscoverable,
+	isCityNoIndex = false,
 	overrideNoIndexForOldQueryParams = false,
-	// @ts-expect-error TS(7031): Binding element 'supportedLanguages' implicitly ha... Remove this comment to see the full error message
 	supportedLanguages,
-	// @ts-expect-error TS(7031): Binding element 'lang' implicitly has an 'any' typ... Remove this comment to see the full error message
-	lang,
+	lang = 'en',
+	noIndexTag = false,
+}: {
+	isCityNoIndex?: boolean;
+	overrideNoIndexForOldQueryParams?: boolean;
+	supportedLanguages?: string[];
+	lang?: string;
+	noIndexTag?: boolean;
 }) => {
 	if (
 		supportedLanguages &&
 		!supportedLanguages?.includes(lang?.toUpperCase?.() || 'EN')
-	)
+	) {
 		return true;
+	}
 
-	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
+	return isCityNoIndex || noIndexTag || overrideNoIndexForOldQueryParams;
 };
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang }: any) =>

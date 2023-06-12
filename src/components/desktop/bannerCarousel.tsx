@@ -40,12 +40,7 @@ const FeedPageBanner = styled.div<{
 		top: 25rem;
 	}
 `;
-const StyledArrowButtonContainer = styled.div`
-	z-index: 20;
-	max-width: 120rem;
-	margin: 0 auto;
-	position: relative;
-`;
+
 const BannerCarouselElements = ({
 	banners,
 	currentPage,

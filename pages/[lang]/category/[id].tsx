@@ -6,6 +6,7 @@ import { renderError } from 'Server/errors';
 import PageLoader from 'Components/common/pageLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getCategoryCanonicalUrl,
 	getLangAlternateTags,
@@ -23,8 +24,8 @@ import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCategoriesInfoById,
+	getCitiesMap,
 	getCityCodeFromCityId,
-	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
@@ -118,12 +119,13 @@ CategoryPage.getInitialProps = async ({
 	if (!cityCode) {
 		return renderError(res, 404);
 	}
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	const pageSortingParams = getStringifiedQueryFromObject({
 		categoryId: id,
 		...addFilterAndSortingKeys(query),
 	});
+	const isCityNoIndex = isCityCodeNotGlobal(cityCode)
+		? getCitiesMap(store.getState())?.[cityCode]?.noIndex
+		: false;
 
 	const pagePromisesList = [];
 
@@ -204,6 +206,14 @@ CategoryPage.getInitialProps = async ({
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
 		  )
 		: [];
+	const isCategoryNoIndex =
+		cityCode && cityCode !== GLOBAL_CITY_CODE
+			? isNoIndex({
+					isCityNoIndex,
+					overrideNoIndexForOldQueryParams,
+			  })
+			: false;
+
 	return {
 		categoryId: id,
 		location,
@@ -222,14 +232,7 @@ CategoryPage.getInitialProps = async ({
 				urlSlugs,
 				lang,
 			})}`,
-			isNoIndex:
-				cityCode && cityCode !== GLOBAL_CITY_CODE
-					? // @ts-expect-error TS(2345): Argument of type '{ isCityDiscoverable: any; overr... Remove this comment to see the full error message
-					  isNoIndex({
-							isCityDiscoverable,
-							overrideNoIndexForOldQueryParams,
-					  })
-					: false,
+			isNoIndex: isCategoryNoIndex,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,

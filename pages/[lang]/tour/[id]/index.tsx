@@ -30,14 +30,10 @@ import {
 	getSiteMapMetaData,
 	getURLSlugForEntity,
 	isMultiVariantProduct,
-	isNoIndex as isNoIndexfromProductUtils,
+	isNoIndex,
 } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getDiscoverableCityCodes,
-	getProduct,
-	getSlots,
-} from 'Utils/stateUtils';
+import { getProduct, getSlots } from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrl,
 	getApiString,
@@ -224,7 +220,8 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		store.dispatch(fetchSlots({ id, forDays: 10 })),
 		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
 	]);
-	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
+	const product = getProduct(store.getState(), id);
+	const { urlSlugs, canonicalUrl } = product;
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =
 		typeof urlSlugs?.[apiLang] !== 'undefined'
@@ -242,12 +239,6 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		});
 	const getMetaDescription = ({ store, params }: any) =>
 		getProductMetaDescription(getProduct(store.getState(), params.id));
-	const isNoIndex = ({ store, params, isCityDiscoverable }: any) =>
-		isNoIndexfromProductUtils({
-			product: getProduct(store.getState(), params.id),
-			paramLang: params.lang,
-			isCityDiscoverable,
-		});
 	const getMetaTags = ({ store, params }: any) =>
 		getProductMetaTags({
 			product: getProduct(store.getState(), params.id),
@@ -269,10 +260,17 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			slots,
 		});
 	};
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
-	const cityLatitude = currentCity?.latitude;
-	const cityLongitude = currentCity?.longitude;
+	const {
+		latitude: cityLatitude,
+		longitude: cityLongitude,
+		noIndex: isCityNoIndex,
+	} = currentCity || {};
+	const isProductNoIndex = isNoIndex({
+		product,
+		paramLang: query?.lang || 'en',
+		isCityNoIndex,
+	});
+
 	await Promise.all([
 		store.dispatch(
 			fetchCollections({
@@ -306,7 +304,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query }),
-			isNoIndex: isNoIndex({ store, params: query, isCityDiscoverable }),
+			isNoIndex: isProductNoIndex,
 			scripts: [getMetaScript({ store, params: query })],
 			currentUrl,
 		},

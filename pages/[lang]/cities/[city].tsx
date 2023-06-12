@@ -1,5 +1,3 @@
-/* eslint-disable  react/display-name */
-
 import React from 'react';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
@@ -21,7 +19,7 @@ import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { getCitiesMap } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -177,8 +175,11 @@ CityPage.getInitialProps = async ({
 	const correctLangUrl = getDecodedUrlSlugs(
 		citiesMap?.[cityCode]?.urlSlugs,
 	)?.[apiLang];
-	const cityLatitude = citiesMap?.[cityCode]?.latitude;
-	const cityLongitude = citiesMap?.[cityCode]?.longitude;
+	const {
+		latitude: cityLatitude,
+		longitude: cityLongitude,
+		noIndex,
+	} = citiesMap?.[cityCode] || {};
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
@@ -252,8 +253,6 @@ CityPage.getInitialProps = async ({
 		promiseResponsesList.find(result => !!result?.slices) ?? {};
 	const { slices } = serverPrismicLongFormContent;
 
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -276,7 +275,7 @@ CityPage.getInitialProps = async ({
 			}),
 			metaTags: getMetaTags({ store }),
 			currentUrl,
-			isNoIndex: !discoverableCityCodes.includes(currentCityCode),
+			isNoIndex: noIndex,
 			scripts: [
 				...(faqSlices.length
 					? [getFaqSlicesScriptMeta({ slices: faqSlices })]

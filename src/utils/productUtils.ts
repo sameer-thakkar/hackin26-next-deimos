@@ -109,16 +109,14 @@ export const isNoIndex = ({
 	// @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
 	product,
 	paramLang = 'en',
-	// @ts-expect-error TS(7031): Binding element 'isCityDiscoverable' implicitly ha... Remove this comment to see the full error message
-	isCityDiscoverable,
+	isCityNoIndex = false,
 }) => {
 	if (!product) return false;
 
 	const { noIndex, supportedLanguages = [] } = product;
 	const formattedLang = paramLang?.toUpperCase?.() || 'EN';
-
 	return (
-		!isCityDiscoverable ||
+		isCityNoIndex ||
 		!supportedLanguages.includes(formattedLang) ||
 		!!noIndex
 	);

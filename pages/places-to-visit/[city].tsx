@@ -10,10 +10,7 @@ import { getSanitizedCityName } from 'Utils/gen';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getCurrentLanguageCode,
-	getDiscoverableCityCodes,
-} from 'Utils/stateUtils';
+import { getCitiesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCollections } from 'Thunks/collections';
@@ -57,10 +54,11 @@ CityCollectionsPage.getInitialProps = async ({
 	const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = getSanitizedCityName(city);
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const currentLanguage = getCurrentLanguageCode(store.getState());
+	const citiesMap = getCitiesMap(store.getState());
+	const { noIndex: isCurrentCityNoIndex } =
+		citiesMap?.[currentCityCode] || {};
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -104,8 +102,7 @@ CityCollectionsPage.getInitialProps = async ({
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
 			metaDescription: getMetaDescription({ store, lang }),
 			metaTags: getMetaTags({ params: query }),
-			// @ts-expect-error TS(2345): Argument of type '{ isCityDiscoverable: any; }' is... Remove this comment to see the full error message
-			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			isNoIndex: isNoIndex({ isCityNoIndex: isCurrentCityNoIndex }),
 			currentUrl,
 		},
 	};

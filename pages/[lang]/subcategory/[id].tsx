@@ -6,6 +6,7 @@ import { renderError } from 'Server/errors';
 import PageLoader from 'Components/common/pageLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getLangAlternateTags,
 	getQueryParamsFromPath,
@@ -22,8 +23,8 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
+	getCitiesMap,
 	getCityCodeFromCityId,
-	getDiscoverableCityCodes,
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
 import {
@@ -118,12 +119,15 @@ SubCategoryPage.getInitialProps = async ({
 	if (!cityCode) {
 		return renderError(res, 404);
 	}
-	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
-	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	const pageSortingParams = getStringifiedQueryFromObject({
 		subCategoryId: id,
 		...addFilterAndSortingKeys(query),
 	});
+	const isCityNoIndex =
+		cityCode && cityCode !== GLOBAL_CITY_CODE
+			? getCitiesMap(store.getState())?.[cityCode]?.noIndex
+			: false;
+
 	const pagePromisesList = [];
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
@@ -203,7 +207,12 @@ SubCategoryPage.getInitialProps = async ({
 	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 		getQueryParamsFromPath(asPath),
 	);
-
+	const isSubcategoryNoIndex = isCityCodeNotGlobal(cityCode)
+		? isNoIndex({
+				isCityNoIndex,
+				overrideNoIndexForOldQueryParams,
+		  })
+		: false;
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
@@ -229,14 +238,7 @@ SubCategoryPage.getInitialProps = async ({
 				urlSlugs,
 				lang,
 			})}`,
-			isNoIndex:
-				cityCode && cityCode !== GLOBAL_CITY_CODE
-					? // @ts-expect-error TS(2345): Argument of type '{ isCityDiscoverable: any; overr... Remove this comment to see the full error message
-					  isNoIndex({
-							isCityDiscoverable,
-							overrideNoIndexForOldQueryParams,
-					  })
-					: false,
+			isNoIndex: isSubcategoryNoIndex,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,

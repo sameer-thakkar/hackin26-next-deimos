@@ -50,6 +50,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	QUERY_PARAM,
+	SORT_FILTER_KEYS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -207,6 +208,14 @@ const CategoryPageElements = ({
 		}
 	}, [pageSortingParams]);
 
+	const doesUrlContainsSortingParams = useMemo(() => {
+		const queryObject = new URLSearchParams(pageSortingParams);
+		return (
+			queryObject.has(SORT_FILTER_KEYS[0]) ||
+			queryObject.has(SORT_FILTER_KEYS[1])
+		);
+	}, [pageSortingParams]);
+
 	useEffect(() => {
 		sendPageViewEvent();
 	}, []);
@@ -242,7 +251,7 @@ const CategoryPageElements = ({
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const productsNotFound = !isLoading && productIds.length === 0;
-	const { linkTexts, linkUrls, linkHrefs } = getBreadCrumbsForFilterViewPage({
+	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,
 		lang,
 		cityDisplayName,
@@ -263,7 +272,9 @@ const CategoryPageElements = ({
 	}`;
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 	const showNearbyCities = nearByCityCodes?.length && city && !isTourListPage;
-	const isNoIndex = inferredPageNo ? true : helmetFunctions?.isNoIndex;
+	const isNoIndex = doesUrlContainsSortingParams
+		? true
+		: helmetFunctions?.isNoIndex;
 
 	return (
 		<>
@@ -277,7 +288,7 @@ const CategoryPageElements = ({
 					pageSortingParams={pageSortingParams}
 					pageNo={inferredPageNo}
 					isNoIndex={isNoIndex}
-					isNoIndexFollow={!!inferredPageNo}
+					isNoIndexFollow={!!doesUrlContainsSortingParams}
 				/>
 
 				<BreadCrumbContainer>
