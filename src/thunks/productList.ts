@@ -98,7 +98,7 @@ export const fetchRecentProductIdList =
 					productCityCode === cityCode,
 			);
 
-		const productIdList = products?.map((p: any) => p.id);
+		const productIdList = products?.map((p: any) => p.id) || [];
 
 		dispatch(
 			receiveRecentProductIdList({ cityCode, params, productIdList }),
