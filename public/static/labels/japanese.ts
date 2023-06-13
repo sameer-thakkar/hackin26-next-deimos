@@ -662,8 +662,6 @@ export const JA = {
 		confirmationError: '一致しない',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: '期限切れ',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: '{0}件のレビュー',
 	RP_SHOW_ALL_REVIEWS: 'すべてのレビューを表示',

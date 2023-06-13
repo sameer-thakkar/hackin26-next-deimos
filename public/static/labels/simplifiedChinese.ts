@@ -632,8 +632,6 @@ export const ZH_HANS = {
 		confirmationError: '不匹配',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: '有效截止日期 (月/年)',
 	/* ************** Review Page ******************* */
 	RP_REVIEWD_IN: '{0}的评论',
 	RP_SHOW_ALL_REVIEWS: '显示所有评价',

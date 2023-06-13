@@ -655,7 +655,6 @@ export const KO = {
 		confirmationLabel: '이메일 확인',
 		confirmationError: '미일치',
 	},
-	DCPPD_CARD_EXPIRY: '만료',
 	RP_REVIEWD_IN: '{0} 개의 후기들',
 	RP_SHOW_ALL_REVIEWS: '모든 후기 보기',
 	RP_REVIEWS_FOR: '유저 후기',

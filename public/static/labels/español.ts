@@ -902,8 +902,6 @@ export const ES = {
 		confirmationError: 'EL CORREO NO COINCIDE',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Fecha de vencimiento (MM/AA)',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Reseñas del {0}',
 	RP_SHOW_ALL_REVIEWS: 'Mostrar todas las reseñas',

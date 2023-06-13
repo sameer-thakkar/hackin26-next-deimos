@@ -851,8 +851,6 @@ export const AR = {
 		confirmationError: 'لا يوجد تطابق',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'انتهاء الصلاحية',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'تمت المراجعة في {0}',
 	RP_SHOW_ALL_REVIEWS: 'عرض جميع التعليقات',

@@ -42,16 +42,6 @@ const FormWrapper = styled.div`
 	}
 `;
 
-const FieldRowWrapper = styled.div`
-	display: flex;
-	margin-top: 4rem;
-
-	@media (max-width: 768px) {
-		display: block;
-		margin-top: 0;
-	}
-`;
-
 const FormElementWrapper = styled.div<{
 	$errored?: boolean;
 	$halfWidth?: boolean;
@@ -59,10 +49,29 @@ const FormElementWrapper = styled.div<{
 	display: flex;
 	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
 	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
+	align-items: flex-end;
 
 	@media (max-width: 768px) {
 		margin-top: 2.4rem;
-		align-items: flex-end;
+	}
+`;
+
+const FieldRowWrapper = styled.div<{ $errored?: boolean }>`
+	display: flex;
+	margin-top: 3.2rem;
+	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+
+	@media (max-width: 768px) {
+		display: block;
+		margin-top: 0;
+
+		& ${FormElementWrapper}:first-of-type {
+			margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+		}
+
+		& ${FormElementWrapper}:last-of-type {
+			margin-top: ${({ $errored }) => ($errored ? '4.4rem' : '2.4rem')};
+		}
 	}
 `;
 
@@ -80,10 +89,6 @@ const FieldWrapper = styled.div<{
 		font-weight: 400;
 		letter-spacing: 0.4px;
 		line-height: 20px;
-	}
-
-	p {
-		position: static !important;
 	}
 
 	@media (max-width: 768px) {
@@ -254,9 +259,9 @@ const AdyenPaymentFields = ({
 	};
 
 	useEffect(() => {
-		const locale =
-			ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
-			ADYEN.SUPPORTED_LOCALES['en'];
+		const locale = (ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
+			ADYEN.SUPPORTED_LOCALES['en']) as unknown as string;
+
 		const configuration = {
 			locale,
 			environment: isProductionEnvironment() ? 'live' : 'test',
@@ -274,7 +279,6 @@ const AdyenPaymentFields = ({
 			onFieldValid: storeFieldValue,
 		};
 		const mountFields = async () => {
-			// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
 			const checkout = await AdyenCheckout(configuration);
 			checkout
 				?.create('securedfields', customCardConfiguration)
@@ -315,6 +319,7 @@ const AdyenPaymentFields = ({
 						title={strings.PMP_HOLDER_NAME.title}
 						error={cardHolderNameError}
 						noSubtitle
+						tailwind='relative'
 					>
 						<FieldWrapper $halfWidth={!isMobile}>
 							<Input
@@ -335,7 +340,11 @@ const AdyenPaymentFields = ({
 					</FormElement>
 				</FormElementWrapper>
 
-				<FieldRowWrapper>
+				<FieldRowWrapper
+					$errored={Object.values(adyenFieldErrors).some(
+						error => !!error,
+					)}
+				>
 					<FormElementWrapper $halfWidth={!isMobile}>
 						<FormElement
 							size='full'
@@ -343,6 +352,7 @@ const AdyenPaymentFields = ({
 							error={
 								adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
 							}
+							tailwind='relative'
 							noSubtitle
 						>
 							<FieldWrapper>
@@ -369,22 +379,17 @@ const AdyenPaymentFields = ({
 						</FormElement>
 					</FormElementWrapper>
 
-					<FormElementWrapper
-						$errored={Object.values(adyenFieldErrors).some(
-							error => !!error,
-						)}
-						$halfWidth={!isMobile}
-					>
+					<FormElementWrapper $halfWidth={!isMobile}>
 						<FieldWrapper>
 							<FormElement
 								size='full'
-								title={strings.DCPPD_CARD_EXPIRY}
+								title={strings.PMP_CARD_EXPIRY.title}
 								error={
 									adyenFieldErrors[
 										ADYEN.FIELD_TYPE.EXPIRY_DATE
 									]
 								}
-								tailwind='relative-payment-card-component'
+								tailwind='relative'
 								noSubtitle
 							>
 								<AdyenInputFieldWrapper
@@ -410,6 +415,7 @@ const AdyenPaymentFields = ({
 								size='full'
 								title={strings.PMP_CARD_CVV.title}
 								error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
+								tailwind='relative'
 								noSubtitle
 							>
 								<AdyenInputFieldWrapper

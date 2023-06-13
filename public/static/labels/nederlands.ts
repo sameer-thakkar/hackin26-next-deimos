@@ -860,8 +860,6 @@ export const NL = {
 		confirmationError: 'KOMT NIET OVEREEN',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Vervaldatum',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Beoordeeld in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Laat alle recensies zien',

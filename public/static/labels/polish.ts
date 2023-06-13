@@ -829,7 +829,7 @@ export const PL = {
 		confirmationLabel: 'Potwierdź adres e-mail',
 		confirmationError: 'HASŁA RÓŻNIĄ SIĘ',
 	},
-	DCPPD_CARD_EXPIRY: 'Data ważności',
+
 	RP_REVIEWED_IN: 'Oceniono w dniu {0}',
 	RP_SHOW_ALL_REVIEWS: 'Pokaż wszystkie opinie',
 	RP_REVIEWS_FOR: 'Opinie użytkowników na temat ',

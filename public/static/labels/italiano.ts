@@ -893,8 +893,6 @@ export const IT = {
 		confirmationError: 'NON CORRISPONDONO',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Data di Scadenza',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Recensito durante {0}',
 	RP_REVIEWS_FOR: 'Recensioni degli utenti per ',

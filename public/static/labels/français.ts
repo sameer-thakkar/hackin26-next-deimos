@@ -888,8 +888,6 @@ export const FR = {
 		confirmationError: 'NE CORRESPOND PAS',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: "Date d'expiration",
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Commenté en {0}',
 	RP_SHOW_ALL_REVIEWS: 'Voir tous les avis',

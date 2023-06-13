@@ -879,8 +879,6 @@ export const DE = {
 		confirmationError: 'KEINE ÜBEREINSTIMMUNG',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Ablaufdatum',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Bewertet in {0}',
 	RP_REVIEWS_FOR: 'Nutzerbewertungen für ',

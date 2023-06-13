@@ -871,8 +871,6 @@ export const PT = {
 		confirmationError: 'NÃO CONFERE',
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Vencimento (MM/AA)',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Avaliado em {0}',
 	RP_SHOW_ALL_REVIEWS: 'Ver todos os comentários',

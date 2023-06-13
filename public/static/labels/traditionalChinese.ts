@@ -621,7 +621,6 @@ export const ZH_HANT = {
 	},
 
 	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: '有效截止日期 (月/年)',
 	/* ************** Review Page ******************* */
 	RP_REVIEWD_IN: '{0}的評論',
 	RP_SHOW_ALL_REVIEWS: '顯示所有評價',

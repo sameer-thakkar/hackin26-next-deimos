@@ -4,8 +4,6 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import {
-	Container,
-	ContainerItem,
 	FormElement,
 	Image,
 	Input,
@@ -38,9 +36,48 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 
-const FieldWrapper = styled.div`
-	width: ${props => (props as any).$width || '100%'};
+const FieldWrapper = styled.div<{ $width?: string }>`
+	width: ${props => props.$width || '100%'};
 	padding-right: 24px;
+	position: relative;
+`;
+
+const Container = styled.div`
+	display: flex;
+	flex-direction: row;
+`;
+
+const FormContainer = styled(Container)`
+	flex-direction: column;
+	margin-top: 32px;
+`;
+
+const FormContainerItem = styled(Container)<{ $error: boolean }>`
+	margin-bottom: ${({ $error }) => ($error ? '20px' : 0)};
+`;
+
+const CardGenericDetail = styled(Container)`
+	flex-direction: column;
+	width: 100%;
+`;
+
+const CardDetails = styled(Container)<{ $error: boolean }>`
+	align-items: flex-end;
+	margin-top: 40px;
+	margin-bottom: ${({ $error }) => ($error ? '20px' : 0)};
+`;
+
+const CardDetailsItem = styled(Container)`
+	width: 50%;
+`;
+
+const CardSensitiveDetail = styled(Container)`
+	width: 100%;
+	align-items: flex-end;
+`;
+
+const CardTypeItem = styled(Container)`
+	margin-top: 32px;
 `;
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
@@ -163,8 +200,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	};
 
 	render() {
-		const { paymentCard, supportedPaymentMethods, forceValidate } =
-			this.props;
+		const {
+			paymentCard,
+			supportedPaymentMethods = [],
+			forceValidate,
+		} = this.props;
 		const { cardHolderName, cvv } = paymentCard;
 
 		if (forceValidate) {
@@ -178,19 +218,16 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 
 		return (
 			<>
-				<Container direction='col' tailwind='mt-4'>
-					<ContainerItem
-						tailwind={(this as any).cardHolderError ? 'mb-2.5' : ''}
-					>
+				<FormContainer>
+					<FormContainerItem $error={(this as any).cardHolderError}>
 						<FormElement
 							size='full'
 							title={strings.PMP_HOLDER_NAME.title}
 							error={(this as any).cardHolderError}
 							noSubtitle
 						>
-							<Container tailwind='w-full' direction='col'>
+							<CardGenericDetail>
 								<Container>
-									{/* @ts-expect-error TS(2769): No overload matches this call. */}
 									<FieldWrapper $width='50%'>
 										<Input
 											size='full'
@@ -214,19 +251,25 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										/>
 									</FieldWrapper>
 								</Container>
-							</Container>
+							</CardGenericDetail>
 						</FormElement>
-					</ContainerItem>
+					</FormContainerItem>
 
-					<Container direction='row' tailwind='mt-5 w-100'>
-						<ContainerItem width='1/2'>
+					<CardDetails
+						$error={
+							(this as any).cardError ||
+							(this as any).cardExpiryError ||
+							(this as any).cardCVVError
+						}
+					>
+						<CardDetailsItem>
 							<FormElement
 								size='full'
 								title={strings.PMP_CARD_NUMBER.title}
 								error={(this as any).cardError}
 								noSubtitle
 							>
-								<Container tailwind='w-full' direction='col'>
+								<CardGenericDetail>
 									<Container>
 										<FieldWrapper>
 											<Input
@@ -253,31 +296,17 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											/>
 										</FieldWrapper>
 									</Container>
-								</Container>
+								</CardGenericDetail>
 							</FormElement>
-						</ContainerItem>
+						</CardDetailsItem>
 
-						<ContainerItem
-							tailwind={
-								(this as any).cardError ||
-								(this as any).cardExpiryError ||
-								(this as any).cardCVVError
-									? 'mb-2.5'
-									: ''
-							}
-							width='1/2'
-						>
-							<Container
-								size='full'
-								tailwind='w-full 2 fs-block'
-								align='end'
-							>
+						<CardDetailsItem>
+							<CardSensitiveDetail>
 								<FieldWrapper>
 									<FormElement
 										size='full'
-										title={strings.DCPPD_CARD_EXPIRY}
+										title={strings.PMP_CARD_EXPIRY.title}
 										error={(this as any).cardExpiryError}
-										tailwind='relative-payment-card-component'
 										noSubtitle
 									>
 										<Input
@@ -285,7 +314,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 												strings.PMP_CARD_EXPIRY.hint
 											}
 											size='full'
-											label={strings.DCPPD_CARD_EXPIRY}
+											label={
+												strings.PMP_CARD_EXPIRY.title
+											}
 											maxLength={5}
 											id='credit-card-expiry'
 											className='card-expiry-field'
@@ -331,18 +362,17 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										/>
 									</FormElement>
 								</FieldWrapper>
-							</Container>
-						</ContainerItem>
-					</Container>
+							</CardSensitiveDetail>
+						</CardDetailsItem>
+					</CardDetails>
 
-					{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}
-					<Conditional if={supportedPaymentMethods?.length <= 1}>
-						<ContainerItem tailwind='mt-4'>
+					<Conditional if={supportedPaymentMethods.length <= 1}>
+						<CardTypeItem>
 							<AcceptedCreditCards />
-						</ContainerItem>
+						</CardTypeItem>
 					</Conditional>
 
-					<ContainerItem tailwind='mt-4'>
+					<CardTypeItem data-manas='true'>
 						<Text
 							className={'block'}
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
@@ -350,14 +380,15 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						>
 							{strings.PMPCMN_CARD_SECURE_TEXT}
 						</Text>
-					</ContainerItem>
-				</Container>
+					</CardTypeItem>
+				</FormContainer>
 
 				<Container>
 					<Image
 						fit='contain'
 						style={{ width: 250 }}
 						tailwind='mt-2'
+						alt='security compliance SVG'
 						src={getImgixUrl({
 							url: SECURITY_COMPLIANCE_SVG,
 							height: 16,

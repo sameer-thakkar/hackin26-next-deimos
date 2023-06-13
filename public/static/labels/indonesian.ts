@@ -807,7 +807,7 @@ export const ID = {
 		confirmationLabel: 'Konfirmasikan Email',
 		confirmationError: 'TIDAK COCOK',
 	},
-	DCPPD_CARD_EXPIRY: 'Kedaluwarsa',
+
 	RP_REVIEWED_IN: 'Diulas pada {0}',
 	RP_SHOW_ALL_REVIEWS: 'Tampilkan semua ulasan',
 	RP_REVIEWS_FOR: 'Ulasan Pengguna untuk ',

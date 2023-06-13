@@ -269,7 +269,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							<ContainerItem width='1/2' tailwind='relative'>
 								<FormElement
 									size='full'
-									title={strings.DCPPD_CARD_EXPIRY}
+									title={strings.PMP_CARD_EXPIRY.title}
 									error={(this as any).cardExpiryError}
 									tailwind='relative-payment-card-component'
 									noSubtitle
@@ -280,10 +280,12 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 												? 'input-error'
 												: ''
 										}`}
-										placeholder='MM/YY'
+										placeholder={
+											strings.PMP_CARD_EXPIRY.hint
+										}
 										type='tel'
 										size='full'
-										label={strings.DCPPD_CARD_EXPIRY}
+										label={strings.PMP_CARD_EXPIRY.title}
 										maxLength={5}
 										id='credit-card-expiry'
 										value={expiryText}
@@ -350,6 +352,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 						fit='contain'
 						style={{ width: 250 }}
 						tailwind='mt-2'
+						alt='security compliance SVG'
 						src={getImgixUrl({
 							url: SECURITY_COMPLIANCE_SVG,
 							height: 16,

@@ -869,8 +869,6 @@ export const EN = {
 		confirmationError: "DOESN'T MATCH",
 	},
 
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Expiry',
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Reviewed in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Show all reviews',
