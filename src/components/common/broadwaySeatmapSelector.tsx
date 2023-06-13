@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';

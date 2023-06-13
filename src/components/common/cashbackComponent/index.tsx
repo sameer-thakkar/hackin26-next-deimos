@@ -1,7 +1,6 @@
 /* eslint-disable import/extensions */
 import { useEffect, useRef, useState } from 'react';
 
-// @ts-expect-error
 import { Image } from '@headout/aer';
 import { COLORS } from '@headout/fresh-aer';
 

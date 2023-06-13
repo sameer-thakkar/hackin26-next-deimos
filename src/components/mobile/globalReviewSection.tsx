@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import styled from 'styled-components';
 
-// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { generateRandomArray } from 'Utils/gen';

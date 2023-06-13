@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 
-// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';

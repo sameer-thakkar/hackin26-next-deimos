@@ -8,7 +8,6 @@ import {
 	FormElement,
 	getFontDetailsByLabel,
 	Input,
-	// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';

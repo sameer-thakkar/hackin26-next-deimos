@@ -1,6 +1,5 @@
 import React from 'react';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { Container, TextBlock as Text } from '@headout/aer';
 
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';

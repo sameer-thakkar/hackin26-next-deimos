@@ -3,7 +3,6 @@ import React, { useEffect } from 'react';
 import Lottie from 'react-lottie';
 import styled from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { Button, getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
 import Modal from 'Components/common/modal';

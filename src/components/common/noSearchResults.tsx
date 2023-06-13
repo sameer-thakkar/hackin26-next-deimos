@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import Lottie from 'lottie-web';
 import styled from 'styled-components';
 
-// @ts-expect-error
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import LP from 'Components/common/localizedTags/localizedParagraph';

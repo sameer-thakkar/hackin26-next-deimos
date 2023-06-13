@@ -5,7 +5,6 @@ import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled, { css } from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';

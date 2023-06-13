@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import styled, { css } from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';

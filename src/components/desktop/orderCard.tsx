@@ -3,7 +3,6 @@ import AnimateHeight from 'react-animate-height';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
-// @ts-expect-error TS(7016): Could not find a declaration file for module '@hea... Remove this comment to see the full error message
 import { Image } from '@headout/aer';
 
 import OrderDetails from 'Containers/desktop/orderDetails';
