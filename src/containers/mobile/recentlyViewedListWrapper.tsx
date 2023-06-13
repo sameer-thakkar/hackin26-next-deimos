@@ -78,6 +78,7 @@ const RecentlyViewedListWrapper = ({
 									showCityName={showCityName}
 									renderImageInServer={false}
 									fullWidthCards={fullWidthCards}
+									isRecentlyViewed
 								/>
 							) : (
 								<DummyProductCard

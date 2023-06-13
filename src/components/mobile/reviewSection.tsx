@@ -234,10 +234,10 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		const reviewSectionComps = userReviews.map(
 			(userReview: any, index: any) => (
 				<ReviewElement
+					key={index + userReview?.id}
 					experimentVariant={experimentVariant}
 					currentLanguage={currentLanguage}
 					{...userReview}
-					key={index}
 				/>
 			),
 		);

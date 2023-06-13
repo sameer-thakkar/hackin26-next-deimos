@@ -338,7 +338,7 @@ const ReviewSection = ({
 	const reviewSectionComps = getProcessedReviews(showCount).map(
 		(userReview: any, index: any) => (
 			<ReviewElement
-				key={index}
+				key={index + userReview?.id}
 				experimentVariant={experimentVariant}
 				currentLanguage={params.lang}
 				{...userReview}
