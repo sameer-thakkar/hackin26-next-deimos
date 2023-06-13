@@ -134,6 +134,7 @@ const Video: React.FC<VideoTypeProps> = ({
 
 	const handleVideoClick = (e: any) => {
 		e.stopPropagation();
+		videoRef.current.play();
 
 		if (isPaused) {
 			setIsPaused(false);

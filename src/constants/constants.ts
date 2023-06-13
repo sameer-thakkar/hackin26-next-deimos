@@ -1052,6 +1052,7 @@ export const COVID_PAGES_MORE_READS = [
 	},
 ];
 
+export const SLIDERS_X_AXIS_SCROLL_MIN_THRESHOLD = 5;
 export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
 
 export const ERROR_MESSAGES = {

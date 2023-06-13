@@ -459,7 +459,7 @@ class AppElements extends App {
 					tgid: id,
 					experienceName: name,
 					collectionId: primaryCollection?.id,
-					collectionName: primaryCollection?.name,
+					collectionName: primaryCollection?.displayName,
 					categoryId: primaryCategory?.id,
 					categoryName: primaryCategory?.name,
 					subCategoryId: primarySubCategory?.id,
@@ -471,7 +471,7 @@ class AppElements extends App {
 			case PAGE_TYPE.COLLECTION:
 				return {
 					collectionId: id,
-					collectionName: getCollectionById(state, id)?.name,
+					collectionName: getCollectionById(state, id)?.displayName,
 				};
 			case PAGE_TYPE.CATEGORY:
 				return {
