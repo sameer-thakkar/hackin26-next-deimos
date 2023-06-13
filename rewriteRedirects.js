@@ -180,9 +180,19 @@ const externalRewrites = [
 		source: '/wanderfest-uae/:path*',
 		destination: 'https://wanderfest.framer.website/:path*',
 	},
+	// The "framer-" prefix in the destination urls are intentional.
+	// Adding it prevents a redirect loop from happening.
 	{
 		source: '/careers/',
-		destination: 'https://headout.framer.website/',
+		destination: 'https://headout.framer.website/framer-careers',
+	},
+	{
+		source: '/press/',
+		destination: 'https://headout.framer.website/framer-press',
+	},
+	{
+		source: '/newsroom/',
+		destination: 'https://headout.framer.website/framer-newsroom',
 	},
 	{
 		source: '/:lang?/f1-spin-to-win/',
