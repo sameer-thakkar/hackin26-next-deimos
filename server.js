@@ -17,7 +17,7 @@ const removeScripts = html => {
 	const scriptTagPattern = /<script[\s\S]*?>[\s\S\n]*?<\/script>/gi;
 
 	// Regular expression pattern to match script tags with type="application/ld+json"
-	const ldJsonScriptPattern = /["']?application\/ld\+json["']?/gi;
+	const ldJsonScriptPattern = /type=["']?application\/ld\+json["']?/gi;
 
 	// Remove script tags except for type="application/ld+json"
 	const modifiedHTML = html.replace(scriptTagPattern, scriptTag => {

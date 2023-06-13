@@ -106,3 +106,33 @@ export const joinStyles = (styles: any) =>
 	);
 
 export const isAlphabeticString = (str: any) => /^[a-z]*$/gi.test(str);
+
+export const removeScripts = (html: string) => {
+	const scriptTagPattern = /<script[\s\S]*?>[\s\S\n]*?<\/script>/gi;
+	const modifiedHTML = html.replace(scriptTagPattern, '');
+
+	return modifiedHTML;
+};
+
+/**
+ * Safely converts HTML into simple string. removes scripts.
+ * @param htmlString
+ * @returns innerText like string (note: does not handle decoding HTML entites)
+ */
+export const extractInnerTextFromHTMLString = (htmlString: string) => {
+	if (!htmlString) return '';
+
+	let tempHtmlString = removeScripts(htmlString);
+	const tagRegex = /<[^>]*>/g;
+	const textWithoutTags = tempHtmlString.replace(tagRegex, '');
+
+	const whitespaceRegex = /\s+/g;
+	const textWithoutMultipleSpaces = textWithoutTags.replace(
+		whitespaceRegex,
+		' ',
+	);
+
+	const trimmedText = textWithoutMultipleSpaces.trim();
+
+	return decodeURIComponent(trimmedText);
+};

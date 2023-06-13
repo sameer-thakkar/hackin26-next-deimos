@@ -15,6 +15,7 @@ import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 import useExtractStringFromHTML from 'Hooks/useExtractStringFromHTML';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -235,6 +236,12 @@ interface TBlogCardPropTypes {
 	rank?: number;
 }
 
+const normaliseBlogSummary = (str: string) => {
+	let summary = extractInnerTextFromHTMLString(str);
+	summary = summary.replace('[&helip;]', '...');
+	return summary;
+};
+
 const BlogCard = ({
 	post,
 	blogPageType,
@@ -247,8 +254,8 @@ const BlogCard = ({
 	const blogCardRef = useRef(null);
 	const [isVisibilityTracked, setIsVisibilityTracked] = React.useState(false);
 	const isOnScreen = useOnScreen({ ref: blogCardRef });
-	const extractedSummary = useExtractStringFromHTML(summary)?.slice(0, -5);
-	const extractedTitle = useExtractStringFromHTML(title);
+	const extractedSummary = normaliseBlogSummary(summary);
+	const extractedTitle = extractInnerTextFromHTMLString(title);
 
 	const handleClick = (e: any) => {
 		e.preventDefault();
@@ -340,15 +347,17 @@ const BlogCard = ({
 					<BlogName
 						isFullWidth
 						isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
-					>
-						{getBlogDetails(true)}
-					</BlogName>
+						dangerouslySetInnerHTML={{
+							__html: getBlogDetails(true) ?? '',
+						}}
+					/>
 					<BlogDescription
 						isCityOrBroadwayLtdType={isCityOrBroadwayLtdType}
 						className='blog-description'
-					>
-						{getBlogDetails(false)}
-					</BlogDescription>
+						dangerouslySetInnerHTML={{
+							__html: getBlogDetails(false) ?? '',
+						}}
+					/>
 					<Link href={url}>
 						<RenderOneOf
 							positionalConditions={[
@@ -388,7 +397,9 @@ const BlogCard = ({
 			</BlogImage>
 			<Link href={url}>
 				<a target='_blank'>
-					<BlogName>{extractedTitle}</BlogName>
+					<BlogName
+						dangerouslySetInnerHTML={{ __html: extractedTitle }}
+					/>
 				</a>
 			</Link>
 		</StyledBlogCard>
