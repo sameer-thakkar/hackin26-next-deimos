@@ -399,7 +399,11 @@ const FooterElements = (props: FooterElementsProps) => {
 						</a>
 					</Link>
 					<Link
-						href={`${languageCode ? `/${languageCode}` : ''}/help/`}
+						href={`${
+							languageCode && languageCode !== 'en'
+								? `/${languageCode}`
+								: ''
+						}/help/`}
 					>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.HELP}
