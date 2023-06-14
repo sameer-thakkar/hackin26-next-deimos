@@ -102,6 +102,7 @@ const PinnedCardWrapper = styled.div`
 		'image booster descriptors'
 		'image price descriptors';
 	grid-template-columns: 38.3em 1.8936170213fr 1fr;
+	grid-template-rows: 1fr;
 	margin-top: 2.4em;
 `;
 
