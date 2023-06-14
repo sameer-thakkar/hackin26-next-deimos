@@ -108,11 +108,9 @@ const BookingFlowHeader = ({
 			</HeaderContainer>
 
 			<Conditional if={showHelpLink}>
-				{/* @ts-expect-error TS(2322): Type '{ children: Element; prefetch: false; href: ... Remove this comment to see the full error message */}
-				<Link prefetch={false} href={'/help'} to={'/help'}>
+				<Link prefetch={false} href={'/help/'} passHref>
 					<a
 						className='header-chat-button block'
-						href={'/help'}
 						onClick={() =>
 							trackEvent({
 								eventName: 'Help Navbar Button Clicked',

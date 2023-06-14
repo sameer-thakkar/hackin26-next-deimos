@@ -942,10 +942,7 @@ class HeaderElements extends React.Component<
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
 								<Link
-									href={`${paramLang ? `/[lang]` : ''}/help`}
-									as={`${
-										paramLang ? `/${paramLang}` : ''
-									}/help`}
+									href={`${paramLang ? `/[lang]` : ''}/help/`}
 									passHref
 								>
 									<a

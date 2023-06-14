@@ -163,8 +163,7 @@ class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementP
 						<Conditional if={showHelpLink}>
 							<Link
 								prefetch={false}
-								href={'/help'}
-								as={'/help'}
+								href={'/help/'}
 								passHref
 								target='_blank'
 							>

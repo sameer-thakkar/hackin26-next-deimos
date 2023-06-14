@@ -609,7 +609,7 @@ class ProfilePageElements extends React.Component<
 					</div>
 				</a>
 			</div>
-			<Link href='/help' className='left-side'>
+			<Link href='/help/' className='left-side'>
 				<a
 					className='profile-page-item'
 					onClick={() =>

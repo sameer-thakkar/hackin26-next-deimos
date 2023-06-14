@@ -320,7 +320,7 @@ const VoucherBody = ({
 				</LP>
 				<div className='help-page-link'>
 					<a
-						href={`${getBaseUrl()}/help`}
+						href={`${getBaseUrl()}/help/`}
 						target='_blank'
 						rel='noreferrer'
 					>

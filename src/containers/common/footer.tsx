@@ -393,20 +393,19 @@ const FooterElements = (props: FooterElementsProps) => {
 					<FooterHeading>
 						<LSpan>{strings.CMN_HEADOUT}</LSpan>
 					</FooterHeading>
-					<Link prefetch={false} as={'/about-us'} href={'/about-us'}>
+					<Link prefetch={false} href={'/about-us/'}>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.FT_ABOUT_US}
 						</a>
 					</Link>
 					<Link
-						as={`${languageCode ? `/${languageCode}` : ''}/help`}
-						href={`${languageCode ? `/[lang]` : ''}/help`}
+						href={`${languageCode ? `/${languageCode}` : ''}/help/`}
 					>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.HELP}
 						</a>
 					</Link>
-					<Link prefetch={false} href={'/careers'} as={'/careers'}>
+					<Link prefetch={false} href={'/careers/'}>
 						<a target='_blank'>{strings.FT_CAREERS}</a>
 					</Link>
 					<Link href={BLOG_LINK} prefetch={false}>

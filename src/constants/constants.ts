@@ -1133,7 +1133,7 @@ export const INFORMATION_BANNER_TYPE = {
 	CANCELLATION_INFO: 'CANCELLATION_INFO',
 };
 
-export const BLOG_LINK = 'https://www.headout.com/blog';
+export const BLOG_LINK = 'https://www.headout.com/blog/';
 
 export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 
@@ -1144,7 +1144,7 @@ export const HUB_LINK = 'https://hub.headout.com/login/';
 
 export const JOIN_HEADOUT_LINK = 'https://hub.headout.com/';
 
-export const AFFILIATES_PORTAL_LINK = 'https://partner.headout.com/affiliate';
+export const AFFILIATES_PORTAL_LINK = 'https://partner.headout.com/affiliate/';
 
 export const ANALYTICS_FLOW_TYPE = {
 	SINGLE_TOUR: 'single-tour',
