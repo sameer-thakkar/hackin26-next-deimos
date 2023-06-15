@@ -66,17 +66,17 @@ export const timeConversion = (milliseconds: number) => {
 };
 
 export const getTicket = (tickets: any) => {
-	const hasPdf = tickets?.find(
-		(ticket: any) =>
-			ticket.ticketType === TicketType.PDF ||
-			ticket.ticketType === TicketType.HTML,
-	);
-
 	const isMultiTicketType = (tickets: Array<MVoucher.ITicket>): boolean => {
-		let hasOther = tickets?.find(
-			ticket => ticket.ticketType !== TicketType.PDF,
-		);
-		return hasPdf && hasOther ? true : false;
+		if (!tickets) return false;
+
+		const ticketTypes = new Set();
+		for (const ticket of tickets) {
+			ticketTypes.add(ticket.ticketType);
+			if (ticketTypes.size > 1) {
+				return true;
+			}
+		}
+		return false;
 	};
 
 	const multipleTickets =
