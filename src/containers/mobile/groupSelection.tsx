@@ -101,13 +101,12 @@ class GroupSelectionElements extends React.Component<
 	onGroupSelection = (i: any) => {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'finalProfileGroups' does not exist on ty... Remove this comment to see the full error message
-			finalProfileGroups,
 			onPeopleChange,
 			pricing,
 			booking: { selectionMap },
 		} = this.props;
 		this.setState({ selectedIndex: i });
+		const finalProfileGroups = this.getValidProfileGroups();
 		const { people } = finalProfileGroups?.[i] ?? {};
 		this.sendAnalyticsEvent(people);
 		onPeopleChange({
