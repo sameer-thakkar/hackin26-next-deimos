@@ -70,7 +70,7 @@ const RANDOM_STR = 'disable-autocomplete';
 
 const GuestTitle = styled.div`
 	margin-top: 4rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	color: ${colors.GREY['44']};
 `;
 
@@ -846,9 +846,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 
 		return (
 			<>
-				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
-					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
-				</Conditional>
+				<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				<ContainerItem tailwind='w-full'>
 					<Container tailwind='flex-wrap w-full' justify='between'>
 						{primaryCustomerFormData}

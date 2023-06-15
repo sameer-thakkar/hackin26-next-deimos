@@ -91,8 +91,8 @@ const SectionSubtext = styled.div`
 `;
 
 const GuestTitle = styled.div`
-	margin-top: 4rem;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	margin: 3.2rem 0;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 `;
 
@@ -844,15 +844,12 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 		} else {
 			userFields = booking?.userFields;
 		}
-		const requiresMultipleGuestDetails = userFields.length > 1;
 		const primaryCustomerFormData = userFields?.[0].map(
 			(field: any, index: any) => this.getFieldHTML(field, index, 0),
 		);
 		return (
 			<CustomFieldsWrapper>
-				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
-					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
-				</Conditional>
+				<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				<ContainerItem tailwind='w-full mt-1.5'>
 					<Container
 						tailwind='w-full flex-col'
