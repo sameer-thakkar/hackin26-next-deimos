@@ -22,7 +22,7 @@ export const fetchReviewsByTgid =
 			const state = getState();
 			const url = `${getApiCDNBaseUrl({
 				state,
-			})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
+			})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}&filter-type=TOP`;
 			if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
 			dispatch(requestReviews({ tgId }));

@@ -535,7 +535,7 @@ class ProductPageElements extends ProductPageBase {
 					ratingsSplit={ratingsSplit}
 					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
 					showSortOption={true}
-					sortType={strings.RECENT}
+					sortType={strings.MOST_RELEVANT}
 				/>
 			</ReviewOverlayWrapper>
 		);

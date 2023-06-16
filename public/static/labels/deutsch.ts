@@ -166,7 +166,7 @@ export const DE = {
 	REVIEW_COUNT: '{0} Bewertungen',
 	FILTER: 'Filtern',
 	SORT_BY: 'Sortieren nach',
-	RECENT: 'Aktuell',
+	MOST_RELEVANT: 'Am relevantesten',
 	RATING_HIGH_TO_LOW: 'Bewertung: höchste zuerst',
 	RATING_LOW_TO_HIGH: 'Bewertung: niedrigste zuerst',
 	TOP_REVIEWS: 'Top-Rezensionen',

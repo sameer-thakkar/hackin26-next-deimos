@@ -169,7 +169,7 @@ export const IT = {
 	REVIEW_COUNT: '{0} recensioni',
 	FILTER: 'Filtri',
 	SORT_BY: 'Ordine dei risultati',
-	RECENT: 'Più recenti',
+	MOST_RELEVANT: 'Più pertinente',
 	RATING_HIGH_TO_LOW: 'Valutazioni: prima le più alte',
 	RATING_LOW_TO_HIGH: 'Valutazioni: prima le più basse',
 	TOP_REVIEWS: 'Migliori recensioni',

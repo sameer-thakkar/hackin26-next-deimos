@@ -167,7 +167,7 @@ export const PT = {
 	TOP_COLLECTIONS: 'Melhores Coleções',
 	FILTER: 'Filtrar',
 	SORT_BY: 'Ordenar por',
-	RECENT: 'Mais recentes',
+	MOST_RELEVANT: 'Mais relevante',
 	RATING_HIGH_TO_LOW: 'Classificação: Alta a baixa',
 	RATING_LOW_TO_HIGH: 'Classificação: Baixa a alta',
 	TOP_REVIEWS: 'Principais avaliações',

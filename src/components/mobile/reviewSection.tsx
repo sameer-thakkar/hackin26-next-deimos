@@ -72,8 +72,8 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		allReviews: this.props.userReviews,
 		displaySortOptionsDrawer: false,
 		sortOptionSelected: this.props.sortType,
-		sortType: 'RECENT',
-		finalSortType: 'RECENT',
+		sortType: 'MOST_RELEVANT',
+		finalSortType: 'MOST_RELEVANT',
 		experimentVariant: null,
 		isExperimentTracked: false,
 	};
@@ -154,7 +154,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				});
 				break;
 
-			case 'RECENT':
+			case 'MOST_RELEVANT':
 				this.setState(() => ({
 					allReviews: this.props.userReviews,
 				}));

@@ -190,7 +190,7 @@ const ReviewSection = ({
 	const [showSortOptionsDropdown, setShowSortOptionsDropdown] =
 		useState(false);
 	const [sortOptionSelected, setSortOptionSelected] = useState(
-		strings.RECENT,
+		strings.MOST_RELEVANT,
 	);
 	const [reviews, setReviews] = useState(userReviews);
 	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
@@ -262,7 +262,7 @@ const ReviewSection = ({
 				});
 				break;
 
-			case 'RECENT':
+			case 'MOST_RELEVANT':
 				setReviews(userReviews);
 				trackEvent({
 					eventName: 'Reviews Sorted',
@@ -395,19 +395,19 @@ const ReviewSection = ({
 							<div className='sortInputField'>
 								<label
 									className='radioContainer'
-									htmlFor={strings.RECENT}
+									htmlFor={strings.MOST_RELEVANT}
 								>
-									{strings.RECENT}
+									{strings.MOST_RELEVANT}
 									<input
 										type='radio'
-										id={strings.RECENT}
-										name={strings.RECENT}
-										value={strings.RECENT}
+										id={strings.MOST_RELEVANT}
+										name={strings.MOST_RELEVANT}
+										value={strings.MOST_RELEVANT}
 										checked={
 											sortOptionSelected ===
-											strings.RECENT
+											strings.MOST_RELEVANT
 										}
-										data-sort='RECENT'
+										data-sort='MOST_RELEVANT'
 										onChange={handleSortOptions}
 									/>
 									<span className='circle'></span>

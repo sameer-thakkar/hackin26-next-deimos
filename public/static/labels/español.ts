@@ -172,7 +172,7 @@ export const ES = {
 	REVIEW_COUNT: '{0} reseñas',
 	FILTER: 'Filtrar',
 	SORT_BY: 'Ordenar por',
-	RECENT: 'Más recientes',
+	MOST_RELEVANT: 'Más relevante',
 	RATING_HIGH_TO_LOW: 'Valoraciones: más altas',
 	RATING_LOW_TO_HIGH: 'Valoraciones: más bajas',
 	TOP_REVIEWS: 'Mejores reseñas',

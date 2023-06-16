@@ -138,7 +138,7 @@ export const PL = {
 	REVIEW_COUNT: 'Opinie: {0}',
 	FILTER: 'Filtruj',
 	SORT_BY: 'Sortuj według',
-	RECENT: 'Ostatnie',
+	MOST_RELEVANT: 'Most Relevant',
 	RATING_HIGH_TO_LOW: 'Ocena: Od wysokiej do niskiej',
 	RATING_LOW_TO_HIGH: 'Ocena: Od niskiej do wysokiej',
 	TOP_REVIEWS: 'Najpopularniejsze opinie',

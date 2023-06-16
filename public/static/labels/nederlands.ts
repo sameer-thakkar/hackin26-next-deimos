@@ -167,7 +167,7 @@ export const NL = {
 	REVIEW_COUNT: '{0} beoordelingen',
 	FILTER: 'Filteren',
 	SORT_BY: 'Sorteren op',
-	RECENT: 'Recent',
+	MOST_RELEVANT: 'Meest relevante',
 	RATING_HIGH_TO_LOW: 'Beoordeling: hoog naar laag',
 	RATING_LOW_TO_HIGH: 'Beoordeling: laag naar hoog',
 	TOP_REVIEWS: 'Top beoordelingen',

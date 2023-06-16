@@ -173,18 +173,18 @@ const SortOptions = ({
 								<div className='sortInputField'>
 									<label
 										className='radioContainer'
-										htmlFor={strings.RECENT}
+										htmlFor={strings.MOST_RELEVANT}
 									>
-										{strings.RECENT}
+										{strings.MOST_RELEVANT}
 										<input
 											type='radio'
-											id={strings.RECENT}
-											value={strings.RECENT}
+											id={strings.MOST_RELEVANT}
+											value={strings.MOST_RELEVANT}
 											checked={
 												sortOptionSelected ===
-												`${strings.RECENT}`
+												`${strings.MOST_RELEVANT}`
 											}
-											data-sort='RECENT'
+											data-sort='MOST_RELEVANT'
 											onChange={handleSortOptions}
 										/>
 										<span className='circle'></span>

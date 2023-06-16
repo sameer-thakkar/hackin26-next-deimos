@@ -1038,7 +1038,7 @@ export const KO = {
 	EXTENDED_VALIDITY: '유효 기간 연장',
 	FILTER: '필터',
 	SORT_BY: '정렬 방식',
-	RECENT: '최근',
+	MOST_RELEVANT: 'Most Relevant',
 	RATING_HIGH_TO_LOW: '평가: 내림차순',
 	RATING_LOW_TO_HIGH: '평가: 오름차순',
 	TOP_REVIEWS: '상위 리뷰',

@@ -165,7 +165,7 @@ export const EN = {
 	REVIEW_COUNT: '{0} reviews',
 	FILTER: 'Filter',
 	SORT_BY: 'Sort by',
-	RECENT: 'Recent',
+	MOST_RELEVANT: 'Most Relevant',
 	RATING_HIGH_TO_LOW: 'Rating: High to Low',
 	RATING_LOW_TO_HIGH: 'Rating: Low to High',
 	TOP_REVIEWS: 'Top Reviews',

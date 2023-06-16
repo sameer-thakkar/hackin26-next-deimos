@@ -1711,7 +1711,7 @@ export const AR = {
 	EXTENDED_VALIDITY: 'تمديد الصلاحية',
 	FILTER: 'فلتر',
 	SORT_BY: 'صنف حسب',
-	RECENT: 'الأحدث',
+	MOST_RELEVANT: 'Most Relevant',
 	RATING_HIGH_TO_LOW: 'التصنيف: من الأعلى للأدنى',
 	RATING_LOW_TO_HIGH: 'التصنيف: من الأقل للأعلى',
 	TOP_REVIEWS: 'أعلى مراجعةs',
