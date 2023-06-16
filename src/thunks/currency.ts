@@ -18,10 +18,12 @@ export const fetchCurrencies =
 		cookieCurrency,
 		countryCode,
 		currencyFromUrl,
+		skipLocationBased = false,
 	}: {
 		cookieCurrency?: string;
 		countryCode?: string;
 		currencyFromUrl?: string;
+		skipLocationBased?: boolean;
 	} = {}) =>
 	(dispatch: any, getState: any) => {
 		dispatch(requestCurrencies());
@@ -70,7 +72,12 @@ export const fetchCurrencies =
 
 		const fetchPromisesArr = [fetchCurrencyMap];
 
-		if (!currencyFromUrl && !cookieCurrency && countryCode) {
+		if (
+			!skipLocationBased &&
+			!currencyFromUrl &&
+			!cookieCurrency &&
+			countryCode
+		) {
 			fetchPromisesArr.push(fetchUserLocationCurrency);
 		}
 		return Promise.all(fetchPromisesArr.map((fn: any) => fn()));
