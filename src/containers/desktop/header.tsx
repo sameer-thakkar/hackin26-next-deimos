@@ -34,6 +34,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { isWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -861,6 +862,13 @@ class HeaderElements extends React.Component<
 			!isTransparentHeader &&
 			showSearch &&
 			!doesCurrentRouteIncludeString('/audio-guide', location);
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'/confirmation',
+			location,
+		);
+		const isWhiteLabelConfirmationPage =
+			isWhitelabel({ host }) && isConfirmationPage;
+
 		return (
 			<HeaderWrapperStyled
 				currentPage={currentPage}
@@ -941,15 +949,11 @@ class HeaderElements extends React.Component<
 							</Conditional>
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
-								<Link
-									href={`${
-										paramLang && paramLang !== 'en'
-											? `/${paramLang}`
-											: ''
-									}/help/`}
-									passHref
-								>
+								{isWhiteLabelConfirmationPage ? (
 									<a
+										href='https://www.headout.com/help'
+										target='_blank'
+										rel='noreferrer'
 										onClick={() =>
 											trackEvent({
 												eventName:
@@ -973,7 +977,41 @@ class HeaderElements extends React.Component<
 											</span>
 										</HeaderElementSection>
 									</a>
-								</Link>
+								) : (
+									<Link
+										href={`${
+											paramLang && paramLang !== 'en'
+												? `/${paramLang}`
+												: ''
+										}/help/`}
+										passHref
+									>
+										<a
+											onClick={() =>
+												trackEvent({
+													eventName:
+														'Help Navbar Button Clicked',
+												})
+											}
+										>
+											<HeaderElementSection
+												// @ts-expect-error TS(2769): No overload matches this call.
+												$whiteText={isTransparentHeader}
+											>
+												<HelpIcon
+													stroke={
+														isTransparentHeader &&
+														'#fff'
+													}
+													className='helpIcon'
+												/>
+												<span className='elementText'>
+													{strings.CMN_CONTACT.help}
+												</span>
+											</HeaderElementSection>
+										</a>
+									</Link>
+								)}
 								<HeaderLoginBox
 									// @ts-expect-error TS(2769): No overload matches this call.
 									tertiaryButton={isTransparentHeader}

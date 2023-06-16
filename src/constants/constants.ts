@@ -1525,7 +1525,7 @@ export enum seatMapListenerType {
 	priceListClosed = 'priceListClosed',
 	clearFilterClicked = 'clearFilterClicked',
 	applyFilterClicked = 'applyFilterClicked',
-}
+};
 
 export const LOCALE_MAP = {
 	en: 'en_US',

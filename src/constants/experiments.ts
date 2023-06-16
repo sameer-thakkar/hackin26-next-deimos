@@ -13,6 +13,9 @@ export enum VARIANTS {
 	HIDE_REVIEW_MEDIA = 'Control',
 	HIDE_DRAWER = 'Control',
 	SHOW_DRAWER = 'Treatment',
+	//Confirmation page retention discount
+	SHOW_CONFIRMATION_PAGE_DISCOUNT = 'Control',
+	HIDE_CONFIRMATION_PAGE_DISCOUNT = 'Treatment',
 }
 
 export const EXPERIMENT_NAMES = {
@@ -21,6 +24,8 @@ export const EXPERIMENT_NAMES = {
 	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
 	PINNED_CARD_SIDE_DRAWER: 'Pinned Card Side Drawer Experiment',
+	//confirmation page retention discount
+	CONFIRMATION_PAGE_BILINK_EXPERIMENT: 'Confirmation Page Bilink Experiment',
 };
 
 export const EXPERIMENTS = {
@@ -53,6 +58,14 @@ export const EXPERIMENTS = {
 	[EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER]: new Experiment(
 		EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER,
 		[VARIANTS.HIDE_DRAWER, VARIANTS.SHOW_DRAWER],
+		[50, 50],
+	),
+	[EXPERIMENT_NAMES.CONFIRMATION_PAGE_BILINK_EXPERIMENT]: new Experiment(
+		EXPERIMENT_NAMES.CONFIRMATION_PAGE_BILINK_EXPERIMENT,
+		[
+			VARIANTS.SHOW_CONFIRMATION_PAGE_DISCOUNT,
+			VARIANTS.HIDE_CONFIRMATION_PAGE_DISCOUNT,
+		],
 		[50, 50],
 	),
 };
