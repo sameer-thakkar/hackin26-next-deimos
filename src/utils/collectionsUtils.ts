@@ -330,11 +330,13 @@ export const getCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
 export const getCollectionCanonicalUrl = ({
 	urlSlugs,
 	lang,
-	supportedLanguages,
-}: any) =>
+}: {
+	urlSlugs: Object;
+	lang: string;
+}) =>
 	`${getBaseUrl()}${getCollectionUrlAsPath({
 		urlSlugs,
-		lang: supportedLanguages.includes(lang) ? lang : 'en',
+		lang,
 	})}`;
 
 export const getTopCollectionCardInfoByCityCode = (

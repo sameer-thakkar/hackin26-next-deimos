@@ -409,7 +409,6 @@ CollectionsPage.getInitialProps = async ({
 			canonicalUrl: `${getCollectionCanonicalUrl({
 				urlSlugs,
 				lang,
-				supportedLanguages,
 			})}`,
 			isNoIndex: isCollectionNoIndex,
 			metaTags: getLangAlternateTags({

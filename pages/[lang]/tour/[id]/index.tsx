@@ -28,7 +28,6 @@ import {
 	getProductMetaTags,
 	getProductPageTitle,
 	getSiteMapMetaData,
-	getURLSlugForEntity,
 	isMultiVariantProduct,
 	isNoIndex,
 } from 'Utils/productUtils';
@@ -37,6 +36,7 @@ import { getProduct, getSlots } from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrl,
 	getApiString,
+	getBaseUrl,
 	getBookingLandingStageUrl,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
@@ -232,11 +232,10 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	}
 	const getTitle = ({ store, params }: any) =>
 		getProductPageTitle(getProduct(store.getState(), params.id));
-	const getExperienceUrl = ({ store, params }: any) =>
-		getURLSlugForEntity({
-			product: getProduct(store.getState(), params.id),
-			paramLang: params.lang,
-		});
+	const getExperienceUrl = ({ store, params }: any) => {
+		const product = getProduct(store.getState(), params.id);
+		return `${getBaseUrl()}${product?.urlSlugs?.[apiLang || 'EN']}`;
+	};
 	const getMetaDescription = ({ store, params }: any) =>
 		getProductMetaDescription(getProduct(store.getState(), params.id));
 	const getMetaTags = ({ store, params }: any) =>
