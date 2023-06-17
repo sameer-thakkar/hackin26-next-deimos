@@ -21,6 +21,9 @@ const StyledTimeButton = styled.div<{
 	margin-right: 1rem;
 	border: 1px solid ${colors.GREY_DS.G6};
 	height: 3.2rem;
+	display: flex;
+	align-items: center;
+	align-self: center;
 
 	${({ useBroadwayFlowStyling, isDesktop }) =>
 		useBroadwayFlowStyling
@@ -39,6 +42,7 @@ const StyledTimeButton = styled.div<{
 	};
 	`
 			: `${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};`}
+
 	&.selected {
 		background-color: ${({ useBroadwayFlowStyling }) =>
 			useBroadwayFlowStyling ? '#F3E9FF' : colors.PURPS};
@@ -49,7 +53,10 @@ const StyledTimeButton = styled.div<{
 	}
 `;
 const TimeSelectorWrapper = styled.div``;
-const TimeListWrapper = styled.div<{ useBroadwayFlowStyling?: boolean }>`
+const TimeListWrapper = styled.div<{
+	useBroadwayFlowStyling?: boolean;
+	isDesktop?: boolean;
+}>`
 	display: flex;
 	${({ useBroadwayFlowStyling }) =>
 		useBroadwayFlowStyling
@@ -132,6 +139,8 @@ type TimeSelectorProps = {
 	filteredTime?: string;
 	useBroadwayFlowStyling?: boolean;
 	isDesktop?: boolean;
+	id?: string;
+	broadwayClick?: any;
 };
 
 type TimeSelectorState = any;
@@ -164,10 +173,8 @@ class TimeSelector extends React.Component<
 	}
 
 	onTimeSlotChange = (time: any, defaultSelection: any) => {
-		// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<Tim... Remove this comment to see the full error message
 		const { id, broadwayClick } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		this.props.onTimeSlotChange({ id, time, defaultSelection });
+		this.props.onTimeSlotChange?.({ id, time, defaultSelection });
 		if (broadwayClick) {
 			const { handleDateSelection, nextStep } = broadwayClick;
 			handleDateSelection(nextStep);
@@ -210,7 +217,6 @@ class TimeSelector extends React.Component<
 			>
 				<TimeListWrapper
 					className='time-list-wrapper scrollable-list'
-					// @ts-expect-error TS(2769): No overload matches this call.
 					isDesktop={this.props.isDesktop}
 					useBroadwayFlowStyling={this.props.useBroadwayFlowStyling}
 				>
@@ -227,8 +233,7 @@ class TimeSelector extends React.Component<
 	}
 }
 
-// @ts-expect-error TS(6133): 'state' is declared but its value is never read.
-const mapStateToProps = (state, ownProps) => ({
+const mapStateToProps = (_state: any, ownProps: any) => ({
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,
