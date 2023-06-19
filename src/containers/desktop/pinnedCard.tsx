@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-import { useEffect, useRef, useState } from 'react';
+import { MouseEventHandler, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -9,16 +9,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-import {
-	ProductName,
-	ProductNameWrapper,
-	ProductTitleRatingsWrapper,
-} from 'Containers/desktop/productPage';
-
-import Alert from 'Components/common/alert';
 import Conditional from 'Components/common/conditional';
-import DangerousHTML from 'Components/common/dangerousHTML';
-import HtmlSection from 'Components/common/htmlSection';
 import L1Booster from 'Components/common/l1Booster';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -30,39 +21,20 @@ import {
 	Reviews,
 } from 'Components/common/productCardComponent';
 
-import { ChevronRightSvgNew, StarSvg } from 'Assets/svg/feedPage';
+import { StarSvg } from 'Assets/svg/feedPage';
 
-import useABTesting from 'Hooks/useABTesting';
-import {
-	getExperiencePageEventCommonProperties,
-	trackEvent,
-} from 'Utils/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getAccordionIndex, truncateNumber } from 'Utils/gen';
+import { trackEvent } from 'Utils/analytics';
+import { truncateNumber } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import {
-	getCancellationPolicyContent,
 	getDescriptorList,
 	getProductCardClickUrl,
 	getProductCashback,
-	getSuffixNameFromTag,
 } from 'Utils/productUtils';
-import {
-	getCity,
-	getHost,
-	getProduct,
-	getProductCard,
-	getSandboxID,
-	getUser,
-} from 'Utils/stateUtils';
-import { getBookingLandingStageUrl } from 'Utils/urlUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
 
-import { fetchProduct } from 'Thunks/product';
-
-import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -70,24 +42,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardMediaCarousel = dynamic(
 	() => import('Components/common/mediaCarousel'),
-);
-const Drawer = dynamic(() => import('Components/common/sideDrawer'), {
-	ssr: false,
-});
-const AccordionContentSection = dynamic(
-	() => import('Components/common/accordionContentSection'),
-	{
-		ssr: false,
-	},
-);
-const Summary = dynamic(() => import('Components/common/summary'), {
-	ssr: false,
-});
-const ProductRating = dynamic(
-	() => import('Components/desktop/productRating'),
-	{
-		ssr: false,
-	},
 );
 
 const PinnedCardWrapper = styled.div`
@@ -113,25 +67,10 @@ const ProductImage = styled.div`
 	overflow: hidden;
 `;
 
-const ProductContentSection = styled.div<{ isDrawerExp: boolean }>`
-	padding: ${({ isDrawerExp }) => (isDrawerExp ? '1.8rem' : '3.2rem')} 2.4em
-		2.4em;
+const ProductContentSection = styled.div`
+	padding: 3.2rem 2.4rem 2.4rem;
 	display: flex;
 	flex-direction: column;
-	.pinned-card-summary {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
-		margin-top: 1.4rem;
-		overflow: hidden;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		& * {
-			display: none;
-		}
-		& :first-child {
-			display: block;
-		}
-	}
 `;
 const ProductHeadingLink = styled.a`
 	overflow: hidden;
@@ -199,42 +138,6 @@ const Descriptor = styled.div`
 		width: 1.6em;
 	}
 `;
-const DrawerContainer = styled.div`
-	.px-4 {
-		padding: 0 4rem;
-	}
-	font-family: 'halyard-text';
-	.short-summary {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)}
-		border-top: none;
-		padding-bottom: 2.4rem;
-		border-bottom: 1px solid ${colors.GREY_DS.G6};
-	}
-	.accordion-content {
-		margin-top: 3.2rem;
-		ul {
-			list-style: square;
-			li::marker {
-				font-size: 0.8rem;
-				line-height: 100%;
-			}
-		}
-	}
-`;
-const DrawerProductHeader = styled.div`
-	position: sticky;
-	top: 0;
-	background-color: ${colors.WHITE};
-	z-index: 100;
-	padding: 2rem 4rem 1rem;
-	box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
-	margin-bottom: 4.8rem;
-`;
-const DrawerPriceBlock = styled.div`
-	display: flex;
-	justify-content: space-between;
-	margin-bottom: 1rem;
-`;
 
 const PinnedCardCTA = styled.button`
 	background-color: ${colors.PURPS};
@@ -249,28 +152,13 @@ const PinnedCardCTA = styled.button`
 	color: ${colors.WHITE};
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 `;
-const MoreBtn = styled.span`
-	display: inline-flex !important;
-	justify-items: center;
-	align-items: baseline;
-	color: ${colors.PURPS};
-	font-family: 'halyard-text';
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 16px;
-	letter-spacing: 0.2px;
-	text-decoration: underline;
-	cursor: pointer;
-	svg {
-		margin-left: 6px;
-	}
-`;
 
 interface Props {
 	productCardInfo: any;
 	cityInfo: object;
 	lang: string;
 	hsid: any;
+	productData?: any;
 }
 
 const PINNED_IMAGE = {
@@ -279,13 +167,7 @@ const PINNED_IMAGE = {
 };
 
 const PinnedCardComponent = (props: Props) => {
-	const {
-		hsid,
-		productCardInfo = {},
-		productData = {},
-		lang,
-		getProductData,
-	} = props;
+	const { productCardInfo = {}, lang } = props;
 
 	const {
 		id,
@@ -294,176 +176,38 @@ const PinnedCardComponent = (props: Props) => {
 		listingPrice,
 		averageRating,
 		reviewCount,
-		ratingCount,
 		productURL,
 		listingAvailability,
-		media: { productImages },
-		highlights,
-		shortSummary,
-		inclusions,
-		exclusions,
-		faq,
-		ticketValidityContent,
-		summary,
-		allTags,
-		vendorSanitaryInfo,
-		vendorSanitaryImages,
-		cancellationPolicyV2: cancellationPolicy,
-		reschedulePolicy,
-		ticketValidity,
-		ticketDeliveryInfo: ticketInfo,
-		tourGroupUrl,
-	} = { ...productCardInfo, ...productData };
-
-	const cancellationPolicyContent = getCancellationPolicyContent({
 		cancellationPolicy,
-		reschedulePolicy,
-		ticketValidity,
-	});
+		media: { productImages },
+		ratingCount,
+	} = productCardInfo;
 
-	const [isOpen, setIsOpen] = useState(false);
 	const ctaRef = useRef<HTMLButtonElement>(null);
-	const variant = useABTesting({
-		shouldResolveVariant: true,
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER,
-		sandboxId: hsid,
-	});
-	const showDrawerExperiment = variant === VARIANTS.SHOW_DRAWER;
 
-	useEffect(() => {
-		if (showDrawerExperiment) getProductData({ id, lang });
-	}, [id, lang, getProductData, showDrawerExperiment]);
-
-	const sendCtaEvent = (
-		clickedCTA: boolean,
-		isSideDrawerCTA: boolean = false,
-	) => {
+	const sendCtaEvent = (clickedCTA: boolean) => {
 		const eventInformation = {
 			eventName: 'Experience Card Clicked',
 			'Tour Group ID': id,
-			'Card Type': isSideDrawerCTA
-				? 'Side Drawer'
-				: PRODUCT_CARD_TYPE.PINNED,
+			'Card Type': PRODUCT_CARD_TYPE.PINNED,
 			'CTA Clicked': clickedCTA,
 		};
 		trackEvent(eventInformation);
 	};
 
-	const handleClick = e => {
-		if (showDrawerExperiment) {
-			sendCtaEvent(true, isOpen ? true : false);
-			const clickUrl = getBookingLandingStageUrl(tourGroupUrl);
-			window.open(clickUrl, '_blank');
-		} else {
-			e.stopPropagation();
-			e.preventDefault();
-			sendCtaEvent(e.target === ctaRef?.current);
-			const clickUrl =
-				productURL ||
-				getProductCardClickUrl({
-					productCard: productCardInfo,
-					paramLang: lang,
-				});
-			window.open(clickUrl, '_blank');
-		}
-		return;
-	};
-	const sendTitleLinkEvent = () => {
-		sendCtaEvent(false);
-	};
-	const sendRatingEvent = () => {
-		trackEvent({
-			eventName: 'Ratings Widget Clicked',
-			...getExperiencePageEventCommonProperties(productData),
-		});
-	};
-	const handleRatingsClick = () => {
-		sendRatingEvent();
-		const clickUrl =
-			(productURL ||
-				getProductCardClickUrl({
-					productCard: productCardInfo,
-					paramLang: lang,
-				})) + '#reviews-section';
-		window.open(clickUrl, '_blank');
-
-		return false;
-	};
-
-	const sendMoreCtaEvent = () => {
-		const eventInformation = {
-			eventName: 'Collection Page CTA Clicked',
-			'Tour Group ID': id,
-			'CTA Type': 'Pinned Card More Details',
-			'CTA Clicked': true,
-		};
-		trackEvent(eventInformation);
-		sendDrawerEvents(true);
-	};
-	const handleMoreBtnClick = e => {
+	const handleClick: MouseEventHandler<HTMLDivElement> = e => {
 		e.stopPropagation();
 		e.preventDefault();
-		sendMoreCtaEvent();
-		setIsOpen(true);
+		sendCtaEvent(e.target === ctaRef?.current);
+		const clickUrl =
+			productURL ||
+			getProductCardClickUrl({
+				productCard: productCardInfo,
+				paramLang: lang,
+			});
+		window.open(clickUrl, '_blank');
 	};
 
-	const trackSectionViews = (
-		sectionName: string,
-		expanded: boolean,
-		target: EventTarget,
-	) => {
-		const index =
-			getAccordionIndex({
-				target,
-				selector: '.accordion-content',
-			}) + 1;
-		trackEvent({
-			eventName: 'Collection Page Accordion Viewed',
-			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
-			Expanded: expanded,
-			[ANALYTICS_PROPERTIES.RANKING]: index,
-			...getExperiencePageEventCommonProperties(productData),
-		});
-	};
-
-	const sendDrawerEvents = isOpenAction => {
-		const eventInformation = {
-			eventName:
-				'Collection Page Drawer ' +
-				(isOpenAction ? 'Opened' : 'Closed'),
-			'Tour Group ID': id,
-			'Drawer Type': 'Pinned Card Side Drawer',
-		};
-		trackEvent(eventInformation);
-	};
-
-	const trackSectionInteraction = ({
-		accordionState,
-		extractedHeading,
-		target,
-	}: {
-		accordionState: boolean;
-		extractedHeading: string;
-		target: EventTarget;
-	}) => {
-		const index =
-			getAccordionIndex({ target, selector: '.accordion-content' }) + 1;
-
-		trackEvent({
-			eventName: 'Collection Page Accordion Clicked',
-			[ANALYTICS_PROPERTIES.SECTION]: extractedHeading,
-			[ANALYTICS_PROPERTIES.EXPANDED]: !accordionState,
-			[ANALYTICS_PROPERTIES.RANKING]: index,
-		});
-	};
-
-	const shouldDisableTranslate = () => {
-		const { language } = props.productCardInfo;
-		return language === props.lang.toUpperCase();
-	};
-
-	const disableTranslate = shouldDisableTranslate();
-	const suffixProductName = getSuffixNameFromTag(allTags);
 	const constructStructuralData = averageRating > 0 && ratingCount > 0;
 	const productUrl =
 		productURL ||
@@ -489,345 +233,135 @@ const PinnedCardComponent = (props: Props) => {
 		: false;
 
 	return (
-		<>
-			<PinnedCardWrapper
-				{...(constructStructuralData && {
-					itemProp: 'product',
-					itemScope: true,
-					itemType: 'https://schema.org/Product',
-				})}
-				tabIndex={0}
-				onClick={!showDrawerExperiment ? handleClick : null}
-				role={!showDrawerExperiment && 'button'}
-			>
-				<meta itemProp='url' content={productUrl} />
-				<meta itemProp='name' content={name} />
-				<meta itemProp='image' content={prefixedImageUrl} />
-				<Conditional if={hasFreeCancellation}>
-					<L1Booster
-						style={{
-							top: '1.2rem',
-							left: '1.2rem',
-						}}
-						boosterText={strings.PPD_FREE_CANCEL}
-					/>
-				</Conditional>
-				<ProductImage>
-					<ProductCardMediaCarousel
-						images={productImages}
-						width={PINNED_IMAGE.WIDTH}
-						height={PINNED_IMAGE.HEIGHT}
-						id={id}
-					/>
-				</ProductImage>
-				<ProductContentSection isDrawerExp={showDrawerExperiment}>
-					<Link prefetch={false} href={productUrl} passHref>
-						<ProductHeadingLink
-							target='_blank'
-							rel='noopener noreferrer'
-							className='block'
-							onClick={sendTitleLinkEvent}
-						>
-							<LH3 className={'product-name block'}>{name}</LH3>
-						</ProductHeadingLink>
-					</Link>
-					<ProductRatingContainer
-						className='product-review-wrapper pinned-cards-rating-container'
-						{...(constructStructuralData && {
-							itemProp: 'aggregateRating',
-							itemScope: true,
-							itemType: 'https://schema.org/AggregateRating',
-						})}
-					>
-						<Ratings>
-							<div className='product-rating'>
-								<LSpan className={'rating-count'}>
-									{averageRating
-										? averageRating.toFixed(1)
-										: strings.CMN_NEW}
-								</LSpan>
-								<Conditional if={averageRating}>
-									<StarSvg className='star-svg' />
-								</Conditional>
-							</div>
-							<Conditional if={constructStructuralData}>
-								<meta itemProp='bestRating' content={'5'} />
-								<meta itemProp='worstRating' content={'1'} />
-								<meta
-									itemProp='ratingValue'
-									content={averageRating}
-								/>
-								<meta
-									itemProp='ratingCount'
-									content={ratingCount}
-								/>
-								<meta
-									itemProp='reviewCount'
-									content={reviewCount}
-								/>
-								<Reviews
-									className={
-										'review-count pinned-card-review-count'
-									}
-								>
-									({truncateNumber(ratingCount)})
-								</Reviews>
-							</Conditional>
-						</Ratings>
-					</ProductRatingContainer>
-					<Conditional if={showDrawerExperiment}>
-						<div css={{ position: 'relative' }}>
-							<DangerousHTML
-								className='pinned-card-summary'
-								html={shortSummary}
-							/>
-						</div>
-					</Conditional>
-					<Conditional if={hasSellingOutFastBooster}>
-						<ProductBoostersL3>
-							<LSpan className={'l3-boosters'}>
-								{strings.BOOSTERS.SELLING_OUT_FAST}
-							</LSpan>
-						</ProductBoostersL3>
-					</Conditional>
-					<ProductDescriptorsContent
-						topMargin={!hasSellingOutFastBooster}
-					>
-						{descriptorsList.map(item => {
-							const { icon, label } = item;
-							const DescriptorSVG = descriptorSvg[icon];
-							return (
-								<Descriptor key={label}>
-									<DescriptorSVG />
-									<LSpan className={'descriptor-name'}>
-										{label}
-									</LSpan>
-								</Descriptor>
-							);
-						})}
-					</ProductDescriptorsContent>
-				</ProductContentSection>
-				<ProductDescriptorsSection>
-					<VDivider />
-					<div className='content'>
-						<PriceContainer $isPinnedCard>
-							<PriceBlock
-								isPinnedCard
-								listingPrice={listingPrice}
-								showSavings={true}
-								cashback={cashback}
-							/>
-						</PriceContainer>
-						<PinnedCardCTA ref={ctaRef} onClick={handleClick}>
-							{strings.CBB_CHECK_AVAIL}
-						</PinnedCardCTA>
-						<Conditional if={showDrawerExperiment}>
-							<MoreBtn
-								className='block'
-								onClick={handleMoreBtnClick}
-							>
-								{strings.COLLECTIONS_PAGE.PINNED_CARD_READ_MORE}
-								<ChevronRightSvgNew
-									height={10}
-									stroke={colors.PURPS}
-								/>
-							</MoreBtn>
-						</Conditional>
-					</div>
-				</ProductDescriptorsSection>
-			</PinnedCardWrapper>
-
-			<Conditional if={showDrawerExperiment}>
-				<Drawer
-					isOpen={isOpen}
-					onClose={() => {
-						sendDrawerEvents(false);
-						setIsOpen(false);
-					}}
-					position='right'
+		<PinnedCardWrapper
+			{...(constructStructuralData && {
+				itemProp: 'product',
+				itemScope: true,
+				itemType: 'https://schema.org/Product',
+			})}
+			tabIndex={0}
+			onClick={handleClick}
+			role={'button'}
+		>
+			<meta itemProp='url' content={productUrl} />
+			<meta itemProp='name' content={name} />
+			<meta itemProp='image' content={prefixedImageUrl} />
+			<Conditional if={hasFreeCancellation}>
+				<L1Booster
 					style={{
-						width: '50%',
-						maxWidth: '708px',
+						top: '1.2rem',
+						left: '1.2rem',
 					}}
-				>
-					<DrawerContainer>
-						<>
-							<DrawerProductHeader>
-								<ProductTitleRatingsWrapper>
-									<ProductNameWrapper>
-										<ProductName data-qa-marker='product-name'>
-											{name}
-											{suffixProductName}
-										</ProductName>
-									</ProductNameWrapper>
-									<Conditional
-										if={constructStructuralData > 0}
-									>
-										<ProductRating
-											reviewsCount={reviewCount}
-											numRatings={ratingCount}
-											avgRating={averageRating}
-											onClick={handleRatingsClick}
-										/>
-									</Conditional>
-								</ProductTitleRatingsWrapper>
-								<DrawerPriceBlock>
-									<PriceBlock
-										isPinnedCard
-										listingPrice={listingPrice}
-										showSavings={true}
-										cashback={cashback}
-									/>
-									<PinnedCardCTA onClick={handleClick}>
-										{strings.CBB_CHECK_AVAIL}
-									</PinnedCardCTA>
-								</DrawerPriceBlock>
-							</DrawerProductHeader>
-							<div className='px-4'>
-								<Conditional if={shortSummary}>
-									<div className='short-summary'>
-										<HtmlSection
-											// @ts-expect-error
-											htmlContent={shortSummary}
-											disableTranslate={disableTranslate}
-										/>
-									</div>
-								</Conditional>
-								<Conditional
-									if={
-										vendorSanitaryInfo &&
-										vendorSanitaryImages
-									}
-								>
-									<Alert
-										info={vendorSanitaryInfo}
-										images={vendorSanitaryImages}
-									/>
-								</Conditional>
-								<Conditional if={inclusions}>
-									<AccordionContentSection
-										heading={strings.PP_HEADING_INCLUSIONS}
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_INCLUSIONS
-										}
-										htmlContent={inclusions}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-										isAccordionPanelOpen
-									/>
-								</Conditional>
-								<Conditional if={exclusions}>
-									<AccordionContentSection
-										heading={strings.PP_HEADING_EXCLUSIONS}
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
-										}
-										htmlContent={exclusions}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-										isAccordionPanelOpen
-									/>
-								</Conditional>
-								<Conditional if={!highlights && summary}>
-									<Summary
-										content={summary}
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_SUMMARY
-										}
-										disableTranslate={disableTranslate}
-										sectionMaxHeights={350}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-										isAccordionPanelOpen
-									/>
-								</Conditional>
-								<Conditional if={cancellationPolicyContent}>
-									<AccordionContentSection
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
-										}
-										htmlContent={cancellationPolicyContent}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-										isAccordionPanelOpen
-									/>
-								</Conditional>
-								<Conditional if={ticketValidityContent}>
-									<AccordionContentSection
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
-										}
-										// @ts-expect-error
-										htmlContent={ticketValidityContent}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-									/>
-								</Conditional>
-								<Conditional if={highlights && summary}>
-									<Summary
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_SUMMARY
-										}
-										content={summary}
-										disableTranslate={disableTranslate}
-										sectionMaxHeights={350}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-									/>
-								</Conditional>
-								<Conditional if={faq}>
-									<AccordionContentSection
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_FAQ
-										}
-										htmlContent={faq}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-									/>
-								</Conditional>
-								<Conditional if={ticketInfo}>
-									<AccordionContentSection
-										heading={strings.PP_HEADING_MY_TICKETS}
-										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_MY_TICKETS
-										}
-										htmlContent={ticketInfo}
-										disableTranslate={disableTranslate}
-										trackSectionViews={trackSectionViews}
-										trackSectionClick={
-											trackSectionInteraction
-										}
-									/>
-								</Conditional>
-							</div>
-						</>
-					</DrawerContainer>
-				</Drawer>
+					boosterText={strings.PPD_FREE_CANCEL}
+				/>
 			</Conditional>
-		</>
+			<ProductImage>
+				<ProductCardMediaCarousel
+					images={productImages}
+					width={PINNED_IMAGE.WIDTH}
+					height={PINNED_IMAGE.HEIGHT}
+					id={id}
+				/>
+			</ProductImage>
+			<ProductContentSection>
+				<Link prefetch={false} href={productUrl} passHref>
+					<ProductHeadingLink
+						target='_blank'
+						rel='noopener noreferrer'
+						className='block'
+					>
+						<LH3 className={'product-name block'}>{name}</LH3>
+					</ProductHeadingLink>
+				</Link>
+				<ProductRatingContainer
+					className='product-review-wrapper pinned-cards-rating-container'
+					{...(constructStructuralData && {
+						itemProp: 'aggregateRating',
+						itemScope: true,
+						itemType: 'https://schema.org/AggregateRating',
+					})}
+				>
+					<Ratings>
+						<div className='product-rating'>
+							<LSpan className={'rating-count'}>
+								{averageRating
+									? averageRating.toFixed(1)
+									: strings.CMN_NEW}
+							</LSpan>
+							<Conditional if={averageRating}>
+								<StarSvg className='star-svg' />
+							</Conditional>
+						</div>
+						<Conditional if={constructStructuralData}>
+							<meta itemProp='bestRating' content={'5'} />
+							<meta itemProp='worstRating' content={'1'} />
+							<meta
+								itemProp='ratingValue'
+								content={averageRating}
+							/>
+							<meta
+								itemProp='ratingCount'
+								content={ratingCount}
+							/>
+							<meta
+								itemProp='reviewCount'
+								content={reviewCount}
+							/>
+							<Reviews
+								className={
+									'review-count pinned-card-review-count'
+								}
+							>
+								({truncateNumber(ratingCount)})
+							</Reviews>
+						</Conditional>
+					</Ratings>
+				</ProductRatingContainer>
+				<Conditional if={hasSellingOutFastBooster}>
+					<ProductBoostersL3>
+						<LSpan className={'l3-boosters'}>
+							{strings.BOOSTERS.SELLING_OUT_FAST}
+						</LSpan>
+					</ProductBoostersL3>
+				</Conditional>
+				<ProductDescriptorsContent
+					topMargin={!hasSellingOutFastBooster}
+				>
+					{descriptorsList.map((item: any) => {
+						const { icon, label } = item;
+						const DescriptorSVG = descriptorSvg[icon];
+						return (
+							<Descriptor key={label}>
+								<DescriptorSVG />
+								<LSpan className={'descriptor-name'}>
+									{label}
+								</LSpan>
+							</Descriptor>
+						);
+					})}
+				</ProductDescriptorsContent>
+			</ProductContentSection>
+			<ProductDescriptorsSection>
+				<VDivider />
+				<div className='content'>
+					<PriceContainer $isPinnedCard>
+						<PriceBlock
+							isPinnedCard
+							listingPrice={listingPrice}
+							showSavings={true}
+							cashback={cashback}
+						/>
+					</PriceContainer>
+					<PinnedCardCTA ref={ctaRef}>
+						{strings.CBB_CHECK_AVAIL}
+					</PinnedCardCTA>
+				</div>
+			</ProductDescriptorsSection>
+		</PinnedCardWrapper>
 	);
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const {
 		id,
 		router: {
@@ -838,21 +372,12 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = productCardInfo?.['cityCode'];
 	const cityInfo = getCity(state, cityCode);
 	return {
-		user: getUser(state),
-		host: getHost(state),
-		hsid: getSandboxID(state),
-		productData: getProduct(state, id),
 		productCardInfo,
 		cityInfo,
 		lang,
-		cookies: ownProps.cookies,
 	};
 };
-const mapDispatchToProps = {
-	getProductData: fetchProduct,
-};
-const PinnedCard = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(PinnedCardComponent),
-);
+
+const PinnedCard = withRouter(connect(mapStateToProps)(PinnedCardComponent));
 
 export default PinnedCard;

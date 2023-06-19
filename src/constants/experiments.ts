@@ -11,8 +11,6 @@ export enum VARIANTS {
 	SELECT_PAX_ON_SELECT_SCREEN = 'Treatment',
 	SHOW_REVIEW_MEDIA = 'Treatment',
 	HIDE_REVIEW_MEDIA = 'Control',
-	HIDE_DRAWER = 'Control',
-	SHOW_DRAWER = 'Treatment',
 	//Confirmation page retention discount
 	SHOW_CONFIRMATION_PAGE_DISCOUNT = 'Control',
 	HIDE_CONFIRMATION_PAGE_DISCOUNT = 'Treatment',
@@ -23,7 +21,6 @@ export const EXPERIMENT_NAMES = {
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
 	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
-	PINNED_CARD_SIDE_DRAWER: 'Pinned Card Side Drawer Experiment',
 	//confirmation page retention discount
 	CONFIRMATION_PAGE_BILINK_EXPERIMENT: 'Confirmation Page Bilink Experiment',
 };
@@ -54,11 +51,6 @@ export const EXPERIMENTS = {
 		EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
 		[VARIANTS.SHOW_REVIEW_MEDIA, VARIANTS.HIDE_REVIEW_MEDIA],
 		[100, 0],
-	),
-	[EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER]: new Experiment(
-		EXPERIMENT_NAMES.PINNED_CARD_SIDE_DRAWER,
-		[VARIANTS.HIDE_DRAWER, VARIANTS.SHOW_DRAWER],
-		[50, 50],
 	),
 	[EXPERIMENT_NAMES.CONFIRMATION_PAGE_BILINK_EXPERIMENT]: new Experiment(
 		EXPERIMENT_NAMES.CONFIRMATION_PAGE_BILINK_EXPERIMENT,
