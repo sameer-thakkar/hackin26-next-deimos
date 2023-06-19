@@ -34,16 +34,18 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
-
+	const feedSectionHeader = title
+		? `${title} ${
+				cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
+		  }`
+		: '';
 	return (
 		<div className={className || 'expanded-category'} id={constructorId}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
 				<Heading className='feed-elements-heading core-section-header-container'>
-					<h2 className={'heading-text'}>{`${title} ${
-						cityDisplayName
-							? `${strings.IN} ${cityDisplayName}`
-							: ''
-					}`}</h2>
+					<h2 css={{ minHeight: '1rem' }} className={'heading-text'}>
+						{feedSectionHeader}
+					</h2>
 				</Heading>
 			</TrackScrollIntoView>
 			<RevampedProductCardGrid

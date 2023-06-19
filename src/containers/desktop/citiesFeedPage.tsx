@@ -364,10 +364,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const cityCode = getApiString(ownProps.router.query.city);
-	const sections =
-		getCategoryFeedSections(state, cityCode).filter(
-			(section: any) => section.title,
-		) || [];
+	const sections = getCategoryFeedSections(state, cityCode) || [];
+	sections.forEach((section: any) => {
+		section.title = section.title ?? '';
+	});
 
 	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
 	const recommendedProductIds =

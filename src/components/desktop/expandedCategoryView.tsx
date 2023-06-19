@@ -32,12 +32,15 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
+	const feedSectionHeader = title
+		? `${title} ${
+				cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
+		  }`
+		: '';
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
 			<FeedSectionHeader
-				title={`${title} ${
-					cityDisplayName ? `${strings.IN} ${cityDisplayName}` : ''
-				}`}
+				title={feedSectionHeader}
 				onScrollIntoView={onScrollIntoView}
 			>
 				<Conditional if={productIds.length > 4}>
