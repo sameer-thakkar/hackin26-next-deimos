@@ -11,6 +11,7 @@ import ApplePayButton from 'Components/common/applePayButton';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PageLoader from 'Components/common/pageLoader';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import PayPalButton from 'Components/common/payPalButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -82,9 +83,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		host: PropTypes.string,
 	};
 
-	// @ts-expect-error TS(2416): Property 'state' in type 'SeatmapCheckout' is not ... Remove this comment to see the full error message
-	state = {
-		isBookingDetailsError: true,
+	state: any = {
 		isKeyBoardOpen: false,
 		initialWidth: window.innerWidth,
 		initialHeight: window.innerHeight,
@@ -93,6 +92,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		checkoutStarted: false,
 		paymentMethod: null,
 		showLoader: false,
+		isBookNowClicked: false,
 	};
 
 	componentDidMount() {
@@ -109,8 +109,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			booking,
 			pricing,
 		});
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onFetchSeatmapBreakup({ id, booking, pricing });
+
+		onFetchSeatmapBreakup?.({ id, booking, pricing });
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		window.addEventListener('resize', this.handleResize);
 	}
@@ -123,13 +123,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			customPaymentFieldValues,
 			pricing,
 		} = this.props;
-		const {
-			windowWidth,
-			windowHeight,
-			checkoutStarted,
-			isBookingDetailsError,
-			paymentMethod,
-		} = this.state;
+		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
+			this.state;
 		const {
 			booking: prevBooking,
 			supportedPaymentMethods: prevSupportedPaymentMethods,
@@ -147,21 +142,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			});
 		}
 		const breakup = getBreakupObject(booking);
-		const finalPrice = getPricePayable(breakup);
-		const { paxAvailability, paxValidation, tour } =
-			this.getProcessedData();
-		const bookingDataValidity = validateBookingData({
-			booking,
-			paymentCard,
-			finalPrice,
-			paymentMethod,
-			supportedPaymentMethods,
-			customPaymentFieldValues,
-			isCombo: (this as any).isCombo,
-			paxAvailability,
-			paxValidation,
-			tour,
-		});
+
 		if (breakup) {
 			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
@@ -176,13 +157,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 				);
 			}
 		}
-		if (isBookingDetailsError === bookingDataValidity.isValid) {
-			this.setState({
-				isBookingDetailsError: !bookingDataValidity.isValid,
-			});
-		}
+
 		const bookingStatus = this.getBookingStatus(booking);
-		//Re-enable the Book Button if Error Comes
 		if (
 			bookingStatus === BOOKING_STATUS.ERROR &&
 			bookingStatus !== this.getBookingStatus(prevProps.booking)
@@ -311,8 +287,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 						this.makeSeatmapBooking(
 							() => {
 								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
+								onStageChange?.();
 							},
 							onFailure,
 							applePayInfo,
@@ -326,8 +301,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 						this.makeSeatmapBooking(
 							() => {
 								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
+								onStageChange?.();
 							},
 							onFailure,
 							gPayInfo,
@@ -356,7 +330,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	onClickBook = () => {
-		// @ts-expect-error TS(2339): Property 'isBookNowClicked' does not exist on type... Remove this comment to see the full error message
 		const { isBookNowClicked, paymentMethod } = this.state;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
 			this.setState(
@@ -380,9 +353,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	getButtonAction = () => ({
-		callToAction: this.state.isBookingDetailsError
-			? strings.PROCEED_TO_PAYMENT
-			: strings.CPCB_CONFIRM_N_PAY,
+		callToAction: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
 
@@ -399,6 +370,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			onPromoCodeInputChange,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
+			setPaymentError,
 		} = this.props;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
@@ -439,6 +411,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}
 					/>
+
+					<Conditional if={!isApplePaySelected}>
+						<PaymentFailureModal
+							booking={booking}
+							bookingStatus={bookingStatus}
+							setPaymentError={setPaymentError}
+							isMobile
+						/>
+					</Conditional>
+
 					<BookingUserDetails
 						// @ts-expect-error TS(2322): Type '{ isSeatMap: boolean; profileType: any; }' i... Remove this comment to see the full error message
 						isSeatMap={true}

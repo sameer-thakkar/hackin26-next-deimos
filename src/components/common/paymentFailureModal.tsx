@@ -32,7 +32,7 @@ const PaymentStatusModal = styled.div<{ isPending?: boolean }>`
 		text-align: center;
 	}
 
-	.slideup-popup-content-wrapper {
+	& > div .slideup-popup-content-wrapper {
 		min-height: ${({ isPending }) => (isPending ? '30%' : '25%')};
 		max-height: 50%;
 		height: auto;
