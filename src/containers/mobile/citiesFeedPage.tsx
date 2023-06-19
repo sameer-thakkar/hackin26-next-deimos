@@ -461,7 +461,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const recommendedProductIds =
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
 			?.productIdList || [];
-	const sections = getCategoryFeedSections(state, cityCode) || [];
+	const sections =
+		getCategoryFeedSections(state, cityCode).filter(
+			(section: any) => section.title,
+		) || [];
 	const pageType = getCurrentPage(state);
 	const blogPosts = getBlogsByCityCode({ state, cityCode });
 
