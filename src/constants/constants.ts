@@ -1525,7 +1525,7 @@ export enum seatMapListenerType {
 	priceListClosed = 'priceListClosed',
 	clearFilterClicked = 'clearFilterClicked',
 	applyFilterClicked = 'applyFilterClicked',
-};
+}
 
 export const LOCALE_MAP = {
 	en: 'en_US',
@@ -1648,7 +1648,7 @@ export const HEADOUT_HELP_NUMBERS = {
 	AUS: '+61370663969',
 	USA: '+1 347 897 0100',
 	FR: '+33644632370',
-	UK: '(+44) 0 203 828 9198',
+	UK: '(+44) 117 325 5305',
 	ES: '+34518890338',
 	UAE: '+9718000321171',
 };
