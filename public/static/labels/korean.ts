@@ -864,12 +864,12 @@ export const KO = {
 		SHOW_MORE: '더 보기',
 		WORLD_COLLECTION: '전세계 콜렉션',
 		WORLD_EXPERIENCES: '전세계 상품',
-		SHOWING_RESULTS: 'Showing results for',
+		SHOWING_RESULTS: '검색 결과:',
 		NOTHING_FOUND: '{0} 관련 내용이 없습니다',
 		NO_RESULT_FOUND: '결과가 없습니다',
 		NO_RESULT_SUBTEXT:
 			'검색하신 내용과 일치하는 여행지를 찾을 수 없습니다.',
-		GO_HOME: 'Home',
+		GO_HOME: '홈',
 	},
 	NOT_SUPPORTED_POPUP: {
 		TITLE: '해당 브라우저는 지원되지 않습니다.',
@@ -896,9 +896,16 @@ export const KO = {
 		LANGUAGE_CHANGE: '{0}로 언어 변경',
 	},
 	CHECKOUT_PAGE: {
-		PAY_WITH_CARD: 'Pay with card',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
-		BOOK_WITH: 'Book with ',
+		SUBSCRIPTION_TEXT:
+			'회원 전용 상품 및 맞춤형 제안 및 업데이트를 이용하실 수 있습니다. 언제든 구독을 취소할 수 있습니다.',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: '업데이트 및 제안을 받지 않습니다.',
+			WHATSAPP:
+				'이메일 또는 Whatsapp으로 업데이트 및 제안을 받지 않습니다.',
+		},
+		SELECT_PAYMENT_OPTION: '결제 옵션을 선택하세요',
+		PAY_WITH_CARD: '카드 결제',
+		BOOK_WITH: '예약: ',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: '해당 좌석은 더이상 이용 불가합니다.',
@@ -1084,6 +1091,7 @@ export const KO = {
 	RETRY_PAYMENT: '다시 결제',
 	MUST_DO_THINGS_IN_CITY: '{0}에서 반드시 해봐야 할 체험',
 	SEE_TICKETS: '티켓 보기',
+	SELECTED: '선택 완료',
 	BROADWAY_SELECT: {
 		TIMEOUT_TEXT:
 			'확보 시간이 지나 좌석이 해제되었습니다. 결제를 진행하려면 날짜와 섹션을 다시 선택해 주세요.',
