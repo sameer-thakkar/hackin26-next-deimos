@@ -1188,7 +1188,7 @@ export const ID = {
 		},
 		SELF_CREDIT_TERMS: 'Kebijakan kredit Headout,',
 	},
-	FUTURE_DISCOUNTS: {
+	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
 			HEADING: 'Pembayaran Dikonfirmasi',
 			SUB_HEADING: 'Anda telah membeli Reservasi',
@@ -1310,8 +1310,12 @@ export const ID = {
 		},
 	},
 	WALLET_PAGE_BUY_CREDITS: {
-		BASE_CURRENCY: 'Kredit tersebut sangat bermanfaat',
-		VALIDITY: 'Kredit Anda akan berlaku selamanya',
+		BASE_CURRENCY: 'Itu berharga',
+		VALIDITY: 'Kreditmu akan berlaku selamanya',
+		HEADING: 'Dapatkan bonus kredit 25%!',
+		SUB_TEXT:
+			'Kamu juga bisa membeli kredit Headout dan mendapatkan bonus kredit hingga 25%.',
+		CTA_TEXT: 'Beli Sekarang',
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
@@ -1779,4 +1783,28 @@ export const ID = {
 			'Tim reservasi kami sedang menanganinya. Anda akan dikabari dalam 1 jam ke depan. Berikut ini adalah perubahan yang Anda minta',
 		RESCHEDULE_SHEET_CTA: 'Oke',
 	},
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'Kita semua suka fleksibilitas',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Nikmati kebebasan untuk memesan tanpa harus memilih tanggal',
+			WITH_VALIDITY:
+				'Nikmati kebebasan untuk pergi kapan saja pada atau sebelum',
+		},
+	},
+	B1G1: 'Beli 1 Gratis 1',
+	LESS_IS_MORE_TITLE: 'Lebih sedikit lebih baik',
+	LESS_IS_MORE_TEXT:
+		'Di Headout, kamu akan menemukan penawaran terbaik. Biar kami yang repot, kamu tidak perlu.',
+	GREED_IS_GOOD_TITLE: 'Menginginkan banyak hal itu tidak masalah',
+	GREED_IS_GOOD_TEXT:
+		'Selain kualitas, kamu juga mendapatkan harga termurah, ketersediaan menit terakhir, serta dukungan 24 jam 7 hari.',
+	WE_DONT_JUDGE_TITLE: 'Kami tidak akan menghakimi',
+	WE_DONT_JUDGE_TEXT:
+		'Baik untuk bertamasya ke destinasi yang sering maupun jarang dikunjungi, baik tur maupun pertunjukan, permainan maupun museum, kami punya semuanya.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Banyak untungnya, tak ada ruginya',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Kamu tidak puas? Uangmu kami kembalikan. Bukannya sombong, hanya percaya diri.',
+	HOME_PAGE_BANNER_HEADING:
+		'Tur terbaik di berbagai belahan dunia yang dipilih khusus untukmu',
 };

@@ -118,6 +118,7 @@ export const AR = {
 	PPD_MOBILE_TICKET: 'تذكرة إلكترونية',
 	PPD_HOTEL_PICKUP: 'الاستقبال من الفندق',
 	PPD_INSTANT_CONFIRMATION: 'تأكيد فوري',
+	FLEXIBLE_DURATION: 'أوقات مرنة',
 	PPD_SKIP_LINE: 'تخطى خط الانتظار',
 	PPD_FLEXI_DATE: 'مواعيد مرنة',
 	PPD_FLEXI_HOURS: 'ساعات مرنة',
@@ -1259,8 +1260,12 @@ export const AR = {
 	TOTAL_PAID: 'مجموع المبالغ المدفوعة',
 	FAQ: 'أسئلة مكررة',
 	WALLET_PAGE_BUY_CREDITS: {
-		BASE_CURRENCY: 'هذا يساوي',
-		VALIDITY: 'رصيدك صالح الى الأبد',
+		HEADING: 'احصل على 25٪ رصيد إضافي!',
+		SUB_TEXT:
+			'يمكنك أيضًا شراء رصيد Headout والحصول على رصيد إضافي يصل إلى 25٪.',
+		CTA_TEXT: 'اشتري الآن',
+		BASE_CURRENCY: 'يستحق ذلك',
+		VALIDITY: 'رصيدك صالح للأبد',
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {

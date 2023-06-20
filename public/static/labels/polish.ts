@@ -1183,7 +1183,11 @@ export const PL = {
 	TOTAL_PAID: 'Zapłacono łącznie',
 	FAQ: 'Często zadawane pytania',
 	WALLET_PAGE_BUY_CREDITS: {
-		BASE_CURRENCY: 'To jest warte',
+		HEADING: 'Zdobądź 25% dodatkowych punktów!',
+		SUB_TEXT:
+			'Możesz również kupić punkty Headout i dostać do 25% dodatkowych punktów.',
+		CTA_TEXT: 'Kup teraz',
+		BASE_CURRENCY: 'To ma wartość',
 		VALIDITY: 'Twoje punkty są ważne na zawsze',
 	},
 	REFERRAL_PAGE: {
@@ -1750,4 +1754,18 @@ export const PL = {
 		},
 	},
 	B1G1: 'Kup 1, dostań 1 za darmo',
+	LESS_IS_MORE_TITLE: 'Mniej znaczy więcej',
+	LESS_IS_MORE_TEXT:
+		'W Headout znajdziesz tylko to, co najlepsze. Zrobimy brudną robotę za Ciebie',
+	GREED_IS_GOOD_TITLE: 'Zasługujesz na więcej',
+	GREED_IS_GOOD_TEXT:
+		'Poza jakością dostajesz też najlepsze ceny, opcje last-minute i wsparcie 24/7.',
+	WE_DONT_JUDGE_TITLE: 'Nie oceniamy',
+	WE_DONT_JUDGE_TEXT:
+		'Utartym szlakiem czy nie, wycieczka czy pokaz, mecz czy muzeum - mamy je wszystkie.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Z nami możesz tylko zyskać',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Nie podobało Ci się? Oddamy Ci pieniądze. To nie arogancja, tylko pewność siebie.',
+	HOME_PAGE_BANNER_HEADING:
+		'Najlepsze wycieczki na świecie wybrane specjalnie dla Ciebie',
 };

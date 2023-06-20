@@ -415,6 +415,7 @@ export const KO = {
 	CPUD_MIN_CVV_ERROR: '최소 3글자 이상 입력하셔야 합니다',
 	CPUD_EXPIRED_CARD_ERROR:
 		'유효기간이 만료된 카드이므로 다른 카드를 사용하세요',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: '내용이 맞는지 확인해 주세요',
 	CPCF_PHONE: {
 		displayname: '휴대폰 번호',
 		prompt: '국가 코드를 입력하세요',
@@ -453,7 +454,7 @@ export const KO = {
 	CPUD_EMAIL_HELPER_TEXT: '티켓이 해당 메일로 발송됩니다',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: '해당 번호로 추가 정보가 전달됩니다',
-		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+		WHATSAPP: '이메일 또는 Whatsapp으로 업데이트 및 제안을 받지 않습니다.',
 	},
 	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
 	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',
@@ -939,102 +940,108 @@ export const KO = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
 		CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'{3} {1} {2} {0}까지 무료로 취소할 수 있습니다',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welcome',
-		SUBTITLE: 'Sign in to see deals, get credits & avail exclusive offers',
-		CONTINUE_BROWSING: 'Continue browsing',
+		TITLE: '환영합니다',
+		SUBTITLE:
+			'로그인하여 할인 상품 확인, 크레딧 획득 및 독점 제공 서비스를 이용하세요',
+		CONTINUE_BROWSING: '계속 검색',
 	},
 	EMAIL_LOGIN: {
-		PLACEHOLDER: 'Email Address',
-		INPUT_ERROR: 'Please enter a valid email address',
-		INVALID: 'Invalid email address',
-		FIELD_DESC:
-			'We’ll send you a link to your email that will instantly sign you in',
-		SEND_LINK: 'Send Link',
-		CHECK: 'Check your email!',
-		EMAIL_SENT: 'Email Sent',
-		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
+		PLACEHOLDER: '이메일 주소',
+		INPUT_ERROR: '올바른 이메일 주소를 입력하세요',
+		INVALID: '잘못된 이메일 주소입니다',
+		FIELD_DESC: '즉시 로그인할 수 있는 이메일 링크를 보내드립니다',
+		SEND_LINK: '링크 전송',
+		CHECK: '이메일을 확인하세요!',
+		EMAIL_SENT: '이메일 전송 완료',
+		INSTRUCTIONS: '{0}으로 보낸 이메일 버튼을 탭하여 로그인하세요',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Around the World',
+		HEADING: '전 세계 주요 명소의 실시간 상황',
 		CONTENT: {
-			TOP: 'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
-			MIDDLE: 'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
-			END: 'Until then, stay safe and be healthy.',
+			TOP: '세계의 주요 및 문화적 명소 목록과 현재 상황을 표시하는 목록입니다. 일본, 호주, 이탈리아 등 여러 나라의 테마파크와 박물관, 관광명소가 새로운 티켓팅 방식과 안전 지침을 기반으로 다시 문을 열기 시작했습니다.',
+			MIDDLE: '일부 랜드마크는 아직 열리지 않았지만, 이들도 곧 다시 개장할 것입니다. 그날이 오면 Headout이 여러분에게 최고의 여행지를 제공할 것을 약속합니다.',
+			END: '그때까지 간강을 지키고 안전하게 보내시기 바랍니다.',
 		},
-		OPEN_IN_NEW_TAB: 'Open in a new tab',
-		LIVE: 'Live Status Updates',
-		TRACK_ATTRACTION: 'Check Attraction Status',
+		OPEN_IN_NEW_TAB: '새 탭에서 열기',
+		LIVE: '실시간 상황 업데이트',
+		TRACK_ATTRACTION: '어트랙션 상태 확인',
 	},
 	NON_EXPERIENCE: {
 		CONFIRMATION_PAGE: {
-			HEADING: 'Payment Confirmed',
-			SUB_HEADING: 'You purchased Reservation',
+			HEADING: '지불 확인',
+			SUB_HEADING: '예약 구매를 완료했습니다',
 		},
 	},
-	TOTAL_PAID: 'Total Paid',
-	FAQ: 'Frequently asked questions',
+	TOTAL_PAID: '총 지불 금액',
+	FAQ: '자주 묻는 질문',
 	WALLET_PAGE_BUY_CREDITS: {
-		HEADING: 'Get 25% bonus credits!',
+		HEADING: '25% 추가 크레딧을 받으세요!',
 		SUB_TEXT:
-			'You can also buy Headout credits and get upto 25% bonus credits.',
-		CTA_TEXT: 'Buy Now',
-		BASE_CURRENCY: 'That’s worth',
-		VALIDITY: 'Your Credits are valid forever',
+			'Headout 크레딧을 구입해 최대 25%의 추가 크레딧을 받을 수 있습니다.',
+		CTA_TEXT: '지금 구매하세요',
+		BASE_CURRENCY: '그만한 가치가 있습니다',
+		VALIDITY: '크레딧은 평생 유효합니다',
 	},
 	CITY_DROPDOWN: {
-		DEFAULT_TEXT: 'Where to?',
-		SEARCH_BAR: 'Search experiences',
-		CAROUSEL_HEADING: 'Top Destinations',
+		DEFAULT_TEXT: '어디로 갈까요?',
+		SEARCH_BAR: '지역 검색',
+		CAROUSEL_HEADING: '최고 명소',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: 'Where are you heading?',
-		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
-		CLOSE_CITIES: 'Close To You',
-		ALL_LOCATION: 'All Destinations',
-		RECENT_SEARCHES: 'Recently Viewed',
-		USE_MY_LOCATION: 'Use my location',
-		TOP_LOCATION: 'Top Locations',
-		EXPLORE_LOCATIONS: 'Explore all destinations',
-		SEARCHING: 'Searching...',
+		HEADING: '어디로 가실 건가요?',
+		SEARCH_INPUT_PLACEHOLDER: '도시, 지역 및 국가 검색',
+		CLOSE_CITIES: '근처 지역',
+		ALL_LOCATION: '모든 지역',
+		RECENT_SEARCHES: '최근에 본 지역',
+		USE_MY_LOCATION: '내 위치 이용',
+		TOP_LOCATION: '인기 명소',
+		EXPLORE_LOCATIONS: '모든 위치 검색',
+		DIGITAL_EXPERIENCES: {
+			HEADING:
+				'이곳은 아직 이용할 수 없습니다. 다른 도시를 검색하거나 저희가 제공하는 디지털 여행지를 확인하세요.',
+			CTA: '디지털 여행지 확인',
+		},
+		SEARCHING: '검색 중...',
 	},
 	HOME_PAGE: {
-		CITIES_HEADING: 'Popular Cities',
+		CITIES_HEADING: '인기 도시',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION:
-		"We're holding your tickets for the next {0}",
-	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
+	CHECKOUT_INACTIVITY_DESCRIPTION: '{0} 티켓을 보유 중입니다.',
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'요청 시간을 초과했습니다. 나중에 다시 시도해 주세요.',
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
-			'Looks like this link is invalid.\nPlease reply back to the original email with slots that work for you.',
-		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
-		SLOT_UPDATED_SUCCESS:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+			'잘못된 링크입니다.\n해당 슬롯이 있는 원본 이메일로 회신해 주십시오.',
+		PLEASE_SELECT_VALID_SLOT: '올바른 슬롯을 선택하세요.',
+		SLOT_UPDATED_SUCCESS: '슬롯을 업데이트했습니다. 즉시 표를 받으세요.',
 	},
 	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
+		HEADER: '저희는 매우 유연합니다.',
 		DESCRIPTION: {
 			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
+				'날짜를 선택하지 않아도 자유롭게 예약할 수 있습니다.',
+			WITH_VALIDITY: '언제든 자유롭게 여행을 떠날 준비를 하세요',
 		},
 	},
-	B1G1: 'Buy 1 Get 1 Free',
-	LESS_IS_MORE_TITLE: 'Less is more',
+	B1G1: '1장 구매 시 1장 무료',
+	LESS_IS_MORE_TITLE: '적을수록 좋습니다',
 	LESS_IS_MORE_TEXT:
-		'At Headout, you only find the best. We do the dirty work so you don’t have to.',
-	GREED_IS_GOOD_TITLE: 'Greed is good',
+		'Headout은 최고의 여행지만 제공합니다. 거추장스러운 일은 저희가 할 테니, 여러분은 편하게 이용하세요.',
+	GREED_IS_GOOD_TITLE: '욕심은 많을수록 좋습니다.',
 	GREED_IS_GOOD_TEXT:
-		'With quality, you also get lowest prices, last-minute availability and 24x7 support.',
-	WE_DONT_JUDGE_TITLE: 'We don’t judge',
+		'우수한 품질과 최저의 가격, 막바지 구매 및 24시간 고객 지원을 이용하실 수 있습니다',
+	WE_DONT_JUDGE_TITLE: '저희는 가리지 않습니다',
 	WE_DONT_JUDGE_TEXT:
-		'Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.',
-	NO_PAIN_ONLY_GAIN_TITLE: 'No pain, only gain',
+		'별난 곳부터 명소, 여행과 공연, 게임부터 박물관까지 모든 것을 다룹니다',
+	NO_PAIN_ONLY_GAIN_TITLE: '힘을 들일 필요 없이 편하게 누리세요',
 	NO_PAIN_ONLY_GAIN_TEXT:
-		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
+		'마음에 들지 않으셨나요? 즉시 환불해 드리겠습니다. 허세가 아닙니다. 자신 있게 권해드립니다.',
 	HOME_PAGE_BANNER_HEADING:
-		"The world's best experiences curated just for you",
+		'여러분을 위한 세계 최고의 여행지를 준비하였습니다',
 	EXTENDED_VALIDITY: '유효 기간 연장',
 	FILTER: '필터',
 	SORT_BY: '정렬 방식',
@@ -1086,8 +1093,14 @@ export const KO = {
 			'여행이 시작되기 최대 {0}시간 전까지 티켓을 취소하고 전액 환불을 받을 수 있습니다.',
 		CANCELLABLE_DAYS:
 			'여행이 시작되기 최대 {0}일 전까지 티켓을 취소하고 전액 환불을 받을 수 있습니다.',
+		CANCELLABLE_UNTIL_TIME:
+			'{1} 현지 시간 기준 {0}까지 무료로 취소할 수 있습니다.',
+	},
+	VALIDITY: {
+		VALID_UNTIL: '유효기간: {0}',
 	},
 	NUMBER_OF_PAYMENT_METHODS: '{0}개 옵션을 사용할 수 있습니다',
+	SELECT_PAYMENT_METHOD: '결제 수단을 선택하여 계속하세요.',
 	EACH: '각',
 	RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: '일정 변경 진행 중',
