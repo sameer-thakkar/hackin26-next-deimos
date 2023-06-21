@@ -48,8 +48,6 @@ const CommonHeader = (props: any) => {
 		router: { query, pathname, asPath },
 		currentPage,
 		setFetchNearbyCities,
-		handleSearchBarDropdown,
-		searchBarDropdownStatus,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
@@ -90,8 +88,6 @@ const CommonHeader = (props: any) => {
 			key='desktop-header'
 			location={location}
 			setFetchNearbyCities={setFetchNearbyCities}
-			searchBarDropdownStatus={searchBarDropdownStatus}
-			handleSearchBarDropdown={handleSearchBarDropdown}
 			paramLang={lang}
 			homePageTransparentBar={homePageTransparentBar}
 		/>
@@ -103,8 +99,6 @@ const CommonHeader = (props: any) => {
 			// @ts-expect-error TS(2322): Type '{ key: string; show: boolean; location: { qu... Remove this comment to see the full error message
 			location={location}
 			setFetchNearbyCities={setFetchNearbyCities}
-			searchBarDropdownStatus={searchBarDropdownStatus}
-			handleSearchBarDropdown={handleSearchBarDropdown}
 			homePageTransparentBar={homePageTransparentBar}
 		/>
 	);

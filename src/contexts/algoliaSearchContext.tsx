@@ -1,9 +1,11 @@
 import React, { createContext } from 'react';
-import algoliasearch from 'algoliasearch/lite';
+import algoliasearch, { SearchClient, SearchIndex } from 'algoliasearch/lite';
 
 import { getAlgoliaConfig } from 'Utils/keyUtils';
 
-export const AlgoliaSearchContext = createContext(null);
+export const AlgoliaSearchContext = createContext<{
+	[key: string]: SearchIndex;
+}>({});
 
 const AlgoliaSearchContextProvider = ({
 	children,
@@ -11,14 +13,14 @@ const AlgoliaSearchContextProvider = ({
 	lang,
 	isBookingPage,
 }: any) => {
-	const [algoliaClient, setAlgoliaClient] = React.useState(null);
+	const [algoliaClient, setAlgoliaClient] =
+		React.useState<SearchClient | null>(null);
 
 	React.useEffect(() => {
 		const { APPLICATION_ID, SEARCH_API } = getAlgoliaConfig();
 		const agClient = isBookingPage
 			? null
 			: algoliasearch(APPLICATION_ID, SEARCH_API);
-		// @ts-expect-error TS(2345): Argument of type 'SearchClient | null' is not assi... Remove this comment to see the full error message
 		setAlgoliaClient(agClient);
 	}, [isBookingPage]);
 
@@ -26,23 +28,27 @@ const AlgoliaSearchContextProvider = ({
 		searchIndexes,
 		algoliaClient,
 		lang,
-	}: any) => {
-		const initiatedSearchIndexes = {};
+	}: {
+		searchIndexes: { [key: string]: string };
+		algoliaClient: SearchClient | null;
+		lang: string;
+	}) => {
+		const initiatedSearchIndexes: {
+			[key: string]: SearchIndex;
+		} = {};
 		Object.keys(searchIndexes).forEach(
 			searchIndex =>
-				// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 				(initiatedSearchIndexes[searchIndex] = algoliaClient?.initIndex(
 					`${searchIndexes[searchIndex]}${
 						searchIndex !== 'citySearchIndex' ? `-${lang}` : ''
 					}`,
-				)),
+				)!),
 		);
 		return initiatedSearchIndexes;
 	};
 
 	return (
 		<AlgoliaSearchContext.Provider
-			// @ts-expect-error TS(2322): Type '{}' is not assignable to type 'null'.
 			value={getAllAlgoliaIndexes({
 				searchIndexes,
 				algoliaClient,

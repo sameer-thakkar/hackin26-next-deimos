@@ -68,6 +68,7 @@ export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
 export const verifyMicroauth =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 
+
 		({ id, microauthTransactionId, microauthRequest, callback }) =>
 		(dispatch: any) => {
 			const request = getPostRequest(microauthRequest);

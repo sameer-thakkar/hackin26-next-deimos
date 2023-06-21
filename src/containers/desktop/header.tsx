@@ -65,6 +65,7 @@ import { changeCity } from 'Actions/city';
 
 import {
 	ALL_COLLECTIONS,
+	DESKTOP_HEADER_CLASSNAME,
 	DESKTOP_HEADER_Z_INDEX,
 	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
@@ -77,8 +78,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const UniversalSearchStrip = dynamic(
-	() => import('Components/desktop/universalSearchStrip'),
+const UniversalSearch = dynamic(
+	() => import('Containers/desktop/universalSearch'),
 );
 const CategoriesDropdownInformation = dynamic(
 	() => import('Containers/desktop/categoriesDropdownInformation'),
@@ -474,8 +475,6 @@ type HeaderElementsProps = {
 	host?: string;
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
-	handleSearchBarDropdown?: (...args: any[]) => any;
-	searchBarDropdownStatus?: string;
 };
 
 type HeaderElementsState = any;
@@ -826,8 +825,6 @@ class HeaderElements extends React.Component<
 			host,
 			fetchingStatus,
 			location,
-			// @ts-expect-error TS(2339): Property 'query' does not exist on type 'Readonly<... Remove this comment to see the full error message
-			query,
 			paramLang,
 			currentCityCode,
 			showDownloadHeadoutApp,
@@ -838,8 +835,6 @@ class HeaderElements extends React.Component<
 			languageCode,
 			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
 			setFetchNearbyCities,
-			handleSearchBarDropdown,
-			searchBarDropdownStatus,
 			currentPage,
 			// @ts-expect-error TS(2339): Property 'homePageTransparentBar' does not exist o... Remove this comment to see the full error message
 			homePageTransparentBar,
@@ -872,7 +867,7 @@ class HeaderElements extends React.Component<
 		return (
 			<HeaderWrapperStyled
 				currentPage={currentPage}
-				className='header-wrapper'
+				className={DESKTOP_HEADER_CLASSNAME}
 				$transparentBg={isTransparentHeader}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
@@ -886,20 +881,9 @@ class HeaderElements extends React.Component<
 						/>
 
 						<Conditional if={shouldShowSearchStrip}>
-							<UniversalSearchStrip
-								// @ts-expect-error TS(2322): Type '{ searchLocation: string; onCityChange: ({ c... Remove this comment to see the full error message
+							<UniversalSearch
 								searchLocation={SEARCH_LOCATION.TOP}
-								onCityChange={this.cityChange}
-								host={host}
 								location={location}
-								query={query}
-								lang={paramLang}
-								searchBarDropdownStatus={
-									searchBarDropdownStatus
-								}
-								handleSearchBarDropdown={
-									handleSearchBarDropdown
-								}
 								setFetchNearbyCities={setFetchNearbyCities}
 							/>
 						</Conditional>

@@ -22,10 +22,8 @@ const CitiesPage = (props: any) => (
 	<AlgoliaSearchContext.Consumer>
 		{algoliaSearchIndexes =>
 			PlatformUtils.isDesktop() ? (
-				// @ts-expect-error TS(2786): 'CitiesPageDesktop' cannot be used as a JSX compon... Remove this comment to see the full error message
 				<CitiesPageDesktop {...algoliaSearchIndexes} {...props} />
 			) : (
-				// @ts-expect-error TS(2322): Type 'any' is not assignable to type 'never'.
 				<CitiesPageMobile {...algoliaSearchIndexes} {...props} />
 			)
 		}

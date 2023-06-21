@@ -2093,6 +2093,8 @@ export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
 
 export const UNIVERSAL_SEARCH_ID = 'universal-search-input';
 
+export const DESKTOP_HEADER_CLASSNAME = 'header-wrapper';
+
 export const DESKTOP_HEADER_Z_INDEX = 100;
 
 export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';

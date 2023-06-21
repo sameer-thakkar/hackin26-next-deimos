@@ -8,7 +8,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Logo from 'Containers/common/logo';
 import CurrencySelector from 'Containers/mobile/currencySelector';
 import LanguageSelector from 'Containers/mobile/languageSelector';
-import UniversalSearchPopupSlide from 'Containers/mobile/universalSearchPopupSlide';
+import UniversalSearch from 'Containers/mobile/universalSearch';
 
 import Conditional from 'Components/common/conditional';
 import PopUpSlide from 'Components/mobile/popUpSlide';
@@ -293,6 +293,7 @@ type HeaderElementsProps = {
 	gtm?: any;
 	activeModal: string | null;
 	setActiveModal: (activeModal: string | null) => void;
+	setFetchNearbyCities?: (...args: any[]) => any;
 };
 
 type HeaderElementsState = any;
@@ -520,6 +521,7 @@ class HeaderElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'homePageTransparentBar' does not exist o... Remove this comment to see the full error message
 			homePageTransparentBar,
 			location,
+			setFetchNearbyCities,
 		} = this.props;
 		const { activeModal } = this.props;
 		if (!languageMap) return;
@@ -634,9 +636,10 @@ class HeaderElements extends React.Component<
 							this.showHeaderLanguageOnly()) &&
 						this.getLanguageSelectorModal()}
 					{!isStudentDiscountPage && this.getCurrencySelectorModal()}
-					<UniversalSearchPopupSlide
+					<UniversalSearch
 						visible={activeModal === PROFILE_PAGE_MODAL.SEARCH}
 						onClose={this.deactivateModal}
+						setFetchNearbyCities={setFetchNearbyCities}
 					/>
 				</HeaderFirstRow>
 			</StyledMobileHeader>

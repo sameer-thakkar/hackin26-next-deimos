@@ -50,7 +50,18 @@ const SearchResultsElements = ({
 	handleResultsClick,
 	lang,
 	citiesMap,
-}: any) => {
+}: {
+	title: string;
+	results: any;
+	numberOfResults: number;
+	isNearBy?: boolean;
+	isSearchResults?: boolean;
+	isRecentSearches?: boolean;
+	isTopCollections?: boolean;
+	handleResultsClick: any;
+	lang?: string;
+	citiesMap?: any;
+}) => {
 	const onSearchItemClick = ({ rank, searchType }: any) => {
 		handleResultsClick({
 			rank,

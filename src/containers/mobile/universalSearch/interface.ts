@@ -1,0 +1,15 @@
+export type TProps = {
+	visible: boolean;
+	onClose: () => void;
+	setFetchNearbyCities?: (...args: any[]) => any;
+};
+
+export type TReduxStateProps = {
+	citiesMap: Array<Object>;
+	closeByCityCodes: Array<string>;
+	currentCity?: { displayName: string; cityCode: string };
+	lang: string;
+	collectionsMap: Array<Object>;
+	collectionIds: Array<string>;
+	activeModal: string;
+};

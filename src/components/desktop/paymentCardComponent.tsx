@@ -3,12 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import {
-	FormElement,
-	Image,
-	Input,
-	TextBlock as Text,
-} from '@headout/aer';
+import { FormElement, Image, Input, TextBlock as Text } from '@headout/aer';
 
 import AcceptedCreditCards from 'Components/common/acceptedCreditCards';
 import Conditional from 'Components/common/conditional';

@@ -63,7 +63,6 @@ import {
 	getNodeFromClassName,
 	isErrorStatusCode,
 } from 'Utils/gen';
-import { checkIsHomePage } from 'Utils/homePage';
 import { isWhitelabel } from 'Utils/hostUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
@@ -128,7 +127,6 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 	RTL_LANGUAGE_CODES,
-	SEARCH_LOCATION,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TIME,
@@ -238,7 +236,6 @@ class AppElements extends App {
 		pageLoaded: true,
 		fetchNearbyCities: false,
 		hsidReady: false,
-		searchBarDropdownStatus: SEARCH_LOCATION.NONE,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'hsid' implicitly has an 'any' typ... Remove this comment to see the full error message
@@ -569,21 +566,6 @@ class AppElements extends App {
 		});
 	};
 
-	handleSearchBarDropdown = ({
-		searchLocation,
-		initialState,
-		placement,
-	}: any) => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
-			[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
-			[ANALYTICS_PROPERTIES.PLACEMENT]: placement,
-		});
-		this.setState({
-			searchBarDropdownStatus: searchLocation,
-		});
-	};
-
 	setPaddingForMainContainer = () => {
 		if (isServerfromEnvUtils()) {
 			return;
@@ -642,36 +624,20 @@ class AppElements extends App {
 			err,
 		} = this.props;
 		const showComponent = !serverStatusCode;
-		const {
-			showTimerPopUp,
-			pageLoaded,
-			fetchNearbyCities,
-			hsidReady,
-			searchBarDropdownStatus,
-		} = this.state;
+		const { showTimerPopUp, pageLoaded, fetchNearbyCities, hsidReady } =
+			this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isHomePage = checkIsHomePage(currentPage);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'/confirmation',
 			location,
 		);
-
 		const isManageBookingPage = doesCurrentRouteIncludeString(
 			'/manage-booking',
 			location,
 		);
-
-		const isAudioGuidePage = doesCurrentRouteIncludeString(
-			'/audio-guide',
-			location,
-		);
-
-		const showStickyHeaderFooter =
-			this.shouldShowStickyHeaderFooter(location);
-
 		const isPaymentProofPage = doesCurrentRouteIncludeString(
 			'/payment/payment-proof',
 			location,
@@ -680,12 +646,10 @@ class AppElements extends App {
 			'/voucher',
 			location,
 		);
-
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
 		);
-
 		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
 			'bilink-generator',
 			location,
@@ -695,8 +659,6 @@ class AppElements extends App {
 
 		// to hide Header
 		const hideCommonHeader = isVoucherPage;
-
-		const hideDesktopFooter = isAudioGuidePage || isPaymentProofPage;
 
 		const isLiveChatEnabled =
 			!isBookingFlowPage({ currentPage, location }) &&
@@ -765,12 +727,6 @@ class AppElements extends App {
 								setFetchNearbyCities={() =>
 									this.setFetchNearbyCities()
 								}
-								searchBarDropdownStatus={
-									searchBarDropdownStatus
-								}
-								handleSearchBarDropdown={
-									this.handleSearchBarDropdown
-								}
 							/>
 						</Conditional>
 
@@ -796,12 +752,6 @@ class AppElements extends App {
 									deviceType={deviceType}
 									setFetchNearbyCities={() =>
 										this.setFetchNearbyCities()
-									}
-									searchBarDropdownStatus={
-										searchBarDropdownStatus
-									}
-									handleSearchBarDropdown={
-										this.handleSearchBarDropdown
 									}
 								/>
 							</div>
@@ -836,7 +786,6 @@ class AppElements extends App {
 						<AlgoliaSearchContext.Consumer>
 							{algoliaSearchIndexes => (
 								<CloseByCities
-									// @ts-expect-error TS(2698): Spread types may only be created from object types... Remove this comment to see the full error message
 									{...algoliaSearchIndexes}
 									fetchNearbyCities={
 										fetchNearbyCities ||

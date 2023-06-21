@@ -33,7 +33,6 @@ import {
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	PAGE_TYPE,
-	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -127,12 +126,6 @@ class HomePage extends React.Component<HomePageProps> {
 			headoutPicksProductIds,
 			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
 			location,
-			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
-			setFetchNearbyCities,
-			// @ts-expect-error TS(2339): Property 'handleSearchBarDropdown' does not exist ... Remove this comment to see the full error message
-			handleSearchBarDropdown,
-			// @ts-expect-error TS(2339): Property 'searchBarDropdownStatus' does not exist ... Remove this comment to see the full error message
-			searchBarDropdownStatus,
 		} = this.props;
 
 		if (!citiesMap) return <PageLoader />;
@@ -147,15 +140,6 @@ class HomePage extends React.Component<HomePageProps> {
 					pageType={PAGE_TYPE.HOME}
 					isMobile
 					trackClick={this.trackBannerClick}
-					searchBarProps={{
-						searchLocation: SEARCH_LOCATION.LEFT,
-						location,
-						lang,
-						setFetchNearbyCities,
-						handleSearchBarDropdown,
-						searchBarDropdownStatus,
-						autoScrollOnFocus: true,
-					}}
 				/>
 				<div id={HOME_PAGE_CONTENT_START_ID} />
 				<WhyHeadoutSection />

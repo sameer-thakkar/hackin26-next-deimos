@@ -712,9 +712,6 @@ export const addQueryParamsToUrl = (
 	}
 };
 
-export const getSearchPageUrl = (lang?: string) =>
-	`${lang ? `/${lang}/search` : `/search`}`;
-
 export const checkRouteMatch = (routeToCheck: string, location: BaseRouter) => {
 	const { asPath, pathname } = location;
 

@@ -32,8 +32,12 @@ import {
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import { getFirstLastName } from 'Utils/stringUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { HSID_COOKIE_NAME, PROFILE_TYPE } from 'Constants/constants';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	HSID_COOKIE_NAME,
+	PROFILE_TYPE,
+	SEARCH_ENTITY_TYPE,
+} from 'Constants/constants';
 
 // This function is the single source of truth to send events to DataLayer
 // @ts-expect-error TS(7031): Binding element 'eventName' implicitly has an 'any... Remove this comment to see the full error message
@@ -673,4 +677,86 @@ export const trackSectionViews = (
 			Section: sectionName,
 		});
 	};
+};
+
+export const trackSearchSuggestionsViewed = ({
+	searchLocation,
+	query,
+	cityResultsLength,
+	productResultsLength,
+	collectionResultsLength,
+	loadTime,
+}: {
+	searchLocation: string;
+	query: string;
+	cityResultsLength: number;
+	productResultsLength: number;
+	collectionResultsLength: number;
+	loadTime: number;
+}) => {
+	const numOfSuggestions =
+		cityResultsLength + productResultsLength + collectionResultsLength;
+	trackEvent({
+		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
+		Placement: searchLocation,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
+		Query: query,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_CITY_SUGGESTIONS]: cityResultsLength,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_EXPERIENCE_SUGGESTIONS]:
+			productResultsLength,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS]:
+			collectionResultsLength,
+		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+	});
+};
+
+export const handleSearchResultsClick = ({
+	rank = null,
+	searchType,
+	resultTitle = null,
+	query,
+	searchLocation,
+}: {
+	rank?: number | null;
+	searchType: string;
+	resultTitle?: string | null;
+	query: string;
+	searchLocation: string;
+}) => {
+	let suggestionType = searchType;
+
+	switch (searchType) {
+		case SEARCH_ENTITY_TYPE.CITY:
+			suggestionType = ANALYTICS_PROPERTIES.CITY;
+			break;
+		case SEARCH_ENTITY_TYPE.COLLECTION:
+			suggestionType = ANALYTICS_PROPERTIES.COLLECTION;
+			break;
+		case SEARCH_ENTITY_TYPE.PRODUCT:
+			suggestionType = ANALYTICS_PROPERTIES.EXPERIENCE;
+			break;
+		default:
+			break;
+	}
+
+	trackEvent({
+		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTION_CLICKED,
+		[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType,
+		Query: query,
+		Ranking: rank,
+		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
+			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
+		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation,
+	});
+};
+
+export const handleSearchBarDropdownEvent = ({
+	initialState,
+	placement,
+}: any) => {
+	trackEvent({
+		eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
+		[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
+		...(placement && { [ANALYTICS_PROPERTIES.PLACEMENT]: placement }),
+	});
 };

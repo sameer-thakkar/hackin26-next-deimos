@@ -67,7 +67,6 @@ type HomePageProps = {
 	user?: any;
 	cookies?: any;
 	host?: string;
-	handleSearchBarDropdown?: (...args: any[]) => any;
 	countryCode?: string;
 };
 
@@ -96,9 +95,6 @@ class HomePage extends React.Component<HomePageProps> {
 
 			// @ts-expect-error TS(2339): Property 'setFetchNearbyCities' does not exist on ... Remove this comment to see the full error message
 			setFetchNearbyCities,
-			handleSearchBarDropdown,
-			// @ts-expect-error TS(2339): Property 'searchBarDropdownStatus' does not exist ... Remove this comment to see the full error message
-			searchBarDropdownStatus,
 		} = this.props;
 
 		if (inTransition) return null;
@@ -115,10 +111,7 @@ class HomePage extends React.Component<HomePageProps> {
 					searchBarProps={{
 						searchLocation: SEARCH_LOCATION.LEFT,
 						location,
-						lang,
 						setFetchNearbyCities,
-						handleSearchBarDropdown,
-						searchBarDropdownStatus,
 						autoScrollOnFocus: true,
 					}}
 				/>

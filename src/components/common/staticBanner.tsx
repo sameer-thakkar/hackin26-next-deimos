@@ -21,8 +21,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import Video from './video';
 
 const Searchbox = dynamic(() => import('Components/common/searchBox'));
-const UniversalSearchStrip = dynamic(
-	() => import('Components/desktop/universalSearchStrip'),
+const UniversalSearch = dynamic(
+	() => import('Containers/desktop/universalSearch'),
 );
 
 const DWEB_WIDTH = 1440;
@@ -126,7 +126,7 @@ type Props = {
 	banner: { redirectUrl: string; imageUrl: string };
 	renderImage: boolean;
 	pageType: string;
-	searchBarProps: any;
+	searchBarProps?: any;
 };
 
 const percentageSeen = (scrollPosY: any, isMobile: any) => {
@@ -174,7 +174,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 				{isMobile ? (
 					<Searchbox searchLocation={SEARCH_LOCATION.MID} />
 				) : (
-					<UniversalSearchStrip {...searchBarProps} />
+					<UniversalSearch {...searchBarProps} />
 				)}
 			</BannerTextContainer>
 			<StyledVideoContainer>
