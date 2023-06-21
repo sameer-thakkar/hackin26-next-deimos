@@ -11,6 +11,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
@@ -67,14 +68,16 @@ export const fetchCollectionsInfoById =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const limitParam = `&limit=${limit}`;
+		const limitParam = `limit=${limit}`;
 		const unavailableTours = includeUnavailable
-			? '&include-unavailable=true'
+			? 'include-unavailable=true'
 			: '';
 		const sectionCarousel = includeCarouselSections
-			? `&include-carousel-sections=1`
+			? `include-carousel-sections=1`
 			: '';
-		const useSeatMap = `&use-seatmap-prices=1`;
+		const useSeatMap = `use-seatmap-prices=1`;
+		const isDesktop = PlatformUtils.isDesktop();
+		const platform = `platform=${isDesktop ? 'DESKTOP' : 'WEB'}`;
 
 		const queryParams = [
 			params,
@@ -84,6 +87,7 @@ export const fetchCollectionsInfoById =
 			unavailableTours,
 			sectionCarousel,
 			useSeatMap,
+			platform,
 		];
 		const queryString = queryParams.filter(query => !!query).join('&');
 
