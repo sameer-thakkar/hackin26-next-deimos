@@ -42,7 +42,9 @@ export const fetchPaymentGateway =
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())
 			.then(json => {
-				const supportedPaymentMethods = json?.supportedPaymentMethods;
+				const supportedPaymentMethods = [
+					...(json?.supportedPaymentMethods || []),
+				];
 				const user = getUser(state);
 
 				const googlePayPaymentMethodListingException =
