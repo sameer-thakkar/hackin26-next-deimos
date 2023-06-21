@@ -1,18 +1,21 @@
+import { captureException as sendLogToSentry } from '@sentry/nextjs';
+
 import { notify } from 'Components/common/notify';
 
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import { error } from 'Utils/logUtils';
+import { error, logClientMessages as sendLogToCoralogix } from 'Utils/logUtils';
 import {
 	getApplePaySupportType,
 	getGooglePaySupportType,
 } from 'Utils/paymentUtils';
+import { getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 
 import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { CUSTOM_HEADER } from 'Constants/constants';
+import { CUSTOM_HEADER, GOOGLE_PAY, PAYMENT_METHOD } from 'Constants/constants';
 
 export const fetchPaymentGateway =
 	({ id, lang = 'en', tourCity, userCountryCode, cookies }: any) =>
@@ -39,6 +42,30 @@ export const fetchPaymentGateway =
 		return fetch(url, { headers: customHeaders })
 			.then(response => response.json())
 			.then(json => {
+				const supportedPaymentMethods = json?.supportedPaymentMethods;
+				const user = getUser(state);
+
+				const googlePayPaymentMethodListingException =
+					googlePaySupport === GOOGLE_PAY.SUPPORT_TYPE.ACTIVE &&
+					supportedPaymentMethods?.length &&
+					supportedPaymentMethods.shift().paymentMethod !==
+						PAYMENT_METHOD.GOOGLE_PAY;
+
+				if (googlePayPaymentMethodListingException) {
+					sendLogToSentry(
+						'supportedPaymentMethods exception - GOOGLE_PAY.SUPPORT_TYPE.ACTIVE',
+						{
+							extra: { request: query, response: json, user },
+						},
+					);
+				}
+
+				sendLogToCoralogix('supportedPaymentMethods', {
+					request: query,
+					response: json,
+					user,
+				});
+
 				dispatch(setPaymentGatewayDetails(json));
 			})
 			.catch(err => {
