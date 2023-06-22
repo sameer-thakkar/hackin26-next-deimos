@@ -229,14 +229,13 @@ export const fetchProductListByTag =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const unavailableTours = '&include-unavailable=true';
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrl({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
 		dispatch(requestProductList({ cityCode, params }));
 		const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 		return fetch(url, options)
