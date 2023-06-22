@@ -247,14 +247,13 @@ const routeToPaymentGateway =
 			subscriptions,
 		});
 
-		const headers = affiliatePublicKey
-			? {
-					[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
-					[CUSTOM_HEADER.ORIGIN]: window.location.origin,
-			  }
-			: null;
+		const headers = {
+			...(affiliatePublicKey && {
+				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
+			}),
+			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
+		};
 
-		// @ts-expect-error TS(2345): Argument of type '{ [x: string]: string; } | null'... Remove this comment to see the full error message
 		const request = getPostRequest(bookingData, headers);
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 			.then(response => response.json())
