@@ -2,6 +2,7 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
@@ -16,9 +17,12 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCities = () => (dispatch: any, getState: any) => {
+	const isDesktop = PlatformUtils.isDesktop();
+	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
+
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v2/city/list`;
+	})}/api/v2/city/list/?platform=${platformParam}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestCities());
 
