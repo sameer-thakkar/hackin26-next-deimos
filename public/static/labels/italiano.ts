@@ -1238,6 +1238,10 @@ export const IT = {
 			'La tua selezione corrente lascia un posto singolo vuoto accanto ad essa. Si prega di sceglierne un altra.',
 		ERROR_MESSAGE:
 			"Questa selezione non è disponibile. Si prega di sceglierne un'altra",
+		NON_CONTINUOUS_SELECTED:
+			'Per procedere con la prenotazione, seleziona posti adiacenti.',
+		INVALID_QUANTITY_SELECTED:
+			'I posti scelti non sono disponibili al momento. Selezionane altri.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

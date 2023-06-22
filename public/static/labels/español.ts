@@ -1252,6 +1252,10 @@ export const ES = {
 			'Los asientos que has elegido dejan un asiento vacío del lado derecho. Por favor, elige otros asientos.',
 		ERROR_MESSAGE:
 			'Estos asientos no están disponibles. Por favor, elige otros asientos.',
+		NON_CONTINUOUS_SELECTED:
+			'Selecciona asientos contiguos para proceder con la reserva.',
+		INVALID_QUANTITY_SELECTED:
+			'Los asientos elegidos no están disponibles en este momento. Por favor, selecciona otros asientos.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

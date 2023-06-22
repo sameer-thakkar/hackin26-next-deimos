@@ -1230,6 +1230,10 @@ export const FR = {
 			'Votre sélection actuelle laisse un siège vide à côté. Veuillez en choisir un autre.',
 		ERROR_MESSAGE:
 			"Cette sélection n'est pas disponible. Veuillez en choisir une autre.",
+		NON_CONTINUOUS_SELECTED:
+			'Veuillez sélectionner des sièges côte à côte pour poursuivre la réservation.',
+		INVALID_QUANTITY_SELECTED:
+			"Les sièges choisis ne peuvent pas être réservés pour le moment. Veuillez sélectionner d'autres sièges.",
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

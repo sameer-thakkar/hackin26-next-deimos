@@ -1212,6 +1212,10 @@ export const PT = {
 			'Sua seleção deixa um único assento vazio ao lado. Por favor, selecione outra opção.”',
 		ERROR_MESSAGE:
 			'A seleção não está disponível. Por favor, escolha outra opção.”',
+		NON_CONTINUOUS_SELECTED:
+			'Selecione assentos adjacentes para prosseguir com a reserva.',
+		INVALID_QUANTITY_SELECTED:
+			'Os assentos escolhidos não estão disponíveis no momento. Por favor, selecione outros assentos.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

@@ -1218,6 +1218,10 @@ export const DE = {
 			'Ihre aktuelle Auswahl hinterlässt einen freien Einzelplatz neben Ihrem Sitzplatz. Bitte wählen Sie einen anderen Platz aus.',
 		ERROR_MESSAGE:
 			'Diese Auswahl ist nicht verfügbar. Bitte wählen Sie eine andere.',
+		NON_CONTINUOUS_SELECTED:
+			'Bitte benachbarte Plätze auswählen, um mit der Buchung fortzufahren.',
+		INVALID_QUANTITY_SELECTED:
+			'Die ausgewählten Plätze können derzeit nicht gebucht werden. Bitte andere Plätze auswählen.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {

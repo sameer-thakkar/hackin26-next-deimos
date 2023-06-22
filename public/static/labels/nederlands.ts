@@ -1198,6 +1198,10 @@ export const NL = {
 		SIDE_SEAT_RIGHT_NOT_SELECTED:
 			'Je huidige selectie laat een enkele lege plek ernaast achter. Kies een andere plek.',
 		ERROR_MESSAGE: 'Deze selectie is niet beschikbaar. Kies een andere',
+		NON_CONTINUOUS_SELECTED:
+			'Selecteer aangrenzende zitplaatsen om door te gaan met boeken.',
+		INVALID_QUANTITY_SELECTED:
+			'De gekozen plaatsen kunnen momenteel niet worden geboekt. Kies een andere combinatie van stoelen.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
