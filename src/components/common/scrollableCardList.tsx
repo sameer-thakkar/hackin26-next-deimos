@@ -8,7 +8,7 @@ import colors from 'Static/typography/colors';
 
 import ArrowButton from './arrowButton';
 
-const CardSliderWrapper = styled.div`
+const CardSliderWrapper = styled.div<{ isMobile: boolean; columnGap: number }>`
 	.prev-button {
 		left: -5.2rem;
 	}
@@ -35,13 +35,21 @@ const CardSliderWrapper = styled.div`
 			}
 		}
 	}
+
+	/* In mobile devices margin introduces a horizontal scroll and toggle margin top & bottom
+	   Toggle margin in SlidesWrapper for the increased container size.
+	*/
+	@media (max-width: 768px) {
+		${({ isMobile, columnGap }) =>
+			isMobile && `margin: -${columnGap}rem 0; overflow-x: hidden;`}
+	}
 `;
 
 const SliderWrapper = styled.div`
 	position: relative;
 `;
 
-const SlidesWrapper = styled.div<{ columnGap: number }>`
+const SlidesWrapper = styled.div<{ columnGap: number; isMobile: boolean }>`
 	overflow: hidden;
 	/* Make room for shadows */
 	padding: ${({ columnGap }) => columnGap}rem
@@ -62,6 +70,8 @@ const SlidesWrapper = styled.div<{ columnGap: number }>`
 		::-webkit-scrollbar-thumb {
 			background: transparent;
 		}
+
+		${({ isMobile }) => isMobile && 'margin-top: 0;	margin-bottom: 0;'}
 	}
 `;
 
@@ -136,7 +146,7 @@ const ScrollableCardList = ({
 	}, [providedContainerWidth, containerRef, isDesktop, windowWidth]);
 
 	const sliderContent = (
-		<SlidesWrapper columnGap={parseFloat(columnGap)}>
+		<SlidesWrapper columnGap={parseFloat(columnGap)} isMobile={!isDesktop}>
 			<CardSlider
 				containerWidth={containerWidthInRem}
 				sliderPos={
@@ -189,8 +199,8 @@ const ScrollableCardList = ({
 	return (
 		<CardSliderWrapper
 			ref={containerRef}
-			// @ts-expect-error TS(2769): No overload matches this call.
-			containerWidth={containerWidthInRem}
+			isMobile={!isDesktop}
+			columnGap={parseFloat(columnGap)}
 		>
 			{sliderContainer}
 		</CardSliderWrapper>

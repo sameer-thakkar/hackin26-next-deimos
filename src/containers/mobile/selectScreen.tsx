@@ -79,19 +79,25 @@ const SelectScreenWrapper = styled.div`
 	}
 `;
 
-const Section = styled.div`
+const Section = styled.div<{ addBottomMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	row-gap: 2.4rem;
 	& > p {
 		margin-left: 2.4rem;
 	}
+
+	${({ addBottomMargin }) => addBottomMargin && '	margin-bottom: 6.2rem;'}
 `;
 
 const SingleTourTimeList = styled.div`
 	margin: 0 2.4rem;
 	.single-time-slot-mode {
 		margin: 0;
+	}
+
+	& > div:first-child {
+		padding-bottom: 0;
 	}
 `;
 
@@ -402,6 +408,7 @@ class SelectScreen extends React.Component<
 		const timeSelectionTitle = this.getTourTimeSectionTitle();
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
+
 		return (
 			<SelectScreenWrapper
 				// @ts-expect-error TS(2769): No overload matches this call.
@@ -449,7 +456,7 @@ class SelectScreen extends React.Component<
 						)}
 					</Section>
 				</Conditional>
-				<Section>
+				<Section addBottomMargin>
 					<Conditional if={timeSelectionTitle}>
 						<TextBlock
 							className='block'

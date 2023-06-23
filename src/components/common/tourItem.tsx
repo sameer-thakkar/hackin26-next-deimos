@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 // @ts-expect-error TS(7016): Could not find a declaration file for module... Remove this comment to see the full error message
 import htmlParser from 'react-markdown/plugins/html-parser';
@@ -17,7 +17,7 @@ import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 import useOnScreen from 'Hooks/useOnScreen';
 import useWindowSize from 'Hooks/useWindowSize';
 import { trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType, isFlexiStart } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPricing,
@@ -225,39 +225,40 @@ const TourItemElements = ({
 		?.startsWith('<li>')
 		? `<ul>${emptyLinesTrimmedVariantInfo}</ul>`
 		: emptyLinesTrimmedVariantInfo;
-	const isFlexi = isFlexiStart(tour);
-	const contentRef = React.useRef(null);
-	const tourItemRef = React.useRef(null);
+	const contentRef = useRef<HTMLDivElement | null>(null);
+	const tourItemRef = useRef<HTMLDivElement | null>(null);
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
-	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+	const [isVisibilityTracked, setTrackVisibility] = useState(false);
 
 	const isOnScreen = useOnScreen({ ref: tourItemRef });
 
-	React.useEffect(() => {
+	useEffect(() => {
 		// this effect sets the content height across all cards, to make
 		// all cards consistent. at the time, i exhausted all CSS only methods.
 		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.
 		if (typeof window === 'undefined' || !tourItemRef?.current) return;
-		(tourItemRef?.current as any)?.classList?.add('default-auto-height');
+		tourItemRef?.current?.classList?.add('default-auto-height');
 		const prevMaxHeight =
 			parseFloat(
 				document.documentElement.style.getPropertyValue(
 					'--tour-card-height',
 				),
 			) || 0;
-		const currentHeight = (contentRef?.current as any)?.clientHeight;
+		const currentHeight = contentRef.current
+			?.clientHeight as unknown as number;
+
 		if (currentHeight > prevMaxHeight)
 			document.documentElement.style.setProperty(
 				'--tour-card-height',
 				`${currentHeight}px`,
 			);
-		(tourItemRef?.current as any)?.classList?.remove('default-auto-height');
+		tourItemRef?.current?.classList?.remove('default-auto-height');
 	}, [contentRef, windowWidth, selectedDate]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!isVisibilityTracked && isOnScreen) {
 			trackEvent({
 				eventName: 'Tour Card Visible',
@@ -286,22 +287,31 @@ const TourItemElements = ({
 		}
 	};
 
-	// Clicking on the non-available tour will set the closest available date and time
-	// @ts-expect-error TS(6133): 'isFlexi' is declared but its value is never read.
-	const handleNonAvailableTour = isFlexi => {
+	const scrollToTop = () =>
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+
+	const handleNonAvailableTour = () => {
 		const { closestAvailableStrDate } = closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
+
 		onClosestAvailableClick();
-		if (selectedDate !== closestAvailableStrDate)
+
+		if (selectedDate !== closestAvailableStrDate) {
 			setClosestAvailableDate({ id, date: closestAvailableStrDate });
+		}
+
+		scrollToTop();
 	};
 
 	return (
-		// @ts-expect-error TS(2769): No overload matches this call.
-		<TourItemWrapper isAvailable={isAvailable} ref={tourItemRef}>
+		<TourItemWrapper ref={tourItemRef}>
 			<CardHead>
 				<TextBlock
 					className='block'
@@ -362,9 +372,7 @@ const TourItemElements = ({
 			</CardHead>
 			<Body ref={contentRef}>
 				<Conditional if={showClosestAvailable}>
-					<ClosestAvailableCTA
-						onClick={() => handleNonAvailableTour(isFlexi)}
-					>
+					<ClosestAvailableCTA onClick={handleNonAvailableTour}>
 						<InfoIcon />
 						<TextBlock
 							as='span'
