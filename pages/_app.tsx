@@ -924,10 +924,9 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	}
 
 	if (isWhitelabel({ host })) {
-		const path = req ? req.path : window.location.pathname;
 		if (
 			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
-				path?.includes(`/${route}/`),
+				pathname?.includes(`/${route}/`),
 			)
 		) {
 			if (host.startsWith('book.')) {
