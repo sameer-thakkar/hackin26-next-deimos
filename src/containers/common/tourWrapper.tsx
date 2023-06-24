@@ -133,7 +133,6 @@ const TourWrapper = ({
 		selectedDateFromCard: any,
 		selectedTimeFromCard: any,
 		defaultSelection: any,
-		shallow = false,
 	) => {
 		const { lang, couponCode } = params;
 		onTourClick(id, pricing, tourId, defaultSelection);
@@ -177,7 +176,6 @@ const TourWrapper = ({
 				variantId,
 				couponCode,
 				...(isSingleTimeSlot && { time: selectedTimeFromCard }),
-				shallow,
 			});
 		}
 	};

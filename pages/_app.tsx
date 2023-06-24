@@ -256,18 +256,13 @@ class AppElements extends App {
 		this.setState({ hsidReady: true });
 	}
 
-	componentMountedRouteStartHandler = (
-		_url: string,
-		{ shallow }: { shallow: boolean },
-	) => {
-		if (!shallow) {
-			window.scrollTo({
-				top: 0,
-				left: 0,
-				behavior: 'smooth',
-			});
-			this.setState({ pageLoaded: false });
-		}
+	componentMountedRouteStartHandler = () => {
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+		this.setState({ pageLoaded: false });
 	};
 
 	componentMountedRouteStopHandler = () => {

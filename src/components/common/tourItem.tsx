@@ -280,16 +280,9 @@ const TourItemElements = ({
 		if (isAvailable) {
 			const { startDate, startTime } = inventory;
 			if (isSelected) {
-				onTourItemClick(null, null, startDate, null, null, true);
+				onTourItemClick(null, null, startDate);
 			} else {
-				onTourItemClick(
-					tourId,
-					variantId,
-					startDate,
-					startTime,
-					null,
-					true,
-				);
+				onTourItemClick(tourId, variantId, startDate, startTime);
 			}
 		}
 	};

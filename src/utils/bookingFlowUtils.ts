@@ -199,7 +199,6 @@ export const bookingFlowPush = ({
 	source,
 	instantCheckout,
 	couponCode,
-	shallow = false,
 }: any) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -231,7 +230,7 @@ export const bookingFlowPush = ({
 		instantCheckout,
 		couponCode,
 	});
-	Router.push(nextRoute, nextUrl, { shallow });
+	Router.push(nextRoute, nextUrl);
 };
 
 export const bookingFlowReplace = ({
