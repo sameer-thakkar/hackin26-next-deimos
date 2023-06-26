@@ -15,21 +15,42 @@ type TermsOfUseElementsProps = {
 const StyledTermsList = styled.ol`
 	margin-left: 1rem;
 	padding-left: 1.5rem;
-	list-style-type: decimal;
+	list-style-type: none;
+	counter-reset: item;
 
-	li {
+	& > li {
+		display: table;
 		font-weight: bold;
 		margin-bottom: 2rem;
+		counter-increment: item;
+	}
+
+	& > li:before {
+		content: counters(item, '.') '. ';
+		display: table-cell;
+		padding-right: 0.6em;
+	}
+
+	& > li > ol {
+		counter-reset: item;
+	}
+
+	& > li > ol > li {
+		font-weight: normal;
+		margin-bottom: 0.6em;
+		counter-increment: item;
+		display: table;
 
 		ol {
-			list-style-type: decimal;
+			list-style-type: lower-roman;
+			padding-left: 1rem;
 		}
+	}
 
-		li {
-			font-weight: normal;
-			margin-left: 1rem;
-			margin-bottom: 0.6em;
-		}
+	& > li > ol > li:before {
+		content: counters(item, '.') ' ';
+		display: table-cell;
+		padding-right: 0.6em;
 	}
 `;
 
@@ -54,7 +75,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 		<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
 			<h1 className='compliance-page-heading-1'>Headout: Terms of Use</h1>
 			<p>
-				<b>Last Updated:</b> May 2023
+				<b>Last Updated:</b> 23rd June 2023
 			</p>
 			<p>
 				These Terms of Use will be effective from the Last Updated date
@@ -70,35 +91,34 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						<li>
 							Additional Information: Headout may seek certain
 							information about the User and all other persons who
-							are meant to be part of the Booking, toassess
+							are meant to be part of the Booking, to assess
 							eligibility to complete the Booking and/or obtain
-							the relevant Services.{' '}
+							the relevant Services.
 						</li>
 						<li>
-							Book/ Booking: this means booking a Service by the
-							User on the Headout;Platform/ Website.
+							Book/Booking: this means booking a Service by the
+							User on the Headout Platform/Website.
 						</li>
 						<li>
 							Booking Confirmation: this includes a booking
 							confirmation voucher/ticket along with a
 							confirmation email issued by Headout once the User
-							completes payment against a Booking.{' '}
+							completes payment against a Booking.
 						</li>
 						<li>
-							Experiences/ Services: it includes sightseeing
-							tours, leisure activities, attraction tickets and
-							other tourism and entertainment services.
+							Experiences/Services: it includes sightseeing tours,
+							leisure activities, attraction tickets and other
+							tourism and entertainment services.
 						</li>
 						<li>
-							Headout/ We: Headout Inc. is a Delaware corporation,
+							Headout/We: Headout Inc. is a Delaware corporation,
 							having its address at 82 Nassau St #60351 New York,
-							NY 10038 and includes its affiliates, group/ related
+							NY 10038 and includes its affiliates, group/related
 							companies, its successors and assigns.
 						</li>
 						<li>
 							Headout Account: the account created by any User
-							while registering on Headout&rsquo;s Platform/
-							Website.
+							while registering on Headout's Platform/Website.
 						</li>
 						<li>
 							Headout Account Credentials: means the login ID and
@@ -106,8 +126,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Headout Account.
 						</li>
 						<li>
-							&lsquo;Headout Credits&rsquo;: are booking credits
-							that can be acquired by Usersin two ways:
+							Headout Credits: are booking credits that can be
+							acquired by Users in two ways:
 							<ol>
 								<li>
 									By booking an Experience listed on Platform
@@ -135,8 +155,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Platform.
 						</li>
 						<li>
-							Platform/ Website: The Internet booking platform of
-							Headout accessible via the{' '}
+							Platform/Website: The Internet booking platform of
+							Headout accessible via{' '}
 							<a href='https://www.headout.com/'>
 								www.headout.com
 							</a>
@@ -150,11 +170,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							privacy terms of Headout.
 						</li>
 						<li>
-							Refund Amount: means the amount processed/ refunded
+							Refund Amount: means the amount processed/refunded
 							by a Supplier on cancellation of Booking.
 						</li>
 						<li>
-							Sales Channel: it includes Headout&rsquo;s websites,
+							Sales Channel: it includes Headout's websites,
 							mobile applications, salespersons, call centres,
 							branch offices, agents etc.
 						</li>
@@ -178,15 +198,14 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							parties other than Headout.
 						</li>
 						<li>
-							User/ You/ Your: any person who visits/ shows
-							interest/availsany Service available on
-							Headout&rsquo;s Platform or through any of its Sales
-							Channel.
+							User/You/Your: any person who visits/shows
+							interest/avails any Service available on Headout's
+							Platform or through any of its Sales Channel.
 						</li>
 						<li>
 							User Content: means any content posted by a User on
-							the Platform in severaldifferent ways, including but
-							not limited to writing reviews, making posts,
+							the Platform in several different ways, including
+							but not limited to writing reviews, making posts,
 							uploading and posting photos or videos, making
 							comments or suggestions, submitting ideas, rating
 							other users' contributions and making other similar
@@ -212,16 +231,18 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 					<ol>
 						<li>
 							These Terms of Use together with the{' '}
-							<a href='#ftnt1'>Privacy Policy</a>, constitute a
-							binding contract between the User and Headout. These
-							Terms of Use governinter aliausage of any Sales
-							Channel by the User including but not limited to
-							Platform/ Website. Headout operates the Platform/
-							Website that allows inter alia(a)Suppliers to offer
-							Experiences/ Services listed on the Platform to the
-							User(s); and (b) the conclusion of contracts
+							<a href='https://www.headout.com/privacy-policy/'>
+								Privacy Policy
+							</a>
+							, constitute a binding contract between the User and
+							Headout. These Terms of Use govern inter aliausage
+							of any Sales Channel by the User including but not
+							limited to Platform/Website. Headout operates the
+							Platform/Website that allows inter alia(a)Suppliers
+							to offer Experiences/Services listed on the Platform
+							to the User(s); and (b) the conclusion of contracts
 							directly between User(s) and the Suppliers of such
-							Services.{' '}
+							Services.
 						</li>
 						<li>
 							Headout is not a travel or tour agency and does not
@@ -247,7 +268,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							By accessing, registering and/or by making a Booking
 							on the Platform, User agrees to each of the terms
 							mentioned in the Terms of Use, without any
-							modification. The Userrepresents that he/she has
+							modification. The User represents that he/she has
 							read and understood the Terms of Use. In all
 							Bookings, the person making the Booking shall be
 							deemed to have accepted these Terms of Use on behalf
@@ -265,8 +286,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							out changes to these Terms of Use, You agree to
 							abide by and be bound by those changes. If You are
 							not agreeable to any of the terms mentioned in this
-							document, You must not use or access Headout&rsquo;s
-							Platform.{' '}
+							document, You must not use or access Headout's
+							Platform.
 						</li>
 						<li>
 							As a condition to the use of the Platform, You
@@ -274,14 +295,14 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							supplied by You in the course of the use of the
 							Platform and/or a completing Booking is true,
 							accurate, current and complete, and (ii) You are 18
-							years or older.{' '}
+							years or older.
 						</li>
 						<li>
 							If You as a minor wants to make any Booking on the
 							Platform, You are bound to ensure that such Booking
 							shall only be made by a person that has attained the
 							age of majority (parents, siblings or legal
-							guardian).{' '}
+							guardian).
 						</li>
 						<li>
 							Your use of the Website and carrying out Bookings is
@@ -289,11 +310,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							and/or to make legitimate requests to make a Booking
 							of the Experiences offered on the Website. You agree
 							not to use the Website to make any speculative,
-							false or fraudulent requests forBookings. In case,
+							false or fraudulent requests for Bookings. In case,
 							if Headout becomes aware of any such instance,
 							Headout will have the right to cancel such bookings
 							and the User will have no right to claim any damages
-							from Headout.{' '}
+							from Headout.
 						</li>
 						<li>
 							You further represent and warrant that (a) Your
@@ -319,13 +340,13 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Listings or content on the Website and Headout
 							cannot vouch for its accuracy. You also agree that
 							Headout merely provides a marketplace platform and
-							is not an actual supplier of any Experience.
-							You,therefore,access and use the Website at Your own
+							is not an actual supplier of any Experience. You,
+							therefore, access and use the Website at Your own
 							risk.
 						</li>
 						<li>
 							You may need to create a Headout Account and provide
-							information about Yourself touse some of the
+							information about Yourself to use some of the
 							features on the Website, including when You make a
 							Booking. You are responsible for maintaining the
 							confidentiality of Your Headout Account Credentials.
@@ -420,12 +441,12 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							following the completion of the Booking, or be
 							available on the website of the Supplier or the
 							concerned Experience. You agree to read and
-							understand and be bound by the Supplier Terms
-							beforeavailing of the Services under a Booking.
+							understand and be bound by the Supplier Terms before
+							availing of the Services under a Booking.
 							Notwithstanding the foregoing, to the extent,the
 							Supplier Terms conflict with these Terms of Use in
 							respect of Your legal relationship with Headout,
-							these Terms of Use shall prevail.Your interactions
+							these Terms of Use shall prevail. Your interactions
 							with Suppliers are at Your own risk.{' '}
 						</li>
 						<li>
@@ -435,25 +456,25 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							damage) or injuries caused to You on account of (i)
 							the Supplier Terms not being communicated to You;
 							(ii) Your failure to read and understand the
-							Supplier Terms; (iii) the Supplier&rsquo;s breach of
-							the Supplier Terms; (iv) any error, defect or
-							inaccuracy in the Supplier Terms; or (v) any other
-							acts, omissions, errors, representations,
-							warranties, breaches or negligence of a Supplier.
+							Supplier Terms; (iii) the Supplier's breach of the
+							Supplier Terms; (iv) any error, defect or inaccuracy
+							in the Supplier Terms; or (v) any other acts,
+							omissions, errors, representations, warranties,
+							breaches or negligence of a Supplier.
 						</li>
 						<li>
-							The Booking of certain Listings requiresYou to meet
-							certain prerequisitesor criteria to establish Your
+							The Booking of certain Listings requires You to meet
+							certain prerequisites or criteria to establish Your
 							eligibility to Book the Listing and avail of the
 							relevant Services. You are required to read and
-							understand the prerequisitesor criteria which are
+							understand the prerequisites or criteria which are
 							part of the Supplier Terms. We may even seek certain
-							Additional Information, toassess User&rsquo;s
-							eligibility to complete the Booking and/or obtain
-							the relevant Services. You agree to provide the
-							Additional Information accurately. If a Booking is
-							completed based on inaccurate Additional Information
-							and the Supplier finds You ineligible to obtain the
+							Additional Information, to assess User's eligibility
+							to complete the Booking and/or obtain the relevant
+							Services. You agree to provide the Additional
+							Information accurately. If a Booking is completed
+							based on inaccurate Additional Information and the
+							Supplier finds You ineligible to obtain the
 							Services, then Headout will not be liable for any
 							losses, damages or costs incurred by You in
 							connection with such Booking. Headout will also not
@@ -471,12 +492,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						</li>
 						<li>
 							In addition to these Terms of Use, a User shall also
-							read the FAQs available in the &lsquo;Help&rsquo;
-							section on Headout&rsquo;s Website to have a
-							detailed understanding of the services provided by
-							Headout. The user agrees that it shall be bound by
-							the content of such FAQs in addition to these Terms
-							of Use.
+							read the FAQs available in the "Help" section on
+							Headout's Website to have a detailed understanding
+							of the services provided by Headout. The user agrees
+							that it shall be bound by the content of such FAQs
+							in addition to these Terms of Use.
 						</li>
 					</ol>
 				</li>
@@ -509,16 +529,16 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							any applicable currency conversion or fees.
 						</li>
 						<li>
-							Headout Credits are credits credited in the form
-							ofcashback. These can be earned by registered Users
-							of Headout by booking Experiences on which cashback
-							is available. Please note that cashback is not
+							Headout Credits are credits credited in the form of
+							cashback. These can be earned by registered Users of
+							Headout by booking Experiences on which cashback is
+							available. Please note that cashback is not
 							available on all Experiences listed on Headout.
 							Users are advised to check and verify the cashback
 							that is available for an Experience from the product
 							information page and the booking page of an
 							Experience. Headout Credits are neither transferable
-							nor can be refunded or redeemed in the form of cash.{' '}
+							nor can be refunded or redeemed in the form of cash.
 							<br />
 							Currently, Headout Credits cannot be used
 							partiallyforabooking. Headout reserves the right to
@@ -530,7 +550,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							loss to Headout and gain to Yourself, Headout shall
 							have all the rights to take appropriate action
 							including but not limited to reversal of Headout
-							Credits and deactivation of Headout Account.{' '}
+							Credits and deactivation of Headout Account.
 						</li>
 					</ol>
 				</li>
@@ -579,20 +599,21 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Headout pay You the Refund Amount until Headout
 							receives it from the Supplier. Once Headout receives
 							the Refund Amount from the Supplier, Headout will
-							endeavour to initiate the refundwithin seven (7)days
-							of receipt from the Supplier. As a default practice,
-							Headout processes the Refund Amount to the original
-							source of payment. However, In case the original
-							source of payment is unavailable, You can choose to
-							receivethe refund in the formof Headout Credits to
-							the Headout Account of the user. These Headout
-							Credits are neither transferable nor can be refunded
-							or redeemed in the form of cash. As referred
-							previously, currently, Headout Credits cannot be
-							used partially for a booking. Headout reserves the
-							right to make changes to the usage terms of Headout
-							Credits, including but not limited to, value, usage,
-							and validity without prior notice or intimation.{' '}
+							endeavour to initiate the refundwithin seven (7)
+							days of receipt from the Supplier. As a default
+							practice, Headout processes the Refund Amount to the
+							original source of payment. However, In case the
+							original source of payment is unavailable, You can
+							choose to receive the refund in the form of Headout
+							Credits to the Headout Account of the user. These
+							Headout Credits are neither transferable nor can be
+							refunded or redeemed in the form of cash. As
+							referred previously, currently, Headout Credits
+							cannot be used partially for a booking. Headout
+							reserves the right to make changes to the usage
+							terms of Headout Credits, including but not limited
+							to, value, usage, and validity without prior notice
+							or intimation.
 						</li>
 						<li>
 							If You make a Booking using a promotion code, or if
@@ -601,7 +622,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							discount or special-offer price by
 							cancelling/modifying Your Booking. Headout will
 							process any refund to You after adjusting such
-							discount or special offeravailed by you at the time
+							discount or special offer availed by you at the time
 							of Booking.
 						</li>
 						<li>
@@ -618,42 +639,41 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Experience. Headout will endeavour to communicate to
 							You any such changes at the earliest possible
 							opportunity, as soon as Headout becomes aware of the
-							same. Your rights, concerningsuch changes,
-							vis-&agrave;-vis the Supplier, shall be governed by
-							the Supplier Terms. Headout shall not be liable to
-							You or any other person for any losses, expenses,
-							costs, damages or injuries arising on account of or
+							same. Your rights, concerning such changes,
+							vis-a-vis the Supplier, shall be governed by the
+							Supplier Terms. Headout shall not be liable to You
+							or any other person for any losses, expenses, costs,
+							damages or injuries arising on account of or
 							aboutsuch changes made to the booking.
 						</li>
 						<li>
 							Pursuant to such change(s), if the Supplier cancels
 							the Booking or allows You to cancel the Booking,
 							then Headout will endeavour to processthe Refund
-							Amount received from the Supplier within seven
-							(7)days of receipt of the samefrom the Supplier. If
-							the Supplier permits You to modify the Booking
-							pursuant to the changes, any information that We
-							receive on this matter will be communicated to You
-							as soon as We become aware. Headout will not be
-							liable to You or any other person for any losses,
-							expenses, costs or damages arising on account of or
-							concerning(i) Your inability to modify the Booking,
-							(ii) the Supplier&rsquo;s failure to communicate
-							regarding the modification of the Booking with
-							either us or You, or (iii) the Services availed
-							pursuant to modification of the Booking.
+							Amount received from the Supplier within seven (7)
+							days of receipt of the samefrom the Supplier. If the
+							Supplier permits You to modify the Booking pursuant
+							to the changes, any information that We receive on
+							this matter will be communicated to You as soon as
+							We become aware. Headout will not be liable to You
+							or any other person for any losses, expenses, costs
+							or damages arising on account of or concerning(i)
+							Your inability to modify the Booking, (ii) the
+							Supplier's failure to communicate regarding the
+							modification of the Booking with either us or You,
+							or (iii) the Services availed pursuant to
+							modification of the Booking.
 						</li>
 						<li>
 							We may decide, in our sole discretion, that it is
 							necessary or desirable for the protection of our
 							interests, the Supplier's interests and/or Your
 							interests, to withdraw our services resulting in an
-							override of the Supplier&rsquo;s cancellation
-							policy. We may also determine, in our sole
-							discretion, to arrange for You a refund of a part or
-							all of the amounts charged to You. You agree that We
-							will have no liability for such cancellations or
-							refunds.
+							override of the Supplier's cancellation policy. We
+							may also determine, in our sole discretion, to
+							arrange for You a refund of a part or all of the
+							amounts charged to You. You agree that We will have
+							no liability for such cancellations or refunds.
 						</li>
 						<li>
 							In any scenario of cancellation of any Booking, You
@@ -701,10 +721,10 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							other persons at the venue of the Experience or
 							online. This means You are responsible to analyze
 							and understand that the Experience chosen by you for
-							the Booking is suitable for You byall means and
+							the Booking is suitable for You by all means and
 							manners. For example, Experiences may carry the risk
 							of illness, bodily injury, disability, or death, and
-							You freely and willfullyassume those risks by
+							You freely and will fully assume those risks by
 							choosing to participate in those Experiences.
 						</li>
 					</ol>
@@ -810,7 +830,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 								<li>
 									use any device, software or routine that
 									interferes with the proper working of the
-									Website, or otherwise attemptsto interfere
+									Website, or otherwise attempts to interfere
 									with the proper working of the Website;
 								</li>
 								<li>
@@ -833,7 +853,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 								</li>
 								<li>
 									post any content on the website that
-									violatesof or is specifically prohibited
+									violates of or is specifically prohibited
 									under the laws of the United States of
 									America or the local laws of the country
 									from where the Website is being accessed.
@@ -855,7 +875,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							communicating with us electronically and agree that
 							We may communicate with You in a variety of ways,
 							such as by e-mail, in-app push notices, or by
-							posting notices and messages on the Website.{' '}
+							posting notices and messages on the Website.
 						</li>
 						<li>
 							You may unsubscribe from marketing-related e-mails
@@ -872,11 +892,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						<li>
 							You will keep Headout indemnified against any/ all
 							types of losses, expenses, costs, damages or
-							injuries arising on account of or concerningany
+							injuries arising on account of or concerning any
 							action taken by any local telecom-related regulatory
 							authority or any other authority due to any
 							erroneous complaint raised by the User with respect
-							to the communications mentioned hereinabove or due
+							to the communications mentioned herein above or due
 							to a piece of wrong contact information provided by
 							the User for any reason whatsoever.
 						</li>
@@ -889,8 +909,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						<li>
 							You and other users of the Website may post or
 							submit some User Content to Headout or on its
-							Website. We may use such User Content in
-							severaldifferent ways, including but not limited to
+							Website. We may use such User Content in several
+							different ways, including but not limited to
 							displaying it on the Website, reformatting it,
 							translating it into other languages, editing it for
 							clarity and grammar, incorporating it into
@@ -903,11 +923,11 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Content with Headout, Headout shall have the
 							unlimited right to use, repurpose or reproduce such
 							User Content on its Platform. No consideration shall
-							be payable by Headout to You for such User Content.{' '}
+							be payable by Headout to You for such User Content.
 						</li>
 						<li>
 							By submitting User Content, You grant Headout and
-							its subsidiaries and/ or affiliates a worldwide,
+							its subsidiaries and/or affiliates a worldwide,
 							non-exclusive, royalty-free, fully paid-up,
 							perpetual, transferable, irrevocable and fully
 							sub-licensable right to (a) use, reproduce, modify,
@@ -1027,7 +1047,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							held liable by any court of law or any governmental
 							authority for any User Content posted by You on the
 							Website, You agree to hold Headout indemnified
-							against any such losses and/ or damages suffered by
+							against any such losses and/or damages suffered by
 							Headout.
 						</li>
 						<li>
@@ -1082,14 +1102,14 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 						</li>
 						<li>
 							You may notice some Third Party Websites links
-							available on the Headout&rsquo;s Website. Such links
-							if accessed by the User shall be at their own risk
-							and Headout shall not be held liable in case of any
-							loss or damage suffered by accessing such links and
+							available on the Headout's Website. Such links if
+							accessed by the User shall be at their own risk and
+							Headout shall not be held liable in case of any loss
+							or damage suffered by accessing such links and
 							sharing personal information on such links
-							voluntarily. Userswill be bound by the terms of
+							voluntarily. Users will be bound by the terms of
 							usage and privacy policy of such Third Party
-							Websites and are advised to review such terms.{' '}
+							Websites and are advised to review such terms.
 						</li>
 					</ol>
 				</li>
@@ -1105,8 +1125,8 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Website, or any of our other systems or networks in
 							a way that constitutes copyright infringement,
 							please write to us at{' '}
-							<a href='mailto:IP@headout.com'>IP@headout.com</a>
-							.While sending any notice under this head of any
+							<a href='mailto:ip@headout.com'>ip@headout.com</a>.
+							While sending any notice under this head of any
 							alleged infringement, please provide the following
 							information to Headout:
 							<ul>
@@ -1139,7 +1159,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 									perjury, that the above information in Your
 									notification is accurate and that You are
 									the copyright owner or authorised to act on
-									the copyright owner&rsquo;s behalf.
+									the copyright owner's behalf.
 								</li>
 							</ul>
 						</li>
@@ -1183,7 +1203,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							LIMITED TO THE MAXIMUM EXTENT PERMITTED BY LAW.
 						</li>
 						<li>
-							NOTWITHSTANDINGANYTHING CONTAINED HEREIN, IN NO
+							NOTWITHSTANDING ANYTHING CONTAINED HEREIN, IN NO
 							EVENT WILL HEADOUT BE LIABLE TO YOU OR ANY OTHER
 							PARTY FOR ANY CONSEQUENTIAL, INDIRECT, EXEMPLARY,
 							SPECIAL OR PUNITIVE DAMAGES, WHETHER ARISING OUT OF
@@ -1193,10 +1213,10 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 						</li>
 						<li>
-							HEADOUT&rsquo;S AGGREGATE LIABILITY UNDER THESE
-							TERMS OF USE SHALL NOT EXCEED THE AMOUNT PAID BY YOU
-							TO HEADOUT IN CONNECTION WITH THE BOOKING WHICH
-							FORMS THE SUBJECT MATTER OF A CLAIM HEREUNDER. THE
+							HEADOUT'S AGGREGATE LIABILITY UNDER THESE TERMS OF
+							USE SHALL NOT EXCEED THE AMOUNT PAID BY YOU TO
+							HEADOUT IN CONNECTION WITH THE BOOKING WHICH FORMS
+							THE SUBJECT MATTER OF A CLAIM HEREUNDER. THE
 							DISCLAIMERS AND LIMITATIONS IN THIS CLAUSE WILL
 							APPLY NOTWITHSTANDING ANY FAILURE OF THE ESSENTIAL
 							PURPOSE OF ANY LIMITED REMEDY AND TO THE MAXIMUM
@@ -1233,7 +1253,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							it will have a limited responsibility to refund the
 							booking amount after deducting requisite and
 							applicable charges if refunded by the concerned
-							Supplier.{' '}
+							Supplier.
 						</li>
 						<li>
 							The User further agrees that in case the Booking
@@ -1269,16 +1289,15 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							proceeding, demand, investigation, or charge
 							alleging any costs, losses, liabilities, damages,
 							fines, judgments, fees, or expenses (including
-							reasonable attorneys&rsquo; fees and court costs)
-							arising out of (i) Your breach of these Terms of Use
-							or the Supplier Terms (ii) Your failure to comply
-							with applicable law in connection with the use of
-							the Website or in obtaining the Services; or (iii)
-							any personal injury, property damage, or death
-							resulting from Your act or omission either in
-							connection with the use of the Website,
-							participation in the Experiences or availing of any
-							of the Services.
+							reasonable attorneys' fees and court costs) arising
+							out of (i) Your breach of these Terms of Use or the
+							Supplier Terms (ii) Your failure to comply with
+							applicable law in connection with the use of the
+							Website or in obtaining the Services; or (iii) any
+							personal injury, property damage, or death resulting
+							from Your act or omission either in connection with
+							the use of the Website, participation in the
+							Experiences or availing of any of the Services.
 						</li>
 					</ol>
 				</li>
@@ -1335,20 +1354,20 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							Terms of Use. If such reformation is not possible in
 							a manner that is enforceable, then such term will be
 							severed from the remaining terms, and the remaining
-							terms will remain in effect.{' '}
+							terms will remain in effect.
 						</li>
 						<li>
-							No waiver:No waiver of any term or condition of
+							No waiver: No waiver of any term or condition of
 							these Terms of Use will be valid or binding on
 							Headout unless the same has been assented to in
-							writing by an officer of Headout. Headout&rsquo;s
-							failure to enforce at any time any of the provisions
-							of these Terms of Use, or the failure to require at
-							any time performance by You of any of the provisions
-							of these Terms of Use, will in no way be construed
-							to be a present or future waiver of such provisions,
-							nor in any way affect Headout&rsquo;s ability to
-							enforce each and every such provision thereafter.
+							writing by an officer of Headout. Headout's failure
+							to enforce at any time any of the provisions of
+							these Terms of Use, or the failure to require at any
+							time performance by You of any of the provisions of
+							these Terms of Use, will in no way be construed to
+							be a present or future waiver of such provisions,
+							nor in any way affect Headout's ability to enforce
+							each and every such provision thereafter.
 						</li>
 						<li>
 							Entire Agreement: Between You and Headout, these
@@ -1356,7 +1375,7 @@ const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 							understanding relating to the subject matter herein
 							and supersede all prior and contemporaneous
 							communications, representations, discussions, and
-							agreements concerningsuch subject matter.
+							agreements concerning such subject matter.
 						</li>
 					</ol>
 				</li>
