@@ -2111,3 +2111,16 @@ export const DOCUMENT_READY_STATES = {
 	INTERACTIVE: 'interactive',
 	COMPLETE: 'complete',
 };
+
+export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
+	'ROME',
+	'PARIS',
+	'BARCELONA',
+	'LONDON',
+	'DUBAI',
+	'FLORENCE',
+	'MADRID',
+	'VENICE',
+	'NAPLES',
+	'LISBON',
+];

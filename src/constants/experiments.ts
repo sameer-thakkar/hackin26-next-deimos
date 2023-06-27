@@ -11,6 +11,8 @@ export enum VARIANTS {
 	SELECT_PAX_ON_SELECT_SCREEN = 'Treatment',
 	SHOW_REVIEW_MEDIA = 'Treatment',
 	HIDE_REVIEW_MEDIA = 'Control',
+	SHOW_MULTI_CITIES = 'Treatment',
+	HIDE_MULTI_CITIES = 'Control',
 }
 
 export const EXPERIMENT_NAMES = {
@@ -18,6 +20,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_SCREEN_PAX: 'Pax Selection On Select Screen',
 	HOLIDAY_BANNER_VISIBILITY: 'Holiday ProductBanner Visibility',
 	REVIEW_MEDIA_VISIBILITY: 'Review Media Experiment',
+	MULTI_CITIES_CONFIRMATION: 'Cross-City Recommendations Experiment',
 };
 
 export const EXPERIMENTS = {
@@ -46,5 +49,10 @@ export const EXPERIMENTS = {
 		EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
 		[VARIANTS.SHOW_REVIEW_MEDIA, VARIANTS.HIDE_REVIEW_MEDIA],
 		[100, 0],
+	),
+	[EXPERIMENT_NAMES.MULTI_CITIES_CONFIRMATION]: new Experiment(
+		EXPERIMENT_NAMES.MULTI_CITIES_CONFIRMATION,
+		[VARIANTS.SHOW_MULTI_CITIES, VARIANTS.HIDE_MULTI_CITIES],
+		[50, 50],
 	),
 };
