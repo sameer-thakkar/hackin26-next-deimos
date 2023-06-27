@@ -4,7 +4,7 @@ import { notify } from 'Components/common/notify';
 
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import { error, logClientMessages as sendLogToCoralogix } from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import {
 	getApplePaySupportType,
 	getGooglePaySupportType,
@@ -62,11 +62,11 @@ export const fetchPaymentGateway =
 					);
 				}
 
-				sendLogToCoralogix('supportedPaymentMethods', {
-					request: query,
-					response: json,
-					user,
-				});
+				// sendLogToCoralogix('supportedPaymentMethods', {
+				// 	request: query,
+				// 	response: json,
+				// 	user,
+				// });
 
 				dispatch(setPaymentGatewayDetails(json));
 			})

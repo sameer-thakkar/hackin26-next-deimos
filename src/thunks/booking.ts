@@ -315,31 +315,27 @@ const sendBookingRequest = (bookingRequest: any) => (dispatch: any) => {
 const commonMakeBooking =
 	// @ts-expect-error TS(7006): Parameter 'bookingRequest' implicitly has an 'any'... Remove this comment to see the full error message
 
+	(bookingRequest, successCallback, failureCallback) => (dispatch: any) => {
+		const { id, booking } = bookingRequest;
+		if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
+			return Promise.reject(new Error('Duplicate booking'));
+		}
+		dispatch(makingBooking({ id }));
+		dispatch(incrementAPICount());
 
-		(bookingRequest, successCallback, failureCallback) =>
-		(dispatch: any, getState: any) => {
-			const { id, booking } = bookingRequest;
-			if (
-				booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL
-			) {
-				return Promise.reject(new Error('Duplicate booking'));
-			}
-			dispatch(makingBooking({ id }));
-			dispatch(incrementAPICount());
-
-			return dispatch(sendBookingRequest(bookingRequest))
-				.then(dispatch(createOnBookingSuccess(bookingRequest)))
-				.then(successCallback)
-				.catch((e: any) => {
-					if (failureCallback) failureCallback();
-					logClientMessages(BOOKING_API_FLOW_EVENTS.FAILURE, {
-						tgid: id,
-						hsid: getSandboxID(getState()),
-						user: getUser(getState()),
-						exception: JSON.stringify(e),
-					});
-				});
-		};
+		return dispatch(sendBookingRequest(bookingRequest))
+			.then(dispatch(createOnBookingSuccess(bookingRequest)))
+			.then(successCallback)
+			.catch(() => {
+				if (failureCallback) failureCallback();
+				// logClientMessages(BOOKING_API_FLOW_EVENTS.FAILURE, {
+				// 	tgid: id,
+				// 	hsid: getSandboxID(getState()),
+				// 	user: getUser(getState()),
+				// 	exception: JSON.stringify(e),
+				// });
+			});
+	};
 
 export const makeBooking = (
 	bookingRequest: any,
