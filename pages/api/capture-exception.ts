@@ -6,6 +6,9 @@ import { LOG_CATEGORIES } from 'Constants/constants';
 
 // Proxy api to log error to papertrail from browser
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
+	return res.json({});
+
+	// eslint-disable-next-line no-unreachable
 	if (req.method === 'POST') {
 		const errors =
 			typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -23,6 +26,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 			});
 		});
 
+		// eslint-disable-next-line no-unreachable
 		res.json({
 			success: true,
 		});

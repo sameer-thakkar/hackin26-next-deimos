@@ -33,13 +33,13 @@ const fetchWrapper = (source?: string, options = {}) => {
 					category: LOG_CATEGORIES.API_ERROR,
 				});
 			} else if (errJSON.status >= 400 && isProductionEnvironment()) {
-				logClientMessages(
-					`[API REQUEST FAILED] [${
-						errJSON.status
-					}] - [client error] -${JSON.stringify(
-						errJSON.message,
-					)} - Request - ${source} - ${JSON.stringify(options)}`,
-				);
+				// logClientMessages(
+				// 	`[API REQUEST FAILED] [${
+				// 		errJSON.status
+				// 	}] - [client error] -${JSON.stringify(
+				// 		errJSON.message,
+				// 	)} - Request - ${source} - ${JSON.stringify(options)}`,
+				// );
 			}
 			return Promise.reject(errJSON);
 		});

@@ -355,7 +355,7 @@ export const makeSeatmapBooking = (
 
 export const validateBookingLivePriceBreakup =
 	({ booking, pricing, product }: any) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: any) => {
 		const timestamp = new Date().getTime();
 		const { id } = product;
 		const {
@@ -401,13 +401,13 @@ export const validateBookingLivePriceBreakup =
 
 				return livePriceResponse;
 			})
-			.catch(e => {
-				logClientMessages(ERROR_MESSAGES.LIVE_PRICE_CHECK_FAILED, {
-					tgid: id,
-					hsid: getSandboxID(getState()),
-					user: getUser(getState()),
-					exception: JSON.stringify(e),
-				});
+			.catch(() => {
+				// logClientMessages(ERROR_MESSAGES.LIVE_PRICE_CHECK_FAILED, {
+				// 	tgid: id,
+				// 	hsid: getSandboxID(getState()),
+				// 	user: getUser(getState()),
+				// 	exception: JSON.stringify(e),
+				// });
 				return {};
 			});
 	};

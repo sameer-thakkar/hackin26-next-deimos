@@ -453,7 +453,7 @@ class TourTimeSelection extends React.Component<Props, State> {
 						break;
 				}
 			} catch (e) {
-				logClientMessages(`parsing message from iframe failed: ${e}`);
+				// logClientMessages(`parsing message from iframe failed: ${e}`);
 			}
 		}
 	};

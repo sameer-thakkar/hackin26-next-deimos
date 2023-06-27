@@ -41,11 +41,11 @@ const Image: React.FC<CustomImageProps> = ({
 	React.useEffect(() => {
 		const isAcceptableUnkownSource = /blog\/wp-content/.test(finalUrl);
 		if (!isKnownSource && !isAcceptableUnkownSource) {
-			logClientMessages(ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
-				pageUrl: window.location.href,
-				src,
-				finalUrl,
-			});
+			// logClientMessages(ERROR_MESSAGES.UNKNOWN_IMAGE_SRC_RENDERED, {
+			// 	pageUrl: window.location.href,
+			// 	src,
+			// 	finalUrl,
+			// });
 		}
 	}, []);
 
