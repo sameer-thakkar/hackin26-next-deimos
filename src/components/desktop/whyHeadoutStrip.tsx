@@ -99,6 +99,15 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	const shouldHideStrip = () => {
 		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
 		const { router: location, host, showWhyHeadoutBlock } = props;
+
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'confirmation',
+			location,
+		);
+
+		if (isConfirmationPage) {
+			return false;
+		}
 		return (
 			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			host.startsWith('book.') ||

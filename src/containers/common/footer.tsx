@@ -301,6 +301,15 @@ const FooterElements = (props: FooterElementsProps) => {
 			'bilink-generator',
 			location,
 		);
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'confirmation',
+			location,
+		);
+
+		if (isConfirmationPage) {
+			return false;
+		}
+
 		return (
 			!showFooter ||
 			// @ts-expect-error TS(2532): Object is possibly 'undefined'.

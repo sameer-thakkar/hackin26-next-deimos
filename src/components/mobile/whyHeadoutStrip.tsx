@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -11,7 +12,8 @@ import {
 	TrustPilotLogoMobile,
 } from 'Assets/svg/trust';
 
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -68,12 +70,26 @@ type WhyHeadoutStripProps = {
 	showWhyHeadoutBlock?: boolean;
 	className?: string;
 };
-
 const WhyHeadoutStrip = ({
+	// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
+	router: location,
 	showWhyHeadoutBlock,
 	className = '',
 }: WhyHeadoutStripProps) => {
-	if (!showWhyHeadoutBlock) {
+	const shouldHideStrip = () => {
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'confirmation',
+			location,
+		);
+
+		if (isConfirmationPage) {
+			return false;
+		}
+
+		return !showWhyHeadoutBlock;
+	};
+
+	if (shouldHideStrip()) {
 		return null;
 	}
 
@@ -128,4 +144,5 @@ const mapStateToProps = (state: any) => ({
 	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
-export default connect(mapStateToProps, null)(WhyHeadoutStrip);
+// @ts-expect-error TS(2345): Argument of type 'ConnectedComponent<(props: WhyHe... Remove this comment to see the full error message
+export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));
