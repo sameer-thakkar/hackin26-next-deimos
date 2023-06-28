@@ -166,6 +166,8 @@ const ManageBookings = () => {
 
 ManageBookings.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.MANAGE_BOOKING));
+
+	return {};
 };
 
 export default ManageBookings;
