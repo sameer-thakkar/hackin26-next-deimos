@@ -1,9 +1,8 @@
 import * as Sentry from '@sentry/nextjs';
-import { ProfilingIntegration } from '@sentry/profiling-node';
 
 Sentry.init({
 	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN_SERVER,
-	tracesSampleRate: 0.05,
+	tracesSampleRate: 0,
 	debug: false,
 	environment: process.env.NEXT_PUBLIC_NODE_ENV,
 	autoSessionTracking: false,
@@ -14,6 +13,4 @@ Sentry.init({
 			? null
 			: breadcrumb;
 	},
-	profilesSampleRate: 0.05,
-	integrations: [new ProfilingIntegration()],
 });
