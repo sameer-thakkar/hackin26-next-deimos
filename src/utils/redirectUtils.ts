@@ -5,7 +5,7 @@ const redirectTo = (res: any, destination: any, code = 302) => {
 		res.statusCode = code;
 		res.setHeader('Location', destination);
 		res.end();
-		return null;
+		return {};
 	} else {
 		Router.push(destination);
 	}

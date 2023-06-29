@@ -24,6 +24,7 @@ function AudioGuide() {
 
 AudioGuide.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.STUDENT_GRADUATE_DISCOUNT));
+	return {};
 };
 
 export default AudioGuide;
