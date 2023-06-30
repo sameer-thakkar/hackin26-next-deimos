@@ -2016,10 +2016,10 @@
     fuse.js "^6.6.2"
     react-native-shadow-2 "^6.0.6"
 
-"@headout/fresh-aer@2.1.0":
-  version "2.1.0"
-  resolved "https://npm.pkg.github.com/download/@headout/fresh-aer/2.1.0/2f3919994b9800e438aa99c2858b74bae111a3d5#2f3919994b9800e438aa99c2858b74bae111a3d5"
-  integrity sha512-rprZMvqD6FzhiKYqvKJIydqlqNq523q2eDcKpZgtp9UBGHMLo0HvthyTGyqItNuP4h37ttwppsdJD6ZB3HcgKg==
+"@headout/fresh-aer@2.1.1":
+  version "2.1.1"
+  resolved "https://npm.pkg.github.com/download/@headout/fresh-aer/2.1.1/235e5fd3d4be47e45ff6733becac46e3ac30e42d#235e5fd3d4be47e45ff6733becac46e3ac30e42d"
+  integrity sha512-C+zrtFEmjMP5GF3zDxrFEaHndCvCzsmoYqFxcwTS8nHawlKtKo8cu0t1J46SzHNv2K1weHF/AqcdCeIzwOUbUQ==
   dependencies:
     normalize-css-color "^1.0.2"
     react-native-mask-input "^1.2.0"

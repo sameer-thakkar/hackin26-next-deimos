@@ -31,7 +31,7 @@
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#aa4ac04a779bc78cc8d9515b7c002733c33b7228",
 		"@headout/aqua": "1.21.11",
-		"@headout/fresh-aer": "2.1.0",
+		"@headout/fresh-aer": "2.1.1",
 		"@newrelic/next": "^0.4.0",
 		"@next/bundle-analyzer": "^12.1.0",
 		"@sentry/integrations": "7.53.0",
