@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
@@ -16,17 +17,16 @@ import {
 
 import colors from 'Static/typography/colors';
 
-const CustomHeaderContainer = styled.div<{ showDateTime?: boolean }>`
+const CustomHeaderContainer = styled.div`
 	z-index: 102;
 	position: sticky;
 	top: 0;
 	width: 100%;
 	display: flex;
-	align-items: ${({ showDateTime }) => !showDateTime && 'center'};
+	align-items: center;
+	padding: 0 2.4rem;
 	justify-content: space-between;
-	height: ${({ showDateTime }) => (showDateTime ? '8rem' : '5.6rem')};
-	padding: ${({ showDateTime }) =>
-		showDateTime ? '1.6rem 2.4rem 1.2rem' : '0 2.4rem'};
+	height: 5.6rem;
 	background-color: rgb(255, 255, 255);
 	border-bottom: 1px solid ${colors.GREY.EB};
 
@@ -51,7 +51,6 @@ type Props = {
 	svgSymbolId?: string;
 	experienceLink?: any;
 	instantCheckout?: boolean;
-	showDateTime?: boolean;
 };
 
 type State = any;
@@ -157,13 +156,11 @@ class CustomHeader extends React.Component<Props, State> {
 			icon,
 			experienceLink,
 			instantCheckout,
-			showDateTime,
 		} = this.props;
 		const { href, as } = experienceLink || {};
 
 		return (
 			<CustomHeaderContainer
-				showDateTime={showDateTime}
 				className={`${className ? className.toString() : ''}`}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}

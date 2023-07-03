@@ -197,6 +197,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { product, inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
 
@@ -223,7 +224,11 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getColumnWidthCarousel = () => {
-		const { imageUploads = [], experienceVideo = {} } = this.props.product;
+		const {
+			id,
+			imageUploads = [],
+			experienceVideo = {},
+		} = this.props.product;
 		const trackExperienceVideoViewed = () => {
 			trackEvent({
 				eventName: 'Experience Page Video Viewed',
@@ -289,6 +294,7 @@ class ProductPageElements extends ProductPageBase {
 	variantSection = React.createRef<HTMLDivElement>();
 
 	scrollToVariantSection = () => {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { product, inventoryData } = this.props;
 		const { id } = product;
 		const variantSectionNode = this.variantSection.current;
@@ -340,7 +346,7 @@ class ProductPageElements extends ProductPageBase {
 
 	getSideBarContent = () => {
 		// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
-		const { product, host, cookies, user, inventoryData } = this.props;
+		const { product, host, cookies, user } = this.props;
 		const { id, listingPrice, city } = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
@@ -359,7 +365,6 @@ class ProductPageElements extends ProductPageBase {
 						cookies={cookies}
 						product={product}
 						host={host}
-						inventory={inventoryData}
 						scrollToVariantSection={() =>
 							this.scrollToVariantSection()
 						}
@@ -396,6 +401,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	trackVariantSelection = ({ id, variantId }: any) => {
+		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { inventoryData } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',

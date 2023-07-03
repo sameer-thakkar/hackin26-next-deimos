@@ -365,12 +365,11 @@ export const trackDateSelected = ({
 	leadingDays,
 	// @ts-expect-error TS(7031): Binding element 'isDefaultDate' implicitly has an ... Remove this comment to see the full error message
 	isDefaultDate,
-	eventName = 'Experience Date Selected',
 	hasDiscount = false,
 	...otherProps
 }) => {
 	trackEvent({
-		eventName,
+		eventName: 'Experience Date Selected',
 		'Experience Date': date,
 		Ranking: tourIds ? tourIds?.indexOf(Number(tourId)) + 1 : null,
 		'No of Tours': tourIds?.length ?? null,
@@ -679,9 +678,6 @@ export const trackSectionViews = (
 		});
 	};
 };
-
-export const checkIsMicroband = (mbName?: string) =>
-	mbName === 'Headout' ? null : mbName;
 
 export const trackSearchSuggestionsViewed = ({
 	searchLocation,

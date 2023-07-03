@@ -625,7 +625,6 @@ export const getFlowType = (pricing: any, product?: any) => {
 };
 
 export const getAnalyticsFlowType = (pricing: any, product?: any) => {
-	if (!pricing) return;
 	const { inventoryStructure } = pricing;
 	if (hasComboVariantsInPricing(pricing)) return ANALYTICS_FLOW_TYPE.COMBO;
 
@@ -649,7 +648,7 @@ export const getAnalyticsFlowType = (pricing: any, product?: any) => {
 
 export const getInitialBookingStage = (pricing: any) => {
 	if (isSeatmap(pricing)) {
-		return BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
+		return BOOKING_FLOW_STAGE.SEATMAP_SELECT;
 	} else if (hasSeatingChart(pricing)) {
 		return BOOKING_FLOW_STAGE.SVG_SELECT;
 	}

@@ -8,7 +8,10 @@ import { getFontDetailsByLabel, Image } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
-import { RenderShowPartDetailsMobile } from 'Components/common/customHarryPotter';
+import {
+	partTwoTime,
+	RenderShowPartDetailsMobile,
+} from 'Components/common/customHarryPotter';
 import PromoCode from 'Components/common/promoCode';
 
 import {
@@ -49,7 +52,10 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getCurrentDateInTimezone } from 'Utils/dateUtils';
+import {
+	getCurrentDateInTimezone,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import {
@@ -283,8 +289,8 @@ const TotalPayableWrapper = styled.div`
 `;
 
 const Separator = styled.div<{ dashed?: boolean; noMargin?: boolean }>`
-	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')};
-	border-top-color: ${colors.GREY['E2']};
+	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
+		${colors.GREY['E2']};
 	margin: ${({ noMargin }) => (noMargin ? `2.4rem 0` : `2.4rem 2rem`)};
 `;
 
@@ -693,7 +699,7 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 					(item: any) => item?.tourId === selectedTourId,
 			  )
 			: null;
-		const { availability, paxAvailability } = tourInformation ?? {};
+		const { availability, paxAvailability } = tourInformation;
 		const remaining = paxAvailability?.reduce(
 			(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
 			0,

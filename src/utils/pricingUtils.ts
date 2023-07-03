@@ -28,59 +28,26 @@ export const getAvailableDates = (pricing: any) => {
 	return availabilities?.map((inventory: any) => inventory?.startDate);
 };
 
-export const getDistinctTimes = (
-	inventories: any,
-	timingDetails: any,
-	getFullObject?: boolean,
-) => {
+export const getDistinctTimes = (inventories: any, timingDetails: any) => {
 	const { date, tourId } = timingDetails;
 	const pushIfDistinct = (distinctTimes: any, time: any) => {
-		if (
-			distinctTimes.indexOf(getFullObject ? time?.startTime : time) === -1
-		)
+		if (distinctTimes.indexOf(time) === -1) {
 			distinctTimes.push(time);
-
+		}
 		return distinctTimes;
 	};
-	const filterTimeSlotsByStartTime = (timeSlots: any) => {
-		const reducedTimeSlots = timeSlots.reduce(
-			(accumulator: any, currentObj: any) => {
-				const startTime = currentObj.startTime;
-				const existingObj = accumulator.find(
-					(obj: any) => obj.startTime === startTime,
-				);
-
-				if (!existingObj) {
-					accumulator.push(currentObj);
-				}
-
-				return accumulator;
-			},
-			[],
-		);
-		return reducedTimeSlots;
-	};
-
-	let res = inventories
+	return inventories
 		.filter((inv: any) => (date ? inv?.startDate === date : true))
 		.filter((inv: any) => (tourId ? inv?.tourId === tourId : true))
-		.map((inv: any) => (getFullObject ? inv : inv?.startTime))
+		.map((inv: any) => inv?.startTime)
 		.sort(
 			(a: any, b: any) =>
 				// @ts-expect-error TS(2362): The left-hand side of an arithmetic operation must... Remove this comment to see the full error message
-				localDateTimetoJSDate(
-					'2001-01-01',
-					getFullObject ? a?.startTime : a,
-				) -
+				localDateTimetoJSDate('2001-01-01', a) -
 				// @ts-expect-error TS(2363): The right-hand side of an arithmetic operation mus... Remove this comment to see the full error message
-				localDateTimetoJSDate(
-					'2001-01-01',
-					getFullObject ? b?.startTime : b,
-				),
+				localDateTimetoJSDate('2001-01-01', b),
 		)
 		.reduce(pushIfDistinct, []);
-	if (getFullObject) res = filterTimeSlotsByStartTime(res);
-	return res;
 };
 
 /**

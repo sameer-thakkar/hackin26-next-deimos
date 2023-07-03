@@ -22,7 +22,7 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
-import { checkIsMicroband, trackEvent, trackMwebDrawer } from 'Utils/analytics';
+import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
@@ -193,7 +193,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 
 		const stage = isOpenDated

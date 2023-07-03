@@ -1108,7 +1108,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 		let stage;
 		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
-				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
+				stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
 				break;
 			case BOOKING_FLOW_TYPE.SVG:
 				stage = BOOKING_FLOW_STAGE.SVG_SELECT;

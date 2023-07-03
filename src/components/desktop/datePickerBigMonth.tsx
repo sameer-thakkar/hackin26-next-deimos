@@ -1,7 +1,7 @@
 import React from 'react';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { checkIsMicroband, trackEvent } from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -16,7 +16,8 @@ const DatePickerBigMonth = ({ month, ranking, id, flowType, mbName }: any) => {
 				eventName: ANALYTICS_EVENTS.SEATMAP.CALENDAR_MONTH_VISIBLE,
 				[ANALYTICS_PROPERTIES.TGID]: id,
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
-				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
 				[ANALYTICS_PROPERTIES.MONTH]: month.name,
 				[ANALYTICS_PROPERTIES.RANKING]: ranking,
 			});

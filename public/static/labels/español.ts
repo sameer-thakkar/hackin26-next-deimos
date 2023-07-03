@@ -1905,29 +1905,4 @@ export const ES = {
 				'Los precios de esta experiencia pueden cambiar durante el proceso de reserva debido a cambios de última hora por parte del proveedor local.',
 		},
 	},
-	LTT: {
-		SELECT_TIME: 'Selecciona un horario',
-		AVAILABLE_TIME: 'Horario disponible',
-		EXPERIENCE_AVAILABLE_ONLY_AT:
-			'Esta experiencia solo está disponible en el siguiente horario',
-		TWO_PART_SHOW: 'Espectáculo de dos partes',
-		INTERVAL: 'Intermedio',
-		EDIT: 'Modificar',
-		CLEAR_ALL: 'Eliminar todo',
-		SELECTION_CLEARED: 'Selección cancelada',
-		UNDO: 'Deshacer',
-		TOTAL: 'Total',
-		VIEW_SELECTED_SEATS: 'Ver asientos seleccionados',
-		BACK_TO_SEATMAP: 'Volver al mapa de asientos',
-		SEATS_SELECTED: {
-			SINGLE: '{0} asiento seleccionado',
-			PLURAL: '{0} asientos seleccionados',
-		},
-		SESSION_EXPIRED: {
-			HEADING: '¡Vaya! La sesión ha caducado.',
-			SUBTEXT:
-				'Parece que necesitas más tiempo para confirmar tu selección. Por favor, selecciona de nuevo los asientos para continuar con la reserva.',
-			CTA: 'Seleccionar asientos',
-		},
-	},
 };

@@ -38,16 +38,16 @@ export const selectedSeatsValidationDetails = (
 			const { bookableId } = action;
 			let modifiedInvalidBookableFromSelectedSeats =
 				state?.modifiedInvalidBookableFromSelectedSeats;
-			if (modifiedInvalidBookableFromSelectedSeats)
-				delete modifiedInvalidBookableFromSelectedSeats[bookableId];
+			if (!modifiedInvalidBookableFromSelectedSeats) {
+				return state;
+			}
+			delete modifiedInvalidBookableFromSelectedSeats[bookableId];
 			return {
 				...state,
 				modifiedInvalidBookableFromSelectedSeats:
 					modifiedInvalidBookableFromSelectedSeats,
 			};
 		}
-		case ActionTypes.CLEAR_SEAT_VALIDATION_SELECTION:
-			return initialState;
 		default:
 			return state;
 	}

@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
-import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
+import { trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
@@ -75,7 +75,8 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 
 		const stage = BOOKING_FLOW_STAGE.SELECT;

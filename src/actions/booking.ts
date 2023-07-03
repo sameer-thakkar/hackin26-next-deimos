@@ -64,15 +64,9 @@ export const setBookingDate = (
 	};
 };
 
-type setBookingTimeArgs = {
-	id?: string | number;
-	time?: any;
-	isComparisonTable?: boolean;
-	defaultSelection?: any;
-};
-
 export const setBookingTime = (
-	{ id, time, isComparisonTable, defaultSelection }: setBookingTimeArgs,
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	{ id, time, isComparisonTable, defaultSelection },
 	changeQuery = true,
 ) => {
 	write('timeQuery', time);

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { checkIsMicroband, trackEvent } from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { logClientMessages } from 'Utils/logUtils';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
@@ -21,7 +21,6 @@ type Props = {
 	onFetchSelectedSeatsValidationDetails: (...args: any[]) => any;
 	selectedSeatsValidationDetails: (...args: any[]) => any;
 	seatmapLoadStartedTimestamp: (...args: any[]) => any;
-	onClearSeatSelectionValidation: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	cookies?: any;
 	product: { id: string; currency: { code: string }; venueId: string };
@@ -45,9 +44,6 @@ type Seat = {
 	price: string;
 	originalPrice: string;
 	discounted: string;
-	isSeatSelectionPanelOpen: boolean;
-	isSeatSelectionPanelClosing: boolean;
-	seatmapLoaded: false;
 };
 
 type Message = {
@@ -57,7 +53,6 @@ type Message = {
 
 class TourTimeSelection extends React.Component<Props, State> {
 	seatmapIframe: any;
-	undoTimeDelay = 4000;
 
 	state = {
 		highlightedTourId: 0,
@@ -66,13 +61,6 @@ class TourTimeSelection extends React.Component<Props, State> {
 		seatmapLoadStartedTimestamp: 0,
 		lastAddedSeat: null,
 		allSelectedSeats: new Set(),
-		currentSelectedSeats: [],
-		showUndo: false,
-		savedSeats: [],
-		undoTimeoutRef: null,
-		isSeatSelectionPanelOpen: false,
-		isSeatSelectionPanelClosing: false,
-		seatmapLoaded: false,
 	};
 
 	UNSAFE_componentWillReceiveProps(nextProps: any) {
@@ -103,46 +91,6 @@ class TourTimeSelection extends React.Component<Props, State> {
 
 	initializingSeatmapStarted = () => {};
 
-	clearSeats = (triggerUndo = true) => {
-		const { onClearSeatSelectionValidation } = this.props;
-		onClearSeatSelectionValidation();
-		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
-		const { currentSelectedSeats } = this.state || {};
-		if (currentSelectedSeats) {
-			currentSelectedSeats.forEach((seat: any) => {
-				onDeleteSeatFromSelectedSeatsValidationDetails(seat?.id);
-				this.sendMessageToIframe(seatMapListenerType.removeSeat, {
-					id: seat?.id,
-				});
-			});
-			this.setState({
-				currentSelectedSeats: [],
-				isSeatCleared: true,
-			});
-			setTimeout(() => {
-				this.setState({ isSeatCleared: false });
-			}, 2000);
-			if (triggerUndo) {
-				const timeoutRef = setTimeout(() => {
-					this.setState({
-						savedSeats: [],
-						showUndo: false,
-					});
-				}, this.undoTimeDelay);
-				this.setState({
-					savedSeats: currentSelectedSeats,
-					showUndo: true,
-					undoTimeoutRef: timeoutRef,
-				});
-			}
-		}
-	};
-
-	onEditClicked = () => {
-		trackEvent({ eventName: ANALYTICS_EVENTS.EDIT_CLICKED });
-		this.clearSeats(false);
-	};
-
 	onSeatAdded = (seat: Seat) => {
 		const {
 			product: { id },
@@ -154,7 +102,8 @@ class TourTimeSelection extends React.Component<Props, State> {
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
 			[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
@@ -179,7 +128,8 @@ class TourTimeSelection extends React.Component<Props, State> {
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_UNSELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 			[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
 			[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
@@ -212,9 +162,25 @@ class TourTimeSelection extends React.Component<Props, State> {
 			eventName: ANALYTICS_EVENTS.SEATMAP.ZOOMED,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 	};
+
+	// initializingSeatmapCompleted = () => {
+	// 	const { filteredTime, date, product } = this.props;
+	// 	const { currency } = product;
+
+	// 	if (filteredTime) {
+	// 		this.sendMessageToIframe(seatMapListenerType.setInventorySlot, {
+	// 			options: {
+	// 				date,
+	// 				time: filteredTime,
+	// 				currencyCode: currency ? currency?.code : null,
+	// 			},
+	// 		});
+	// 	}
+	// };
 
 	inventoryUpdateStarted = () => {};
 
@@ -255,7 +221,8 @@ class TourTimeSelection extends React.Component<Props, State> {
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_TYPE_CHECKBOX_CLICK,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 			[ANALYTICS_PROPERTIES.SEAT.ARRAY]: stringifiedPriceFilters,
 		});
 		this.setState({
@@ -295,7 +262,8 @@ class TourTimeSelection extends React.Component<Props, State> {
 			eventName: ANALYTICS_EVENTS.SEATMAP.RESET_ZOOM_CLICK,
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 	};
 
@@ -360,6 +328,24 @@ class TourTimeSelection extends React.Component<Props, State> {
 		this.seatmapIframe.height = iframeWindow.outerHeight;
 		this.seatmapIframe.width = iframeWindow.outerWidth;
 	};
+
+	// iframeInitCompleted = deviceType => {
+	// 	const {
+	// 		product: { currency },
+	// 		date,
+	// 		filteredTime: time,
+	// 	} = this.props;
+	// 	if (time) {
+	// 		this.sendMessageToIframe(seatMapListenerType.initPlugin, {
+	// 			options: {
+	// 				date,
+	// 				time,
+	// 				currencyCode: currency ? currency?.code : null,
+	// 				deviceType,
+	// 			},
+	// 		});
+	// 	}
+	// };
 
 	processMessage = (message: Message) => {
 		const { data: stringifyData, origin } = message;

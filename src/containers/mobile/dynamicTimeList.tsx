@@ -246,6 +246,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = (dispatch: any) => ({
 	onSelectTimeSlot({ id, time, pricing, tourId, defaultSelection }: any) {
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; defaultSel... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time, defaultSelection }));
 		dispatch(setBookingSlot({ id, time, pricing, tourId }));
 	},

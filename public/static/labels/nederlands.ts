@@ -1852,29 +1852,4 @@ export const NL = {
 				'De prijzen voor deze ervaring kunnen op het moment van boeken veranderen als gevolg van last-minutewijzigingen door de lokale partner.',
 		},
 	},
-	LTT: {
-		SELECT_TIME: 'Kies een tijdstip',
-		AVAILABLE_TIME: 'Beschikbare tijden',
-		EXPERIENCE_AVAILABLE_ONLY_AT:
-			'Deze ervaring is alleen beschikbaar tijdens de volgende uren',
-		TWO_PART_SHOW: 'Voorstelling in twee delen',
-		INTERVAL: 'Pauze',
-		EDIT: 'Wijziging',
-		CLEAR_ALL: 'Alles verwijderen',
-		SELECTION_CLEARED: 'Verwijderd',
-		UNDO: 'Annuleren',
-		TOTAL: 'Totaal',
-		VIEW_SELECTED_SEATS: 'Gekozen plaatsen weergeven',
-		BACK_TO_SEATMAP: 'Terug naar zitplaatsoverzicht',
-		SEATS_SELECTED: {
-			SINGLE: '{0} gekozen plaats',
-			PLURAL: '{0} gekozen plaatsen',
-		},
-		SESSION_EXPIRED: {
-			HEADING: 'Oeps! Sessie verlopen.',
-			SUBTEXT:
-				'Misschien heb je meer tijd nodig om je keuze te bevestigen. Kies opnieuw zitplaatsen om door te gaan met je boeking.',
-			CTA: 'Kies opnieuw de zitplaatsen',
-		},
-	},
 };

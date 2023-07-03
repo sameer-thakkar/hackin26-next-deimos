@@ -8,7 +8,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 
-import { checkIsMicroband, trackEvent } from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import {
 	checkIfGrandPrixProduct,
 	getAnalyticsFlowType,
@@ -179,7 +179,8 @@ class TourSlotsList extends TourSlotsListBase {
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]:
 					highlightedSlot.tour.variantName,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]:

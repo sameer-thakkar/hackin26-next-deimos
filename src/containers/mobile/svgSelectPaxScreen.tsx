@@ -13,7 +13,7 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
-import { checkIsMicroband, trackEvent, trackMwebDrawer } from 'Utils/analytics';
+import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
@@ -183,7 +183,8 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 		if (instantCheckout) {
 			Router.back();
@@ -208,7 +209,8 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 			flowType: getAnalyticsFlowType(pricing),
 			tgid: Number(id),
 			type: MWEB_DRAWER_TYPES.PAX_DRAWER,
-			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+			[ANALYTICS_PROPERTIES.MB_NAME]:
+				mbName === 'Headout' ? null : mbName,
 		});
 
 		trackEvent({

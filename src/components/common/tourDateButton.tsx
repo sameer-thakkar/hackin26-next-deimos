@@ -91,11 +91,9 @@ type Props = {
 	onClick?: (...args: any[]) => any;
 	id: string;
 	isWhiteWashed: boolean;
-	isNarrow: boolean;
 	isLoading?: boolean;
 	hidePrice?: boolean;
 	price?: string;
-	isDiscounted?: boolean;
 };
 
 const TourDateButton = ({
@@ -109,8 +107,6 @@ const TourDateButton = ({
 	hidePrice,
 	isWhiteWashed = false,
 	isLoading = false,
-	isNarrow = false,
-	isDiscounted = false,
 }: Props) => {
 	const handleClick = () => {
 		if (isAvailable && onClick) onClick(id);
@@ -136,7 +132,6 @@ const TourDateButton = ({
 			data-qa-marker='tour-date-btn'
 		>
 			<DateListItem
-				isNarrow={isNarrow}
 				onClick={handleClick}
 				dayName={formatToDay(date)}
 				isSelected={isHighlighted}
@@ -145,7 +140,6 @@ const TourDateButton = ({
 				price={!hidePrice && !isLoading ? price : null}
 				priceFallbackString={getPriceFallbackString()}
 				isWhiteWashed={isWhiteWashed}
-				isDiscounted={isDiscounted}
 			/>
 		</TourDateButtonContainer>
 	);

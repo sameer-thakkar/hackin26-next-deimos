@@ -490,8 +490,9 @@ export const changePageQuery = (
 };
 
 export const removePageQuery = (queryParam: any) => {
-	if (typeof window === 'undefined') return;
-	const currentQuery = getQueryObjectFromUrl(window.location?.href);
+	const currentQuery = getQueryObjectFromUrl(
+		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
+	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
 	);

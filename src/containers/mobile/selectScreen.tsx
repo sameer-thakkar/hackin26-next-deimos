@@ -553,6 +553,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 				defaultSelection: true,
 			}),
 		);
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; defaultSe... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -576,6 +577,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 		);
 	},
 	clearBookingTime(id: any) {
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; }' is not... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time: null }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

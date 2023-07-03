@@ -15,7 +15,7 @@ import LeftRightContent from 'Components/mobile/leftRightContent';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
-import { checkIsMicroband, trackEvent, trackPageLoaded } from 'Utils/analytics';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isSingleDateProduct as isSingleDateProductFromBookingUtils,
@@ -122,7 +122,7 @@ const SeatmapSelectScreen = ({
 			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
 			id,
-			mbName: checkIsMicroband(mbName),
+			mbName: mbName === 'Headout' ? null : mbName,
 		});
 	}, []);
 
@@ -139,7 +139,8 @@ const SeatmapSelectScreen = ({
 			trackPageLoaded({
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
 				pageType: PAGE_TYPE.SELECT,
 			});
 		}
@@ -298,6 +299,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 				defaultSelection: true,
 			}),
 		);
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; defaultSe... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

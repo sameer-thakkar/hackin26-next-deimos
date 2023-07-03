@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -14,7 +15,6 @@ import {
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import {
-	getFlowType,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
@@ -25,11 +25,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
-import {
-	ANALYTICS_FLOW_TYPE,
-	BOOKING_FLOW_TYPE,
-	BUTTON_LOADER_URL,
-} from 'Constants/constants';
+import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -85,40 +81,12 @@ const ContentBookButton = ({
 	scrollToVariantSection,
 	inventoryData,
 }: ContentBookButtonProps) => {
-	const [isLoading, setLoading] = useState(false);
-	const lottieContainerRef = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		if (!isLoading || !lottieContainerRef.current) return;
-		import('lottie-web').then(lottieWebInstance => {
-			lottieWebInstance.default.loadAnimation({
-				autoplay: true,
-				loop: true,
-				renderer: 'svg',
-				rendererSettings: { preserveAspectRatio: 'xMidYMid' },
-				path: BUTTON_LOADER_URL,
-				// @ts-expect-error
-				container: lottieContainerRef.current,
-			});
-		});
-	}, [isLoading]);
-
-	useEffect(() => {
-		if (isLoading && inventoryData && lottieContainerRef.current) {
-			setLoading(false);
-			lottieContainerRef.current.innerHTML = '';
-			goToNextStage();
-		}
-	}, [isLoading, inventoryData]);
-
 	if (!booking) return null;
 	const { id, listingPrice } = product;
 	const { selectedDate, selectedVariantId } = booking;
 	const isProductAvailable = Boolean(listingPrice);
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
-	const isSeatmap =
-		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
@@ -135,7 +103,7 @@ const ContentBookButton = ({
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
 			});
-		if (isSeatmap && !inventoryData) setLoading(true);
+
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
 			scrollToVariantSection();
 		} else {
@@ -158,14 +126,12 @@ const ContentBookButton = ({
 
 	const goToNextStage = () => {
 		if (inventoryData) {
-			const isRouteToBookingFlow =
-				(selectedDate ||
-					(isMultiVariant && selectedVariantId) ||
-					(!isMultiVariant && hasComboVariants(product)) ||
-					isOpenDated) &&
-				getFlowType(product) !==
-					BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
-			if (isRouteToBookingFlow) {
+			if (
+				selectedDate ||
+				(isMultiVariant && selectedVariantId) ||
+				(!isMultiVariant && hasComboVariants(product)) ||
+				isOpenDated
+			) {
 				routeToBookingFlow(
 					id,
 					{},
@@ -197,14 +163,11 @@ const ContentBookButton = ({
 
 	return (
 		<BookNowButton
-			ref={lottieContainerRef}
 			isProductAvailable={isProductAvailable && !isDisabled}
 			// @ts-expect-error TS(2769): No overload matches this call.
 			onClick={isProductAvailable ? onClick : null}
 		>
-			{!isLoading && (
-				<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
-			)}
+			<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
 		</BookNowButton>
 	);
 };

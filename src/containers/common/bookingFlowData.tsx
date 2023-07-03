@@ -32,7 +32,6 @@ import { log } from 'Utils/logUtils';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getFlowType,
 	getProductPageTitle,
 	getTourCityCode,
 	hasComboVariants,
@@ -68,7 +67,6 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
@@ -367,10 +365,6 @@ class BookingFlowData extends React.Component<
 		const { product, pricing, booking, host, location } = this.props;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
-		const showDateTime =
-			getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
-			(stage === BOOKING_FLOW_STAGE.SEATMAP_VARIANT ||
-				stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT);
 		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))
 			return null;
 		return (
@@ -379,7 +373,6 @@ class BookingFlowData extends React.Component<
 				className='booking-flow-header'
 				// @ts-expect-error TS(2769): No overload matches this call.
 				icon={<RightArrowSvg />}
-				showDateTime={showDateTime}
 			>
 				<BookingFlowHeader
 					// @ts-expect-error TS(2322): Type '{ title: any; stage: any; booking: any; host... Remove this comment to see the full error message
@@ -388,7 +381,6 @@ class BookingFlowData extends React.Component<
 					booking={booking}
 					host={host}
 					product={product}
-					showDateTime={showDateTime}
 				/>
 			</CustomHeader>
 		);

@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 
-import { checkIsMicroband, trackEvent } from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import {
@@ -84,7 +84,8 @@ class TourSlotsComponent extends React.Component<TourSlotsComponentProps> {
 				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				[ANALYTICS_PROPERTIES.MB_NAME]:
+					mbName === 'Headout' ? null : mbName,
 				[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
 				[ANALYTICS_PROPERTIES.SEAT.PRICE]: this.getPriceAnalytics(
 					timeSlots,

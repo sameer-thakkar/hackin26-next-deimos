@@ -264,6 +264,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 const mapDispatchToProps = (dispatch: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onTimeChange({ id, time, pricing, tourId, defaultSelection }) {
+		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; defaultSel... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time, defaultSelection }));
 		dispatch(setBookingSlot({ id, time, pricing, tourId }));
 	},
