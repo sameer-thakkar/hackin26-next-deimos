@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
@@ -16,9 +16,10 @@ import { PromoIcon } from 'Assets/svg/promoIcon';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
+import { getFlowType } from 'Utils/productUtils';
 import { getProduct } from 'Utils/stateUtils';
 
-import { CALENDAR_CONSTS } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
 
@@ -36,29 +37,65 @@ const {
 const CalendarWrapperContainer = styled.div<{
 	isLtt?: boolean;
 	isStaticPositioned?: boolean;
+	showOverlay?: boolean;
+	animateOpening?: boolean;
+	animateClosing?: boolean;
+	close?: boolean;
+	isSeatmap?: boolean;
 }>`
 	${({ isStaticPositioned }) =>
 		!isStaticPositioned &&
 		`position: fixed;
-	z-index: 1001;
-	bottom: 0;
-	top: 0;`}
-	background: rgb(68 68 68 / 50%);
+		z-index: 300000;
+		bottom: 0;
+		top: 0;
+		left: 0;
+	`}
+	background: ${({ showOverlay }) => showOverlay && `#44444480`};
 
 	width: 100%;
 
 	.calendar-wrapper {
+		@keyframes openAnimation {
+			from {
+				transform: translateY(100vh);
+			}
+			to {
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes closeAnimation {
+			from {
+				transform: translateY(0);
+			}
+			to {
+				transform: translateY(100vh);
+			}
+		}
+
+		animation: ${({ animateOpening, animateClosing, close }) => {
+			if (close && animateClosing)
+				return `closeAnimation 250ms cubic-bezier(0.7,0,1,1) forwards`;
+			if (animateOpening)
+				return `openAnimation 400ms cubic-bezier(0.7,0,0.3,1) forwards`;
+		}};
 		${({ isStaticPositioned, isLtt }) =>
 			!isStaticPositioned &&
 			`height: ${isLtt ? 'calc(100% - 16px)' : '76vh'};
 		position: fixed;
 		bottom: 0;
+
 		overflow-y: scroll;
 		overflow-x: hidden;
 		`}
+		height: ${({ isSeatmap }) => (isSeatmap ? '76vh' : '')};
+		height: ${({ isSeatmap }) =>
+			isSeatmap ? 'calc( var(--dvh, 1vh) * 85)' : ''};
+		height: ${({ isSeatmap }) => (isSeatmap ? '85dvh' : '')};
 		width: 100%;
 		background: ${colors.WHITE};
-		border-radius: 0.8rem 0.8rem 0 0;
+		border-radius: 2rem 2rem 0 0;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
 	}
@@ -98,7 +135,7 @@ const DayListContainer = styled.div`
 		justify-content: center;
 		padding: 1.6rem 2rem 0.8rem;
 		background: ${colors.GREY_DS.G8};
-		border-radius: 0.8rem 0.8rem 0 0;
+		border-radius: 2rem 2rem 0 0;
 
 		.day-wrapper span {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -122,7 +159,6 @@ const MonthWrapper = styled.div`
 
 const MonthTitle = styled.div`
 	margin: 0 0 2.4rem 0.5rem;
-
 	.monthName {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G3};
@@ -131,6 +167,7 @@ const MonthTitle = styled.div`
 		overflow: hidden;
 		position: relative;
 		font-weight: 400;
+		text-align: left;
 		&:after {
 			content: '';
 			position: absolute;
@@ -201,9 +238,15 @@ const StyledFootNote = styled.div`
 	background: ${colors.GREY_DS.G7};
 	display: flex;
 	justify-content: start;
-	position: fixed;
+	position: sticky;
 	bottom: 0;
 	width: 100%;
+
+	svg {
+		g {
+			stroke: ${colors.GREY_DS.G3};
+		}
+	}
 
 	.calendar-footnote {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -239,9 +282,16 @@ const Calendar = ({
 	isStaticPositioned,
 	isLtt,
 	inventoryMap,
+	afterDateChange,
+	isCalendarClosing,
+	showOverlay = true,
+	animateOpening = true,
+	animateClosing = true,
 }: any) => {
-	const [truncatedInvListsMap, setTruncatedInvListsMap] =
-		React.useState(null);
+	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(null);
+
+	const isSeatmap =
+		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
 
 	const getDaysDiv = () => {
 		const dayInitials = dayjs.weekdaysShort();
@@ -406,6 +456,18 @@ const Calendar = ({
 							: false;
 				}
 
+				const handleDateSelect = () => {
+					onDateSelected(
+						fullDateAsString,
+						priceTag,
+						type,
+						// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
+						isFaded,
+						isMinPriceDate,
+					);
+					afterDateChange?.();
+				};
+
 				return (
 					<DateWrapper key={invDetails.key}>
 						{type === CAL_TYPES.SEVEN_DAY_CALENDAR && (
@@ -423,16 +485,7 @@ const Calendar = ({
 							cutPriceAsString={String(displayCutPrice)}
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
-							onClick={() =>
-								onDateSelected(
-									fullDateAsString,
-									priceTag,
-									type,
-									// @ts-expect-error TS(7005): Variable 'isFaded' implicitly has an 'any' type.
-									isFaded,
-									isMinPriceDate,
-								)
-							}
+							onClick={handleDateSelect}
 							selectedDate={selectedDateAsString}
 							hidePrice={hidePrice}
 							hasDiscount={hasDiscount}
@@ -520,7 +573,6 @@ const Calendar = ({
 				selfRef={selfRef}
 			/>
 		);
-
 	return (
 		<CalendarWrapperContainer
 			className={wrapperClass}
@@ -528,6 +580,11 @@ const Calendar = ({
 			isSvg={isSvg}
 			isStaticPositioned={isStaticPositioned}
 			isLtt={isLtt}
+			isSeatmap={isSeatmap}
+			showOverlay={showOverlay}
+			animateOpening={animateOpening}
+			animateClosing={animateClosing}
+			close={isCalendarClosing}
 		>
 			<div ref={selfRef} className='calendar-wrapper'>
 				{getCalendarHTML()}

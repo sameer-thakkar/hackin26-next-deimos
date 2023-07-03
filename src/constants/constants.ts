@@ -1829,6 +1829,9 @@ export const HEART_URL =
 export const CASHBACK_COIN_ANIMATION_URL =
 	'https://cdn-s3.headout.com/assets/lottie/cashbackCoinAnimation.json';
 
+export const BUTTON_LOADER_URL =
+	'https://tourlandish.s3.amazonaws.com/assets/lottie/buttonLoader.json';
+
 export const FLAGS_FOLDER_URL =
 	'https://cdn-imgix-open.headout.com/home/country-flags/4x3';
 
@@ -2111,6 +2114,8 @@ export const DOCUMENT_READY_STATES = {
 	INTERACTIVE: 'interactive',
 	COMPLETE: 'complete',
 };
+
+export const SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME = 300;
 
 export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'ROME',

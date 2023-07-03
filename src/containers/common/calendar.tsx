@@ -73,7 +73,6 @@ const Calendar = ({
 	excludedClassesForClosingCalendar,
 	selectedDate,
 	changeBookingDate,
-	changeBookingTime,
 	onTourChange,
 	onVariantChange,
 	booking,
@@ -91,28 +90,47 @@ const Calendar = ({
 	selectedTourDate,
 	inventoryData,
 	trackDateSelected,
+	trackCalendarDateSelected = true,
 	domainConfig: { name },
 	product,
 	isStaticPositioned,
 	allowPageScroll,
 	onDateChange,
+	afterDateChange,
 	calendarTypeOverride = null,
 	isLtt,
+	showTimeSlots,
+	onFetchPricing,
+	afterDelayOnOverlayClick,
+	onOverlayClick,
+	animateFromZero,
+	showOverlay = true,
+	animateOpening = true,
+	animateClosing = true,
+	onTempDateChange,
 }: any) => {
-	let calendarType: any;
 	const isDesktop = PlatformUtils.isDesktop();
+	const CALENDAR_CLOSE_TIME = isDesktop ? 150 : 250;
+	let calendarType: any;
 	const [node, setNode] = React.useState(null);
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
+	const [isCalendarClosing, setCalendarClosing] = React.useState(false);
 	const hasCustomDateChange = !!onDateChange;
-	const closeCalendar = () => {
-		if (!hasCustomDateChange)
+	const closeCalendar = (delay = true) => {
+		if (!hasCustomDateChange && !showTimeSlots)
 			trackEvent({
 				eventName: 'Calendar Closed',
 				'Tour Group ID': Number(id),
 				'Tour ID': tourId ? tourId : null,
 				'Calendar Type': calendarType,
 			});
-		if (onClose) onClose();
+		if (delay && onClose) {
+			setCalendarClosing(true);
+			setTimeout(() => {
+				onClose();
+				setCalendarClosing(false);
+			}, CALENDAR_CLOSE_TIME);
+		} else if (onClose) onClose();
 	};
 
 	const handleClose = (e: any) => {
@@ -129,7 +147,12 @@ const Calendar = ({
 				targetClassList.includes(el),
 			)
 		) {
-			closeCalendar();
+			if (onOverlayClick) onOverlayClick();
+			setCalendarClosing(true);
+			setTimeout(() => {
+				if (afterDelayOnOverlayClick) afterDelayOnOverlayClick();
+				closeCalendar(false);
+			}, CALENDAR_CLOSE_TIME);
 		}
 	};
 
@@ -154,16 +177,17 @@ const Calendar = ({
 		if (trackDateSelected) {
 			trackDateSelected({ date, tourId, id });
 		}
-		trackEvent({
-			eventName: 'Calendar Date Selected',
-			'Tour Group ID': Number(id),
-			'Tour ID': tourId ? tourId : null,
-			'Selected Date': date,
-			'Table Type': isComparisonTable ? 'Comparison Table' : 'Normal',
-			'Calendar Type': type,
-			'Is Price Faded': isFaded,
-			'Is Minimum Price': isMinPrice,
-		});
+		if (trackCalendarDateSelected)
+			trackEvent({
+				eventName: 'Calendar Date Selected',
+				'Tour Group ID': Number(id),
+				'Tour ID': tourId ? tourId : null,
+				'Selected Date': date,
+				'Table Type': isComparisonTable ? 'Comparison Table' : 'Normal',
+				'Calendar Type': type,
+				'Is Price Faded': isFaded,
+				'Is Minimum Price': isMinPrice,
+			});
 	};
 
 	const sendNextClickedEvent = (type: any, direction: any) => {
@@ -182,18 +206,15 @@ const Calendar = ({
 		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
-		if (selectedDateAsString === fullDateAsString) {
-			closeCalendar();
+		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
+			closeCalendar(!isSeatmap);
 		} else if (priceTag) {
 			sendDateSelectedEvent(date, type, isFaded, isMinPrice);
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
 			} else {
-				changeBookingDate({ id, date });
-				if (isLtt && isDesktop) {
-					// clear time selection on date change so that first time slot is selected
-					changeBookingTime({ id, time: null });
-				}
+				if (onTempDateChange) onTempDateChange(date);
+				else changeBookingDate({ id, date });
 				// clears the tour selection on date change
 				if (
 					!isSingleTourProduct(inventoryStructure) &&
@@ -209,7 +230,7 @@ const Calendar = ({
 					});
 				}
 			}
-			closeCalendar();
+			if (!showTimeSlots) closeCalendar(!isSeatmap);
 		}
 
 		// move to next page
@@ -305,10 +326,10 @@ const Calendar = ({
 	};
 
 	const getCalendarType = (totalInvs: any, maxInvInAMonth: any) => {
-		if (calendarTypeOverride) return calendarTypeOverride;
-		if (totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
+		if (!isSeatmap && calendarTypeOverride) return calendarTypeOverride;
+		if (!isSeatmap && totalInvs <= MAX_INVS_IN_DATE_LIST_CAL && isDesktop)
 			return CAL_TYPES.DATE_LIST_CALENDAR;
-		if (maxInvInAMonth <= TOTAL_WEEK_DAYS)
+		if (!isSeatmap && maxInvInAMonth <= TOTAL_WEEK_DAYS)
 			return CAL_TYPES.SEVEN_DAY_CALENDAR;
 		return CAL_TYPES.REGULAR_CALENDAR;
 	};
@@ -548,7 +569,9 @@ const Calendar = ({
 	calendarType = getCalendarType(totalInvs, maxInvInAMonth);
 	const inventoryListsMap = getMonthInvLists(calendarType);
 	let { inventoryMap } = inventoryData;
-
+	const {
+		query: { lang },
+	} = router;
 	const propsObj = {
 		id,
 		type: calendarType,
@@ -565,6 +588,17 @@ const Calendar = ({
 		selectedDate: tourId ? selectedTourDate : selectedDate,
 		isStaticPositioned,
 		isLtt,
+		showTimeSlots,
+		pricing,
+		booking,
+		afterDateChange,
+		onFetchPricing,
+		lang,
+		animateOpening,
+		animateClosing,
+		isCalendarClosing,
+		animateFromZero,
+		showOverlay,
 	};
 	if (hasCustomDateChange) {
 		return <RegularCalendarForBroadway {...propsObj} />;
@@ -578,13 +612,13 @@ const Calendar = ({
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, tourId } = ownProps;
-	const inventoryData = getCalendarInventories(state, id, tourId),
-		booking = getBooking(state, id),
-		selectedDate = getSelectedDate(state, id),
-		currentPage = getCurrentPage(state),
-		product = getProduct(state, id),
-		pricing = getPricing(state, id),
-		domainConfig = getDomainConfig(state);
+	const inventoryData = getCalendarInventories(state, id, tourId);
+	const booking = getBooking(state, id);
+	const selectedDate = ownProps?.selectedDate ?? getSelectedDate(state, id);
+	const currentPage = getCurrentPage(state);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const domainConfig = getDomainConfig(state);
 
 	return {
 		inventoryData,

@@ -1888,4 +1888,29 @@ export const FR = {
 				'Les prix de cette expérience sont susceptibles de changer au moment de la réservation en raison de modifications de dernière minute de la part du partenaire local.',
 		},
 	},
+	LTT: {
+		SELECT_TIME: 'Sélectionner une heure',
+		AVAILABLE_TIME: 'Créneau horaire disponible',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'Cette expérience est disponible uniquement à l’heure indiquée ci-dessous',
+		TWO_PART_SHOW: 'Spectacle en deux parties',
+		INTERVAL: 'Entracte',
+		EDIT: 'Modifier',
+		CLEAR_ALL: 'Tout effacer',
+		SELECTION_CLEARED: 'Sélection effacée',
+		UNDO: 'Annuler',
+		TOTAL: 'Total',
+		VIEW_SELECTED_SEATS: 'Voir les places sélectionnées',
+		BACK_TO_SEATMAP: 'Retour au plan de la salle',
+		SEATS_SELECTED: {
+			SINGLE: '{0} Place sélectionnée',
+			PLURAL: '{0} Places sélectionnées',
+		},
+		SESSION_EXPIRED: {
+			HEADING: 'Oups ! Votre session a expiré.',
+			SUBTEXT:
+				'Il semble que vous ayez besoin de plus de temps pour confirmer votre sélection. Veuillez sélectionner à nouveau vos places afin de procéder à la réservation.',
+			CTA: 'Sélectionner à nouveau mes places',
+		},
+	},
 };

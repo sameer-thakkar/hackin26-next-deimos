@@ -1,5 +1,7 @@
 import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 
+import { getUserFieldSubText } from 'Utils/bookingUtils';
+
 export const EN = {
 	...EN_AQUA,
 	OR: 'or',
@@ -206,6 +208,7 @@ export const EN = {
 	VP_TITLE_SHOWTIME: 'Select a Showtime',
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
 	VP_TITLE_SELECT_TIME_SLOT: 'Select a time slot',
+	VP_TITLE_TWO_PART_TIME_SLOT: 'Two-part show',
 	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
 	VP_DATE_CHANGED: 'Selected date has been changed to',
@@ -958,6 +961,7 @@ export const EN = {
 	PRODUCT_META_DESCRIPTION:
 		'Book your {0} {1} tickets now! Best prices and deals for {0}. Find more information, timings, reviews and photos here.',
 	TICKETS: 'Tickets',
+	SEAT_SELECTION: 'Seat Selection',
 	TOURS: 'Tours',
 	CATEGORIES: 'Categories',
 	DEALS: 'Deals',
@@ -1944,6 +1948,7 @@ export const EN = {
 	SEE_MORE_RESULTS_FOR: 'See more results for',
 	COUNT_EXPERIENCES: '{0} experiences',
 	SPECIAL_OFFER: 'Special Offer',
+	UNDO_CTA: 'Undo',
 	REVIEW_LOC: {
 		VIEW_ORIGINAL: 'View original review in {0}',
 		VIEW_ORIGINAL_NO_LANG:
@@ -1957,6 +1962,31 @@ export const EN = {
 			DE: 'German',
 			PT: 'Portuguese',
 			NL: 'Dutch',
+		},
+	},
+	LTT: {
+		SELECT_TIME: 'Select a time',
+		AVAILABLE_TIME: 'Available time slot',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'This experience is available at the below time only',
+		TWO_PART_SHOW: 'Two-part show',
+		INTERVAL: 'Interval',
+		EDIT: 'Edit',
+		CLEAR_ALL: 'Clear all',
+		SELECTION_CLEARED: 'Selection cleared',
+		UNDO: 'Undo',
+		TOTAL: 'Total',
+		VIEW_SELECTED_SEATS: 'View selected seats',
+		BACK_TO_SEATMAP: 'Back to the seatmap',
+		SEATS_SELECTED: {
+			SINGLE: '{0} Seat Selected',
+			PLURAL: '{0} Seats Selected',
+		},
+		SESSION_EXPIRED: {
+			HEADING: 'Oops! This session has expired.',
+			SUBTEXT:
+				'Seems like you need some more time to confirm your selection. Please reselect the seats to proceed with the booking.',
+			CTA: 'Reselect seats',
 		},
 	},
 };

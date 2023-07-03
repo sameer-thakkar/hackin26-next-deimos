@@ -547,11 +547,9 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(setBookingDate({ id, date }));
 	},
 	setClosestAvailableTime({ id, time }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; }' is not ... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time }));
 	},
 	clearBookingTime({ id }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: null; }' is not... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time: null }));
 	},
 });

@@ -4,7 +4,11 @@ import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
-const CoreModalContainer = styled.div`
+const CoreModalContainer = styled.div<{
+	animateOpening?: boolean;
+	animateClosing?: boolean;
+	close?: boolean;
+}>`
 	position: fixed;
 	display: flex;
 	align-items: center;
@@ -17,6 +21,12 @@ const CoreModalContainer = styled.div`
 	opacity: 1;
 	z-index: 999;
 	transition: all 0.2s ease;
+
+	background: ${({ animateOpening, animateClosing, close }) => {
+		if (close && animateClosing) return 'rgba(0, 0, 0, 0)';
+		if (animateOpening) return 'rgba(0, 0, 0, 0.5)';
+		return 'rgba(0, 0, 0, 0.5)';
+	}};
 
 	&.right-end-modal {
 		justify-content: flex-end;
@@ -97,6 +107,9 @@ type OwnProps = {
 	contentClassName?: string;
 	open?: boolean;
 	onRequestClose?: (...args: any[]) => any;
+	animateOpening?: boolean;
+	animateClosing?: boolean;
+	close?: boolean;
 };
 
 type Props = OwnProps & typeof Modal.defaultProps;
@@ -111,6 +124,9 @@ class Modal extends React.Component<Props> {
 		containerClassName: '',
 		containerHideClassName: '',
 		contentClassName: '',
+		animateOpening: false,
+		animateClosing: false,
+		close: false,
 	};
 
 	componentDidMount() {
@@ -148,6 +164,9 @@ class Modal extends React.Component<Props> {
 			contentClassName,
 			onRequestClose,
 			children,
+			animateOpening,
+			animateClosing,
+			close,
 		} = this.props;
 		return ReactDOM.createPortal(
 			open ? (
@@ -161,6 +180,9 @@ class Modal extends React.Component<Props> {
 							onRequestClose(e);
 						}
 					}}
+					animateOpening={animateOpening}
+					animateClosing={animateClosing}
+					close={close}
 				>
 					<CoreModalContent
 						className={` ${contentClassName}`}

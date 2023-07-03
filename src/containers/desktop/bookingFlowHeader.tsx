@@ -104,6 +104,7 @@ type BookingFlowHeaderElementProps = {
 	loginConfig: any;
 	showHelpLink: boolean;
 	isConfirmationStage?: boolean;
+	isSeatmap?: boolean;
 };
 
 class BookingFlowHeaderElement extends React.Component<BookingFlowHeaderElementProps> {

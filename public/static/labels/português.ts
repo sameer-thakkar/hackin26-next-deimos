@@ -1866,4 +1866,29 @@ export const PT = {
 				'Os preços desta experiência podem mudar na hora da reserva devido a alterações de última hora por parte do fornecedor local.',
 		},
 	},
+	LTT: {
+		SELECT_TIME: 'Selecionar um horário',
+		AVAILABLE_TIME: 'Horário disponível',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'Esta experiência somente está disponível no seguinte horário',
+		TWO_PART_SHOW: 'Espetáculo em duas partes',
+		INTERVAL: 'Intervalo',
+		EDIT: 'Alterar',
+		CLEAR_ALL: 'Cancelar',
+		SELECTION_CLEARED: 'Seleção cancelada',
+		UNDO: 'Desfazer',
+		TOTAL: 'Total a pagar',
+		VIEW_SELECTED_SEATS: 'Ver assentos selecionados',
+		BACK_TO_SEATMAP: 'Voltar para o mapa de assentos',
+		SEATS_SELECTED: {
+			SINGLE: '{0} assento selecionado',
+			PLURAL: '{0} assentos selecionados',
+		},
+		SESSION_EXPIRED: {
+			HEADING: 'Ops! A sessão expirou.',
+			SUBTEXT:
+				'Parece que você precisa de mais tempo para confirmar sua escolha. Por favor, selecione os assentos novamente para continuar com a reserva.',
+			CTA: 'Selecionar assentos',
+		},
+	},
 };

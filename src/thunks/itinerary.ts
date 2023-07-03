@@ -167,11 +167,7 @@ const hydrateNonComboApplicationState =
 					setBookingDate({ id, date, defaultSelection: true }, false),
 				);
 				dispatch(
-					setBookingTime(
-						// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; defaultSel... Remove this comment to see the full error message
-						{ id, time, defaultSelection: true },
-						false,
-					),
+					setBookingTime({ id, time, defaultSelection: true }, false),
 				);
 				dispatch(
 					setBookingVariantId(

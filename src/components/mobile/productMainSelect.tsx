@@ -17,6 +17,7 @@ import {
 	isSingleTimeProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getFlowType } from 'Utils/productUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -148,7 +149,6 @@ const ProductMainSelect = (props: any) => {
 			variantId: selectedVariantId,
 		});
 	};
-
 	return (
 		<SelectContainer className='product-page-wrapper product-booking-wrapper'>
 			<Calendar
@@ -157,6 +157,10 @@ const ProductMainSelect = (props: any) => {
 				onClose={() => {}} // empty function, as the calendar takes the complete viewport
 				useGetTicketsClicked={isSingleTime}
 				isGetTicketsClicked
+				animateClosing={
+					getFlowType(props.product) !==
+					BOOKING_FLOW_TYPE.SVG.toUpperCase()
+				}
 			/>
 
 			<Conditional if={selectedDate && !isSingleTime}>

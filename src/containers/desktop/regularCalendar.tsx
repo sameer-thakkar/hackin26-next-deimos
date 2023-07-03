@@ -1,14 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import DateBig from 'Containers/common/dateBig';
 
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Components, Containers */
 import Modal from 'Components/common/modalRevamped';
+import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { CalendarNewSvg } from 'Assets/svg/calendar';
@@ -19,6 +22,7 @@ import { PromoIcon } from 'Assets/svg/promoIcon';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { floorPrice } from 'Utils/gen';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getCitiesMap,
 	getCurrenciesMap,
@@ -26,7 +30,10 @@ import {
 	getCurrentCurrency,
 } from 'Utils/stateUtils';
 
-import { CALENDAR_CONSTS } from 'Constants/constants';
+import {
+	CALENDAR_CONSTS,
+	SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME,
+} from 'Constants/constants';
 /* colors, typographies, constants */
 import { strings } from 'Constants/strings';
 
@@ -37,11 +44,40 @@ const { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } = CALENDAR_CONSTS;
 
 const ModalWrapper = styled.div``;
 
-const CalendarWrapper = styled.div`
+const CalendarWrapper = styled.div<{
+	animateOpening?: boolean;
+	animateClosing?: boolean;
+	close?: boolean;
+}>`
+	@keyframes openAnimation {
+		from {
+			scale: 0.9;
+		}
+		to {
+			scale: 1;
+		}
+	}
+	@keyframes closeAnimation {
+		from {
+			scale: 1;
+		}
+		to {
+			scale: 0.9;
+		}
+	}
 	background: ${colors.WHITE};
 	border-radius: 0.8rem;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 0.1rem rgba(0, 0, 0, 0.1),
+		0 0.2rem 0.8rem rgba(0, 0, 0, 0.1);
 	border: 1px solid ${colors.GREY['EB']};
+	display: flex;
+	overflow: hidden;
+	animation: ${({ animateOpening, animateClosing, close }) => {
+		if (close && animateClosing)
+			return `closeAnimation 150ms cubic-bezier(0.7, 0, 1, 1) forwards`;
+		if (animateOpening)
+			return `openAnimation 200ms cubic-bezier(0, 0, 0.3, 1) forwards`;
+	}};
 `;
 
 const CalendarContainer = styled.div`
@@ -77,7 +113,10 @@ const TopBar = styled.div`
 	}
 `;
 
-const MonthWrapper = styled.div`
+const MonthWrapper = styled.div<{
+	isSecondMonth?: boolean;
+	slideAnimate?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 
@@ -85,6 +124,23 @@ const MonthWrapper = styled.div`
 		display: flex;
 		height: 100%;
 	}
+
+	@keyframes slideIn {
+		from {
+			transform: translateX(100%);
+			z-index: auto;
+			background-color: white;
+		}
+		to {
+			transform: translateX(0);
+			background-color: white;
+		}
+	}
+
+	animation: ${({ isSecondMonth, slideAnimate }) =>
+		!isSecondMonth &&
+		slideAnimate &&
+		`slideIn ${SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME}ms ease-out forwards`};
 `;
 
 const CalendarBody = styled.div<{
@@ -147,6 +203,11 @@ const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
 	padding: 1.2rem 0 0 1.6rem;
 	margin: 0 4.4rem 1.6rem;
+	svg {
+		g {
+			stroke: ${colors.GREY_DS.G3};
+		}
+	}
 
 	.calendar-footnote {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
@@ -195,6 +256,38 @@ const UpcomingMonthStrip = styled.div`
 
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
+const TimeSlotWrapper = styled.div<{
+	delayAnimation: boolean;
+	isMultiTimeSlot?: boolean;
+}>`
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	opacity: 0;
+	animation: fadeIn 300ms ease-in
+		${({ delayAnimation }) => (delayAnimation ? '300ms' : '')} forwards;
+	width: 48.4rem;
+	flex-grow: 1;
+	border-left: 0.1rem ${COLORS.GRAY.G6} solid;
+	padding: 1.6rem
+		${({ isMultiTimeSlot }) => (isMultiTimeSlot ? '5rem' : '6.8rem')} 1.6rem
+		2.4rem;
+	.date {
+		color: ${COLORS.GRAY.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+	}
+	.heading {
+		color: #000;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+		margin: 0.4rem 0 1.6rem;
+	}
+`;
+
 const RegularCalendar = ({
 	selfRef,
 	inventoryListsMap,
@@ -213,11 +306,22 @@ const RegularCalendar = ({
 	sendNextClickedEvent,
 	inventoryMap,
 	isLtt,
+	showTimeSlots,
+	pricing,
+	booking,
+	afterDateChange,
+	onFetchPricing,
+	lang,
+	animateOpening = true,
+	animateClosing = true,
+	isCalendarClosing,
 }: any) => {
-	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
-	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
-	const [isSingleMonthCalendar, setIsSingleMonthCalendar] =
-		React.useState(false);
+	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
+	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
+	const [timeSlotsVisible, setTimeSlotsVisible] = useState(false);
+	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(false);
+	const [dateSelectedInSecondMonth, setDateSelectedInSecondMonth] =
+		useState(false);
 
 	const onMonthChange = (direction: any) => {
 		const months = [...inventoryListsMap.keys()];
@@ -247,26 +351,32 @@ const RegularCalendar = ({
 		);
 	};
 
-	const getMonthHeader = (isSecondMonth: any) => {
+	const getMonthHeader = (isSecondMonth: any, showBothArrows?: boolean) => {
 		const currMonthIndex = [...inventoryListsMap.keys()].indexOf(
 			currVisibleMonth,
 		);
-		const leftButton = !isSecondMonth ? (
-			<div
-				className='chevron-icon scroll-left'
-				onClick={() => onMonthChange(MonthScrollDir.LEFT)}
-			>
-				<RightArrowSvgThicker />
-			</div>
-		) : null;
-		const rightButton = isSecondMonth ? (
-			<div
-				className='chevron-icon scroll-right'
-				onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
-			>
-				<RightArrowSvgThicker />
-			</div>
-		) : null;
+		const leftButton =
+			!isSecondMonth || showBothArrows ? (
+				<div
+					className='chevron-icon scroll-left'
+					onClick={() => onMonthChange(MonthScrollDir.LEFT)}
+				>
+					<RightArrowSvgThicker />
+				</div>
+			) : null;
+		const rightButton =
+			isSecondMonth || showBothArrows ? (
+				<div
+					className='chevron-icon scroll-right'
+					onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
+				>
+					<RightArrowSvgThicker />
+				</div>
+			) : null;
+		const showRightButton =
+			currMonthIndex >=
+			inventoryListsMap.size - (timeSlotsVisible ? 1 : 2);
+
 		return (
 			// @ts-expect-error TS(2769): No overload matches this call.
 			<MonthTitle isSecondMonth={isSecondMonth}>
@@ -277,9 +387,7 @@ const RegularCalendar = ({
 				{nextVisibleMonth && isSecondMonth ? (
 					<span className='monthName second'>{nextVisibleMonth}</span>
 				) : null}
-				{currMonthIndex >= inventoryListsMap.size - 2
-					? null
-					: rightButton}
+				{showRightButton ? null : rightButton}
 			</MonthTitle>
 		);
 	};
@@ -287,8 +395,8 @@ const RegularCalendar = ({
 	const getDateComponents = (isSecondMonth: any) => (
 		<DateComponentsWrapper>
 			{inventoryListsMap
-				.get(isSecondMonth ? nextVisibleMonth : currVisibleMonth)
-				.map((invDetails: any) => {
+				?.get(isSecondMonth ? nextVisibleMonth : currVisibleMonth)
+				?.map((invDetails: any) => {
 					const { priceTag, date } = invDetails;
 					const dateAsString = String(new Date(date).getUTCDate());
 					const selectedDateAsString = String(selectedDate);
@@ -333,7 +441,7 @@ const RegularCalendar = ({
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							hasDiscount={hasDiscount}
-							onClick={() =>
+							onClick={() => {
 								onDateSelected(
 									fullDateAsString,
 									priceTag,
@@ -342,8 +450,12 @@ const RegularCalendar = ({
 									isFaded,
 									isMinPriceDate,
 									hasDiscount,
-								)
-							}
+								);
+								showTimeSlots && setTimeSlotsVisible(true);
+								afterDateChange?.();
+								if (isSecondMonth)
+									setDateSelectedInSecondMonth(true);
+							}}
 							selectedDate={selectedDateAsString}
 							hidePrice={hidePrice}
 						/>
@@ -400,7 +512,7 @@ const RegularCalendar = ({
 			localizedStr = '';
 
 		const getMonthInLowerCase = (monthTitle: any) =>
-			monthTitle.split(' ')[0].toLowerCase();
+			monthTitle?.split(' ')[0].toLowerCase();
 
 		if (!isSecondMonth) {
 			const invMonths = [...inventoryListsMap.keys()];
@@ -479,25 +591,25 @@ const RegularCalendar = ({
 
 	const getCalendarHTML = () => (
 		<CalendarContainer>
-			{/* @ts-expect-error TS(2769): No overload matches this call. */}
-			<MonthWrapper isSecondMonth={false}>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<TopBar isSingleMonthCalendar={isSingleMonthCalendar}>
-					{getMonthHeader(false)}
+			<MonthWrapper
+				isSecondMonth={false}
+				slideAnimate={dateSelectedInSecondMonth && showTimeSlots}
+			>
+				<TopBar
+					// @ts-expect-error
+					isSingleMonthCalendar={isSingleMonthCalendar}
+				>
+					{getMonthHeader(false, timeSlotsVisible)}
 					{getDaysDiv()}
 				</TopBar>
 				<div className='calendar-body-wrapper'>
 					{!isSingleMonthCalendar && getUpcomingMonthStrip(false)}
-					<CalendarBody
-						isSecondMonth={false}
-						isSingleMonthCalendar={isSingleMonthCalendar}
-					>
+					<CalendarBody isSingleMonthCalendar={isSingleMonthCalendar}>
 						{getDateComponents(false)}
 					</CalendarBody>
 				</div>
 			</MonthWrapper>
-			{!isSingleMonthCalendar && (
-				// @ts-expect-error TS(2769): No overload matches this call.
+			{!isSingleMonthCalendar && !timeSlotsVisible && (
 				<MonthWrapper isSecondMonth={true}>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<TopBar isSecondMonth={true}>
@@ -526,7 +638,11 @@ const RegularCalendar = ({
 			let nextMonthIndex =
 				currMonthIndex >= months.length - 1 ? null : currMonthIndex + 1;
 			//If users selects last month, show nextMonth as currentMonth
-			if (nextMonthIndex === null && months.length > 1) {
+			if (
+				nextMonthIndex === null &&
+				months.length > 1 &&
+				!timeSlotsVisible
+			) {
 				nextMonthIndex = currMonthIndex;
 				currMonthIndex -= 1;
 			}
@@ -550,6 +666,13 @@ const RegularCalendar = ({
 		sendCalendarOpenedEvent(id, type);
 	}, [id, sendCalendarOpenedEvent, type]);
 
+	const { availabilities } = pricing ?? {};
+	const showTimeHeading = pricing
+		? getDistinctTimes(availabilities, { date: selectedDate }, true)
+				?.length > 1
+		: undefined;
+	const { selectedTime } = booking;
+
 	if (!currVisibleMonth)
 		return (
 			<DummyCalendar
@@ -566,10 +689,51 @@ const RegularCalendar = ({
 				open={true}
 				containerClassName={'calendar-modal-container'}
 				contentClassName={'calendar-content-wrapper'}
+				animateOpening={animateOpening}
+				animateClosing={animateClosing}
+				close={isCalendarClosing}
 			>
-				<CalendarWrapper ref={selfRef} className={wrapperClass}>
-					{getCalendarHTML()}
-					{getFootNote()}
+				<CalendarWrapper
+					ref={selfRef}
+					className={wrapperClass}
+					animateOpening={animateOpening}
+					animateClosing={animateClosing}
+					close={isCalendarClosing}
+				>
+					<div>
+						{getCalendarHTML()}
+						{getFootNote()}
+					</div>
+					<Conditional if={timeSlotsVisible}>
+						<TimeSlotWrapper
+							delayAnimation={dateSelectedInSecondMonth}
+							isMultiTimeSlot={showTimeHeading}
+						>
+							<Conditional if={selectedDate}>
+								<div className='date'>
+									{dayjs(selectedDate).format('MMM DD, YYYY')}
+								</div>
+							</Conditional>
+
+							<div className='heading'>
+								{showTimeHeading
+									? strings.LTT.SELECT_TIME
+									: strings.LTT.AVAILABLE_TIME}
+							</div>
+							<FilterTime
+								pricing={pricing}
+								date={selectedDate}
+								filteredTime={selectedTime}
+								fetchPricing={onFetchPricing}
+								lang={lang}
+								autoSelect
+								showContinueButton
+								routeToBookingFlow
+								isInCalendar
+								highlightSelectedTimeSlot={false}
+							/>
+						</TimeSlotWrapper>
+					</Conditional>
 				</CalendarWrapper>
 			</Modal>
 		</ModalWrapper>

@@ -18,7 +18,6 @@ import {
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
-import { isProductionEnvironment } from 'Utils/envUtils';
 import { isWhatsAppUser } from 'Utils/gen';
 import { log } from 'Utils/logUtils';
 import {
@@ -42,7 +41,6 @@ import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	ADYEN,
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
@@ -1517,3 +1515,22 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 export const hasCustomerCountChanged = (booking: any, prevBooking: any) =>
 	booking?.selectionMap !== prevBooking?.selectionMap ||
 	booking?.groupSize !== prevBooking?.groupSize;
+
+export const getTotalPriceWithCurrency = (seats: any, currency: any) => {
+	let totalPrice = '',
+		scratchPrice = '';
+	if (seats && seats.length > 0) {
+		let seatPrice = 0,
+			seatsOriginalPrice = 0;
+		seats?.forEach((seat: any) => {
+			if (!seat) return;
+			seatPrice += parseFloat(seat.price);
+			seatsOriginalPrice += parseFloat(seat.originalPrice);
+		});
+		totalPrice = `${currency}${seatPrice.toFixed(2)}`;
+		if (seatPrice !== seatsOriginalPrice)
+			scratchPrice = `${currency}${seatsOriginalPrice.toFixed(2)}`;
+	}
+
+	return { totalPrice, scratchPrice };
+};

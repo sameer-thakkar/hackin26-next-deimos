@@ -23,6 +23,7 @@ export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
 };
 
 export const getAnalyticsFlowTypeFromCalendarInv = (inventoryData: any) => {
+	if (!inventoryData) return;
 	let { inventoryStructure, flowType } = inventoryData;
 	flowType = String(flowType).toLowerCase();
 

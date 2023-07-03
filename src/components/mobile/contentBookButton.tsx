@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import {
@@ -16,6 +17,7 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import {
+	getFlowType,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
@@ -23,17 +25,25 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
+	getPricing,
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 
-import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	BUTTON_LOADER_URL,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const BookNowButton = styled.div`
+const BookNowButton = styled.div<{
+	isLoading?: boolean;
+	isAvailable?: boolean;
+}>`
 	background: ${colors.PURPS};
 	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	border-radius: 0.8rem;
@@ -44,10 +54,10 @@ const BookNowButton = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1.1rem 0 1.3rem;
+	padding: ${({ isLoading }) => !isLoading && '1.1rem 0 1.3rem'};
 
-	${props =>
-		!(props as any).isAvailable &&
+	${({ isAvailable }) =>
+		!isAvailable &&
 		`
         background-color: ${colors.GREY['9A']};
 		box-shadow: unset;
@@ -65,23 +75,56 @@ type ContentBookButtonElementsProps = {
 	booking?: any;
 	location?: any;
 	params?: any;
+	selectedVariantId?: any;
+	setLoaderView?: (...args: any[]) => any;
 	handleNextStepModalClick?: (...args: any[]) => any;
+	scrollToVariantSection?: (...args: any[]) => any;
+	inventoryData?: any;
 };
 
-class ContentBookButtonElements extends React.Component<ContentBookButtonElementsProps> {
-	displayName = 'ContentBookButton';
+const ContentBookButtonElements = ({
+	product,
+	selectedVariantId,
+	scrollToVariantSection,
+	handleNextStepModalClick,
+	params,
+	setLoaderView,
+	inventoryData,
+}: ContentBookButtonElementsProps) => {
+	const [isLoading, setLoading] = useState(false);
+	const lottieContainerRef = useRef<HTMLDivElement>(null);
 
-	isProductAvailable = () => {
-		const {
-			product: { listingPrice },
-		} = this.props;
+	useEffect(() => {
+		if (!isLoading || !lottieContainerRef.current) return;
+		import('lottie-web').then(lottieWebInstance => {
+			lottieWebInstance.default.loadAnimation({
+				autoplay: true,
+				loop: true,
+				renderer: 'svg',
+				rendererSettings: { preserveAspectRatio: 'xMidYMid' },
+				path: BUTTON_LOADER_URL,
+				// @ts-expect-error
+				container: lottieContainerRef.current,
+			});
+		});
+	}, [isLoading]);
+
+	useEffect(() => {
+		if (isLoading && inventoryData && lottieContainerRef.current) {
+			setLoading(false);
+			lottieContainerRef.current.innerHTML = '';
+		}
+	}, [isLoading, inventoryData]);
+
+	const isSeatmap =
+		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+
+	const isProductAvailable = () => {
+		const { listingPrice } = product;
 		return Boolean(listingPrice);
 	};
 
-	handleCTAClick = () => {
-		// @ts-expect-error TS(2339): Property 'selectedVariantId' does not exist on typ... Remove this comment to see the full error message
-		const { product, selectedVariantId, scrollToVariantSection } =
-			this.props;
+	const handleCTAClick = () => {
 		let flowType;
 		const isOpenDated = isTourGroupOpenDated(product);
 		if (isOpenDated) {
@@ -89,6 +132,7 @@ class ContentBookButtonElements extends React.Component<ContentBookButtonElement
 				? ANALYTICS_FLOW_TYPE.OPEN_DATED_MULTI_VARIANT
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
+		if (isSeatmap && !inventoryData) setLoading(true);
 		trackEvent({
 			eventName: 'Check Availability Clicked',
 			'Experience Date': null,
@@ -96,25 +140,26 @@ class ContentBookButtonElements extends React.Component<ContentBookButtonElement
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
-		const isProductAvailable = this.isProductAvailable();
-		if (isMultiVariantCombo && !selectedVariantId) {
-			scrollToVariantSection();
-		} else if (isProductAvailable) {
-			this.routeToBookingFlow();
+		const productAvailable = isProductAvailable();
+		switch (true) {
+			case handleNextStepModalClick !== undefined:
+				handleNextStepModalClick?.();
+				break;
+			case isMultiVariantCombo && !selectedVariantId:
+				scrollToVariantSection?.();
+				break;
+			case productAvailable:
+				routeToBookingFlow();
+				break;
+			default:
+				break;
 		}
 	};
 
-	routeToBookingFlow = () => {
-		// @ts-expect-error TS(2339): Property 'setLoaderView' does not exist on type 'R... Remove this comment to see the full error message
-		const { setLoaderView } = this.props;
-		setLoaderView(true);
-		const {
-			product,
-			params: { lang },
-			// @ts-expect-error TS(2339): Property 'selectedVariantId' does not exist on typ... Remove this comment to see the full error message
-			selectedVariantId,
-		} = this.props;
+	const routeToBookingFlow = () => {
+		setLoaderView?.(true);
 		const { id } = product;
+		const { lang } = params;
 		const variantId =
 			isMultiVariantComboProduct(product) && selectedVariantId;
 		// @ts-expect-error TS(2322): Type 'string' is not assignable to type '(string |... Remove this comment to see the full error message
@@ -125,9 +170,7 @@ class ContentBookButtonElements extends React.Component<ContentBookButtonElement
 		});
 	};
 
-	getCtaText = () => {
-		// @ts-expect-error TS(2339): Property 'selectedVariantId' does not exist on typ... Remove this comment to see the full error message
-		const { product, selectedVariantId } = this.props;
+	const getCtaText = () => {
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isOpenDated = isTourGroupOpenDated(product);
 
@@ -141,32 +184,33 @@ class ContentBookButtonElements extends React.Component<ContentBookButtonElement
 		}
 	};
 
-	render() {
-		return this.isProductAvailable() ? (
-			<div className='block' onClick={this.handleCTAClick}>
-				<a className='block'>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
-					<BookNowButton isAvailable>
-						<LSpan className='btn-text'>{this.getCtaText()}</LSpan>
-					</BookNowButton>
-				</a>
-			</div>
-		) : (
-			<div className='block'>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<BookNowButton isAvailable={false}>
-					<LSpan className='btn-text'>
-						{strings.CMN_UNAVAILABLE}
-					</LSpan>
+	return isProductAvailable() ? (
+		<div className='block' onClick={handleCTAClick}>
+			<a className='block'>
+				<BookNowButton
+					ref={lottieContainerRef}
+					isAvailable
+					isLoading={isLoading}
+				>
+					<Conditional if={!isLoading}>
+						<LSpan className='btn-text'>{getCtaText()}</LSpan>
+					</Conditional>
 				</BookNowButton>
-			</div>
-		);
-	}
-}
+			</a>
+		</div>
+	) : (
+		<div className='block'>
+			<BookNowButton isAvailable={false}>
+				<LSpan className='btn-text'>{strings.CMN_UNAVAILABLE}</LSpan>
+			</BookNowButton>
+		</div>
+	);
+};
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id } = ownProps.router.query;
 	return {
+		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
 		location: ownProps.router,

@@ -125,8 +125,8 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onDateChange({ id, date }: any) {
 		dispatch(setBookingDate({ id, date }));
 	},
-	onTimeChange({ id, time, defaultSelection }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; defaultSel... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	onTimeChange({ id, time, defaultSelection }) {
 		dispatch(setBookingTime({ id, time, defaultSelection }));
 	},
 	onSlotChange({ id, pricing, time, tourId }: any) {
@@ -330,7 +330,58 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 });
 
-export const mapStateToProps = (state: any, ownProps: any) => {
+export type mappedStateTypes = {
+	id?: string;
+	lang?: string;
+	location?: any;
+	params?: any;
+	paymentGateway?: any;
+	paymentGatewayType?: any;
+	paymentGatewayKey?: any;
+	paymentMethodsInfo?: any;
+	customPaymentFieldValues?: any;
+	googlePayMerchantId?: any;
+	googlePaySignedJwt?: any;
+	isCardCheckRequired?: any;
+	hasAssociatedPaymentGateway?: any;
+	currentCity?: any;
+	currentCityCode?: any;
+	citiesMap?: any;
+	product?: any;
+	pricing?: any;
+	booking?: any;
+	paymentCard?: any;
+	seatSVG?: any;
+	seatMap?: any;
+	user?: any;
+	trendingProductIds?: any;
+	currencies?: any;
+	currencyCode?: any;
+	ticketMap?: any;
+	isFetchingOrderStatusConfirmation?: any;
+	orderStatusConfirmation?: any;
+	currentCityPhoneNumber?: any;
+	host?: string;
+	userGeoLocation?: any;
+	isBot?: any;
+	selectedSeatsValidationDetails?: any;
+	productTags?: any;
+	isDigitalExperienceProduct?: any;
+	geolocationCurrency?: any;
+	domainConfig?: any;
+	isPriceFetchInProgress?: any;
+	isReservationKeyFetchInProgress?: any;
+	checkoutMetadata?: any;
+	hsid?: any;
+	breakup?: any;
+	supportedPaymentMethods?: any;
+	paymentGatewayCredentials?: any;
+};
+
+export const mapStateToProps = (
+	state: any,
+	ownProps: any,
+): mappedStateTypes => {
 	const { id, lang } = ownProps.router.query;
 	const location = getLocationObjectFromRouter(
 		ownProps.router.query,
@@ -425,9 +476,4 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 		hsid,
 		breakup,
 	};
-};
-
-export default {
-	mapStateToProps,
-	mapDispatchToProps,
 };

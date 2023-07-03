@@ -1,0 +1,193 @@
+import { useRef, useState } from 'react';
+
+import Conditional from 'Components/common/conditional';
+import SeatmapSeatDetails from 'Components/common/seatmapSelectPage/seatDetails';
+import SeatmapErrorMessage from 'Components/common/seatmapSelectPage/seatErrorMessage';
+import { seatmapSeatsContainerProps } from 'Components/common/seatmapSelectPage/seatsContainer/interface';
+import {
+	SeatsWrapper,
+	SelectedSeatsHeading,
+	SelectedSeatsWrapper,
+} from 'Components/common/seatmapSelectPage/seatsContainer/styles';
+import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
+
+import { trackEvent } from 'Utils/analytics';
+import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
+import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const SeatmapSeatsContainer = ({
+	clearSelectedSeats,
+	seatRemoved,
+	invalidBookableFromSelectedSeats,
+	currency,
+	onSeatAdd,
+	selectedSeats,
+	id,
+	savedSeats = { current: [] },
+}: seatmapSeatsContainerProps) => {
+	const UNDO_SEAT_PPOPUP_DURATION = 4000;
+	const UNDO_SEAT_CLASSNAME_ADDED_DURATION = 300;
+	const DURATION_BETWEEN_CLICK_AND_DELETE = 600;
+
+	const setTimeoutRef = useRef<any>();
+
+	const [undo, setUndo] = useState(false);
+	const [clear, setCleared] = useState(false);
+	const [undoSeat, setUndoSeat] = useState<undefined | number>();
+
+	const errorSeat = Object.keys(invalidBookableFromSelectedSeats ?? {})?.[0];
+	const { unvalidityReason } =
+		invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
+	const errorMessage =
+		strings.SEATMAP_SEATS_SELECTION[unvalidityReason ?? 'ERROR_MESSAGE'];
+	const showError = !undo && unvalidityReason;
+
+	const setSavedSeats = (seats?: any) => {
+		if (!seats) return;
+		if (setTimeoutRef.current) clearTimeout(setTimeoutRef.current);
+		setTimeoutRef.current = setTimeout(() => {
+			savedSeats.current = [];
+			setUndo(false);
+		}, UNDO_SEAT_PPOPUP_DURATION);
+		savedSeats.current = Array.isArray(seats) ? seats : [seats];
+		setUndo(true);
+	};
+
+	const undoSeatRemoval = () => {
+		savedSeats.current.forEach((seat: any) => {
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+					ANALYTICS_FLOW_TYPE.HIFI_SEATMAP,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
+			});
+			onSeatAdd?.(seat.id);
+		});
+		if (savedSeats.current.length === 1) {
+			setUndoSeat(savedSeats.current?.[0]?.id);
+			setTimeout(() => {
+				setUndoSeat(undefined);
+			}, UNDO_SEAT_CLASSNAME_ADDED_DURATION);
+		}
+		savedSeats.current = [];
+		setUndo(false);
+		setCleared(false);
+		if (setTimeoutRef.current) clearTimeout(setTimeoutRef.current);
+	};
+
+	const onClearSeats = () => {
+		if (!selectedSeats || selectedSeats.length <= 0) return;
+		setCleared(true);
+		trackEvent({ eventName: ANALYTICS_EVENTS.CLEAR_ALL_CLICKED });
+		const seatsClearingDelayTime =
+			(selectedSeats?.length > 5 ? 5 : selectedSeats?.length) * 40;
+		const delayTime = 200 + seatsClearingDelayTime;
+		setTimeout(() => {
+			clearSelectedSeats?.();
+			setTimeout(() => {
+				setCleared(false);
+			}, 1);
+		}, delayTime);
+	};
+
+	const onSeatRemoved = (seatId?: number | string) => {
+		setSavedSeats(selectedSeats?.find(({ id }) => id === seatId));
+		seatRemoved?.(seatId);
+	};
+
+	const getSeats = () => {
+		const orderedSeatSelection = getOrderedSeatSelection(
+			selectedSeats,
+			invalidBookableFromSelectedSeats,
+		);
+		return orderedSeatSelection
+			.map((seat: any, _index: any) => {
+				const seatCopy = Object.assign({}, seat);
+				seatCopy.priceWithCurrency = `${currency}${seat.price}`;
+				return seatCopy;
+			})
+			.map((seat: any, _index: any) => {
+				const {
+					id,
+					seatSection,
+					seatRow,
+					seatNumber,
+					color,
+					description,
+				} = seat;
+				const { totalPrice, scratchPrice } = getTotalPriceWithCurrency(
+					[seat],
+					currency,
+				);
+				const onSeatDelete = (identity: any) => {
+					onSeatRemoved(identity);
+				};
+				return (
+					<SeatmapSeatDetails
+						key={`${id}animation`}
+						id={id}
+						seat={seatNumber}
+						section={seatSection}
+						row={seatRow}
+						isUndoSeat={undoSeat === id}
+						color={color}
+						isInvalid={
+							invalidBookableFromSelectedSeats &&
+							invalidBookableFromSelectedSeats?.[id]
+						}
+						cleared={clear}
+						originalPrice={scratchPrice}
+						description={description}
+						priceWithCurrency={totalPrice}
+						idx={clear ? _index : 0}
+						onCloseClick={
+							orderedSeatSelection?.length === 1
+								? onClearSeats
+								: onSeatDelete
+						}
+					/>
+				);
+			});
+	};
+	return (
+		<SelectedSeatsWrapper>
+			<SelectedSeatsHeading>
+				<div className='seat-count'>
+					{strings.formatString(
+						selectedSeats && selectedSeats.length > 1
+							? strings.LTT.SEATS_SELECTED.PLURAL
+							: strings.LTT.SEATS_SELECTED.SINGLE,
+						selectedSeats?.length,
+					)}
+				</div>
+				<div className='clear-all' onClick={onClearSeats}>
+					{strings.LTT.CLEAR_ALL}
+				</div>
+			</SelectedSeatsHeading>
+			<SeatsWrapper>
+				<div className='separator-gradient' />
+				{getSeats()}
+			</SeatsWrapper>
+			<Conditional if={undo}>
+				<UndoSeatDeletion onClick={undoSeatRemoval} />
+			</Conditional>
+			<Conditional if={showError}>
+				<SeatmapErrorMessage content={errorMessage} />
+			</Conditional>
+		</SelectedSeatsWrapper>
+	);
+};
+
+export default SeatmapSeatsContainer;

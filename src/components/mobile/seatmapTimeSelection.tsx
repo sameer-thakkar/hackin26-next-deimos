@@ -1,19 +1,22 @@
 import React from 'react';
 import styled from 'styled-components';
 
-import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { isServer } from 'Utils/envUtils';
+import Conditional from 'Components/common/conditional';
+import SeatmapErrorMessage from 'Components/common/seatmapSelectPage/seatErrorMessage';
+import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
+
 import {
-	checkIfClassNameExistsInList,
-	getHeightForContainerInPixels,
-	getNodeFromClassName,
-} from 'Utils/gen';
-import { getDistinctTimes } from 'Utils/pricingUtils';
+	checkIsMicroband,
+	trackBookingFlowCTAClick,
+	trackEvent,
+} from 'Utils/analytics';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	ANALYTICS_FLOW_TYPE,
+	SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME,
 	SEATMAP_RESIZE_THRESHOLD,
 	seatMapListenerType,
 } from 'Constants/constants';
@@ -21,16 +24,39 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 
-import { notify } from '../common/notify';
 import PageLoader from '../common/pageLoader';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 
-import SeatmapSeatsColumn from './seatmapSeatsColumn';
+import SeatmapSeatsColumn from './SeatmapSelectionDetails';
 
-const SeatmapWrapper = styled.div<{ seatsSelected?: boolean }>`
-	height: 100%;
-	margin-top: ${({ seatsSelected }) => (seatsSelected ? '-7.2rem' : '0')};
+const SelectionPageWrapper = styled.div<{
+	hasPromotionBanner?: boolean;
+}>`
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	height: ${({ hasPromotionBanner }) =>
+		hasPromotionBanner ? 'calc(100vh - 12.2rem)' : 'calc(100vh - 8rem)'};
+	height: ${({ hasPromotionBanner }) =>
+		hasPromotionBanner
+			? 'calc( var(--dvh, 1vh) * 100 - 12.2rem)'
+			: 'calc(var(--dvh, 1vh) * 100 - 8rem)'};
+	height: ${({ hasPromotionBanner }) =>
+		hasPromotionBanner ? 'calc(100dvh - 12.2rem)' : 'calc(100dvh - 8rem)'};
 `;
+
+const SeatmapWrapper = styled.div<{
+	seatsSelected?: boolean;
+}>`
+	transition: all ${SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME}ms ease-out;
+	height: ${({ seatsSelected }) =>
+		seatsSelected ? 'calc(100% - 6.8rem)' : '100%'};
+	iframe {
+		height: 100%;
+		width: 100%;
+	}
+`;
+
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	deviceType = 'MOBILE';
 
@@ -39,6 +65,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
 		isUndoMode: false,
 		iframeResized: false,
+		hasPromotionBanner: false,
+		seatmapLoaded: false,
 	};
 
 	refreshTime = Date.now();
@@ -57,6 +85,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		} = this.props;
 		const { tourMap } = pricing;
 		window.addEventListener('resize', this.onIframeResized);
+		if (window && window?.localStorage?.getItem('@UrgencyBanner'))
+			this.setState({ hasPromotionBanner: true });
 		if (date && filteredTime) {
 			const tourId = getAvailableTourId(
 				{ time: filteredTime, date },
@@ -74,56 +104,19 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			});
 			onVariantChange({ id, variantId, defaultSelection: true }, false);
 		}
-		const elem = this.selfRef.current;
-		if (!isServer()) {
-			const observer = new MutationObserver(
-				(mutationsList, observerRef) => {
-					mutationsList.forEach(mutation => {
-						if (
-							mutation.type === 'childList' &&
-							checkIfClassNameExistsInList(
-								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-								mutation.removedNodes,
-								'webengage-push-down',
-							)
-						) {
-							if (elem) (elem as any).style.top = '5em';
-							observerRef.disconnect();
-						}
-						const addedNodes = mutation.addedNodes;
-						if (
-							mutation.type === 'childList' &&
-							checkIfClassNameExistsInList(
-								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-								addedNodes,
-								'webengage-push-down',
-							)
-						) {
-							this.setState({
-								additionalPopupNodeLoaded: true,
-							});
-						}
-					});
-				},
-			);
-			observer.observe(document, {
-				childList: true,
-				subtree: true,
-				attributes: true,
-				characterData: false,
-			});
-		}
 	}
 
 	componentDidUpdate(prevProps: any, prevState: any) {
-		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
 		const {
-			// @ts-expect-error TS(2339): Property 'additionalPopupNodeLoaded' does not exis... Remove this comment to see the full error message
-			additionalPopupNodeLoaded,
+			selectedSeatsValidationDetails,
+			onSeatMapChange,
+			booking,
+			onClearSeatSelectionValidation,
+		} = this.props;
+		const {
 			// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 			currentSelectedSeats,
 			iframeResized,
-			// @ts-expect-error TS(2339): Property 'seatmapLoaded' does not exist on type '{... Remove this comment to see the full error message
 			seatmapLoaded,
 			// @ts-expect-error TS(2339): Property 'toastMessageShown' does not exist on typ... Remove this comment to see the full error message
 			toastMessageShown,
@@ -146,6 +139,18 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			);
 		}
 		if (
+			prevState.currentSelectedSeats?.length > 0 &&
+			currentSelectedSeats.length === 0
+		)
+			onClearSeatSelectionValidation();
+		if (
+			prevProps?.booking?.selectedDate !== booking?.selectedDate ||
+			prevProps?.booking?.selectedTime !== booking?.selectedTime
+		) {
+			this.setState({ seatmapLoaded: false });
+			this.clearSeats(false);
+		}
+		if (
 			selectedSeatsValidationDetails !==
 			prevProps.selectedSeatsValidationDetails
 		) {
@@ -157,7 +162,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					invalidBookableFromSelectedSeats ?? {},
 				)[0];
 				const { unvalidityReason } =
-					invalidBookableFromSelectedSeats[errorSeat];
+					invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
 				const errorMessage =
 					strings.SEATMAP_SEATS_SELECTION[
 						unvalidityReason ?? 'ERROR_MESSAGE'
@@ -173,7 +178,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							eventName: 'Error Viewed',
 							'Error Message': errorMessage,
 						});
-						notify.show(errorMessage, 'error', 4000);
 					},
 				);
 			}
@@ -182,35 +186,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				onSeatMapChange({
 					seatMapInfo: currentSelectedSeats,
 				});
+				onClearSeatSelectionValidation?.();
 			}
-		}
-
-		if (
-			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
-			additionalPopupNodeLoaded
-		) {
-			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = getNodeFromClassName(
-				'webengage-push-down',
-			);
-			let additionalPopUpHeight =
-				getHeightForContainerInPixels(additionalPopUpNode);
-			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight =
-					getHeightForContainerInPixels(additionalPopUpNode);
-				if (
-					newAdditionalPopUpHeight === additionalPopUpHeight &&
-					newAdditionalPopUpHeight
-				) {
-					clearInterval(heightChangeInterval);
-				}
-				if (elem) {
-					(
-						elem as any
-					).style.top = `calc(5em + ${newAdditionalPopUpHeight}px)`;
-				}
-				additionalPopUpHeight = newAdditionalPopUpHeight;
-			}, 25);
 		}
 	}
 
@@ -277,8 +254,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				tgid: product.id,
 				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				flowType: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				drawerType: 'Selected Seats Drawer',
 			});
@@ -317,21 +293,50 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 	};
 
-	selfRef = React.createRef();
+	undoSeatClear = () => {
+		// @ts-expect-error this state is in extended classes state
+		const { savedSeats } = this.state;
+		const {
+			product: { id },
+		} = this.props;
+		savedSeats?.forEach((seat: any) => {
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+					ANALYTICS_FLOW_TYPE.HIFI_SEATMAP,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
+			});
+			this.addSeatWithId?.(seat.id);
+		});
+		// @ts-expect-error this state is in extended classes state
+		if (this.state.undoTimeoutRef) clearTimeout(this.state.undoTimeoutRef);
+		this.setState({
+			isSeatCleared: false,
+			showUndo: false,
+			savedSeats: [],
+			undoTimeoutRef: null,
+		});
+	};
 
 	render() {
 		const {
 			pricing,
 			date,
 			filteredTime,
-			seatSVG,
 			selectedSeatsValidationDetails: {
 				// @ts-expect-error TS(2339): Property 'modifiedInvalidBookableFromSelectedSeats' does not... Remove this comment to see the full error message
 				modifiedInvalidBookableFromSelectedSeats,
 			},
 			product,
 			mbName,
-			booking,
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -345,86 +350,84 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			lastRemovedSeat,
 			// @ts-expect-error TS(2339): Property 'lastAddedSeat' does not exist on type '{... Remove this comment to see the full error message
 			lastAddedSeat,
-			// @ts-expect-error TS(2339): Property 'seatmapLoaded' does not exist on type '{... Remove this comment to see the full error message
 			seatmapLoaded,
 			// @ts-expect-error TS(2339): Property 'toastMessageShown' does not exist on typ... Remove this comment to see the full error message
 			toastMessageShown,
 			// @ts-expect-error TS(2339): Property 'nextButtonClicked' does not exist on typ... Remove this comment to see the full error message
 			nextButtonClicked,
 			isUndoMode,
+			hasPromotionBanner,
+			// @ts-expect-error TS(2339): Property 'nextButtonClicked' does not exist on typ... Remove this comment to see the full error message
+			isSeatCleared,
 		} = this.state;
-		const allTimeSlots = getDistinctTimes(pricing?.availabilities, {
-			date,
-		});
-		const showFilters = allTimeSlots.length > 1;
+		const errorSeat = Object.keys(
+			modifiedInvalidBookableFromSelectedSeats ?? {},
+		)?.[0];
+		const { unvalidityReason } =
+			modifiedInvalidBookableFromSelectedSeats?.[errorSeat] ?? {};
+		const errorMessage =
+			strings.SEATMAP_SEATS_SELECTION[
+				unvalidityReason ?? 'ERROR_MESSAGE'
+			];
 		return (
-			<div
-				className={`tour-time-selection-wrapper${
-					seatSVG ? ' seat-list' : ''
-				}${seatSVG || showFilters ? ' time-list' : ''}`}
-			>
+			<SelectionPageWrapper hasPromotionBanner={hasPromotionBanner}>
 				{!seatmapLoaded ? <PageLoader /> : null}
-				<div
-					className={
-						'seatmap-time-selection-wrapper has-seats-column'
-					}
-				>
-					{/* @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message */}
-					<div className='seatmap-times-wrapper' ref={this.selfRef}>
-						<SeatmapWrapper seatsSelected={seats?.length > 0}>
-							{/* have date & filtered-time as a key to force re-render on change of date or time */}
-							<div className='seatmap-wrapper'>
-								<iframe
-									title='Seat Selection'
-									style={{
-										visibility: seatmapLoaded
-											? 'visible'
-											: 'hidden',
-									}}
-									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'number'.
-									marginWidth='0'
-									// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'number'.
-									marginHeight='0'
-									frameBorder='0'
-									scrolling='no'
-									key={`${date}-${filteredTime}-${this.refreshTime}`}
-									src={seatmapEmbeddedUrl}
-									ref={node => (this.seatmapIframe = node)}
-									onLoad={() => {
-										this.onIframeLoaded(this.deviceType);
-									}}
-								/>
-							</div>
-						</SeatmapWrapper>
-					</div>
-					{seatmapLoaded && seats?.length ? (
-						<SeatmapSeatsColumn
-							selectedSeats={seats || []}
-							inventoryMap={inventoryMap}
-							currency={
-								currency ? currency.localSymbol || '$' : '$'
-							}
-							onSeatRemoved={id => this.removedSeatWithId(id)}
-							onSeatAdd={id => this.addSeatWithId(id)}
-							invalidBookableFromSelectedSeats={
-								modifiedInvalidBookableFromSelectedSeats
-							}
-							onNextClick={this.submittingSeatsUsingColumn}
-							lastRemovedSeat={lastRemovedSeat}
-							lastAddedSeat={lastAddedSeat}
-							nextButtonClicked={nextButtonClicked}
-							toastMessageShown={toastMessageShown}
-							enableUndoMode={this.enableUndoMode}
-							isUndoMode={isUndoMode}
-							pricing={pricing}
-							product={product}
-							// @ts-expect-error TS(2769): No overload matches this call.
-							mbName={mbName}
-							booking={booking}
-						/>
-					) : null}
-				</div>
-			</div>
+				<SeatmapWrapper seatsSelected={seats?.length > 0}>
+					{/* have date & filtered-time as a key to force re-render on change of date or time */}
+					<iframe
+						title='Seat Selection'
+						style={{
+							visibility: seatmapLoaded ? 'visible' : 'hidden',
+						}}
+						// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'number'.
+						marginWidth='0'
+						// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'number'.
+						marginHeight='0'
+						frameBorder='0'
+						scrolling='no'
+						key={`${date}-${filteredTime}-${this.refreshTime}`}
+						src={seatmapEmbeddedUrl}
+						ref={node => (this.seatmapIframe = node)}
+						onLoad={() => {
+							this.onIframeLoaded(this.deviceType);
+						}}
+					/>
+				</SeatmapWrapper>
+				{/* @ts-expect-error this state is in extended classes state */}
+				<Conditional if={this.state.showUndo}>
+					<UndoSeatDeletion
+						isOnSeatmap
+						onClick={this.undoSeatClear}
+					/>
+				</Conditional>
+				{/* @ts-expect-error this state is in extended classes state */}
+				<Conditional if={!this.state.showUndo && unvalidityReason}>
+					<SeatmapErrorMessage isOnSeatmap content={errorMessage} />
+				</Conditional>
+				{!isSeatCleared && seatmapLoaded && seats?.length !== 0 && (
+					<SeatmapSeatsColumn
+						clearSelectedSeats={this.clearSeats}
+						selectedSeats={isSeatCleared ? [] : seats || []}
+						inventoryMap={inventoryMap}
+						currency={currency ? currency.localSymbol || '$' : '$'}
+						onSeatRemoved={id => this.removedSeatWithId(id)}
+						onSeatAdd={id => this.addSeatWithId(id)}
+						invalidBookableFromSelectedSeats={
+							modifiedInvalidBookableFromSelectedSeats
+						}
+						onNextClick={this.submittingSeatsUsingColumn}
+						lastRemovedSeat={lastRemovedSeat}
+						lastAddedSeat={lastAddedSeat}
+						nextButtonClicked={nextButtonClicked}
+						toastMessageShown={toastMessageShown}
+						enableUndoMode={this.enableUndoMode}
+						isUndoMode={isUndoMode}
+						pricing={pricing}
+						product={product}
+						mbName={mbName}
+					/>
+				)}
+			</SelectionPageWrapper>
 		);
 	}
 }

@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
+import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 
@@ -25,7 +26,7 @@ const HeaderTitle = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 `;
 
-const HeaderWrapper = styled.div`
+const HeaderWrapper = styled.div<{ showDateTime?: boolean }>`
 	display: flex;
 	align-items: center;
 	width: 100%;
@@ -38,6 +39,7 @@ const HeaderWrapper = styled.div`
 		z-index: 999;
 		height: 2rem;
 		width: 2rem;
+		top: ${({ showDateTime }) => showDateTime && '1.6rem'};
 	}
 `;
 
@@ -45,7 +47,7 @@ const HeaderContainer = styled.div`
 	display: flex;
 	vertical-align: middle;
 	align-items: center;
-	height: 4em;
+	height: 4rem;
 	margin: 0 auto;
 	position: relative;
 
@@ -59,6 +61,9 @@ const HeaderContainer = styled.div`
 const HeaderContent = styled.div`
 	color: ${colors.GREY_DS.G2};
 	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
 `;
 
 type BookingFlowHeaderProps = {
@@ -69,6 +74,7 @@ type BookingFlowHeaderProps = {
 	showHelpLink: boolean;
 	product?: any;
 	router?: any;
+	showDateTime?: boolean;
 };
 
 const BookingFlowHeader = ({
@@ -77,6 +83,7 @@ const BookingFlowHeader = ({
 	product,
 	router,
 	title,
+	showDateTime,
 }: BookingFlowHeaderProps) => {
 	const {
 		query: { lang = 'en' },
@@ -89,7 +96,7 @@ const BookingFlowHeader = ({
 			: truncateWithEllipsis({ text: title, limit: 25 });
 
 	return (
-		<HeaderWrapper>
+		<HeaderWrapper showDateTime={showDateTime}>
 			<HeaderContainer>
 				<HeaderContent>
 					<Link
@@ -104,6 +111,15 @@ const BookingFlowHeader = ({
 							<HeaderTitle>{getTitle()}</HeaderTitle>
 						</a>
 					</Link>
+					<Conditional if={showDateTime}>
+						<DateTimeDetails
+							id={product?.id}
+							openDateTimeDrawerOnClick
+							isSeatmapSelectPage={
+								stage === BOOKING_FLOW_STAGE.SEATMAP_SELECT
+							}
+						/>
+					</Conditional>
 				</HeaderContent>
 			</HeaderContainer>
 

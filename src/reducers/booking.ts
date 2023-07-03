@@ -192,8 +192,6 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 					isDefaultTime: defaultSelection,
 					breakup: null,
 				};
-			} else {
-				throw new Error('Booking object not set');
 			}
 			return {
 				...state,

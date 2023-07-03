@@ -181,7 +181,8 @@ const CheckoutFlowStageDisplay = ({
 						}
 						className='block'
 					>
-						2. {strings.TICKETS}
+						2.{' '}
+						{isSeatmap ? strings.SEAT_SELECTION : strings.TICKETS}
 					</Text>
 				</a>
 			</ContainerItem>
