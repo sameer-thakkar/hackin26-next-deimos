@@ -269,7 +269,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				: this.makeBooking;
 			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
 				this.makeApplePayBooking({
-					totalAmount: finalPrice,
+					totalAmount: billablePrice,
 					currencyCode: code,
 					callback: (
 						onSuccess: any,
