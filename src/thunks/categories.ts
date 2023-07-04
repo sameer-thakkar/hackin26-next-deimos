@@ -64,12 +64,11 @@ export const fetchCategoryFeed =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const unavailableTours = '&include-unavailable=1';
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}${unavailableTours}`;
+		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
 
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		return fetch(url)
