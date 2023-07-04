@@ -214,6 +214,7 @@ export const ANALYTICS_EVENTS = {
 		},
 	},
 	REVIEW_LOC: 'Translate Review Link Clicked',
+	CITY_PAGE_BANNER_CLICKED: 'City Page ProductBanner Clicked',
 };
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',

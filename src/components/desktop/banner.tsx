@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 import styled from 'styled-components';
 
@@ -8,10 +9,14 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import Video from 'Components/common/video';
 
+import { trackCityBannerClick } from 'Utils/analytics';
 import { getBannerDimensions } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import type { BannerData } from 'ReduxTypes/banner';
+
+import { LANDING_PAGE_BANNER_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -59,28 +64,38 @@ const SliderImageWrapper = styled.div`
 	position: relative;
 `;
 
+type Props = {
+	banner: BannerData;
+	isActive?: boolean;
+	renderImage?: boolean;
+	cityDisplayName: string;
+	bannerIndex: number;
+};
+
 const Banner = ({
 	banner,
-	widthAsString,
-	isActive,
-	renderImage,
-	singleBannerStyles,
-	pageType,
+	isActive = false,
+	renderImage = false,
 	cityDisplayName,
 	bannerIndex,
-	trackClick,
-	isVideo = false,
-	videoMedia,
-}: any) => {
-	const { imageUrl, redirectUrl } = banner;
-	const style = {
-		width: widthAsString,
-		display: 'block',
-		...singleBannerStyles,
-	};
-	const height = getBannerDimensions(pageType).height;
-	const width = getBannerDimensions(pageType).width;
+}: Props) => {
+	const { currentPage }: { currentPage: string } = useSelector(state => ({
+		currentPage: getCurrentPage(state),
+	}));
 
+	const { url, type, metadata, info } = banner;
+	const { altText: bannerAltText } = metadata;
+	const { videoFallbackUrl, imageRedirectUrl } = info;
+
+	const altText =
+		bannerAltText ||
+		strings.formatString(strings.BANNER_CITY.SUB_HEADING, cityDisplayName);
+	const isVideo = type === LANDING_PAGE_BANNER_TYPES.VIDEO;
+	const { width, height } = getBannerDimensions(currentPage);
+
+	const style = {
+		display: 'block',
+	};
 	const sliderClassNames = classNames({
 		active: isActive,
 	});
@@ -89,14 +104,16 @@ const Banner = ({
 		<SliderImageWrapper
 			style={style}
 			// @ts-expect-error TS(2769): No overload matches this call.
-			as={redirectUrl ? 'a' : 'div'}
-			href={redirectUrl ? sanitiseURLProtocol(redirectUrl) : null}
-			rel={redirectUrl ? 'noreferrer noopener' : null}
-			target={redirectUrl ? '_blank' : null}
+			as={imageRedirectUrl ? 'a' : 'div'}
+			href={
+				imageRedirectUrl ? sanitiseURLProtocol(imageRedirectUrl) : null
+			}
+			rel={imageRedirectUrl ? 'noreferrer noopener' : null}
+			target={imageRedirectUrl ? '_blank' : null}
 			className={`slider-image-wrapper ${sliderClassNames}`}
-			onClick={trackClick}
+			onClick={trackCityBannerClick}
 		>
-			<Conditional if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}>
+			<Conditional if={bannerIndex === 0}>
 				<BannerTextContainer isVideo={isVideo}>
 					<BannerHeading isVideo={isVideo}>
 						{strings.formatString(
@@ -118,7 +135,7 @@ const Banner = ({
 			</Conditional>
 			{isVideo ? (
 				<Video
-					url={videoMedia.videoUrl}
+					url={url}
 					isLooped
 					isMuted
 					shouldAutoPlay={true}
@@ -127,27 +144,20 @@ const Banner = ({
 					width={width}
 					height={500}
 					fallbackImage={{
-						url: videoMedia.imageUrl,
-						altText: strings.formatString(
-							strings.BANNER_CITY.SUB_HEADING,
-							cityDisplayName,
-						),
+						url: videoFallbackUrl,
+						altText,
 					}}
-					responsive={true}
-					eventTracking={false}
+					responsive
 					useVideoPoster
 				/>
 			) : (
 				<Image
-					src={imageUrl}
+					src={url}
 					height={height}
 					width={width}
 					layout={'responsive'}
 					priority={renderImage}
-					alt={strings.formatString(
-						strings.BANNER_CITY.SUB_HEADING,
-						cityDisplayName,
-					)}
+					alt={altText}
 				/>
 			)}
 		</SliderImageWrapper>

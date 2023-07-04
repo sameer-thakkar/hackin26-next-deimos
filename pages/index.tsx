@@ -19,7 +19,6 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 
-import { fetchBanners } from 'Thunks/banner';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
@@ -28,8 +27,6 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
-	BANNER_NON_CITY_KEY,
-	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
 } from 'Constants/constants';
@@ -105,16 +102,6 @@ HomePage.getInitialProps = async ({
 				lang,
 				req,
 				tag: GLOBAL_HEADOUT_PICKS_TAG,
-			}),
-		),
-		store.dispatch(
-			fetchBanners({
-				cityCode: BANNER_NON_CITY_KEY,
-				params: `platform=${
-					PlatformUtils.isDesktop()
-						? BANNERS_PLATFORM.DESKTOP
-						: BANNERS_PLATFORM.MOBILE
-				}`,
 			}),
 		),
 	]);

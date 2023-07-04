@@ -1,15 +1,29 @@
 import { ActionTypes } from 'Actions/actions';
+import type { BannersData } from 'ReduxTypes/banner';
 
-export const requestBanners = ({ cityCode, params }: any) => ({
+export const requestBanners = ({
+	cityCode,
+	params,
+}: {
+	cityCode: string;
+	params: string;
+}) => ({
 	cityCode,
 	params,
 	type: ActionTypes.REQUEST_BANNERS,
 });
-// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-export const receiveBanners = ({ cityCode, params, bannersList, url }) => ({
+
+export const receiveBanners = ({
+	cityCode,
+	params,
+	bannersList,
+}: {
+	cityCode: string;
+	params: string;
+	bannersList: BannersData;
+}) => ({
 	cityCode,
 	params,
 	bannersList,
 	type: ActionTypes.RECEIVE_BANNERS,
-	url,
 });

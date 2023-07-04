@@ -8,30 +8,39 @@ import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveBanners, requestBanners } from 'Actions/banner';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type { BannersData } from 'ReduxTypes/banner';
 
-export const fetchBanners =
-	({ cityCode, params }: any) =>
-	// Fetch banners depending on city
+type Params = {
+	cityCode: string;
+	bannerPlatform: string;
+};
+
+export const fetchCityBanners =
+	({ cityCode, bannerPlatform }: Params) =>
 	(dispatch: any, getState: any) => {
+		const cityParam = `city=${cityCode}`;
+		const resourceParam = `resource-type=HO_CITY_BANNER`;
+		const platformParam = `platform=${bannerPlatform}`;
+		const params = `${cityParam}&${resourceParam}&${platformParam}`;
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
-		})}/api/v1/banner/list?cityName=${cityCode}&${params}`;
+		})}/api/v2/banners/?${params}`;
+
 		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(incrementAPICount());
-		dispatch(requestBanners({ cityCode, params }));
+		dispatch(requestBanners({ cityCode, params: platformParam }));
+
 		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
+				const { banners: bannersList }: { banners: BannersData } = json;
 				dispatch(decrementAPICount());
-				// @ts-expect-error TS(7034): Variable 'banners' implicitly has type 'any[]' in ... Remove this comment to see the full error message
-				const banners = [];
-				json.forEach((x: any) => {
-					banners.push(x);
-				});
-				// @ts-expect-error TS(7005): Variable 'banners' implicitly has an 'any[]' type.
-				const bannersList = banners;
 				dispatch(
-					receiveBanners({ cityCode, params, bannersList, url }),
+					receiveBanners({
+						cityCode,
+						params: platformParam,
+						bannersList,
+					}),
 				);
 			})
 			.catch(err => {

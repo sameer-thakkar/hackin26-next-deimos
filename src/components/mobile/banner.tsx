@@ -1,18 +1,22 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import Conditional from 'Components/common/conditional';
-import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
 import Video from 'Components/common/video';
 
+import { trackCityBannerClick } from 'Utils/analytics';
 import { getBannerDimensions } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import type { BannerData } from 'ReduxTypes/banner';
+
+import { LANDING_PAGE_BANNER_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -40,39 +44,43 @@ const BannerHeading = styled.h1`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 `;
 
+type Props = {
+	banner: BannerData;
+	cityDisplayName: string;
+	bannerIndex: number;
+	swipeOnly?: boolean;
+	isActive?: boolean;
+};
+
 const Banner = ({
 	banner,
-	swipeOnly,
-	style,
-	pageType,
-	isMobile,
 	cityDisplayName,
 	bannerIndex,
-	trackClick,
-	isVideo,
-	videoMedia,
-	isActive,
-}: any) => {
-	const { imageUrl, imageHtml, alt, redirectUrl } = banner;
+	swipeOnly = false,
+	isActive = false,
+}: Props) => {
+	const { currentPage }: { currentPage: string } = useSelector(state => ({
+		currentPage: getCurrentPage(state),
+	}));
+
+	const { url, type, metadata, info } = banner;
+	const { altText: bannerAltText } = metadata;
+	const { videoFallbackUrl, imageRedirectUrl } = info;
+
+	const altText =
+		bannerAltText ||
+		strings.formatString(strings.BANNER_CITY.SUB_HEADING, cityDisplayName);
+	const { width, height } = getBannerDimensions(currentPage, true);
+	const isVideo = type === LANDING_PAGE_BANNER_TYPES.VIDEO;
 
 	const getBannerHtml = () => {
-		const height = getBannerDimensions(pageType, isMobile).height;
-		const width = getBannerDimensions(pageType, isMobile).width;
-		const heightOverrideClass =
-			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
-
 		return (
 			<div>
 				<div
-					className={`banner-image ${heightOverrideClass}${
-						swipeOnly ? ' visible' : ''
-					}`}
-					style={style}
-					onClick={trackClick}
+					className={`banner-image ${swipeOnly ? ' visible' : ''}`}
+					onClick={trackCityBannerClick}
 				>
-					<Conditional
-						if={pageType === PAGE_TYPE.CITY && bannerIndex === 0}
-					>
+					<Conditional if={bannerIndex === 0}>
 						<BannerTextContainer isVideo={isVideo}>
 							<BannerHeading>
 								{strings.formatString(
@@ -86,7 +94,7 @@ const Banner = ({
 					</Conditional>
 					{isVideo ? (
 						<Video
-							url={videoMedia.videoUrl}
+							url={url}
 							isLooped
 							isMuted
 							shouldAutoPlay={true}
@@ -95,13 +103,8 @@ const Banner = ({
 							width={width}
 							height={height}
 							fallbackImage={{
-								url: videoMedia.imageUrl,
-								altText:
-									alt ||
-									strings.formatString(
-										strings.BANNER_CITY.SUB_HEADING,
-										cityDisplayName,
-									),
+								url: videoFallbackUrl,
+								altText,
 							}}
 							responsive={true}
 							eventTracking={false}
@@ -109,27 +112,21 @@ const Banner = ({
 						/>
 					) : (
 						<Image
-							src={imageUrl}
-							alt={alt || imageUrl}
+							src={url}
+							alt={altText}
 							width={width}
 							height={height}
 							priority={bannerIndex === 0}
 							role='presentation'
 						/>
 					)}
-					<Conditional if={imageHtml}>
-						<DangerousHTML
-							className='banner-content'
-							html={imageHtml}
-						/>
-					</Conditional>
 				</div>
 			</div>
 		);
 	};
 
-	return redirectUrl ? (
-		<Link prefetch={false} href={sanitiseURLProtocol(redirectUrl)}>
+	return imageRedirectUrl ? (
+		<Link prefetch={false} href={sanitiseURLProtocol(imageRedirectUrl)}>
 			<a>{getBannerHtml()}</a>
 		</Link>
 	) : (

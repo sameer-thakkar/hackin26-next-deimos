@@ -4,6 +4,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import Video from 'Components/common/video';
+
 import PlatformUtils from 'Utils/platformUtils';
 
 import {
@@ -15,10 +17,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-/* Labels, Constants */
 import TYPE_LABELS from 'Static/typography/labels';
-
-import Video from './video';
 
 const Searchbox = dynamic(() => import('Components/common/searchBox'));
 const UniversalSearch = dynamic(
@@ -124,8 +123,6 @@ const StyledOverlay = styled.div`
 
 type Props = {
 	banner: { redirectUrl: string; imageUrl: string };
-	renderImage: boolean;
-	pageType: string;
 	searchBarProps?: any;
 };
 
@@ -197,7 +194,6 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 							"The world's best experiences curated just for you.",
 					}}
 					responsive={true}
-					eventTracking={false}
 				/>
 			</StyledVideoContainer>
 			<StyledOverlay />

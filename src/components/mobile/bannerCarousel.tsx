@@ -1,16 +1,14 @@
-import React, { forwardRef, useRef } from 'react';
+import React, { forwardRef, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import { Paginator } from 'Components/common/slickWrapper/paginator';
-import StaticBanner from 'Components/common/staticBanner';
 import Banner from 'Components/mobile/banner';
 
-import {
-	BANNER_HOMEPAGE_MOBILE,
-	CITY_MEDIA,
-	PAGE_TYPE,
-} from 'Constants/constants';
+import { getBanners } from 'Utils/stateUtils';
+
+import { BANNERS_PLATFORM } from 'Constants/constants';
 
 const SlickSlider = dynamic(() => import('Components/common/slickSlider'));
 
@@ -101,29 +99,19 @@ const SliderWrapper = styled.div<{
 	}
 `;
 
-const BannerCarousel = ({
-	onClick,
-	banners,
-	pageType,
-	isMobile = true,
-	className,
-	cityDisplayName,
-	trackClick,
-	searchBarProps,
-	cityCode,
-}: any) => {
+type Props = {
+	cityDisplayName: string;
+};
+
+const BannerCarousel = ({ cityDisplayName }: Props) => {
 	const slider = useRef(null);
-	const [currentPaginatorIndex, setCurrentPaginatorIndex] = React.useState(0);
-	const [currentIndex, setCurrentIndex] = React.useState(0);
-	// @ts-expect-error
-	const isMediaUpgradeCity = !!CITY_MEDIA[cityCode];
-	const videoMedia = isMediaUpgradeCity
-		? {
-				...banners?.[0],
-				// @ts-expect-error
-				...CITY_MEDIA[cityCode]?.mweb,
-		  }
-		: null;
+
+	const { banners } = useSelector(state => ({
+		banners: getBanners({ state, platform: BANNERS_PLATFORM.MOBILE }),
+	}));
+	const [currentPaginatorIndex, setCurrentPaginatorIndex] = useState(0);
+	const [currentIndex, setCurrentIndex] = useState(0);
+
 	const currentSlideDuration = currentIndex === 0 ? 15000 : 5000;
 	const sliderSettings = {
 		infinite: true,
@@ -139,31 +127,13 @@ const BannerCarousel = ({
 		afterChange: (index: number) => setCurrentIndex(index),
 	};
 
-	if (pageType === PAGE_TYPE.HOME) {
-		return (
-			<StaticBanner
-				pageType={pageType}
-				// @ts-expect-error TS(2741): Property 'redirectUrl' is missing in type '{ image... Remove this comment to see the full error message
-				banner={BANNER_HOMEPAGE_MOBILE}
-				renderImage={true}
-				searchBarProps={searchBarProps}
-			/>
-		);
-	}
-
 	if (banners.length === 1) {
 		return (
-			<SliderWrapper isSingleBanner={true}>
+			<SliderWrapper isSingleBanner>
 				<Banner
 					banner={banners?.[0]}
-					renderImage={true}
-					pageType={pageType}
-					isMobile={isMobile}
-					isVideo={isMediaUpgradeCity}
-					videoMedia={videoMedia}
 					cityDisplayName={cityDisplayName}
 					bannerIndex={0}
-					trackClick={trackClick}
 				/>
 			</SliderWrapper>
 		);
@@ -172,26 +142,15 @@ const BannerCarousel = ({
 	return (
 		<SliderWrapper noOfSlides={banners.length}>
 			{/* @ts-expect-error TS(2322): Type '{ children: any; infinite: boolean; slidesTo... Remove this comment to see the full error message */}
-			<Slider
-				className={className}
-				onClick={onClick}
-				ref={slider}
-				{...sliderSettings}
-			>
+			<Slider ref={slider} {...sliderSettings}>
 				{banners.map((banner: any, i: any) => (
 					<Banner
 						key={i}
 						banner={banner}
 						isActive={currentIndex === i}
-						isVideo={isMediaUpgradeCity && i === 0}
-						videoMedia={videoMedia}
-						swipeOnly={true}
-						renderImage={true}
-						pageType={pageType}
-						isMobile={isMobile}
 						cityDisplayName={cityDisplayName}
 						bannerIndex={i}
-						trackClick={trackClick}
+						swipeOnly
 					/>
 				))}
 			</Slider>

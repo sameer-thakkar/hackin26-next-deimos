@@ -316,6 +316,7 @@ export const BANNER_HOMEPAGE_MOBILE = {
 		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile-1.png',
 	alt: '',
 	imageHtml: '',
+	redirectUrl: '',
 };
 
 export const BANNER_IMAGE_URLS = [
@@ -566,12 +567,15 @@ export const MORE_LINKS_LIST = [
 	},
 ];
 
-export const BANNERS_PLATFORM = {
-	MOBILE: 'web',
-	DESKTOP: 'desktop',
-	ANDROID: 'android_app',
-	IOS: 'ios_app',
-};
+export enum BANNERS_PLATFORM {
+	MOBILE = 'MOBILE_WEB',
+	DESKTOP = 'DESKTOP',
+}
+
+export enum LANDING_PAGE_BANNER_TYPES {
+	IMAGE = 'IMAGE',
+	VIDEO = 'VIDEO',
+}
 
 export const ALERT_TYPE = {
 	FOOTER_EMAIL_ALERT: 'FOOTER_EMAIL_ALERT',
@@ -1850,177 +1854,6 @@ export const WHY_HEADOUT_LIST_DATA = [
 		url: 'https://cdn-imgix-open.headout.com/home/lottie-json/sunglasses.json',
 	},
 ];
-
-export const CITY_MEDIA = {
-	LONDON: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/London+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/London+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/London+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/London+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	DUBAI: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Dubai+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Dubai+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Dubai+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Dubai+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	PARIS: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Paris+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Paris+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Paris+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Paris+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	NEW_YORK: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/NYC+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/NYC+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/NYC+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/NYC+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	ROME: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Rome+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Rome+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Rome+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Rome+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	SINGAPORE: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Singapore+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Singapore+fallback+image.jpg?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Singapore+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Singapore+fallback+mWeb.jpg?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	AMSTERDAM: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Amsterdam+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Amsterdam+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Amsterdam+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Amsterdam+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	ATHENS: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Athens+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Athens+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Athens+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Athens+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	BARCELONA: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Barcelona+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Barcelona+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Barcelona+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Barcelona+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	FLORENCE: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Florence+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Florence+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Florence+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Florence+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	MADRID: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Madrid+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Madrid+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Madrid+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Madrid+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-	MELBOURNE: {
-		dweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Melbourne+Banner+Video+720p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Melbourne+Banner+Video+720p.png?auto=compress%2Cformat&fit=crop',
-		},
-		mweb: {
-			videoUrl:
-				'https://cdn-imgix.headout.com/media/videos/city/Melbourne+450p.mp4',
-			imageUrl:
-				'https://cdn-imgix.headout.com/media/images/Melbourne+450p.png?w=450&h=400&auto=compress%2Cformat&fit=crop',
-		},
-	},
-};
 
 export const OLD_LAYOUT_COLLECTION_IDS = [
 	167, 24, 262, 3742, 383, 337, 388, 424, 261, 110, 190, 3567, 1875, 2520,

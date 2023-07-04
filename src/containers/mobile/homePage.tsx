@@ -10,9 +10,9 @@ import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import PageLoader from 'Components/common/pageLoader';
+import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import BannerCarousel from 'Components/mobile/bannerCarousel';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
@@ -29,10 +29,10 @@ import {
 
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
+	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
-	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -134,13 +134,7 @@ class HomePage extends React.Component<HomePageProps> {
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<BannerCarousel
-					banners={this.getBanners()}
-					className='main-page-banner'
-					pageType={PAGE_TYPE.HOME}
-					isMobile
-					trackClick={this.trackBannerClick}
-				/>
+				<StaticBanner banner={BANNER_HOMEPAGE_MOBILE} />
 				<div id={HOME_PAGE_CONTENT_START_ID} />
 				<WhyHeadoutSection />
 				<RecentlyViewedProductList

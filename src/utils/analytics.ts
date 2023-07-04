@@ -760,3 +760,9 @@ export const handleSearchBarDropdownEvent = ({
 		...(placement && { [ANALYTICS_PROPERTIES.PLACEMENT]: placement }),
 	});
 };
+
+export const trackCityBannerClick = () => {
+	trackEvent({
+		eventName: ANALYTICS_EVENTS.CITY_PAGE_BANNER_CLICKED,
+	});
+};

@@ -34,16 +34,14 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
-	trackEvent,
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
+import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
-	getBanners as getBannersfromStateUtils,
 	getBlogsByCityCode,
 	getCategoryFeedSections,
 	getCategoryIdsByCityCode,
@@ -52,7 +50,6 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getNearByCityCodes,
-	getSandboxID,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -60,7 +57,6 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 
-import { fetchBanners } from 'Thunks/banner';
 import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
@@ -69,8 +65,6 @@ import { updateUserAttributes } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import {
-	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
-	BANNERS_PLATFORM,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SECTION_CONSTRUCTOR_PREFIX,
@@ -189,7 +183,6 @@ const CitiesPageElements = ({
 	paramLang,
 	cityDisplayName,
 	cityCode,
-	banners,
 	availableRecommendedProductIds,
 	helmetFunctions,
 	nearByCityCodes,
@@ -227,10 +220,7 @@ const CitiesPageElements = ({
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
-
 	const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
-
-	const linkHrefs = [getGlobalPageUrlHref({ lang: paramLang }), ''];
 
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
@@ -265,24 +255,10 @@ const CitiesPageElements = ({
 		paramLang && paramLang !== 'en' ? '/[lang]' : ''
 	}/tours/[city]`;
 
-	const trackBannerClick = () => {
-		trackEvent({
-			eventName: 'City Page ProductBanner Clicked',
-		});
-	};
-
 	return (
 		<CityPageWrapper>
 			<HelmetUtilities {...helmetFunctions} />
-			<BannerCarousel
-				banners={banners}
-				className='main-page-banner'
-				pageType={PAGE_TYPE.CITY}
-				isMobile
-				cityDisplayName={cityDisplayName}
-				trackClick={trackBannerClick}
-				cityCode={cityCode}
-			/>
+			<BannerCarousel cityDisplayName={cityDisplayName} />
 			<div className='feed-container search-feed-container'>
 				<SearchBox
 					currentPage={PAGE_TYPE.CITY}
@@ -442,15 +418,6 @@ const CitiesPageElements = ({
 	);
 };
 
-const getBanners = (state: any, params: any) => {
-	const placeHolderBanners = BANNER_IMAGE_URLS_CITY_PAGE_MOBILE.map(url => ({
-		imageUrl: url,
-		redirectUrl: '',
-		imageHtml: '',
-	}));
-	return getBannersfromStateUtils(state, params, placeHolderBanners);
-};
-
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -481,7 +448,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			state,
 			recommendedProductIds,
 		),
-		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: getHost(state),
 		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
@@ -509,12 +475,6 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				lang: ownProps.router.query.lang,
 			}),
 		);
-		dispatch(
-			fetchBanners({
-				cityCode,
-				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
-			}),
-		);
 	},
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
 	onCityChange({ cityCode }) {
@@ -530,12 +490,6 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				lang: ownProps.router.query.lang,
-			}),
-		);
-		dispatch(
-			fetchBanners({
-				cityCode,
-				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
 			}),
 		);
 	},

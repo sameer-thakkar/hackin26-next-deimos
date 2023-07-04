@@ -1,5 +1,10 @@
+import { getPlaceholderBanner } from 'Utils/cityUtils';
+
+import type { BannersData } from 'ReduxTypes/banner';
+
 import {
 	BANNER_NON_CITY_KEY,
+	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
@@ -149,17 +154,30 @@ export const getItineraryProductId = (state: any, piid: any) => {
 	return tourGroupId;
 };
 
-export const getBanners = (state: any, params: any, temp: any) => {
+export const getBanners = ({
+	state,
+	platform,
+}: {
+	state: any;
+	platform: BANNERS_PLATFORM;
+}): BannersData => {
+	const platformParam = `platform=${platform}`;
+	const placeholderBannerArray = [getPlaceholderBanner(platform)];
 	const cityKey = getCurrentCityCode(state) || BANNER_NON_CITY_KEY;
-	const bannersList = state?.banners?.[cityKey]?.[params]?.bannersList;
-	if (bannersList && bannersList.length > 0) {
-		return bannersList;
+	const {
+		bannersList = [],
+		isFetching,
+	}: { bannersList?: BannersData; isFetching?: boolean } =
+		state?.banners?.[cityKey]?.[platformParam] || {};
+
+	switch (true) {
+		case bannersList?.length > 0:
+			return bannersList;
+		case isFetching:
+			return [];
+		default:
+			return placeholderBannerArray;
 	}
-	const isFetching = state?.banners?.[cityKey]?.[params]?.isFetching;
-	if (isFetching) {
-		return [];
-	}
-	return temp || [];
 };
 
 /**

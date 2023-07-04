@@ -26,7 +26,7 @@ import {
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 
-import { fetchBanners } from 'Thunks/banner';
+import { fetchCityBanners } from 'Thunks/banner';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import {
 	fetchCategoriesByCityCode,
@@ -228,13 +228,11 @@ CityPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(
-			fetchBanners({
+			fetchCityBanners({
 				cityCode: currentCityCode,
-				params: `platform=${
-					PlatformUtils.isDesktop()
-						? BANNERS_PLATFORM.DESKTOP
-						: BANNERS_PLATFORM.MOBILE
-				}`,
+				bannerPlatform: PlatformUtils.isDesktop()
+					? BANNERS_PLATFORM.DESKTOP
+					: BANNERS_PLATFORM.MOBILE,
 			}),
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),

@@ -36,7 +36,6 @@ import {
 	getCitiesHref,
 	getCitiesUrl,
 	getGlobalPageUrlAsPath,
-	getGlobalPageUrlHref,
 } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -57,7 +56,6 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 
-import { fetchBanners } from 'Thunks/banner';
 import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
@@ -154,10 +152,7 @@ const CitiesPageElements = ({
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
-
 	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
-
-	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
 
 	const sectionTabInfos = sections.map((section: any) => {
 		const title = section?.title;
@@ -187,22 +182,11 @@ const CitiesPageElements = ({
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
 
-	const trackBannerClick = () => {
-		trackEvent({
-			eventName: 'City Page ProductBanner Clicked',
-		});
-	};
-
 	return (
 		<div className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
 			<div className='feed-page-wrapper'>
-				<BannerCarousel
-					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
-					cityDisplayName={cityDisplayName}
-					trackClick={trackBannerClick}
-					cityCode={cityCode}
-				/>
+				<BannerCarousel cityDisplayName={cityDisplayName} />
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						{/* @ts-expect-error TS(2769): No overload matches this call. */}
@@ -414,12 +398,6 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				lang: ownProps.router.query.lang,
 			}),
 		);
-		dispatch(
-			fetchBanners({
-				cityCode,
-				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
-			}),
-		);
 	},
 	expandCategories(cityCode: any, categories: any) {
 		categories.forEach((category: any) => {
@@ -446,12 +424,6 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				lang: ownProps.router.query.lang,
-			}),
-		);
-		dispatch(
-			fetchBanners({
-				cityCode,
-				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
 			}),
 		);
 	},

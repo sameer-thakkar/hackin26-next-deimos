@@ -1,15 +1,20 @@
 import { isServer } from 'Utils/envUtils';
+import { getDecodedUrlSlugs } from 'Utils/gen';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
+import { getApiCDNBaseUrl, getApiString } from 'Utils/urlUtils';
+
+import type { BannerData } from 'ReduxTypes/banner';
 
 import {
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
+	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
+	LANDING_PAGE_BANNER_TYPES,
 	MEMBERSHIP,
 	RECENTLY_VIEWED_CITIES_KEY,
 } from 'Constants/constants';
-
-import { getDecodedUrlSlugs } from './gen';
-import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 
 export const getCity = (citiesMap: any, cityCode: any) => citiesMap?.[cityCode];
 
@@ -116,3 +121,15 @@ export const shouldShowMembershipBanner = ({ cityCode, tgid }: any) => {
 
 export const isCityCodeNotGlobal = (cityCode: any) =>
 	cityCode && cityCode !== GLOBAL_CITY_CODE;
+
+export const getPlaceholderBanner = (
+	platform: BANNERS_PLATFORM,
+): BannerData => ({
+	url:
+		platform === BANNERS_PLATFORM.DESKTOP
+			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
+			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0],
+	type: LANDING_PAGE_BANNER_TYPES.IMAGE,
+	metadata: { duration: null, height: null, width: null, altText: null },
+	info: { title: null, videoFallbackUrl: null, imageRedirectUrl: null },
+});

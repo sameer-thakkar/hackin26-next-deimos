@@ -14,7 +14,7 @@ import Conditional from '../conditional';
 import { PlayButton, StyledVideo, VideoContainer } from './style';
 
 type ImageObj = {
-	url?: string;
+	url?: string | null;
 	altText?: string;
 	title?: string;
 };
@@ -30,7 +30,7 @@ interface VideoTypeProps {
 	currentlyPlaying?: boolean;
 	isBanner?: boolean;
 	responsive?: boolean;
-	eventTracking: boolean;
+	eventTracking?: boolean;
 	useVideoPoster?: boolean;
 }
 

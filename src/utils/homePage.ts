@@ -1,12 +1,9 @@
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
-import { fetchBanners } from 'Thunks/banner';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 
 import {
-	BANNER_NON_CITY_KEY,
-	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
 	HEADOUT_PICKS_EXPERIENCES,
@@ -15,7 +12,6 @@ import {
 } from 'Constants/constants';
 
 import { trackPageView } from './analytics';
-import PlatformUtils from './platformUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
@@ -83,16 +79,6 @@ export const mapStateToProps = (state: any, ownProps: any) => ({
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onMountDispatch() {
 		dispatch(changePage(PAGE_TYPE.HOME));
-		dispatch(
-			fetchBanners({
-				cityCode: BANNER_NON_CITY_KEY,
-				params: `platform=${
-					PlatformUtils.isDesktop()
-						? BANNERS_PLATFORM.DESKTOP
-						: BANNERS_PLATFORM.MOBILE
-				}`,
-			}),
-		);
 		dispatch(
 			fetchProductListByTag({
 				cityCode: GLOBAL_CITY_CODE,

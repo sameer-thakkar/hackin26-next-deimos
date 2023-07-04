@@ -12,8 +12,8 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
+import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import BannerCarousel from 'Components/desktop/bannerCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
@@ -34,7 +34,7 @@ import {
 
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
-	BANNERS_PLATFORM,
+	BANNER_HOMEPAGE,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
@@ -105,9 +105,8 @@ class HomePage extends React.Component<HomePageProps> {
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<BannerCarousel
-					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
-					trackClick={this.trackBannerClick}
+				<StaticBanner
+					banner={BANNER_HOMEPAGE}
 					searchBarProps={{
 						searchLocation: SEARCH_LOCATION.LEFT,
 						location,
