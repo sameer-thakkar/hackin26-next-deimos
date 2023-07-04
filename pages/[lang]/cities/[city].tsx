@@ -19,7 +19,7 @@ import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getCitiesMap } from 'Utils/stateUtils';
+import { getCitiesMap, getDeviceType } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -42,6 +42,7 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
+	DEVICE_TYPE,
 	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
@@ -180,6 +181,8 @@ CityPage.getInitialProps = async ({
 		longitude: cityLongitude,
 		noIndex,
 	} = citiesMap?.[cityCode] || {};
+	const deviceType = getDeviceType(store.getState());
+
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
@@ -230,9 +233,10 @@ CityPage.getInitialProps = async ({
 		store.dispatch(
 			fetchCityBanners({
 				cityCode: currentCityCode,
-				bannerPlatform: PlatformUtils.isDesktop()
-					? BANNERS_PLATFORM.DESKTOP
-					: BANNERS_PLATFORM.MOBILE,
+				bannerPlatform:
+					deviceType === DEVICE_TYPE.DESKTOP
+						? BANNERS_PLATFORM.DESKTOP
+						: BANNERS_PLATFORM.MOBILE,
 			}),
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),

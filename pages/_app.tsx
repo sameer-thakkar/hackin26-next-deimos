@@ -111,7 +111,7 @@ import { changePage } from 'Actions/page';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ALGOLIA_SEARCH_INDEXES,
@@ -957,6 +957,9 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
 		const countryCode = req.headers['cloudfront-viewer-country'];
 
+		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
+		const deviceType = PlatformUtils.cdnDetectDevice(req);
+
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),
 			store.dispatch(fetchCities()),
@@ -1011,6 +1014,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			setUserAgent({
 				userAgent,
 				host,
+				deviceType,
 			}),
 		);
 	}

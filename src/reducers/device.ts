@@ -1,17 +1,16 @@
 import PlatformUtils from 'Utils/platformUtils';
 
-/* eslint-disable new-cap */
 import { deviceActions } from 'Actions/device';
 
 export const deviceStore = (state = {}, action: any) => {
 	switch (action.type) {
 		case deviceActions.SET_USER_AGENT: {
-			const { userAgent, host } = action;
+			const { userAgent, host, deviceType } = action;
 			return {
 				...state,
-				host: host,
+				host,
 				userAgent,
-				deviceType: PlatformUtils.detectDevice(userAgent),
+				deviceType,
 				isBot: PlatformUtils.isBot(userAgent),
 			};
 		}

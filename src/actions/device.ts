@@ -3,7 +3,8 @@ export const deviceActions = {
 	SET_HOST: 'SET_HOST',
 };
 
-export const setUserAgent = ({ userAgent, host }: any) => ({
+export const setUserAgent = ({ userAgent, host, deviceType }: any) => ({
+	deviceType,
 	userAgent,
 	host,
 	type: deviceActions.SET_USER_AGENT,

@@ -28,6 +28,10 @@ export const isBot = (state: any) => {
 	return !!state?.deviceStore?.isBot === true;
 };
 
+export const getDeviceType = (state: any) => {
+	return state?.deviceStore?.deviceType;
+};
+
 export const getCurrentCityCode = (state: any) => {
 	return state?.city?.currentCityCode;
 };
