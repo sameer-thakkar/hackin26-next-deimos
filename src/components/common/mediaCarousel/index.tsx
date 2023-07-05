@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Carousel from 'nuka-carousel';
 
+import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
+
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 import { trackEvent } from 'Utils/analytics';
@@ -30,10 +32,7 @@ type ImageObj = {
 type Props = {
 	id: string | number;
 	images: Array<ImageObj>;
-	video: {
-		url: string;
-		fallbackImage: ImageObj;
-	};
+	video: CollectionVideo;
 	width?: number;
 	height?: number;
 };

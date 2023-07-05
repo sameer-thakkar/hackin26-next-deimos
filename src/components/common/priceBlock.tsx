@@ -15,16 +15,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	display: grid;
-	grid-template-columns: max-content auto;
+	grid-template-areas: 'scratch scratch' 'price saved';
 	justify-content: left;
 	grid-row-gap: 0.4rem;
 	grid-column-gap: 0.4rem;
-	align-items: end;
+	align-items: center;
 	text-transform: uppercase;
 	margin-right: 1rem;
 
 	.tour-price {
-		grid-column: 1 / 2;
+		grid-area: price;
 		color: ${colors.GREY['66']};
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
@@ -33,7 +33,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 	}
 
 	.tour-scratch-price {
-		grid-column: 1 / 2;
+		grid-area: scratch;
 		color: ${colors.GREY['88']};
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
@@ -53,14 +53,12 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 export const SavedTag = styled.div`
 	padding: 0.2rem 0.4rem;
 	background-color: ${colors.BACKGROUND_GREEN};
-	grid-column: 2 / 3;
-	grid-row: 2 / 3;
 	border-radius: 0.2em;
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
 	color: ${colors.GREEN_3};
 	text-transform: none;
 	text-align: center;
-	align-self: center;
+	grid-area: saved;
 `;
 
 const StyledUnavailableTag = styled.div`
@@ -93,13 +91,14 @@ const PriceBlock = ({
 	listingPrice: any;
 	prefix?: boolean;
 	showSavings?: boolean;
-	cashback?: string;
+	cashback?: string | null;
 	saveStringOverride?: string;
 	noPriceFallback?: React.Component | null;
 	addOfferMetaData?: boolean;
-	isPinnedCard: boolean;
+	isPinnedCard?: boolean;
 }) => {
-	if (!listingPrice) return noPriceFallback ?? <UnavailableTag />;
+	if (!listingPrice)
+		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
 
 	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
 		listingPrice || {};

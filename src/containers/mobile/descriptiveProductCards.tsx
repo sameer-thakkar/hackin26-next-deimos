@@ -8,9 +8,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import htmlSection from 'Components/common/htmlSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import ProductCardComp, {
-	Descriptor,
-} from 'Components/common/productCardComponent';
+import ProductCardComp from 'Components/common/productCardComponent';
+import { Descriptor } from 'Components/common/productCardComponent/styles';
 
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
@@ -153,7 +152,6 @@ const DescriptiveProductCard = ({
 	return (
 		<DescriptiveProductCardWrapper>
 			<ProductCardComp
-				// @ts-expect-error TS(2769): No overload matches this call.
 				id={id}
 				fullWidthCards={fullWidthCards}
 				isTopPicks

@@ -338,7 +338,6 @@ const TourItemElements = ({
 
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>
-						{/* @ts-expect-error TS(2786): 'PriceBlock' cannot be used as a JSX component. */}
 						<PriceBlock
 							listingPrice={getListingPrice(
 								inventory,

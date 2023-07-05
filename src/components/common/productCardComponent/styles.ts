@@ -1,0 +1,238 @@
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const ProductCard = styled.div<{
+	isComparisonTable?: boolean;
+	fullWidthCards?: boolean;
+	isTopPicks?: boolean;
+	verticalGapBetweenCard?: boolean;
+	isProductPage?: boolean;
+}>`
+	position: relative;
+	display: flex;
+	width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
+		fullWidthCards && isTopPicks
+			? 'calc(100vw - 3.4rem)'
+			: fullWidthCards
+			? 'calc(100vw - 4rem)'
+			: isComparisonTable
+			? '38.4rem'
+			: '28.2rem'};
+	cursor: pointer;
+	outline: none;
+	margin: ${props => ((props as any).isProductPage ? '1.15rem' : 0)};
+
+	a {
+		color: ${colors.GREY['44']};
+	}
+
+	@media (max-width: 768px) {
+		margin: ${props => ((props as any).isProductPage ? '0 1.6rem 0 0' : 0)};
+		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
+			fullWidthCards && isTopPicks
+				? 'calc(100vw - 5rem)'
+				: fullWidthCards
+				? 'calc(100vw - 4.8rem)'
+				: isComparisonTable
+				? '38.4rem'
+				: '27rem'};
+
+		${({ verticalGapBetweenCard }) =>
+			verticalGapBetweenCard && `margin-bottom: 3.2rem;`};
+	}
+
+	@media (min-width: 768px) {
+		&:hover {
+			transform: translateY(-0.3rem);
+			transition: transform 0.2s ease-in-out 0s;
+		}
+	}
+`;
+
+export const CardContainer = styled.div<{
+	isComparisonTable?: boolean;
+	fullWidthCards?: boolean;
+}>`
+	display: grid;
+	grid-row-gap: 0.8rem;
+	grid-template-rows: ${({ isComparisonTable }) =>
+		isComparisonTable ? `auto` : '17.6rem auto'};
+	width: 100%;
+	align-content: start;
+
+	@media (max-width: 768px) {
+		grid-template-rows: ${({ fullWidthCards }) =>
+			fullWidthCards ? `auto` : '16.8rem auto'};
+	}
+`;
+
+export const ProductImage = styled.div<{
+	$carousel?: boolean;
+	isTopPicks?: boolean;
+	isComparisonTable?: boolean;
+	$isPinnedCard?: boolean;
+}>`
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: ${({ $carousel }) => ($carousel ? '0.8rem' : '0.4rem')};
+	${({ isTopPicks }) =>
+		isTopPicks &&
+		`
+		border-top-right-radius: 0.4rem;
+		border-top-left-radius: 0.4rem;
+		border-bottom-right-radius: 0;
+		border-bottom-left-radius: 0;
+  	`}
+
+	min-height: ${({ isComparisonTable }) =>
+		isComparisonTable ? '24rem' : '17.6rem'};
+	width: 100%;
+	position: relative;
+
+	img {
+		background: linear-gradient(
+			249.08deg,
+			#e6e5e5 25.57%,
+			rgba(249, 247, 247, 0.55) 97.08%
+		);
+	}
+
+	@media (max-width: 768px) {
+		min-height: ${({ $isPinnedCard }) =>
+			$isPinnedCard ? '20.4rem' : '16.8rem'};
+	}
+`;
+
+export const ProductContent = styled.div<{
+	hasDescriptors?: boolean;
+	isTopPicks?: boolean;
+}>`
+	display: grid;
+	grid-gap: 0.4em;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		'tour-l2booster tour-rating'
+		'tour-name tour-name'
+		${({ hasDescriptors }) =>
+			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
+		'next-available-date next-available-date'
+		'tour-price tour-price';
+	${({ isTopPicks }) =>
+		isTopPicks &&
+		`
+		padding: 0 1.2rem;
+  	`}
+`;
+
+export const L2Booster = styled.div`
+	grid-area: tour-l2booster;
+	align-self: center;
+
+	.l2-booster-label {
+		color: ${colors.GREY['88']};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		width: 19.5rem;
+	}
+
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+`;
+
+export const ProductTitle = styled.h3`
+	&.product-title {
+		grid-area: tour-name;
+		color: ${colors.GREY[44]};
+		white-space: break-spaces;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+		width: 100%;
+		display: -webkit-box !important;
+		-webkit-box-orient: vertical !important;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+`;
+
+export const ProductRatingContainer = styled.div`
+	grid-area: tour-rating;
+	justify-self: right;
+	display: flex;
+	align-items: center;
+
+	span.rating-count {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+
+	svg {
+		margin: 1px 0 0 0.2rem;
+		height: 1.2rem;
+		width: 1.2rem;
+		fill: ${colors.CANDY_PINK};
+	}
+`;
+
+export const Ratings = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	.product-rating {
+		letter-spacing: 0.05rem;
+		text-transform: uppercase;
+		display: flex;
+		justify-content: center;
+		align-items: baseline;
+		color: ${colors.CANDY_PINK};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+`;
+
+export const Reviews = styled.span`
+	&.review-count {
+		margin-left: 0.4rem;
+		text-transform: uppercase;
+		color: ${colors.GREY['88']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
+`;
+
+export const PriceContainer = styled.div<{ $isPinnedCard?: boolean }>`
+	margin-top: ${({ $isPinnedCard }) => ($isPinnedCard ? '3.2rem' : '0.8rem')};
+	grid-area: tour-price;
+	color: ${colors.GREY['66']};
+`;
+
+export const Descriptors = styled.div`
+	grid-area: tour-descriptors;
+	display: grid;
+	align-items: flex-start;
+	grid-row-gap: 0.6rem;
+	margin: 0.4rem 0 0.1rem 0;
+`;
+
+export const Descriptor = styled.div`
+	display: grid;
+	grid-template-columns: 1.6rem auto;
+	grid-column-gap: 0.4rem;
+	align-items: end;
+
+	.descriptor-text {
+		color: ${colors.GREY['66']};
+		font-size: 1.4rem;
+		line-height: 1.6rem;
+		font-family: ${fonts.HALYARD.TEXT};
+		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+	}
+
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+`;

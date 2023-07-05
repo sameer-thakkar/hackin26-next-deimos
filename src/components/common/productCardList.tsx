@@ -25,7 +25,6 @@ type Props = OwnProps & typeof ProductCardList.defaultProps;
 // @ts-expect-error TS(7022): 'ProductCardList' implicitly has type 'any' becaus... Remove this comment to see the full error message
 const ProductCardList = ({
 	productIds = [],
-	renderImagesInServer = false,
 	elementsToShow = 4,
 	elementsToSlide = 4,
 	className,
@@ -40,15 +39,12 @@ const ProductCardList = ({
 			className: cardClassName,
 			showCityName,
 		};
-		const renderImage = renderImagesInServer && index < 4;
 		return (
 			<ProductCardComponent
 				{...props}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				isProductPage={true}
 				key={productId}
 				cardIndex={index}
-				renderImageInServer={renderImage}
 			/>
 		);
 	});

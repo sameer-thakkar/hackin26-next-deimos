@@ -8,6 +8,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 type SearchProductProps = {
+	id: number;
 	imageURL: string;
 	clickUrl: string;
 	cardIndex: number;
@@ -18,6 +19,7 @@ type SearchProductProps = {
 
 const isMobile = !PlatformUtils.isDesktop();
 const SearchProductCard = ({
+	id,
 	clickUrl,
 	imageURL,
 	cardIndex,
@@ -36,11 +38,10 @@ const SearchProductCard = ({
 
 	return (
 		<ProductCard
-			// @ts-expect-error TS(2769): No overload matches this call.
+			id={id}
 			cardIndex={cardIndex}
 			priority={eagerLoadFirstImage && cardIndex === 0}
 			fullWidthCards={isMobile}
-			renderImageInServer={false}
 			cardData={{
 				clickEvent: sendSearchCardAnalytics,
 				productURL: clickUrl,

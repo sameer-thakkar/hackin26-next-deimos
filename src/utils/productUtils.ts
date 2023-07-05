@@ -12,6 +12,7 @@ import {
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
 	MAX_DESCRIPTORS_DISPLAYED,
+	PAGE_TYPE,
 	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
@@ -1000,7 +1001,7 @@ export const getProductImage = ({ product }: any) => {
 	});
 };
 
-export const productCardBoosterOrder = ({
+const productCardBoosterOrder = ({
 	hasSellingOutFastBooster,
 	hasFreeCancellation,
 }: any) => {
@@ -1372,4 +1373,97 @@ export const getNextAvailableDateInHumanReadableFormat = ({
 		default:
 			return getDayJSLocaleAndHumanReadableDate(nextAvailableDate, lang);
 	}
+};
+
+export const getProductBoosters = ({
+	productCard,
+	city,
+	pageType,
+}: {
+	productCard: any;
+	city: { displayName: string };
+	pageType: string;
+}): { l1Booster: string; l2Booster: string } => {
+	const {
+		primaryCollection,
+		primarySubCategory,
+		cancellationPolicy,
+		primaryCategory,
+		combo,
+		listingAvailability,
+	} = productCard;
+
+	const cityName = city?.['displayName'] || '';
+	const primaryCollectionDisplayName =
+		primaryCollection?.['displayName'] || '';
+	const primarySubCategoryDisplayName =
+		primarySubCategory?.['displayName'] || '';
+	const primaryCategoryDisplayName = primaryCategory?.['displayName'] || '';
+	const paxAvailabilityOnNextDate =
+		listingAvailability?.['nextAvailableDate']?.['availability'];
+	const numPaxAvailabilityOnNextDate =
+		listingAvailability?.['nextAvailableDate']?.['remaining'];
+	const hasFreeCancellation = cancellationPolicy?.['cancellable'] || false;
+	const hasSellingOutFastBooster =
+		paxAvailabilityOnNextDate === 'LIMITED' &&
+		numPaxAvailabilityOnNextDate < 9 &&
+		numPaxAvailabilityOnNextDate > 0;
+
+	const availableBoostersInfo = productCardBoosterOrder({
+		hasSellingOutFastBooster,
+		hasFreeCancellation,
+	});
+	let l1Booster = availableBoostersInfo?.[0],
+		l2Booster;
+	availableBoostersInfo.shift();
+	switch (pageType) {
+		case PAGE_TYPE.HOME:
+			l2Booster = cityName;
+			break;
+		case PAGE_TYPE.CITY:
+			l2Booster = primaryCollectionDisplayName;
+			if (!l2Booster) {
+				l2Booster = primarySubCategoryDisplayName;
+			}
+			if (!l2Booster) {
+				if (availableBoostersInfo.length > 0)
+					l2Booster = availableBoostersInfo[0];
+				else {
+					l2Booster = l1Booster;
+					l1Booster = '';
+				}
+			}
+			break;
+		case PAGE_TYPE.SUB_CATEGORY:
+			l2Booster = primaryCollectionDisplayName;
+			if (!l2Booster) {
+				l2Booster = primaryCategoryDisplayName;
+			}
+			if (!l2Booster) {
+				if (availableBoostersInfo.length > 0)
+					l2Booster = availableBoostersInfo[0];
+				else {
+					l2Booster = l1Booster;
+					l1Booster = '';
+				}
+			}
+			break;
+		case PAGE_TYPE.CATEGORY:
+			l2Booster = primaryCollectionDisplayName;
+			if (!l2Booster) {
+				l2Booster = primarySubCategoryDisplayName;
+			}
+			break;
+		default:
+			l2Booster = primarySubCategoryDisplayName;
+			break;
+	}
+	if (combo && pageType !== PAGE_TYPE.SUB_CATEGORY) {
+		l2Booster = strings.BOOSTERS.COMBO;
+	}
+
+	return {
+		l1Booster,
+		l2Booster,
+	};
 };

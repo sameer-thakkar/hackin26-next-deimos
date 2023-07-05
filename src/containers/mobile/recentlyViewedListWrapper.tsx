@@ -26,7 +26,6 @@ type Props = {
 	currentCityCode: string;
 	fetchProductIdListFromLocal: (cityCode?: string) => void;
 	productIds: any[];
-	showCityName?: boolean;
 	fullWidthCards?: boolean;
 };
 const RecentlyViewedListWrapper = ({
@@ -36,7 +35,6 @@ const RecentlyViewedListWrapper = ({
 	currentCityCode,
 	fetchProductIdListFromLocal,
 	productIds,
-	showCityName = true,
 	fullWidthCards,
 }: Props) => {
 	useEffect(() => {
@@ -71,12 +69,9 @@ const RecentlyViewedListWrapper = ({
 							return id ? (
 								<ProductCardComponent
 									key={id}
-									//@ts-expect-error
 									cardIndex={index}
 									id={id}
 									className={cardClassNames}
-									showCityName={showCityName}
-									renderImageInServer={false}
 									fullWidthCards={fullWidthCards}
 									isRecentlyViewed
 								/>

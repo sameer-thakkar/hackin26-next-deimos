@@ -143,7 +143,6 @@ const productDetailsSection = ({ picksInfoIds }: any) =>
 		});
 		return (
 			<TableRowElement className={elementClassName} key={id}>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<ProductCard id={id} isComparisonTable />
 			</TableRowElement>
 		);

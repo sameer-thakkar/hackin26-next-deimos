@@ -119,7 +119,6 @@ class HomePage extends React.Component<HomePageProps> {
 				<SpaceBlock space={6.4} />
 				<RecentlyViewedProductList
 					lang={lang}
-					showCityName
 					className='home-page'
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

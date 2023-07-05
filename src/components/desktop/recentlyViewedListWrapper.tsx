@@ -25,7 +25,6 @@ const ListWrapper = styled.div`
 type Props = {
 	onScrollIntoView: any;
 	className?: string;
-	showCityName?: boolean;
 	elementsToShow?: number;
 	elementsToSlide?: number;
 	lang?: string;
@@ -43,7 +42,6 @@ const RecentlyViewedListWrapper = ({
 	currentCityCode,
 	fetchProductIdListFromLocal,
 	productIds,
-	showCityName = true,
 }: Props) => {
 	useEffect(() => {
 		fetchProductIdListFromLocal(currentCityCode);
@@ -74,12 +72,9 @@ const RecentlyViewedListWrapper = ({
 						return id ? (
 							<ProductCardComponent
 								key={id}
-								//@ts-expect-error
 								cardIndex={index}
 								id={id}
 								className={cardClassNames}
-								showCityName={showCityName}
-								renderImageInServer={false}
 								isRecentlyViewed
 							/>
 						) : (

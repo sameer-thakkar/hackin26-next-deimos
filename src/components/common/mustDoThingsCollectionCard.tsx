@@ -85,6 +85,7 @@ const CollectionHeader = styled.h3`
 		margin-right: 0.8rem;
 		display: flex;
 		justify-content: center;
+		flex-shrink: 0;
 		background: ${colors.GREY_DS.G2};
 		color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};

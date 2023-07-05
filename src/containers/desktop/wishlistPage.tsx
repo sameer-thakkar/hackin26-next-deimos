@@ -83,7 +83,6 @@ class WishlistPageElements extends React.Component<WishlistPageElementsProps> {
 							<ProductCard
 								key={i}
 								{...props}
-								// @ts-expect-error TS(2769): No overload matches this call.
 								cardIndex={i}
 								className='product-card-v2 wishlist-card'
 							/>

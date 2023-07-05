@@ -19,7 +19,7 @@ import {
 	ProductRatingContainer,
 	Ratings,
 	Reviews,
-} from 'Components/common/productCardComponent';
+} from 'Components/common/productCardComponent/styles';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 

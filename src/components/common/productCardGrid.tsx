@@ -2,7 +2,6 @@ import React from 'react';
 import classNames from 'classnames';
 
 import LoadingButton from 'Components/common/loadingButton';
-/* Components/common/ */
 import ProductCard from 'Components/common/productCardComponent';
 
 import { trackEvent } from 'Utils/analytics';
@@ -59,11 +58,9 @@ const ProductCardGrid = (props: any) => {
 					key={productId}
 					cardIndex={i}
 					priority={eagerLoadFirstImage && i === 0}
-					{...props}
-					// @ts-expect-error TS(2769): No overload matches this call.
 					fullWidthCards={isMobile}
-					renderImageInServer={false}
 					verticalGapBetweenCard
+					{...props}
 				/>
 			);
 		});

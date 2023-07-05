@@ -239,6 +239,11 @@ const FeedSectionContainer = styled.div`
 	}
 `;
 
+export type CollectionVideo = {
+	url: string;
+	fallbackImage: { url: string; altText: string };
+};
+
 const CollectionsPage = ({
 	collectionsInfo,
 	lang,
@@ -252,7 +257,6 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	nearByCityCodes,
-	hsid,
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
@@ -295,7 +299,7 @@ const CollectionsPage = ({
 		storeLastVisitedCollection(collectionsInfo);
 	}, []);
 
-	const { linkTexts, linkHrefs, linkUrls } = getBreadcrumbsForCollectionPage({
+	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
 		collection: collectionsInfo,
 		city,
 		lang,
@@ -317,7 +321,7 @@ const CollectionsPage = ({
 		</p>
 	);
 
-	const collectionVideoInfo = {
+	const collectionVideoInfo: CollectionVideo = {
 		url: collectionVideo,
 		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
 	};
