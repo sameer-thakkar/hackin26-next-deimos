@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 
 import {
 	getUrgencyBannerSettingFromStore,
-	shouldActivateBiLinkSetup,
 	updateUrgencyBannerSetting,
 	UrgencyBannerPopup,
 } from '@headout/aqua';
