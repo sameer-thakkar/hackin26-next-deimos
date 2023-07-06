@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
@@ -13,6 +13,8 @@ import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 import { getVoucherData } from 'Utils/stateUtils';
 import { getVoucherBookingList } from 'Utils/voucherUtils';
 
+import { changeLanguage } from 'Actions/language';
+
 function VoucherWrapper({ voucherData, isDummy = false }: any) {
 	const isMultiPage = voucherData.multiplePage;
 	const isCancelled =
@@ -22,6 +24,13 @@ function VoucherWrapper({ voucherData, isDummy = false }: any) {
 	const isPending = voucherData.status === BOOKING_STATUS.PENDING;
 
 	const voucherLanguage = voucherData.language?.toLowerCase();
+
+	useEffect(() => {
+		changeLanguage({
+			code: voucherLanguage,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	if (isCancelled) return <CancelledVoucher language={voucherLanguage} />;
 
