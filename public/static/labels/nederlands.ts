@@ -91,6 +91,12 @@ export const NL = {
 		'Registreer en ontvang {0} cashback als Headout-credits. ' +
 		'Gebruik ze voor je volgende ervaring bij ons. Onbeperkt geldig.',
 	ONLINE: 'Online',
+	LAST_ENTRY: 'Laatste toegang',
+	CLOSED: 'Gesloten',
+	OPERATING_HOURS: 'Openingstijden',
+	SELECT_SCHEDULE: 'Kies een schema',
+	OPEN_TODAY: 'Vandaag open: {0} - {1}',
+	OPENS_ON: 'Opent {0} om {1} uur',
 
 	//productCard.jsx
 	//Newly Arrived

@@ -66,8 +66,8 @@ export const formatDateToYYYYMMDD = (myDate: any) => {
 	)}-${`0${myDate.getDate()}`.slice(-2)}`;
 };
 
-export const getHumanReadableDate = (formattedDate: string) => {
-	return dayjs(formattedDate, 'YYYY-MM-DD').format('Do MMM');
+export const getHumanReadableDate = (formattedDate: string, lang?: string) => {
+	return dayjs(formattedDate, 'YYYY-MM-DD', lang).format('Do MMM');
 };
 
 export const getDayJSLocaleAndHumanReadableDate = (
@@ -78,8 +78,10 @@ export const getDayJSLocaleAndHumanReadableDate = (
 	return getHumanReadableDate(formattedDate);
 };
 
-export const getHumanReadableTime = (formattedTime?: string) => {
-	return dayjs(formattedTime, 'HH:mm:ss').format('LT');
+export const getHumanReadableTime = (formattedTime?: string, lang?: string) => {
+	const format =
+		formattedTime && formattedTime?.length <= 5 ? 'HH:mm' : 'HH:mm:ss';
+	return dayjs(formattedTime, format, lang).format('LT');
 };
 
 export const getHumanReadableDateTime = (inventory: any) => {
@@ -345,8 +347,31 @@ export const calculateTimeLeft = (expiryTimeDateObject: any) => {
 export const getCurrentDateInTimezone = (targetTimezone: string) =>
 	dayjs().tz(targetTimezone);
 
-export default dayjs;
-
 export const checkLastVisitedInDays = (lastVisited: number, days: number) => {
 	return Date.now() - lastVisited < days * 24 * 60 * 60 * 1000;
+};
+
+export const getWeekdayLocaleMap = ({
+	currentLang = 'en',
+	short = false,
+}: {
+	currentLang?: string;
+	short?: boolean;
+}) => {
+	const weekdaysInEnglish = dayjs().locale('en').localeData().weekdays();
+	const weekdaysInLocale = dayjs()
+		.locale(currentLang)
+		.localeData()
+		[short ? 'weekdaysShort' : 'weekdays']();
+	let map: { [key: string]: string } = {};
+	weekdaysInEnglish.forEach((w, i) => {
+		map[w.toLocaleLowerCase()] = weekdaysInLocale[i];
+	});
+	return map;
+};
+
+export const countNoOfDaysFromToday = (targetDate: string) => {
+	const currentDate = dayjs().format('YYYY-MM-DD');
+	//this includes the present day & excludes the targetDate
+	return dayjs(targetDate, 'YYYY-MM-DD').diff(currentDate, 'day');
 };

@@ -450,6 +450,7 @@ class HeaderElements extends React.Component<
 				ContainerClassName='confirmation-popup-content currency-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
+				allowTouchEvents
 			>
 				<CurrencySelector
 					// @ts-expect-error TS(2769): No overload matches this call.
@@ -474,6 +475,7 @@ class HeaderElements extends React.Component<
 				ContainerClassName='confirmation-popup-content language-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
+				allowTouchEvents
 			>
 				<LanguageSelector
 					// @ts-expect-error TS(2769): No overload matches this call.

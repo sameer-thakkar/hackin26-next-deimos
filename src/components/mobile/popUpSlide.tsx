@@ -14,6 +14,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const CorePopupSlideStyled = styled.div<{
 	isSelectorModal?: boolean;
 	$allowTouchEvents?: boolean;
+	$fullHeight?: boolean;
 }>`
 	position: fixed;
 	top: 0;
@@ -38,11 +39,13 @@ const CorePopupSlideStyled = styled.div<{
 	}
 
 	.core-popup-slide-body {
+		position: fixed;
+		top: ${({ $fullHeight }) => ($fullHeight ? '6.5rem' : '')};
+		bottom: 0;
+		left: 0;
 		background: ${colors.WHITE};
-		height: 100%;
+		height: ${({ $fullHeight }) => ($fullHeight ? '100%' : 'max-content')};
 		width: 100%;
-		padding: 0 0 6.5rem;
-		margin-top: 6.5rem;
 		transform: translate3d(0, 100%, 0);
 		transition: 200ms linear;
 	}
@@ -181,6 +184,7 @@ type Props = {
 	children?: React.ReactNode;
 	scrollContainerId?: string;
 	allowTouchEvents?: boolean;
+	fullHeight?: boolean;
 };
 
 const PopUpSlide = ({
@@ -194,6 +198,7 @@ const PopUpSlide = ({
 	onClose,
 	scrollContainerId = '',
 	allowTouchEvents,
+	fullHeight = true,
 }: Props) => {
 	const [startY, setStartY] = useState(0);
 	const [startTime, setStartTime] = useState<number | null>(null);
@@ -260,6 +265,7 @@ const PopUpSlide = ({
 		<CorePopupSlideStyled
 			isSelectorModal
 			$allowTouchEvents={allowTouchEvents}
+			$fullHeight={fullHeight}
 			className={`core-popup-container ${ContainerClassName} ${
 				visible ? 'core-popup-show' : ''
 			}`}

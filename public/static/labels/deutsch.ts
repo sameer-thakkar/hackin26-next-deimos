@@ -92,6 +92,12 @@ export const DE = {
 		'Unbegrenzte Gültigkeit.',
 	BBC_SAVE_DISCOUNT: 'Sie sparen {0} %',
 	ONLINE: 'Online',
+	LAST_ENTRY: 'letzter einlass',
+	CLOSED: 'Geschlossen',
+	OPERATING_HOURS: 'Öffnungszeiten',
+	SELECT_SCHEDULE: 'Zeitraum auswählen',
+	OPEN_TODAY: 'Heute geöffnet: {0} - {1} Uhr',
+	OPENS_ON: 'Öffnet am  {0} um {1} Uhr',
 
 	//productCard.jsx
 	//Newly Arrived

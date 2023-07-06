@@ -1,4 +1,5 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -86,6 +87,11 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const OperatingHoursTable = dynamic(
+	() => import('Components/mobile/operatingHoursTable'),
+	{ ssr: true },
+);
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -795,6 +801,7 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 			experienceVideo = {},
+			poiInfo,
 		} = product;
 		const videoUrl = experienceVideo?.url;
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
@@ -813,6 +820,9 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
+		const showOpSchedule =
+			poiInfo.length &&
+			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
 		return (
 			<ProductPageWrapper key='content-page'>
@@ -919,7 +929,6 @@ class ProductPageElements extends ProductPageBase {
 							isAccordionPanelOpen
 						/>
 					</Conditional>
-
 					<Conditional if={!highlights && summary}>
 						<Summary
 							content={summary}
@@ -966,6 +975,24 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 							trackSectionClick={this.trackSectionInteraction}
 						/>
+					</Conditional>
+
+					<Conditional if={showOpSchedule}>
+						<AccordionContentSection
+							sectionLabel={PRODUCT_PAGE.PP_OPERATING_HOURS}
+							heading={strings.OPERATING_HOURS}
+							disableTranslate={disableTranslate}
+							trackSectionViews={this.trackSectionViews}
+							trackSectionClick={this.trackSectionInteraction}
+						>
+							{poiInfo.map((poiData: any, index: number) => (
+								<OperatingHoursTable
+									data={poiData}
+									key={poiData.id + index}
+									lang={lang}
+								/>
+							))}
+						</AccordionContentSection>
 					</Conditional>
 
 					<Conditional if={faq}>

@@ -1,0 +1,103 @@
+import { useMemo, useState } from 'react';
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+
+import {
+	checkIfDateInBetweenDateRange,
+	getHumanReadableDate,
+} from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
+
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+import { DateSelectorDropdown, DropdownOption } from './dateSelectorDropdown';
+import Table from './table';
+import { TOperatingHoursSchedule, TProps } from './type';
+
+export const TableOutline = styled.div`
+	border: 1px solid ${colors.GREY_DS.G6};
+	border-radius: 8px;
+	width: 100%;
+	margin-bottom: 2.4rem;
+
+	@media (min-width: 768px) {
+		border-radius: 12px;
+		width: max-content;
+	}
+`;
+const TableHeadingContainer = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.6rem 3.2rem;
+	border-bottom: 1px solid ${colors.GREY_DS.G6};
+`;
+const TableHeading = styled.h4`
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+`;
+
+export const createDateRangeList = (
+	operatingSchedules: TOperatingHoursSchedule[],
+	lang?: string,
+) =>
+	operatingSchedules.map(
+		(schedule: TOperatingHoursSchedule, index: number) => ({
+			value: index,
+			label:
+				getHumanReadableDate(schedule.startDate, lang) +
+				' - ' +
+				getHumanReadableDate(schedule.endDate, lang),
+		}),
+	);
+
+export const isSameWeekday = (day: string, short?: boolean) => {
+	return (
+		dayjs()
+			.format(short ? 'ddd' : 'dddd')
+			.toLowerCase() === day.toLowerCase()
+	);
+};
+
+const OperatingHoursTable = ({ data, lang }: TProps) => {
+	const { operatingSchedules, name } = data;
+	const [dateRangeIndex, setDateRangeIndex] = useState(0);
+
+	const handleDateRangeChange = (option: DropdownOption) => {
+		setDateRangeIndex(option.value);
+	};
+
+	const dateRangeList = useMemo(
+		() => createDateRangeList(operatingSchedules, lang),
+		[operatingSchedules, lang],
+	);
+	const { operatingDaySchedules } = operatingSchedules[dateRangeIndex];
+	const isCurrentSchedule =
+		dateRangeIndex === 0 &&
+		checkIfDateInBetweenDateRange({
+			date: dayjs().toString(),
+			startDate: operatingSchedules[0].startDate,
+			endDate: operatingSchedules[0].endDate,
+		});
+	return (
+		<TableOutline>
+			<TableHeadingContainer>
+				<TableHeading>{name}</TableHeading>
+				<DateSelectorDropdown
+					options={dateRangeList}
+					selectedOption={dateRangeList[dateRangeIndex]}
+					onOptionSelect={handleDateRangeChange}
+				/>
+			</TableHeadingContainer>
+			<Table
+				operatingDaySchedules={operatingDaySchedules}
+				isActiveSchedule={isCurrentSchedule}
+				lang={lang}
+			/>
+		</TableOutline>
+	);
+};
+
+export default OperatingHoursTable;

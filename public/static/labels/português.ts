@@ -90,6 +90,12 @@ export const PT = {
 	BBC_LOGIN_INFO:
 		'Faça login e receba {0} em Cashback como créditos Headout. ' +
 		'Utilize-os em sua próxima experiência para poupar. Validade ilimitada.',
+	LAST_ENTRY: 'Último acesso:',
+	CLOSED: 'Fechado',
+	OPERATING_HOURS: 'Horário de funcionamento',
+	SELECT_SCHEDULE: 'Selecione o período',
+	OPEN_TODAY: 'Aberto hoje: {0} - {1}',
+	OPENS_ON: 'Abre {0} às {1}',
 
 	//productCard.jsx
 	//Newly Arrived

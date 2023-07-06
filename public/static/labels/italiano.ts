@@ -92,6 +92,12 @@ export const IT = {
 		'Registrati e riscatta {0} di Cashback sotto forma di Crediti Headout. ' +
 		'Potrai usare i Crediti per acquistare la tua prossima esperienza. I Crediti sono validi per sempre.',
 	ONLINE: 'Online',
+	LAST_ENTRY: 'Ultimo ingresso',
+	CLOSED: 'Chiuso',
+	OPERATING_HOURS: 'Orari',
+	SELECT_SCHEDULE: 'Seleziona periodo',
+	OPEN_TODAY: 'Oggi aperto: {0} - {1}',
+	OPENS_ON: 'Apre {0} {1}',
 
 	//productCard.jsx
 	//Newly Arrived

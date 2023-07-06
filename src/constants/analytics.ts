@@ -248,4 +248,5 @@ export const PRODUCT_PAGE = {
 	PP_HEADING_WHERE: 'Where?',
 	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
 	PP_HEADING_ADD_INFO: 'Additional Information',
+	PP_OPERATING_HOURS: 'Operating Hours',
 };

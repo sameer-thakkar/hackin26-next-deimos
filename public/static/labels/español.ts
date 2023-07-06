@@ -91,6 +91,12 @@ export const ES = {
 		'Los puedes utilizar para reservar tu próxima experiencia. Validez ilimitada. ',
 	ONLINE: 'En línea',
 	BBC_SAVE_DISCOUNT: 'Ahorras un {0}%',
+	LAST_ENTRY: 'Última admisión',
+	CLOSED: 'Cerrado',
+	OPERATING_HOURS: 'Horarios',
+	SELECT_SCHEDULE: 'Selecciona la opción deseada',
+	OPEN_TODAY: 'Abierto hoy: {0} - {1}',
+	OPENS_ON: 'Abre el {0} a las {1}',
 
 	//productCard.jsx
 	//Newly Arrived

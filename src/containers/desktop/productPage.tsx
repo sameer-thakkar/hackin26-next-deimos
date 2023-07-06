@@ -29,6 +29,7 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import VariantCardList from 'Components/common/variantCardList';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
 import ProductOverview from 'Components/desktop/productOverview';
 import ProductRating from 'Components/desktop/productRating';
 import ReviewSection from 'Components/desktop/reviewSection';
@@ -85,6 +86,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const TopAttractionCarousel = dynamic(
 	() => import('Components/desktop/topAttractionCarousel'),
+);
+const OperatingHoursTable = dynamic(
+	() => import('Components/desktop/operatingHoursTable'),
+	{ ssr: true },
 );
 
 const ProductPageWrapper = styled.div`
@@ -529,6 +534,7 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicyV2: cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
+			poiInfo,
 		} = product;
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const primaryCollectionId = getPrimaryCollectionId(product);
@@ -553,6 +559,9 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 		});
 		const suffixProductName = getSuffixNameFromTag(allTags);
+		const showOpSchedule =
+			poiInfo.length &&
+			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
 		return (
 			<div>
@@ -736,7 +745,6 @@ class ProductPageElements extends ProductPageBase {
 									}
 								/>
 							</Conditional>
-
 							<Conditional if={highlights && summary}>
 								<Summary
 									sectionLabel={
@@ -751,7 +759,36 @@ class ProductPageElements extends ProductPageBase {
 									}
 								/>
 							</Conditional>
-
+							<Conditional if={showOpSchedule}>
+								<AccordionContentSection
+									sectionLabel={
+										PRODUCT_PAGE.PP_OPERATING_HOURS
+									}
+									heading={strings.OPERATING_HOURS}
+									disableTranslate={disableTranslate}
+									trackSectionViews={this.trackSectionViews}
+									trackSectionClick={
+										this.trackSectionInteraction
+									}
+								>
+									<>
+										{poiInfo.map(
+											(
+												poiData: TPoiData,
+												index: number,
+											) =>
+												!!poiData.operatingSchedules
+													.length && (
+													<OperatingHoursTable
+														data={poiData}
+														key={poiData.id + index}
+														lang={lang}
+													/>
+												),
+										)}
+									</>
+								</AccordionContentSection>
+							</Conditional>
 							<Conditional if={faq}>
 								<AccordionContentSection
 									sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}

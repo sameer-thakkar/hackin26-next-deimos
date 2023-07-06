@@ -90,6 +90,12 @@ export const EN = {
 	BBC_LOGIN_INFO:
 		'Sign up to get {0} cashback as Headout Credits. Use them to save on your next experience. Valid forever.',
 	ONLINE: 'Online',
+	LAST_ENTRY: 'last entry',
+	CLOSED: 'Closed',
+	OPERATING_HOURS: 'Operating Hours',
+	SELECT_SCHEDULE: 'Select Schedule',
+	OPEN_TODAY: 'Open Today: {0} - {1}',
+	OPENS_ON: 'Opens on {0} {1}',
 
 	//productCard.jsx
 	//Newly Arrived

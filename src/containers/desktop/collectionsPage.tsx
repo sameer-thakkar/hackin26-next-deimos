@@ -33,6 +33,8 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
@@ -74,6 +76,9 @@ const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
 );
 const Video = dynamic(() => import('Components/common/video'));
+const OperatingHourTag = dynamic(
+	() => import('Components/common/operatingHourTag'),
+);
 
 /* Styled Components */
 const CollectionWrapper = styled.div`
@@ -133,7 +138,22 @@ const HeadingSection = styled.div`
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 		}
-
+		.ratings-oh {
+			display: flex;
+			align-items: center;
+			gap: 1.6rem;
+		}
+		.oh-tag {
+			position: relative;
+			&::before {
+				content: ' ';
+				display: block;
+				position: absolute;
+				left: -0.8rem;
+				height: 100%;
+				border-left: 1px solid ${colors.GREY_DS.G6};
+			}
+		}
 		.collection-ratings {
 			display: flex;
 			align-items: center;
@@ -149,8 +169,9 @@ const HeadingSection = styled.div`
 			}
 
 			.ratings-count {
+				padding-top: 0.2rem;
 				color: ${colors.GREY.G3};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 		}
 
@@ -254,7 +275,6 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		React.useState(paginationParams);
-
 	const {
 		id,
 		displayName: collectionDisplayName,
@@ -264,7 +284,23 @@ const CollectionsPage = ({
 		heroImageUrl,
 		ratingsInfo,
 		collectionVideo,
+		poiInfo,
 	} = collectionsInfo;
+	let poiOpDaySchedule;
+	const { operatingSchedules, name: poiName } = poiInfo ?? {};
+
+	if (
+		!!operatingSchedules &&
+		operatingSchedules?.length &&
+		checkIfDateInBetweenDateRange({
+			date: dayjs().toString(),
+			startDate: operatingSchedules[0].startDate,
+			endDate: operatingSchedules[0].endDate,
+		})
+	) {
+		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
+	}
+
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
 	const isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
@@ -362,7 +398,19 @@ const CollectionsPage = ({
 							<LH1 className={'collection-name'}>
 								{collectionDisplayName}
 							</LH1>
-							{getCollectionRating()}
+							<div className='ratings-oh'>
+								{getCollectionRating()}
+								<Conditional if={poiOpDaySchedule}>
+									<OperatingHourTag
+										operatingDaySchedules={poiOpDaySchedule}
+										poiName={poiName}
+										lang={lang}
+										scheduleEndDate={
+											operatingSchedules?.[0]?.endDate
+										}
+									/>
+								</Conditional>
+							</div>
 							<SpaceBlock size={4} />
 						</div>
 					</HeadingSection>
@@ -373,7 +421,19 @@ const CollectionsPage = ({
 							<LH1 className={'collection-name'}>
 								{collectionDisplayName}
 							</LH1>
-							{getCollectionRating()}
+							<div className='ratings-oh'>
+								{getCollectionRating()}
+								<Conditional if={poiOpDaySchedule}>
+									<OperatingHourTag
+										operatingDaySchedules={poiOpDaySchedule}
+										poiName={poiName}
+										lang={lang}
+										scheduleEndDate={
+											operatingSchedules?.[0]?.endDate
+										}
+									/>
+								</Conditional>
+							</div>
 							<LSpan className={'collection-desc'}>
 								{subtext}
 							</LSpan>

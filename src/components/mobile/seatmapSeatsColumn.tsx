@@ -10,7 +10,8 @@ import { CrossSvg } from 'Assets/svg/product';
 
 import { trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import dayjs, { format, localDateTimetoJSDate } from 'Utils/dateUtils';
+import { format, localDateTimetoJSDate } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
@@ -32,6 +32,8 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
+import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
@@ -70,6 +72,9 @@ const HorizontalCityCardList = dynamic(
 );
 const LongFormContent = dynamic(
 	() => import('Components/common/longFormContent'),
+);
+const OperatingHourTag = dynamic(
+	() => import('Components/common/operatingHourTag'),
 );
 
 /* Styled Components */
@@ -137,7 +142,7 @@ const HeadingSection = styled.div`
 	.collection-ratings {
 		display: flex;
 		align-items: center;
-		margin-top: 0.8rem;
+		margin-bottom: 0.6rem;
 
 		.rating-star {
 			margin-top: 0.2rem;
@@ -146,12 +151,13 @@ const HeadingSection = styled.div`
 		.average-rating {
 			color: ${colors.CANDY_PINK};
 			margin: 0 0.4rem 0 0.2rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
 		.ratings-count {
+			padding-top: 0.1rem;
 			color: ${colors.GREY_DS.G3};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
 	}
 
@@ -257,9 +263,9 @@ const CollectionsPage = ({
 	pageType,
 	blogPosts,
 	nearByCityCodes,
-}) => {
+}: any) => {
 	const [pageSortingParams, setPageSortingParams] =
-		React.useState(paginationParams);
+		useState(paginationParams);
 
 	const {
 		id,
@@ -270,7 +276,23 @@ const CollectionsPage = ({
 		ratingsInfo,
 		collectionVideo,
 		heroImageUrl,
+		poiInfo,
 	} = collectionsInfo;
+	let poiOpDaySchedule;
+	const { operatingSchedules, name: poiName } = poiInfo ?? {};
+
+	if (
+		!!operatingSchedules &&
+		operatingSchedules?.length &&
+		checkIfDateInBetweenDateRange({
+			date: dayjs().toString(),
+			startDate: operatingSchedules[0].startDate,
+			endDate: operatingSchedules[0].endDate,
+		})
+	) {
+		poiOpDaySchedule = operatingSchedules[0]?.operatingDaySchedules;
+	}
+
 	const city = getCity(citiesMap, cityCode);
 	const { displayName } = city;
 	const dispatch = useDispatch();
@@ -309,18 +331,6 @@ const CollectionsPage = ({
 			? blogPosts.length >= 3
 			: blogPosts.length >= 1;
 
-	const getCollectionRating = () => (
-		<p className={'collection-ratings'}>
-			<StarSvg className={'rating-star'} />
-			<LSpan className={'average-rating'}>
-				{averageRating.toPrecision(2)}
-			</LSpan>
-			<LSpan className={'ratings-count'}>
-				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
-			</LSpan>
-		</p>
-	);
-
 	const collectionVideoInfo: CollectionVideo = {
 		url: collectionVideo,
 		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
@@ -348,9 +358,26 @@ const CollectionsPage = ({
 				/>
 			</BreadCrumbContainer>
 			<HeadingSection>
-				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
 				<Conditional if={shouldShowCollectionRating(ratingsInfo)}>
-					{getCollectionRating()}
+					<p className={'collection-ratings'}>
+						<StarSvg className={'rating-star'} />
+						<LSpan className={'average-rating'}>
+							{averageRating.toPrecision(2)}
+						</LSpan>
+						<LSpan className={'ratings-count'}>
+							({truncateNumber(ratingsCount)}{' '}
+							{strings.RATINGS.plural})
+						</LSpan>
+					</p>
+				</Conditional>
+				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
+				<Conditional if={poiOpDaySchedule}>
+					<OperatingHourTag
+						operatingDaySchedules={poiOpDaySchedule}
+						poiName={poiName}
+						lang={lang}
+						scheduleEndDate={operatingSchedules?.[0]?.endDate}
+					/>
 				</Conditional>
 				<Conditional if={subtext}>
 					<ReadMoreBox height={68} readMoreHeight={48}>
