@@ -6,11 +6,13 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfStudentDiscountPage, getDecodedUrlSlugs } from 'Utils/gen';
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getApiString } from 'Utils/urlUtils';
 
 import { changeLanguage } from 'Actions/language';
 
 import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -53,9 +55,21 @@ const LanguageList = (props: any) => {
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
-	const onLanguageItemClick = ({ isFallback, languageCode, url }: any) => {
+	const onLanguageItemClick = async ({
+		isFallback,
+		languageCode,
+		url,
+	}: any) => {
 		onChangeLanguage({
 			code: languageCode,
+		});
+
+		const localizedStrings = await getLocalizationLabels({
+			lang: languageCode,
+		});
+
+		strings.setContent({
+			default: localizedStrings,
 		});
 
 		if (isFallback) router.push(url);
