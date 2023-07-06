@@ -61,6 +61,7 @@ const VoucherBody = ({
 		customerName,
 		paxDetails,
 		tour: {
+			parentTourGroupName,
 			tourGroupName,
 			tourName,
 			meetingPointAddress,
@@ -144,7 +145,7 @@ const VoucherBody = ({
 					<LH3>
 						{strings.VOUCHER.BOOKING_ID} {bookingID}
 					</LH3>
-					<h2>{tourGroupName}</h2>
+					<h2>{parentTourGroupName ?? tourGroupName}</h2>
 					<p className='tour-name'>{tourName}</p>
 				</div>
 
