@@ -84,7 +84,7 @@ export default class PersonSelection extends PersonSelectionBase {
 
 				const hasDiscount = retailPrice > listingPrice;
 				const profileText =
-					description || getProfileText(ageFrom, ageTo);
+					getProfileText(ageFrom, ageTo) || description;
 
 				return (
 					<PersonNumberPicker
@@ -94,6 +94,7 @@ export default class PersonSelection extends PersonSelectionBase {
 							displayName
 						}
 						profileText={profileText}
+						profileDescription={description}
 						selectedNumber={
 							getSelectedNumberFromMap(type, selectionMap) || 0
 						}

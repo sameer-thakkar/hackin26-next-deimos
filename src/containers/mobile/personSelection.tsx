@@ -7,6 +7,7 @@ import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
+import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
@@ -58,8 +59,13 @@ export const CorePersonSelection = styled.div`
 		width: calc(100% - 4.8rem);
 		box-sizing: border-box;
 		font-family: ${fonts.HALYARD.TEXT};
+		grid-template-areas:
+			'profile picker price'
+			'description description description';
 
 		.profile-description {
+			grid-area: profile;
+
 			.profile-type {
 				width: 100%;
 				margin: 0;
@@ -105,6 +111,7 @@ export const CorePersonSelection = styled.div`
 			display: flex;
 			align-items: center;
 			margin-left: 12rem;
+			grid-area: picker;
 
 			.disabled {
 				background: ${colors.GREY.F0};
@@ -123,12 +130,23 @@ export const CorePersonSelection = styled.div`
 			justify-content: flex-end;
 			align-items: center;
 			margin-right: 2rem;
+			grid-area: price;
 
 			.list-price {
 				margin: 0;
 				color: #444;
 				text-align: right;
 				${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)};
+			}
+		}
+
+		.profile-description-field {
+			margin-top: 0.8rem;
+			grid-area: description;
+
+			.profile-description-field-text {
+				color: ${colors.GREY_DS.G3};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 		}
 	}
@@ -494,7 +512,7 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 		const showPrice = isPriceFromBreakup
 			? price
 			: price * (isOverlay ? 1 : Math.max(selectionCount, 1));
-		const profileText = description || getProfileText(ageFrom, ageTo);
+		const profileText = getProfileText(ageFrom, ageTo);
 
 		return (
 			<div key={type} className='person-profile'>
@@ -530,6 +548,14 @@ class PersonSelectionElements extends React.Component<PersonSelectionElementsPro
 						</Text>
 					</p>
 				</div>
+
+				<Conditional if={description}>
+					<div className='profile-description-field'>
+						<p className='profile-description-field-text'>
+							{description}
+						</p>
+					</div>
+				</Conditional>
 			</div>
 		);
 	};

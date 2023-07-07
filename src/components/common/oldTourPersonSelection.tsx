@@ -318,8 +318,11 @@ const CorePersonSelection = styled.div`
 		.person-profile {
 			align-items: center;
 			grid-template-columns: repeat(3, 1fr);
+			grid-template-areas 'profile picker price' 'description description description';
 
 			.profile-description {
+				grid-area: profile;
+
 				.profile-type {
 					font-weight: 500;
 					font-size: 1.5rem;
@@ -327,12 +330,13 @@ const CorePersonSelection = styled.div`
 				}
 
 				.profile-text {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-					color: ${colors.GREY['88']};
+					color: ${colors.GREY_DS.G2};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 				}
 			}
 
 			.core-number-picker {
+				grid-area: picker;
 				display: flex;
 				align-items: center;
 				margin-left: 0;
@@ -356,6 +360,7 @@ const CorePersonSelection = styled.div`
 			}
 
 			.profile-price {
+				grid-area: price;
 				margin-right: 0;
 
 				.list-price {
@@ -365,6 +370,16 @@ const CorePersonSelection = styled.div`
 					flex-direction: column;
 					align-items: end;
 				}
+			}
+		}
+
+		.profile-description-wrapper {
+			grid-area: description;
+			margin-top: 0.8rem;
+
+			.profile-description-text {
+				color: ${colors.GREY_DS.G3};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 		}
 	}
@@ -443,7 +458,7 @@ class TourPersonSelection extends React.Component<Props> {
 		const originalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
-		const profileText = description || getProfileText(ageFrom, ageTo);
+		const profileText = getProfileText(ageFrom, ageTo);
 
 		return (
 			<div key={type} className='person-profile'>
@@ -479,6 +494,14 @@ class TourPersonSelection extends React.Component<Props> {
 						</p>
 					</PriceWrapper>
 				</div>
+
+				<Conditional if={description}>
+					<div className='profile-description-wrapper'>
+						<p className='profile-description-text'>
+							{description}
+						</p>
+					</div>
+				</Conditional>
 			</div>
 		);
 	};
