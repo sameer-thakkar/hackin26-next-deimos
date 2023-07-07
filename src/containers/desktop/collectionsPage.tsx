@@ -39,6 +39,7 @@ import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { changeCity } from 'Actions/city';
+import type { Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -283,9 +284,9 @@ const CollectionsPage = ({
 		subtext,
 		heroImageUrl,
 		ratingsInfo,
-		collectionVideo,
+		videos,
 		poiInfo,
-	} = collectionsInfo;
+	}: { videos: Videos } = collectionsInfo;
 	let poiOpDaySchedule;
 	const { operatingSchedules, name: poiName } = poiInfo ?? {};
 
@@ -353,7 +354,7 @@ const CollectionsPage = ({
 		});
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
-			value: !!collectionVideo,
+			value: !!videos?.length,
 		});
 	}, []);
 
@@ -361,7 +362,7 @@ const CollectionsPage = ({
 		return <PageLoader />;
 	}
 
-	const { linkTexts, linkHrefs, linkUrls } = getBreadcrumbsForCollectionPage({
+	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
 		collection: collectionsInfo,
 		city,
 		lang,
@@ -439,9 +440,9 @@ const CollectionsPage = ({
 							</LSpan>
 						</div>
 						<ImageWrapper>
-							{collectionVideo ? (
+							{videos?.length ? (
 								<Video
-									url={collectionVideo}
+									url={videos[0].url}
 									fallbackImage={{
 										url: heroImageUrl,
 										altText: collectionDisplayName,

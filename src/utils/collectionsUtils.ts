@@ -687,3 +687,11 @@ export const shouldShowCollectionRating = (ratingsInfo: {
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return averageRating >= 4 && ratingsCount >= 100;
 };
+
+export const doesCollectionHavePinnedCards = (collectionInfo: any) => {
+	const { collectionSectionProductMap } = collectionInfo || {};
+
+	return !!collectionSectionProductMap?.[
+		COLLECTION_PAGE_SECTIONS.PINNED_CARDS
+	]?.tourGroupIds?.length;
+};

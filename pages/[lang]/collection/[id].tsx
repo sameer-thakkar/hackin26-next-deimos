@@ -9,6 +9,7 @@ import PageLoader from 'Components/common/pageLoader';
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
+	doesCollectionHavePinnedCards,
 	getCollectionCanonicalUrl,
 	getLangAlternateTags,
 	getPaginationParams,
@@ -26,11 +27,17 @@ import {
 	getCollectionRatingsScriptMeta,
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
+	getVideoScriptMeta,
+	VideoMetaInfo,
 } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getCollectionCardById, getProductCard } from 'Utils/stateUtils';
+import {
+	getCollectionCardById,
+	getDeviceType,
+	getProductCard,
+} from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	getApiString,
@@ -50,11 +57,13 @@ import {
 } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
+import type { Video } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
+	DEVICE_TYPE,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	OLD_LAYOUT_COLLECTION_IDS,
@@ -224,6 +233,7 @@ CollectionsPage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
+	const deviceType = getDeviceType(store.getState());
 
 	if (redirectInfo) {
 		const { targetPage, targetId, cityId } = redirectInfo;
@@ -361,6 +371,7 @@ CollectionsPage.getInitialProps = async ({
 		return renderError(res, statusCode);
 	}
 
+	const { displayName, subtext, heroImageUrl, videos } = collectionInfo;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if (redirectedTourId) {
 		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
@@ -392,6 +403,27 @@ CollectionsPage.getInitialProps = async ({
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
 		  )
 		: [];
+	let videoData: VideoMetaInfo | null = null;
+	if (videos?.length > 0) {
+		const { url, metadata } = videos[0] as Video;
+		const { videoDuration: duration, uploadDate } = metadata;
+		const isVideoAvailableOnUI =
+			deviceType === DEVICE_TYPE.MOBILE
+				? doesCollectionHavePinnedCards(collectionInfo)
+				: true;
+
+		videoData =
+			duration && uploadDate && isVideoAvailableOnUI
+				? {
+						url,
+						name: displayName,
+						description: subtext,
+						thumbnailUrl: heroImageUrl,
+						duration,
+						uploadDate,
+				  }
+				: null;
+	}
 
 	return {
 		id,
@@ -441,6 +473,7 @@ CollectionsPage.getInitialProps = async ({
 				...(faqSlices.length
 					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
 					: []),
+				...(videoData ? [getVideoScriptMeta(videoData)] : []),
 			],
 		},
 	};

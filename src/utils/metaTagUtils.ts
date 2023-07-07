@@ -298,3 +298,35 @@ export const getTwitterCardAndOGImageMetaTags = ({
 		`<meta property="og:image" content="${imageData.imageUrl}"/>`,
 	];
 };
+
+export type VideoMetaInfo = {
+	url: string;
+	name: string;
+	description: string;
+	thumbnailUrl: string;
+	duration: number;
+	uploadDate: string;
+};
+
+export const getVideoScriptMeta = (videoInfo: VideoMetaInfo) => {
+	const { name, description, thumbnailUrl, url, duration, uploadDate } =
+		videoInfo;
+	const formattedVideoDuration = `PT${duration}S`;
+	const formattedUploadDate = new Date(uploadDate).toISOString();
+
+	const itemList = {
+		'@context': 'https://schema.org',
+		'@type': 'VideoObject',
+		name,
+		description,
+		thumbnailUrl,
+		uploadDate: formattedUploadDate,
+		duration: formattedVideoDuration,
+		contentUrl: url,
+	};
+	return embedStructuredData({
+		id: 'videoScriptMetadata',
+		type: 'application/ld+json',
+		scriptAsString: JSON.stringify(itemList),
+	});
+};
