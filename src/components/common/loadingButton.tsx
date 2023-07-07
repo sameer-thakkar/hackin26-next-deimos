@@ -24,7 +24,7 @@ const LoadingButtonContainer = styled.a`
 	}
 
 	&.is-mobile-loading-button {
-		margin: 0;
+		margin: 0 auto;
 		width: calc(100vw - 4.8rem);
 	}
 
