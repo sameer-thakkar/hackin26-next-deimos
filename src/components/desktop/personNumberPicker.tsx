@@ -89,7 +89,6 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			maxNumber: max,
 			selectedNumber,
 			isPriceFromBreakup,
-			profileDescription,
 		} = this.props;
 
 		const totalPrice = isPriceFromBreakup
@@ -100,102 +99,72 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			: originalPrice * Math.max(selectedNumber, 1);
 
 		return (
-			<Container direction='col' tailwind='mb-3 w-full'>
-				<ContainerItem tailwind='w-full justify-between'>
-					<ContainerItem width='1/2'>
-						<Container direction='col' justify='center'>
-							<ContainerItem>
-								<Text
-									className='block'
-									color={colors.GREY_DS.G2}
-									typeSetLabel={
-										TYPE_LABELS.UI_LABEL_LARGE_HEAVY
-									}
-								>
-									{displayName}
-								</Text>
-							</ContainerItem>
+			<Container justify='between' tailwind='mb-3 w-full'>
+				<ContainerItem width='1/2'>
+					<Container direction='col' justify='center'>
+						<ContainerItem>
+							<Text
+								className='block'
+								color={colors.GREY_DS.G2}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+							>
+								{displayName}
+							</Text>
+						</ContainerItem>
 
-							<ContainerItem tailwind='mt-1'>
-								<Text
-									className='block'
-									typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-									color={colors.GREY_DS.G3}
-								>
-									{profileText}
-								</Text>
-							</ContainerItem>
-						</Container>
-					</ContainerItem>
-
-					<ContainerItem width='1/6' tailwind='ml-3'>
-						<Container tailwind='w-full justify-end'>
-							<NumberPicker
-								minValue={min}
-								maxValue={max}
-								value={selectedNumber}
-								onChange={this.onChange}
-							/>
-						</Container>
-					</ContainerItem>
-
-					<ContainerItem
-						width='1/4'
-						tailwind='ml-3 justify-end relative'
-					>
-						<Container direction='col' justify='center' align='end'>
-							<PriceContainer>
-								<Text
-									typeSetLabel={
-										TYPE_LABELS.UI_LABEL_LARGE_HEAVY
-									}
-									className='block'
-									color={
-										selectedNumber
-											? colors.GREY_DS.G2
-											: colors.GREY_DS.G4a
-									}
-								>
-									{formatPrice(totalPrice, currency)}
-								</Text>
-							</PriceContainer>
-
-							<Conditional if={hasDiscount}>
-								<ContainerItem tailwind='mt-1'>
-									<Text
-										color={colors.GREY_DS.G4}
-										tailwind='line-through'
-										typeSetLabel={
-											TYPE_LABELS.UI_LABEL_SMALL
-										}
-										className='block'
-									>
-										{formatPrice(
-											totalOrignalPrice,
-											currency,
-										)}
-									</Text>
-								</ContainerItem>
-							</Conditional>
-						</Container>
-					</ContainerItem>
+						<ContainerItem tailwind='mt-1'>
+							<Text
+								className='block'
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+								color={colors.GREY_DS.G3}
+							>
+								{profileText}
+							</Text>
+						</ContainerItem>
+					</Container>
 				</ContainerItem>
 
-				<Conditional
-					if={
-						profileDescription && profileDescription !== profileText
-					}
-				>
-					<ContainerItem width='1/2' tailwind='mt-1'>
-						<Text
-							className='block'
-							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-							color={colors.GREY_DS.G3}
-						>
-							{profileDescription}
-						</Text>
-					</ContainerItem>
-				</Conditional>
+				<ContainerItem width='1/6' tailwind='ml-3'>
+					<Container tailwind='w-full justify-end'>
+						<NumberPicker
+							minValue={min}
+							maxValue={max}
+							value={selectedNumber}
+							onChange={this.onChange}
+						/>
+					</Container>
+				</ContainerItem>
+
+				<ContainerItem width='1/4' tailwind='ml-3 justify-end relative'>
+					<Container direction='col' justify='center' align='end'>
+						<PriceContainer>
+							<Text
+								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+								className='block'
+								color={
+									selectedNumber
+										? colors.GREY_DS.G2
+										: colors.GREY_DS.G4a
+								}
+							>
+								{formatPrice(totalPrice, currency)}
+							</Text>
+						</PriceContainer>
+
+						<Conditional if={hasDiscount}>
+							<ContainerItem tailwind='mt-1'>
+								<Text
+									color={colors.GREY_DS.G4}
+									tailwind='line-through'
+									typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+									className='block'
+								>
+									{formatPrice(totalOrignalPrice, currency)}
+								</Text>
+							</ContainerItem>
+						</Conditional>
+					</Container>
+				</ContainerItem>
 			</Container>
 		);
 	}

@@ -54,7 +54,7 @@ const CorePersonSelection = styled.div`
 			.profile-text {
 				width: 100%;
 				margin-top: 0.8rem;
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				color: ${colors.GREY['66']};
 			}
 
@@ -81,14 +81,6 @@ const CorePersonSelection = styled.div`
 					color: ${colors.CHARCOAL};
 					text-align: right;
 				}
-			}
-		}
-
-		.profile-description-wrapper {
-			margin-top: 0.8rem;
-
-			.profile-description-text {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 			}
 		}
 
@@ -453,7 +445,7 @@ class TourPersonSelection extends React.Component<Props> {
 		const orignalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
-		const profileText = getProfileText(ageFrom, ageTo) || description;
+		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (
 			<div key={type} className='person-profile'>
@@ -489,14 +481,6 @@ class TourPersonSelection extends React.Component<Props> {
 						</Conditional>
 					</PriceWrapper>
 				</div>
-
-				<Conditional if={description && description !== profileText}>
-					<div className='profile-description-wrapper'>
-						<p className='profile-description-text'>
-							{description}
-						</p>
-					</div>
-				</Conditional>
 			</div>
 		);
 	};

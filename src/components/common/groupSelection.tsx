@@ -65,7 +65,6 @@ const GroupOption = styled.div`
 	.radio-button {
 		display: flex;
 		align-items: flex-start;
-		cursor: pointer;
 
 		svg {
 			width: 2.4rem;

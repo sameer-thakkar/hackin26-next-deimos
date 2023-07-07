@@ -5,7 +5,6 @@ type Props = {
 	personType?: string;
 	displayName?: string;
 	profileText?: string;
-	profileDescription?: string;
 	selectedNumber: number;
 	minNumber?: number;
 	maxNumber?: number;
