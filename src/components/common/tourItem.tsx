@@ -278,7 +278,7 @@ const TourItemElements = ({
 
 	const onTourSelect = () => {
 		if (isAvailable) {
-			const { startDate, startTime } = inventory;
+			const { startDate, startTime } = scheduleInventory;
 			if (isSelected) {
 				onTourItemClick(null, null, startDate, null, null, true);
 			} else {

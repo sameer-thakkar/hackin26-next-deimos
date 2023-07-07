@@ -16,7 +16,7 @@ import {
 	isFlexiStart,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
@@ -138,9 +138,6 @@ const BottomBarElements = ({
 		});
 	};
 
-	/* Subtitle displays: 1. Date time in Fixed start case & Mt. Only time in Fixed start & St case.
-	 * Don't display anything if flexi start and St.
-	 * */
 	const getSubtitleText = () => {
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (isOpenDated) {
@@ -155,13 +152,18 @@ const BottomBarElements = ({
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
 		const hasSingleTour = isSingleTourProduct(pricing?.inventoryStructure);
-		if (isFlexStart) {
-			return null;
+
+		if (!isFlexStart) {
+			const localDateTime = localDateTimeToDayJSDate(
+				selectedDate,
+				`${selectedTime || ''}`,
+			);
+			const formatString = hasSingleTour ? 'LT' : 'ddd, MMM D, LT';
+			return localDateTime.format(formatString);
 		}
-		const localDateTime = dayjs(`${selectedDate} ${selectedTime || ''}`);
-		return hasSingleTour
-			? localDateTime.format(`LT`)
-			: localDateTime.format(`MMM D, LT`);
+
+		const localDate = localDateTimeToDayJSDate(selectedDate);
+		return !hasSingleTour && localDate.format('ddd, MMM D');
 	};
 
 	const getTourFromTourId = (tourId: any) =>

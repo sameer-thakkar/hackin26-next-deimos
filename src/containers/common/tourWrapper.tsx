@@ -144,7 +144,6 @@ const TourWrapper = ({
 			return;
 		}
 		const { inventoryStructure } = pricing;
-		const isSingleTime = isSingleTimeProduct(inventoryStructure);
 		const isSingleTimeSlot =
 			pricing?.inventoryMapByTourDate?.[Number(tourId)]?.[selectedDate]
 				?.length === 1;
@@ -163,10 +162,7 @@ const TourWrapper = ({
 
 		if (!PlatformUtils.isDesktop()) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
-			const subStage =
-				!isSingleTimeSlot &&
-				!isSingleTime &&
-				BOOKING_FLOW_SUBSTAGE.TIME;
+			const subStage = !isSingleTimeSlot && BOOKING_FLOW_SUBSTAGE.TIME;
 			bookingFlowPush({
 				id,
 				lang,

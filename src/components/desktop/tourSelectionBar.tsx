@@ -15,7 +15,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
-	isFlexiDuration,
 	isFlexiStart,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
@@ -242,9 +241,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { tourMap } = pricing;
 	const selectedTour = tourMap?.[String(selectedTourId)]?.[0];
 	const tourName = selectedTour?.variantName;
-	const isFlexi = selectedTourId
-		? isFlexiStart(selectedTour) && isFlexiDuration(selectedTour)
-		: false;
+	const isFlexi = selectedTourId ? isFlexiStart(selectedTour) : false;
 	const isSelectionValid =
 		pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
 			?.length;
