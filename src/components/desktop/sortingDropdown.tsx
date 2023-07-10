@@ -53,7 +53,7 @@ const DropdownItemsContainer = styled.div`
 	width: 25.4em;
 	border: 1px solid ${colors.GREY['E2']};
 	padding: 1.2em 0;
-	left: 0;
+	right: 0;
 	background: ${colors.WHITE};
 `;
 
