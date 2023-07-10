@@ -21,7 +21,7 @@ const StyledDropdownContainer = styled.div`
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		min-width: 20rem;
+		gap: 1.2rem;
 		border-radius: 4px;
 		padding: 0.6rem 0.8rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
@@ -40,7 +40,7 @@ const StyledDropdownContainer = styled.div`
 		position: absolute;
 		top: calc(100% + 4px);
 		right: 0;
-		width: 24rem;
+		width: 19.2rem;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;

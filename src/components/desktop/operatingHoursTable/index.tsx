@@ -3,6 +3,8 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import Conditional from 'Components/common/conditional';
+
 import {
 	checkIfDateInBetweenDateRange,
 	getHumanReadableDate,
@@ -81,15 +83,20 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 			startDate: operatingSchedules[0].startDate,
 			endDate: operatingSchedules[0].endDate,
 		});
+
 	return (
 		<TableOutline>
 			<TableHeadingContainer>
 				<TableHeading>{name}</TableHeading>
-				<DateSelectorDropdown
-					options={dateRangeList}
-					selectedOption={dateRangeList[dateRangeIndex]}
-					onOptionSelect={handleDateRangeChange}
-				/>
+				<Conditional
+					if={dateRangeList?.length && dateRangeList.length > 1}
+				>
+					<DateSelectorDropdown
+						options={dateRangeList}
+						selectedOption={dateRangeList[dateRangeIndex]}
+						onOptionSelect={handleDateRangeChange}
+					/>
+				</Conditional>
 			</TableHeadingContainer>
 			<Table
 				operatingDaySchedules={operatingDaySchedules}

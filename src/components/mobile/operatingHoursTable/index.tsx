@@ -4,6 +4,7 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import Conditional from 'Components/common/conditional';
 import {
 	createDateRangeList,
 	TableOutline,
@@ -48,15 +49,20 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 			startDate: operatingSchedules[0].startDate,
 			endDate: operatingSchedules[0].endDate,
 		});
+
 	return (
 		<TableOutline>
 			<TableHeadingContainer>
 				<TableHeading>{name}</TableHeading>
-				<DateSelectorDrawer
-					options={dateRangeList}
-					selectedOption={dateRangeList[dateRangeIndex]}
-					onOptionSelect={handleDateRangeChange}
-				/>
+				<Conditional
+					if={dateRangeList?.length && dateRangeList.length > 1}
+				>
+					<DateSelectorDrawer
+						options={dateRangeList}
+						selectedOption={dateRangeList[dateRangeIndex]}
+						onOptionSelect={handleDateRangeChange}
+					/>
+				</Conditional>
 			</TableHeadingContainer>
 			<Table
 				operatingDaySchedules={operatingDaySchedules}
