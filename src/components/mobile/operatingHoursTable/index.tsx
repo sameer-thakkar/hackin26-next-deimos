@@ -55,7 +55,7 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 			<TableHeadingContainer>
 				<TableHeading>{name}</TableHeading>
 				<Conditional
-					if={dateRangeList?.length && dateRangeList.length > 1}
+					if={isCurrentSchedule && dateRangeList?.length > 1}
 				>
 					<DateSelectorDrawer
 						options={dateRangeList}

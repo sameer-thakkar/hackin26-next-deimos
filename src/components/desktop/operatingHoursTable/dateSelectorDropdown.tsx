@@ -48,8 +48,8 @@ const StyledDropdownContainer = styled.div`
 		border-radius: 4px;
 		max-height: 20rem;
 		overflow-y: scroll;
-		filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
-			drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
 		li.dropdown-item {
 			color: ${colors.GREY_DS.G2};
 			padding: 1.2rem;
