@@ -2,6 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
+import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 import PageLoader from 'Components/common/pageLoader';
 
 import { Swiper } from '../common/customSwiper';
@@ -50,10 +51,18 @@ const ProductBannerCarousel = ({
 }: Props) => {
 	const bannerRef = React.useRef(null);
 
+	const onSlideChanged = ({ index }: SwiperSlideChangedCbProps) => {
+		onSwipe(index);
+	};
+
 	const getBannerComponents = () => {
 		return (
 			<>
-				<Swiper nextPrevControls onSlideChanged={onSwipe}>
+				<Swiper
+					nextPrevControls='show'
+					paginationDots
+					onSlideChanged={onSlideChanged}
+				>
 					{banners.map((banner, i) => (
 						<ProductBanner
 							key={i}

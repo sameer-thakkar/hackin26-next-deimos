@@ -1,18 +1,47 @@
-export type TProps = {
+import { MutableRefObject } from 'react';
+
+export type SwiperRefActions = {
+	nextSlide: () => void;
+	prevSlide: () => void;
+	scrollToSlide: (index: number) => void;
+};
+
+export type SwiperSlideChangedCbProps = {
+	index: number;
+	isLeftArrowEnabled: boolean;
+	isRightArrowEnabled: boolean;
+};
+
+export type SwiperProps = {
+	/** Number of slide to show. Mutually exclusive with "slideWidth" */
+	slidesToShow?: number;
+	slideWidth?: string;
+	slidesToScrollBy?: number;
+	slideGap?: number;
+	transition?: 'slide-in' | 'fade-in';
+	scrollAnimationTimeMs?: number;
 	rtl?: boolean;
 	loop?: boolean;
 	batching?: boolean;
 	renderBatchSize?: number;
+	pauseAutoPlayOnHover?: boolean;
 	autoPlay?: boolean;
 	autoPlayTimeMs?: number;
-	onSlideChanged?: (index: number) => void;
-	nextPrevControls?: boolean;
+	onSlideChanged?: (props: SwiperSlideChangedCbProps) => void;
+	nextPrevControls?: 'show' | 'show-on-hover' | 'hide';
+	nextPrevControlSize?: 'medium' | 'small';
+	paginationDots?: boolean;
+	paginationDotsPosX?: string | undefined;
+	paginationDotsPosY?: string | undefined;
+	nextPrevControlPosX?: 'edge' | string | undefined;
+	nextPrevControlPosY?: string | undefined;
+	swiperRef?: MutableRefObject<SwiperRefActions | null>;
 	children: React.ReactNode[];
 };
 
-export type TIndexRange = {
+export type SwiperIndexRange = {
 	lower: number;
 	upper: number;
 };
 
-export type TDirection = 'forward' | 'backward';
+export type SwiperDirection = 'forward' | 'backward';

@@ -1,27 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import Carousel from 'nuka-carousel';
+import { useEffect, useState } from 'react';
 
 import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
-
-import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
+import { Swiper } from '../customSwiper';
+import { SwiperSlideChangedCbProps } from '../customSwiper/interface';
 import Image from '../image';
-import SwiperIndicator from '../swiperIndicator';
 // #TODO: Lazy load Video when using for product cards across the page
 import Video from '../video';
 
-import { StyledArrowButton, StyledContainer } from './style';
-
-const stopPropagation = (fn: any) => {
-	return (e: any) => {
-		e.stopPropagation();
-		fn(e);
-	};
-};
+import { StyledContainer } from './style';
 
 type ImageObj = {
 	url: string;
@@ -55,7 +46,7 @@ const ProductCardMediaCarousel = ({
 		}
 	}, []);
 
-	const onSlide = (index: any) => {
+	const onSlideChanged = ({ index }: SwiperSlideChangedCbProps) => {
 		setCurrentIndex(index);
 
 		trackEvent({
@@ -67,38 +58,14 @@ const ProductCardMediaCarousel = ({
 
 	return (
 		<StyledContainer onClick={e => e.stopPropagation()}>
-			<Carousel
-				renderCenterRightControls={({ nextSlide }) => {
-					return (
-						<StyledArrowButton onClick={stopPropagation(nextSlide)}>
-							<ChevronRightSvg />
-						</StyledArrowButton>
-					);
-				}}
-				renderCenterLeftControls={({ previousSlide }) => {
-					return (
-						<StyledArrowButton
-							className='prev-button'
-							onClick={stopPropagation(previousSlide)}
-						>
-							<ChevronRightSvg />
-						</StyledArrowButton>
-					);
-				}}
-				renderBottomCenterControls={({ currentSlide }) => (
-					<SwiperIndicator
-						activeIndex={currentSlide}
-						total={images.length}
-						size={1}
-						limit={Math.min(5, images.length)}
-					/>
-				)}
-				dragThreshold={0.2}
-				slidesToShow={1}
-				cellSpacing={0}
-				wrapAround
-				afterSlide={onSlide}
-				adaptiveHeight={true}
+			<Swiper
+				loop
+				onSlideChanged={onSlideChanged}
+				paginationDots
+				nextPrevControls='show-on-hover'
+				nextPrevControlSize='small'
+				paginationDotsPosY='calc(100% - 2rem)'
+				scrollAnimationTimeMs={280}
 			>
 				{images.map((image, i) =>
 					video?.url && i === 0 ? (
@@ -126,7 +93,7 @@ const ProductCardMediaCarousel = ({
 						/>
 					),
 				)}
-			</Carousel>
+			</Swiper>
 		</StyledContainer>
 	);
 };

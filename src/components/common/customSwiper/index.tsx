@@ -7,11 +7,11 @@ import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 import useRtl from 'Hooks/useRtl';
 import PlatformUtils from 'Utils/platformUtils';
 
-import { TDirection, TIndexRange, TProps } from './interface';
+import { SwiperDirection, SwiperIndexRange, SwiperProps } from './interface';
 import {
 	Container,
-	Paginator,
-	PaginatorWrapper,
+	PaginationDot,
+	PaginationDotsWrapper,
 	Slide,
 	SlidesWrapper,
 } from './styles';
@@ -19,6 +19,7 @@ import {
 const LOAD_BUFFER_SIZE = 3;
 const IS_MOBILE = !PlatformUtils.isDesktop();
 const DATA_INDEX_ATTRIBUTE = 'data-index';
+const SCROLL_ANIMATION_TIME_SLICE = 1000 / 60;
 const getSlideIndex = (slideElement: Element): number => {
 	return +(slideElement.getAttribute(DATA_INDEX_ATTRIBUTE) || 0);
 };
@@ -27,7 +28,7 @@ const getInitialRenderIndexRange = (
 	totalCount: number,
 	renderBatchSize: number,
 	loop: boolean,
-): TIndexRange => {
+): SwiperIndexRange => {
 	if (!batching) {
 		return { lower: 0, upper: 0 };
 	}
@@ -54,12 +55,12 @@ const getInitialRenderIndexRange = (
 	};
 };
 const getNextRenderIndexRange = (
-	renderIndexRange: TIndexRange,
+	renderIndexRange: SwiperIndexRange,
 	currIndex: number,
-	direction: TDirection,
+	direction: SwiperDirection,
 	renderBatchSize: number,
 	loop: boolean,
-): TIndexRange => {
+): SwiperIndexRange => {
 	const { lower, upper } = renderIndexRange;
 	if (lower < upper) {
 		if (direction === 'forward') {
@@ -84,40 +85,48 @@ const getNextRenderIndexRange = (
 
 	return renderIndexRange;
 };
-const getDirection = (oldIndex: number, newIndex: number): TDirection => {
+const getDirection = (oldIndex: number, newIndex: number): SwiperDirection => {
 	return (newIndex === oldIndex && newIndex === 0) ||
 		(Math.abs(newIndex - oldIndex) <= 1 && newIndex > oldIndex)
 		? 'forward'
 		: 'backward';
 };
+const wheelListener = (e: MouseEvent) => {
+	e.preventDefault();
+};
 
-/**
- * TODO
- * - partial element view of next slide
- * - multi slide carousal(Ex Explore World's Top Destinations in home page)
- *
- * Use cases
- * loop * autoPlay * rtl = 8 cases (2 states each)
- * For each of 8 cases check left/right arrow ui buttons and keyboard keys
- */
 export const Swiper = ({
+	slideWidth,
+	slidesToShow = 1,
+	slidesToScrollBy = Math.max(1, slidesToShow - 1),
+	slideGap = 0,
+	transition = 'slide-in',
+	scrollAnimationTimeMs = 500,
 	rtl,
 	loop = false,
 	batching = false,
 	renderBatchSize = 5,
+	pauseAutoPlayOnHover = true,
 	autoPlay = false,
 	autoPlayTimeMs = 3000,
 	onSlideChanged,
-	nextPrevControls = false,
-	children,
-}: TProps) => {
+	nextPrevControls = 'hide',
+	nextPrevControlSize = 'medium',
+	paginationDots = false,
+	paginationDotsPosX,
+	paginationDotsPosY,
+	nextPrevControlPosX = '1.6em',
+	nextPrevControlPosY = '50%',
+	swiperRef,
+	children = [],
+}: SwiperProps) => {
 	const slidesWrapperRef = useRef<HTMLDivElement>(null);
 	const slideRefs = useRef<HTMLDivElement[]>([]);
 	const observer = useRef<IntersectionObserver | null>(null);
 	const [currIndex, setCurrIndex] = useState(0);
 	const autoPlayTimerId = useRef<number | undefined>();
 	const [renderExclusionRange, setRenderExclusionRange] =
-		useState<TIndexRange>(
+		useState<SwiperIndexRange>(
 			getInitialRenderIndexRange(
 				batching,
 				children.length,
@@ -125,34 +134,142 @@ export const Swiper = ({
 				loop,
 			),
 		);
-	const [direction, setDirection] = useState<TDirection>('forward');
+	const [direction, setDirection] = useState<SwiperDirection>('forward');
 	const rtlEnabled = useRtl(rtl);
+	const [showNextPrevControls, setShowNextPrevControls] = useState(
+		nextPrevControls === 'show',
+	);
+	const isSlideInTransition = transition === 'slide-in' || slidesToShow > 1;
+	const isFadeInTransition = transition === 'fade-in' && slidesToShow === 1;
+	const nextPrevControlDimension =
+		nextPrevControlSize === 'medium' ? '3.6rem' : '2.4rem';
+	const [isCustomScrollingInProgress, setIsCustomScrollingInProgress] =
+		useState(false);
+	const [customScrollTo, setCustomScrollTo] = useState<null | number>(null);
+	const [domMutationInProgress, setDomMutationInProgress] = useState(false);
 
-	const navigate = (direction: TDirection) => {
+	const isLoop = () => {
 		const slidesWrapperEl = slidesWrapperRef?.current;
-		if (!slidesWrapperEl) return;
+		if (!slidesWrapperEl) return false;
+
+		const firstSlide = slideRefs.current[0];
+
+		return (
+			!IS_MOBILE &&
+			loop &&
+			children.length > 2 &&
+			slidesWrapperEl.offsetWidth === firstSlide.offsetWidth
+		);
+	};
+
+	const navigate = (direction: SwiperDirection) => {
+		if (isFadeInTransition) {
+			setCurrIndex(prevIndex => {
+				let nextIndex =
+					(prevIndex + (direction === 'forward' ? 1 : -1)) %
+					children.length;
+				if (nextIndex < 0) {
+					nextIndex = children.length - 1;
+				}
+				return nextIndex;
+			});
+			return;
+		}
+
+		setDirection(direction);
+		setIsCustomScrollingInProgress(true);
+		slidesWrapperRef?.current?.parentElement?.addEventListener(
+			'wheel',
+			wheelListener,
+			{ passive: false },
+		);
+	};
+
+	useEffect(() => {
+		const slidesWrapperEl = slidesWrapperRef?.current;
+		if (!slidesWrapperEl || !isCustomScrollingInProgress) {
+			slidesWrapperEl?.parentElement?.removeEventListener(
+				'wheel',
+				wheelListener,
+			);
+			return;
+		}
 
 		const firstSlide = slideRefs.current[0];
 		const slideWidth = firstSlide.offsetWidth;
-		const maxScrollLeft = slidesWrapperEl.scrollWidth - slideWidth;
-		let scrollTo = null;
+		const scrollBy = slideWidth * slidesToScrollBy;
+		let scrollTo: number = Number(customScrollTo);
 
-		if (direction === 'forward') {
-			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + slideWidth;
-			if (!loop && scrollTo > maxScrollLeft) {
-				scrollTo = null;
-			}
-		} else if (direction === 'backward') {
-			scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - slideWidth;
-			if (!loop && scrollTo < 0) {
-				scrollTo = null;
+		if (customScrollTo === null) {
+			if (direction === 'forward') {
+				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) + scrollBy;
+				scrollTo = Math.min(
+					scrollTo,
+					slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth,
+				);
+			} else if (direction === 'backward') {
+				scrollTo = Math.abs(slidesWrapperEl.scrollLeft) - scrollBy;
+				if (!loop && scrollTo < 0) {
+					scrollTo = 0;
+				}
 			}
 		}
 
-		if (scrollTo !== null) {
-			slidesWrapperEl.scrollLeft = scrollTo * (rtlEnabled ? -1 : 1);
+		const numberOfCycles =
+			scrollAnimationTimeMs / SCROLL_ANIMATION_TIME_SLICE;
+		// right edge. Specially handle to ensure a non-edge slide is starts at the left and it does
+		// no affected when we put the snap scrolling back
+		if (
+			direction === 'backward' &&
+			slidesWrapperEl.scrollLeft ===
+				slidesWrapperEl.scrollWidth - slidesWrapperEl.offsetWidth
+		) {
+			const fractionOfPartialSlideVisible =
+				slidesWrapperEl.offsetWidth % slideWidth;
+			scrollTo =
+				slidesWrapperEl.scrollLeft -
+				(fractionOfPartialSlideVisible > 0
+					? slideWidth - fractionOfPartialSlideVisible
+					: Math.min(
+							slidesWrapperEl.offsetWidth,
+							slidesWrapperEl.scrollLeft,
+					  ));
 		}
-	};
+		const moveBy = Math.ceil(
+			(scrollTo - slidesWrapperEl.scrollLeft) / numberOfCycles,
+		);
+
+		const intervalId = setInterval(() => {
+			if (domMutationInProgress) {
+				return;
+			}
+
+			requestAnimationFrame(() => {
+				const clampingFn =
+					direction === 'forward' ? Math.min : Math.max;
+
+				slidesWrapperEl.scrollLeft = clampingFn(
+					slidesWrapperEl.scrollLeft + moveBy,
+					scrollTo,
+				);
+
+				const rerun =
+					direction === 'forward'
+						? slidesWrapperEl.scrollLeft <
+						  Math.min(
+								scrollTo,
+								slidesWrapperEl.scrollWidth - scrollBy,
+						  )
+						: slidesWrapperEl.scrollLeft > scrollTo;
+
+				if (!rerun || !moveBy) {
+					clearInterval(intervalId);
+					setCustomScrollTo(null);
+					setIsCustomScrollingInProgress(false);
+				}
+			});
+		}, SCROLL_ANIMATION_TIME_SLICE);
+	}, [isCustomScrollingInProgress, customScrollTo]);
 
 	const startAutoPlay = () => {
 		if (!autoPlay) return;
@@ -170,36 +287,102 @@ export const Swiper = ({
 	};
 
 	const moveForward = () => {
-		stopAutoPlay();
 		navigate('forward');
-		startAutoPlay();
 	};
 
 	const moveBackward = () => {
-		stopAutoPlay();
 		navigate('backward');
-		startAutoPlay();
+	};
+
+	const updateShowNextPrevControls = (show: boolean) => {
+		if (nextPrevControls === 'show-on-hover') {
+			setShowNextPrevControls(show);
+		}
+	};
+
+	const onMouseEnter = () => {
+		if (autoPlay && pauseAutoPlayOnHover) {
+			stopAutoPlay();
+		}
+		updateShowNextPrevControls(true);
+	};
+
+	const onMouseLeave = () => {
+		if (autoPlay && pauseAutoPlayOnHover) {
+			startAutoPlay();
+		}
+		updateShowNextPrevControls(false);
 	};
 
 	const onArrowClicked = (isLeft: boolean) => {
+		if (isCustomScrollingInProgress) {
+			return; // TODO show disabled state as well?
+		}
+
+		const shouldStopStartAutoPlay = autoPlay && !pauseAutoPlayOnHover;
+		if (shouldStopStartAutoPlay) {
+			stopAutoPlay();
+		}
 		if (rtlEnabled) {
 			(isLeft ? moveForward : moveBackward)();
 		} else {
 			(isLeft ? moveBackward : moveForward)();
 		}
+		if (shouldStopStartAutoPlay) {
+			startAutoPlay();
+		}
 	};
 
 	useEffect(() => {
+		if (swiperRef) {
+			swiperRef.current = {
+				...swiperRef?.current,
+				nextSlide: moveForward,
+				prevSlide: moveBackward,
+				scrollToSlide(index) {
+					const slidesWrapperEl = slidesWrapperRef?.current;
+					if (slidesWrapperEl) {
+						const slide =
+							slidesWrapperEl.querySelector<HTMLDivElement>(
+								`[${DATA_INDEX_ATTRIBUTE}="${index}"]`,
+							);
+						if (slide) {
+							setCustomScrollTo(slide.offsetLeft);
+							// navigate('forward', slide.offsetLeft);
+							// slidesWrapperEl.scrollLeft = slide.offsetLeft;
+						}
+					}
+				},
+			};
+		}
+
 		const slidesWrapperEl = slidesWrapperRef?.current;
 
-		if (autoPlay && slidesWrapperEl) {
-			startAutoPlay();
-
+		if (slidesWrapperEl) {
 			const startEvent = IS_MOBILE ? 'touchstart' : 'mouseenter';
-			const endEvent = IS_MOBILE ? 'touchend' : 'mouseout';
-			slidesWrapperEl.addEventListener(startEvent, stopAutoPlay);
-			slidesWrapperEl.addEventListener(endEvent, startAutoPlay);
+			const endEvent = IS_MOBILE ? 'touchend' : 'mouseleave';
+			slidesWrapperEl.parentElement?.addEventListener(
+				startEvent,
+				onMouseEnter,
+			);
+			slidesWrapperEl.parentElement?.addEventListener(
+				endEvent,
+				onMouseLeave,
+			);
 		}
+
+		return () => {
+			observer.current?.disconnect();
+			stopAutoPlay();
+		};
+	}, []);
+
+	useEffect(() => {
+		if (!isSlideInTransition) {
+			return;
+		}
+
+		observer.current?.disconnect(); // when children change dynamically. May need to support activeIndex as props
 
 		const handler = (entries: IntersectionObserverEntry[]) => {
 			entries.forEach(entry => {
@@ -212,10 +395,6 @@ export const Swiper = ({
 							);
 							return slideIndex;
 						});
-
-						if (onSlideChanged) {
-							onSlideChanged(slideIndex);
-						}
 					}
 				}
 			});
@@ -229,16 +408,21 @@ export const Swiper = ({
 
 		observer.current = new IntersectionObserver(handler, options);
 		for (const node of slideRefs.current) {
-			observer.current.observe(node);
+			if (node) {
+				observer.current.observe(node);
+			}
 		}
-
-		return () => {
-			observer.current?.disconnect();
-			stopAutoPlay();
-		};
-	}, []);
+	}, [children]);
 
 	useEffect(() => {
+		if (onSlideChanged) {
+			onSlideChanged({
+				index: currIndex,
+				isLeftArrowEnabled: shouldShowNextPrevBtn(true, true),
+				isRightArrowEnabled: shouldShowNextPrevBtn(false, true),
+			});
+		}
+
 		if (currIndex && batching) {
 			setRenderExclusionRange(
 				getNextRenderIndexRange(
@@ -252,7 +436,9 @@ export const Swiper = ({
 		}
 
 		const slidesWrapperEl = slidesWrapperRef?.current;
-		if (!slidesWrapperEl) return;
+		if (!slidesWrapperEl || isFadeInTransition || !isLoop()) return;
+
+		setDomMutationInProgress(true);
 
 		let {
 			scrollWidth,
@@ -261,9 +447,7 @@ export const Swiper = ({
 			children: childrenNodes,
 		} = slidesWrapperEl;
 
-		if (!loop || childrenNodes.length < 3) return;
-
-		slidesWrapperEl.style.scrollBehavior = 'initial';
+		// slidesWrapperEl.style.scrollBehavior = 'initial';
 		const dir = rtlEnabled ? -1 : 1;
 		scrollLeft = Math.abs(scrollLeft);
 		if (scrollLeft <= width) {
@@ -273,7 +457,8 @@ export const Swiper = ({
 			slidesWrapperEl.append(childrenNodes[0]);
 			slidesWrapperEl.scrollLeft = (scrollLeft - width) * dir;
 		}
-		slidesWrapperEl.style.scrollBehavior = 'smooth';
+		// slidesWrapperEl.style.scrollBehavior = 'smooth';
+		setDomMutationInProgress(false);
 	}, [currIndex]);
 
 	useEffect(() => {
@@ -284,18 +469,44 @@ export const Swiper = ({
 		}
 	}, [autoPlay]);
 
-	const showNextPrevBtn = (isLeft: boolean): boolean => {
-		const edgeCheck = isLeft
-			? currIndex > 0
-			: currIndex < children.length - 1;
-		const loopCheck = loop
-			? children.length < 3
-				? edgeCheck
-				: true
-			: edgeCheck;
-		return (
-			!IS_MOBILE && nextPrevControls && children.length > 1 && loopCheck
-		);
+	const shouldShowNextPrevBtn = (
+		isLeft: boolean,
+		isExternalArrowButtons = false,
+	): boolean => {
+		const slidesWrapperEl = slidesWrapperRef?.current;
+		if (
+			!slidesWrapperEl ||
+			IS_MOBILE ||
+			(!isExternalArrowButtons && !showNextPrevControls) ||
+			children.length === 1
+		)
+			return false;
+
+		if (isFadeInTransition || isLoop()) {
+			return true;
+		}
+
+		return isLeft
+			? slidesWrapperEl.scrollLeft > 0
+			: slideRefs.current[
+					slideRefs.current.length - 1
+			  ].getBoundingClientRect().right -
+					slidesWrapperEl.getBoundingClientRect().right >
+					0;
+	};
+
+	const getNextPrevPos = (posType: 'X' | 'Y'): string | undefined => {
+		let pos;
+		if (posType === 'X') {
+			pos = nextPrevControlPosX;
+			if (pos === 'edge') {
+				pos = '-1.6em';
+			}
+		} else {
+			pos = nextPrevControlPosY;
+		}
+
+		return pos;
 	};
 
 	if (!children.length) {
@@ -304,7 +515,11 @@ export const Swiper = ({
 
 	return (
 		<Container>
-			<SlidesWrapper rtl={rtlEnabled} ref={slidesWrapperRef as any}>
+			<SlidesWrapper
+				rtl={rtlEnabled}
+				ref={slidesWrapperRef as any}
+				enableSnapScrolling={!isCustomScrollingInProgress}
+			>
 				{children.map((child, i) => (
 					<Slide
 						key={i}
@@ -313,6 +528,12 @@ export const Swiper = ({
 								(slideRefs.current[i] = node)) as any
 						}
 						{...{ [DATA_INDEX_ATTRIBUTE]: i }}
+						slideWidth={slideWidth}
+						slidesToShow={slidesToShow}
+						slideGap={slideGap}
+						active={i === currIndex}
+						transition={transition}
+						enableSnapScrolling={!isCustomScrollingInProgress}
 					>
 						{(!batching ||
 							i <= renderExclusionRange.lower ||
@@ -321,24 +542,40 @@ export const Swiper = ({
 					</Slide>
 				))}
 			</SlidesWrapper>
-			{children.length > 1 && (
-				<PaginatorWrapper rtl={rtlEnabled}>
+			{paginationDots && children.length > 1 && (
+				<PaginationDotsWrapper
+					rtl={rtlEnabled}
+					paginationDotsPosX={paginationDotsPosX}
+					paginationDotsPosY={paginationDotsPosY}
+				>
 					{[...Array(children.length)].map((_, i) => (
-						<Paginator
+						<PaginationDot
 							key={i}
 							isActive={i === currIndex}
 							data-num={i}
 						/>
 					))}
-				</PaginatorWrapper>
+				</PaginationDotsWrapper>
 			)}
-			{showNextPrevBtn(true) ? (
-				<ArrowButton onClick={() => onArrowClicked(true)} left>
+			{shouldShowNextPrevBtn(true) ? (
+				<ArrowButton
+					onClick={() => onArrowClicked(true)}
+					left
+					size={nextPrevControlDimension}
+					posX={getNextPrevPos('X')}
+					posY={getNextPrevPos('Y')}
+				>
 					<LeftArrowSvg />
 				</ArrowButton>
 			) : null}
-			{showNextPrevBtn(false) ? (
-				<ArrowButton onClick={() => onArrowClicked(false)} right>
+			{shouldShowNextPrevBtn(false) ? (
+				<ArrowButton
+					onClick={() => onArrowClicked(false)}
+					right
+					size={nextPrevControlDimension}
+					posX={getNextPrevPos('X')}
+					posY={getNextPrevPos('Y')}
+				>
 					<RightArrowSvg />
 				</ArrowButton>
 			) : null}

@@ -129,6 +129,7 @@ const StyledContent = styled.p`
 	line-height: 24px !important;
 	color: ${colors.GREY_DS.G8};
 	overflow: hidden;
+	white-space: break-spaces;
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		font-size: 15px !important;

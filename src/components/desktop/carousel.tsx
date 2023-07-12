@@ -66,23 +66,27 @@ const modalCarouselArrow = css`
 
 export const ArrowButton = styled.div<{
 	left?: boolean;
+	size?: string;
+	posX?: string;
+	posY?: string;
 	isModalCarousel?: boolean;
 	right?: boolean;
 }>`
 	background-color: ${colors.WHITE};
 	position: absolute;
-	top: 50%;
+	top: ${props => props.posY || '50%'};
 	transform: translateY(-50%);
-	width: 4em;
-	height: 4em;
+	width: ${props => props.size || '4em'};
+	height: ${props => props.size || '4em'};
 	border-radius: 3em;
 	cursor: pointer;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	z-index: 2;
+	box-shadow: rgb(0 0 0 / 15%) 0px 2px 5px 0px;
 
-	${({ left, isModalCarousel }) => {
+	${({ left, isModalCarousel, posX }) => {
 		if (isModalCarousel) {
 			return left
 				? `
@@ -96,10 +100,10 @@ export const ArrowButton = styled.div<{
 		}
 		return left
 			? `
-					left: 1.6em;
+					left: ${posX || '1.6em'};
 			  `
 			: `
-					right: 1.6em;
+					right: ${posX || '1.6em'};
 			  `;
 	}};
 

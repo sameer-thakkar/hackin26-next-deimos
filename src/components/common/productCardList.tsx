@@ -2,18 +2,20 @@ import React from 'react';
 import styled from 'styled-components';
 
 import DummyProductCard from 'Components/common/dummyProductCard';
-import LateralCarousel from 'Components/common/lateralCarousel';
 import ProductCardComponent from 'Components/common/productCardComponent';
 
+import { Swiper } from './customSwiper';
+
 const ListWrapper = styled.div`
-	width: 120em;
+	width: calc(100% + 2.4rem);
+	height: 100%;
+	overflow: visible;
 	margin-top: 2rem;
+	transform: translateX(-1.15rem);
 `;
 
 type OwnProps = {
-	className?: string;
 	showCityName?: boolean;
-	listNameInAnalytics?: string;
 	renderImagesInServer?: boolean;
 	elementsToShow?: number;
 	elementsToSlide?: number;
@@ -27,7 +29,6 @@ const ProductCardList = ({
 	productIds = [],
 	elementsToShow = 4,
 	elementsToSlide = 4,
-	className,
 	showCityName,
 }: Props) => {
 	const cardClassName = productIds.length
@@ -54,17 +55,18 @@ const ProductCardList = ({
 			<DummyProductCard key={i} />
 		));
 	}
-	const settings = {
-		className: `product-card-list ${className || ''}`,
-		elementsToSlide: elementsToSlide || elementsToShow - 1,
-		elementsToShow,
-	};
 
 	return (
 		<ListWrapper>
-			<LateralCarousel buttonsFromTop={'10.6rem'} {...settings}>
+			<Swiper
+				nextPrevControls='show'
+				slidesToShow={elementsToShow}
+				slidesToScrollBy={elementsToSlide || elementsToShow - 1}
+				nextPrevControlPosX='-0.6rem'
+				nextPrevControlPosY='10rem'
+			>
 				{productCardComponents}
-			</LateralCarousel>
+			</Swiper>
 		</ListWrapper>
 	);
 };

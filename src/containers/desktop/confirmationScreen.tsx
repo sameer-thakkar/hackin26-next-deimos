@@ -713,7 +713,6 @@ class ConfirmationPage extends React.Component<Props, State> {
 		<ProductCardList
 			productIds={(this.props as any).trendingProductIds}
 			showCityName={false}
-			listNameInAnalytics='Suggested Products'
 		/>
 	);
 

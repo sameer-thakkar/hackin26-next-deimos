@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import { Swiper } from 'Components/common/customSwiper';
+import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 import Banner from 'Components/desktop/banner';
 
 import { getBanners } from 'Utils/stateUtils';
@@ -18,8 +19,12 @@ const FeedPageBanner = styled.div<{
 	height: 50rem;
 	position: relative;
 	margin: 0.8rem auto 0 auto;
-	border-radius: 1.2rem;
-	overflow: hidden;
+	overflow: visible;
+
+	> div {
+		border-radius: 1.2rem;
+		overflow: hidden;
+	}
 
 	.next-button-wrapper,
 	.prev-button-wrapper {
@@ -51,6 +56,10 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 		);
 	}
 
+	const onSlideChanged = ({ index }: SwiperSlideChangedCbProps) => {
+		setCurrentIndex(index);
+	};
+
 	return (
 		<FeedPageBanner
 			id='to-get-li-width'
@@ -59,9 +68,10 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 		>
 			<Swiper
 				autoPlay
-				nextPrevControls
+				nextPrevControls='show'
 				loop
-				onSlideChanged={index => setCurrentIndex(index)}
+				paginationDots
+				onSlideChanged={onSlideChanged}
 			>
 				{banners.map((banner: any, i: number) => (
 					<Banner

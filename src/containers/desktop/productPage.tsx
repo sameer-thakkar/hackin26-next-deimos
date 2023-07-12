@@ -918,7 +918,6 @@ class ProductPageElements extends ProductPageBase {
 								<ProductCardList
 									productIds={similarProductIds}
 									showCityName={false}
-									listNameInAnalytics='Similar Products'
 									elementsToShow={4}
 									elementsToSlide={2}
 								/>

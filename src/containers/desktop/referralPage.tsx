@@ -28,14 +28,7 @@ class ReferralElements extends ReferralPageBase {
 		// @ts-expect-error TS(2339): Property 'productIds' does not exist on type 'Read... Remove this comment to see the full error message
 		const { productIds } = this.props;
 		if (productIds) {
-			return (
-				<ProductCardList
-					productIds={productIds}
-					showCityName
-					className='experiences-products'
-					listNameInAnalytics='Headout Picks'
-				/>
-			);
+			return <ProductCardList productIds={productIds} showCityName />;
 		}
 		return '';
 	};

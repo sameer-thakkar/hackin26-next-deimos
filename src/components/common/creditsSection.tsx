@@ -236,7 +236,6 @@ class CreditsSectionElements extends React.Component<
 							productIds={bestSellerProductIds}
 							showCityName={true}
 							horizontal={true}
-							listNameInAnalytics='Headout Picks'
 						/>
 					)}
 				</div>

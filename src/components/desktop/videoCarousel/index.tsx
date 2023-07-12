@@ -28,7 +28,7 @@ const YoutubeVideo = dynamic(
 const ImageCarousel = ({ imageComps }: IImageCarouselProps) => {
 	return (
 		<CarouselWrapper>
-			<Swiper nextPrevControls autoPlay loop>
+			<Swiper nextPrevControls='show' loop autoPlay paginationDots>
 				{imageComps}
 			</Swiper>
 		</CarouselWrapper>
@@ -74,6 +74,7 @@ const VideoCarousel: React.FC<IVideoCarousel> = props => {
 			title={image?.title}
 			layout={'fill'}
 			priority={loadedIndexes.includes(i) || activeIndex >= i}
+			style={{ objectFit: 'cover' }}
 		/>
 	));
 

@@ -1,7 +1,13 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+
+import { Swiper } from 'Components/common/customSwiper';
+import {
+	SwiperRefActions,
+	SwiperSlideChangedCbProps,
+} from 'Components/common/customSwiper/interface';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
@@ -15,7 +21,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import ReviewCard from '../common/globalCustomerReviewCard';
 import LH1 from '../common/localizedTags/localizedHeading1';
-import SliderWrapper from '../common/slickWrapper/slider';
 import { TrackScrollIntoView } from '../common/trackInViewWrapper';
 
 const StyledContainer = styled.div`
@@ -27,23 +32,28 @@ const StyledContainer = styled.div`
 
 const StyledReviewsGrid = styled.section`
 	position: relative;
+	display: flex;
 	z-index: 1;
-	display: grid;
-	grid-template-areas: 'heading carousel' 'controls carousel';
-	grid-template-columns: 41rem 3fr;
-	grid-template-rows: 26rem 1fr;
-	padding: 6rem 0;
-	width: 100%;
-	max-width: 120rem;
+	margin-left: calc(50vw - 60rem);
 	max-height: 100%;
-	margin: 0 auto;
 	overflow-x: visible;
 `;
 const StyledReviewsSection = styled.div`
-	grid-area: carousel;
-	max-width: 200rem;
+	position: relative;
+	flex: 1;
+	overflow: hidden;
+	height: 100%;
+	padding: 6rem 0;
 `;
+const StyledLeftCol = styled.div`
+	display: grid;
+	grid-template-rows: 26rem 1fr;
+	grid-template-columns: 41rem;
+	grid-template-areas: 'heading' 'controls';
 
+	padding: 6rem 0;
+	height: 100%;
+`;
 const StyledBgBlob = styled.div<{ $color: String }>`
 	position: absolute;
 	left: 0;
@@ -68,16 +78,21 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 			rgba(255, 255, 255, 0) 50%
 		)`};
 `;
-const StyledGradientEdge = styled.div`
+const StyledGradientEdge = styled.div<{ gradientLocation: 'left' | 'right' }>`
 	position: absolute;
 	top: 0;
-	right: 0;
 	bottom: 0;
+	${props => {
+		return props.gradientLocation === 'left' ? 'left: 0;' : 'right: 0;';
+	}}
 	width: 100px;
 	height: 100%;
 	z-index: 10;
 
-	background: linear-gradient(270deg, #222222 0%, rgba(34, 34, 34, 0) 100%);
+	background: ${props =>
+		props.gradientLocation === 'right'
+			? `linear-gradient(270deg, ${colors.GREY['22']} 0%, rgba(34, 34, 34, 0) 100%)`
+			: 'linear-gradient(270deg, rgba(19, 13, 26, 0) 0%, #130D1A 100%)'};
 `;
 const StyledHeadingContainer = styled.div`
 	max-width: 39rem;
@@ -103,7 +118,7 @@ const StyledCarouselControls = styled.div`
 		margin-right: 1rem;
 	}
 `;
-export const StyledArrowButton = styled.button`
+export const StyledArrowButton = styled.button<{ disabled: boolean }>`
 	@media (max-width: 768px) {
 		display: none;
 	}
@@ -113,7 +128,7 @@ export const StyledArrowButton = styled.button`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	cursor: pointer;
+	${props => !props.disabled && 'cursor: pointer;'}
 
 	background: #2e1f40;
 	box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.15);
@@ -121,12 +136,9 @@ export const StyledArrowButton = styled.button`
 	svg {
 		width: 2.4rem;
 		height: 2.4rem;
-		stroke: ${colors.WHITE};
+		stroke: ${props =>
+			props.disabled ? 'rgba(248, 248, 248, 0.2)' : colors.WHITE};
 		transition: all 0.2s ease-in-out 0s;
-	}
-
-	&.disabled {
-		display: none;
 	}
 
 	&.prev-button {
@@ -156,10 +168,11 @@ type Props = {
 };
 
 const ReviewsSection = ({ onScrollIntoView }: Props) => {
-	const [currentIndex, setCurrentIndex] = useState(0);
-	const slider = useRef(null);
+	const slider = useRef<SwiperRefActions>(null);
 	const sliderContainer = useRef(null);
 	const lottieContainerRef = useRef(null);
+	const [showLeftArrow, setShowLeftArrow] = useState(false);
+	const [showRightArrow, setShowRightArrow] = useState(false);
 	const shuffledReviews = useMemo(
 		() =>
 			generateRandomArray(19)
@@ -167,7 +180,6 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 				.map(reviewIndex => REVIEWS_DATA[reviewIndex]),
 		[],
 	);
-	const slidesCount = shuffledReviews.length;
 
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
@@ -184,106 +196,58 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 		});
 	}, []);
 
-	const sliderSettings = {
-		dots: false,
-		infinite: true,
-		centerMode: false,
-		swipe: false,
-		speed: 400,
-		initialSlide: 0,
-		lazyLoad: false,
-		arrows: false,
-		rtl: false,
-		afterChange: (index: number) => setCurrentIndex(index),
-		variableWidth: true,
-		responsive: [
-			{
-				breakpoint: 3200,
-				settings: {
-					slidesToShow: 2,
-					slidesToScroll: 1,
-				},
-			},
-			{
-				breakpoint: 1800,
-				settings: {
-					slidesToShow: 2,
-					slidesToScroll: 1,
-				},
-			},
-			{
-				breakpoint: 1440,
-				settings: {
-					slidesToShow: 2,
-					slidesToScroll: 1,
-				},
-			},
-			{
-				breakpoint: 1024,
-				settings: {
-					slidesToShow: 2,
-					slidesToScroll: 1,
-				},
-			},
-			{
-				breakpoint: 600,
-				settings: {
-					slidesToShow: 1,
-					slidesToScroll: 1,
-					initialSlide: 2,
-				},
-			},
-			{
-				breakpoint: 480,
-				settings: {
-					slidesToShow: 1,
-					slidesToScroll: 1,
-				},
-			},
-		],
+	const onSlideChanged = ({
+		isLeftArrowEnabled,
+		isRightArrowEnabled,
+	}: SwiperSlideChangedCbProps) => {
+		setShowLeftArrow(isLeftArrowEnabled);
+		setShowRightArrow(isRightArrowEnabled);
 	};
+
 	const prevHandler = () => {
-		let newIndex;
-		// @ts-expect-error
-		slider?.current?.slickPrev();
-		if (currentIndex === 0) newIndex = slidesCount - 1;
-		else newIndex = currentIndex - 1;
-		setCurrentIndex(newIndex);
+		slider?.current?.prevSlide();
 	};
 	const nextHandler = () => {
-		let newIndex;
-		// @ts-expect-error
-		slider?.current?.slickNext();
-		if (currentIndex === slidesCount - 1) newIndex = 0;
-		else newIndex = currentIndex + 1;
-		setCurrentIndex(newIndex);
+		slider?.current?.nextSlide();
 	};
 
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
 			<StyledContainer className='core-section-header-container'>
 				<StyledReviewsGrid>
-					<StyledHeadingContainer>
-						<LH1>
-							Millions <br />
-							love heading out with us
-							<LottieContainer ref={lottieContainerRef} />
-						</LH1>
-					</StyledHeadingContainer>
-					<StyledCarouselControls>
-						<StyledArrowButton
-							onClick={prevHandler}
-							className='prev-button'
-						>
-							<ChevronRightSvg />
-						</StyledArrowButton>
-						<StyledArrowButton onClick={nextHandler}>
-							<ChevronRightSvg />
-						</StyledArrowButton>
-					</StyledCarouselControls>
+					<StyledLeftCol>
+						<StyledHeadingContainer>
+							<LH1>
+								Millions <br />
+								love heading out with us
+								<LottieContainer ref={lottieContainerRef} />
+							</LH1>
+						</StyledHeadingContainer>
+						<StyledCarouselControls>
+							<StyledArrowButton
+								onClick={prevHandler}
+								disabled={!showLeftArrow}
+								className='prev-button'
+							>
+								<ChevronRightSvg />
+							</StyledArrowButton>
+							<StyledArrowButton
+								onClick={nextHandler}
+								disabled={!showRightArrow}
+							>
+								<ChevronRightSvg />
+							</StyledArrowButton>
+						</StyledCarouselControls>
+					</StyledLeftCol>
 
 					<StyledReviewsSection ref={sliderContainer}>
-						<SliderWrapper ref={slider} {...sliderSettings}>
+						<Swiper
+							slideWidth='404px'
+							swiperRef={slider}
+							slidesToScrollBy={1}
+							onSlideChanged={onSlideChanged}
+							scrollAnimationTimeMs={350}
+						>
 							{shuffledReviews.map(reviewData => {
 								const {
 									bookingID,
@@ -299,7 +263,7 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 								} = reviewData;
 
 								return (
-									<div key={bookingID} style={{ width: 404 }}>
+									<div key={bookingID}>
 										<ReviewCard
 											isMobile={false}
 											experienceName={tourGroupName}
@@ -317,10 +281,12 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 									</div>
 								);
 							})}
-						</SliderWrapper>
+						</Swiper>
+						<StyledGradientEdge
+							gradientLocation={showRightArrow ? 'right' : 'left'}
+						/>
 					</StyledReviewsSection>
 				</StyledReviewsGrid>
-				<StyledGradientEdge />
 				<StyledBgBlob $color={colors.DARK_BLOB_BG} />
 			</StyledContainer>
 		</TrackScrollIntoView>

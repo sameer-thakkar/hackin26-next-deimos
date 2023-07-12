@@ -160,7 +160,6 @@ class HomePage extends React.Component<HomePageProps> {
 					<ProductCardList
 						productIds={headoutPicksProductIds}
 						showCityName
-						className='home-page'
 					/>
 				</div>
 				<TopAttractionSection

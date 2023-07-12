@@ -143,8 +143,6 @@ const CitiesPageElements = ({
 		});
 	}, [cityCode]);
 
-	const componentName = 'cities-page';
-
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
@@ -236,8 +234,6 @@ const CitiesPageElements = ({
 							<ProductCardList
 								productIds={availableRecommendedProductIds}
 								showCityName={false}
-								className={componentName}
-								listNameInAnalytics='Headout Picks'
 								renderImagesInServer={true}
 							/>
 						</div>
