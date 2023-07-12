@@ -670,6 +670,7 @@ export const EN = {
 	},
 
 	/* ********** Confirmation Page ******************* */
+	CONFIRMATION_PAGE_TITLE: 'Headout: Confirmation Page',
 	// common
 	BOOKING_ID: 'BOOKING ID',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:

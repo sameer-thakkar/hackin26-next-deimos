@@ -666,6 +666,7 @@ export const PT = {
 	},
 
 	/* ********** Confirmation Page ******************* */
+	CONFIRMATION_PAGE_TITLE: 'Headout: Página de confirmação',
 	// common
 	BOOKING_ID: 'NÚMERO DA RESRVA',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:

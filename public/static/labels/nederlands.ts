@@ -656,6 +656,7 @@ export const NL = {
 	},
 
 	/* ********** Confirmation Page ******************* */
+	CONFIRMATION_PAGE_TITLE: 'Headout: Bevestigingspagina',
 	// common
 	BOOKING_ID: 'RESERVERING ID',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:

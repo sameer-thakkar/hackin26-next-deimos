@@ -680,6 +680,7 @@ export const FR = {
 	},
 
 	/* ********** Confirmation Page ******************* */
+	CONFIRMATION_PAGE_TITLE: 'Headout: Page de confirmation',
 	// common
 	BOOKING_ID: 'NUMÉRO DE RÉSERVATION',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
 import styled from 'styled-components';
@@ -18,6 +19,7 @@ import {
 	HSID_DEFAULT_VALUE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { strings } from 'Constants/strings';
 
 const ConfirmationPageWrapper = styled.div`
 	.desktop-gift-banner {
@@ -78,6 +80,9 @@ const ConfirmationPage = () => {
 
 	return (
 		<ConfirmationPageWrapper>
+			<Head>
+				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+			</Head>
 			<ConfirmationScreen
 				// @ts-ignore
 				piid={piid}
