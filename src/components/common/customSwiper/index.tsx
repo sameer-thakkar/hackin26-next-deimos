@@ -490,7 +490,7 @@ export const Swiper = ({
 			? slidesWrapperEl.scrollLeft > 0
 			: slideRefs.current[
 					slideRefs.current.length - 1
-			  ].getBoundingClientRect().right -
+			  ]?.getBoundingClientRect()?.right -
 					slidesWrapperEl?.getBoundingClientRect()?.right >
 					0;
 	};
