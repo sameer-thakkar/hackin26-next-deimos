@@ -83,14 +83,14 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 			startDate: operatingSchedules[0].startDate,
 			endDate: operatingSchedules[0].endDate,
 		});
+	const hideDateRangeSelector =
+		dateRangeList?.length <= 1 && isCurrentSchedule;
 
 	return (
 		<TableOutline>
 			<TableHeadingContainer>
 				<TableHeading>{name}</TableHeading>
-				<Conditional
-					if={isCurrentSchedule && dateRangeList?.length > 1}
-				>
+				<Conditional if={!hideDateRangeSelector}>
 					<DateSelectorDropdown
 						options={dateRangeList}
 						selectedOption={dateRangeList[dateRangeIndex]}
