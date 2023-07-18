@@ -50,8 +50,7 @@ const ConfirmationPage = () => {
 		if (
 			!hsid ||
 			hsid === HSID_DEFAULT_VALUE ||
-			isMultiCityExperimentTracked ||
-			isMobile
+			isMultiCityExperimentTracked
 		) {
 			return;
 		}
