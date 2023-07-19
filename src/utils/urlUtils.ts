@@ -61,7 +61,7 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	if (typeof window !== 'undefined') {
 		const host = window.location.host;
 		if (UAE_BAN_WHITELIST.findIndex(d => host.includes(d)) > -1) {
-			return host;
+			return `https://${host}`;
 		}
 	}
 

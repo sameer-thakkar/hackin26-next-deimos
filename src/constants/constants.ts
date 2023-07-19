@@ -1974,4 +1974,10 @@ export const UAE_BAN_WHITELIST = [
 	'desert-safari-dxb.com',
 	'imgworldstickets.com',
 	'dhow-cruise.com',
+	'zipline-tickets.com',
+	'helicopter-tour-dubai.com',
+	'hop-on-hop-off-tickets.com',
+	'aquarium-tickets.com',
+	'go-skydiving.com',
+	'abudhabi-tickets.com',
 ];
