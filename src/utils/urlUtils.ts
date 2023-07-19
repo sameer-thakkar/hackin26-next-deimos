@@ -15,6 +15,7 @@ import {
 	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
+	UAE_BAN_WHITELIST,
 	UserProfileTypes,
 } from 'Constants/constants';
 
@@ -57,6 +58,13 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
+	if (typeof window !== 'undefined') {
+		const host = window.location.host;
+		if (UAE_BAN_WHITELIST.findIndex(d => host.includes(d)) > -1) {
+			return host;
+		}
+	}
+
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 

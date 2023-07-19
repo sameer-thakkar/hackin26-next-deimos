@@ -1966,3 +1966,12 @@ export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'NAPLES',
 	'LISBON',
 ];
+
+export const UAE_BAN_WHITELIST = [
+	'dubai-tickets.co',
+	'palmtowertickets.com',
+	'visitdubaiframe.com',
+	'desert-safari-dxb.com',
+	'imgworldstickets.com',
+	'dhow-cruise.com',
+];
