@@ -1980,4 +1980,5 @@ export const UAE_BAN_WHITELIST = [
 	'aquarium-tickets.com',
 	'go-skydiving.com',
 	'abudhabi-tickets.com',
+	'goheadout.com',
 ];
