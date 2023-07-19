@@ -65,6 +65,7 @@ const ProductImage = styled.div`
 	width: 38.4em;
 	border-radius: 1.6rem 0 0 1.6rem;
 	overflow: hidden;
+	isolation: isolate;
 `;
 
 const ProductContentSection = styled.div`
