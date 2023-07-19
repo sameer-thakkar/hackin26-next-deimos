@@ -13,16 +13,16 @@ import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
+import { error as logError, warn } from 'Utils/logUtils';
 import {
-	error as errorfromLogUtils,
-	logClientMessages,
-	warn,
-} from 'Utils/logUtils';
-import { fetchPaymentToken, handle3DSRedirect } from 'Utils/paymentUtils';
+	enableCheckoutTokenization,
+	fetchPaymentToken,
+	handle3DSRedirect,
+} from 'Utils/paymentUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
-import { getSandboxID, getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
+import { enterMicroauthFlow } from 'Thunks/microauth';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	bookingRequiresUserAction,
@@ -39,11 +39,9 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
-	ERROR_MESSAGES,
 	IMPACT_AFFILIATE_CODE,
 	PAYMENT_METHOD,
 	QUERY_PARAM,
@@ -51,16 +49,40 @@ import {
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
 
-import { enterMicroauthFlow } from './microauth';
+interface IBookingRequest {
+	id: any;
+	pricing: any;
+	booking: any;
+	comment: any;
+	paymentGateway: any;
+	paymentGatewayType: any;
+	paymentCard: any;
+	paymentMethod: any;
+	externalPaymentSourceInfo: any;
+	subscriptions: any;
+	product: any;
+}
 
-/**
- * Returns onBookingSuccess function. See usage
- * @param bookingRequest
- */
-const createOnBookingSuccess =
-	(bookingRequest: any) =>
-	(dispatch: any) =>
-	({ json, paymentInfo }: any) => {
+interface IPaymentToken {
+	issuer_country: string;
+	token: string;
+	name: string;
+	success: () => void;
+	bin: string;
+	last4: string;
+}
+
+const handlePostBooking =
+	({
+		bookingRequest,
+		json,
+		paymentInfo,
+	}: {
+		bookingRequest: IBookingRequest;
+		json: any;
+		paymentInfo: any;
+	}) =>
+	(dispatch: any) => {
 		const { id } = bookingRequest;
 		dispatch(decrementAPICount());
 		dispatch(setBookButtonLock({ id, status: true }));
@@ -89,20 +111,12 @@ const createOnBookingSuccess =
 		return Promise.resolve(json);
 	};
 
-/**
- * Returns onBookingError function. See usage
- * @param bookingRequest
- * @param paymentToken
- */
-const createOnBookingError =
-	(bookingRequest: any, paymentToken?: any) =>
-	(dispatch: React.Dispatch<any>) =>
-	(err: any) => {
-		if (err && paymentToken?.failure) {
-			paymentToken.failure(err);
-		}
+const handleBookingError =
+	({ err, bookingRequest }: { err: any; bookingRequest: IBookingRequest }) =>
+	(dispatch: React.Dispatch<any>) => {
 		const error = new Error((err && err.message) || 'Unknown error');
 		const { id, paymentMethod } = bookingRequest;
+		enableCheckoutTokenization(bookingRequest);
 		Object.assign(error, err);
 		if ((error as any).code === 'CAL-0216') {
 			error.message =
@@ -128,7 +142,7 @@ const createOnBookingError =
 		dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
 		trackOrderFailure(bookingRequest, err);
 		if (err) {
-			errorfromLogUtils(err);
+			logError(err);
 
 			if (paymentMethod !== PAYMENT_METHOD.APPLE_PAY) {
 				dispatch(
@@ -183,26 +197,15 @@ const getAffiliateData = () => {
 	return { affiliateMetadata, affiliatePublicKey, impactClickId };
 };
 
-const routeToPaymentGateway =
-	(bookingRequest: {
-		pricing: any;
-		booking: any;
-		comment: any;
-		paymentGateway: any;
-		paymentGatewayType: any;
-		paymentCard: any;
-		paymentMethod: any;
-		externalPaymentSourceInfo: any;
-		subscriptions: any;
-		product: any;
+const createBooking =
+	({
+		bookingRequest,
+		paymentToken,
+	}: {
+		bookingRequest: IBookingRequest;
+		paymentToken?: IPaymentToken;
 	}) =>
-	(dispatch: any) =>
-	(paymentToken?: {
-		country: any;
-		token: any;
-		cardHolderName: any;
-		success: () => void;
-	}) => {
+	(dispatch: any) => {
 		const {
 			product,
 			pricing,
@@ -219,18 +222,18 @@ const routeToPaymentGateway =
 		if (paymentToken) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.CARD_ORIGIN_COUNTRY,
-				value: paymentToken.country,
+				value: paymentToken.issuer_country,
 			});
 		}
 		const paymentInfo = {
-			cardHolderName: paymentToken?.cardHolderName || cardHolderName,
-			cardFirst6,
-			cardLast4,
+			cardHolderName: paymentToken?.name || cardHolderName,
+			cardFirst6: paymentToken?.bin || cardFirst6,
+			cardLast4: paymentToken?.last4 || cardLast4,
 			...(isNonEmptyObject(encryptedCardDetails) && {
 				encryptedCardDetails,
 			}),
 			...(paymentToken && { token: paymentToken.token }),
-			...(paymentToken && { country: paymentToken.country }),
+			...(paymentToken && { country: paymentToken.issuer_country }),
 		};
 		const { affiliateMetadata, affiliatePublicKey, impactClickId } =
 			getAffiliateData();
@@ -258,8 +261,6 @@ const routeToPaymentGateway =
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 			.then(response => response.json())
 			.then(json => {
-				if (paymentToken?.success) paymentToken.success();
-
 				// Attribute conversion to impact for the first successful booking
 				if (impactClickId) {
 					destroyCookie(null, COOKIE.IMPACT_CLICK_ID, {
@@ -269,8 +270,8 @@ const routeToPaymentGateway =
 
 				return Promise.resolve({ json, paymentInfo });
 			})
-			.catch(
-				dispatch(createOnBookingError(bookingRequest, paymentToken)),
+			.catch(err =>
+				dispatch(handleBookingError({ err, bookingRequest })),
 			);
 	};
 
@@ -282,15 +283,16 @@ const sendBookingRequest = (bookingRequest: any) => (dispatch: any) => {
 	const { booking, paymentMethod } = bookingRequest;
 	const breakup = getBreakupObject(booking);
 	const finalPrice = getPricePayable(breakup);
-	const createBooking = dispatch(routeToPaymentGateway(bookingRequest));
 
 	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
-		return createBooking();
+		return dispatch(createBooking({ bookingRequest }));
 	}
 
 	return fetchPaymentToken(bookingRequest)
-		.then(createBooking)
-		.catch(error => {
+		.then((paymentToken: any) =>
+			dispatch(createBooking({ bookingRequest, paymentToken })),
+		)
+		.catch((error: { localisedMessage: any; message: any; code: any }) => {
 			dispatch(
 				madeBooking({ id: booking.id, status: BOOKING_STATUS.ERROR }),
 			);
@@ -306,16 +308,17 @@ const sendBookingRequest = (bookingRequest: any) => (dispatch: any) => {
 		});
 };
 
-/**
- * Common make booking function for seatmap and non seatmap bookings
- * @param bookingRequest
- * @param successCallback - function that is called on booking success
- * @param failureCallback - function that is called on booking failure
- */
-const commonMakeBooking =
-	// @ts-expect-error TS(7006): Parameter 'bookingRequest' implicitly has an 'any'... Remove this comment to see the full error message
-
-	(bookingRequest, successCallback, failureCallback) => (dispatch: any) => {
+export const makeBooking =
+	({
+		bookingRequest,
+		successCallback,
+		failureCallback,
+	}: {
+		bookingRequest: IBookingRequest;
+		successCallback: (...args: any[]) => any;
+		failureCallback: (...args: any[]) => any;
+	}) =>
+	(dispatch: any) => {
 		const { id, booking } = bookingRequest;
 		if (booking?.bookingResponse?.status === BOOKING_STATUS.SUCCESSFUL) {
 			return Promise.reject(new Error('Duplicate booking'));
@@ -324,7 +327,11 @@ const commonMakeBooking =
 		dispatch(incrementAPICount());
 
 		return dispatch(sendBookingRequest(bookingRequest))
-			.then(dispatch(createOnBookingSuccess(bookingRequest)))
+			.then(({ json, paymentInfo }: any) =>
+				dispatch(
+					handlePostBooking({ bookingRequest, json, paymentInfo }),
+				),
+			)
 			.then(successCallback)
 			.catch(() => {
 				if (failureCallback) failureCallback();
@@ -336,18 +343,6 @@ const commonMakeBooking =
 				// });
 			});
 	};
-
-export const makeBooking = (
-	bookingRequest: any,
-	successCallback: any,
-	failureCallback: any,
-) => commonMakeBooking(bookingRequest, successCallback, failureCallback);
-
-export const makeSeatmapBooking = (
-	bookingRequest: any,
-	successCallback: any,
-	failureCallback: any,
-) => commonMakeBooking(bookingRequest, successCallback, failureCallback);
 
 export const validateBookingLivePriceBreakup =
 	({ booking, pricing, product }: any) =>

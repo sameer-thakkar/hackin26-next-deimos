@@ -361,11 +361,20 @@ export const setEncryptedCardDetails = ({
 	type: ActionTypes.SET_ENCRYPTED_CARD_DETAILS,
 });
 
-export const setEncryptedCardValidity = (isValid: boolean) => ({
+export const setCardValidity = (isValid: boolean) => ({
 	payload: {
 		isValid,
 	},
-	type: ActionTypes.SET_ENCRYPTED_CARD_VALIDITY,
+	type: ActionTypes.SET_CARD_VALIDITY,
+});
+
+export const setCheckoutPaymentFieldValidities = (
+	paymentFieldValidities: any,
+) => ({
+	payload: {
+		paymentFieldValidities,
+	},
+	type: ActionTypes.SET_CHECKOUT_PAYMENT_FIELD_VALIDITIES,
 });
 
 export const setUserDetails = (id: any, userDetails: any) => ({
@@ -444,8 +453,7 @@ export const setItineraryDetails = ({ id, itineraryDetails }: any) => ({
 	type: ActionTypes.SET_ITINERARY_DETAILS,
 });
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const setInstantCheckoutType = ({ id }) => ({
+export const setInstantCheckoutType = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.SET_INSTANT_CHECKOUT_TYPE,
 });

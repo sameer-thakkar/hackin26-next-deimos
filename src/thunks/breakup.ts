@@ -93,7 +93,6 @@ export const fetchSeatmapBreakup =
 
 			dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 			const { selectedVariantId } = booking;
-			// @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
 			const bookingDetails = getSeatmapBookingDetails({
 				booking,
 				pricing,

@@ -1016,6 +1016,8 @@ export const getBookingData = ({
 	const { language, fingerprintVisitorDetails } = booking;
 	const clientCurrency = getClientCurrency(pricing);
 	const couponCode = getAppliedPromoCode(booking);
+	const breakup = getBreakupObject(booking);
+	const finalPrice = getPricePayable(breakup);
 	const variantBookingRequest = getVariantBookingRequest({
 		booking,
 		comment,
@@ -1024,7 +1026,10 @@ export const getBookingData = ({
 	});
 	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${THREE_DS_REDIRECT_TYPE.FAILURE}`;
 	const paymentDetails = {
-		cardDetails: paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null,
+		cardDetails:
+			paymentMethod === PAYMENT_METHOD.CARD && finalPrice !== 0
+				? paymentInfo
+				: null,
 		paymentGateway,
 		paymentMethod,
 		usingHeadoutWalletPay: true,

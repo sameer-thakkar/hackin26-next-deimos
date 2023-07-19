@@ -1870,6 +1870,8 @@ export const ADYEN = {
 		nl: 'nl-NL',
 		pt: 'pt-PT',
 		ar: 'ar',
+		ko: 'ko-KR',
+		pl: 'pl-PL',
 	},
 	FIELD_TYPE: {
 		CARD_NUMBER: 'encryptedCardNumber',
@@ -1879,6 +1881,11 @@ export const ADYEN = {
 		CVV: 'encryptedSecurityCode',
 	},
 	THREE_DS_SANDBOX_URL: 'https://test.adyen.com/hpp/3d/validate.shtml',
+	PLACEHOLDER_LABELS: {
+		'creditCard.numberField.placeholder': CARD_NUMBER_PLACEHOLDER,
+		'creditCard.cvcField.placeholder.4digits': '',
+		'creditCard.cvcField.placeholder.3digits': '',
+	},
 };
 
 export const SEARCH_ENTITY_TYPE = {

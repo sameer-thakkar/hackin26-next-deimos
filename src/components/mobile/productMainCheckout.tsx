@@ -33,6 +33,7 @@ import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 	getCheckoutMetadataRequestObject,
+	getSeatNumbers,
 } from 'Utils/bookingFlowUtils';
 import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
 import {
@@ -46,7 +47,6 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
-import { getSeatNumbers } from 'Utils/checkoutUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 import {
@@ -202,14 +202,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			cookies,
 			user,
 			onFetchBreakup,
-			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 			onFetchCheckoutMetadata,
 			fetchUserDetails,
 			product,
 		} = this.props;
 		const { id } = booking;
 
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchBreakup({ id, booking, pricing });
 		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
 			booking,
@@ -477,21 +475,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 			booking,
 			paymentCard,
-			onStageChange,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
 		const { paymentMethod, livePricingReady } = this.state;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			billableCurrency,
-			paxValidation,
-			paxAvailability,
-			tour,
-			billablePrice,
-		} = this.getProcessedData();
-		const { code } = billableCurrency;
+		const { paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -521,44 +512,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			if (isLivePricingEnabled && !livePricingReady) {
 				return this.performLivePriceCheck();
 			}
-			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-				this.makeApplePayBooking({
-					totalAmount: finalPrice,
-					currencyCode: code,
-					callback: (
-						onSuccess: any,
-						onFailure: any,
-						applePayInfo: any,
-					) =>
-						this.makeBooking(
-							() => {
-								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
-							},
-							onFailure,
-							applePayInfo,
-						),
-				});
-			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-				this.makeGooglePayBooking({
-					totalAmount: billablePrice,
-					currencyCode: code,
-					callback: (onSuccess: any, onFailure: any, gPayInfo: any) =>
-						this.makeBooking(
-							() => {
-								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
-							},
-							onFailure,
-							gPayInfo,
-						),
-				});
-			} else {
-				// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.
-				this.makeBooking(onStageChange);
-			}
+			this.initiateBooking();
 		} else {
 			// scroll to first error input field
 			const firstError = document.querySelectorAll('.input-error');
@@ -642,10 +596,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		} = this.props;
 		const { id } = product;
 		remove(RESERVATION_SESSION_STORAGE_KEY);
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onDateChange({ id, date: null });
 		onTimeChange({ id, time: null, defaultSelection: true }, true);
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPeopleChange({
 			selectionMap: null,
 			groupSize: null,

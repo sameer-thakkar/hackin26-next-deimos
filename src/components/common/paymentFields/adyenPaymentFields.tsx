@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import AdyenCheckout from '@adyen/adyen-web';
-import styled from 'styled-components';
 
 import {
 	FormElement,
@@ -10,11 +9,21 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 
+import {
+	customAdyenStyles,
+	FieldRowWrapper,
+	FieldWrapper,
+	FormElementWrapper,
+	FormWrapper,
+	InputField,
+	SecurityTextWrapper,
+} from 'Components/common/paymentFields/styles';
+
 import { trackPaymentFieldAdded } from 'Utils/analytics';
 import {
 	getAdyenPaymentFieldErrors,
 	getBrandIcon,
-	getDefaultAdyenErrorLabel,
+	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { isNonEmptyObject } from 'Utils/gen';
@@ -23,7 +32,6 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
-	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -31,129 +39,6 @@ import { strings } from 'Constants/strings';
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const FormWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-	margin-top: 3.2rem;
-
-	@media (max-width: 768px) {
-		margin-top: 0.8rem;
-	}
-`;
-
-const FormElementWrapper = styled.div<{
-	$errored?: boolean;
-	$halfWidth?: boolean;
-}>`
-	display: flex;
-	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
-	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
-	align-items: flex-end;
-
-	@media (max-width: 768px) {
-		margin-top: 2.4rem;
-	}
-`;
-
-const FieldRowWrapper = styled.div<{ $errored?: boolean }>`
-	display: flex;
-	margin-top: 3.2rem;
-	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
-
-	@media (max-width: 768px) {
-		display: block;
-		margin-top: 0;
-
-		& ${FormElementWrapper}:first-of-type {
-			margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
-		}
-
-		& ${FormElementWrapper}:last-of-type {
-			margin-top: ${({ $errored }) => ($errored ? '4.4rem' : '2.4rem')};
-		}
-	}
-`;
-
-const FieldWrapper = styled.div<{
-	$halfWidth?: boolean;
-}>`
-	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
-	padding-right: 24px;
-
-	input {
-		// iframe fields are unable to use custom fonts, matching this field with the iframe fields
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-			Helvetica, Arial, sans-serif !important;
-		font-size: 14px;
-		font-weight: 400;
-		letter-spacing: 0.4px;
-		line-height: 20px;
-	}
-
-	@media (max-width: 768px) {
-		padding-right: 0;
-
-		&:nth-child(2) {
-			padding-left: 1.2rem;
-		}
-	}
-`;
-
-const AdyenInputFieldWrapper = styled.div<{
-	$active?: boolean;
-	$invalid?: boolean;
-}>`
-	border: 1px solid
-		${({ $active, $invalid }: any) =>
-			$invalid
-				? colors.PINK
-				: $active
-				? colors.GREY_DS.G2
-				: colors.GREY_DS.G6};
-	border-radius: 4px;
-	height: 54px;
-	padding: 0 16px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-
-	span {
-		height: 100%;
-		z-index: 1;
-	}
-`;
-
-const SecurityTextWrapper = styled.div`
-	margin-top: 3.2rem;
-
-	@media (max-width: 768px) {
-		margin-top: 2.8rem;
-	}
-`;
-
-const adyenStyles = {
-	base: {
-		color: `${colors.GREY_DS.G2} !important`,
-		fontSize: '14px',
-		fontSmoothing: 'antialiased',
-		fontFamily:
-			'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-		fontWeight: '300',
-		letterSpacing: '0.4px',
-		fontFeatureSettings: "'SS04' 1",
-		lineHeight: '20px',
-	},
-	placeholder: {
-		color: colors.GREY_DS.G5,
-	},
-};
-
-const placeholderLabels = {
-	'creditCard.numberField.placeholder': CARD_NUMBER_PLACEHOLDER,
-	'creditCard.cvcField.placeholder.4digits': '',
-	'creditCard.cvcField.placeholder.3digits': '',
-};
 
 const initialErrorState = {
 	[ADYEN.FIELD_TYPE.CARD_NUMBER]: null,
@@ -172,7 +57,7 @@ const AdyenPaymentFields = ({
 	paymentCard,
 	onCardHolderNameChange,
 	changeEncryptedCardDetails,
-	changeEncryptedCardValidity,
+	setCardValidity,
 	onCardFirst6Change,
 	onCardLast4Change,
 	forceValidate,
@@ -224,7 +109,7 @@ const AdyenPaymentFields = ({
 					encryptedExpiryMonth && encryptedExpiryYear,
 			});
 		}
-		changeEncryptedCardValidity(isValid);
+		setCardValidity(isValid);
 	};
 
 	const onBrandIdentification = ({ brand }: any) => setBrand(brand);
@@ -267,11 +152,11 @@ const AdyenPaymentFields = ({
 			environment: isProductionEnvironment() ? 'live' : 'test',
 			clientKey,
 			translations: {
-				[locale as any]: placeholderLabels,
+				[locale as any]: ADYEN.PLACEHOLDER_LABELS,
 			},
 		};
 		const customCardConfiguration = {
-			styles: adyenStyles,
+			styles: customAdyenStyles,
 			onChange: handleChange,
 			onFocus: onFieldFocus,
 			onBrand: onBrandIdentification,
@@ -291,7 +176,7 @@ const AdyenPaymentFields = ({
 		const getFieldErrorLabel = (fieldType: string) =>
 			!validityInfo?.[fieldType]
 				? adyenFieldErrors?.[fieldType] ||
-				  getDefaultAdyenErrorLabel(fieldType)
+				  getDefaultPaymentFieldErrorLabel(fieldType)
 				: null;
 
 		if (forceValidate) {
@@ -356,7 +241,7 @@ const AdyenPaymentFields = ({
 							noSubtitle
 						>
 							<FieldWrapper>
-								<AdyenInputFieldWrapper
+								<InputField
 									$active={
 										activeField ===
 										ADYEN.FIELD_TYPE.CARD_NUMBER
@@ -374,7 +259,7 @@ const AdyenPaymentFields = ({
 										height={2}
 										src={getBrandIcon(brand)}
 									/>
-								</AdyenInputFieldWrapper>
+								</InputField>
 							</FieldWrapper>
 						</FormElement>
 					</FormElementWrapper>
@@ -392,7 +277,7 @@ const AdyenPaymentFields = ({
 								tailwind='relative'
 								noSubtitle
 							>
-								<AdyenInputFieldWrapper
+								<InputField
 									$active={
 										activeField ===
 										ADYEN.FIELD_TYPE.EXPIRY_DATE
@@ -406,7 +291,7 @@ const AdyenPaymentFields = ({
 									<span
 										data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE}
 									/>
-								</AdyenInputFieldWrapper>
+								</InputField>
 							</FormElement>
 						</FieldWrapper>
 
@@ -418,7 +303,7 @@ const AdyenPaymentFields = ({
 								tailwind='relative'
 								noSubtitle
 							>
-								<AdyenInputFieldWrapper
+								<InputField
 									$active={
 										activeField === ADYEN.FIELD_TYPE.CVV
 									}
@@ -428,7 +313,7 @@ const AdyenPaymentFields = ({
 								>
 									<span data-cse={ADYEN.FIELD_TYPE.CVV} />
 									<Icon height={2} src={creditCVV} />
-								</AdyenInputFieldWrapper>
+								</InputField>
 							</FormElement>
 						</FieldWrapper>
 					</FormElementWrapper>

@@ -109,8 +109,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 			return false;
 		}
 		return (
-			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-			host.startsWith('book.') ||
+			host?.startsWith('book.') ||
 			!showWhyHeadoutBlock ||
 			doesCurrentRouteIncludeString('svg-tours', location) ||
 			doesCurrentRouteIncludeString('seatmap-tours', location) ||

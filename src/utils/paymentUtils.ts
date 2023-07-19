@@ -4,7 +4,6 @@ import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
 import { sendVariableToDataLayer } from 'Utils/analytics';
-import { fetchCheckoutToken } from 'Utils/checkoutUtils';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
@@ -15,6 +14,7 @@ import {
 	APPLE_PAY,
 	GOOGLE_PAY,
 	PAYMENT_GATEWAY_TYPE,
+	PAYMENT_METHOD,
 	PAYMENT_METHOD_ICONS,
 	SENTRY_TAGS,
 } from 'Constants/constants';
@@ -29,7 +29,8 @@ export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType } = bookingRequest;
 	switch (paymentGatewayType) {
 		case PAYMENT_GATEWAY_TYPE.CHECKOUT:
-			return fetchCheckoutToken(bookingRequest);
+			// @ts-expect-error TS(2304): Cannot find name 'Frames'
+			return Frames?.submitCard();
 		default:
 			return Promise.resolve();
 	}
@@ -354,5 +355,16 @@ export const handle3DSRedirect = ({ bookingRequest, chargeAction }: any) => {
 		default:
 			window.location.replace(actionUrl);
 			break;
+	}
+};
+
+export const enableCheckoutTokenization = (bookingRequest: any) => {
+	const { paymentMethod, paymentGatewayType } = bookingRequest;
+	if (
+		paymentMethod === PAYMENT_METHOD.CARD &&
+		paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT
+	) {
+		// @ts-expect-error TS(2304): Cannot find name 'Frames'
+		Frames?.enableSubmitForm();
 	}
 };

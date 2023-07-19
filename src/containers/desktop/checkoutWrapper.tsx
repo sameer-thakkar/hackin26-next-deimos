@@ -47,7 +47,6 @@ type Props = {
 	onMonthChange?: (...args: any[]) => any;
 	onYearChange?: (...args: any[]) => any;
 	onCVVChange?: (...args: any[]) => any;
-	makeSeatmapBooking?: (...args: any[]) => any;
 	getOrderStatusConfirmation?: (...args: any[]) => any;
 	isFetchingOrderStatusConfirmation?: boolean;
 	orderStatusConfirmation?: any;
@@ -188,12 +187,12 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	};
 
 	render() {
-		const { booking, pricing, product } = this.props;
+		const { booking } = this.props;
 
 		if (!booking || this.hasStageChanged(booking)) {
 			return <PageLoader />;
 		}
-		const flowType = getFlowType(pricing, product);
+
 		return (
 			<>
 				<CheckoutScreen
@@ -202,7 +201,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 					onDateChange={this.onDateChange}
 					onPeopleChange={this.onPeopleChange}
 					onStageChange={this.onStageChange}
-					flowType={flowType}
 				/>
 			</>
 		);

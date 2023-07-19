@@ -19,10 +19,10 @@ import {
 	getSelectedInventoryDiscount,
 	getUpdatedPaxDetails,
 	hasValidPax,
+	loadCheckoutLibrary,
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
-import { loadCheckoutLibrary } from 'Utils/checkoutUtils';
 import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,

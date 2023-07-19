@@ -47,14 +47,11 @@ export const getBookables = (seatMapInfo: any) => {
 };
 
 export const getSeatmapBookingDetails = ({
-	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
 	pricing,
-	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
 	applyingPromo = false,
-	// @ts-expect-error TS(7031): Binding element 'comment' implicitly has an 'any' ... Remove this comment to see the full error message
 	comment,
-}) => {
+}: any) => {
 	const {
 		id,
 		selectedDate,

@@ -28,7 +28,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			onPromoCodeApply: PropTypes.func,
 			onUserDetailsChange: PropTypes.func,
 			currentCity: PropTypes.string,
-			makeSeatmapBooking: PropTypes.func,
 			seatMap: PropTypes.object,
 			paymentCard: PropTypes.object,
 		};

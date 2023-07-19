@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
 import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
@@ -166,7 +166,7 @@ const StyledPaymentMethodsWrapper = styled.div`
 type Props = {
 	selectedPaymentMethod?: string;
 	supportedPaymentMethods?: any[];
-	onChange?: (...args: any[]) => any;
+	onChange: (...args: any[]) => any;
 	setFieldValue?: (...args: any[]) => any;
 	customFieldValues?: any;
 	forceValidate?: boolean;
@@ -186,14 +186,23 @@ const MultiPaymentMethodSelection = ({
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
-	if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
-		selectedPaymentMethod = availablePaymentMethods[0].value;
-	}
-
+	const firstPaymentMethod = availablePaymentMethods?.[0].value;
 	const customFields = supportedPaymentMethods?.find(
 		({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
-	React.useEffect(() => {
+
+	useEffect(() => {
+		if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
+			onChange(firstPaymentMethod);
+		}
+	}, [
+		firstPaymentMethod,
+		hasOnlySinglePaymentMethod,
+		onChange,
+		selectedPaymentMethod,
+	]);
+
+	useEffect(() => {
 		const jsCustomFields = customFields;
 		const jsCustomFieldValues = customFieldValues;
 		const areAllFieldsSet =
@@ -269,11 +278,10 @@ const MultiPaymentMethodSelection = ({
 		});
 	}
 
-	// @ts-expect-error TS(6133): 'index' is declared but its value is never read.
-	const onPaymentMethodSelected = (index, paymentMethod) => {
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+	const onPaymentMethodSelected = (_index: number, paymentMethod: any) => {
 		onChange(paymentMethod);
 	};
+
 	return (
 		<StyledPaymentMethodsWrapper>
 			<Text
@@ -301,8 +309,10 @@ const MultiPaymentMethodSelection = ({
 
 			<StyledPaymentMethodsCardsWrapper>
 				{availablePaymentMethods?.map(
-					// @ts-expect-error TS(7031): Binding element 'Icon' implicitly has an 'any' typ... Remove this comment to see the full error message
-					({ Icon, value: paymentMethod, subtext }, index) => {
+					(
+						{ Icon, value: paymentMethod, subtext }: any,
+						index: number,
+					) => {
 						const isSelected =
 							paymentMethod === selectedPaymentMethod;
 						return (

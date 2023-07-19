@@ -535,16 +535,12 @@ export const getPriceFetchingStatusForDate = ({
 };
 
 export const getMinMaxPaxForPaxType = ({
-	// @ts-expect-error TS(7031): Binding element 'paxAvailability' implicitly has a... Remove this comment to see the full error message
 	paxAvailability,
-	// @ts-expect-error TS(7031): Binding element 'paxValidation' implicitly has an ... Remove this comment to see the full error message
 	paxValidation,
 	selectionMap = {},
-	// @ts-expect-error TS(7031): Binding element 'currentPaxType' implicitly has an... Remove this comment to see the full error message
 	paxType: currentPaxType,
-	// @ts-expect-error TS(7031): Binding element 'tour' implicitly has an 'any' typ... Remove this comment to see the full error message
 	tour,
-}) => {
+}: any) => {
 	const { minPax: tourMinPax, maxPax: tourMaxPax } = tour;
 	const paxAvailabilityGroup = paxAvailability.find((paxGroup: any) =>
 		paxGroup.paxTypes.includes(currentPaxType),
@@ -559,7 +555,7 @@ export const getMinMaxPaxForPaxType = ({
 		(accumulatedSum, [selectionPaxType, paxCount]) =>
 			accumulatedSum +
 			// @ts-expect-error TS(2571): Object is of type 'unknown'.
-			(selectionPaxType !== currentPaxType ? paxCount : 0), // Doesnt Include currentPaxType in the sum.
+			(selectionPaxType !== currentPaxType ? paxCount : 0), // Doesn't Include currentPaxType in the sum.
 		0,
 	);
 

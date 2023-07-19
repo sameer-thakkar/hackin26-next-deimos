@@ -76,7 +76,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 		onPromoCodeInputChange: PropTypes.func,
 		onUserNameComplete: PropTypes.func,
 		onStageChange: PropTypes.func,
-		makeSeatmapBooking: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
 		onContinueToPay: PropTypes.func,
 		cookies: PropTypes.object,
@@ -101,7 +100,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			booking,
 			pricing,
 			onFetchSeatmapBreakup,
-			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 			onFetchCheckoutMetadata,
 		} = this.props;
 		const { id } = booking;
@@ -241,20 +239,13 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const {
 			booking,
 			paymentCard,
-			onStageChange,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 		} = this.props;
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			billableCurrency,
-			paxAvailability,
-			paxValidation,
-			tour,
-			billablePrice,
-		} = this.getProcessedData();
-		const { code } = billableCurrency;
+		const { paxAvailability, paxValidation, tour } =
+			this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -275,42 +266,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			this.sendBookButtonClickedEvent({
 				isValid: bookingDataValidity.isValid,
 			});
-			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-				this.makeApplePayBooking({
-					totalAmount: finalPrice,
-					currencyCode: code,
-					callback: (
-						onSuccess: any,
-						onFailure: any,
-						applePayInfo: any,
-					) =>
-						this.makeSeatmapBooking(
-							() => {
-								onSuccess();
-								onStageChange?.();
-							},
-							onFailure,
-							applePayInfo,
-						),
-				});
-			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-				this.makeGooglePayBooking({
-					totalAmount: billablePrice,
-					currencyCode: code,
-					callback: (onSuccess: any, onFailure: any, gPayInfo: any) =>
-						this.makeSeatmapBooking(
-							() => {
-								onSuccess();
-								onStageChange?.();
-							},
-							onFailure,
-							gPayInfo,
-						),
-				});
-			} else {
-				// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.
-				this.makeSeatmapBooking(onStageChange);
-			}
+			this.initiateBooking();
 		} else {
 			// scroll to first error input field
 			const firstError = document.querySelectorAll(

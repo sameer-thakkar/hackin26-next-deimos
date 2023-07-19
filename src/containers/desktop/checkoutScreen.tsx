@@ -21,7 +21,6 @@ import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import CustomFieldsContainer from 'Containers/desktop/customFields';
 
-import AdyenPaymentFields from 'Components/common/adyenPaymentFields';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -32,6 +31,8 @@ import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSel
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
+import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
@@ -53,6 +54,8 @@ import {
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
+	getFlowType,
+	getSeatNumbers,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -77,7 +80,6 @@ import {
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { getSeatNumbers } from 'Utils/checkoutUtils';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
@@ -213,12 +215,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			booking,
 			paymentCard,
-			onStageChange,
 			user,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-			flowType,
 			product,
 		} = this.props;
 		const { livePricingSupported } = product;
@@ -228,14 +227,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
-		const {
-			billableCurrency,
-			paxValidation,
-			paxAvailability,
-			tour,
-			billablePrice,
-		} = this.getProcessedData();
-		const { code } = billableCurrency;
+		const { paxValidation, paxAvailability, tour } =
+			this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
@@ -248,7 +241,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isCombo: this.isCombo,
 			tour,
 		});
-		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
 		});
@@ -264,47 +256,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			if (!user) {
 				identifyGuestUser(booking);
 			}
-			const makeBooking = isSeatmap
-				? this.makeSeatmapBooking
-				: this.makeBooking;
-			if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-				this.makeApplePayBooking({
-					totalAmount: billablePrice,
-					currencyCode: code,
-					callback: (
-						onSuccess: any,
-						onFailure: any,
-						applePayInfo: any,
-					) =>
-						makeBooking(
-							() => {
-								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
-							},
-							onFailure,
-							applePayInfo,
-						),
-				});
-			} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-				this.makeGooglePayBooking({
-					totalAmount: billablePrice,
-					currencyCode: code,
-					callback: (onSuccess: any, onFailure: any, gPayInfo: any) =>
-						makeBooking(
-							() => {
-								onSuccess();
-								// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-								onStageChange();
-							},
-							onFailure,
-							gPayInfo,
-						),
-				});
-			} else {
-				// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.
-				makeBooking(onStageChange);
-			}
+			this.initiateBooking();
 		} else {
 			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
@@ -359,19 +311,16 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
 			product,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-			flowType,
 		} = this.props;
 		const { id, breakup, fetchingBreakup } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
+		const flowType = getFlowType(pricing, product);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		if (!fetchingBreakup && !breakup) {
 			isSeatmap
-				? // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-				  onFetchSeatmapBreakup({ id, booking, pricing })
-				: // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-				  onFetchBreakup({ id, booking, pricing });
+				? onFetchSeatmapBreakup({ id, booking, pricing })
+				: onFetchBreakup({ id, booking, pricing });
 			this.setState({
 				isBroadwaySessionExpired: isReservedSessionExpired({
 					product,
@@ -484,7 +433,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				Object.keys(selectionMap).length > 0) ||
 			groupSize !== prevBooking?.groupSize
 		) {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onFetchBreakup({ id, booking, pricing });
 		}
 		const userFieldsValidity = validateUserFieldsInBookingData(
@@ -564,9 +512,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tour,
 			product,
 			breakup,
+			pricing,
 		} = this.getProcessedData();
-		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { flowType } = this.props;
+		const flowType = getFlowType(pricing, product);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		const bookingEditSectionProps = {
@@ -627,8 +575,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	}
 
 	getBookingStatus() {
-		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { flowType } = this.props;
+		const { pricing, product } = this.props;
+		const flowType = getFlowType(pricing, product);
 		if (
 			this.isBookingOnRequest() &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP
@@ -747,14 +695,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserCountSelection = (childrenProps: any) => {
 		const {
-			productTags,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-			flowType,
 			// @ts-expect-error TS(2339): Property 'checkoutMetadata' does not exist on type... Remove this comment to see the full error message
 			checkoutMetadata,
 			booking: { selectedTourId },
 			product,
+			pricing,
 		} = this.props;
+		const flowType = getFlowType(pricing, product);
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -806,7 +753,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onCardLast4Change,
 			onYearChange,
 			changeEncryptedCardDetails,
-			changeEncryptedCardValidity,
+			setCardValidity,
+			setCheckoutPaymentFieldValidities,
 			onAddressChange,
 			paymentCard,
 			pricing,
@@ -831,11 +779,26 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					paymentCard={paymentCard}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
-					changeEncryptedCardValidity={changeEncryptedCardValidity}
+					setCardValidity={setCardValidity}
 					onCardFirst6Change={onCardFirst6Change}
 					onCardLast4Change={onCardLast4Change}
 					forceValidate={forceValidate}
 					clientKey={publicKey}
+				/>
+			);
+		}
+
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT) {
+			return (
+				<CheckoutPaymentFields
+					paymentCard={paymentCard}
+					onCardHolderNameChange={onCardHolderNameChange}
+					setCardValidity={setCardValidity}
+					setCheckoutPaymentFieldValidities={
+						setCheckoutPaymentFieldValidities
+					}
+					forceValidate={forceValidate}
+					publicKey={publicKey}
 				/>
 			);
 		}
@@ -861,19 +824,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderUserInfoSection = (childrenProps: any) => {
 		const { forceValidate } = this.state;
 		const { productTags } = childrenProps;
-		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { flowType, product } = this.props;
+		const { pricing, product } = this.props;
 		const { profileType } = this.getProcessedData();
-		const isNotSeatmap = flowType !== BOOKING_FLOW_TYPE.SEATMAP;
+		const flowType = getFlowType(pricing, product);
+		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
 		const showPaxSelectionElem =
-			isNotSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
+			!isSeatmap && !this.isCombo && !this.shouldSkipPaxSelection();
 
 		return (
 			<>
 				<Text
 					tailwind={
-						isNotSeatmap &&
+						!isSeatmap &&
 						!isReservationFlowType &&
 						showPaxSelectionElem
 							? 'mt-5'
@@ -1115,8 +1078,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	);
 
 	getCheckoutSection = (childrenProps: any) => {
-		// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-		const { flowType } = this.props;
+		const { pricing, product } = this.props;
+		const flowType = getFlowType(pricing, product);
+
 		if (
 			this.isBookingOnRequest() &&
 			flowType !== BOOKING_FLOW_TYPE.SEATMAP
@@ -1134,10 +1098,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	render() {
 		const {
 			product,
+			pricing,
 			booking,
 			productTags,
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-			flowType,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router,
 			onDateChange,
@@ -1175,10 +1138,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const dismissTimeoutModal = () => {
 			remove(RESERVATION_SESSION_STORAGE_KEY);
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onDateChange(null);
 			onTimeChange({ id, time: null, defaultSelection: true }, true);
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onPeopleChange({
 				selectionMap: null,
 				groupSize: null,
@@ -1197,6 +1158,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			router.push(getSelectPageURL(id));
 		};
 		const isReservationFlowType = isReservationFlow(product);
+		const flowType = getFlowType(pricing, product);
 
 		if (showLoader) {
 			return <PageLoader />;

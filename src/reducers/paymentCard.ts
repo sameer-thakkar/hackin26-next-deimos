@@ -72,21 +72,21 @@ export const paymentCard = (
 			const { month } = action;
 			return {
 				...state,
-				month: month,
+				month,
 			};
 		}
 		case ActionTypes.SET_CARD_YEAR_EXPIRY: {
 			const { year } = action;
 			return {
 				...state,
-				year: year,
+				year,
 			};
 		}
 		case ActionTypes.SET_CARD_CVV: {
 			const { cvv } = action;
 			return {
 				...state,
-				cvv: cvv,
+				cvv,
 			};
 		}
 		case ActionTypes.SET_CARD_ADDRESS: {
@@ -96,6 +96,20 @@ export const paymentCard = (
 				[key]: val,
 			};
 		}
+		case ActionTypes.SET_CARD_VALIDITY: {
+			const { isValid } = action.payload;
+			return {
+				...state,
+				isValid,
+			};
+		}
+		case ActionTypes.SET_CHECKOUT_PAYMENT_FIELD_VALIDITIES: {
+			const { paymentFieldValidities } = action.payload;
+			return {
+				...state,
+				paymentFieldValidities,
+			};
+		}
 		case ActionTypes.SET_ENCRYPTED_CARD_DETAILS: {
 			const { encryptedFieldName, encryptedFieldValue } = action.payload;
 			return {
@@ -103,16 +117,6 @@ export const paymentCard = (
 				encryptedCardDetails: {
 					...state.encryptedCardDetails,
 					[encryptedFieldName]: encryptedFieldValue,
-				},
-			};
-		}
-		case ActionTypes.SET_ENCRYPTED_CARD_VALIDITY: {
-			const { isValid } = action.payload;
-			return {
-				...state,
-				encryptedCardDetails: {
-					...state.encryptedCardDetails,
-					isValid,
 				},
 			};
 		}

@@ -1,3 +1,5 @@
+import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
+
 import dayjs from 'Utils/dayjsUtil';
 import { isNonEmptyObject } from 'Utils/gen';
 
@@ -156,57 +158,62 @@ export const validateCardDetailsInBookingData = (cardDetails: any) => {
 		year,
 		cvv,
 		encryptedCardDetails,
+		isValid: isCardValid,
+		paymentFieldValidities,
 	} = cardDetails;
 
-	const nameError = () =>
+	const nameError =
 		cardHolderName && cardHolderName.length > 0
 			? ''
 			: strings.CPUD_CARD_ERROR_NAME;
 
+	if (isCardValid) return { isValid: !nameError, error: nameError };
+
 	let numberError, monthError, yearError, cvvError;
 
 	if (isNonEmptyObject(encryptedCardDetails)) {
-		numberError = () =>
-			encryptedCardDetails?.[ADYEN.FIELD_TYPE.CARD_NUMBER]
-				? ''
-				: strings.CPUD_CARD_ERROR_NUMBER;
-		monthError = () =>
-			encryptedCardDetails?.[ADYEN.FIELD_TYPE.EXPIRY_MONTH]
-				? ''
-				: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
-		yearError = () =>
-			encryptedCardDetails?.[ADYEN.FIELD_TYPE.EXPIRY_YEAR]
-				? ''
-				: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
-		cvvError = () =>
-			encryptedCardDetails?.[ADYEN.FIELD_TYPE.CVV]
-				? ''
-				: strings.CPUD_CARD_ERROR_CVV;
+		numberError = encryptedCardDetails[ADYEN.FIELD_TYPE.CARD_NUMBER]
+			? ''
+			: strings.CPUD_CARD_ERROR_NUMBER;
+		monthError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_MONTH]
+			? ''
+			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		yearError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_YEAR]
+			? ''
+			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		cvvError = encryptedCardDetails[ADYEN.FIELD_TYPE.CVV]
+			? ''
+			: strings.CPUD_CARD_ERROR_CVV;
+	} else if (isNonEmptyObject(paymentFieldValidities)) {
+		numberError = paymentFieldValidities[CheckoutFieldType.CARD_NUMBER]
+			? ''
+			: strings.CPUD_CARD_ERROR_NUMBER;
+		monthError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
+			? ''
+			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		yearError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
+			? ''
+			: `${strings.CPUD_CARD_ERROR_MONTH}/${strings.CPUD_CARD_ERROR_YEAR}`;
+		cvvError = paymentFieldValidities[CheckoutFieldType.CVV]
+			? ''
+			: strings.CPUD_CARD_ERROR_CVV;
 	} else {
-		numberError = () =>
-			checkCardDetail(cardNumber, 1, 19, null, null)
-				? ''
-				: strings.CPUD_CARD_ERROR_NUMBER;
-		monthError = () =>
-			checkCardDetail(month, 1, 2, 1, 12)
-				? ''
-				: strings.CPUD_CARD_ERROR_MONTH;
-		yearError = () =>
-			checkCardDetail(year, 2, 2, 17, 99)
-				? ''
-				: strings.CPUD_CARD_ERROR_YEAR;
-		cvvError = () =>
-			checkCardDetail(cvv, 3, 4, null, null)
-				? ''
-				: strings.CPUD_CARD_ERROR_CVV;
+		numberError = checkCardDetail(cardNumber, 1, 19, null, null)
+			? ''
+			: strings.CPUD_CARD_ERROR_NUMBER;
+		monthError = checkCardDetail(month, 1, 2, 1, 12)
+			? ''
+			: strings.CPUD_CARD_ERROR_MONTH;
+		yearError = checkCardDetail(year, 2, 2, 17, 99)
+			? ''
+			: strings.CPUD_CARD_ERROR_YEAR;
+		cvvError = checkCardDetail(cvv, 3, 4, null, null)
+			? ''
+			: strings.CPUD_CARD_ERROR_CVV;
 	}
 
 	const error =
-		nameError() ||
-		numberError() ||
-		monthError() ||
-		yearError() ||
-		cvvError();
+		nameError || numberError || monthError || yearError || cvvError;
 
 	const isValid = !error;
 	return { isValid, error };

@@ -1,0 +1,140 @@
+import styled from 'styled-components';
+
+import colors from 'Static/typography/colors';
+
+export const FormWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	margin-top: 3.2rem;
+
+	@media (max-width: 768px) {
+		margin-top: 0.8rem;
+	}
+`;
+
+export const FormElementWrapper = styled.div<{
+	$errored?: boolean;
+	$halfWidth?: boolean;
+}>`
+	display: flex;
+	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
+	align-items: flex-end;
+
+	@media (max-width: 768px) {
+		margin-top: 2.4rem;
+	}
+`;
+
+export const FieldRowWrapper = styled.div<{ $errored?: boolean }>`
+	display: flex;
+	margin-top: 3.2rem;
+	margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+
+	@media (max-width: 768px) {
+		display: block;
+		margin-top: 0;
+
+		& ${FormElementWrapper}:first-of-type {
+			margin-bottom: ${({ $errored }) => ($errored ? '2rem' : '0')};
+		}
+
+		& ${FormElementWrapper}:last-of-type {
+			margin-top: ${({ $errored }) => ($errored ? '4.4rem' : '2.4rem')};
+		}
+	}
+`;
+
+export const FieldWrapper = styled.div<{
+	$halfWidth?: boolean;
+}>`
+	width: ${({ $halfWidth }) => ($halfWidth ? '50%' : '100%')};
+	padding-right: 2.4rem;
+
+	input {
+		// iframe fields are unable to use custom fonts, matching this field with the iframe fields
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+			Helvetica, Arial, sans-serif !important;
+		font-size: 14px;
+		font-weight: 400;
+		letter-spacing: 0.4px;
+		line-height: 20px;
+	}
+
+	@media (max-width: 768px) {
+		padding-right: 0;
+
+		&:nth-child(2) {
+			padding-left: 1.2rem;
+		}
+	}
+`;
+
+export const InputField = styled.div<{
+	$active?: boolean;
+	$invalid?: boolean;
+}>`
+	border: 1px solid
+		${({ $active, $invalid }: any) =>
+			$invalid
+				? colors.PINK
+				: $active
+				? colors.GREY_DS.G2
+				: colors.GREY_DS.G6};
+	border-radius: 4px;
+	height: 5.4rem;
+	padding: 0 1.6rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	div,
+	span {
+		height: 100%;
+		z-index: 1;
+	}
+`;
+
+export const SecurityTextWrapper = styled.div`
+	margin-top: 3.2rem;
+
+	@media (max-width: 768px) {
+		margin-top: 2.8rem;
+	}
+`;
+
+export const customAdyenStyles = {
+	base: {
+		color: `${colors.GREY_DS.G2} !important`,
+		fontSize: '14px',
+		fontSmoothing: 'antialiased',
+		fontFamily:
+			'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+		fontWeight: '300',
+		letterSpacing: '0.4px',
+		fontFeatureSettings: "'SS04' 1",
+		lineHeight: '20px',
+	},
+	placeholder: {
+		color: colors.GREY_DS.G5,
+	},
+};
+
+export const customCheckoutStyles = {
+	base: {
+		color: `${colors.GREY_DS.G2} !important`,
+		fontSize: '14px',
+		fontSmoothing: 'antialiased',
+		fontFamily:
+			'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+		fontWeight: '300',
+		letterSpacing: '0.4px',
+		fontFeatureSettings: "'SS04' 1",
+		lineHeight: '20px',
+	},
+	placeholder: {
+		base: {
+			color: colors.GREY_DS.G5,
+		},
+	},
+};

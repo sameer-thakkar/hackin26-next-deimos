@@ -26,11 +26,7 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 
-import {
-	makeBooking,
-	makeSeatmapBooking,
-	validateBookingLivePriceBreakup,
-} from 'Thunks/booking';
+import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
@@ -64,9 +60,10 @@ import {
 	setCardLast4,
 	setCardMonthExpiry,
 	setCardNumber,
+	setCardValidity,
 	setCardYearExpiry,
+	setCheckoutPaymentFieldValidities,
 	setEncryptedCardDetails,
-	setEncryptedCardValidity,
 	setPaymentError,
 	setPromoCode,
 	setUserDetails,
@@ -214,34 +211,22 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 			}),
 		);
 	},
-	changeEncryptedCardValidity(isValid: boolean) {
-		dispatch(setEncryptedCardValidity(isValid));
+	setCardValidity(isValid: boolean) {
+		dispatch(setCardValidity(isValid));
+	},
+	setCheckoutPaymentFieldValidities(paymentFieldValidities: boolean) {
+		dispatch(setCheckoutPaymentFieldValidities(paymentFieldValidities));
 	},
 	onUserDetailsChange(userDetails: any) {
 		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
-	makeBooking(
-		bookingRequest: any,
-		successCallback: any,
-		failureCallback: any,
-	) {
-		dispatch(makeBooking(bookingRequest, successCallback, failureCallback));
+	makeBooking({ bookingRequest, successCallback, failureCallback }: any) {
+		dispatch(
+			makeBooking({ bookingRequest, successCallback, failureCallback }),
+		);
 	},
 	setPaymentError({ id, error }: any) {
 		dispatch(setPaymentError({ id, error }));
-	},
-	makeSeatmapBooking(
-		bookingRequest: any,
-		successCallback: any,
-		failureCallback: any,
-	) {
-		dispatch(
-			makeSeatmapBooking(
-				bookingRequest,
-				successCallback,
-				failureCallback,
-			),
-		);
 	},
 	getOrderStatusConfirmation(itineraryId: any) {
 		dispatch(fetchOrderStatusConfirmation(itineraryId));

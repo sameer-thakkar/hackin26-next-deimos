@@ -2,6 +2,7 @@ import Router from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
+import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
@@ -16,7 +17,6 @@ import {
 import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
 import { removeFromCache } from 'Utils/localStorageUtils';
 import {
-	getAvailableDates,
 	getAvailableInventory,
 	getDistinctTimes,
 	getInventoryWithMinPrice,
@@ -1556,3 +1556,30 @@ export const checkIfSaudiGrandPrixProduct = (id?: string | number) =>
 
 export const checkIfArabianGrandPrixProduct = (id?: string | number) =>
 	checkIfBahrainGrandPrixProduct(id) || checkIfSaudiGrandPrixProduct(id);
+
+export const getSeatNumbers = (
+	savedSessions: any,
+	id: any,
+	selectedVariantId: any,
+) => {
+	const seatsList = savedSessions?.[id]?.[selectedVariantId].seats;
+
+	return seatsList?.map(({ row, seatNumbers }: any) =>
+		seatNumbers?.map((seatNum: any) =>
+			row && seatNum ? ` ${row}${seatNum}` : '',
+		),
+	);
+};
+
+export const loadCheckoutLibrary = () => {
+	const CHECKOUT_SCRIPT_ID = 'cko_script_tag';
+	if (!document.getElementById(CHECKOUT_SCRIPT_ID)) {
+		embedScript({
+			id: CHECKOUT_SCRIPT_ID,
+			type: 'text/javascript',
+			scriptAsync: true,
+			scriptSrc: 'https://cdn.checkout.com/js/framesv2.min.js',
+			isServer: typeof window === 'undefined',
+		});
+	}
+};

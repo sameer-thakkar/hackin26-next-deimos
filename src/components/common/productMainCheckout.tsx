@@ -6,10 +6,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 
-import AdyenPaymentFields from 'Components/common/adyenPaymentFields';
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
+import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
+import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
 import {
@@ -20,6 +21,7 @@ import {
 import {
 	getAnalyticsFlowType,
 	getBookButtonText,
+	getFlowType,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -128,28 +130,28 @@ type Props = {
 	currentCity?: any;
 	user?: any;
 	paymentCard?: any;
-	onDateChange?: (...args: any[]) => any;
-	onPeopleChange?: (...args: any[]) => any;
-	onUserDetailsChange?: (...args: any[]) => any;
-	onPromoCodeApply?: (...args: any[]) => any;
-	onPromoCodeInputChange?: (...args: any[]) => any;
-	onSetPromoCode?: (...args: any[]) => any;
-	onUserNameComplete?: (...args: any[]) => any;
-	onCardHolderNameChange?: (...args: any[]) => any;
-	onCardNumberChange?: (...args: any[]) => any;
-	onCardFirst6Change?: (...args: any[]) => any;
-	onCardLast4Change?: (...args: any[]) => any;
-	onMonthChange?: (...args: any[]) => any;
-	onYearChange?: (...args: any[]) => any;
-	onCVVChange?: (...args: any[]) => any;
+	onDateChange: (...args: any[]) => any;
+	onPeopleChange: (...args: any[]) => any;
+	onUserDetailsChange: (...args: any[]) => any;
+	onPromoCodeApply: (...args: any[]) => any;
+	onPromoCodeInputChange: (...args: any[]) => any;
+	onSetPromoCode: (...args: any[]) => any;
+	onUserNameComplete: (...args: any[]) => any;
+	onCardHolderNameChange: (...args: any[]) => any;
+	onCardNumberChange: (...args: any[]) => any;
+	onCardFirst6Change: (...args: any[]) => any;
+	onCardLast4Change: (...args: any[]) => any;
+	onMonthChange: (...args: any[]) => any;
+	onYearChange: (...args: any[]) => any;
+	onCVVChange: (...args: any[]) => any;
 	changeEncryptedCardDetails?: (...args: any[]) => any;
-	changeEncryptedCardValidity?: (...args: any[]) => any;
-	onAddressChange?: (...args: any[]) => any;
-	makeBooking?: (...args: any[]) => any;
-	makeSeatmapBooking?: (...args: any[]) => any;
+	setCardValidity: (...args: any[]) => any;
+	setCheckoutPaymentFieldValidities: (...args: any[]) => any;
+	onAddressChange: (...args: any[]) => any;
+	makeBooking: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	onContinueToPay?: (...args: any[]) => any;
-	onStageChange?: (...args: any[]) => any;
+	onStageChange: (...args: any[]) => any;
 	setPaymentError: (...args: any[]) => any;
 	bookingFlowStage?: number;
 	supportedPaymentMethods?: any;
@@ -157,8 +159,9 @@ type Props = {
 	customPaymentFieldValues?: any;
 	onSettingCustomPaymentFieldValue?: (...args: any[]) => any;
 	fetchUserDetails?: (...args: any[]) => any;
-	onFetchBreakup?: (...args: any[]) => any;
-	onFetchSeatmapBreakup?: (...args: any[]) => any;
+	onFetchBreakup: (...args: any[]) => any;
+	onFetchSeatmapBreakup: (...args: any[]) => any;
+	onFetchCheckoutMetadata: (...args: any[]) => any;
 	cookies?: any;
 	params?: any;
 	host?: string;
@@ -174,6 +177,7 @@ type Props = {
 		product: any;
 	}) => Promise<{ priceDelta: number }>;
 	livePricingReady?: boolean;
+	flowType: string;
 };
 
 type State = any;
@@ -196,11 +200,9 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 	componentDidMount() {
 		const {
 			pricing,
+			product,
 			supportedPaymentMethods,
 			booking: { selectedVariantId },
-			product: { id, flowType: productFlowType },
-			// @ts-expect-error TS(2339): Property 'flowType' does not exist on type 'Readon... Remove this comment to see the full error message
-			flowType,
 			// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			hsid,
 			host,
@@ -209,6 +211,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 		const { paymentMethod } = this.state;
 
+		const { id, flowType: productFlowType } = product;
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
 		const isWhitelabelHost = isWhitelabel({ host });
 		(this as any).isPaxSelectionSkipped =
@@ -224,6 +227,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			pageType: PAGE_TYPE.CHECKOUT,
 			'Flow Type': analyticsFlowType,
 		});
+		const flowType = getFlowType(pricing, product);
 
 		if (
 			!paymentMethod &&
@@ -271,7 +275,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			onPeopleChange,
 			booking: { groupSize },
 		} = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPeopleChange({
 			selectionMap,
 			groupSize,
@@ -280,7 +283,6 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 
 	onGroupSizeChange = (groupSize: any) => {
 		const { onPeopleChange, booking } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPeopleChange({
 			selectionMap: booking?.selectionMap,
 			groupSize,
@@ -427,6 +429,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 				tourId: selectedTourId,
 			});
 		}
+
 		return {
 			product,
 			pricing,
@@ -556,7 +559,8 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			onCardFirst6Change,
 			onCardLast4Change,
 			changeEncryptedCardDetails,
-			changeEncryptedCardValidity,
+			setCardValidity,
+			setCheckoutPaymentFieldValidities,
 			paymentCard,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
@@ -578,11 +582,27 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 					paymentCard={paymentCard}
 					onCardHolderNameChange={onCardHolderNameChange}
 					changeEncryptedCardDetails={changeEncryptedCardDetails}
-					changeEncryptedCardValidity={changeEncryptedCardValidity}
+					setCardValidity={setCardValidity}
 					onCardFirst6Change={onCardFirst6Change}
 					onCardLast4Change={onCardLast4Change}
 					forceValidate={forceValidate}
 					clientKey={publicKey}
+					isMobile
+				/>
+			);
+		}
+
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT) {
+			return (
+				<CheckoutPaymentFields
+					paymentCard={paymentCard}
+					onCardHolderNameChange={onCardHolderNameChange}
+					setCardValidity={setCardValidity}
+					setCheckoutPaymentFieldValidities={
+						setCheckoutPaymentFieldValidities
+					}
+					forceValidate={forceValidate}
+					publicKey={publicKey}
 					isMobile
 				/>
 			);
@@ -692,66 +712,8 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		});
 	};
 
-	makeSeatmapBooking = (
-		successCallback: any,
-		failureCallback: any,
-		customPaymentInfo: any,
-	) => {
-		const {
-			product,
-			pricing,
-			booking,
-			paymentCard,
-			user,
-			makeSeatmapBooking,
-			supportedPaymentMethods,
-			paymentGatewayCredentials,
-			customPaymentFieldValues,
-		} = this.props;
-		const { paymentMethod, userSubscribed } = this.state;
-		const { id } = product;
-		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
-			supportedPaymentMethods,
-			paymentMethod,
-		});
-		const { publicKey } = getPaymentGatewayCredentials({
-			paymentGatewayCredentials,
-			paymentGateway,
-		});
-		const externalPaymentSourceInfo =
-			customPaymentInfo ||
-			// @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
-			customPaymentFieldValues?.[paymentMethod] ||
-			null;
-		const subscriptions = {
-			whatsApp: userSubscribed,
-		};
-		const bookingRequest = {
-			id,
-			product,
-			pricing,
-			booking,
-			paymentCard,
-			customerEmail: getCustomerEmail(user, booking),
-			comment: (this as any).comment,
-			paymentGateway,
-			paymentGatewayType,
-			publicKey,
-			paymentMethod,
-			externalPaymentSourceInfo,
-			subscriptions,
-		};
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		return makeSeatmapBooking(
-			bookingRequest,
-			successCallback,
-			failureCallback,
-		);
-	};
-
 	handlePromoCodeApply = (promoObject: any) => {
 		const { onPromoCodeApply } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onPromoCodeApply(promoObject);
 	};
 
@@ -898,11 +860,7 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 		}
 	};
 
-	makeBooking = (
-		successCallback: any,
-		failureCallback: any,
-		customPaymentInfo: any,
-	) => {
+	initiateBooking = () => {
 		const {
 			product,
 			pricing,
@@ -913,9 +871,12 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 			customPaymentFieldValues,
+			onStageChange,
 		} = this.props;
 		const { paymentMethod, userSubscribed } = this.state;
 		const { id } = product;
+		const { billableCurrency, billablePrice } = this.getProcessedData();
+		const { code } = billableCurrency;
 		const { paymentGateway, paymentGatewayType } = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
@@ -925,10 +886,9 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			paymentGateway,
 		});
 		const externalPaymentSourceInfo =
-			customPaymentInfo ||
-			// @ts-expect-error TS(2538): Type 'null' cannot be used as an index type.
-			customPaymentFieldValues?.[paymentMethod] ||
-			null;
+			paymentMethod && customPaymentFieldValues?.[paymentMethod]
+				? customPaymentFieldValues[paymentMethod]
+				: null;
 		const subscriptions = {
 			whatsApp: userSubscribed,
 		};
@@ -947,7 +907,38 @@ export class ProductMainCheckout extends React.Component<Props, State> {
 			externalPaymentSourceInfo,
 			subscriptions,
 		};
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		return makeBooking(bookingRequest, successCallback, failureCallback);
+
+		const makeCustomBooking = (
+			onSuccess: any,
+			onFailure: any,
+			externalPaymentSourceInfo: any,
+		) =>
+			makeBooking({
+				bookingRequest: {
+					...bookingRequest,
+					externalPaymentSourceInfo,
+				},
+				successCallback: () => {
+					onSuccess();
+					onStageChange();
+				},
+				failureCallback: onFailure,
+			});
+
+		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+			this.makeApplePayBooking({
+				totalAmount: billablePrice,
+				currencyCode: code,
+				callback: makeCustomBooking,
+			});
+		} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
+			this.makeGooglePayBooking({
+				totalAmount: billablePrice,
+				currencyCode: code,
+				callback: makeCustomBooking,
+			});
+		} else {
+			makeBooking({ bookingRequest, successCallback: onStageChange });
+		}
 	};
 }

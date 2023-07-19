@@ -1,7 +1,10 @@
 import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import { fetchPaymentToken } from 'Utils/paymentUtils';
+import {
+	enableCheckoutTokenization,
+	fetchPaymentToken,
+} from 'Utils/paymentUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { setBookingStage } from 'Actions/booking';
@@ -21,17 +24,16 @@ export const initiateMicroauth = (
 	const { paymentTransactionId } = data;
 	const {
 		paymentGateway,
-		paymentCard,
 		booking: { userFields },
 	} = bookingRequest;
-	const { cardFirst6, cardLast4 } = paymentCard;
+	const { issuer_country, token, name, bin, last4 } = paymentToken;
 	const email = getUserEmailFromUserFields({ userFields });
 	const paymentDetails = {
-		token: paymentToken.token,
-		country: paymentToken.country,
-		cardHolderName: paymentToken.cardHolderName,
-		cardFirst6,
-		cardLast4,
+		token,
+		country: issuer_country,
+		cardHolderName: name,
+		cardFirst6: bin,
+		cardLast4: last4,
 	};
 	const microauthCreationData = {
 		email,
@@ -46,13 +48,18 @@ export const initiateMicroauth = (
 		.catch(err => Promise.reject(err));
 };
 
-// @ts-expect-error TS(7031): Binding element 'dispatch' implicitly has an 'any'... Remove this comment to see the full error message
-export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
+export const enterMicroauthFlow = ({
+	dispatch,
+	json,
+	bookingRequest,
+	id,
+}: any) => {
+	enableCheckoutTokenization(bookingRequest);
 	fetchPaymentToken(bookingRequest)
-		.then(paymentToken =>
+		.then((paymentToken: any) =>
 			initiateMicroauth(json, bookingRequest, paymentToken),
 		)
-		.then(res => {
+		.then((res: any) => {
 			dispatch(
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH }),
 			);
@@ -66,28 +73,25 @@ export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
 };
 
 export const verifyMicroauth =
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-
-
-		({ id, microauthTransactionId, microauthRequest, callback }) =>
-		(dispatch: any) => {
-			const request = getPostRequest(microauthRequest);
-			return fetch(
-				`${getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
-				request,
-			)
-				.then(response => response.json())
-				.then(json => Promise.resolve(json))
-				.then(res => {
-					dispatch(setMicroauthResponseData(id, res));
-					if (!res.success) {
-						dispatch(
-							handleMicroauthAttemptFailure({
-								id,
-								status: MICROAUTH_STATUS.FAILED,
-							}),
-						);
-					}
-				})
-				.catch(err => callback(err));
-		};
+	({ id, microauthTransactionId, microauthRequest, callback }: any) =>
+	(dispatch: any) => {
+		const request = getPostRequest(microauthRequest);
+		return fetch(
+			`${getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
+			request,
+		)
+			.then(response => response.json())
+			.then(json => Promise.resolve(json))
+			.then(res => {
+				dispatch(setMicroauthResponseData(id, res));
+				if (!res.success) {
+					dispatch(
+						handleMicroauthAttemptFailure({
+							id,
+							status: MICROAUTH_STATUS.FAILED,
+						}),
+					);
+				}
+			})
+			.catch(err => callback(err));
+	};

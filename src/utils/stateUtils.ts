@@ -54,6 +54,7 @@ export const getCurrenciesMap = (state: any) => {
 export const getCurrencyCodesList = (state: any) => {
 	return Object.keys(state?.currencies?.currenciesMap ?? {});
 };
+
 export const getCurrencyCodesListFromMap = (currenciesMap: any) => {
 	return currenciesMap && Object.keys(currenciesMap);
 };
