@@ -15,13 +15,18 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
-import { trackDateSelected } from 'Utils/analytics';
+import { checkIsMicroband, trackDateSelected } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
-import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
+import { getDateWeekRange } from 'Utils/pricingUtils';
+import {
+	getFlowType,
+	getTourCityCode,
+	hasComboVariants,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
@@ -31,9 +36,11 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 
-import { setBookingDate } from 'Actions/booking';
+import { fetchPricingForRange } from 'Thunks/pricing';
+import { setBookingDate, setBookingTime } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -119,11 +126,21 @@ type BookButtonCardElementsProps = {
 	pricing?: any;
 	booking?: any;
 	onDateChange?: (...args: any[]) => any;
+	onTimeChange?: (...args: any[]) => any;
+	onFetchPricing?: (...args: any[]) => any;
+	resetBookingTime: (...args: any[]) => any;
 	citiesMap?: any;
 	user?: any;
 	cookies?: any;
+	inventory?: any;
 	host: string;
 	scrollToVariantSection?: (...args: any[]) => any;
+};
+
+type onFetchPricingArgs = {
+	id: string | number;
+	lang: string;
+	selectedDate: string;
 };
 
 type BookButtonCardElementsState = any;
@@ -153,8 +170,7 @@ class BookButtonCardElements extends React.Component<
 					flowType: getAnalyticsFlowType(pricing),
 					tgid: id,
 					leadingDays: computeDaysTillExperience(date, timeZone),
-					[ANALYTICS_PROPERTIES.MB_NAME]:
-						mbName === 'Headout' ? null : mbName,
+					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 				});
 			}
 		}
@@ -170,8 +186,8 @@ class BookButtonCardElements extends React.Component<
 	onClickGetTickets = () => {
 		// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
 		const { showDateSelector } = this.props;
-		showDateSelector();
 		this.setState({ isGetTicketsClicked: true });
+		showDateSelector();
 	};
 
 	trackDateSelected = ({ id, date, tourId }: any) => {
@@ -185,24 +201,38 @@ class BookButtonCardElements extends React.Component<
 			tgid: id,
 			date,
 			leadingDays: computeDaysTillExperience(date, timeZone),
-			[ANALYTICS_PROPERTIES.MB_NAME]:
-				mbName === 'Headout' ? null : mbName,
+			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 	};
 
 	getBookingCalendarHTML = () => {
-		// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
-		const { product, showDateSelector } = this.props;
+		const {
+			// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
+			showDateSelector,
+			product,
+			onTimeChange,
+			onFetchPricing,
+			resetBookingTime,
+		} = this.props;
 		const { isGetTicketsClicked } = this.state;
-
+		const isSeatmap =
+			getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
 		return (
 			<Calendar
 				id={String(product?.id)}
 				trackDateSelected={this.trackDateSelected}
 				onClose={showDateSelector}
-				isGetTicketsClicked={isGetTicketsClicked}
-				useGetTicketsClicked
 				changeQueryOnSelection={false}
+				trackCalendarDateSelected={!isSeatmap}
+				onTimeChange={onTimeChange}
+				isGetTicketsClicked={isGetTicketsClicked}
+				useGetTicketsClicked={!isSeatmap}
+				showTimeSlots={isSeatmap}
+				onFetchPricing={onFetchPricing}
+				isSeatmap={isSeatmap}
+				afterDateChange={() => {
+					resetBookingTime({ id: String(product?.id) });
+				}}
 				excludedClassesForClosingCalendar={[
 					'date-selection-wrapper',
 					'date-selection-button',
@@ -287,6 +317,8 @@ class BookButtonCardElements extends React.Component<
 
 					<Conditional
 						if={
+							getFlowType(product) !==
+								BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
 							isInventoryAvailable &&
 							!hasComboVariants(product) &&
 							!isTourGroupOpenDated(product)
@@ -329,6 +361,25 @@ const mapDispatchToProps = (dispatch: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
+	},
+	onTimeChange({ id, time, defaultSelection }: any) {
+		dispatch(setBookingTime({ id, time, defaultSelection }));
+	},
+	onFetchPricing({ id, lang, selectedDate }: onFetchPricingArgs) {
+		const dateRange = getDateWeekRange({ selectedDate }) ?? {};
+		return dispatch(
+			fetchPricingForRange({
+				productId: id,
+				lang: lang,
+				useSeatmapPrices: true,
+				selectedDate,
+				flushExistingInventories: true,
+				...dateRange,
+			}),
+		);
+	},
+	resetBookingTime({ id }: { id: string }) {
+		dispatch(setBookingTime({ id, time: null }));
 	},
 });
 

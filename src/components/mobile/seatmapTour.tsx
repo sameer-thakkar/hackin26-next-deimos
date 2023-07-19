@@ -6,7 +6,8 @@ import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { trackEvent } from 'Utils/analytics';
 import { getDomainConfig } from 'Utils/stateUtils';
 
-import { setBookingVariantId } from 'Actions/booking';
+import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import { clearValidationSeatSelection } from 'Actions/seatSelectionValidation';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -40,48 +41,50 @@ class SeatmapTour extends SeatmapTourBase {
 			onDeleteSeatFromSelectedSeatsValidationDetails,
 			mbName,
 			setPaymentError,
+			onClearSeatSelectionValidation,
+			onTourChange,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
 		const { seatmapLoadStartedTimestamp } = this.state;
 
 		return (
-			<div className='product-page-wrapper product-booking-wrapper'>
-				<div className='seatmap-all-elements-wrapper'>
-					<SeatmapTimeSelection
-						seatSVG={seatSVG}
-						pricing={pricing}
-						product={product}
-						booking={booking}
-						date={selectedDate}
-						filteredTime={selectedTime}
-						onTimeChange={onTimeChange}
-						onSlotChange={this.onSlotChange}
-						onVariantChange={this.onVariantChange}
-						onSeatMapChange={this.onSeatMapChange}
-						availableSeatsMap={availableSeatsMap}
-						onDeleteSeatFromSelectedSeatsValidationDetails={
-							onDeleteSeatFromSelectedSeatsValidationDetails
-						}
-						onFetchSelectedSeatsValidationDetails={
-							onFetchSelectedSeatsValidationDetails
-						}
-						selectedSeatsValidationDetails={
-							selectedSeatsValidationDetails
-						}
-						seatmapLoadStartedTimestamp={
-							seatmapLoadStartedTimestamp
-						}
-						mbName={mbName}
-					/>
-					<PaymentFailureModal
-						booking={booking}
-						setPaymentError={setPaymentError}
-						bookingStatus={this.getBookingStatus()}
-						isMobile
-					/>
-				</div>
-			</div>
+			<>
+				<SeatmapTimeSelection
+					seatSVG={seatSVG}
+					pricing={pricing}
+					product={product}
+					booking={booking}
+					date={selectedDate}
+					filteredTime={selectedTime}
+					onTimeChange={onTimeChange}
+					onTourChange={onTourChange}
+					onSlotChange={this.onSlotChange}
+					onVariantChange={this.onVariantChange}
+					onSeatMapChange={this.onSeatMapChange}
+					availableSeatsMap={availableSeatsMap}
+					onClearSeatSelectionValidation={
+						onClearSeatSelectionValidation
+					}
+					onDeleteSeatFromSelectedSeatsValidationDetails={
+						onDeleteSeatFromSelectedSeatsValidationDetails
+					}
+					onFetchSelectedSeatsValidationDetails={
+						onFetchSelectedSeatsValidationDetails
+					}
+					selectedSeatsValidationDetails={
+						selectedSeatsValidationDetails
+					}
+					seatmapLoadStartedTimestamp={seatmapLoadStartedTimestamp}
+					mbName={mbName}
+				/>
+				<PaymentFailureModal
+					booking={booking}
+					setPaymentError={setPaymentError}
+					bookingStatus={this.getBookingStatus()}
+					isMobile
+				/>
+			</>
 		);
 	}
 }
@@ -93,6 +96,8 @@ const mapStateToProps = (state: any) => {
 
 const mapDispatchToProps = {
 	onVariantChange: setBookingVariantId,
+	onClearSeatSelectionValidation: clearValidationSeatSelection,
+	onTourChange: setBookingTourId,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(SeatmapTour);

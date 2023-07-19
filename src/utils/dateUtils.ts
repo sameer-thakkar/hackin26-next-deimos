@@ -12,6 +12,8 @@ import { strings } from 'Constants/strings';
  * @param timeZone City Timezone, pass 'true' for UTC
  */
 export const format = (date: any, formatAsString: any, timeZone?: boolean) => {
+	if (!date || !formatAsString) return '';
+
 	return dateFormat(date, formatAsString, timeZone);
 };
 

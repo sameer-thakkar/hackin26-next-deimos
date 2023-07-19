@@ -107,7 +107,7 @@ const SectionWrapper = styled.div`
 `;
 
 type Props = {
-	id: string;
+	id?: string;
 	product: any;
 	pricing: any;
 	booking: any;

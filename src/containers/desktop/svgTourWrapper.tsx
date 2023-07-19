@@ -504,7 +504,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(setBookingDate({ id, date }));
 	},
 	onTimeChange({ id, time }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; }' is not ... Remove this comment to see the full error message
 		dispatch(setBookingTime({ id, time }));
 	},
 	onSlotChange({ id, pricing, time, tourId }: any) {

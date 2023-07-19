@@ -6,7 +6,11 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 import { TickSvg } from 'Assets/svg/selectScreen';
 
-import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
+import {
+	checkIsMicroband,
+	trackBookingFlowCTAClick,
+	trackEvent,
+} from 'Utils/analytics';
 import {
 	checkIfArabianGrandPrixProduct,
 	getAnalyticsFlowType,
@@ -267,15 +271,13 @@ export default class SvgTourSlotComponent extends React.Component<Props> {
 			tgid: tourGroupId,
 			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 			flowType: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]:
-				mbName === 'Headout' ? null : mbName,
+			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEATMAP.SEAT_SELECTED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(tourGroupId),
 			[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(pricing),
-			[ANALYTICS_PROPERTIES.MB_NAME]:
-				mbName === 'Headout' ? null : mbName,
+			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			[ANALYTICS_PROPERTIES.SEAT.SECTION]: tour.variantName,
 			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			[ANALYTICS_PROPERTIES.SEAT.PRICE]: priceTagObject.price,

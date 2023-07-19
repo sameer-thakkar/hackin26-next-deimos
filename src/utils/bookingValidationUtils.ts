@@ -95,7 +95,7 @@ export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 	}
 	// @ts-expect-error TS(7034): Variable 'errorsArray' implicitly has type 'any[]'... Remove this comment to see the full error message
 	const errorsArray = [];
-	userFields.forEach((user: any, guestIndex: any) => {
+	userFields?.forEach((user: any, guestIndex: any) => {
 		user.forEach((field: any) => {
 			const {
 				value: fieldValue,

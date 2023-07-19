@@ -354,3 +354,70 @@ export const CrossCircle = (props: React.SVGProps<SVGSVGElement>) => (
 		></path>
 	</svg>
 );
+
+export const Undo = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M5.99984 6.66797L2.6665 10.0013L5.99984 13.3346'
+			stroke='white'
+			stroke-width='1.2'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path
+			d='M13.3332 2.66797V7.33464C13.3332 8.04188 13.0522 8.72016 12.5521 9.22025C12.052 9.72035 11.3737 10.0013 10.6665 10.0013H2.6665'
+			stroke='white'
+			stroke-width='1.2'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+	</svg>
+);
+
+export const TrashCircle = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		width='20'
+		height='20'
+		viewBox='0 0 20 20'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<rect width='20' height='20' rx='10' fill='#F0F0F0' />
+		<path
+			d='M5.5 7H6.5H14.5'
+			stroke='#666666'
+			stroke-width='0.85'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path
+			d='M13.5 7V14C13.5 14.2652 13.3946 14.5196 13.2071 14.7071C13.0196 14.8946 12.7652 15 12.5 15H7.5C7.23478 15 6.98043 14.8946 6.79289 14.7071C6.60536 14.5196 6.5 14.2652 6.5 14V7M8 7V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6V7'
+			stroke='#666666'
+			stroke-width='0.85'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path
+			d='M9 9.5V12.5'
+			stroke='#666666'
+			stroke-width='0.85'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+		<path
+			d='M11 9.5V12.5'
+			stroke='#666666'
+			stroke-width='0.85'
+			stroke-linecap='round'
+			stroke-linejoin='round'
+		/>
+	</svg>
+);

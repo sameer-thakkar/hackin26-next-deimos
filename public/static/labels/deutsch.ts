@@ -1872,4 +1872,29 @@ export const DE = {
 				'Die Preise für dieses Erlebnis können sich zum Zeitpunkt der Buchung aufgrund von kurzfristigen Änderungen durch den lokalen Partner ändern.',
 		},
 	},
+	LTT: {
+		SELECT_TIME: 'Wählen Sie eine Zeit',
+		AVAILABLE_TIME: 'Verfügbare Zeit',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'Dieses Erlebnis ist nur zur folgenden Zeit verfügbar',
+		TWO_PART_SHOW: 'Vorstellung in 2 Teilen',
+		INTERVAL: 'Pause',
+		EDIT: 'Ändern',
+		CLEAR_ALL: 'Alle entfernen',
+		SELECTION_CLEARED: 'Selection cleared',
+		UNDO: 'Undo',
+		TOTAL: 'Total',
+		VIEW_SELECTED_SEATS: 'View selected seats',
+		BACK_TO_SEATMAP: 'Back to the seatmap',
+		SEATS_SELECTED: {
+			SINGLE: '{0} Platz ausgewählt',
+			PLURAL: '{0} Plätze ausgewählt',
+		},
+		SESSION_EXPIRED: {
+			HEADING: 'Oops! This session has expired.',
+			SUBTEXT:
+				'Seems like you need some more time to confirm your selection. Please reselect the seats to proceed with the booking.',
+			CTA: 'Reselect seats',
+		},
+	},
 };

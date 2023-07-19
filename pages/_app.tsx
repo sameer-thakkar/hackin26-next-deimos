@@ -71,6 +71,7 @@ import {
 	initGlobalLocale,
 } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { initializeDynamicViewPorts } from 'Utils/polyfills/dynamicViewPort';
 import { isMultiVariantProduct } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -118,6 +119,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
+	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
 	EVENTS,
@@ -306,6 +308,7 @@ class AppElements extends App {
 		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang } = this.props;
+		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
@@ -651,6 +654,16 @@ class AppElements extends App {
 			'/voucher',
 			location,
 		);
+		const isSeatmapSelectPage =
+			doesCurrentRouteIncludeString(
+				BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+				location,
+			) ||
+			doesCurrentRouteIncludeString(
+				BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+				location,
+			);
+
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
 			location,
@@ -660,7 +673,8 @@ class AppElements extends App {
 			location,
 		);
 		// to hide footer
-		const hideCommonFooter = isPaymentProofPage || isVoucherPage;
+		const hideCommonFooter =
+			isPaymentProofPage || isVoucherPage || isSeatmapSelectPage;
 
 		// to hide Header
 		const hideCommonHeader = isVoucherPage;

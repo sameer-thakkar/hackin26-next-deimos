@@ -4,6 +4,7 @@ import Router from 'next/router';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -34,6 +35,7 @@ import { formatPrice, toFixedWithPrecision } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -49,8 +51,10 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
 	CALENDAR_CONSTS,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
@@ -60,7 +64,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const MoreDatesButtonWrapper = styled.div`
+const MoreDatesButtonWrapper = styled.div<{
+	isNarrow?: boolean;
+	isTourItemWhiteWashed?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -86,7 +93,7 @@ const MoreDatesButtonWrapper = styled.div`
 		align-items: center;
 
 		.more-dates-button-text {
-			margin-top: 0.5rem;
+			margin-top: 0.4rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
@@ -134,10 +141,7 @@ const MoreDatesButtonWrapper = styled.div`
 		}
 	}
 
-	${({
-		// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
-		isTourItemWhiteWashed,
-	}) =>
+	${({ isTourItemWhiteWashed }) =>
 		isTourItemWhiteWashed &&
 		`
 		width: 5.6rem;
@@ -162,6 +166,35 @@ const MoreDatesButtonWrapper = styled.div`
 		}
 	`};
 
+	${({ isNarrow }) =>
+		isNarrow &&
+		`
+		background: transparent;
+		border: none;
+		width: 5.2rem;
+		height: 6.2rem;
+		padding: 0;
+		svg {
+			height: 1.6rem;
+			width: 1.6rem;
+			path {
+				stroke: ${colors.TEXT_BEACH};
+			}
+		}
+		&:hover {
+			border: none;
+			background-color: ${COLORS.GRAY.G8};
+		}
+		.more-dates-button-text {
+			margin-top: 0.4rem;
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+				color: ${colors.TEXT_BEACH} !important;
+				text-decoration: none;
+			}
+		}
+	`};
+
 	@media (max-width: 768px) {
 		margin-right: 0;
 		right: 0;
@@ -169,7 +202,9 @@ const MoreDatesButtonWrapper = styled.div`
 		width: 5.6rem;
 		height: 7.2rem;
 
-		.more-dates-button::after {
+		${({ isNarrow }) =>
+			!isNarrow &&
+			`.more-dates-button::after {
 			content: '';
 			display: block;
 			height: 100%;
@@ -177,7 +212,7 @@ const MoreDatesButtonWrapper = styled.div`
 			width: 1rem;
 			position: absolute;
 			right: -1.1rem;
-		}
+		}`}
 
 		.more-dates-button {
 			.more-dates-button-text {
@@ -261,13 +296,20 @@ type HorizontalDateListProps = {
 	inventoryDate?: any;
 	selectedDate?: string;
 	onDateChange?: (...args: any[]) => any;
+	afterDateChange?: (...args: any[]) => any;
 	onClickMoreDates?: (...args: any[]) => any;
 	onClose?: (...args: any[]) => any;
 	isCalendarOpen?: boolean;
 	cookies?: any;
+	isNarrow?: boolean;
+	isTourItemWhiteWashed?: boolean;
 	hidePrice?: boolean;
 	isCalendarFetchInProgress: boolean;
 	product: any;
+	showTimeSlotsInCalendar?: boolean;
+	booking?: any;
+	inventoryData?: any;
+	routeToBookingFlow?: boolean;
 };
 
 type HorizontalDateListState = any;
@@ -289,8 +331,7 @@ class HorizontalDateList extends React.PureComponent<
 
 	constructor(props: HorizontalDateListProps) {
 		super(props);
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-		const { selectedDate, inventoryData, id, pricing } = this.props;
+		const { selectedDate, inventoryData, id } = this.props;
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
@@ -326,8 +367,7 @@ class HorizontalDateList extends React.PureComponent<
 	};
 
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
-		const { selectedDate, inventoryData, id, pricing } = this.props;
+		const { selectedDate, inventoryData, id } = this.props;
 		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
 
 		// Calculate dates that actually should be displayed in horizontal date list
@@ -351,6 +391,18 @@ class HorizontalDateList extends React.PureComponent<
 			this.onDateBlockClick({
 				selectedDateKey: firstDateToDisplay,
 				defaultSelection: true,
+				isOnMount: true,
+			});
+		}
+	}
+
+	componentDidUpdate(): void {
+		const { inventoryData } = this.props;
+		const { sortedInventoryDates } = inventoryData;
+		const firstAvailDate = sortedInventoryDates[0];
+		if (!this.props.selectedDate) {
+			this.onDateBlockClick({
+				selectedDateKey: firstAvailDate,
 			});
 		}
 	}
@@ -381,10 +433,13 @@ class HorizontalDateList extends React.PureComponent<
 		}
 	}
 
-	onDateBlockClick = ({ selectedDateKey, defaultSelection }: any) => {
+	onDateBlockClick = ({
+		selectedDateKey,
+		defaultSelection,
+		isOnMount,
+	}: any) => {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData,
 			onDateChange,
 			// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
@@ -399,14 +454,34 @@ class HorizontalDateList extends React.PureComponent<
 			onSeatMapDateChange,
 			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
 			isAltFlow,
+			booking,
+			pricing,
 		} = this.props;
 		const { inventoryMap, inventoryStructure } = inventoryData;
+		const { selectedTourId } = booking ?? {};
 		const inventory = inventoryMap?.[selectedDateKey];
 		if (!inventory) {
 			return;
 		}
 
-		if (onSeatMapDateChange) {
+		if (onSeatMapDateChange && !isOnMount) {
+			if (pricing) {
+				const { availabilities } = pricing;
+				const allTimes = getDistinctTimes(
+					availabilities,
+					{ date: selectedDateKey },
+					true,
+				);
+				// @ts-expect-error TS(2345): Argument of type '{ date: any; leadingDays: number... Remove this comment to see the full error message
+				trackDateSelected({
+					eventName: ANALYTICS_EVENTS.QUICK_DATE_SELECTED,
+					date: selectedDateKey,
+					tgid: id,
+					flowType: BOOKING_FLOW_TYPE.SEATMAP,
+					tourId: selectedTourId,
+					[ANALYTICS_PROPERTIES.NO_OF_TIME_SLOTS]: allTimes?.length,
+				});
+			}
 			onSeatMapDateChange(selectedDateKey);
 		} else {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -438,7 +513,6 @@ class HorizontalDateList extends React.PureComponent<
 			// @ts-expect-error TS(2339): Property 'comparisonTableProductInfo' does not exi... Remove this comment to see the full error message
 			comparisonTableProductInfo: { cityCode },
 			pricing,
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			booking,
 		} = this.props;
 		const { selectedTourId } = booking;
@@ -477,15 +551,14 @@ class HorizontalDateList extends React.PureComponent<
 	getDateBlocks = () => {
 		const {
 			selectedDate,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData,
 			hidePrice,
-			// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
-			isTourItemWhiteWashed,
 			// @ts-expect-error TS(2339): Property 'currenciesMap' does not exist on type 'R... Remove this comment to see the full error message
 			currenciesMap,
 			isCalendarFetchInProgress,
 			product,
+			isTourItemWhiteWashed = false,
+			isNarrow = false,
 		} = this.props;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -495,13 +568,18 @@ class HorizontalDateList extends React.PureComponent<
 		const shouldShowLoader =
 			isLivePricingEnabled && isCalendarFetchInProgress;
 
-		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
-		const dateBlocks = [];
-		const datesToDisplay = (this as any).datesToDisplay;
+		const dateBlocks: any[] = [];
+		const datesToDisplay = isNarrow
+			? (this as any).datesToDisplay.slice(
+					0,
+					SHOW_MAX_DATES_COMPARISION_TABLE,
+			  )
+			: (this as any).datesToDisplay;
 		const { inventoryMap, currency } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 
 		datesToDisplay.forEach((dateStr: any, i: any) => {
+			if (dateStr === 'Invalid Date') return;
 			const inventory = inventoryMap?.[dateStr];
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
@@ -513,8 +591,10 @@ class HorizontalDateList extends React.PureComponent<
 			const minInventory = minInventoryMap.get(dateStr);
 			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
 			let priceAsString = 'NA';
+			let isDiscounted = false;
 			if (priceTag) {
-				const { price, currency } = priceTag;
+				const { price, currency, discount } = priceTag;
+				if (discount) isDiscounted = true;
 				const priceTagCurrency = currenciesMap[currency];
 				priceAsString = formatPrice(price, priceTagCurrency, true);
 				// Round up the price when length is more than 6
@@ -541,12 +621,13 @@ class HorizontalDateList extends React.PureComponent<
 					isHighlighted={selectedDate === dateStr}
 					price={priceAsString}
 					hidePrice={hidePrice}
+					isNarrow={isNarrow}
 					isWhiteWashed={isTourItemWhiteWashed}
 					isLoading={shouldShowLoader}
+					isDiscounted={isDiscounted}
 				/>,
 			);
 		});
-		// @ts-expect-error TS(7005): Variable 'dateBlocks' implicitly has an 'any[]' ty... Remove this comment to see the full error message
 		return dateBlocks;
 	};
 
@@ -557,14 +638,13 @@ class HorizontalDateList extends React.PureComponent<
 	};
 
 	getMoreDatesButton() {
-		// @ts-expect-error TS(2339): Property 'isTourItemWhiteWashed' does not exist on... Remove this comment to see the full error message
-		const { onClickMoreDates, isTourItemWhiteWashed } = this.props;
-
+		const { onClickMoreDates, isTourItemWhiteWashed, isNarrow } =
+			this.props;
 		return (
 			<MoreDatesButtonWrapper
 				onClick={onClickMoreDates}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				isTourItemWhiteWashed={isTourItemWhiteWashed}
+				isNarrow={isNarrow}
 			>
 				<div className='more-dates-button'>
 					<CalendarIconSvg />
@@ -578,10 +658,12 @@ class HorizontalDateList extends React.PureComponent<
 
 	getDatesToDisplay = ({ toStartDate }: any) => {
 		// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
-		const { isComparisonTable, inventoryData } = this.props;
+		const { isComparisonTable, inventoryData, isNarrow, selectedDate } =
+			this.props;
 		// @ts-expect-error TS(7034): Variable 'firstDateInView' implicitly has type 'an... Remove this comment to see the full error message
 		let firstDateInView;
-		if (toStartDate) {
+		if (isNarrow) firstDateInView = dayjs(selectedDate);
+		else if (toStartDate) {
 			firstDateInView = dayjs(toStartDate);
 		} else {
 			const { sortedInventoryDates } = inventoryData;
@@ -591,7 +673,7 @@ class HorizontalDateList extends React.PureComponent<
 		}
 		const datesToDisplay = [
 			...Array(
-				isComparisonTable
+				isComparisonTable || isNarrow
 					? SHOW_MAX_DATES_COMPARISION_TABLE
 					: (this as any).SHOW_MAX_DATES,
 			),
@@ -599,7 +681,7 @@ class HorizontalDateList extends React.PureComponent<
 			// @ts-expect-error TS(7005): Variable 'firstDateInView' implicitly has an 'any'... Remove this comment to see the full error message
 			firstDateInView
 				.clone()
-				.add(i, 'days')
+				.add(isNarrow ? i - 1 : i, 'days')
 				.locale('en')
 				.format('YYYY-MM-DD'),
 		);
@@ -609,7 +691,6 @@ class HorizontalDateList extends React.PureComponent<
 
 	/* Show more dates button if any available date not in list*/
 	shouldShowMoreDatesButton = () => {
-		// @ts-expect-error TS(2551): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { inventoryMap, sortedInventoryDates } = this.props.inventoryData;
 		if (!(this as any).datesToDisplay || !inventoryMap) {
 			return false;
@@ -622,7 +703,6 @@ class HorizontalDateList extends React.PureComponent<
 
 	computeIsDateSoldOutMap() {
 		const {
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData: { inventoryMap },
 		} = this.props;
 		return Object.keys(inventoryMap).map(date => [
@@ -640,7 +720,6 @@ class HorizontalDateList extends React.PureComponent<
 		}
 		// Else first date within selected date - 2 days is the start date.
 		const {
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData: { sortedInventoryDates },
 		} = this.props;
 		const toStartDate = dayjs(selectedDate).subtract(2, 'days');
@@ -653,7 +732,6 @@ class HorizontalDateList extends React.PureComponent<
 	sendAnalyticsEvent = () => {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData: { inventoryStructure },
 		} = this.props;
 		const isMultiTour = !isSingleTourProduct(inventoryStructure);
@@ -670,11 +748,11 @@ class HorizontalDateList extends React.PureComponent<
 
 	render() {
 		const {
-			// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 			inventoryData,
 			id,
 			isCalendarOpen,
 			onClose,
+			afterDateChange,
 			hidePrice,
 			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Reado... Remove this comment to see the full error message
 			isSeatMap,
@@ -682,6 +760,8 @@ class HorizontalDateList extends React.PureComponent<
 			isAltFlow,
 			// @ts-expect-error TS(2339): Property 'isLtt' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			isLtt,
+			showTimeSlotsInCalendar,
+			routeToBookingFlow,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -705,6 +785,9 @@ class HorizontalDateList extends React.PureComponent<
 					<Calendar
 						id={id}
 						onClose={onClose}
+						routeToBookingFlow={routeToBookingFlow}
+						showTimeSlots={showTimeSlotsInCalendar}
+						trackCalendarDateSelected={!isSeatMap}
 						excludedClassesForClosingCalendar={[
 							'more-dates-button',
 							'more-dates-button-wrapper',
@@ -714,6 +797,7 @@ class HorizontalDateList extends React.PureComponent<
 						isSeatmap={isSeatMap}
 						isAltFlow={isAltFlow}
 						isLtt={isLtt}
+						afterDateChange={afterDateChange}
 					/>
 				</Conditional>
 			</DateListWrapper>
@@ -726,9 +810,11 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	inventoryData: getCalendarInventories(state, ownProps.id),
 	citiesMap: getCitiesMap(state),
-	selectedDate: getBooking(state, ownProps.id)?.selectedDate,
+	selectedDate:
+		ownProps.selectedDate ?? getBooking(state, ownProps.id)?.selectedDate,
 	currenciesMap: getCurrenciesMap(state),
 	product: getProduct(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
 	isCalendarFetchInProgress: getCalendarFetchStatus({
 		state,
 		id: ownProps.id,

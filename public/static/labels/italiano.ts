@@ -1895,4 +1895,29 @@ export const IT = {
 				"I prezzi per questa esperienza potrebbero cambiare al momento della prenotazione per via di modifiche dell'ultimo minuto apportate dal partner locale.",
 		},
 	},
+	LTT: {
+		SELECT_TIME: 'Seleziona un orario',
+		AVAILABLE_TIME: 'Orario disponibile',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			"Questa esperienza è disponibile solo nell'orario di seguito",
+		TWO_PART_SHOW: 'Spettacolo in due parti',
+		INTERVAL: 'Intervallo',
+		EDIT: 'Modifica',
+		CLEAR_ALL: 'Cancella tutto',
+		SELECTION_CLEARED: 'Selezione cancellata',
+		UNDO: 'Annulla',
+		TOTAL: 'Totale',
+		VIEW_SELECTED_SEATS: 'Visualizza posti selezionati',
+		BACK_TO_SEATMAP: 'Torna alla mappa dei posti',
+		SEATS_SELECTED: {
+			SINGLE: '{0} posto selezionato',
+			PLURAL: '{0} posti selezionati',
+		},
+		SESSION_EXPIRED: {
+			HEADING: 'Ops! Sessione scaduta.',
+			SUBTEXT:
+				'Forse hai bisogno di più tempo per confermare la tua scelta. Seleziona di nuovo i posti per procedere con la prenotazione.',
+			CTA: 'Seleziona di nuovo i posti',
+		},
+	},
 };

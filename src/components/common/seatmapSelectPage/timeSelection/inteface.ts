@@ -1,0 +1,20 @@
+export type FilterTimeProps = {
+	product?: any;
+	pricing?: any;
+	date?: string;
+	filteredTime?: string;
+	location?: any;
+	onTimeChange?: (...args: any[]) => any;
+	fetchPricing?: (...args: any[]) => any;
+	onConfirm?: () => void;
+	autoSelect?: boolean;
+	routeToBookingFlow?: boolean;
+	lang?: string;
+	showContinueButton?: boolean;
+	booking?: any;
+	inventoryData?: any;
+	isInCalendar?: boolean;
+	isInDateTimeDrawer?: boolean;
+	highlightSelectedTimeSlot?: boolean;
+	showSpinningLoader?: boolean;
+};

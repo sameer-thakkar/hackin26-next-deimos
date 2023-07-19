@@ -1,0 +1,100 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
+import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
+import { seatmapSeatSelectionPanelProps } from 'Components/desktop/seatmapSeatSelectionPanel/interface';
+import {
+	BottomBar,
+	PanelWrapper,
+	TourHeader,
+} from 'Components/desktop/seatmapSeatSelectionPanel/styles';
+
+import ButtonLoader from 'Assets/svg/buttonLoader';
+
+import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
+import { getProduct } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
+
+const SeatmapSeatSelectionPanel = ({
+	tgid,
+	selectedSeats,
+	currency,
+	clearSelectedSeats,
+	seatRemoved,
+	invalidBookableFromSelectedSeats,
+	onSeatAdd,
+	onEdit,
+	onNextClick,
+	nextButtonClicked,
+	isClosing = false,
+	hasPromotionBanner,
+}: seatmapSeatSelectionPanelProps) => {
+	const savedSeats = useRef([]);
+	const product = useSelector(state => getProduct(state, tgid));
+	const { name, id } = product;
+	const { totalPrice, scratchPrice } = getTotalPriceWithCurrency(
+		selectedSeats,
+		currency,
+	);
+
+	const [isLoading, setLoading] = useState(false);
+
+	useEffect(() => {
+		if (isLoading && !nextButtonClicked) {
+			setLoading(false);
+		}
+	}, [isLoading, nextButtonClicked]);
+
+	return (
+		<PanelWrapper
+			hasPromotionBanner={hasPromotionBanner}
+			closing={isClosing}
+		>
+			<TourHeader>
+				<div className='content'>
+					<div className='tour-name'>{name}</div>
+					<DateTimeDetails id={tgid} />
+				</div>
+				<div className='edit-cta' onClick={onEdit}>
+					{strings.LTT.EDIT}
+				</div>
+			</TourHeader>
+			<SeatmapSeatsContainer
+				id={product?.id}
+				clearSelectedSeats={clearSelectedSeats}
+				seatRemoved={seatRemoved}
+				invalidBookableFromSelectedSeats={
+					invalidBookableFromSelectedSeats
+				}
+				currency={currency}
+				onSeatAdd={onSeatAdd}
+				selectedSeats={selectedSeats}
+				savedSeats={savedSeats}
+			/>
+			<BottomBar
+				isLoading={isLoading}
+				hasSeats={(selectedSeats && selectedSeats.length > 0) ?? false}
+			>
+				<div className='price-section'>
+					<div className='desc'>{strings.LTT.TOTAL}</div>
+					<div className='prices'>
+						<div className='scratch-price'>{scratchPrice}</div>
+						<div className='price'>{totalPrice}</div>
+					</div>
+				</div>
+				<button
+					onClick={() => {
+						setLoading(true);
+						!nextButtonClicked && onNextClick();
+					}}
+				>
+					{isLoading ? <ButtonLoader /> : strings.CONTINUE}
+				</button>
+			</BottomBar>
+		</PanelWrapper>
+	);
+};
+
+export default SeatmapSeatSelectionPanel;

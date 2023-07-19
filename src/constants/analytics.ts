@@ -1,4 +1,5 @@
 export const ANALYTICS_PROPERTIES = {
+	NO_OF_TIME_SLOTS: 'Number Of Time Slots',
 	TGID: 'Tour Group ID',
 	TID: 'Tour ID',
 	VID: 'Variant ID',
@@ -126,6 +127,11 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
+	UNDO_DELETION_CLICKED: 'Seatmap Page Seat Undo Clicked',
+	CLEAR_ALL_CLICKED: 'Seatmap Page Clear All Seats Clicked',
+	EDIT_CLICKED: 'Seatmap Page Edit Datetime Clicked',
+	REDIRECT_CLICKED: 'Seatmap Page Redirect To Show Page Clicked',
+	QUICK_DATE_SELECTED: 'Quick Date Selected',
 	SIGN_IN_STEP_1: 'Sign In Clicked Step1',
 	MIN_PAX_BANNER_VIEWED: 'Select Page ProductBanner Viewed',
 	EXP_COMPONENT_LOADED: 'Experiment Component Loaded',

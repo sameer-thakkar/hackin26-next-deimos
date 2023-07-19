@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -20,27 +21,38 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const SingleTourDateSectionWrapper = styled.div`
-	width: 40rem;
-	padding: 1.2rem 1.6rem;
+const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
+	width: ${({ isNarrow }) => (isNarrow ? '100%' : '40rem')};
+	padding: ${({ isNarrow }) => (isNarrow ? '1.6rem' : '1.2rem 1.6rem')};
 	border-radius: 6px;
 	cursor: default;
 	background-color: ${colors.FADED_PALE};
 
 	.availability-text {
-		margin-bottom: 0.8rem;
+		margin-bottom: ${({ isNarrow }) => (isNarrow ? '0.6rem' : '0.8rem')};
 
 		span {
-			&& {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-				color: ${colors.GREY['44']};
-			}
+			${({ isNarrow }) =>
+				getFontDetailsByLabel(
+					isNarrow
+						? TYPE_LABELS.UI_LABEL_REGULAR
+						: TYPE_LABELS.HEADING_XS,
+				)};
+			color: ${({ isNarrow }) =>
+				isNarrow ? COLORS.TEXT.PEACHY_ORANGE_3 : colors.GREY['44']};
+			font-size: ${({ isNarrow }) => isNarrow && '1.4rem'};
 		}
 	}
 
 	.date-time {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		color: ${colors.GREY['44']};
+		${({ isNarrow }) =>
+			getFontDetailsByLabel(
+				isNarrow
+					? TYPE_LABELS.UI_LABEL_LARGE_HEAVY
+					: TYPE_LABELS.HEADING_SMALL,
+			)};
+		color: ${({ isNarrow }) =>
+			isNarrow ? COLORS.TEXT.PEACHY_ORANGE_3 : colors.GREY['44']};
 	}
 
 	@media (max-width: 768px) {
@@ -56,6 +68,8 @@ type SingleTourDateSectionProps = {
 	inventoryData: any;
 	changeDate: (...args: any[]) => any;
 	changeTime: (...args: any[]) => any;
+	showDateOnly?: boolean;
+	isNarrow?: boolean;
 };
 
 const SingleTourDateSection = ({
@@ -64,12 +78,14 @@ const SingleTourDateSection = ({
 	inventoryData,
 	changeDate,
 	changeTime,
+	showDateOnly = false,
+	isNarrow = false,
 }: SingleTourDateSectionProps) => {
 	const { inventoryMap } = inventoryData;
 	const dateMap = inventoryMap;
-	const date =
-		Object.keys(dateMap)?.length === 1 ? Object.keys(dateMap)[0] : null;
-	const isSingleTime = !!date && dateMap?.[date]?.length === 1;
+	const date = Object.keys(dateMap)[0];
+	const isSingleTime =
+		!showDateOnly && !!date && dateMap?.[date]?.length === 1;
 	const time =
 		isSingleTime &&
 		(Object as any).values(dateMap?.[date])?.[0]?.['startTime'];
@@ -82,8 +98,8 @@ const SingleTourDateSection = ({
 	const getDateTimeText = () => {
 		const dateTime = time ? dayjs(`${date} ${time}`) : dayjs(date);
 		return isSingleTime
-			? dateTime.format(`ddd, D MMM YYYY, h:mm`)
-			: dateTime.format('ddd, D MMM YYYY');
+			? dateTime.format(`ddd, MMM D, YYYY, h:mm`)
+			: dateTime.format('ddd, MMM D, YYYY');
 	};
 
 	if (!date) {
@@ -95,7 +111,7 @@ const SingleTourDateSection = ({
 	}
 
 	return (
-		<SingleTourDateSectionWrapper>
+		<SingleTourDateSectionWrapper isNarrow={isNarrow}>
 			<div className='availability-text'>
 				<LSpan>
 					{isSingleTime

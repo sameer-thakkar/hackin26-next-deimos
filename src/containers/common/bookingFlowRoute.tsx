@@ -37,7 +37,6 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
-	HSID_DEFAULT_VALUE,
 	NORMAL_BOOKING_FLOW,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -107,13 +106,6 @@ const SvgTourScreenMobile = dynamic(
 );
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
-	{
-		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
-		loading: PageLoader,
-	},
-);
-const SeatmapSelectScreenMobile = dynamic(
-	() => import('Containers/mobile/seatmapSelectScreen'),
 	{
 		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
 		loading: PageLoader,
@@ -375,10 +367,15 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SEATMAP_SELECT:
 			return isDesktop ? (
-				<SelectScreenDesktop preSelectFirstAvailableTour />
+				<SeatmapTourScreenDesktop
+					bookingFlowMountTime={bookingFlowMountTime}
+				/>
 			) : (
-				<SeatmapSelectScreenMobile />
+				<SeatmapTourScreenMobile
+					bookingFlowMountTime={bookingFlowMountTime}
+				/>
 			);
+
 		case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
 			return isDesktop ? (
 				<SeatmapTourScreenDesktop

@@ -1,110 +1,39 @@
 import React from 'react';
-import styled from 'styled-components';
 
-import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
+import Conditional from 'Components/common/conditional';
+import SeatMapSelectionPanel from 'Components/desktop/seatmapDateTimeSelectionPanel';
+import SeatmapSeatSelectionPanel from 'Components/desktop/seatmapSeatSelectionPanel';
+
+import {
+	checkIsMicroband,
+	trackBookingFlowCTAClick,
+	trackEvent,
+} from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { hideChatWidget } from 'Utils/chatUtils';
 import { log } from 'Utils/logUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	ANALYTICS_FLOW_TYPE,
 	SEATMAP_RESIZE_THRESHOLD,
 	seatMapListenerType,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
-import { notify } from '../common/notify';
 import PageLoader from '../common/pageLoader';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 
-import SeatmapSeatsColumn from './seatmapSeatsColumn';
-
-const SeatmapTimesWrapper = styled.div`
-	.seatmap-wrapper {
-		float: left;
-		left: 0;
-		flex: 4 !important;
-		transition: all 0.2s ease-in-out;
-		width: 100%;
-		height: 92.5vh;
-		position: relative;
-
-		iframe {
-			width: 100%;
-			height: 100%;
-			border: none;
-			position: absolute;
-
-			body {
-				margin: 0;
-			}
-		}
-	}
-
-	.seats-column-wrapper {
-		display: flex;
-		flex-direction: column;
-		flex: 1 !important;
-		overflow: hidden;
-		position: relative;
-
-		.seats-text-wrapper {
-			border-bottom: 1px solid ${colors.GREY.EB};
-			padding: 3em 0 1em 1.9em;
-
-			span {
-				font-family: ${fonts.HALYARD.DISPLAY};
-				font-size: 1.8em;
-				font-weight: 500;
-				color: ${colors.CHARCOAL};
-			}
-		}
-
-		.seats-wrapper {
-			padding: 1em 0;
-			height: 100%;
-			overflow-y: auto;
-		}
-
-		float: right;
-		right: 0;
-		width: 30em;
-		text-align: center;
-
-		&.has-seats {
-			.no-seats-wrapper {
-				overflow: hidden;
-			}
-
-			.seats-wrapper {
-				height: calc(100% - 14.4rem);
-			}
-		}
-
-		.no-seats-wrapper {
-			transition: all 0.2s ease-out;
-			padding: 1.6rem 2em 1rem;
-		}
-
-		.seats-wrapper {
-			padding: 1.2rem 0;
-			height: calc(100% - 14.4rem);
-			overflow-y: auto;
-			transition: all 0.2s ease-out;
-		}
-	}
-`;
-
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	deviceType = 'DESKTOP';
-
+	seatmapIframe: HTMLIFrameElement | null = null;
 	refreshTime = Date.now();
 
 	componentDidMount() {
+		hideChatWidget();
 		window.addEventListener('message', message =>
 			this.processMessage(message),
 		);
@@ -118,6 +47,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		} = this.props;
 		const { tourMap } = pricing;
 		window.addEventListener('resize', this.onIframeResized);
+		if (window && window?.localStorage?.getItem('@UrgencyBanner'))
+			this.setState({ hasPromotionBanner: true });
 		if (date && filteredTime) {
 			const tourId = getAvailableTourId(
 				{ time: filteredTime, date },
@@ -128,8 +59,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			this.setState(() => ({
 				seatmapLoadStartedTimestamp: Date.now(),
 			}));
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onSlotChange({
+			onSlotChange?.({
 				time: filteredTime,
 				tourId,
 			});
@@ -165,8 +95,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				this.setState(() => ({
 					seatmapLoadStartedTimestamp: Date.now(),
 				}));
-				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-				onSlotChange({
+				onSlotChange?.({
 					time: nextProps.filteredTime,
 					tourId,
 				});
@@ -178,13 +107,49 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 	}
 
-	componentDidUpdate(prevProps: any) {
-		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
-		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
-		const { currentSelectedSeats, toastMessageShown } = this.state || {};
+	componentDidUpdate(prevProps: any, prevState: any) {
+		const {
+			selectedSeatsValidationDetails,
+			onSeatMapChange,
+			onClearSeatSelectionValidation,
+		} = this.props;
+		const {
+			currentSelectedSeats,
+			// @ts-expect-error TS(2339): Property 'toastMessageShown' does not exist on ... Remove this comment to see the full error message
+			toastMessageShown,
+			isSeatSelectionPanelOpen,
+			seatmapLoaded,
+			isSeatSelectionPanelClosing,
+		} = this.state || {};
 		// @ts-expect-error TS(2339)
 		const { isFetching, isSelectedSeatsValid } =
 			selectedSeatsValidationDetails;
+
+		if (
+			isSeatSelectionPanelOpen &&
+			!isSeatSelectionPanelClosing &&
+			(!currentSelectedSeats || currentSelectedSeats?.length === 0)
+		) {
+			this.setState({ isSeatSelectionPanelClosing: true });
+			setTimeout(() => {
+				this.setState({
+					isSeatSelectionPanelOpen: false,
+					isSeatSelectionPanelClosing: false,
+				});
+			}, 150);
+		}
+		if (
+			!isSeatSelectionPanelOpen &&
+			seatmapLoaded &&
+			currentSelectedSeats &&
+			currentSelectedSeats?.length
+		)
+			this.setState({ isSeatSelectionPanelOpen: true });
+		if (
+			prevState.currentSelectedSeats?.length > 0 &&
+			currentSelectedSeats.length === 0
+		)
+			onClearSeatSelectionValidation();
 		if (
 			selectedSeatsValidationDetails !==
 			prevProps.selectedSeatsValidationDetails
@@ -197,7 +162,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					invalidBookableFromSelectedSeats ?? {},
 				)[0];
 				const { unvalidityReason } =
-					invalidBookableFromSelectedSeats[errorSeat];
+					invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
 				this.setState(
 					{
 						toastMessageShown: true,
@@ -212,15 +177,14 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							eventName: 'Error Viewed',
 							'Error Message': errorMessage,
 						});
-						notify.show(errorMessage, 'error', 4000);
 					},
 				);
 			}
-
 			if (!isFetching && isSelectedSeatsValid) {
 				onSeatMapChange({
 					seatMapInfo: currentSelectedSeats,
 				});
+				onClearSeatSelectionValidation();
 			}
 		}
 	}
@@ -231,24 +195,29 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 	onIframeResized = () => {
 		log('iframe resized');
-		const iframeWindow = (this as any).seatmapIframe.contentWindow;
-		const newHeight = iframeWindow.outerHeight;
-		const newWidth = iframeWindow.outerWidth;
+		const iframeWindow = this.seatmapIframe?.contentWindow;
+		const newHeight = iframeWindow?.outerHeight ?? 0;
+		const newWidth = iframeWindow?.outerWidth ?? 0;
+		const seatmapHeight = parseFloat(this.seatmapIframe?.height ?? '0');
+		const seatmapWidth = parseFloat(this.seatmapIframe?.width ?? '0');
 		if (
-			Math.abs(newHeight - (this as any).seatmapIframe.height) >
-				SEATMAP_RESIZE_THRESHOLD ||
-			Math.abs(newWidth - (this as any).seatmapIframe.width) >
-				SEATMAP_RESIZE_THRESHOLD
+			Math.abs(newHeight - seatmapHeight) > SEATMAP_RESIZE_THRESHOLD ||
+			Math.abs(newWidth - seatmapWidth) > SEATMAP_RESIZE_THRESHOLD
 		) {
 			this.refreshTime = Date.now();
 			this.forceUpdate();
 		}
 	};
 
+	addSeatWithId = (id: any) => {
+		const { currentSelectedSeats } = this.state || {};
+		if (currentSelectedSeats) {
+			this.sendMessageToIframe(seatMapListenerType.addSeat, { id });
+		}
+	};
+
 	removedSeatWithId = (id: any) => {
 		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
-		notify.show(strings.VPSM_SEAT_REMOVED, 'success', 2000);
-		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
 		if (currentSelectedSeats) {
 			onDeleteSeatFromSelectedSeatsValidationDetails(id);
@@ -256,8 +225,56 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 	};
 
+	undoSeatClear = () => {
+		const {
+			product: { id },
+		} = this.props;
+		const { savedSeats, undoTimeoutRef } = this.state;
+		savedSeats?.forEach((seat: any) => {
+			const { seatCode, seatSection, description, price, discounted } =
+				seat;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.UNDO_DELETION_CLICKED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]:
+					ANALYTICS_FLOW_TYPE.HIFI_SEATMAP,
+				[ANALYTICS_PROPERTIES.SEAT.NUMBER]: seatCode,
+				[ANALYTICS_PROPERTIES.SEAT.SECTION]: seatSection,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTED]: !!description,
+				[ANALYTICS_PROPERTIES.SEAT.RESTRICTION_REASON]: description,
+				[ANALYTICS_PROPERTIES.SEAT.PRICE]: price,
+				[ANALYTICS_PROPERTIES.SEAT.DISCOUNTED]: discounted,
+			});
+			this.addSeatWithId?.(seat.id);
+		});
+
+		if (undoTimeoutRef) clearTimeout(undoTimeoutRef);
+		this.setState({
+			showUndo: false,
+			savedSeats: [],
+			undoTimeoutRef: null,
+		});
+	};
+
+	onClear = () => {
+		const { onClearSeatSelectionValidation } = this.props;
+		const { currentSelectedSeats: seats } = this.state;
+		onClearSeatSelectionValidation();
+		const timeoutRef = setTimeout(() => {
+			this.setState({
+				savedSeats: [],
+				showUndo: false,
+			});
+		}, 4000);
+		this.setState({
+			savedSeats: seats,
+			showUndo: true,
+			undoTimeoutRef: timeoutRef,
+		});
+		this.clearSeats(false);
+	};
+
 	submittingSeatsUsingColumn = () => {
-		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
 		const {
 			onFetchSelectedSeatsValidationDetails,
@@ -269,8 +286,8 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		const { id, selectedTime, selectedDate, selectedTourId } = booking;
 		const { venueId } = product;
 		if (
-			(this as any).seatmapIframe &&
-			(this as any).seatmapIframe.contentWindow &&
+			this.seatmapIframe &&
+			this.seatmapIframe.contentWindow &&
 			currentSelectedSeats &&
 			currentSelectedSeats.length > 0
 		) {
@@ -279,8 +296,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				tgid: product.id,
 				// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'null | un... Remove this comment to see the full error message
 				flowType: getAnalyticsFlowType(pricing),
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			});
 			this.setState(
 				{
@@ -316,64 +332,72 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
-			// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 			currentSelectedSeats: seats,
 			// @ts-expect-error TS(2339): Property 'currentCurrency' does not exist on type ... Remove this comment to see the full error message
 			currentCurrency: currency,
-			// @ts-expect-error TS(2339): Property 'currentInventoryMap' does not exist on t... Remove this comment to see the full error message
-			currentInventoryMap: inventoryMap,
-			// @ts-expect-error TS(2339): Property 'seatmapLoaded' does not exist on type '{... Remove this comment to see the full error message
 			seatmapLoaded,
 			// @ts-expect-error TS(2339): Property 'nextButtonClicked' does not exist on typ... Remove this comment to see the full error message
 			nextButtonClicked,
+			showUndo,
+			isSeatSelectionPanelOpen,
+			isSeatSelectionPanelClosing,
+			hasPromotionBanner,
 		} = this.state;
+
 		return (
-			<div className={'seatmap-time-selection-wrapper has-seats-column'}>
-				{!seatmapLoaded ? <PageLoader /> : null}
-				<SeatmapTimesWrapper className='seatmap-times-wrapper'>
-					{filteredTime ? (
-						/* have date & filtered-time as a key to force re-render on change of date or time */
-						<div className='seatmap-wrapper'>
-							<iframe
-								title='Seat Selection'
-								// @ts-expect-error
-								marginWidth='0'
-								// @ts-expect-error
-								marginHeight='0'
-								frameBorder='0'
-								key={`${date}-${filteredTime}-${this.refreshTime}`}
-								src={seatmapEmbeddedUrl}
-								ref={node =>
-									((this as any).seatmapIframe = node)
-								}
-								onLoad={() => {
-									this.onIframeLoaded(this.deviceType);
-								}}
-							/>
-						</div>
-					) : (
-						<PageLoader />
-					)}
-					{seatmapLoaded ? (
-						<SeatmapSeatsColumn
-							tgid={id}
-							selectedSeats={seats || []}
-							inventoryMap={inventoryMap}
-							currency={
-								currency ? currency.localSymbol || '$' : '$'
-							}
-							invalidBookableFromSelectedSeats={
-								modifiedInvalidBookableFromSelectedSeats
-							}
-							nextButtonClicked={nextButtonClicked}
-							onSeatRemoved={this.removedSeatWithId}
-							onNextClick={this.submittingSeatsUsingColumn}
+			<>
+				<div className='seatmap-iframe'>
+					<Conditional
+						if={!seatmapLoaded || !filteredTime || !currency}
+					>
+						<PageLoader className='seatmap-loader' />
+					</Conditional>
+					<Conditional if={filteredTime}>
+						{/* have date & filtered-time as a key to force re-render
+						on change of date or time */}
+						<iframe
+							title='Seat Selection'
+							// @ts-expect-error
+							marginWidth='0'
+							// @ts-expect-error
+							marginHeight='0'
+							frameBorder='0'
+							key={`${date}-${filteredTime}-${this.refreshTime}`}
+							src={seatmapEmbeddedUrl}
+							ref={node => (this.seatmapIframe = node)}
+							onLoad={() => {
+								this.onIframeLoaded(this.deviceType);
+							}}
 						/>
-					) : (
-						<div className='seats-column-wrapper' />
-					)}
-				</SeatmapTimesWrapper>
-			</div>
+					</Conditional>
+				</div>
+				<SeatMapSelectionPanel
+					id={id}
+					showUndo={showUndo}
+					undoSeatClear={this.undoSeatClear}
+					hasPromotionBanner={hasPromotionBanner}
+				/>
+				<Conditional if={isSeatSelectionPanelOpen}>
+					<SeatmapSeatSelectionPanel
+						hasPromotionBanner={hasPromotionBanner}
+						isClosing={isSeatSelectionPanelClosing}
+						tgid={id}
+						selectedSeats={seats}
+						clearSelectedSeats={this.onClear}
+						currency={currency ? currency.localSymbol ?? '$' : '$'}
+						invalidBookableFromSelectedSeats={
+							modifiedInvalidBookableFromSelectedSeats
+						}
+						onEdit={this.onEditClicked}
+						seatRemoved={this.removedSeatWithId}
+						onSeatAdd={(id: string) => {
+							this.addSeatWithId(id);
+						}}
+						onNextClick={this.submittingSeatsUsingColumn}
+						nextButtonClicked={nextButtonClicked}
+					/>
+				</Conditional>
+			</>
 		);
 	}
 }

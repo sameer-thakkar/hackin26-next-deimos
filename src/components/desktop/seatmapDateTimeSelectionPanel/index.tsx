@@ -1,0 +1,254 @@
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+import { Image } from '@headout/aer';
+
+import HorizontalDateList from 'Containers/common/horizontalDateList';
+import SingleTourDate from 'Containers/common/singleDate';
+
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { Reviews } from 'Components/common/productCardComponent/styles';
+import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
+import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
+import SkeletonLoader from 'Components/common/skeletonLoader';
+import { seatMapSelectionPanelProps } from 'Components/desktop/seatmapDateTimeSelectionPanel/intefrace';
+import {
+	DateSelection,
+	PanelWrapper,
+	TimeSelection,
+	TourDescriptor,
+	TourDescriptorContent,
+} from 'Components/desktop/seatmapDateTimeSelectionPanel/styles';
+
+import { LocationPinIcon } from 'Assets/svg/bookingPage';
+import { StarSvg } from 'Assets/svg/feedPage';
+
+import { trackEvent } from 'Utils/analytics';
+import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
+import { isLttShow } from 'Utils/bookingUtils';
+import { truncateNumber } from 'Utils/gen';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
+import { getAddressAsString } from 'Utils/productUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getHost,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+
+import { setBookingDate, setBookingTime } from 'Actions/booking';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const SeatMapSelectionPanel = ({
+	id,
+	showUndo,
+	undoSeatClear,
+	hasPromotionBanner,
+}: seatMapSelectionPanelProps) => {
+	const dispatch = useDispatch();
+	const router = useRouter();
+
+	const product = useSelector(state => getProduct(state, id));
+	const pricing = useSelector(state => getPricing(state, id));
+	const booking = useSelector(state => getBooking(state, id));
+	const host = useSelector(state => getHost(state));
+	const inventoryData = useSelector(state =>
+		getCalendarInventories(state, id),
+	);
+
+	const { selectedDate, selectedTime } = booking;
+	const { inventoryStructure } = inventoryData ?? {};
+	const isLtt = isLttShow(host);
+	const {
+		name,
+		url,
+		reviewsDetails: { reviewsCount, averageRating, ratingsCount },
+	} = product;
+	const imageUrl =
+		product && product?.imageUploads && product?.imageUploads?.[0]
+			? product?.imageUploads?.[0]?.url
+			: null;
+	const imgixUrl = getImgixUrl({
+		url: imageUrl,
+		height: 120,
+		quality: 25,
+	});
+	const constructStructuralData = averageRating > 0 && reviewsCount > 0;
+	const address: string = getAddressAsString(product);
+	const { availabilities } = pricing;
+	const availableTimeSlotsLength = getDistinctTimes(
+		availabilities,
+		{ date: selectedDate },
+		true,
+	)?.length;
+	const showTimeHeading = availableTimeSlotsLength > 1;
+	const isSingleDateTour = isSingleDateProduct(inventoryStructure);
+	const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
+
+	const isSeatmapSelectPage = doesCurrentRouteIncludeString(
+		BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+		router,
+	);
+
+	const [isCalendarOpen, setCalendarOpen] =
+		useState<boolean>(isSeatmapSelectPage);
+	const [showTimeSlots, setShowTimeSlots] =
+		useState<boolean>(isSeatmapSelectPage);
+
+	const getTimeSlotHeading = () => {
+		if (isHarryPotterTgid) return strings.LTT.TWO_PART_SHOW;
+		if (showTimeHeading) return strings.LTT.SELECT_TIME;
+		return '';
+	};
+
+	const timeSlotHeading = getTimeSlotHeading();
+
+	const getTimeSection = () => {
+		if (!pricing || !selectedDate || availableTimeSlotsLength === 0)
+			return (
+				<TimeSelection>
+					<SkeletonLoader
+						className='heading'
+						width='100%'
+						height='2rem'
+						borderRadius='0.4rem'
+					/>
+					<SkeletonLoader
+						className='time-slot-skeleton'
+						width='100%'
+						height='6rem'
+						borderRadius='0.4rem'
+					/>
+					<SkeletonLoader
+						className='time-slot-skeleton'
+						width='100%'
+						height='6rem'
+						borderRadius='0.4rem'
+					/>
+				</TimeSelection>
+			);
+		return (
+			<TimeSelection>
+				<Conditional if={timeSlotHeading}>
+					<div className='heading'>{timeSlotHeading}</div>
+				</Conditional>
+				<FilterTime
+					pricing={pricing}
+					date={selectedDate}
+					filteredTime={selectedTime}
+					autoSelect={true}
+					showSpinningLoader={false}
+				/>
+			</TimeSelection>
+		);
+	};
+
+	return (
+		<PanelWrapper hasPromotionBanner={hasPromotionBanner}>
+			<TourDescriptor>
+				<Image
+					src={imgixUrl}
+					style={{
+						maxHeight: 60,
+						aspectRatio: '16 / 10',
+						borderRadius: '4px',
+					}}
+					fit='cover'
+					alt={`${name} poster`}
+				/>
+				<TourDescriptorContent>
+					<Link href={url}>
+						<div
+							className='experience-name'
+							onClick={() => {
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.REDIRECT_CLICKED,
+								});
+							}}
+						>
+							{name}
+						</div>
+					</Link>
+					<Conditional if={ratingsCount > 0}>
+						<div className='rating-container'>
+							<div className='product-rating'>
+								<Conditional if={averageRating}>
+									<StarSvg className='star-svg' />
+								</Conditional>
+								<LSpan className='rating-count'>
+									{averageRating
+										? averageRating.toFixed(1)
+										: strings.CMN_NEW}
+								</LSpan>
+							</div>
+							<Conditional if={constructStructuralData}>
+								<Reviews className={'review-count'}>
+									({truncateNumber(reviewsCount)})
+								</Reviews>
+							</Conditional>
+						</div>
+					</Conditional>
+					<div className='experience-location'>
+						<LocationPinIcon /> {address?.split(',')?.[0]}
+					</div>
+				</TourDescriptorContent>
+			</TourDescriptor>
+			<DateSelection
+				isSingleDate={isSingleDateTour}
+				isSingleTime={availableTimeSlotsLength === 1}
+			>
+				<Conditional if={isSingleDateTour}>
+					<SingleTourDate id={id} showDateOnly isNarrow />
+				</Conditional>
+				<Conditional if={!isSingleDateTour}>
+					<div className='heading'>
+						{strings.VP_TITLE_SELECT_DATE}
+					</div>
+					<HorizontalDateList
+						// @ts-expect-error
+						id={id}
+						selectedDate={selectedDate}
+						isSeatMap
+						routeToBookingFlow={false}
+						pricing={pricing}
+						onSeatMapDateChange={(date: any) => {
+							dispatch(setBookingDate({ id, date }));
+							dispatch(setBookingTime({ id, time: null }));
+						}}
+						isCalendarOpen={isCalendarOpen}
+						isNarrow
+						onClickMoreDates={() => setCalendarOpen(true)}
+						onClose={() => {
+							setCalendarOpen(false);
+							setShowTimeSlots(false);
+						}}
+						afterDateChange={() => {
+							dispatch(setBookingTime({ id, time: null }));
+						}}
+						showTimeSlotsInCalendar={showTimeSlots}
+						isLtt={isLtt}
+					/>
+				</Conditional>
+			</DateSelection>
+			{getTimeSection()}
+			<Conditional if={showUndo}>
+				<UndoSeatDeletion onClick={undoSeatClear} />
+			</Conditional>
+		</PanelWrapper>
+	);
+};
+
+export default SeatMapSelectionPanel;

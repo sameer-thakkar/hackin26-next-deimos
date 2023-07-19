@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { trackPageView } from 'Utils/analytics';
+import { checkIsMicroband, trackPageView } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { isOnRequest } from 'Utils/bookingUtils';
 
@@ -20,12 +20,14 @@ type Props = {
 	onTimeChange: (...args: any[]) => any;
 	onSlotChange: (...args: any[]) => any;
 	onVariantChange: (...args: any[]) => any;
+	onTourChange: (...args: any[]) => any;
 	onSeatMapChange: (...args: any[]) => any;
 	seatSVG?: string;
 	onStageChange?: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	mbName?: string;
 	setPaymentError: (...args: any[]) => any;
+	onClearSeatSelectionValidation: (...args: any[]) => any;
 };
 
 type State = any;
@@ -33,6 +35,7 @@ type State = any;
 export default class SeatmapTour extends React.Component<Props, State> {
 	state = {
 		isPageViewTracked: false,
+		hasPromotionBanner: false,
 	};
 
 	componentDidUpdate() {
@@ -48,8 +51,7 @@ export default class SeatmapTour extends React.Component<Props, State> {
 				pageType: PAGE_TYPE.SEATS,
 				[ANALYTICS_PROPERTIES.TGID]: id,
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: analyticsFlowType,
-				[ANALYTICS_PROPERTIES.MB_NAME]:
-					mbName === 'Headout' ? null : mbName,
+				[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 			});
 			this.setState({
 				isPageViewTracked: true,

@@ -37,6 +37,7 @@ import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductOverview from 'Components/mobile/productOverview';
 import ProductPageCardGrid from 'Components/mobile/productPageCardGrid';
 import ReviewSection from 'Components/mobile/reviewSection';
+import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
@@ -58,6 +59,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAddressAsString,
 	getCancellationPolicyContent,
+	getFlowType,
 	getPrimaryCategoryId,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
@@ -79,6 +81,7 @@ import { updateUserAttributes } from 'Actions/user';
 import { ANALYTICS_PROPERTIES, PRODUCT_PAGE } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -368,7 +371,6 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
 		if (
@@ -408,9 +410,9 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	handleNextStepModalClick = (val: any) => {
+	handleNextStepModalClick = (val: boolean) => {
 		this.setState({
-			openNextStepModal: val,
+			nextStepCTAClicked: val,
 		});
 	};
 
@@ -596,7 +598,6 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	sendAnalyticsEvents = () => {
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { product, currentCity, inventoryData } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product || !currentCity) {
@@ -648,7 +649,6 @@ class ProductPageElements extends ProductPageBase {
 
 	scrollToVariantSection = () => {
 		const variantSectionNode = this.variantSection.current;
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { product, inventoryData } = this.props;
 		const { id } = product;
 		if (inventoryData)
@@ -662,7 +662,6 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	trackVariantSelection = ({ id, variantId }: any) => {
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { inventoryData } = this.props;
 		trackEvent({
 			eventName: 'Experience Variant Selected',
@@ -767,6 +766,7 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
+			inventoryData,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -775,6 +775,7 @@ class ProductPageElements extends ProductPageBase {
 			overlayBody,
 			overlayFooter,
 			showLoaderView,
+			nextStepCTAClicked,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
 			return <PageLoader />;
@@ -1184,16 +1185,45 @@ class ProductPageElements extends ProductPageBase {
 					<DownloadSection />
 					<WhyHeadoutStrip />
 				</Conditional>
-				<BookNowCTA>
-					<ContentBookButton
-						handleNextStepModalClick={() =>
-							this.handleNextStepModalClick(true)
+				<Conditional
+					if={
+						!nextStepCTAClicked ||
+						getFlowType(product) ===
+							BOOKING_FLOW_TYPE.SEATMAP.toUpperCase()
+					}
+				>
+					<BookNowCTA>
+						<ContentBookButton
+							handleNextStepModalClick={
+								getFlowType(product) ===
+								BOOKING_FLOW_TYPE.SEATMAP.toUpperCase()
+									? () => this.handleNextStepModalClick(true)
+									: undefined
+							}
+							setLoaderView={this.setLoaderView}
+							scrollToVariantSection={this.scrollToVariantSection}
+						/>
+					</BookNowCTA>
+				</Conditional>
+				<Conditional
+					if={
+						getFlowType(product) ===
+							BOOKING_FLOW_TYPE.SEATMAP.toUpperCase() &&
+						inventoryData
+					}
+				>
+					<SeatmapDateTimeSelectionDrawer
+						id={id}
+						isOpen={nextStepCTAClicked}
+						fetchPricingOnDateChange
+						handleToggle={() =>
+							this.handleNextStepModalClick(false)
 						}
-						setLoaderView={this.setLoaderView}
-						scrollToVariantSection={this.scrollToVariantSection}
+						routeToBookingFlow
+						openCalendarFirst
+						highlightSelectedTimeSlot={false}
 					/>
-				</BookNowCTA>
-
+				</Conditional>
 				<Conditional if={overlayVisible}>
 					<ContentOverlay>
 						<ContentOverlayWrapper>

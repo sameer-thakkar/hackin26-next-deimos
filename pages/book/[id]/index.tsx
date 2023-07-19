@@ -483,7 +483,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		store.dispatch(setBookingDate({ id, date }, false));
 	};
 	const onTimeChange = ({ id, time }: any) =>
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; time: any; }' is not ... Remove this comment to see the full error message
 		store.dispatch(setBookingTime({ id, time }, false));
 	const onTourChange = ({ id, tourId }: any) =>
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
@@ -525,9 +524,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const isCombo = isComboVariant(pricing, variantId);
 
 	if (isOpenDated) {
-		const {
-			city: { timeZone: experienceCityTimezone },
-		} = product;
 		const { variantIds, tourIds, availabilities } = pricing;
 		let nextDateInExperienceCity = nextDateFormatted(new Date());
 		let firstTime = availabilities.find(

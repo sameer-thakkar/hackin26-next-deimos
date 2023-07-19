@@ -116,3 +116,9 @@ export const loadChat = ({
 		loadLiveChatScript(isDelayed, trackSales, customVariables);
 	}
 };
+
+export const hideChatWidget = () => {
+	const chatContainer = document.getElementById('chat-widget-container');
+	if (!chatContainer) return;
+	chatContainer.style.display = 'none';
+};

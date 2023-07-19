@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 
@@ -15,32 +15,33 @@ const GooglePayButtonWrapper = styled.div`
 `;
 
 const GPayButton = ({ onClick, lang, disablePaymentMethod }: any) => {
-	// @ts-expect-error TS(7034): Variable 'button' implicitly has type 'any' in som... Remove this comment to see the full error message
-	let button;
-	try {
-		const googlePayClient = getGooglePayClient();
-		button = googlePayClient?.createButton({
-			buttonColor: 'black',
-			buttonType: 'pay',
-			buttonLocale: lang ?? 'en',
-			buttonSizeMode: 'fill',
-			onClick,
-		});
-	} catch (e) {
-		disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY);
-		return <div></div>;
-	}
+	const buttonRef = useRef<HTMLDivElement>(null);
 
-	return (
-		<GooglePayButtonWrapper
-			ref={nodeElement => {
-				if (nodeElement && !nodeElement.children.length) {
-					// @ts-expect-error TS(7005): Variable 'button' implicitly has an 'any' type.
-					nodeElement.replaceChildren(button);
-				}
-			}}
-		></GooglePayButtonWrapper>
-	);
+	useEffect(() => {
+		try {
+			const googlePayClient = getGooglePayClient();
+			const button = googlePayClient?.createButton({
+				buttonColor: 'black',
+				buttonType: 'pay',
+				buttonLocale: lang ?? 'en',
+				buttonSizeMode: 'fill',
+				onClick,
+			});
+			if (
+				!button ||
+				!buttonRef ||
+				!buttonRef.current ||
+				typeof buttonRef.current?.replaceChildren !== 'function' ||
+				buttonRef.current.children.length
+			)
+				return;
+			buttonRef.current.replaceChildren?.(button);
+		} catch (e) {
+			disablePaymentMethod(PAYMENT_METHOD.GOOGLE_PAY);
+		}
+	}, []);
+
+	return <GooglePayButtonWrapper ref={buttonRef}></GooglePayButtonWrapper>;
 };
 
 const mapDispatchToProps = {

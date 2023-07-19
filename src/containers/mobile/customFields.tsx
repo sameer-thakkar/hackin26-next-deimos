@@ -39,6 +39,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import {
+	getBooking,
 	getCurrentCountryCode,
 	getPricing,
 	getProduct,
@@ -892,8 +893,8 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 			userFields = booking?.userFields;
 		}
 		const allCustomerForm = userFields
-			.slice(1)
-			.map((customer: any, customerIndex: any) => (
+			?.slice(1)
+			?.map((customer: any, customerIndex: any) => (
 				<Container
 					key={customerIndex}
 					direction='col'
@@ -924,7 +925,7 @@ class CustomFields extends React.Component<{}, CustomFieldsState> {
 				</Container>
 			));
 
-		if (userFields.length > 1 && userFields?.[1].length > 0) {
+		if (userFields?.length > 1 && userFields?.[1].length > 0) {
 			return <CustomFieldsWrapper>{allCustomerForm}</CustomFieldsWrapper>;
 		}
 		return null;
@@ -982,7 +983,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { id } = ownProps.router.query;
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
-	const booking = state?.bookings?.[String(id)];
+	const booking = getBooking(state, id);
 	const user = getUser(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const currentCountryCode = getCurrentCountryCode(state);

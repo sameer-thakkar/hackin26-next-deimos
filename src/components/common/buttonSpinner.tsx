@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
-const StyledSpinner = styled.div<{ $size: number }>`
+const StyledSpinner = styled.div<{ $size: number; $trackColor?: string }>`
 	position: relative;
 	${({ $size }) => `
         width: ${$size}rem;
@@ -29,7 +29,7 @@ const StyledSpinner = styled.div<{ $size: number }>`
 	}
 
 	&:after {
-		border: 0.5rem solid ${colors.BRAND_COLORS.SLATE_BLACK};
+		border: 0.5rem solid ${({ $trackColor }) => $trackColor};
 	}
 
 	@keyframes spin {
@@ -42,8 +42,20 @@ const StyledSpinner = styled.div<{ $size: number }>`
 	}
 `;
 
-const ButtonSpinner = ({ className = '', size = 2, ...rest }) => {
-	return <StyledSpinner $size={size} className={className} {...rest} />;
+const ButtonSpinner = ({
+	className = '',
+	size = 2,
+	trackColor = colors.BRAND_COLORS.SLATE_BLACK,
+	...rest
+}) => {
+	return (
+		<StyledSpinner
+			$size={size}
+			className={className}
+			$trackColor={trackColor}
+			{...rest}
+		/>
+	);
 };
 
 export default ButtonSpinner;

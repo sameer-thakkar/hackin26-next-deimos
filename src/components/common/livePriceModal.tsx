@@ -228,7 +228,7 @@ const LivePriceModal = ({
 		let stage = null;
 		switch (flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
-				stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
+				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 				break;
 			case BOOKING_FLOW_TYPE.SVG:
 				stage = isBroadwayShow(id)

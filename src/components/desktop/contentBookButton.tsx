@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import ButtonLoader from 'Assets/svg/buttonLoader';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -15,6 +16,7 @@ import {
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import {
+	getFlowType,
 	hasComboVariants,
 	isMultiVariantComboProduct,
 	isMultiVariantProduct,
@@ -25,7 +27,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
-import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -81,12 +83,23 @@ const ContentBookButton = ({
 	scrollToVariantSection,
 	inventoryData,
 }: ContentBookButtonProps) => {
+	const [isLoading, setLoading] = useState(false);
+
+	useEffect(() => {
+		if (isLoading && inventoryData) {
+			setLoading(false);
+			goToNextStage();
+		}
+	}, [isLoading, inventoryData]);
+
 	if (!booking) return null;
 	const { id, listingPrice } = product;
 	const { selectedDate, selectedVariantId } = booking;
 	const isProductAvailable = Boolean(listingPrice);
 	const isMultiVariant = isMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
+	const isSeatmap =
+		getFlowType(product) === BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
 
 	const onClick = () => {
 		const isMultiVariant = isMultiVariantComboProduct(product);
@@ -103,7 +116,7 @@ const ContentBookButton = ({
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
 			});
-
+		if (isSeatmap && !inventoryData) setLoading(true);
 		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
 			scrollToVariantSection();
 		} else {
@@ -126,12 +139,14 @@ const ContentBookButton = ({
 
 	const goToNextStage = () => {
 		if (inventoryData) {
-			if (
-				selectedDate ||
-				(isMultiVariant && selectedVariantId) ||
-				(!isMultiVariant && hasComboVariants(product)) ||
-				isOpenDated
-			) {
+			const isRouteToBookingFlow =
+				(selectedDate ||
+					(isMultiVariant && selectedVariantId) ||
+					(!isMultiVariant && hasComboVariants(product)) ||
+					isOpenDated) &&
+				getFlowType(product) !==
+					BOOKING_FLOW_TYPE.SEATMAP.toUpperCase();
+			if (isRouteToBookingFlow) {
 				routeToBookingFlow(
 					id,
 					{},
@@ -167,7 +182,11 @@ const ContentBookButton = ({
 			// @ts-expect-error TS(2769): No overload matches this call.
 			onClick={isProductAvailable ? onClick : null}
 		>
-			<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
+			{isLoading ? (
+				<ButtonLoader />
+			) : (
+				<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
+			)}
 		</BookNowButton>
 	);
 };

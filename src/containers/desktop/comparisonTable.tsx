@@ -58,7 +58,7 @@ const BookNowLink = ({ lang, id, flowType }: any) => {
 
 	switch (true) {
 		case flowType === BOOKING_FLOW_TYPE.SEATMAP?.toUpperCase():
-			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_SELECT}/`;
+			substageRoute = `${BOOKING_FLOW_STAGE.SEATMAP_VARIANT}/`;
 			break;
 		case flowType === BOOKING_FLOW_TYPE.SVG?.toUpperCase():
 			substageRoute = `${BOOKING_FLOW_STAGE.SVG_SELECT}/`;

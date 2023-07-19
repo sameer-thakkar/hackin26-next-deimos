@@ -1,0 +1,40 @@
+import styled from 'styled-components';
+
+import { getFontDetailsByLabel } from '@headout/aer';
+import { COLORS } from '@headout/fresh-aer';
+
+import TYPE_LABELS from 'Static/typography/labels';
+
+export const DateTimeWrapper = styled.div<{
+	openDateTimeDrawerOnClick?: boolean;
+}>`
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	svg {
+		margin-right: 0.6rem;
+	}
+	${({ openDateTimeDrawerOnClick }) =>
+		getFontDetailsByLabel(
+			openDateTimeDrawerOnClick
+				? TYPE_LABELS.SUBHEADING_REGULAR
+				: TYPE_LABELS.UI_LABEL_REGULAR,
+		)}
+	color: ${({ openDateTimeDrawerOnClick }) =>
+		openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
+	.date-time-separator {
+		width: 0.3rem;
+		height: 0.3rem;
+		margin: 0 0.6rem;
+		border-radius: 50%;
+		background-color: ${({ openDateTimeDrawerOnClick }) =>
+			openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
+	}
+	span {
+		display: flex;
+		align-items: center;
+		svg {
+			margin-left: 0.4rem;
+		}
+	}
+`;

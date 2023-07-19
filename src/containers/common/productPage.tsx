@@ -24,6 +24,7 @@ import {
 } from 'Utils/stateUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
+import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import {
@@ -58,6 +59,7 @@ type ProductPageElementsProps = {
 	selectVariantId: (...args: any[]) => any;
 	variantId?: number;
 	countryCode?: string;
+	inventoryData?: any;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -175,7 +177,17 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onMountDispatch(id: any, lang: any) {
 		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 		dispatch(fetchProduct({ id, lang }));
-		dispatch(fetchCalendarInventories({ id }));
+		dispatch(fetchCalendarInventories({ id, shouldFetchLivePrice: true }))
+			.then(() => {
+				dispatch(
+					fetchPricingForRange({
+						productId: id,
+						lang: lang,
+						useSeatmapPrices: true,
+					}),
+				);
+			})
+			.catch(() => {});
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; }' is not ... Remove this comment to see the full error message
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
 		dispatch(resetBookingStore({ id }));
