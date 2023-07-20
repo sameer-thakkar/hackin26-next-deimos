@@ -5,7 +5,7 @@ import Router, { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, Image, TextBlock as Text } from '@headout/aer';
+import { getFontDetailsByLabel, TextBlock as Text } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
@@ -16,6 +16,7 @@ import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBa
 import Conditional from 'Components/common/conditional';
 import { RenderShowPartDetails } from 'Components/common/customHarryPotter';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
+import Image from 'Components/common/image';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -307,6 +308,11 @@ const StyledContainer = styled.div<{ marginTop?: number }>`
 
 	&.full-width {
 		width: 100%;
+	}
+
+	.money-gif {
+		height: 2.4rem;
+		width: 2.4rem;
 	}
 
 	${({ marginTop }) => marginTop && `margin-top: ${marginTop}rem;`}
@@ -622,6 +628,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							aspectRatio: '16 / 10',
 							borderRadius: '4px',
 						}}
+						width={106}
+						height={66}
 						fit='cover'
 						alt={`${name} poster`}
 					/>
@@ -1104,6 +1112,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							})}
 							width={3}
 							height={3}
+							className='money-gif'
 						/>
 					</StyledContainerItem>
 					<BreakupItemTooltip
