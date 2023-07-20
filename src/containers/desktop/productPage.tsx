@@ -830,13 +830,8 @@ class ProductPageElements extends ProductPageBase {
 										<ReviewSection
 											product={product}
 											params={query}
-											userReviews={
-												(this as any).userReviews
-											}
-											// @ts-expect-error
-											averageRating={averageRating}
 											showCount={5}
-											collapsed={true}
+											collapsed
 											totalReviews={reviewsCount}
 											onShowAllClick={
 												this.trackShowAllReviews

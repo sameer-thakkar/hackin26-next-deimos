@@ -275,7 +275,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			fetchCollections({
 				cityCode: currentCityCode,
 				lang,
-				limit: 10,
+				limit: 12,
 			}),
 		),
 		store.dispatch(

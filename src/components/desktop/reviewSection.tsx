@@ -19,6 +19,7 @@ import {
 } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getReviewsPageUrl } from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
@@ -178,13 +179,16 @@ type Props = {
 const ReviewSection = ({
 	product,
 	params,
-	userReviews,
 	collapsed,
 	showCount: initialShowCount,
 	totalReviews: totalReviewsCount,
 	onShowAllClick,
 	showSortOption,
 }: Props) => {
+	const userReviews = getReviewsWithImageUrls(
+		product?.id,
+		product?.topReviews,
+	);
 	const [showCount, setShowCount] = useState(initialShowCount || 3);
 	const [paginationStep] = useState(20);
 	const [showSortOptionsDropdown, setShowSortOptionsDropdown] =

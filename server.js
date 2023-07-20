@@ -138,8 +138,9 @@ app.prepare().then(() => {
 			const isBot = req.headers['x-bot'] === 'true';
 			const isBotQuery = typeof req.query.bot !== 'undefined';
 			const isCollectionPage = /-c-\d+/.test(req.path);
+			const isExperiencePage = /-e-\d+/.test(req.path);
 			if (
-				isCollectionPage &&
+				(isCollectionPage || isExperiencePage) &&
 				(isBot || isBotQuery) &&
 				res.getHeader('content-type')?.includes('text/html')
 			) {
