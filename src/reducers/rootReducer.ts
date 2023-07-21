@@ -2,6 +2,7 @@ import { combineReducers } from 'redux';
 
 import { app as appStore } from 'Reducers/app';
 import { banners } from 'Reducers/banner';
+import { biLinkStore } from 'Reducers/biLink';
 import { blogPostsStore } from 'Reducers/blogs';
 import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
 import { calendarInvsStore } from 'Reducers/calendar';
@@ -35,13 +36,12 @@ import { serverStatus } from 'Reducers/serverStatus';
 import { slotsStore } from 'Reducers/slots';
 import { thunkErrorStore } from 'Reducers/thunkErrors';
 import { ticketStore } from 'Reducers/ticket';
+import { travelerMediaStore } from 'Reducers/travelerMedia';
 import { ugcUploads } from 'Reducers/ugcUploads';
 import { userStore } from 'Reducers/user';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
+import { voucherReducer } from 'Reducers/voucher';
 import { wishlistStore } from 'Reducers/wishlist';
-
-import { biLinkStore } from './biLink';
-import { voucherReducer } from './voucher';
 
 const rootReducer = combineReducers({
 	city,
@@ -74,6 +74,7 @@ const rootReducer = combineReducers({
 	referralStore,
 	faqStore,
 	reviewStore,
+	travelerMediaStore,
 	slotsStore,
 	checkoutExtraInformation,
 	thunkErrorStore,

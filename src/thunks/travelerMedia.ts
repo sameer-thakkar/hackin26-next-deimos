@@ -1,0 +1,58 @@
+import { notify } from 'Components/common/notify';
+
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+
+import { decrementAPICount } from 'Actions/apiCount';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import {
+	appendTravelerMediaByTgid,
+	receiveTravelerMediaByTgid,
+	requestTravelerMedia,
+} from 'Actions/travelerMedia';
+
+export const fetchTravelerMediaByTgid =
+	({
+		tgId,
+		limit = 4,
+		offset = 0,
+		filterType = 'TOP',
+	}: {
+		tgId: string | number;
+		limit?: number;
+		offset?: number;
+		filterType?: string;
+	}) =>
+	(dispatch: (arg0: any) => void, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const url = `${getApiCDNBaseUrl({
+			state,
+		})}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}&filter-type=${filterType}`;
+		if (!shouldFetch(state, url, 10)) return Promise.resolve();
+
+		dispatch(requestTravelerMedia({ tgId, filterType }));
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json =>
+				dispatch(
+					(offset === 0
+						? receiveTravelerMediaByTgid
+						: appendTravelerMediaByTgid)({
+						tgId,
+						travelerMedia: json,
+						url,
+						filterType,
+					}),
+				),
+			)
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};

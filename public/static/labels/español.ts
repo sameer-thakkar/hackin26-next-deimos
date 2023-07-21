@@ -1912,6 +1912,7 @@ export const ES = {
 				'Los precios de esta experiencia pueden cambiar durante el proceso de reserva debido a cambios de última hora por parte del proveedor local.',
 		},
 	},
+	TRAVELER_MEDIA: 'Fotos de nuestros viajeros',
 	LTT: {
 		SELECT_TIME: 'Selecciona un horario',
 		AVAILABLE_TIME: 'Horario disponible',

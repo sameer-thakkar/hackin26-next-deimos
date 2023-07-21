@@ -1895,6 +1895,7 @@ export const FR = {
 				'Les prix de cette expérience sont susceptibles de changer au moment de la réservation en raison de modifications de dernière minute de la part du partenaire local.',
 		},
 	},
+	TRAVELER_MEDIA: 'Photos de nos client·e·s',
 	LTT: {
 		SELECT_TIME: 'Sélectionner une heure',
 		AVAILABLE_TIME: 'Créneau horaire disponible',

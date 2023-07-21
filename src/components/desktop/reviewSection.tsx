@@ -1,4 +1,5 @@
-import { MouseEventHandler, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { connect } from 'react-redux';
 import Link from 'next/link';
 import cookies from 'nookies';
 import styled from 'styled-components';
@@ -10,6 +11,11 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
 import ReviewElement from 'Components/common/reviewElement';
+import TravelerMedia from 'Components/common/travelerMediaTiles';
+import type {
+	TFetchReviewsCallback,
+	TProps as TTravelerMediaProps,
+} from 'Components/common/travelerMediaTiles/interface';
 
 import { Chevron } from 'Assets/commonSvgs';
 
@@ -19,7 +25,10 @@ import {
 } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getReviewsPageUrl } from 'Utils/productUtils';
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { getTravelerMedia } from 'Utils/stateUtils';
+        import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+
+import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
@@ -168,12 +177,15 @@ const SortInputContainer = styled.div`
 type Props = {
 	product?: any;
 	params?: any;
+	lang?: string;
 	userReviews?: any;
 	collapsed?: boolean;
 	showCount?: number;
 	totalReviews?: number;
 	onShowAllClick?: () => void;
 	showSortOption?: boolean;
+	travelerMediaData?: TTravelerMediaProps;
+	fetchTravelerMedia?: TFetchReviewsCallback;
 };
 
 const ReviewSection = ({
@@ -184,6 +196,9 @@ const ReviewSection = ({
 	totalReviews: totalReviewsCount,
 	onShowAllClick,
 	showSortOption,
+	travelerMediaData,
+	fetchTravelerMedia,
+	lang,
 }: Props) => {
 	const userReviews = getReviewsWithImageUrls(
 		product?.id,
@@ -203,6 +218,8 @@ const ReviewSection = ({
 	);
 	const cookie = cookies.get();
 	const hsid = cookie['h-sid'];
+
+	const { id } = product;
 
 	const handleFreeSpaceClick: EventListener = e => {
 		// @ts-ignore
@@ -384,6 +401,16 @@ const ReviewSection = ({
 				</RatingsGraph>
 			</Ratings>
 
+			<Conditional if={travelerMediaData}>
+				<TravelerMedia
+					{...travelerMediaData!}
+					lang={lang}
+					tgid={id}
+					fetchReviews={fetchTravelerMedia}
+					isDesktop
+				/>
+			</Conditional>
+
 			<Conditional if={showSortOption}>
 				<SortContainer className='sort-container'>
 					<SortTitleContainer onClick={displaySortOptions}>
@@ -503,4 +530,25 @@ const ReviewSection = ({
 	);
 };
 
-export default ReviewSection;
+const mapStateToProps = (state: any, ownProps: any) => {
+	const {
+		params: { id, lang },
+	} = ownProps;
+	const travelerMediaData = getTravelerMedia(
+		state,
+		id,
+	) as TTravelerMediaProps;
+
+	return {
+		travelerMediaData,
+		lang,
+	};
+};
+
+const mapDispatchToProps = (dispatch: any) => ({
+	fetchTravelerMedia(id: string | number, offset = 0, limit = 5) {
+		dispatch(fetchTravelerMediaByTgid({ tgId: id, offset, limit }));
+	},
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(ReviewSection);

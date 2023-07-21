@@ -19,6 +19,7 @@ import {
 	getCitiesMap,
 	getHost,
 	getProduct,
+	getTravelerMedia,
 	getUser,
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -27,6 +28,7 @@ import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
+import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -53,7 +55,7 @@ class ReviewsPageElements extends React.Component<ReviewsPageElementsProps> {
 	static getMetaScript: any;
 
 	componentDidMount() {
-		const { id, preMountDispatch, onMountDispatch } = this.props;
+		const { id, preMountDispatch, onMountDispatch, params } = this.props;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		preMountDispatch(id);
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -82,6 +84,7 @@ class ReviewsPageElements extends React.Component<ReviewsPageElementsProps> {
 const mapStateToProps = (state: any, ownProps: any) => {
 	const id = ownProps.params.id;
 	const currentCityCode = state?.city?.currentCityCode;
+
 	return {
 		id,
 		params: ownProps.params,
@@ -101,11 +104,12 @@ const mapDispatchToProps = (dispatch: any) => ({
 	preMountDispatch(id: any) {
 		dispatch(resetBookingStore({ id }));
 	},
-	onMountDispatch(id: any) {
+	onMountDispatch(id: string | number) {
 		dispatch(changePage(PAGE_TYPE.REVIEW));
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchCalendarInventories({ id }));
 		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
+		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onUrlChange({ id }) {

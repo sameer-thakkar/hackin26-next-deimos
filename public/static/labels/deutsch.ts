@@ -1872,6 +1872,7 @@ export const DE = {
 				'Die Preise für dieses Erlebnis können sich zum Zeitpunkt der Buchung aufgrund von kurzfristigen Änderungen durch den lokalen Partner ändern.',
 		},
 	},
+	TRAVELER_MEDIA: 'Schnappschüsse von unseren Gästen',
 	LTT: {
 		SELECT_TIME: 'Wählen Sie eine Zeit',
 		AVAILABLE_TIME: 'Verfügbare Zeit',

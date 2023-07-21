@@ -512,7 +512,7 @@ class ProductPageElements extends ProductPageBase {
 	showReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
-		const { product, reviews } = this.props;
+		const { product, reviews, lang } = this.props;
 		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -822,7 +822,7 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const showOpSchedule =
-			poiInfo.length &&
+			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
 		return (
@@ -986,7 +986,7 @@ class ProductPageElements extends ProductPageBase {
 							trackSectionViews={this.trackSectionViews}
 							trackSectionClick={this.trackSectionInteraction}
 						>
-							{poiInfo.map((poiData: any, index: number) => (
+							{poiInfo?.map((poiData: any, index: number) => (
 								<OperatingHoursTable
 									data={poiData}
 									key={poiData.id + index}

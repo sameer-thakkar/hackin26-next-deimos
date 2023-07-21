@@ -4,10 +4,9 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import Modal from 'Components/common/modal';
 import Rating from 'Components/common/rating';
-import StoryCarouselDesktop from 'Components/desktop/storyCarousel';
-import StoryCarouselMobile from 'Components/mobile/storyCarousel';
+import ReviewStoryWrapper from 'Components/common/reviewCarouselStoryWrapper';
+import type { TReviewStoryRef } from 'Components/common/reviewCarouselStoryWrapper/interface';
 
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
@@ -22,15 +21,13 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { TProps } from './interface';
+import type { TProps } from './interface';
 import {
 	DesktopCarouselContainer,
 	LocalizeText,
 	MobileCarouselContainer,
 	MobileCarouselLastSlide,
 	MobileCarouselWrapper,
-	ModalContainer,
-	ModalStoryContainer,
 	RatingContainer,
 	ReadMoreBtn,
 	ReviewContent,
@@ -56,9 +53,8 @@ export default function ReviewElement({
 	const getReviewTime = dayjs(reviewTime).format('MMM, YYYY');
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
-	const [showStoryCarousel, setShowStoryCarousel] = useState(false);
-	const [storyIndex, setStoryIndex] = useState(0);
 	const reviewContentRef = useRef<HTMLDivElement>(null);
+	const reviewStoryRef = useRef<TReviewStoryRef>(null);
 	const [reviewContent, setReviewContent] = useState(
 		useTranslatedContent ? translatedContent : content,
 	);
@@ -79,13 +75,6 @@ export default function ReviewElement({
 		setReviewContent(finalContent);
 		trackEvent({ eventName: ANALYTICS_EVENTS.REVIEW_LOC, Action: action });
 	};
-
-	const imageUrl = getImgixImageUrlFixed({
-		url: reviewerImageUrl || '',
-		width: 48,
-		height: 48,
-		compression: 60,
-	});
 
 	const toggleContent = () => {
 		setReadMore(!readMore);
@@ -112,15 +101,6 @@ export default function ReviewElement({
 		isCollectionCarousel: true,
 	};
 
-	const storyPreviewed = (index: any, rating: any) => {
-		setShowStoryCarousel(true);
-		setStoryIndex(index);
-		trackEvent({
-			eventName: 'Reviews Media Previewed',
-			[ANALYTICS_PROPERTIES.RATING]: rating,
-		});
-	};
-
 	const DesktopCarousel = reviewMedias?.map(({ url }, index) => (
 		<div className='review-image-container' key={index}>
 			<Image
@@ -129,7 +109,7 @@ export default function ReviewElement({
 				layout={'fill'}
 				src={url}
 				alt='review-image'
-				onClick={() => storyPreviewed(index, rating)}
+				onClick={() => reviewStoryRef.current?.showStory(index, rating)}
 			/>
 		</div>
 	));
@@ -151,15 +131,12 @@ export default function ReviewElement({
 				height={132}
 				src={url}
 				alt='review-image'
-				onClick={() => storyPreviewed(index, rating)}
+				onClick={() => reviewStoryRef.current?.showStory(index, rating)}
 			/>
 
 			<Conditional if={index === 2 && balanceImages}>
 				<MobileCarouselLastSlide
-					onClick={() => {
-						setShowStoryCarousel(true);
-						setStoryIndex(0);
-					}}
+					onClick={() => reviewStoryRef.current?.showStory(0)}
 				>
 					<div className='flexContainer'>
 						<p className='balanceImages'>
@@ -176,52 +153,15 @@ export default function ReviewElement({
 
 	return (
 		<>
-			<Conditional if={showStoryCarousel}>
-				<ModalContainer>
-					<Modal
-						open={showStoryCarousel}
-						containerClassName={'story-modal-container'}
-						contentClassName={'core-modal-content'}
-						onRequestClose={() => {
-							setShowStoryCarousel(false);
-							trackEvent({
-								eventName: 'Story Mode Closed',
-							});
-						}}
-						// @ts-expect-error TS(2769): No overload matches this call.
-						dimensionsStyle={{
-							marginTop: '10rem',
-							marginBottom: '10rem',
-						}}
-					>
-						<ModalStoryContainer>
-							{isDesktop ? (
-								<StoryCarouselDesktop
-									storyIndex={storyIndex}
-									reviewMedias={reviewMedias}
-									content={reviewContent}
-									rating={rating}
-									customerName={nonCustomerName}
-									imageURL={imageUrl}
-									reviewTime={reviewTime}
-									setShowStoryCarousel={setShowStoryCarousel}
-								/>
-							) : (
-								<StoryCarouselMobile
-									storyIndex={storyIndex}
-									reviewMedias={reviewMedias}
-									content={reviewContent}
-									rating={rating}
-									customerName={nonCustomerName}
-									imageURL={imageUrl}
-									reviewTime={reviewTime}
-									setShowStoryCarousel={setShowStoryCarousel}
-								/>
-							)}
-						</ModalStoryContainer>
-					</Modal>
-				</ModalContainer>
-			</Conditional>
+			<ReviewStoryWrapper
+				nonCustomerName={nonCustomerName}
+				rating={rating}
+				reviewMedias={reviewMedias}
+				content={reviewContent}
+				reviewerImageUrl={reviewerImageUrl}
+				reviewTime={reviewTime}
+				reviewStoryRef={reviewStoryRef}
+			/>
 
 			<ReviewWrapper>
 				<ReviewHeader>
@@ -230,7 +170,7 @@ export default function ReviewElement({
 							className='reviewer-image'
 							// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 							alt={nonCustomerName}
-							src={imageUrl}
+							src={reviewerImageUrl ?? ''}
 							width={48}
 							height={48}
 						/>

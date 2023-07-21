@@ -1,4 +1,5 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import cookies from 'nookies';
 import styled from 'styled-components';
 
@@ -9,10 +10,18 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RatingBar from 'Components/common/ratingBar';
 import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
 import ReviewElement from 'Components/common/reviewElement';
+import TravelerMedia from 'Components/common/travelerMediaTiles';
+import type {
+	TFetchReviewsCallback,
+	TProps as TTravelerMediaProps,
+} from 'Components/common/travelerMediaTiles/interface';
 import SortOptions from 'Components/mobile/sortOptions';
 
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getCurrentLanguageCode, getTravelerMedia } from 'Utils/stateUtils';
+
+import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
@@ -61,6 +70,8 @@ type Props = {
 	showSortOption?: boolean;
 	sortType?: string;
 	currentLanguage?: string;
+	travelerMediaData?: TTravelerMediaProps;
+	fetchTravelerMedia?: TFetchReviewsCallback;
 };
 
 type State = any;
@@ -223,6 +234,9 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			ratingsSplit,
 			showSortOption,
 			currentLanguage,
+			travelerMediaData,
+			fetchTravelerMedia,
+			product: { id },
 		} = this.props;
 		const {
 			showCount,
@@ -291,6 +305,14 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						</Conditional>
 					</RatingsGraph>
 				</div>
+				<Conditional if={travelerMediaData}>
+					<TravelerMedia
+						{...travelerMediaData!}
+						fetchReviews={fetchTravelerMedia}
+						lang={currentLanguage}
+						tgid={id}
+					/>
+				</Conditional>
 				{reviewSectionComps}
 
 				<Conditional if={showCount < this.getShowAllReviewsCount()}>
@@ -323,4 +345,25 @@ class ReviewSection extends React.PureComponent<Props, State> {
 	}
 }
 
-export default ReviewSection;
+const mapStateToProps = (state: any, ownProps: any) => {
+	const {
+		product: { id },
+	} = ownProps;
+
+	const travelerMediaData = getTravelerMedia(
+		state,
+		id,
+	) as TTravelerMediaProps;
+
+	return {
+		travelerMediaData,
+	};
+};
+
+const mapDispatchToProps = (dispatch: any) => ({
+	fetchTravelerMedia(id: string | number, offset = 0, limit = 5) {
+		dispatch(fetchTravelerMediaByTgid({ tgId: id, offset, limit }));
+	},
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(ReviewSection);

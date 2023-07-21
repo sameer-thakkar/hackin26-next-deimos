@@ -1895,6 +1895,7 @@ export const IT = {
 				"I prezzi per questa esperienza potrebbero cambiare al momento della prenotazione per via di modifiche dell'ultimo minuto apportate dal partner locale.",
 		},
 	},
+	TRAVELER_MEDIA: 'Le istantanee dei nostri ospiti',
 	LTT: {
 		SELECT_TIME: 'Seleziona un orario',
 		AVAILABLE_TIME: 'Orario disponibile',

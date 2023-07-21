@@ -1859,6 +1859,7 @@ export const NL = {
 				'De prijzen voor deze ervaring kunnen op het moment van boeken veranderen als gevolg van last-minutewijzigingen door de lokale partner.',
 		},
 	},
+	TRAVELER_MEDIA: 'Snapshots van onze gasten',
 	LTT: {
 		SELECT_TIME: 'Kies een tijdstip',
 		AVAILABLE_TIME: 'Beschikbare tijden',

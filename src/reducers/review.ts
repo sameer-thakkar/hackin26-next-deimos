@@ -21,7 +21,6 @@ export const reviewStore = (state = initialState, action) => {
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							...{},
 							[evaluateReviewStoreKey(tgId, filterType)]: true,
 						},
 					},

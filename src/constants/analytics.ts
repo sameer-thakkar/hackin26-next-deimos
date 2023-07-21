@@ -221,6 +221,13 @@ export const ANALYTICS_EVENTS = {
 	},
 	REVIEW_LOC: 'Translate Review Link Clicked',
 	CITY_PAGE_BANNER_CLICKED: 'City Page ProductBanner Clicked',
+	REVIEW_STORY: {
+		OPENED: 'Story Mode Opened',
+		PREVIEWED: 'Reviews Media Previewed',
+		CLOSED: 'Story Mode Closed',
+		SCROLLED: 'Reviews Media Scrolled',
+		READ_MORE: 'Read More Clicked',
+	},
 };
 export const HOME_PAGE = {
 	RECENTLY_VIEWED: 'Recently Viewed',

@@ -1,0 +1,31 @@
+import { RefObject } from 'react';
+
+export type TBaseProps = {
+	storyIndex: number;
+	reviewMedias: { url: string }[];
+	content?: string | null;
+	rating?: number;
+	customerName: string;
+	reviewerImgUrl: string;
+	reviewTime?: number | null;
+};
+
+export type TProps = TBaseProps & {
+	readMore: boolean;
+	toggleContent: () => void;
+	showMoreBtn: boolean;
+	children?: JSX.Element;
+	isActive?: boolean;
+	reviewIndex?: number;
+};
+
+export type TUseReviewStoryProps = {
+	reviewIndex?: number;
+	storyIndex: number;
+	reviewMedias: { url: string }[];
+	storyRef?: RefObject<HTMLDivElement | null>;
+	onEnd?: (fullscreenExited?: boolean) => void;
+	fullscreenProps?: {
+		containerRef: RefObject<HTMLDivElement | null>;
+	};
+};

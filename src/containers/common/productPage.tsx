@@ -20,6 +20,7 @@ import {
 	getNearByCityCodes,
 	getSandboxID,
 	getSelectedVariantId,
+	getTravelerMedia,
 	getUser,
 } from 'Utils/stateUtils';
 
@@ -27,6 +28,7 @@ import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
+import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import {
 	resetBookingStore,
 	setBookingStage,
@@ -174,9 +176,10 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	preMountDispatch(id: any) {
 		dispatch(resetBookingStore({ id }));
 	},
-	onMountDispatch(id: any, lang: any) {
+	onMountDispatch(id: string | number, lang: string) {
 		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 		dispatch(fetchProduct({ id, lang }));
+		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
 		dispatch(fetchCalendarInventories({ id, shouldFetchLivePrice: true }))
 			.then(() => {
 				dispatch(

@@ -1971,6 +1971,7 @@ export const EN = {
 			NL: 'Dutch',
 		},
 	},
+	TRAVELER_MEDIA: 'Snapshots from our guests',
 	LTT: {
 		SELECT_TIME: 'Select a time',
 		AVAILABLE_TIME: 'Available time slot',

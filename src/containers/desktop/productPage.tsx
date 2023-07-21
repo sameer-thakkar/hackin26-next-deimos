@@ -554,7 +554,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 		const suffixProductName = getSuffixNameFromTag(allTags);
 		const showOpSchedule =
-			poiInfo.length &&
+			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
 		return (
@@ -766,7 +766,7 @@ class ProductPageElements extends ProductPageBase {
 									}
 								>
 									<>
-										{poiInfo.map(
+										{poiInfo?.map(
 											(
 												poiData: TPoiData,
 												index: number,
@@ -830,6 +830,10 @@ class ProductPageElements extends ProductPageBase {
 										<ReviewSection
 											product={product}
 											params={query}
+											userReviews={
+												(this as any).userReviews
+											}
+											averageRating={averageRating}
 											showCount={5}
 											collapsed
 											totalReviews={reviewsCount}

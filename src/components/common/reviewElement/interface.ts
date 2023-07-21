@@ -3,7 +3,7 @@ export type TProps = {
 	rating?: number;
 	title?: string;
 	content?: string;
-	reviewerImageUrl?: string;
+	reviewerImageUrl?: string | null;
 	reviewTime?: number;
 	reviewMedias?: any[];
 	experimentVariant?: string;

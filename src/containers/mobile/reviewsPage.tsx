@@ -62,8 +62,13 @@ class ReviewsPageElements extends ReviewsPageBase {
 	componentName = 'reviews-page';
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
-		const { product, reviews, params, helmetFunctions } = this.props;
+		const {
+			product,
+			reviews,
+			params,
+			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
+			helmetFunctions,
+		} = this.props;
 		if (!product || !reviews) {
 			return <PageLoader />;
 		}

@@ -1,10 +1,10 @@
 import * as Sentry from '@sentry/nextjs';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'lsca... Remove this comment to see the full error message
 import lscache from 'lscache';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'stor... Remove this comment to see the full error message
 import * as store from 'store';
 
 import { trackEvent } from 'Utils/analytics';
+import { checkLastVisitedInDays } from 'Utils/dateUtils';
+import { isServer } from 'Utils/envUtils';
 
 import {
 	BOOKING_SELECTION_LSCACHE_EXPIRY,
@@ -12,17 +12,13 @@ import {
 	STORE_ENTITY_TYPE,
 } from 'Constants/constants';
 
-import { checkLastVisitedInDays } from './dateUtils';
-import { isServer } from './envUtils';
-
 export const isEnabled = () => {
 	return store.enabled;
 };
 
 export const clear = () => {
-	// @ts-expect-error TS(2774): This condition will always return true since this ... Remove this comment to see the full error message
-	if (isEnabled) {
-		store.clear();
+	if (isEnabled()) {
+		store.clearAll();
 	}
 };
 

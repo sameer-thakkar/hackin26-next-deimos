@@ -32,6 +32,11 @@ export const getReviewsWithImageUrls = (tgId: any, reviews: any) => {
 		});
 };
 
+export const getRandomImage = (index: number) => {
+	const n = (index % 200) + 1;
+	return `https://cdn-s3-open.headout.com/reviews/${n}.jpg`;
+};
+
 export const getReviewsCount = (reviews: any) => {
 	if (!reviews) return 0;
 

@@ -1,4 +1,5 @@
 import { getPlaceholderBanner } from 'Utils/cityUtils';
+import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
 
@@ -647,4 +648,20 @@ export const getRecentlyViewedProductIds = (state: any, cityCode: string) => {
 
 export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
+};
+
+export const getTravelerMedia = (
+	state: any,
+	tgid: number,
+	filterType = 'TOP',
+) => {
+	const key = evaluateReviewStoreKey(tgid, filterType);
+	if (!state || !state.travelerMediaStore) return;
+	const isFetching =
+		state.travelerMediaStore.status.isFetching?.byTgIdAndFilter[key] ??
+		true;
+	if (!state.travelerMediaStore.byTgIdAndFilter[key]) return { isFetching };
+	const { reviews, total, nextOffset } =
+		state.travelerMediaStore.byTgIdAndFilter[key];
+	return { reviews, total, nextOffset, isFetching };
 };
