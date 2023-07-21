@@ -4,12 +4,13 @@ import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
-import { getFontDetailsByLabel, Image } from '@headout/aer';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import withCookies from 'HOC/withCookies';
 
 import { BookNowTravelLaterBanner } from 'Components/common/bookNowTravelLaterBanner';
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
@@ -1317,7 +1318,8 @@ class BookingSummaryCardElements extends React.PureComponent<
 									})}
 									style={{ maxHeight: 62 }}
 									fit='cover'
-									tailwind='rounded '
+									height={60}
+									width={100}
 									alt='product-image'
 								/>
 							</div>
