@@ -4,9 +4,9 @@ import NextFutureImage from 'next/future/image';
 
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 import { logClientMessages } from 'Utils/logUtils';
-import { getHost } from 'Utils/stateUtils';
+import { getHost, getUserCountryCode } from 'Utils/stateUtils';
 
-import { ERROR_MESSAGES, UAE_BAN_WHITELIST } from 'Constants/constants';
+import { UAE_COUNTRY_CODE } from 'Constants/constants';
 
 import { CustomImageProps } from './interface';
 import {
@@ -33,13 +33,15 @@ const Image: React.FC<CustomImageProps> = ({
 	const sanitizedUrl = sanitiseImageUrl({
 		url: (src as string) || FALLBACK_IMG_URL,
 	});
-	const host = useSelector(state => {
-		return getHost(state);
+	const countryCode = useSelector(state => {
+		return getUserCountryCode(state).toLowerCase();
 	});
 	let [finalUrl] = sanitizedUrl?.split('?') ?? [];
 	let blurDataURL: string;
 	let futureImageStyle = style;
-	if (UAE_BAN_WHITELIST.findIndex(d => host && host.includes(d)) > -1) {
+
+	// use imgix domains for all users from UAE
+	if (countryCode === UAE_COUNTRY_CODE) {
 		finalUrl = finalUrl?.replace(
 			'cdn-imgix.headout.com',
 			'headout-images.imgix.net',

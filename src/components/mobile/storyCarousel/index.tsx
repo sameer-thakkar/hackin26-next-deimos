@@ -12,7 +12,7 @@ import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-import { CloseButton, PrevScreen,StoryCarouselContainer } from './style';
+import { CloseButton, PrevScreen, StoryCarouselContainer } from './style';
 
 const StoryCarouselMobile = ({
 	storyIndex,

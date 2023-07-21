@@ -650,6 +650,9 @@ export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
 };
 
+export const getUserCountryCode = (state: any) =>
+	state?.user?.countryCode || '';
+
 export const getTravelerMedia = (state: any, tgid: number) => {
 	const key = tgid.toString();
 	if (!state || !state.travelerMediaStore) return;

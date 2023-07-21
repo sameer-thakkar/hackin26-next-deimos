@@ -11,7 +11,11 @@ import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode, getSandboxID } from 'Utils/stateUtils';
+import {
+	getCurrentCityCode,
+	getSandboxID,
+	getUserCountryCode,
+} from 'Utils/stateUtils';
 
 import {
 	CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES,
@@ -33,7 +37,9 @@ const ConfirmationPage = () => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const hsid = useSelector(state => getSandboxID(state));
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
-
+	const countryCode = useSelector(state => {
+		return getUserCountryCode(state).toLowerCase();
+	});
 	const [multiCityVariant, setMultiCityVariant] = useState('');
 	const [isMultiCityExperimentTracked, setIsMultiCityExperimentTracked] =
 		useState<boolean>(false);
@@ -88,6 +94,7 @@ const ConfirmationPage = () => {
 				piid={piid}
 				showPaymentSuccessfulScreen={Boolean(showPaymentDetails)}
 				multiCityVariant={multiCityVariant}
+				userCountryCode={countryCode}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>

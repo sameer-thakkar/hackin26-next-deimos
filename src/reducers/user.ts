@@ -14,6 +14,7 @@ const initialStateReducer = {
 	hsid: HSID_DEFAULT_VALUE,
 	attributes: {},
 	resetAffiliatePassword: {},
+	countryCode: '',
 };
 
 const onRequestUser = (state: any, action: any) => ({
@@ -147,6 +148,13 @@ export const userStore = (state = initialStateReducer, action) => {
 		}
 		case ActionTypes.SET_SANDBOX_ID: {
 			return setSandboxID(state, action);
+		}
+		case ActionTypes.SET_USER_COUNTRY: {
+			const { countryCode } = action;
+			return {
+				...state,
+				countryCode,
+			};
 		}
 		default:
 			return state;

@@ -15,7 +15,7 @@ import {
 	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
-	UAE_BAN_WHITELIST,
+	UAE_COUNTRY_CODE,
 	UserProfileTypes,
 } from 'Constants/constants';
 
@@ -23,7 +23,7 @@ import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
 import { fromEntries, getDecodedUrlSlugs } from './gen';
-import { getUserProfileType } from './stateUtils';
+import { getUserCountryCode, getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
@@ -60,7 +60,8 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	}
 	if (typeof window !== 'undefined') {
 		const host = window.location.host;
-		if (UAE_BAN_WHITELIST.findIndex(d => host.includes(d)) > -1) {
+		// use domain.com/api/... APIs on client side for all users from UAE
+		if (getUserCountryCode(state).toLowerCase() === UAE_COUNTRY_CODE) {
 			return `https://${host}`;
 		}
 	}

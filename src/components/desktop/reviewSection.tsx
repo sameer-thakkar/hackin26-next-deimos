@@ -25,8 +25,8 @@ import {
 } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getReviewsPageUrl } from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
-        import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
