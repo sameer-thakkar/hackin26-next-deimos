@@ -200,9 +200,16 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		}
 		if (
 			selectedSeatsValidationDetails !==
-			prevProps.selectedSeatsValidationDetails
+				prevProps.selectedSeatsValidationDetails &&
+			currentSelectedSeats &&
+			currentSelectedSeats.length !== 0
 		) {
-			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+			if (
+				!isFetching &&
+				isSelectedSeatsValid !== null &&
+				!isSelectedSeatsValid &&
+				!toastMessageShown
+			) {
 				// @ts-expect-error TS(2339): Property 'invalidBookableFromSelectedSeats' does not exist on typ... Remove this comment to see the full error message
 				const { invalidBookableFromSelectedSeats } =
 					selectedSeatsValidationDetails;

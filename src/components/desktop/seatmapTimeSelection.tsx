@@ -152,9 +152,16 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			onClearSeatSelectionValidation();
 		if (
 			selectedSeatsValidationDetails !==
-			prevProps.selectedSeatsValidationDetails
+				prevProps.selectedSeatsValidationDetails &&
+			currentSelectedSeats &&
+			currentSelectedSeats.length !== 0
 		) {
-			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+			if (
+				!isFetching &&
+				isSelectedSeatsValid !== null &&
+				!isSelectedSeatsValid &&
+				!toastMessageShown
+			) {
 				// @ts-expect-error TS(2339)
 				const { invalidBookableFromSelectedSeats } =
 					selectedSeatsValidationDetails;

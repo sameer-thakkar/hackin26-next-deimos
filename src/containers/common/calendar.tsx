@@ -112,11 +112,13 @@ const Calendar = ({
 	routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked = true,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
+	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
 	const CALENDAR_CLOSE_TIME = isDesktop ? 150 : 250;
 	let calendarType: any;
 	const [node, setNode] = React.useState(null);
 	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
 	const [isCalendarClosing, setCalendarClosing] = React.useState(false);
+	const [isCalendarOpening, setCalendarOpening] = React.useState(true);
 	const hasCustomDateChange = !!onDateChange;
 	const closeCalendar = (delay = true) => {
 		if (!hasCustomDateChange && !showTimeSlots)
@@ -138,11 +140,11 @@ const Calendar = ({
 	const handleClose = (e: any) => {
 		const { target } = e;
 		const targetClassList = [...target.classList];
-		if (!closeOnOverlayClicked || (isLtt && !selectedDate)) {
+		if (!closeOnOverlayClicked) {
 			notify.show(strings.PLEASE_SELECT_DATE, 'error', 4000);
 			return;
 		}
-
+		if (isCalendarOpening && animateOpening) return;
 		// don't close if target has excluded class
 		if (
 			!excludedClassesForClosingCalendar?.some((el: any) =>
@@ -513,6 +515,12 @@ const Calendar = ({
 
 	useCaptureClickOutside({ current: node }, handleClose);
 
+	React.useEffect(() => {
+		if (minInventoryMap)
+			setTimeout(() => {
+				setCalendarOpening(false);
+			}, OVERLAY_DISABLED_TIME);
+	}, [minInventoryMap]);
 	React.useEffect(() => {
 		if (inventoryData) {
 			computeMinInventoryMap();

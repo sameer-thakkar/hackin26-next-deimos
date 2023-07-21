@@ -5,7 +5,6 @@ import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 
 import Conditional from 'Components/common/conditional';
-import { notify } from 'Components/common/notify';
 import { InlineLoader } from 'Components/common/pageLoader';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import { SeatmapDateTimeSelectionDrawerProps } from 'Components/mobile/seatmapDateTimeSelectionDrawer/interface';
@@ -19,7 +18,12 @@ import {
 
 import { isLttShow } from 'Utils/bookingUtils';
 import { getDateWeekRange, getDistinctTimes } from 'Utils/pricingUtils';
-import { getBooking, getHost, getPricing } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getHost,
+	getPricing,
+} from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { setBookingDate } from 'Actions/booking';
@@ -46,6 +50,9 @@ const SeatmapDateTimeSelectionDrawer = ({
 	const pricing = useSelector(state => getPricing(state, id));
 	const booking = useSelector(state => getBooking(state, id));
 	const host = useSelector(state => getHost(state));
+	const inventoryData = useSelector(state =>
+		getCalendarInventories(state, id),
+	);
 
 	const [isCalendarOpen, setCalendarOpen] = useState(openCalendarFirst);
 	const [isInlineCalendarOpen, setInlineCalendarOpen] = useState(false);
@@ -163,6 +170,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 			<SeatsSelectionOverlayWrapper
 				isOpen={(isDrawerOpen || isCalendarOpen) && isOpen}
 				onClick={() => {
+					if (!inventoryData && !transitionType) return;
 					setDrawerOpen(false);
 					setTransitionType('toZero');
 					setTimeout(() => {
@@ -237,14 +245,14 @@ const SeatmapDateTimeSelectionDrawer = ({
 					animateClosing
 					selectedDate={tempSelectedDate}
 					onTempDateChange={onTempDateChange}
-					afterDelayOnOverlayClick={handleToggle}
+					afterDelayOnOverlayClick={() => {
+						if (drawerRef && drawerRef.current)
+							drawerRef.current.style.visibility = 'visible';
+						handleToggle();
+					}}
 					onOverlayClick={() => {
 						if (drawerRef && drawerRef.current) {
-							drawerRef.current.style.display = 'none';
-							setTimeout(() => {
-								if (drawerRef && drawerRef.current)
-									drawerRef.current.style.display = 'flex';
-							}, 300);
+							drawerRef.current.style.visibility = 'hidden';
 						}
 					}}
 					onClose={

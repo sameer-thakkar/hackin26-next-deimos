@@ -8,7 +8,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const PanelWrapper = styled.aside<{ hasPromotionBanner?: boolean }>`
 	height: ${({ hasPromotionBanner }) =>
-		hasPromotionBanner ? 'calc(100% - 5rem)' : '100%'};
+		hasPromotionBanner
+			? 'calc(100% - 8.4rem - 5rem)'
+			: 'calc(100% - 8.4rem)'};
+	max-height: ${({ hasPromotionBanner }) =>
+		hasPromotionBanner
+			? 'calc(100% - 8.4rem - 5rem)'
+			: 'calc(100% - 8.4rem)'};
 	width: 35.6rem;
 	padding: 2.4rem;
 	margin-left: auto;
