@@ -20,6 +20,9 @@ export enum COUNTRY_CODES {
 	FRANCE = 'FR',
 	UK = 'GB',
 	SPAIN = 'ES',
+	SINGAPORE = 'SG',
+	MALAYSIA = 'MY',
+	POLAND = 'PL',
 }
 
 export enum TicketUIType {
