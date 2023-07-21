@@ -184,6 +184,10 @@ export const getBookingFlowUrl = ({
 	return `${langPrefix}${routeWithId}${flowStage}${keySuffix}${query}`;
 };
 
+export const getConfirmationPageDeepLink = (secureId: string) => {
+	return `headout://confirmation/${secureId}`;
+};
+
 export const bookingFlowPush = ({
 	id,
 	lang,
