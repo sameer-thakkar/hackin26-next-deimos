@@ -136,12 +136,14 @@ const TravelerMedia = ({
 			observer.current ??= currentObserver;
 			setLastObserved(watchIndex);
 		}
+	}, [reviewMedias, lastObserved]);
 
+	useEffect(() => {
 		return () => {
 			if (!observer.current || lastObserved === -1) return;
 			observer.current.disconnect();
 		};
-	}, [reviewMedias, lastObserved]);
+	}, []);
 
 	useEffect(() => {
 		if (lang !== currentLanguage) {
@@ -181,13 +183,7 @@ const TravelerMedia = ({
 		fetchReviewsIfPossible();
 	};
 
-	if (
-		!reviewMedias ||
-		!reviews ||
-		reviewMedias.length <= 1 ||
-		!nextOffset ||
-		!total
-	)
+	if (!reviewMedias || !reviews || reviewMedias.length <= 1 || !total)
 		return null;
 
 	return (

@@ -106,6 +106,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 					ratingsCount={ratingsCount}
 					ratingsSplit={ratingsSplit}
 					currentLanguage={params.lang}
+					product={product}
 				/>
 			</ReviewsPageWrapper>
 		);

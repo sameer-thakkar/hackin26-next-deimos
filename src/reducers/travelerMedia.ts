@@ -13,15 +13,14 @@ export const travelerMediaStore = (
 	action: {
 		type?: string;
 		payload: {
-			tgId?: string | number;
-			filterType?: string;
+			tgId?: string;
 			travelerMedia?: TResponse;
 		};
 	},
 ) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_TRAVELER_MEDIA: {
-			const { tgId, filterType } = action.payload;
+			const { tgId } = action.payload;
 			return {
 				...state,
 				status: {
@@ -30,7 +29,7 @@ export const travelerMediaStore = (
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							[evaluateReviewStoreKey(tgId, filterType)]: true,
+							[tgId!]: true,
 						},
 					},
 				},
@@ -38,10 +37,10 @@ export const travelerMediaStore = (
 		}
 
 		case ActionTypes.RECEIVE_TRAVELER_MEDIA_BY_TGID: {
-			const { travelerMedia, tgId, filterType = '' } = action.payload;
+			const { travelerMedia, tgId } = action.payload;
 			if (!travelerMedia) return;
-			const { items, total, nextOffset = total } = travelerMedia;
-			const key = evaluateReviewStoreKey(tgId, filterType);
+			let { items, total, nextOffset } = travelerMedia;
+			nextOffset ??= total;
 
 			return {
 				...state,
@@ -51,13 +50,13 @@ export const travelerMediaStore = (
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							[key]: false,
+							[tgId!]: false,
 						},
 					},
 				},
 				byTgIdAndFilter: {
 					...state?.byTgIdAndFilter,
-					[key]: {
+					[tgId!]: {
 						reviews: items,
 						total,
 						nextOffset,
@@ -67,19 +66,19 @@ export const travelerMediaStore = (
 		}
 
 		case ActionTypes.APPEND_TRAVELER_MEDIA_BY_TGID: {
-			const { travelerMedia, tgId, filterType = '' } = action.payload;
+			const { travelerMedia, tgId } = action.payload;
 			if (!travelerMedia) return;
-			const { items, total, nextOffset = total } = travelerMedia;
-			const key = evaluateReviewStoreKey(tgId, filterType);
+			let { items, total, nextOffset = total } = travelerMedia;
 			const currentReviews = [];
-			const reviews = (state.byTgIdAndFilter as any)[key]?.reviews;
+			const reviews = (state.byTgIdAndFilter as any)[tgId!]?.reviews;
 			const currentOffset =
-				(state.byTgIdAndFilter as any)[key]?.nextOffset ?? 0;
+				(state.byTgIdAndFilter as any)[tgId!]?.nextOffset ?? 0;
+			nextOffset ??= total;
 			const isNext = nextOffset > currentOffset;
 
 			if (reviews)
 				currentReviews.push(
-					...(state.byTgIdAndFilter as any)[key].reviews,
+					...(state.byTgIdAndFilter as any)[tgId!].reviews,
 				);
 			if (isNext) {
 				/**
@@ -96,13 +95,13 @@ export const travelerMediaStore = (
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							[key]: false,
+							[tgId!]: false,
 						},
 					},
 				},
 				byTgIdAndFilter: {
 					...state?.byTgIdAndFilter,
-					[key]: {
+					[tgId!]: {
 						reviews: currentReviews,
 						total,
 						nextOffset: Math.max(nextOffset, currentOffset),

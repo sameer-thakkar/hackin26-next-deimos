@@ -1,33 +1,23 @@
 import { ActionTypes } from 'Actions/actions';
 
-export const requestTravelerMedia = ({
-	tgId,
-	filterType,
-}: {
-	tgId: number | string;
-	filterType: string;
-}) => ({
+export const requestTravelerMedia = ({ tgId }: { tgId: string }) => ({
 	payload: {
 		tgId,
-		filterType,
 	},
 	type: ActionTypes.REQUEST_TRAVELER_MEDIA,
 });
 
 export const receiveTravelerMediaByTgid = ({
 	tgId,
-	filterType,
 	travelerMedia,
 	url,
 }: {
-	tgId: number | string;
-	filterType: string;
+	tgId: string;
 	url: string;
 	travelerMedia: any;
 }) => ({
 	payload: {
 		tgId,
-		filterType,
 		url,
 		travelerMedia,
 	},
@@ -36,18 +26,15 @@ export const receiveTravelerMediaByTgid = ({
 
 export const appendTravelerMediaByTgid = ({
 	tgId,
-	filterType,
 	travelerMedia,
 	url,
 }: {
-	tgId: number | string;
-	filterType: string;
+	tgId: string;
 	url: string;
 	travelerMedia: any;
 }) => ({
 	payload: {
 		tgId,
-		filterType,
 		url,
 		travelerMedia,
 	},

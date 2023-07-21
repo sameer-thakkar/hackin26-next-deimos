@@ -544,6 +544,7 @@ class ProductPageElements extends ProductPageBase {
 					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
 					showSortOption={true}
 					sortType={strings.MOST_RELEVANT}
+					product={product}
 				/>
 			</ReviewOverlayWrapper>
 		);

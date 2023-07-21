@@ -650,12 +650,8 @@ export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
 };
 
-export const getTravelerMedia = (
-	state: any,
-	tgid: number,
-	filterType = 'TOP',
-) => {
-	const key = evaluateReviewStoreKey(tgid, filterType);
+export const getTravelerMedia = (state: any, tgid: number) => {
+	const key = tgid.toString();
 	if (!state || !state.travelerMediaStore) return;
 	const isFetching =
 		state.travelerMediaStore.status.isFetching?.byTgIdAndFilter[key] ??

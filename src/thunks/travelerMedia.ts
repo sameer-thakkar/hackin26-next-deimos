@@ -18,22 +18,20 @@ export const fetchTravelerMediaByTgid =
 		tgId,
 		limit = 4,
 		offset = 0,
-		filterType = 'TOP',
 	}: {
 		tgId: string | number;
 		limit?: number;
 		offset?: number;
-		filterType?: string;
 	}) =>
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
 		const url = `${getApiCDNBaseUrl({
 			state,
-		})}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}&filter-type=${filterType}`;
+		})}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}`;
 		if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
-		dispatch(requestTravelerMedia({ tgId, filterType }));
+		dispatch(requestTravelerMedia({ tgId: tgId.toString() }));
 
 		return fetch(url)
 			.then(response => response.json())
@@ -42,10 +40,9 @@ export const fetchTravelerMediaByTgid =
 					(offset === 0
 						? receiveTravelerMediaByTgid
 						: appendTravelerMediaByTgid)({
-						tgId,
+						tgId: tgId.toString(),
 						travelerMedia: json,
 						url,
-						filterType,
 					}),
 				),
 			)
