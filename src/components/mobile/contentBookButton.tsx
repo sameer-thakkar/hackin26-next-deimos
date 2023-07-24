@@ -32,7 +32,11 @@ import {
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 
-import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	F1_EXPERIENCE_DATE_MAP,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -137,18 +141,37 @@ const ContentBookButtonElements = ({
 		}
 	};
 
+	const getFinalBookingUrl = (bookingUrl: string) => {
+		const { id } = product;
+		const { protocol, host } = window.location;
+		const f1ExperienceDate =
+			F1_EXPERIENCE_DATE_MAP[
+				String(id) as keyof typeof F1_EXPERIENCE_DATE_MAP
+			];
+		const urlWithHost = `${protocol}//${host}${bookingUrl}`;
+
+		if (f1ExperienceDate) {
+			const urlObject = new URL(urlWithHost);
+			urlObject.searchParams.set('date', f1ExperienceDate);
+			return urlObject.toString();
+		}
+
+		return urlWithHost;
+	};
+
 	const routeToBookingFlow = () => {
 		setLoaderView?.(true);
 		const { id } = product;
 		const { lang } = params;
 		const variantId =
 			isMultiVariantComboProduct(product) && selectedVariantId;
-		// @ts-expect-error TS(2322): Type 'string' is not assignable to type '(string |... Remove this comment to see the full error message
-		window.location = getBookingFlowUrl({
+		const bookingFlowUrl = getBookingFlowUrl({
 			id,
 			lang,
 			variantId,
 		});
+		// @ts-expect-error
+		window.location = getFinalBookingUrl(bookingFlowUrl);
 	};
 
 	const getCtaText = () => {
