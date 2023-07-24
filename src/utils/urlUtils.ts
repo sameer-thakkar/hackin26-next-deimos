@@ -725,3 +725,12 @@ export const checkRouteMatch = (routeToCheck: string, location: BaseRouter) => {
 
 	return asPath?.includes(routeToCheck) || pathname?.includes(routeToCheck);
 };
+
+export const getNakedDomain = (hostname: string) => {
+	const domainParts = hostname.split('.');
+	const nakedDomain =
+		domainParts.length === 2
+			? hostname
+			: hostname.split('.').slice(1).join('.');
+	return nakedDomain;
+};

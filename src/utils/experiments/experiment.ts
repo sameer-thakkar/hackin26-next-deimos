@@ -1,10 +1,15 @@
-import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
+import Cookies from 'js-cookie';
 
-import { hashCode } from '../gen';
 import {
 	isBitSet,
 	numberOfSetBits as numberOfSetBitsfromIntegerUtils,
-} from '../integerUtils';
+} from 'Utils/integerUtils';
+import { getQueryObject } from 'Utils/urlUtils';
+
+import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
+
+import { hashCode } from '../gen';
 
 class Experiment {
 	checkAssertion(condition: any, error: any) {
@@ -73,6 +78,26 @@ class Experiment {
 	}
 
 	getBucket(uniqueId: any) {
+		const experimentOverride =
+			typeof window !== 'undefined'
+				? getQueryObject(window?.location)?.[
+						COOKIE.EXPERIMENT_OVERRIDE
+				  ] ?? Cookies.get('experimentOverride')
+				: null;
+		if (
+			experimentOverride &&
+			typeof experimentOverride === 'string' &&
+			(this as any).bucketName?.includes?.(experimentOverride)
+		)
+			return experimentOverride;
+		if (
+			experimentOverride &&
+			typeof experimentOverride === 'string' &&
+			(this as any).bucketName?.includes?.(
+				experimentOverride.replaceAll('_', ' '),
+			)
+		)
+			return experimentOverride.replaceAll('_', ' ');
 		let bucket = (this as any).bucketName[0];
 		if (uniqueId !== null && uniqueId !== HSID_DEFAULT_VALUE) {
 			const cookieString = uniqueId.getBase64EncodedValue();

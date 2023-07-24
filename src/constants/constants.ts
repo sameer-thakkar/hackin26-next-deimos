@@ -372,6 +372,7 @@ export const COOKIE = {
 	LOGIN_SUCCESS_TRACKER: 'magic-signin-success',
 	CASHBACK_EXP_VIEWED: 'cshbck-exp',
 	IMPACT_CLICK_ID: 'irclickid',
+	EXPERIMENT_OVERRIDE: 'experimentOverride',
 };
 
 export const IMPACT_AFFILIATE_CODE = 'V8ODIn';

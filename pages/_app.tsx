@@ -91,6 +91,8 @@ import {
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
+	getNakedDomain,
+	getQueryObject,
 	getSourceFromUrl,
 	isHomePageUrl,
 	removeMultiplePageQueries,
@@ -312,17 +314,29 @@ class AppElements extends App {
 		this.loadCriticalCSS(this.props);
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang } = this.props;
+		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
-
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
 		if (cookies?.currentCurrency)
 			setCurrencyCookie(cookies.currentCurrency);
 
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+		const experimentOverride =
+			getQueryObject(location)?.[COOKIE.EXPERIMENT_OVERRIDE];
+		const nakedDomain = getNakedDomain(hostname);
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 			this.onHSIDReady({ hsid: cookieHSID });
+		}
+
+		if (experimentOverride && typeof experimentOverride === 'string') {
+			setCookie(null, COOKIE.EXPERIMENT_OVERRIDE, experimentOverride, {
+				domain: nakedDomain,
+				path: '/',
+				httpOnly: false,
+				maxAge: TIME.IN_MINUTES,
+			});
 		}
 
 		// Track Success Login for Magic Link.
@@ -366,11 +380,7 @@ class AppElements extends App {
 					typeof data === 'object' ? data : JSON.parse(data);
 				const { hostname } = location;
 				if (hsid) {
-					const domainParts = hostname.split('.');
-					const nakedDomain =
-						domainParts.length === 2
-							? hostname
-							: hostname.split('.').slice(1).join('.');
+					const nakedDomain = getNakedDomain(hostname);
 
 					setCookie(null, COOKIE.SANDBOX_ID, hsid, {
 						domain: nakedDomain,
@@ -379,8 +389,9 @@ class AppElements extends App {
 						maxAge: TIME.SECONDS_IN_YEARS,
 					});
 				}
-
-				this.onHSIDReady({ hsid: hsid || null });
+				this.onHSIDReady({
+					hsid: hsid || null,
+				});
 			} catch (e) {
 				this.onHSIDReady({ hsid: null });
 			}
