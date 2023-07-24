@@ -454,6 +454,7 @@ export const getBreadCrumbsForFilterViewPage = ({
 	name,
 	categoryHeading,
 	heading,
+	localizedStrings: serverStrings,
 }: any) => {
 	// @ts-expect-error TS(7034): Variable 'linkTexts' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkTexts;
@@ -461,6 +462,12 @@ export const getBreadCrumbsForFilterViewPage = ({
 	let linkHrefs;
 	// @ts-expect-error TS(7034): Variable 'linkUrls' implicitly has type 'any[]' in... Remove this comment to see the full error message
 	let linkUrls;
+	if (serverStrings) {
+		strings.setContent({
+			default: serverStrings,
+		});
+	}
+
 	const globalPageHref = getGlobalPageUrlHref({ lang });
 	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
 	const cityUrlHref = cityDisplayName
@@ -629,6 +636,7 @@ export const getBreadcrumbsForCollectionPage = ({
 	collection,
 	city,
 	lang,
+	localizedStrings: serverStrings,
 }: any) => {
 	const { displayName } = city;
 	const urlSlugs = getDecodedUrlSlugs(city.urlSlugs);
@@ -637,6 +645,11 @@ export const getBreadcrumbsForCollectionPage = ({
 		cityCode,
 		parentCollections,
 	} = collection;
+	if (serverStrings) {
+		strings.setContent({
+			default: serverStrings,
+		});
+	}
 	let linkTexts = [
 			strings.BREADCRUMB_HOME,
 			strings.formatString(strings.THINGS_TO_DO_IN_CITY, displayName),

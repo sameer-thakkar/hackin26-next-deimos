@@ -199,11 +199,8 @@ const ReviewSection = ({
 	travelerMediaData,
 	fetchTravelerMedia,
 	lang,
+	userReviews,
 }: Props) => {
-	const userReviews = getReviewsWithImageUrls(
-		product?.id,
-		product?.topReviews,
-	);
 	const [showCount, setShowCount] = useState(initialShowCount || 3);
 	const [paginationStep] = useState(20);
 	const [showSortOptionsDropdown, setShowSortOptionsDropdown] =

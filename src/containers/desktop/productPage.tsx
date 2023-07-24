@@ -830,9 +830,10 @@ class ProductPageElements extends ProductPageBase {
 										<ReviewSection
 											product={product}
 											params={query}
-											userReviews={
-												(this as any).userReviews
-											}
+											userReviews={getReviewsWithImageUrls(
+												product?.id,
+												product?.topReviews,
+											)}
 											averageRating={averageRating}
 											showCount={5}
 											collapsed

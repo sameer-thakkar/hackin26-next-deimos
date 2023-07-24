@@ -129,6 +129,7 @@ CategoryPage.getInitialProps = async ({
 					store,
 					params: query,
 					pageType: FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE,
+					localizedStrings,
 				}),
 			],
 		},

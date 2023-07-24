@@ -462,6 +462,7 @@ CollectionsPage.getInitialProps = async ({
 					params: query,
 					listPageInfo: collectionInfo,
 					pageType: PAGE_TYPE.COLLECTION,
+					localizedStrings,
 				}),
 				...(shouldShowCollectionRating(ratingsInfo)
 					? [

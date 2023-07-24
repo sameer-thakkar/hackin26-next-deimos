@@ -86,6 +86,7 @@ export const getListPageScriptMeta = ({
 	lang = 'en',
 	listPageInfo,
 	pageType,
+	localizedStrings,
 }: any) => {
 	let state = store.getState();
 	const cities = state.productList;
@@ -150,6 +151,7 @@ export const getListPageScriptMeta = ({
 					name,
 					categoryHeading,
 					heading,
+					localizedStrings,
 				});
 				break;
 			}
@@ -158,6 +160,7 @@ export const getListPageScriptMeta = ({
 					collection: listPageInfo,
 					city: currentCity,
 					lang,
+					localizedStrings,
 				});
 				break;
 			}
