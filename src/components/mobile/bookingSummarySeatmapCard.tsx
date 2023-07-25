@@ -732,12 +732,12 @@ class BookingSummarySeatmapCardElements extends React.Component<BookingSummarySe
 
 		const dateEditRoute = getBookingFlowRoute({
 			lang,
-			stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
 		});
 		const dateEditURL = getBookingFlowUrl({
 			id,
 			lang,
-			stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
 		});
 		const lastStageRoute = getBookingFlowRoute({
 			lang,

@@ -312,11 +312,12 @@ const RegularCalendar = ({
 	afterDateChange,
 	onFetchPricing,
 	lang,
+	isCalendarClosing,
+	onClose,
 	animateOpening = true,
 	animateClosing = true,
-	isCalendarClosing,
 	routeToBookingFlow = true,
-	onClose,
+	highlightSelectedDate = true,
 }: any) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
@@ -443,6 +444,7 @@ const RegularCalendar = ({
 							fullDate={fullDateAsString}
 							isMinPrice={isMinPriceDate}
 							hasDiscount={hasDiscount}
+							highlightSelectedDate={highlightSelectedDate}
 							onClick={() => {
 								onDateSelected(
 									fullDateAsString,

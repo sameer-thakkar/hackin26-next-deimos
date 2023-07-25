@@ -310,6 +310,7 @@ type HorizontalDateListProps = {
 	booking?: any;
 	inventoryData?: any;
 	routeToBookingFlow?: boolean;
+	highlightSelectedDateInCalendar?: boolean;
 };
 
 type HorizontalDateListState = any;
@@ -762,6 +763,7 @@ class HorizontalDateList extends React.PureComponent<
 			isLtt,
 			showTimeSlotsInCalendar,
 			routeToBookingFlow,
+			highlightSelectedDateInCalendar = true,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -798,6 +800,7 @@ class HorizontalDateList extends React.PureComponent<
 						isAltFlow={isAltFlow}
 						isLtt={isLtt}
 						afterDateChange={afterDateChange}
+						highlightSelectedDate={highlightSelectedDateInCalendar}
 					/>
 				</Conditional>
 			</DateListWrapper>

@@ -104,8 +104,11 @@ const SeatMapSelectionPanel = ({
 
 	const [isCalendarOpen, setCalendarOpen] =
 		useState<boolean>(isSeatmapSelectPage);
-	const [showTimeSlots, setShowTimeSlots] =
+	const [isSelectPageFirstCalendar, setIsSelectPageFirstCalendar] =
 		useState<boolean>(isSeatmapSelectPage);
+	const [highlightInCalendar, setHighlightInCalendar] = useState<boolean>(
+		!isSeatmapSelectPage,
+	);
 
 	const getTimeSlotHeading = () => {
 		if (isHarryPotterTgid) return strings.LTT.TWO_PART_SHOW;
@@ -233,12 +236,15 @@ const SeatMapSelectionPanel = ({
 						onClickMoreDates={() => setCalendarOpen(true)}
 						onClose={() => {
 							setCalendarOpen(false);
-							setShowTimeSlots(false);
+							setIsSelectPageFirstCalendar(false);
+							setHighlightInCalendar(true);
 						}}
 						afterDateChange={() => {
 							dispatch(setBookingTime({ id, time: null }));
+							setHighlightInCalendar(true);
 						}}
-						showTimeSlotsInCalendar={showTimeSlots}
+						showTimeSlotsInCalendar={isSelectPageFirstCalendar}
+						highlightSelectedDateInCalendar={highlightInCalendar}
 						isLtt={isLtt}
 					/>
 				</Conditional>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import classNames from 'classnames';
 import styled, { css } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -241,6 +242,7 @@ interface DateBigProps {
 	fullDate?: string;
 	selectedDate?: string;
 	hidePrice?: boolean;
+	highlightSelectedDate?: boolean;
 	currenciesMap?: any;
 }
 
@@ -336,6 +338,7 @@ class DateBig extends React.Component<DateBigProps, {}> {
 			isSvgOrSeatmap,
 			// @ts-expect-error TS(2339): Property 'hasDiscount' does not exist on type 'Rea... Remove this comment to see the full error message
 			hasDiscount,
+			highlightSelectedDate = true,
 		} = this.props;
 
 		const selected = fullDate === selectedDate;
@@ -349,9 +352,10 @@ class DateBig extends React.Component<DateBigProps, {}> {
 			<DateBigWrapper
 				// @ts-expect-error TS(2769): No overload matches this call.
 				isSvgOrSeatmap={isSvgOrSeatmap}
-				className={`${isAvailable ? '' : 'unavailable'} ${
-					selected ? 'selected-date' : ''
-				} `}
+				className={classNames({
+					unavailable: !isAvailable,
+					'selected-date': highlightSelectedDate && selected,
+				})}
 				onClick={this.onClick}
 			>
 				<div className='date-label'>

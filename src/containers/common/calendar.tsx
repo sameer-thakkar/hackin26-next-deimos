@@ -110,6 +110,7 @@ const Calendar = ({
 	onTempDateChange,
 	closeOnOverlayClicked = true,
 	routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked = true,
+	highlightSelectedDate = true,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -120,7 +121,7 @@ const Calendar = ({
 	const [isCalendarClosing, setCalendarClosing] = React.useState(false);
 	const [isCalendarOpening, setCalendarOpening] = React.useState(true);
 	const hasCustomDateChange = !!onDateChange;
-	const closeCalendar = (delay = true) => {
+	const closeCalendar = ({ isDelayed = true, isOverlayClicked = false }) => {
 		if (!hasCustomDateChange && !showTimeSlots)
 			trackEvent({
 				eventName: 'Calendar Closed',
@@ -128,13 +129,13 @@ const Calendar = ({
 				'Tour ID': tourId ? tourId : null,
 				'Calendar Type': calendarType,
 			});
-		if (delay && onClose) {
+		if (isDelayed && onClose) {
 			setCalendarClosing(true);
 			setTimeout(() => {
-				onClose();
+				onClose({ isOverlayClicked });
 				setCalendarClosing(false);
 			}, CALENDAR_CLOSE_TIME);
-		} else if (onClose) onClose();
+		} else if (onClose) onClose({ isOverlayClicked });
 	};
 
 	const handleClose = (e: any) => {
@@ -155,7 +156,7 @@ const Calendar = ({
 			setCalendarClosing(true);
 			setTimeout(() => {
 				if (afterDelayOnOverlayClick) afterDelayOnOverlayClick();
-				closeCalendar(false);
+				closeCalendar({ isDelayed: false, isOverlayClicked: true });
 			}, CALENDAR_CLOSE_TIME);
 		}
 	};
@@ -211,7 +212,7 @@ const Calendar = ({
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
-			closeCalendar(!isSeatmap);
+			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
 			sendDateSelectedEvent(date, type, isFaded, isMinPrice);
 			if (isCombo) {
@@ -234,7 +235,7 @@ const Calendar = ({
 					});
 				}
 			}
-			if (!showTimeSlots) closeCalendar(!isSeatmap);
+			if (!showTimeSlots) closeCalendar({ isDelayed: !isSeatmap });
 		}
 
 		// move to next page
@@ -612,6 +613,7 @@ const Calendar = ({
 		showOverlay,
 		routeToBookingFlow: routeToBookingFlowOnTimeSlotClicked,
 		onClose,
+		highlightSelectedDate,
 	};
 	if (hasCustomDateChange) {
 		return <RegularCalendarForBroadway {...propsObj} />;

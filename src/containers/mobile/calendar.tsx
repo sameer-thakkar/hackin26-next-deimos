@@ -288,6 +288,7 @@ const Calendar = ({
 	showOverlay = true,
 	animateOpening = true,
 	animateClosing = true,
+	highlightSelectedDate = true,
 }: any) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(null);
 
@@ -475,6 +476,7 @@ const Calendar = ({
 							<LSpan className='day-name'>{invDetails.day}</LSpan>
 						)}
 						<DateBig
+							highlightSelectedDate={highlightSelectedDate}
 							isAvailable={invDetails.isAvailable}
 							isEmpty={invDetails.isEmpty}
 							dateAsString={dateAsString}

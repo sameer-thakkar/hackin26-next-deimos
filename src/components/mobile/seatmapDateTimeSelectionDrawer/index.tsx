@@ -124,6 +124,11 @@ const SeatmapDateTimeSelectionDrawer = ({
 		);
 	};
 
+	const handleTransitionToDateTimeDrawer = ({ isOverlayClicked = false }) => {
+		if (!isOverlayClicked) setTransitionType('fromCalendar');
+		setInlineCalendarOpen(false);
+	};
+
 	useEffect(() => {
 		if (!isOpen) {
 			setTransitionType('');
@@ -243,12 +248,13 @@ const SeatmapDateTimeSelectionDrawer = ({
 					trackCalendarDateSelected={false}
 					animateOpening={isCalendarOpen}
 					animateClosing
+					highlightSelectedDate={!isCalendarOpen}
 					selectedDate={tempSelectedDate}
 					onTempDateChange={onTempDateChange}
 					afterDelayOnOverlayClick={() => {
+						handleToggle();
 						if (drawerRef && drawerRef.current)
 							drawerRef.current.style.visibility = 'visible';
-						handleToggle();
 					}}
 					onOverlayClick={() => {
 						if (drawerRef && drawerRef.current) {
@@ -258,10 +264,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 					onClose={
 						isCalendarOpen
 							? handleCalendarClose
-							: () => {
-									setTransitionType('fromCalendar');
-									setInlineCalendarOpen(false);
-							  }
+							: handleTransitionToDateTimeDrawer
 					}
 				/>
 			</Conditional>
