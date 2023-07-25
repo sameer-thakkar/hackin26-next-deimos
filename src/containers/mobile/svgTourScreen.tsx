@@ -23,6 +23,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getDateWeekRange } from 'Utils/pricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -31,6 +32,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	GRAND_PRIX,
+	PAGE_TYPE,
 } from 'Constants/constants';
 
 const ScreenWrapper = styled.div`
@@ -161,8 +163,12 @@ class SvgTourScreen extends React.Component<Props> {
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 
-		const { listingPrice } = product ?? {};
+		const { listingPrice, livePricingSupported } = product ?? {};
 		const { finalPrice, currencyCode } = listingPrice ?? {};
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType,
@@ -172,6 +178,7 @@ class SvgTourScreen extends React.Component<Props> {
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 
 		if (!selectedTime) this.tryAutoSelect();

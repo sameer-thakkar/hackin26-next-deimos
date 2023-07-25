@@ -3,6 +3,7 @@ import React from 'react';
 import { trackPageLoaded } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
@@ -34,13 +35,19 @@ export default class ProductMainSelect extends React.Component<Props, State> {
 		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 		const { id, product, onTimeChange, pricing, domainConfig, router } =
 			this.props;
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
+
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -49,6 +56,7 @@ export default class ProductMainSelect extends React.Component<Props, State> {
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 		if (product) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message

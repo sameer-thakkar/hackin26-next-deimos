@@ -33,6 +33,7 @@ import {
 } from 'Utils/exitIntentExperimentUtils';
 import { isWhitelabel as isWhitelabelHost } from 'Utils/hostUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -170,13 +171,17 @@ class SvgTourScreen extends React.Component<
 
 	componentDidMount = () => {
 		const { id, router, product, pricing, domainConfig } = this.props;
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType,
@@ -186,6 +191,7 @@ class SvgTourScreen extends React.Component<
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 		if (pricing && product) {
 			if (!pricing || !product) return; // pageLoader condition.

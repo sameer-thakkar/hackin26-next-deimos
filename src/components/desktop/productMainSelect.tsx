@@ -18,6 +18,7 @@ import {
 	skipDateSelection,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getAddressAsString,
 	getBookPageInstructions,
@@ -81,7 +82,7 @@ const ProductMainSelect = ({
 	const [pageLoadTracked, setPageLoaded] = React.useState(false);
 
 	React.useEffect(() => {
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 
 		const { finalPrice, currencyCode } = listingPrice ?? {};
 		const flowType = getAnalyticsFlowType(pricing, product);
@@ -89,6 +90,11 @@ const ProductMainSelect = ({
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType,
@@ -98,6 +104,7 @@ const ProductMainSelect = ({
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 	}, []);
 

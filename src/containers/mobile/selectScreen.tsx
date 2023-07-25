@@ -28,6 +28,7 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -137,7 +138,7 @@ class SelectScreen extends React.Component<
 		const { pricing, product, router, domainConfig } = this.props;
 		const { couponCode } = router.query;
 		if (couponCode) this.setState({ showPromoBanner: true });
-		const { listingPrice, id } = product;
+		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
@@ -146,6 +147,10 @@ class SelectScreen extends React.Component<
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing, product);
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType,
@@ -155,6 +160,7 @@ class SelectScreen extends React.Component<
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 	}
 

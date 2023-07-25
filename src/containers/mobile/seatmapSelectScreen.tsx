@@ -22,6 +22,7 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { isLttShow, triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -111,10 +112,15 @@ const SeatmapSelectScreen = ({
 	const isLtt = isLttShow(host);
 
 	React.useEffect(() => {
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
+
 		triggerSelectPageEvents({
 			flowType: getAnalyticsFlowType(pricing, product),
 			price: finalPrice,
@@ -123,6 +129,7 @@ const SeatmapSelectScreen = ({
 			toursCount,
 			id,
 			mbName: checkIsMicroband(mbName),
+			isLivePricingEnabled
 		});
 	}, []);
 

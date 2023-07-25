@@ -43,6 +43,7 @@ import dayjs from 'Utils/dayjsUtil';
 import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import {
@@ -413,7 +414,7 @@ const SelectScreen = ({
 	}, [selectedTime]);
 
 	React.useEffect(() => {
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 		const { selectedTourId } = booking;
 
 		// reset scroll to 0 on popState from Checkout Page.
@@ -427,6 +428,10 @@ const SelectScreen = ({
 		const { inventoryStructure } = inventoryData;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		if (
 			!selectedTourId &&
@@ -443,6 +448,7 @@ const SelectScreen = ({
 			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
 			id,
+			isLivePricingEnabled
 		});
 	}, []);
 

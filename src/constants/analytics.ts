@@ -124,6 +124,7 @@ export const ANALYTICS_PROPERTIES = {
 	},
 	PLACEMENT: 'Placement',
 	CTA_TYPE: 'CTA Type',
+	LIVE_PRICING_ENABLED: 'Is Live Pricing Enabled',
 };
 
 export const ANALYTICS_EVENTS = {

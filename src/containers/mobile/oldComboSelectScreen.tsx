@@ -21,6 +21,7 @@ import {
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -103,19 +104,24 @@ const ComboSelectScreen = ({
 	useEffect(() => {
 		if (!pricing || !product) return;
 
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 
 		if (!listingPrice) return;
 
 		const { tours } = pricing;
 		const toursCount = tours?.length;
 		const { finalPrice, currencyCode } = listingPrice;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType: ANALYTICS_FLOW_TYPE.COMBO,
 			finalPrice,
 			currencyCode,
 			toursCount,
+			isLivePricingEnabled
 		});
 	}, [pricing, product]);
 

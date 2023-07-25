@@ -32,6 +32,7 @@ import {
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { formatPrice } from 'Utils/gen';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -163,7 +164,7 @@ const ComboSelectScreen = ({
 	useEffect(() => {
 		if (!pricing || !product) return;
 
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 
 		if (!listingPrice) return;
 
@@ -174,6 +175,11 @@ const ComboSelectScreen = ({
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
+
 		triggerSelectPageEvents({
 			flowType,
 			finalPrice,
@@ -182,6 +188,7 @@ const ComboSelectScreen = ({
 			id,
 			hasCurrencyParam: router.query?.currencyCode,
 			mbName,
+			isLivePricingEnabled
 		});
 	}, [pricing, product]);
 

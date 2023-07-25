@@ -18,6 +18,7 @@ import {
 	getTourSelectionState,
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBooking,
 	getDomainConfig,
@@ -113,7 +114,7 @@ const ComboSelectScreen = ({
 	useEffect(() => {
 		if (!pricing || !product) return;
 
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 
 		if (!listingPrice) return;
 
@@ -122,6 +123,10 @@ const ComboSelectScreen = ({
 		const { finalPrice, currencyCode } = listingPrice;
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
 
 		triggerSelectPageEvents({
 			flowType: ANALYTICS_FLOW_TYPE.COMBO,
@@ -131,6 +136,7 @@ const ComboSelectScreen = ({
 			id,
 			hasCurrencyParam: router?.query?.currencyCode,
 			mbName,
+			isLivePricingEnabled,
 		});
 	}, [pricing, product]);
 

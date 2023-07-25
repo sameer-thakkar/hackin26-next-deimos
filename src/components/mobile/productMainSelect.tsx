@@ -17,6 +17,7 @@ import {
 	isSingleTimeProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getFlowType } from 'Utils/productUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -83,13 +84,19 @@ const ProductMainSelect = (props: any) => {
 
 	React.useEffect(() => {
 		const { id, product, pricing, domainConfig, router } = props;
-		const { listingPrice } = product;
+		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing, product);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const { tours } = pricing;
 		const toursCount = tours?.length;
+
+		const isLivePricingEnabled = checkIsLivePricingEnabled(
+			PAGE_TYPE.BOOKING,
+			livePricingSupported,
+		);
+
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -98,6 +105,7 @@ const ProductMainSelect = (props: any) => {
 			toursCount,
 			id,
 			mbName,
+			isLivePricingEnabled
 		});
 		if (product) {
 			onTimeChange(null);
