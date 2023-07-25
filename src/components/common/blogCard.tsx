@@ -11,7 +11,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
-import useExtractStringFromHTML from 'Hooks/useExtractStringFromHTML';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';

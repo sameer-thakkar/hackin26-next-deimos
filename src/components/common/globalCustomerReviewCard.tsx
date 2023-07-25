@@ -143,6 +143,12 @@ const StyledExpName = styled.a`
 	line-height: 20px !important;
 	text-decoration: underline !important;
 	height: 4rem;
+	white-space: break-spaces;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+
 	&::before {
 		content: '';
 		display: block;

@@ -134,5 +134,5 @@ export const extractInnerTextFromHTMLString = (htmlString: string) => {
 
 	const trimmedText = textWithoutMultipleSpaces.trim();
 
-	return decodeURIComponent(trimmedText);
+	return trimmedText;
 };

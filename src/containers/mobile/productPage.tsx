@@ -16,10 +16,8 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
-import BoosterPosition from 'Components/common/boosterPosition';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import HtmlSection from 'Components/common/htmlSection';
 import { GMap } from 'Components/common/lazyGMap';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -387,6 +385,7 @@ class ProductPageElements extends ProductPageBase {
 
 	componentWillUnmount() {
 		removeBodyScroll(false);
+		this.setLoaderView(false);
 	}
 
 	trackShowMoreReviewsClicks = () => {
