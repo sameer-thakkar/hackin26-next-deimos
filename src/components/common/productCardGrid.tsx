@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import classNames from 'classnames';
 
 import LoadingButton from 'Components/common/loadingButton';
@@ -19,7 +19,32 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const ProductCardGrid = (props: any) => {
+type ProductCardGridProps = {
+	/** Note:
+	 * `[key: string]: any` is for any unmapped types.
+	 * Ideally, they should be added with the corresponding type(s).
+	 */
+	[key: string]: any;
+	cityCode: string;
+	categoryId?: number;
+	location: Record<string, any>;
+	nextOffset?: number;
+	showMoreItem?: any;
+	isLoading?: boolean;
+	productIds: number[];
+	showCityName?: boolean;
+	pageSortingParams?: string;
+	showMoreClickCallback: (...args: any) => void;
+	isMobile?: boolean;
+	setPageSortingParams: (...args: any) => void;
+	collectionId?: number;
+	isCollectionGrid?: boolean;
+	totalItems: number;
+	isFilterPage?: boolean;
+	eagerLoadFirstImage?: boolean;
+};
+
+const ProductCardGrid = (props: ProductCardGridProps) => {
 	const {
 		cityCode,
 		categoryId,
@@ -27,7 +52,7 @@ const ProductCardGrid = (props: any) => {
 		nextOffset,
 		showMoreItem,
 		isLoading,
-		productIds: inputProductIds,
+		productIds: latestProductIds,
 		showCityName,
 		pageSortingParams,
 		showMoreClickCallback,
@@ -39,20 +64,34 @@ const ProductCardGrid = (props: any) => {
 		isFilterPage,
 		eagerLoadFirstImage = false,
 	} = props;
-	const [stateProductIds, setStateProductIds] =
-		React.useState(inputProductIds);
-	React.useEffect(() => {
-		setStateProductIds(
-			inputProductIds.length === 0 ? stateProductIds : inputProductIds,
-		);
-	}, [inputProductIds]);
-	const getProductCards = () => {
-		return stateProductIds?.map((productId: any, i: any) => {
+
+	const [currentProductIds, setCurrentProductIds] =
+		useState<number[]>(latestProductIds);
+
+	useEffect(() => {
+		/** Note:
+		 * This checks if values from the previous set of ids exists in the latest set.
+		 * We convert the `latestProductIds` to a set for faster look-up and use has().
+		 */
+		const latestProductIdsSet = new Set(latestProductIds);
+		const containsPreviousProductIds =
+			currentProductIds.length &&
+			currentProductIds.every(productId =>
+				latestProductIdsSet.has(productId),
+			);
+
+		/** Only set to the updated ids if the previous ids are in it. */
+		if (containsPreviousProductIds) setCurrentProductIds(latestProductIds);
+	}, [latestProductIds]);
+
+	const getProductCards = () =>
+		currentProductIds?.map((productId: number, i: number) => {
 			const props = {
 				id: productId,
 				className: 'product-card-v2',
 				showCityName,
 			};
+
 			return (
 				<ProductCard
 					key={productId}
@@ -64,7 +103,7 @@ const ProductCardGrid = (props: any) => {
 				/>
 			);
 		});
-	};
+
 	const {
 		href,
 		query: { lang },
@@ -93,11 +132,12 @@ const ProductCardGrid = (props: any) => {
 		nextPageAPIQueryObjForBot,
 	);
 	const nextPageUrlForBot = `${href}?${nextPageAPIQueryForBot}`;
-	const onShowMoreClick = (e: any) => {
+	const onShowMoreClick = (e: MouseEvent) => {
 		e.preventDefault();
 		setPageSortingParams(nextPageAPIQuery);
 
 		let isOldLayoutCollection;
+
 		if (collectionId) {
 			isOldLayoutCollection = OLD_LAYOUT_COLLECTION_IDS.includes(
 				Number(collectionId),
@@ -151,9 +191,9 @@ const ProductCardGrid = (props: any) => {
 	return (
 		<div className={productListWrapperClass}>
 			<div className={productGridWrapperClass}>{getProductCards()}</div>
-			{showMoreItem ? null : (
+			{!showMoreItem && (
 				<div className='display-flex'>
-					{(nextOffset !== null && nextOffset > 0) || isLoading ? (
+					{(!!nextOffset && nextOffset > 0) || isLoading ? (
 						<LoadingButton
 							text={strings.SHOW_MORE}
 							isLoading={isLoading}
