@@ -28,6 +28,7 @@ import {
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { error } from 'Utils/logUtils';
 
 import {
 	CARD_NUMBER_PLACEHOLDER,
@@ -189,28 +190,38 @@ const CheckoutPaymentFields = ({
 	]);
 
 	useEffect(() => {
-		const configuration = {
-			publicKey,
-			debug: false,
-			localization: {
-				cardNumberPlaceholder: CARD_NUMBER_PLACEHOLDER,
-				expiryMonthPlaceholder: 'MM',
-				expiryYearPlaceholder: 'YY',
-				cvvPlaceholder: ' ',
-			},
-			style: customCheckoutStyles,
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
-			[Frames.Events.FRAME_BLUR]: onFieldBlur,
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
-			[Frames.Events.FRAME_FOCUS]: onFieldFocus,
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
-			[Frames.Events.PAYMENT_METHOD_CHANGED]: onBrandIdentification,
-			// @ts-expect-error TS(2304): Cannot find name 'Frames'
-			[Frames.Events.FRAME_VALIDATION_CHANGED]: onFieldValidationChange,
-		};
 		// @ts-expect-error TS(2304): Cannot find name 'Frames'
-		Frames.init(configuration);
-	}, [publicKey]);
+		if (!window?.Frames) return;
+
+		try {
+			const configuration = {
+				publicKey,
+				debug: false,
+				localization: {
+					cardNumberPlaceholder: CARD_NUMBER_PLACEHOLDER,
+					expiryMonthPlaceholder: 'MM',
+					expiryYearPlaceholder: 'YY',
+					cvvPlaceholder: ' ',
+				},
+				style: customCheckoutStyles,
+				// @ts-expect-error TS(2304): Cannot find name 'Frames'
+				[window.Frames?.Events?.FRAME_BLUR]: onFieldBlur,
+				// @ts-expect-error TS(2304): Cannot find name 'Frames'
+				[window.Frames?.Events?.FRAME_FOCUS]: onFieldFocus,
+				// @ts-expect-error TS(2304): Cannot find name 'Frames'
+				[window.Frames?.Events?.PAYMENT_METHOD_CHANGED]:
+					onBrandIdentification,
+				// @ts-expect-error TS(2304): Cannot find name 'Frames'
+				[window.Frames?.Events?.FRAME_VALIDATION_CHANGED]:
+					onFieldValidationChange,
+			};
+			// @ts-expect-error TS(2304): Cannot find name 'Frames'
+			window.Frames?.init(configuration);
+		} catch (e) {
+			error(e);
+		}
+		// @ts-expect-error TS(2304): Cannot find name 'Frames'
+	}, [publicKey, window?.Frames]);
 
 	useEffect(() => {
 		const getFieldErrorLabel = (fieldType: CheckoutFieldType) =>
