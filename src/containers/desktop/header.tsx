@@ -307,6 +307,7 @@ const HeaderElementSection = styled.div`
 	position: relative;
 	align-items: center;
 	justify-content: center;
+	user-select: none;
 
 	.descriptionIcon {
 		width: 1.6em;
@@ -334,6 +335,10 @@ const HeaderElementSection = styled.div`
 			$whiteText,
 		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
 		border-radius: 0.4em;
+	}
+
+	&.selected {
+		pointer-events: none;
 	}
 
 	.helpIcon {
@@ -368,6 +373,7 @@ const DropdownContainer = styled.div`
 	z-index: 99999;
 	max-height: 60em;
 	overflow-y: auto;
+	pointer-events: auto;
 
 	&.currency-language-selector {
 		padding: initial;
@@ -615,21 +621,11 @@ class HeaderElements extends React.Component<
 		error(err, errInfo);
 	}
 
-	setShowCurrencyDropdown = () => {
-		this.setState({
-			showCurrencyDropdown: !this.state.showCurrencyDropdown,
-			showLanguageDropdown: false,
-			showAppDownloadDropdown: false,
-		});
-	};
-
-	setShowLanguageDropdown = (languageDisplayOverrideFlag: any) => {
+	setShowLanguageDropdown = (languageDisplayOverrideFlag?: boolean) => {
 		this.setState({
 			showCurrencyDropdown: false,
-			showLanguageDropdown:
-				languageDisplayOverrideFlag !== undefined
-					? languageDisplayOverrideFlag
-					: !this.state.showLanguageDropdown,
+			showLanguageDropdown: languageDisplayOverrideFlag ??
+				!this.state.showLanguageDropdown,
 			showAppDownloadDropdown: false,
 		});
 	};
@@ -902,7 +898,6 @@ class HeaderElements extends React.Component<
 										showLanguageDropdown ? 'selected' : ''
 									}`}
 									onClick={() =>
-										// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 										this.setShowLanguageDropdown()
 									}
 								>
@@ -924,7 +919,7 @@ class HeaderElements extends React.Component<
 											currencyCode={currency}
 											onCloseModal={() =>
 												this.setShowLanguageDropdown(
-													false,
+													false
 												)
 											}
 										/>
