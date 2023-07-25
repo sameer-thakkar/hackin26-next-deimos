@@ -869,13 +869,19 @@ export const getDescriptorList = (product: any) => {
 			durationText = `${durationMin} - ${durationMax}`;
 		}
 	}
-	const descriptorList = descriptors.map((descriptor: any) =>
-		getDescriptorObject(descriptor?.code),
-	);
-	if (isTourGroupOpenDated(product)) {
+	const descriptorList: { icon: string; label: string }[] = (
+		descriptors as { code: string; name: string }[]
+	).map(descriptor => getDescriptorObject(descriptor.code));
+	if (
+		isTourGroupOpenDated(product) &&
+		!descriptorList.find(
+			({ label }) =>
+				label.toLowerCase() === strings.PPD_VALIDITY.toLowerCase(),
+		)
+	) {
 		const ValidityDescriptor = {
 			icon: 'validity',
-			label: strings.EXTENDED_VALIDITY,
+			label: strings.PPD_VALIDITY,
 		};
 		descriptorList.push(ValidityDescriptor);
 	}

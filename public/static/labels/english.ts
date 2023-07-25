@@ -137,7 +137,7 @@ export const EN = {
 	PPD_GUIDED_TOUR: 'Guided tour',
 	PPD_RETURN_TRANSFERS: 'Transfers included',
 	PPD_MEALS_INCLUDED: 'Meals included',
-	PPD_VALIDITY: 'Extended validity',
+	PPD_VALIDITY: 'Extended Validity',
 	PPD_GROUP_SIZE: 'Group size {0}',
 	GET_CASHBACK: 'Get {0} cashback',
 	GET_CASHBACK_LONG: 'Get {0} Cashback on booking this experience',
