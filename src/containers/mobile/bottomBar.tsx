@@ -13,8 +13,10 @@ import { notify } from 'Components/common/notify';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	getBookingFlowRoute,
 	isFlexiStart,
 	isSingleTourProduct,
+	shouldShowComboUpsellScreen,
 } from 'Utils/bookingFlowUtils';
 import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -28,7 +30,7 @@ import {
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -114,17 +116,14 @@ const BottomBarElements = ({
 	isOpenDated,
 	checkoutMetadata,
 	experienceTimeZone,
+	comboUpsellRoute,
+	comboUpsellUrl,
+	tourId,
 }: any) => {
 	const onClick = () => {
-		if (error) {
-			notify.show(error, 'error', 3000);
-		} else if (nextUrl) {
-			Router.push(nextRoute, nextUrl);
-		} else {
-			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
-			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message
-			Router.push({ id, stage });
-		}
+		let updatedNextRoute = nextRoute;
+		let updatedNextUrl = nextUrl;
+
 		const flowType = getAnalyticsFlowType(pricing);
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
@@ -136,6 +135,23 @@ const BottomBarElements = ({
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 			drawerType,
 		});
+
+		if (comboUpsellRoute && comboUpsellUrl) {
+			if (shouldShowComboUpsellScreen(String(id), String(tourId))) {
+				updatedNextRoute = comboUpsellRoute;
+				updatedNextUrl = comboUpsellUrl;
+			}
+		}
+
+		if (error) {
+			notify.show(error, 'error', 3000);
+		} else if (updatedNextUrl) {
+			Router.push(updatedNextRoute, updatedNextUrl);
+		} else {
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message
+			Router.push({ id, stage });
+		}
 	};
 
 	const getSubtitleText = () => {

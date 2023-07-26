@@ -43,6 +43,7 @@ export const fetchPricingForRange =
 		toDate = null,
 		selectedDate,
 		flushExistingInventories = false,
+		shouldSkipEarlyReturn = false,
 	}: {
 		productId: string | number;
 		useSeatmapPrices?: boolean;
@@ -54,6 +55,7 @@ export const fetchPricingForRange =
 		toDate?: string | null;
 		selectedDate?: string;
 		flushExistingInventories?: boolean;
+		shouldSkipEarlyReturn?: boolean;
 	}) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -62,13 +64,15 @@ export const fetchPricingForRange =
 			date: selectedDate,
 			productId,
 		});
+
 		if (
 			!flushExistingInventories &&
-			fetchStatus !== PRICE_FETCH_STATUS.NOT_FETCHED
+			fetchStatus !== PRICE_FETCH_STATUS.NOT_FETCHED &&
+			!shouldSkipEarlyReturn
 		)
 			return;
 
-		if (!flushExistingInventories)
+		if (!flushExistingInventories || shouldSkipEarlyReturn)
 			dispatch(requestPricingForRange({ productId, fromDate, toDate }));
 		const currentCurrencyCode = getCurrentCurrency(getState());
 		const product = getProduct(state, productId);

@@ -20,67 +20,77 @@ import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { THUNK_ERROR_CODES, THUNK_ERROR_TYPES } from 'Constants/constants';
 
 export const fetchBreakup =
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	({
+		id,
+		booking,
+		pricing,
+		applyingPromo = true,
+	}: {
+		id: number;
+		booking: any;
+		pricing: any;
+		applyingPromo?: boolean;
+		isComboUpsell?: boolean;
+	}) =>
+	(dispatch: any) => {
+		const promoCode = booking?.promoObject?.promoCode;
+		const { selectedVariantId } = booking;
+		const isCombo = isComboVariant(pricing, selectedVariantId);
 
+		const timestamp = new Date().getTime();
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
+		const getRequestObj = isCombo
+			? getComboBreakupRequest
+			: getBreakupRequest;
 
-		({ id, booking, pricing, applyingPromo = true }) =>
-		(dispatch: any) => {
-			const promoCode = booking?.promoObject?.promoCode;
-			const { selectedVariantId } = booking;
-			const isCombo = isComboVariant(pricing, selectedVariantId);
-			const timestamp = new Date().getTime();
-			dispatch(fetchingBreakup({ id, promoCode, timestamp }));
-			const getRequestObj = isCombo
-				? getComboBreakupRequest
-				: getBreakupRequest;
-			// @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
-			const breakupRequest = getRequestObj({
-				booking,
-				pricing,
-				applyingPromo,
-			});
+		// @ts-expect-error TS(2345): Argument of type '{ booking: any; pricing: any; ap... Remove this comment to see the full error message
+		const breakupRequest = getRequestObj({
+			booking,
+			pricing,
+			applyingPromo,
+		});
 
-			if (!breakupRequest) return;
+		if (!breakupRequest) return;
 
-			const request = getPostRequest(breakupRequest);
-			dispatch(incrementAPICount());
+		const request = getPostRequest(breakupRequest);
+		dispatch(incrementAPICount());
 
-			return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
-				.then(response => response.json())
-				.then(json => {
-					dispatch(decrementAPICount());
+		return fetch(`${getApiBaseUrl()}/api/v5/booking/breakup/`, request)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				dispatch(
+					fetchedBreakup({
+						id,
+						couponCode: promoCode,
+						json,
+						selectedVariantId,
+						timestamp,
+					}),
+				);
+			})
+			.catch(err => {
+				if (err.code === 'CAL-0120') {
 					dispatch(
-						fetchedBreakup({
+						setThunkErrorByCategory(
+							THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+							THUNK_ERROR_CODES.INVENTORY_EXPIRED,
+						),
+					);
+				} else {
+					dispatch(
+						setPromoCodeError({
 							id,
-							couponCode: promoCode,
-							json,
-							selectedVariantId,
-							timestamp,
+							variantId: selectedVariantId,
+							err: err?.title === 'Coupon Error' ? err : null,
 						}),
 					);
-				})
-				.catch(err => {
-					if (err.code === 'CAL-0120') {
-						dispatch(
-							setThunkErrorByCategory(
-								THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-								THUNK_ERROR_CODES.INVENTORY_EXPIRED,
-							),
-						);
-					} else {
-						dispatch(
-							setPromoCodeError({
-								id,
-								variantId: selectedVariantId,
-								err: err?.title === 'Coupon Error' ? err : null,
-							}),
-						);
-					}
-					log(err);
-					notify.showNetworkError(err);
-					dispatch(decrementAPICount());
-				});
-		};
+				}
+				log(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
 
 export const fetchSeatmapBreakup =
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

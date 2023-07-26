@@ -1971,6 +1971,51 @@ export const EN = {
 			NL: 'Dutch',
 		},
 	},
+	COMBO_UPSELL: {
+		SCREEN_TITLE: 'Book together and get up to',
+		SCREEN_TITLE_OFF_PERCENT: '{0}% off',
+		SCREEN_SUBTEXT:
+			'A trip to {0}? Choose from below to create more memories while unlocking exciting discounts.',
+		PRODUCT_MORE_DETAILS: 'More details',
+		SELECT_A_DATE: 'Select a date',
+		SELECT_A_TIME: 'Select a time slot',
+		SELECT_PAX: 'Select pax',
+		OFF_WITH_PERCENT: 'Get {0}% OFF',
+		RATINGS_TEXT: '{0} ratings',
+		UPGRADE: 'Upgrade your experience',
+		CTA: {
+			PROCEED_TO_CHECKOUT: 'Proceed to checkout',
+			SKIP: "I'll skip",
+			SELECT_PRODUCT: 'Select product',
+			OKAY: 'Okay',
+			CONFIRM_TIME: 'Confirm time slot',
+			CONFIRM_PAX: 'Confirm pax',
+		},
+		FARE_BREAKUP: 'Fare breakup',
+		MORE_DETAILS: 'More details',
+		PROCEED_TO_CHECKOUT: 'Proceed to checkout',
+		FAILED_TO_LOAD: 'Failed to load the page',
+		TRY_AGAIN: 'Please try again or contact our support team.',
+		UH_OH: 'Uh Oh!',
+		INTERNET_DISCONNECTED:
+			'You do not seem to be connected to the internet.',
+		TRY_AGAIN_CTA: 'Try again',
+		CONFIRM_SELECTION: 'Confirm Selection',
+		TOTAL: 'Total',
+		ERROR_MSGS: {
+			ALL_MISSING:
+				'Please select date, time & number of guests to continue',
+			DATE_AND_PAX_MISSING:
+				'Please select date & number of guests to continue',
+			TIME_AND_PAX_MISSING:
+				'Please select time & number of guests to continue',
+			PAX_MISSING: 'Please select number of guests to continue',
+		},
+		SELECT_PRODUCT: 'Select experience',
+		OKAY: 'Got it',
+		WHO_COMING: 'Select number of guests',
+		PRICE_BREAKUP: 'Price breakup',
+	},
 	TRAVELER_MEDIA: 'Snapshots from our guests',
 	LTT: {
 		SELECT_TIME: 'Select a time',

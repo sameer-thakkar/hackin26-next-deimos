@@ -124,6 +124,21 @@ export const ANALYTICS_PROPERTIES = {
 	},
 	PLACEMENT: 'Placement',
 	CTA_TYPE: 'CTA Type',
+	COMBO_UPSELL: {
+		AVERAGE_RATING: 'Upsell Average Rating',
+		COMBO_DISCOUNT: 'Combo Discount',
+		COUNT_PRODUCTS: 'Count Upsell Products',
+		CTA_TYPE: 'CTA Type',
+		CURRENCY: 'Upsell Currency',
+		DISCOUNT: 'Upsell Discount',
+		DROPDOWN_TYPE: 'Dropdown Type',
+		ERROR_TYPE: 'Error Type',
+		PRICE: 'Upsell Price',
+		RANKING: 'Ranking',
+		RATING_NO: 'Upsell Number Of Ratings',
+		TGID: 'Upsell TGID',
+		TOAST_MSG: 'Toast Message',
+	},
 	LIVE_PRICING_ENABLED: 'Is Live Pricing Enabled',
 };
 
@@ -221,6 +236,14 @@ export const ANALYTICS_EVENTS = {
 		},
 	},
 	REVIEW_LOC: 'Translate Review Link Clicked',
+	COMBO_UPSELL: {
+		PAGE_VIEWED: 'Upsell Page Viewed',
+		PRODUCT_SELECTED: 'Upsell Product Selected',
+		CTA_CLICKED: 'Upsell Page CTA Clicked',
+		DROPDOWN_CLICKED: 'Upsell Product Dropdown Clicked',
+		ERROR_PAGE_VIEWED: 'Upsell Error Page Viewed',
+		ERROR_TOAST_VIEWED: 'Upsell Error Toast Viewed',
+	},
 	CITY_PAGE_BANNER_CLICKED: 'City Page ProductBanner Clicked',
 	REVIEW_STORY: {
 		OPENED: 'Story Mode Opened',

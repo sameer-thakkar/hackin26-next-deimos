@@ -765,6 +765,44 @@ export const handleSearchBarDropdownEvent = ({
 	});
 };
 
+type TOrNull<T> = T | null;
+
+export const getCommonUpsellAnalyticsProperties = (
+	{
+		averageRating = null,
+		comboDiscount = null,
+		comboTourGroupId = null,
+		currency = null,
+		finalPrice = null,
+		productIndex = null,
+		ratingCount = null,
+		recommendedProductsCount = null,
+	}: {
+		averageRating?: TOrNull<number>;
+		comboDiscount?: TOrNull<number>;
+		comboTourGroupId?: TOrNull<number>;
+		currency?: TOrNull<string>;
+		finalPrice?: TOrNull<number>;
+		productIndex?: TOrNull<number>;
+		ratingCount?: TOrNull<number>;
+		recommendedProductsCount?: TOrNull<number>;
+	},
+	customProperties?: { [key: string]: string | number },
+) => {
+	return {
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.TGID]: comboTourGroupId,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.COMBO_DISCOUNT]: comboDiscount,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.CURRENCY]: currency,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.PRICE]: finalPrice,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.AVERAGE_RATING]: averageRating,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.RATING_NO]: ratingCount,
+		[ANALYTICS_PROPERTIES.RANKING]: productIndex,
+		[ANALYTICS_PROPERTIES.COMBO_UPSELL.COUNT_PRODUCTS]:
+			recommendedProductsCount,
+		...customProperties,
+	};
+};
+
 export const trackCityBannerClick = () => {
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.CITY_PAGE_BANNER_CLICKED,

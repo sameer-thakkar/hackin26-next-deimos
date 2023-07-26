@@ -12,7 +12,7 @@ import { MODAL_CLOSE_REASON } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const DrawerContainer = styled.div`
+const DrawerContainer = styled.div<{ $zIndex?: number }>`
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -20,7 +20,7 @@ const DrawerContainer = styled.div`
 	bottom: 0;
 	display: flex;
 	flex-direction: column;
-	z-index: 999;
+	z-index: ${({ $zIndex }) => ($zIndex ? $zIndex : 999)};
 
 	.slideup-popup-content {
 		display: flex;
@@ -89,6 +89,9 @@ type Props = {
 	isFullWidthSlider?: boolean;
 	headerPaddingBottom?: number;
 	showCloseButton?: boolean;
+	popupHeight?: string;
+	backgroundZIndex?: number;
+	minRemGapFromTop?: number;
 };
 
 const SlideUpPopup = ({
@@ -98,6 +101,9 @@ const SlideUpPopup = ({
 	onClose,
 	headerPaddingBottom,
 	showCloseButton = true,
+	popupHeight,
+	backgroundZIndex,
+	minRemGapFromTop,
 }: Props) => {
 	React.useEffect(() => {
 		toggleBodyOverflow(false);
@@ -117,8 +123,16 @@ const SlideUpPopup = ({
 		}
 	};
 
+	const customStyle = {
+		height: popupHeight || '80%',
+		maxHeight: minRemGapFromTop && `calc(100vh - ${minRemGapFromTop}rem)`,
+	};
+
 	return (
-		<DrawerContainer className='drawer-container'>
+		<DrawerContainer
+			$zIndex={backgroundZIndex}
+			className='drawer-container'
+		>
 			<Background
 				onClick={() =>
 					closeClickEvent(MODAL_CLOSE_REASON.CLICK_OUTSIDE)
@@ -128,6 +142,7 @@ const SlideUpPopup = ({
 				className={`slideup-popup-content-wrapper ${
 					isFullWidthSlider ? 'full-width' : ''
 				}`}
+				style={customStyle}
 			>
 				<Header
 					className='popup-header'

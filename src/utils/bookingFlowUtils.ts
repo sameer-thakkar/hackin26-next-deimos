@@ -1,6 +1,7 @@
 import Router from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+import cookies from 'nookies';
 
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
@@ -15,7 +16,7 @@ import {
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
-import { removeFromCache } from 'Utils/localStorageUtils';
+import { read, removeFromCache } from 'Utils/localStorageUtils';
 import {
 	getAvailableInventory,
 	getDistinctTimes,
@@ -48,9 +49,11 @@ import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_MAX_PAX,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
+	COOKIE,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
+	HSID_DEFAULT_VALUE,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_START_TYPE,
 	INVENTORY_STRUCTURE,
@@ -63,7 +66,11 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
+
+import { getABTestingVariant } from './experiments/experimentUtils';
+import { checkIfComboUpsellTGID, checkIfComboUpsellTID } from './comboUpsell';
 
 export const getSelectionStateQuery = ({
 	// @ts-expect-error TS(7031): Binding element 'date' implicitly has an 'any' typ... Remove this comment to see the full error message
@@ -546,16 +553,16 @@ export const isFlexiDuration = (tour: any) => {
 };
 
 export const isSingleDateProduct = (inventoryStructure: any) =>
-	inventoryStructure.startsWith('SD');
+	inventoryStructure?.startsWith('SD');
 
 export const isSingleTimeProduct = (inventoryStructure: any) =>
-	inventoryStructure.includes('ST');
+	inventoryStructure?.includes('ST');
 
 export const isSingleTourProduct = (inventoryStructure: any) =>
-	inventoryStructure.includes('St');
+	inventoryStructure?.includes('St');
 
 export const isMultiTourProduct = (inventoryStructure: any) =>
-	inventoryStructure.includes('Mt');
+	inventoryStructure?.includes('Mt');
 
 export const isUnavailableProduct = (inventoryStructure: any) =>
 	inventoryStructure === INVENTORY_STRUCTURE.UNAVAILABLE;
@@ -725,6 +732,7 @@ export const getMobileFlowStage = (
 	const { date, time, tourId, pax } = validSelectionInfo;
 	const { selectedDate, selectedTime } = booking;
 	let flowStage;
+
 	if (date && time && tourId && pax) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
@@ -1561,6 +1569,49 @@ export const checkIfSaudiGrandPrixProduct = (id?: string | number) =>
 export const checkIfArabianGrandPrixProduct = (id?: string | number) =>
 	checkIfBahrainGrandPrixProduct(id) || checkIfSaudiGrandPrixProduct(id);
 
+export const checkComboUpsellTreatmentConditions = ({
+	noTrack = false,
+}: {
+	noTrack?: boolean;
+}) => {
+	const cookie = cookies.get();
+	const hsid = cookie[COOKIE.SANDBOX_ID];
+	const comboUpsellExperimentVariant = getABTestingVariant(
+		EXPERIMENT_NAMES.COMBO_UPSELL_SCREEN_EXPERIMENT,
+		cookie,
+		noTrack,
+	);
+	const isTreatmentUser =
+		comboUpsellExperimentVariant?.toLowerCase() === 'treatment';
+	const isTreatmentFlowHSID =
+		hsid &&
+		hsid !== HSID_DEFAULT_VALUE &&
+		hsid === 'combo-upsell-ex-treatment';
+	const urgencyBannerObject = read('@UrgencyBanner') ?? {};
+	const isHOCOCouponPresent = urgencyBannerObject?.c
+		?.toUpperCase()
+		.startsWith('HOCO');
+
+	const comboUpsellTreatmentCondition =
+		(isTreatmentUser || isTreatmentFlowHSID) && !isHOCOCouponPresent;
+
+	return Boolean(comboUpsellTreatmentCondition);
+};
+
+export const shouldShowComboUpsellScreen = (id: string, tourId: string) => {
+	if (!id) {
+		return false;
+	}
+
+	const isComboUpsellTGID = checkIfComboUpsellTGID(String(id));
+	const isComboUpsellTID = checkIfComboUpsellTID(String(tourId));
+
+	if (!isComboUpsellTGID || !isComboUpsellTID) {
+		return false;
+	}
+
+	return checkComboUpsellTreatmentConditions({ noTrack: false });
+};
 export const getSeatNumbers = (
 	savedSessions: any,
 	id: any,

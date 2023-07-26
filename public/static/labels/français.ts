@@ -1895,6 +1895,52 @@ export const FR = {
 				'Les prix de cette expérience sont susceptibles de changer au moment de la réservation en raison de modifications de dernière minute de la part du partenaire local.',
 		},
 	},
+	COMBO_UPSELL: {
+		SCREEN_TITLE: 'Réservez des combos, obtenez -',
+		SCREEN_TITLE_OFF_PERCENT: '{0}%',
+		SCREEN_SUBTEXT:
+			'En visite à {0} ? Choisissez parmi les expériences ci-dessous et créez de nouveaux souvenirs tout en profitant de belles réductions.',
+		PRODUCT_MORE_DETAILS: 'Plus de détails',
+		SELECT_A_DATE: 'Sélectionner une date',
+		SELECT_A_TIME: 'Sélectionner un créneau horaire',
+		SELECT_PAX: 'Sélectionner le nombre de personnes',
+		OFF_WITH_PERCENT: 'Obtenir {0}% de réduction',
+		RATINGS_TEXT: '{0} évaluations',
+		UPGRADE: 'Améliorer votre expérience',
+		CTA: {
+			PROCEED_TO_CHECKOUT: 'Procéder au paiement',
+			SKIP: 'Je passe',
+			SELECT_PRODUCT: 'Sélectionner le produit',
+			OKAY: 'Ok',
+			CONFIRM_TIME: 'Confirmer le créneau horaire',
+			CONFIRM_PAX: 'Confirmer le nombre de personnes',
+		},
+		FARE_BREAKUP: 'Détail du tarif',
+		MORE_DETAILS: "Plus d'informations",
+		PROCEED_TO_CHECKOUT: 'Procéder au paiement',
+		FAILED_TO_LOAD: 'Échec du chargement de la page',
+		TRY_AGAIN: "Veuillez réessayer ou contacter notre équipe d'assistance.",
+		UH_OH: 'Oups !',
+		INTERNET_DISCONNECTED:
+			'Vous ne semblez pas être connecté·e au réseau internet.',
+		TRY_AGAIN_CTA: 'Réessayer',
+		CONFIRM_SELECTION: 'Confirmer la sélection',
+		TOTAL: 'Total',
+		ERROR_MSGS: {
+			ALL_MISSING:
+				"Veuillez sélectionner la date, l'heure et le nombre de personnes pour continuer",
+			DATE_AND_PAX_MISSING:
+				'Veuillez sélectionner la date et le nombre de personnes pour continuer',
+			TIME_AND_PAX_MISSING:
+				"Veuillez sélectionner l'heure et le nombre de personnes pour continuer",
+			PAX_MISSING:
+				'Veuillez sélectionner le nombre de personnes pour continuer',
+		},
+		SELECT_PRODUCT: "Sélectionner l'expérience",
+		OKAY: "J'ai compris",
+		WHO_COMING: 'Sélectionner le nombre de personnes',
+		PRICE_BREAKUP: 'Répartition du prix',
+	},
 	TRAVELER_MEDIA: 'Photos de nos client·e·s',
 	LTT: {
 		SELECT_TIME: 'Sélectionner une heure',

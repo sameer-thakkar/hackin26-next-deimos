@@ -650,6 +650,21 @@ export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
 };
 
+export const getComboUpsellScreenData = (state: any, productId: string) =>
+	state?.bookings?.[String(productId)]?.comboUpsell?.data ?? null;
+
+export const isComboDataFetching = (state: any, productId: string) =>
+	Boolean(
+		state?.bookings?.[String(productId)]?.comboUpsell?.status?.isFetching,
+	) ?? false;
+
+export const getIsProductFetching = (state: any, id: number | null) => {
+	if (!id) {
+		return false;
+	}
+
+	return Boolean(state?.productStore?.status?.isFetching?.byId[id]);
+};
 export const getUserCountryCode = (state: any) =>
 	state?.user?.countryCode || '';
 

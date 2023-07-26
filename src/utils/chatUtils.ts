@@ -117,6 +117,9 @@ export const loadChat = ({
 	}
 };
 
+export const getLiveChatUrlViaGroup = (group: number) =>
+	`https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=${group}`;
+
 export const hideChatWidget = () => {
 	const chatContainer = document.getElementById('chat-widget-container');
 	if (!chatContainer) return;

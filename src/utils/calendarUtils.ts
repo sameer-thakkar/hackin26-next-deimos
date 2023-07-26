@@ -76,7 +76,41 @@ export const getCalendarFetchStatus = ({
 	state: any;
 }) => {
 	if (tourId && id) {
-		return state?.calendarInvsStore.isFetching[id][tourId];
+		return state?.calendarInvsStore?.isFetching[id]?.[tourId];
 	}
-	return state?.calendarInvsStore.isFetching[id];
+
+	return state?.calendarInvsStore?.isFetching[id];
 };
+
+export const getParallelCalendarFetchStatus = ({
+	state,
+	tourId,
+	id,
+}: {
+	tourId?: number;
+	id: number;
+	state: any;
+}) => {
+	if (tourId && id) {
+		return Boolean(state?.calendarInvsStore?.isFetching[id]?.[tourId]);
+	}
+
+	/**
+	 * Even if one key in the isFetching?.[id] is true we return true
+	 * { id: false } | { id: { tid: false} } both of them give varied results causing issue for combo fetching states
+	 */
+	return typeof state?.calendarInvsStore?.isFetching[id] === 'object'
+		? Object.values(state?.calendarInvsStore?.isFetching[id]).some(
+				value => value === true,
+		  )
+		: Boolean(state?.calendarInvsStore?.isFetching[id]);
+};
+
+export const checkIsTIDCalendarInventoryAvailable = (
+	inventoryMap: any,
+	inventoryStructure: string,
+) =>
+	Boolean(
+		Object.keys(inventoryMap ?? {})?.length !== 0 ||
+			inventoryStructure !== 'Unavailable',
+	);

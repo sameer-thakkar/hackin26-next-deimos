@@ -6,6 +6,7 @@ export const fetchingBreakup = ({ id, promoCode, timestamp }: any) => ({
 	timestamp,
 	type: ActionTypes.FETCHING_BREAKUP,
 });
+
 export const fetchedBreakup = ({
 	id,
 	couponCode,

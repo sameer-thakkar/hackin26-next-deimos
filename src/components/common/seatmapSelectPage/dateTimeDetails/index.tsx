@@ -67,8 +67,8 @@ const DateTimeDetails = ({
 							? COLORS.GRAY.G3
 							: COLORS.GRAY.G4
 					}
-					width={16}
-					height={16}
+					width={'16'}
+					height={'16'}
 				/>
 				{dateDetails}
 				<span className='date-time-separator' />

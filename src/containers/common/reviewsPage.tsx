@@ -33,7 +33,7 @@ import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, PAGE_TYPE } from 'Constants/constants';
 
 type ReviewsPageElementsProps = {
 	citiesMap?: any;
@@ -68,7 +68,7 @@ class ReviewsPageElements extends React.Component<ReviewsPageElementsProps> {
 			this.props;
 		if (id !== prevProps.id) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onMountDispatch(id, PRODUCT_BOOKING_STAGE.CONTENT, currentCityCode);
+			onMountDispatch(id, BOOKING_FLOW_STAGE.CONTENT, currentCityCode);
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onUrlChange({ id });
 		}

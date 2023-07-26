@@ -160,3 +160,23 @@ export const PriceDecreaseIcon = (props: React.SVGProps<SVGSVGElement>) => {
 		</svg>
 	);
 };
+
+export const ChevronRightPurpleIcon = (
+	props: React.SVGProps<SVGSVGElement>,
+) => {
+	return (
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			viewBox='0 0 10 10'
+			fill='none'
+			{...props}
+		>
+			<path
+				d='M2.91699 9.16665L7.08366 4.99998L2.91699 0.833313'
+				stroke='#8000FF'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

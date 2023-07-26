@@ -1208,6 +1208,56 @@ export const bookings = (state = getAllBookingsFromStore(), action: any) => {
 				[id]: booking,
 			};
 		}
+		case ActionTypes.REQUEST_COMBO_UPSELL_DATA: {
+			const {
+				payload: { id },
+			} = action;
+
+			// @ts-expect-error TS(7053)
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					comboUpsell: {
+						status: {
+							isFetching: true,
+						},
+					},
+				};
+			} else {
+				throw new Error('Booking object not set-');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+		case ActionTypes.RECEIVE_COMBO_UPSELL_DATA: {
+			const {
+				payload: { id, comboUpsellData },
+			} = action;
+
+			// @ts-expect-error TS(7053)
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					comboUpsell: {
+						data: comboUpsellData,
+						status: {
+							isFetching: false,
+						},
+					},
+				};
+			} else {
+				throw new Error('Booking object not set-');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		default:
 			return state;
 	}

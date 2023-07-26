@@ -174,6 +174,14 @@ const ReservationSelectScreen = dynamic(
 	},
 );
 
+const ComboUpsellScreen = dynamic(
+	() => import('Components/mobile/comboUpsell'),
+	{
+		// @ts-expect-error TS(2322): Type '({ className, textToDisplay }: Props) => JSX... Remove this comment to see the full error message
+		loading: PageLoader,
+	},
+);
+
 type BookingFlowRouteScreenProps = {
 	location?: any;
 	calculatedLocationFromQuery?: any;
@@ -326,6 +334,7 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? null : (
 				<SelectScreenMobile subStage={subStageAsPerUrl}>
+					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SelectScreenMobile>
 			);
@@ -340,6 +349,7 @@ const BookingFlowRouteScreen = ({
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return (
 				<CheckoutScreenMobile>
+					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isOpenDated={isOpenDated} />
 				</CheckoutScreenMobile>
 			);
@@ -389,6 +399,9 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
 			return isDesktop ? null : <SeatmapCheckoutScreenMobile />;
+
+		case BOOKING_FLOW_STAGE.COMBO_UPSELL:
+			return isDesktop ? null : <ComboUpsellScreen />;
 
 		default:
 			return <PageLoader />;

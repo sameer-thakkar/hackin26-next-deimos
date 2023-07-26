@@ -30,7 +30,7 @@
 		"@adyen/adyen-web": "5.37.0",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
 		"@headout/aer": "headout/aer#96e9872017b6df6914b13e2f10cbf826e734581f",
-		"@headout/aqua": "1.22.12",
+		"@headout/aqua": "1.22.13",
 		"@headout/fresh-aer": "2.1.1",
 		"@newrelic/next": "^0.4.0",
 		"@next/bundle-analyzer": "^12.1.0",

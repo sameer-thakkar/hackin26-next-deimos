@@ -1873,6 +1873,51 @@ export const PT = {
 				'Os preços desta experiência podem mudar na hora da reserva devido a alterações de última hora por parte do fornecedor local.',
 		},
 	},
+	COMBO_UPSELL: {
+		SCREEN_TITLE: 'Reserve junto e ganhe',
+		SCREEN_TITLE_OFF_PERCENT: '{0}%',
+		SCREEN_SUBTEXT:
+			'Explorando {0}? Escolha entre as opções abaixo para criar mais memórias e aproveitar descontos incríveis.',
+		PRODUCT_MORE_DETAILS: 'Ver detalhes',
+		SELECT_A_DATE: 'Selecionar data',
+		SELECT_A_TIME: 'Selecionar horário',
+		SELECT_PAX: 'Selecionar número de pessoas',
+		OFF_WITH_PERCENT: 'Garanta {0}% de desconto',
+		RATINGS_TEXT: '{0} avaliações',
+		UPGRADE: 'Fazer um upgrade',
+		CTA: {
+			PROCEED_TO_CHECKOUT: 'Seguir para o checkout',
+			SKIP: 'Prosseguir sem upgrade',
+			SELECT_PRODUCT: 'Selecione um produto',
+			OKAY: 'Confirmar',
+			CONFIRM_TIME: 'Confirmar horário',
+			CONFIRM_PAX: 'Confirmar participantes',
+		},
+		FARE_BREAKUP: 'Detalhes da tarifa',
+		MORE_DETAILS: 'Mais detalhes',
+		PROCEED_TO_CHECKOUT: 'Confirmar e pagar',
+		FAILED_TO_LOAD: 'Falha no carregamento da página',
+		TRY_AGAIN: 'Tente novamente ou entre em contato com o nosso suporte.',
+		UH_OH: 'Opa!',
+		INTERNET_DISCONNECTED: 'Parece que você não está conectado à internet.',
+		TRY_AGAIN_CTA: 'Tente novamente',
+		CONFIRM_SELECTION: 'Confirme a seleção',
+		TOTAL: 'Total',
+		ERROR_MSGS: {
+			ALL_MISSING:
+				'Por favor, selecione a data, horário e o número de visitantes antes de continuar',
+			DATE_AND_PAX_MISSING:
+				'Por favor, selecione a data e o número de visitantes antes de continuar',
+			TIME_AND_PAX_MISSING:
+				'Por favor, selecione o horário e o número de visitantes antes de continuar',
+			PAX_MISSING:
+				'Por favor, selecione o número de visitantes antes de continuar',
+		},
+		SELECT_PRODUCT: 'Selecione a experiência',
+		OKAY: 'Tudo certo',
+		WHO_COMING: 'Selecione o número de visitantes',
+		PRICE_BREAKUP: 'Detalhes do preço',
+	},
 	TRAVELER_MEDIA: 'Fotos para os nossos clientes',
 	LTT: {
 		SELECT_TIME: 'Selecionar um horário',

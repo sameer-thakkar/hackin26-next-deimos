@@ -293,6 +293,7 @@ export const pricingStore = (state = {}, action) => {
 					inventoryStructure,
 				},
 			} = action;
+
 			const { fromDate, toDate } = pricingJSON;
 			const currentAvailabilities =
 				(state as any)?.byProductId?.[String(productId)]

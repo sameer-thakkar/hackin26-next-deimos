@@ -661,3 +661,13 @@ export const getAccordionIndex = ({
 		node => target === node || node.contains(target as Element),
 	);
 };
+
+export const stopEventPropagation = (
+	event: React.MouseEvent<HTMLDivElement>,
+	action: (...args: any) => void,
+) => {
+	event.preventDefault();
+	event.stopPropagation();
+	event.nativeEvent.stopImmediatePropagation();
+	action();
+};

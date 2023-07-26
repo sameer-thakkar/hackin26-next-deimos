@@ -7,12 +7,12 @@ import { getCookie } from 'Utils/cookieUtils';
 import { read } from 'Utils/localStorageUtils';
 
 import {
+	BOOKING_FLOW_STAGE,
 	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
 	FILTER_AND_SORT_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
-	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
 	UAE_COUNTRY_CODE,
@@ -103,7 +103,7 @@ export const getPathnameFromUrl = (url?: string) => {
 
 export const getBookingLandingStageUrl = (url: any) => {
 	const bookingUrl = url.replace('/tour/', '/book/');
-	const { SELECT } = PRODUCT_BOOKING_STAGE;
+	const { SELECT } = BOOKING_FLOW_STAGE;
 	const pathname = getPathnameFromUrl(bookingUrl);
 	const query = getQueryObjectFromUrl(bookingUrl);
 	const selectPageQuery = Object.assign({}, query, { stage: SELECT });

@@ -31,6 +31,7 @@ import { TicketClockSvg } from 'Assets/svg/confirmationPageCta';
 
 import { trackEvent } from 'Utils/analytics';
 import {
+	checkComboUpsellTreatmentConditions,
 	checkIfArabianGrandPrixProduct,
 	getBookingFlowRoute,
 	getBookingFlowRoutes,
@@ -827,6 +828,9 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const { pricing, booking, isOnSelectPage } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
+		const isUnderComboUpsellExperiment =
+			checkComboUpsellTreatmentConditions({ noTrack: true });
+
 		if (!tour || !selectionState) return null;
 
 		return (
@@ -847,11 +851,17 @@ class BookingSummaryCardElements extends React.PureComponent<
 								})}
 							</LSpan>
 						</TourName>
-						<EditButton
-							onClick={() => this.editSelection(tourId, index)}
-						>
-							<div className='edit-text'>{strings.CMN_EDIT}</div>
-						</EditButton>
+						<Conditional if={!isUnderComboUpsellExperiment}>
+							<EditButton
+								onClick={() =>
+									this.editSelection(tourId, index)
+								}
+							>
+								<div className='edit-text'>
+									{strings.CMN_EDIT}
+								</div>
+							</EditButton>
+						</Conditional>
 					</TourTitle>
 					<SlotDetails>
 						<span className='slot-details'>

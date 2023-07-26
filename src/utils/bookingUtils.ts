@@ -539,7 +539,7 @@ export const getAMPeopleProfile = ({ selectionMap, groupSize }: any) => {
 	const type =
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
-	const personProfiles = Object.entries(selectionMap)
+	const personProfiles = Object.entries(selectionMap ?? {})
 		.filter(x => (x as any)[1] > 0)
 		.map(x => getAMPersonProfile(x));
 	return {
@@ -1483,6 +1483,12 @@ export const initialBookingState = {
 	userFields: null,
 	tourOrdering: [],
 	fingerprintVisitorDetails: null,
+	comboUpsell: {
+		data: null,
+		status: {
+			isFetching: null,
+		},
+	},
 };
 
 export const getPrimaryUserTraitsFromBooking = ({ booking, isCombo }: any) => {

@@ -92,19 +92,11 @@ export const BOOKING_FLOW_TYPE = {
 
 export const NORMAL_BOOKING_FLOW = 'NORMAL';
 
-export const PRODUCT_BOOKING_STAGE = {
+export const BOOKING_FLOW_STAGE = {
 	CONTENT: 'content',
 	SELECT: 'select',
-	TOURS: 'tours',
 	CHECKOUT: 'checkout',
-	PAYMENT: 'payment',
-	MICROAUTH: 'payment-verification',
-	CONFIRMATION: 'confirmation',
-};
-
-export const BOOKING_FLOW_STAGE = {
-	SELECT: 'select',
-	CHECKOUT: 'checkout',
+	COMBO_UPSELL: 'upgrade-your-experience',
 	/* SVG FLOW */
 	SVG_SELECT: 'svg-select',
 	SVG_VARIANT: 'svg-variant',
@@ -181,6 +173,7 @@ export const PAGE_TYPE = {
 	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
 	VOUCHER: 'Vouchers',
 	MANAGE_BOOKING: 'Manage Booking',
+	COMBO_UPSELL: 'Combo Upsell',
 };
 
 export const COLLECTION_TYPE = {
@@ -1970,6 +1963,34 @@ export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'NAPLES',
 	'LISBON',
 ];
+
+export const COMBO_UPSELL_EXPERIMENT_TGIDS = [
+	'3437',
+	'1866',
+	'6732',
+	'5730',
+	'9651',
+	'8541',
+	'6235',
+];
+
+export const COMBO_UPSELL_EXPERIMENT_TIDS = [
+	'5310',
+	'2638',
+	'17521',
+	'10294',
+	'17458',
+	'15250',
+	'11325',
+];
+
+export const COMBO_UPSELL_NON_FEE_TGIDS = ['3437', '1866', '6732', '5730'];
+
+export const BLIMP_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/blimpAnimation.json`;
+
+export const COMBO_UPSELL_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/comboUpsell.json`;
+
+export const CONFUSED_DINO_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/confusedDinoLottie.json`;
 
 export const F1_EXPERIENCE_DATE_MAP = {
 	'6735': '2023-11-24',

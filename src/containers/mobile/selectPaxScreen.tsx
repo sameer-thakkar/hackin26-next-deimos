@@ -3,6 +3,8 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
+import withCookies from 'HOC/withCookies';
+
 import BottomBar from 'Containers/mobile/bottomBar';
 import GroupSelection from 'Containers/mobile/groupSelection';
 import PersonSelection, {
@@ -58,11 +60,11 @@ import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 
 import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
-import { setBookingTourId } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	PROFILE_TYPE,
@@ -125,7 +127,6 @@ type selectPaxScreenProps = {
 	profileType: string;
 	inventoryStructure: string;
 	availabilities: any;
-	setBookingTour: (...args: any[]) => any;
 	selectedDate?: string;
 	selectedTourId?: number;
 	selectedVariantId?: number;
@@ -134,6 +135,8 @@ type selectPaxScreenProps = {
 	groupSize?: number;
 	host?: string;
 	isCombo?: boolean;
+	cookies: { [key: string]: string };
+	onFetchCheckoutMetadata: (...args: any[]) => any;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
@@ -143,7 +146,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			booking,
 			pricing,
 			onFetchBreakup,
-			// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 			onFetchCheckoutMetadata,
 			params: { lang },
 		} = this.props;
@@ -163,13 +165,13 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		});
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		if (validateAllSelections({ booking, pricing }))
-			onFetchBreakup({ id, booking, pricing });
+			onFetchBreakup({ id, booking, pricing, applyingPromo: false });
 	}
 
 	componentDidUpdate(prevProps: selectPaxScreenProps) {
 		const { id, booking, pricing, onFetchBreakup } = this.props;
 		if (hasCustomerCountChanged(booking, prevProps.booking)) {
-			onFetchBreakup({ id, booking, pricing });
+			onFetchBreakup({ id, booking, pricing, applyingPromo: false });
 		}
 	}
 
@@ -264,29 +266,37 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			livePricingSupported,
 		);
 
+		const getNextRoute = (nextStage: string) =>
+			getBookingFlowRoute({
+				lang,
+				stage: nextStage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				couponCode,
+			});
+
+		const getNextUrl = (nextStage: string) =>
+			getBookingFlowUrl({
+				id,
+				lang,
+				stage: nextStage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				couponCode,
+			});
+
 		const stage = getCurrentBookingStage(location);
-		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage: nextStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
-			couponCode,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage: nextStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
-			couponCode,
-		});
+		const checkoutRoute = getNextRoute(BOOKING_FLOW_STAGE.CHECKOUT);
+		const checkoutUrl = getNextUrl(BOOKING_FLOW_STAGE.CHECKOUT);
+		const comboUpsellRoute = getNextRoute(BOOKING_FLOW_STAGE.COMBO_UPSELL);
+		const comboUpsellUrl = getNextUrl(BOOKING_FLOW_STAGE.COMBO_UPSELL);
+
 		if (!selectedDate || !selectedTime) {
 			return null;
 		}
@@ -351,8 +361,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				<BottomBar
 					id={id}
 					show={!!selectedTourId}
-					nextRoute={nextRoute}
-					nextUrl={nextUrl}
+					nextRoute={checkoutRoute}
+					nextUrl={checkoutUrl}
 					replaceUrl={true}
 					instantCheckout={instantCheckout}
 					error={paxError}
@@ -361,6 +371,10 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						getCustomerCount({ selectionMap, groupSize }) < 1
 					}
 					isOpenDated={isOpenDated}
+					selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
+					comboUpsellRoute={comboUpsellRoute}
+					comboUpsellUrl={comboUpsellUrl}
+					tourId={selectedTourId}
 				/>
 			</PaxSelectionWrapper>
 		);
@@ -413,23 +427,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any) => ({
-	setBookingTour(id: any, tourId: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; tourId: number; }' is... Remove this comment to see the full error message
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchBreakup({ id, booking, pricing }) {
-		dispatch(fetchBreakup({ id, booking, pricing, applyingPromo: false }));
-	},
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	onFetchCheckoutMetadata({ id, requestArray }) {
-		dispatch(fetchCheckoutMetadata({ id, requestArray }));
-	},
-});
+const mapDispatchToProps = {
+	onFetchBreakup: fetchBreakup,
+	onFetchCheckoutMetadata: fetchCheckoutMetadata,
+};
 
-const SelectPaxPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen),
+const SelectPaxPage = withCookies(
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen)),
 );
 
 export default SelectPaxPage;

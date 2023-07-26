@@ -220,20 +220,20 @@ export const getInventoryWithMinPrice = (inventories: any) => {
 export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 	const { date, time, tourId } = tourDetails;
 	let filteredInventories = pricing?.availabilities
-		.filter((inv: any) => !tourId || inv?.tourId === tourId)
-		.filter((inv: any) => !date || inv?.startDate === date)
-		.filter((inv: any) => {
+		?.filter((inv: any) => !tourId || inv?.tourId === tourId)
+		?.filter((inv: any) => !date || inv?.startDate === date)
+		?.filter((inv: any) => {
 			return (
 				!time ||
 				!isTourFixedStart(pricing, inv?.tourId) ||
 				inv?.startTime === time
 			);
 		});
-	if (filteredInventories.length > 0) {
+	if (filteredInventories?.length > 0) {
 		let finalAvailableInventory = filteredInventories?.[0];
 		// In case more than 1 `flexible start` invs are present in array, select the one with the correct time
-		if (time && filteredInventories.length > 1) {
-			filteredInventories = filteredInventories.filter(
+		if (time && filteredInventories?.length > 1) {
+			filteredInventories = filteredInventories?.filter(
 				(inv: any) => inv?.startTime === time,
 			);
 			finalAvailableInventory = filteredInventories?.[0];
@@ -501,6 +501,11 @@ export const getCurrencyToUSDConversionRate = async (currencyCode: any) => {
 	}
 };
 
+export const getPriceFetchingStatusByProductId = (
+	state: any,
+	productId: number,
+) => Boolean(state?.pricingStore?.status?.isFetching?.[productId]);
+
 export const getPriceStoreStatus = (state: any) => {
 	return state?.pricingStore?.status;
 };
@@ -584,3 +589,15 @@ export const getMinMaxPaxForPaxType = ({
 		minPax: finalMinPax,
 	};
 };
+
+export const getInventoryBySelectedOrDefaultDate = ({
+	id,
+	inventoryMapByTourDate,
+	selectedDate,
+	defaultSelectedDate,
+}: {
+	id: number;
+	inventoryMapByTourDate: any;
+	selectedDate: string | undefined;
+	defaultSelectedDate: string;
+}) => inventoryMapByTourDate?.[id]?.[selectedDate || defaultSelectedDate]?.[0];

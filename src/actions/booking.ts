@@ -1,3 +1,5 @@
+import { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
+
 import { hasValidPax } from 'Utils/bookingFlowUtils';
 import {
 	storeDateSelection,
@@ -457,3 +459,44 @@ export const setInstantCheckoutType = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.SET_INSTANT_CHECKOUT_TYPE,
 });
+
+export const requestComboUpsellData = ({
+	id,
+	lang,
+	currency,
+}: {
+	id: string;
+	lang: string;
+	currency: string;
+}) => {
+	return {
+		type: ActionTypes.REQUEST_COMBO_UPSELL_DATA,
+		payload: {
+			id,
+			lang,
+			currency,
+		},
+	};
+};
+
+export const receiveComboUpsellData = ({
+	id,
+	currency,
+	lang,
+	payload,
+}: {
+	id: string;
+	currency: string;
+	lang: string;
+	payload: MComboUpsell.IComboUpsellData;
+}) => {
+	return {
+		type: ActionTypes.RECEIVE_COMBO_UPSELL_DATA,
+		payload: {
+			id,
+			currency,
+			lang,
+			comboUpsellData: { ...payload },
+		},
+	};
+};
