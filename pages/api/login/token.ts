@@ -16,7 +16,7 @@ function handler(req: any, res: any) {
 	const setUserCookieAndRedirect = (response: any) => {
 		const { accessToken } = response;
 
-		// By default res.cookie sets encoded value due to limited character set.
+		// By default, res.cookie sets encoded value due to limited character set.
 		// Setting it to return string. As ideal solution, we should have encoded cookies.
 
 		res.cookie(COOKIE.HEADOUT_ACCESS_TOKEN, accessToken, {

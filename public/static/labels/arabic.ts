@@ -1763,7 +1763,7 @@ export const AR = {
 		},
 		BOOKING_DETAILS: 'تفاصيل الحجز',
 		IMPORTANT_INSTRUCTIONS: 'إرشادات هامة',
-		CANCELATION_POLICY: 'سياسة الإلغاء',
+		CANCELLATION_POLICY: 'سياسة الإلغاء',
 		NEED_HELP: 'تحتاج للمساعدة',
 		VISIT_HELP_PAGE: 'قم بزيارة صفحة المساعدة',
 		URGENT_CALLS: 'قضايا عاجلة؟ اتصل بنا 24x7',

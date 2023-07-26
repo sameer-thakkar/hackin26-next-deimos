@@ -1770,7 +1770,7 @@ export const ES = {
 		},
 		BOOKING_DETAILS: 'Detalles de la reserva',
 		IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
-		CANCELATION_POLICY: 'Política de cancelación',
+		CANCELLATION_POLICY: 'Política de cancelación',
 		NEED_HELP: '¿Necesitas ayuda?',
 		VISIT_HELP_PAGE: 'Visita nuestra Página de ayuda',
 		URGENT_CALLS: '¿Algún problema urgente? Contáctanos 24/7',

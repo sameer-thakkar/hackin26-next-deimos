@@ -308,7 +308,7 @@ const VoucherBody = ({
 				<div>
 					<hr />
 					<VoucherCancellationPolicy>
-						<LH3>{strings.VOUCHER.CANCELATION_POLICY}</LH3>
+						<LH3>{strings.VOUCHER.CANCELLATION_POLICY}</LH3>
 						<p>{cancellationPolicy}</p>
 					</VoucherCancellationPolicy>
 				</div>

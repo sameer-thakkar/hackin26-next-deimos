@@ -59,6 +59,9 @@ export const FieldWrapper = styled.div<{
 		font-weight: 400;
 		letter-spacing: 0.4px;
 		line-height: 20px;
+		// Overrides default browser autofill behaviour
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0),
+			inset 0 0 0 100px rgba(255, 255, 255, 1);
 	}
 
 	@media (max-width: 768px) {
@@ -82,8 +85,8 @@ export const InputField = styled.div<{
 				? colors.GREY_DS.G2
 				: colors.GREY_DS.G6};
 	border-radius: 4px;
-	height: 5.4rem;
-	padding: 0 1.6rem;
+	height: 54px;
+	padding: 0 16px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -114,6 +117,8 @@ export const customAdyenStyles = {
 		letterSpacing: '0.4px',
 		fontFeatureSettings: "'SS04' 1",
 		lineHeight: '20px',
+		boxShadow:
+			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
 	},
 	placeholder: {
 		color: colors.GREY_DS.G5,
@@ -131,10 +136,15 @@ export const customCheckoutStyles = {
 		letterSpacing: '0.4px',
 		fontFeatureSettings: "'SS04' 1",
 		lineHeight: '20px',
+		boxShadow:
+			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
 	},
 	placeholder: {
 		base: {
 			color: colors.GREY_DS.G5,
 		},
+	},
+	autofill: {
+		backgroundColor: 'white',
 	},
 };

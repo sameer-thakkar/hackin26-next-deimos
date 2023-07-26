@@ -1845,7 +1845,7 @@ export const EN = {
 		},
 		BOOKING_DETAILS: 'Booking details',
 		IMPORTANT_INSTRUCTIONS: 'Important instructions',
-		CANCELATION_POLICY: 'Cancellation policy',
+		CANCELLATION_POLICY: 'Cancellation policy',
 		NEED_HELP: 'Need help?',
 		VISIT_HELP_PAGE: 'Visit our help page',
 		URGENT_CALLS: 'Urgent issues? Call us 24x7',

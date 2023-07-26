@@ -1752,7 +1752,7 @@ export const FR = {
 		},
 		BOOKING_DETAILS: 'Détails de la réservation',
 		IMPORTANT_INSTRUCTIONS: 'Informations importantes',
-		CANCELATION_POLICY: `Politique d'annulation`,
+		CANCELLATION_POLICY: `Politique d'annulation`,
 		NEED_HELP: `Besoin d'aide ?`,
 		VISIT_HELP_PAGE: `Visitez notre page d'aide`,
 		URGENT_CALLS: `Problèmes urgents ? Appelez-nous 24/7`,

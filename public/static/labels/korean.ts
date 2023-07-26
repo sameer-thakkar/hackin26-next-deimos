@@ -135,8 +135,19 @@ export const KO = {
 	VP_TITLE_TIME: '희망 시작 시간',
 	VP_TITLE_SHOWTIME: '공연 시간을 선택하세요',
 	VP_TITLE_SELECT_TIME: '시작 시간을 선택하세요',
+	VP_TITLE_SELECT_TIME_SLOT: '시간대 선택',
+	VP_TITLE_TWO_PART_TIME_SLOT: 'Two-part show',
 	VP_TITLE_SELECT_PREFERENCE: '선호유형을 선택하세요',
 	VP_YOUR_STARTING_TIME: '시작 시간',
+	VP_DATE_CHANGED: '선택한 날짜가 다음 날짜로 변경됩니다:',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' 시간',
+		HOURS: ' 시간',
+		MINUTE: ' 분',
+		MINUTES: ' 분',
+	},
+	SOLD_OUT: '매진',
+	REMOVE: '삭제',
 	VP_TICKET_UNAVAILABLE: {
 		normal: '불가 티켓 ',
 		withDate: '{0} 불가 티켓',
@@ -1017,15 +1028,6 @@ export const KO = {
 	HOME_PAGE: {
 		CITIES_HEADING: '인기 도시',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION: '{0} 티켓을 보유 중입니다.',
-	REQUEST_TIMEOUT_TRY_AGAIN:
-		'요청 시간을 초과했습니다. 나중에 다시 시도해 주세요.',
-	CHOOSE_ALTERNATIVE: {
-		INVALID_LINK:
-			'잘못된 링크입니다.\n해당 슬롯이 있는 원본 이메일로 회신해 주십시오.',
-		PLEASE_SELECT_VALID_SLOT: '올바른 슬롯을 선택하세요.',
-		SLOT_UPDATED_SUCCESS: '슬롯을 업데이트했습니다. 즉시 표를 받으세요.',
-	},
 	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: '저희는 매우 유연합니다.',
 		DESCRIPTION: {
@@ -1081,6 +1083,94 @@ export const KO = {
 			'Headout 앱을 사용해 휴대전화로 티켓을 예약하고 앱 전용 상품을 확인하세요. 모두에게 행복한 제안이 될 것입니다.',
 	},
 	EXPLORE_MORE: '더 탐색하기',
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: '즐겨찾기',
+	MY_WISHLIST_PLURAL: '즐겨찾기',
+	LISTING_SINGULAR: '{0}개 항목',
+	LISTING_PLURAL: '{0}개 항목',
+	WISHLIST_CREATE_NEW: '새 즐겨찾기 생성',
+	WISHLIST_CREATE_BUTTON: '생성',
+	WISHLIST_EXPLORE_MORE: '더 탐색하기',
+	WISHLIST_EMPTY_WISHLIST: '이런! 즐겨찾기 항목을 만들지 않았습니다.',
+	WISHLIST_TOAST_NEW_LIST: '새 즐겨찾기 생성',
+	WISHLIST_TOAST_ADDED_TO_LIST: '즐겨찾기에 추가',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: '즐겨찾기에서 제거',
+	ADD_TO_WISHLIST: '즐겨찾기에 추가',
+	WISHLIST_BTN_SAVED: '저장했습니다',
+	WISHLIST_BTN_SAVE: '저장',
+	LOADING: '불러오는 중...',
+	WELCOME_TOAST: '{0} 시작',
+	PLUS_MORE: '{0} 추가',
+	SELECT_TICKET: '티켓 선택',
+	SELECT_PREFERRED_DATE: '원하는 날짜를 선택하세요',
+	SELECT_PREFERRED_TIME: '원하는 시간을 선택하세요',
+	SINGLE_TIME: '시간',
+	SELECT_TIME: '시간 선택',
+	SELECT_TICKET_TYPE: '티켓 유형을 선택하세요',
+	PROCEED_TO_PAYMENT: '결제 진행',
+	PROCEED: '진행',
+	HERE: '여기',
+	ITINERARY_ID: '임시 ID',
+	AVAILABLE_ONLY_ON_DATE: '이 여행지는 이 날짜만 예약할 수 있습니다.',
+	AVAILABLE_ONLY_ON_TIME: '이 여행지는 이 시간만 예약할 수 있습니다.',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'이 여행지는 이 날짜와 시간만 예약할 수 있습니다.',
+	UNAVAILABLE_ON_DATE: '이 날짜는 예약할 수 없습니다',
+	GROUP_PRICE_DISPLAYED: '총 그룹 가격이 표시됩니다',
+	GROUP_OF: '그룹 규모 {0}',
+	ENTER_DETAILS: '세부 정보 입력',
+	PRIMARY_GUEST: '주요 고객',
+	GUEST_NUMBER: '고객 {0}명',
+	NUMBER_OF_HOURS: '{0}시간',
+	SHOW_ALL: '전부 보기',
+	SELECTED: '선택 완료',
+	NEXT_AVAILABLE: '다음 예약일:',
+	PREV_AVAILABLE: '가장 가까운 예약일:',
+	LFC_FALLBACK_SUFFIX: '{0} 가이드',
+	BOOSTERS: {
+		COMBO: '콤보',
+		SELLING_OUT_FAST: '빨리 매진되는 상품입니다',
+	},
+	CHECKOUT_INACTIVITY_DESCRIPTION: '{0} 티켓을 보유 중입니다.',
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'요청 시간을 초과했습니다. 나중에 다시 시도해 주세요.',
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'잘못된 링크입니다.\n해당 슬롯이 있는 원본 이메일로 회신해 주십시오.',
+		PLEASE_SELECT_VALID_SLOT: '올바른 슬롯을 선택하세요.',
+		SLOT_UPDATED_SUCCESS: '슬롯을 업데이트했습니다. 즉시 표를 받으세요.',
+	},
+	PAGE_NO_UI: ' — {0}페이지',
+	PAGE_NO_META: ' ({0}페이지)',
+	BANNER: {
+		HEADING: '세계 최고의 명소가 여러분을 기다립니다.',
+		SUBHEADING:
+			'전문가가 선정한 우수 여행지를 확인하세요. 빠른 할인 혜택과 캐시백 등 많은 혜택을 누리세요.',
+	},
+	BANNER_CITY: {
+		HEADING: '{0} 최고의 액티비티 & 체험',
+		SUB_HEADING:
+			'전문가가 선정한 {0} 최고의 장소를 확인하세요. 빠른 할인 혜택과 티켓 즉시 발권, 캐시백 등 많은 혜택을 누리세요.',
+	},
+	COMBO_OF: '{0} 콤보',
+	PLAN_YOUR_COMBO: '콤보 구성하기',
+	WHO_ALL: '몇 명이 오시나요?',
+	WHAT_TIME: '원하는 시간대는 언제인가요?',
+	COMBO_SUMMARY: '콤보 개요',
+	PAYMENT_VERIFICATION_FAILED: '결제를 확인하지 못했습니다',
+	CANCELLATION_CONFIRMATION_TEXT:
+		'취소 및 환불을 원하시는 경우 확인해 주세요.',
+	CANCELLATION_BUTTON_TEXT: '예약 취소',
+	CANCELLATION_CONFIRMED_TEXT:
+		'예약을 취소했습니다. 30분 내로 환불 확인용 이메일이 발송될 예정입니다.',
+	EARLIER_DATE_UNAVAILABLE: '이전에 선택하신 날짜로 예약할 수 없습니다.',
+	THINGS_TO_DO_IN_CITY: '{0} 액티비티 & 체험',
+	CITY_TOURIST_ATTRACTIONS: '{0}의 관광 명소',
+	TOP_EXPERIENCES_IN_CITY: '{0} 지역 최고의 여행지',
+	TOURIST_ATTRACTIONS: '관광 명소',
+	IMPORTANT_INFORMATION: '중요 정보',
+	POPULAR_THINGS_TO_DO: '유명한 액티비티 & 체험',
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': '결제 진행 중 알 수 없는 오류가 발생했습니다',
 	},
@@ -1091,7 +1181,6 @@ export const KO = {
 	RETRY_PAYMENT: '다시 결제',
 	MUST_DO_THINGS_IN_CITY: '{0}에서 반드시 해봐야 할 체험',
 	SEE_TICKETS: '티켓 보기',
-	SELECTED: '선택 완료',
 	BROADWAY_SELECT: {
 		TIMEOUT_TEXT:
 			'확보 시간이 지나 좌석이 해제되었습니다. 결제를 진행하려면 날짜와 섹션을 다시 선택해 주세요.',
@@ -1135,7 +1224,7 @@ export const KO = {
 		},
 		BOOKING_DETAILS: '예약 세부 정보',
 		IMPORTANT_INSTRUCTIONS: '중요 지침',
-		CANCELATION_POLICY: '취소 정책',
+		CANCELLATION_POLICY: '취소 정책',
 		NEED_HELP: '도움이 필요하신가요?',
 		VISIT_HELP_PAGE: '도움말 페이지를 방문하세요',
 		URGENT_CALLS:

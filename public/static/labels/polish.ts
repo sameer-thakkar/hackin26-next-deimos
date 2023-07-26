@@ -1671,7 +1671,7 @@ export const PL = {
 		},
 		BOOKING_DETAILS: 'Szczegóły zamówienia',
 		IMPORTANT_INSTRUCTIONS: 'Ważne instrukcje',
-		CANCELATION_POLICY: 'Zasady anulowania',
+		CANCELLATION_POLICY: 'Zasady anulowania',
 		NEED_HELP: 'Potrzebujesz pomocy?',
 		VISIT_HELP_PAGE: 'Odwiedź naszą stronę pomocy',
 		URGENT_CALLS: 'Pilne problemy? Zadzwoń do nas 24/7',

@@ -1755,7 +1755,7 @@ export const IT = {
 		},
 		BOOKING_DETAILS: 'Dettagli di prenotazione',
 		IMPORTANT_INSTRUCTIONS: 'Istruzioni importanti',
-		CANCELATION_POLICY: 'Polizza di cancellazione',
+		CANCELLATION_POLICY: 'Polizza di cancellazione',
 		NEED_HELP: 'Hai bisogno di aiuto?',
 		VISIT_HELP_PAGE: 'Visita la nostra Pagina di Aiuto',
 		URGENT_CALLS: 'Problemi urgenti? Puoi contattarci a ogni ora.',

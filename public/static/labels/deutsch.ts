@@ -1728,7 +1728,7 @@ export const DE = {
 		},
 		BOOKING_DETAILS: 'Buchungsangaben',
 		IMPORTANT_INSTRUCTIONS: 'Wichtiger Hinweis',
-		CANCELATION_POLICY: 'Stornierungsfrist',
+		CANCELLATION_POLICY: 'Stornierungsfrist',
 		NEED_HELP: 'Brauchen Sie Hilfe?',
 		VISIT_HELP_PAGE: 'Besuchen Sie unsere Hilfeseite',
 		URGENT_CALLS: 'Dringende Fragen? Wir sind rund um die Uhr erreichbar.',

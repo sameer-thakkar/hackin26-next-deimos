@@ -1734,7 +1734,7 @@ export const PT = {
 		},
 		BOOKING_DETAILS: 'Dados da reserva',
 		IMPORTANT_INSTRUCTIONS: 'Instruções importantes',
-		CANCELATION_POLICY: 'Política de cancelamento',
+		CANCELLATION_POLICY: 'Política de cancelamento',
 		NEED_HELP: 'Precisa de ajuda?',
 		VISIT_HELP_PAGE: 'Visite a nossa página de ajuda.',
 		URGENT_CALLS: 'Contato 24 horas para questões urgentes',

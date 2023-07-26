@@ -1719,7 +1719,7 @@ export const NL = {
 		},
 		BOOKING_DETAILS: 'Details boeking',
 		IMPORTANT_INSTRUCTIONS: 'Important Instructions',
-		CANCELATION_POLICY: 'Annuleringsbeleid',
+		CANCELLATION_POLICY: 'Annuleringsbeleid',
 		NEED_HELP: 'Hulp nodig?',
 		VISIT_HELP_PAGE: 'Bezoek onze hulp pagina',
 		URGENT_CALLS: 'Heb je een probleem? Bel ons 24x7',
