@@ -181,13 +181,7 @@ const CheckoutPaymentFields = ({
 			[CheckoutFieldType.EXPIRY_DATE]: isExpiryValid,
 			[CheckoutFieldType.CVV]: isCVVValid,
 		});
-	}, [
-		isCVVValid,
-		isCardNumberValid,
-		isExpiryValid,
-		setCardValidity,
-		setCheckoutPaymentFieldValidities,
-	]);
+	}, [isCVVValid, isCardNumberValid, isExpiryValid]);
 
 	useEffect(() => {
 		// @ts-expect-error TS(2304): Cannot find name 'Frames'
