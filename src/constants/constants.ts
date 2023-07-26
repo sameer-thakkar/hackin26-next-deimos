@@ -1970,7 +1970,6 @@ export const COMBO_UPSELL_EXPERIMENT_TGIDS = [
 	'6732',
 	'5730',
 	'9651',
-	'8541',
 	'6235',
 ];
 
@@ -1980,7 +1979,6 @@ export const COMBO_UPSELL_EXPERIMENT_TIDS = [
 	'17521',
 	'10294',
 	'17458',
-	'15250',
 	'11325',
 ];
 
