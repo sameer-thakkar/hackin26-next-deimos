@@ -1576,6 +1576,15 @@ export const checkComboUpsellTreatmentConditions = ({
 }) => {
 	const cookie = cookies.get();
 	const hsid = cookie[COOKIE.SANDBOX_ID];
+	const urgencyBannerObject = read('@UrgencyBanner') ?? {};
+	const isHOCOCouponPresent = urgencyBannerObject?.c
+		?.toUpperCase()
+		.startsWith('HOCO');
+
+	if (!hsid || (hsid && hsid === HSID_DEFAULT_VALUE) || isHOCOCouponPresent) {
+		return false;
+	}
+
 	const comboUpsellExperimentVariant = getABTestingVariant(
 		EXPERIMENT_NAMES.COMBO_UPSELL_SCREEN_EXPERIMENT,
 		cookie,
@@ -1583,17 +1592,10 @@ export const checkComboUpsellTreatmentConditions = ({
 	);
 	const isTreatmentUser =
 		comboUpsellExperimentVariant?.toLowerCase() === 'treatment';
-	const isTreatmentFlowHSID =
-		hsid &&
-		hsid !== HSID_DEFAULT_VALUE &&
-		hsid === 'combo-upsell-ex-treatment';
-	const urgencyBannerObject = read('@UrgencyBanner') ?? {};
-	const isHOCOCouponPresent = urgencyBannerObject?.c
-		?.toUpperCase()
-		.startsWith('HOCO');
+	const isTreatmentFlowHSID = hsid === 'combo-upsell-ex-treatment';
 
 	const comboUpsellTreatmentCondition =
-		(isTreatmentUser || isTreatmentFlowHSID) && !isHOCOCouponPresent;
+		isTreatmentUser || isTreatmentFlowHSID;
 
 	return Boolean(comboUpsellTreatmentCondition);
 };
