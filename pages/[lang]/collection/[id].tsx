@@ -14,7 +14,6 @@ import {
 	getLangAlternateTags,
 	getPaginationParams,
 	getQueryParamsFromPath,
-	getRedirectedExperienceId,
 	getRedirectionCollectionToCategoryInfo,
 	isNoIndex,
 	isOldQueryParameter,
@@ -33,11 +32,7 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { getPrismicSlicesForEntity } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getCollectionCardById,
-	getDeviceType,
-	getProductCard,
-} from 'Utils/stateUtils';
+import { getCollectionCardById, getDeviceType } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	getApiString,
@@ -372,17 +367,6 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	const { displayName, subtext, heroImageUrl, videos } = collectionInfo;
-	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
-	if (redirectedTourId) {
-		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)
-			?.urlSlugs?.[getApiString(lang) || 'EN'];
-		return redirectTo(
-			res,
-			addQueryParamsToUrl(tourUrlSlug, restQueryParams),
-			301,
-		);
-	}
-
 	const serverPrismicLongFormContent =
 		promiseResponsesList.find(result => !!result?.slices) ?? {};
 	const { slices } = serverPrismicLongFormContent;

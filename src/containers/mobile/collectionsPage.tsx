@@ -301,14 +301,16 @@ const CollectionsPage = ({
 		prismicLongFormContent || {};
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
+	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+		pinnedCardsInfo;
 	const carouselSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 	const genericSection =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION];
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
-	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
+		comparisonTableInfo;
 	const { isLoading, nextPageUrl, productIds, nextOffset, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const hasPinnedCards = pinnedCardsId && pinnedCardsId.length === 1;
@@ -388,11 +390,13 @@ const CollectionsPage = ({
 			</HeadingSection>
 			<Conditional if={hasPinnedCards}>
 				<PinnedSection>
-					<FeedSectionHeader
-						title={strings.CTP_CFP_BESTSELLERS.title}
-						headingType={'h2'}
-						newDesignSystem
-					/>
+					<Conditional if={pinnedCardSectionTitle}>
+						<FeedSectionHeader
+							title={pinnedCardSectionTitle}
+							headingType={'h2'}
+							newDesignSystem
+						/>
+					</Conditional>
 					<SpaceBlock className={'pinned-cards'} />
 					<ProductCard
 						id={pinnedCardsId[0]}
@@ -494,7 +498,7 @@ const CollectionsPage = ({
 				</Conditional>
 				<ExploreSectionContainer>
 					<FeedSectionHeader
-						title={strings.CTP_CFP_HEADOUT_PICKS.title}
+						title={headoutPicksSectionTitle}
 						headingType={'h2'}
 						newDesignSystem
 					/>

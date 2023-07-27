@@ -588,50 +588,6 @@ export const removeCategoryDefaultParamsKeys = (query: any) => {
 	return newQuery;
 };
 
-export const getRedirectedExperienceId = (collectionInfo: any) => {
-	const { collectionSectionProductMap } = collectionInfo;
-	let redirectedTourGroupId = null;
-	// @ts-expect-error TS(7034): Variable 'carouselIds' implicitly has type 'any[]'... Remove this comment to see the full error message
-	let carouselIds = [];
-	const sectionTourGroupIDs = new Set();
-
-	const headoutPicksIds =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS]
-			?.tourGroupIds;
-	const genericSectionIds =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION]
-			?.tourGroupIds;
-	const pinnedCardsIds =
-		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS]
-			?.tourGroupIds;
-	collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL]?.forEach(
-		(items: any) => {
-			// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
-			carouselIds = carouselIds.concat(items?.tourGroupIds);
-		},
-	);
-
-	headoutPicksIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
-	genericSectionIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
-	pinnedCardsIds?.forEach((tgid: any) => sectionTourGroupIDs.add(tgid));
-	// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
-	carouselIds?.forEach(tgid => sectionTourGroupIDs.add(tgid));
-
-	if (sectionTourGroupIDs.size === 1) {
-		if (headoutPicksIds.length === 1) {
-			redirectedTourGroupId = headoutPicksIds[0];
-		} else if (genericSectionIds.length === 1) {
-			redirectedTourGroupId = genericSectionIds[0];
-		} else if (pinnedCardsIds.length === 1) {
-			redirectedTourGroupId = pinnedCardsIds[0];
-		} else {
-			// @ts-expect-error TS(7005): Variable 'carouselIds' implicitly has an 'any[]' t... Remove this comment to see the full error message
-			redirectedTourGroupId = carouselIds[0];
-		}
-	}
-	return redirectedTourGroupId;
-};
-
 export const getBreadcrumbsForCollectionPage = ({
 	collection,
 	city,

@@ -35,7 +35,11 @@ import {
 } from 'Utils/collectionsUtils';
 import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { isBlogSupportedLang, truncateNumber } from 'Utils/gen';
+import {
+	isBlogSupportedLang,
+	truncateNumber,
+	truncateWithEllipsis,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 import { changeCity } from 'Actions/city';
@@ -129,6 +133,7 @@ const HeadingSection = styled.div`
 	max-width: 120rem;
 	min-width: 100rem;
 	margin: 2.4rem auto 0 auto;
+
 	.content-container {
 		grid-area: content;
 		display: flex;
@@ -192,6 +197,7 @@ const ImageWrapper = styled.div`
 	box-shadow: 0px 12px 40px 20px rgba(0, 0, 0, 0.2);
 	border-radius: 1.2rem;
 	overflow: hidden;
+	max-height: 30rem;
 
 	img,
 	video {
@@ -312,10 +318,12 @@ const CollectionsPage = ({
 	const dispatch = useDispatch();
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
-	const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+	const { tourGroupIds: picksInfoIds, title: headoutPicksSectionTitle } =
+		comparisonTableInfo;
 	const pinnedCardsInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.PINNED_CARDS];
-	const { tourGroupIds: pinnedCardsId } = pinnedCardsInfo;
+	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
+		pinnedCardsInfo;
 	const carouselSections =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.CAROUSEL];
 	const genericSection =
@@ -436,7 +444,10 @@ const CollectionsPage = ({
 								</Conditional>
 							</div>
 							<LSpan className={'collection-desc'}>
-								{subtext}
+								{truncateWithEllipsis({
+									text: subtext,
+									limit: 400,
+								})}
 							</LSpan>
 						</div>
 						<ImageWrapper>
@@ -470,11 +481,13 @@ const CollectionsPage = ({
 				</Conditional>
 				<Conditional if={pinnedCardsId && pinnedCardsId.length === 1}>
 					<SectionContainer className={'pinned-cards'}>
-						<FeedSectionHeader
-							title={strings.CTP_CFP_BESTSELLERS.title}
-							headingType={'h2'}
-							newDesignSystem
-						/>
+						<Conditional if={pinnedCardSectionTitle}>
+							<FeedSectionHeader
+								title={pinnedCardSectionTitle}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+						</Conditional>
 						<PinnedCard
 							id={pinnedCardsId[0]}
 							eagerLoadImage={!subtext}
@@ -571,7 +584,7 @@ const CollectionsPage = ({
 					</Conditional>
 					<SectionContainer className={'headout-picks'}>
 						<FeedSectionHeader
-							title={strings.CTP_CFP_HEADOUT_PICKS.title}
+							title={headoutPicksSectionTitle}
 							headingType={'h2'}
 							newDesignSystem
 						/>
