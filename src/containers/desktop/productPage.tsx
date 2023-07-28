@@ -553,6 +553,9 @@ class ProductPageElements extends ProductPageBase {
 			ticketValidity,
 		});
 		const suffixProductName = getSuffixNameFromTag(allTags);
+		const showTopAttractions = collectionIds?.filter(
+			(id: number) => id !== primaryCollectionId,
+		).length;
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
@@ -919,7 +922,7 @@ class ProductPageElements extends ProductPageBase {
 						</FeedSectionContainer>
 					</Conditional>
 
-					<Conditional if={collectionIds?.length}>
+					<Conditional if={showTopAttractions}>
 						<FeedSectionContainer>
 							<FeedSectionHeader
 								headingType='h2'

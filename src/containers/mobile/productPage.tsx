@@ -821,6 +821,9 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
+		const showTopAttractions = collectionIds?.filter(
+			(id: number) => id !== primaryCollectionId,
+		).length;
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
@@ -1100,7 +1103,7 @@ class ProductPageElements extends ProductPageBase {
 						</FeedSectionContainer>
 					</Conditional>
 
-					<Conditional if={collectionIds?.length}>
+					<Conditional if={showTopAttractions}>
 						<FeedSectionContainer
 							// @ts-expect-error TS(2769): No overload matches this call.
 							isInWebviewMode={this.isInWebviewMode()}

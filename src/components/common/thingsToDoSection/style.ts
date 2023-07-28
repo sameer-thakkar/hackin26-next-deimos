@@ -11,7 +11,7 @@ export const ThingsToDoSectionWrapper = styled.div<{
 }>`
 	max-width: 120rem;
 	min-width: 100rem;
-	margin: 10.4rem auto 0 auto;
+	margin: 7.2rem auto 0 auto;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
