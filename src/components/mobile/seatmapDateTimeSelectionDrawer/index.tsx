@@ -18,6 +18,7 @@ import {
 
 import { isLttShow } from 'Utils/bookingUtils';
 import { getDateWeekRange, getDistinctTimes } from 'Utils/pricingUtils';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -145,13 +146,12 @@ const SeatmapDateTimeSelectionDrawer = ({
 
 	useEffect(() => {
 		if (typeof window === 'undefined') return;
-		const body = document.querySelector('body');
-		if (body && (isOpen || isCalendarOpen)) body.style.overflow = 'hidden';
-		if (body && !(isOpen || isCalendarOpen)) body.style.overflow = 'auto';
+		if (isOpen) removeBodyScroll(true);
+		if (!isOpen) removeBodyScroll(false);
 		return () => {
-			if (body) body.style.overflow = 'auto';
+			removeBodyScroll(false);
 		};
-	}, [isOpen, isCalendarOpen]);
+	}, [isOpen]);
 
 	useEffect(() => {
 		if (

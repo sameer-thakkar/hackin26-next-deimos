@@ -23,6 +23,7 @@ import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getTotalPriceWithCurrency } from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
@@ -49,11 +50,9 @@ const SeatmapSeatsColumn = ({
 
 	useEffect(() => {
 		if (typeof window === 'undefined') return;
-		const body = document.querySelector('body');
-		if (body && !collapsed) body.style.overflow = 'hidden';
-		if (body && collapsed) body.style.overflow = 'auto';
+		if (!collapsed) removeBodyScroll(true);
 		return () => {
-			if (body) body.style.overflow = 'auto';
+			removeBodyScroll(false);
 		};
 	}, [collapsed]);
 
@@ -67,11 +66,14 @@ const SeatmapSeatsColumn = ({
 		});
 		if (selectedSeats && selectedSeats.length === 0) setCollapsed(true);
 		enableUndoMode?.(!!collapsed);
-		setCollapsed(prevState => !prevState);
+		setCollapsed(prevState => {
+			if (!prevState) removeBodyScroll(false);
+			return !prevState;
+		});
 	};
 
 	const closeSeatDetails = () => {
-		if (selectedSeats && selectedSeats.length === 0) setCollapsed(true);
+		removeBodyScroll(false);
 		enableUndoMode?.(!!collapsed);
 		setCollapsed(true);
 		trackMwebDrawer({
