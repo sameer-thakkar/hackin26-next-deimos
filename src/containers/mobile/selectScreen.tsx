@@ -160,7 +160,7 @@ class SelectScreen extends React.Component<
 			toursCount,
 			id,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}
 

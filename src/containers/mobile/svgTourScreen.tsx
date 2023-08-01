@@ -178,7 +178,7 @@ class SvgTourScreen extends React.Component<Props> {
 			toursCount,
 			id,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 
 		if (!selectedTime) this.tryAutoSelect();

@@ -104,7 +104,7 @@ const ProductMainSelect = ({
 			toursCount,
 			id,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}, []);
 

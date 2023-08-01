@@ -624,8 +624,8 @@ class HeaderElements extends React.Component<
 	setShowLanguageDropdown = (languageDisplayOverrideFlag?: boolean) => {
 		this.setState({
 			showCurrencyDropdown: false,
-			showLanguageDropdown: languageDisplayOverrideFlag ??
-				!this.state.showLanguageDropdown,
+			showLanguageDropdown:
+				languageDisplayOverrideFlag ?? !this.state.showLanguageDropdown,
 			showAppDownloadDropdown: false,
 		});
 	};
@@ -919,7 +919,7 @@ class HeaderElements extends React.Component<
 											currencyCode={currency}
 											onCloseModal={() =>
 												this.setShowLanguageDropdown(
-													false
+													false,
 												)
 											}
 										/>

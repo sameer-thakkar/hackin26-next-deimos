@@ -191,7 +191,7 @@ class SvgTourScreen extends React.Component<
 			toursCount,
 			id,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 		if (pricing && product) {
 			if (!pricing || !product) return; // pageLoader condition.

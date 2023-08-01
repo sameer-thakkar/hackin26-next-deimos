@@ -188,7 +188,7 @@ const ComboSelectScreen = ({
 			id,
 			hasCurrencyParam: router.query?.currencyCode,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}, [pricing, product]);
 

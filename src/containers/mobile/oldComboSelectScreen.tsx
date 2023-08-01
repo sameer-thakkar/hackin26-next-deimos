@@ -121,7 +121,7 @@ const ComboSelectScreen = ({
 			finalPrice,
 			currencyCode,
 			toursCount,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}, [pricing, product]);
 

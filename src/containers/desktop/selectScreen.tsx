@@ -448,7 +448,7 @@ const SelectScreen = ({
 			hasCurrencyParam: router.query?.currencyCode,
 			toursCount,
 			id,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}, []);
 

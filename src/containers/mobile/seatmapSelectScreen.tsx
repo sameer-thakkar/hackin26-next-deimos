@@ -129,7 +129,7 @@ const SeatmapSelectScreen = ({
 			toursCount,
 			id,
 			mbName: checkIsMicroband(mbName),
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 	}, []);
 

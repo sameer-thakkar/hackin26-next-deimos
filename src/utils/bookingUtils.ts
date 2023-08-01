@@ -1365,7 +1365,7 @@ export const triggerSelectPageEvents = ({
 	toursCount,
 	id,
 	mbName,
-	isLivePricingEnabled
+	isLivePricingEnabled,
 }: any) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1386,7 +1386,7 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.FB_PIXEL_VALUE]: price,
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
-			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled
+			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled,
 		});
 	} else {
 		trackPageView({
@@ -1396,7 +1396,7 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.FB_PIXEL_VALUE]: price,
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
-			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled
+			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled,
 		});
 	}
 };

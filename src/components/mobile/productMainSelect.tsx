@@ -105,7 +105,7 @@ const ProductMainSelect = (props: any) => {
 			toursCount,
 			id,
 			mbName,
-			isLivePricingEnabled
+			isLivePricingEnabled,
 		});
 		if (product) {
 			onTimeChange(null);
