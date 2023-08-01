@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -10,7 +10,7 @@ export const StyledContainer = styled.div`
 	max-width: 82.7rem;
 	width: 100%;
 	padding-bottom: 2.4rem;
-	border-bottom: 1px dashed #e2e2e2;
+	border-bottom: 1px dashed ${colors.GREY.E2};
 
 	.traveler-media-carousel-container {
 		transform: translateX(-1.2rem);
@@ -52,25 +52,62 @@ export const StyledHeading = styled.div`
 	}
 `;
 
-export const StyledImage = styled.div<{ $height: number; $width: number }>`
+const shimmer = keyframes`
+	from {
+		transform: rotate(15deg) translate(-90%, -50%)
+	}
+	to {
+		transform: rotate(15deg) translate(10%, -50%)
+	}
+`;
+
+const shimmerStyle = css`
+	&:after {
+		content: '';
+		height: 260%;
+		width: 210%;
+		z-index: 1;
+		position: absolute;
+		border-radius: 6px;
+		background: linear-gradient(
+			90deg,
+			rgba(226, 226, 226, 0) 0%,
+			rgba(226, 226, 226, 0.6) 50.37%,
+			rgba(226, 226, 226, 0) 100%
+		);
+		transform: rotate(15deg) translate(-50%, -50%);
+		animation: ${shimmer} 1.5s ease-in-out infinite alternate;
+	}
+`;
+
+export const StyledImage = styled.div<{
+	$height: number;
+	$width: number;
+	$showShimmer?: boolean;
+}>`
 	border-radius: 6px;
 	width: auto;
 	height: ${({ $height }) => $height / 10}rem;
 	width: ${({ $width }) => $width / 10}rem;
 	cursor: pointer;
-
+	position: relative;
+	overflow: hidden;
 	margin: 0 1.2rem;
+
+	${({ $showShimmer }) => $showShimmer && shimmerStyle}
 
 	img {
 		height: 100%;
 		width: 100%;
 		border-radius: 6px;
+		opacity: ${({ $showShimmer }) => ($showShimmer ? 0 : 1)};
+		transition: all 0.3s;
 	}
 
 	@media (max-width: 768px) {
 		margin: 0;
-		height: ${({ $height }) => $height / 10}rem;
-		width: ${({ $width }) => $width / 10}rem;
+		min-height: ${({ $height }) => $height / 10}rem;
+		min-width: ${({ $width }) => $width / 10}rem;
 
 		img {
 			min-height: ${({ $height }) => $height / 10}rem;

@@ -30,6 +30,7 @@ export const CloseButton = styled.button`
 	background: rgba(255, 255, 255, 0.3);
 	padding: 0.6rem;
 	border-radius: 0.6rem;
+	cursor: pointer;
 `;
 
 const buttonStyle = css`
@@ -40,6 +41,7 @@ const buttonStyle = css`
 	border-radius: 50%;
 	position: fixed;
 	z-index: 1;
+	cursor: pointer;
 
 	@media (max-width: 768px) {
 		background: none;

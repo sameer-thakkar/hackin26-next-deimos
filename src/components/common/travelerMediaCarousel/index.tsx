@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -30,76 +30,86 @@ import {
 } from './style';
 
 const TravelerMediaStoryCarousel = ({
-	mediaIndex,
-	reviewIndex,
+	mediaIndex = 0,
+	reviewIndex = 0,
 	reviews,
 	hideCarousel,
-	updateReviewIndexTo,
-	updateMediaIndexTo,
+	onUpdateReviewIndex,
+	onUpdateMediaIndex,
 	isDesktop = false,
 }: TProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const {
 		currentStoryIndex,
+		currentReviewIndex,
 		moveNext,
 		movePrev,
 		readMore,
 		showMoreBtn,
-		toggleContent,
+		showFullReviewContent,
+		hideFullReviewContent,
 		setCurrentStoryIndex,
-		setReadMore,
+		setCurrentReviewIndex,
 		isFullscreen,
+		onHold,
+		onHoldLeave,
 	} = useReviewStory({
 		storyIndex: mediaIndex,
 		reviewIndex,
 		reviewMedias: reviews[reviewIndex].reviewMedias,
+		hideCarousel,
 		onEnd: fullscreenExited => {
-			if (fullscreenExited || reviewIndex === reviews.length - 1)
+			if (fullscreenExited || currentReviewIndex === reviews.length - 1)
 				return hideCarousel?.();
-			updateReviewIndexTo?.(reviewIndex + 1);
 			setCurrentStoryIndex(0);
-			updateMediaIndexTo?.(0);
+			onUpdateMediaIndex?.(0);
+			setCurrentReviewIndex(currentReviewIndex + 1);
+			onUpdateReviewIndex?.(currentReviewIndex + 1);
 		},
 		fullscreenProps: !isDesktop ? { containerRef } : undefined,
 	});
 
-	const showPrev = () => {
+	const showPrev = useCallback(() => {
 		if (currentStoryIndex === 0) {
-			if (reviewIndex !== 0) {
-				const newReviewIndex = reviewIndex - 1;
-				updateReviewIndexTo?.(newReviewIndex);
+			if (currentReviewIndex !== 0) {
+				const newReviewIndex = currentReviewIndex - 1;
+				setCurrentReviewIndex(newReviewIndex);
+				onUpdateReviewIndex?.(newReviewIndex);
 				const newStoryIndex =
-					reviews[reviewIndex - 1].reviewMedias.length - 1;
+					reviews[newReviewIndex].reviewMedias.length - 1;
 				setCurrentStoryIndex(newStoryIndex);
-				updateMediaIndexTo?.(newStoryIndex);
+				onUpdateMediaIndex?.(newStoryIndex);
 			}
 		} else movePrev();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.SCROLLED,
-			[ANALYTICS_PROPERTIES.RATING]: reviews[reviewIndex].rating,
+			[ANALYTICS_PROPERTIES.RATING]: reviews[currentReviewIndex].rating,
 			[ANALYTICS_PROPERTIES.CHEVRON_SCROLLED]: 'left',
 		});
-	};
+	}, [currentStoryIndex, currentReviewIndex]);
 
-	const showNext = () => {
+	const showNext = useCallback(() => {
 		if (
 			currentStoryIndex ===
-			reviews[reviewIndex].reviewMedias.length - 1
+			reviews[currentReviewIndex].reviewMedias.length - 1
 		) {
-			if (reviewIndex === reviews.length - 1) return hideCarousel?.();
-			updateReviewIndexTo?.(reviewIndex + 1);
-			updateMediaIndexTo?.(0);
+			if (currentReviewIndex === reviews.length - 1)
+				return hideCarousel?.();
+			onUpdateMediaIndex?.(0);
 			setCurrentStoryIndex(0);
+			const newReviewIndex = currentReviewIndex + 1;
+			onUpdateReviewIndex?.(newReviewIndex);
+			setCurrentReviewIndex(newReviewIndex);
 		} else moveNext();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.SCROLLED,
-			[ANALYTICS_PROPERTIES.RATING]: reviews[reviewIndex].rating,
+			[ANALYTICS_PROPERTIES.RATING]: reviews[currentReviewIndex].rating,
 			[ANALYTICS_PROPERTIES.CHEVRON_SCROLLED]: 'right',
 		});
-	};
+	}, [currentStoryIndex, currentReviewIndex]);
 
 	const toggleReviewContent = () => {
-		toggleContent();
+		(readMore ? showFullReviewContent : hideFullReviewContent)();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.READ_MORE,
 			[ANALYTICS_PROPERTIES.RATING]: reviews[reviewIndex].rating,
@@ -108,20 +118,32 @@ const TravelerMediaStoryCarousel = ({
 		});
 	};
 
-	const closeStory = () => {
+	const closeStory = useCallback(() => {
 		hideCarousel?.();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.CLOSED,
 			[ANALYTICS_PROPERTIES.RATING]: reviews[reviewIndex].rating,
 		});
-	};
+	}, []);
 
-	const carouselOffset =
-		reviews.length % 2 === 1
-			? Math.floor(reviews.length / 2)
-			: isFullscreen
-			? 0
-			: (reviews.length - 1) / 2;
+	useEffect(() => {
+		if (!isDesktop) return;
+		const callback = ({ key }: Pick<KeyboardEvent, 'key'>) => {
+			if (key === 'ArrowRight') showNext();
+			else if (key === 'ArrowLeft') showPrev();
+			else if (key === 'Escape') closeStory();
+		};
+		document.addEventListener('keydown', callback);
+		return () => {
+			document.removeEventListener('keydown', callback);
+		};
+	}, [showNext, showPrev, closeStory, isDesktop]);
+
+	const carouselOffset = isFullscreen
+		? 0
+		: reviews.length % 2 === 1
+		? Math.floor(reviews.length / 2)
+		: (reviews.length - 1) / 2;
 
 	return (
 		<StoryCarouselContainer
@@ -133,7 +155,7 @@ const TravelerMediaStoryCarousel = ({
 			<Conditional if={!isDesktop && !readMore}>
 				<PrevScreen
 					className='button'
-					onClick={() => setReadMore(true)}
+					onClick={hideFullReviewContent}
 				/>
 			</Conditional>
 
@@ -141,7 +163,9 @@ const TravelerMediaStoryCarousel = ({
 				<PrevButton
 					className='button'
 					onClick={showPrev}
-					isHidden={reviewIndex === 0 && currentStoryIndex === 0}
+					isHidden={
+						currentReviewIndex === 0 && currentStoryIndex === 0
+					}
 				>
 					<Conditional if={isDesktop}>
 						<ChevronLeftSvg />
@@ -150,7 +174,7 @@ const TravelerMediaStoryCarousel = ({
 			</Conditional>
 
 			<MasterCarousel
-				reviewIndex={reviewIndex}
+				reviewIndex={currentReviewIndex}
 				moveBy={carouselOffset}
 				onClick={e => {
 					if (e.currentTarget === e.target) hideCarousel?.();
@@ -170,10 +194,10 @@ const TravelerMediaStoryCarousel = ({
 						},
 						index,
 					) => {
-						const isActive = index === reviewIndex;
+						const isActive = index === currentReviewIndex;
 						return (
 							<ReviewStory
-								key={`rs-${index}-${currentStoryIndex}`}
+								key={`ms-rs-${index}`}
 								storyIndex={isActive ? currentStoryIndex : 0}
 								reviewerImgUrl={
 									reviewerImgUrl ?? getRandomImage(index)
@@ -192,6 +216,8 @@ const TravelerMediaStoryCarousel = ({
 								toggleContent={toggleReviewContent}
 								isActive={isActive}
 								reviewIndex={index}
+								onHold={onHold}
+								onHoldLeave={onHoldLeave}
 							/>
 						);
 					},
@@ -199,15 +225,7 @@ const TravelerMediaStoryCarousel = ({
 			</MasterCarousel>
 
 			<Conditional if={isDesktop || readMore}>
-				<NextButton
-					className='button'
-					onClick={showNext}
-					isHidden={
-						reviewIndex === reviews.length - 1 &&
-						currentStoryIndex ===
-							reviews[reviewIndex].reviewMedias.length - 1
-					}
-				>
+				<NextButton className='button' onClick={showNext}>
 					<Conditional if={isDesktop}>
 						<ChevronRightSvg />
 					</Conditional>
@@ -215,11 +233,11 @@ const TravelerMediaStoryCarousel = ({
 			</Conditional>
 
 			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-				<CloseButton onClick={closeStory} className='button'>
+				<CloseButton onClick={closeStory}>
 					<CloseSvg width={20} height={20} fill={colors.WHITE} />
 				</CloseButton>
 
-				<MobileCloseButton onClick={closeStory} className='button'>
+				<MobileCloseButton onClick={closeStory}>
 					<CloseSvg width={16} height={16} fill={colors.WHITE} />
 				</MobileCloseButton>
 			</RenderOneOf>

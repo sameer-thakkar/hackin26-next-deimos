@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 
 import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -13,7 +13,11 @@ import { getImgixImageUrlFixed, sanitiseImageUrl } from 'Utils/imageUtils';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import type { TProps, TReviewMediaMappedToReview } from './interface';
+import type {
+	TCarouselItemProps,
+	TProps,
+	TReviewMediaMappedToReview,
+} from './interface';
 import {
 	MobileCarousel,
 	ModalContainer,
@@ -22,6 +26,38 @@ import {
 	StyledHeading,
 	StyledImage,
 } from './style';
+
+const CarouselItem = ({
+	isLoaded,
+	onClick,
+	onLoad,
+	fileName,
+	height,
+	width,
+	url,
+	reviewIndex,
+	mediaIndex,
+}: TCarouselItemProps) => {
+	return (
+		<StyledImage
+			onClick={onClick}
+			$width={width}
+			$height={height}
+			className='traveler-media'
+			data-index={reviewIndex}
+			data-media-index={mediaIndex}
+			$showShimmer={!isLoaded}
+		>
+			<Image
+				src={url}
+				width={width}
+				height={height}
+				alt={fileName}
+				onLoad={onLoad}
+			/>
+		</StyledImage>
+	);
+};
 
 const TravelerMedia = ({
 	fetchReviews,
@@ -42,6 +78,7 @@ const TravelerMedia = ({
 	const [lastObserved, setLastObserved] = useState(-1);
 	const [shouldFetch, toggleFetchTrigger] = useState(false);
 	const [currentLanguage, changeCurrentLanguageTo] = useState(lang);
+	const [isLoaded, setIsLoaded] = useState<boolean[]>([]);
 
 	const observer = useRef<IntersectionObserver | null>(null);
 
@@ -88,6 +125,7 @@ const TravelerMedia = ({
 		if (!reviews) return;
 
 		const reviewMediaMapping: TReviewMediaMappedToReview[] = [];
+		const currentIsLoaded = [...isLoaded];
 		reviews.forEach((review, i) => {
 			review.reviewMedias.forEach((media, j) => {
 				reviewMediaMapping.push({
@@ -100,11 +138,14 @@ const TravelerMedia = ({
 					reviewIndex: i,
 					mediaIndex: j,
 				});
+				if (reviewMediaMapping.length > isLoaded.length)
+					currentIsLoaded.push(false);
 			});
 		});
 
 		if (reviewMediaMapping.length >= 2) {
 			setReviewMedias(reviewMediaMapping);
+			setIsLoaded(currentIsLoaded);
 		}
 	}, [reviews]);
 
@@ -172,8 +213,7 @@ const TravelerMedia = ({
 		});
 	};
 
-	const updateMediaIndexTo = (index: number) => {
-		setMediaIndex(index);
+	const onUpdateMediaIndex = () => {
 		const { rating } = reviews![reviewIndex];
 		if (rating)
 			trackEvent({
@@ -186,6 +226,34 @@ const TravelerMedia = ({
 	if (!reviewMedias || !reviews || reviewMedias.length <= 1 || !total)
 		return null;
 
+	const onImageLoad = (index: number) => {
+		const updatedIsLoaded = isLoaded.map((v, ind) => {
+			if (index === ind) return true;
+			return v;
+		});
+		setIsLoaded(updatedIsLoaded);
+	};
+
+	const carouselItems = reviewMedias.map(
+		({ url, reviewIndex, mediaIndex, fileName }, index) => (
+			<CarouselItem
+				key={`traveler-media-tiles-${reviewIndex}-${mediaIndex}`}
+				url={url}
+				height={imageHeight}
+				width={imageWidth}
+				fileName={fileName}
+				onClick={() => {
+					if (isLoaded[index])
+						selectMedia(reviewIndex, mediaIndex, index);
+				}}
+				isLoaded={isLoaded[index]}
+				reviewIndex={reviewIndex}
+				mediaIndex={mediaIndex}
+				onLoad={() => onImageLoad(index)}
+			/>
+		),
+	);
+
 	return (
 		<StyledContainer>
 			<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
@@ -197,51 +265,9 @@ const TravelerMedia = ({
 					isCardsArrowsRequired
 					isCollectionCarousel
 				>
-					{reviewMedias.map(
-						({ url, reviewIndex, mediaIndex, fileName }, index) => (
-							<StyledImage
-								onClick={() =>
-									selectMedia(reviewIndex, mediaIndex, index)
-								}
-								$width={imageWidth}
-								$height={imageHeight}
-								className='traveler-media'
-								data-index={reviewIndex}
-								data-media-index={mediaIndex}
-							>
-								<Image
-									src={url}
-									width={imageWidth}
-									height={imageHeight}
-									alt={fileName}
-								/>
-							</StyledImage>
-						),
-					)}
+					{carouselItems}
 				</LateralCarousel>
-				<MobileCarousel>
-					{reviewMedias.map(
-						({ url, reviewIndex, mediaIndex, fileName }, index) => (
-							<StyledImage
-								onClick={() =>
-									selectMedia(reviewIndex, mediaIndex, index)
-								}
-								$width={imageWidth}
-								$height={imageHeight}
-								className='traveler-media'
-								data-index={reviewIndex}
-								data-media-index={mediaIndex}
-							>
-								<Image
-									src={url}
-									width={imageWidth}
-									height={imageHeight}
-									alt={fileName}
-								/>
-							</StyledImage>
-						),
-					)}
-				</MobileCarousel>
+				<MobileCarousel>{carouselItems}</MobileCarousel>
 			</RenderOneOf>
 
 			<Conditional if={reviewIndex !== -1}>
@@ -267,8 +293,8 @@ const TravelerMedia = ({
 								reviewIndex={reviewIndex}
 								mediaIndex={mediaIndex ?? 0}
 								reviews={reviews}
-								updateMediaIndexTo={updateMediaIndexTo}
-								updateReviewIndexTo={setReviewIndex}
+								onUpdateMediaIndex={onUpdateMediaIndex}
+								onUpdateReviewIndex={setReviewIndex}
 								isDesktop={isDesktop}
 								hideCarousel={() => setShowStoryCarousel(false)}
 							/>

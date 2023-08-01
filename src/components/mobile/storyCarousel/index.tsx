@@ -33,18 +33,21 @@ const StoryCarouselMobile = ({
 		movePrev,
 		readMore,
 		showMoreBtn,
-		toggleContent,
-		setReadMore,
+		showFullReviewContent,
+		hideFullReviewContent,
+		onHold,
+		onHoldLeave,
 	} = useReviewStory({
 		storyIndex,
 		reviewMedias,
+		hideCarousel,
 		onEnd: hideCarousel,
 		storyRef: ref,
 		fullscreenProps: { containerRef },
 	});
 
 	const toggleReviewContent = () => {
-		toggleContent();
+		(readMore ? showFullReviewContent : hideFullReviewContent)();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.READ_MORE,
 			[ANALYTICS_PROPERTIES.RATING]: rating,
@@ -55,7 +58,8 @@ const StoryCarouselMobile = ({
 	};
 
 	const showNext = () => {
-		moveNext();
+		if (currentStoryIndex === reviewMedias.length - 1) hideCarousel?.();
+		else moveNext();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.SCROLLED,
 			[ANALYTICS_PROPERTIES.RATING]: rating,
@@ -78,7 +82,7 @@ const StoryCarouselMobile = ({
 			<Conditional if={!readMore}>
 				<PrevScreen
 					className='button'
-					onClick={() => setReadMore(true)}
+					onClick={hideFullReviewContent}
 				/>
 			</Conditional>
 
@@ -102,6 +106,8 @@ const StoryCarouselMobile = ({
 				showMoreBtn={showMoreBtn}
 				toggleContent={toggleReviewContent}
 				ref={ref}
+				onHold={onHold}
+				onHoldLeave={onHoldLeave}
 			>
 				<CloseButton
 					onClick={() => {
@@ -117,11 +123,7 @@ const StoryCarouselMobile = ({
 			</ReviewStory>
 
 			<Conditional if={readMore}>
-				<NextButton
-					className='button'
-					onClick={showNext}
-					isHidden={currentStoryIndex === reviewMedias.length - 1}
-				/>
+				<NextButton className='button' onClick={showNext} />
 			</Conditional>
 		</StoryCarouselContainer>
 	);

@@ -5,7 +5,7 @@ export type TProps = {
 	mediaIndex: number;
 	reviews: TReducedReviewWithMedia[];
 	hideCarousel?: () => void;
-	updateReviewIndexTo?: (reviewIndex: number) => void;
-	updateMediaIndexTo?: (mediaIndex: number) => void;
+	onUpdateReviewIndex?: (reviewIndex: number) => void;
+	onUpdateMediaIndex?: (mediaIndex: number) => void;
 	isDesktop?: boolean;
 };

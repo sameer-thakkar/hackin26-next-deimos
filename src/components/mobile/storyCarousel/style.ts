@@ -18,7 +18,7 @@ export const StoryCarouselContainer = styled.div`
 		position: fixed;
 		top: 6rem;
 		bottom: 0;
-		width: 45.5%;
+		width: 50%;
 		overflow: hidden;
 		z-index: 100;
 	}
@@ -33,7 +33,7 @@ export const StoryCarouselContainer = styled.div`
 `;
 
 export const CloseButton = styled.button`
-	background: rgba(255, 255, 255, 0.3);
+	background: rgba(0, 0, 0, 0.4);
 	border-radius: 0.4rem;
 	position: absolute;
 	top: 2.4rem;

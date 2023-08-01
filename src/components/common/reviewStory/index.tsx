@@ -7,6 +7,7 @@ import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
 
+import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
@@ -45,6 +46,8 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 			children,
 			isActive = true,
 			reviewIndex = 0,
+			onHold,
+			onHoldLeave,
 		},
 		ref,
 	) => {
@@ -59,6 +62,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 
 		return (
 			<StoryContainer
+				key={`review-story-${reviewIndex}-${storyIndex}`}
 				ref={ref}
 				isActive={isActive}
 				className='review-story'
@@ -73,9 +77,17 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 					layout='fill'
 					src={currentStory}
 					alt='review-image'
+					onContextMenu={e => e.preventDefault()}
+					onMouseDown={() => isActive && onHold?.()}
+					onTouchStart={() => isActive && onHold?.()}
+					onMouseUp={() => isActive && onHoldLeave?.()}
+					onTouchEnd={() => isActive && onHoldLeave?.()}
 				/>
 
-				<OverlayContainer isActive={!readMore || !isActive} />
+				<OverlayContainer
+					isActive={!readMore || !isActive}
+					onClick={() => !readMore && toggleContent()}
+				/>
 
 				<ReviewCaptionContainer readMore={readMore} isActive={isActive}>
 					<ReviewerDetails isActive={isActive}>

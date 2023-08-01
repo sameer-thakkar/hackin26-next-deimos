@@ -2,20 +2,22 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { TUseReviewStoryProps } from 'Components/common/reviewStory/interface';
 
-const ANIMATION_DURATION_PER_IMAGE = 10;
+export const ANIMATION_DURATION_PER_IMAGE = 10;
 const ANIMATION_STEP = 0.1;
 
 export const useReviewStory = ({
-	storyIndex,
+	storyIndex = 0,
 	reviewMedias,
 	storyRef,
 	onEnd,
-	reviewIndex,
+	reviewIndex = 0,
 	fullscreenProps,
+	hideCarousel,
 }: TUseReviewStoryProps) => {
-	const [currentStoryIndex, setCurrentStoryIndex] = useState<number>(
-		storyIndex || 0,
-	);
+	const [currentStoryIndex, setCurrentStoryIndex] =
+		useState<number>(storyIndex);
+	const [currentReviewIndex, setCurrentReviewIndex] =
+		useState<number>(reviewIndex);
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
 	const [isFullscreen, setIsFullscreen] = useState(false);
@@ -23,6 +25,7 @@ export const useReviewStory = ({
 	const interval = useRef<NodeJS.Timer | null>(null);
 	const time = useRef<number>(0);
 	const touchTime = useRef<number>(Date.now());
+	const lastTouchY = useRef<number>(0);
 
 	const getIndicator = (reviewIndex: number, storyIndex: number) => {
 		const indicatorSelector = `.story-timer-container .story-timer-indicator[data-index='${storyIndex}']`;
@@ -54,12 +57,12 @@ export const useReviewStory = ({
 				const currentTime = time.current + ANIMATION_STEP;
 				if (currentTime >= ANIMATION_DURATION_PER_IMAGE) {
 					reset();
-					const updatedStoryIndex =
-						(currentStoryIndex + 1) % reviewMedias.length;
-					setCurrentStoryIndex(updatedStoryIndex);
 					if (currentStoryIndex === reviewMedias.length - 1) {
 						return onEnd?.();
 					}
+					const updatedStoryIndex =
+						(currentStoryIndex + 1) % reviewMedias.length;
+					setCurrentStoryIndex(updatedStoryIndex);
 				}
 				time.current = currentTime;
 			}, 1000 * ANIMATION_STEP);
@@ -70,7 +73,7 @@ export const useReviewStory = ({
 			}
 			time.current = startTime;
 		},
-		[reviewIndex, currentStoryIndex],
+		[currentReviewIndex, currentStoryIndex, reviewMedias],
 	);
 
 	const stopTimer = (reviewIndex: number, storyIndex: number) => {
@@ -84,7 +87,7 @@ export const useReviewStory = ({
 
 	const reset = () => {
 		time.current = 0;
-		setReadMore(true);
+		hideFullReviewContent();
 	};
 
 	useEffect(() => {
@@ -115,11 +118,20 @@ export const useReviewStory = ({
 					'.button',
 				);
 			buttons?.forEach(b => {
-				b.ontouchstart = () => {
+				b.ontouchstart = ({ touches }) => {
+					if (touches.item(0))
+						lastTouchY.current = touches.item(0)!.clientY;
 					touchTime.current = Date.now();
 					stopTimer(reviewIndex!, currentStoryIndex);
 				};
 				b.ontouchend = e => {
+					const { changedTouches } = e;
+					if (
+						changedTouches.item(0) &&
+						changedTouches.item(0)!.clientY - lastTouchY.current >
+							100
+					)
+						hideCarousel?.();
 					const diff = Date.now() - touchTime.current;
 					if (diff > 500) {
 						// This is when the user is holding the review image
@@ -155,6 +167,10 @@ export const useReviewStory = ({
 		};
 	}, [startTimer]);
 
+	const onHold = () => stopTimer(currentReviewIndex, currentStoryIndex);
+	const onHoldLeave = () =>
+		startTimer(currentReviewIndex, currentStoryIndex, true);
+
 	useEffect(() => {
 		const review =
 			storyRef?.current ??
@@ -169,76 +185,7 @@ export const useReviewStory = ({
 		) {
 			setShowMoreBtn(true);
 		} else setShowMoreBtn(false);
-
-		if (review) {
-			review.onmousedown = () =>
-				stopTimer(reviewIndex!, currentStoryIndex);
-			review.onmouseup = () =>
-				startTimer(reviewIndex!, currentStoryIndex, true);
-
-			review.ontouchstart = () =>
-				stopTimer(reviewIndex!, currentStoryIndex);
-			review.ontouchend = () =>
-				startTimer(reviewIndex!, currentStoryIndex, true);
-		}
-
-		review?.addEventListener('contextmenu', e => e.preventDefault());
-
-		if (typeof reviewIndex === 'number') {
-			if (reviewIndex > 0) {
-				// remove previous story's handlers
-				const prev = document.querySelector<HTMLDivElement>(
-					`.review-story[data-index='${reviewIndex - 1}']`,
-				);
-				prev?.removeEventListener('mousedown', () =>
-					stopTimer(reviewIndex!, currentStoryIndex),
-				);
-				prev?.removeEventListener('mouseup', () =>
-					startTimer(reviewIndex!, currentStoryIndex, true),
-				);
-				prev?.removeEventListener('touchstart', () =>
-					stopTimer(reviewIndex!, currentStoryIndex),
-				);
-				prev?.removeEventListener('touchend', () =>
-					startTimer(reviewIndex!, currentStoryIndex, true),
-				);
-			}
-			if (reviewIndex < reviewMedias.length - 1) {
-				// remove next story's handlers
-				const next = document.querySelector<HTMLDivElement>(
-					`.review-story[data-index='${reviewIndex + 1}']`,
-				);
-				next?.removeEventListener('mousedown', () =>
-					stopTimer(reviewIndex!, currentStoryIndex),
-				);
-				next?.removeEventListener('mouseup', () =>
-					startTimer(reviewIndex!, currentStoryIndex, true),
-				);
-				next?.removeEventListener('touchstart', () =>
-					stopTimer(reviewIndex!, currentStoryIndex),
-				);
-				next?.removeEventListener('touchend', () =>
-					startTimer(reviewIndex!, currentStoryIndex, true),
-				);
-			}
-		}
-
-		return () => {
-			if (typeof reviewIndex !== 'number') return;
-			review?.removeEventListener('mousedown', () =>
-				stopTimer(reviewIndex!, currentStoryIndex),
-			);
-			review?.removeEventListener('mouseup', () =>
-				startTimer(reviewIndex!, currentStoryIndex, true),
-			);
-			review?.removeEventListener('touchstart', () =>
-				stopTimer(reviewIndex!, currentStoryIndex),
-			);
-			review?.removeEventListener('touchend', () =>
-				startTimer(reviewIndex!, currentStoryIndex, true),
-			);
-		};
-	}, [reviewIndex, startTimer]);
+	}, [currentReviewIndex]);
 
 	useEffect(() => {
 		reset();
@@ -248,34 +195,41 @@ export const useReviewStory = ({
 		setCurrentStoryIndex((prevIndex: number) => {
 			return (prevIndex + 1) % reviewMedias.length;
 		});
-		startTimer(reviewIndex!, currentStoryIndex);
 	};
 
 	const movePrev = () => {
 		setCurrentStoryIndex((prevIndex: number) => {
 			return (prevIndex + reviewMedias.length - 1) % reviewMedias.length;
 		});
-		startTimer(reviewIndex!, currentStoryIndex);
 	};
 
-	const toggleContent = () => {
-		setReadMore(!readMore);
+	const hideFullReviewContent = () => {
+		setReadMore(true);
+		startTimer(currentReviewIndex, currentStoryIndex, true);
+	};
+
+	const showFullReviewContent = () => {
+		setReadMore(false);
+		stopTimer(currentReviewIndex, currentStoryIndex);
 	};
 
 	useEffect(() => {
-		if (typeof reviewIndex === 'number')
-			startTimer(reviewIndex, storyIndex);
-	}, [reviewIndex, storyIndex, startTimer]);
+		startTimer(currentReviewIndex, currentStoryIndex);
+	}, [currentStoryIndex, currentReviewIndex, startTimer]);
 
 	return {
 		currentStoryIndex,
-		readMore,
+		currentReviewIndex,
 		moveNext,
 		movePrev,
-		toggleContent,
+		readMore,
+		showFullReviewContent,
+		hideFullReviewContent,
 		showMoreBtn,
-		setReadMore,
 		setCurrentStoryIndex,
+		setCurrentReviewIndex,
 		isFullscreen,
+		onHold,
+		onHoldLeave,
 	};
 };

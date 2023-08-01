@@ -1,11 +1,11 @@
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
+import { ANIMATION_DURATION_PER_IMAGE } from 'Hooks/useReviewStory';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { TBaseProps } from './interface';
 
 export const StoryContainer = styled.div<{
 	isActive?: boolean;
@@ -121,6 +121,14 @@ export const ReviewerDetails = styled.div<{ isActive?: boolean }>`
 		border-radius: 50%;
 		margin-right: 0.8rem;
 	}
+
+	@media (max-width: 768px) {
+		margin-bottom: 1.6rem;
+		.reviewer-image {
+			width: 4.8rem;
+			height: 4.8rem;
+		}
+	}
 `;
 
 const opacityAnimation = keyframes`
@@ -149,6 +157,7 @@ export const ReviewContent = styled.div<{
 	padding-right: ${({ readMore }) => !readMore && '1.2rem'};
 	animation: 0.3s linear 0s ${opacityAnimation};
 	transition: all 0.3s;
+	opacity: 1;
 
 	.read-more {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
@@ -163,6 +172,7 @@ export const ReviewContent = styled.div<{
 		max-height: ${({ readMore }) => !readMore && '60vh'};
 		padding-right: ${({ readMore }) => !readMore && '0.8rem'};
 		color: ${colors.GREY.F8};
+		animation: none;
 	}
 `;
 
@@ -175,9 +185,13 @@ export const ReadMoreBtn = styled.button`
 	}
 `;
 
-export const OverlayContainer = styled.div<{ isActive?: boolean }>`
+const noResponse = css`
 	touch-action: none;
 	pointer-events: none;
+`;
+
+export const OverlayContainer = styled.div<{ isActive?: boolean }>`
+	${({ isActive }) => isActive && noResponse}
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -204,8 +218,7 @@ export const StoryTimerBar = styled.div<{
 	width: 100%;
 	height: 0.3rem;
 	border-radius: 0.3rem;
-	background: ${colors.GREY.C4};
-	background: ${({ active }) => active && colors.GREY.C4};
+	background: #c4c4c4dd;
 	background: ${({ isViewed }) => isViewed && colors.WHITE};
 	position: relative;
 	margin-right: 0.5rem;
@@ -233,5 +246,5 @@ export const StoryTimerIndicator = styled.div`
 	position: absolute;
 	top: 0;
 	left: 0;
-	animation: ${timerIndicator} 10s linear;
+	animation: ${timerIndicator} ${ANIMATION_DURATION_PER_IMAGE}s linear;
 `;

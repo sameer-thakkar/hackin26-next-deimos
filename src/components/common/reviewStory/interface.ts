@@ -17,6 +17,9 @@ export type TProps = TBaseProps & {
 	children?: JSX.Element;
 	isActive?: boolean;
 	reviewIndex?: number;
+	onHold?: () => void;
+	onHoldLeave?: () => void;
+	hideCarousel?: () => void;
 };
 
 export type TUseReviewStoryProps = {
@@ -28,4 +31,5 @@ export type TUseReviewStoryProps = {
 	fullscreenProps?: {
 		containerRef: RefObject<HTMLDivElement | null>;
 	};
+	hideCarousel?: () => void;
 };

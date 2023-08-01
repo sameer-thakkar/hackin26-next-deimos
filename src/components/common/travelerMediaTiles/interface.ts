@@ -25,3 +25,11 @@ export type TReviewMediaMappedToReview = TReviewMedia & {
 	reviewIndex: number;
 	mediaIndex: number;
 };
+
+export type TCarouselItemProps = Omit<TReviewMedia, 'fileSize' | 'fileType'> & {
+	isLoaded: boolean;
+	onLoad: () => void;
+	onClick: () => void;
+	reviewIndex: number;
+	mediaIndex: number;
+};

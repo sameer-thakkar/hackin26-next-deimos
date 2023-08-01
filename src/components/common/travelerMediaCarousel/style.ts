@@ -1,6 +1,4 @@
-import styled, { css } from 'styled-components';
-
-import colors from 'Static/typography/colors';
+import styled from 'styled-components';
 
 export const StoryCarouselContainer = styled.div`
 	display: flex;
@@ -52,11 +50,30 @@ export const MasterCarousel = styled.div<{
 `;
 
 export const MobileCloseButton = styled.button`
-	background: rgba(255, 255, 255, 0.3);
-	border-radius: 0.4rem;
+	--padding: 0.6rem;
 	position: fixed;
 	top: 2.4rem;
 	right: 2.4rem;
-	padding: 0.6rem;
+	height: 4.2rem;
+	width: 4.2rem;
+	padding: var(--padding);
 	margin-top: 1.6rem;
+
+	svg {
+		position: absolute;
+		right: var(--padding);
+		top: var(--padding);
+	}
+
+	&::after {
+		content: '';
+		height: 2.8rem;
+		width: 2.8rem;
+		position: absolute;
+		right: 0;
+		top: 0;
+		background: rgba(0, 0, 0, 0.4);
+		border-radius: 0.4rem;
+		z-index: -1;
+	}
 `;

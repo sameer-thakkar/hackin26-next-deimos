@@ -38,10 +38,14 @@ const StoryCarouselDesktop = ({
 		movePrev,
 		readMore,
 		showMoreBtn,
-		toggleContent,
+		showFullReviewContent,
+		hideFullReviewContent,
+		onHold,
+		onHoldLeave,
 	} = useReviewStory({
 		storyIndex,
 		reviewMedias,
+		hideCarousel,
 		onEnd: hideCarousel,
 		storyRef: ref,
 	});
@@ -65,7 +69,7 @@ const StoryCarouselDesktop = ({
 	};
 
 	const toggleReviewContent = () => {
-		toggleContent();
+		(readMore ? showFullReviewContent : hideFullReviewContent)();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.REVIEW_STORY.READ_MORE,
 			[ANALYTICS_PROPERTIES.RATING]: rating,
@@ -97,6 +101,8 @@ const StoryCarouselDesktop = ({
 				showMoreBtn={showMoreBtn}
 				toggleContent={toggleReviewContent}
 				ref={ref}
+				onHold={onHold}
+				onHoldLeave={onHoldLeave}
 			/>
 
 			<NextButton
