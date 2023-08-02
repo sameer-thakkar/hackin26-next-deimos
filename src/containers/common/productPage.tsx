@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import {
 	getPrimaryCategoryId,
@@ -38,7 +39,8 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
+import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 type ProductPageElementsProps = {
 	citiesMap?: any;
@@ -62,6 +64,7 @@ type ProductPageElementsProps = {
 	variantId?: number;
 	countryCode?: string;
 	inventoryData?: any;
+	hsid?: string;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -90,13 +93,43 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	}
 
 	componentDidUpdate(prevProps: ProductPageElementsProps) {
-		const { id, lang, product, currentCity, onMountDispatch } = this.props;
+		const { id, lang, product, currentCity, onMountDispatch, hsid } =
+			this.props;
 		if (id !== prevProps.id) {
 			onMountDispatch(id, lang);
 		}
+		if (
+			hsid &&
+			hsid !== prevProps.hsid &&
+			!(this as any).isExperimentRecorded
+		)
+			this.setReviewSectionPosition();
 		this.alignStateToProduct(product, currentCity);
 		this.updateDocumentTitle();
 	}
+
+	setReviewSectionPosition = () => {
+		const { product, hsid } = this.props;
+
+		if (
+			product.topReviews.length > 0 &&
+			hsid?.length &&
+			hsid !== HSID_DEFAULT_VALUE
+		) {
+			const showReviewsAfterCancellation =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.REVIEW_SECTION_LOCATION,
+					hsid,
+				) === VARIANTS.SHOW_REVIEW_SECTION_AFTER_CANCELLATION_SECTION;
+			this.setState(state => {
+				return {
+					...state,
+					showReviewsAfterCancellation,
+					isExperimentRecorded: true,
+				};
+			});
+		}
+	};
 
 	shouldDisableTranslate = () => {
 		const { language } = this.props.product;

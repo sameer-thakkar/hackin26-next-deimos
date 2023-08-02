@@ -354,6 +354,8 @@ class ProductPageElements extends ProductPageBase {
 		nextStepCTAClicked: false,
 		showLoaderView: false,
 		showMoreReviewsClickCount: 0,
+		showReviewsAfterCancellation: false,
+		isExperimentRecorded: false,
 	};
 
 	componentDidMount() {
@@ -365,6 +367,7 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setReviewSectionPosition();
 		this.sendAnalyticsEvents();
 	}
 
@@ -827,7 +830,7 @@ class ProductPageElements extends ProductPageBase {
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
-
+		const { showReviewsAfterCancellation } = this.state;
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -957,6 +960,38 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</Conditional>
 
+					<Conditional if={showReviewsAfterCancellation}>
+						<div id='reviews-section'>
+							<AccordionContentSection
+								heading={
+									strings.PPRS_RATINGS_AND_REVIEWS +
+									` (${kFormattedRatingsCount})`
+								}
+								sectionLabel={
+									PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+								}
+								trackSectionViews={this.trackSectionViews}
+								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
+							>
+								<ReviewSection
+									onShowMoreClick={this.showReviewsOverlay}
+									userReviews={topUserReviews}
+									averageRating={averageRating}
+									collapsed={true}
+									reviewsCount={reviewsCount}
+									ratingsCount={ratingsCount}
+									ratingsSplit={ratingsSplit}
+									product={product}
+									trackShowMoreReviewsClicks={
+										this.trackShowMoreReviewsClicks
+									}
+									currentLanguage={this.props.lang}
+								/>
+							</AccordionContentSection>
+						</div>
+					</Conditional>
+
 					<Conditional if={ticketValidityContent}>
 						<AccordionContentSection
 							sectionLabel={
@@ -1020,7 +1055,12 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</Conditional>
 
-					<Conditional if={topUserReviews.length > 0}>
+					<Conditional
+						if={
+							!showReviewsAfterCancellation &&
+							topUserReviews.length > 0
+						}
+					>
 						<div id='reviews-section'>
 							<AccordionContentSection
 								heading={

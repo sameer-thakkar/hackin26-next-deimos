@@ -180,6 +180,8 @@ const ProductImageWrapper = styled.div`
 class ProductPageElements extends ProductPageBase {
 	state = {
 		isCalendarOpen: false,
+		showReviewsAfterCancellation: false,
+		isExperimentRecorded: false,
 	};
 
 	componentDidMount() {
@@ -195,6 +197,7 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+		this.setReviewSectionPosition();
 		this.sendAnalyticsEvents();
 	}
 
@@ -560,6 +563,8 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
 
+		const { showReviewsAfterCancellation } = this.state;
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -728,6 +733,42 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</Conditional>
 
+							<Conditional if={showReviewsAfterCancellation}>
+								<div id='reviews-section'>
+									<AccordionContentSection
+										heading={
+											strings.PPRS_RATINGS_AND_REVIEWS
+										}
+										sectionLabel={
+											PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
+										}
+										isAccordionPanelOpen
+										trackSectionViews={
+											this.trackSectionViews
+										}
+										trackSectionClick={
+											this.trackSectionInteraction
+										}
+									>
+										<ReviewSection
+											product={product}
+											params={query}
+											userReviews={getReviewsWithImageUrls(
+												product?.id,
+												product?.topReviews,
+											)}
+											averageRating={averageRating}
+											showCount={5}
+											collapsed
+											totalReviews={reviewsCount}
+											onShowAllClick={
+												this.trackShowAllReviews
+											}
+										/>
+									</AccordionContentSection>
+								</div>
+							</Conditional>
+
 							<Conditional if={ticketValidityContent}>
 								<AccordionContentSection
 									sectionLabel={
@@ -813,7 +854,12 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</Conditional>
 
-							<Conditional if={topReviews.length > 0}>
+							<Conditional
+								if={
+									!showReviewsAfterCancellation &&
+									topReviews.length > 0
+								}
+							>
 								<div id='reviews-section'>
 									<AccordionContentSection
 										heading={
