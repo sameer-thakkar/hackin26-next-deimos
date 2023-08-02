@@ -15,7 +15,7 @@ import {
 	formatUsingDayJS,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { flatten, fromEntries, takeOutKeys } from 'Utils/gen';
+import { flatten, fromEntries, isNonEmptyObject, takeOutKeys } from 'Utils/gen';
 import { read, removeFromCache } from 'Utils/localStorageUtils';
 import {
 	getAvailableInventory,
@@ -73,21 +73,23 @@ import { getABTestingVariant } from './experiments/experimentUtils';
 import { checkIfComboUpsellTGID, checkIfComboUpsellTID } from './comboUpsell';
 
 export const getSelectionStateQuery = ({
-	// @ts-expect-error TS(7031): Binding element 'date' implicitly has an 'any' typ... Remove this comment to see the full error message
 	date,
-	// @ts-expect-error TS(7031): Binding element 'time' implicitly has an 'any' typ... Remove this comment to see the full error message
 	time,
-	// @ts-expect-error TS(7031): Binding element 'tourId' implicitly has an 'any' t... Remove this comment to see the full error message
 	tourId,
-	// @ts-expect-error TS(7031): Binding element 'variantId' implicitly has an 'any... Remove this comment to see the full error message
 	variantId,
-	// @ts-expect-error TS(7031): Binding element 'pax' implicitly has an 'any' type... Remove this comment to see the full error message
-	pax,
-	// @ts-expect-error TS(7031): Binding element 'couponCode' implicitly has an 'an... Remove this comment to see the full error message
+	pax = {},
 	couponCode,
-	// @ts-expect-error TS(7031): Binding element 'instantCheckout' implicitly has a... Remove this comment to see the full error message
 	instantCheckout,
 	whitelistedQueryparams = {},
+}: {
+	date?: string;
+	time?: string;
+	tourId?: string;
+	variantId?: string;
+	pax?: Record<string, any>;
+	couponCode?: any;
+	instantCheckout?: string;
+	whitelistedQueryparams?: Record<string, any>;
 }) => ({
 	...(date && { date }),
 	...(time && { time }),
@@ -745,7 +747,8 @@ export const getMobileFlowStage = (
 			flowStage === BOOKING_FLOW_STAGE.CHECKOUT
 		) &&
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
-		flowType !== BOOKING_FLOW_TYPE.OPEN_DATED
+		flowType !== BOOKING_FLOW_TYPE.OPEN_DATED &&
+		flowType !== BOOKING_FLOW_TYPE.COMBO
 	) {
 		flowStage = `${flowType}-${flowStage}`;
 	}
@@ -770,15 +773,23 @@ export const getMobileFlowStage = (
 	return flowStage;
 };
 
-export const getRoutingInfo = (
-	id: any,
-	pricing: any,
-	booking: any,
+export const getRoutingInfo = ({
+	id,
+	pricing,
+	booking,
 	validSelectionInfo = {},
 	inventoryData = null,
-	product: any,
-	deviceType: any,
-) => {
+	product,
+	deviceType,
+}: {
+	id: string;
+	pricing: any;
+	booking: any;
+	validSelectionInfo: any;
+	inventoryData?: any;
+	product?: any;
+	deviceType?: string;
+}) => {
 	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
 		booking;
 	const flowType =
@@ -804,18 +815,26 @@ export const getRoutingInfo = (
 			isMultivariant,
 		);
 	}
-	// @ts-expect-error TS(2339): Property 'lang' does not exist on type '{}'.
+
 	const { lang, variantId, date, time, tourId } = validSelectionInfo;
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
+
+	const query = getSelectionStateQuery({
+		variantId: variantId || selectedVariantId,
+		date: date || selectedDate,
+		time: time || selectedTime,
+		tourId: tourId || selectedTourId,
+	});
+
+	const queryString = isNonEmptyObject(query)
+		? `?${getStringifiedQueryFromObject(query, { sort: false })}`
+		: '';
+
 	return {
 		route: getBookingFlowRoute({ lang, stage: flowStage }),
 		pathname: `${langPrefix}/book/${id}/${flowStage}`,
-		query: {
-			variantId: variantId || selectedVariantId,
-			date: date || selectedDate,
-			time: time || selectedTime,
-			tourId: tourId || selectedTourId,
-		},
+		query,
+		queryString,
 	};
 };
 
@@ -835,29 +854,17 @@ export const routeToBookingFlow = (
 	product: any,
 ) => {
 	const { lang } = selectionInfo;
-	const { route, pathname, query } = !inventoryData
-		? // @ts-expect-error TS(2554): Expected 7 arguments, but got 6.
-		  getRoutingInfo(
-				id,
-				pricing,
-				booking,
-				{
-					lang,
-				},
-				null,
-				product,
-		  )
-		: // @ts-expect-error TS(2554): Expected 7 arguments, but got 6.
-		  getRoutingInfo(
-				id,
-				{},
-				booking,
-				{
-					lang,
-				},
-				inventoryData,
-				product,
-		  );
+	const { route, pathname, query } = getRoutingInfo({
+		id,
+		pricing: !inventoryData ? pricing : {},
+		booking,
+		validSelectionInfo: {
+			lang,
+		},
+		inventoryData: inventoryData ?? null,
+		product,
+	});
+
 	const sanitizedQuery = fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
 	);
@@ -884,14 +891,13 @@ export const replaceRouteToBookingFlow = (
 ) => {
 	const { date, time, tourId, pax, location } = selectionInfoFromUrl;
 	const couponCode = getCouponCodeFromUrl(location);
-	// @ts-expect-error TS(2554): Expected 7 arguments, but got 4.
-	const { route, pathname } = getRoutingInfo(
+	const { route, pathname } = getRoutingInfo({
 		id,
 		pricing,
 		booking,
-		selectionInfoFromUrl,
-	);
-	// @ts-expect-error TS(2345): Argument of type '{ date: any; time: any; tourId: ... Remove this comment to see the full error message
+		validSelectionInfo: selectionInfoFromUrl,
+	});
+
 	const selectionState = getSelectionStateQuery({
 		date,
 		time,
@@ -931,16 +937,16 @@ export const getCorrectRouteToBookingFlow = (
 		},
 		{},
 	);
-	const { route, pathname } = getRoutingInfo(
+	const { route, pathname } = getRoutingInfo({
 		id,
 		pricing,
 		booking,
-		selectionInfoFromUrl,
-		null,
+		validSelectionInfo: selectionInfoFromUrl,
+		inventoryData: null,
 		product,
 		deviceType,
-	);
-	// @ts-expect-error TS(2345): Argument of type '{ variantId: any; date: any; tim... Remove this comment to see the full error message
+	});
+
 	const selectionState = getSelectionStateQuery({
 		variantId,
 		date,
@@ -1173,7 +1179,7 @@ export const getValidBroadwayPax = (pricing, date, time, pax) => {
 							Number(paxSelections),
 						])
 						.filter(
-							([paxType, paxSelections]) =>
+							([paxType, paxSelections]: any) =>
 								personTypes.includes(paxType) &&
 								paxSelections > 0 &&
 								paxSelections <= BROADWAY_MAX_PAX,

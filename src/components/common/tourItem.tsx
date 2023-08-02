@@ -17,7 +17,10 @@ import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 import useOnScreen from 'Hooks/useOnScreen';
 import useWindowSize from 'Hooks/useWindowSize';
 import { trackEvent } from 'Utils/analytics';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getSelectedInventoryDiscount,
+} from 'Utils/bookingFlowUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPricing,
@@ -214,6 +217,7 @@ const TourItemElements = ({
 	tourOrdering,
 	isOpenDated,
 	product,
+	index,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const emptyLinesTrimmedVariantInfo = variantInfo?.replace(
@@ -291,6 +295,20 @@ const TourItemElements = ({
 					true,
 				);
 			}
+
+			const discount = getSelectedInventoryDiscount({
+				pricing,
+				tourId: Number(tourId),
+				date: startDate,
+			});
+
+			trackEvent({
+				eventName: 'Variant Card Clicked',
+				[ANALYTICS_PROPERTIES.TID]: tourId,
+				[ANALYTICS_PROPERTIES.VID]: variantId,
+				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			});
 		}
 	};
 

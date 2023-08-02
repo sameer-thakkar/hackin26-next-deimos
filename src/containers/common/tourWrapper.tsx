@@ -380,16 +380,19 @@ const TourWrapper = ({
 		}
 
 		return sortedTourList.map(
-			({
-				id: tourId,
-				variantId,
-				isAvailable,
-				closestAvailable,
-				tour,
-				inventory,
-				hasOtherPrices,
-				scheduleInventory,
-			}: any) => (
+			(
+				{
+					id: tourId,
+					variantId,
+					isAvailable,
+					closestAvailable,
+					tour,
+					inventory,
+					hasOtherPrices,
+					scheduleInventory,
+				}: any,
+				index: number,
+			) => (
 				<TourItem
 					id={id}
 					key={`${variantId}-${tourId}`}
@@ -409,6 +412,7 @@ const TourWrapper = ({
 					inventoryStructure={inventoryStructure}
 					hasOtherPrices={hasOtherPrices}
 					isOpenDated={isOpenDated}
+					index={index}
 				/>
 			),
 		);

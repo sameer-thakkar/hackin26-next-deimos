@@ -5,6 +5,7 @@ import dayjs from 'Utils/dayjsUtil';
 
 import {
 	AVAILABILITY_TYPE,
+	FLEXIBLE_START_TIME,
 	INVENTORY_TYPE,
 	PRICE_FETCH_STATUS,
 	PRICE_RANGE_DELIMETER,
@@ -232,11 +233,15 @@ export const getAvailableInventory = (tourDetails: any, pricing: any) => {
 	if (filteredInventories?.length > 0) {
 		let finalAvailableInventory = filteredInventories?.[0];
 		// In case more than 1 `flexible start` invs are present in array, select the one with the correct time
-		if (time && filteredInventories?.length > 1) {
-			filteredInventories = filteredInventories?.filter(
-				(inv: any) => inv?.startTime === time,
+		if (time && filteredInventories.length > 1) {
+			filteredInventories = filteredInventories.filter(
+				(inv: any) =>
+					inv?.startTime === time || time === FLEXIBLE_START_TIME,
 			);
-			finalAvailableInventory = filteredInventories?.[0];
+
+			if (filteredInventories.length) {
+				finalAvailableInventory = filteredInventories?.[0];
+			}
 		}
 		return finalAvailableInventory;
 	}

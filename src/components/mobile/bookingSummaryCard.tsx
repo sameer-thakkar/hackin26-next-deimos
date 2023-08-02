@@ -494,9 +494,12 @@ class BookingSummaryCardElements extends React.PureComponent<
 	};
 
 	componentDidMount() {
-		const { booking, pricing } = this.props;
+		const { pricing } = this.props;
+
 		(this as any).isSeatmapProduct = isSeatmap(pricing);
-		this.fetchBreakup({ booking, pricing });
+
+		this.fetchBreakup();
+
 		window.addEventListener('scroll', this.setPageScrollStatus);
 	}
 
@@ -506,15 +509,15 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const hasCustomerCountChanged =
 			booking?.selectionMap !== prevBooking?.selectionMap ||
 			booking?.groupSize !== prevBooking?.groupSize;
-		const shallApplyPromoCode =
-			prevBooking?.promoObject?.shallApplyPromoCode;
+		const shallApplyPromoCode = booking?.promoObject?.shallApplyPromoCode;
+
 		if (
 			user !== prevUser ||
 			hasCustomerCountChanged ||
 			shallApplyPromoCode ||
 			this.haveComboSelectionsChanged(prevProps)
 		) {
-			this.fetchBreakup(prevProps);
+			this.fetchBreakup();
 		}
 
 		this.setState(() => ({
@@ -759,9 +762,12 @@ class BookingSummaryCardElements extends React.PureComponent<
 		}
 	};
 
-	fetchBreakup = ({ booking, pricing }: any) => {
-		const { onFetchBreakup, onFetchSeatmapBreakup } = this.props;
+	fetchBreakup = () => {
+		const { onFetchBreakup, onFetchSeatmapBreakup, pricing, booking } =
+			this.props;
+
 		const { id } = booking;
+
 		if ((this as any).isSeatmapProduct) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onFetchSeatmapBreakup({

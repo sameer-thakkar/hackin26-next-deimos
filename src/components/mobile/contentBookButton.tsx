@@ -14,10 +14,7 @@ import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
-import {
-	getBookingFlowUrl,
-	isTourGroupOpenDated,
-} from 'Utils/bookingFlowUtils';
+import { getRoutingInfo, isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import {
 	getFlowType,
 	hasComboVariants,
@@ -35,6 +32,7 @@ import {
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
+	DEVICE_TYPE,
 	F1_EXPERIENCE_DATE_MAP,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -78,13 +76,16 @@ type ContentBookButtonElementsProps = {
 	location?: any;
 	params?: any;
 	selectedVariantId?: any;
-	setLoaderView?: (...args: any[]) => any;
+	pricing?: any;
+	setLoaderView?: (arg: boolean) => void;
 	handleNextStepModalClick?: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
 	inventoryData?: any;
 };
 
 const ContentBookButtonElements = ({
+	booking,
+	pricing,
 	product,
 	selectedVariantId,
 	scrollToVariantSection,
@@ -161,17 +162,24 @@ const ContentBookButtonElements = ({
 
 	const routeToBookingFlow = () => {
 		setLoaderView?.(true);
-		const { id } = product;
-		const { lang } = params;
-		const variantId =
-			isMultiVariantComboProduct(product) && selectedVariantId;
-		const bookingFlowUrl = getBookingFlowUrl({
-			id,
-			lang,
-			variantId,
+
+		const { pathname, queryString } = getRoutingInfo({
+			id: product?.id,
+			pricing: pricing ?? {},
+			booking,
+			validSelectionInfo: {
+				lang: params.lang,
+			},
+			inventoryData,
+			product,
+			deviceType: DEVICE_TYPE.MOBILE,
 		});
-		// @ts-expect-error
-		window.location = getFinalBookingUrl(bookingFlowUrl);
+
+		// Workaround regarding TS Location type: Open issue: https://github.com/microsoft/TypeScript/issues/48949
+		const windowInstance: Window = window;
+		windowInstance.location = getFinalBookingUrl(
+			`${pathname}${queryString}`,
+		);
 	};
 
 	const getCtaText = () => {
@@ -213,9 +221,9 @@ const ContentBookButtonElements = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id } = ownProps.router.query;
 	return {
-		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,
 		selectedVariantId: getSelectedVariantId(state, String(id)),
