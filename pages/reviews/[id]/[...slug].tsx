@@ -103,7 +103,9 @@ ReviewsPageElements.getInitialProps = async ({
 
 	await store.dispatch(changePage(PAGE_TYPE.REVIEW));
 	await store.dispatch(fetchProduct({ id, lang }));
-	await store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }));
+	await store.dispatch(
+		fetchReviewsByTgid({ tgId: id.toString(), lang, limit: 1000 }),
+	);
 	await store.dispatch(fetchCities());
 	return {
 		params: query,

@@ -1,7 +1,5 @@
-import type {
-	TReducedReviewWithMedia,
-	TReviewMedia,
-} from 'ReduxTypes/travelerMedia';
+import type { TReviewMedia } from 'ReduxTypes/review';
+import type { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
 
 export type TFetchReviewsCallback = (
 	id: string | number,

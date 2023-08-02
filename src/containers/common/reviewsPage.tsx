@@ -93,7 +93,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
 		product: state?.productStore?.byId?.[String(id)],
-		reviews: getReviewsFromStore(state?.reviewStore, id, ''),
+		reviews: getReviewsFromStore(state?.reviewStore, id),
 		user: getUser(state),
 		host: getHost(state),
 		booking: getBooking(state, id),
@@ -108,7 +108,7 @@ const mapDispatchToProps = (dispatch: any) => ({
 		dispatch(changePage(PAGE_TYPE.REVIEW));
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchCalendarInventories({ id }));
-		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
+		dispatch(fetchReviewsByTgid({ tgId: id.toString(), limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -137,7 +137,7 @@ ReviewsPageElements.getMetaScript = ({ product, reviews }: any) => {
 const getMetaScript = ({ store, params }: any) => {
 	const state = store.getState();
 	const product = getProduct(state, params.id);
-	const reviews = getReviewsFromStore(state?.reviewStore, params.id, '');
+	const reviews = getReviewsFromStore(state?.reviewStore, params.id);
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	if (!product || !currentCity || !reviews) {

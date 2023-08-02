@@ -1982,4 +1982,7 @@ export const ES = {
 			CTA: 'Seleccionar asientos',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'A millones de personas les encanta viajar con nosotros',
+	},
 };

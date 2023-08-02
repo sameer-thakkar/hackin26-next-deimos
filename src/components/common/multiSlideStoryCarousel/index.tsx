@@ -29,7 +29,7 @@ import {
 	StoryCarouselContainer,
 } from './style';
 
-const TravelerMediaStoryCarousel = ({
+const MultiSlideStoryCarousel = ({
 	mediaIndex = 0,
 	reviewIndex = 0,
 	reviews,
@@ -245,4 +245,4 @@ const TravelerMediaStoryCarousel = ({
 	);
 };
 
-export default TravelerMediaStoryCarousel;
+export default MultiSlideStoryCarousel;

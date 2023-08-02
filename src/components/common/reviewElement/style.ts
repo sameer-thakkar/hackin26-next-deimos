@@ -1,13 +1,31 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const ReviewWrapper = styled.div`
+type TExpandedProp = {
+	$isExpanded?: boolean;
+};
+
+const expandedWrapperStyle = css`
+	min-width: 28.2rem;
+	padding: 1.6rem 1.2rem;
+	border: 1px solid ${colors.GREY_DS.G6};
+	border-radius: 8px;
+	margin: 0 1.2rem;
+	background-color: ${colors.WHITE};
+	display: flex;
+	flex-direction: column;
+	min-height: 41.3rem;
+`;
+
+export const ReviewWrapper = styled.div<TExpandedProp>`
 	position: relative;
 	margin-top: 3.2rem;
+
+	${({ $isExpanded }) => $isExpanded && expandedWrapperStyle};
 
 	@media (max-width: 768px) {
 		max-width: 100%;
@@ -15,30 +33,43 @@ export const ReviewWrapper = styled.div`
 	}
 `;
 
-export const ReviewHeader = styled.div`
+export const ReviewHeader = styled.div<TExpandedProp>`
 	display: grid;
-	grid-template-columns: max-content min-content auto;
-	grid-template-rows: repeat(2, max-content);
-	grid-column-gap: 0.5rem;
+	grid-template-areas: ${({ $isExpanded }) =>
+		$isExpanded
+			? "'image name rating' 'image country rating'"
+			: "'image name date' 'image rating date'"};
+	grid-template-columns: max-content auto max-content;
 
 	margin: 1rem 0 1.6rem 0;
+	${({ $isExpanded }) =>
+		$isExpanded
+			? 'margin-top: 0;'
+			: 'grid-row-gap: 0.4rem; grid-column-gap: 0.5rem;'}
 	align-items: center;
 
 	.review-time {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
 		margin-left: auto;
+		grid-area: date;
+		justify-self: stretch;
 	}
 
 	.reviewer-name {
 		overflow: hidden;
 		width: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		${({ $isExpanded }) =>
+			getFontDetailsByLabel(
+				$isExpanded
+					? TYPE_LABELS.HEADING_XS
+					: TYPE_LABELS.HEADING_SMALL,
+			)};
 		color: ${colors.GREY_DS.G2};
 		text-overflow: ellipsis;
 		word-wrap: break-word;
 		white-space: nowrap;
-		margin-bottom: 0.4rem;
+		grid-area: name;
 	}
 
 	@media (max-width: 768px) {
@@ -48,11 +79,29 @@ export const ReviewHeader = styled.div`
 	}
 `;
 
-export const ReviewerImage = styled.div`
-	grid-row-start: span 2;
+const expandedReviewerImageStyles = css`
+	margin-right: 0.6rem;
+	width: 3.6rem;
+	height: 3.6rem;
+
+	img {
+		width: 3.6rem;
+		height: 3.6rem;
+	}
+`;
+
+export const ReviewerImage = styled.div<TExpandedProp>`
+	grid-area: image;
 	margin-right: 0.8rem;
 	width: 4.8rem;
 	height: 4.8rem;
+
+	img {
+		width: 4.8rem;
+		height: 4.8rem;
+	}
+
+	${({ $isExpanded }) => $isExpanded && expandedReviewerImageStyles}
 
 	.reviewer-image {
 		border-radius: 50%;
@@ -60,8 +109,38 @@ export const ReviewerImage = styled.div`
 	}
 `;
 
-export const RatingContainer = styled.div`
-	grid-column-start: span 2;
+export const RatingContainer = styled.div<TExpandedProp>`
+	grid-area: rating;
+	${({ $isExpanded }) => $isExpanded && 'justify-self: end;'}
+`;
+
+export const ReviewerCountry = styled.div`
+	grid-area: country;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.GREY_DS.G4};
+	display: flex;
+	flex-direction: row;
+	gap: 0.4rem;
+	align-items: center;
+
+	.country-name {
+		display: -webkit-box;
+		-webkit-line-clamp: 1;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.country-flag {
+		display: inline-block;
+		height: 1.4rem;
+		width: 1.4rem;
+
+		img {
+			height: 1.4rem;
+			width: 1.4rem;
+		}
+	}
 `;
 
 export const ReviewContentWrapper = styled.div`
@@ -71,12 +150,22 @@ export const ReviewContentWrapper = styled.div`
 	hyphens: auto;
 `;
 
-export const ReviewContent = styled.div<{ readMore?: boolean }>`
+export const reviewContentExpanded = css`
+	max-height: 16rem;
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	text-overflow: ellipsis;
+`;
+
+export const ReviewContent = styled.div<
+	{ readMore?: boolean; $shouldLimitLines?: boolean } & TExpandedProp
+>`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	display: -webkit-box;
-	-webkit-line-clamp: ${({ readMore }) => (readMore ? 2 : null)};
+	-webkit-line-clamp: ${({ readMore, $shouldLimitLines, $isExpanded }) =>
+		$isExpanded ? ($shouldLimitLines ? 6 : 8) : readMore ? 2 : null};
 	-webkit-box-orient: vertical;
 	overflow: hidden;
+	${({ $isExpanded }) => $isExpanded && reviewContentExpanded};
 
 	@media (max-width: 768px) {
 		line-height: 2rem;
@@ -127,18 +216,30 @@ export const DesktopCarouselContainer = styled.div`
 	}
 `;
 
-export const MobileCarouselContainer = styled.div`
+export const MobileCarouselContainer = styled.div<TExpandedProp>`
 	display: flex;
-	margin-top: 1.6rem;
-	margin-bottom: 3.2rem;
+	margin-top: ${({ $isExpanded }) => ($isExpanded ? 0 : 1.6)}rem;
+	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 2 : 3.2)}rem;
 `;
 
-export const MobileCarouselWrapper = styled.div`
+const mobileCarouselWrapperExpandedStyles = css`
+	width: 8rem;
+	height: 10.6rem;
+	margin-right: 0.8rem;
+
+	img {
+		cursor: pointer;
+	}
+`;
+
+export const MobileCarouselWrapper = styled.div<TExpandedProp>`
 	width: 9.8rem;
 	height: 13.2rem;
 	margin-right: 1.6rem;
 	overflow: hidden;
 	border-radius: 0.4rem;
+
+	${({ $isExpanded }) => $isExpanded && mobileCarouselWrapperExpandedStyles}
 
 	:last-child {
 		margin-right: 0;
@@ -146,8 +247,9 @@ export const MobileCarouselWrapper = styled.div`
 	}
 `;
 
-export const MobileCarouselLastSlide = styled.div`
+export const MobileCarouselLastSlide = styled.div<TExpandedProp>`
 	background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+	cursor: pointer;
 	width: 9.8rem;
 	height: 13.2rem;
 	margin-right: 1.6rem;
@@ -156,6 +258,9 @@ export const MobileCarouselLastSlide = styled.div`
 	color: ${colors.WHITE};
 	position: absolute;
 	top: 0;
+	padding: 0.6rem;
+
+	${({ $isExpanded }) => $isExpanded && mobileCarouselWrapperExpandedStyles}
 
 	.flexContainer {
 		display: flex;
@@ -165,11 +270,19 @@ export const MobileCarouselLastSlide = styled.div`
 	}
 
 	.balanceImages {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;
 
-export const LocalizeText = styled.div`
+const localizeTextExpanded = css`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	color: ${colors.BEACH};
+	margin-top: 0.6rem;
+	min-height: 1.6rem;
+	text-decoration: underline;
+`;
+
+export const LocalizeText = styled.div<TExpandedProp>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 	color: ${colors.LINK_BLUE};
 	margin-top: 0.8rem;
@@ -179,7 +292,26 @@ export const LocalizeText = styled.div`
 		text-decoration: underline;
 	}
 
+	${({ $isExpanded }) => $isExpanded && localizeTextExpanded}
+
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+		${({ $isExpanded }) =>
+			getFontDetailsByLabel(
+				$isExpanded
+					? TYPE_LABELS.UI_LABEL_SMALL
+					: TYPE_LABELS.UI_LABEL_REGULAR,
+			)}
+	}
+`;
+
+export const StyledLink = styled.a`
+	&.block {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+		color: ${colors.GREY_DS.G4};
+		text-decoration: underline;
+		padding-top: 0.8rem;
+		border-top: 1px solid ${colors.GREY_DS.G6};
+		margin-top: 0.8rem;
+		height: 4.9rem;
 	}
 `;

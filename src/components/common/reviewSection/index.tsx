@@ -1,0 +1,185 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+
+import LateralCarousel from 'Components/common/lateralCarousel';
+import Modal from 'Components/common/modal';
+import RenderOneOf from 'Components/common/renderOneOf';
+import ReviewElement from 'Components/common/reviewElement';
+import {
+	ModalContainer,
+	ModalStoryContainer,
+} from 'Components/common/travelerMediaTiles/style';
+
+import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
+import { getRandomImage } from 'Utils/reviewUtils';
+import {
+	getCityReviews,
+	getCollectionReviews,
+	getCurrentLanguageCode,
+} from 'Utils/stateUtils';
+
+import type { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
+
+import { HEART_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import type { TProps } from './interface';
+import {
+	Container,
+	GradientWrapper,
+	Heading,
+	LottieContainer,
+	MobileCarousel,
+} from './style';
+
+const MultiSlideStoryCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "MultiSlideStoryCarousel" */ 'Components/common/multiSlideStoryCarousel'
+		),
+);
+
+const ReviewSection = ({ isDesktop = false, city, collection }: TProps) => {
+	const [reviewIndex, setReviewIndex] = useState(0);
+	const [mediaIndex, setMediaIndex] = useState(0);
+	const [dataRecorded, setDataRecorded] = useState(false);
+	const [reviewsWithMedia, setReviewWithMedia] = useState<
+		TReducedReviewWithMedia[]
+	>([]);
+	const [showStoryCarousel, setShowStoryCarousel] = useState(false);
+
+	const lottieContainerRef = useRef<HTMLDivElement>(null);
+	const containerRef = useRef<HTMLDivElement>(null);
+
+	const { currentLanguage, reviewData } = useSelector(state => {
+		const currentLanguage = getCurrentLanguageCode(state) as string;
+		const reviewData = (city ? getCityReviews : getCollectionReviews)(
+			state,
+			// because one of two will always be defined.
+			city ?? collection,
+		);
+		return { currentLanguage, reviewData };
+	});
+
+	const isOnScreen = useOnScreen({
+		ref: containerRef,
+		options: { threshold: 0.25 },
+	});
+
+	useEffect(() => {
+		if (!reviewData) return;
+		const { reviews } = reviewData;
+
+		const reviewsWithMedia: TReducedReviewWithMedia[] = reviews
+			.filter(
+				({ reviewMedias }) => reviewMedias && reviewMedias.length > 0,
+			)
+			.map(review => {
+				const reviewWithMedia = {
+					...review,
+					reviewMedias: review.reviewMedias!,
+				};
+				return reviewWithMedia;
+			});
+
+		setReviewWithMedia(reviewsWithMedia);
+	}, [city, collection]);
+
+	useEffect(() => {
+		if (dataRecorded) return;
+		if (isOnScreen) {
+			trackEvent({ eventName: 'Review Section Viewed' });
+			setDataRecorded(true);
+		}
+	}, [dataRecorded, isOnScreen]);
+
+	useEffect(() => {
+		if (!lottieContainerRef.current) return;
+		import('lottie-web').then(lottieWebInstance => {
+			if (lottieContainerRef.current?.children.length) return;
+			lottieWebInstance.default.loadAnimation({
+				autoplay: true,
+				loop: true,
+				path: HEART_URL,
+				container: lottieContainerRef.current!,
+			});
+		});
+	}, []);
+
+	if (!reviewData || reviewData.total < 4) return null;
+
+	const { reviews } = reviewData;
+
+	const onImageClick = (index: number, id: number) => {
+		const reviewIndex = reviewsWithMedia.findIndex(v => v.id === id);
+		if (reviewIndex === -1) return false;
+		setReviewIndex(reviewIndex);
+		setMediaIndex(index);
+		setShowStoryCarousel(true);
+		return false;
+	};
+
+	const reviewItems = reviews.map((review, reviewIndex) => (
+		<ReviewElement
+			key={`review-section-cc-${reviewIndex}`}
+			currentLanguage={currentLanguage}
+			{...review}
+			reviewerImageUrl={
+				review.reviewerImgUrl ?? getRandomImage(reviewIndex)
+			}
+			isExpanded
+			onImageClick={index => onImageClick(index, review.id)}
+		/>
+	));
+
+	return (
+		<GradientWrapper isCollectionPage={!!collection}>
+			<ModalContainer>
+				<Modal
+					open={showStoryCarousel}
+					containerClassName={'story-modal-container'}
+					contentClassName={'core-modal-content'}
+					onRequestClose={() => setShowStoryCarousel(false)}
+					// @ts-expect-error TS(2769): No overload matches this call.
+					dimensionsStyle={{
+						marginTop: '10rem',
+						marginBottom: '10rem',
+					}}
+				>
+					<ModalStoryContainer>
+						<MultiSlideStoryCarousel
+							reviewIndex={reviewIndex}
+							mediaIndex={mediaIndex}
+							onUpdateMediaIndex={index => setMediaIndex(index)}
+							onUpdateReviewIndex={index => setReviewIndex(index)}
+							reviews={reviewsWithMedia}
+							isDesktop={isDesktop}
+							hideCarousel={() => setShowStoryCarousel(false)}
+						/>
+					</ModalStoryContainer>
+				</Modal>
+			</ModalContainer>
+			<Container ref={containerRef}>
+				<Heading>
+					{strings.REVIEW_SECTION.HEADING}{' '}
+					<LottieContainer ref={lottieContainerRef} />
+				</Heading>
+				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
+					<LateralCarousel
+						elementsToShow={4}
+						elementsToSlide={4}
+						isCardsArrowsRequired={true}
+						isCollectionCarousel={true}
+					>
+						{reviewItems}
+					</LateralCarousel>
+					<MobileCarousel>{reviewItems}</MobileCarousel>
+				</RenderOneOf>
+			</Container>
+		</GradientWrapper>
+	);
+};
+
+export default ReviewSection;

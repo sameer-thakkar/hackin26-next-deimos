@@ -1941,4 +1941,7 @@ export const DE = {
 			CTA: 'Reselect seats',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'Unsere Gäste lieben Headout',
+	},
 };

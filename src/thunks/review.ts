@@ -2,78 +2,146 @@ import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { shouldFetch } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getCurrentLanguageCode, shouldFetch } from 'Utils/stateUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
-	receiveReviewsByCategoryId,
+	appendReviewsByCity,
+	appendReviewsByCollection,
+	receiveReviewsByCity,
+	receiveReviewsByCollection,
 	receiveReviewsByTgid,
-	requestReviews,
+	requestReviewsByCity,
+	requestReviewsByCollection,
+	requestReviewsByTgid,
 } from 'Actions/review';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type {
+	TReviewThunkCityParam,
+	TReviewThunkCollectionParam,
+	TReviewThunkTGIDParam,
+} from 'ReduxTypes/review';
 
 export const fetchReviewsByTgid =
-	// @ts-expect-error TS(7031): Binding element 'tgId' implicitly has an 'any' typ... Remove this comment to see the full error message
+	({
+		tgId,
+		lang = 'en',
+		limit = 20,
+		filterType = 'TOP',
+	}: TReviewThunkTGIDParam) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const url = `${getApiCDNBaseUrl({
+			state,
+		})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}&filter-type=${filterType}`;
+		if (!shouldFetch(state, url, 10)) return Promise.resolve();
 
+		dispatch(requestReviewsByTgid({ tgId, filterType }));
 
-		({ tgId, lang = 'en', limit = 20 }) =>
-		(dispatch: any, getState: any) => {
-			const state = getState();
-			const url = `${getApiCDNBaseUrl({
-				state,
-			})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}&filter-type=TOP`;
-			if (!shouldFetch(state, url, 10)) return Promise.resolve();
+		return fetch(url)
+			.then(response => response.json())
+			.then(json =>
+				dispatch(
+					receiveReviewsByTgid({ tgId, reviews: json, filterType }),
+				),
+			)
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
 
-			dispatch(requestReviews({ tgId }));
+export const fetchReviewsByCollection =
+	({
+		collectionId,
+		limit = 8,
+		offset = 0,
+		sortOrder = 'DESC',
+	}: Omit<TReviewThunkCollectionParam, 'lang'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const apiCDNBaseUrl = getApiCDNBaseUrl({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v1/collection/${collectionId}/reviews`;
+		const url = addQueryParamsToUrl(urlBase, {
+			limit,
+			offset,
+			sortOrder,
+			language: lang.toUpperCase(),
+		})!;
 
-			return fetch(url)
-				.then(response => response.json())
-				.then(json =>
-					dispatch(
-						// @ts-expect-error TS(2345): Argument of type '{ tgId: any; reviews: any; url: ... Remove this comment to see the full error message
-						receiveReviewsByTgid({ tgId, reviews: json, url }),
-					),
-				)
-				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
-					error(err);
-					notify.showNetworkError(err);
-					dispatch(decrementAPICount());
-				});
-		};
+		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
-export const fetchReviewsByCategoryId =
-	// @ts-expect-error TS(7031): Binding element 'categoryId' implicitly has an 'an... Remove this comment to see the full error message
+		dispatch(requestReviewsByCollection({ collectionId, sortOrder }));
 
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					(offset === 0
+						? receiveReviewsByCollection
+						: appendReviewsByCollection)({
+						collectionId,
+						sortOrder,
+						reviews: json,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
 
-		({ categoryId, limit = 20, filterType = '' }) =>
-		(dispatch: any, getState: any) => {
-			const params = `?limit=${limit}`;
-			const url = `${getApiCDNBaseUrl({
-				state: getState(),
-			})}/api/v2/review/category/id/${categoryId}${params}`;
-			if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+export const fetchReviewsByCity =
+	({
+		city,
+		limit = 8,
+		offset = 0,
+		sortOrder = 'DESC',
+	}: Omit<TReviewThunkCityParam, 'lang'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const apiCDNBaseUrl = getApiCDNBaseUrl({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v2/city/${city}/reviews`;
+		const url = addQueryParamsToUrl(urlBase, {
+			limit,
+			offset,
+			sortOrder,
+			language: lang.toUpperCase(),
+		})!;
 
-			// @ts-expect-error TS(2345): Argument of type '{ categoryId: any; filterType: s... Remove this comment to see the full error message
-			dispatch(requestReviews({ categoryId, filterType }));
+		if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
-			return fetch(url)
-				.then(response => response.json())
-				.then(json => {
-					dispatch(
-						receiveReviewsByCategoryId({
-							categoryId,
-							filterType,
+		dispatch(requestReviewsByCity({ city, sortOrder }));
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					(offset === 0 ? receiveReviewsByCity : appendReviewsByCity)(
+						{
+							city,
+							sortOrder,
 							reviews: json,
-							url,
-						}),
-					);
-				})
-				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
-					error(err);
-					notify.showNetworkError(err);
-					dispatch(decrementAPICount());
-				});
-		};
+						},
+					),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};

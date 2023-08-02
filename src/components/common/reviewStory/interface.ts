@@ -26,6 +26,10 @@ export type TUseReviewStoryProps = {
 	reviewIndex?: number;
 	storyIndex: number;
 	reviewMedias: { url: string }[];
+	/**
+	 * `storyRef` is required if we are not
+	 * passing `reviewIndex` property.
+	 */
 	storyRef?: RefObject<HTMLDivElement | null>;
 	onEnd?: (fullscreenExited?: boolean) => void;
 	fullscreenProps?: {

@@ -15,6 +15,7 @@ import Image from 'Components/common/image';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
+import ReviewSection from 'Components/common/reviewSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
@@ -616,6 +617,7 @@ const CollectionsPage = ({
 					cityCode={cityCode}
 					lang={lang}
 				/>
+				<ReviewSection collection={id} isDesktop />
 				<Conditional if={slices}>
 					<LongFormContent
 						slices={slices}

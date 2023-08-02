@@ -50,6 +50,7 @@ import {
 	fetchCollections,
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
+import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import type { Video } from 'ReduxTypes/collection';
@@ -349,6 +350,7 @@ CollectionsPage.getInitialProps = async ({
 				cityCode,
 			}),
 		),
+		store.dispatch(fetchReviewsByCollection({ collectionId: id })),
 	];
 	let prismicLongFormUID = `c-${id}`;
 	if (isServer) {

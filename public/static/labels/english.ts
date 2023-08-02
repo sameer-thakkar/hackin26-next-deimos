@@ -2042,4 +2042,7 @@ export const EN = {
 			CTA: 'Reselect seats',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'Millions love heading out with us',
+	},
 };

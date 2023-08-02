@@ -13,6 +13,7 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ReviewSection from 'Components/common/reviewSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import DownloadSection from 'Components/mobile/downloadSection';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
@@ -536,6 +537,7 @@ const CollectionsPage = ({
 				isOnCollectionPage
 				isMobile
 			/>
+			<ReviewSection collection={id} />
 			<Conditional if={slices}>
 				<LongFormContent
 					slices={slices}

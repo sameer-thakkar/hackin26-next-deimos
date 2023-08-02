@@ -15,6 +15,7 @@ import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardList from 'Components/common/productCardList';
+import ReviewSection from 'Components/common/reviewSection';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
@@ -83,8 +84,8 @@ const RecentlyViewedProductList = dynamic(
 );
 
 /* Styled Components */
-const SpaceBlock = styled.div`
-	height: ${props => (props as any).space}rem;
+const SpaceBlock = styled.div<{ space: number }>`
+	height: ${({ space }) => space}rem;
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -187,7 +188,6 @@ const CitiesPageElements = ({
 				<BannerCarousel cityDisplayName={cityDisplayName} />
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>
-						{/* @ts-expect-error TS(2769): No overload matches this call. */}
 						<SpaceBlock space={4} />
 					</Conditional>
 
@@ -196,7 +196,6 @@ const CitiesPageElements = ({
 							// @ts-expect-error TS(2769): No overload matches this call.
 							sectionTabInfos={sectionTabInfos}
 						/>
-						{/* @ts-expect-error TS(2769): No overload matches this call. */}
 						<SpaceBlock space={3.2} />
 					</Conditional>
 					<RecentlyViewedProductList
@@ -247,7 +246,6 @@ const CitiesPageElements = ({
 							CITY_PAGE.TOP_THINGS_TO_DO,
 						)}
 					/>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<SpaceBlock space={7.2} />
 					{sections.map((section: any) => (
 						<div
@@ -297,7 +295,7 @@ const CitiesPageElements = ({
 						CITY_PAGE.BROWSE_BY_THEMES,
 					)}
 				/>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
+				<ReviewSection city={cityCode} isDesktop />
 				<SpaceBlock space={6} />
 				<div className='core-column-container'>
 					<FeedSectionHeader

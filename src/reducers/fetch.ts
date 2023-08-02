@@ -1,5 +1,4 @@
 import { ActionTypes } from 'Actions/actions';
-import { reviewActions } from 'Actions/review';
 import { wishlistActions } from 'Actions/wishlist';
 
 export const fetchStore = (state = {}, action: any) => {
@@ -9,8 +8,7 @@ export const fetchStore = (state = {}, action: any) => {
 	});
 	switch (action.type) {
 		case ActionTypes.RECEIVE_PRODUCT:
-		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
-		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
+		case ActionTypes.RECEIVE_REVIEWS_BY_TGID:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:
@@ -36,7 +34,7 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 		// FIXME: WTF is going on over here. Why do request and response have different types?
 		// This is such a bad way of maintaining a state for ongoing and finished actions.
 		case ActionTypes.REQUEST_PRODUCT:
-		case reviewActions.REQUEST_REVIEWS:
+		case ActionTypes.REQUEST_REVIEWS_BY_TGID:
 		case ActionTypes.REQUEST_PRODUCT_LIST:
 		case ActionTypes.REQUEST_CITIES:
 		case ActionTypes.REQUEST_USER_GEO_LOCATION:
@@ -52,8 +50,7 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT:
-		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
-		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
+		case ActionTypes.RECEIVE_REVIEWS_BY_TGID:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CITIES:
 		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG:

@@ -105,7 +105,7 @@ export const getReviewsMetaDescription = (product: any) => {
 export const getReviewsFromStore = (
 	store: any,
 	tourGroupId: any,
-	filterType: any,
+	filterType: string = 'TOP',
 ) => {
 	return store?.byTgIdAndFilter?.[
 		evaluateReviewStoreKey(tourGroupId, filterType)

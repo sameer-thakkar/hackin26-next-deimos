@@ -7,7 +7,6 @@ import styled from 'styled-components';
 
 import { getFontDetailsByLabel } from '@headout/aer';
 
-/* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
 
 import MustDoThingsSection from 'Containers/common/mustDoThingsSection';
@@ -17,6 +16,7 @@ import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ReviewSection from 'Components/common/reviewSection';
 import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -153,12 +153,9 @@ const HeadingSection = styled.div`
 	}
 `;
 
-const SpaceBlock = styled.div`
+const SpaceBlock = styled.div<{ spaceHeight: number }>`
 	width: 100%;
-	height: ${({
-		// @ts-expect-error TS(2339): Property 'spaceHeight' does not exist on type 'Pic... Remove this comment to see the full error message
-		spaceHeight,
-	}) => `${spaceHeight}rem`};
+	height: ${({ spaceHeight }) => `${spaceHeight}rem`};
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -321,7 +318,6 @@ const CitiesPageElements = ({
 						CITY_PAGE.TOP_THINGS_TO_DO,
 					)}
 				/>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock spaceHeight={2.4} />
 				{sections.map((section: any) => (
 					<ExpandedCategoryView
@@ -358,7 +354,6 @@ const CitiesPageElements = ({
 						pageType={pageType}
 						posts={blogPosts}
 					/>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<SpaceBlock spaceHeight={4.8} />
 				</>
 			</Conditional>
@@ -372,6 +367,7 @@ const CitiesPageElements = ({
 				)}
 				isMobile
 			/>
+			<ReviewSection city={cityCode} />
 			<div className='feed-container no-top-padding margin-bottom'>
 				<TrackScrollIntoView
 					callback={trackSectionViews(

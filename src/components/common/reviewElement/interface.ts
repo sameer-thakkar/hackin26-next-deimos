@@ -1,14 +1,17 @@
-export type TProps = {
-	nonCustomerName?: string;
-	rating?: number;
-	title?: string;
-	content?: string;
-	reviewerImageUrl?: string | null;
-	reviewTime?: number;
-	reviewMedias?: any[];
+import type { TReview } from 'ReduxTypes/review';
+
+export type TProps = TReview & {
 	experimentVariant?: string;
-	translatedContent?: string;
-	useTranslatedContent?: boolean;
-	sourceLanguage?: string;
-	currentLanguage: string;
+	reviewerImageUrl?: string | null;
+	/**
+	 * If this is absent, story mode will always open on click.
+	 * @param index index of the selected image per review
+	 * @returns a boolean, if truthy opens in story mode
+	 */
+	onImageClick?: (index: number) => boolean;
+} & TExpandedProp;
+
+export type TExpandedProp = {
+	isExpanded?: boolean;
+	currentLanguage?: string;
 };

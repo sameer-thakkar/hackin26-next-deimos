@@ -1,33 +1,97 @@
-export const reviewActions = {
-	REQUEST_REVIEWS: 'REQUEST_REVIEWS',
-	RECEIVE_REVIEWS_BY_TGID: 'RECEIVE_REVIEWS_BY_TGID',
-	RECEIVE_REVIEWS_BY_CATEGORY_ID: 'RECEIVE_REVIEWS_BY_CATEGORY_ID',
-};
+import { ActionTypes } from 'Actions/actions';
+import type {
+	TReviewActionCityParam,
+	TReviewActionCollectionParam,
+	TReviewActionTGIDParam,
+} from 'ReduxTypes/review';
 
-// @ts-expect-error TS(7031): Binding element 'tgId' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const requestReviews = ({ tgId }) => ({
-	tgId,
-	type: reviewActions.REQUEST_REVIEWS,
-});
-
-// @ts-expect-error TS(7031): Binding element 'tgId' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const receiveReviewsByTgid = ({ tgId, filterType, reviews, url }) => ({
+export const requestReviewsByTgid = ({
 	tgId,
 	filterType,
-	url,
-	reviews,
-	type: reviewActions.RECEIVE_REVIEWS_BY_TGID,
+}: Omit<TReviewActionTGIDParam, 'sortOrder'>) => ({
+	payload: { tgId, filterType },
+	type: ActionTypes.REQUEST_REVIEWS_BY_TGID,
 });
 
-export const receiveReviewsByCategoryId = ({
-	categoryId,
+export const receiveReviewsByTgid = ({
+	tgId,
 	filterType,
 	reviews,
-	url,
-}: any) => ({
-	categoryId,
-	filterType,
-	url,
+}: TReviewActionTGIDParam) => ({
+	payload: { tgId, filterType, reviews },
+	type: ActionTypes.RECEIVE_REVIEWS_BY_TGID,
+});
+
+export const requestReviewsByCollection = ({
+	collectionId,
+	sortOrder,
+}: Omit<TReviewActionCollectionParam, 'reviews'>) => ({
+	payload: {
+		collectionId,
+		sortOrder,
+	},
+	type: ActionTypes.REQUEST_REVIEWS_BY_COLLECTION,
+});
+
+export const receiveReviewsByCollection = ({
+	collectionId,
+	sortOrder,
 	reviews,
-	type: reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID,
+}: TReviewActionCollectionParam) => ({
+	payload: {
+		collectionId,
+		sortOrder,
+		reviews,
+	},
+	type: ActionTypes.RECEIVE_REVIEWS_BY_COLLECTION,
+});
+
+export const appendReviewsByCollection = ({
+	collectionId,
+	sortOrder,
+	reviews,
+}: TReviewActionCollectionParam) => ({
+	payload: {
+		collectionId,
+		sortOrder,
+		reviews,
+	},
+	type: ActionTypes.APPEND_REVIEWS_BY_COLLECTION,
+});
+
+export const requestReviewsByCity = ({
+	city,
+	sortOrder,
+}: Omit<TReviewActionCityParam, 'reviews'>) => ({
+	payload: {
+		city,
+		sortOrder,
+	},
+	type: ActionTypes.REQUEST_REVIEWS_BY_CITY,
+});
+
+export const receiveReviewsByCity = ({
+	city,
+	sortOrder,
+	reviews,
+}: TReviewActionCityParam) => ({
+	payload: {
+		city,
+		sortOrder,
+		reviews,
+	},
+	type: ActionTypes.RECEIVE_REVIEWS_BY_CITY,
+});
+
+export const appendReviewsByCity = ({
+	city,
+	sortOrder,
+	reviews,
+}: TReviewActionCityParam) => ({
+	payload: {
+		city,
+		sortOrder,
+		reviews,
+	},
+	type: ActionTypes.APPEND_REVIEWS_BY_CITY,
 });

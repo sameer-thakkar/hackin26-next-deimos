@@ -1,21 +1,15 @@
+import type { TReviewMedia } from 'ReduxTypes/review';
+
 export type TReducedReviewWithMedia = {
+	id?: number;
 	nonCustomerName: string;
-	reviewerImgUrl: string | null;
+	reviewerImgUrl?: string | null;
 	rating?: number;
 	content?: string;
 	reviewTime: number;
 	reviewMedias: TReviewMedia[];
-	translatedContent: string | null;
+	translatedContent?: string | null;
 	useTranslatedContent: boolean;
-};
-
-export type TReviewMedia = {
-	url: string;
-	fileType: string;
-	fileSize: number;
-	width: number;
-	height: number;
-	fileName: string;
 };
 
 export type TResponse = {

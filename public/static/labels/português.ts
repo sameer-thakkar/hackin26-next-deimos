@@ -1944,4 +1944,7 @@ export const PT = {
 			CTA: 'Selecionar assentos',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'Milhões de pessoas adoram viajar com a gente',
+	},
 };

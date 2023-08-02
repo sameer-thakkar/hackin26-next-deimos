@@ -157,7 +157,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		citiesMap: getCitiesMap(state),
 		product: state?.productStore?.byId?.[String(id)],
 		inventoryData: getCalendarInventories(state, id),
-		reviews: getReviewsFromStore(state?.reviewStore, id, ''),
+		reviews: getReviewsFromStore(state?.reviewStore, id),
 		user: getUser(state),
 		host: getHost(state),
 		hsid: getSandboxID(state),

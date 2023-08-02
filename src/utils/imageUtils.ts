@@ -3,6 +3,7 @@ import {
 	CDN_IMGIX_OPEN_BASE_SERVER,
 	CDN_IMGIX_PRISMIC,
 	ENTITY_ICONS_FOLDER_LINK,
+	FLAGS_FOLDER_URL,
 } from 'Constants/constants';
 
 // Some Imgix URls being called have prefxied Query Params. Remove them.
@@ -188,3 +189,6 @@ export const getCategoryIconUrl = ({
 	const filePrefix = isCategory ? 'cat_' : 'sub_';
 	return `${ENTITY_ICONS_FOLDER_LINK}/${filePrefix}${entityId}.svg`;
 };
+
+export const getCountryFlagUrl = (countryCode?: string) =>
+	FLAGS_FOLDER_URL + '/' + countryCode?.toLowerCase() + '.svg';

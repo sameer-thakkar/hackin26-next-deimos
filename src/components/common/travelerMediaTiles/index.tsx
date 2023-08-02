@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
-import TravelerMediaStoryCarousel from 'Components/common/travelerMediaCarousel';
 
 import { trackEvent } from 'Utils/analytics';
 import { getImgixImageUrlFixed, sanitiseImageUrl } from 'Utils/imageUtils';
@@ -26,6 +26,13 @@ import {
 	StyledHeading,
 	StyledImage,
 } from './style';
+
+const MultiSlideStoryCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "MultiSlideStoryCarousel" */ 'Components/common/multiSlideStoryCarousel'
+		),
+);
 
 const CarouselItem = ({
 	isLoaded,
@@ -289,7 +296,7 @@ const TravelerMedia = ({
 						}}
 					>
 						<ModalStoryContainer>
-							<TravelerMediaStoryCarousel
+							<MultiSlideStoryCarousel
 								reviewIndex={reviewIndex}
 								mediaIndex={mediaIndex ?? 0}
 								reviews={reviews}

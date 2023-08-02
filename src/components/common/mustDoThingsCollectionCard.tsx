@@ -29,18 +29,20 @@ const StyledCard = styled.div`
 
 const ImageContainer = styled.div`
 	width: 18rem;
-	height: 24rem;
+	max-height: 24rem;
 	flex-shrink: 0;
 
 	img {
 		width: 100%;
 		height: 100%;
-		border-radius: 0.4rem;
 		object-fit: contain;
+		border-radius: 0.4rem;
 	}
 
 	@media (max-width: 768px) {
 		width: 100%;
+		overflow: hidden;
+		border-radius: 0.4rem;
 
 		img {
 			width: calc(100vw - 4.8rem) !important;

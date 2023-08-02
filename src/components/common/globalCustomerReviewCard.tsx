@@ -4,9 +4,8 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { truncateWithEllipsis } from 'Utils/gen';
+import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getBaseHost } from 'Utils/urlUtils';
-
-import { FLAGS_FOLDER_URL } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -187,7 +186,7 @@ const ReviewCard = ({
 	lang = '',
 }: any) => {
 	const tgidUrl = `${getBaseHost()}${lang}/tour/${tourGroupId}`;
-	const flagUrl = FLAGS_FOLDER_URL + '/' + customerCountryCode + '.svg';
+	const flagUrl = getCountryFlagUrl(customerCountryCode);
 	return (
 		<StyledCardContainer>
 			<StyledCardImg>

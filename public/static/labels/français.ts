@@ -1967,4 +1967,7 @@ export const FR = {
 			CTA: 'Sélectionner à nouveau mes places',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'Des millions de personnes adorent partir avec nous',
+	},
 };

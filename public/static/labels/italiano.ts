@@ -184,8 +184,8 @@ export const IT = {
 	SEE_MORE: 'Mostra più risultati',
 	SEE_LESS: 'Mostra meno risultati',
 	READ_MORE: 'Leggi Tutto',
-	MORE_PHOTO: 'altra',
-	MORE_PHOTOS: 'altre',
+	MORE_PHOTO: 'foto',
+	MORE_PHOTOS: 'foto',
 
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',
@@ -1964,5 +1964,8 @@ export const IT = {
 				'Forse hai bisogno di più tempo per confermare la tua scelta. Seleziona di nuovo i posti per procedere con la prenotazione.',
 			CTA: 'Seleziona di nuovo i posti',
 		},
+	},
+	REVIEW_SECTION: {
+		HEADING: 'I nostri ospiti amano Headout',
 	},
 };

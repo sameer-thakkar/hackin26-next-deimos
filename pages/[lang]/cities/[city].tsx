@@ -35,6 +35,7 @@ import {
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchProductList } from 'Thunks/productList';
+import { fetchReviewsByCity } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
@@ -240,6 +241,7 @@ CityPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
+		store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
 	];
 
 	const prismicLongFormUID = `city-${cityCode}`;

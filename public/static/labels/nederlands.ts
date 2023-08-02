@@ -1929,4 +1929,7 @@ export const NL = {
 			CTA: 'Kies opnieuw de zitplaatsen',
 		},
 	},
+	REVIEW_SECTION: {
+		HEADING: 'Miljoenen zijn dol op Headout',
+	},
 };

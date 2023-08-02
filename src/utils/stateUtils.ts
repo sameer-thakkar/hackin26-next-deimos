@@ -2,6 +2,7 @@ import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import type { BannersData } from 'ReduxTypes/banner';
+import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
 import {
 	BANNER_NON_CITY_KEY,
@@ -677,5 +678,38 @@ export const getTravelerMedia = (state: any, tgid: number) => {
 	if (!state.travelerMediaStore.byTgIdAndFilter[key]) return { isFetching };
 	const { reviews, total, nextOffset } =
 		state.travelerMediaStore.byTgIdAndFilter[key];
+	return { reviews, total, nextOffset, isFetching };
+};
+
+type TReviewFetchReturn = (TIsFetching & TReviewStateReviews) | undefined;
+
+export const getCityReviews = (
+	state: any,
+	city: string,
+	sortOrder = 'DESC',
+): TReviewFetchReturn => {
+	if (!state || !state.reviewStore) return;
+	const key = evaluateReviewStoreKey(city, sortOrder);
+	const { isFetching, byCityAndSortOrder } = state.reviewStore;
+	const currentFetchingStatus = isFetching?.byCityAndSortOrder[key] ?? true;
+	if (!byCityAndSortOrder[key])
+		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
+	const { reviews, total, nextOffset } = byCityAndSortOrder[key];
+	return { reviews, total, nextOffset, isFetching };
+};
+
+export const getCollectionReviews = (
+	state: any,
+	collection: string,
+	sortOrder = 'DESC',
+): TReviewFetchReturn => {
+	if (!state || !state.reviewStore) return;
+	const key = evaluateReviewStoreKey(collection, sortOrder);
+	const { isFetching, byCollectionIdAndSortOrder } = state.reviewStore;
+	const currentFetchingStatus =
+		isFetching?.byCollectionIdAndSortOrder[key] ?? true;
+	if (!byCollectionIdAndSortOrder[key])
+		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
+	const { reviews, total, nextOffset } = byCollectionIdAndSortOrder[key];
 	return { reviews, total, nextOffset, isFetching };
 };
