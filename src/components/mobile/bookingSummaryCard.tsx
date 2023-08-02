@@ -795,6 +795,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 		const modifiedQuery = {
 			...query,
 			[QUERY_PARAM.EDIT_VARIANT_ID]: tourId,
+			navigateToStep: index + 1,
 		};
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; query: { [x: string]:... Remove this comment to see the full error message
 		const { calculatedRoute, calculatedPagesRoute } = getBookingFlowRoutes({
@@ -924,7 +925,7 @@ class BookingSummaryCardElements extends React.PureComponent<
 							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
 						displayName;
 					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
-					if (!price || !name) return null;
+					if (!name) return null;
 					const paxSelectionText = `${paxNum} ${name}`;
 					const priceText = formatPrice(price, currency);
 					return (

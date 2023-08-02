@@ -73,13 +73,16 @@ const TitleText = styled.div`
 	}
 `;
 
-const ButtonWrapper = styled.div`
+const ButtonWrapper = styled.div<{
+	$fullWidthButton: boolean;
+	$selectionState?: any;
+}>`
+	display: ${({ $selectionState }) => ($selectionState ? 'grid' : 'none')};
 	width: 100%;
 	position: fixed;
-	display: grid;
 	grid-auto-flow: column;
-	grid-template-columns: ${props =>
-		(props as any).fullWidthButton ? 'none' : 'repeat(2, 1fr)'};
+	grid-template-columns: ${({ $fullWidthButton }) =>
+		$fullWidthButton ? 'none' : 'repeat(2, 1fr)'};
 	bottom: 0;
 	left: 0;
 	background: ${colors.WHITE};
@@ -324,6 +327,7 @@ const TourDetailsSelection = ({
 						id={id}
 						tourId={tourId}
 						pricing={pricing}
+						tourIndex={currentStep}
 					/>
 
 					<Conditional if={!(isSingleDate && isSingleTime)}>
@@ -348,8 +352,8 @@ const TourDetailsSelection = ({
 				</Conditional>
 			</TabContent>
 			<ButtonWrapper
-				// @ts-expect-error TS(2769): No overload matches this call.
-				fullWidthButton={currentSubstep !== COMBO_SUBSTEP.PAX_FIELDS}
+				$fullWidthButton={currentSubstep !== COMBO_SUBSTEP.PAX_FIELDS}
+				$selectionState={selectionState}
 			>
 				<Conditional if={currentSubstep === COMBO_SUBSTEP.PAX_FIELDS}>
 					<TourSelectionDetails>

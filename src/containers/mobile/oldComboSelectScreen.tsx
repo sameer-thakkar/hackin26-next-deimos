@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -82,6 +82,11 @@ const ComboSelectScreen = ({
 		startingSubstep || COMBO_SUBSTEP.DATE_TIME,
 	);
 	const [showPromoBanner, setShowPromoBanner] = React.useState(false);
+
+	useLayoutEffect(() => {
+		const { navigateToStep } = Router.query;
+		if (navigateToStep) jumpToStep(Number(navigateToStep));
+	}, []);
 
 	useEffect(() => {
 		const { couponCode } = Router.query;

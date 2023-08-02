@@ -1631,6 +1631,8 @@ export const FR = {
 	WHAT_TIME: 'Quelle heure préférez-vous ?',
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Échec de la vérification du paiement.',
+	SELECT_DATE_TO_PROCEED: 'Veuillez sélectionner une date pour continuer',
+	SELECT_DATE: 'Sélectionner une date',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

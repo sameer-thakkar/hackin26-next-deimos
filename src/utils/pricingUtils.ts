@@ -552,7 +552,7 @@ export const getMinMaxPaxForPaxType = ({
 	tour,
 }: any) => {
 	const { minPax: tourMinPax, maxPax: tourMaxPax } = tour;
-	const paxAvailabilityGroup = paxAvailability.find((paxGroup: any) =>
+	const paxAvailabilityGroup = paxAvailability?.find((paxGroup: any) =>
 		paxGroup.paxTypes.includes(currentPaxType),
 	);
 	const { availability, remaining, paxTypes } = paxAvailabilityGroup || {};

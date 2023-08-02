@@ -85,15 +85,27 @@ const TitleText = styled.div`
 	}
 `;
 
-const Block = styled.div``;
+const Block = styled.div<{ $tourDateNotSelected?: boolean }>`
+	display: ${({ $tourDateNotSelected }) =>
+		$tourDateNotSelected ? 'none' : 'block'};
+`;
+
+const ErrorBlock = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+	color: ${colors.WARNING_RED};
+	margin-top: 1.2rem;
+`;
 
 const TourDetailsSelection = ({
 	id,
 	tourId,
 	pricing,
-	index,
+	tourIndex,
 	booking,
 	paxSelectionInfo,
+	scrollRef,
+	unchosenTourDateIndexes,
+	displayDateErrorMessage,
 }: any) => {
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const { tourMinInventoryData } = useSelector(state => {
@@ -112,15 +124,24 @@ const TourDetailsSelection = ({
 	const selectionState = getTourSelectionState(booking, tourId);
 	const showLoader =
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
-
+	const tourDateNotSelected = unchosenTourDateIndexes.includes(tourIndex);
 	return (
-		<TourDetailsWrapper>
+		<TourDetailsWrapper
+			ref={element => (scrollRef.current[tourIndex] = element)}
+		>
 			<TourSectionHeading>
-				<StepNumber>{index + 1}</StepNumber>
+				<StepNumber>{tourIndex + 1}</StepNumber>
 				<TourName>
 					<LSpan className='tour-name-text'>
 						{getPrefixedTourName(tour)}
 					</LSpan>
+					<Conditional
+						if={displayDateErrorMessage && tourDateNotSelected}
+					>
+						<ErrorBlock>
+							{strings.SELECT_DATE_TO_PROCEED}
+						</ErrorBlock>
+					</Conditional>
 				</TourName>
 			</TourSectionHeading>
 			<TourSectionContent>
@@ -128,14 +149,15 @@ const TourDetailsSelection = ({
 					id={id}
 					tourId={tourId}
 					pricing={pricing}
+					tourIndex={tourIndex}
 				/>
 
 				<Conditional if={!(isSingleDate && isSingleTime)}>
-					<Block>
+					<Block $tourDateNotSelected={tourDateNotSelected}>
 						<TimeListWrapper id={id} tourId={tourId} />
 					</Block>
 				</Conditional>
-				<Block>
+				<Block $tourDateNotSelected={tourDateNotSelected}>
 					<Conditional if={!showLoader}>
 						<TitleText>
 							<LSpan className='select-text'>
@@ -153,10 +175,6 @@ const TourDetailsSelection = ({
 					<TourPeopleSection id={id} tourId={tourId} />
 				</Block>
 			</TourSectionContent>
-
-			<Conditional if={showLoader}>
-				<PageLoader />
-			</Conditional>
 		</TourDetailsWrapper>
 	);
 };

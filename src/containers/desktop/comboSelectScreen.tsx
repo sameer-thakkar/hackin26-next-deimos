@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -23,6 +23,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getTourSelectionState,
+	getUnchosenTours,
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
 import {
@@ -82,7 +83,9 @@ const TourSelections = styled.div`
 	}) => (hasBookPageInstructions ? '4rem 0 2rem' : '3.2rem 0 2rem')};
 `;
 
-const NextButton = styled.button`
+const NextButton = styled.button<{ $allTourDatesSelected?: boolean }>`
+	display: ${({ $allTourDatesSelected }) =>
+		$allTourDatesSelected ? 'block' : 'none'};
 	width: 40rem;
 	padding: 1.6rem 0;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
@@ -102,7 +105,9 @@ const SidebarWrapper = styled.div`
 	margin-left: 2.4rem;
 `;
 
-const TotalPayable = styled.div`
+const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
+	display: ${({ $allTourDatesSelected }) =>
+		$allTourDatesSelected ? 'block' : 'none'};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	font-family: ${fonts.HALYARD.DISPLAY};
 	margin-bottom: 4.8rem;
@@ -129,13 +134,34 @@ const ComboSelectScreen = ({
 	checkoutMetadata,
 	onFetchCheckoutMetadata,
 }: ComboSelectScreenProps) => {
-	const [pageLoadTracked, setPageLoaded] = React.useState(false);
+	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const { couponCode } = router.query;
+	const { id } = product;
+	const { tourIds } = pricing;
+	const tourSelections = booking?.comboSelections;
+	let unchosenTourDateIndexes: number[] = [];
 
-	const [showPromoBanner, setShowPromoBanner] = React.useState(!!couponCode);
+	if (tourSelections) {
+		unchosenTourDateIndexes = getUnchosenTours(tourIds, tourSelections);
+	}
+
+	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const closePromoBanner = () => {
 		setShowPromoBanner(false);
 	};
+	const [displayDateErrorMessage, setDisplayDateErrorMessage] =
+		useState(false);
+	const scrollRef = useRef<HTMLDivElement[]>([]);
+	const scrollToTour = (tourIndex: number) => {
+		if (scrollRef.current) {
+			scrollRef.current[tourIndex].scrollIntoView({ behavior: 'smooth' });
+		}
+	};
+
+	useLayoutEffect(() => {
+		const { navigateToStep } = Router.query;
+		if (navigateToStep) scrollToTour(Number(navigateToStep));
+	}, []);
 
 	useEffect(() => {
 		const checkoutMetadatRequestObject = getCheckoutMetadataRequestObject({
@@ -196,9 +222,6 @@ const ComboSelectScreen = ({
 		return <PageLoader />;
 	}
 
-	const { id } = product;
-	const { tourIds } = pricing;
-
 	// early return if tour details section is not ready.
 	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
 		return <PageLoader />;
@@ -211,8 +234,9 @@ const ComboSelectScreen = ({
 			getCurrency(breakup),
 		);
 	}
+
 	const hasInvalidSelections = () => {
-		return tourIds.some((tourId: any) => {
+		return Object.keys(tourSelections || {}).some((tourId: any) => {
 			const selectionState = getTourSelectionState(booking, tourId);
 
 			if (!selectionState) return true;
@@ -223,6 +247,12 @@ const ComboSelectScreen = ({
 	};
 
 	const handleNextClick = () => {
+		if (unchosenTourDateIndexes.length) {
+			setDisplayDateErrorMessage(true);
+			scrollToTour(unchosenTourDateIndexes?.[0]);
+			return;
+		}
+
 		if (hasInvalidSelections()) {
 			notify.show(
 				strings.CP_VALIDATION_TEXT.SINGULAR,
@@ -287,12 +317,15 @@ const ComboSelectScreen = ({
 			tourId={tourId}
 			key={tourId}
 			pricing={pricing}
-			index={index}
+			tourIndex={index}
 			booking={booking}
 			paxSelectionInfo={getPaxSelectionDataByTourId({
 				checkoutMetadata,
 				tourId,
 			})}
+			scrollRef={scrollRef}
+			displayDateErrorMessage={displayDateErrorMessage}
+			unchosenTourDateIndexes={unchosenTourDateIndexes}
 		/>
 	));
 
@@ -325,15 +358,20 @@ const ComboSelectScreen = ({
 						{tourLevelSelections}
 
 						<Conditional if={totalPayable}>
-							<TotalPayable>
+							<TotalPayable
+								$allTourDatesSelected={
+									!unchosenTourDateIndexes.length
+								}
+							>
 								{strings.CP_TOTAL_PAYABLE}: {totalPayable}
 							</TotalPayable>
 						</Conditional>
 						<NextButton
+							$allTourDatesSelected={
+								!unchosenTourDateIndexes.length
+							}
 							data-qa-marker='next-button'
 							onClick={handleNextClick}
-							// @ts-expect-error TS(2769): No overload matches this call.
-							deactivated={hasInvalidSelections()}
 						>
 							{strings.PROCEED_TO_PAYMENT}
 						</NextButton>
@@ -344,8 +382,10 @@ const ComboSelectScreen = ({
 						// @ts-expect-error TS(2769): No overload matches this call.
 						onBookNowClick={handleNextClick}
 						bookButtonText={strings.PROCEED_TO_PAYMENT}
-						hasInvalidComboSelections={hasInvalidSelections()}
 						isOnSelectPage
+						scrollToTour={scrollToTour}
+						unchosenTourDateIndexes={unchosenTourDateIndexes}
+						hasInvalidComboSelections={hasInvalidSelections()}
 					/>
 				</SidebarWrapper>
 			</PageWrapper>

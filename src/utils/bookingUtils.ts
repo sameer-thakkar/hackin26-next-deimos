@@ -798,7 +798,11 @@ export const getComboBreakupRequest = ({
 			? promoObject?.promoCode
 			: appliedPromoCode;
 
-	const hasEmptySelections = tourIds.some((tourId: any) => {
+	const toursSelected = tourIds.filter(
+		(tourId: any) => comboSelections?.[String(tourId)],
+	);
+
+	const hasEmptySelections = toursSelected.some((tourId: any) => {
 		const tourSelections = comboSelections?.[String(tourId)];
 
 		if (!tourSelections) return true;
@@ -824,7 +828,7 @@ export const getComboBreakupRequest = ({
 
 	if (hasEmptySelections) return null;
 
-	const bookingDetails = tourIds.map((tourId: any) => {
+	const bookingDetails = toursSelected.map((tourId: any) => {
 		const tourSelections = comboSelections?.[String(tourId)];
 
 		if (!tourSelections) return {};
@@ -1529,6 +1533,16 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 export const hasCustomerCountChanged = (booking: any, prevBooking: any) =>
 	booking?.selectionMap !== prevBooking?.selectionMap ||
 	booking?.groupSize !== prevBooking?.groupSize;
+
+export const getUnchosenTours = (tourIds: number[], tourSelections: any) => {
+	const selectedDateTourIds = Object.keys(tourSelections);
+	return tourIds
+		.map((_: any, index: number) => index)
+		.filter(
+			(index: number) =>
+				!selectedDateTourIds.includes(String(tourIds[index])),
+		);
+};
 
 export const getTotalPriceWithCurrency = (seats: any, currency: any) => {
 	let totalPrice = '',

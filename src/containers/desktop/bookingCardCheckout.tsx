@@ -22,6 +22,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import RenderOneOf from 'Components/common/renderOneOf';
 import Sticky from 'Components/common/sticky';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
@@ -154,13 +155,14 @@ const TourDetails = styled.div`
 	background-color: ${colors.GREY.F8};
 `;
 
-const TourTitle = styled.div`
+const TourTitle = styled.div<{ $selectionState?: boolean }>`
 	display: grid;
 	grid-template-areas: 'tour-number tour-name edit';
 	grid-template-columns: min-content auto min-content;
 	align-items: center;
 	padding-bottom: 0.6rem;
-	border-bottom: 1px dashed ${colors.GREY.E2};
+	border-bottom: ${({ $selectionState }) =>
+		$selectionState ? `1px dashed ${colors.GREY.E2}` : 'none'};
 `;
 
 const TourNumber = styled.div`
@@ -200,7 +202,8 @@ const EditButton = styled.div`
 	}
 `;
 
-const SlotDetails = styled.div`
+const SlotDetails = styled.div<{ $selectionState?: boolean }>`
+	display: ${({ $selectionState }) => ($selectionState ? 'block' : 'none')};
 	margin-top: 0.8rem;
 
 	.slot-details {
@@ -404,6 +407,13 @@ const StickyElementContainer = styled.div`
 	}
 `;
 
+const SelectDate = styled.button<{ $isOnSelectPage: boolean }>`
+	display: ${({ $isOnSelectPage }) => ($isOnSelectPage ? 'block' : 'none')};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	text-decoration: underline;
+	color: ${colors.BEACH};
+`;
+
 type BookingCardCheckoutProps = {
 	lang?: string;
 	product?: any;
@@ -429,6 +439,8 @@ type BookingCardCheckoutProps = {
 	seatNumbers?: string[];
 	flowType?: string;
 	id?: string | number;
+	scrollToTour?: (index: number) => void;
+	unchosenTourDateIndexes?: number[];
 };
 
 class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
@@ -447,16 +459,11 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			// @ts-expect-error TS(2339): Property 'onBookingSummaryCardMount' does not exis... Remove this comment to see the full error message
 			onBookingSummaryCardMount,
 		} = this.props;
-		const { id, selectedVariantId, selectionMap } = booking;
+		const { id, selectedVariantId } = booking;
 		(this as any).isCombo = isComboVariant(pricing, selectedVariantId);
 		const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
-		if (
-			!breakup &&
-			!fetchingStatus &&
-			this.areSelectionsValid() &&
-			selectionMap
-		) {
+		if (!breakup && !fetchingStatus && this.areSelectionsValid()) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
 				: // @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -1283,6 +1290,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 			isPaxOnSelectPage,
 			booking,
 			product,
+			unchosenTourDateIndexes,
 		} = this.props;
 		const {
 			currency,
@@ -1320,6 +1328,16 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const hasFeeDiscountSection =
 			// @ts-expect-error TS(2531): Object is possibly 'null'.
 			inventoryDiscount > 0 || walletCreditsUsed > 0 || promoCodeDiscount;
+
+		const hidePriceBlock =
+			(this as any).isCombo &&
+			isOnSelectPage &&
+			unchosenTourDateIndexes?.length !== 0;
+
+		if (hidePriceBlock) {
+			return null;
+		}
+
 		return (
 			<PricingBlockWrapper>
 				<Conditional if={!(this as any).isCombo}>
@@ -1473,6 +1491,8 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 	};
 
 	getPaxBreakupSection = (tourId: any, selectionState: any) => {
+		if (!selectionState) return;
+
 		const {
 			booking,
 			pricing,
@@ -1517,7 +1537,6 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							displayName;
 						const price =
 							priceBreakupByPaxType?.[paxType]?.retailPrice;
-						if (!price) return null;
 						const paxSelectionText = `${paxNum} ${name}`;
 						const priceText = formatPrice(price, currency);
 						return (
@@ -1552,7 +1571,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		);
 	};
 
-	editSelection = (tourId: any) => {
+	editSelection = (tourId: any, index: string) => {
 		const {
 			product: { id },
 		} = this.props;
@@ -1561,6 +1580,7 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 		const modifiedQuery = {
 			...query,
 			[QUERY_PARAM.EDIT_VARIANT_ID]: tourId,
+			navigateToStep: index,
 		};
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; query: { [x: string]:... Remove this comment to see the full error message
 		const { calculatedRoute, calculatedPagesRoute } = getBookingFlowRoutes({
@@ -1574,16 +1594,16 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 	getTourBreakupSection = (tourId: any, index: any) => {
 		// @ts-expect-error TS(2339): Property 'isOnSelectPage' does not exist on type '... Remove this comment to see the full error message
-		const { pricing, booking, isOnSelectPage } = this.props;
+		const { pricing, booking, isOnSelectPage, scrollToTour } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
 
-		if (!tour || !selectionState) return null;
+		if (!tour) return null;
 
 		return (
 			<TourBreakupSection key={tourId}>
 				<TourDetails>
-					<TourTitle>
+					<TourTitle $selectionState={selectionState}>
 						<TourNumber>
 							<span className='tour-number-text'>
 								{index + 1}
@@ -1600,7 +1620,9 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 
 						<Conditional if={!isOnSelectPage}>
 							<EditButton
-								onClick={() => this.editSelection(tourId)}
+								onClick={() =>
+									this.editSelection(tourId, index)
+								}
 							>
 								<div className='edit-text'>
 									{strings.CMN_EDIT}
@@ -1608,15 +1630,30 @@ class BookingCardCheckout extends React.Component<BookingCardCheckoutProps> {
 							</EditButton>
 						</Conditional>
 					</TourTitle>
-					<SlotDetails>
+					<SlotDetails $selectionState={selectionState}>
 						<span className='slot-details'>
 							{this.getTourSlotDetails(selectionState)}
 						</span>
 					</SlotDetails>
 				</TourDetails>
-				<TourPaxBreakupSection>
-					{this.getPaxBreakupSection(tourId, selectionState)}
-				</TourPaxBreakupSection>
+				<RenderOneOf
+					positionalConditions={[!selectionState, selectionState]}
+					noDefault
+				>
+					<TourPaxBreakupSection>
+						<SelectDate
+							$isOnSelectPage={isOnSelectPage}
+							onClick={() => {
+								scrollToTour?.(index);
+							}}
+						>
+							{strings.SELECT_A_DATE}
+						</SelectDate>
+					</TourPaxBreakupSection>
+					<TourPaxBreakupSection>
+						{this.getPaxBreakupSection(tourId, selectionState)}
+					</TourPaxBreakupSection>
+				</RenderOneOf>
 			</TourBreakupSection>
 		);
 	};

@@ -1597,6 +1597,8 @@ export const NL = {
 	WHAT_TIME: 'Welk tijdstip prefereer je?',
 	COMBO_SUMMARY: 'Your Combo Summary',
 	PAYMENT_VERIFICATION_FAILED: 'Payment Verification Failed',
+	SELECT_DATE_TO_PROCEED: 'Kies een datum om verder te gaan',
+	SELECT_DATE: 'Kies een datum',
 
 	// Cancellation page
 	CANCELLATION_CONFIRMATION_TEXT:

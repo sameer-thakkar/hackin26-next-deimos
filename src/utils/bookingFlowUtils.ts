@@ -1295,7 +1295,7 @@ export const isComboVariant = (pricing: any, variantId: any) =>
 export const isComboVariantFromProduct = (product: any, variantId: any) =>
 	isMultiTourVariant(product, variantId);
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+// @ts-expect-error TS(2345): Argument of type '{ id: any; query: { [x: string]:... Remove this comment to see the full error message
 export const getBookingFlowRoutes = ({ id, lang, query, stage, source }) => {
 	const queryString = getQueryStringFromObject(query);
 	const hrefSuffix = source === 'index' ? stage : '[...slug]';

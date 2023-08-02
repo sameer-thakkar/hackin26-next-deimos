@@ -171,6 +171,7 @@ type HorizontalTourDateListProps = {
 	onClose?: (...args: any[]) => any;
 	isCalendarOpen?: boolean;
 	cookies: any;
+	tourIndex: number;
 };
 
 class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps> {
@@ -187,7 +188,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 
 	constructor(props: HorizontalTourDateListProps) {
 		super(props);
-		const { selectedTourDate, inventoryData, id, pricing, tourId } =
+		const { selectedTourDate, inventoryData, id, tourId, tourIndex } =
 			this.props;
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
@@ -208,13 +209,17 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		const firstDateToDisplay =
 			cachedDate || (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
-		if (inventoryMap?.[firstDateToDisplay] && !selectedTourDate) {
+		if (
+			inventoryMap?.[firstDateToDisplay] &&
+			!selectedTourDate &&
+			tourIndex === 0
+		) {
 			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
 	}
 
 	componentDidMount() {
-		const { selectedTourDate, inventoryData, id, tourId, pricing } =
+		const { selectedTourDate, inventoryData, id, tourId, tourIndex } =
 			this.props;
 		const toStartDate = this.computeToStartDateFromselectedTourDate(
 			this.props.selectedTourDate,
@@ -234,7 +239,11 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		const firstDateToDisplay =
 			cachedDate || (this as any).datesToDisplay?.[0];
 		// Hack for opening calendar on Desktop for specific TGIDs
-		if (inventoryMap?.[firstDateToDisplay] && !selectedTourDate) {
+		if (
+			inventoryMap?.[firstDateToDisplay] &&
+			!selectedTourDate &&
+			tourIndex === 0
+		) {
 			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
 	}

@@ -12,6 +12,7 @@ type TourDateListWrapperProps = {
 	tourId: string;
 	pricing: any;
 	inventoryData: any;
+	tourIndex?: number[];
 };
 
 const TourDateListWrapper = ({
@@ -19,6 +20,7 @@ const TourDateListWrapper = ({
 	tourId,
 	pricing,
 	inventoryData,
+	tourIndex,
 }: TourDateListWrapperProps) => {
 	const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
 	const { sortedInventoryDates } = inventoryData;
@@ -42,6 +44,7 @@ const TourDateListWrapper = ({
 					}}
 					isCalendarOpen={isCalendarOpen}
 					onClose={() => toggleCalendar()}
+					tourIndex={tourIndex}
 				/>
 			) : (
 				<SingleTourDate id={id} tourId={tourId} pricing={pricing} />
