@@ -851,9 +851,9 @@ export const GOOGLE_ONE_TAP = {
 		SKIPPED: 'Skipped',
 		DISMISSED: 'Dismissed',
 	},
+	SCRIPT_URL: 'https://accounts.google.com/gsi/client',
+	SCRIPT_ID: 'google-one-tap-script',
 };
-
-export const GOOGLE_ONE_TAP_SCRIPT = 'https://accounts.google.com/gsi/client';
 
 export const GOOGLE_AUTH_CLIENT_ID =
 	'519261007287-b6lj2ppf2r8gk8cnd7bt23d8t1jkro11.apps.googleusercontent.com';

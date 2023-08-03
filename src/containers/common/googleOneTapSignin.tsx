@@ -1,5 +1,5 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import withCookies from 'HOC/withCookies';
 
@@ -18,23 +18,27 @@ import { signInUser } from 'Thunks/user';
 
 import {
 	GOOGLE_ONE_TAP,
-	GOOGLE_ONE_TAP_SCRIPT,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 	LOGIN_RECIPES,
 } from 'Constants/constants';
 
-type GoogleOneTapSigninHandlerProps = {
+type GoogleOneTapSignInHandlerProps = {
 	cookies?: any;
 };
 
-class GoogleOneTapSigninHandler extends React.Component<GoogleOneTapSigninHandlerProps> {
-	constructor(props: GoogleOneTapSigninHandlerProps) {
-		super(props);
-		this.onAuthCallback = this.onAuthCallback.bind(this);
-	}
+const GoogleOneTapSignInHandler = ({
+	cookies,
+}: GoogleOneTapSignInHandlerProps) => {
+	const showGoogleLogin = useSelector(showGoogleLoginButton);
+	const dispatch = useDispatch();
 
-	getPromptStatus = (prompt: any) => {
+	const getPromptStatus = (
+		prompt: any,
+	): {
+		status: string;
+		reason?: string;
+	} => {
 		switch (prompt?.getMomentType()) {
 			case GOOGLE_ONE_TAP.MOMENT_TYPE.DISPLAY:
 				if (prompt.isNotDisplayed()) {
@@ -64,8 +68,8 @@ class GoogleOneTapSigninHandler extends React.Component<GoogleOneTapSigninHandle
 		}
 	};
 
-	trackPrompt = (prompt: any) => {
-		const { status, reason } = this.getPromptStatus(prompt);
+	const trackPrompt = (prompt: any) => {
+		const { status, reason } = getPromptStatus(prompt);
 		trackEvent({
 			eventName: 'Google One Tap Prompt Initialised',
 			...(status && { 'UI Status': status }),
@@ -73,8 +77,8 @@ class GoogleOneTapSigninHandler extends React.Component<GoogleOneTapSigninHandle
 		});
 	};
 
-	onInitScriptReady = (callback: any) => {
-		if (!(window as any).google) {
+	const onInitScriptReady = (callback: any) => {
+		if (!window.google) {
 			return;
 		}
 
@@ -84,10 +88,10 @@ class GoogleOneTapSigninHandler extends React.Component<GoogleOneTapSigninHandle
 			itp_support: false,
 			cancel_on_tap_outside: false,
 		});
-		(window as any).google.accounts.id.prompt(this.trackPrompt);
+		(window as any).google.accounts.id.prompt(trackPrompt);
 	};
 
-	onLoginFailureCallback(error: any) {
+	const onLoginFailureCallback = (error: any) => {
 		if (error) {
 			logError(error);
 			notify.showNetworkError(error);
@@ -97,69 +101,72 @@ class GoogleOneTapSigninHandler extends React.Component<GoogleOneTapSigninHandle
 			source: LOGIN_OPTION.GOOGLE,
 			recipe: LOGIN_RECIPES.GOOGLE_ONE_TAP_SIGNIN,
 		});
-	}
+	};
 
-	onLoginSuccessCallback() {
+	const onLoginSuccessCallback = () => {
 		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.GOOGLE,
 			recipe: LOGIN_RECIPES.GOOGLE_ONE_TAP_SIGNIN,
 		});
-	}
+	};
 
-	onAuthCallback(response = {}) {
-		// @ts-expect-error TS(2339): Property 'handleSignIn' does not exist on type 'Re... Remove this comment to see the full error message
-		const { cookies, handleSignIn } = this.props;
-		// @ts-expect-error TS(2339): Property 'credential' does not exist on type '{}'.
+	const onAuthCallback = (response: any = {}) => {
 		const { credential: token } = response;
+
 		const request = getPostRequest({
 			token,
 		});
 
-		handleSignIn({
-			loginOption: LOGIN_OPTION.GOOGLE,
-			request,
-			cookies,
-			onSuccess: this.onLoginSuccessCallback,
-			onFailure: this.onLoginFailureCallback,
-		});
-	}
+		dispatch(
+			signInUser({
+				loginOption: LOGIN_OPTION.GOOGLE,
+				request,
+				cookies,
+				onSuccess: onLoginSuccessCallback,
+				onFailure: onLoginFailureCallback,
+			}),
+		);
+	};
 
-	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'showGoogleLogin' does not exist on type ... Remove this comment to see the full error message
-		const { cookies, showGoogleLogin } = this.props;
+	const onUnmount = () => {
+		const googleOneTapScript = document.getElementById(
+			GOOGLE_ONE_TAP.SCRIPT_ID,
+		);
+		const googleOneTapSdk: any = window.google;
+
+		// Remove if popup is already present on the DOM
+		if (googleOneTapSdk) {
+			googleOneTapSdk.accounts?.id?.cancel();
+		}
+
+		googleOneTapScript?.remove();
+	};
+
+	useEffect(() => {
 		if (
 			showGoogleLogin &&
 			!isSignedIn(cookies) &&
-			!document.getElementById('google-one-tap-script') &&
+			!document.getElementById(GOOGLE_ONE_TAP.SCRIPT_ID) &&
 			!isDevelopmentEnvironment()
 		) {
 			embedScript({
-				scriptSrc: GOOGLE_ONE_TAP_SCRIPT,
-				id: 'google-one-tap-script',
+				scriptSrc: GOOGLE_ONE_TAP.SCRIPT_URL,
+				id: GOOGLE_ONE_TAP.SCRIPT_ID,
 				type: 'text/javascript',
 				isServer: typeof window === 'undefined',
 				scriptAsync: true,
-				callback: () => this.onInitScriptReady(this.onAuthCallback),
+				callback: () => onInitScriptReady(onAuthCallback),
 			});
 		}
-	}
 
-	render() {
-		return null;
-	}
-}
+		return () => onUnmount();
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- Not required
+	}, []);
 
-const mapStateToProps = (state: any) => ({
-	showGoogleLogin: showGoogleLoginButton(state),
-});
-
-const mapDispatchToProps = {
-	handleSignIn: signInUser,
+	return null;
 };
 
-const GoogleOneTapSignin = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(GoogleOneTapSigninHandler),
-);
+const GoogleOneTapSignIn = withCookies(GoogleOneTapSignInHandler);
 
-export default GoogleOneTapSignin;
+export default GoogleOneTapSignIn;

@@ -737,7 +737,9 @@ class AppElements extends App {
 							<SiftAnalytics cookies={cookies} />
 						</Conditional>
 
-						<Conditional if={!isSignedIn(cookies)}>
+						<Conditional
+							if={!isSignedIn(cookies) && !isBookingPage}
+						>
 							<GoogleOneTapSignin />
 						</Conditional>
 
